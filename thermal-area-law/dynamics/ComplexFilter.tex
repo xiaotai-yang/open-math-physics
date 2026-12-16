@@ -1,0 +1,47 @@
+\clearpage\phantomsection\hypertarget{ComplexFilter}{}\addcontentsline{toc}{subsection}{A differential filter for a complex target}\noindent{\small\color{accent}\sffamily\bfseries NOTE 4\quad / \quad ComplexFilter}\par\medskip{\Large\bfseries\sffamily A differential filter for a complex target\par}\medskip
+
+Let $B\ge1$, $v\ge1$, $\zeta=1+i\nu$, $D=|\zeta|$ and $V=1+v+\log(2+BD)$. There is a complex polynomial $Q$ of degree
+\[
+k\le C\left[D\sqrt{BV}+V\right]
+\]
+and a complex measure $\mu$ on the real line with $\|\mu\|_{\mathrm{TV}}\le e^{-v}$ such that every matrix-valued finite Laplace transform $F(z)=\int_0^B e^{-zx}d\alpha(x)$ satisfies
+\[
+(Q(-\partial_z)F)(0)=F(\zeta)+\int F(iy)\,d\mu(y).
+\]
+The coefficients can be computed as complex rationals in deterministic time polynomial in an integer upper bound on $B,D,v$ and the bit lengths of rational inputs. Also, for any integer $k'\ge\max(1,\deg Q)$ and Banach-valued function analytic on the closed disc of radius $k'/B$,
+\[
+\|(Q(-\partial_z)F)(0)\|\le e^{C k'}\max_{|z|=k'/B}\|F(z)\|.
+\]
+\subsection*{Proof}
+
+Write $x=(B/2)(1-\cos\theta)$. For $|\Im\theta|\le\eta\le1$ the maximum of $\Re(\zeta\cos\theta)$ is $\sqrt{1+D^2\sinh^2\eta}$. Therefore
+\[
+\left|\exp[-\zeta B(1-\cos\theta)/2]\right|
+ \le\exp(CBD^2\eta^2).
+\]
+The Fourier coefficients of this even periodic function are bounded by $\exp(CBD^2\eta^2-|j|\eta)$ by contour shifting. Choose $\eta=\min(1,\sqrt{V/(BD^2)})$. The sum beyond $C_1(D\sqrt{BV}+V)$ is at most $C\eta^{-1}\exp(CV-C_1 V)$, with $\log(1/\eta)=O(V)$. Pairing opposite modes yields a polynomial $P(x)$ in $1-2x/B$ approximating $e^{-\zeta x}$ to within $e^{-v}/[C_2D(1+B)^{3/2}]$ by choosing $C_1$ large.
+
+Put $Q(x)=1-\zeta\int_0^x P(s)\,ds$. Extend the residual $Q(x)-e^{-\zeta x}$ by zero below zero and taper it linearly to zero on $[B,B+1]$. Its $H^1(\mathbb R)$ norm is at most $Ce^{-v}/C_2$ by the derivative error and its value zero at zero. Fourier inversion and Cauchy–Schwarz against $(1+y^2)^{-1/2}$ give a measure of the claimed mass, with Fourier phase $e^{-iyx}$. Integrating the scalar identity proves the matrix identity with no dependence on the total variation of $\alpha$ in the error estimate.
+
+For rational construction, first approximate $e^{-\zeta x}$ by its Taylor polynomial through order $N=C_3(BD+V)$ on $[0,B]$. By the exponential tail bound its uniform error can be made at most $e^{-C_4V}/(2k+3)$ for any fixed $C_4$. Substitute $x=(B/2)(1-(z+z^{-1})/2)$ and truncate the resulting rational Laurent polynomial to modes $|j|\le k-1$. Each retained coefficient changes by at most the Taylor error, so this costs at most $e^{-C_4V}$ in uniform error. Convert paired modes via the Chebyshev recurrence and integrate exactly as above. The degree, common denominators and bit lengths are polynomial in the stated parameters. An integer degree chosen from upper bounds within constant factors suffices. Keeping a factor of two slack in the error budget leaves the stated measure bound unchanged.
+
+Finally $\sup_{[0,B]}|Q|\le2$. Lagrange interpolation on the equally spaced $k'+1$ nodes in this interval gives $\max_{|x|=B}|Q(x)|\le2(4e)^{k'}$. Apply Cauchy to the coefficients of $Q$ and the derivatives of $F$. Since $j!/(k')^j\le1$ for $j\le k'$, the amplification estimate follows.
+
+\subsection*{Removing the time logarithm in the degree bound}
+
+For existence one may take $V_0=1+v+\log(2+B)$ and
+\[
+k\le C[D\sqrt{B V_0}+V_0]
+\]
+uniformly even when $D$ is arbitrarily large. The amplification statement is unchanged.
+
+Indeed, if $\log D\le C_* V_0$, the preceding proof already works after changing the constant. Assume $\log D>C_* V_0$ with $C_*$ sufficiently large. Write $M=C_0V_0$ and choose a smooth function $\chi$ on the real line equal to one up to $1$ and zero from $2$ onwards, with its first sixteen derivatives bounded by constants. Split off the tail $(1-\chi(x/M))e^{-x}e^{-i\nu x}$. Before modulation the $H^1$ norm of this function is $O(e^{-M})$ on the line, so its Fourier $L^1$ norm is $O(e^{-M})$ also \textbf{after} modulation, by translation in frequency. Choose $C_0$ large.
+
+For $x=x(\theta)=B(1-\cos\theta)/2$, take the Fourier series of
+\[
+a(\theta)e^{-i\nu x(\theta)},\qquad
+ a(\theta)=\chi(x(\theta)/M)e^{-x(\theta)} .
+\]
+On the support of $a$ we have $|x'|\le\sqrt{2BM}$. For $|j|\ge C_1 D\sqrt{B V_0}$ the phase $\phi=j\theta+\nu x(\theta)$ satisfies $|\phi'|\ge|j|/2$ on a neighborhood of this support, for $C_1$ large enough. Integration by parts twelve times gives Fourier coefficients bounded by $C(1+B)^{C'}|j|^{-12}$ with absolute exponents. In detail, derivatives through order twelve of $a$ are bounded by fixed polynomials in $1+B$. Derivatives of $\phi'/j$ of these orders are $O(B)$, and its reciprocal and its derivatives are polynomially bounded where used. Each step differentiates the current amplitude divided by $\phi'/j$ and contributes $1/|j|$. The periodic boundary terms cancel. Division is performed only near the support, extending by zero off it.
+
+Truncate at $k=\lceil C_1D\sqrt{B V_0}\rceil$ and pair opposite modes. As polynomials of $x$, the basis functions $T_j(1-2x/B)$ have derivative bounded by $2j^2/B$ on the whole interval. Therefore the residual and its first derivative are bounded by $C(1+B)^{C'}k^{-9}$. Taper this residual to zero over a unit interval at either end, obtaining $H^1$ norm at most $C(1+B)^{C'+1}D^{-9}$. For large fixed $C_*$ this yields Fourier $L^1$ error at most $e^{-v}/2$ after normalization. Adding the modulated tail proves the claim. The polynomial stays uniformly bounded by two on the interval, so the same Cauchy amplification argument applies. This second construction is only needed in the arbitrary-time rank theorem, not the bounded-time chain algorithm.

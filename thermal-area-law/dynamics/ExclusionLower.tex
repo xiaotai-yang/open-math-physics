@@ -1,0 +1,66 @@
+\clearpage\phantomsection\hypertarget{ExclusionLower}{}\addcontentsline{toc}{subsection}{Tensor-output lower bounds between fixed temperature and the crossover}\noindent{\small\color{accent}\sffamily\bfseries NOTE 19\quad / \quad ExclusionLower}\par\medskip{\Large\bfseries\sffamily Tensor-output lower bounds between fixed temperature and the crossover\par}\medskip
+
+The qutrit chain of \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/thermal-area-laws-proof-techniques.tex#L1101}{the equilibrium manuscript, Section 5.3} also gives a lower bound when $b$ is \textbf{smaller} than $\log^2(n/\epsilon)$. The useful calculation is a change of measure from symmetric to weakly biased exclusion. We give it explicitly.
+
+Use $q\ge4$ divisible by four. Start with a block of $2q$ qutrits and
+\[
+H_q=\sum_{j=1}^{2q-1}\sum_{c=1,2}
+       (|c0\rangle-|0c\rangle)(\langle c0|-\langle0c|)_{j,j+1} .
+\]
+Its nearest-neighbor interactions are positive, and $J=4$ suffices. Put $t=\beta=b/4>0$, and define
+\[
+\Phi(q,t)=
+ \begin{cases}
+   q^2(1+\log(q/t)),&t\le q,\\
+   q^3/t,&q\le t\le q^2,\\
+   q,&t\ge q^2 .
+ \end{cases}
+\]
+For a numerical constant $C$, every state within half trace distance $e^{-C\Phi(q,t)}$ of the Gibbs state of this block needs operator Schmidt rank at least $2^{q/4}$ at the midpoint. Canonical purification approximations within that absolute vector error need at least $2^{q/8}$. The corresponding lower bound applies to positive tensors output by the real specialization of the dynamics algorithm. It gives no time lower bound for an algorithm asked only for scalar observables.
+
+\hypertarget{ExclusionLower-1}{}
+\subsection*{1. Moving a macroscopic number of particles}
+
+On basis configurations $-H_q$ is the generator of continuous-time exclusion with each neighboring particle and vacancy exchanged at rate one. The left-to-right order of the particle colors stays fixed. Begin with the left half occupied and the right half empty. We show that at time $t$ the symmetric process has probability at least $e^{-C\Phi(q,t)}$ of placing at least $q/4$ particles on the right.
+
+\textbf{Short times.} For $t\le q$ arrange $2q-1$ successive layers of rightward swaps. Particle $i$, numbered from rightmost to leftmost at the start, makes its $j$th step in layer $i+j-1$ for $1\le i,j\le q$. Indeed each step has its preceding step and the necessary step of the preceding particle strictly earlier. Simultaneous bonds are disjoint since their left endpoints differ by multiples of two. Divide time equally among layers and require exactly one ring of each scheduled bond clock in its layer and no other rings. The independent rate-one clocks give probability $e^{-(2q-1)t}[t/(2q-1)]^{q^2}$. All particles then lie in the right half.
+
+\textbf{Intermediate times.} For $q\le t\le q^2$ use a comparison process with right and left rates $e^\lambda,e^{-\lambda}$ where $\lambda=8q/t\le8$. For occupancies $\eta_i\in\{0,1\}$ put
+\[
+h_j=\sum_{i=1}^j(2\eta_i-1),\qquad f_j=e^{\lambda h_j},
+ \qquad h_0=h_{2q}=0 .
+\]
+At an interior bond the generator of this process satisfies
+\[
+{\cal A} f_j=f_{j-1}+f_{j+1}-2\cosh(\lambda)f_j .             \tag{1}
+\]
+Indeed on a particle-vacancy pair the ratio of the generator value to $f_j$ is $e^\lambda(e^{-2\lambda}-1)=-2\sinh\lambda$, and on a vacancy-particle pair it is $2\sinh\lambda$. Equal occupations give zero. These are the four values of the right side divided by $f_j$. Hence the means solve a scalar linear equation with boundary values one. The constant-in-space supersolution $1+e^{\lambda q-2(\cosh\lambda-1)s}$ at time $s$ dominates the initial data. By the maximum principle,
+\[
+\mathbb E_{\rm bias} f_q(t)\le1+e^{\lambda q-\lambda^2 t}\le2 .
+\]
+Fewer than $q/4$ particles on the right requires $h_q>q/2$. Its biased probability is at most $2e^{-\lambda q/2}\le2e^{-4}$.
+
+Let $P,Q$ be respectively the biased and symmetric laws of the trajectory. Their relative entropy is at most
+\[
+D(P\Vert Q)
+ =\mathbb E_P\int_0^t\sum_{\rm allowed\ jumps}
+                   (\nu\log\nu-\nu+1)\,ds
+ \le Cqt\lambda^2\le C' q^3/t .
+\]
+Here $\nu=e^{\pm\lambda}$ according to direction. The identity follows by dividing the products of jump rates and exponential holding-time factors along each path and using that the expected sum of a jump mark is its integrated intensity. The inequality uses Taylor's estimate for $|\lambda|\le8$. On the successful event $B$, binary data processing gives $D(P\Vert Q)\ge P(B)\log(1/Q(B))-\log2$. Since $P(B)>1/2$, this proves the desired estimate.
+
+\textbf{Longer times.} For $t\ge q^2$ the same comparison with $\lambda=8q/t$ does not give the same fixed success probability. Instead under the original symmetric process the mean occupancy solves the ordinary path heat equation directly, because the current across any bond is the difference of its two occupancies. Let $v$ be the right-half indicator minus the constant $1/2$. The expected number on the right is $q/2-\langle v,e^{-t L_{\rm path}}v\rangle$. The first nonzero path eigenvalue is $4\sin^2(\pi/(4q))\ge 1/q^2$ by the cosine basis, and $\|v\|^2=q/2$. Thus this expectation is at least $(1-e^{-1})q/2>q/4$, proving a constant success probability by the upper bound $q$.
+
+\hypertarget{ExclusionLower-2}{}
+\subsection*{2. The tensor and size tests}
+
+Some final occupation pattern with $k\ge q/4$ particles on the right has probability $p\ge 4^{-q}e^{-C\Phi(q,t)}$, since there are at most $4^q$ patterns. Restrict the input to left color strings $1^{q-k}w$ with an empty right half, and the output to this pattern with every left particle colored one and right colors $v$. By the order conservation, the reshaping of $e^{-t H_q}$ across the midpoint contains the submatrix $p\,I_{2^k}$ with indices $w,v$. After division by $Z\le3^{2q}$, every one of the first $2^k$ singular values is at least $p/3^{2q}$. A lower-rank approximation therefore costs this much Hilbert–Schmidt error and at least half this much in half trace norm. Since $\Phi\ge q$, a change of constant proves the single-block claim. An approximating pure vector can be normalized with pure-state trace distance at most its original vector error by orthogonal projection onto its span. Taking the partial trace squares the rank at most and contracts the trace distance.
+
+The following two families give the bound in log rank \textbf{and} log explicit output size divided by chain length. Put $\delta=e^{-C\Phi(q,t)}$ with slack in $C$.
+
+\par\noindent\textbullet\enspace Take one block and $\epsilon=\delta/2$. Then $x=1+\log(n/\epsilon)\asymp\Phi$.
+\par\noindent\textbullet\enspace Take $K=\lceil e^{C_0\Phi}\rceil$ independent blocks at fixed accuracy $1/10$, $C_0>2C$. Again $x\asymp\Phi$. On every midpoint where a proposed output state has rank below $2^{q/4}$, measure that block, in increasing order of the chosen blocks, with the optimum binary distinguishing measurement conditional on past outcomes. Conditioning operations are to the left of the next midpoint. Tracing out the rest cannot raise its operator rank. The target conditional distribution is the measurement on a fresh target block. The conditional total variation gap is therefore at least $\delta$. Its probability affinity is at most $\sqrt{1-\delta^2}$, by Cauchy–Schwarz on the two square-root vectors. Multiplying down the conditional tree gives total affinity at most $(1-\delta^2)^{N_{\rm weak}/2}$ for $N_{\rm weak}$ such blocks. It must be at least $0.9$ by trace distance. Thus fewer than half the midpoints can have low rank for large $q$.
+
+Consequently $\log D_{\rm out}=\Omega(q)$ and at least $\exp(\Omega(q))$ entries per required bond must be written if \textbf{all site tensors are listed explicitly}. Each such cut has at least that many active indices in its adjacent tensor even with sparse storage. The number of listed entries in either family is at least $n\exp(\Omega(q))/(4q)$. Reused tensors in a compressed program are a different output model.
+
+At $t$ fixed positive this gives $\Omega(\sqrt{x/\log(2+x)})$ in both exponents. For $q\le t\le q^2$ it gives $\Omega((b x)^{1/3})$. At $t\asymp q^2$ it gives $\Omega(x)=\Omega(\sqrt b)$. More generally for constant-order or growing $t\le q$, $q$ is of order $\sqrt{x/(1+\log_+(\sqrt{x}/t))}$ along these families. Thus the powers suggested by these tests up to the crossover are $\sqrt x+(b x)^{1/3}$, with possible logarithmic losses. They concern the joint worst-case envelope along the stated parameter families.

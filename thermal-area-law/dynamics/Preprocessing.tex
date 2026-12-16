@@ -1,0 +1,109 @@
+\clearpage\phantomsection\hypertarget{Preprocessing}{}\addcontentsline{toc}{subsection}{Computing the real window fields}\noindent{\small\color{accent}\sffamily\bfseries NOTE 14\quad / \quad Preprocessing}\par\medskip{\Large\bfseries\sffamily Computing the real window fields\par}\medskip
+
+This gives the real preprocessing used in \hyperlink{Chain}{Chain}. The comparison and flag construction follow \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/thermal-area-laws-proof-techniques.tex}{M, Section 4 and Appendix C}. We spell out the flow of conditional states and use a direct ball-feasibility algorithm for the bounded-precision linear oracle. The only thermodynamic input is the join in \hyperlink{StaticInput}{StaticInput}. No call to a complex-temperature optimization problem or to a Gibbs-state oracle is required.
+
+\hypertarget{Preprocessing-1}{}
+\subsection*{1. Chain partition and real comparison}
+
+Work in strength units and use $w$ in \hyperlink{Chain}{Chain}. A chain of length $O(w)$ uses the direct branch there. Otherwise alternate disjoint cores $C_j$ of length $\Theta(w)$ and buffers of length $\Theta(w)$, starting and ending with a core. Each buffer has a window $W_j^+$ on its left next to $C_j$, a central guard, and a window $W_{j+1}^-$ next to $C_{j+1}$, all of length $\Theta(w)$. Choose the constants large enough compared with the fixed interaction range. Unneeded windows at the outside ends are one-dimensional. Write $m$ for the number of cores. Every interaction is internal to a buffer or assigned to the one core it meets. Thus
+\[
+H=B^0+\sum_{j=1}^m A_j,\qquad A_j=H_{C_j}+V_j^{\rm seam}.
+\]
+Here $\|A_j\|\le Cw$, $\|V_j^{\rm seam}\|\le C$. Introduce Hermitian window fields $U_{j,\pm}$ and
+\[
+G_j=A_j-U_{j,-}-U_{j,+}\ge0,\quad
+ H_S=H-\sum_{j\in S}G_j,\qquad B=B^0+\sum_{j,\pm} U_{j,\pm}.
+\]
+In $H_S$ each deleted core has no terms. The remaining intervals are independent and have only the corresponding endpoint fields. We show that with $h=O(w)$ an integer, the minimum of
+\[
+f(U)=\log\sum_S 2^{-2h|S|}\operatorname{Tr}e^{-bH_S}
+\]
+under the above constraints and $\|U_{j,\pm}\|\le C_2 w$ is at most $\log Z(H)+1/2$. A sufficiently large fixed $h=\lceil C_3 w\rceil$ works since $b\log^2(2+w)/w=O(w)$ and $\log(2m)=O(w)$.
+
+First drop the field norm bounds and use weights $e^{-2p|S|}$ for scalar $p$. Take $b>0$. Negative scalars give strict feasibility. A sublevel bounds each $\|G_j\|$ by the singleton sector because $\lambda_{\min}(H-G_j)\le\|H\|-\|G_j\|$. This bounds the two field norms modulo opposite scalar shifts. A minimizer exists. Write $\pi_S$ for the normalized weights, $\omega_S$ for the sector Gibbs states and $p_j=\sum_{S\ni j}\pi_S$. At the minimizer the positive multiplier $Y_j$ on $W_j^- C_j W_j^+$ has
+\[
+\operatorname{Tr}(Y_j G_j)=0,\qquad
+ (Y_j)_{W_j^\pm}=b\sum_{S\ni j}\pi_S(\omega_S)_{W_j^\pm},
+\]
+by differentiating the convex Lagrangian $f_p(U)-\sum_j\operatorname{Tr}(Y_jG_j)$. Thus $\eta_j=Y_j/(b p_j)$ is a density with these two conditional window marginals.
+
+Each $S$ gives a path through the ordered deleted cores from the virtual source 0 to sink $m+1$. Write $r_{ij}$ for the probability of edge $(i,j)$ in this path. Both entering and exiting flows at node $j$ total $p_j$. Write $H^0_{ij}$ for the physical terms entirely in the open interval between $C_i,C_j$ and $\omega_{ij}$ for the Gibbs state on it with the endpoint fields included. It is the same in every sector using that edge since $H_S$ decouples there. Edges to the source or sink are interpreted at the physical ends. Using entropy additivity and the Gibbs identity sector by sector gives
+\[
+\min f_p=H(\pi)-2p\sum_j p_j+
+ \sum_{i<j}r_{ij}(S(\omega_{ij})-b\operatorname{Tr}H^0_{ij}\omega_{ij})
+ +\sum_j p_j(\log\dim C_j-b\operatorname{Tr} A_j\eta_j).
+\]
+Indeed the input and output fields at a deleted core cancel against $\operatorname{Tr}G_j\eta_j=0$ after averaging. The maximally mixed deleted core contributes its log dimension.
+
+\textbf{Rejoining.} Send $\omega_{0j}$ along each source edge. At node $j$ pool the incoming prefix states with weights $r_{ij}/p_j$. Their averaged terminal window $W_j^-$ is $(\eta_j)_{W_j^-}$ by construction. Join the pooled prefix to $\eta_j$ on that window using the interval join. The opposite window $W_j^+$ is preserved. Join there to the outgoing mixture $\bigoplus_{k>j}(r_{jk}/p_j)\omega_{jk}$, using a classical target label in the right exterior. Padding differing lengths with pure states is permitted. The complete far exterior, including $W_k^-$ for $k\le m$ and the target label, is preserved by the join. In particular the conditional incoming-window assertion used at the next node holds. Dephase the outgoing label (entropy can only increase), then condition and transfer the new prefixes along the outgoing edges. Empty exterior windows use tensor products rather than joins.
+
+For explicit accounting, at each incoming pooling the entropy is at least the weighted previous entropy. In the second join, the outgoing direct sum adds both its weighted entropy and the label entropy. Conditioning on the dephased target subtracts exactly that same label entropy from the averaged output entropy. In each join, end preservation keeps every physical interaction except the internal overlap terms. Its energy is therefore at most the sum of the input energies minus one copy of the common overlap energy, plus $C\log^2(2+w)/w$. This comparison is for the average over outgoing branches. Each target-dependent interval Hamiltonian lies in the preserved exterior or its endpoint seam except for the common overlap, so label conditioning respects the estimate. The core contributes exactly $A_j$ after subtracting the two already counted window Hamiltonians. After weighting by $p_j$ the prefix terms telescope. Pooling at the sink gives a state $\Omega$ with
+\[
+\begin{aligned}
+ S(\Omega)&\ge\sum_{i<j}r_{ij}S(\omega_{ij})+\sum_j p_j S(\eta_j)-Cw\sum_j p_j,\\
+ \operatorname{Tr}H\Omega &\le\sum_{i<j}r_{ij}\operatorname{Tr}H^0_{ij}\omega_{ij}
+       +\sum_j p_j\operatorname{Tr}A_j\eta_j
+       +C\,\frac{\log^2(2+w)}w\sum_j p_j .
+ \end{aligned}
+\]
+Consequently by the Gibbs variational principle,
+\[
+\min f_p\le \log Z(H)+H(\pi)
+           +[Cw+Cb\log^2(2+w)/w-2p]\sum p_j .
+\]
+Relative entropy against the product law proportional to $(2m)^{-|S|}$ gives $H(\pi)\le\tfrac12+\log(2m)\sum p_j$. Choose $p$ making the total coefficient nonpositive. Clip each pair of fields by Section 3 of \hyperlink{StaticInput}{StaticInput} with $H_W=H_{C_j}$, $g=O(1)$ and $M=C(1+w)$. This gives $\|U'_{j,\pm}\|\le C_2w$, $0\le G'_j\le G_j+(C/w)I$. In sector $S$ the pressure can thus increase by at most $(Cb/w)|S|$ by eigenvalue monotonicity. Choose $2h\log2\ge2p+Cb/w$, rounded upward. This proves the comparison. At $b=0$ the formula is immediate from the product of independent flags.
+
+\hypertarget{Preprocessing-2}{}
+\subsection*{2. A real flag compiler and gradients}
+
+On any feasible field tuple take the direct sum
+\[
+X=\bigoplus_S 2^{-h|S|}e^{-bH_S/2}.
+\]
+Then $\|X\|_2^2=e^{f(U)}$. Run the parity circuit and scalar filter of \hyperlink{Chain}{Chain} with $s=1/2,\zeta=1$. The symbols $V_j$ in the circuit are boundary parts of \textbf{buffers}, distinct from $V_j^{\rm seam}$ in $A_j$. Namely $K_i$ sums the terms in buffer $i$ disjoint from both tags and the remaining terms of $B$ form $V_j$ according to the unique tag they meet. The guard separates the two ends. Dense fields live inside a single window and are local after that window is contracted.
+
+For sector $S$, the terminal functional sets $z_j=0$ instead of applying the filter if $j\in S$. Call the unweighted approximation $Y_S$. The same mixed-pattern proof as in \hyperlink{Chain}{Chain}, Sections 1–2, before invoking the real comparison bound, gives
+\[
+\|Y_S-e^{-bH_S/2}\|_2\le
+ \eta Z(H_S)^{1/2}+2\sum_{\emptyset\ne T\subseteq S^c}e^{-v|T|}
+                                               Z(H_{S\cup T})^{1/2}.
+\]
+This mixed-pattern estimate holds even for poor trial fields. For each $T$, the map $S\mapsto S\cup T$ is injective on disjoint $S$. Weight by $2^{-h|S|}$ and take the Euclidean norm over $S$ using the triangle inequality for each $T$. The relative flag-vector error is at most
+\[
+\eta+2[(1+2^h e^{-v})^m-1]\le\delta
+\]
+by $\eta=\delta/4$ and $v=C(1+h+\log(m/\delta))$. Add one binary flag in each core. In the shift functional, use $2^{-h}\delta_{j,0}$ on the deleted branch for shift level $j$ and the ordinary coefficient on the retained one. This compiles the full direct sum with no iteration over exponentially many sectors. The rank proof and rational resets below apply to both uses. Every $\log(1/\delta)=O(w)$ in the optimization is allowed by increasing the fixed constant in the slice count.
+
+Gradient coordinates are
+\[
+\nabla_{j,\pm} f=-b\sum_{S\ni j}\pi_S(\omega_S)_{W_j^\pm}.
+\]
+They are obtained from the normalized flag vector by a local flag projection and a partial trace. The trace-norm error per gradient block is at most $4b\delta$ by normalization and contractivity. Take a Frobenius diameter bound $D_{\cal K}=C(1+w)\sqrt n\,d^{Cw}$ at least one for the feasible set and $\delta=c/[D_{\cal K}(1+b)\sqrt n]$. Round coordinates on a dyadic grid with spacing $c/(D_{\cal K}\sqrt{\dim{\cal K}})$ small enough to get a vector $g$ with $\|g-\nabla f\|_F\le1/(16D_{\cal K})$.
+
+\hypertarget{Preprocessing-3}{}
+\subsection*{3. A bounded-precision optimization algorithm}
+
+Enlarge $C_2$ as needed and initialize at a negative scalar tuple $U^\circ$ for which every semidefinite constraint has slack at least two. Its radius-$1/2$ Frobenius ball is feasible. Use the update $U_{j+1}=(1-\gamma_j)U_j+\gamma_j V_j$, $\gamma_j=2/(j+2)$, where $V_j$ is exactly feasible and satisfies $\langle g,V_j\rangle\le\min_{\cal K}\langle g,V\rangle+1/16$. Here iteration indices are unrelated to core indices.
+
+For a direct linear oracle, let $M_g\ge1+\|g\|_F$ have size $e^{O(w)}$. For any threshold exceeding the linear minimum by $1/64$, the feasible sublevel contains a ball of radius $r=c/(M_g D_{\cal K})$. To see this, take a convex mixture of a minimizer and the interior ball with mixing fraction $2r$. At a rational infeasible point $x$, obtain an exact separating normal $a$ with $\langle a,x-y\rangle\ge0$ for every feasible $y$ in the threshold body. Use the objective or a negative quadratic form of a violated semidefinite constraint. A constant objective needs no oracle, since the interior point is optimal. A violated constant threshold has empty feasible sublevel. An affine semidefinite constraint possessing a strictly feasible point cannot yield a violated constant inequality. Such a rational vector can be found by symmetric elimination, using a two-coordinate pivot if a zero diagonal has a nonzero off-diagonal. The coefficient of the corresponding affine inequality is rational. Approximate the unit direction $a/\|a\|$ to Euclidean error $r/(16D_{\cal K})$ and move from $x$ by $-r$ times that direction, rounding the new point to norm error at most $r^2/(64D_{\cal K})$. If the body contains a radius-$r$ ball with center $z$, then $\langle a,x-z\rangle\ge r\|a\|$ and this update decreases $\|x-z\|^2$ by at least $r^2/2$ as long as $\|x-z\|\le D_{\cal K}$, which holds initially at $U^\circ$ and inductively. Therefore $O((D_{\cal K}/r)^2)$ iterations find a rational feasible point whenever the threshold has the stated slack. For smaller thresholds one may report failure after this many iterations. Stop early if the iterates leave the ball of radius $2D_{\cal K}$ centered at $U^\circ$, which certifies failure of the stated slack. Bisection from a known feasible upper bound and a lower bound smaller by $M_gD_{\cal K}$ down to spacing $1/64$ returns a feasible point within $1/16$ of optimality: any failed threshold is below the minimum plus $1/64$, whether or not it is itself feasible. The separation operations and dyadic grids have polynomial bit size in $e^{O(w)}$. No conditioning estimate for the smallest eigenvalue of a feasible matrix is needed.
+
+The directional Hessian of $f$ is at most $2b^2m\|V\|_F^2$. Indeed this is log trace exponential of a block diagonal operator with affine dependence, and in the eigenbasis the logarithmic mean in its second derivative is bounded by the arithmetic mean. The directional generator norm is at most $b\sqrt{2m}\|V\|_F$. With $C_f=\max(1,2b^2mD_{\cal K}^2)$, the objective gaps satisfy
+\[
+\Delta_{j+1}\le(1-\gamma_j)\Delta_j+\gamma_j/8+C_f\gamma_j^2/2 .
+\]
+Induction starting at $\gamma_0=1$ gives $\Delta_j\le1/8+2C_f/(j+2)$ for $j\ge1$. Thus $\lceil4C_f\rceil=e^{O(w)}$ iterations give exactly feasible fields with $f\le\log Z(H)+3/2$. A weighted sum of the previous linear-oracle points with coefficients $2(i+1)/[j(j+1)]$ is the exact $j$th iterate for $j\ge1$. The bit lengths remain $e^{O(w)}$; each gradient is rounded afresh.
+
+\hypertarget{Preprocessing-4}{}
+\subsection*{4. Why exact rational tensor resets fit the budget}
+
+At any gate prefix, view the shift in one core as a formal variable, truncated modulo $z^{k+1}$. Each retained coefficient has at most $k$ core letters. Select $\Theta(w)$ cuts internal to this core and well separated from the buffers and one another. Only a bounded number of physical interaction types cross each cut, with total product rank bounded by a constant. The other core registers lie entirely on one side of each such cut. Assign each word to its first strip crossed $O(k/w)$ times or less. For each such crossing choose its gate among at most $N$ slices, its product label, and the counts on the two sides of the inter-crossing gaps of that gate. In a gate with $h>0$ crossings there are at most $2h$ gaps and per-side counts at most $2M_T+k$. Interleavings fix scalar multinomials. The two buffer caps are independently on their respective sides. A gate with no crossings factors, before the common total-degree cap, because the generators on opposite sides commute. Fixing both total side degrees and the overall power of $z$ therefore costs only $\mathrm{poly}(k)$. Earlier-strip restrictions are imposed only on the left. Restore the corresponding shift power on its physical side and sum. This works before or after the flag-controlled terminal functional. Moving to any requested bond crosses only $O(w)$ sites using the nearest core, including a bounded number of registers. Consequently
+\[
+\log D\le C\{w+(1+k/w)\log(2+N+k+M_T)\}=O(w).
+\]
+For the last equality use $k/w=O(1+\sqrt b)$ and either $\log(n/\epsilon)\le2+b$ or $\sqrt b\log(2+\log(n/\epsilon))=O(\log(n/\epsilon))$. The same estimate holds for any optimization tolerance with $\log(1/\delta)=O(w)$.
+
+A dense gate on $O(w)$ sites can temporarily enlarge the bond by $e^{O(w)}$. Its exact entries have a common denominator of bit length $e^{O(w)}$: use products of input denominators and Taylor factorials through order $2M_T+k$ and include the terminal coefficients. The exact entries of a full prefix have common bit length $e^{O(w)}$ as well by multiplying the gate denominators, and by a bound on the absolute sizes of all products and sums. To avoid compounded gauge denominators, at each bond of the new tensor train sweep for spanning lists of the left and right contraction vectors. Each successive list is obtained by adjoining the next site to the previous list and retaining a basis by rational elimination. The submatrix obtained from these lists has the full unfolding rank. Pick a nonsingular minor with row and column lists $I_j,J_j$ of this maximal size. Replace each site tensor by the exact skeleton formula
+\[
+A(I_{j-1},i_j,J_j)\,A(I_j,J_j)^{-1}
+\]
+with the final inverse omitted and the trivial boundary lists. The row identity for a full-rank minor proves the product reproduces the entries exactly, without nestedness assumptions on the chosen lists. A zero prefix is handled separately. Determinant bounds on minors of the physical prefix entries give a fresh uniform $e^{O(w)}$ bit bound after every reset. Operations within a sweep have polynomial bit cost in these sizes, since contraction lengths, ranks and the number of gates are each $e^{O(w)}$ and exact elimination can use pivot minors. This proves the bit budget and completes the real preprocessing.

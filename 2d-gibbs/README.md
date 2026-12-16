@@ -50,6 +50,30 @@ $$
 
 Let $A,C$ be disjoint regions, $r=\operatorname{dist}(A,C)$, and $\rho_{AC}$ the Gibbs marginal after tracing out the rest. Write $\Gamma_C$ for partial transpose on $C$. The [thermal area law](../thermal-area-law/README.md) controls a cut. Here we ask whether quantum entanglement survives **between separated regions**, even with very long boundaries.
 
+### What logarithmic negativity measures
+
+First trace out every site outside $A$ and $C$. In a product basis, partial transpose on $C$ swaps the two $C$ indices and leaves both $A$ indices in place.
+
+$$
+\langle i,\mu|\rho_{AC}^{\Gamma_C}|j,\nu\rangle
+=\langle i,\nu|\rho_{AC}|j,\mu\rangle.
+$$
+
+The resulting matrix is Hermitian with trace one. If its eigenvalues are $\lambda_j$, the **logarithmic negativity** is
+
+$$
+E_N(A:C)=\ln\lVert\rho_{AC}^{\Gamma_C}\rVert_1
+=\ln\left(1+2\sum_{\lambda_j\lt 0}|\lambda_j|\right).
+$$
+
+The trace norm here is the sum of absolute eigenvalues. The ordinary negativity $\mathcal N$ is the sum of the magnitudes of the negative eigenvalues, so $E_N=\ln(1+2\mathcal N)$. We use natural logarithms. [Vidal and Werner, equations (1)–(2)](https://arxiv.org/abs/quant-ph/0102117) use base two.
+
+**Example.** For the Bell pair $(|00\rangle+|11\rangle)/\sqrt 2$, the four eigenvalues after partial transpose are $1/2,1/2,1/2,-1/2$. Thus $E_N=\ln 2$. A classical mixture giving equal probabilities to $00$ and $11$ has the same computational-basis statistics, but its partial transpose stays positive and $E_N=0$.
+
+Every separable state stays positive under partial transpose because transposing one factor of each product state preserves positivity. Thus $E_N\gt 0$ certifies entanglement. A zero value only tells us the partial transpose is positive semidefinite. [Entangled states with this property exist](https://arxiv.org/abs/quant-ph/9703004).
+
+### The separation bound
+
 [Theorem 108, p. 249, equation (434)](noncommuting.pdf#page=249) proposes the following shape-independent bound at fixed $q,R,\beta J$.
 
 $$

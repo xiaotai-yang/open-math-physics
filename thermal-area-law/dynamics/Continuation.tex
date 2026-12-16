@@ -1,0 +1,94 @@
+\clearpage\phantomsection\hypertarget{Continuation}{}\addcontentsline{toc}{subsection}{A constructive alternative with an accuracy-independent area coefficient}\noindent{\small\color{accent}\sffamily\bfseries NOTE 24\quad / \quad Continuation}\par\medskip{\Large\bfseries\sffamily A constructive alternative with an accuracy-independent area coefficient\par}\medskip
+
+For the normalized CKG generator $(1/n)\sum_i\mathcal L_i^{\rm M}$, and more generally bounded total rate, let $x=1+\log(1/\epsilon)$. With the conventions of \hyperlink{CKG}{CKG}, one can achieve
+\[
+\log D_\epsilon(\Xi_s)
+ \le C a\sqrt{1+b}\log(2+b)+\epsilon^{-1-o(1)}                      \tag{1}
+\]
+on any one cut. On a chain the same method constructs one MPS for the entire trajectory with
+\[
+\log D_{\rm bond},\quad \log(T_{\rm bit}/n)
+ \le C[\sqrt{1+b}\log(2+b)+\log n]+\epsilon^{-1-o(1)}.               \tag{2}
+\]
+Here the little-oh refers only to $\epsilon\downarrow0$ and a constant prefactor is understood. More explicitly the last term may be taken as $C_\lambda\epsilon^{-1-\lambda}$ for every fixed $\lambda>0$. The area coefficient can be fixed independently of $\epsilon$. This is useful at fixed accuracy and large $b$. For high precision one can always take the smaller of this bound and the direct \hyperlink{RecordCompiler}{word-based construction}.
+
+Two facts lead to (1)–(2). A weighted Cauchy integral gives a \textbf{linear} reconstruction from static data. The leading constant in the decay exponent of the trajectory Fourier variables then matters because it matches the growth exponent of that reconstruction.
+
+\hypertarget{Continuation-1}{}
+\subsection*{1. A stable formula from the real line}
+
+Let $F(z)$ be a finite-dimensional Hilbert-vector valued entire function with norm at most one when $|\Re z|\le1/M$, for $M>0$. The application is
+\[
+F(z)=\rho^{s_0+z d_0}P_1\cdots P_r\rho^{s_r+z d_r},\quad
+ \sum s_j=1/2,\quad s_j\ge0,\quad \sum d_j=0,\quad |d_j|\le M s_j ,
+\]
+in alternating order, allowing the site columns and pairs in \hyperlink{ThermalWords}{ThermalWords, Section 6}. The norm bound is physical Hölder. At $z=i$ this gives the complex-time word. Set
+\[
+0<h=\frac{1-\kappa}{1+M}\le1,\qquad
+ w(z)=\exp(i\pi z/(2h)),\qquad \theta=w(i)=e^{-\pi/(2h)}
+\]
+for $0<\kappa<1/2$. With target error $e^{-y}$, $y\ge1$, put
+$A=C(y+\log(2/h))/\theta$.
+Cauchy's formula on the rectangle $[-h,h]\times i[0,2]$, applied to $e^{A(w(z)-\theta)}F(z)$, gives
+\[
+F(i)=\frac1{2\pi i}\int_{-h}^h
+       e^{A(w(t)-\theta)}F(t)\,\frac{dt}{t-i}+\mathcal E,\qquad
+ \|\mathcal E\|\le e^{-y}/4 .                                      \tag{3}
+\]
+On the sides $\Re w=0$ and on the top $\Re w\le\theta^2$. Their total contribution is at most $C h^{-1}e^{-A\theta/2}$. The formula needs only the strip norm and no Hamiltonian norm.
+
+The bottom integral can be replaced by $O((A+y+1)/\kappa)$ real samples of $F$ with coefficient sum at most $e^{C A}$ and error at most $e^{-y}/4$. Split it into $O(1/\kappa)$ intervals of length at most $\kappa h/16$. On discs of radius $\kappa h/4$ centered in these intervals, the real parts stay in the norm strip, $|w|\le e^{\pi/8}$ and $|z-i|\ge1/2$. Use the integrated Chebyshev interpolation rule from \hyperlink{RecordCompiler}{RecordCompiler, Section 2}, with degree $C(A+y+1)$. Analytic Taylor remainders give the claimed error. Its bounded absolute quadrature weights give the coefficient bound. Approximate each bottom value to $e^{-C'(A+y)}$ in vector norm. Nodes, weights and scalar exponentials can be computed by rational elementary series to this tolerance in time polynomial in $A+y+1/\kappa+1/h$ and the input and working bit lengths. A small change in the real nodes is harmless by Cauchy's derivative estimate in the same discs. An integer upper estimate for $A$ within a constant factor suffices. The case of zero slope is already static.
+
+Thus a chain algorithm with static log time $C[L+\log n+r\log(2+r)+y]$ at accuracy $e^{-y}$ gives a complex-word algorithm with the last $y$ replaced by $O(A+y+\log(1/\kappa))$. Here $L=\sqrt{1+b}\log(2+b)$. This static estimate follows from \hyperlink{WordCompiler}{WordCompiler} at $D=1$. For a single cut the same implication holds for log rank by the static bound of \hyperlink{ThermalWords}{ThermalWords} and summing ranks. This form of analytic continuation supplies an algorithm. \hyperlink{Interpolation}{Interpolation} gives a sharper constant for a single rank estimate.
+
+\hypertarget{Continuation-2}{}
+\subsection*{2. How far in Fourier time is necessary?}
+
+Return to the contour of \hyperlink{CKG}{CKG, Section 3}. The order of the retained terms is $r=k+2l=O(x/\log(2+x))$, for $k$ jumps and $l$ drifts. For each drift pair define the real coordinates
+\[
+\xi=(t_i+t_{i+1})/2,\qquad z=t_{i+1}-t_i .
+\]
+Introduce the time cost
+\[
+S=\sum_{\rm jumps}|t_j|+\sum_{\rm drifts}(|\xi|+|z|).
+\]
+The linear change has Jacobian one. Summing differences only between consecutive positions, starting and ending at zero, gives
+\[
+\sum_{j=0}^r |t_j-t_{j+1}|\le 2 S.
+\]
+For a single jump use its two endpoint magnitudes. For a drift count its two endpoint magnitudes and the internal difference, at most $2|\xi|+2|z|$. Thus $L_t\le r+1+2S$ and $M\le2(r+1)+4S$.
+
+For every fixed $0<\gamma_0<2\pi$, the sum of the integrated coefficient norms, including \textbf{the original ordered bath-time Taylor weights}, multiplied inside each Fourier integral by $e^{\gamma_0 S}$, is bounded by
+\[
+\exp[C_{\gamma_0,R}(K_*+1)],\qquad K_*=\lceil C_R x/\log(2+x)\rceil. \tag{4}
+\]
+Here $R$ is the total-rate bound. Indeed the Fourier transform of
+$m(q)e^{-q^2/8+(u+v)q/2}$ decays as $C_{\gamma_1}e^{-\gamma_1|\xi|}$ for any $\gamma_0<\gamma_1<2\pi$, by shifting the integration line inside the nearest poles at $\pm2\pi i$. The drift difference variable and all jump times have Gaussian decay. The drift costs at most $C L_t$ and each jump $C\sqrt{L_t}$ before the decay factors, as in \hyperlink{CKG}{CKG}. The Jacobian and all finite probe/side choices cost $e^{O_R(r)}$. For fixed ordered times the sum over all Taylor compositions at order $l$ is $s^l/l!$. One may equivalently bound the sum of the individual time-function norms by $C^{k+l}/(\sqrt{k!}\,l!)$: for a fixed composition the product of gap powers divided by factorials is nonnegative and at most $s^l/l!$, and the number of compositions is at most $2^{k+l}$.
+
+Consequently after multiplying by the weight it suffices to integrate
+\[
+\frac{C_{\gamma_0,R}^{r+1}\,(r+1+2S)^{r/2}}
+      {\sqrt{k!}\,l!}\ e^{-c_{\gamma_0} S} .
+\]
+Half the exponential bounds the numerator power by $(C_{\gamma_0}(r+1))^{r/2}$, and the remaining integral costs $C_{\gamma_0}^r$. Since $r=k+2l$, Stirling's inequalities give $(r+1)^{r/2}/(\sqrt{k!}\,l!)\le C^{r+1}$. Summation proves (4).
+
+Discard
+\[
+S>\frac{x+C_{\gamma_0,R}'(K_*+1)}{\gamma_0}
+\]
+at norm cost at most $\epsilon/20$. This truncation is made before expanding the time polynomials. For computation, retain all unit cubes in the original $t$ coordinates meeting the indicated set, or all integer corners with an extra $C r$ allowance in $S$. Since $S$ is a sum of absolute linear forms on groups of size at most two, this extends the cutoff by $O(r)$ only. All retained slopes thus satisfy
+\[
+M\le \frac{4x}{\gamma_0}+O_{\gamma_0,R}(x/\log(2+x)+1).              \tag{5}
+\]
+\hypertarget{Continuation-3}{}
+\subsection*{3. Assembly}
+
+Use the dyadic rectangles, Fourier quadrature and local record functions in \hyperlink{RecordCompiler}{RecordCompiler}, now with the cutoff from (5). All term counts and absolute norm expenses after discretization remain $e^{O_{\gamma_0,R}(x)}$. Use (3) on each physical word at accuracy $e^{-C_{\gamma_0,R}x}$. The static words at the bottom have only nonnegative real gaps. Analytic reconstruction and the static rank or bit bound cost an additive
+\[
+O(A+x+\log(1/\kappa))\le
+ \exp\left[\frac{2\pi}{(1-\kappa)\gamma_0}\,x
+                +O_{\kappa,\gamma_0,R}(x/\log(2+x)+1)\right]
+\]
+in the logarithm. The $e^{O(x)}$ separate trains and their record alphabets add $O(x)$ to the logarithm. For an arbitrary one-cut application one can group sites into the two sides before this construction, as in \hyperlink{ThermalWords}{ThermalWords, Section 6}, and use the same time rectangles. A word with fixed real slopes has the required static rank without any chain algorithm.
+
+Take $\kappa$ sufficiently small and $\gamma_0$ sufficiently close to $2\pi$ for any prescribed exponent $1+\lambda$. This proves (1) and (2). In the constructive version input roundoff need not be amplified by the analytic continuation coefficients. First round the physical inputs at the precision of \hyperlink{RecordCompiler}{RecordCompiler} using the perturbation estimate for the original complex word. Use those same rounded inputs for \textbf{all} the static samples, and use high working precision inside the continuation only. The leading error estimate concerns the exact analytic function of the rounded Hamiltonian. The proof gives no additive $O(\log(1/\epsilon))$ conclusion for the entire CKG trajectory.
