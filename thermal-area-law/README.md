@@ -184,12 +184,24 @@ At fixed temperature, the [area bound](dynamics/PatchBound.tex) still holds at u
 | Draft | What to check | Source |
 | --- | --- | --- |
 | [Two-page summary](summary.pdf) | Compact overview of equilibrium and dynamical area laws | [summary.tex](summary.tex) |
-| [Square-root area law](square-root.pdf) | Equilibrium and metastable states, a spin-chain algorithm, and matching powers up to logarithms | [square-root.tex](square-root.tex) |
+| [Square-root area law](square-root.pdf) | Equilibrium and metastable states, a spin-chain algorithm, and matching powers up to logarithms | [square-root.tex](square-root.tex) · [Bibliography](arealaw.bib) |
 | [Gibbs and metastable states](thermal-area-laws-proof-techniques.pdf) | Companion draft on proof techniques, entanglement measures, and circuit lower bounds | [thermal-area-laws-proof-techniques.tex](thermal-area-laws-proof-techniques.tex) |
 | [Exact negativity under the sitewise test](negativity-power.pdf) | Dependence on stationarity residual, cut area, and smaller volume | [negativity-power.tex](negativity-power.tex) |
 | [Dynamical area laws](dynamics.pdf) | Regularized probes, local quenches, algorithms, and coherent bath records | [dynamics/main.tex](dynamics/main.tex) · [all 45 notes](dynamics/) |
 
-**Building the PDFs.** The [66-page manuscript](square-root.pdf) includes its references. Rebuilding the bibliography from [square-root.tex](square-root.tex) requires the separate `arealaw.bib` database and the `unsrturl` bibliography style. The database is absent from this repository. For the other standalone drafts, run `pdflatex` until cross-references stabilize. For `dynamics.pdf`, run `pdflatex main.tex` from inside `thermal-area-law/dynamics/`.
+### Building the PDFs
+
+To rebuild the [66-page manuscript](square-root.pdf), keep [square-root.tex](square-root.tex) and [arealaw.bib](arealaw.bib) in the same directory. The build uses the `unsrturl` BibTeX style from `urlbst` and scalable T1 fonts from `cm-super`. Run these commands from `thermal-area-law/`.
+
+```sh
+pdflatex square-root.tex
+bibtex square-root
+pdflatex square-root.tex
+pdflatex square-root.tex
+pdflatex square-root.tex
+```
+
+For the other standalone drafts, run `pdflatex` until cross-references stabilize. For `dynamics.pdf`, run `pdflatex main.tex` from inside `thermal-area-law/dynamics/`.
 
 ---
 
