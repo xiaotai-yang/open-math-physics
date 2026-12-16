@@ -1,0 +1,168 @@
+\section{Nested buffers in a single ensemble}\label{sec:chain}
+
+The result here works even for buffers much narrower than the length of
+the interface. It gives a classical test at each buffer and a quantum
+test across a sequence of them. The two conclusions have different
+dependence on the boundary size.
+
+\begin{lemma}\label{lem:weaksteer}
+Let $I(a:c|e)_\tau=\delta$ in a finite-dimensional state.
+For every $k\ge 1$ there is a rank-one measurement on $e$ such that
+\begin{equation}\label{eq:weaksteer}
+       \sum_h p_h\,j(a\to c)_{\tau^h}
+              \le C\left(\frac{\log\dim e}{k}+k\sqrt\delta\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Run the $k$ recovery isometries from Lemma~\ref{lem:steer}
+without measuring any output. Measure the final memory in a basis,
+and then measure the pairs $a_i f_i$ in \emph{decreasing} order of $i$.
+Given the later records $h$, choose the rank-one measurement on $a_i$
+maximizing $j(a_i\to c)$ in the conditional state and measure $f_i$
+in a basis. The supremum is attained since one may refine to rank one
+and maximize the integral of a continuous function over ensembles with
+a fixed average effect, using convex hulls in finite dimension.
+Let $Y_i$ denote the pair of classical records at step $i$.
+
+The reverse chain rule and data processing as before give a step with
+$I(c:Y_i|h)\le 2\log(\dim e)/k$. By Pinsker's inequality, the conditional
+mean of $j(a_i\to c)$ at this step is at most twice that information.
+All later measurements together give a rank-one measurement on the
+memory at step $i$. With this same measurement, the state including
+$h$ on the original input $\tau_{ace}$ differs from the state at step
+$i$ on $a_i c h$ in trace norm by $C k\sqrt\delta$ or less, as in
+Lemma~\ref{lem:steer}.
+
+For clarity, the functional on the left of \eqref{eq:weaksteer}
+is Lipschitz in this latter trace norm with a numerical constant.
+For a fixed family of measurements on $a$ indexed by $h$, first
+measure to obtain blocks indexed by $h,z$. The sum of the weighted
+trace-norm differences of the normalized $c$ states is bounded by
+twice the original trace-norm difference, using the probabilities of
+the first state as weights. This follows by changing the normalizing
+weight and bounding its change by the norm of the block difference.
+It applies also to the blocks indexed by $h$ alone. The squares of
+norms in $[0,2]$ are $4$-Lipschitz in the norms. Changing the averaging
+probabilities costs at most another four times the input difference.
+These bounds are uniform in the measurements and hence pass to the
+supremum. This proves \eqref{eq:weaksteer}.
+\end{proof}
+
+\begin{theorem}\label{thm:chain}
+Take full partitions $A_i B_i C_i$ with nonempty ends, $1\le i\le m$,
+and $A_i B_i\subseteq A_{i+1}$ for $i<m$. Put
+$r_i=\dist(A_i,C_i)$ and use $g_i$ from Theorem~\ref{thm:ensemble}.
+There is one pure ensemble of the Gibbs state with
+\begin{equation}\label{eq:chain}
+  \mathbb E_x\, j(A_i\to C_i)_{\psi_x}
+   \le \eta_i,\qquad
+  \eta_i=C L^C \exp[-c r_i e^{-C\theta}]
+\end{equation}
+and the area estimate \eqref{eq:purityarea} for every $i$.
+For every $1\le l\le n\le m$ it also obeys
+\begin{equation}\label{eq:chaintwo}
+ \mathbb E_x
+ \bnorm{\rho^x_{A_l C_n}-\rho^x_{A_l}\ot\rho^x_{C_n}}_1^2
+       \le \frac{C}{n-l+1}\left(\theta g_l+
+                          \sum_{i=l}^n\eta_i\right).
+\end{equation}
+In \eqref{eq:chaintwo} one may replace $A_l$ by any subsystem
+$R\subseteq A_l$ and $\theta g_l$ by $\mathbb E_x S(\rho^x_R)$.
+\end{theorem}
+
+\begin{proof}
+Measure the copy of the canonical purification starting at the outer
+end. At step $i=m,m-1,\ldots,1$ first finish measuring all as yet
+unmeasured sites of $\overline C_i$ in single-site bases.
+All earlier records have come from $\overline C_i$.
+With $a=A_i\overline A_i$, $e=\overline B_i$, $c=C_i$, the mean
+conditional information $I(a:c|e)$ given those records is bounded by
+the right side of \eqref{eq:longmirror}. Indeed apply data processing
+on $C_i\overline C_i$, then the chain rule with the records first.
+For each record measure $e$ by Lemma~\ref{lem:weaksteer}.
+Jensen's inequality permits using the square root of the mean conditional
+information in \eqref{eq:weaksteer}. Taking
+$k=\lceil\exp(c' r_i e^{-C'\theta})\rceil$ with $c'$ sufficiently
+small and $C'$ sufficiently large gives the claimed dependence.
+Finish by measuring any unused mirror sites separately.
+
+After the step on $e$, all remaining measurements are on the $a$ side.
+The mean of $j(A_i\to C_i)$ increases by a factor of at most four in
+those operations. Indeed, concatenate them with the best final
+measurements on $A_i$ conditional on the records. This tests $a$.
+The triangle inequality for the variation about the original $c$
+marginal and Jensen's inequality for the intermediate marginals give
+the factor four. This proves \eqref{eq:chain} for the pure branches.
+At each cut the whole measurement is a sequence of local operations on
+the two sides with classical communication. The partial transpose
+argument for \eqref{eq:purityarea} applies successively to the branches.
+
+Fix a pure branch, $R\subseteq A_l$, and let
+$D_i=B_i C_i$. Since $A_i$ purifies $D_i$, the quantity in
+\eqref{eq:weakclass} for the input $\rho^x_{D_i}$ and the partial
+trace onto $C_i$ equals $j(A_i\to C_i)_{\psi_x}$. This follows from
+the Schmidt-basis construction used in \eqref{eq:noclon}.
+By Theorem~\ref{thm:reflect} and contractivity under restriction to $C_n$,
+\[
+ \bnorm{\rho^x_{R C_n}-\rho^x_R\ot\rho^x_{C_n}}_1^2
+ \le C\bigl[I(R:D_i)-I(R:C_i)+j(A_i\to C_i)\bigr]
+                  \qquad(l\le i\le n).
+\]
+The information losses sum to at most $2S(\rho^x_R)$ since
+$D_{i+1}\subseteq C_i$. Average and sum the inequalities.
+For $R=A_l$ use $S(\rho^x_R)\le 2\log\tr\sqrt{\rho^x_R}$, Jensen's
+inequality and \eqref{eq:purityarea}.
+\end{proof}
+
+In particular, at fixed temperature a logarithmic buffer suffices for
+any fixed inverse-power accuracy in \eqref{eq:chain}. A single test can
+use a measurement of the entire first region and, depending on the
+result, a measurement of the entire last region.
+For a pair of macroscopic ends separated by $O(L)$, with a starting
+boundary of order $L$, the factor in \eqref{eq:chaintwo} can still
+exceed one. Thus this estimate alone does not yield a circuit even for
+the qualitative conjecture.
+
+\subsection{A budget weighted by buffer widths}
+
+The same ensemble yields a stronger estimate. Write
+$\lambda=c e^{-C\theta}$ for the rate in \eqref{eq:chain}.
+If all $i=l,\dots,n$ have $r_i\ge C_0\lambda^{-1}\log L$, then
+\begin{equation}\label{eq:widthbudget}
+  \mathbb E_x
+  \bnorm{\rho^x_{R C_n}-\rho^x_R\ot\rho^x_{C_n}}_1^2
+   \le
+      \frac{C\mathbb E_x S(\rho^x_R)+
+                  C L^C \sum_{i=l}^n e^{-c\lambda r_i}}
+           {\lambda\sum_{i=l}^n r_i}
+       \qquad (R\subseteq A_l).
+\end{equation}
+Indeed take $u_i=\lambda r_i/16$. The branches with
+$j(A_i\to C_i)>e^{-8u_i}$ have probability at most
+$C L^C e^{-\lambda r_i/2}$ by \eqref{eq:chain}. Off this set use
+Theorem~\ref{thm:losslog} on $D_i\to C_i$ as above. On the exceptional
+set bound the squared norm by four. Sum the resulting estimates,
+using $u_i\le C L$ and $\log\dim R\le L^2\log q$.
+This proves \eqref{eq:widthbudget}. One can also use any sublist
+with these width conditions.
+
+One further consequence concerns the spectrum of a branch with a
+large correlation. At a given cut write $D_i=B_i C_i$. For $R\subseteq A_i$
+and $j(A_i\to C_i)\le e^{-8u}$ the unprojected input satisfies
+\begin{equation}\label{eq:branchtest}
+ \tr\big(\rho^x_{R D_i}-e^{u/2}\rho^x_R\ot\rho^x_{D_i}\big)_+
+       \ \ge\ c\bnorm{\rho^x_{R C_i}-
+                      \rho^x_R\ot\rho^x_{C_i}}_1^2-Ce^{-c u}.
+\end{equation}
+Use \eqref{eq:fmin} at $t=e^{u/2}$ and undo the initial projection of
+Section~\ref{sec:shift}. The change in the positive-part trace
+is at most $C(1+t)e^{-u}$ by its variational formula.
+For instance, if the Schmidt rank at the cut is at most $d$,
+the left side is at most $8d^2 e^{-u/2}$ by data processing from
+$R=A_i$ and the pinching bound used in the proof of
+Theorem~\ref{thm:losslog}. Large hidden trace correlations therefore
+need substantial weight at high likelihood ratios, including after
+restricting the first region. These estimates allow a term of order
+the initial boundary entropy in \eqref{eq:widthbudget}, which still
+matters in two dimensions.

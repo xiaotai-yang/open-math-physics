@@ -1,0 +1,192 @@
+\section{A trace-norm estimate for general quantum states}
+\label{sec:generalsteer}
+
+The preceding argument can be used with only a single small
+conditional mutual information. We generate an auxiliary sequence by
+recovery and use the chain rule three times in decreasing order.
+Each contiguous group in the sequence has small support even if it
+contains a large number of outputs. This keeps all the dimension
+conditions uniform.
+
+\begin{theorem}\label{thm:generalsteer}
+Let $\tau$ be any state on $a e c$ and put
+$\delta=I(a:c\mid e)_\tau$, $g=1+\log\dim e$.
+Let $\Pi_a$ be a projection of rank $d\ge1$ with
+$\tr(\Id-\Pi_a)\tau_a\le u$. There are numerical
+$c_0,c_1,C>0$ such that if $n\ge2$ is an integer satisfying
+\[
+             4g\le n^{1/10},\qquad
+       \min(\log d,2\log\dim e)\le c_0(\log n)^2 ,
+\]
+there is a measurement on $e$ with
+\begin{equation}\label{eq:generalsteer}
+   \mathbb E_x\|\tau^x_{ac}-\tau^x_a\ot\tau^x_c\|_1
+            \le C\big(\sqrt u+n^{-c_1}+n^{24}\sqrt\delta\big).
+\end{equation}
+There is no dimension requirement on $c$. The effects of the
+measurement can have rank larger than one.
+\end{theorem}
+
+For example with $u=0$, $\delta$ sufficiently small, it suffices
+that $g\le\delta^{-1/2000}$ and
+$\log\dim a\le c_2\log^2(1/\delta)$ for a sufficiently small
+numerical $c_2$. The right hand side is then $C\delta^{c_3}$
+for a numerical $c_3>0$ by taking
+$n=\lfloor\delta^{-1/100}\rfloor$.
+The mixture of the resulting product marginals has exactly
+the original one-party marginals. This is a statement about
+an extension with a specified dimension for $e$.
+
+\subsection{Transferring a measurement through a channel}
+
+Here is the particular use of the three information bounds.
+Suppose a state $\xi$ on $A B F G C$ has
+\[
+ I(A:F\mid B),\qquad I(AB:GC\mid F),\qquad I(F:C\mid G)
+                     \quad\text{all at most }\eta .
+\]
+Set $l=1+\log(\dim F\dim G)$. For any POVM on $B$ we claim
+\begin{equation}\label{eq:generalpass}
+ \mathbb E_x\|\xi^x_{AC}-\xi^x_A\ot\xi^x_C\|_1
+             \le\mathbb E_x P(\xi^x_{AF})+C(l\eta)^{1/6}.
+\end{equation}
+Only the last two information bounds enter this comparison.
+The first will provide the POVM.
+
+In fact take the isometry
+\[
+      W:F\to F G C\overline{GC},\qquad
+      W=\sqrt{\xi_{FGC}}\left(
+                 \xi_F^{-1/2}\ot |\Omega_0\rangle_{GC\overline{GC}}
+                          \right),
+\]
+where the vector on the right is the unnormalized maximally
+entangled vector. Restrict $F$ to its support. Let $\mathcal T$
+keep just $C$ after this isometry. By \eqref{eq:petzcenter} on
+$AB:F:GC$, or its adjoint, we have
+\[
+    \|\xi_{ABC}-(\id_{AB}\ot\mathcal T)\xi_{ABF}\|_1
+                         \le C(l\eta)^{1/3}.
+\]
+Indeed the isometry applied to the canonical vector of $ABF$
+vectorizes $\sqrt{\xi_{FGC}}\xi_F^{-1/2}\sqrt{\xi_{ABF}}$.
+The weighted Choi state of $\mathcal T$, on $\overline F:C$
+with input marginal $\xi_F$, is the marginal of the canonical
+vector of $\xi_{FGC}$. Apply \eqref{eq:crosssigned} to $F:G:C$
+and discard the physical $F$ and the copy of $C$. Partial trace
+commutes with the corresponding restriction of partial transpose
+and contracts the trace norm for Hermitian matrices.
+Lemma~\ref{lem:signedchannel}, identifying the input there
+with $F$ and using the transposed reference density, gives
+a map $\mathcal S$ satisfying both test bounds with constant one
+and
+\[
+    \|\xi_{ABC}-(\id_{AB}\ot\mathcal S)\xi_{ABF}\|_1
+                          \le C(l\eta)^{1/6}.
+\]
+When the displayed bound is not small we can use the trivial
+bound on the desired defect instead.
+
+Apply the measurement on $B$ including its classical record.
+The sum over records of the trace errors on the unnormalized
+blocks is bounded by the same error. On a positive-probability
+record the unnormalized comparison block is exactly
+$p_x(\id\ot\mathcal S)\xi^x_{AF}$ by linearity. Its partial
+trace over $A$ is $p_x\mathcal S(\xi^x_F)$. In the product term
+retain the actual $A$ marginal and compare just the $C$ factor
+by this latter trace bound. The remaining difference in the
+block has norm at most $p_x P(\xi^x_{AF})$ by duality and the
+two test bounds. This proves \eqref{eq:generalpass} without
+using positivity of the comparison blocks.
+
+\subsection{Choosing three groups in reverse order}
+
+\begin{proof}[Proof of Theorem~\ref{thm:generalsteer}]
+If using the $\log d$ condition, compress $a$ to the projection
+first, returning a fixed supported state on failure. As in the
+proof of Corollary~\ref{cor:pptsteer}, re-embedding and using
+the resulting measurement on the original state costs at most
+$C\sqrt u$ in the mean defect, and compression cannot increase
+conditional mutual information. For the other dimension condition
+use the original $a$ throughout.
+
+Let $m=n^8$ and $N=m^3$. Starting with $\tau_{ce}$ run $N$
+successive copies of the same recovery isometry
+\[
+                      e\ \longrightarrow\ e a_i f_i
+\]
+as in Lemma~\ref{lem:steer}. Write $Y_i=a_i f_i$ and keep
+these \emph{whole} outputs in the analysis. At the instant
+of emission the marginal on $a_i c e$ is within trace norm
+$C N\sqrt\delta$ of $\tau_{ace}$, by telescoping one-step
+recovery and contractivity. Every consecutive group of the
+$Y_i$ has marginal support of dimension at most $(\dim e)^2$.
+Indeed its isometry from the old to the new memory has just
+$(\dim e)^2$ matrix entries that are vectors on this group.
+We may use the corresponding support as the Hilbert space of
+the group, preserving conditional information and interpreting
+measurements on the support by extension.
+
+Divide the sequence into $m$ consecutive blocks of $m^2$ outputs.
+Since $I(c:Y_1\cdots Y_N)\le 2\log\dim e$ by data processing
+from the initial memory, the reverse chain rule gives a block
+$D$ with
+\[
+                      I(c:D\mid G)\le 2g/m ,
+\]
+where $G$ is all outputs strictly later than $D$.
+Inside $D$ take $m$ consecutive blocks of length $m$.
+Now $I(cG:D)\le 2\log\rank\xi_D\le4g$ by the support
+bound, writing $\xi$ for the state on the sequence and $c$.
+Thus there is a block $D'$ of length $m$ with
+\[
+                     I(cG:D'\mid F)\le 4g/m ,
+\]
+where $F$ consists of all outputs in $D$ strictly later than
+$D'$. In particular $I(F:c\mid G)\le2g/m$ by discarding part
+of $D$ in the previous bound. Finally
+$I(F:D')\le4g$ so there is a single $Y_i$ in $D'$ with
+\[
+                        I(Y_i:F\mid B)\le4g/m ,
+\]
+where $B$ consists of the outputs in $D'$ later than $Y_i$.
+An empty suffix just gives a trivial system. These three
+applications do not condition on a selected measurement event.
+The choices of positions depend on the state alone.
+
+Take $A=a_i$ if we used the $\log d$ condition, discarding
+$f_i$. Otherwise take $A=Y_i$ on its marginal support.
+In both cases $\log\dim A\le c_0(\log n)^2$. Use $C=c$ in
+\eqref{eq:generalpass} and $\eta=4g/m$. All three information
+bounds follow by the preceding inequalities and data processing.
+Moreover $2\log\dim B\le4g\le n^{1/10}$. Apply
+\eqref{eq:pptsteer} in its strengthened version following
+Theorem~\ref{thm:amplify} to $A:B:F$ with the identity
+projection. For the resulting POVM on $B$, \eqref{eq:generalpass}
+gives
+\[
+    \mathbb E_x\|\xi^x_{AC}-\xi^x_A\ot\xi^x_C\|_1
+         \le C\big(n^{-c_1}+n^2\sqrt{4g/m}+(5g\cdot4g/m)^{1/6}\big)
+         \le C' n^{-c_1}
+\]
+after decreasing $c_1$ if necessary. If $A=Y_i$, discard $f_i$
+at this point.
+
+Importantly, $B$ is a sequence of outputs \emph{strictly after}
+position $i$. Thus the measurement, when all its other systems
+are ignored, is just a POVM on the memory $e$ present immediately
+after emission $i$. It is implemented mathematically by running
+the next $|B|$ emissions, measuring their output and forgetting
+the remaining memory. The later $F,G$ are not used in this
+measurement. Apply this same POVM on the original $e$ and use
+the $C N\sqrt\delta$ trace comparison at $i$. The conditional
+defect comparison of Lemma~\ref{lem:steer} costs only a numerical
+factor. This proves \eqref{eq:generalsteer}.
+\end{proof}
+
+This last step would not hold for an arbitrary measurement of
+the whole auxiliary sequence. In particular a measurement of
+the past could require access to a purifying system external to
+the given extension. The proof deliberately leaves some of the
+future outputs unmeasured, which accounts for the absence of a
+rank-one guarantee in Theorem~\ref{thm:generalsteer}.

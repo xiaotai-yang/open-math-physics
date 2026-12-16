@@ -1,0 +1,167 @@
+\section{Reversing measurements on a fraction approaching one}
+\label{sec:denseoutcomes}
+
+The measured version of the dense grid admits a simpler circuit on
+the measured squares. Each outcome may specify a different
+isometry on the remaining data. This version permits optimizing
+the measurement to change the remaining states. A basis on a square
+can be entangled, and the list of possible bras in one patch can
+use a resolution by product vectors without being a Cartesian
+product of resolutions.
+
+Use the patches and the \emph{whole} squares $A_i$ from
+Section~\ref{sec:actualgrid}. Write $A$ for their union in one patch.
+Take $U=\prod_i U_i$ there, the perimeter unitary used in
+\eqref{eq:patch2}. Take any finite family of bras on $A$ such that
+\begin{equation}\label{eq:patchbras}
+  k_x=\sqrt{\lambda_x}\bigotimes_i\langle b_{i,x}|,\qquad
+       \lambda_x>0,\quad \|b_{i,x}\|=1,\qquad
+       \sum_x k_x^\dagger k_x=\Id .
+\end{equation}
+In each square use a rectangular binary tree as in
+Section~\ref{sec:compress}, splitting the interior from the four
+rim pieces first. Require ranks at most $\exp(o(E))$ for $b_{i,x}$
+across these tree cuts, uniformly. Product vectors always qualify.
+
+\begin{theorem}[Conditional dense grid]\label{thm:denseoutcomes}
+Use independent choices of resolutions \eqref{eq:patchbras} in
+the different patches. Let $F$ consist of the sites outside
+all the whole squares, so $|F|$ satisfies \eqref{eq:gridfrac}.
+Define the unnormalized states on $F$ by
+\[
+ \tau_{\mathbf x}=
+      K_{\mathbf x}\rho K_{\mathbf x}^\dagger,\qquad
+      K_{\mathbf x}=\bigotimes_{\rm patches}(k_x U),
+\]
+with the identity on unmeasured sites implicit. There are unitary
+circuits $V_{\mathbf x}$ of depth $\exp(o(E))$ on the given sites
+such that
+\begin{equation}\label{eq:denseoutcomes}
+ \frac12\left\|\rho-\sum_{\mathbf x}
+      V_{\mathbf x}\big(\tau_{\mathbf x}
+          \otimes |0\rangle\langle0|^{\otimes |F^c|}\big)
+                            V_{\mathbf x}^\dagger\right\|_1\le\epsilon .
+\end{equation}
+The constants and regime are as in
+Theorem~\ref{thm:actualgrid}. Each circuit is a product over the
+patches, with its part in a patch determined by that patch's
+outcome. The $U$ in the definition of the input is the same for
+every resolution. Thus the records and states are from actual
+measurements in a common rotated basis on the true Gibbs state.
+\end{theorem}
+
+\begin{proof}
+Work in one patch at a time with the entire original state. Use the
+notation of \eqref{eq:patch1}--\eqref{eq:patch2}, now denoting
+$T_{\rm cut}$ by $T$ and $\sqrt\sigma$ by $S$. In calculations
+omit positive common scalars. The matrix
+\[
+                 L=U^\dagger\big[(\bigotimes_i\sqrt{\gamma_i})
+                                  \ot S\big]T
+\]
+with Hilbert--Schmidt normalization approximates the canonical
+matrix of $\rho$ to error $e^{-M E}$ for any required fixed $M$.
+This is the vector comparison in the proof of those two equations.
+In particular $\rho$ may be compared with either $LL^\dagger$
+or $L^\dagger L$ after normalization.
+
+We can replace each $\sqrt{\gamma_i}$ in $L$ by a matrix $D_i$
+whose vector has the paired tree ranks $\exp(o(E))$, with the
+same conclusion, increasing the internal accuracies. Indeed use
+the paired canonical approximation on the chosen tree, with errors
+$e^{-M' E}$, as in Section~\ref{sec:stars}. For the initial
+interior and rim cuts the boundaries are $O(a)$ and the estimate
+\eqref{eq:tail} still applies. For each replacement, temporarily
+omit $T_i^{\rm cut}$. The other factors of $T$ leave the square
+independent in the middle product. Its relative vector error is
+therefore at most $C e^{-M'E}$ before reinstating that factor.
+Reinstating it costs at most $e^{Ca}$ by the individual inverse
+and norm bounds. This argument telescopes through the polynomial
+number of squares. Use $L$ henceforth for this modified matrix.
+
+For each nonzero branch put
+\[
+       u_{i,x}=\frac{D_i^\dagger b_{i,x}}{\|D_i^\dagger b_{i,x}\|},
+       \qquad p_x=\lambda_x\prod_i\|D_i^\dagger b_{i,x}\|^2,
+       \qquad P_x|\psi\rangle=\bigotimes_i |u_{i,x}\rangle
+                                                    \ot |\psi\rangle .
+\]
+A zero factor makes a zero branch. For a nonzero one let
+\[
+ A_x=T^\dagger P_x,\qquad W_x=A_x^\dagger A_x,\qquad
+        \mu_x=S W_x S,\qquad
+        Y_x=\sqrt{W_x} S\mu_x^{-1/2},\qquad
+        R_x=A_x W_x^{-1/2}.
+\]
+Then $Y_x$ is a unitary and $R_x$ an isometry. Direct multiplication
+gives
+\begin{align}
+ (k_x U)L L^\dagger(k_x U)^\dagger &=p_x\mu_x,\nonumber\\
+ (R_xY_x)\mu_x(R_xY_x)^\dagger &= A_x S^2 A_x^\dagger,\nonumber\\
+ \sum_x p_x A_x S^2 A_x^\dagger&=L^\dagger L .\label{eq:densebalance}
+\end{align}
+The final equality uses just completeness. In particular it
+does not assume independent local weights or probabilistic
+independence of the conditional outcomes. No estimate of the
+norm of a normalized $D_i^\dagger b_{i,x}$ from its unnormalized
+approximation is needed.
+
+Here are the circuit costs. Every $u_{i,x}$ has the stated
+type of tree with ranks bounded by the products of the ranks
+of $D_i$ and $b_{i,x}$. This follows by contracting the two
+tree expressions along the measured legs, or directly by
+multiplying the two Schmidt expansions at each cut. These
+are exact statements for the numerical matrices used in $L$.
+Thus preparation is available in $\exp(o(E))$ gates. The
+factors of $A_x$ have disjoint data supports, and $W_x$ is
+a product of their individual Gram matrices. Each is on the
+exterior portion of a belt and is between $e^{-Ca}\Id$ and
+$e^{Ca}\Id$. For blocks of a Gram matrix and its scaled
+complement use the preparation of $u_{i,x}$, a block for
+$(T_i^{\rm cut})^\dagger$, the success or complementary
+projection, and the inverse circuit. The scale before squaring
+is $e^{Ca}$. One may use a numerical block for the latter matrix
+in the definition of $L$ throughout. An error $e^{-M'E}$ per
+belt costs at most $e^{Ca-M'E}$ per replacement by the same
+relative estimate as for the square term.
+
+Consequently $Y_x$ can be implemented locally on the patch
+to the required operator accuracy by \eqref{eq:gridlocal}
+and Theorem~\ref{thm:multipolar}. As in the implementation
+following \eqref{eq:patch2}, there is room in the empty squares
+for all block work and controls. For the isometries $R_x$
+use the individual polar factors of $(T_i^{\rm cut})^\dagger$
+times the corresponding state insertion. Prepare the rim with
+the interior still encoded by the Schmidt index. The latter
+uses $o(E)$ qudits. No belt gate acts on the encoded interior,
+so amplitude amplification for the rectangular polar as in
+Lemma~\ref{lem:block} uses this compressed output. The remaining
+space of the square suffices for the $O(E\log^C E)$ work sites
+and controls, since $as=o(a^2)$ and $E\log^C E=o(a^2)$.
+Finally expand the interior by its tree isometry. Thus this
+step also costs $\exp(o(E))$ and there are no external sites.
+The zero branches can use arbitrary unitaries.
+
+The channel consisting of the one-patch operation $k_x U$,
+blank initialization and the corresponding circuit preserves
+$\rho$ to trace error at most $e^{-5E}$ by
+\eqref{eq:densebalance}, contractivity and the two density
+comparisons with $L$. This estimate uses the sum of the
+unnormalized block errors, so it covers zero and tiny outcomes
+without conditioning an approximation on a rare event.
+Telescope these channels on $\rho$ and use their disjoint patch
+supports to put all the input operations first. This gives
+\eqref{eq:denseoutcomes}. The channels are used for the identity
+on states. In preparing a mixture, the sampled label and
+conditional input are supplied together and the reversal is an
+ordinary unitary circuit.
+\end{proof}
+
+One can optimize the resolutions independently of the reversal
+bound. For example, a rank-one measurement on each one of the
+measured sites, with its basis chosen from earlier results in the
+same patch, gives \eqref{eq:patchbras}. The unresolved cost in this
+version is the mean preparation cost, at a common depth cutoff, of
+the normalized $\tau_{\mathbf x}$ on the grid. In particular this
+reduction does not require a circuit to perform an adaptive
+measurement of the state being prepared.

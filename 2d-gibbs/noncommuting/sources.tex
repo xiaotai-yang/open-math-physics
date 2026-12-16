@@ -1,0 +1,252 @@
+\section{Preparing the coupling on the sections}\label{sec:sources}
+
+We strengthen the positive decomposition of Section~\ref{sec:sections}.
+The length bound $C E$ there is too large for a direct exponential
+cost even with a fixed local dimension on the line. The result here
+uses a second positive decomposition and a recursive normalization of
+the resulting vectors. It concerns the sources \emph{before} applying
+the thermal square roots of the tiles.
+
+\begin{theorem}[Pure sources from the section decomposition]
+\label{thm:sources}
+In Theorem~\ref{thm:sections}, the input can instead be taken to be
+the marginal off $P_*$ of a mixture of normalized pure states
+\begin{equation}\label{eq:sources}
+             \frac{S_G|\phi\rangle}{\|S_G|\phi\rangle\|},
+       \qquad |\phi\rangle=
+          \bigotimes_j|\phi_j\rangle\otimes |x\rangle_{\rm bulk}.
+\end{equation}
+Here the bulk consists of the remaining sites of $G$ and $x$ is a
+product basis label. The sections carrying the $\phi_j$ have the
+same size bounds as before. For every fixed $M$ and \emph{every}
+label, $|\phi\rangle$ can be prepared with vector error $e^{-M E}$
+by the original gates in depth
+\[
+                       \exp(O(s\log\log E))=\exp(o(E)).
+\]
+Blank sites used temporarily can be returned to zero to the stated
+accuracy. No probability lower bound on the pure label is needed.
+\end{theorem}
+
+The vectors in \eqref{eq:sources} use the exact $\phi$. A small
+preparation error on $\phi$ alone need not be small after the
+normalization in that equation. Section~\ref{sec:frames} resolves this accuracy issue for the ensemble. The theorem identifies a single
+remaining operation on these pure sources, along with the marginal
+specified in the earlier reduction. We will also give a version on
+all sites, without that marginal.
+
+\subsection{Refining the positive sum}
+
+Fix a list of successful cuts and one of its sections. Work in the
+section alone, with all its boundary deletions fixed. Let $V$ be
+its right propagator and let $P$ consist of all failed proposals
+inside it. We use the expansion of
+$V^{-1}Z(P;J)V^{-\dagger}$ restricted to this component.
+We specify the expansion to obtain blocks for the individual
+operators. The symbol $V^{-\dagger}$ means $(V^\dagger)^{-1}$.
+
+In \eqref{eq:secmoment}, a possible partial sum through radius $l$
+is the normalized partial-trace projection of $R_i$ onto $z_i[l]$
+with all variable earlier labels outside that ball omitted.
+Use zero for the zeroth partial sum, and take successive differences.
+Indeed the expansion already proved for $R_i$ shows that its
+distance to this partial sum is at most $C_a e^{-a l}$ for
+every fixed $a>0$. Terms of radius at most $l$ are unchanged
+and the two remaining tails have that bound. At the final radius
+$C s$ the expression is exact. Thus the successive differences
+obey the same moment conclusion. Truncate the footprints on the
+straight portion to the section, retaining the axial projections
+of the supports. One can equivalently use intervals on the axis
+of the tube, with fixed enlargements at their ends. Only proposals
+far from junctions occur, so the intervals lie within a single
+straight arm. The constants excluding proposals near junctions
+can be chosen larger than any of these deterministic support
+enlargements. For a short interval between two successes the
+axial projections are clipped to that interval. The size bound
+per footprint is still $C(l+l'+1)$ and the intersection and
+dependence tests in Section~\ref{sec:sections} still hold.
+
+For each label regard the two radii as an \emph{unordered} pair.
+In a connected configuration $\mathcal P$ sum the matrices for all
+orientations of these pairs. The footprint does not depend on the
+orientations. Its matrix $z(\mathcal P)$ is Hermitian, since taking
+the adjoint interchanges the two occurrences of every label and
+preserves the fixed list of earlier labels in each coefficient.
+Define numbers $b_l=C_1 e^{-l}$ with $C_1$ large, and
+\begin{equation}\label{eq:sourceweight}
+   \lambda(\mathcal P)=4\prod_{i\in\mathcal P}(2p b_{l_i} b_{l'_i}).
+\end{equation}
+The differences above have norm at most $b_l/10$.
+We have
+$\|z(\mathcal P)\|\le\lambda(\mathcal P)/4$.
+In this formula one may use $b_l=C_1 e^{-a_0 l}$ instead,
+with $a_0$ a sufficiently large fixed constant, to have
+\begin{equation}\label{eq:lambdaweight}
+   \sup_x\sum_{\mathcal P:\,x\in S(\mathcal P)}
+          \lambda(\mathcal P)e^{|S(\mathcal P)|}\le C p .
+\end{equation}
+We make this latter choice throughout. It follows from the
+rooted-tree proof of \eqref{eq:seccount}, increasing $a_0$ to
+cover the linear footprint bound and decreasing $p$ at the
+start of both constructions.
+
+In the sum over compatible collections replace every activity by
+\[
+ z(\mathcal P)=\lambda(\mathcal P)
+       \big(\Id+z(\mathcal P)/\lambda(\mathcal P)\big)
+                    -\lambda(\mathcal P)\Id.
+\]
+For any fixed collection $\mathcal D$ using the first summand,
+the remaining scalar sum is the gas with activities $-\lambda$
+on the complement of its footprints. This number is positive.
+Indeed the domain induction for \eqref{eq:secinv}, now with
+\eqref{eq:lambdaweight}, gives invertibility as the activities
+are turned on from zero. The real value starts at one. This
+proves that the section matrix, before tracing its sites of $F$,
+is a positive linear combination of
+\begin{equation}\label{eq:sourced}
+       V D^2 V^\dagger,\qquad D=\prod_{\mathcal P\in\mathcal D}
+             D_{\mathcal P},\qquad
+          D_{\mathcal P}=
+        \big(\Id+z(\mathcal P)/\lambda(\mathcal P)\big)^{1/2}.
+\end{equation}
+The factors have disjoint footprints and disjoint supports.
+Their norms and inverse norms are bounded by two.
+
+\subsection{Blocks for a whole connected configuration}
+
+Each successive difference defining $R_{i,l}$ has a block at
+scale $e^{C s}$ with $e^{O(s)}\poly(E)$ gates. In fact the two
+propagators in $R_i$ cancel except in the $Cs$ neighborhood by
+their layer structure. The total strength there is $O(s)$.
+Use the blocks of \eqref{eq:Tsum} and reversed blocks for inverses.
+All earlier labels in this computation are fixed classical data.
+A normalized partial-trace projection of this local operator
+uses preparation of normalized maximally entangled pairs on the
+omitted sites, sandwiching the block with that state, and identity
+on the actual omitted inputs. This needs $O(s^2)$ temporary sites
+beyond the block work. The difference of two such expressions
+uses one more control. By the scale change in
+Section~\ref{sec:linepolar} we obtain a block at scale $b_l$,
+since $b_l^{-1}\le e^{C s}$ and the norm bound has fixed slack.
+Every error here can be made $e^{-M'E}$ in the scaled contraction
+for any prescribed $M'$.
+
+Use one uniform bit per unequal pair to sum the orientations.
+For each orientation the two ordered products are implemented
+as a sequence of the normalized differences with their adjoints,
+in the prescribed orders. Each individual choice needs only
+its own bit, and we can adjust the scalar for equal pairs.
+The result is a block for $z(\mathcal P)/\lambda(\mathcal P)$
+at scale $1/4$, with the sign from $(-p)^{|\mathcal P|}$.
+A single configuration can have $O(E)$ labels, but this procedure
+does not enumerate their joint choices. The repeated-block
+counter of Lemma~\ref{lem:block} uses $O(\log E)$ sites.
+The two binomial series for $(\Id+X)^{\pm1/2}$ at
+$X=z(\mathcal P)/\lambda(\mathcal P)$ have absolute coefficient
+sums bounded by a constant when implemented with this scale,
+and tails after $C_{M'} E$ terms smaller than $e^{-M'E}$.
+Consequently both $D_{\mathcal P}$ and its inverse have blocks
+at constant scale at cost $e^{O(s)}\poly(E)$. These bounds
+hold even if the configuration spans the whole section.
+
+\subsection{Normalizing through a tree of transverse cuts}
+
+Let $P_0$ be the isometry adjoining normalized maximally entangled
+pairs on the sites of $F$ in the section and auxiliary copies.
+The matrix on the remaining sites after normalized partial trace
+in \eqref{eq:sourced} is
+\begin{equation}\label{eq:sourcegram}
+          W=A^\dagger A,\qquad A=D V^\dagger P_0 .
+\end{equation}
+We suppress identity on the copies. We construct the logarithm
+$K=\log W$ as a Hermitian block at polynomial scale and the
+column polar isometry $Y=A W^{-1/2}$. We also construct, for any
+specified product basis vector $|x\rangle$,
+\[
+                      \frac{\sqrt W |x\rangle}
+                           {\|\sqrt W |x\rangle\|}.
+\]
+We use a binary tree subdividing a straight section into halves
+until the lengths are $O(s)$. For a junction first detach each
+long straight arm by one transverse cut at distance a sufficiently
+large constant times $s$ from the junction. Keep the small central
+piece as a leaf. There are at most four arms, so the total height
+is $O(1+\log(E/s))=O(\log\log E)$.
+
+At every node restrict $V$ by the corresponding cuts in the
+lists and in the real-time data, keeping the original schedule.
+Retain only those $D_{\mathcal P}$ whose prescribed footprints
+lie wholly inside that node, keeping their original coefficients.
+They then act inside the node. Equivalently each connected footprint
+specifies a subinterval of a straight arm with the full cross section
+there, and we assign its factor by that interval. Include unassigned
+identity sites as needed. Split $P_0$ according to the physical
+sites, each with its own copy. At a parent let $V_0,D_0,A_0$
+denote the products from the children. Then
+\begin{equation}\label{eq:sourcemerge}
+       A=B A_0,\qquad
+       B=D\, V^\dagger V_0^{-\dagger}D_0^{-1}.
+\end{equation}
+The middle ratio has a block at scale $e^{C s}$ and both its
+norm and inverse norm are at most $e^{C s}$. Indeed the affected
+gates have total strength $O(s)$ by cancellation within the
+bounded number of layers at a transverse cut. In conjugating
+that ratio, factors of $D_0$ cancel unless their supports meet
+this $Cs$ neighborhood. There are $O(s)$ such factors by
+disjoint footprints and axial projection. At most a constant
+number of disjoint interval footprints can cross the cut itself.
+Hence the bounds for $B,B^{-1}$ are $e^{C s}$ and $B$ has
+a block at that scale with $e^{O(s)}\poly(E)$ gates. The same
+bounds at a leaf hold directly, starting with $A_0=P_0$.
+
+Use \eqref{eq:BAU} at each merge with $U=\Id$ and the change
+parameter $d=s$. The children's isometries tensor and their
+logarithms add on separate registers. All logarithm norms
+are $O(E)$ by total strength and the number of factors.
+Each merge needs at most $e^{O(s)}\poly(E)$ child calls,
+with the same bound for amplification of the child errors.
+For the vector use the identity
+\begin{equation}\label{eq:sourcevector}
+                 Y^\dagger B Y_0=\sqrt W\,W_0^{-1/2},
+                 \qquad W_0=A_0^\dagger A_0.
+\end{equation}
+This follows from $A=B A_0$ and $Y^\dagger A=\sqrt W$.
+Also $e^{-C s} W_0\preceq W\preceq e^{C s} W_0$ by the
+bounds for $B$. Apply \eqref{eq:sourcevector} as a block to
+the product of the children's normalized vectors. The output
+before dividing by the block scale has norm at least $e^{-C s}$.
+On this one prescribed input the scalar is known by unrestricted
+classical computation. Thus Lemma~\ref{lem:block} on a
+one-dimensional input implements the normalized vector
+with $e^{O(s)}\poly(E)$ calls, using the same rule at a leaf.
+The input reflection is implemented by the preparation of the
+children and its inverse, or by reflecting the all-zero input
+of the composed block. No measurement of the success bit is used.
+
+Multiplying the bounds through $O(\log\log E)$ levels proves
+the stated size estimate, including for the error amplification.
+The accuracy exponent at the elementary blocks may be taken
+arbitrarily large. The work is at most $O(E^2)$ sites.
+In detail the nonrecursive blocks use $O(s^2+E\log^C E)$
+reusable sites, the pair sites and the data use $O(s E)$
+sites, and even a separate allocation of that many sites per
+nested level is $O(E^2)$. The additional counters and labels
+of the merging algorithm use $O(s+\log^C E)$ per level.
+Small sections may borrow this space. For instance use a
+neighborhood of radius $C E$ meeting only the straight lines
+and at most one junction, with area of order $C^2 E^2$.
+The part within distance $s$ of the lines has area $O(C E s)$.
+All other sites are initially blank when the sections are
+prepared before the product basis labels on the bulk.
+A coloring by separation of these neighborhoods costs a
+polynomial in $E$, as does routing and undoing swaps.
+
+Finally use the positive decomposition
+$W=\sum_x \sqrt W |x\rangle\langle x|\sqrt W$ on each section,
+and the identity decomposition on the bulk. Congruence by
+$S_G$ preserves positivity. Normalize the resulting vectors and
+use their squared norms along with the previous scalar weights
+to define the new probabilities. These operations preserve the
+sum exactly, including after the tile weighting. This proves
+Theorem~\ref{thm:sources}. \hfill$\square$

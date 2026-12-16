@@ -1,0 +1,177 @@
+\section{Positive decompositions with prescribed empty regions}\label{sec:gauge}
+
+Here we prove a different kind of result. We make a positive mixture with
+a grid of small regions in product states, at the cost of conjugation by
+a circuit of polylogarithmic depth. The statement keeps the original
+gate model. It leaves a problem of preparing the state on the remaining
+sites.
+
+\begin{theorem}[Simultaneous local deletions]\label{thm:holes}
+Let $D_i$ be nonempty sets of at most $s$ sites. Let
+$0<\epsilon<1/2$, $\theta=\beta J$, $b=1+\theta s$. Suppose the sets
+$D_i[r]$ are disjoint, where it suffices to take
+\begin{equation}\label{eq:rholes}
+ r=\left\lceil C(1+\theta)(b+\log(sL/\epsilon))\right\rceil .
+\end{equation}
+There is a state within trace distance $\epsilon$ of $\rho$ of the form
+\begin{equation}\label{eq:holes}
+ \sum_{T}p_T U_T
+ \left(\bigotimes_{i\in T}\frac{\Id_{D_i}}{\dim\cH_{D_i}}
+                     \ \ot\ \sigma_T\right)U_T^\dagger .
+\end{equation}
+Here $T$ is a random subset of the indices. For any set of indices $I$,
+\begin{equation}\label{eq:miss}
+    \Pr(T\cap I=\varnothing)\le (1-p)^{|I|},
+                       \qquad p=\tfrac12 e^{-2\theta s}.
+\end{equation}
+The state $\sigma_T$ lives on the complement of the selected sets.
+$U_T$ is a product of unitaries on the disjoint $D_i[r]$ for $i\in T$,
+each depending only on $i$. The entire product has a circuit using only
+the original sites and allowed gates, of depth at most
+\[
+                  C\,[s(1+\theta)\log(L/\epsilon)]^{C}.
+\]
+The constants are independent of $s,L,\epsilon,\theta$. The states
+$\sigma_T$ are not claimed to be Gibbs states on the complement.
+\end{theorem}
+
+For example choose one-site candidates on an evenly spaced array and
+form square groups of at least $p^{-1}\log(2L^2/\epsilon)$ candidates.
+Dropping and renormalizing the outcomes missing any group costs trace
+distance at most $\epsilon/2$ by \eqref{eq:miss}. With the initial error
+also $\epsilon/2$, the resulting positive mixture has at least one selected
+site per group. At fixed $\beta,J$ the groups can have side
+$O_{\beta,J}(\log^{3/2}(L/\epsilon))$ in physical units. This description
+applies when there is room for the groups. More explicitly, place the
+candidates in cells of side between $2r+1$ and $4r+2$, then group
+$\lceil\sqrt{p^{-1}\log(2L^2/\epsilon)}\rceil$ to twice this many
+consecutive cells along each coordinate, merging final remainders.
+Larger fixed holes work by enlarging the spacing. The estimate concerns
+a density of holes in one positive ensemble. Individual branches need
+not have the same locations.
+
+\subsection{A unitary comparison for a change of Hamiltonian}
+
+Write $H_t=H_0+tW$, $0\le t\le1$, now with inverse temperature absorbed
+into $H_t$. Set $S_t=e^{-H_t/2}$. Use the functions
+\[
+   a(x)=\frac{1-\operatorname{sech}(x/2)}{x},\qquad
+   g(x)=-\frac{\tanh(x/2)}{x},
+\]
+continued at $x=0$. For an operator $B$ put
+$\mathcal L_{H_t}(B)=[H_t,B]$ and define
+$A_t=a(\mathcal L_{H_t})(W)$ and $G_t=g(\mathcal L_{H_t})(W)$.
+The first is anti-Hermitian and the second Hermitian. In an instantaneous
+eigenbasis the derivative of $S_t$ has matrix elements equal to those of
+$W$ times the divided differences of $e^{-x/2}$. Substitution gives
+\begin{equation}\label{eq:sqrtflow}
+                  S_t'+A_t S_t=S_t G_t .
+\end{equation}
+Indeed for $x=E_i-E_j$ the scalar identity is
+$(1-e^{x/2})/x+e^{x/2}a(x)=g(x)$.
+This is a version of quantum belief propagation
+\cite{QBP,Stab} with a unitary on one side. Let
+\[
+ U_t'=U_t A_t,\qquad K_t'=K_t G_t,\qquad U_0=K_0=\Id .
+\]
+Then $U_t$ is unitary, and
+\begin{equation}\label{eq:gauge}
+            U_t S_t=S_0 K_t,\qquad
+            \norm{K_t},\,\norm{K_t^{-1}}\le e^{t\norm{W}/2}.
+\end{equation}
+The identity follows by differentiating. To see the norm bound take the
+probability measure $\dd\mu(u)=\operatorname{sech}(\pi u)\dd u$, whose
+Fourier transform is $\operatorname{sech}(x/2)$. Thus
+\begin{align}
+ a(x)&=-i\int \dd\mu(u)\int_0^u e^{ivx}\,\dd v,\label{eq:aFourier}\\
+ g(x)&=-\tfrac12\int_0^1\!\dd z\int\dd\mu(u)\dd\mu(v)\,
+                                  e^{iz(u+v)x}.\label{eq:gFourier}
+\end{align}
+The second formula integrates $\operatorname{sech}^2(zx/2)$.
+Applied to the commutator these are averages of real-time conjugations.
+In particular $\norm{G_t}\le\norm W/2$, proving \eqref{eq:gauge}.
+Both measures in the Fourier variable have exponentially decreasing tails
+in total variation. One consequence is the order comparison
+\begin{equation}\label{eq:order}
+ e^{-\norm W}e^{-H_0}
+       \preceq U_1 e^{-H_1}U_1^\dagger
+       \preceq e^{\norm W}e^{-H_0}.
+\end{equation}
+
+We apply this to $H_0=\beta H$ in the original notation and
+$W=-\beta\sum_{X:\,X\cap D\ne\varnothing} h_X$ for a set $D$ of
+at most $s$ sites. Then $\norm W\le\theta s$ and $S_1$ acts as
+the identity on $D$. A superscript $(r)$ on $U,K$ means that their
+generators use the Hamiltonian restricted to $D[r]$, retaining the
+same $W$ for $r\ge R$. The bounds \eqref{eq:gauge} on $K$ hold also
+for the truncation. We have
+\begin{equation}\label{eq:gaugelocal}
+ \norm{U_1-U_1^{(r)}}+\norm{K_1-K_1^{(r)}}
+          \le C s^2(1+\theta)e^{C\theta s-c r/(1+\theta)}.
+\end{equation}
+In detail, comparison of the two real-time conjugations of $W$ costs at
+most $C s\norm W e^{v\theta|u|-\mu r}$ at time $u$ after decreasing
+$\mu$. This follows by a Duhamel integral of commutators with removed
+terms, using the same Lieb--Robinson bound as \eqref{eq:LR} and the local
+strength bound. For $|u|>c' r/(1+\theta)$ use $2\norm W$ and the
+Fourier tails instead. Integrate the differences of the two generators
+in the ODEs, using unitarity for the $U$ flow and the exponential norm
+bound for the $K$ flow. This gives \eqref{eq:gaugelocal}.
+
+\subsection{Measuring a copy and testing all selected holes}
+
+We use a copy in the proof to give an ensemble. It plays no role in the
+final circuit. Vectorize matrices by
+$|B\rangle=\sum_{x,y}B_{xy}|x\rangle|y\rangle$, in product bases.
+The normalized vector $|S_0\rangle/\sqrt Z$, $Z=\tr S_0^2$, purifies
+$\rho$, and right multiplication by $M$ acts on the copy by $M^{\mathsf T}$.
+
+For each $i$ construct $U_i=U_1^{(r)}$, $K_i=K_1^{(r)}$ as above using
+$D=D_i$. Write $\lambda=\tfrac12 e^{-\theta s}$. The two operators
+\[
+         M_{i,1}=\sqrt\lambda\, K_i,\qquad
+         M_{i,0}=(\Id-\lambda K_i K_i^\dagger)^{1/2}
+\]
+satisfy $\sum_j M_{i,j}M_{i,j}^\dagger=\Id$,
+and $M_{i,1}M_{i,1}^\dagger\succeq p\Id$. The transposes therefore
+define a local two-outcome measurement on the copy. Use all these
+measurements, which have disjoint supports. The probability of missing
+a given list of indices satisfies \eqref{eq:miss} by the product bound
+on the failure effects. On outcome $T$, apply $\prod_{i\in T} U_i^\dagger$
+on the physical system for the moment.
+
+Let $P_i$ be the projector of the physical and copy sites in $D_i$
+onto the normalized vectorization of their identity. For a single success
+at $i$, before normalization the matrix of the resulting vector is
+$\sqrt{\lambda/Z}\,U_i^\dagger S_0 K_i$. For the untruncated operators it is
+exactly $\sqrt{\lambda/Z}\,S_1$ by \eqref{eq:gauge}, hence has no component
+in $\Id-P_i$. By \eqref{eq:gaugelocal}, the norm of the difference of the
+two vectors is bounded by
+\[
+                 \Delta=C s^2(1+\theta)e^{C\theta s-c r/(1+\theta)},
+\]
+using $\norm{S_0}_2=\sqrt Z$. In particular the joint probability of
+success at $i$ and failure of its $P_i$ test is at most $\Delta^2$.
+This is a bound on the unnormalized contribution.
+
+The other measurements and corrections act off this pair of regions.
+Summing over their outcomes leaves the same probability bound. Denote by
+$|\psi_T\rangle$ the normalized corrected vector at outcome $T$. Then
+\[
+  \sum_T p_T\left(1-\left\|\left(\prod_{i\in T}P_i\right)
+                            |\psi_T\rangle\right\|^2\right)
+                 \le L^2\Delta^2.
+\]
+Replace each vector by its normalized projection, choosing any vector in
+the range if the projection is zero. The average trace distance is at most
+$L\Delta$ by Cauchy--Schwarz and the pure-state trace-distance formula.
+Tracing out the copy and undoing the physical corrections gives
+\eqref{eq:holes}. Indeed without the replacement, undoing and averaging
+recovers exactly $\rho$. Choose $r$ as in \eqref{eq:rholes} to give error
+at most $\epsilon/2$. The estimate used no lower bound on an individual
+branch probability.
+
+It remains to approximate the physical unitaries by the specified gates.
+Section~\ref{sec:compile} does this to operator-norm accuracy
+$\epsilon/(2L^2)$ per unitary. Telescoping the product costs at most
+$\epsilon/2$ in trace distance, completing the proof.

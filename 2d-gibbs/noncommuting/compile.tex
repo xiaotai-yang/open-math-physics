@@ -1,0 +1,162 @@
+\section{Compiling the local comparison unitaries}\label{sec:compile}
+
+The regions in \eqref{eq:rholes} can be too large for generic synthesis
+of their unitaries. We give the approximation argument in detail. It
+uses the polygon cancellation identity of Murota, Dai and Koczor
+\cite[Lemma 1]{MDK}. Their result concerns time-independent Hamiltonians.
+Here a geometric time grid and an analytic recursion give a version for
+the time-dependent equations needed in \eqref{eq:gauge}. Exponents in
+the polynomial costs below are not optimized.
+
+\begin{lemma}[Analytic evolution]\label{lem:analytic}
+Suppose $A(z)=\sum_{j=1}^m A_j(z)$ on the disk $|z-1|\le2$, where the
+matrices are analytic on a neighborhood of the disk, anti-Hermitian for
+real arguments, and $\sum_j\sup\norm{A_j(z)}\le1$ there. The evolution
+$V'=V A$, $V(0)=\Id$, at time one can be approximated in operator norm to
+$0<\xi<1/2$ by $O(m\log^5(2/\xi))$ factors
+$\exp(c A_j(t))$ with real $|c|\le1$ and $0\le t\le1$.
+\end{lemma}
+\begin{proof}
+Let $F_0(z)$ be the remaining evolution from $z$ to one, so
+$F_0'=-A F_0$ and $F_0(1)=\Id$. It is analytic and bounded by $e^2$
+on the disk. Write
+\[
+ P(z,d)=\left(\prod_{j=1}^m e^{d A_j(z+d/2)/2}\right)
+        \left(\prod_{j=m}^1 e^{d A_j(z+d/2)/2}\right).
+\]
+For a step $h$ put $d=(1-z)(1-e^{-h})$ and
+\[
+     (L_h F)(z)=P(z,d) F(z+d),\qquad
+     D_h F=\frac{L_h F-F}{h(1-z)}=\sum_{i\ge0}h^i D_i F.
+\]
+The singularities are removable. The generator $D_0$ is $\partial_z+A$
+and $L_{-h}=L_h^{-1}$ wherever both sides are defined, since
+$P(z+d,-d)=P(z,d)^{-1}$.
+
+\subhead{A series with only even powers}
+Determine the formal solution $F(z,h)=\sum_{n\ge0}h^n F_n(z)$ of
+$L_hF=F$, $F(1,h)=\Id$ by
+\[
+    D_0 F_n=-\sum_{i=1}^n D_i F_{n-i},\qquad F_n(1)=0\quad (n\ge1).
+\]
+The equations are successive inhomogeneous linear ODEs with unique
+solutions. By inversion of $L_h$, the series at $-h$ solves the same
+formal problem. Thus $F_n=0$ for odd $n$.
+
+Write $\norm{\cdot}_r$ for the sup norm on $|z-1|\le r$.
+For $1\le r<r'\le2$, Cauchy's estimate gives
+\[
+             \norm{D_i F}_r\le
+               \left(\frac{C}{r'-r}\right)^{i+1}\norm F_{r'} .
+\]
+Indeed on $|z-1|=r$, $|h|=c(r'-r)$ with $c$ small, both $z+d$ and
+$z+d/2$ lie in the larger disk, $\norm{P(z,d)}\le e^{|d|}$, and
+$|1-z|\ge1$. Use the maximum principle in $z$.
+Solving $D_0 F=G$ with zero terminal value costs at most $2e^2$ in any
+of these sup norms, by integration along the straight line to one.
+
+Fix $N=2p$ with $p\ge2$. On radii $r_n=2-n/N$ we obtain, for $n<N$,
+\[
+                     \norm{F_n}_{r_n}\le e^2(C_1 N^2)^n .
+\]
+In the induction the factor for $D_i$ is bounded by $(CN)^{i+1}$,
+and $2e^2\sum_{i\ge1}(CN)^{i+1}/(C_1N^2)^i\le1$ for sufficiently
+large $C_1$. Write $F_{<N}$ for the truncated series. For
+$|h|\le h_0=c_0/N^2$ it is bounded by a constant on $|z-1|\le1+1/N$.
+Consequently $D_h F_{<N}$ is bounded by $CN$ on $|z-1|\le1$,
+using the Cauchy estimates and summing over $i$. Its first $N$ coefficients
+vanish. The maximum principle gives a bound $CN(|h|/h_0)^N$ there.
+
+\subhead{Real steps and cancellation}
+At real $0<h\le h_0$ let $Q(h)$ be the product of $P(z_j,z_{j+1}-z_j)$,
+in order, with $z_j=1-e^{-jh}$, starting at $j=0$. This infinite product
+converges by summability of the step lengths. Since the steps are unitary,
+telescoping the residual $L_hF_{<N}-F_{<N}$ gives
+\[
+                   \norm{Q(h)-F_{<N}(0,h)}\le C N(h/h_0)^N
+\]
+using $\sum_{j\ge0}h(1-z_j)=h/(1-e^{-h})\le2$ and
+$F_{<N}(1,h)=\Id$.
+
+Put $V=F_0(0)$ and $B(h)=F_{<N}(0,h)V^\dagger$. This is an even analytic
+matrix with $B(0)=\Id$. For $|h|\le h_1=c_1 h_0$ choose $c_1$ so that
+$\norm{B(h)-\Id}\le1/2$. The identity of \cite{MDK} gives
+\begin{equation}\label{eq:polygon}
+       \prod_{j=1}^{2p-1} B(h\sin(\pi j/(2p)))^{(-1)^{j+1}}
+                           =\Id+O(h^{2p}).
+\end{equation}
+For clarity, regard $B(h)$ as a series in $h^2$, include the identity
+factor at $j=0$, and replace the squared sine by
+$(1-\cos(\phi+\pi j/p))/2$. At each of the $2p$ angles
+$\phi=(2l+1)\pi/(2p)$ the entries pair with equal arguments and opposite
+exponents in reverse cyclic order. A cyclic shift places the reflection
+axis at the ends of the list, so the product telescopes to identity.
+Since a cyclic shift conjugates the product, it is also the identity in
+the original order. The coefficient of $h^{2j}$ is a trigonometric
+polynomial of degree at most $j$, hence vanishes for $1\le j<p$.
+Evaluation at $\phi=0$ proves \eqref{eq:polygon}.
+
+The product has norm at most $2^{2p}$ on $|h|\le h_1$. Take
+$h=h_1/16$ and $h_j=h\sin(\pi j/(2p))$. By the maximum principle the
+error in \eqref{eq:polygon} is $e^{-\Omega(p)}$. Replacing $B(h_j)$ by
+$Q(h_j)V^\dagger$ preserves that accuracy, by the residual bound and
+telescoping, using $\norm{B(h_j)^{-1}}\le2$ also for the inverse factors.
+The copies of $V$ cancel except for one final $V^\dagger$, so the
+alternating product of the $Q(h_j)$ and their inverses approximates $V$.
+Truncate each grid when $1-z_l\le e^{-C p}$. The omitted steps cost
+$O(e^{-C p})$ by their total length. Since $\min_j h_j\ge c/p^3$, at
+most $O(p^4)$ steps per grid suffice. There are $2p-1$ grids. Taking
+$p=O(\log(2/\xi))$ sufficiently large proves the lemma.
+\end{proof}
+
+\subsection{Application to the unitary in Theorem~\ref{thm:holes}}
+
+For one truncated region denote its Hamiltonian by $B+tW$, with
+dimensionless strengths as in \eqref{eq:sqrtflow}. There are at most
+$C s(1+r)^2$ terms for fixed range and site dimension, up to fixed
+range-dependent constants. Let $P\ge1$ bound this number, the sum of
+the norms of the terms in $B,W$, and $1+\log(1/\xi)$. We show that
+$U_1^{(r)}$ can be approximated to $\xi$ using $\poly(P)$ physical gates.
+This application only needs that $P$ be polynomial in
+$s(1+\theta)\log(L/\epsilon)$ when $\xi=\epsilon/(2L^2)$.
+
+The generator from \eqref{eq:aFourier} is an imaginary multiple of an
+integral of
+\[
+              e^{iv(B+tW)} W e^{-iv(B+tW)}
+\]
+against a real signed measure of bounded total variation and exponentially
+small tails. Truncate $|v|\le T$ with $T=O(\log(P/\xi))$ and use
+a discrete measure with $\poly(P)$ real nodes and the same total variation
+bound. This can achieve uniform error $\xi/4$ for real $0\le t\le1$.
+Indeed match the moments of the positive and negative parts separately
+through degree $n=C(PT+\log(P/\xi))$ by convexity of the moment curve
+in finite dimension. The Taylor remainder in $v$ is bounded by
+$\norm W\sum_{j>n}(4PT)^j/j!$, which is small enough for large $C$.
+The tail and quadrature errors contribute at most $\xi/4$ to the
+unitary by Duhamel's formula.
+
+Write the resulting generator as a sum of analytic terms
+$i c_j e^{iv_j(B+tW)}W e^{-iv_j(B+tW)}$ with real $c_j$. Divide the
+time interval into $\poly(P)$ equal subintervals and rescale each to
+$[0,1]$. For a subinterval length $\Delta$ the sum of the sup norms after
+rescaling on the disk in Lemma~\ref{lem:analytic} is at most
+$C\Delta P \exp(4T\Delta P)$, because the complex part of the Hamiltonian
+has norm at most $2\Delta\norm W$. Thus one can arrange the bound one.
+Apply the lemma with error $\xi/4$ divided by the number of subintervals.
+We get a polynomial number of exponentials of these individual terms.
+
+Each exponential is a conjugate of a real-time evolution of $W$ by a
+real-time evolution of $B+tW$. To simulate these evolutions apply
+Lemma~\ref{lem:analytic} again to the constant-in-time sum of local
+generators, subdividing until the sum of norms times the duration is at
+most one. The times and numbers of terms are polynomial in $P$.
+Distribute the remaining error $\xi/2$ among these calls. The total
+cost is polynomial in $P$, since all precision dependence in the lemma
+is polylogarithmic. Every final factor acts on a bounded number of sites
+of diameter at most $R$, so exact synthesis and routing take bounded cost
+for fixed $q,R$ \cite{Qudit}. Temporary swaps through other sites can
+be reversed. Parallel calls on disjoint regions use a bounded scheduling
+overhead per layer by coloring the chosen bounded-radius gate neighborhoods.
+Thus the stated depth uses no ancillary qudits. This proves the compilation
+claim in Theorem~\ref{thm:holes}.

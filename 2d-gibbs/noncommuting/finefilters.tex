@@ -1,0 +1,720 @@
+\section{A single layer of polynomially conditioned thermal filters}
+\label{sec:finefilters}
+
+Here we reduce the size of the unresolved operations. The cells on
+which they act have only logarithmically many sites in the accuracy
+parameter $E$. All their matrices are specified by restrictions of the
+original Hamiltonian. We retain a bound on the unitary preparation of
+the input, including the contributions of large connected sets.
+
+\begin{theorem}[Small thermal filters]\label{thm:finefilters}
+Fix $q,R,\theta=\beta J$, let $E=\log(L/\epsilon)$,
+$0<\epsilon<1/4$, and take $E$ sufficiently large and $L\ge C E$.
+For every length parameter
+\[
+           K\log\log E\le b\le \sqrt{K'\log E}
+\]
+there is a rectangular tiling of the torus with sides between
+$a$ and $2a$, where $a=\Theta(b)$. Here $K,K'$ are fixed
+positive constants, with $K$ sufficiently large. Write
+\[
+ S=\bigotimes_v\exp(-\beta H_v/2),\qquad
+                H_v=\sum_{X\subseteq v}h_X .
+\]
+There is a fixed unitary circuit $U$ of depth $\poly(E)$ and an
+ensemble of pure states $\phi_z$ such that
+\begin{equation}\label{eq:finefinal}
+ \frac12\left\|\rho-
+   U^\dagger\left(\sum_z p_z
+       \frac{S|\phi_z\rangle\langle\phi_z|S}
+                    {\langle\phi_z|S^2|\phi_z\rangle}\right)U
+                       \right\|_1\le\epsilon .
+\end{equation}
+For each $z$, $\phi_z$ is a product over disjoint sets of diameter
+$O(E\log E/b)$, with at most $C E\log E$ sites per set.
+Its exact preparation uses nearest-neighbor unitaries on the
+original sites in depth at most
+\begin{equation}\label{eq:finedepth}
+                     \exp(C E/b).
+\end{equation}
+One can use a finite ensemble. All bounds are uniform in the interactions.
+\end{theorem}
+
+The dimension and condition number of every factor of $S$ are
+at most $\exp(C b^2)$. The choice $b=\Theta(\sqrt{\log E})$
+gives depth $\exp(C E/\sqrt{\log E})$ and dimensions at most
+$E^C$. Taking $b=\Theta(\log\log E)$ gives dimensions bounded
+by $\exp(C(\log\log E)^2)=E^{o(1)}$. For fixed or inverse-polynomial
+accuracy both choices give unitary depths $L^{o(1)}$. The input sets may meet
+several tiles and a tile may meet several input sets. Thus applying
+and normalizing $S$ in \eqref{eq:finefinal} is still an additional
+operation. In particular one cannot multiply a bound on the cost for
+one tile by a graph coloring constant and infer a circuit for that
+formula.
+
+\subsection{Three length scales and two different truncations}
+
+Use the lengths
+\[
+    h=\lceil K_h E\rceil,\qquad B=\lceil K_B\log E\rceil,\qquad
+    \ell=1+B/b^2,\qquad a=A b .
+\]
+Round $b$ to an integer. We have $\ell b=O(B/b)$ and we can require
+$b\ge K_*\log B$ for any needed fixed $K_*$ by increasing $K$.
+Here $A$ is a sufficiently large fixed integer. Make matching nested
+rectangular subdivisions with sides between the stated length and
+twice that length, from $h$ to $B$ to $a$ to $b$. One can take integer
+subdivisions in each direction, using that $L\ge C E$. We refer to
+the $b$ rectangles as cells and the $a$ rectangles as tiles.
+Use bounded-degree adjacency allowing contacts at corners.
+
+Start from the dimensionless Hamiltonian inside the tiles.
+Add the remaining terms first within the $B$ boxes, next within
+the $h$ boxes, and last across the $h$ boxes. Assign a term to the
+cell of one of its sites. In each stage use the color rounds of
+Section~\ref{sec:interface}, increasing all terms in a round
+linearly on $[0,1]$. Include colors of both the cells and the
+$h$ boxes so that neighborhoods of radius $b/5$ of cells of one
+color are disjoint and likewise neighborhoods of radius $h/5$
+of \emph{distinct} $h$ boxes of one color. The number of rounds
+is bounded absolutely. The strength added per cell is $O(b)$
+because terms lie near the tile edges. In the last two stages
+it is $O(B)$ per $B$ box, and in the last stage $O(h)$ per $h$
+box. Only these latter stages will require the respective
+larger-scale bounds.
+
+Use the exact gauge \eqref{eq:gauss} throughout. Suppress positive
+scalar normalizations, writing
+\[
+                 U_{\rm ex}\sqrt\rho=S V_{\rm ex}.
+\]
+For the left unitary $U_{\rm ex}$ we may restrict each real-time
+conjugation to its anchor ball of radius $\lfloor h/100\rfloor$.
+At operator-norm cost $e^{-10E}$ this follows from the single-ball
+bound, the kernel tails and unitarity, on choosing $K_h$ large.
+In each color round the result is a product of disjoint unitaries
+on enlarged $h$ boxes. Their generators are sums of polynomially
+many integrals of real-time conjugates of local terms, with local
+Hamiltonians affine in the round parameter. Section~\ref{sec:compile}
+therefore gives a circuit $U$ of depth $\poly(E)$ within $2e^{-10E}$
+of $U_{\rm ex}$. In applying that argument one may use a different
+ball Hamiltonian at every anchor and discretize the integral of each
+term separately. The sum of the analytic norm bounds only increases
+by a polynomial factor.
+
+For the right propagator, let $V_c$ retain the full support in the
+real-time conjugations but keep only $|u|\le c_B B$ in the outer
+integral of \eqref{eq:gauss}. Write $V_0$ for the same time cutoff
+with the additional restriction of each conjugation to the anchor
+ball of radius $\lfloor b/100\rfloor$. The resulting $V_0$ consists
+of boundedly many layers of gates of diameter $O(b)$ with norms
+and inverse norms at most $e^{C b}$. The constant $c_B>0$ will
+be sufficiently small. We show
+\begin{equation}\label{eq:finecap}
+             \|V_{\rm ex}^{-1}V_c-\Id\|\le e^{-10E},
+                          \qquad V_c=V_0 W .
+\end{equation}
+The second equality defines $W$. We need a local expansion of $W$.
+It would be too expensive to approximate $W$ by the identity in
+operator norm.
+
+\subsection{Local expansion of the right error}
+
+The following cost counts occurrences with multiplicity. Arbitrarily
+large fixed constants in the decay estimates are obtained before
+choosing $K_B,K_*$ and the lower threshold on $E$. In particular the
+geometric constants do not grow with an inverse time cutoff.
+
+\begin{lemma}\label{lem:fineatoms}
+For any required sufficiently large fixed $M$, $W$ has the ordered
+exponential expansion generated by a sum or integral of terms
+$w_\alpha Y_\alpha$, $w_\alpha\ge0$, $\|Y_\alpha\|\le1$.
+Each term has a connected footprint $P_\alpha$ in cells and
+a cost $d_\alpha\ge b$, with
+\begin{align}
+  |P_\alpha|&\le C \ell d_\alpha,\qquad
+ \sup_i\ \int\sum_{\alpha:\,i\in P_\alpha}
+        w_\alpha e^{M d_\alpha}\,\dd t\le e^{-b}.          \label{eq:finecount}
+\end{align}
+Here $t$ ranges over the rounds and the sum includes integration
+of any continuous labels. The support is contained in the footprint.
+Each $Y_\alpha$ is a sum of at most $\exp(C d_\alpha/b)$ terms,
+with sum of absolute scalar coefficients at most $\exp(C \ell b d_\alpha)$.
+Apart from scalars a term consists of
+\begin{itemize}
+\item conjugation of one bounded-support contraction by real-time
+evolution for $|v|\le C B$ under a restriction of a bounded-strength
+finite-range Hamiltonian,
+\item multiplication on the two sides by gates from a bounded number
+of layers of $V_0$ or their inverses, including partial rounds.
+\end{itemize}
+All these operations can be restricted to the footprint. The norm
+bounds on the gates are as just stated. The lemma holds also for
+any subinterval of the schedule, using its own terminal point.
+\end{lemma}
+
+\begin{proof}
+Let $F_c,F_0$ be the right generators and write $V_0(t,t_f)$ for
+the propagator from $t$ to the final time. The insertions in the
+ordered expansion for $W$ are
+\begin{equation}\label{eq:fineinsert}
+           V_0(t,t_f)^{-1}\big(F_c(t)-F_0(t)\big)V_0(t,t_f).
+\end{equation}
+Indeed insert the differences at their times in the expansion
+about the $V_0$ evolution, then remove the full $V_0$ on the left.
+
+We recall a consequence of the alternating sum over boxes in
+Lemma~\ref{lem:orderproduct}. Take a local operator of norm one and
+boxes of side lengths in $[l,2l]$. In a real-time conjugation, for
+each retained list of boxes keep only the Hamiltonian terms
+contained in their union. Set the initial operator to zero unless
+its support is retained. For the difference between this rule
+and the same rule with an additional anchor-ball restriction of
+radius $\lfloor l/100\rfloor$, the alternating sum over the subsets
+of $D$ has norm at most
+\begin{equation}\label{eq:finemob}
+                  e^{-N l|D|}\qquad (|v|\le c_N l)
+\end{equation}
+for any fixed $N$, with $c_N$ sufficiently small and $l$ large.
+For either conjugation separately this holds for $|D|$ above
+an absolute constant. All contributing lists are connected and
+contain the anchor. To verify the estimate without a tensor norm,
+select at least $c|D|$ separated cores when $|D|$ exceeds that
+constant. Use the collar argument in Lemma~\ref{lem:orderproduct}
+with no extra disjoint cut. Each perimeter generator difference
+can have norm at most $e^{-N' l}$ for any fixed $N'$ after decreasing
+$c_N$, by the variable-exponent finite-range commutator bound.
+The ordered series needs every selected difference. The resulting
+bound $e^{C|D|}(\exp(C l e^{-N'l})-1)^{c|D|}$ gives
+\eqref{eq:finemob}. For bounded $|D|$ in the difference, apply the
+single-ball bound with the same omissions in each summand.
+The proof allows an additional ball restriction of any radius
+in the separate-conjugation estimate at large $|D|$.
+
+For $|u|\le c_b b$ use \eqref{eq:finemob} on the cells, with
+$d_\alpha=b|D|$. Conjugation by the suffix in
+\eqref{eq:fineinsert} only enlarges the list by a bounded number of
+cell layers, and costs at most $e^{C d_\alpha}$ in norm. For
+$c_b b<|u|\le c_B B$ use the $B$ boxes, now with $d_\alpha=B|D|$.
+After the first stage the suffix cost is at most $e^{C B |D|}$
+by its strength on these boxes. For bounded $|D|$ use also the
+kernel mass, including the length of the inner integral, of at
+most $C\exp(-c\exp(c_b b))$. This beats $e^{-N B}$ for every fixed
+$N$. During the first stage the Hamiltonian does not join distinct
+$B$ boxes. Take a single such box and use this kernel mass directly.
+The cost through its suffix can now be $e^{C B^2/b}$, which is
+absorbed by the same bound. The footprint is in each case the list
+of boxes with a fixed enlargement in cell units. A $B$ box
+has $O(B^2/b^2)=O(\ell B)$ cells. Take $K_*$ large enough that $\exp(c_b b)\ge B^4$.
+
+For precision about the scalar coefficients, keep the conjugated
+alternating sum at fixed real times as one operator. In the small
+time case divide it by $e^{-N_1d_\alpha}$ with $N_1>M+10$, using
+\eqref{eq:finemob} at a still larger rate. Do this likewise for
+the large lists in the second time range. For bounded lists in
+that range divide by an upper bound $e^{C \ell b d_\alpha}$ on the
+conjugated norm and use the kernel mass in the weight instead.
+Absorb the scalar phase of the integrated generator into the operator.
+Each alternating sum uses at most $2^{|D|+1}$ real-time expressions.
+This gives the term and coefficient counts. For a list of size $k$
+containing or coming within a bounded cell distance of a prescribed
+cell there are at most $C^k$ choices, up to a fixed factor. The anchor
+strengths in it are at most polynomial in $B,k$ and the kernels have
+bounded absolute mass with the inner integral length included.
+These counts give \eqref{eq:finecount} by choosing the decay
+rates with slack. They can also be used with an extra fixed
+enlargement of every footprint.
+\end{proof}
+
+\subsection{The discarded large times}
+
+We verify the first assertion of \eqref{eq:finecap}. One useful
+observation is that throughout stage three, conjugating a contraction
+on $k$ of the $h$ boxes through any subinterval of $V_c$ or its
+inverse costs at most $e^{C h k}$. We give details because
+counting every cell in a box in the error bound would give
+a much worse exponent.
+
+First, the bounded layers of $V_0$ at this stage give this cost
+by their strength near the $h$ grid. On the footprint of an
+additional insertion of cost $d_\alpha$ their extra cost is at
+most $e^{C d_\alpha}$. Indeed the coarse grid contributes strength
+$O(b)$ per cell and $O(B)$ per $B$ box, including a fixed cell
+enlargement. For the ordered exponential of
+Lemma~\ref{lem:fineatoms}, expand the conjugation in nested
+commutators. In absolute value an occurrence has weight $2w_\alpha$.
+Include $e^{C d_\alpha}$ in the occurrence weight should the
+$V_0$ conjugation come last. Every contributing component of the
+overlap graph of occurrences must meet the initial support,
+enlarged by a bounded number of cell layers if needed.
+
+Here is the counting rule used both now and below. Regard
+occurrences as labeled with their times, using their integrated
+positive weights. Summing on the full time cube and dividing by
+the factorial gives the ordered integral when the integrand is
+sorted by time. Ties have zero measure. A connected collection
+can be overcounted by rooted trees of overlaps. If $T_n$ is the
+largest weighted sum at a prescribed cell of trees rooted at
+an occurrence covering it, up to height $n$, the next bound is
+\[
+ T_{n+1}\le\sup_i\int\sum_{\alpha:\,i\in P_\alpha}
+       2w_\alpha e^{C d_\alpha}
+                    \exp(|P_\alpha|T_n)\,\dd t .
+\]
+Unordered children give the factorial in the exponential.
+Equivalently one can partition the labels among the child trees
+using multinomial coefficients and cancel the factorials. Dropping
+the other overlap restrictions only increases the bound.
+By \eqref{eq:finecount}, with $M$ large, starting at zero gives
+$T_n\le e^{-b/2}$, since $|P_\alpha|e^{-b/2}\le C\ell d_\alpha e^{-b/2}\le d_\alpha$. For collections meeting the initial support
+one can start each component at a meeting occurrence and sum
+the components by another exponential. The total weight of
+possible roots including their descendants is at most $C h k$.
+Indeed the proof of \eqref{eq:finecount} bounds the sum per
+anchor by a constant times its strength, even including
+$e^{c d_\alpha}$ with any one prescribed additional fixed $c$.
+The diameter of the footprint is at most $C d_\alpha$ in site
+distance. In stage three the anchors all lie next to $h$ grid
+lines. Within distance $l$ of $k$ boxes their strength is at
+most $C k h (1+l)^2$. Sum with the extra exponential decay in
+the distance. This proves the observation and works in either
+order of conjugation.
+
+In stages one and two, a discarded summand with $|u|>c_B B$
+is supported on one $h$ box. Before reaching stage three, its
+conjugation cost is at most $e^{C h^2}$ by the total generator
+strength there. In stage three itself, up to $|u|\le c_h h$,
+use the alternating sums over $h$ boxes. With $c_h$ small the
+bound on large lists is $e^{-N h k}$ times the initial strength
+for arbitrarily large fixed $N$, as in \eqref{eq:finemob}.
+For bounded lists use the kernel tail for $|u|>c_B B$,
+which is at most $C\exp(-c\exp(c_B B))$ including the inner
+length. Choose $K_B$ so that this even beats $e^{-h^3}$.
+Beyond $c_h h$, the same kernel bound with $c_h h$ in place
+of $c_B B$ beats $e^{-C L^2}$ for arbitrarily large fixed $C$,
+on increasing $K_h$. A global conjugation bound $e^{C L^2}$
+suffices on this tail. The $C^k$ connected lists per anchor
+at cardinality $k$ and $O(L^2)$ total anchor strength are
+absorbed in the bounds. These estimates are for conjugations
+through the remaining suffix of $V_c$. In particular for an
+early discarded summand the conjugation in its own $h$ box
+precedes the estimate for stage three.
+
+It follows that the integral of the norm of the discarded
+generator conjugated as in \eqref{eq:fineinsert}, now about $V_c$,
+is at most $e^{-12E}$. The ordered series for $V_c^{-1}V_{\rm ex}$
+and inversion give \eqref{eq:finecap}. The choices of small time
+constants use only the strength bounds, the desired fixed
+decay rates and the fixed geometrical enlargements. One can
+make the length constants $K_h,K_B,K_*$ large afterwards.
+Consequently to trace-norm error $O(e^{-10E})$ we can work with
+\begin{equation}\label{eq:finebase}
+                 S V_0 W W^\dagger V_0^\dagger S
+\end{equation}
+normalized by its trace, and undo the fixed left unitary at the
+end. Indeed right multiplication of the exact amplitude by
+$\Id+O(e^{-10E})$ changes its Gram matrix on the left in
+relative positive order by $O(e^{-10E})$.
+
+\subsection{A positive expansion and its probability bounds}
+
+We turn the ordered series into a positive mixture. We give the
+details for continuous labels. All the bounds concern finite
+lattices. Absolute convergence before regrouping follows from
+finite integrated total weight.
+
+Use the ordered list for $W$ followed by the reversed adjoint
+list for $W^\dagger$, marking the two parts of the time interval.
+Form components of overlapping footprints in the full list.
+A component $P$ carries the word $Y_P$ in the time order of
+its occurrences, the footprint given by their union and the cost
+$d_P=\sum_{\alpha\in P}d_\alpha$. Distinct components have disjoint
+footprints. The measure of a single component is the product of
+the occurrence weights with the factorial convention above,
+restricted to connected lists. Denote this measure by $\dd m(P)$.
+The ordered series is exactly the integral over collections of
+components on disjoint footprints, of the product of their words.
+In fact sorting inside each component suffices since operators
+from different components commute, and the multinomial count of
+interleavings cancels the factorials. Reversal and adjunction of
+one component preserve its measure and its footprint. Thus we
+can replace its word by $H_P=(Y_P+Y_P^\dagger)/2$ separately in
+every component. For any required fixed $M'$ the counting rule
+in the previous subsection, with suitable $M$, gives
+\begin{equation}\label{eq:finegasbound}
+       \sup_i \int_{P:\,i\in P}e^{M'd_P}\,\dd m(P)\le e^{-b/2}.
+\end{equation}
+In this formula $i\in P$ refers to the footprint.
+
+Use the identity
+\[
+      H_P=e^{d_P}(N_P-\Id),\qquad
+                 N_P=\Id+e^{-d_P}H_P .
+\]
+For a set $D$ of cells let $Z_D$ be the scalar sum over disjoint
+components inside $D$ with activities $-e^{d_P}\dd m(P)$.
+As in \eqref{eq:secinv}, these sums are positive, with
+$Z_{D\setminus D'}/Z_D\le\exp(\delta |D'|)$, with $\delta=e^{-b/4}$, for $D'\subseteq D$.
+For example, separate the term omitting a specified cell $i$
+from the terms with one component there. Divide by $Z_{D\setminus
+\{i\}}$ and use the induction bound on the remaining ratios.
+The subtracted quantity is at most
+$\int_{P\ni i} e^{d_P+\delta|P|}\dd m(P)\le e^{-b/2}$ since
+$|P|\le C\ell d_P$ and $\delta\ell=o(1)$. This proves the assertions by induction.
+
+It follows by expanding the differences that $W W^\dagger$ is
+a positive integral of products $\prod_{P\in\mathcal D}N_P$ on
+disjoint footprints. With $D_*$ the full cell set, the coefficient
+measure on the selected list is
+\[
+     Z_{D_*\setminus\cup_{P\in\mathcal D}P}
+                  \prod_{P\in\mathcal D} e^{d_P}\dd m(P),
+\]
+with the ordinary factorial for an unordered list. Call the
+selected components marks. Under \emph{any} nonzero positive
+functional applied to this expansion, the factorial moments of
+the marked process are bounded by products of the measure
+\begin{equation}\label{eq:fineprob}
+                    2 e^{d_P+\delta|P|}\dd m(P).
+\end{equation}
+More precisely, the expected sum of a nonnegative function over
+ordered distinct $j$-tuples of marks is at most its integral
+against the $j$-fold product of \eqref{eq:fineprob}. For the
+proof remove the designated marks from each summand. The scalar
+ratio is bounded by the induction just proved, and removing a
+positive factor $N_P\preceq2\Id$ on a disjoint support costs
+at most two under the functional. The factorial counts give
+the claim after summing the remaining configurations. We shall
+use this with the functional $X\mapsto\tr(S^2 V_0 X V_0^\dagger)$.
+
+\subsection{Dividing the remaining circuit into components}
+
+Condition on the marks. Put $N=\prod_{P\in\mathcal D}N_P$.
+All the gates of $V_0$ are confined to width $O(b)$ about
+the grid of tile boundaries. We use the transverse cuts
+of Section~\ref{sec:sections} in a middle interval of length
+$a/30$ on each edge of this grid. Increase the fixed $A$ so
+that the $C b$ neighborhoods of those intervals are disjoint
+and avoid all junctions and other grid lines. Here and in this
+paragraph $C$ covers the deterministic cones from all color
+rounds. If the neighborhood of the interval meets a mark,
+make the edge ineligible. On eligible edges propose cuts at
+the fixed spacing of that section, stopping at the first
+success on each edge.
+
+For clarity, all estimates needed for the proposals are uniform
+as $b$ grows. The evolution $V_0$ uses anchor balls of radius
+$b/100$ with the kernel in \eqref{eq:gauss} shortened in time.
+The local changes in \eqref{eq:secratio}--\eqref{eq:secmoment}
+use only a bounded number of color rounds on a straight line
+inside the enlarged interval. Their bounds follow there with
+$b$ in place of $s$, since the absolute kernel and its tails
+are no larger, and the local Hamiltonian and differentiated
+terms have the same strength bounds. The construction of
+\eqref{eq:secZ} and \eqref{eq:secpositive} thus applies with
+a fixed proposal weight. It applies also on replacing $B_J$
+in \eqref{eq:secZ} by
+\[
+                    V_0^J N (V_0^J)^\dagger ,
+\]
+where the superscript means that the cuts of $J$ have been
+made. Indeed all ratios $(V_0^J)^{-1}V_0^{J\cup D}$ used in
+the conjugated sum lie in the eligible neighborhoods. They
+commute with $N$ and the new conjugated sum is the old one
+times $N$. In particular for any prescribed $l$ eligible edges
+the conditional probability that none has a success is at
+most $e^{-c b l}$, using successive conditioning under the
+positive functional given by $S^2$. This holds for the actual
+normalization of \eqref{eq:finebase}.
+
+For each final list the matrix between the two $S$ factors is,
+up to a scalar,
+\begin{equation}\label{eq:fineM}
+       M_* M_*^\dagger,\qquad
+       M_*= V_0^J D\prod_{P\in\mathcal D} N_P^{1/2}.
+\end{equation}
+Here $D$ is a product of gates in the disjoint midpoint
+neighborhoods, with norms and inverse norms at most $e^{C b}$.
+To see this take the positive square root of the conjugated
+failure sum in each interval. Ratios for the different intervals
+have disjoint supports and depend only on data in their own
+neighborhoods. Within an interval with a success the two sides
+can be kept separate. The cuts delete the crossing terms in
+the generators and in all their real-time data, so the ratio for
+extra deletions on one side acts on that side. The norm bounds
+for the failure sum and its inverse follow from the one-site
+ratios \eqref{eq:secinv} and their forward versions on $O(b)$
+axis sites. Equivalently for the lower bound one can use the
+same recursion on each side with the axial footprints clipped
+at the cut, as in Section~\ref{sec:sources}. The upper bound also
+follows immediately by summing the norm bounds on products of
+the single-cut ratios. This proves \eqref{eq:fineM}.
+
+We specify the components on which $M_*$ acts. Take the grid
+vertices and join the two endpoints of each edge without a
+success, including ineligible edges. For every mark, also join
+all corners of the tiles meeting its footprint, and a fixed
+number of neighboring tile layers. Use grid edges for these
+extra connections. We can equivalently declare all those
+edges ineligible before the tests. Indeed a mark has connected
+footprint, and $O(\ell d_P)$ grid edges suffice, including every
+edge initially excluded by that mark. This assignment gives
+a connected grid set for each mark, with each of its enlarged
+tiles assigned to one component. The tube portions run from a
+vertex to the success on each cut edge, and along whole uncut
+edges. By the support splitting at a success, every gate can
+be restricted separately to these portions. The resulting
+factors on different components have disjoint site sets. A
+gate split by a cut has independent generators on its two
+pieces, with the same norm bounds by total strength.
+Also assign to a component the sites of its marks outside the
+tube. Unused sites need only product basis states. Thus a component
+with $n$ vertices uses at most $C n$ tiles, $C b^2 n$ sites,
+and a diameter at most $C b n$. Its local gates from $V_0^J,D$
+have total logarithmic norm and inverse norm bounds $C b n$.
+In fact there are boundedly many gates per tile, grouping the
+midpoint factors as above.
+
+We claim that, except for probability $e^{-9E}$, every component
+satisfies
+\begin{equation}\label{eq:finecomp}
+           n/\ell+\sum_{P\ {\rm assigned}}d_P\le C_0 E .
+\end{equation}
+To verify this, use a graph of objects on the vertex grid. One
+object is a mark with its assigned connected set, of size
+at most $C\ell d_P$, and cost $d_P$. Another is an eligible
+edge without success, with its two endpoints and cost $b$.
+Join objects meeting at a vertex. By the conditional failure
+bound and \eqref{eq:fineprob}, joint inclusion of any list of
+distinct objects is bounded, in the factorial moment sense, by
+the product of their weights. For marks take \eqref{eq:fineprob}
+and for edges take $e^{-c b}$. Indeed one can first condition on
+the marks, using zero for any requested failed eligible edge
+which is ineligible. For any fixed vertex, the sum or integral of
+these weights over objects covering it, multiplied by
+$e^{c_3 d}$ for the object's cost $d$, is at most $e^{-c_4 b}$
+for some $c_3,c_4>0$. Use \eqref{eq:finegasbound} on the bounded
+number of cells in the fixed tile neighborhood of the vertex.
+Apply the rooted-tree count above with these weights and vertex
+sets. At a node of cost $d$ the child sum costs at most
+$\exp(C\ell d\, e^{-c_4 b/2})\le\exp(c_3 d/2)$, taking $K_*$
+large enough that $\ell e^{-c_4 b/2}=o(1)$. Induction therefore
+bounds the expected count of connected subcollections rooted
+at the vertex and weighted by the exponential of $c_3/2$ times
+their total cost by one. This overcounts actual connected
+subcollections by using all spanning trees. A component with
+at least one object has $n$ at most $C\ell$ times its total
+cost, and isolated vertices cost only one vertex. An exponential
+tail and a sum over at most $L^2$ vertices give \eqref{eq:finecomp}.
+This argument does not assume independence of the marks or cut
+outcomes under the thermal weights.
+
+\subsection{Approximation in operator norm on one component}
+
+A retained component can have $O(E\log E)$ sites. We need an
+operator approximation that remains accurate in the presence
+of the thermal filters outside its definition. We describe the
+details for a component of \eqref{eq:fineM}, using $M_*$ also for
+its restriction. The cost bound \eqref{eq:finecomp} implies
+\begin{equation}\label{eq:finecond}
+                 \|M_*\|+\|M_*^{-1}\|\le e^{C \ell b E}.
+\end{equation}
+
+We will use tensor expansions on many parts simultaneously.
+For a partition of the component into pieces, call
+$\sum_j\big(\prod_l\|X_{j,l}\|\big)^p$ the $p$-sum of an expansion
+$\sum_j\bigotimes_l X_{j,l}$. Include scalar coefficients in one
+of the matrices. These sums are submultiplicative for the
+product expansion, and add under concatenation of lists.
+An arbitrary gate of norm $u$ on $k$ sites has a $p$-sum at most
+$u^p e^{C k}$, by expanding in matrix units. If its support lies
+in one part just use $u^p$.
+
+We record a second bound, for a real-time evolution on a list of
+sites, with Hamiltonian of fixed range and strength. If $m$ terms
+cross between parts, then for $0<p\le1/2$ a $p$-sum bounded by
+\begin{equation}\label{eq:finep}
+               \exp\!\left(C(1+|v|)e^{C/p}m\right)
+\end{equation}
+suffices at time $v$. This is the expansion of
+Lemma~\ref{lem:tail} with imaginary arguments in the exponentials.
+Remove all terms crossing parts. On short intervals of duration
+at most $c e^{-C/p}$, expand the product of the inverse evolution
+with these terms removed and the full evolution. As there,
+only connected components meeting a crossing term survive.
+Products of matrix units work over all parts at once and still
+cost at most $e^{C k}$ on $k$ sites. The inverse-free remaining
+evolution with crossings removed is a product of unitaries across
+all parts, of cost one. Subdivide and multiply to obtain
+\eqref{eq:finep}. Terms of either sign and arbitrary omissions
+in the Hamiltonian give the same bound. For a conjugation of an
+initial local contraction use two such expansions and an additional
+constant factor.
+
+Partition the torus into rectangles of side lengths between
+$u=\lceil E^{1/4}\rceil$ and $2u$, with a common random translation
+of the entire grid. Intersect with the sites of the given component
+to define its parts. We may choose the partition independently
+for every component. Call a cell close to the partition if it
+is within $C_2 b$ of one of the dividing lines. Include both
+sides of the lines and choose $C_2$ to cover the fixed-radius
+gate cones in cell units. The probability for a specified cell
+to be close is at most $C b/u$ by translation. Define $r_0$
+to count the close cells in the tiles of the component and define
+\[
+      r_P=\sum_{\alpha\ {\rm in}\ P}
+           |\{i\in P_\alpha:\ i\text{ is close}\}|.
+\]
+The latter counts each occurrence, including repeated visits
+to a cell in different occurrences. By \eqref{eq:finecomp}
+and $|P_\alpha|\le C \ell d_\alpha$, we can choose the translation so that
+\begin{equation}\label{eq:finepartition}
+              r_0+\sum_P r_P \le C\ell b E/u\le E^{4/5}
+\end{equation}
+for all sufficiently large $E$. If a footprint uses extra cells
+beyond the operator's strict support, count those cells in $r_P$
+as well. All sites of every footprint may be assigned to its
+component for this purpose, since distinct marks have disjoint
+footprints and the assignment joins the surrounding tiles.
+
+Separate the marks with $r_P>E^{-1/16}d_P$. Their total cost
+is at most $E^{4/5+1/16}$. For these marks simply expand the
+whole square roots in matrix units. Each footprint has at most
+$C \ell b^2 d_P$ sites, so the sum of the logarithms of these $p$-sum
+bounds is at most $C \ell b^2 E^{4/5+1/16}$. The same procedure
+for gates of $V_0^J,D$ crossing the partition costs $C b^2 r_0$
+in the logarithm, in addition to $p C \ell b E$ for all gate norms.
+
+For the other marks take the binomial series in
+$e^{-d_P}H_P$ of their respective square roots. In the product
+keep only terms with
+\begin{equation}\label{eq:finepower}
+                 \sum_P k_P d_P\le K_0 E ,
+\end{equation}
+where $k_P$ is the selected power and $K_0$ a large fixed
+constant. This simultaneous truncation is performed \emph{before}
+the remaining gates are applied. Its operator norm error on that
+product of roots is bounded by
+\[
+          e^{-K_0 E/2}\prod_P(1-e^{-d_P/2})^{-1}
+                   \le e^{-K_0 E/2+o(E)} .
+\]
+The inverse of the product has norm at most $e^{o(E)}$ by
+$d_P\ge b$ and \eqref{eq:finecomp}. Thus the change in the
+amplitude is right multiplication by $\Id+O(e^{-20E})$ for
+a suitable $K_0$. In particular the corresponding positive
+order comparison for the Gram matrix survives all the other
+gates. The new amplitude still satisfies \eqref{eq:finecond}
+after increasing its constant.
+
+Choose $p=K_p/\log E$ with sufficiently large fixed $K_p$.
+We show that the new amplitude has an expansion with $p$-sum
+at most
+\begin{equation}\label{eq:finepsum}
+                       \exp(C E/b).
+\end{equation}
+There are at most $C E/b$ powers in \eqref{eq:finepower} counting
+multiplicity, and at most $C E/b$ available marks. The number
+of power lists is therefore at most $\exp(C E/b)$ by the
+binomial bound for weak compositions. Each $H_P$ uses two
+orientations. On expanding the atoms of the words in these
+powers by Lemma~\ref{lem:fineatoms}, the additional count is
+again at most $\exp(C E/b)$, with scalar coefficients bounded
+by $\exp(C \ell b E)$. In any such list the total number of close-cell
+occurrences is at most
+\[
+                        \sum_P k_P r_P\le K_0 E^{1-1/16}.
+\]
+Thus in all the real-time evolutions in that list the total
+number of crossing terms counted with multiplicity is at most
+$C b^2 E^{1-1/16}$. Every such term meets a close cell and there
+are at most $C b^2$ Hamiltonian terms meeting a cell. Similarly
+the additional $V_0$ gates in the conjugations need matrix-unit
+expansions only at a cost of $C b^2 E^{1-1/16}$ in the logarithm,
+apart from the norms. All occurrences of those gates have total
+logarithmic norm cost at most $C \ell b E$ by the footprint bound.
+The bounded-support initial contractions cost at most $C E/b$
+in the logarithm. Combining \eqref{eq:finep} with $|v|\le C B$
+and the preceding estimates, the logarithm of the $p$-sum is at most
+\[
+         C E/b+C p \ell b E+
+              C(1+B)b^2 e^{C/p}E^{1-1/16}.
+\]
+Take $K_p$ so large that $e^{C/p}\le E^{1/32}$ in this formula.
+Since $\ell b^2=\Theta(\log E)$ this proves \eqref{eq:finepsum}.
+The separation of the two types of marks in \eqref{eq:finepartition}
+ensures that the same spatial partition works for every power list.
+
+Keep the $D_0=\lceil\exp(C_3 E/b)\rceil$ terms with largest products
+of norms. The discarded norm sum is at most
+\[
+             \exp(C E/(b p))\,D_0^{1-1/p},
+\]
+as follows by sorting and integrating the power tail.
+By choosing $C_3$ sufficiently large it is at most $e^{-C_4 \ell b E}$
+for any desired fixed $C_4$. Use \eqref{eq:finecond} for the
+amplitude after the power truncation and choose $C_4$ large.
+This last truncation too is right multiplication by a matrix
+within $e^{-20 E}$ of identity. We have proved a relative
+positive order estimate for replacing $M_* M_*^\dagger$ by a
+Gram matrix $\widehat M\widehat M^\dagger$, where $\widehat M$ is
+a sum of $D_0$ tensor products over the chosen parts.
+
+\subsection{Normalization and preparation of the resulting sources}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finefilters}]
+Use the positive mixtures obtained from \eqref{eq:finebase} and
+\eqref{eq:fineM}. Discard the outcomes violating
+\eqref{eq:finecomp}, with their weights after applying $S$.
+This changes the normalized state by at most $e^{-9E}$ in trace
+distance. Replace the amplitudes on the components by the
+tensor sums just constructed. Relative upper and lower bounds
+multiply under tensor products, so with at most $L^2$ components
+the cost in relative order is $O(L^2 e^{-20E})$.
+The inequalities hold after congruence by $S$ and positive
+summation over outcomes. Scalar normalization increases this
+error by at most a constant factor. This comparison avoids paying
+the condition number of $S$, including when a single component
+visits many tiles.
+
+Expand the input identity of each $\widehat M$ in a product basis.
+For a label $x$ the normalized vector of $\widehat M|x\rangle$
+has Schmidt rank at most $D_0$ at every cut between consecutive
+parts, in any ordering of the parts. Order the sites inside each
+part consecutively. A cut inside a part costs at most the
+additional factor $q^{4u^2}$ since the entire part has at most
+$4u^2$ sites. The resulting bond dimension is bounded by
+$\exp(C E/b)$. The Schmidt bases give an exact preparation:
+encode the right Schmidt label in the next
+$\lceil\log_q(D_0 q^{4u^2})\rceil$ unprepared sites, and at each
+step use the isometry from this label to the next physical output
+and the remaining label. If fewer sites remain use just their
+available dimension, which bounds the actual rank. Each isometry
+extends to a unitary on the label sites and at most one further
+site, of elementary gate cost $\exp(C E/b)$ by unitary synthesis
+\cite{Qudit}. The case $q=1$ is immediate. These sites all belong
+to the component. Routing through other sites can use swaps and
+their reversals, keeping their states intact. One can color the
+component neighborhoods of diameter $C \ell b E$ at polynomial cost
+in $E$, since the components have disjoint site sets. Their
+numbers of sites are polynomial in $E$, so the exact circuit
+depth, including routing, is at most \eqref{eq:finedepth}.
+
+Use the tensor product of those vectors for $\phi_z$, adding the
+product labels on unused sites. Give the labels their weights
+including the squared norms after $S$ has been applied.
+This yields \eqref{eq:finefinal} by the estimates above and
+\eqref{eq:finecap}. To pass from integrals to finite ensembles,
+the fixed-depth preparation circuits on each of the finitely
+many allowed support patterns form compact sets. The map
+taking their outputs through $S$ and normalizing is continuous
+since $S$ is invertible. The convex hull is compact in the
+finite-dimensional matrix space, and each point in it has a
+finite decomposition. One may also take the closed convex hull
+of the allowable outputs at the outset, without needing any
+particular measurable choice of the tensor approximations.
+Indeed a real linear test bounded by one has expectation at most
+its supremum on the allowed outputs plus the uniform trace error
+at each step. Integrating and separating from the compact convex
+set gives the same trace-distance conclusion.
+\end{proof}

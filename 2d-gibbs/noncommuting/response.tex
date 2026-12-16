@@ -1,0 +1,439 @@
+\section{A unitary path controlled by the response of the measured states}
+\label{sec:response}
+
+This section gives a sufficient condition directly for the depth
+in the question. It uses the freedom to choose measurements in a
+purification. The condition involves specific matrix elements of
+auxiliary positive operators. The operators, the test vectors and
+the measures in the condition are specified below. A spectral gap
+of the original Hamiltonian plays no role.
+
+\subsection{Branches and their local constraints}
+
+Use the scales and the construction of
+Section~\ref{sec:tileform}, with $L\ge C E$ and arbitrarily
+large internal precision exponents. In this section we use the
+\emph{opposite} marginal of the vector comparison giving
+\eqref{eq:tileinput}. Retain continuous time in each of the
+boundedly many rounds, with the initial time zero and final time
+$b=O(1)$. Let
+\[
+    G(t)=V(t)^\dagger,\qquad D(t)=\dot G(t)G(t)^{-1},
+    \qquad X(t)=D(t)+D(t)^\dagger,\qquad
+    Z(t)=\tfrac12(D(t)-D(t)^\dagger).
+\]
+Here $V'=V F$ is the restricted right evolution of that section.
+Thus $D=F^\dagger$ in the current round. In particular it is a
+sum of local terms, without any conjugations through previous
+rounds. Group by tile of the anchor, writing the corresponding
+sums as $D_j,X_j,Z_j$. In the graph of tiles these terms have
+bounded radius and norm $O(a)$.
+
+Let $T_v$ be a paired tree approximation to
+$e^{-H_v/2}/\sqrt{\tr e^{-H_v}}$ on tile $v$ as in
+Section~\ref{sec:denseoutcomes}. Use any resolution
+\[
+            \sum_z\lambda_z |b_z\rangle\langle b_z|=\Id,\qquad
+             b_z=\bigotimes_v b_{v,z}
+\]
+by unit vectors with the same tree rank requirement there and
+positive weights. This includes sequential choices in which
+measurements on earlier tiles determine the basis on later tiles.
+Put
+\begin{align*}
+ u_{v,z}&=T_v^\dagger b_{v,z}/\|T_v^\dagger b_{v,z}\|,
+ & \phi_z&=\bigotimes_v u_{v,z},\\
+ \psi_z(t)&=G(t)\phi_z/\|G(t)\phi_z\|,
+ & p_z&\propto\lambda_z\|G(b)\phi_z\|^2
+                        \prod_v\|T_v^\dagger b_{v,z}\|^2 .
+\end{align*}
+Drop the zero terms and normalize $\sum_z p_z=1$. Then
+\begin{equation}\label{eq:responseensemble}
+ \tfrac12\left\|\rho-\sum_z p_z|\psi_z(b)\rangle
+                   \langle\psi_z(b)|\right\|_1\le e^{-M E}
+\end{equation}
+for any required fixed $M$. Indeed the comparison of
+Lemma~\ref{lem:prefix} in the tile geometry compares the matrix
+$U^\dagger S V(b)$, in normalized Hilbert--Schmidt norm, with
+$\sqrt\rho$. Its right Gram matrix after replacing the local
+square roots by $T_v$ gives precisely the ensemble. To justify
+a replacement at $v$, in $V(b)$ temporarily remove the gates
+meeting $v$ and all their forward successors along overlapping
+supports. These gates can be moved together to the right end,
+by commuting disjoint gates. Their total strength is $O(a)$ since
+there are boundedly many rounds, the fine cells have size $O(s)$,
+and the relevant portion of the tile boundaries has length $O(a)$.
+Before reinstating them the matrix factors across $v$. Thus
+the relative Hilbert--Schmidt cost per replacement is at most
+$e^{C a}$ times the original local error. Telescope and normalize.
+No lower bound on the individual branch probabilities is needed.
+
+For a given $z$ restrict the tile space to its rim of width $C s$
+and the Schmidt support of $u_{v,z}$ in its interior. The rim
+includes the support of every gate touching the tile. Identify
+the interior support with a register on $o(E)$ sites, using a
+Schmidt basis. All evolutions and all the following constraints
+can be taken in these spaces. One may pad the register to a
+power of $q$ and define constraints on the padded space. This
+convention will be used throughout. For $q=1$ preparation is
+immediate. Define
+\begin{align}
+ Q_v(t)&=G(t)\big(\Id-|u_{v,z}\rangle\langle u_{v,z}|\big)G(t)^{-1},
+    & H_v^{\rm aux}(t)&=\Lambda^{-1}Q_v(t)^\dagger Q_v(t),
+ \label{eq:responseQ}\\
+ K_z(t)&=\sum_v H_v^{\rm aux}(t),
+    & \Pi_z(t)&=|\psi_z(t)\rangle\langle\psi_z(t)| .\nonumber
+\end{align}
+Identities are implicit off tile $v$ in the middle factor.
+Choose $\Lambda=e^{C a}$ large enough that every summand is
+a positive contraction. In computing $Q_v$ the gates cancel
+except for a bounded neighborhood of $v$ with total strength
+$O(a)$. Similarity by $G(t)$ gives
+$\ker K_z(t)=\C\psi_z(t)$ exactly, including at round endpoints.
+
+\begin{theorem}[Response criterion]\label{thm:response}
+Choose $0<\Delta\le1$ with $\log(1/\Delta)=o(E)$.
+There is a mixture of pure circuits on the given lattice of
+depth $\exp(o(E))$ whose trace distance to $\rho$ is at most
+\begin{equation}\label{eq:responsetest}
+ e^{-M E}+\sum_z p_z\min\left\{1,\,
+   \tfrac12\int_0^b\!
+    \|{\bf1}_{(0,\Delta)}(K_z(t))X(t)\psi_z(t)\|\,\dd t\right\}.
+\end{equation}
+All little-oh bounds on input ranks and cutoffs are uniform in
+the labels used. One can also use the following local variant.
+For each $j$ take a fixed window of radius at most $\exp(o(E))$
+tiles about $j$ and put $K_{z,j}$ equal to the sum of its
+constraints, retaining their full supports. In the integral in
+\eqref{eq:responsetest} one may replace the integrand by
+\begin{equation}\label{eq:responsetestlocal}
+ \sum_j\|{\bf1}_{[0,\Delta)}(K_{z,j})
+            (X_j-\langle X_j\rangle_{\psi_z})\psi_z\|.
+\end{equation}
+The zero eigenspaces enter the local version. For instance,
+if the sum of the weighted clipped integrals in either version
+is at most $\epsilon/2$, these are depth bounds for
+$D_\epsilon(\rho)$ itself.
+\end{theorem}
+
+\begin{proof}
+We first derive the estimate and then prove the gate count.
+The construction is a spectral filtering form of
+quasi-adiabatic continuation \cite{HW}. Write $K=K_z(t)$,
+$\psi=\psi_z(t)$ and $\Pi=\Pi_z(t)$. For $f(x)=\operatorname{erf}(\chi x)$
+and $\mathcal L_K(Y)=[K,Y]$ put
+\begin{equation}\label{eq:responseB}
+         B=Z+\tfrac12 f(\mathcal L_K)(X),\qquad
+                    \chi=\sqrt{M_1 E}/\Delta .
+\end{equation}
+This matrix is anti-Hermitian by oddness and reality of $f$.
+The derivative of the normalized vector and $K\psi=0$ give
+\begin{align*}
+ \dot\psi&=Z\psi+\tfrac12(\Id-\Pi)X\psi,\\
+ \dot\psi-B\psi&=\tfrac12(1-f(K))(\Id-\Pi)X\psi.
+\end{align*}
+The multiplier on $[\Delta,\infty)$ is at most $e^{-M_1 E}$.
+This part costs at most $C L^2 a e^{-M_1 E}$ after integration.
+Compare the two paths by unitarity starting from $\phi_z$.
+Vector distance bounds pure-state trace distance, which is
+also at most one. Average with the \emph{final} probabilities
+and use \eqref{eq:responseensemble}, increasing all internal
+exponents. For \eqref{eq:responsetestlocal} use
+$\sum_j f(\mathcal L_{K_{z,j}})(X_j)$ and the same calculation
+term by term, since $K_{z,j}\psi=0$. In either case the
+task that remains here is to compile the unitary path.
+
+\subhead{Local ingredients}
+In the rest of the proof let $P=\exp(o(E))$ majorize
+$E,\Delta^{-1}$, the allowed window radii, the tree ranks,
+$e^{C a}$ and the local implementation costs below. A fixed
+polynomial in $P$ is still $\exp(o(E))$. Within one round all
+summands $H_v^{\rm aux},X_j,Z_j$ extend analytically to disks
+about each real time of radius $1/P$ with norms at most $P$.
+For an adjoint use the analytic extension $A(\bar t)^\dagger$.
+In fact the restricted Hamiltonians in the real-time formulas
+have norm and derivative at most $\poly(E)$. A complex displacement
+of magnitude $1/\poly(E)$ in their interpolation parameter
+increases the bound for conjugation at frequency $w$ by at most
+$e^{|w|}$. This is integrable against the kernels following
+\eqref{eq:gauss}. Integrate the resulting analytic generators
+over the real interval and the short complex segment. The gates
+and inverses in each cancellation region have product of norm
+bounds at most $e^{C a}$.
+
+At any real time the individual matrices have unitary blocks
+at scale at most $P$ to operator error $e^{-M_2 E}$ before
+scaling, with $M_2$ arbitrarily large. Use \eqref{eq:Tsum}
+and the ordered integration there, separately in each fine cell
+and with reversed order and opposite sign for inverse evolutions.
+Multiply blocks with the counter of Lemma~\ref{lem:block}.
+The $O(a)$ total strength keeps the product of scales within
+$e^{C a}$. Reflections about $u_{v,z}$ use the preparation and
+its inverse on the compressed tile, and a phase on the all-zero
+input. These tree circuits exist by contracting the two
+tree expansions as in Section~\ref{sec:denseoutcomes}, then
+leaving the interior at the initial Schmidt split. They have
+$\exp(o(E))$ gates. Thus all the listed blocks can use
+$O(E\log^C E)+o(a^2)$ clean sites within a bounded number
+of tiles, besides the data. The data require only
+$O(a s)+o(E)$ sites per tile. These bounds leave a fraction
+tending to one available for work.
+
+We will use exponentials of anti-Hermitian blocks for real
+durations of magnitude $\poly(P)$. Split into $\poly(P)$
+steps so that the duration times the block scale is at most
+$1/2$. The Taylor sum up to degree $O(E)$ with a sufficiently
+large constant has error at most $e^{-M_2 E}$ and absolute
+weight sum at most two, using powers of the scaled block.
+Use the counter and controlled sums again, then part (ii)
+of Lemma~\ref{lem:block} for the resulting near-unitary.
+This costs $\poly(P)$ gates after increasing $P$ if necessary,
+with $\mathrm{polylog}(E)$ additional counter and control sites.
+Here and below the cost claim for precision also follows by
+taking the scale to be exactly two with zero padding. One
+amplification step takes a singular value $x$ to $3x-4x^3$,
+whose derivative vanishes at $1/2$. Thus amplitude outside
+the stipulated work state and the error on it can both be
+made at most $e^{-M_3 E}$ for any fixed required $M_3$.
+
+\subhead{Filtering in real time}
+Use the elementary integral
+\[
+       f(x)=\frac2\pi\int_0^\infty
+                e^{-u^2/(4\chi^2)}\frac{\sin(ux)}{u}\,\dd u .
+\]
+It follows by differentiation and the Gaussian transform.
+The sine of the commutator acting on $X_j$ is the difference
+of the two opposite real-time conjugations divided by $2i$.
+Take $T=C E/\Delta$. The upper tail in operator norm costs at
+most $C\|X_j\| e^{-T^2/(4\chi^2)}$ for large $E$. Drop
+$0\le u\le e^{-C' E}$ as well. Its cost is bounded by
+$e^{-C'E}\|[K,X_j]\|$ by integrating the derivative of the
+conjugations, and only boundedly many constraints enter this
+commutator.
+
+In the global version restrict $K$ for this term to centers at
+tile distance at most $C''(T+E)$ from $j$. The Lieb--Robinson
+bound \cite{LR,NS} gives an error for the conjugation at $u$
+bounded by $C\|X_j\|e^{C|u|-c C''(T+E)}$. Indeed the terms
+have bounded radius and bounded incidence with unit norm.
+One can integrate the commutator bound over deleted terms in
+Duhamel's formula, summing the spatial exponential with a
+fixed loss in the rate. These constants are independent of
+the tile dimensions. Denote the restricted sum by $K_j^*$,
+or take $K_j^*=K_{z,j}$ in the local version. In both cases
+the sum of its term norms is $\poly(P)$.
+
+Use a positive discrete measure matching the moments of
+$e^{-u^2/(4\chi^2)}\dd u/u$ on the remaining interval up to
+degree $C(T\|K_j^*\|+E)$, using an upper bound uniform in
+real $t$. Its total mass is $O(E+\log(2T))$ and we can take
+$\poly(P)$ nodes independent of $t$ by convexity. The Taylor
+remainder for the conjugations is bounded by the exponential
+series tail at $2T\|K_j^*\|$ times $\|X_j\|$. Thus the
+quadrature and the restrictions so far can cost at most
+$e^{-M_3 E}$ per $j$, with suitable constants.
+We now have an anti-Hermitian sum of terms such as
+\[
+      i c_{j,u}\,e^{iuK_j^*(t)} X_j(t)e^{-iuK_j^*(t)},
+                   \qquad c_{j,u}\in\R ,
+\]
+and the terms $Z_j$. Its support radius $R_*$, number of
+terms per tile and norm sums per tile are bounded by $\poly(P)$.
+There are analytic extensions with the same type of bounds
+to disks of radius $1/\poly(P)$ within each round, allowing
+extension past the endpoints by the formula of that round.
+Indeed shrink the disks by a polynomial factor using Cauchy's
+estimate so the variation in $K_j^*$ is at most $1/T$ there.
+For real $t$ a single exponential of a term at duration
+$\poly(P)$ has cost $\poly(P)$, using the block exponentials
+above and Lemma~\ref{lem:analytic} on the sum $iK_j^*$.
+Subdivide until the sum of norms times the duration is at most
+one. No work growing as the number of terms is needed.
+
+\subhead{Parallel simulation of the path}
+For clarity we detail why the volume of the whole torus does
+not multiply the depth. Partition the tiles into boxes of
+side in $[r,2r]$, with $r=\poly(P)$ chosen sufficiently large
+below. Use boundedly many colors so boxes of one color have
+disjoint enlargements by $5r$. For side lengths too small for
+this construction the entire grid has $\poly(P)$ tiles and
+one may simulate it as a single box. Assign a term by its
+center. Add the colors one at a time. If $Y_0$ is the evolution
+of all earlier colors and $Y$ includes the current color
+with generator $B_{\rm cur}$, then within one round starting
+at the identity
+\[
+          Y=Y_0 W,\qquad
+          W'=Y_0^\dagger B_{\rm cur}Y_0 W .
+\]
+For the summands in each current box replace $Y_0$ in this
+equation by its evolution from centers within distance $3r$
+of the box. The error per term is at most
+\[
+                   \poly(P)\exp\{\poly(P)-c r/(1+R_*)\}.
+\]
+To see this, use the commutator path bound with spatial weight
+$\exp(\dist/(1+R_*))$. The weighted interaction norm controlling
+time growth is bounded by a polynomial in $P$, since the
+number of overlapping terms and support sizes are polynomial
+and the weight per interaction is bounded. Integrate over the
+deleted centers and sum the remaining spatial tails, losing
+a fixed factor in the rate. Choose $r$ so the error is at most
+$e^{-M_3 E}$ and $r\ge 2R_*$. The approximate $W$ now
+factors over disjoint enlarged boxes.
+
+Each enlarged box contains $\poly(P)$ terms. The restricted
+$Y_0$ and its inverse extend with norm at most two to disks of
+radius $1/\poly(P)$ by integrating on a short complex segment
+from real time. Apply Lemma~\ref{lem:analytic} to the conjugated
+sum for $W$ after $\poly(P)$ subdivisions to meet the disk and
+norm hypotheses. For left equations one can apply the lemma to
+the inverse with a minus sign and reverse the circuit. Each
+factor uses a single term exponential conjugated by a restricted
+$Y_0$ evaluated at a real time. Simulate that restricted
+evolution directly by the same lemma on the original local sum.
+Consequently every box uses $\poly(P)$ gates at each color,
+up to further polynomial costs for swaps and reversing the
+swaps inside the enlarged box. Errors add by telescoping
+against ideal operations with the work initialized and returned.
+One has at most $L^2\poly(P)$ calls to absorb at the last level,
+so a sufficiently large fixed internal exponent suffices.
+
+Finally prepare the compressed product input, apply the path
+one round at a time and expand the Schmidt labels to their
+interiors by the remaining tree isometries. All temporary work
+used the unoccupied parts of the given tiles and is returned
+to zero in the comparison evolution. The resulting actual
+circuits are unitary on the original lattice. This proves
+the depth and accuracy assertions.
+\end{proof}
+
+\subsection{A sufficient test in weighted squares}
+
+Here is a more stringent test using only local spectra. It
+is a weighted version of the finite-size method for
+frustration-free systems. For general finite-size gap criteria
+see for example \cite{LL}. We give the short calculation for
+our choice of weights, allowing the summands to be arbitrary
+positive contractions of bounded radius, with no lower bound
+on their nonzero eigenvalues.
+
+\begin{corollary}\label{cor:responsewindows}
+Let $m\ge2$, $\log m=o(E)$, with both tile circumferences
+at least $4m$ and larger than a fixed multiple of the
+constraint radius. On a square of $m$ by $m$ centers let $f$
+be distance to its complement divided by $m$, extended by
+zero. For every translate $y$ put
+\[
+                 A_y(t)=\sum_v f(v-y) H_v^{\rm aux}(t).
+\]
+There is a fixed $C_0$ such that if every $A_y(t)$ has all
+its positive eigenvalues at least $C_0/m^2$ at all times,
+for a set of branches of total weight at least $1-\epsilon/2$,
+then $D_\epsilon(\rho)\le\exp(o(E))$. The test is required
+only on the union of the supports in the square.
+\end{corollary}
+\begin{proof}
+Write $H_v=H_v^{\rm aux}$ here, $w=\sum f^2\asymp m^2$,
+$w_r=\sum_x f(x)f(x+r)$ and $s_f=\sum f\asymp m^2$.
+Cauchy--Schwarz gives $w_r\le w$. For each displacement at
+which two supports might overlap,
+\[
+     w-w_r=\tfrac12\sum_x (f(x+r)-f(x))^2\le C
+\]
+by the Lipschitz bound. Expand
+\[
+      wK_z^2-\sum_y A_y^2
+           =\sum_{v,v'}(w-w_{v'-v})H_v H_{v'} .
+\]
+Disjoint supports give nonnegative terms. For overlapping
+pairs the two orders together are bounded below before
+weighting by $-H_v^2-H_{v'}^2\succeq-H_v-H_{v'}$.
+Bounded incidence gives a lower bound $-C_1 K_z$. Thus
+$w K_z^2\succeq (C_0s_f/m^2-C_1)K_z$. Choose $C_0$
+large enough for the parenthesis to exceed one. The
+first version of Theorem~\ref{thm:response} now applies
+with $\Delta$ a fixed small multiple of $m^{-2}$, discarding
+the exceptional weight.
+\end{proof}
+
+For a strict margin the hypothesis can be verified on a
+finite time mesh. The kernel of a positive weighted sum is
+the intersection of the kernels of the included constraints.
+On the full grid its dimension is constant by the common
+similarity in \eqref{eq:responseQ}. The same holds upon
+restricting to a fixed enlarged square containing the supports,
+by the tensor factor outside. The bounds on derivatives on
+each round and the eigenvalue perturbation inequality now
+suffice. None of these tests establishes the requisite estimate
+uniformly over the input Hamiltonians. In particular an
+unfortunate choice of the resolution can itself create
+slow modes.
+
+\subsection{Why the choice of resolution is essential}
+
+Here is a check of the response test. In fact one cannot require
+small response for every product basis, even at fixed target
+accuracy. Consider the dimensionless nearest-neighbor Hamiltonian
+$-\kappa\sum_{v\sim w} Z_vZ_w$ on qubits, with $\kappa$ a large
+fixed number. Use exact isolated square roots. They meet the tree
+rank requirements since only $O(a)$ diagonal bond factors cross
+any of the specified tree cuts, each of tensor rank at most two.
+Every boundary propagator in this example is the exact commuting
+exponential for its newly added terms, with exponent $-1/2$
+and the appropriate interpolation parameter. Indeed the
+multiplier $f$ in \eqref{eq:gauss} has $f(0)=-1/2$.
+
+In the spin basis every vector is fixed up to normalization
+and the response vanishes. In the transverse basis every
+final vector, up to a product of $Z$ signs, is
+\[
+        |\Psi\rangle=Z_{\rm cl}^{-1/2}\sum_{\sigma\in\{\pm1\}^{L^2}}
+          \exp\!\left(\tfrac{\kappa}{2}
+                  \sum_{v\sim w}\sigma_v\sigma_w\right)|\sigma\rangle ,
+\]
+where $Z_{\rm cl}$ normalizes the squared amplitudes.
+In all these vectors the expectation of $Z_v$ is zero and
+$\langle Z_v Z_w\rangle\ge 3/4$ even at distance $\lfloor L/2\rfloor$
+for sufficiently large $L$.
+
+We include a short verification of the last assertion. On the
+dual torus the disagreeing edges form an even graph of zero
+homology modulo two. Decompose it into simple cycles, splitting
+repeated vertices. A specified union of edge-disjoint cycles
+of zero total homology and total length $l$ occurs among the
+disagreeing edges with probability at most $e^{-2\kappa l}$.
+Indeed their union is the boundary of a set of faces modulo
+two, and flipping the corresponding spins is injective and
+removes those disagreements without changing any others. The
+boundary statement also follows by assigning each primal site
+the parity of the crossings along a path from a base point.
+This is well defined since elementary squares and both winding
+generators have zero crossing parity. If a cycle of nonzero
+homology occurs, some two or three such cycles in the decomposition
+sum to zero, since there are three nonzero classes. Each has
+length at least $L$. The sum of the above bounds for these
+choices tends to zero, since there are at most $C L^2 4^l$
+individual cycles of length $l$. The same estimate removes
+cycles of zero homology of length at least $L/4$. Otherwise
+a disagreement between $v$ and $w$ requires a short cycle
+enclosing one of them. Such a cycle lifts to a planar loop
+with a vertex within distance $C l$ of that site. The sum of
+its bounds is at most $C\sum_{l\ge4} l^2 4^l e^{-2\kappa l}$
+for the two sites together. This proves the claim by choosing
+$\kappa$ sufficiently large.
+
+Every pure circuit of depth $o(L)$ has a product marginal
+on these two sites. If its trace distance from the target
+branch were $d$, the two one-site expectations would have
+magnitude at most $2d$, and the two-site expectation would
+be at least $3/4-2d$. This implies $d\ge1/4$.
+The argument of Theorem~\ref{thm:response} bounds each
+individual vector error before averaging. Hence at
+$E=O(\log L)$, for the transverse resolution every clipped
+integral in \eqref{eq:responsetest} is at least $1/4-o(1)$
+for any allowed choice of cutoff. In particular a uniform
+gap test must fail for this resolution. The example concerns
+the intermediate pure states. Its Gibbs density itself is a
+mixture of depth-one product preparations.

@@ -1,0 +1,368 @@
+\section{Conditional mutual information across a processed strip}
+\label{sec:crossing}
+
+Here is an application of the relative estimates to a buffer with
+missing sites. A thin strip can run all the way between the two
+ends, with a quantum channel applied separately to each of its
+cells. In particular the strip may be erased. The estimate is for
+the ordinary conditional mutual information of the resulting mixed
+state. The price in length is larger than for a full partition.
+The basis in which the channels act is important.
+
+\begin{theorem}[Channel operations across the buffer]\label{thm:crossing}
+Fix $q,R,\theta$, a target exponent $M>0$ and a positive integer
+$k$. Use $E=\log(L/\epsilon)$, $h=K_h E$ and $s=K_s E/\log E$,
+rounding up, with sufficiently large fixed grid constants.
+Use the state $\nu$ of \eqref{eq:nucell}. Let $A,C$ consist of
+arbitrary sites in two disjoint vertical bands on the torus.
+Let $F$ be at most $k$ horizontal rows of \emph{fine cells}, at
+arbitrary heights, disjoint from $A,C$. On each cell in $F$ apply
+an arbitrary channel with a finite output, independently as a
+tensor product. Write $B$ for all the other sites and all channel
+outputs, apart from $A,C$. If both horizontal gaps between the bands
+have length at least
+\begin{equation}\label{eq:crosslen}
+                      m=\lceil\exp(C_0 s)\rceil,
+\end{equation}
+then, for sufficiently large $E$ and $C_0$,
+\begin{equation}\label{eq:crossing}
+                   I(A:C|B)\le e^{-M E}.
+\end{equation}
+The state $\nu$ works for all these choices. Its cell basis unitary
+$U$ has range $O(s)$ in a bounded number of layers, and
+$\|\nu-U\rho U^\dagger\|_1\le e^{-M E}$, with the exponent
+independently increasable. The conclusion \eqref{eq:crossing}
+holds for $U\rho U^\dagger$ as well, by adjusting the fixed constants.
+\end{theorem}
+
+The channel may be a trace, a measurement retaining a classical
+label, or an operation retaining quantum data. The theorem does
+not bound the worst conditional information at an arbitrarily rare
+measurement outcome. When the labels are retained in $B$, it
+controls the mean. For $E=O(\log L)$, $m=L^{o(1)}$.
+
+\subsection{A general geometry and the chain of losses}
+
+We prove a more flexible statement. Let $f$ be any real
+$1$-Lipschitz function on the lattice, nonpositive on the left
+part containing $A$. Use $n$ consecutive disjoint intervals of
+$f$-values, each of length $\ell=K E$, starting at zero, with
+$C$ to the right of these intervals. We may specify the left and
+right parts as unions of fine cells with clearance from the intervals
+of $Cs$ in $f$. Regions on which a channel is to act are disjoint
+unions of fine cells, with one channel per region. Group the regions
+into a left group, $n$ intermediate groups and a right group. The
+intermediate supports $H_i$ are in their respective intervals,
+allowing a fixed $O(s)$ overhang in $f$. The end groups are outside
+the intervals with the same overhang. Assume that each $H_i$ has
+at most $E^p$ cells, with $p$ fixed, and can be divided into three
+unions of channel regions $H_l,J_0,H_r$ such that, for $u$ the
+midpoint of its interval,
+\begin{equation}\label{eq:crossgeo}
+       f(H_l)\le u-b_1 s,\qquad f(H_r)\ge u+b_1 s,\qquad
+                          |J_0|_{\rm cells}\le k_0.
+\end{equation}
+The inequalities apply to every site of the sets. Require also
+$|f-u|\le\ell/8$ on $J_0$. Here $b_1$ is
+a sufficiently large fixed constant and $k_0$ is fixed. No bound
+on the number of cells in the end groups is needed. We assume
+$A,C$ are off the channels. Constants can depend on the fixed
+geometric parameters. It suffices that $n\ge e^{C_1 s}$ for
+sufficiently large $C_1$. For the two gaps in the theorem, take
+$f$ to be horizontal distance from a slightly enlarged band
+containing $A$, shifted by a fixed multiple of $s$. Use as many
+intervals as fit with the stated end clearance. Group cells by
+a representative coordinate. The two places at each level where
+the horizontal strips cross the gap use only $O(k(1+b_1))$ cells
+in the middle band of width $O(b_1s)$. This gives the general
+geometry with $C_0>C_1$ sufficiently large.
+
+The only initial information estimate we need is the full-partition
+bound for $\nu$. For any full partition $P,D,Q$ at separation
+$\dist(P,Q)\ge K' E$, this state has
+\begin{equation}\label{eq:crossfull}
+                    I(P:Q|D)_\nu\le e^{-M' E}
+\end{equation}
+for any required fixed $M'$ with $K'$ sufficiently large.
+Indeed factor the cell unitary as $U=U_D V_P V_Q$, dropping
+from $U_D$ the gates that meet $P$ or $Q$. The ratio
+$U_D^\dagger U$ factors into disjoint unitaries in their $Cs$
+neighborhoods by cancellation through the layers. The final
+unitary on $D$ has no effect. Enlarge $P,Q$ to those neighborhoods
+by the chain rule and use \eqref{eq:opCMI} for $\omega$.
+The same bound applies if channels operate on the enlarged ends
+and only parts of their respective outputs are used as the new
+ends, the other outputs being retained in the conditioning system
+or discarded. This follows by data processing on the ends and
+the chain rule. In particular, already processed cells may be
+included in the enlarged left end.
+
+Expand the target by the chain rule over individual sites $a$ of
+$A$. For one summand, the earlier sites are retained in the
+conditioning system and the later sites discarded. Process the
+left group initially. The right group can be kept unprocessed,
+adding the entire group to the right end, by data processing
+and the chain rule at the last step. Starting with all intermediate
+groups added to that same end, process them in order. The output
+of each joins the conditioning system. Sites of the buffer which
+are never processed stay in the conditioning system throughout.
+
+At step $i$ denote the state just before processing by
+$\tau$ on $a B H Q$, where $H=H_i$, $Q$ is the rest of the
+right end, and $B$ includes the previous outputs. These letters
+are local to the step. Put $\sigma=(\Id_a/q)\otimes\tr_a\tau$.
+The channel on $H$ has output $K_0=K_l K_J K_r$ for the three
+parts of \eqref{eq:crossgeo}. Use subscript $1$ for the two
+post-channel states and restrict outputs to the supports of
+images of faithful inputs. Thus all these matrices are faithful.
+Define
+\[
+ x_{i-1}=I(a:H Q|B)_\tau,\quad
+ x_i= I(a:Q|B K_0)_{\tau_1},\qquad z=x_{i-1}-x_i .
+\]
+We will prove, with any required fixed $M_1$,
+\begin{equation}\label{eq:stepclaim}
+              x_i\le e^{C_2 s}z+e^{-M_1 E}.
+\end{equation}
+Notice that $z\ge0$. In particular it is at least the difference
+of the two relative entropies of $\tau,\sigma$ and
+$\tau_1,\sigma_1$, since this difference equals
+$z-I(a:K_0|B)_{\tau_1}$.
+
+\subsection{Two approximations before the middle of a step}
+
+Use the variational expression of Section~\ref{sec:joint}.
+Write $X$ and $X_1$ for the maximizers at $t$ before and after
+the channel. Dilate the channel by a product isometry
+$V=V_l V_J V_r$ into its outputs and environments. Define
+\begin{align*}
+ d_t^2={}&t\|(X_1 V-V X)\sqrt\sigma\|_2^2
+               +\|(X_1^\dagger V-V X^\dagger)\sqrt\tau\|_2^2 .
+\end{align*}
+Expansion of the squares gives exactly
+$h_t(\tau,\sigma)-h_t(\tau_1,\sigma_1)$. In the cross terms use
+$\tau X+t X\sigma=\tau$ and $\tr\tau V^\dagger X_1 V=\tr\tau_1 X_1$.
+By the integral for relative entropy just used,
+\begin{equation}\label{eq:crossdt}
+                    \int_0^\infty d_t^2\,\frac{\dd t}{t}\le z .
+\end{equation}
+
+Let $X_0$ be the maximizer for the marginal before the channel
+restricted to the left through $f=u-\ell/4$, extended by identity.
+Use whole cells at this boundary and include all previous
+operations on the left. The sites already operated on, all sites
+of $A$ and the entire support of earlier erasures are separated
+from the discarded suffix by at least $\ell/5$ for large $E$.
+Thus by \eqref{eq:crossfull} and \eqref{eq:lossquad},
+\[
+            \int_0^\infty \|X-X_0\|_t^2\,\frac{\dd t}{t}
+                              \le e^{-M' E},
+\]
+where $\ell$ is large enough. In particular, setting
+\[
+ r_t^2=t\|(X_1 V-V X_0)\sqrt\sigma\|_2^2
+            +\|(X_1^\dagger V-V X_0^\dagger)\sqrt\tau\|_2^2 ,
+\]
+we have
+\begin{equation}\label{eq:crossrt}
+                 \int_0^\infty r_t^2\,\frac{\dd t}{t}
+                         \le 2z+2 e^{-M'E}.
+\end{equation}
+
+Write $W=V_J V_r$ and $\sigma_l=\cN_l(\sigma)$,
+$\tau_l=\cN_l(\tau)$, with $\cN_j$ the three channels.
+First project $V X_0$ onto all matrices of the form $Y V_l$ in
+the $\sigma$ weighted norm. Here $Y$ can be rectangular, with
+the output of $W$ including its environments, and acts trivially
+on the environment of $V_l$. The projection is $W D_0 V_l$ with
+\[
+                 D_0=\cN_l(X_0\sigma)\sigma_l^{-1}.
+\]
+Indeed the normal equation for $Y$ is
+$Y\sigma_l=W\cN_l(X_0\sigma)$, by tracing the environment
+of $V_l$. Apply the same prescription to $X_0^\dagger$ in
+the $\tau$ norm and take the adjoint of the resulting square
+matrix to get $F_0$. Since $X_1 W$ and $X_1^\dagger W$ are
+allowed rectangular matrices, orthogonal projection gives
+\begin{equation}\label{eq:crossproj}
+     t\|(X_1 W-W D_0)\sqrt{\sigma_l}\|_2^2+
+       \|(X_1^\dagger W-W F_0^\dagger)\sqrt{\tau_l}\|_2^2\le r_t^2 .
+\end{equation}
+
+Here are the support details. Take $S$ to be the cells of the
+left part through the boundary of $X_0$, enlarged by the supports
+of all earlier operations and $H_l$. Let $S_0$ be $S$ enlarged
+by a $C_3 s$ collar and rounded outwards, with $C_3$ large
+enough for the exact algebraic identity of $\nu$. To avoid any
+overlap with the projected region, in the general geometry take
+$J_0$ at distance greater than this collar from the left part
+through the boundary of $X_0$; it may touch $H_l$.
+Write $P=S$, $D=S_0\setminus S$, $R=S_0^c$. The identity
+$\nu=\nu_{P D}\nu_D^{-1}\nu_{D R}$ implies that after the CP
+operations on $P$ producing $\sigma$ and then applying $\cN_l$,
+the resulting matrix and the corresponding numerator with $X_0$
+inserted have the forms
+\[
+               B_1\nu_D^{-1}\nu_{D R},\qquad
+               B_2\nu_D^{-1}\nu_{D R}
+\]
+with $B_j$ supported on the outputs at $P$ and on $D$.
+Consequently their left ratio is supported on $S_0$. This is
+true also for $\tau$ and the adjoint construction.
+
+In particular neither matrix acts on $H_r$ or $Q$ for $b_1$
+large enough. They can act on part of the raw $J_0$.
+Use \eqref{eq:cellorder} on $\sigma_l,\tau_l$ to replace this
+register by the independent $\gamma_{J_0}$ in
+\eqref{eq:crossproj}, at cost $e^{C k_0 s}$. Now project
+$W D_0$ onto all $D W$ with $D$ acting on the channel outputs
+and all other physical systems, excluding environments. Since
+$D_0$ misses $H_r$ and $J_0$ is in product, the normal equation
+gives
+\[
+       D=\cN_J(D_0\gamma_{J_0})\,\cN_J(\gamma_{J_0})^{-1}
+\]
+with the identities on other systems implicit. In fact the
+remaining state factors on the right of the numerator and cancels
+against the inverse denominator, even if it is correlated with
+$H_r$. Do the same for $F_0^\dagger$ and take the adjoint to get
+$F$. The projection estimate and then \eqref{eq:cellorder} in
+the other direction show that
+\begin{equation}\label{eq:crossDF}
+ t\|(X_1-D)\sqrt{\sigma_1}\|_2^2+
+       \|(X_1^\dagger-F^\dagger)\sqrt{\tau_1}\|_2^2
+                                         \le e^{C s} r_t^2 .
+\end{equation}
+Both $D,F$ are supported on the surviving part of
+$S_0\setminus J_0$ and on $K_J$. No operator norm bound on
+these matrices has been used.
+
+\subsection{The two clearances}
+
+We explain how to use \eqref{eq:positive} twice. For the support
+bookkeeping use the original cells, keeping the output $K_J$
+as an auxiliary register. Set $P_0=S_0\setminus J_0$ and
+$T_0=H_r\cup Q$, with right-end supports rounded to whole cells.
+Rounding the end can be done at the start by enlarging the right
+end, since any extra conditioning sites can be put back there by
+the chain rule. Include in $P_0$ all previous operation inputs
+and $H_l$. Referring to these sets after the operations means
+using their output systems. The exceptional-distance condition
+\eqref{eq:exception} holds with room for an intermediate region.
+More explicitly,
+\begin{itemize}
+\item $\dist(P_0,T_0)\ge 4 b s$, by choosing $b_1$ sufficiently
+large relative to $b$ and the collar in $S_0$;
+\item all pairs of cells in $P_0,T_0$ at distance below $30h$
+have their $T_0$ cell in $H_r$, and their $P_0$ cell in a
+$C s$ enlargement of $H_l$. Indeed $\ell$ is a sufficiently
+large multiple of $h$, and all other pairs are separated by the
+$f$ coordinate.
+\end{itemize}
+For the second assertion on $Q$, use that it starts at the end
+of the current interval up to $O(s)$, and $H_l$ ends before the
+midpoint. Thus the number of these close cells is polynomial in
+$E$.
+
+Choose $P_1$ among the cells outside $J_0$ by including the
+cells $i$ satisfying
+\[
+               \dist(i,P_0)< 8h,\qquad \dist(i,T_0)\ge b s .
+\]
+This contains $P_0$ and misses $T_0$. Write $T_1$ for everything
+outside $P_1\cup J_0$. Then both $(P_0,T_1)$ and $(P_1,T_0)$
+satisfy \eqref{eq:exception}, increasing the fixed power $p$
+if necessary. Indeed a cell outside $P_1\cup J_0$ at distance
+below $6h$ from $P_0$ must be within $b s$ of $T_0$, and hence
+at distance at least $bs$ from $P_0$ by the first bullet and
+cell diameters. It lies within $O(h)$ of one of the polynomially
+many close cells. For a cell of $T_0$ within $6h$ of $P_1$ the
+second bullet applies directly. In particular both $T_0,T_1$
+include all of $H_r$ and none of the earlier operations.
+
+For either pair $(P,T)$, the comparison we need is
+\begin{equation}\label{eq:crosspositive}
+ p_{\tr_T\mu}(H_*)\le e^{C s}p_\mu(H_*)
+\end{equation}
+on tests supported on the outputs at $P$ and $K_J$, where
+$\mu$ may be $\tau_1$, $\sigma_1$ or $\tau_1\oplus t\sigma_1$.
+The flag is on the left. We give the details because $K_J$
+can touch the right group in the original geometry.
+
+First take the corresponding state $\mu_l$ before the $J_0,H_r$
+channels, using the same weights. It is obtained by CP operations
+on $P$. Attach the independent register in state
+$\kappa_J=\cN_J(\gamma_{J_0})$ as a left auxiliary, leaving
+the actual $J_0$ untouched. Call this enlarged state $\bar\mu$.
+Apply \eqref{eq:positive} to discard $T$, then
+\eqref{eq:cellorder} to discard the actual $J_0$, for tests that
+can act on the independent register. On the other hand, applying
+$\cN_r$ and discarding the actual $J_0$ without discarding $T$
+can only increase $p$ for these tests. The same monotonicity
+holds for any channel off a test, by the positive-interval formula.
+The result of this latter operation on $\bar\mu$ is within
+factors $e^{\pm C s}$ of $\mu$ in positive order, identifying the
+extra register with $K_J$. This follows from \eqref{eq:cellorder}
+before applying the $J_0,H_r$ channels. After tracing $T$ the same
+order comparison holds, and the enlarged output with $T,J_0$
+discarded is the corresponding marginal because $T$ contains
+$H_r$. These comparisons prove \eqref{eq:crosspositive}.
+
+\subsection{Closing the contraction}
+
+Set $N=q/(2\sqrt t)$. Apply \eqref{eq:positiveclip} to $D$
+in $\sigma_1$ and to $F^\dagger$ in $\tau_1$, using $X_1$
+and $X_1^\dagger$ and the pair $(P_0,T_1)$.
+By \eqref{eq:losstails}, \eqref{eq:crossDF} and
+\eqref{eq:crosspositive}, we obtain $D',F'$ supported on
+the outputs at $P_1$ and $K_J$, with
+\begin{align}
+  &\|D'\|,\|F'\|\le\sqrt2 N,\nonumber\\
+  &t\|(X_1-D')\sqrt{\sigma_1}\|_2^2+
+       \|(X_1^\dagger-F'^\dagger)\sqrt{\tau_1}\|_2^2
+                                      \le e^{C s} r_t^2 . \label{eq:crossclip}
+\end{align}
+The support enlargement here is the reason for using two clearances.
+
+Let $\lambda=\tau_1,\ \xi=t\sigma_1$ and take primes on these
+states to mean discarding $T_0$, including $K_r$. The joint cost
+$g_{\lambda,\xi}(D',F')$ is at most $e^{C s}r_t^2$ by trying
+$X_1$. Apply \eqref{eq:jointcompare} using \eqref{eq:crosspositive}
+for the pair $(P_1,T_0)$, with $r=K_3 E$. Its hypotheses hold
+by the CP preparation of the direct sum with an arbitrary relative
+weight. We obtain
+\[
+       g_{\lambda',\xi'}(D',F')\le e^{C s}
+       \left[(1+K_3 E)r_t^2+
+                         C e^{-K_3 E/2}(1+t)/t\right].
+\]
+A minimizer $Y$ on the reduced system acts trivially on $Q$.
+The two terms in its cost are unchanged when evaluated on the
+full output by extending it by identity. By the squared triangle
+inequality with \eqref{eq:crossclip}, the distance squared from
+$X_1$ to the algebra off $Q$, in the joint metric for
+$\tau_1,\sigma_1$, is at most twice this bound plus
+$2e^{Cs} r_t^2$.
+
+Use \eqref{eq:lossquad} for $x_i$, integrating this last bound
+over $e^{-K_2 E}\le t\le e^{K_2 E}$. The omitted tails cost
+at most $(1+q^2)e^{-K_2 E}$ by \eqref{eq:losstails}.
+First take $K_2$ large compared with $M_1$, then $K_3$ large
+compared with both. Use \eqref{eq:crossrt} with $M'>M_1+2$.
+Polynomial factors in $E$ can be absorbed into $e^{C s}$, and
+$s=o(E)$. This proves \eqref{eq:stepclaim}.
+
+Rearranging gives
+\[
+ x_i\le(1-\tfrac12 e^{-C_2 s})x_{i-1}+e^{-M_1 E}.
+\]
+Since $x_0\le 2\log q$, $n\ge e^{C_1s}$ with $C_1>C_2$
+suffices for a final error at most $e^{-(M+3)E}$ per site, taking
+$M_1$ sufficiently large. Indeed the geometric sum of the additive
+errors costs at most $2e^{C_2s}$. Sum the chain rule over at most
+$L^2$ sites. Finally \eqref{eq:nearZ} allows replacement by
+$U\rho U^\dagger$ with arbitrarily small $e^{-M'' E}$ trace
+error even after the channels. Conditional entropy continuity
+on $A$ \cite{Winter} costs only $O(L^2+M'' E)$ times this error
+up to an absolute constant. This proves Theorem~\ref{thm:crossing}.
+\hfill$\square$

@@ -1,0 +1,127 @@
+\section{Choosing junctions without discarding a branch}\label{sec:holes}
+
+\subsection{The geometry}
+
+Use the continuous flat torus with the lattice sites at integer coordinates.
+All geometric estimates below use the maximum norm. Fix
+$r=\max(1,\lceil R\rceil)$, $h=100r$ and $s=1000h$.
+Let $Q$ be a sufficiently large integer compared with $s$.
+If $L<4Q$ the entire torus is already a bounded region and will be treated
+separately. Otherwise choose $n=\lfloor L/Q\rfloor$ intervals of lengths
+between $Q$ and $2Q$ on each coordinate circle, with integer lengths and
+half-integer endpoints. At each grid vertex put a list of $M\ge c_R Q$
+candidates on its horizontal line, at half-integer horizontal coordinates
+within $Q/20$ of the vertex and separated by at least $s$. Use a common
+list size. The neighborhoods below are disjoint across all lists.
+
+For a candidate $z$ let $D_z$ be its closed radius-$h$ square of sites and
+$S_z$ its radius-$(h+r)$ square. Group all $k_j$ meeting $D_z$ into one
+term $a_z$ supported on $S_z$. Even if there are no terms, include the
+zero term. All other $k_j$ are left ungrouped. These groups are the rightmost
+layer in Section~\ref{sec:gates}. A choice of one candidate per vertex gives
+a deformed grid by moving that vertex to the candidate, keeping horizontal
+lines horizontal and interpolating vertical segments linearly. Boundary ties
+are settled by the same half-open convention as in the undeformed grid.
+We call the resulting quadrilaterals cells.
+
+\begin{lemma}[Separated interfaces]\label{lem:geometry}
+Delete the grouped support at each chosen candidate. Each remaining support
+is internal to a cell or meets just the two cells at a common edge $e$.
+Let $B_e$ be the union of supports crossing that edge. The $B_e$ are pairwise
+disjoint and have at most $C_R Q$ sites each. Each internal support meets
+at most one $B_e$. There are $O(Q)$ terms crossing or meeting a given
+strip $B_e$.
+\end{lemma}
+\begin{proof}
+The piecewise bilinear map taking the original grid to the new one changes
+only the horizontal coordinate, by a function having both partial derivatives
+bounded by $1/10$ in absolute value within each rectangle. The map and its
+inverse have Lipschitz constants at most two. A chain of at most three
+successively intersecting supports of individual diameter at most $d$
+has diameter at most $3d$. If its sites meet more than two cells, or meet
+two cells that are only diagonally adjacent, its inverse image straddles
+both a vertical and a horizontal grid line. All its sites are then within
+$12d$ of their common deformed vertex. This follows by lifting the small
+set to the plane, since $Q$ is much larger than $d$. For ordinary supports
+$d=r$ and this is excluded by the chosen $D_z$. If a grouped support occurs,
+take $d=2(h+r)$ and use that its center is at least $s$ from the chosen
+vertex. This is again impossible. This chain argument covers a single
+crossing, two intersecting crossings and an internal support touching two
+different crossings. A strip lies in a fixed-width neighborhood of an edge
+of length $O(Q)$. The count now follows by bounded participation.
+\end{proof}
+
+\input{geometry-figure}
+
+\subsection{An exact expansion on one list}
+
+The following identity uses the idea of absorbing the last uncut term in
+a reserved positive summand from \cite[Appendix A, Eq. (A8)]{PSBM}.
+Here we keep the other factors uniformly invertible, and allow a very weak
+residual operator at the selected junction.
+
+Use \eqref{eq:input} and fix a product input. On a list, index the grouped
+terms by $i=0,\ldots,M-1$. Normalize $F_i=e^{-a_i}/\norm{e^{-a_i}}$.
+Choose $p=e^{-C_0 b}$ with $C_0$ large enough that $4p\Id\le F_i\le\Id$,
+$p\le1/8$. The $F_i$ act on disjoint $S_i$. Write the actual input on
+$S_i$ as $T_i$ and put $\widetilde F_i=F_i^{1/2}T_i F_i^{1/2}$.
+Define
+\begin{equation}\label{eq:holeabc}
+ \lambda=1-p/2,\quad
+ \widetilde\Delta_i=\widetilde F_i-p\Id,\quad
+ \widetilde B_i^+=\widetilde\Delta_i/\lambda,\quad
+ \widetilde B_i^-=\widetilde F_i-\widetilde B_i^+
+       =p(\Id-\widetilde F_i/2)/\lambda.
+\end{equation}
+For $\norm{T_i-\Id}\le1/4$ all these operators are positive definite. In
+the next display all products with $i>0$ run to $M-1$ and stand for tensor
+products:
+\begin{align}
+ \prod_i\widetilde F_i
+ ={}&\widetilde\Delta_0
+       \left(\prod_{i>0}\widetilde F_i-\prod_{i>0}\widetilde\Delta_i\right)
+ \nonumber\\
+ &+p\Id_0\left(\prod_{i>0}\widetilde F_i-\prod_{i>0}\widetilde B_i^+\right)
+ \nonumber\\
+ &+\left(p\Id_0+\lambda^{M-1}\widetilde\Delta_0\right)
+          \prod_{i>0}\widetilde B_i^+ .
+ \label{eq:holeidentity}
+\end{align}
+The first difference telescopes with one $p\Id_i$ and the others equal to
+$\widetilde F_j$ or $\widetilde\Delta_j$. Select that $i$ as the junction.
+The second telescopes with one $\widetilde B_i^-$ and has junction $0$.
+In the third line select $0$ and pull out the scalar $p$. The only operator
+at that junction is
+\begin{equation}\label{eq:residual}
+ \Id+E_0,\qquad \norm{E_0}\le 2p^{-1}e^{-p(M-1)/2}.
+\end{equation}
+Direct cancellation proves \eqref{eq:holeidentity}. In particular, no low
+probability event has been thrown away.
+
+For a surviving tilted factor $\widetilde D_i$ use as reference $D_i$ the
+same expression with $T_i=\Id$. Each reference is a function of $a_i$ with
+spectrum in $[p/2,2]$, and
+\[
+ \widetilde D_i=D_i^{1/2}(\Id+E_i)D_i^{1/2},
+ \qquad \norm{E_i}\le C p^{-1}\norm{T_i-\Id}.
+\]
+This follows directly from \eqref{eq:holeabc} and the formula for
+$\widetilde F_i$. Use Lemma~\ref{lem:ball} on these bounded-size regions and
+on the exceptional junction \eqref{eq:residual}. The order of filters is
+important. All changes just made were on the disjoint rightmost layer,
+with the remaining gates still outside the resulting expression.
+
+\subhead{Uniform choice of the scale}
+For any fixed target exponent $a>0$, we can take
+\begin{equation}\label{eq:Q}
+ Q=\lceil e^{A b}\rceil
+\end{equation}
+and reach $\cP_{e^{-ab}}$ at the input of the new reference layers, provided
+the initial error in \eqref{eq:input} is at most $e^{-a'b}$ with sufficiently
+large $a'$. In fact $a$ may be any fixed affine function of $A$ with
+nonnegative coefficients, if $A$ is then chosen sufficiently large. The
+right side of \eqref{eq:residual} is at most
+$2e^{C_0 b}\exp[-c_R e^{(A-C_0)b}]$, which beats the required fixed powers
+of $e^{-ab}$ uniformly for $b\ge1$. All single-group dimensions and $C_0$
+are independent of $A$. These observations will ensure that the parameter
+choices below are consistent.

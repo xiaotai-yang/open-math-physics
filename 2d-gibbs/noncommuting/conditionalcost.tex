@@ -1,0 +1,242 @@
+\section{Conditional preparation with linear-size collar registers}
+\label{sec:conditionalcost}
+
+We quantify how much input the reversal still requires. In a box
+of side comparable to $E=\log(L/\epsilon)$, we can reduce it to
+$O(E)$ sites, retaining the conditional states and the independent
+preparations in Theorem~\ref{thm:conditionals}. The input on these
+sites is a joint pure state. The following estimates count only the
+operations after that state has been supplied.
+
+\begin{theorem}[Conditional preparation]\label{thm:conditionalcost}
+Fix $q,R,\theta$, a maximum grid strip width $k$ and $M>0$.
+There are $K,C,C',E_0,\mu_0>0$ with the following properties.
+Let $0<\epsilon<1/2$, $E\ge E_0$, $r=\lceil K E\rceil$,
+and $L\ge 1000r$. Use a grid $F$ of horizontal and vertical strips
+of width at most $k$, spaced at least $1000r$ apart in each
+direction, and the same rotation, measurement and probabilities
+$p_x$ as in Theorem~\ref{thm:conditionals}. A product basis
+measurement on $F$ always qualifies. Write $G=F^c$ and use
+$\mathbf 0_S$ for the all-zero state on $S$.
+
+\begin{enumerate}
+\item There are unitaries $V_x$ on the original lattice satisfying
+\begin{equation}\label{eq:ccreversal}
+  \tfrac12\left\|\rho-\sum_x p_x V_x
+            (\tau_x\otimes\mathbf 0_F)V_x^\dagger\right\|_1
+                                                     \le e^{-M E}.
+\end{equation}
+\item Partition the torus into rectangular tiles $Q_i$ of side lengths
+in $[4r,8r]$. Let $A_i$ be the tile with margins of width $r$
+removed. Set $D_i=A_i\cap G$ and $B_i=(Q_i\setminus A_i)\cap G$.
+There are fixed disjoint registers $R_i,S_i\subset B_i$, each
+of size at most $Cr$, and for every $x$ an exact pure ensemble
+$\tau_x=\sum_y p(y|x)\psi^{xy}$.
+With $Z_i=G\setminus Q_i$ the same ensembles satisfy
+\begin{equation}\label{eq:ccproduct}
+ \mathbb E_{x,y}\|\psi^{xy}_{D_i Z_i}-
+               \psi^{xy}_{D_i}\otimes\psi^{xy}_{Z_i}\|_1
+                         \le e^{-M E}\qquad\text{for every }i.
+\end{equation}
+There are pure states $\alpha_i^{xy}$ on $D_i R_i$, a joint
+pure state $\chi^{xy}$ on $S=\bigcup_i S_i$ and unitaries
+$W_{xy}=\bigotimes_i W_i^{xy}$ on the $B_i$ such that, with
+$B^0=\bigcup_i(B_i\setminus(R_i\cup S_i))$,
+\begin{equation}\label{eq:ccinput}
+ \mathbb E_{x,y}\tfrac12\|\psi^{xy}-\widetilde\psi^{xy}\|_1
+     \le e^{-M E},\qquad
+ \widetilde\psi^{xy}=W_{xy}\left[
+       \bigotimes_i\alpha_i^{xy}\otimes\chi^{xy}
+                \otimes\mathbf 0_{B^0}\right]W_{xy}^\dagger .
+\end{equation}
+In particular $|S|\le C L^2/E$ after increasing $C$.
+\item With $S^c$ taken in the entire lattice, there are unitaries
+$T_{xy}$ satisfying
+\begin{equation}\label{eq:ccglobal}
+ \tfrac12\left\|\rho-\mathbb E_{x,y} T_{xy}
+        (\chi^{xy}\otimes\mathbf 0_{S^c})T_{xy}^\dagger
+                            \right\|_1 \le 2e^{-M E}.
+\end{equation}
+For every $0<\mu\le\mu_0$ each $T_{xy}$, and each $V_x$
+separately, has quasi-local time at most
+$C(1+E)^2 e^{C'\mu E}$ under the normalization of
+Corollary~\ref{cor:loggrid}.
+\end{enumerate}
+All constants are uniform in the interactions, grid positions,
+measurement bases and histories. As before, for more general
+rank-one rows the fixed bound on the logarithm of the outcome count
+in units of $L^2$ may also enter the constants.
+\end{theorem}
+
+\subsection{A rank bound for the rotated vector}
+
+Here we improve the term $C_2\alpha E^2$ in
+\eqref{eq:condrank}. It suffices to prove that, for a rectangular
+cut $D|D^c$ of perimeter $P$, the Schmidt coefficients of the
+normalized vector
+\[
+      (U_0\otimes\overline{U_0})|\sqrt\rho\rangle
+\]
+on the paired cut have $\ell_p$ norm at most $\exp(C(1+P))$
+for some fixed $1<p<2$. Here $U_0$ is the truncation used in
+the proof of Theorem~\ref{thm:conditionals}, with the same ball
+radius at every anchor. The bound holds for the exact rotation
+too. We prove it without a sparsity requirement on the anchors,
+assuming only the per-site bound on the sum of strengths.
+
+For a vector on the two sides let its $p$-norm mean the Schatten
+$p$-norm of its coefficient matrix. For an operator $O$ let
+$N_p(O)$ be the induced norm on these vectors. Then
+$N_2(O)=\|O\|$ and $N_1(O)$ is bounded by the projective
+tensor norm $\pi_D(O)$ across the cut, the infimum of sums of
+products of operator norms. Indeed a simple tensor acts by
+left and right multiplication. For $0<\eta<1$ and
+$1/p=(1+\eta)/2$, interpolation gives
+\begin{equation}\label{eq:ccinter}
+             N_p(O)\le \|O\|^{1-\eta}\pi_D(O)^\eta .
+\end{equation}
+For instance, in a norming trace pairing use singular value
+decompositions for its input and dual matrices of norms one.
+Keep the singular vectors fixed and replace positive singular
+values $s,t$ by $s^{p(1+z)/2},t^{p'(1-z)/2}$, respectively,
+where $1/p+1/p'=1$. Use the dual matrix in the bilinear trace
+pairing, without conjugating these powers. At real part zero
+both matrices have Schatten $2$-norm one,
+and at real part one their trace and operator
+norms are at most one, respectively. Three-lines at $z=\eta$
+proves \eqref{eq:ccinter}.
+
+At a fixed flow parameter, write the unitary generator in
+\eqref{eq:gauss} as the sum of the contributions from individual
+anchors $j$ with perturbation terms $v_j$. Use successive changes
+of the ball radius $\ell$ of their restricted real-time evolutions,
+starting at a fixed radius containing the perturbation support.
+Write $O_{j,\ell}$ for a difference or the initial term. The
+expansion stops at the chosen truncation radius, or the full torus.
+We claim
+\begin{align}
+ \|O_{j,\ell}\|&\le C\|v_j\|
+                 \exp[-c\ell\log(2+\ell)],\nonumber\\
+ \pi_D(O_{j,\ell})&\le C\|v_j\|
+                 \exp[C\ell\log(2+\ell)].\label{eq:ccshell}
+\end{align}
+The first inequality follows from finite-range propagation
+and the kernel in \eqref{eq:gauss}. In detail, for
+$|u|\le\sqrt\ell$ use Duhamel at the ball boundary and the
+commutator series beginning at order $\lfloor c_0\ell\rfloor$
+for large $\ell$. The sum is bounded by a polynomial in $\ell$
+times $\sum_{m\ge\lfloor c_0\ell\rfloor}
+(C\sqrt\ell)^m/m!$ times $\|v_j\|$. The rest is bounded using
+$\int_{|u|>\sqrt\ell}|u|\exp(-\cosh u)\,\dd u$.
+Enlarge the constant for bounded radii.
+
+For the second inequality, in a ball of radius $\ell$ the total
+norm of interactions crossing the rectangular cut is at most
+$C(1+\ell)$. This counts only the sites within fixed distance of
+its four sides in the ball, also on the torus. The crossing
+Hamiltonian has projective norm at most $C(1+\ell)$ by expanding
+the bounded-size terms. Pass to the interaction picture with
+respect to the two separate sides. Its Dyson series gives a
+projective norm bound $\exp(C(1+\ell)|v|)$ for the restricted
+real-time unitary at time $v$. Indeed the free factors are
+product unitaries and the projective norm is submultiplicative.
+Conjugate $v_j$ and use the representation following
+\eqref{eq:gauss}. Up to $C\|v_j\|$ the resulting bound is
+\[
+  \int_{\mathbb R}|u|\exp[-\cosh u+C(1+\ell)|u|]\,\dd u
+                         \le \exp(C'(1+\ell)\log(2+\ell)).
+\]
+For example maximize $-\cosh(u)/2+C(1+\ell)|u|$ first and
+integrate against the remaining factor. This proves
+\eqref{eq:ccshell}, also for a difference.
+
+Choose $\eta$ sufficiently small in \eqref{eq:ccinter}.
+The resulting bound on $N_p(O_{j,\ell})$ has the decay of the
+first line of \eqref{eq:ccshell} with a reduced exponent.
+At each radius only anchors within distance $O(1+\ell)$ of
+the boundary can contribute to terms meeting both sides.
+Their total strength is at most $C(1+P)(1+\ell)^2$.
+All shell terms are anti-Hermitian, so the terms on single
+sides alone generate product unitaries. Passing to the
+interaction picture for these terms gives growth of the
+$p$-norm by at most $e^{C(1+P)}$ over the unit interval.
+For the right-ordered flow $U'=UA$ one can equivalently
+evolve from the identity by left multiplication with the
+generators in reversed parameter order. The conjugate flow
+on the copies has the same estimate. Equation~\eqref{eq:schmidt}
+bounds the initial norm. This proves the claim.
+
+Consequently the squared Schmidt tail beyond rank $d$ is at most
+$C\exp(C(1+P))d^{1-2/p}$, by sorting and summing.
+At perimeter $O(E)$ this is at most $e^{-M_5 E}$ for
+$\log d=C_{M_5} E$ with any desired fixed $M_5$.
+As in \eqref{eq:condrank}, the measurement rows preserve
+the mean squared approximation error and do not increase the
+rank in any branch.
+
+\subsection{Combining the two preparations}
+
+\begin{proof}[Proof of Theorem~\ref{thm:conditionalcost}]
+For $q=1$ the conclusion is immediate. Otherwise
+\eqref{eq:ccreversal} is Corollary~\ref{cor:loggrid}, with
+the inverse rotation included in $V_x$. Use
+Theorem~\ref{thm:conditionals} with $b=6$ and increase all
+internal error exponents as needed. The tiles are precisely
+$A_i[r]$, so there is no unused exterior. Use the preceding
+rank estimate for both paired ends in place of
+\eqref{eq:condrank}. All information bounds are unchanged.
+One can use a fixed small $\alpha$ to leave the square $W$
+available for \eqref{eq:reservemin}. The two new logarithmic
+ranks are $O(E)$, which meets the condition of
+Theorem~\ref{thm:generalsteer} and is absorbed by the
+$\Omega(r^2)$ entropy exponent in the Haar estimate. Thus
+the two purifying registers can each be chosen with $Cr$ sites.
+Each $B_i$ contains $\Omega(r^2)$ unmeasured sites.
+
+We detail why the weights for the pure branches in
+\eqref{eq:ccinput} can be the original weights. In the proof
+of Corollary~\ref{cor:ratiomany}, keep the entire record of
+the collar measurements and subsequent individual mirror
+measurements, calling it $y$ after $x$ has been fixed.
+The exact vectors with these measurements and without the
+success projections give the ensembles of $\tau_x$ in
+\eqref{eq:ccproduct}. In the comparison insert all the
+commuting success projections after the collar measurements
+and before the remaining individual measurements. Normalize
+the successful vector at each intermediate label, supplying
+a vector in the ranges in case of zero success. As in that
+proof the mean trace distance costs at most the square root
+of the summed failure probabilities. The earlier truncation
+is charged in trace norm on the full direct sum including
+all records. Keeping the final measurement records cannot
+increase either global comparison error.
+
+For two such recorded outputs with blocks $p_z\psi_z$ and
+$q_z\varphi_z$ one has
+\[
+ \sum_z p_z\|\psi_z-\varphi_z\|_1
+       \le 2\sum_z\|p_z\psi_z-q_z\varphi_z\|_1 .
+\]
+This follows by bounding $|p_z-q_z|$ by the corresponding
+block norm. At zero comparison weight choose any vector
+of the claimed product form. Hence the error remains as
+required at the exact weights, taking the earlier exponents
+large enough. Undoing the collar unitaries before the last
+individual mirror measurements leaves precisely the product
+factors and the joint register in \eqref{eq:ccinput}.
+There are at most $L^2/(16r^2)$ tiles.
+
+Finally prepare the $\alpha_i^{xy}$ in parallel on the blank
+$D_iR_i$, then apply $W_{xy}$ and $V_x$. Unitary invariance,
+convexity and the two error estimates give \eqref{eq:ccglobal}.
+Each of the first two layers consists of disjoint unitaries
+of diameter $O(r)$ on at most $Cr^2$ sites. A Hermitian
+logarithm of norm at most $\pi$ suffices for each gate, so
+time rescaling as in \eqref{eq:gridtime} gives the stated bound.
+\end{proof}
+
+In particular, replacing $\chi^{xy}\otimes\mathbf 0_{S^c}$ by any
+other inputs at mean trace distance $\delta$ adds at most $\delta$
+to \eqref{eq:ccglobal}. This gives a sufficient remaining task for
+preparation from a product state. The number of sites in $S$ alone
+does not bound the time needed for that task.

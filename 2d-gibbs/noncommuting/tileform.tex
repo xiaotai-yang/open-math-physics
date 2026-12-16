@@ -1,0 +1,179 @@
+\section{A single layer of square roots on small tiles}
+\label{sec:tileform}
+
+We now keep \emph{all} sites, change the scale of the tiles, and give
+a reduction directly to the requested circuit problem. We also
+bound how far each individual source extends along the grid. This
+is useful because small junction components can meet both families
+of grid lines. All the normalizations in the decomposition below
+are made before estimating the probability of a large component.
+
+\begin{theorem}[Independent sources and a tile operation]
+\label{thm:tileform}
+Fix $q,R,\theta$ and $0<\gamma<1$. With $E=\log(L/\epsilon)$
+and $0<\epsilon<1/4$ let
+\[
+          s=\lceil K_s E/\log E\rceil,\qquad
+                 a=\lceil s(\log E)^\gamma\rceil .
+\]
+Take $E$ large and $L\ge C E$. There is a partition into
+rectangular tiles of sides in $[a,2a]$. Let
+$S_v=e^{-H_v/2}$ for the dimensionless \emph{original}
+interactions within tile $v$, and $S=\bigotimes_v S_v$.
+There are a fixed physical circuit $U$ of depth $\poly(E)$ and
+an ensemble of unit vectors $\phi$ such that
+\begin{equation}\label{eq:tileform}
+   \frac12\left\|\rho-U^\dagger
+     \mathbb E_\phi\frac{S|\phi\rangle\langle\phi| S}
+                              {\langle\phi|S^2|\phi\rangle}
+                                    U\right\|_1\le\epsilon .
+\end{equation}
+The vectors $\phi$ have the following properties.
+\begin{enumerate}
+\item Each is a product over disjoint sections of a tube of
+width $O(s)$ about the tile boundaries, with product basis
+states on the rest. Every section has diameter at most $C E$,
+area at most $C s E$, and meets at most $C(1+E/a)$ tiles.
+\item Every individual vector $\phi$ has a circuit of depth
+$\exp(O(s(1+E/a+\log\log E)))=\exp(o(E))$ to vector accuracy
+$e^{-M E}$ for any fixed $M$. The permitted nearest-neighbor
+gates and the original lattice suffice.
+\item The thermal states $S_v^2/\tr S_v^2$ in isolation have
+pure-state ensemble preparations to trace distance $e^{-M E}$
+in depth $\exp(o(E))$ in parallel.
+\end{enumerate}
+\end{theorem}
+
+In particular \eqref{eq:tileform} uses neither a partial trace
+nor additional quantum registers in the final expression.
+There is still a simultaneous nonunitary operation in each branch.
+Preparing the isolated thermal states does not implement that
+operation on entangled inputs.
+
+\subsection{The boundary propagator}
+
+Use the two-stage grid of Lemma~\ref{lem:prefix}, with coarse
+boxes of sides in $[h,2h]$ at $h=\lceil K_h E\rceil$ and
+subdivide the two coordinate directions into intervals of lengths
+in $[a,2a]$ respecting the coarse boundaries. Use these tiles
+for the initial Hamiltonian. Such subdivisions exist for large $E$
+since $a/h\to0$. Use additional boxes of side between $s$ and
+$2s$ respecting the tile boundaries to assign and color the anchors.
+Use the original two-stage order for adding the remaining terms.
+In the first stage these are the missing terms internal to a
+coarse box. Both stages use restrictions to anchor balls of radius
+$\lfloor s/100\rfloor$ in the real-time dynamics.
+
+Writing $U,V$ for the unitary and right propagator of this construction,
+we have the approximation
+\begin{equation}\label{eq:tileinput}
+    U\rho U^\dagger\simeq
+         S V V^\dagger S/\tr(S V V^\dagger S)
+\end{equation}
+to trace-norm error $e^{-M_0 E}$ for any fixed required $M_0$.
+Indeed in every fine box there is $O(s)$ strength of the first-stage
+changes. In a coarse box there is $O(h)$ strength of the second-stage
+changes. The first-stage proof of \eqref{eq:smulti} uses only the
+fine boxes for the norm estimate. It allows any initial product
+over coarse boxes. The second stage is unchanged. Real-time
+restrictions in place of partial-trace projections cost
+$C e^{-c s\log s}$ times the anchor strength in operator norm, on
+a bounded number of fine boxes, as in Section~\ref{sec:adaptive}.
+This proves \eqref{eq:tileinput}. Replace the unitary by the circuit
+of Section~\ref{sec:compile} at the end, at arbitrarily small
+additional error of this form.
+
+Use the grid of tile boundaries as the axes of tubes of radius $s$.
+One may draw the axes between lattice rows and columns and use
+integer coordinates shifted by a half for the center lines.
+All generators of $V$ are anchored within bounded distance of
+these axes. Use the transverse cuts of Section~\ref{sec:sections},
+excluding $C_0s$ of each end of each grid edge. The cut-ratio
+estimate \eqref{eq:secmoment} applies unchanged. Indeed the cone
+of a changed gate in $V$ has radius at most $C s$ by the bounded
+layer count. The cone near a proposal meets just one straight
+line, taking $C_0$ large in advance and using $a/s\to\infty$.
+For the moment proof one can first cancel all gates outside this
+cone in the logarithmic derivative and use the straight-line
+bound there. The missing terms of the first and second stages
+form just two lists with the stated restrictions. Use the
+positive decomposition and the success estimate with the
+functional $X\mapsto\tr S^2X$, keeping all sites in the tube.
+
+\subsection{Controlling connected sets of junctions}
+
+For a constant $c>0$, any specified set of $t$ proposals has
+probability at most $e^{-c t}$ of containing no success.
+This follows by conditioning when each of the specified proposals
+is reached. Each full edge has at least $c_1 a$ proposals for
+large $E$. A connected component containing $r$ junctions contains
+a tree of $r-1$ full edges with no success. Starting at a fixed
+vertex there are at most $4^{2(r-1)}$ choices of an embedded
+tree, using its depth-first walk. Consequently, except for
+probability at most $e^{-M_0 E}$, every component has
+\[
+                          r\le C_2(1+E/a).
+\]
+Here a larger component contains a subtree of the prescribed
+threshold size, the starting point costs at most $C L^2$
+choices, and $C_2$ can be chosen sufficiently large.
+A component with a junction then contains at most $4r$
+whole or partial grid edges, of total length $O(E)$.
+A component without a junction is part of just one edge.
+The same count gives the tile, area and diameter bounds,
+using $s=o(a)$. For $L$ larger than a fixed multiple of $E$
+one may also take the components in ordinary coordinate charts.
+All length estimates use the graph on the actual torus.
+
+\subsection{The circuits}
+
+The positive refinement \eqref{eq:sourced} applies component
+by component, including in the presence of several junctions in
+one component. There are no correction footprints in the central
+parts of junctions. Use the square-root ensemble of \eqref{eq:sourcegram}
+with $P_0=\Id$, hence $W=V D^2 V^\dagger$. The order in
+\eqref{eq:sourcemerge} is useful here. Choosing the ensemble
+$V D |x\rangle$ directly could require conjugating a long
+correction factor by a whole section at a recursive join.
+
+First make cuts at distance $C_3 s$ from the junctions on the
+incident arms, with $C_3$ fixed and large enough that the gate
+cancellations at these cuts take place on straight portions.
+Choose the proposal clearance $C_0 s$ larger than this distance
+and all footprint enlargements. Shorter arms need no cut.
+At most $O(1+E/a)$ new cuts are required on the component.
+Their imposition separates $O(s)$-size junctions and straight
+segments. Bisect the straight segments down to scale $O(s)$.
+Restrict data as before and omit corrections whose intervals
+cross a new cut. Equations~\eqref{eq:sourcemerge} and
+\eqref{eq:sourcevector} then apply to every straight bisection
+with cost multiplier $e^{O(s)}\poly(E)$.
+
+At the final joining near the junctions, the total strength
+in the cancellation cones is $O(s(1+E/a))$. The number of
+corrections meeting them is at most this amount by the
+disjoint intervals. Thus \eqref{eq:sourcemerge} costs a factor
+$\exp(O(s(1+E/a)))\poly(E)$ for this entire join, done once.
+A tensor product of the child preparations and an additive
+logarithm use a polynomial number of their calls. All logarithms
+have norm $O(E)$, including before this join. Multiplying the
+costs and errors as in Section~\ref{sec:sources} proves (ii).
+For the workspace use radius $C_4 E$ neighborhoods. The area
+of the tubes in one such neighborhood is at most
+$C(C_4^2 E^2 s/a+C_4 E s)$, a vanishing fraction. The number of
+sites needed for the data, labels and block work remains $O(E^2)$,
+reusing work among children and allowing the new counters of size
+$O(s(1+E/a)+\log^C E)$. Choose $C_4$ large and apply the same
+coloring and routing as before. Normalize the positive sum with
+the weights from \eqref{eq:tileinput} and discard the exceptional
+lists. This proves \eqref{eq:tileform} and (i)--(ii).
+
+Finally apply the binary tree truncation of
+Section~\ref{sec:compress} inside each isolated tile.
+Its cuts have $O(a)$ boundary terms. With $p=C_5/\log\log E$
+and $C_5$ sufficiently large depending on $1-\gamma$ we have
+$a e^{C/p}=o(E)$ in \eqref{eq:tail}. Rank
+$\exp(C_{M} E/\log\log E)$ therefore suffices at each node.
+Measuring the copies in a product basis and preparing the
+resulting tree vectors gives (iii) with the stated accuracy.
+This completes the proof. \hfill$\square$

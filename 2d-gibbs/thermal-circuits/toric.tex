@@ -1,0 +1,154 @@
+\section{Exact coarse graining for toric-code interactions}\label{sec:toric}
+
+We next obtain a sharper temperature dependence for a class containing
+interacting and disordered anyons. On the square torus put one qubit on
+each edge, storing the two outgoing qubits at a site ($q=4$). Write $A_x$
+for the product of $X$ on the four edges at $x$, and $B_x$ for the product
+of $Z$ around the plaquette based at $x$. All the checks commute. Denote
+their labels by $\lambda=(x,A)$ or $(x,B)$, their eigenvalues by
+$(-1)^{s_\lambda}$, and their strings of bits by $s$. The only constraints
+are even parity in each species. Indeed a product of stars equal to the
+identity corresponds to a cut with no boundary edges on the connected
+direct graph. The plaquettes give the same statement on the dual graph,
+and a nonidentity $X$ string cannot cancel a $Z$ string. Each valid syndrome
+has dimension four by taking the trace of its stabilizer projector.
+
+\begin{theorem}[Depth from the energy of an individual defect]\label{thm:toric}
+Suppose the Hamiltonian is given by $E(s)=\sum_Y f_Y(s_Y)$, with each
+set of check labels of spatial diameter at most $w$ in the periodic
+maximum norm. Define
+\[
+  s_* = \frac12\max_\lambda \sum_{Y\ni\lambda}
+                  (\max f_Y-\min f_Y),
+\]
+using the specified functions on the full bit cubes, including formal
+assignments of odd parity. There is a numerical constant $C$ such that
+for all $L\ge 2$ and $\beta\ge0$,
+\begin{equation}\label{eq:toricupper}
+ D_0(\rho_{\beta,L})\le C\min\{L,(1+w)e^{\beta s_*}\}.
+\end{equation}
+All pure outputs can be chosen stabilizer states.
+\end{theorem}
+
+\begin{proof}
+\subhead{Making the coarse parities weakly biased}
+Set $m=\lceil C_0(1+w)e^{\beta s_*}\rceil$ with $C_0$ an absolute large
+constant. When $L\ge4m$, divide each coordinate cycle into
+$n=\lfloor L/m\rfloor$ consecutive intervals of lengths in $[m,2m]$,
+making $n^2$ boxes. Group stars and plaquettes by the box of their base point.
+
+In each box pick $v\ge c(m/(1+w))^2$ labels of each species at mutual
+spatial distances greater than $w$, also between species and between boxes.
+One can use an interior grid of spacing $\lfloor w\rfloor+1$, omit a margin
+of that width and alternate species on the grid. Condition on all the other
+bits. Temporarily omit the two global constraints. All remaining bits are
+then independent since no interaction contains two of them. The absolute
+bias of any one is at most $\tanh(\beta s_*)$, since its conditional energy
+difference is at most $2s_*$. In each box and species, the parity $b$ of
+\emph{all} bits there has bias
+\[
+ \abs{\ell}=\abs{\mathbb E(-1)^b}\le
+    (\tanh(\beta s_*))^v\le \exp(-v e^{-2\beta s_*}).
+\]
+The parities are independent until the even-total constraints are restored.
+These constraints only restrict the coarse parities. Thus, conditional on
+the fixed bits and with both constraints restored, the distribution of the
+parities is the syndrome distribution of the following state on a new
+$n\times n$ torus, with coarse checks $\overline A_i,\overline B_i$,
+\begin{equation}\label{eq:coarse}
+ \omega\ \propto\ \prod_i(\Id+\ell_{i,A}\overline A_i)
+                           (\Id+\ell_{i,B}\overline B_i).
+\end{equation}
+As in the fine problem, each coarse sector is maximally mixed within its
+four-dimensional space. By increasing $C_0$ we can make all $|\ell|$
+smaller than any fixed numerical constant. Apply Lemma~\ref{lem:generator}
+to the half logarithms of the individual factors in \eqref{eq:coarse},
+with each edge qubit a site and $\eta=1$. This gives an exact convex
+decomposition of $\omega$ into products of single-qubit stabilizer states,
+using the Pauli basis in Lemma~\ref{lem:ball}.
+
+\subhead{A reversible change of edge coordinates}
+Here is an explicit depth-$O(m)$ Clifford identification of the coarse
+qubits and the remaining syndrome registers with the physical qubits.
+It also proves the depth-$O(L)$ claim when using one box for the whole
+torus. The words first and last refer to the chosen coordinate interval
+of a box.
+
+In each box take a direct tree $T$ containing all horizontal edges internal
+to its rows, and all vertical edges internal to its first column. Its root
+is the first vertex in the first row. The dual tree $T^*$ on faces in the
+same box uses vertical physical edges with $x$ not first, and horizontal
+physical edges with $x$ last and $y$ not first. It connects each row of faces
+and joins these rows in their last column. Root it at the last face of
+the first row. The two forests are disjoint as sets of qubits. The two
+remaining edges per box are the horizontal one with $x$ last and $y$ first
+and the vertical one with $x$ first and $y$ last. These store the outgoing
+coarse edges. Both tree heights are $O(m)$.
+
+First describe the computational-basis permutation of the encoding.
+All arithmetic is modulo two. A nonroot vertex stores a potential
+$\theta_u$ on its parent edge in $T$, with $\theta=0$ at roots. The parent
+edge in $T^*$ at each nonroot face $f$ stores a flux bit $d_f$. Keep the
+coarse bits $y_e$ on the remaining edges and set $y_T=0$ formally.
+Determine $y$ on the dual forest by
+\[
+             \sum_{e\in\partial f} y_e=d_f
+                    \qquad (f\text{ nonroot}).
+\]
+This is an invertible triangular operation. Add the coarse contributions
+to the appropriate $d_f$ and then accumulate subtree parities from leaves
+to roots on $T^*$, omitting additions into the roots. Finally output on
+every physical edge $e=uv$ the bit
+\[
+                      x_e=y_e+\theta_u+\theta_v.
+\]
+Update edges off $T$ first and then direct tree edges from leaves to
+roots, adding the parent vertex potential into the child register.
+All steps use controlled-NOT gates on edges within constant distance.
+Bounded degree allows a bounded number of layers per tree level, including
+the constant-distance swaps.
+
+Each nonroot star now corresponds to $X$ on its potential bit, and each
+nonroot plaquette to $Z$ on its flux bit. The product of all stars in a
+box flips the physical edges of the box cut. It leaves all potentials
+and fluxes unchanged, flipping just the coarse cut in the remaining
+coordinates. The plaquette product in a box measures its boundary parity.
+The potentials cancel, the $T^*$ edges are internal on the dual graph,
+and $y_T=0$, leaving just the coarse plaquette. Thus the two box products
+correspond exactly to $\overline A_i,\overline B_i$. For a single box the
+products are identities and the two remaining qubits are free.
+
+\subhead{Restoring the fine distribution without reading a quantum state}
+Given the fixed bits, sample in advance and independently for each box
+and species two lists of nonroot syndrome bits, one from each conditional
+law given its parity $b=0,1$. The root bit follows from parity. Each listed
+nonroot bit is now an affine function of the single coarse bit $b$.
+Attach the nonroot qubits in zero states. On a coarse joint eigenspace,
+write the appropriate bits into them by coherent control from the respective
+four-qubit Pauli check, using the $X$ eigenbasis for potentials and the
+$Z$ eigenbasis for fluxes. This is a Clifford operation. One can rotate the
+check to a product of $Z$'s, add the parity into a zero register and broadcast
+it on the relevant tree. Reverse the tree additions from children towards
+parents, skipping the gates whose target should keep the bit. If the first
+register should be cleared, add the check parity into it again. Undo the
+basis change on the check, add the desired constant bits, and use Hadamards
+on the potentials. The operation on a check eigenspace preserves its input.
+The two types of control are therefore consistent since the checks commute.
+The few gates connecting each check to the first register use paths of length
+$O(m)$, with swaps reversed. Scheduling boxes with overlapping neighborhoods
+in a bounded number of colors gives total depth $O(m)$.
+
+Apply the encoding just described. On the normalized projector of a coarse
+syndrome the output is the normalized projector of the chosen fine syndrome,
+by the check identification and equality of ranks. Averaging the lists and
+the original conditioning values gives exactly the desired Gibbs state.
+This reasoning uses the coarse sector decomposition to verify the density
+operator. For the actual pure preparation use instead the product ensemble
+of \eqref{eq:coarse} with the same sampled lists, independent of its pure
+label. No ancillary qubits or syndrome measurements are used.
+
+If $L<4m$, sample the fine syndrome directly, initialize its nonroot
+registers, and put the two free qubits in the maximally mixed state by
+classical mixing. The one-box encoding has depth $O(L)$. This proves
+\eqref{eq:toricupper} in all cases.
+\end{proof}

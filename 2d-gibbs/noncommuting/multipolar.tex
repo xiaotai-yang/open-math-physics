@@ -1,0 +1,527 @@
+\section{A circuit for the polar unitary of many separated filters}
+\label{sec:multipolar}
+
+We give a circuit version of the short-gap argument. Its application
+will be to restoring many nearby squares from their \emph{actual}
+joint exterior marginal. A direct use of the linear equation of
+Section~\ref{sec:wiener} on all the squares at once would charge for
+the condition number of the whole product. Instead we use that
+equation on one piece at a time, and compute a small correction.
+We include the size and normalization estimates in some detail
+because small operator norm by itself would not ensure a useful
+unitary block implementation.
+
+Fix $0<\nu<1$ and put
+\[
+     s=\lceil K_s E/\log E\rceil,\quad
+     a=\lceil s(\log E)^{1-\nu}\rceil,\quad
+     t_* = s\exp(-C_* a/s).
+\]
+Here $C_*$ is a sufficiently large fixed constant. We use
+$a=o(E)$, $a/s=o(\log s)$ and $t_*=E^{1-o(1)}$.
+In this section $H$ is dimensionless with fixed local bound
+and range. It can act on a subset of the lattice with holes.
+The number of sites is polynomial in $E$, except where explicitly
+stated otherwise.
+
+\begin{theorem}[Separated filters]\label{thm:multipolar}
+Let $T=\prod_i T_i$ with $T_i=\sqrt{W_i}$ positive invertible on
+mutually disjoint sets at mutual distances at least $c_0 s$.
+Assume
+\[
+                   e^{-C a}\Id\preceq W_i\preceq\Id .
+\]
+Suppose $W_i,\Id-W_i$ have unit-scale blocks, available to error
+$e^{-M E}$ for every fixed precision exponent needed, using
+$\exp(o(E))$ gates and at most $S_{\rm work}=\poly(E)$ working
+sites. Put
+\[
+  M=e^{-H/2}T,\quad K=\log MM^\dagger,\quad Y=M^\dagger e^{-K/2}.
+\]
+For any fixed $M_0$, with sufficiently large fixed $K_s$, there
+are circuits for $Y$ as a unitary on the data with blank work sites
+and for $K$ as a block at polynomial scale, to precision $e^{-M_0 E}$.
+They use $\exp(o(E))$ gates and at most
+$S_{\rm work}+O(E\log^C E)$ work sites. Depth bounds of the same
+form hold upon routing within a connected patch of polynomial size.
+The constants can depend on the fixed polynomial bounds.
+\end{theorem}
+
+The normalization assumption on each $W_i$ can be arranged by
+a separate known scalar, changing $K$ by a scalar and leaving $Y$
+unchanged. The number of filters is allowed to grow polynomially.
+
+\subsection{Implementing small errors of real-time locality}
+
+We first describe a quantitative form of real-time locality useful
+for block implementations. All times here are real. A bound on a
+block scale includes its scalar coefficient. For instance a
+difference with scale $\eta$ is implemented as $\eta$ times the
+selected block of a unitary. Sums use the sum of the scales and
+products use their product. We allow absolute error $e^{-M E}$ in
+the represented matrices for any prescribed fixed $M$.
+
+For local operators $O_X,H_Z$ on bounded-size sets at distance
+at least $c_1s$, with $O_X$ of norm at most one and $H_Z$ a single
+interaction, the commutator
+\[
+             [e^{itH}O_X e^{-itH},H_Z]
+\]
+has a block of scale
+\begin{equation}\label{eq:lrblock}
+                  C\norm{H_Z}\,(C |t|)^k/k!,
+              \qquad k=\lfloor c_2 s\rfloor ,
+\end{equation}
+for a sufficiently small $c_2>0$. Its implementation for
+$|t|\le 4t_*$ uses $\exp(o(E))$ gates and $O(E\log^C E)$
+work sites, on a polynomial-size instance. The same norm bound
+holds without a size restriction. We prove this form to account
+for the normalization.
+
+Write $\tau_t$ for the evolution and $H(X)$ for the sum of
+interactions meeting $X$. For $F_X(t)=[\tau_t(O_X),H_Z]$ use
+\[
+ F'_X(t)= i[\tau_t(H(X)),F_X(t)]
+            -i[\tau_t(O_X),[\tau_t(H(X)),H_Z]] .
+\]
+The homogeneous propagator is unitary conjugation. From time zero
+to $t$ its unitary is $e^{itH}e^{-it(H-H(X))}$ by differentiation.
+Use variation of constants and expand $H(X)$ in the second term.
+Continue on the commutator with $H_Z$ when the first argument is
+now a single evolved interaction. Through $k$ steps all initial
+commutators at zero vanish by finite range. At the last level retain
+the whole commutator as two products. Every step uses only a bounded
+number of next labels, of summed strength at most a fixed constant.
+The products have unitary conjugations, fixed-size contractions and
+signs, and the ordered integral has volume $|t|^k/k!$. This proves
+the scale, with the same proof for negative $t$.
+
+For completeness, such a time integral is a finite sum of blocks
+to the desired precision. Its label sequences and choices of
+commutator signs number at most $\exp(O(k))$. For each path use the
+product quadrature on an ordered simplex of
+Section~\ref{sec:fastrestore}, with positive one-variable weights
+normalized after taking out the volume. The integrand is a product
+of at most $\poly(E)$ real-time matrices on a polynomial-size system
+of polynomial norm. Uniform Taylor approximation of each exponential
+to error $e^{-M'E}$ uses polynomial degree on these time ranges.
+After the simplex substitution this still gives polynomial degree in
+each variable. Thus polynomially many nodes per variable suffice,
+and their product weights can be prepared as independent labels.
+Controlled time arguments and their work registers are computed
+and reversed as in \eqref{eq:Tsum}, with a polynomial number of
+real-time calls along each path. The real-time implementation of
+Section~\ref{sec:compile} and the product counter of
+Lemma~\ref{lem:block} apply. The number of paths is $\exp(o(E))$,
+and no enumeration of the products of quadrature nodes is needed.
+Rounding to $O(E)$ bits with a sufficiently large fixed coefficient
+suffices by telescoping. The same construction permits one more
+Duhamel integral. In particular replacing an evolution of $O_X$ by
+one cut across a boundary at distance $c_1s$ costs a block of scale
+$\poly(E)(C|t|)^k/k!$ for a polynomial-size boundary and the
+indicated times, by integrating the commutator with each cut term.
+This last bound only uses the size of the cut in the norm estimate.
+
+\begin{lemma}[Conjugating past many targets]\label{lem:pastT}
+Let $P$ be a contraction supported at distance at least $c_3s$ from
+the supports of all the $T_i$. For $|t|\le 3t_*$ the difference
+\[
+                  T^{-1}\tau_t(P)T-\tau_t(P)
+\]
+and its counterpart with $T,T^{-1}$ exchanged have blocks of scale
+at most $e^{-c a}$, taking $C_*$ large enough. For this circuit
+claim take $P$ available as a unit-scale block with the same gate
+bounds, using the work sites in the theorem. The additional gate
+count is $\exp(o(E))$ with $O(E\log^C E)$ further workspace.
+For $|t|\le\sqrt s$ the ordinary norm bound improves to
+$e^{-c s\log s}$. These norm estimates hold also on a larger lattice
+if the number of targets and the total size of their collars are
+polynomial in $E$.
+\end{lemma}
+
+\begin{proof}
+Enlarge each target by a collar of a sufficiently small fixed
+multiple of $s$, disjoint from $P$ and all other enlarged targets.
+Use $H_0$ with their exterior boundary interactions removed, and
+write $H-H_0=\sum V_i$ for those boundary interactions. The
+interaction-picture unitary $U(t)=e^{itH_0}e^{-itH}$ has generator
+$-i\sum V_i(t)$ where $V_i(t)=e^{itH_0}V_i e^{-itH_0}$.
+Each term misses every other target. Also $e^{itH_0}P e^{-itH_0}$
+misses every target. In conjugating $U(t)$ by $T$ the change of
+its generator, apart from $-i$, is
+\[
+       \Delta(t)=\sum_i \big(T_i^{-1}E_i(t)T_i-E_i(t)\big).
+\]
+Here $E_i(t)$ is the difference of $V_i(t)$ from the same evolution
+with a further cut part way through its own collar. The latter
+evolution misses that target and hence cancels. The two factors
+$T_i^{\pm1}$ have blocks of scale $e^{C a}$ by the series of
+Lemma~\ref{lem:block}. By \eqref{eq:lrblock} and the extra Duhamel
+integral the total scale for $\Delta(t)$ is at most
+\[
+               \poly(E)e^{C a}(C|t|)^k/k!
+\]
+after adjusting constants. This is at most $e^{-c a}$ with an
+arbitrarily large fixed coefficient of $a$ by increasing $C_*$,
+since $k$ is a fixed fraction of $s$. At times $|t|\le\sqrt s$
+it is at most $e^{-c s\log s}$ as $a=o(s\log s)$.
+
+Now $(T^{-1}U(t)T)$ differs from $U(t)$ by the ordinary ordered
+expansion about the latter unitary, with insertions of $\Delta$.
+The terms with at least one insertion have total block scale at most
+$\exp(|t|\sup\norm{\Delta}_{\rm scale})-1$, using a common upper
+bound on the scales over the full time interval in this expression.
+The same holds for the inverse by evolving backwards.
+Use
+\[
+          \tau_t(P)= U(t)^\dagger e^{itH_0}P e^{-itH_0} U(t)
+\]
+and expand the conjugated expression with at least one changed
+factor. This proves the claimed scales and the norm conclusions.
+
+For implementation it suffices to keep $O(1+M E/a)$ insertions in
+each of the ordered expansions. Each insertion uses a single
+target at a time. Time integrals can be implemented by the same
+positive simplex quadrature, now also for the outer integrals.
+For clarity one can first quadrature the outer insertions in their
+exact form $T_i^{-1} E_i(t)T_i-E_i(t)$. The unitaries in those terms
+are still real-time evolutions with polynomially bounded arguments
+and Hamiltonians. The product of the unscaled norms of the inserted
+fixed matrices over the retained order is at most
+$e^{C a O(1+M E/a)}=e^{O_M(E)}$. Increase the fixed exponent in
+the Taylor precision to absorb this cost. At each selected time
+implement the insertion by its small-scale commutator expansion.
+Uniform control over the rounded outer time labels can equivalently
+use classical selection among their possible prefixes. There are
+at most $\poly(E)^{O(1+M E/a)}=\exp(o(E))$ such prefixes. The shared
+block work is reused via the counter. Truncation, quadrature and
+rounding tolerances can all be taken $e^{-M'E}$ with large fixed
+$M'$ since the internal scales per insertion and the number of
+elementary calls per block are $\exp(o(E))$. This establishes the
+stated gate and space bounds.
+\end{proof}
+
+\subsection{The exact path and its small derivatives}
+
+Choose disjoint neighborhoods of radius a fixed small multiple of
+$s$ around all the targets. Remove the interactions crossing their
+boundaries in a new $H_0$ and put $H_\lambda=H_0+\lambda V$,
+where $V=H-H_0$. Each disconnected component so designated
+contains just its own target, with any remaining exterior treated
+as one further piece. Use $K,Y,M$ now for the quantities of
+Theorem~\ref{thm:multipolar} at $\lambda$. Both $\norm{K}$ and
+$\norm{H_\lambda}$ are polynomial in $E$, by order. The exact
+square root $S=e^{-H_\lambda/2}$ obeys
+$\dot S=-A S+S F$ by \eqref{eq:gauss}. Thus
+\[
+                  \dot M=-A M+ M (T^{-1} F T).
+\]
+Use $A_0,F_0$ for $A,F$ with generator evolutions restricted to
+balls of radius $c_4s$ about the seam anchors, with $c_4$ small
+enough to stay away from all targets. For any required fixed $M_1$,
+\begin{equation}\label{eq:tinyFT}
+ \norm{A-A_0}+\norm{F-F_0}+\norm{T^{-1}F T-F_0}
+                                           \le e^{-M_1 E}.
+\end{equation}
+Indeed for $|u|\le\sqrt s$ use real-time locality and
+Lemma~\ref{lem:pastT} on each original anchor, paying a polynomial
+factor for the anchors. The time tail is doubly exponential and
+dominates even $\kappa(T)\le e^{\poly(E)}$. Choose $K_s$ large
+enough for the $e^{-c s\log s}$ term. We may also truncate the
+generator integrals at $\sqrt s$, with their signed weights, in
+defining $A_0,F_0$.
+
+Put $\Psi(P)=Y^\dagger P Y$ and define the corrections
+\[
+                  R=\dot K+V,\qquad C=Y^\dagger\dot Y .
+\]
+With errors at most $e^{-M_2 E}$ for any fixed $M_2$ by the
+previous choice of precision, these are
+\begin{align}
+ R={}&[K+H_\lambda,A_0]+
+         \big(f_1(\cL_K)\Psi-f_1(-\cL_{H_\lambda})\big)
+                                     (F_0+F_0^\dagger),\label{eq:manyR}\\
+ C={}&\tfrac12(\Psi-\id)(F_0^\dagger-F_0)
+         -\tfrac12\big(f_2(\cL_K)\Psi-f_2(-\cL_{H_\lambda})\big)
+                                      (F_0+F_0^\dagger).\label{eq:manyC}
+\end{align}
+Here $f_j$ are the functions of \eqref{eq:polarevo}.
+Subtract the exact polar derivatives for $T=\Id$, which have
+$K=-H_\lambda$ and $Y=\Id$. The multiplier and commutator costs
+are polynomial in $E$, so \eqref{eq:tinyFT} suffices. The
+$A_0,F_0$ are linear combinations of unit-scale local blocks with
+polynomial total weight, supported away from the targets. As in
+\eqref{eq:Tsum} a polynomial number of labels suffices for any
+required $e^{-M_1 E}$ accuracy.
+
+We show that the right hand sides in \eqref{eq:manyR}--\eqref{eq:manyC}
+on the exact path have blocks at scale
+\begin{equation}\label{eq:tinycost}
+                             e^{-c t_*}.
+\end{equation}
+They will use only polynomially many calls to blocks for $Y,Y^\dagger$
+and real-time unitaries $e^{iuK}$, $|u|\le\poly(E)$.
+All other subroutines may use $\exp(o(E))$ gates. There will be
+no calls to $Y$ or $K$ \emph{inside} the expensive subroutines.
+This distinction permits a recursion.
+
+\subsection{A damped contour giving a small block scale}
+
+For a unit-scale contraction $P$ from a seam ball put
+$\alpha_u(P)=e^{-iuH_\lambda}P e^{iuH_\lambda}$.
+For $|t|\le t_*/4$ define
+\[
+       D_t(u)=e^{-iuK}\alpha_{u-t}(P)e^{iuK}.
+\]
+On the two horizontal edges we have
+\begin{align}
+ D_t(x+i/2)&=e^{-ixK}\Psi(T\alpha_{x-t}(P)T^{-1})e^{ixK},\nonumber\\
+ D_t(x-i/2)&=e^{-ixK}\Psi(T^{-1}\alpha_{x-t}(P)T)e^{ixK}.
+                                             \label{eq:manyedges}
+\end{align}
+These are \eqref{eq:gapjump1}--\eqref{eq:gapjump2} in the square
+case without the extra near-identity factors. In particular
+\begin{align}
+ D_0'(0)&=-i[K+H_\lambda,P],\nonumber\\
+ D_t(t+i/2)-D_t(0)&=e^{-itK}\Psi(P)e^{itK}-\alpha_{-t}(P)
+                                              \label{eq:manyvalues}
+\end{align}
+since $P$ commutes with $T$.
+
+To obtain small block scales for both expressions, put
+\[
+           g(u)=\exp[-e^{-t_*}(\cosh u-1)],\qquad
+                      Z_t(u)=g(u) D_t(u).
+\]
+The multiplier is close to one on the central part of the strip.
+Since $\cos(\operatorname{Im}u)>0$ there, it decreases doubly
+exponentially outside $|\operatorname{Re}u|\le2t_*$, overcoming
+even a factor $e^{\poly(E)}$.
+In the periodic integral for $Z_t(z)-Z_t(0)$ the two oriented
+edges combine into
+\begin{equation}\label{eq:manyintegral}
+ \frac{1}{2i}\int_{\R}
+   [\coth\pi(x-i/2-z)-\coth\pi(x-i/2)]
+    [ Z_t(x-i/2)- Z_t(x+i/2)]\,\dd x .
+\end{equation}
+This follows by residues as in Section~\ref{sec:polar}, sending
+the vertical sides to infinity. For the derivative at zero
+differentiate the kernel and use $g'(0)=0$. For the other value
+take $z=t+i(1/2-\eta)$, $\eta=e^{-E^{C_1}}$, with $C_1$ a
+sufficiently large fixed constant. The last step to the edge costs
+at most $e^{-M_2 E}$ by direct differentiation, since $\norm K$
+and $\norm{H_\lambda}$ are polynomial and the strip norms cost
+at most $e^{\poly(E)}$. Use
+\[
+ D_t(z)-D_t(0)=g(z)^{-1}(Z_t(z)-Z_t(0))
+                         +(g(z)^{-1}-1)D_t(0).
+\]
+The last coefficient is at most $C e^{-3t_*/4}$.
+
+Discard $|x|>2t_*$ in \eqref{eq:manyintegral}, at error smaller
+than any specified $e^{-M_2 E}$. For the two arguments of $\Psi$
+in \eqref{eq:manyedges} write the common $\alpha_{x-t}(P)$ plus
+their respective differences. Those differences have blocks of
+scale $e^{-c a}$ by Lemma~\ref{lem:pastT}, since $|x-t|<3t_*$.
+The common term is multiplied by $g(x-i/2)-g(x+i/2)$, of size
+at most $C e^{-t_*/2}$ for $|x|\le t_*/2$, and bounded everywhere.
+For $t_*/2\le |x|\le2t_*$ the kernel difference itself costs at
+most $C e^{-c t_*}$, also for the derivative kernel at zero.
+On the central interval the total absolute kernel integral is
+$O(1+t_*+\log(1/\eta))$. This proves the small scale for the
+integrated formulas, using $a\ge t_*$.
+
+We give quadrature details to justify using these scales with a
+polynomial number of calls. In the endpoint integral, subdivide
+around $x=t$ using distances $\eta,2\eta,4\eta,\ldots$ up to a
+constant, also including the center interval. Use sufficiently
+short fixed fractions of these widths as panel lengths, and lengths
+at most a small constant for all remaining panels. Subdivide at
+$\pm t_*/2$ also. On each panel the distance to the closest pole
+is at least a constant times the panel length, and a disk about
+the midpoint of radius twice the half-length stays clear of the
+poles with a comparable bound. On these disks the hyperbolic
+cotangent costs at most $C(1+\eta^{-1})$. The two $D_t$ terms
+have norm at most $e^{\poly(E)}$ there. The damping factors stay
+bounded by taking the constant panel bound small enough. Thus
+polynomial degree Taylor approximation on each panel suffices by
+Cauchy's estimate, since $\log(1/\eta)$ is polynomial. Positive
+quadrature matching that degree has total absolute kernel cost at
+most a polynomial as well. In fact each panel near the pole costs
+at most a constant by its length and distance, and the other panels
+retain the stated central and outer bounds. The derivative kernel
+at zero is simpler, having no real pole. The number of panels is
+polynomial. The estimates use the analytic integrands for the
+quadrature error and the small differences only for the block
+implementations at the selected real arguments.
+
+Setting $t=0$ in the second part of \eqref{eq:manyvalues} supplies
+$\Psi(P)-P$. To apply the two multipliers, integrate the same
+difference against their real-time Fourier kernels, changing the
+sign of $t$ as needed. For $|t|\ge t_*/4$ use the direct unitary
+calls in \eqref{eq:manyvalues}, with the smallness now supplied
+by the kernel. Truncate this outer integral at $C_{M_2} E$.
+For the odd principal value remove $|t|\le e^{-C_{M_2} E}$ by the
+linear bound on the odd difference, whose derivative costs only
+$\poly(E)$ as $\norm K$ is polynomial. Geometric panels down to
+this cutoff, as above, give polynomially many nodes, polynomial
+total kernel weights, and the exponential tail weight beyond
+$t_*/4$. This uses analyticity of the exact real-time expressions
+before inner quadrature. Taking all precision exponents sufficiently
+large proves \eqref{eq:tinycost}. Explicitly the finite formulas
+for $R,C$ on the exact path have the following properties:
+\begin{itemize}
+\item after an error of at most $e^{-M_2 E}$ each is a sum of
+      products with total block scale at most $e^{-c t_*}$,
+      counting $\Psi$ as a conjugation by a unitary and the
+      $K$ evolutions as unitaries;
+\item the number of calls to these latter unitaries is polynomial,
+      with a bounded number per product. All target-dependent
+      difference blocks act between such calls, with no such calls
+      in their interior.
+\end{itemize}
+For the second assertion, first form the entire block of a
+difference in Lemma~\ref{lem:pastT}, then sandwich it by the
+oracles. There is no need to repeat the sandwich for its many
+internal labels. Errors of the indicated oracles as contraction
+blocks are multiplied by at most $\poly(E)e^{-c t_*}$ in the
+represented sums by telescoping. Auxiliary numerical errors not
+using the oracles can be taken at most $e^{-M_2 E}$.
+
+\subsection{Initial blocks}
+
+At $\lambda=0$ the isometry is a product and the logarithm is a
+sum. An ordinary piece without a filter is immediate.
+On a piece with one filter, $Y(0)$ is the adjoint of the polar
+unitary in Lemma~\ref{lem:wiener}, hence available at cost
+$\exp(o(E))$. We explain how to obtain the logarithm at
+\emph{polynomial} scale with the same gate bound.
+
+For one piece use the notation of Section~\ref{sec:wiener}.
+The proof of \eqref{eq:gridrow} gives a block for $F(t_j)$
+at scale $\exp(o(E))$ for every grid point. It suffices to select
+the corresponding column of the same row. Since $D(-i/2)=F(0)$,
+\[
+      F(t_j)\cosh(\pi t_j)\,e^{-it_j G} F(0)^{-1}
+                                             =\mu^{-it_j}.
+\]
+The inverse is $\sqrt W V^\dagger$. Choose the first positive
+grid step $t_1$, refining the polynomial grid so that
+$t_1\norm{\log\mu}\le1/4$. We still have $t_1^{-1}=\poly(E)$.
+Use the formula and the isometry conversion to implement
+$\mu^{-it_1}$ to any required $e^{-M_2 E}$ accuracy. The difference
+with its adjoint gives a unit-scale block of $\sin(t_1\log\mu)$.
+The series for $\arcsin x$ has nonnegative coefficients with
+sum $\pi/2$, by the binomial series for its derivative and
+integration. Since the norm of the sine here is less than $1/2$,
+degree $O(E)$ suffices. Multiplication by $t_1^{-1}$ gives the
+stated polynomial scale. Summing the logarithms and multiplying
+the unitaries of the polynomially many pieces preserves these
+bounds, using the work counter. Needed internal accuracy for
+one filter absorbs the $\exp(o(E))$ scale of the initial blocks.
+
+\subsection{A recursion with only polynomially many calls per level}
+
+We include the time regularity needed to integrate along $\lambda$,
+because an argument requiring exponentially fine time slicing would
+not give the claimed gate cost. For any endpoint $\lambda\in[0,1]$
+the integrals
+\begin{align}
+ K(\lambda)&=K(0)-\lambda V+\int_0^\lambda R(x)\,\dd x,\nonumber\\
+ Y(\lambda)&=Y(0)+\int_0^\lambda Y(x)C(x)\,\dd x                 \label{eq:picard}
+\end{align}
+on the \emph{exact} path admit positive quadrature with polynomially
+many nodes and error $e^{-M_2 E}$. The weights sum to $\lambda$.
+
+To verify this, use \eqref{eq:manyR}--\eqref{eq:manyC} before the
+damped contour representation, with the local $A_0,F_0$ defined by
+truncated time integrals. These are analytic in a complex neighborhood
+of the real path of radius inverse polynomial with polynomial bounds,
+using the integral representations with real times at most $\sqrt s$.
+For adjoints continue from the real axis by conjugating coefficients.
+The right sides are analytic functions of $K,Y,Y^\dagger$, treating
+$Y^\dagger$ as an additional independent variable, in norm balls
+of inverse-polynomial radius about their real-path values. Indeed
+the Fourier formulas extend to such $K$ by bounding
+$\|e^{itK}\|\le e^{|t|\|K-K_{\rm real}\|}$ around a Hermitian
+$K_{\rm real}$. At zero the odd integrand after division by time
+has polynomial bound by the commutator. Cauchy estimates, or
+differentiating these integrals, give polynomial Lipschitz bounds
+on smaller balls. The equation for the additional variable uses
+the adjoint right side on the real path continued in the same way.
+
+On each interval of sufficiently small inverse-polynomial length
+start this analytic differential equation at the exact left endpoint
+values, dropping the $e^{-M_2' E}$ residual from \eqref{eq:tinyFT}.
+It has an analytic solution on a disk of several times the
+interval length by contraction of the integral equation on a
+ball of analytic functions. Indeed the radius times the vector
+field bound can be made smaller than the ball radius and the
+radius times the Lipschitz constant less than $1/2$.
+On the real interval the exact path differs by at most twice
+the integrated residual by the same Lipschitz estimate. These
+local solutions therefore give polynomial-degree approximations
+to the exact integrands on each interval with the required
+accuracy, using a larger fixed $M_2'$. They are used only to prove
+the quadrature estimate. No exact endpoint data are needed to
+select a positive rule matching that degree.
+
+For the circuit recursion represent $K$ at a fixed polynomial scale,
+taking a Hermitian block by symmetrization, and $Y$ as a unit-scale
+contraction block. Start with $K(0)-xV$ and $Y(0)$ at every $x$,
+with polynomially bounded initial errors. Given these blocks at
+a level, form the right sides of \eqref{eq:picard} at the next
+level by the finite formulas and quadrature above, calling the
+previous level at the required nodes. The scale for $K$ can be
+chosen \emph{fixed} since $K(0),V$ have fixed polynomial scales
+and the integral has scale at most one. A polynomial-scale
+Hermitian block allows real-time calls for polynomial times with
+polynomially many block calls. Divide the time into polynomially
+many steps so the product of step length and scale is at most
+$1/4$. On each step use the exponential series through $O(E)$
+terms, of summed scale at most $e^{1/4}$, and the isometry conversion
+at scale two. The error on simulating the represented Hermitian
+matrix is at most $e^{-M_2 E}$ for suitable fixed constants, and
+the error relative to the intended real-time unitary costs in
+addition at most the time times the Hermitian matrix error.
+These statements apply to the selected blocks, using fresh
+success tests by the counter construction.
+
+For $Y$ the total scale on the right of \eqref{eq:picard} is at
+most two. Amplify at scale two. An error $\zeta$ in the represented
+sum relative to a unitary costs at most $C\zeta$ in the resulting
+unit-scale block and also in vector norm on blank work sites by
+the two-dimensional rotation in Lemma~\ref{lem:block}. Only
+approximations after the first recursive step require this
+conversion. The tiny scale of the corrections ensures that they
+are close enough. Direct use of the old $Y(x)$ in $Y(x)C(x)$
+also incurs its error multiplied by the tiny scale.
+
+Consequently the maximum operator error $\zeta_j$ of the represented
+matrices at level $j$, uniformly in queried times, obeys
+\[
+             \zeta_{j+1}\le \poly(E)e^{-c t_*}\zeta_j
+                                        +\poly(E)e^{-M_2 E}.
+\]
+This uses the exact-path quadrature error only. No accuracy estimate
+for quadrature of a recursively approximated function is needed.
+The times and coefficients can be chosen nonuniformly at each node.
+After $O(1+M_0 E/t_*)=E^{o(1)}$ levels and suitable internal precision,
+the required error follows. The number of calls to the previous
+level per level is polynomial. All other gates at one node,
+including the initial blocks, cost $\exp(o(E))$. Thus the total
+count is at most
+\[
+                     \poly(E)^{E^{o(1)}}\exp(o(E))=\exp(o(E)).
+\]
+One can execute the calls in depth-first order in the circuit
+description. Product counters and time and quadrature labels
+between successive levels need only $O(\log^C E)$ sites per level.
+The larger workspaces for Lemma~\ref{lem:pastT} and the initial
+blocks are never needed at two levels simultaneously. They return
+to the selected zero subspace in each block product, with other
+paths handled by the counter. Additional controls on the gates
+of a lower-level call can be computed into one bit, used and
+uncomputed, with polynomial overhead per level. This proves
+Theorem~\ref{thm:multipolar}.
+\hfill$\square$

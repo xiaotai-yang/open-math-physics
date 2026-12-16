@@ -1,0 +1,258 @@
+\section{Eliminating discards with nearest-neighbor unitary gates}
+\label{sec:absorb}
+
+There is also an implication in the original gate model. It uses a
+shorter channel circuit than Theorem~\ref{thm:channelconvert}, but
+allows arbitrary shared randomness and arbitrary fresh environments
+in every layer. It is enough for this circuit to produce the marginal
+on a sparse grid.
+
+For a subset $F$ let $\mathsf C^{(p)}_{m,t}(F)$ denote the class from
+Section~\ref{sec:channelconvert} with $m$ active qudits per site and
+sum of maximum gate diameters at most $t$, with each gate meeting
+at most $p$ sites. Only the single-qudit outputs on $F$ are retained.
+Use the closed convex hull as before. In particular, a nearest-neighbor
+channel circuit of depth $t$ qualifies with $p=2$. Shared random
+choices are made in advance. Additional information transmitted
+between sites must use the active qudits.
+
+\begin{theorem}[Nearest-neighbor conversion]\label{thm:absorb}
+Fix $q,R,\theta,p$. Take $E=\log(L/\epsilon)\to\infty$,
+$0<\epsilon<1/4$, $L\ge C E\log E$. Suppose that
+\begin{equation}\label{eq:costchannel}
+                         mt=o(\sqrt{E\log E}).
+\end{equation}
+There is a grid $F$, independent of the Hamiltonian, of size
+$o(L^2)$, and there is a depth $d=\exp(o(E))$ such that uniformly
+over the Hamiltonians in the question,
+\begin{equation}\label{eq:absorb}
+ d_{\rm tr}(\rho,\SRE_d)
+       \le d_{\rm tr}\big(\rho_F,\mathsf C^{(p)}_{m,t}(F)\big)
+                      +\epsilon .
+\end{equation}
+One can use the distance to full-state channel preparations on the
+right as well. In that version the $p$ restriction can be dropped
+if $mt=o(\sqrt E)$.
+\end{theorem}
+
+Thus at fixed error a uniform nearest-neighbor channel construction
+with bounded storage per site and depth $o(\sqrt{\log L\log\log L})$
+would suffice for $L^{o(1)}$ unitary depth, allowing the indicated
+accuracy slack. This is an implication. We have no such general
+channel construction. In particular this argument leaves a gap to
+the logarithmic length scale of Theorem~\ref{thm:channelconvert}.
+
+\subsection{Allowing extra input registers in the restoration}
+
+We record an extension of Theorem~\ref{thm:actualgrid}. In this
+subsection $s$ denotes the width scale of the restoration. Use
+\[
+  s=\lceil K_s E/\log E\rceil,\qquad
+  a=\lceil s f\rceil,\qquad
+  f\longrightarrow\infty,\qquad f=o(\log E).
+\]
+Take the patches of sides in $[P_0,2P_0]$,
+$P_0=\lceil E\log E\rceil$, the squares $A_i$ of side $a$ with
+gaps $10s$ and margins as in Section~\ref{sec:actualgrid}, and
+$F$ the complement of the inner squares $A_i^0$. In each patch $P$,
+\begin{equation}\label{eq:expandedF}
+           |F[s]\cap P|\le C |P|/f,\qquad
+                \#\{i:A_i\subset P\}\asymp |P|/a^2 .
+\end{equation}
+Indeed the gaps and the margins within squares together cost a
+fraction $O(s/a)$, also after this enlargement. The outer margins
+cost $O((E+a)/P_0)$.
+
+\begin{lemma}[Extra registers in a patch]\label{lem:absorb}
+Let $J\subset F^c$ occupy at most $\xi |P|$ sites in each patch,
+with $\xi=o(1)$. There is a mixture $\mathcal V$ of physical
+nearest-neighbor unitary circuits of depth $\exp(o(E))$ such that
+for every state $\zeta_{F J}$,
+\begin{equation}\label{eq:absorbextra}
+ d_{\rm tr}\!\left(\rho,\mathcal V
+       (\zeta_{F J}\otimes\mathbf 0_{(F J)^c})\right)
+          \le d_{\rm tr}(\rho_F,\zeta_F)+\epsilon .
+\end{equation}
+Here $\mathbf 0$ denotes the all-zero state. There is no
+independence requirement between $F$ and $J$ or between patches.
+\end{lemma}
+\begin{proof}
+By swaps in each patch distribute the sites of $J$ evenly among
+its squares, in sets $J_i\subset A_i^0$ of sizes at most
+$C\xi a^2+1$. Twirl $J$ by independent uniform on-site Weyl
+operators. In the mixture this replaces it exactly by the maximally
+mixed state independent of $\zeta_F$, even for a joint input.
+The swaps and twirls use no blank registers.
+
+We give the parameter checks for extending the proofs of
+Theorems~\ref{thm:encode} and \ref{thm:actualgrid}. In
+Section~\ref{sec:encode} the rim stays $B_i=A_i\setminus A_i^0$,
+and the \emph{input} is now $B_i J_i$. Put
+\[
+ u=\min\{\log(E/a),\,f,\,1/(\xi+1/E)\},\qquad
+ v=\lceil E/u^{1/3}\rceil,\qquad k=\lfloor v/u^{1/6}\rfloor .
+\]
+Here $u\to\infty$ and $u=O(\log\log E)$. The tree bound with
+parameter $C'/u$ still gives $\log D=O(E/u)$, because
+$a e^{C u/C'}\le a(E/a)^{1/2}=o(E)$ for $C'$ large enough.
+With $m_{\rm tile}\asymp a^2/v$ carriers,
+\[
+ |B_i|+|J_i|=O(a^2/f+\xi a^2+1)=o(m_{\rm tile} k),
+ \qquad \log D=o(k),\qquad k=o(v).
+\]
+Also $m_{\rm tile}\gg E/v$, and
+$b(k+\log m_{\rm tile})=o(E)$ for
+$b=\lceil C_b E/v\rceil$. These inequalities supply the code space
+for both the copy rim and the enlarged input. They give the same
+exceptional-tile, sign concentration and block cost estimates in
+Section~\ref{sec:encode}. In particular the compressed work and
+output, including the input before encoding, use $o(a^2)$ sites.
+Thus \eqref{eq:encavg} and \eqref{eq:enccb} hold for the enlarged
+input, with tests still on the original rim and an arbitrary
+external system.
+
+For the patch comparison one still has
+$a=o(E)$, $a/s=o(\log s)$, $s\log s\asymp K_s E$ and
+$t_*=s\exp(-C_*a/s)=E^{1-o(1)}$. In particular the prefix count
+$\poly(E)^{O(1+E/a)}$ and the recursion cost
+$\poly(E)^{O(1+E/t_*)}$ in Section~\ref{sec:multipolar} remain
+$\exp(o(E))$. The small-time commutator estimates there absorb
+$e^{C a}$ by the same choice of $C_*$ and the large-distance
+errors $e^{-c s\log s+C a}$ admit the same choice of $K_s$.
+These are the scale conditions used in
+Sections~\ref{sec:multipolar} and \ref{sec:actualgrid}.
+
+Run the patch construction leaving $J$ untouched until the last
+isometries. The first rotation acts off $A_i^0$ and twirling
+$B_i$ now supplies the joint maximally mixed input on $B_i J_i$.
+There remain $(1-o(1))|P|$ blanks for the patch polar unitary,
+more than the $2a^2+o(a^2)$ and counter space needed. In the
+last step the Gram estimate \eqref{eq:gramclose} has
+$\Id_{B_i J_i}\otimes W_i$ on its right in place of
+$\Id_{B_i}\otimes W_i$. Hence \eqref{eq:simulateGamma} gives
+exactly the same comparison channel on the exterior as before,
+with the same error bound. The compressed implementations and
+final decompressions have no extra outputs. Applying the original
+patch telescope to $\rho_F$ proves \eqref{eq:absorbextra} for
+that marginal. Contractivity after the first twirl proves it
+for every $\zeta_{F J}$.
+\end{proof}
+
+\subsection{Compressing the circuit in chronological order}
+
+Put $U=1+mt$ and first assume the site bound $p$ on each gate.
+Use
+\[
+        \ell=\left\lceil\sqrt{E/\log E}\right\rceil,\qquad
+        g=1+U/\ell,\qquad f=\sqrt{g\log E}.
+\]
+Then $g=o(\log E)$, $g/f=o(1)$, $f=o(\log E)$ and
+$U\ell+\ell^2=o(E)$. Use the $F$ of Lemma~\ref{lem:absorb}
+for this $f$. Subdivide each patch into cells $T$ with sides
+between $\ell$ and $2\ell$.
+
+Fix one branch of the proposed channel circuit. Delete all
+gates outside the backward cones of the desired outputs on $F$.
+The retained gates are supported on $F[t]$ because the maximum
+diameters sum to at most $t$. The deletion preserves the state
+on $F$ by trace preservation, for instance by propagating
+arbitrary observables on $F$ backwards. A cell meeting this
+support or $F$ lies in $F[s]$ for large $E$, since
+$t+4\ell=o(s)$. Only these cells are used.
+
+Dilate the retained circuit to a unitary as in
+Section~\ref{sec:channelconvert}, with a separate fresh environment
+for each gate. For a gate on $D$, distribute its at most $2m|D|$
+fresh qudits with at most $2m$ on each site of $D$. In this
+mathematical dilation the rank of the gate across cell $T$ versus
+the rest is at most $q^{6m|D\cap T|}$ by the operator matrix
+units on the active and fresh wires in $T$. Gates within one cell
+have rank one across this cut. For a layer of maximum diameter
+$b_j\ge1$, the total number of sites of $T$ in gates that leave
+$T$ is at most $C\ell b_j$. This counts the inner boundary
+strip, using the full cell as a bound when $b_j\ge\ell$.
+Therefore the product of ranks across this cut over all gates is
+at most $q^{Cmt\ell}$.
+
+Start each cell with the one-dimensional subspace spanned by
+its input vector, including its local purifications and all
+future fresh wires. Process the gates in their original order.
+At a crossing gate, replace the subspace for each incident
+cell by the span of its images under the local Schmidt factors
+for that cut. A gate within the cell just rotates its subspace.
+The product of the old subspaces maps isometrically into the
+product of the new ones. Indeed the inclusion holds separately
+in each incident cell with identity on the rest, hence also
+in their intersection. At every step each cell subspace has
+dimension at most $q^{n}$ with $n=\lceil C U\ell\rceil$.
+Use a fixed register of $n$ physical qudits per used cell.
+The induced isometry between the encoded subspaces extends
+to a unitary on the registers of the incident cells. Local
+rotations can be incorporated into the choice of bases.
+
+After all crossing gates, the map from the last subspace in
+each cell to its outputs on $F_T=F\cap T$ is a channel.
+Extend it arbitrarily to the full register of $n$ qudits.
+It has a dilation with at most $n+|F_T|$ environment qudits
+by the rank of its Choi matrix. Use this many sites in $J$,
+including the $n$ sites previously used for the cell register.
+The dilation is an isometry on inputs with blank remaining
+sites, so extends to a unitary on these sites together with
+$F_T$. The environment is retained. In particular even for
+$F_T$ empty the prescription can simply leave the final
+register in $J$.
+
+Here are the space and depth bounds for these operations.
+\begin{itemize}
+\item Each patch has at most $C|P|/(f\ell^2)$ used cells by
+\eqref{eq:expandedF}. Allocate the extra sites anywhere in
+$P\setminus F$. The number required is at most
+\[
+   C\,\frac{|P|}{f\ell^2}\,(U\ell+\ell^2)
+                       \le C'\frac{g}{f}|P|=o(|P|).
+\]
+The same allocation can cover all branches by using every
+cell meeting $F[t]$ and padding with blanks.
+\item Each unitary involves $O_p(U\ell+\ell^2)=o(E)$ qudits.
+Exact one- and two-site synthesis \cite{Qudit} takes
+$\exp(o(E))$ gates. All involved patches are in a bounded
+neighborhood of one patch since $t=o(P_0)$. Each elementary
+gate can be routed by swaps and inverse swaps through that
+neighborhood with $\poly(E)$ overhead, even across other data.
+For a fixed layer assign each crossing gate to one incident
+patch. There are at most $O(P_0^2)$ assignments per patch.
+Color the patches with a numerical number of colors separating
+their routing neighborhoods and serialize within a patch.
+Use a fixed order consistent with this schedule when updating
+the subspaces. The gates of an original layer are disjoint.
+There are at most $\lfloor t\rfloor$ layers with crossing
+gates. All single-cell operations between them can be absorbed
+in the subspaces even if there are arbitrarily many local steps.
+Terminal dilations in a patch are also executed in sequence.
+The total depth is $\exp(o(E))$.
+\end{itemize}
+
+The resulting physical preparation, using only unitaries on a
+product input in each branch, has precisely the proposed
+marginal on $F$, with the extra registers confined to $J$.
+Use Lemma~\ref{lem:absorb} on the mixture. Taking the infimum
+and using continuity proves \eqref{eq:absorb}. Restricting
+a full preparation to $F$ only decreases trace distance.
+
+For the last claim of Theorem~\ref{thm:absorb}, suppose
+$U=o(\sqrt E)$ and allow arbitrary gate arity. Use
+$\ell=\lceil 2U\rceil$ and $f=\sqrt{\log E}$ instead.
+Now each gate has diameter at most $t\le\ell/2$ so meets
+at most a numerical number of cells, even across patch
+boundaries. The cell rank proof used only the qudits in
+that cell. The bounds $U\ell+\ell^2=o(E)$ and $g/f=o(1)$
+still hold, proving the assertion also for the corresponding
+marginal.
+\hfill$\square$
+
+The reduction requires the true joint marginal on $F$ up to the
+stated trace error. Preparing every cell marginal individually
+does not provide the input. The new feature of
+\eqref{eq:absorbextra} is that the cells can pass arbitrary
+entangled registers to the restoration, as long as their total
+size per patch obeys the stated bound.

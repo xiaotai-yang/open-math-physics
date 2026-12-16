@@ -1,0 +1,279 @@
+\section{Restoring a dense set of squares from the true marginal}
+\label{sec:actualgrid}
+
+We now give a circuit consequence combining the geometry of
+Section~\ref{sec:dense} with the actual-marginal input of
+Section~\ref{sec:fastrestore}. In particular the input has no
+specified filtering or change of basis. The result holds for
+general noncommuting interactions.
+
+\begin{theorem}[An actual marginal on a sparse grid]\label{thm:actualgrid}
+Fix $q,R,\theta$ and $0<\nu<1$. For $0<\epsilon<1/4$ put
+$E=\log(L/\epsilon)$, and suppose $E$ is sufficiently large and
+$L\ge C E\log E$. There is a set $F$ independent of the interactions
+with
+\begin{equation}\label{eq:gridfrac}
+               |F|\le C\,L^2/(\log E)^{1-\nu}.
+\end{equation}
+For every Hamiltonian in the question there is a distribution on
+ordinary unitary circuits $V$ of depth $\exp(o(E))$ on the original
+sites such that
+\begin{equation}\label{eq:gridrestore}
+   \tfrac12\left\|\rho-
+    \mathbb E_V V\big(\rho_F\ot
+       |0\rangle\langle0|^{\otimes |F^c|}\big)V^\dagger\right\|_1
+                                                   \le\epsilon .
+\end{equation}
+In particular, uniformly for $0\le\eta<1-\epsilon$,
+\[
+       D_{\eta+\epsilon}(\rho)\le
+                         \widetilde D_\eta(\rho_F)+\exp(o(E)).
+\]
+Here the tilde uses the full lattice with blanks on $F^c$ required
+at the output of the input preparation. All randomness in the
+restoration can be sampled before running its gates.
+\end{theorem}
+
+For fixed or inverse-polynomial accuracy the restoration depth
+is $L^{o(1)}$. The grid still extends across the torus in both
+directions. The theorem gives no upper bound on the preparation
+depth of its input by itself.
+
+\subsection{Localizing a product polar unitary on the full lattice}
+
+We need one further property of the unitary $Y$ of
+Theorem~\ref{thm:multipolar}. Allow now a full lattice or subset
+of it, with the targets, their collars and their number still of
+polynomial size in $E$. The data may include all the remote spins.
+Take a change of the Hamiltonian scaling a polynomial number of
+terms at distance at least $h=\lceil K_h E\rceil$ from every target,
+by a common parameter in $[0,1]$. In particular we can disconnect a
+rectangular neighborhood containing all the targets. Then
+\begin{equation}\label{eq:gridlocal}
+                       \|Y(1)-Y(0)\|\le e^{-M E}
+\end{equation}
+for any prescribed fixed $M$, choosing $K_h$ large, then $K_s$
+large. At a disconnected endpoint the unitary is just the one
+in the neighborhood, tensored with identity elsewhere.
+
+Here is a proof with the dependence on the whole product made explicit.
+Put $S=e^{-H_\lambda/2}$ and $M_{\rm mat}=S T$.
+Use the polar notation $K,Y,\Psi$ of the preceding section.
+At a site $z$ close to one of the varied terms choose a square $Q$
+centered at $z$ of radius a small fixed fraction of $h$, intersecting
+with the physical domain if needed. Disconnect this square, then
+add back the interactions crossing its perimeter by \eqref{eq:gauss}
+in one round. Restrict each generator contribution to a ball of
+radius $c s$ at its anchor. The resulting $U_b,T_b$ are supported near
+the perimeter, and $\|T_b^{\pm1}\|\le e^{C h}$. We have the comparison
+\begin{equation}\label{eq:compareTbig}
+     M_{\rm mat}\simeq
+            U_b^\dagger (S_Q\ot S_{\rm out} T) T_b
+\end{equation}
+with the following meaning. The two sides differ by multiplication
+by a near-identity unitary on the left and a near-identity matrix
+on the right, each with error at most $e^{-M_1 E}$ for arbitrarily
+large fixed $M_1$.
+
+Indeed the exact comparison would have right factor
+$T^{-1}T_{\rm ex}T$, where $T_{\rm ex}$ is the full right evolution
+for the perimeter. Its generator $T^{-1}G_{\rm ex}T$ differs from
+the ball-restricted one by at most $e^{-c s\log s}$ by the proof
+of \eqref{eq:tinyFT}. The number of anchors is $O(h)$, and the
+large-lattice norm assertion of Lemma~\ref{lem:pastT} applies.
+The differential equation for the ratio or direct Duhamel
+comparison costs at most $e^{C h}$ since both generator norms
+are $O(h)$. The unitary side is simpler. This proves
+\eqref{eq:compareTbig}, with no factor exponential in the sum of
+the logarithmic condition numbers of the targets.
+
+Applying the ordinary analytic strip argument of
+\eqref{eq:gapseed} to the right side of \eqref{eq:compareTbig}
+gives, for every contraction $P$ on a ball of a sufficiently small
+fixed fraction of $h$ about $z$,
+\begin{equation}\label{eq:gridlocaltest}
+           \|[K+H_\lambda,P]\|+\|\Psi(P)-P\|
+                                           \le C e^{-c h}.
+\end{equation}
+In detail the matrix in the exterior is now $S_{\rm out}T$, with
+no locality needed of its polar part. The boundary matrix has
+logarithmic condition $O(h)$. In \eqref{eq:gapjump1}--\eqref{eq:gapjump2}
+the small-time jump is exponentially small for a time window of
+order $h$ by real-time locality in the square. Use the derivative
+at zero and the value at $i/2$, where $P$ commutes with $T_b$.
+The integrable jump bound at zero follows also from the local
+time derivative of $\alpha_t(P)$ with cost $e^{C h}$ and the fact
+that the jump vanishes there. The errors in
+\eqref{eq:compareTbig} are harmless by \eqref{eq:polarlip},
+order comparison, and $\|K\|\le C L^2+\poly(E)$. The latter follows
+from order by the bound on the global product $T$, after dropping
+any constant term in the Hamiltonian. Increase $M_1$ after fixing
+$K_h$ to absorb these factors.
+
+For the derivative of $Y$ under the originally varied terms, use
+\eqref{eq:manyC}, with \eqref{eq:tinyFT} justified in the same
+way at the distant anchors. The multiplier cost here can be
+$C L^2$ but the truncation exponent can be made arbitrarily large.
+For $P$ on a ball of radius $c s$ about a varied anchor and
+$|t|\le c' h$, use \eqref{eq:gridlocaltest} to obtain
+\[
+       \|e^{itK}\Psi(P)e^{-itK}-
+               e^{-itH_\lambda}P e^{itH_\lambda}\|
+                                           \le C e^{-c'' h}.
+\]
+Indeed restrict the second evolution to a ball in
+\eqref{eq:gridlocaltest}, at exponentially small error by real-time
+locality. Its commutator with the terms removed by that restriction
+is exponentially small as well, using the boundary commutator
+estimate. Duhamel between this restricted evolution and the first
+one uses \eqref{eq:gridlocaltest} on the entire restricted test.
+For the principal value, near zero the odd difference has also
+the bound $C(L^2+\poly(E))|t|$ by direct differentiation.
+Thus the same exponential estimate, allowing a polynomial in $E$
+from the integral, holds for both Fourier multipliers. The large
+times cost $C e^{-c h}$ by the tails. The derivative of $Y$ has
+norm at most $\poly(E)e^{-c h}+e^{-M_2 E}$, which proves
+\eqref{eq:gridlocal} by integration.
+
+\subsection{One patch of nearby squares}
+
+Partition the torus into patches of sides between $P_0$ and
+$2P_0$ with $P_0=\lceil E\log E\rceil$. Inside each use aligned
+squares $A_i$ of side $a$ as in Section~\ref{sec:multipolar}, with
+gaps between $10s$ and $12s$ and outer margins between $2h$ and
+$2h+O(a+s)$. For instance simply use spacing $a+10s$ from a corner
+of the inner rectangle and stop before violating the opposite
+margins. For each $A_i$ take $A_i^0$ with an internal margin $2s$,
+and let $F$ be the complement of the union of all the $A_i^0$.
+The fraction left is at most
+\[
+                    C(s/a+h/P_0+a/P_0),
+\]
+which proves \eqref{eq:gridfrac}. The constants $K_h,K_s$ are fixed
+independently of $E$ and $s=o(h)$.
+
+Work for now with the squares in one patch only and the true
+Gibbs state on the full lattice. Write $A$ for their union, $B_i$
+for $A_i\setminus A_i^0$, $B$ for the union of these rims and
+$\Omega=A^c$. Remove the interactions crossing the perimeters of
+these $A_i$, obtaining independent Gibbs states $\gamma_i$ and an
+exterior Gibbs state $\sigma$. Add back the removed interactions
+in one round, with the same restrictions to the disjoint belts of
+width $s$ used in Section~\ref{sec:fastrestore}. Denote the
+corresponding matrices by $U_i$ and $T_i^{\rm cut}$. Write
+\[
+    U=\prod_i U_i,\qquad T_{\rm cut}=\prod_i T_i^{\rm cut},
+    \qquad
+    W_i=\tr_{A_i}[(\gamma_i\ot\Id)
+                       T_i^{\rm cut}(T_i^{\rm cut})^\dagger],
+                 \qquad W=\prod_i W_i .
+\]
+Each $W_i$ is on the exterior part of its belt. The two orientations
+of Section~\ref{sec:fastrestore} now give
+\begin{align}
+ \left\|\rho-
+     T_{\rm cut}^\dagger\left[(\bigot_i\gamma_i)\ot\sigma\right]
+                                T_{\rm cut}/z\right\|_1
+                                  &\le e^{-M E},\label{eq:patch1}\\
+ \left\|\tr_A U\rho U^\dagger-\sqrt\sigma W\sqrt\sigma/z\right\|_1
+                                  &\le e^{-M E},\label{eq:patch2}\\
+                 z&=\tr\sigma W .\nonumber
+\end{align}
+We verify the error in this simultaneous use. At each time the
+truncated generator splits over disjoint belts. The truncated
+propagator over any time subinterval is a product of matrices and
+inverses of norms at most $e^{C a}$ individually.
+For one anchor on perimeter $i$, conjugate its generator error
+by this propagator. First ignore the factor on its own belt.
+The restricted term commutes with all the other factors.
+The original real-time term is changed by at most
+$e^{-c s\log s}$ for $|t|\le\sqrt s$ by Lemma~\ref{lem:pastT}.
+The norm proof of that lemma uses only the bounds on the individual
+inverses and works for general invertible factors. The restriction
+error before conjugation has the same bound. The own-belt factor
+costs at most $e^{C a}$, and the large times have doubly exponential
+tails, overcoming the $\exp(\poly(E))$ crude product bound. Thus
+the reversed-generator estimate of \eqref{eq:relativeT} proves
+$\|T_{\rm ex}^{-1}T_{\rm cut}-\Id\|\le e^{-M_1 E}$.
+The unitary difference has the same bound. This is a relative
+vector comparison before normalization and proves both
+\eqref{eq:patch1} and \eqref{eq:patch2}. No lower bound of order
+$e^{-O(E)}$ on $z$ is required.
+
+\subsection{Circuit and workspace}
+
+Start with the actual marginal off the $A_i^0$ of this patch and
+blank sites on them. Use $U$ on the remaining data, and apply the
+independent Weyl twirl on $B$ as in Section~\ref{sec:fastrestore}.
+By \eqref{eq:patch2} the exterior state is now close to
+$\mu/z$ for $\mu=\sqrt\sigma W\sqrt\sigma$, with $B$ independently
+maximally mixed. Take $T=\sqrt W$ and use the unitary
+\[
+                         Y=T\sqrt\sigma\,\mu^{-1/2}.
+\]
+It takes $\mu/z$ to $T\sigma T/z$. The channels
+\eqref{eq:physchannel} on the individual exterior belts, with the
+respective $T_i^{\rm cut},\gamma_i,W_i$, then give exactly the
+comparison state in \eqref{eq:patch1}. All these channels are trace
+preserving, so their use loses no joint condition number.
+
+We detail the circuit resources.
+\begin{enumerate}
+\item By \eqref{eq:gridlocal}, $Y$ can be replaced to the indicated
+accuracy by the unitary using the exterior Hamiltonian restricted
+to this patch. Its size is polynomial in $E$. The $W_i$ are on
+mutually separated targets, and $e^{-C a}\Id\preceq W_i\preceq
+e^{C a}\Id$. A known scalar per target reduces to the assumptions
+of Theorem~\ref{thm:multipolar}. To obtain blocks for $W_i$ and its
+scaled complement, prepare a purification of $\gamma_i$, use a
+block for $(T_i^{\rm cut})^\dagger$ and use its success projection
+or its complement, then reverse the preparation. The purification
+is used only in the block and can be the canonical tree approximation
+to accuracy $e^{-M_1E}$ on $2a^2$ sites. The block scale before
+squaring is $e^{C a}$ by Section~\ref{sec:fastrestore}, so the
+per-target errors after rescaling can be taken arbitrarily small
+in the indicated exponential sense. Equivalently one can use the
+exact blocks of the corresponding numerical approximants to the
+$W_i$, which still have the claimed lower bounds after a change
+of constants. The relative change of $\prod_i\sqrt{W_i}$ on the
+right is then at most $\poly(E)e^{C a-M_1E/2}$ by the individual
+square-root and inverse bounds and disjointness. Equation
+\eqref{eq:polarlip} controls the resulting change of $Y$.
+\item The larger choice of $a$ in this section is allowed throughout
+the encoding proof. In fact $a/s\asymp(\log E)^{1-\nu}$, so
+$mk\gg a s$ in Section~\ref{sec:encode}. With $u=\log\log E$,
+the choice $p=C'/u$ still gives $a e^{C/p}=o(E)$ by taking
+$C'$ large relative to $1/\nu$. Thus the same $D=\exp(O(E/u))$
+and all tile, code and gate estimates there apply. These estimates
+also give the canonical tree preparation just used. In
+Section~\ref{sec:fastrestore} the only other size requirements
+are $a=o(E)$ and $s^2\gg E\log^C E$ for any fixed $C$,
+which hold here.
+\item The truncated $U_i$ are compiled on their belts, leaving
+$A_i^0$ blank. During the subsequent unitary $Y$ all blank sites
+of the patch are available. There are order $(P_0/a)^2$ squares,
+tending to infinity. In particular their blanks accommodate $2a^2$
+sites, the additional block work and the counters of
+Theorem~\ref{thm:multipolar}. The simulated $Y$ returns this space
+to zero up to the indicated vector error. Finally the individual
+channels are implemented by the random isometries
+\eqref{eq:simulateGamma}, using $B_i$ as input and $A_i^0$ for
+the remaining space as in Theorem~\ref{thm:fastrestore}. This last
+step needs no polar conversion of the exterior, which has already
+been done. There are no leftover auxiliary systems.
+\end{enumerate}
+Routing within the connected patch incurs only polynomial overhead.
+All comparisons involving work returned up to small errors can
+be made by telescoping on the ideal blank inputs, with arbitrary
+reference systems.
+
+For each patch the resulting mathematical channel discards its
+$A_i^0$, initializes them to zero, and applies the stated mixture
+of physical unitary circuits. On $\rho$ its trace error can be
+made $e^{-5E}$ by the chosen precision exponents. The patch supports
+are disjoint. By telescoping and contractivity on the exact
+state all these channels can be used at once with error at most
+$L^2 e^{-5E}$ up to a constant. With the stated marginal input
+their discards and initializations are unnecessary. This proves
+Theorem~\ref{thm:actualgrid}.
+\hfill$\square$

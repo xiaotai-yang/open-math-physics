@@ -1,0 +1,374 @@
+\section{Short circuits for the individual sources}\label{sec:ribbons}
+
+The cells in Section~\ref{sec:vertices} are much too large for general
+unitary synthesis. Here we obtain a different partition for which
+\emph{every individual pure source in the reduction has a
+subpolynomial-depth physical circuit}. This is a statement for the
+full two-dimensional Gibbs state. The interaction between the sources
+still involves nonunitary gates.
+
+Keep the scales $E,h,s,m$ of Section~\ref{sec:vertices}, increasing
+their fixed constants as needed. Write $W=A_0s$ with a sufficiently
+large constant integer $A_0$ independent of $E$. Thus $W=o(h)$.
+A ribbon will be a horizontal rectangle of height between $W$ and
+$2W$ and length between $c m$ and $C m$, with some square pieces
+removed along its top and bottom edges. Sites are ordered by columns,
+with an arbitrary fixed order in each column. We use the elementary
+definition of a matrix product state of bond dimension $D$ on an
+open interval, namely a pure state of Schmidt rank at most $D$ at
+each initial-segment cut.
+
+\begin{theorem}[Efficient input vectors before filtering]\label{thm:ribbons}
+For all Hamiltonians of the question, at fixed $q,R,\theta$,
+sufficiently large $E=\log(L/\epsilon)$ and $L\ge8m$, the Gibbs state
+is within trace distance $\epsilon$ of a mixture of the following
+normalized pure states:
+\begin{equation}\label{eq:ribbonform}
+  V\left(\frac{(\prod_e G_e)\bigotimes_v|\phi_v\rangle}
+                {\|(\prod_e G_e)\bigotimes_v|\phi_v\rangle\|}
+                  \ \ot\ |0\rangle_{\rm omitted}\right).
+\end{equation}
+Here the choices of all data can depend on the classical label.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The $v$ are disjoint ribbons filling the torus apart from the
+omitted square pieces, and the vectors on them have bond dimension
+at most
+\[
+                       D=\exp(C E/\log\log E).
+\]
+Their product with the blank sites can be prepared by the allowed
+unitaries in depth $\exp(o(E))$.
+\item The $G_e$ are invertibles on pairwise disjoint strips, each
+meeting only two adjacent ribbons and lying along their common side.
+They consist of boundedly many layers of gates of diameter $O(s)$
+and norm and inverse norm at most $e^{C s}$. Each such gate, or its
+inverse, has a unitary block implementation at scale $e^{C s}$,
+with error $e^{-M E}$ for any prescribed fixed $M$, using $\exp(o(E))$
+elementary gates and $O(E\log^C E)$ working sites.
+\item $V$ is a unitary on the original sites of depth $\exp(o(E))$.
+\end{enumerate}
+The normalized product of filters in \eqref{eq:ribbonform} is a
+mathematical operation. Its block implementations in (ii) are a
+local description and do not assert a physical implementation of the
+normalization.
+\end{theorem}
+
+In particular a sufficient remaining problem for Conjecture I is to
+replace the filtered pure inputs, in their specified mixture and to
+fixed total error, by ordinary circuits of uniformly sublinear depth.
+The aspect ratio change in this section loses the bipartite grid of
+Theorem~\ref{thm:vertices}. Adjacent rows may end their ribbons at
+different horizontal coordinates.
+
+\subsection{Making ends for thin cells}
+
+Use a coarse grid of sides in $[h,2h]$, and subdivide each horizontal
+coarse row into strips of heights in $[W,2W]$. This is possible
+since $h/W\to\infty$. In each strip propose transverse cuts, each
+at a vertical coarse grid line. A proposal consists of two square
+tests as in Section~\ref{sec:vertices}, one at each endpoint on
+the two horizontal strip boundaries. Take the squares to have radius
+$A_1s$, with $A_1$ large compared with the bounded number of layers
+times their radii in units of $s$, and take $A_0>100A_1$.
+These constants can be chosen in this order because the layer count
+below uses colors of \emph{fine} boxes of sides in $[s,2s]$,
+independent of $A_0,A_1$.
+
+In each strip use intervals of lengths in $[m,2m]$ to choose the
+desired junctions, allowing horizontal motions up to $m/20$.
+One can arrange at least $c m/h^2$ proposals per junction such
+that distinct proposals, treating each pair as one proposal, have
+mutually disjoint $10h$ neighborhoods. For example color the strips
+at vertical distance at most $100h$ by $O(h)$ colors, by greedy
+coloring, using periodic distance. Along the vertical coarse grid
+lines assign distinct residues spaced at least $100$ apart to the
+colors in a period $O(h)$, skipping the first and last period
+around a chosen coordinate seam. Every window of length $m/10$ still
+has the required count. Within one strip, different junctions have
+disjoint windows. The two tests of a proposal have disjoint truncated
+belts although their $h$ neighborhoods overlap.
+
+Make both tests of a proposal, stopping a list at the first
+\emph{double} success. Each individual successful square is isolated,
+including successes in proposals with just one success. The lower
+bound on each conditional probability gives a double-success probability
+at least $e^{-C s}$ for every proposal that is reached. Thus all
+lists are covered apart from total probability $e^{-10E}$ for
+large $B_0$ and $E$. Put the transverse cuts at the double successes.
+Each resulting ribbon remains connected through a central horizontal
+band. Different transverse cuts in neighboring strips are far apart
+horizontally and terminate on isolated squares.
+
+We check that the orientation argument still works for these paired
+tests. At a single proposal let $K$ be the product of successful
+$K_i$'s, $M$ the product of the other $D_{i,0}$, $b'$ the number of
+successes, and $U$ the product of the successful $U_i$'s. All these
+refer only to this proposal. The right measurement matrix is
+$D=\lambda^{b'/2}K M$. The joint gauge comparison gives
+\[
+                   S K = U S' + O_2(e^{-M_0 E}\|S\|_2),
+\]
+where $S'$ is the square root with just those perimeters removed.
+The two belt restrictions are disjoint and the cost of both terms is
+$O(s)$. If there are failures, use $V_0$ localized as in
+\eqref{eq:polarlocal} for the polar factor of $S'M$.
+Use $V_0=\Id$ otherwise. Since $M$ commutes with $U$, the relation
+$S'M\simeq V_0 M S' V_0$ and the adjoint comparison
+$S'\simeq K^\dagger S U$ give
+\[
+       S D \simeq (U V_0)D^\dagger S (U V_0).
+\]
+In fact the substitution on the right uses $U M U^\dagger=M$.
+All these errors have Hilbert--Schmidt norm at most
+$C e^{-M_0 E}\|S\|_2$ for any required fixed $M_0$ by increasing
+the constants. The order of the two unitaries matters within the
+proposal. The four outcomes give a complete measurement and
+\eqref{eq:moveall} applies at the level of whole proposals.
+For the joint failure block use the two commuting blocks for the
+positive factors $M^2$ on disjoint belts. The complement of their
+product is available at unit scale by the success-projection test
+in Lemma~\ref{lem:block}, using the tensor product of the
+implementations of the two square roots as contractions.
+Equivalently each square root can use the success subspace of the
+complement of the test for $\sqrt\lambda K_i$ and its adjoint, as
+detailed below.
+
+For clarity, if $W_i=\Id-\lambda K_i K_i^\dagger$, the failure
+component $A_i$ of a unitary implementing $\sqrt\lambda K_i^\dagger$
+at scale one satisfies $A_i^\dagger A_i=W_i$. The map $A_i$ can be
+rectangular. The success projection for both of these failure
+components in their separate workspaces gives
+$(A_1\ot A_2)^\dagger(A_1\ot A_2)=W_1\ot W_2$.
+Sandwich it or its complement to get both blocks at scale one.
+This avoids requiring a unit-scale implementation of a matrix square
+root. The tolerances in the block implementation can be increased
+as in Section~\ref{sec:vertices}.
+
+Apply \eqref{eq:vertcompare1} to all selected squares. Its grid box
+count is still valid since only a bounded number of proposals meet
+an enlarged $h$-box. We may now take the density on the remaining
+sites to be proportional to
+\begin{equation}\label{eq:afterpairs}
+                         M_-\, S_*^2\, M_- ,
+\end{equation}
+where $S_*$ uses the Hamiltonian outside all isolated squares and
+$M_-$ contains all failed tests. The independent thermal states on
+the isolated squares and the final physical unitaries can be handled
+as before. One of the double-success squares on each list is
+available for the temporary work, with every other tested proposal
+of that list spatially separate from it. Distinct lists with vertical
+distance less than $O(m)$ need not have bounded overlap of their
+routing regions. Use $O(m^2)$ colors if necessary, still $\exp(o(E))$.
+All double-success proposals require only the final $U$ and can be
+scheduled after preparing the isolated squares. The vector notation
+in \eqref{eq:ribbonform} uses the physical circuit implementations,
+including sampled preparations of these squares and the initial
+blank sites for any temporary work.
+
+\subsection{An exact cancellation on two scales}
+
+There are $O(h/W)$ horizontal strip boundaries in a coarse box,
+so that their total length there need not be $O(h)$. We avoid
+charging the whole length to a coarse-box error by using
+\emph{two} approximations with the same basic tiles.
+In this argument the isolated squares have already been removed.
+Take as tiles the intersections of the strips with the coarse
+columns, omitting those square pieces. Let $S_0$ be the product
+of the exact thermal square roots of the tiles, unnormalized.
+
+Use $H_a$ for the Hamiltonian of $S_*$, and $H_b$ for the one
+obtained by deleting the terms crossing the boundaries between
+ribbons, retaining every term inside each ribbon. All transverse
+cuts follow coarse column boundaries, so the two Hamiltonians
+have exactly the same terms internal to each tile. For $H_a$ add
+first all missing terms internal to each coarse box and then all
+missing coarse boundaries. For $H_b$ only the second stage is
+needed. Use the same assignment of all possible terms, colors
+and order within the two stages for both Hamiltonians. Truncate
+the real-time Hamiltonians to balls of radius $\lfloor s/100\rfloor$
+at the anchors. Terms in both stages have their anchors on or
+close to the corresponding grid lines. With $U_\alpha,T_\alpha$
+the truncated products for $\alpha=a,b$, put
+\[
+                 L_\alpha=U_\alpha^\dagger S_0 T_\alpha .
+\]
+The comparison of Lemma~\ref{lem:prefix} works also for these tiles.
+In the first stage use auxiliary fine rectangles of sides between
+$s$ and $2s$ for the anchor coloring. The changed strength is at
+most $C s$ per fine rectangle. Each coarse box is handled separately,
+paying only $e^{Csk}$ for a projected error touching $k$ fine
+rectangles in that box. In the second stage only the coarse grid
+lines are changed. In restricting real-time evolutions to balls
+instead of projecting the operators, the extra difference is
+supported on the truncation ball and has norm bounded by
+$C\|v_X\|e^{-c s\log s}$, by ordinary real-time locality inside
+the domain. The proof is unaffected by the square pieces omitted
+from the tiles.
+
+It follows for either $\alpha$ that $L_\alpha$ is its exact
+thermal square root multiplied by a unitary on the left and a
+matrix within $e^{-M_0 E}$ of identity on the right.
+The left unitary differs from identity by at most $e^{-M_0 E}$.
+For $\alpha=a$ the right error keeps the same bound, with the
+desired exponent chosen in advance, under conjugation by $M_-$,
+by the proof of \eqref{eq:withfail}. This applies also to the
+first-stage error propagated through the second stage, since a
+coarse box enlarged by a constant factor meets only a bounded number
+of the tested proposals. Thus \eqref{eq:afterpairs} can be replaced,
+after normalization, by the adjoint times $L_a M_-$ with error
+$C e^{-M_0 E}$.
+
+The identity
+\begin{equation}\label{eq:ratioRibbon}
+    L_a M_- = U_a^\dagger U_b L_b\, T_b^{-1}T_a M_-
+\end{equation}
+is exact. The common coarse boundary gates in $T_b^{-1}T_a$
+cancel except within distance $C s$ of the ribbon boundaries.
+To see this, gates that differ originally lie within $O(s)$ of a
+term present only for $a$, by the common assignment and the restricted
+Hamiltonians. Compare the two products one layer at a time, passing
+each difference through the remaining layers by conjugation. Gates
+outside its cone cancel with their inverses. Equivalently delete
+identical pairs successively from the center of the product whenever
+all intervening surviving gates are disjoint from the pair. There
+are only boundedly many layers of radius $O(s)$, and this leaves a
+subproduct of the original two lists with a bounded enlargement.
+Layers with only identities in one list cause no difficulty.
+
+The horizontal and transverse common sides of distinct pairs of
+ribbons, trimmed at the isolated squares, have disjoint neighborhoods
+of this much width. At a transverse cut the top and bottom squares
+separate the side from all the incidences on either horizontal line.
+Where a horizontal side changes an incident ribbon it also meets
+such a square. Additional single successes merely remove portions
+of a common side. The failed tests have radius $O(A_1s)$ and lie
+on horizontal sides far from transverse cuts other than possibly
+one in their own proposal. No transverse cut is made in a proposal
+that includes a failure. The width $W$ separates the two horizontal
+sides of the same strip. We can therefore write
+\[
+                  T_b^{-1} T_a M_- =\prod_e G_e^\dagger
+\]
+with precisely the disjointness asserted in the theorem. Components
+of the same side incident to the same pair may be grouped together.
+All right gates and their inverses have the local block costs of
+Section~\ref{sec:fastrestore}. For an inverse use the reversed
+ordered evolution with negative generators. For a failure or its
+inverse use Lemma~\ref{lem:block}. Each fine gate here uses real
+times restricted to its anchor balls. In \eqref{eq:Tsum} one then
+allows the local Hamiltonians $C_0,C_1$ to depend on the summand,
+which does not change the absolute sum or the polynomial quadrature
+bounds. This proves the local block claim.
+
+\subsection{Reducing the input ranks without a global condition number}
+
+Taking the adjoint times the matrix in \eqref{eq:ratioRibbon} cancels
+$U_a^\dagger U_b$. It suffices to prepare the physical part of the
+normalized vectorization of
+\[
+                         L_b \prod_e G_e^\dagger .
+\]
+We approximate $L_b$ by a product over ribbons of low-rank vectors
+on paired sites, with error controlled \emph{after} multiplication
+by all edge matrices.
+
+Use the adjoint vectorization, starting with the product of the
+paired tile vectors for $S_0$, normalized. First form $L_b^\dagger$
+up to the same scalar. This uses only the transverse gates between
+consecutive tiles belonging to one ribbon, on physical and copy sites.
+They are independent across ribbons since $H_b$ has no inter-ribbon
+terms. More explicitly the restricted evolutions of an anchor in
+one component act trivially in all others, even if its ball meets
+them, since the Hamiltonians there act on separate tensor factors.
+Split any gates grouping several such anchors accordingly.
+The gates lie in the two incident half-tiles facing each other
+at their common coarse column boundary. Call the union of these two
+half-tiles a core, and use the remaining single half-tiles at the
+two ends as cores too. The cores are disjoint. Then apply the
+physical edge gates $\prod_e G_e$.
+
+For Lemma~\ref{lem:gatechange} the grid sites are now the original
+tiles of dimensions $O(h)$ by $O(W)$. All these products can be
+grouped into boundedly many layers of bounded grid radius and
+condition bounds $e^{C h}$. Indeed one tile and its fixed grid
+neighborhood contain at most $C h$ total strength of changed
+terms from the two grids, counting the lines at spacings $W$ and
+$h$. The isolated-square failures cost only a bounded factor per
+enlarged tile. Group disjoint gates in a given layer by their anchor
+tile and use a bounded coloring of the tile neighborhoods. Internal
+dimensions of the grid sites are irrelevant to the lemma.
+
+Take
+\[
+       p=C_2/\log\log E,\qquad
+       d=\left\lceil\exp(C_3 E/\log\log E)\right\rceil .
+\]
+For any required fixed $M_1$, the paired input in each tile misses
+the leading $d$ Schmidt subspace at its middle column cut by vector
+norm at most $e^{-M_1 E}$, by \eqref{eq:tail}. Indeed the boundary
+strength count is $O(W)$, $W e^{C/p}=o(E)$ for $C_2$ large, and
+$C_3$ can then be chosen sufficiently large. Insert a projection
+on one half of every tile there, as a replacement of an identity gate.
+
+Next, after forming the \emph{unmodified} $L_b^\dagger$ vector,
+consider each column prefix of each core, including the full core.
+The boundary term count for $H_b$ is again $O(W)$, since there are
+no terms between ribbons. The normalized vector is within
+$C e^{-M_0E}$ of the exact canonical purification for $H_b$.
+Thus the leading $d$ Schmidt projector on each such prefix misses
+this vector by at most $C e^{-M_1 E}$, taking $M_0$ larger than $M_1$.
+On a core use the product of all those projectors in decreasing
+prefix order, longest first in application order. Its error on
+the original vector is at most the sum, by telescoping. This is one
+contraction replacing one identity on that core, before any of the
+final physical filters. These replacements run in boundedly many
+layers.
+
+The initial tile projections and these core replacements meet the
+hypotheses of Lemma~\ref{lem:gatechange}. The exponent $C h$ in
+the condition bound depends on fixed parameters and on $K_h$ through
+$h$, so we specify the choices. After fixing the geometry constants
+take $K_h$ large for the long-range errors. For $b$ only sparse
+coarse column boundaries are ever added. To see the approximation
+of $L_b^\dagger$ to precision $e^{-M_1 E}$ with $M_1$ possibly much
+larger than $K_h$, one can work within each ribbon and use the
+following sharper estimate. Each $h$-box there sees changed strength
+only $O(W)=O(s)$ from the two transverse sides. In the multiple-collar
+estimate take the fixed coefficient of $-h(1+k)$ sufficiently large
+for $M_1$ before choosing $K_s$. The real-time threshold in that
+estimate becomes a smaller fixed multiple of $h$, which is allowed
+by the doubly exponential time tail. The remaining errors are
+$O(L^C e^{C W-c s\log s})$. Thus we can take $M_1$ large enough
+relative to $K_h$ for the gate-change bound, and $K_s,C_3$ large
+enough for the required individual errors. The same freedom of
+coefficient at the coarse scale applies in
+Lemma~\ref{lem:prefix}. No bound is needed on the condition number
+of the whole network. With at most $C L^2$ grouped gates the resulting
+relative vector error after the filters is at most $e^{-5E}$.
+
+Just before the final filters the modified vector is still a product
+over ribbons. In each ribbon the Schmidt rank across a cut between
+cores is at most $d$ by the initial tile projections and disjoint
+core operations. Within a core the rank of the prefix against its
+full complement is at most $d$ after its own projection, because
+the later projections involved there act on one side of this cut.
+Consequently the rank for a whole ribbon prefix ending there is at
+most $d^2$. The support on the union of the earlier cores and the
+core prefix lies in the tensor of the two marginal supports.
+Splitting a column increases this bound by at most $q^{4W}$,
+still within the asserted $D$.
+
+Measure the copy in a product basis. These measurements commute
+with all remaining physical filters, so their probabilities in
+the final vector supply a mixture of the normalized outputs on
+the left of \eqref{eq:ribbonform}. Before filtering the conditional
+vectors are products over ribbons, with the same rank bound by
+contraction on each side of every cut. A pure state of bond dimension
+$D$ can be generated by the binary or successive Schmidt isometries
+of Section~\ref{sec:compress}, using $O(\log_q D)$ labels and
+$D^{O_q(1)}$ gates per step. There are $O(Wm)$ sites in each ribbon.
+Swaps within the connected ribbon for each gate cost at most
+$O(Wm)$ depth. Thus these preparations use $\exp(o(E))$ depth in
+parallel with no extra sites. Combining the normalized error bounds
+and the final unitary stage described above proves the theorem.
+\hfill$\square$

@@ -1,0 +1,285 @@
+\section{Restoration with subexponential cost in the required precision}
+\label{sec:fastrestore}
+
+Here is a circuit result for general two-dimensional interactions. It
+applies to smaller removed squares than Theorem~\ref{thm:restore}.
+The synthesis cost now allows a sublinear-depth reduction at fixed
+or inverse-polynomial accuracy.
+
+\begin{theorem}[Restoring sparse squares by the permitted gates]
+\label{thm:fastrestore}
+Fix $q,R,\theta$ and $0<\epsilon<1/4$. Use \eqref{eq:scalescode}
+with a sufficiently large constant $K_s$. Suppose $E$ is sufficiently
+large and $L\ge C_1 E$. Let $A_i^0$ be squares of side $a-4s$ with
+disjoint $C_2 E$ neighborhoods. Write
+$F=\Lambda_L\setminus\bigcup_i A_i^0$.
+Then independent random local unitary circuits $U_i$ supported
+within these neighborhoods, each of depth $\exp(o(E))$, satisfy
+\begin{equation}\label{eq:fastrestore}
+ \tfrac12\left\|\rho-\mathbb E_U\, U
+        (|0\rangle\langle0|^{\otimes |F^c|}\ot\rho_F)U^\dagger\right\|_1
+                       \le\epsilon,\qquad U=\prod_i U_i .
+\end{equation}
+All gates are one-site or nearest-neighbor two-site gates of the
+original sites. The constants $C_1,C_2$ are sufficiently large
+depending on the fixed parameters.
+\end{theorem}
+
+For example take one such square per box of side $\Theta(E)$ with
+a large enough spacing constant. The fraction removed is then of order
+$u^{1/2}/(\log E)^2$. The input is the \emph{actual} joint marginal
+on the remaining sites, including its possible long-range correlations.
+The circuit conclusion for any $\eta\ge0$ with $\epsilon+\eta<1$ is
+\[
+      D_{\epsilon+\eta}(\rho)\le\widetilde D_\eta(\rho_F)+\exp(o(E)),
+\]
+using the convention of \eqref{eq:restoredepth}. In particular for
+fixed or inverse-polynomial accuracy the last cost is $L^{o(1)}$.
+The small fraction and the dependence on the actual marginal are
+limitations of this reduction.
+
+\subsection{Implementing the right factor of a local comparison}
+
+For one square use a concentric square $A$ of side $a$, inside which
+the original $A^0$ has margin $2s$. Put $B=A\setminus A^0$,
+$\Omega=A^c$. Cut the interactions across $A|\Omega$ and use
+the flow with multipliers \eqref{eq:gauss} to put them back in one
+round. The derivative $W_{\rm cut}$ of the dimensionless Hamiltonian
+has a decomposition in local terms with sum of norms at most $C a$.
+Use the same restriction to a belt of width $s$ on both sides of the
+cut for all real-time evolutions in the generators. Denote by
+$U,T$ the two resulting operators. Both are supported off $A^0$.
+For the right factor we also allow a numerical approximation to
+operator-norm accuracy $e^{-M E}$ for a sufficiently large fixed $M$.
+The following properties hold:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The operator norms of $T,T^{-1}$ are at most $e^{C a}$.
+The difference between the restricted and unrestricted evolutions
+on either side is at most $e^{-M E}$ after increasing $K_s$.
+\item $U$ has a unitary implementation to error $e^{-M E}$ in
+$\poly(E)$ depth, and $T$ has a block implementation to that
+accuracy at scale $e^{C a}$ with $\exp(o(E))$ gates and
+$O(E\log^C E)$ workspace sites.
+\end{enumerate}
+
+For (i), use the generator norm $C a$ and the truncation error
+$C a e^{-c s\log s}$, proved by the single-support real-time
+estimate of Lemma~\ref{lem:prefix} up to $\sqrt s$ and the tail of
+the kernel thereafter. Duhamel comparison costs at most another
+factor $e^{C a}$. The unitary part of (ii) follows as in
+Section~\ref{sec:compile} since the kernel for $a(x)$ in
+\eqref{eq:gauss} also gives a signed real measure times $i$ of
+bounded total variation, with faster tails.
+
+We give details of the nonunitary part. First discretize the real-time
+integral in each generator by a linear combination of
+$\poly(E)$ conjugations, with absolute coefficient sum bounded by
+a constant per unit of local strength. Use the moment construction
+of Section~\ref{sec:compile} on the real and imaginary signed parts
+of the integrated kernel separately. The belt Hamiltonians have
+norm $\poly(E)$, the real times can be cut at $O(E)$, and an error
+$e^{-M' E}$ for any fixed $M'$ can be obtained using a polynomial
+number of moments. Each Hermitian term divided by its norm is the
+mean of two unitaries on its support, using
+$H_0\pm i(\Id-H_0^2)^{1/2}$ for a Hermitian contraction $H_0$.
+Thus the resulting generator has the form
+\begin{equation}\label{eq:Tsum}
+    G(t)=\sum_j c_j e^{i w_j(C_0+t C_1)}
+                         V_j e^{-i w_j(C_0+t C_1)},\qquad
+       \sum_j |c_j|\le C a,\qquad 0\le t\le1,
+\end{equation}
+where $C_0,C_1$ are sums of local terms on the belt,
+$|w_j|\le\poly(E)$ and each $V_j$ is unitary.
+All errors so far cost at most $\poly(E)e^{C a}$ times the
+chosen per-use tolerance.
+
+Use the ordered series for the right evolution through $n_0=O(E)$
+terms. Its norm tail is at most
+$\sum_{n>n_0}(C a)^n/n!$, smaller than $e^{-M'E}$ for large
+$E$ since $a=o(E)$. For a product of $n$ generators integrate over
+the ordered simplex by writing its successive decreasing times as
+$t_i=x_1\cdots x_i$, $0\le x_i\le1$, and reversing their listing in
+the product when necessary. The measure becomes
+$\prod_{i=1}^n x_i^{n-i}\dd x_i$ and has mass $1/n!$.
+Use a positive quadrature matching polynomially many moments in $E$
+on each of these one-variable measures, with polynomially many nodes.
+Indeed a Taylor expansion in $t$ of \eqref{eq:Tsum} to polynomial
+degree has uniform error $e^{-M'E}$ for any fixed $M'$:
+expand the two exponentials with argument of norm $\poly(E)$
+on this real interval. The product of these polynomial approximations
+has polynomial degree in each $x_i$. Positivity and exact matching
+make the error of the quadrature at most twice the product error
+integrated against the mass $1/n!$. Summing over the product orders
+costs at most $\poly(E)e^{C a}$ times the per-factor error.
+
+The sum of absolute weights in this construction is at most
+$\sum_{n=0}^{n_0}(C a)^n/n!\le e^{C a}$.
+To see the gate count, first prepare the order label with the
+square-root weights of each order. Given the order, the quadrature
+labels and the choices in \eqref{eq:Tsum} have product absolute
+weights. Prepare their square-root amplitudes on $O(E\log E)$
+sites by separate controlled unitaries and include the phases.
+Control the ordered unitaries by the labels, then invert the label
+preparation as for the sum of blocks in Theorem~\ref{thm:encode}.
+There is no enumeration of the strings of labels.
+
+For precision and space, round the quadrature nodes to $O(E)$
+binary places with sufficiently large constant. Compute any needed
+$t_i$ by balanced reversible multiplication with that precision,
+rounding after each multiplication. Products of numbers in $[0,1]$
+accumulate at most $O(E)$ times the one-step rounding error.
+At a node compute both children, write their rounded product into
+a new register, then reverse the children. A product of two fixed
+length numbers uses linear space and polynomially many gates by
+controlled shifts and additions followed by copying the retained
+bits and reversing the additions. The recursion therefore costs
+$O(E\log E)$ work bits and polynomially many gates per product.
+The real-time evolutions in \eqref{eq:Tsum} may use the
+time-independent case of Lemma~\ref{lem:analytic}. Choose the
+subdivision and all orders uniformly for $t_i\in[0,1]$ by a bound
+on the sum of the local norms. Each elementary exponential can be
+taken to be that of one fixed term from $C_0$ or $C_1$, with its
+time multiplied by $t_i$ in the latter case. Implement that factor
+by the binary digits of $t_i$, since the same local term commutes
+with itself. Rounding costs a polynomial times the rounding error
+by unitary telescoping. The zero-block error after rescaling is
+at most the absolute weight sum times the per-string error. Taking
+all intermediate precisions sufficiently high proves (ii).
+The one-sided restriction on the support of $U$ can be respected
+in the gate construction by routing in the belt.
+
+\subsection{Two orientations of the comparison}
+
+Write $\gamma,\sigma$ for the Gibbs states of the separated square
+and the exterior. Absorb the numerical approximation of the block for
+$T$ into $T$ itself. Set
+\[
+ W=\tr_A[(\gamma\ot\Id)T T^\dagger],\qquad
+        \mu=\sqrt\sigma W\sqrt\sigma,\qquad z_0=\tr\mu .
+\]
+The matrix $W$ is supported on the exterior belt, and
+$e^{-C a}\Id\preceq W\preceq e^{C a}\Id$, so $z_0\ge e^{-C a}$.
+The following two estimates hold for any required fixed $M_0$ by
+choosing the preceding precision exponents and $K_s$ large enough:
+\begin{align}
+     \bnorm{\rho-T^\dagger(\gamma\ot\sigma)T/z_0}_1
+                          &\le e^{-M_0 E},\label{eq:both1}\\
+     \bnorm{\tr_A U\rho U^\dagger-\mu/z_0}_1
+                          &\le e^{-M_0 E}.\label{eq:both2}
+\end{align}
+In fact the untruncated identity is
+$U_{\rm ex} e^{-\beta H/2}=S_{\rm cut}T_{\rm ex}$.
+Multiply its adjoint by the original identity for the first
+orientation, and the identity by its adjoint for the second.
+Use normalized $\gamma,\sigma$ and divide by the resulting trace.
+The small errors cost at most $C e^{C a}$ by the inverse-norm bounds
+and Hilbert--Schmidt comparison, which can be absorbed in the choice
+of precision.
+
+Let $\sqrt\sigma\sqrt W=\sqrt\mu V$. Applying $V^\dagger$ to
+$\mu/z_0$ gives $\sqrt W\sigma\sqrt W/z_0$. The channel from the
+exterior to the full system
+\begin{equation}\label{eq:physchannel}
+          \Gamma(X)=T^\dagger
+                (\gamma\ot W^{-1/2}X W^{-1/2})T
+\end{equation}
+is trace preserving by the definition of $W$. On this last input
+it gives precisely the comparison state in \eqref{eq:both1}.
+
+\subsection{Implementing the channel without discarding sites}
+
+Start on $A^0$ in the zero state with the actual Gibbs marginal on
+$B\Omega$. Use $U$ on the latter system, then twirl $B$ by independent
+on-site Weyl unitaries (the $q$ shifts and $q$ phase powers on each
+site). Their average replaces $B$ by $\tau_B$ and leaves the exterior
+in $\tr_A U\rho U^\dagger$, because $U$ acts off $A^0$.
+All gates here, including the twirl in each branch, are unitary.
+
+Use Theorem~\ref{thm:encode} for $P=B$ and the same input register
+$B$. For the moment write all outputs in uncompressed coordinates.
+For a sampled index $y$ set
+\[
+              A_y=T^\dagger(H_y\ot\Id_\Omega),\qquad
+                           W_y=A_y^\dagger A_y .
+\]
+By \eqref{eq:enccb} with $X=T T^\dagger$,
+\begin{equation}\label{eq:gramclose}
+                \norm{W_y-\Id_B\ot W}\le e^{C a-M E}.
+\end{equation}
+Thus $W_y$ has norm and inverse norm at most $e^{C a}$ for
+large $E$, increasing constants. Take $S_y=A_y W_y^{-1/2}$, an
+isometry. Then, for any density matrix $X$ on the exterior,
+\begin{equation}\label{eq:simulateGamma}
+ \bnorm{\mathbb E_y S_y(\tau_B\ot X) S_y^\dagger-\Gamma(X)}_1
+                         \le C e^{C a-M E/2}.
+\end{equation}
+Indeed replace $W_y^{-1/2}$ by $\Id_B\ot W^{-1/2}$ using
+\eqref{eq:gramclose}, the inverse identity and the operator-norm
+square-root bound. Then use \eqref{eq:encavg} in the average
+and the norm bounds on $T$ and $W^{-1/2}$.
+This argument also applies with a reference system on $X$.
+
+The following implementation order is useful. First apply a unitary
+approximating $\Id_B\ot V^\dagger$ to the input after the twirl.
+Then apply $S_y$ on the same unknown $B$ and exterior. We verify
+that the workspace and approximation requirements are met.
+\begin{itemize}
+\item The compressed block for $H_y$ leaves the rim in physical
+coordinates. Apply the block for $T^\dagger$ there and on the exterior
+belt. Since $T$ acts off $Q$, the result is a block for $A_y$ with
+the output on $Q$ still encoded. Its scale can be taken to be a
+number $\lambda_y=\exp(o(E))$ with
+$W_y/\lambda_y^2\preceq\Id$ and $\Id_B\otimes W/\lambda_y^2
+\preceq\Id$, padding by a constant if needed. The lower bounds
+are $p\Id$ with $p^{-1}=\exp(o(E))$. The block for $A_y$ only
+uses a vanishing fraction of the square for its work and compressed
+output by Theorem~\ref{thm:encode} and (ii).
+\item In the polar unitary for $V$ take
+$G=-\beta H_\Omega$ with the partition function scalar omitted.
+First restrict $G$ to the exterior within distance $C E$ of the
+belt by \eqref{eq:polarlocal}. Scaling $W$ by $\lambda_y^{-2}$
+does not change the polar unitary. Include a tensor identity on $B$
+in the Gibbs factor, and replace $\Id_B\ot W/\lambda_y^2$ by
+$W_y/\lambda_y^2$. The polar stability following
+\eqref{eq:polarlocal} bounds the change by
+$C(1+L^2)\exp(o(E)-M E/2)$ by \eqref{eq:gramclose}.
+For the restricted problem $\norm G=O(E^2)$ after dropping scalars.
+Real-time evolutions to the needed accuracy have polynomial gate
+cost by Lemma~\ref{lem:analytic}. Use Lemma~\ref{lem:wiener}
+with the block for $A_y/\lambda_y$, using the polar unitary
+in reverse. It acts on $B$ and the exterior, returning the
+remaining working sites to zero up to the specified vector error.
+\item Use Lemma~\ref{lem:block} again to implement $S_y$ in the
+compressed output coordinates. Then decompress the output on each
+tile of $Q$. There are no unwanted registers left. Both steps cost
+$\exp(o(E))$ gates. The counters, control workspace, time indices
+and block work fit on $A^0$ since the added requirements are
+$O(E\log^C E)+o(a^2)=o(a^2)$, and the compressed output itself
+uses $o(a^2)$ sites. Success projections and their reflections
+refer only to the prescribed work and label sites, leaving
+unknown input sites unrestricted.
+\end{itemize}
+
+In particular, the implementation of the first unitary can use the
+same record $y$ as that of $S_y$. The uniform estimate for the
+first unitary justifies replacing it by the common ideal one before
+averaging in \eqref{eq:simulateGamma}. At no point does a physical
+operation need to measure a success flag.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:fastrestore}]
+Take the fixed precision exponents sufficiently large and then the
+localization constants sufficiently large. Since $a=o(E)$ and
+$L\le e^E$, the single-square trace-norm error from
+\eqref{eq:both1}--\eqref{eq:simulateGamma} and the circuit
+approximations can be made at most $e^{-5 E}$. All synthesis is on
+a connected $O(E)$ neighborhood, so nearest-neighbor routing adds only
+a polynomial factor. For clarity, define a mathematical channel
+$\mathcal T_i$ on the original lattice that discards the input of
+$A_i^0$, initializes that square to zero and applies this random
+circuit. We proved $\norm{\mathcal T_i(\rho)-\rho}_1\le e^{-5 E}$.
+Trace-norm contractivity bounds the error of the product by the sum.
+The supports of these channels are disjoint, so all their discards
+can be placed at the beginning. On the stated input of
+\eqref{eq:fastrestore} they are unnecessary, and the remaining
+unitary circuits run in parallel. This proves the claim.
+\end{proof}

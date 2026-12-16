@@ -1,13 +1,15 @@
 # Open Mathematical Physics
 
-Two collections on quantum Gibbs sampling at fixed positive temperature. Explore the [open questions](#open-questions), find the evidence for a table entry or [publish a research note](#publish-a-research-note).
+Research on quantum Gibbs sampling, thermal correlations and entanglement. Explore the [open questions](#open-questions), find the proofs behind a claim or [publish a research note](#publish-a-research-note).
 
 | Collection | Results | Evidence |
 | --- | --- | --- |
 | [1 · Equivalences and restrictions](equivalences/README.md) | [Implication and inheritance tables](equivalences/gibbs-two-tables.pdf) · [Verification status](equivalences/gibbs-verification-status.pdf) | [Proofs](equivalences/gibbs-two-tables-proofs.pdf) · [LaTeX](equivalences/source/) · [Lean project](equivalences/lean/) |
 | [2 · Mixing times by model](mixing-times/README.md) | [Linked table PDF](mixing-times/Mixing-by-model-table.pdf) · [Model definitions](mixing-times/Mixing-by-model.pdf) | [Proofs and source by model](mixing-times/README.md) |
+| [3 · Thermal area laws](thermal-area-law/README.md) | [Square-root mutual information bound](thermal-area-law/square-root.pdf) · [Consequences](thermal-area-law/README.md#what-follows-from-the-proof) | [Proofs and LaTeX](thermal-area-law/README.md#proof-files) |
+| [4 · Short-range entanglement in 2D](2d-gibbs/README.md) | [Circuit question](2d-gibbs/README.md#the-precise-question) · [Negativity at a distance](2d-gibbs/README.md#negativity-at-a-distance) | [Restricted cases](2d-gibbs/thermal-circuits.pdf) · [Partial results and obstructions](2d-gibbs/noncommuting.pdf) |
 
-The qubit formalization covers 31 positive cells and six refutations. Six proposed refutations await verification. The mixing-time results are analytical drafts for independent review.
+The qubit formalization covers 31 positive cells and six refutations. Six proposed refutations await verification. The mixing-time, area-law and 2D circuit manuscripts are analytical drafts for independent review.
 
 ## Open questions
 
@@ -79,9 +81,43 @@ $$
 
 [Model assumptions](mixing-times/README.md#parameters-and-open-questions) · [Submit a mixing-time note](mixing-times/notes/)
 
+### Thermal mutual information
+
+For a local Hamiltonian of strength at most $J$ on a finite lattice box, let $\sigma$ be its Gibbs state and let $a$ count cut edges. The [square-root area-law draft](thermal-area-law/square-root.pdf) gives
+
+$$
+I(A:A^c)_\sigma\le K a\min(\beta J,\sqrt{\beta J}).
+$$
+
+**Can the lower example match the upper bound?** Writing $b=\beta J$, the one-cut chains in [Theorem 3](thermal-area-law/square-root.tex#L68-L82) reach $c\sqrt b/\log^{3/2}(2+b)$ for large $b$. Can one reach $c\sqrt b$ with fixed local dimension and range?
+
+[Free energy and conditional information](thermal-area-law/README.md#the-claim) · [Entanglement, tensor representations and circuits](thermal-area-law/README.md#what-follows-from-the-proof) · [Submit a note](thermal-area-law/notes/)
+
+### Are 2D Gibbs states short-range entangled?
+
+Fix the temperature, site dimension, interaction range and local strength on an $L\times L$ square torus. **Can every Gibbs state, including those of noncommuting Hamiltonians, be approximated by a mixture of shallow pure circuits?**
+
+Let $D_\varepsilon$ be the smallest depth of nearest-neighbor unitary circuits on the original spins starting from a product state. Allow shared classical randomness and require global trace distance at most $\varepsilon$ after averaging. The [precise question](2d-gibbs/README.md#the-precise-question) is whether
+
+$$
+\sup_H D_\varepsilon(\rho_{\beta,L}(H))\le K[\log(L/\varepsilon)]^k.
+$$
+
+The [commuting draft](2d-gibbs/thermal-circuits.pdf) gives size-independent depth for restricted classes. In the general case, [Theorem 108](2d-gibbs/noncommuting/thermalpt.tex) bounds logarithmic negativity between regions at distance $r$, with no restriction on their shape.
+
+$$
+r\ge K\log^2(2L)
+\quad\Longrightarrow\quad
+\log\lVert\rho_{AC}^{\Gamma_C}\rVert_1\le K e^{-c\sqrt r}.
+$$
+
+This leaves a global preparation problem. For example, the grid argument still needs a joint state on the unmeasured registers. Can we prepare it cheaply on average over the measurement outcomes?
+
+[Where the proofs stopped](2d-gibbs/README.md#where-the-attempted-proofs-stopped) · [Negativity and its limits](2d-gibbs/README.md#negativity-at-a-distance) · [Submit a note](2d-gibbs/notes/)
+
 ## Publish a research note
 
-Anyone can publish a new Markdown note without waiting for approval. Add a file to [equivalence notes](equivalences/notes/) or [mixing notes](mixing-times/notes/), open a pull request and post a comment containing only `/merge`. [See the filename rules and example](CONTRIBUTING.md). These notes are **unreviewed**. The command cannot change existing files.
+Anyone can publish a new Markdown note without waiting for approval. Add a file to the notes folder for any collection, open a pull request and post a comment containing only `/merge`. [See the filename rules and example](CONTRIBUTING.md). These notes are **unreviewed**. The command cannot change existing files.
 
 ## Contribute a check
 

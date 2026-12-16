@@ -1,0 +1,606 @@
+\section{A linear boundary factor for full partitions}\label{sec:linear}
+
+Here is a self-contained argument for general noncommuting interactions.
+We use natural logarithms, the operator norm $\|\cdot\|$, and the graph
+distance on the square torus $\Lambda=(\Z/L\Z)^2$.
+Write $x[t]$ for a closed ball and $\partial A$ for the set of
+nearest-neighbor edges with just one endpoint in $A$. The physical
+Hamiltonian is $\sum_X h_X$ on spins of dimension $q$, with
+$\diam X\le R$ and $\sup_x\sum_{X\ni x}\|h_X\|\le J$. We suppress
+scalar terms. Write $H$ for the dimensionless Hamiltonian
+$\sum_X v_X$ with $v_X=\beta h_X$, put $\theta=\beta J$, $d=1+\theta$
+and $\rho=e^{-H}/\tr e^{-H}$. Constants $C,c,K>0$ may change between
+uses and depend only on $q,R$, unless indicated otherwise.
+
+\begin{theorem}[Full partitions]\label{thm:linear}
+Let $\Lambda=A\sqcup B\sqcup C$ with nonempty ends, $r=\dist(A,C)$
+and $b=\min(|\partial A|,|\partial C|)$. There is a channel
+$\mathcal R$ which restores one end from the buffer, say $C$ from
+$B$ after possibly exchanging the ends. For \emph{every} state
+$\zeta$ on $\Lambda$, put $\widehat\zeta=(\id_A\otimes\mathcal R)
+(\zeta_{AB})$. Then
+\begin{equation}\label{eq:linear}
+ I(A:C\mid B)_\zeta+D(\widehat\zeta\|\rho)
+       \le D(\zeta\|\rho)+
+ \begin{cases}
+ C b\, e^{-c r/d}, & r\ge e^{K d},\\
+ C d b, & r<e^{K d}.
+ \end{cases}
+\end{equation}
+In particular $I(A:C\mid B)_\rho\le C_\theta b e^{-c r/(1+\theta)}$
+at every fixed temperature. A bound valid for all $r,\theta$ with
+explicit temperature dependence is $C d b \exp(-c r e^{-K d})$.
+\end{theorem}
+
+Here $I(A:C\mid B)=S(AB)+S(BC)-S(B)-S(ABC)$ and $D$ denotes
+quantum relative entropy. The theorem concerns the full partition.
+Tracing out extra sites between the ends changes the problem. The
+channel in the theorem can act on the whole buffer and start with
+a correlated marginal. This leaves the quantum depth of preparing a
+convex combination of pure states by local unitary circuits open.
+
+The linear dependence on the boundary addresses a question in the
+earlier manuscript \emph{A global approximate Markov property for
+quantum Gibbs states at arbitrary positive temperature}. The
+interior estimate below adapts a periodic contour and an improvement
+of interior commutator bounds from the earlier note \emph{One-site
+comparison gives recovery and locality of conditional logarithms}.
+Both are prior research drafts in this project. We need no one-site
+order assumption here. For other treatments of thermal Markov
+properties see \cite{CR,Yang,KYLlinear}. We use a square-root
+version of belief propagation \cite{QBP} and finite-range real-time
+propagation \cite{LR,NS}.
+
+\subsection{An entropy inequality for a recovery channel}
+
+First allow an arbitrary system $A$, of any finite dimension and
+with any internal Hamiltonian $H_A$. Let $G=B\sqcup C$ be a subset
+of the torus with a Hamiltonian $H_G$ as above. Write
+\[
+ H=H_A+H_G+V,\qquad V=\sum_i V_i,\qquad
+ \supp V_i\subseteq A\cup T_i,\quad T_i\subseteq G .
+\]
+The sets $T_i$ may be arbitrary. Put $T=\bigcup_i T_i$ and
+$g_x=\sum_{i:x\in T_i}\|V_i\|$. Suppose a faithful state $\omega$
+on $G$ and a channel $\mathcal R:B\to G$ satisfy
+\[
+ \mathcal R(\omega_B)=\omega,\qquad
+ \|\log\omega+H_G-\lambda\Id\|\le \delta
+\]
+for some real scalar $\lambda$. For any $\zeta$ and
+$\widehat\zeta=(\id_A\otimes\mathcal R)(\zeta_{AB})$, data processing
+gives
+\begin{align}
+ I(A:C\mid B)_\zeta
+ &\le I(A:G)_\zeta-I(A:G)_{\widehat\zeta}\nonumber\\
+ &= S(\zeta_G)-S(\widehat\zeta_G)+S(\widehat\zeta)-S(\zeta).
+                                                        \label{eq:linentropy}
+\end{align}
+Also $D(\widehat\zeta_G\|\omega)\le D(\zeta_B\|\omega_B)
+\le D(\zeta_G\|\omega)$. Inserting this in \eqref{eq:linentropy}
+and using $\widehat\zeta_A=\zeta_A$ gives
+\begin{equation}\label{eq:linvariational}
+ I(A:C\mid B)_\zeta+D(\widehat\zeta\|\rho)
+ \le D(\zeta\|\rho)+2\delta+\tr V(\widehat\zeta-\zeta).
+\end{equation}
+In particular the problem is to keep the interaction energy nearly
+unchanged. The accuracy required of the channel on $G$ is independent
+of the state and of $H_A$.
+
+For clarity we state the local construction used to do this.
+For a nonzero completely positive (CP) operation $\mathcal N$ on
+$C$, extended by identity on $B$, with Kraus matrices $N_j$, use
+the isometry
+\[
+ J_{\mathcal N}(\omega)=
+ \sum_j\sqrt\omega\,N_j^\dagger\mathcal N(\omega)^{-1/2}
+                                      \otimes |j\rangle .
+\]
+Use the support of the output on faithful inputs. Thus the inverse
+exists on the stated space and the isometry identity follows by
+summing over the record. For $\mathcal N=\tr_C$, tracing the record
+of this isometry gives the Petz channel \cite{Petz}, which sends
+$\omega_B$ to $\omega$.
+
+\begin{lemma}[Local comparison on one side]\label{lem:linlocal}
+Let $F\subseteq B$ with $r_x=\dist(x,C)\ge e^{K d}$ for
+$x\in F$. There is a faithful $\omega$ on $G$ satisfying
+\begin{align}
+ \|\log\omega+H_G-\lambda\Id\|
+      &\le C\sum_{x\in F}e^{-c r_x/d},\label{eq:linlog}\\
+ \|P J_{\mathcal N}(\omega)-J_{\mathcal N}(\omega)P\|
+      &\le C e^{-c r_x/d} \label{eq:lininter}
+\end{align}
+for a scalar $\lambda$ and for every one-site contraction $P$ at
+$x\in F$. The same state works for all the CP operations above,
+with no bound on their success probabilities or finite output
+dimensions. The second estimate uses identities on the other
+systems, including the record.
+\end{lemma}
+
+To deduce the theorem take $F=\{x\in T:r_x\ge e^{K d}\}$, interpreting
+$r_x=0$ on $C$. For $T_i\subseteq F$ twirl the isometry in
+\eqref{eq:lininter} over the sites of $T_i$, using conjugation by
+the same unitary on input and output. The twirls commute and are
+contractions, so the norm change is at most
+$C\sum_{x\in T_i}e^{-c r_x/d}$. The result acts by identity on
+$T_i$. The untouched $A$ is an arbitrary spectator, so the
+intertwining error for $V_i$ is at most twice this bound times
+$\|V_i\|$. For the other terms pay $2\|V_i\|$ directly. Thus the
+additive error beyond $D(\zeta\|\rho)$ in \eqref{eq:linvariational}
+is at most
+\begin{equation}\label{eq:lincost}
+ C\sum_{x\in F}(1+g_x)e^{-c r_x/d}
+                     +2\sum_{x\in T\setminus F}g_x .
+\end{equation}
+When $F$ is empty use the exact Gibbs state on $G$.
+
+For the original partition exchange ends so that $|\partial A|=b$
+and take the $V_i$ to be the interactions crossing $A|G$. Then
+$|T|\le C b$, $g_x\le\theta$ and $r_x\ge r-R$. The first estimate
+follows for $r\ge e^{K'd}$ by absorbing $d$ and changing constants.
+For smaller $r$ the exact Gibbs choice on $G$ always gives the
+second estimate. In the single bound with rate $c e^{-K d}$ choose
+$K$ at least the threshold exponent. This proves
+Theorem~\ref{thm:linear} subject to Lemma~\ref{lem:linlocal}.
+The form \eqref{eq:lincost} permits unbounded and nonlocal terms
+inside $A$, with no change to the construction of the channel.
+
+\subsection{Two local flows for a square root}
+
+We now prove the lemma. We can work on the full torus, setting to zero
+all terms involving sites outside $G$. The construction factorizes
+over the unused sites as identity matrices. Normalizing gives a product
+with a maximally mixed factor, which can then be omitted, including in
+the isometries. Assume $F\ne\varnothing$.
+
+For a piecewise smooth path of dimensionless Hamiltonians $H_t$ put
+$S_t=e^{-H_t/2}$ and $\cL_{H_t}(P)=[H_t,P]$. In this proof the path
+runs only over interactions of $H_G$. Use a probability density
+$\mu(u)=c_0\exp(-\cosh u)$ on the real line. Put
+$\mu_j(u)=\mu(u+ij/2)$, $j=0,1$, and
+$\varphi(x)=\int\mu(u)e^{iux}\dd u$. On shifting the contour,
+$\int \mu_1(u)e^{iux}\dd u=e^{x/2}\varphi(x)$, since
+$|\mu(u+iy)|=c_0\exp(-\cos(y)\cosh u)$ for $|y|\le1/2$.
+Define the functions
+\begin{align}
+ a(x)&=(1-\varphi(x))/x,&
+ f(x)&=(1-e^{x/2}\varphi(x))/x,\label{eq:lingauge}\\
+ (a,f)_j(x)&=-i\int_{\R}\mu_j(u)\int_0^u e^{ivx}\dd v\,\dd u,
+                        &&j=0,1,\nonumber
+\end{align}
+where the last line denotes $a$ for $j=0$, $f$ for $j=1$.
+Continuous values are used at zero. Set
+$A_t=a(\cL_{H_t})\dot H_t$ and $F_t=f(\cL_{H_t})\dot H_t$.
+In an energy eigenbasis differentiation of the exponential gives
+\begin{equation}\label{eq:linflow}
+ \dot S_t=-A_t S_t+S_t F_t,\qquad
+ S_t=U_t^\dagger S_0 V_t,\qquad
+ \dot U_t=U_t A_t,\quad \dot V_t=V_t F_t,\quad U_0=V_0=\Id .
+\end{equation}
+The scalar identity is $(1-e^{x/2})/x+e^{x/2}a(x)=f(x)$,
+and $a$ is real and odd so $A_t$ is anti-Hermitian. Each interaction
+$v$ in $\dot H_t$ contributes at most $C\|v\|$ to each generator
+by the integral formula.
+
+\subhead{Propagation estimates}
+For later reference the real-time comparison of an observable on
+$S$ with its evolution under restriction of a local Hamiltonian to
+$S[m]$ has error at most
+\begin{equation}\label{eq:linLR}
+ C |S|\|P\|\min\{2,\exp(Cd e^{C\gamma}|t|-\gamma m)\}
+\end{equation}
+for $\gamma\ge1$ and $m$ larger than a fixed range constant.
+An equivalent estimate suffices with $m$ reduced by a fixed range
+or fixed factor. To see this, iterate the commutator inequality in
+the Lieb--Robinson bound \cite{LR,NS}. The first interaction meets
+$S$ and each succeeding label meets the preceding one. The sum of
+norms per step after the first is at most $C_R\theta$. At distance
+$m$ at least $m/R-O(1)$ steps are needed. The ordered time
+integrals give $|t|^n/n!$ at order $n$. A weight $e^{2\gamma R}$
+per step gives the indicated estimate after allowing for the
+endpoints. For restricted dynamics one can stop at the boundary
+using Duhamel, or sum the commutators with the crossing terms of
+the restricted region. Conditional expectations onto balls have
+the same bound with a factor two by contractivity. For cuts at a
+distance proportional to $w$, the commutator with all cut terms
+has the same spatial decay up to factors polynomial in $w,d$
+in the regions of size $O(w^2)$ used below.
+
+In particular, fix $\epsilon_0>0$ and $M_0>0$ independent of $d$.
+For a contribution in \eqref{eq:lingauge} supported initially within
+distance $R$ of $z$, replace the Hamiltonian in the integral by its
+restriction to $z[\epsilon_0 w]$. The norm error is at most
+\begin{equation}\label{eq:lincutoff}
+                       C\|v\|e^{-M_0 d w}
+                  \qquad(w\ge e^{K d}).
+\end{equation}
+Indeed choose $\gamma=C' d$ large enough in \eqref{eq:linLR}.
+This handles $|u|\le w e^{-C''d}$ with $C''$ sufficiently large.
+The remaining integral is bounded by $C\exp(-c\exp(w e^{-C''d}))$.
+Increasing $K$ suffices. Constants in this estimate can depend on
+$\epsilon_0,M_0$. The estimate applies to a single term without
+any factor for the rest of the lattice.
+
+\subsection{Boxes of variable size}
+
+Fix $C_0=10^6$ and $\kappa=10^{-7}$. Use the function
+\begin{equation}\label{eq:lindistance}
+ l(z)=\min_{x\in F}\{r_x/C_0+\kappa\dist(x,z)\}.
+\end{equation}
+It is $\kappa$-Lipschitz, large everywhere and at most $2L/C_0$.
+For $x\in F$ we have $l(x)\ge\kappa r_x$ by the triangle inequality
+and $100l(x)<r_x$. The minimum scale can be required to exceed
+$e^{K d}$ for any fixed $K$ by increasing the hypothesis in the
+lemma.
+
+Start with the fundamental square and repeatedly halve each side,
+rounding to integers, stopping on a rectangle $Q_0$ when its longer
+side is at most $\min_{Q_0}l$. At one level of subdivision all side
+lengths differ by at most one. For a resulting box and any $z$ in
+it, the sides lie between $l(z)/4$ and $l(z)$. Indeed its parent
+failed the stopping test, and $l$ varies there by at most $\kappa$
+times the parent diameter. The root cannot pass the test. By this
+Lipschitz bound and packing, $z[100l(z)]$ meets only boundedly many
+boxes, each with both sides comparable to $l(z)$. This includes
+neighborhoods across the periodic seams.
+
+Start with $H_0$ containing all terms internal to the boxes.
+Thus $S_0$ is a product of their exact square roots. Assign each
+crossing term to a site $z$ in its support and then to the box
+containing $z$. Each box has total assigned strength at most
+$C d l(z)$, since the anchors lie in fixed-width boundary belts.
+Color the boxes with a bounded number $m$ of colors so that two
+of the same color have disjoint neighborhoods of radii one tenth
+their longer sides. Bounded degree follows from the same packing
+argument. Add the terms of one color linearly in a unit time
+interval, proceeding color by color. We keep this order even if
+some terms are set to zero.
+
+Use the flows in \eqref{eq:linflow}, replacing each generator
+contribution by the integral on the restricted ball
+$z[\epsilon_0 l(z)]$, with $\epsilon_0$ a sufficiently small
+fixed number. Denote the resulting propagators by $U,V$ at any
+path time and put
+\[
+                    L_*=U^\dagger S_0 V .
+\]
+The state $\omega$ is the normalization of $L_*L_*^\dagger$ at
+the endpoint. The letter $V$ in this construction denotes a flow,
+independent of the interaction in \eqref{eq:linvariational}.
+Each round is a product of disjoint gates, one per box.
+For some details below it is useful to ensure that the light
+cones of the propagators $U,V$ stay close to their starting sets.
+We do this by a fixed extra subdivision as follows.
+
+Subdivide each box into rectangles of sides comparable to
+$\nu l(z)$, for a small fixed $\nu$. Color the \emph{subrectangles}
+instead of the boxes, with separating radii one tenth their longer
+sides. Use these colors in the preceding definition of the path
+and the flows, and take $\epsilon_0$ sufficiently small compared
+with $\nu$. The number of colors is bounded independently of
+small $\nu$, by packing at scale $\nu l(z)$. The sides of the
+original boxes and $S_0$ are unchanged. For $w=l(z)$, all the
+small-gate layers in the neighborhood $z[60w]$ together can now
+enlarge a support by at most $w/10$, even with a fixed number
+of forward and reverse passes, by taking $\nu$ small first.
+The total generator strength assigned in this neighborhood
+remains at most $C d w$. All choices are fixed before choosing
+the threshold on $l$ in \eqref{eq:lincutoff}.
+
+\subsection{Operators in an unprocessed neighborhood}
+
+Fix a path time, a site $z$, and $w=l(z)$. Let $\mathcal N$ be any
+nonzero CP operation off $z[100w]$, including the identity. Form
+the block row and its polar isometry
+\[
+ M=[N_1 L_*\ \ N_2 L_*\ \cdots],\qquad K=\log MM^\dagger,\qquad
+ Y=M^\dagger e^{-K/2},\qquad \Psi(P)=Y^\dagger P Y .
+\]
+The output support is fixed since $L_*$ is invertible. Operators
+on the right of $M$ are extended by identity on the records.
+
+For any $P$ on $z[25w]$, the operator $L_*P L_*^{-1}$ is supported
+in $z[50w]$ and has norm at most $e^{C d w^2}\|P\|$.
+Indeed, gates disjoint from the current support cancel. The
+small-gate layers have the enlargement bound above and the
+one layer of original boxes has total dimensionless energy
+bounded by $C d w^2$ in this neighborhood. Consequently
+\begin{equation}\label{eq:linmirror}
+ M P=(L_*P L_*^{-1}) M,\qquad
+ e^{K/2}\Psi(P)e^{-K/2}=L_*P L_*^{-1}.
+\end{equation}
+The first identity for $P$ and $P^\dagger$ makes $\ker M$ a
+reducing subspace, so $P Y=Y\Psi(P)$ and $\Psi$ is a unital
+star homomorphism on this region. Taking adjoints in the second
+identity also controls the opposite conjugation. Three-lines
+and the Cauchy derivative estimate on the strip
+$|\Re u|\le1/2$ for $e^{uK}\Psi(P)e^{-uK}$ give
+\begin{equation}\label{eq:linearcomm}
+                      \|[K,\Psi(P)]\|\le e^{C d w^2}\|P\|.
+\end{equation}
+This coarse bound costs no factor for the spectrum or dimension
+of the distant operation.
+
+\subhead{Comparison with an isolated region}
+Let $Q$ be the union of boxes meeting $z[10w]$, so
+$Q\subseteq z[15w]$. Denote the current Hamiltonian restricted
+to $Q$ by $H_Q$. Run the construction with all terms crossing
+the perimeter of $Q$ omitted. Its matrix factors as
+$L_Q\otimes L_{\rm out}$. For any required constant $D_0$,
+\begin{equation}\label{eq:linearQ}
+ L_Q=Z_Q e^{-H_Q/2} E_Q,\qquad
+ \|Z_Q-\Id\|+\|E_Q-\Id\|\le e^{-D_0 d w},
+                       \qquad Z_Q\text{ unitary}.
+\end{equation}
+In fact the sum of generator errors in $Q$ is bounded by
+$C d w e^{-M_0 d w}$ by \eqref{eq:lincutoff}, increasing the
+fixed exponent to allow for comparable nearby scales. The
+propagators and inverses of both right flows on any interval
+cost at most $e^{C d w}$ by the total strength in the boxes.
+Duhamel and multiplication by the inverse exact flow thus
+give the required bound for $E_Q=V_{\rm exact}^{-1}V$ in
+this region. The left factor is $Z_Q=U^\dagger U_{\rm exact}$.
+Take $M_0$ sufficiently large and increase the scale threshold.
+
+For the original matrix there is an exact factorization
+\begin{equation}\label{eq:linfactor}
+ M=U_\partial^\dagger Z_Q
+      (e^{-H_Q/2}\otimes M_{\rm out}) T',\qquad
+ T'=(E_Q\otimes\Id)T_\partial,\qquad
+ M_{\rm out}=[N_j L_{\rm out}]_j .
+\end{equation}
+Here $U_\partial$ is unitary and
+$\|T_\partial\|+\|T_\partial^{-1}\|\le e^{C d w}$. Both ratios
+are supported within $w$ of the perimeter of $Q$.
+To see this, form the ratios separately for the two truncated
+products before and after disconnecting $Q$. The initial box
+layer agrees. A gate can change only if an anchor ball meets
+a removed interaction. All other gates cancel outside the
+enlargement by the subsequent small-gate layers, which is
+within the indicated belt. The total strength there gives
+the norm bound. These ratios act away from the operation, which
+justifies the rectangular formula with the same $T'$ on every
+record. In particular neither ratio contains any factor from
+the conditioning of $M_{\rm out}$.
+
+By the two singular-value bounds for $T'$ and operator
+monotonicity of $\log$, we have
+\begin{equation}\label{eq:linearorder}
+ U_\partial K U_\partial^\dagger
+ = Z_Q\big(-H_Q+\log M_{\rm out}M_{\rm out}^\dagger
+                                  +D_*\big) Z_Q^\dagger,\qquad
+                    \|D_*\|\le C d w .
+\end{equation}
+All logarithms are on faithful supports. The exterior logarithm
+commutes with every operator confined to $Q$. We will use that
+fact before conjugating back by $U_\partial$.
+
+\subsection{Matching two edges of an analytic strip}
+
+The main local estimate is that for every contraction on $z[w]$,
+\begin{equation}\label{eq:linearstrip}
+             \|[K+H_Q,P]\|+\|\Psi(P)-P\|\le C e^{-c w/d}.
+\end{equation}
+To retain the scale $d=1+\theta$ in the exponent, we will use
+one estimate of propagation speed for the difference between
+the edges of a strip and a second estimate for their common part.
+
+At each $x\in z[3w]$ let $u(x)$ be the supremum of the left hand
+side over one-site contractions at $x$. By \eqref{eq:linearorder},
+$u(x)\le C d(1+w)^2$, since $U_\partial$ misses $P,[H_Q,P]$ and
+$Z_Q$ commutes with the exterior logarithm. For any contraction
+on $S\subseteq z[3w]$ the corresponding sum of errors is bounded
+by $4\sum_{x\in S}u(x)$. Indeed twirl $K+H_Q$ over the sites of
+$S$ successively for the commutator. For the other assertion let
+$Z=\int\Psi(W)W^\dagger\dd W$ with independent Haar unitaries
+on $S$. Since $\Psi$ is a homomorphism, telescoping gives
+$\|Z-\Id\|\le\sum_{x\in S}u(x)$, and invariance gives
+$\Psi(P)Z=ZP$ for product unitaries and hence for all $P$ on $S$.
+
+Set
+\[
+ \ell(x)=(2w-\dist(z,x))_+,\quad a_*=\frac{c_*}{d},\quad
+ U_*=1+\max_{x\in z[3w]}e^{a_*\ell(x)}u(x),
+\]
+where $c_*$ is a small positive constant. Fix $x\in z[2w]$ and
+a contraction $P$ there. For $\alpha_t(P)=e^{-itH_Q}P e^{itH_Q}$
+use the entire matrix function
+\[
+ D(u)=e^{-iuK}U_\partial^\dagger Z_Q
+               \alpha_u(P) Z_Q^\dagger U_\partial e^{iuK}.
+\]
+On the edges of $|\Im u|\le 1/2$ we have
+\begin{align}
+ D(t\pm i/2)&=e^{-itK}\Psi(P_\pm(t))e^{itK},\nonumber\\
+ P_+(t)&=(T')^\dagger\alpha_t(P)(T')^{-\dagger},&
+ P_-(t)&=(T')^{-1}\alpha_t(P)T'.\label{eq:linedges}
+\end{align}
+For example set $M_0'=e^{-H_Q/2}\otimes M_{\rm out}$ and
+$W=U_\partial^\dagger Z_Q$. On the upper edge,
+$M P_+(t)M^\dagger=W M_0' T'(T')^\dagger
+\alpha_t(P)(M_0')^\dagger W^\dagger
+=MM^\dagger W\alpha_{t+i/2}(P)W^\dagger$. This uses only the
+square factor on $Q$. The lower identity follows by adjunction
+with $P^\dagger$.
+
+For $T=w e^{-C_1 d}$ with $C_1$ sufficiently large,
+\begin{equation}\label{eq:linjump}
+             \|P_\pm(t)-\alpha_t(P)\|\le e^{-2w}
+                                      \qquad(|t|\le T).
+\end{equation}
+Indeed the evolution restricted to $x[2w]$ misses $T_\partial$.
+Choose spatial exponent $C' d$ in \eqref{eq:linLR} to beat
+$e^{C d w}$, then $C_1$ large, and take $D_0$ large in
+\eqref{eq:linearQ}. For all real $t$ the arguments $P_\pm(t)$
+and their derivatives have norm at most $e^{C d w}$. They lie
+in $z[25w]$, so \eqref{eq:linearcomm} bounds the derivative of
+$D$ by $e^{C d w^2}$ on both edges. By three-lines these bounds
+for $D,D'$ hold throughout the strip. Before interpolation
+boundedness in every finite system follows from the real
+unitary powers.
+
+\subhead{The common part of the edges}
+Use the ordinary propagation speed $v=C_2 d$ at a fixed spatial
+exponent. We can ensure $vT\le w/10$ by increasing $C_1$.
+For $|t|\le T$ we have
+\begin{equation}\label{eq:weightedlinear}
+ \|e^{-itK}\Psi(\alpha_t(P))e^{itK}-P\|
+ \le C(1+w)^C U_*e^{-a_*\ell(x)+a_* v T}+Ce^{-w/2}.
+\end{equation}
+Here are details to avoid any assumption on the exterior
+spectrum. Use the restricted Hamiltonian $H'$ on $x[w]$
+and let $P'_t=e^{-itH'}P e^{itH'}$. Its difference from
+$\alpha_t(P)$ costs at most $C e^{-w/2}$ by \eqref{eq:linLR},
+choosing fixed spatial exponent sufficiently large. Its
+commutator with $H_Q-H'$ obeys the same bound since only
+the cut terms enter and the polynomial in $w,d$ can be
+absorbed. Decompose $P'_t$ by differences of conditional
+expectations onto $x[j]$, $0\le j\le\lfloor w\rfloor$. The
+pieces have norms at most $C\min(1,e^{v|t|-j})$ by real-time
+propagation, increasing $C_2$ as needed. For each piece, the
+error under $\Psi-\id$ and the commutator with $K+H_Q$ cost
+at most its norm times
+$C(1+w)^2 U_*e^{-a_*\ell(x)+a_*j}$, by the twirling estimate.
+For $0<a_*<1$,
+\[
+         e^{a_*j}\min(1,e^{v|t|-j})\le e^{a_*v T}.
+\]
+Finally, differentiating $e^{-itK}P'_t e^{itK}$ uses only the
+commutator with $K+H'$ just bounded. Integrating and using
+contractivity of $\Psi$ gives \eqref{eq:weightedlinear}.
+No small tail is commuted with the unrestricted logarithm.
+
+\subhead{The contour}
+Let $A_x$ denote the right side of \eqref{eq:weightedlinear}
+plus $2e^{-2w}$. The values of $D(u)-P$ on the two horizontal
+edges for $|\Re u|\le T$ have norm at most $A_x$ and their
+difference has norm at most $2e^{-2w}$. On the whole strip
+$\|(D-P)/A_x\|\le e^{C d w}$. A harmonic majorant for the
+log absolute value of each matrix element of this quotient
+between unit vectors on the rectangle is
+\[
+ C' d w\,\frac{\cosh(\pi\Re u/2)}{\cosh(\pi T/2)}
+                                      \cos(\pi\Im u/2).
+\]
+It dominates zero on the horizontal parts and $C d w$ on the
+vertical parts for $C'$ large. Thus $\|D-P\|\le 2 A_x$ on
+the narrower rectangle $|\Re u|\le T/2$, $|\Im u|\le1/2$.
+Here and in the absorption below we use
+$w\ge e^{K d}$, with $K$ sufficiently large compared with $C_1$,
+so $T=w e^{-C_1 d}$ dominates every required fixed multiple
+of $\log(2w)$.
+
+For $s$ in the interior of this smaller rectangle integrate
+counterclockwise around its boundary:
+\[
+ D(s)-D(0)=\frac1{2i}\oint
+ [\coth(\pi(u-s))-\coth(\pi u)](D(u)-P)\,\dd u.
+\]
+The kernel has period $i$. Differentiating at zero, the vertical
+sides cost $C e^{-\pi T}A_x$ and the horizontal sides cost
+$C e^{-2w}$ because the horizontal kernels coincide and their
+derivative is integrable there. For $s=i(1/2-\eta)$, $0<\eta<1/4$,
+the vertical bound is unchanged. The horizontal kernel is
+bounded by $C/(|t|+\eta)$ for $|t|\le1$, and by
+$C e^{-2\pi|t|}$ beyond. Thus those sides cost
+$C e^{-2w}(1+|\log\eta|)$. Choose $\eta=e^{-C_3 d w^2}$ with
+$C_3$ large and use the derivative bound to reach the edge.
+At $i/2$ the value differs from $\Psi(P)$ by at most $e^{-2w}$.
+
+Interpreting $D(0)$ and $D'(0)$ instead as $P$ and
+$-i[K+H_Q,P]$ costs at most $C d w^2e^{-D_0 d w}$.
+Indeed $U_\partial$ misses $P,[H_Q,P]$. For the commutator
+with the small change from $Z_Q$, first conjugate by
+$U_\partial$ and apply \eqref{eq:linearorder}. The exterior
+logarithm commutes with that change. Combining these facts,
+for $2a_*<1/4$,
+\[
+ e^{a_*\ell(x)}u(x)
+   \le C+C(1+w)^C e^{-(\pi-a_* v)T} U_* .
+\]
+Choose $c_*$ so $a_* v<\pi/2$. The coefficient of $U_*$ is
+then below $1/2$. Outside $z[2w]$ the weight is one and we
+already have the crude bound. Taking the maximum proves
+$U_*\le C d(1+w)^2$. Twirling again for a contraction on $z[w]$
+gives \eqref{eq:linearstrip} after absorbing fixed polynomial
+factors into the exponential. The resulting exponent involves
+the ordinary speed $v$ even though the matching of the edges
+used the much shorter time $T$.
+
+\subsection{The logarithm along the path}
+
+It remains to check that the state we constructed has the
+required full logarithm. In this step only, take $\mathcal N$
+to be the identity map. At an active anchor $z$, write $v_X$
+for the corresponding term of $\dot H_t$ and $A_0,F_0$ for
+its two restricted generator contributions. Since the path
+is followed in order, the corresponding contribution to the
+derivative of $L_*$ is exactly $-A_0 L_*+L_* F_0$. There is
+no conjugation through later rounds. The resulting contribution
+to the derivative of $K=\log L_* L_*^\dagger$ is
+\begin{equation}\label{eq:linkdot}
+           [K,A_0]+p(\cL_K)\Psi(F_0+F_0^\dagger),\qquad
+           p(x)=\frac{x}{2\sinh(x/2)} .
+\end{equation}
+For the first term use unitary conjugation. For the second,
+$\dot{(L_*L_*^\dagger)}$ contributes
+$e^{K/2}\Psi(F_0+F_0^\dagger)e^{K/2}$, giving the multiplier
+by divided differences of the logarithm. We use
+\[
+          p(x)=\int_{\R}\frac{\pi}{2}
+                      \operatorname{sech}^2(\pi t)e^{itx}\,\dd t.
+\]
+For example the substitution $u=e^{2\pi t}$ gives the integral
+$\int_0^\infty u^{ix/(2\pi)}(1+u)^{-2}\dd u$, evaluated by
+the beta integral.
+
+For a contraction $P$ supported on $z[\epsilon_0 w]$,
+\begin{equation}\label{eq:linfilter}
+   \|p(\cL_K)\Psi(P)-p(\cL_{-H_Q})P\|\le C e^{-c w/d}.
+\end{equation}
+The input change follows from \eqref{eq:linearstrip}. For
+$|t|\le c' w/d$ compare both real-time evolutions with the one
+generated by the restriction of $-H_Q$ to $z[w/2]$. The cut
+commutators cost $C e^{-c w}$ by \eqref{eq:linLR}. For the
+comparison to $K$ there is also a commutator with $K+H_Q$,
+bounded by \eqref{eq:linearstrip} since the restricted evolution
+stays in $z[w]$. Duhamel gives a factor $|t|$, integrable
+against the kernel. Its remaining tails give \eqref{eq:linfilter}.
+
+Thus replacing $K,\Psi$ by $-H_Q,\id$ in \eqref{eq:linkdot}
+costs $C\|v_X\|e^{-c w/d}$. Replacing $A_0,F_0$ by the exact
+generators for $v_X$ on $Q$ costs at most
+$C(1+d w^2)\|v_X\|e^{-M_0 d w}$ by \eqref{eq:lincutoff}.
+For those exact generators \eqref{eq:linkdot} is precisely
+$-v_X$, as follows by differentiating the positive square
+root in \eqref{eq:linflow} at $H_Q$. This also verifies the
+sign of the commutator in \eqref{eq:linkdot}.
+
+At the beginning $K=-H_0$. Integrate and sum over the
+crossing terms, using the incident strength and
+\eqref{eq:lindistance}, to obtain
+\begin{align*}
+ \|K_{\rm final}+H_G\|
+ &\le C d\sum_{z\in\Lambda}e^{-c l(z)/d}\\
+ &\le C d\sum_{x\in F} e^{-c r_x/(C_0 d)}
+                \sum_{z\in\Lambda}e^{-c\kappa\dist(z,x)/d}
+ \le C\sum_{x\in F}e^{-c' r_x/d}.
+\end{align*}
+The inner sum is at most $C d^2$ in two dimensions and the
+remaining polynomial is absorbed since $r_x\ge e^{K d}$.
+Normalization changes only a scalar. This proves
+\eqref{eq:linlog} even when the sum is larger than one.
+
+\subhead{The isometry}
+At the endpoint use the two isometries $Y_0,Y_{\mathcal N}$
+for the identity and for the given CP operation. By the polar
+decomposition,
+$Y_{\mathcal N}=(Y_0\otimes\Id_{\rm record})J_{\mathcal N}(\omega)$
+and $Y_0$ is unitary. At $x\in F$, use $z=x$ and
+$w=l(x)\ge\kappa r_x$ in \eqref{eq:linearstrip}. The operation
+is off $x[100w]$. For each of these two isometries,
+$P Y=Y\Psi(P)$ by \eqref{eq:linmirror}, so
+$\|P Y-Y P\|\le C e^{-c w/d}$. Combining the two estimates gives
+\eqref{eq:lininter} and completes the proof of
+Lemma~\ref{lem:linlocal}. \hfill$\square$

@@ -1,0 +1,337 @@
+\section{Reducing the fixed input to local invertible matrices}\label{sec:reversible}
+
+We now constrain the remaining pure input. The matrices in this section
+are invertible, and generally nonunitary. The estimates on their smallest
+singular values will matter, since purely additive approximations of a
+tensor network can be amplified by normalization. We work at fixed
+$\theta$ and put
+\[
+          E=\log(L/\epsilon),\quad
+          s=\left\lceil K_s E/\log E\right\rceil,\qquad
+          h=\left\lceil K_h E\right\rceil .
+\]
+All statements here are for sufficiently large $E$ and $L\ge 2h$.
+All constants, including thresholds, may depend on $q,R,\theta$.
+The estimates apply in particular to fixed or inverse-polynomial
+accuracy as $L$ increases.
+
+\begin{theorem}[An invertible circuit on compressed registers]\label{thm:small}
+For $0<\epsilon<1/4$ there is a tiling by rectangular cells of sides
+in $[s,2s]$ with a register of dimension
+\[
+                     D\le \exp(C E/\log\log E)
+\]
+encoded in each cell. A single pure state $|\chi\rangle$ on the registers
+suffices for both conclusions below. It is the normalized output on a
+product input of $O(1)$ layers of invertible matrices. Each matrix acts
+on a bounded number of adjacent cells in a bounded grid radius, with
+operator norm and inverse norm at most
+\[
+                          \exp(C E/\log E).
+\]
+There are isometries $V_i$ from the registers into the cells with their
+copies, and independent random isometries $W_i$ from the registers into
+just the physical cells, with
+\begin{align}
+  \bnorm{(\bigotimes_i V_i)|\chi\rangle-|\sqrt\rho\rangle}
+               &\le\epsilon,\label{eq:chiTFD}\\
+  \tfrac12\bnorm{\rho-\mathbb E\big[
+               (\bigotimes_i W_i)|\chi\rangle\langle\chi|
+                          (\bigotimes_i W_i)^\dagger\big]}_1
+               &\le\epsilon .\label{eq:chiReal}
+\end{align}
+The $W_i$ on encoded input with other sites initialized to zero
+are implementable by the physical unitary gates of the question in
+depth $\exp(C E/\log\log E)$ in parallel.
+\end{theorem}
+
+The matrices preparing $\chi$ can be specified using
+$\exp(O(E/\log\log E))$ entries per cell. The same bound suffices for
+the local isometries in binary trees. This is a size bound, with no
+algorithm asserted for finding the entries. Each invertible matrix
+can be rescaled to a contraction, but the probability that all the
+corresponding postselections succeed need not be large. Even at
+constant conditioning, normalization of local filters on a product
+input can produce coherent classical order.
+
+\subsection{Two scales of cuts}
+
+We first prove a version with uncompressed paired cells. We will use
+any desired fixed error exponent $M_0\ge 1$, choosing $K_h$ and then
+$K_s$ large enough. Subdivide the torus into coarse boxes of sides in
+$[h,2h]$, and each of those into cells of sides in $[s,2s]$, along a
+common coordinate subdivision. For sufficiently large $E$ we have
+$s\ll h$. The initial Hamiltonian contains only interactions inside
+individual cells. First add the remaining interactions internal to
+coarse boxes, then add all interactions across coarse boxes.
+In each stage assign terms to a cell containing one of their sites
+and use boundedly many colors as in Section~\ref{sec:interface}.
+Here color so that the unions of cells meeting the $s/10$-neighborhoods
+of two cells of one color are disjoint. Each round adds all terms
+of one color linearly. Use the multipliers \eqref{eq:gauss}, now
+truncating each generator contribution about its anchor to radius
+$l_s=\lfloor s/100\rfloor$. The two propagators in a round yield
+an invertible layer on paired cells by the rule
+\[
+               X\ \longmapsto\ U_{\rm round}^\dagger X T_{\rm round}.
+\]
+On vectorization the right matrix acts by transpose on the copy.
+Every gate and its inverse have norm at most $e^{Cs}$, since the
+total strength assigned to a cell is $O(s)$ by the perimeter bound.
+
+\begin{lemma}[Accuracy at the end of each layer]\label{lem:prefix}
+Begin with the canonical vector for the initial Hamiltonian. The
+normalized vector after every prefix of the layers is within
+$e^{-M_0 E}$ of the canonical vector for the Hamiltonian at that prefix.
+\end{lemma}
+\begin{proof}
+We give the scales in the error estimates since simply bounding the
+condition number of the entire circuit would be insufficient.
+
+\subhead{Within a coarse box}
+Use the multiple-collar proof of Lemma~\ref{lem:collars} at scale $s$
+with spatial exponent $\lambda=c_R\log s$ for sufficiently small
+$c_R>0$. For times $|u|\le\sqrt s$, the time growth exponent
+$C_R\theta|u| e^{C_R\lambda}$ is $O(s^{3/4})$.
+At distances of order $s$ we therefore get $e^{-c s\log s}$
+instead of an arbitrary fixed exponential rate. Repeating the proof
+with disjoint collars gives
+\begin{equation}\label{eq:smulti}
+ \bnorm{\mathcal P_{\mathcal J}
+     (\id-\mathbb E_{z[l_s]})\tau_u(O)}
+              \le e^{-c s\log s\,(1+|\mathcal J|)}
+\end{equation}
+for a fixed-radius contraction, with $\mathcal J$ a set of cells of
+the coarse box. At its outer boundary intersect the collars with
+the box, as there are no exterior interactions. The fixed packing
+loss and polynomial factors in the collar argument only reduce $c$.
+There are at most $C h^2$ cells and terms in a coarse box.
+The integrated tail for $|u|>\sqrt s$ costs
+$C\exp(-c\exp(\sqrt s))$ before projection and so satisfies
+\eqref{eq:smulti} as well, after adjusting constants. Conjugation by
+any truncated subinterval evolution costs $\exp(Cs|\mathcal J|)$
+on each projected piece. The proof of \eqref{eq:relativeT}, with the
+sum of at most $(C h^2)^k$ terms at cardinality $k$, now gives
+\[
+         \norm{U-U_{\rm ex}}+
+         \norm{T_{\rm ex}^{-1}T-\Id}\le e^{-c s\log s}
+\]
+in one coarse box at all first-stage prefixes. Subscript
+$\mathrm{ex}$ denotes untruncated evolution. In particular the
+unnormalized square root at each prefix in that box equals its exact
+version multiplied by a near-identity unitary on the left and a
+near-identity matrix on the right, each with the stated error.
+Here and below the input normalization is an irrelevant global scalar.
+This proves the claim at the first stage by taking products over boxes.
+
+\subhead{Across coarse boxes}
+For any subinterval of the second stage, an operator on $k$ coarse
+boxes incurs conjugation cost at most $e^{C_3 h k}$ under the truncated
+$T$ evolution. Indeed a coarse box or its constant-size grid neighborhood
+meets at most $C h/s$ gates per round, since the terms are on coarse
+grid lines. The number of rounds is bounded and only a bounded number
+of new coarse boxes per old box can be reached.
+
+Split each generator error at $l_h=\lfloor h/100\rfloor$ as
+\[
+   \id-\mathbb E_{z[l_s]}=
+     (\id-\mathbb E_{z[l_h]})+
+                  (\mathbb E_{z[l_h]}-\mathbb E_{z[l_s]}).
+\]
+Use Lemma~\ref{lem:collars} at scale $h$ on the first term with
+a sufficiently large fixed coefficient in the exponential. Sum as in
+\eqref{eq:relativeT}, using at most $C L^2$ boxes and labels.
+Since $K_h$ can be chosen arbitrarily large this costs at most
+$e^{-(M_0+10)E}$ after conjugation and summation. The second term
+is supported in a bounded number of coarse boxes. The single-support
+version of \eqref{eq:smulti} and the integrated Fourier tail give
+error $C e^{-c s\log s}$ per label before conjugation. Therefore its
+total contribution is at most $C L^2 e^{C_4 h-c s\log s}$.
+Choose $K_s$ large relative to $K_h$ and the required exponents,
+using $s\log s\ge K_s E/2$ for large $E$. This proves the same small
+relative error at second-stage prefixes when starting from the exact
+coarse-box product.
+
+Finally, the first stage introduced right errors of the form
+$\prod_i(\Id+E_i)$ with $\norm{E_i}\le e^{-c s\log s}$,
+one per coarse box. Conjugate each through the truncated second-stage
+prefix separately. Its norm of deviation from identity increases by
+at most $e^{C_3 h}$. The product remains within $e^{-(M_0+5)E}$ of
+identity by increasing $K_s$. The left errors pass through unitary
+matrices at no additional cost. The relative Hilbert--Schmidt and
+normalization estimates used after \eqref{eq:relativeT} complete the
+proof.
+\end{proof}
+
+\subsection{Changing many gates on the states actually encountered}
+
+We record an elementary stability principle. It uses the inverse of
+a circuit locally, with no dependence on the condition number of its
+full product.
+
+\begin{lemma}[Local changes in an invertible circuit]\label{lem:gatechange}
+Let $G$ consist of $b_0$ layers, each with disjoint gates of bounded
+radius on a bounded-degree grid, on a product input $\phi$.
+Assume each gate and its inverse have norm at most $K\ge1$.
+For replacements $G_j'$ of the individual gates $G_j$ on the same
+supports suppose $\norm{G_j'}\le K$ and
+\[
+               \norm{(G_j'-G_j)\phi_{<j}}\le\delta ,
+\]
+where $\phi_{<j}$ is the normalized state of the \emph{original}
+circuit just before the layer containing $j$. If there are $n$ gates
+and $0<\delta\le1$, then
+\[
+ \frac{\norm{(G'-G)\phi}}{\norm{G\phi}}
+       \le (1+ C K^C\delta^{1/C})^n-1 ,
+\]
+where $C$ depends only on the layer count, grid degree and gate radius.
+\end{lemma}
+\begin{proof}
+Let $G_{<j}$ denote the original prefix before the layer of gate $j$.
+Conjugate the change to the input by setting
+\[
+        Q_j=G_{<j}^{-1}G_j^{-1}(G_j'-G_j)G_{<j}.
+\]
+Each $Q_j$ has bounded grid radius and norm at most $C K^C$ by
+cancellation outside its cone. Also $\norm{Q_j\phi}\le C K^C\delta$.
+To see the latter, if $v=Q_j\phi$ is nonzero, it coincides with
+$\phi$ outside this cone up to its normalization. There is a
+norm-one operator $D$ on the cone mapping $v/\norm v$ to $\phi$.
+Conjugating $D$ forward by $G_{<j}$ costs at most $K^C$. Thus
+\[
+  \norm v\,\norm{G_{<j}\phi}
+     \le K^C\norm{G_{<j}Q_j\phi}
+     \le K^{C+1}\delta\,\norm{G_{<j}\phi}.
+\]
+
+By cancellation $G'=G\prod_j(\Id+Q_j)$ with later gates farther left.
+In a term with $k$ changes consider the intersection graph of their
+bounded-radius cones. It has bounded degree. Keep all chosen gates
+having no earlier intersecting cone, with ties resolved
+by a bounded coloring of the intersection graph within each layer.
+Every discarded gate can be followed backward to a kept one in a bounded
+number of steps, because the number of layers times the number of
+colors is bounded. Hence at least $k/C$ gates are kept.
+The within-layer order may be chosen with this coloring since changes
+in one layer commute after the common conjugation.
+Move the kept gates to the right of all others, possible by disjointness
+from every earlier gate. Their actions on $\phi$ have multiplying norms
+since their cones are pairwise disjoint. Thus the term before application
+of $G$ has norm at most $(C K^C)^k\delta^{k/C}$.
+
+This term equals the product input outside a union of $O(k)$ cells up
+to normalization. Map $\phi$ to the normalized term by a norm-one
+operator on that union and conjugate it through $G$, costing $K^{C k}$.
+This bounds the relative error contribution by
+$(C K^C\delta^{1/C})^k$. Summing the binomial bound proves the lemma.
+\end{proof}
+
+\subsection{Compression and singular values}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+Take the circuit in Lemma~\ref{lem:prefix}. At the end of each layer,
+choose on every paired cell a subspace of dimension $D$ whose projection
+misses the normalized prefix vector by at most $e^{-M_1 E}$. The
+exponent $M_1$ is any sufficiently large fixed number, and we first
+choose $M_0>2M_1$. The constants in Lemma~\ref{lem:gatechange} involve
+only the bounded local geometry and the fixed bound on the number of
+colors. In particular these do not depend on $K_h,K_s$ for sufficiently
+large $E$.
+
+Here is the dimension choice. Use Lemma~\ref{lem:tail} on each
+prefix Hamiltonian with $b_\partial\le C s$ and
+\[
+           p=\frac{C_5}{\log\log E},\qquad
+           D=\left\lceil\exp(C_6 E/\log\log E)\right\rceil.
+\]
+Then $s e^{C/p}=o(E)$ for $C_5$ sufficiently large. The rank bound
+gives vector errors at most $e^{-2M_1 E}$ by increasing $C_6$.
+The prefix comparison gives the required estimate for the actual
+paired circuit. For the final layer perform also the binary tree
+projections on all descendant rectangles as in Section~\ref{sec:compress}.
+Each cell's resulting support can be enlarged to dimension $D$ by
+product vectors, so its basis admits a tree with dimensions at most
+$2D$. The projection error on the original vector is at most the sum
+over that cell's nodes, since using just these tree projections gives
+a candidate subspace there. For the initial subspace include the
+product input, one vector per paired cell. The cell dimensions exceed
+$D$ since $s^2\gg E$.
+
+Include identity gates on unused cells in each layer. For one gate
+$G_j$ of this circuit let $P,P'$ project onto the incident product
+subspaces before and after that layer. They have equal rank. Write
+$\psi=\phi_{<j}$ as in Lemma~\ref{lem:gatechange}. We have
+\begin{equation}\label{eq:bothproj}
+ \norm{(\Id-P)\psi}\le C e^{-M_1 E},\qquad
+ \norm{(\Id-P')G_j\psi}\le K^C e^{-M_1 E}
+\end{equation}
+with $K=e^{Cs}$. For the second inequality the other gates of that
+layer can affect the normalization. To see why this poses no problem,
+let $G_{\le j}$ be the prefix through the layer and put
+$D_*=G_{\le j}^{-1}(\Id-P')G_{\le j}$.
+It is supported on a bounded cone. As in the proof of
+Lemma~\ref{lem:gatechange}, mapping the normalized $D_*\phi$ back
+to $\phi$ and conjugating forward gives
+$\norm{D_*\phi}\le C K^C e^{-M_1 E}$ using the after-layer projections.
+Conversely by a norm-one map from $\phi$ to the normalized $D_*\phi$,
+\[
+ \norm{G_{<j}D_*\phi}\le K^C\norm{D_*\phi}\,\norm{G_{<j}\phi}.
+\]
+Since $G_{<j}D_*=G_j^{-1}(\Id-P')G_jG_{<j}$ by disjointness,
+\eqref{eq:bothproj} follows.
+
+It is important to respect the metric induced by $G_j$ on the input
+subspace. Put $D_j=(P G_j^\dagger G_j P)^{1/2}$ there and
+$J_j=G_j P D_j^{-1}$. This is an isometry.
+Choose the unitary polar factor $Y_j$ of $P'J_j$ between the subspaces,
+extending on a kernel if necessary. Then
+\[
+ (J_j-Y_j)^\dagger(J_j-Y_j)
+        =2(\Id-|P'J_j|)\preceq 2(\Id-|P'J_j|^2)
+        =2 J_j^\dagger(\Id-P')J_j .
+\]
+Here $Y_j$ is viewed as taking values in the full output space.
+Use $G'_j=Y_j D_j$ on the range of $P$ and extend by a unitary between
+the orthogonal complements. Its norm and inverse norm remain at most
+$K$, and on \emph{every} input in the subspace the change is bounded
+by $\sqrt 2$ times the missed output norm. By \eqref{eq:bothproj},
+$\norm{(G'_j-G_j)\psi}\le K^C e^{-M_1 E}$ after enlarging constants.
+
+Apply Lemma~\ref{lem:gatechange} to all these changes.
+There are at most $C L^2$ gates and $\log K=O(E/\log E)=o(E)$.
+Choosing $M_1$ sufficiently large, the relative vector error is at
+most $e^{-130 E}$. Thus after normalization the new circuit is within
+$e^{-110 E}$ of the target canonical vector. The new gates map
+each layer's prescribed subspaces invertibly onto the next ones.
+Restrict to these subspaces, using the chosen bases. This gives the
+circuit on the registers and the final cell isometries $V_i$,
+proving \eqref{eq:chiTFD}.
+
+Apply the proof of Theorem~\ref{thm:fixed} to this final vector.
+Indeed the other cells have rank at most $D$ across one cell cut,
+the paired cell isometry has tree dimensions at most $2D$, and
+the physical cell has purity at most $e^{-100E}$ by
+\eqref{eq:minentropy}, since $s^2\gg E$ at fixed $\theta$.
+Lemma~\ref{lem:sparse} with sample size $\lceil e^{20E}\rceil$ and the
+same Uhlmann replacement give the independent $W_i$, each with tree
+dimensions $D^{O(1)}$. This proves \eqref{eq:chiReal} and the depth
+assertion.
+\end{proof}
+
+\begin{corollary}[A sufficient conversion problem]\label{cor:small}
+At fixed $\theta$ and inverse-polynomial accuracy, a sufficient condition
+for Conjecture~I is the following. For the circuits and isometries
+constructed above, convert their \emph{averaged physical outputs} to
+the required mixtures using, on the cell grid, $L^{o(1)}$ layers of
+unitaries on bounded neighborhoods of $\exp(O(E/\log\log E))$-dimensional
+registers, and the local decompressions, up to $o(1)$ trace error.
+\end{corollary}
+\begin{proof}
+Compile each neighborhood by exact synthesis and swaps on the physical
+cells. The overhead is $\exp(O(E/\log\log E))=L^{o(1)}$ and the cells
+contain enough physical qudits. The triangle inequality gives the claim.
+\end{proof}
+This criterion keeps the averaging in \eqref{eq:chiReal}. Requiring a
+unitary preparation of $\chi$ itself would also impose a constraint on
+coherent classical correlations.

@@ -1,0 +1,165 @@
+\section{Combining the two weighted approximations}\label{sec:joint}
+
+There are two different quadratic costs for an operator $Y$ in a
+state $\mu$, namely $\tr\mu Y^\dagger Y$ and $\tr\mu Y Y^\dagger$.
+Projection onto the algebra of a smaller region is simple in either
+one separately. Controlling both at once is important for a relative
+entropy loss. We give two uses of the positive test bound, then
+connect the resulting quadratic approximation directly to conditional
+mutual information.
+
+\subsection{Bounding a weighted approximant in operator norm}
+
+Suppose $\mu>0$, $\mu'=\tr_T\mu$, and a matrix $D$ is supported
+off $T$. Suppose the positive tests satisfy
+\[
+  p_{\mu'}(D^\dagger D-2N^2\Id)
+                \le K p_\mu(D^\dagger D-2N^2\Id)
+\]
+for some $N>0$. If $X$ on the full space has $\|X\|\le N$, then
+there is a matrix $D'$ on the complement of $T$ such that
+\begin{equation}\label{eq:positiveclip}
+ \|D'\|\le\sqrt{2} N,\qquad
+ \tr\mu(D-D')^\dagger(D-D')\le 2K\tr\mu(D-X)^\dagger(D-X).
+\end{equation}
+In fact
+$D^\dagger D-2N^2\Id\preceq2(D-X)^\dagger(D-X)$, so the right
+side bounds $\tr B$ where
+\[
+ B=\big(\sqrt{\mu'}(D^\dagger D-2N^2\Id)\sqrt{\mu'}\big)_+ .
+\]
+Set $M=2N^2\mu'+B$ and $D'=\sqrt{2}N D\sqrt{\mu'}M^{-1/2}$.
+Then $D'^\dagger D'\preceq2N^2\Id$, and
+\[
+ \|(D-D')\sqrt{\mu'}\|_2^2
+  \le\|\sqrt M-\sqrt{2N^2\mu'}\|_2^2\le\tr B
+\]
+by $\|D\sqrt{\mu'}M^{-1/2}\|\le1$ and operator monotonicity
+of the square root. The left side equals the cost in $\mu$.
+This proves \eqref{eq:positiveclip}. We will leave space to enlarge
+the support from that of $D$ to the whole complement of $T$.
+
+\subsection{A comparison for the joint cost}
+
+For two positive definite matrices $\lambda,\xi$ on one space put
+\[
+ g_{\lambda,\xi}(D,F)=\inf_Y\left\{
+   \tr\lambda(Y-F)(Y-F)^\dagger+
+   \tr\xi(Y-D)^\dagger(Y-D)\right\}.
+\]
+With eigenvalues and eigenvectors $(l_i,u_i)$ of $\lambda$ and
+$(x_j,v_j)$ of $\xi$, entrywise minimization gives
+\begin{equation}\label{eq:jointweight}
+ g_{\lambda,\xi}(D,F)
+    =\sum_{i,j}\frac{l_i x_j}{l_i+x_j}
+                  |\langle u_i|(D-F)|v_j\rangle|^2 .
+\end{equation}
+Let $\mu=\lambda\oplus\xi$, with the flag retained. Write primes
+for discarding $T$ on both blocks. For $D,F$ supported off $T$
+suppose that, for
+\[
+      H_0=\begin{pmatrix}0&D-F\\ (D-F)^\dagger&0\end{pmatrix},
+\]
+we have $p_{\mu'}(\pm H_0-v\Id)\le K p_\mu(\pm H_0-v\Id)$ for
+all $v\ge0$. Then, for every $r\ge1$,
+\begin{equation}\label{eq:jointcompare}
+ g_{\lambda',\xi'}(D,F)
+ \le C K\big[(1+r)g_{\lambda,\xi}(D,F)
+             +e^{-r/2}(\tr\mu)\|D-F\|^2\big].
+\end{equation}
+The second term will be used only after \eqref{eq:positiveclip}.
+
+Here is the proof. Put $A_0=\sqrt\mu H_0\sqrt\mu$ and
+$B_\mu(H_0)=\frac{\dd^2}{\dd t^2}
+ D(\mu+t A_0\|\mu)|_{t=0}$, using the homogeneous relative
+entropy for equal traces. The traces agree by the off-diagonal
+form. Frenkel's integral formula \cite{Frenkel,HT} gives
+\begin{equation}\label{eq:jointHess}
+ B_\mu(H_0)=2\int_0^\infty
+        [p_\mu(H_0-v\Id)+p_\mu(-H_0-v\Id)]\,\dd v .
+\end{equation}
+Indeed for $t>0$ apply the formula
+\[
+ D(P\|Q)=\int_1^\infty
+   [a^{-1}\tr(P-a Q)_++a^{-2}\tr(Q-a P)_+]\,\dd a .
+\]
+Use $a=1+t v$, divide by $t^2$ and take the limit. Both terms
+vanish for $v>2\|H_0\|$ for sufficiently small $t$ and are bounded
+on the remaining compact interval after this substitution. The
+constant and linear terms of relative entropy vanish. This proves
+\eqref{eq:jointHess}, hence $B_{\mu'}(H_0)\le K B_\mu(H_0)$.
+
+On the other hand differentiating the logarithm in relative entropy
+gives $\tr A_0(\dd\log)_\mu[A_0]$. The integral formula for this
+derivative, with integrand
+$(\mu+a)^{-1}A_0(\mu+a)^{-1}$ for $a>0$, gives
+\[
+ B_\mu(H_0)=2\sum_{i,j}
+       \frac{l_i x_j(\log l_i-\log x_j)}{l_i-x_j}
+                  |\langle u_i|(D-F)|v_j\rangle|^2 ,
+\]
+with the continuous value at equality. The ratio of the weight
+inside this sum to that in \eqref{eq:jointweight} is
+$y\coth(y/2)$, $y=|\log(l_i/x_j)|$. It lies in $[2,2+y]$.
+For $y>r$ the weight in the last sum is at most
+$C e^{-r/2}(l_i+x_j)$. Summing squared entries by rows and columns
+proves \eqref{eq:jointcompare}.
+
+\input{hessian}
+
+\subsection{An exact variational expression for a loss}
+
+Let $\tau$ be a faithful state on $a B Q$,
+$d=\dim a$ and $\sigma=(\Id_a/d)\otimes\tau_{B Q}$.
+For $t>0$ use
+\begin{align*}
+  \|X\|_{t}^2&=\tr\tau XX^\dagger+t\tr\sigma X^\dagger X,\\
+  h_t(\tau,\sigma)&=\sup_X\{2\Re\tr\tau X-\|X\|_t^2\}.
+\end{align*}
+Let $X_t$ be the maximizing matrix, and let $X_{t,0}$ be the one
+for the marginal on $a B$, extended by identity on $Q$. Then
+\begin{equation}\label{eq:lossquad}
+ I(a:Q|B)_\tau
+       =\int_0^\infty\|X_t-X_{t,0}\|_t^2\,\frac{\dd t}{t}.
+\end{equation}
+The integrand before $\dd t/t$ is the squared distance to the
+algebra on $a B$. Moreover
+\begin{equation}\label{eq:losstails}
+   \|X_t\|,\|X_{t,0}\|\le d/(2\sqrt t),\qquad
+   \|X_t-X_{t,0}\|_t^2\le\min\{t,d^2/t\}.
+\end{equation}
+
+To see this, write $(p_i,|i\rangle)$ for the spectral data of
+$\tau$, $(q_j,|j'\rangle)$ for those of $\sigma$. The maximizing
+matrix solves $\tau X_t+t X_t \sigma=\tau$, so
+\[
+   \langle i|X_t|j'\rangle
+       =\frac{p_i}{p_i+t q_j}\langle i|j'\rangle,\qquad
+   h_t=\sum_{i,j}\frac{p_i^2}{p_i+t q_j}|\langle i|j'\rangle|^2 .
+\]
+The restriction of the variational expression to the smaller algebra
+is the same expression for the marginal. Completing the square
+proves the distance assertion. For relative entropy use
+\[
+ x\log x=\int_0^\infty
+           \left[\frac{x^2}{x+t}-\frac{x}{1+t}\right]\frac{\dd t}{t}.
+\]
+Apply this at $p_i/q_j$ with weights
+$q_j|\langle i|j'\rangle|^2$ and subtract the formula on the
+marginal. The difference of relative entropies is the stated
+conditional mutual information.
+
+Pinching on $a$ gives $\tau\preceq d^2\sigma$, since each diagonal
+block is bounded by $\tau_{B Q}$. Thus
+$\|\sqrt\tau\,\sigma^{-1/2}\|\le d$. In the mixed basis $X_t$
+is obtained from this latter matrix by the multiplier
+\[
+   \frac1{2\sqrt t}\operatorname{sech}
+               ((\log p_i-\log q_j-\log t)/2).
+\]
+The hyperbolic secant has multiplier norm at most one, by its
+Fourier representation as a probability average of unitary left
+and right multiplications. This proves the norm bounds. Finally
+$h_t\le1$, and $X=\Id$ gives $1-t$ already on the smaller algebra.
+Also $h_t\le t^{-1}\tr\tau\sigma^{-1}\tau\le d^2/t$.
+These estimates prove \eqref{eq:losstails}.

@@ -1,0 +1,201 @@
+\section{Classical tests and quantum information loss}\label{sec:reflect}
+
+The factor $d^3$ in Lemma~\ref{lem:steer} comes from converting a
+classical test into a trace-norm test. Such a conversion is impossible
+in general without paying for dimension. Here we prove a conversion
+involving an extra, directly entropic cost. It applies to arbitrary
+states and channels. The construction uses a common rotation for two
+sides of a purification.
+
+For a state $\sigma$ on $D$ and a channel $\mathcal T:D\to B$ define
+\begin{equation}\label{eq:weakclass}
+ v(\sigma,\mathcal T)=
+ \sup_{\sum_j p_j\sigma_j=\sigma}
+              \sum_j p_j \norm{\mathcal T(\sigma_j)-\mathcal T(\sigma)}_1^2 .
+\end{equation}
+The supremum can use just pure states by convexity. It is at most
+twice the supremum of the Holevo information of these output ensembles,
+by Pinsker's inequality. In particular it tests the transmission of
+classical labels using decompositions of one fixed average input.
+
+\begin{theorem}[A dimension-independent information-loss bound]
+\label{thm:reflect}
+For any state $\xi_{R D}$ with $\xi_D=\sigma$ and any channel
+$\mathcal T:D\to B$, put
+$\delta= I(R:D)_\xi-I(R:B)_{\mathcal T(\xi)}$.
+Then
+\begin{equation}\label{eq:reflect}
+                 \norm{\xi_{R D}-\xi_R\ot\sigma}_1^2
+                     \le C\,[\delta+v(\sigma,\mathcal T)]
+\end{equation}
+with a numerical constant $C$.
+\end{theorem}
+
+The conclusion concerns the \emph{input} correlation. Thus a channel
+that hides every classical ensemble of this input has to lose mutual
+information if it sees a reference with a nonnegligible trace-norm
+correlation. Neither an upper bound on the full input dimension nor
+a lower bound on the spectrum of $\sigma$ is needed.
+
+\subsection{Two rotations from one relative entropy loss}
+
+For a positive matrix $\tau$ the vector of $\tau^{1/2+iu}$ is taken
+to be zero on the kernel. It purifies $\tau$ when $\tau$ is normalized.
+We use the following consequence of the relative modular resolvent
+argument in Section~\ref{sec:tfdisom}.
+
+\begin{lemma}\label{lem:twoRot}
+Let $\tau_{R B C}$ be a state with $I(R:C|B)=\delta$.
+For some real $u$, each of the vectors
+$|\tau^{1/2\pm iu}\rangle$ has both of these approximations,
+each with vector error at most $C\sqrt\delta$:
+\begin{itemize}
+\item apply an isometry $B\to BC\overline C$ to
+$|\tau_{RB}^{1/2\pm iu}\rangle$;
+\item apply an isometry $\overline B\to\overline B\,C\overline C$
+to the same vector.
+\end{itemize}
+The isometries may differ. One can instead use a family indexed by
+$u$ with the sum of squared errors integrating to at most $C\delta$
+against the density $(\pi/2)\operatorname{sech}^2(\pi u)$.
+\end{lemma}
+\begin{proof}
+First suppose $\tau$ is faithful. In the notation of
+Lemma~\ref{lem:isom} replace $\rho$ by $\tau$ and use
+$\sigma_0=\Id_R/\dim R\ot\tau_{BC}$ as reference, with $D_0=RB$.
+Then $\delta$ is exactly
+$D(\tau\|\sigma_0)-D(\tau_{D_0}\|(\sigma_0)_{D_0})$.
+Use the corresponding $V,\Delta,\Delta_{D_0},w,v,y,y_{D_0}$ of
+that lemma with resolvent parameter $t$. The integral formula for
+$x\log x$ gives
+\begin{align}
+ \delta&=\int_0^\infty t\,\big\|
+             (\Delta+t)^{1/2}(y-y_{D_0})\big\|_2^2\,\dd t
+           \ \ge\ \int_0^\infty t^2\norm{y-y_{D_0}}_2^2\,\dd t.
+                                                    \label{eq:MLone}
+\end{align}
+Indeed write $x\log x=\int_0^\infty [x/(1+t)-x/(x+t)]\dd t$.
+The mass and first moments of the two spectral measures are equal.
+Subtract the two expectations and use the weighted orthogonal
+projection identity of that lemma.
+
+For $\alpha=1/2+iu$, the integral representation of $x^\alpha$ gives
+\[
+ \Delta^\alpha w -V\Delta_{D_0}^\alpha v
+       =-\frac{\cosh(\pi u)}{\pi}
+                 \int_0^\infty t^{1/2+iu}(y-y_{D_0})\,\dd t .
+\]
+At both endpoints the difference has the convergence required in
+finite dimension, using $Vv=w$ at infinity. Plancherel in $\log t$
+therefore gives
+\begin{equation}\label{eq:MLtwo}
+ \int_{\mathbb R}\frac{\pi}{2}\operatorname{sech}^2(\pi u)
+   \bnorm{\Delta^\alpha w-V\Delta_{D_0}^\alpha v}_2^2\,\dd u
+           =\int_0^\infty t^2\norm{y-y_{D_0}}_2^2\,\dd t\le\delta .
+\end{equation}
+Here the Fourier transform is taken of $t^{3/2}(y-y_{D_0})$
+in the variable $\log t$. The scalar integral representations follow
+from the elementary logarithm integral and
+$\int_0^\infty t^{\alpha-1}/(1+t)\,\dd t=\pi/\sin(\pi\alpha)$.
+
+The first vector in the difference is the matrix
+$\tau^\alpha\sigma_0^{-iu}$. Multiply both matrices on the right
+by $\sigma_0^{iu}$. The second is now
+\[
+       \big(\tau_{D_0}^\alpha(\sigma_0)_{D_0}^{-1/2-iu}\ot\Id_C\big)
+                                     \sigma_0^{1/2+iu}.
+\]
+This is an isometry on the mirror $B$ applied to the vectorization of
+$\tau_{D_0}^\alpha$. The factors on $R$ cancel, and right multiplication
+by $(\tau_B^{-1/2-iu}\ot\Id_C)\tau_{BC}^{1/2+iu}$, after tensoring
+$\Id_C$, is isometric on matrices on $RB$ by tracing over $C$.
+Taking adjoints yields the physical isometry at the opposite rotation.
+Integrate both signs with the same even density and choose a common $u$.
+
+For a singular state approximate with faithful ones. For each fixed
+$u$ the powers converge, and the minimum vector errors over the
+compact sets of isometries converge. The minima are continuous in $u$.
+Bounded convergence proves the integrated claim for the minimum errors
+and gives the same common-rotation conclusion.
+\end{proof}
+
+\subsection{Classical information in at least one of two marginals}
+
+For a state on $X U$ let
+\[
+   j(X\to U)=\sup_{\mathcal M_X}
+                \sum_i p_i\norm{\rho_U^i-\rho_U}_1^2
+\]
+where $\mathcal M_X$ ranges over finite POVMs. For a pure state
+on $X U V$, we claim
+\begin{equation}\label{eq:noclon}
+       1-\tr\rho_X^2\le C\big[j(X\to U)+j(X\to V)\big].
+\end{equation}
+Write a Schmidt decomposition
+$\sum_i\sqrt{\lambda_i}|i\rangle_X|\phi_i\rangle_{UV}$.
+The basis measurement gives
+$\sum_i\lambda_i\norm{\rho_V^i-\rho_V}_1^2\le j(X\to V)$.
+Now use the ensemble on $UV$ consisting, for each ordered pair
+$i\ne l$, of $(|\phi_i\rangle\pm|\phi_l\rangle)/\sqrt2$
+with weights $\lambda_i\lambda_l/2$ each, and for $i=l$ of
+$|\phi_i\rangle$ with weight $\lambda_i^2$. It is a measurement
+on $X$, since it averages to $\rho_{UV}$. Explicitly divide each
+weighted coefficient in the Schmidt basis by $\sqrt{\lambda_i}$
+and conjugate to get the measurement vector, omitting zero
+eigenvalues and adding their basis projections separately.
+Use also the same construction with phases $\pm i$.
+
+For $D_{il}=\tr_V|\phi_i\rangle\langle\phi_l|$ the two differences
+between signs on $U$ give $D_{il}+D_{il}^\dagger$ and
+$i(D_{il}-D_{il}^\dagger)$ up to sign. The triangle inequality
+and squaring show
+\[
+            \sum_{i\ne l}\lambda_i\lambda_l\norm{D_{il}}_1^2
+                    \le C j(X\to U).
+\]
+By Uhlmann's theorem $\norm{D_{il}}_1$ is the root fidelity of
+$\rho_V^i,\rho_V^l$. If each of these is within trace norm $1/2$
+of $\rho_V$, this fidelity is at least $1/2$. The total probability
+of pairs failing this condition is at most $8j(X\to V)$. This proves
+\eqref{eq:noclon} by counting the pairs with distinct indices.
+
+\subsection{Proof of the information-loss bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reflect}]
+Dilate $\mathcal T$ to an isometry $D\to BC$ and write $\tau_{RBC}$
+for the resulting state. Its $I(R:C|B)$ is $\delta$.
+Apply Lemma~\ref{lem:twoRot}. In the positive-rotation vector put
+$X=R\overline R,\ U=BC,\ V=\overline B\overline C$.
+The marginal on $X B$ is within Bures distance $C\sqrt\delta$
+of the corresponding one in $|\tau_{RB}^{1/2+iu}\rangle$, because
+the mirror isometry acts entirely on discarded systems. The physical
+isometry therefore gives a channel from $B$ to $BC$ that recovers
+the $X U$ marginal from its own $X B$ marginal within Bures distance
+$C\sqrt\delta$. This follows by contractivity and the triangle
+inequality, discarding the new $\overline C$.
+
+Any measurement on $X$ produces an ensemble on $U$ averaging to
+$\tau_{BC}$. Each member of positive weight is supported in the
+range of the original dilation, so after tracing $C$ this is an
+output ensemble from a decomposition of $\sigma$. Its squared
+trace-norm variation on $B$ is bounded by $v(\sigma,\mathcal T)$.
+Applying the recovery channel does not increase this variation.
+The measured states before and after recovery have the same record
+probabilities. Their squared Bures distance is the probability-weighted
+mean of the conditional squared Bures distances. Since trace norm
+is at most twice Bures distance, we obtain
+\[
+                        j(X\to U)\le C(\delta+v(\sigma,\mathcal T)).
+\]
+Here the unconditional marginal changes by at most the same
+root-mean-square bound. Swapping the physical system and copy and
+complex conjugating gives the negative-rotation vector. Thus the
+identical argument gives this estimate for $j(X\to V)$.
+
+By \eqref{eq:noclon} the largest Schmidt probability across $X|UV$
+is at least $1-C(\delta+v)$, since it dominates the purity.
+The vector is therefore within pure-state trace distance
+$C\sqrt{\delta+v}$ of a product across this cut.
+Trace the copies, compare also the marginals by contractivity, and
+undo the original isometry on its range. This proves \eqref{eq:reflect}.
+\end{proof}

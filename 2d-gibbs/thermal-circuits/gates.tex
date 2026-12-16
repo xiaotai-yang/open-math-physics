@@ -1,0 +1,116 @@
+\section{Local filters and the input state}\label{sec:gates}
+
+We use $K=\sum_j k_j$ for the dimensionless reference interaction and
+$V=\sum_j v_j$ for the perturbation. Let
+\[
+ b=1+\norm{K}_{\loc},\qquad
+ u=\norm{V}_{\loc},\qquad
+ \delta=\max_{i,j}\norm{[k_i,k_j]},\qquad
+ \norm{K}_{\loc}=\max_x\sum_{j:\,x\in\supp k_j}\norm{k_j}.
+\]
+Supports here and below may be the declared sets of the interactions.
+Scalar terms can be dropped. We use uniform bounds on the size, range and
+number of supports at one site. They follow from the question's assumptions
+since a nonempty set through $x$ lies in the radius-$R$ ball around $x$
+and there is one term per set. We also allow a fixed multiplicity.
+Constants can depend on these bounds and $q$.
+A filter $F$ means the algebraic operation $X\mapsto FXF^\dagger$.
+Such filters will be eliminated from the final state preparation.
+
+\subsection{A bounded number of layers}
+
+Group disjointly indexed sets of reference terms into sums $a_j$, each sum
+having bounded support and boundedly many summands. In particular
+$\norm{a_j}\le Cb$ and $\norm{[a_i,a_j]}\le C\delta$.
+Order the $a_j$ in a bounded number of layers, disjoint in support within
+each layer. Any prescribed family of disjoint groups may be used as the
+rightmost layer. The remaining terms can be greedily colored since the
+overlap degree is bounded. Put
+\[
+ F(t)=\prod_j e^{-t a_j/2},\qquad
+ R(t)=F(t)^{-1}e^{-t(K+V)/2},\qquad 0\le t\le1.
+\]
+We use the product as written, from left to right.
+Then $R'=M R$, where
+\begin{equation}\label{eq:relative}
+ M=-F^{-1}\big((K+V)/2+F'F^{-1}\big)F,\qquad
+ F'F^{-1}=-\tfrac12\sum_j F_{<j}a_j F_{<j}^{-1},
+\end{equation}
+with $F_{<j}$ the prefix before gate $j$. Conjugating any bounded-support
+operator by a prefix or by $F^{\pm1}$ touches only a bounded number of gates.
+Its support grows by a bounded distance and its norm by at most $e^{Cb}$.
+For a one-gate conjugation of $a_j$, integrating the derivative bounds
+the change by $C e^{Cb}\delta$. Telescoping the conjugations, using the
+original $a_j$ in each one-gate difference, gives the same form of bound.
+Thus $M$ is a sum of bounded-range terms with bounded participation and
+norm at most $e^{C b}(u+\delta)$ each. It follows from
+Lemma~\ref{lem:generator} that for every fixed $a>0$ there is $a'>0$ such that
+\begin{equation}\label{eq:input}
+ u+\delta\le e^{-a'b}
+ \quad\Longrightarrow\quad
+ e^{-(K+V)}=F(1)YF(1)^\dagger,\qquad
+ Y\in\cP_{e^{-ab}}.
+\end{equation}
+There is no error accumulated over the lattice. In particular,
+$Y=\Id$ when $u=\delta=0$. The same argument, with $Y$ targeted at any
+fixed positive accuracy, works whenever the norm in
+\eqref{eq:relative} is small in the indicated local sense.
+
+\subsection{Changing the ordering}
+
+We record why we can change the order and slightly change gates
+\emph{after} a branch has been selected. Let $F$ be a product of a bounded
+number of layers of local invertible gates $F_j$ with uniformly bounded norms
+and inverse norms at fixed $b$. Consider a product $G$ in another bounded
+number of layers of the same gates on the same declared supports, possibly
+replaced by gates $G_j$ close to $F_j$.
+
+\begin{lemma}[Local changes of filters]\label{lem:swaps}
+At fixed gate size, number of layers, norm bounds and inverse norm bounds,
+$G^{-1}F$ is a product of a bounded number of layers of local gates within
+\[
+ C\big(\max_j\norm{F_j-G_j}+\max_{i,j}\norm{[F_i,F_j]}\big)
+\]
+of the identity. Here the constants are uniform in the number of sites.
+If both maxima vanish, the product is the identity.
+\end{lemma}
+\begin{proof}
+First change only the ordering. Split the old layers by the new layer
+indices, and sort the resulting bounded number of sublayers by adjacent
+swaps. For two disjoint-within-layer products $A=\prod_i A_i$, $B=\prod_j B_j$,
+the correction for $AB\to BA$ is
+$(BA)^{-1}AB=A^{-1}(B^{-1}AB)$.
+Set $D_i=B^{-1}A_i B$. It has bounded support and is close to $A_i$ by
+telescoping over the bounded number of $B_j$ meeting $A_i$. The $D_i$
+mutually commute. In an order of the indices grouped by a bounded coloring
+of the enlarged supports, write
+\[
+ A^{-1}\prod_i D_i
+ =\prod_i A_{>i}^{-1}(A_i^{-1}D_i)A_{>i},
+\]
+where $A_{>i}$ denotes the suffix after $A_i$. This identity follows by
+cancellation. These are small local changes, still a bounded number of
+layers since the $A_i$ have disjoint supports. In a longer product a
+correction is transported to the input by the suffix of the new product.
+Conjugation by a bounded number of layers keeps its support bounded and
+amplifies its distance from $\Id$ by a bounded factor. A layer of disjoint
+corrections can be recolored after transport, since conjugation preserves
+their mutual commutation. Finally replace the gates layer by layer using
+$G_i^{-1}F_i$ in the same way. Composing the bounded number of changes
+proves the claim.
+\end{proof}
+
+By \eqref{eq:localball}, for fixed $b$ and target $\eta>0$, the change
+$F X F^\dagger=G\big((G^{-1}F)X(G^{-1}F)^\dagger\big)G^\dagger$
+preserves membership of the middle input in $\cP_\eta$ if the original
+product error and the changes are sufficiently small. More precisely, for
+a product error already below $\eta/2$, the new tolerance can be achieved
+as the gate changes tend to zero even when one does not want to lose
+powers of the original product error. Indeed, on a gate support the
+unperturbed product $P=\bigot_x(\Id+B_x)$ with $\norm{B_x}\le u_0<\eta$
+is an interior point of $\cP_\eta$. To see this, choose
+$u_0/\eta<\theta<1$, expand each factor as
+$(1-\theta)\Id+\theta(\Id+B_x/\theta)$, and reserve the all-identity term.
+It absorbs a ball of radius $(1-\theta)^m(\eta/c_q)^m$ by
+Lemma~\ref{lem:ball}. Use strictly increasing tolerances between $u_0$ and
+$\eta$ over the bounded number of correction layers.
