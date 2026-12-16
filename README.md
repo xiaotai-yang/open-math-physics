@@ -80,9 +80,9 @@ $$
 | --- | --- | --- |
 | All nearest-neighbor bonds present, uniform $J_{xy} \in [-1,1]$ | $N^C$ | Implied by row 3 at $p=1$ |
 | All nearest-neighbor bonds present, fair $\pm 1$ signs | $\exp\left(C\sqrt{\log N}\right)$ | Discrete law; even a polynomial bound is open |
-| Four continuous bond-diluted laws above the covered interval, $p \gt p_c(G)+\delta_\beta(G)$ | $\exp\left(C\sqrt{\log N}\right)$ | Covers nearest-neighbor $[-1,1]$, face-diagonal $[-1,1]$ or $[0,1]$, and range-2 $[0,1]$ |
+| [Four continuous bond-diluted laws](mixing-times/README.md#four-continuous-exchange-laws) above the covered interval, $p \gt p_c(G)+\delta_\beta(G)$ | $\exp\left(C\sqrt{\log N}\right)$ | Covers nearest-neighbor $[-1,1]$, face-diagonal $[-1,1]$ or $[0,1]$, and range-2 $[0,1]$ |
 
-See the [precise target inequalities](mixing-times/proofs/Source/sixopen.tex) and the [comparison between the two continuous-law targets](mixing-times/notes/compare-heisenberg-bounds.md).
+Here $p$ is the [probability of retaining an allowed bond](mixing-times/README.md#what-p-means). See the [precise target inequalities](mixing-times/proofs/Source/sixopen.tex) and the [comparison between the two continuous-law targets](mixing-times/notes/compare-heisenberg-bounds.md).
 
 #### Isotropic Heisenberg exchange in 3D
 For random diluted 3D Heisenberg models, the upper bounds are drafted unconditionally, while the matching lower bounds currently assume an unproved [local chiral-order premise](mixing-times/dilution/source/live/premises.tex). **Can one prove that premise, or obtain the lower bounds below (with probability tending to one) without it?**

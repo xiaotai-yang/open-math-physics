@@ -13,48 +13,63 @@ This collection tracks **how worst-case Gibbs-sampler mixing time scales with sy
 
 ## Mixing-time summary table
 
+**Reading the table.** In diluted models, $p$ is the [bond retention probability](#what-p-means). The four [Heisenberg exchange laws](#four-continuous-exchange-laws) specify which sites can interact and how strong their exchange is. The four [XXZ and Ising dilution cases](#four-dilution-cases-in-2d-and-3d) specify the dimension and how bonds are sampled.
+
+[Periodic Hamiltonians](#1-periodic-2d-models-with-thermal-transitions) · [Heisenberg Hamiltonian](#2-heisenberg-exchange-models-2d-and-3d) · [XXZ and Ising Hamiltonians](#xxz-and-ising-hamiltonians)
+
 | Model | Regime | Mixing time $T$ | Status | Proofs & source |
 | --- | --- | --- | --- | --- |
-| **Shastry–Sutherland** | Warm, $0 \lt b \le b_0 - \Delta$ | $O(\log N)$ | Matched (upper) | [Warm PDF](proofs/Earlier-inputs/Orthogonal-dimers-and-disorder-I-XL.pdf) |
-| Shastry–Sutherland | Critical, $b = b_c$ | $cN \le T \le N^C$ | Poly ($z$ open) | [Lower PDF](proofs/Critical-mixing/Static-critical-point.pdf) · [TeX](proofs/Source/static.tex)<br>[Upper PDF](proofs/Critical-mixing/Critical-mixing-by-squares.pdf) · [TeX](proofs/Source/squares.tex) |
-| Shastry–Sutherland | Cold, $b \ge b_0 + \Delta$ | $\exp\left(\Theta(L)\right)$ | Matched | [Cold PDF](proofs/Earlier-inputs/Orthogonal-dimers-and-disorder-I-XL.pdf) |
-| **Chiral tiles** | Warm, $0 \lt b \le b_0 - \Delta$ | $O(\log N)$ | Matched (upper) | [Warm PDF](proofs/Earlier-inputs/Chiral-Ising-threshold.pdf) |
-| Chiral tiles | Critical, $b = b_c$ | $cN \le T \le N^C$ | Poly ($z$ open) | [Lower PDF](proofs/Critical-mixing/Static-critical-point.pdf) · [TeX](proofs/Source/static.tex)<br>[Upper PDF](proofs/Critical-mixing/Critical-mixing-by-squares.pdf) · [TeX](proofs/Source/squares.tex) |
-| Chiral tiles | Cold, $b \ge b_0 + \Delta$ | $\exp\left(\Theta(L)\right)$ | Matched | [Cold PDF](proofs/Earlier-inputs/Chiral-Ising-threshold.pdf) |
+| [Shastry–Sutherland (SS) and chiral tiles](#1-periodic-2d-models-with-thermal-transitions) | Warm, $0\lt b\le b_0-\Delta$<br>Critical, $b=b_c$<br>Cold, $b\ge b_0+\Delta$ | $O(\log N)$<br>$cN\le T\le N^C$<br>$\exp(\Theta(L))$ | Upper bound<br>Poly ($z$ open)<br>Matched | [SS](proofs/Earlier-inputs/Orthogonal-dimers-and-disorder-I-XL.pdf) · [Tiles](proofs/Earlier-inputs/Chiral-Ising-threshold.pdf)<br>[Lower](proofs/Critical-mixing/Static-critical-point.pdf) · [TeX](proofs/Source/static.tex) · [Upper](proofs/Critical-mixing/Critical-mixing-by-squares.pdf) · [TeX](proofs/Source/squares.tex)<br>[SS](proofs/Earlier-inputs/Orthogonal-dimers-and-disorder-I-XL.pdf) · [Tiles](proofs/Earlier-inputs/Chiral-Ising-threshold.pdf) |
 | **Heisenberg, 2D** | Unfrustrated, $0 \lt \beta \lt \infty$ | $\Theta(\log N)$ | Matched | [Thm. 1 PDF](proofs/Earlier-inputs/Mixed-sign-Heisenberg.pdf) · [Typst](proofs/Earlier-inputs/Mixed-sign-Heisenberg.typ) |
 | Heisenberg, 2D | Nearest-neighbor bonds, $p = 1/2$, uniform $[-1,1]$ | $\exp\left(\Theta(\sqrt{\log N})\right)$ | Matched | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
-| Heisenberg, 2D | Four continuous laws, $0 \lt p \le p_c + \delta_\beta$ | $\exp\left(\Theta(\sqrt{\log N})\right)$ | Matched | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
+| Heisenberg, 2D | [Cases 1–4](#four-continuous-exchange-laws), $0 \lt p \le p_c + \delta_\beta$ | $\exp\left(\Theta(\sqrt{\log N})\right)$ | Matched | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
 | Heisenberg, 2D | All nearest-neighbor bonds, biased unit signs | $\exp\left(\Theta(\sqrt{\log N})\right)$ | Matched | [Lower PDF](proofs/Random-exchange/Unit-exchange-IV.pdf) · [TeX](proofs/Source/binaryD.tex)<br>[Upper PDF](proofs/Upper-bound-tests/One-random-square.pdf) · [TeX](proofs/Source/criterion.tex) |
 | Heisenberg, 2D | All nearest-neighbor bonds, two magnitudes | $\exp\left(\Theta(\sqrt{\log N})\right)$ | Matched | [Lower PDF](proofs/Random-exchange/Unit-exchange-IV.pdf) · [TeX](proofs/Source/binaryD.tex)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
 | Heisenberg, 2D | All nearest-neighbor bonds, uniform $[-1,1]$ | $T \ge \exp\left(c\sqrt{\log N}\right)$ | **Open upper** | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Test PDF](proofs/Upper-bound-tests/Polynomial-random-test.pdf) · [TeX](proofs/Source/hierarchy.tex) |
 | Heisenberg, 2D | All nearest-neighbor bonds, fair unit signs | $T \ge \exp\left(c\sqrt{\log N}\right)$ | **Open upper** | [Lower PDF](proofs/Random-exchange/Unit-exchange-IV.pdf) · [TeX](proofs/Source/binaryD.tex)<br>[Test PDF](proofs/Upper-bound-tests/Unmodified-gap.pdf) · [TeX](proofs/Source/barepath.tex) |
-| Heisenberg, 2D | Four continuous laws, $p \gt p_c + \delta_\beta$ | $T \ge \exp\left(c\sqrt{\log N}\right)$ | **Open upper** | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Test PDF](proofs/Upper-bound-tests/Unmodified-gap.pdf) · [TeX](proofs/Source/barepath.tex) |
-| **Heisenberg, 3D** | Independent, $0 \lt p \lt p_c(G)$ | $T \le \exp\left(C(\log N)^{2/3}\right)$ | **Lower conditional** | [Upper PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/percolation.tex)<br>[Premise PDF](dilution/Gibbs-mixing-proofs.pdf#page=6) · [TeX](dilution/source/live/premises.tex) |
-| Heisenberg, 3D | Columnar, range two | $T \le N^C$ | **Lower conditional** | [Upper PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/columnheis.tex)<br>[Premise PDF](dilution/Gibbs-mixing-proofs.pdf#page=6) · [TeX](dilution/source/live/premises.tex) |
-| **Easy-axis XXZ** | Independent, $d \ge 2$, $p \lt p_c(\mathbb{Z}^d)$ | $\exp\left(\Theta((\log N)^{(d-1)/d})\right)$ | Matched | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
-| Easy-axis XXZ | Columnar, $d \ge 2$, $p \lt p_c(\mathbb{Z}^{d-1})$ | $N^{\Theta(1)}$ | Matched | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
+| Heisenberg, 2D | [Cases 1–4](#four-continuous-exchange-laws), $p \gt p_c + \delta_\beta$ | $T \ge \exp\left(c\sqrt{\log N}\right)$ | **Open upper** | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Test PDF](proofs/Upper-bound-tests/Unmodified-gap.pdf) · [TeX](proofs/Source/barepath.tex) |
+| **Heisenberg, 3D** | Independent, [cases 1–4](#four-continuous-exchange-laws), $0 \lt p \lt p_c(G)$ | $T \le \exp\left(C(\log N)^{2/3}\right)$ | **Lower conditional** | [Upper PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/percolation.tex)<br>[Premise PDF](dilution/Gibbs-mixing-proofs.pdf#page=6) · [TeX](dilution/source/live/premises.tex) |
+| Heisenberg, 3D | Columnar, [case 4](#four-continuous-exchange-laws), $0\lt 1-(1-p)^5\lt p_c(G_{24})$ | $T \le N^C$ | **Lower conditional** | [Upper PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/columnheis.tex)<br>[Premise PDF](dilution/Gibbs-mixing-proofs.pdf#page=6) · [TeX](dilution/source/live/premises.tex) |
+| **Easy-axis XXZ** | Independent, $d \ge 2$, $0 \lt p \lt p_c(\mathbb{Z}^d)$ | $\exp\left(\Theta((\log N)^{(d-1)/d})\right)$ | Matched | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
+| Easy-axis XXZ | Columnar, $d \ge 2$, $0 \lt p \lt p_c(\mathbb{Z}^{d-1})$ | $N^{\Theta(1)}$ | Matched | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
 | Easy-axis XXZ | Clean, $d = 2, 3$, $p = 1$ | $\exp\left(\Theta(L^{d-1})\right)$ | Matched | [Proof PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
-| **Transverse-field Ising** | Independent, $d \ge 2$, $p \lt p_c(\mathbb{Z}^d)$ | $\exp\left(\Theta((\log N)^{(d-1)/d})\right)$ | Matched | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
-| Transverse-field Ising | Columnar, $d \ge 2$, $p \lt p_c(\mathbb{Z}^{d-1})$ | $N^{\Theta(1)}$ | Matched | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
+| **Transverse-field Ising** | Independent, $d \ge 2$, $0 \lt p \lt p_c(\mathbb{Z}^d)$ | $\exp\left(\Theta((\log N)^{(d-1)/d})\right)$ | Matched | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
+| Transverse-field Ising | Columnar, $d \ge 2$, $0 \lt p \lt p_c(\mathbb{Z}^{d-1})$ | $N^{\Theta(1)}$ | Matched | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
 | Transverse-field Ising | Clean, $d = 2, 3$, $p = 1$ | $\exp\left(\Theta(L^{d-1})\right)$ | Matched | [Proof PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
 
 ---
 
 ## Parameters and open questions
 
+Use Pauli matrices $X,Y,Z$ and spin operators $\mathbf S=(X,Y,Z)/2$. Count each unordered bond once. In the first row, read the three bounds and their proof links in order from warm to critical to cold. SS and chiral tiles share the critical proofs. All other models use open boxes.
+
 ### 1. Periodic 2D models with thermal transitions
 
-- **Shastry–Sutherland orthogonal dimers:** field $J + J'$ with small coupling ratio $g = J'/J$.
-- **Four-spin chiral tiles:** small coupling $\epsilon$.
+**Shastry–Sutherland (SS).** On the periodic square, $\mathcal D$ is the covering by alternating diagonal dimers. The second sum runs over horizontal and vertical nearest-neighbor bonds. The field is $J+J'$.
 
-The dimensionless inverse temperature $b$, leading transition point $b_0$, and exact transition $b_c$ are:
+$$
+H_{\mathrm{SS}}=
+J\sum_{xy\in\mathcal D}\mathbf S_x\cdot\mathbf S_y
++J'\sum_{\langle x,y\rangle}\mathbf S_x\cdot\mathbf S_y
+-(J+J')\sum_x S_x^z.
+$$
 
-| Model | Dimensionless temperature $b$ | Leading threshold $b_0$ | Actual transition $b_c$ |
+**Chiral tiles.** Group four spins on each tile and put $\mathbf T_i=\sum_{r=1}^4\mathbf S_{ir}$. Couple neighboring tiles by the exchange matrix $J_{rs}(\epsilon)$.
+
+$$
+H_{\mathrm{tile}}=\frac12\sum_i\mathbf T_i^2
++\sum_{\langle i,j\rangle}\sum_{r,s=1}^4
+J_{rs}(\epsilon)\mathbf S_{ir}\cdot\mathbf S_{js}.
+$$
+
+See the [dimer coordinates and explicit coupling matrices](table-source/byPeriodic.tex#L1-L30). Use the temperature scale for the chosen model in all three regimes.
+
+| Model | Dimensionless inverse temperature $b$ | Leading threshold $b_0$ | Actual transition $b_c$ |
 | --- | :---: | :---: | :---: |
 | Shastry–Sutherland dimers | $\beta J'$ | $4\log(1+\sqrt{2})$ | $b_0 + O(g)$ |
 | Four-spin chiral tiles | $\beta\epsilon^3$ | $\frac{2}{3}\log(1+\sqrt{2})$ | $b_0 + O(\epsilon)$ |
 
-**Order of limits:** Fix $0 \lt \Delta \lt b_0$ first, then choose $g \gt 0$ or $\epsilon \gt 0$ sufficiently small. The critical rows sit at the exact transition $b = b_c$.
+**Order of limits:** Fix $0 \lt \Delta \lt b_0$ first, then choose $g \gt 0$ or $\epsilon \gt 0$ sufficiently small. The critical bound uses the exact transition $b = b_c$.
 
 **Open question:** Both dynamical critical exponents $z = \lim_{L\to\infty}\frac{\log T_{L^2}(\beta_c)}{\log L}$ remain open.
 
@@ -62,9 +77,17 @@ The dimensionless inverse temperature $b$, leading transition point $b_0$, and e
 
 ---
 
+### What p means
+
+In the dilution rows, **$p$ is the probability of keeping an allowed bond**. Draw the bonds once and keep them fixed during mixing. A missing bond contributes zero to the Hamiltonian. At $p=1$ every allowed bond is present, although its strength can still be random.
+
+- **Independent dilution** uses a separate draw for each bond. At $p=1/2$ each bond has a 50% chance of being present.
+- **Columnar dilution** uses one draw for a bond and all its vertical translates. For example, a retained horizontal link reappears at every height. Different translation families have independent draws.
+- **$p_c(G)$** is the bond-percolation threshold on the corresponding infinite graph $G$, the infimum of retention probabilities at which an infinite connected component has positive probability. This threshold concerns connectivity. The inverse temperature $\beta$ sets the thermal regime.
+
 ### 2. Heisenberg exchange models (2D and 3D)
 
-On open boxes, the Hamiltonian and spin-$1/2$ convention are
+On an open box with spin $1/2$ at each site, use
 
 $$
 H = \sum_{xy} J_{xy} \mathbf{S}_x \cdot \mathbf{S}_y,
@@ -77,44 +100,72 @@ $$
   - In **2D**, for every $A \gt 0$, the stated bounds hold with probability at least $1 - N^{-A}$ for all sufficiently large $N$ (constants may depend on $A$, $\beta$, and the disorder law).
   - In **3D**, the random bounds hold with probability tending to $1$ as $N \to \infty$.
 
+#### Four continuous exchange laws
+
+First choose the allowed pairs from a row below. For each pair independently, set $J_{xy}=0$ with probability $1-p$. With probability $p$, draw the exchange uniformly from the indicated interval. The two middle rows use the same geometry. Case 2 allows both signs, while case 3 has only nonnegative exchange.
+
+| Case | Allowed pairs | Exchange on a retained bond | 2D graph |
+| --- | --- | --- | --- |
+| 1 | Nearest neighbors | Uniform $[-1,1]$ | $G_4$ |
+| 2 | Nearest neighbors and both diagonals of each unit square | Uniform $[-1,1]$ | $G_8$ |
+| 3 | Same pairs as case 2 | Uniform $[0,1]$ | $G_8$ |
+| 4 | All distinct sites differing by at most two in every coordinate | Uniform $[0,1]$ | $G_{24}$ |
+
+In 2D the subscript counts the possible neighbors of an interior site before dilution. In 3D, cases 2 and 3 add face diagonals and case 4 uses the same coordinate rule in three dimensions.
+
 #### 2D disorder laws and open upper bounds
 
-- **Four continuous diluted laws:** Retain each bond independently with probability $p \gt 0$, using one of four coupling laws:
-  1. Nearest-neighbor edges, uniform on $[-1, 1]$;
-  2. Nearest-neighbor + face diagonals, uniform on $[-1, 1]$;
-  3. Nearest-neighbor + face diagonals, uniform on $[0, 1]$;
-  4. Maximum-coordinate distance $1$ or $2$, uniform on $[0, 1]$.
+**2D bounds.** The interval $0\lt p\le p_c(G)+\delta_\beta(G)$ extends slightly above each graph's threshold. Here $\delta_\beta(G)\gt 0$ depends on the temperature and graph. Case 1 at $p=1/2=p_c(G_4)$ is included and highlighted separately. Its [sharper upper bound](proofs/Random-exchange/Random-exchange-upper.pdf) supersedes the older polynomial estimate.
 
-  Each graph $G$ has its own bond-percolation threshold $p_c(G)$ and a temperature-dependent 2D extension $\delta_\beta(G) \gt 0$. The critical nearest-neighbor row ($p = 1/2$) lies inside this covered interval; its [sharper upper bound](proofs/Random-exchange/Random-exchange-upper.pdf) supersedes the older polynomial estimate.
 - **Fully occupied nearest-neighbor bonds ($p = 1$):**
   - *Biased unit signs:* both $\pm 1$ occur, with one sign sufficiently rare.
-  - *Two magnitudes:* independent fair signs, magnitude $1$ with probability $0 \lt p \le 1/2 + \delta_\beta(G_4)$, and a sufficiently small positive magnitude otherwise. See [Corollary 3](proofs/Upper-bound-tests/One-random-square.pdf#page=11) for the lower-bound extension.
+  - *Two magnitudes:* independent fair signs, magnitude $1$ with probability $0 \lt r \le 1/2 + \delta_\beta(G_4)$, and a sufficiently small positive magnitude otherwise. Here $r$ controls bond strength and every bond is present ($p=1$). See [Corollary 3](proofs/Upper-bound-tests/One-random-square.pdf#page=11) for the lower-bound extension.
 - **Open 2D upper bounds:**
-  - *Uniform signed exchange on all nearest-neighbor bonds ($J_{xy} \sim \mathrm{Unif}[-1,1]$):* seek any polynomial upper bound $T \le N^C$. Proving the sharper bound $T \le \exp\left(C\sqrt{\log N}\right)$ for denser continuous exchange ($p \gt p_c + \delta_\beta$) would automatically imply this at $p = 1$ ([comparison note](notes/compare-heisenberg-bounds.md)).
-  - *Full fair unit signs ($J_{xy} = \pm 1$ with probability $1/2$ each):* a separate discrete law where even a polynomial upper bound remains open.
+  - *Uniform signed exchange.* With $J_{xy} \sim \mathrm{Unif}[-1,1]$ on every nearest-neighbor bond, seek any polynomial upper bound $T \le N^C$. Proving the sharper bound $T \le \exp\left(C\sqrt{\log N}\right)$ for denser continuous exchange ($p \gt p_c + \delta_\beta$) would automatically imply this at $p = 1$ ([comparison note](notes/compare-heisenberg-bounds.md)).
+  - *Fair unit signs.* Each nearest-neighbor bond has $J_{xy} = +1$ or $-1$ with equal probability. Even a polynomial upper bound remains open.
   - See [the precise target inequalities (p. 12)](proofs/Statements/Six-mixing-questions.pdf#page=12).
 
 #### 3D isotropic Heisenberg exchange (conditional lower bounds)
 
 - **Independent dilution:** Uses the same four continuous laws on the corresponding 3D cubic graphs with $0 \lt p \lt p_c(G)$.
-- **Columnar dilution:** Uses the range-two uniform $[0,1]$ law, repeating one draw along each vertical column, with $0 \lt 1 - (1-p)^5 \lt p_c(G_{24})$ on the 2D base graph.
+- **Columnar dilution:** Uses the range-two uniform $[0,1]$ law, repeating each exchange on all vertical translates. For a nearby pair of distinct base sites, the five possible relative heights are $-2,-1,0,1,2$. The probability that at least one link is present is $q=1-(1-p)^5$. The bound requires $0\lt q\lt p_c(G_{24})$ on the 2D base graph.
 - **Open lower-bound question:** The upper bounds ($\exp\left(C(\log N)^{2/3}\right)$ and $N^C$) are proved unconditionally. The matching lower bounds ($\exp\left(c(\log N)^{2/3}\right)$ and $N^c$) currently require an unproved [local chiral-order premise](dilution/source/live/premises.tex).
 
 ---
 
 ### 3. Easy-axis XXZ and transverse-field Ising ($d \ge 2$)
 
-Take open boxes with nearest-neighbor bonds, sufficiently large $\beta J$, and sufficiently small positive $u/J$ (easy-axis XXZ) or $h/J$ (transverse-field Ising). All random bounds hold with probability tending to $1$ as $N \to \infty$ for $p \gt 0$.
+#### XXZ and Ising Hamiltonians
 
-- **Independent retention:** one independent draw per bond.
-- **Columnar retention:** repeat one random draw across all vertical translates of each bond.
+Let $E$ contain the retained nearest-neighbor bonds. Both models use the same dilution rules.
 
-| Dimension | Independent cutoff $p_c(\mathbb{Z}^d)$ | Independent mixing order | Columnar cutoff $p_c(\mathbb{Z}^{d-1})$ | Columnar mixing order |
-| --- | :---: | :---: | :---: | :---: |
-| 2D | $1/2$ | $\exp\left(\Theta(\sqrt{\log N})\right)$ | $1$ | $N^{\Theta(1)}$ |
-| 3D | $p_c(\mathbb{Z}^3)$ | $\exp\left(\Theta((\log N)^{2/3})\right)$ | $1/2$ | $N^{\Theta(1)}$ |
+$$
+H_{\mathrm{XXZ}}=-\sum_{xy\in E}
+\left[J Z_x Z_y+u(X_x X_y+Y_x Y_y)\right].
+$$
 
-**References:** [Hamiltonians & dilution proofs](dilution/Dilution-in-fixed-dimension.pdf) · [Clean ($p = 1$) proofs](dilution/Gibbs-mixing-proofs.pdf#page=20)
+**Easy axis** means the $z$ coupling is stronger than the transverse couplings. The ferromagnet favors alignment along either $+z$ or $-z$. The draft requires $J\gt 0$, sufficiently large $\beta J$ and sufficiently small positive $u/J$.
+
+$$
+H_{\mathrm{TFIM}}=-J\sum_{xy\in E} Z_x Z_y-h\sum_x X_x.
+$$
+
+The Ising model uses the same low-temperature condition and sufficiently small positive $h/J$. Dilution removes bonds while the field acts on every site.
+
+#### Four dilution cases in 2D and 3D
+
+The two choices of dimension and two ways of drawing bonds give four cases for **each** Hamiltonian. Independent dilution uses the threshold in dimension $d$. Columnar dilution uses the threshold of the base in dimension $d-1$.
+
+| Dimension | Draws | Range of $p$ | Mixing time $T$ |
+| --- | --- | --- | --- |
+| 2D | Independent | $0\lt p\lt 1/2$ | $\exp(\Theta(\sqrt{\log N}))$ |
+| 3D | Independent | $0\lt p\lt p_c(\mathbb Z^3)$ | $\exp(\Theta((\log N)^{2/3}))$ |
+| 2D | Columnar | $0\lt p\lt 1$ | $N^{\Theta(1)}$ |
+| 3D | Columnar | $0\lt p\lt 1/2$ | $N^{\Theta(1)}$ |
+
+The random bounds hold with probability tending to one. In the separate clean case, all bonds are present with identical couplings and $T=\exp(\Theta(L^{d-1}))$ for $d=2,3$.
+
+**References:** [Hamiltonians & dilution proofs](dilution/Dilution-in-fixed-dimension.pdf) · [Clean-case proofs](dilution/Gibbs-mixing-proofs.pdf#page=20)
 
 ---
 
