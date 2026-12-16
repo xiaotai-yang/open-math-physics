@@ -30,7 +30,7 @@ This collection maps out **which dynamical thermalization properties and static 
 | **Rapid mixing** ($\mathcal{R}$) | Worst-case trace-distance mixing time is at most $A\log(2+N)+B\log(1/\varepsilon)$ for all $0 \lt \varepsilon \lt 1/2$. |
 | **MLSI** ($\mathcal{M}$) | Modified logarithmic Sobolev inequality: relative entropy to the Gibbs state decays exponentially at a uniform rate $\alpha \gt 0$. |
 | **Complete MLSI** ($\mathcal{CM}$) | Uniform MLSI even after tensoring the sampler with the identity on an arbitrary finite quantum memory. |
-| **Boundary insensitivity** ($\mathcal{B}$) | Arbitrary Hermitian changes outside a radius-$r$ neighborhood of a region $I$ (even coupled to a finite bath, with no strength or range bound) change the marginal on $I$ by at most $C_a e^{-c_a r}$ whenever $\operatorname{diam}(I) \le ar$. |
+| **Boundary insensitivity** ($\mathcal{B}$) | Arbitrary Hermitian changes outside the neighborhood of radius $r$ around a region $I$ (even coupled to a finite bath, with no strength or range bound) change the marginal on $I$ by at most $C_a e^{-c_a r}$ whenever $\operatorname{diam}(I) \le ar$. |
 | **Robust clustering** ($\mathcal{C}$) | Exponential decay of covariances between arbitrary disjoint supports, stable under sufficiently weak finite-range Hermitian perturbations. |
 | **Original zero-freeness** ($\mathcal{Z}$) | The partition function $Z(\beta H + W)$ stays nonzero for all sufficiently weak finite-range complex perturbations $W$ (with no arbitrary real boundary condition imposed). |
 

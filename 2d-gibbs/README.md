@@ -12,30 +12,45 @@ At fixed positive temperature, **can every two-dimensional Gibbs state—includi
 ## The precise question
 
 ### Physical setup
-Take an $L \times L$ periodic square torus with fixed local site dimension $q$. Allow **any** local Hamiltonian $H = \sum_X h_X$ with Hermitian terms of diameter at most $R$ and local interaction strength $\sup_x \sum_{X \ni x} \lVert h_X \rVert \le J$. Fix $q, R, J$, and $0 \le \beta \lt \infty$.
+Take a periodic $L\times L$ square with fixed site dimension $q$. Each interaction $h_X$ is Hermitian and acts on the sites in $X$. Fix the range $R$, local strength bound $J$ and inverse temperature $0\le\beta\lt\infty$.
+
+$$
+\begin{aligned}
+H &= \sum_X h_X, & \operatorname{diam}(X)&\le R,\\
+\rho_{\beta,L}(H) &= \frac{e^{-\beta H}}{\operatorname{Tr}(e^{-\beta H})},
+& \sup_x\sum_{X\ni x}\lVert h_X\rVert &\le J.
+\end{aligned}
+$$
 
 **No extra assumptions** are placed on $H$—no spectral gap, symmetry, commutation, or correlation-decay hypothesis.
 
-### Circuit model and depth $D_\varepsilon(\rho)$
-Let $D_\varepsilon(\rho)$ be the minimum circuit depth $h$ for which there exists a probability distribution $\lbrace p_z\rbrace$ over circuits $\lbrace U_z\rbrace$ such that
+### Circuit model and depth
+
+Start every branch in the same product state $\Omega$. Choose a circuit $U_z$ with probability $p_z$ and average its output over $z$.
 
 $$
-\frac{1}{2}\left\lVert \rho - \sum_z p_z U_z \Omega U_z^\dagger \right\rVert_1 \le \varepsilon,
-\qquad
-\Omega = (|0\rangle\langle 0|)^{\otimes L^2}.
+\begin{aligned}
+\Omega &= \bigl(\lvert 0\rangle\langle 0\rvert\bigr)^{\otimes L^2},\\
+\widetilde\rho &= \sum_z p_z U_z \Omega U_z^\dagger.
+\end{aligned}
 $$
 
-What is allowed and disallowed:
+The preparation depth $D_\varepsilon(\rho)$ is the smallest depth $h$ for which the average output satisfies
+
+$$
+\frac12\left\lVert \rho-\widetilde\rho \right\rVert_1 \le \varepsilon.
+$$
+
 - **Allowed:** up to $h$ layers of disjoint single-site and nearest-neighbor two-site unitaries acting on the original $L^2$ spins, plus unrestricted shared classical randomness $z$.
 - **Disallowed:** ancillary registers, tracing out/discarding qubits, or postselection—every branch outputs a pure state on the original spins.
 - **Error metric:** global trace distance measured **after averaging** over the classical randomness.
 
 ### Targets
-**Main target (polylogarithmic depth).** Do there exist constants $K, k$ depending only on $(q, R, J, \beta)$ such that for all $L \ge 2$ and $0 \lt \varepsilon \lt 1/2$,
+**Main target (polylogarithmic depth).** Can we choose $K,k$ depending only on $(q,R,J,\beta)$ so that this bound holds for every $L\ge 2$ and $0\lt\varepsilon\lt 1/2$?
 
 $$
-\sup_H D_\varepsilon\left(\frac{e^{-\beta H}}{\operatorname{Tr} e^{-\beta H}}\right)
-\le K\left[\log(L/\varepsilon)\right]^k\ ?
+\sup_H D_\varepsilon\bigl(\rho_{\beta,L}(H)\bigr)
+\le K\left[\log\left(\frac{L}{\varepsilon}\right)\right]^k.
 $$
 
 **Weaker target (sublinear depth).** At fixed accuracy $\varepsilon$, can one at least show that the supremum is $o(L)$? *(Note: bounds on quasi-local Hamiltonian evolution time or on gates acting on whole blocks do not automatically give nearest-neighbor depth without a separate compilation argument.)*
@@ -73,24 +88,48 @@ Let $A, C$ be disjoint regions separated by distance $r = \operatorname{dist}(A,
 
 ### What logarithmic negativity measures
 
-After tracing out all sites outside $A \cup C$, partial transposition on $C$ swaps the two $C$ indices in a product basis while leaving the $A$ indices fixed:
+In a product basis, partial transpose swaps the two indices of $C$ and leaves both indices of $A$ fixed.
 
 $$
-\langle i,\mu \vert \rho_{AC}^{\Gamma_C} \vert j,\nu \rangle
-= \langle i,\nu \vert \rho_{AC} \vert j,\mu \rangle.
+\langle i,\mu\mid\rho_{AC}^{\Gamma_C}\mid j,\nu\rangle
+= \langle i,\nu\mid\rho_{AC}\mid j,\mu\rangle.
 $$
 
-The resulting matrix $\rho_{AC}^{\Gamma_C}$ is Hermitian with trace $1$, but can have negative eigenvalues $\lambda_j \lt 0$. Its **logarithmic negativity** is
+The matrix $\rho_{AC}^{\Gamma_C}$ is Hermitian with trace one. Its trace norm is the sum of the absolute values of its eigenvalues $\lambda_j$. The **negativity** $\mathcal N$ counts the total magnitude of the negative eigenvalues.
 
 $$
-E_N(A:C) = \ln\lVert \rho_{AC}^{\Gamma_C} \rVert_1
-= \ln\left(1 + 2\sum_{\lambda_j \lt 0} |\lambda_j|\right),
+\mathcal N(A:C)=\sum_{\lambda_j\lt 0}\lvert\lambda_j\rvert.
 $$
 
-where the trace norm is the sum of absolute eigenvalues and $\mathcal{N} = \sum_{\lambda_j \lt 0} |\lambda_j|$ is the ordinary negativity, so $E_N = \ln(1 + 2\mathcal{N})$. We use natural logarithms ([Vidal and Werner, eqs. (1)–(2)](https://arxiv.org/abs/quant-ph/0102117) use base $2$).
+The **logarithmic negativity** is
 
-- **Example (Bell pair vs. classical mixture):** For the Bell state $(|00\rangle + |11\rangle)/\sqrt{2}$, the eigenvalues of $\rho^{\Gamma_C}$ are $(1/2, 1/2, 1/2, -1/2)$, giving $E_N = \ln 2$. By contrast, the classical 50/50 mixture of $|00\rangle\langle 00|$ and $|11\rangle\langle 11|$ has identical computational-basis correlations, yet $\rho^{\Gamma_C} \succeq 0$ and $E_N = 0$.
-- **What $E_N$ does and doesn't certify:** Every separable state satisfies $\rho^{\Gamma_C} \succeq 0$ (transposing one factor of each product state preserves positivity), so $E_N \gt 0$ certifies entanglement. However, $E_N = 0$ only guarantees positive partial transpose (PPT)—[PPT-entangled states exist](https://arxiv.org/abs/quant-ph/9703004).
+$$
+\begin{aligned}
+E_N(A:C)
+&= \ln\left\lVert\rho_{AC}^{\Gamma_C}\right\rVert_1\\
+&= \ln\bigl(1+2\mathcal N(A:C)\bigr).
+\end{aligned}
+$$
+
+We use natural logarithms. [Vidal and Werner, equations (1)–(2)](https://arxiv.org/abs/quant-ph/0102117) use base two.
+
+**Example.** A Bell pair and a classical mixture can give the same outcomes in the computational basis.
+
+$$
+\begin{aligned}
+\lvert\Phi^+\rangle
+&= \frac{\lvert00\rangle+\lvert11\rangle}{\sqrt 2},\\
+\rho_{\mathrm{mix}}
+&= \frac{\lvert00\rangle\langle00\rvert+\lvert11\rangle\langle11\rvert}{2}.
+\end{aligned}
+$$
+
+| State | Eigenvalues after partial transpose | $E_N$ |
+| --- | --- | --- |
+| Bell pair | $\tfrac12,\ \tfrac12,\ \tfrac12,\ -\tfrac12$ | $\ln 2$ |
+| Classical mixture | $\tfrac12,\ \tfrac12,\ 0,\ 0$ | $0$ |
+
+**What the test certifies.** Partial transpose preserves positivity for every separable state, so $E_N\gt 0$ certifies entanglement. A zero result guarantees only a positive partial transpose (PPT). [PPT-entangled states exist](https://arxiv.org/abs/quant-ph/9703004).
 
 ### The separation bound
 
@@ -98,12 +137,10 @@ At fixed $(q, R, \beta J)$, the general draft proves three progressively stronge
 
 #### 1. Shape-independent logarithmic negativity decay
 
-[Theorem 108, p. 249, eq. (434)](noncommuting.pdf#page=249) holds for *arbitrary* shapes of $A$ and $C$:
+[Theorem 108, p. 249, eq. (434)](noncommuting.pdf#page=249) applies to arbitrary shapes of $A$ and $C$. Once the separation satisfies $r\ge K\log^2(2L)$, the draft gives
 
 $$
-r \ge K\log^2(2L)
-\quad\Longrightarrow\quad
-E_N(A:C) = \log\lVert\rho_{AC}^{\Gamma_C}\rVert_1 \le K e^{-c\sqrt{r}}.
+E_N(A:C)\le K e^{-c\sqrt r}.
 $$
 
 In particular, for any fixed $M \gt 0$, separation $K_M \log^2(L/\varepsilon)$ makes $E_N(A:C) \le (\varepsilon/L)^M$. The proof establishes a stronger trace-norm comparison against an actual density matrix $\nu_{A\bar C}$ (the marginal on $A$ and the purifying copy of $C$ in the canonical purification):
@@ -120,7 +157,13 @@ Since $\nu_{A\bar C}$ is a state, the triangle inequality and $\log(1+x) \le x$ 
 
 #### 3. Full trace-norm separability at quadratic perimeter
 
-[Theorem 119, p. 264](noncommuting/quadratic.tex#L11-L38) gives constants $a_0, c, K \gt 0$ such that whenever $\min(|\partial A|, |\partial C|) \le a_0 r^2$, there is a separable state $\gamma_{AC}$ with the same two marginals satisfying
+[Theorem 119, p. 264](noncommuting/quadratic.tex#L11-L38) gives constants $a_0, c, K \gt 0$ such that whenever the smaller perimeter satisfies
+
+$$
+\min\bigl(\lvert\partial A\rvert,\lvert\partial C\rvert\bigr)\le a_0 r^2,
+$$
+
+there is a separable state $\gamma_{AC}$ with the same two marginals satisfying
 
 $$
 \lVert \rho_{AC} - \gamma_{AC} \rVert_1 \le K e^{-cr}.
@@ -132,7 +175,14 @@ This controls all bounded measurements on $A \cup C$, though a global circuit en
 
 If a state admits an exact mixture of pure circuits of depth $h$, then whenever $r \gt 2h$ the backward light cones of $A$ and $C$ are disjoint: every branch has a product marginal on $A \cup C$, so the averaged marginal $\rho_{AC}$ is separable (or within trace distance $\varepsilon$ of separable at global error $\varepsilon$). Going in reverse—from small negativity to a global shallow-circuit decomposition—does not follow automatically.
 
-**Sanity check (the pure GHZ state):** For $(|0\cdots 0\rangle + |1\cdots 1\rangle)/\sqrt{2}$, tracing out even a single spin leaves a classical mixture on the rest, so *every* separated pair of regions has $E_N = 0$. Yet an exact pure-state decomposition of a pure projector must put that same vector in every branch, and its long-range correlations force linear circuit depth by the light-cone bound. *(The pure GHZ state lies outside the finite-temperature Gibbs family, but cleanly illustrates why vanishing negativity at a distance alone cannot imply shallow global preparation.)*
+**Sanity check.** Consider the pure GHZ state
+
+$$
+\lvert\mathrm{GHZ}\rangle =
+\frac{\lvert 0\cdots 0\rangle + \lvert 1\cdots 1\rangle}{\sqrt 2}.
+$$
+
+Tracing out even a single spin leaves a classical mixture on the rest, so *every* separated pair of regions has $E_N = 0$. Yet an exact pure-state decomposition of a pure projector must put that same vector in every branch, and its long-range correlations force linear circuit depth by the light-cone bound. *(The pure GHZ state lies outside the finite-temperature Gibbs family, but cleanly illustrates why vanishing negativity at a distance alone cannot imply shallow global preparation.)*
 
 ---
 

@@ -1,6 +1,13 @@
 # Open Mathematical Physics
 
-An open research repository on **quantum Gibbs states at finite positive temperature** ($\rho_\beta = e^{-\beta H}/\operatorname{Tr} e^{-\beta H}$) for local, possibly noncommuting lattice spin Hamiltonians. The project studies how fast dissipative quantum Gibbs samplers reach equilibrium, how correlations and entanglement scale across boundaries and in time, and whether two-dimensional thermal states can always be prepared by shallow local circuits.
+We study **quantum Gibbs states at finite positive temperature** for local lattice Hamiltonians $H$, including those with noncommuting terms. At inverse temperature $\beta$ the state is
+
+$$
+\rho_\beta=\frac{e^{-\beta H}}{Z_\beta},
+\qquad Z_\beta=\operatorname{Tr}(e^{-\beta H}).
+$$
+
+How quickly do Gibbs samplers reach equilibrium? How do correlations and entanglement grow across boundaries and in time? Can shallow local circuits prepare every two-dimensional thermal state?
 
 [Collections](#collections) · [Open questions](#open-questions) · [Publish a research note](#publish-a-research-note) · [How to contribute](#contribute-a-check)
 
@@ -59,21 +66,28 @@ $$
 Let $T_N = t_{\mathrm{mix}}(1/4)$ be the worst-case trace-distance mixing time for $N = L^d$ spins under the exact CKG sampler ([sampler conventions](mixing-times/Mixing-by-model.pdf#page=2)). Three sets of questions remain open across concrete 2D and 3D lattice models:
 
 #### Critical dynamics in 2D
-At the thermal critical point $\beta_c$ of both the Shastry–Sutherland dimer model and the tuned four-spin chiral-tile model, the drafts establish polynomial bounds ($cN \le T_N(\beta_c) \le N^C$). **Does the dynamical critical exponent $z$ exist, and what is its value for each model?**
+At the thermal critical point $\beta_c$ of both the Shastry–Sutherland dimer model and the tuned four-spin chiral-tile model, the drafts establish polynomial bounds. **Does the dynamical critical exponent $z$ exist, and what is its value for each model?**
 
 $$
-cN \le T_N(\beta_c) \le N^C,
-\qquad
+\begin{gathered}
+cN \le T_N(\beta_c) \le N^C,\\
 z = \lim_{L\to\infty}\frac{\log T_{L^2}(\beta_c)}{\log L}.
+\end{gathered}
 $$
 
 Here $z$ measures growth with linear side length $L$. See the [lower bound](mixing-times/proofs/Critical-mixing/Static-critical-point.pdf) and [upper bound](mixing-times/proofs/Critical-mixing/Critical-mixing-by-squares.pdf).
 
 #### Random Heisenberg exchange in 2D
-For random-bond Heisenberg models $H = \sum_{xy} J_{xy}\mathbf{S}_x \cdot \mathbf{S}_y$ on an open $L\times L$ square at fixed, sufficiently low positive temperature, **how often can a disorder realization mix unusually slowly?** Specifically, for each disorder law below and every $A \gt 0$, can one choose a constant $C$ such that for all sufficiently large $N$,
+On the open $L\times L$ square, consider random exchange at a fixed, sufficiently low positive temperature.
 
 $$
-\Pr\left(T_N \gt B_N\right) \le N^{-A}\ ?
+H = \sum_{xy} J_{xy}\mathbf S_x \cdot \mathbf S_y.
+$$
+
+**How often can a disorder realization mix unusually slowly?** For each law below and every $A\gt 0$, can we choose $C$ so that the following bound holds for all sufficiently large $N$?
+
+$$
+\Pr\left(T_N \gt B_N\right) \le N^{-A}.
 $$
 
 | Exchange law on the open square | Proposed upper bound $B_N$ | Notes |
@@ -101,13 +115,21 @@ $$
 
 ### Thermal mutual information
 
-For a local Hamiltonian $H$ of local strength at most $J$ on a finite lattice box in $\mathbb{Z}^D$, let $\sigma = e^{-\beta H}/\operatorname{Tr} e^{-\beta H}$ be its Gibbs state, let $b = \beta J$ be the dimensionless inverse temperature, and let $a$ count nearest-neighbor edges crossing a cut $A : A^c$. Improving on the classic $O(b)$ thermal area law at low temperature, the [square-root area-law draft](thermal-area-law/square-root.pdf) proves
+Let $\sigma=\rho_\beta$ on a finite box in $\mathbb Z^D$. Write $J$ for the local interaction strength bound and $b=\beta J$ for the dimensionless inverse temperature. Let $a$ count nearest-neighbor edges crossing the cut $A:A^c$.
+
+The [square-root area-law draft](thermal-area-law/square-root.pdf) gives the following upper bound. At low temperature it improves on the linear dependence on $b$.
 
 $$
-I(A:A^c)_\sigma \le K a \min(b, \sqrt{b}).
+I(A:A^c)_\sigma \le K a\min(b,\sqrt b).
 $$
 
-**Can the lower-bound construction match $\sqrt{b}$ without logarithmic loss?** On 1D chains with a single cut edge ($a = 1$), [Theorem 3](thermal-area-law/square-root.tex#L68-L82) achieves $I(A:A^c)_\sigma \ge c\sqrt{b}/\log^{3/2}(2+b)$ for large $b$. Can one reach $c\sqrt{b}$ with fixed local dimension and finite interaction range?
+**Can the lower bound match the square root without a logarithmic loss?** For large $b$, [Theorem 2](thermal-area-law/square-root.tex#L64-L71) constructs a chain with one cut edge and
+
+$$
+I(A:A^c)_\sigma \ge \frac{c\sqrt b}{\log^{3/2}(2+b)}.
+$$
+
+Can one reach $c\sqrt b$ with fixed local dimension and finite interaction range?
 
 **Start here:** [Consequences for entanglement, MPS/MPOs & circuits](thermal-area-law/README.md#what-follows-from-the-proof) · [Submit an area-law note](thermal-area-law/notes/)
 
@@ -115,14 +137,25 @@ $$
 
 ### Dynamical area laws
 
-**Does the $\sqrt{b}$ low-temperature scaling survive real-time evolution?** Consider a local operator $P$ with $\lVert P \rVert \le 1$, its Heisenberg evolution $P(t) = e^{itH} P e^{-itH}$, and the thermally regularized probe $X(t) = \sigma^{1/4} P(t) \sigma^{1/4}$. Across a fixed cut of $a$ edges, let $D_\varepsilon(X(t))$ be the minimum operator Schmidt rank achieving absolute Hilbert–Schmidt error at most $\varepsilon$. With $b = \beta J$, the [dynamics draft](thermal-area-law/dynamics.pdf#page=4) proves
+**Does the square-root scaling survive real-time evolution?** For a local operator $P$ with $\lVert P\rVert\le 1$, define its Heisenberg evolution and its thermally regularized form by
 
 $$
-\log D_\varepsilon(X(t)) \le K_\varepsilon a \log(2+b)
-\left(\sqrt{1+b} + \frac{J|t|}{\sqrt{1+b}}\right).
+\begin{aligned}
+P(t) &= e^{itH} P e^{-itH},\\
+X(t) &= \sigma^{1/4} P(t) \sigma^{1/4}.
+\end{aligned}
 $$
 
-For thermal times $|t| \le c\beta$, both terms stay $O_c(\sqrt{1+b})$ up to the logarithmic factor. By contrast, a **physical local quench** $e^{-itH} U \sigma U^\dagger e^{itH}$ can already exceed $\sqrt{b}$ scaling by $t = \beta$.
+Across a fixed cut of $a$ edges, let $D_\varepsilon(X(t))$ be the minimum operator Schmidt rank achieving absolute Hilbert–Schmidt error at most $\varepsilon$. With $b=\beta J$, the [dynamics draft](thermal-area-law/dynamics.pdf#page=4) gives
+
+$$
+\begin{gathered}
+\log D_\varepsilon(X(t)) \le K_\varepsilon a \log(2+b) f_b(t),\\
+f_b(t)=\sqrt{1+b}+\frac{J\lvert t\rvert}{\sqrt{1+b}}.
+\end{gathered}
+$$
+
+For thermal times $\lvert t\rvert \le c\beta$, both terms of $f_b(t)$ stay $O_c(\sqrt{1+b})$. By contrast, a **physical local quench** $e^{-itH} U \sigma U^\dagger e^{itH}$ can already exceed $\sqrt{b}$ scaling by $t = \beta$.
 
 **Open question on long-time growth:** Can the temperature prefactor $(1+b)^{-1/2}$ multiplying $J|t|$ be tightened to $(1+b)^{-\alpha}$? A counterexample rules out $\alpha \gt 3/4$ (even up to logs), leaving the range $1/2 \le \alpha \le 3/4$ open.
 
@@ -137,10 +170,11 @@ Fix a positive inverse temperature $\beta$, local site dimension $q$, interactio
 Formally, let $D_\varepsilon(\rho)$ be the minimum depth of nearest-neighbor unitary circuits acting on the original spins from a product state (with unrestricted shared classical randomness, no ancillas, and no postselection) whose average output lies within global trace distance $\varepsilon$ of $\rho$. The [precise question](2d-gibbs/README.md#the-precise-question) asks whether there exist constants $K, k$ independent of $L$ and $H$ such that
 
 $$
-\sup_H D_\varepsilon\left(\rho_{\beta,L}(H)\right) \le K\left[\log(L/\varepsilon)\right]^k
+\sup_H D_\varepsilon\bigl(\rho_{\beta,L}(H)\bigr)
+\le K\left[\log\left(\frac{L}{\varepsilon}\right)\right]^k.
 $$
 
-(or even $o(L)$ at fixed $\varepsilon$).
+Even a sublinear bound $o(L)$ at fixed $\varepsilon$ remains open.
 
 **What is known here.** Our [circuit draft](2d-gibbs/thermal-circuits.pdf#page=1) gives exact decompositions with depth independent of system size in two cases.
 
@@ -150,9 +184,11 @@ $$
 For general noncommuting Hamiltonians, [Theorem 108](2d-gibbs/noncommuting/thermalpt.tex) bounds [logarithmic negativity](2d-gibbs/README.md#what-logarithmic-negativity-measures) between any two regions $A, C$ at distance $r$, with no restriction on their shape:
 
 $$
-r \ge K\log^2(2L)
-\quad\Longrightarrow\quad
-\log\lVert\rho_{AC}^{\Gamma_C}\rVert_1 \le K e^{-c\sqrt{r}}.
+\begin{gathered}
+E_N(A:C)=\ln\lVert\rho_{AC}^{\Gamma_C}\rVert_1,\\
+E_N(A:C)\le K e^{-c\sqrt r}
+\quad\text{for }r\ge K\log^2(2L).
+\end{gathered}
 $$
 
 **Why the circuit question stays open.** Vanishing negativity between distant regions does not automatically produce a global shallow-circuit ensemble. In one attempted approach, measuring a thin spatial grid decouples the remaining regions into rectangles, leaving a correlated joint state on the unmeasured registers—**can that conditional state be prepared cheaply on average over the measurement outcomes?**
