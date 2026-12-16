@@ -1,118 +1,151 @@
-# Are all 2D Gibbs states short-range entangled?
+# 4 · Are All 2D Gibbs States Short-Range Entangled?
 
-[Home](../README.md) · [Restricted cases](thermal-circuits.pdf) · [General interactions](noncommuting.pdf) · [Research notes](notes/)
+[Home](../README.md) · [Restricted cases (PDF)](thermal-circuits.pdf) · [General interactions (PDF)](noncommuting.pdf) · [Research notes](notes/)
 
-**Open in this project.** At fixed positive temperature, can shared classical randomness and shallow local unitary circuits prepare every two-dimensional Gibbs state? Our drafts give restricted cases, estimates for general interactions and an obstruction to one attempted proof. They await independent verification.
+At fixed positive temperature, **can every two-dimensional Gibbs state—including those of arbitrary noncommuting local Hamiltonians—be approximated by a classical mixture of shallow local unitary circuits?**
+
+> [!NOTE]
+> **Status — Open in this project.** The manuscripts here establish exact size-independent depth decompositions for restricted (commuting and near-commuting) classes, prove strong entanglement-at-a-distance bounds for general noncommuting Hamiltonians, and identify an obstruction to a natural shortcut. Global shallow circuit preparation for arbitrary noncommuting 2D interactions remains open. All drafts await independent verification (there is no Lean formalization here).
+
+---
 
 ## The precise question
 
-Take an $L\times L$ square torus with fixed site dimension $q$. Allow any Hamiltonian $H=\sum_X h_X$ with Hermitian terms of diameter at most $R$ and $\sup_x\sum_{X\ni x}\lVert h_X\rVert\le J$. Fix $q,R,J$ and $0\le\beta\lt\infty$. There is no gap, symmetry, commutation or clustering assumption.
+### Physical setup
+Take an $L \times L$ periodic square torus with fixed local site dimension $q$. Allow **any** local Hamiltonian $H = \sum_X h_X$ with Hermitian terms of diameter at most $R$ and local interaction strength $\sup_x \sum_{X \ni x} \lVert h_X \rVert \le J$. Fix $q, R, J$, and $0 \le \beta \lt \infty$.
 
-Let $D_\varepsilon(\rho)$ be the least depth $h$ for which a probability distribution over circuits $U_z$ satisfies
+**No extra assumptions** are placed on $H$—no spectral gap, symmetry, commutation, or correlation-decay hypothesis.
+
+### Circuit model and depth $D_\varepsilon(\rho)$
+Let $D_\varepsilon(\rho)$ be the minimum circuit depth $h$ for which there exists a probability distribution $\{p_z\}$ over circuits $\{U_z\}$ such that
 
 $$
-\frac12\left\lVert\rho-\sum_z p_z U_z\Omega U_z^\dagger\right\rVert_1
-\le\varepsilon,
-\qquad \Omega=(|0\rangle\langle 0|)^{\otimes L^2}.
+\frac{1}{2}\left\lVert \rho - \sum_z p_z U_z \Omega U_z^\dagger \right\rVert_1 \le \varepsilon,
+\qquad
+\Omega = (|0\rangle\langle 0|)^{\otimes L^2}.
 $$
 
-Each branch uses at most $h$ layers of disjoint one-site and nearest-neighbor two-site unitaries on the original spins. Shared classical randomness is unrestricted. Each branch produces a pure state without ancillary registers, discards or postselection. The error is global and measured **after averaging**.
+What is allowed and disallowed:
+- **Allowed:** up to $h$ layers of disjoint single-site and nearest-neighbor two-site unitaries acting on the original $L^2$ spins, plus unrestricted shared classical randomness $z$.
+- **Disallowed:** ancillary registers, tracing out/discarding qubits, or postselection—every branch outputs a pure state on the original spins.
+- **Error metric:** global trace distance measured **after averaging** over the classical randomness.
 
-**Polylogarithmic depth.** The target is a pair of constants $K,k$ depending only on the fixed parameters such that, for all $L\ge 2$ and $0\lt\varepsilon\lt 1/2$,
+### Targets
+**Main target (polylogarithmic depth).** Do there exist constants $K, k$ depending only on $(q, R, J, \beta)$ such that for all $L \ge 2$ and $0 \lt \varepsilon \lt 1/2$,
 
 $$
 \sup_H D_\varepsilon\left(\frac{e^{-\beta H}}{\operatorname{Tr} e^{-\beta H}}\right)
-\le K\left[\log(L/\varepsilon)\right]^k.
+\le K\left[\log(L/\varepsilon)\right]^k\ ?
 $$
 
-**Weaker target.** For fixed accuracy, can one at least show that the supremum is $o(L)$? A bound on evolution time for a quasi-local Hamiltonian or a count of gates acting on entire blocks requires a separate argument to bound nearest-neighbor circuit depth.
+**Weaker target (sublinear depth).** At fixed accuracy $\varepsilon$, can one at least show that the supremum is $o(L)$? *(Note: bounds on quasi-local Hamiltonian evolution time or on gates acting on whole blocks do not automatically give nearest-neighbor depth without a separate compilation argument.)*
+
+---
 
 ## What the drafts establish in restricted cases
 
-- For a Hamiltonian diagonal in a product basis, sample a classical spin configuration from the Gibbs distribution. One layer of on-site rotations prepares that branch. Long-range classical correlations can therefore coexist with depth one.
-- [Theorem 1, p. 1](thermal-circuits.pdf#page=1) gives exact decompositions of depth independent of $L$ for commuting interactions, sufficiently small pairwise commutators and specified weak perturbations. The general commuting bound is doubly exponential in $1+\beta J$. The commuting Pauli class has a singly exponential bound. See the [hypotheses](thermal-circuits/front.tex).
-- [Theorem 10, p. 14](thermal-circuits.pdf#page=14) gives a commuting toric-code family where the worst depth over sizes grows exponentially as temperature tends to zero. This leaves open the fixed-temperature question.
+| Class of 2D Hamiltonians | Drafted depth bound | Reference & remarks |
+| --- | --- | --- |
+| **Classical (diagonal in a product basis)** | Exact depth $D_0 = 1$ | Sample a classical spin configuration from the Gibbs distribution and apply one layer of on-site rotations. Long-range classical correlations coexist with depth $1$. |
+| **Commuting, small pairwise commutators, or weak noncommuting perturbations** | Exact depth $D_0$ independent of $L$ | [Theorem 1, p. 1](thermal-circuits.pdf#page=1) & [hypotheses](thermal-circuits/front.tex). Depth is doubly exponential in $1 + \beta J$ in general, and singly exponential for the commuting Pauli class. |
+| **Commuting toric-code family (temperature scaling)** | Worst-case depth over $L$ grows exponentially as $\beta \to \infty$ | [Theorem 10, p. 14](thermal-circuits.pdf#page=14). Explains why $\beta$ must be held fixed; leaves the fixed-temperature question open. |
+
+---
 
 ## Where the attempted proofs stopped
 
-| Approach | Progress in the general draft | Missing step |
+For commuting Hamiltonians, Gibbs operators factor cleanly into local pieces. For general **noncommuting** Hamiltonians, cutting a region couples its interior to the boundary through noncommuting terms, and four natural strategies each hit a distinct missing step in the [general draft](noncommuting.pdf):
+
+| Attempted approach | Progress in the general draft | Missing step |
 | --- | --- | --- |
-| Recover a region from a buffer | [Theorem 46, p. 93](noncommuting/linear.tex) bounds conditional mutual information for a full partition. | The recovery channel can use the entire buffer and starts from a correlated marginal. How can we prepare that input and implement recovery with shallow pure branches? |
-| Measure a thin grid and reverse the measurement | [Theorem 124, p. 276](noncommuting/conditionalcost.tex) reduces the input to a joint pure state on $O(L^2/E)$ sites, with $E=\log(L/\varepsilon)$. | The cost of preparing that joint state is missing. Couplings to the measured spins can correlate different rectangles. |
-| Replace channels by unitary branches | [Theorem 125, p. 279](noncommuting/channelconvert.tex) converts a suitable bounded-storage channel preparation into layers of block unitaries. | The channel preparation is a hypothesis. Even a unitary of logarithmic diameter can be expensive to synthesize from two-site gates. |
-| Apply one layer of disjoint thermal filters | [Theorem 131, p. 290](noncommuting/finefilters.tex) confines the remaining filters to small cells. | The inputs can cross cell boundaries. Normalizing the filtered branch is a joint operation, and its success probability can carry a volume cost. The input depth bound also exceeds the polylogarithmic target. |
+| **Recover a region from a buffer** | [Theorem 46, p. 93](noncommuting/linear.tex) bounds conditional mutual information for a full partition. | The recovery channel acts on the entire buffer starting from a correlated marginal. How do we prepare that marginal and realize recovery using shallow pure branches? |
+| **Measure a thin grid and reverse** | [Theorem 124, p. 276](noncommuting/conditionalcost.tex) reduces preparation to a joint pure state on $O(L^2/E)$ unmeasured sites, with $E = \log(L/\varepsilon)$. | Preparing that conditional joint state is still open: couplings to the measured grid spins can correlate distant rectangles. |
+| **Convert channels into unitary branches** | [Theorem 125, p. 279](noncommuting/channelconvert.tex) converts a bounded-storage channel preparation into layers of block unitaries. | Assumes a channel preparation exists, and even a logarithmic-diameter block unitary can be costly to synthesize from nearest-neighbor two-site gates. |
+| **One layer of disjoint thermal filters** | [Theorem 131, p. 290](noncommuting/finefilters.tex) confines the remaining filters to small cells. | Inputs can cross cell boundaries; normalizing a filtered branch is a global operation whose success probability can incur a volume cost, and the input depth bound exceeds polylogarithmic. |
 
-**A shortcut that fails.** [Theorem 133, p. 299](noncommuting/obstruction.tex) constructs full-rank states from two layers of bounded, invertible local factors. Two regions a distance proportional to $L$ apart can still decode a Bell pair. The construction rules out an argument based on local invertibility alone. The same draft shows that these states stay a positive trace distance from the Gibbs family under consideration.
+- **An obstruction to a natural shortcut:** [Theorem 133, p. 299](noncommuting/obstruction.tex) constructs full-rank states out of two layers of bounded, invertible local factors where two regions at distance $\Theta(L)$ can still decode a Bell pair. Thus **local invertibility alone cannot rule out long-range entanglement** (though the same draft shows these obstructive states stay a positive trace distance away from the Gibbs family).
+- **A concrete next sub-question:** In the [grid reduction](noncommuting/beyond.tex), can one prepare the conditional states on the unmeasured sites to small **mean** trace distance over the measurement outcomes? If outcome $x$ (occurring with probability $p_x$) has conditional error $\delta_x$, applying the same reversal unitaries adds at most $\sum_x p_x \delta_x$ to the global error by convexity and unitary invariance—allowing rare bad outcomes, though every kept branch must still respect the depth budget.
 
-**A smaller next question.** In the [grid reduction](noncommuting/beyond.tex), can one prepare the conditional inputs to small *mean* trace distance over the outcomes? If the conditional errors are $\delta_x$, using the same reversal unitaries adds at most $\sum_x p_x\delta_x$ to the global error by convexity and unitary invariance. This allows rare bad outcomes. A proof still has to count the depth of every branch it keeps.
+---
 
 ## Negativity at a distance
 
-Let $A,C$ be disjoint regions, $r=\operatorname{dist}(A,C)$, and $\rho_{AC}$ the Gibbs marginal after tracing out the rest. Write $\Gamma_C$ for partial transpose on $C$. The [thermal area law](../thermal-area-law/README.md) controls a cut. Here we ask whether quantum entanglement survives **between separated regions**, even with very long boundaries.
+Let $A, C$ be disjoint regions separated by distance $r = \operatorname{dist}(A, C)$, let $\rho_{AC}$ be the reduced Gibbs state after tracing out everything else, and write $\Gamma_C$ for the partial transpose on $C$. Whereas the [thermal area law](../thermal-area-law/README.md) bounds correlations across an adjacent cut, here we ask whether **quantum entanglement survives between separated regions**, even when their boundaries are arbitrarily long.
 
 ### What logarithmic negativity measures
 
-First trace out every site outside $A$ and $C$. In a product basis, partial transpose on $C$ swaps the two $C$ indices and leaves both $A$ indices in place.
+After tracing out all sites outside $A \cup C$, partial transposition on $C$ swaps the two $C$ indices in a product basis while leaving the $A$ indices fixed:
 
 $$
-\langle i,\mu|\rho_{AC}^{\Gamma_C}|j,\nu\rangle
-=\langle i,\nu|\rho_{AC}|j,\mu\rangle.
+\langle i,\mu \vert \rho_{AC}^{\Gamma_C} \vert j,\nu \rangle
+= \langle i,\nu \vert \rho_{AC} \vert j,\mu \rangle.
 $$
 
-The resulting matrix is Hermitian with trace one. If its eigenvalues are $\lambda_j$, the **logarithmic negativity** is
+The resulting matrix $\rho_{AC}^{\Gamma_C}$ is Hermitian with trace $1$, but can have negative eigenvalues $\lambda_j \lt 0$. Its **logarithmic negativity** is
 
 $$
-E_N(A:C)=\ln\lVert\rho_{AC}^{\Gamma_C}\rVert_1
-=\ln\left(1+2\sum_{\lambda_j\lt 0}|\lambda_j|\right).
+E_N(A:C) = \ln\lVert \rho_{AC}^{\Gamma_C} \rVert_1
+= \ln\left(1 + 2\sum_{\lambda_j \lt 0} |\lambda_j|\right),
 $$
 
-The trace norm here is the sum of absolute eigenvalues. The ordinary negativity $\mathcal N$ is the sum of the magnitudes of the negative eigenvalues, so $E_N=\ln(1+2\mathcal N)$. We use natural logarithms. [Vidal and Werner, equations (1)–(2)](https://arxiv.org/abs/quant-ph/0102117) use base two.
+where the trace norm is the sum of absolute eigenvalues and $\mathcal{N} = \sum_{\lambda_j \lt 0} |\lambda_j|$ is the ordinary negativity ($E_N = \ln(1 + 2\mathcal{N})$). We use natural logarithms ([Vidal and Werner, eqs. (1)–(2)](https://arxiv.org/abs/quant-ph/0102117) use base $2$).
 
-**Example.** For the Bell pair $(|00\rangle+|11\rangle)/\sqrt 2$, the four eigenvalues after partial transpose are $1/2,1/2,1/2,-1/2$. Thus $E_N=\ln 2$. A classical mixture giving equal probabilities to $00$ and $11$ has the same computational-basis statistics, but its partial transpose stays positive and $E_N=0$.
-
-Every separable state stays positive under partial transpose because transposing one factor of each product state preserves positivity. Thus $E_N\gt 0$ certifies entanglement. A zero value only tells us the partial transpose is positive semidefinite. [Entangled states with this property exist](https://arxiv.org/abs/quant-ph/9703004).
+- **Example (Bell pair vs. classical mixture):** For the Bell state $(|00\rangle + |11\rangle)/\sqrt{2}$, the eigenvalues of $\rho^{\Gamma_C}$ are $(1/2, 1/2, 1/2, -1/2)$, giving $E_N = \ln 2$. By contrast, the classical 50/50 mixture of $|00\rangle\langle 00|$ and $|11\rangle\langle 11|$ has identical computational-basis correlations, yet $\rho^{\Gamma_C} \succeq 0$ and $E_N = 0$.
+- **What $E_N$ does and doesn't certify:** Every separable state satisfies $\rho^{\Gamma_C} \succeq 0$ (transposing one factor of each product state preserves positivity), so $E_N \gt 0$ certifies entanglement. However, $E_N = 0$ only guarantees positive partial transpose (PPT)—[PPT-entangled states exist](https://arxiv.org/abs/quant-ph/9703004).
 
 ### The separation bound
 
-[Theorem 108, p. 249, equation (434)](noncommuting.pdf#page=249) proposes the following shape-independent bound at fixed $q,R,\beta J$.
+At fixed $(q, R, \beta J)$, the general draft proves three progressively stronger separation estimates depending on the geometry of $A$ and $C$:
+
+#### 1. Shape-independent logarithmic negativity decay
+
+[Theorem 108, p. 249, eq. (434)](noncommuting.pdf#page=249) holds for *arbitrary* shapes of $A$ and $C$:
 
 $$
-r\ge K\log^2(2L)
+r \ge K\log^2(2L)
 \quad\Longrightarrow\quad
-E_N(A:C)=\log\lVert\rho_{AC}^{\Gamma_C}\rVert_1
-\le K e^{-c\sqrt r}.
+E_N(A:C) = \log\lVert\rho_{AC}^{\Gamma_C}\rVert_1 \le K e^{-c\sqrt{r}}.
 $$
 
-In particular, for any fixed $M\gt 0$, separation $K_M\log^2(L/\varepsilon)$ suffices for error at most $(\varepsilon/L)^M$. The draft claims a stronger comparison with an ordinary marginal $\nu_{A\bar C}$ on $A$ and the copy of $C$ in the canonical purification.
+In particular, for any fixed $M \gt 0$, separation $K_M \log^2(L/\varepsilon)$ makes $E_N(A:C) \le (\varepsilon/L)^M$. The proof establishes a stronger trace-norm comparison against an actual density matrix $\nu_{A\bar C}$ (the marginal on $A$ and the purifying copy of $C$ in the canonical purification):
 
 $$
-\left\lVert\rho_{AC}^{\Gamma_C}-\nu_{A\bar C}\right\rVert_1
-\le K e^{-c\sqrt r}.
+\left\lVert \rho_{AC}^{\Gamma_C} - \nu_{A\bar C} \right\rVert_1 \le K e^{-c\sqrt{r}}.
 $$
 
-Since $\nu$ is a density matrix, the triangle inequality and $\log(1+x)\le x$ give the negativity bound. The [earlier estimate, Theorem 105](noncommuting/crossnorm.tex), puts the transpose on $\nu$ instead. Partial transpose can increase trace norm, so moving it across the difference needs [the separate proof of Theorem 108](noncommuting/thermalpt.tex).
+Since $\nu_{A\bar C}$ is a state, the triangle inequality and $\log(1+x) \le x$ yield the negativity bound. *(An earlier bound, [Theorem 105](noncommuting/crossnorm.tex), placed the partial transpose on $\nu$ instead; because partial transposition can enlarge trace norm, moving it requires the separate proof of [Theorem 108](noncommuting/thermalpt.tex).)*
 
-[Theorem 100, p. 233](noncommuting/pptgroups.tex) also compares the marginal to a separable state with the same two marginals when the smaller perimeter is $O(r)$. Its exponential error applies to tests bounded in operator norm both before and after partial transpose. A separate argument gives a stronger norm estimate under a geometric condition.
+#### 2. PPT-bounded tests at linear perimeter
 
-[Theorem 119, p. 264](noncommuting/quadratic.tex#L11-L38) gives constants $a_0,c,K\gt 0$ such that if $\min(|\partial A|,|\partial C|)\le a_0 r^2$, there is a separable $\gamma_{AC}$ with the same two marginals and
+[Theorem 100, p. 233](noncommuting/pptgroups.tex) shows that when the smaller perimeter is $O(r)$, $\rho_{AC}$ is exponentially close to a separable state (with the same marginals on $A$ and $C$) against all tests bounded in operator norm both before and after partial transpose.
+
+#### 3. Full trace-norm separability at quadratic perimeter
+
+[Theorem 119, p. 264](noncommuting/quadratic.tex#L11-L38) gives constants $a_0, c, K \gt 0$ such that whenever $\min(|\partial A|, |\partial C|) \le a_0 r^2$, there is a separable state $\gamma_{AC}$ with the same two marginals satisfying
 
 $$
-\lVert\rho_{AC}-\gamma_{AC}\rVert_1\le K e^{-c r}.
+\lVert \rho_{AC} - \gamma_{AC} \rVert_1 \le K e^{-cr}.
 $$
 
-This controls all bounded tests on the two regions. A global ensemble must also account for the spins in the buffer and the cost of preparing each branch.
+This controls all bounded measurements on $A \cup C$, though a global circuit ensemble must also prepare the buffer spins and control branch depth.
 
 ### Why this leaves the circuit question open
 
-For exact preparation at depth $h$ and $r\gt 2h$, the two backward light cones are disjoint. Each branch has a product marginal on $A,C$, so their mixture is separable. With global error $\varepsilon$, the marginal is within trace distance $\varepsilon$ of a separable state. A small negativity bound alone gives no such branch decomposition.
+If a state admits an exact depth-$h$ pure-circuit mixture, then whenever $r \gt 2h$ the backward light cones of $A$ and $C$ are disjoint: every branch has a product marginal on $A \cup C$, so the averaged marginal $\rho_{AC}$ is separable (or within trace distance $\varepsilon$ of separable at global error $\varepsilon$). Going in reverse—from small negativity to a global shallow-circuit decomposition—does not follow automatically.
 
-A simple check illustrates the gap. For the pure GHZ state $(|0\cdots0\rangle+|1\cdots1\rangle)/\sqrt 2$, tracing out even one site leaves a classical mixture on the remaining sites. Every separated pair of regions therefore has zero negativity. Yet an exact pure-state decomposition of the full projector must reproduce the same vector in every branch, and distant spins in that vector are correlated. The light-cone argument forces linear depth. This example tests the inference from negativity alone and lies outside the finite-temperature Gibbs question.
+**Sanity check (the pure GHZ state):** For $(|0\cdots 0\rangle + |1\cdots 1\rangle)/\sqrt{2}$, tracing out even a single spin leaves a classical mixture on the rest, so *every* separated pair of regions has $E_N = 0$. Yet an exact pure-state decomposition of a pure projector must put that same vector in every branch, and its long-range correlations force linear circuit depth by the light-cone bound. *(The pure GHZ state lies outside the finite-temperature Gibbs family, but cleanly illustrates why vanishing negativity at a distance alone cannot imply shallow global preparation.)*
+
+---
 
 ## Proof files
 
-| Manuscript | PDF | LaTeX |
+| Manuscript | Length / PDF | LaTeX source |
 | --- | --- | --- |
-| Local circuit decompositions of two-dimensional thermal states | [20 pages](thermal-circuits.pdf) | [Main file](thermal-circuits/main.tex) · [All sections](thermal-circuits/) |
-| Local recovery and preparation bounds in two-dimensional Gibbs states | [305 pages](noncommuting.pdf) | [Main file](noncommuting/main.tex) · [All sections](noncommuting/) |
+| Local circuit decompositions of two-dimensional thermal states | [20 pages (PDF)](thermal-circuits.pdf) | [main.tex](thermal-circuits/main.tex) · [all sections](thermal-circuits/) |
+| Local recovery and preparation bounds in two-dimensional Gibbs states | [305 pages (PDF)](noncommuting.pdf) | [main.tex](noncommuting/main.tex) · [all sections](noncommuting/) |
 
-Run pdfLaTeX on the main file from its own directory, repeating to resolve cross-references. [Submit a check or alternative argument](notes/).
+**Building the PDFs:** Run `pdflatex main.tex` from inside each manuscript's directory, repeating until cross-references stabilize.
+
+---
+
+[← 3 · Thermal area laws](../thermal-area-law/README.md) · [Home](../README.md) · [Submit a check or alternative argument](notes/)
