@@ -5,11 +5,15 @@ Two collections on quantum Gibbs sampling at fixed positive temperature. Start w
 | Collection | Results | Evidence |
 | --- | --- | --- |
 | [1 · Equivalences and restrictions](equivalences/README.md) | [Implication and inheritance tables](equivalences/gibbs-two-tables.pdf) · [Verification status](equivalences/gibbs-verification-status.pdf) | [Proofs](equivalences/gibbs-two-tables-proofs.pdf) · [LaTeX](equivalences/source/) · [Lean project](equivalences/lean/) |
-| [2 · Mixing times by model](mixing-times/README.md) | [One-page table](mixing-times/Mixing-by-model-table.pdf) · [Definitions and regimes](mixing-times/Mixing-by-model.pdf) | [Proof index](mixing-times/proofs/README.md) · [Dilution estimates](mixing-times/dilution/) · [LaTeX](mixing-times/proofs/Source/) |
+| [2 · Mixing times by model](mixing-times/README.md) | [Linked table PDF](mixing-times/Mixing-by-model-table.pdf) · [Model definitions](mixing-times/Mixing-by-model.pdf) | [Proofs and source by model](mixing-times/README.md) |
 
 **Equivalences.** Which dynamical and spatial properties imply one another? Which survive cutting down to an open subcube? The qubit formalization covers 31 positive cells and six refutations. Six proposed refutations await verification and five cells remain open in this collection.
 
-**Mixing times.** How does the time to reach equilibrium scale with system size? The tables distinguish matching orders, one-sided bounds and conditional estimates. These are analytical drafts for independent review. Lean coverage applies only to the first collection.
+**Mixing times.** How does the time to reach equilibrium scale with system size? Each row links to the arguments for that model and regime, including independent and columnar dilution. These are analytical drafts for independent review. Lean coverage applies only to the first collection.
+
+## Publish a research note
+
+Anyone can publish a new Markdown note without waiting for approval. Add a file to [equivalence notes](equivalences/notes/) or [mixing notes](mixing-times/notes/), open a pull request and post a comment containing only `/merge`. [See the filename rules and example](CONTRIBUTING.md). These notes are **unreviewed**. The command cannot change existing files.
 
 ## Contribute a check
 

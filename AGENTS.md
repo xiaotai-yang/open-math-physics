@@ -20,6 +20,6 @@ These instructions apply throughout the repository. Assist the contributor with 
 
 ## Deliverable
 
-Write a concise draft using the template in CONTRIBUTING.md. For repository edits, add one note under equivalences/notes/ or mixing-times/notes/ and link it from the relevant collection page. Keep a correction to an existing note narrowly scoped. Do not change a conjecture to fit an argument or promote your own review status.
+Draft a note using the template in CONTRIBUTING.md. For self-publication add only new Markdown files under equivalences/notes/ or mixing-times/notes/ with lowercase slug filenames. The directory lists notes automatically. Leave collection indexes, existing files and review status unchanged. Use a separate regular pull request for corrections to existing files.
 
-Report the files changed, the precise progress, checks actually run, AI assistance and remaining gap. Provide a short proposed pull request description. Stop for contributor review unless they explicitly requested submission. Use their fork and a pull request for public submissions. Do not push directly to main, merge your own work or post repeated autonomous comments.
+Report the files changed, precise progress, checks actually run, AI assistance and remaining gap. Provide a short proposed pull request description. Stop before posting unless the contributor requested submission. Use a fork and pull request. Only post the author's `/merge` command when they explicitly request publication of the eligible note. Never push directly to main or post repeated autonomous comments.
