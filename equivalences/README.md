@@ -1,56 +1,111 @@
-# 1 · Equivalences and restrictions
+# 1 · Equivalences and Restrictions
 
-[Home](../README.md) · [Six-page guide](gibbs-two-tables.pdf) · [Proofs and 26 appendices](gibbs-two-tables-proofs.pdf) · [Verification report](gibbs-verification-status.pdf) · [Spreadsheet](gibbs-verification-status.xlsx)
+[Home](../README.md) · [Six-page guide (PDF)](gibbs-two-tables.pdf) · [Full proofs & 26 appendices (PDF)](gibbs-two-tables-proofs.pdf) · [Verification report (PDF)](gibbs-verification-status.pdf) · [Verification table (XLSX)](gibbs-verification-status.xlsx)
 
-The tables cover the exact on-site Chen–Kastoryano–Gilyén sampler on open cubes at fixed positive temperature. The Lean statements use qubits with uniformly bounded interaction range and incident strength. Terms may be noncommuting. See page 2 of the guide for the conventions.
+This collection maps out **which dynamical thermalization properties and static correlation properties of quantum Gibbs states imply one another**, and **which properties survive restricting a system to every open subcube**.
 
-**Global** requires uniform constants over the original family. **Local** includes every open-cube restriction, deleting crossing terms and recomputing the Gibbs state and generator. In the implication table the two-dimensional column covers both families. MLSI denotes the modified logarithmic Sobolev inequality. Its complete version allows an arbitrary finite quantum memory.
+> [!IMPORTANT]
+> **Headline result (Lean 4 machine-checked for qubits):** In **two dimensions**, six properties of the exact on-site Chen–Kastoryano–Gilyén (CKG) Gibbs sampler are all equivalent, all six pass to every open subsquare, and they imply weak complex zero-freeness:
+>
+> **Spectral gap ⇔ Rapid mixing ⇔ MLSI ⇔ Complete MLSI ⇔ Boundary insensitivity ⇔ Robust clustering**
+>
+> In **dimensions $d \ge 3$**, inheritance to open subcubes fails for **all six** properties (Lean-verified), and five implication cells remain open, reducing to three conjectures.
 
-**Proved** and **Refuted** indicate Lean coverage of the formal statements. **Draft −** denotes a proposed counterexample awaiting verification. **Open** numbers refer to the three questions on page 6. An equivalence counts as one cell and requires both directions.
+---
+
+## Setup and conventions
+
+- **Model & dynamics:** Finite open cubes $\Lambda \subset \mathbb{Z}^d$ at fixed positive temperature, under the exact on-site CKG sampler (all three single-site Pauli proposals at unit rate). The Lean formalization covers **qubits** with uniformly bounded interaction range and incident interaction strength; Hamiltonian terms may be inhomogeneous, many-body, and **noncommuting**. See [page 2 of the guide](gibbs-two-tables.pdf#page=2) for full hypotheses.
+- **Global vs. Local families:**
+  - **Global ($\mathcal{F}$):** constants must be uniform over the original family of open cubes.
+  - **Local ($\mathcal{F}^{\square}$):** enlarges $\mathcal{F}$ to include *every* open subcube, deleting interaction terms that cross its boundary and recomputing both the Gibbs state and the CKG generator.
+  - In the implication table below, the **2D** column applies to both $\mathcal{F}$ and $\mathcal{F}^{\square}$.
+
+<details>
+<summary><strong>Quick glossary of the seven properties</strong></summary>
+
+| Property | Meaning (with uniform constants across the chosen family) |
+| --- | --- |
+| **Spectral gap** ($\mathcal{G}$) | Minus the CKG generator has a uniform positive spectral gap. |
+| **Rapid mixing** ($\mathcal{R}$) | Worst-case trace-distance mixing time is at most $A\log(2+N)+B\log(1/\varepsilon)$ for all $0 \lt \varepsilon \lt 1/2$. |
+| **MLSI** ($\mathcal{M}$) | Modified logarithmic Sobolev inequality: relative entropy to the Gibbs state decays exponentially at a uniform rate $\alpha \gt 0$. |
+| **Complete MLSI** ($\mathcal{CM}$) | Uniform MLSI even after tensoring the sampler with the identity on an arbitrary finite quantum memory. |
+| **Boundary insensitivity** ($\mathcal{B}$) | Arbitrary Hermitian changes outside a radius-$r$ neighborhood of a region $I$ (even coupled to a finite bath, with no strength or range bound) change the marginal on $I$ by at most $C_a e^{-c_a r}$ whenever $\operatorname{diam}(I) \le ar$. |
+| **Robust clustering** ($\mathcal{C}$) | Exponential decay of covariances between arbitrary disjoint supports, stable under sufficiently weak finite-range Hermitian perturbations. |
+| **Original zero-freeness** ($\mathcal{Z}$) | The partition function $Z(\beta H + W)$ stays nonzero for all sufficiently weak finite-range complex perturbations $W$ (with no arbitrary real boundary condition imposed). |
+
+</details>
+
+### Legend for table entries
+
+- **`✓ Lean`** — Machine-checked proof in Lean 4 (**31 positive cells**).
+- **`✗ Lean`** — Machine-checked counterexample in Lean 4 (**6 cells**).
+- **`Draft −`** — Analytical counterexample awaiting independent verification (**6 cells**).
+- **`Open 1–3`** — Open conjecture in $d \ge 3$ (**5 cells**, reducing to the three questions on [page 6 of the guide](gibbs-two-tables.pdf#page=6) and summarized on the [homepage](../README.md#equivalences-in-three-or-more-dimensions)).
+
+*(Each equivalence `⇔` counts as one cell and requires both directions.)*
+
+---
 
 ## Implications
 
 | Row | Claim | 2D | ≥3D global | ≥3D local |
-| ---: | --- | --- | --- | --- |
-| 1 | Boundary insensitivity ⇔ MLSI | Proved | Proved | Proved |
-| 2 | MLSI ⇔ complete MLSI | Proved | Proved | Proved |
-| 3 | MLSI ⇒ rapid mixing | Proved | Proved | Proved |
-| 4 | Rapid mixing ⇒ spectral gap | Proved | Proved | Proved |
-| 5 | Rapid mixing ⇒ MLSI | Proved | Open 1 | Proved |
-| 6 | Spectral gap ⇒ MLSI | Proved | Open 1 | Open 2 |
-| 7 | MLSI stability under weak perturbations | Proved | Proved | Proved |
-| 8 | Boundary insensitivity ⇒ robust clustering | Proved | Proved | Proved |
-| 9 | Robust clustering ⇒ boundary insensitivity | Proved | Draft − | Draft − |
-| 10 | Boundary insensitivity ⇒ zero-freeness | Proved | Proved | Proved |
-| 11 | Robust clustering ⇒ zero-freeness | Proved | Open 3 | Open 3 |
+| ---: | --- | :---: | :---: | :---: |
+| 1 | Boundary insensitivity ⇔ MLSI | ✓ Lean | ✓ Lean | ✓ Lean |
+| 2 | MLSI ⇔ complete MLSI | ✓ Lean | ✓ Lean | ✓ Lean |
+| 3 | MLSI ⇒ rapid mixing | ✓ Lean | ✓ Lean | ✓ Lean |
+| 4 | Rapid mixing ⇒ spectral gap | ✓ Lean | ✓ Lean | ✓ Lean |
+| 5 | Rapid mixing ⇒ MLSI | ✓ Lean | **Open 1** | ✓ Lean |
+| 6 | Spectral gap ⇒ MLSI | ✓ Lean | **Open 1** | **Open 2** |
+| 7 | MLSI stability under weak perturbations | ✓ Lean | ✓ Lean | ✓ Lean |
+| 8 | Boundary insensitivity ⇒ robust clustering | ✓ Lean | ✓ Lean | ✓ Lean |
+| 9 | Robust clustering ⇒ boundary insensitivity | ✓ Lean | Draft − | Draft − |
+| 10 | Boundary insensitivity ⇒ zero-freeness | ✓ Lean | ✓ Lean | ✓ Lean |
+| 11 | Robust clustering ⇒ zero-freeness | ✓ Lean | **Open 3** | **Open 3** |
 | 12 | Zero-freeness ⇒ robust clustering | Draft − | Draft − | Draft − |
 
 ## Inheritance under all open restrictions
 
+Does a property holding uniformly on the original cubes $\mathcal{F}$ automatically pass to every open subcube in $\mathcal{F}^{\square}$?
+
 | Row | Property | 2D | ≥3D |
-| ---: | --- | --- | --- |
-| 1 | Spectral gap | Proved | Refuted |
-| 2 | Rapid mixing | Proved | Refuted |
-| 3 | MLSI | Proved | Refuted |
-| 4 | Boundary insensitivity | Proved | Refuted |
-| 5 | Robust clustering | Proved | Refuted |
-| 6 | Original zero-freeness | Draft − | Refuted |
+| ---: | --- | :---: | :---: |
+| 1 | Spectral gap | ✓ Lean | ✗ Lean |
+| 2 | Rapid mixing | ✓ Lean | ✗ Lean |
+| 3 | MLSI | ✓ Lean | ✗ Lean |
+| 4 | Boundary insensitivity | ✓ Lean | ✗ Lean |
+| 5 | Robust clustering | ✓ Lean | ✗ Lean |
+| 6 | Original zero-freeness | Draft − | ✗ Lean |
+
+> [!NOTE]
+> In $d \ge 3$, all six failures of inheritance are witnessed by a single commuting family in Lean (an exposed low-temperature Ising plane whose couplings are canceled in the full cube by auxiliary spins above the cut).
+
+---
 
 ## Trace a claim to its proof
 
-Download the [full PDF](gibbs-two-tables-proofs.pdf) to use its internal links. Select any mark on page 1 to reach its argument or conjecture. Page 105 indexes the appendices. The companion spatial tests treat [separated complex fields](spatial-tests/boundary-zeros.pdf) and [four real partition functions](spatial-tests/Four-partition-functions.pdf).
+- **Interactive PDF:** Download the [full proof PDF](gibbs-two-tables-proofs.pdf) to use its internal hyperlinks—click any table mark on page 1 to jump straight to its proof or conjecture. Page 105 indexes all 26 appendices.
+- **Companion spatial tests:** [Separated complex fields](spatial-tests/boundary-zeros.pdf) · [Four real partition functions](spatial-tests/Four-partition-functions.pdf).
+- **Lean 4 entry points:**
 
-| Cells | Lean entry point |
+| Table cells covered | Lean file |
 | --- | --- |
-| Implications 1–4, 7, 8 and 10, plus the local direction of row 5 | [Restrictions.lean](lean/Gibbs/Tables/Restrictions.lean) |
+| Implications 1–4, 7, 8, and 10 (all dimensions), plus the local direction of row 5 | [Restrictions.lean](lean/Gibbs/Tables/Restrictions.lean) |
 | Planar implications 5–6 and the six-property equivalence with inheritance | [Planar.lean](lean/Gibbs/Tables/Planar.lean) |
 | Planar implications 9 and 11, plus robust clustering under restrictions | [Robust.lean](lean/Gibbs/Tables/Robust.lean) |
 | All six higher-dimensional failures of inheritance | [Verified.lean](lean/Gibbs/Tables/Verified.lean) |
 
-[Modular LaTeX and finite checks](source/README.md) · [Single-file LaTeX](gibbs-two-tables-proofs.tex) · [Lean build instructions](lean/README.md) · [Audit](lean/Audit.lean) · [Recorded output](lean/Verification.txt)
+**Sources & verification:** [Modular LaTeX & finite checks](source/README.md) · [Single-file LaTeX](gibbs-two-tables-proofs.tex) · [Lean build & proof guide](lean/README.md) · [Axiom audit script](lean/Audit.lean) · [Recorded audit output](lean/Verification.txt)
+
+---
 
 ## Where to contribute
 
-For Open 1, locate where a restriction enters a proof from rapid mixing or from the gap. For Open 2, test the higher-dimensional gap hypothesis on the entire restricted family. For Open 3, distinguish the original complex zero-free condition from criteria allowing weaker perturbations. For a draft refutation, identify the precise step you checked and whether it can be formalized.
+- **Open 1 (global gap / rapid mixing $\Rightarrow$ MLSI in $d \ge 3$):** Pinpoint where open restrictions enter the local proof from rapid mixing (row 5) or from the spectral gap, and test whether a new argument or counterexample separates global from local behavior.
+- **Open 2 (local spectral gap $\Rightarrow$ local MLSI in $d \ge 3$):** Test the higher-dimensional spectral-gap hypothesis across the entire restricted family $\mathcal{F}^{\square}$.
+- **Open 3 (robust clustering $\Rightarrow$ zero-freeness in $d \ge 3$):** Distinguish the original weak complex zero-free condition from criteria allowing weaker perturbations, or check whether a higher-dimensional counterexample keeps robust clustering on every open cut.
+- **Draft refutations (`Draft −`):** Independently check any of the six proposed counterexamples, state the exact step you verified (or found flawed), and assess whether it can be formalized in Lean.
 
-[Community notes](notes/) · [Submit a note](../CONTRIBUTING.md) · [Mixing times](../mixing-times/README.md)
+---
+
+[← Home](../README.md) · [Community notes](notes/) · [Submit a note](../CONTRIBUTING.md) · [Next: 2 · Mixing times →](../mixing-times/README.md)

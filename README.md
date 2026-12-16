@@ -1,25 +1,36 @@
 # Open Mathematical Physics
 
-Research on quantum Gibbs sampling, thermal correlations and entanglement. Explore the [open questions](#open-questions), find the proofs behind a claim or [publish a research note](#publish-a-research-note).
+An open research repository on **quantum Gibbs states at finite positive temperature** ($\rho_\beta = e^{-\beta H}/\operatorname{Tr} e^{-\beta H}$) for local, possibly noncommuting lattice spin Hamiltonians. The project studies how fast dissipative quantum Gibbs samplers reach equilibrium, how correlations and entanglement scale across boundaries and in time, and whether two-dimensional thermal states can always be prepared by shallow local circuits.
 
-| Collection | Results | Evidence |
-| --- | --- | --- |
-| [1 · Equivalences and restrictions](equivalences/README.md) | [Implication and inheritance tables](equivalences/gibbs-two-tables.pdf) · [Verification status](equivalences/gibbs-verification-status.pdf) | [Proofs](equivalences/gibbs-two-tables-proofs.pdf) · [LaTeX](equivalences/source/) · [Lean project](equivalences/lean/) |
-| [2 · Mixing times by model](mixing-times/README.md) | [Linked table PDF](mixing-times/Mixing-by-model-table.pdf) · [Model definitions](mixing-times/Mixing-by-model.pdf) | [Proofs and source by model](mixing-times/README.md) |
-| [3 · Thermal and dynamical area laws](thermal-area-law/README.md) | [Square-root mutual information bound](thermal-area-law/square-root.pdf) · [Dynamical area laws](thermal-area-law/README.md#dynamical-area-laws) | [Proofs and LaTeX](thermal-area-law/README.md#proof-files) |
-| [4 · Short-range entanglement in 2D](2d-gibbs/README.md) | [Circuit question](2d-gibbs/README.md#the-precise-question) · [Negativity at a distance](2d-gibbs/README.md#negativity-at-a-distance) | [Restricted cases](2d-gibbs/thermal-circuits.pdf) · [Partial results and obstructions](2d-gibbs/noncommuting.pdf) |
+[Collections](#collections) · [Open questions](#open-questions) · [Publish a research note](#publish-a-research-note) · [How to contribute](#contribute-a-check)
 
-The qubit formalization covers 31 positive cells and six refutations. Six proposed refutations await verification. The mixing-time, area-law and 2D circuit manuscripts are analytical drafts for independent review.
+---
+
+## Collections
+
+| Collection | Core question | Main results | Proofs & sources |
+| --- | --- | --- | --- |
+| [1 · Equivalences and restrictions](equivalences/README.md) | Which dynamical and spatial properties imply one another, and which survive cutting down to open subcubes? | [Implication & inheritance tables](equivalences/gibbs-two-tables.pdf) · [Verification status](equivalences/gibbs-verification-status.pdf) | [Proofs](equivalences/gibbs-two-tables-proofs.pdf) · [LaTeX](equivalences/source/) · [Lean 4 project](equivalences/lean/) |
+| [2 · Mixing times by model](mixing-times/README.md) | How does worst-case Gibbs-sampler mixing time scale with system size across 2D and 3D spin models? | [Linked table PDF](mixing-times/Mixing-by-model-table.pdf) · [Model definitions](mixing-times/Mixing-by-model.pdf) | [Proofs & sources by model](mixing-times/README.md) |
+| [3 · Thermal and dynamical area laws](thermal-area-law/README.md) | How does mutual information and entanglement across a cut scale with inverse temperature, both at equilibrium and under dynamics? | [Square-root area law](thermal-area-law/square-root.pdf) · [Dynamical area laws](thermal-area-law/README.md#dynamical-area-laws) | [Proofs & LaTeX](thermal-area-law/README.md#proof-files) |
+| [4 · Short-range entanglement in 2D](2d-gibbs/README.md) | Can every 2D Gibbs state at fixed positive temperature be approximated by a mixture of shallow local unitary circuits? | [Circuit question](2d-gibbs/README.md#the-precise-question) · [Negativity at a distance](2d-gibbs/README.md#negativity-at-a-distance) | [Restricted cases](2d-gibbs/thermal-circuits.pdf) · [General noncommuting draft](2d-gibbs/noncommuting.pdf) |
+
+> [!NOTE]
+> **Verification status:** Only **Collection 1** includes formal proofs. Its Lean 4 qubit formalization machine-checks **31 positive table cells and 6 counterexamples** (including a full equivalence of six properties in 2D); **6 proposed counterexamples** remain analytical drafts awaiting review. All manuscripts in **Collections 2, 3, and 4** are analytical drafts open for independent review.
+
+---
 
 ## Open questions
 
-Choose a question below to work on. A counterexample, a proof for a special case or a precise gap in an argument can all help.
+Pick any question below to work on. A counterexample, a proof for a special case, a tighter bound, or a precise gap in a draft proof are all valuable contributions.
 
 ### Equivalences in three or more dimensions
 
-The five open cells in the [implication table](equivalences/README.md#implications) reduce to three questions. Let $\mathcal{F}$ be the original family of open cubes and $\mathcal{F}^{\square}$ the family obtained by including every open subcube and removing interactions that cross its boundary. For a system $S$, write $\lambda_S$ for the sampler gap and $\alpha_S$ for the modified logarithmic Sobolev inequality (MLSI) constant governing relative entropy decay.
+In two dimensions, six core dynamical and spatial properties of the exact on-site Chen–Kastoryano–Gilyén (CKG) Gibbs sampler are all Lean-proved equivalent and pass to every open subsquare. In dimensions $d \ge 3$, five cells of the [implication table](equivalences/README.md#implications) remain open and reduce to **three conjectures**.
 
-**1. Does a uniform spectral gap force uniform entropy decay?** On the original family, the proposed implication is
+**Setup:** Let $\mathcal{F}$ be a regular family of finite open cubes in $\mathbb{Z}^d$, and let $\mathcal{F}^{\square}$ be the enlarged family obtained by including every open subcube (removing interactions that cross its boundary and recomputing the Gibbs state and sampler). For each system $S$, let $\lambda_S$ be the CKG spectral gap and let $\alpha_S$ be the modified logarithmic Sobolev inequality (MLSI) constant governing exponential decay of relative entropy.
+
+**1. Global spectral gap ⇒ global MLSI?** Does a uniform spectral gap on the original cubes force uniform relative-entropy decay on those cubes?
 
 $$
 \inf_{S\in\mathcal{F}}\lambda_S \gt 0
@@ -27,9 +38,9 @@ $$
 \inf_{S\in\mathcal{F}}\alpha_S \gt 0.
 $$
 
-As a statement about *all* families, this is equivalent to asking whether rapid mixing implies a uniform MLSI. The [padding argument](equivalences/source/core.tex#L188-L201) explains why the two questions stand or fall together.
+As a universal statement over *all* regular families, this is equivalent to asking whether uniform rapid mixing implies a uniform MLSI; the [idle-qubit padding argument](equivalences/source/core.tex#L188-L201) shows the two questions stand or fall together.
 
-**2. Does the implication hold if every open restriction has a uniform gap?** Now both the hypothesis and the conclusion must hold across the larger family.
+**2. Local spectral gap ⇒ local MLSI?** Does the implication hold if the spectral gap is assumed uniformly across *every* open subcube?
 
 $$
 \inf_{S\in\mathcal{F}^{\square}}\lambda_S \gt 0
@@ -37,39 +48,44 @@ $$
 \inf_{S\in\mathcal{F}^{\square}}\alpha_S \gt 0.
 $$
 
-**3. Can robust clustering coexist with complex partition-function zeros arbitrarily close to the original system?** Seek a family with robust clustering on every open restriction, yet no uniform zero-free neighborhood on the original cubes. Such a family would refute both implications in row 11.
+**3. Can robust clustering coexist with nearby complex partition-function zeros?** Construct (or rule out) a family that satisfies robust exponential clustering on *every* open subcube in $\mathcal{F}^{\square}$, yet has no uniform complex zero-free neighborhood of the partition function on the original cubes $\mathcal{F}$. Such a family would refute both higher-dimensional implications in row 11 of the implication table.
 
-[Definitions and conjectures, pp. 2 and 6](equivalences/gibbs-two-tables.pdf#page=6) · [Planar result in Lean](equivalences/lean/Gibbs/Tables/Planar.lean) · [Submit an equivalence note](equivalences/notes/)
+**Start here:** [Definitions & conjectures, pp. 2 & 6](equivalences/gibbs-two-tables.pdf#page=6) · [Planar equivalence in Lean](equivalences/lean/Gibbs/Tables/Planar.lean) · [Collection 1 overview](equivalences/README.md) · [Submit an equivalence note](equivalences/notes/)
+
+---
 
 ### Mixing times by model
 
-Let $T_N=t_{\mathrm{mix}}(1/4)$ be the worst-case trace-distance mixing time for $N$ spins under the [sampler conventions](mixing-times/Mixing-by-model.pdf#page=2).
+Let $T_N = t_{\mathrm{mix}}(1/4)$ be the worst-case trace-distance mixing time for $N = L^d$ spins under the exact CKG sampler ([sampler conventions](mixing-times/Mixing-by-model.pdf#page=2)). Three sets of questions remain open across concrete 2D and 3D lattice models:
 
-**Critical dynamics.** How does mixing time grow at the critical temperature of the Shastry–Sutherland and four-spin chiral-tile models? The drafts give polynomial bounds. Does the limit defining $z$ exist, and what is its value for each model?
+#### Critical dynamics in 2D
+At the thermal critical point $\beta_c$ of both the Shastry–Sutherland dimer model and the tuned four-spin chiral-tile model, the drafts establish polynomial bounds ($cN \le T_N(\beta_c) \le N^C$). **Does the dynamical critical exponent $z$ exist, and what is its value for each model?**
 
 $$
 cN \le T_N(\beta_c) \le N^C,
 \qquad
-z=\lim_{L\to\infty}\frac{\log T_{L^2}(\beta_c)}{\log L}.
+z = \lim_{L\to\infty}\frac{\log T_{L^2}(\beta_c)}{\log L}.
 $$
 
-Here $z$ measures growth with side length $L$. See the [lower bound](mixing-times/proofs/Critical-mixing/Static-critical-point.pdf) and [upper bound](mixing-times/proofs/Critical-mixing/Critical-mixing-by-squares.pdf).
+Here $z$ measures growth with linear side length $L$. See the [lower bound](mixing-times/proofs/Critical-mixing/Static-critical-point.pdf) and [upper bound](mixing-times/proofs/Critical-mixing/Critical-mixing-by-squares.pdf).
 
-**Random Heisenberg exchange in 2D.** Here $p$ is the [probability of retaining each allowed bond](mixing-times/README.md#what-p-means). How often can a sample mix unusually slowly? For each law below, fix a sufficiently low positive temperature. For every $A \gt 0$, can we choose a constant $C$ so that the following bound holds for all sufficiently large $N$?
+#### Random Heisenberg exchange in 2D
+For random-bond Heisenberg models $H = \sum_{xy} J_{xy}\mathbf{S}_x \cdot \mathbf{S}_y$ on an open $L\times L$ square at fixed, sufficiently low positive temperature, **how often can a disorder realization mix unusually slowly?** Specifically, for each disorder law below and every $A \gt 0$, can one choose a constant $C$ such that for all sufficiently large $N$,
 
 $$
-\Pr\left(T_N \gt B_N\right) \le N^{-A}.
+\Pr\left(T_N \gt B_N\right) \le N^{-A}\ ?
 $$
 
-| Exchange law on the open square | Proposed upper bound $B_N$ |
-| --- | --- |
-| All nearest-neighbor bonds present, uniform exchange on $[-1,1]$ | $N^C$ |
-| All nearest-neighbor bonds present, independent fair signs of unit magnitude | $\exp(C\sqrt{\log N})$ |
-| [Four continuous laws](mixing-times/README.md#four-continuous-exchange-laws) above the covered dilution interval, $p \gt p_c(G)+\delta_\beta(G)$ | $\exp(C\sqrt{\log N})$ |
+| Exchange law on the open square | Proposed upper bound $B_N$ | Notes |
+| --- | --- | --- |
+| All nearest-neighbor bonds present, uniform $J_{xy} \in [-1,1]$ | $N^C$ | Implied by row 3 at $p=1$ |
+| All nearest-neighbor bonds present, fair $\pm 1$ signs | $\exp\left(C\sqrt{\log N}\right)$ | Discrete law; even a polynomial bound is open |
+| [Four continuous bond-diluted laws](mixing-times/README.md#four-continuous-exchange-laws) above the covered interval, $p \gt p_c(G)+\delta_\beta(G)$ | $\exp\left(C\sqrt{\log N}\right)$ | Covers nearest-neighbor $[-1,1]$, face-diagonal $[-1,1]$ or $[0,1]$, and range-2 $[0,1]$ |
 
-For the uniform signed nearest-neighbor law at full occupation, the third bound would imply the first. The fair-sign law is separate, and even a polynomial upper bound remains open there. [Precise targets](mixing-times/proofs/Source/sixopen.tex) · [Comparison of the bounds](mixing-times/notes/compare-heisenberg-bounds.md)
+Here $p$ is the [probability of retaining an allowed bond](mixing-times/README.md#what-p-means). See the [precise target inequalities](mixing-times/proofs/Source/sixopen.tex) and the [comparison between the two continuous-law targets](mixing-times/notes/compare-heisenberg-bounds.md).
 
-**Isotropic Heisenberg exchange in 3D.** Can one prove the [local chiral-order premise](mixing-times/dilution/source/live/premises.tex), or obtain matching lower bounds without it? The targets below should hold with probability tending to one.
+#### Isotropic Heisenberg exchange in 3D
+For random diluted 3D Heisenberg models, the upper bounds are drafted unconditionally, while the matching lower bounds currently assume an unproved [local chiral-order premise](mixing-times/dilution/source/live/premises.tex). **Can one prove that premise, or obtain the lower bounds below (with probability tending to one) without it?**
 
 $$
 T_N \ge
@@ -79,63 +95,86 @@ N^c & \text{range-two columnar dilution}.
 \end{cases}
 $$
 
-[Model assumptions](mixing-times/README.md#parameters-and-open-questions) · [Submit a mixing-time note](mixing-times/notes/)
+**Start here:** [Full model table & assumptions](mixing-times/README.md#parameters-and-open-questions) · [Submit a mixing-time note](mixing-times/notes/)
+
+---
 
 ### Thermal mutual information
 
-For a local Hamiltonian of strength at most $J$ on a finite lattice box, let $\sigma$ be its Gibbs state and let $a$ count cut edges. The [square-root area-law draft](thermal-area-law/square-root.pdf) gives
+For a local Hamiltonian $H$ of local strength at most $J$ on a finite lattice box in $\mathbb{Z}^D$, let $\sigma = e^{-\beta H}/\operatorname{Tr} e^{-\beta H}$ be its Gibbs state, let $b = \beta J$ be the dimensionless inverse temperature, and let $a$ count nearest-neighbor edges crossing a cut $A : A^c$. Improving on the classic $O(b)$ thermal area law at low temperature, the [square-root area-law draft](thermal-area-law/square-root.pdf) proves
 
 $$
-I(A:A^c)_\sigma\le K a\min(\beta J,\sqrt{\beta J}).
+I(A:A^c)_\sigma \le K a \min(b, \sqrt{b}).
 $$
 
-**Can the lower example match the upper bound?** Writing $b=\beta J$, the one-cut chains in [Theorem 3](thermal-area-law/square-root.tex#L68-L82) reach $c\sqrt b/\log^{3/2}(2+b)$ for large $b$. Can one reach $c\sqrt b$ with fixed local dimension and range?
+**Can the lower-bound construction match $\sqrt{b}$ without logarithmic loss?** On 1D chains with a single cut edge ($a = 1$), [Theorem 3](thermal-area-law/square-root.tex#L68-L82) achieves $I(A:A^c)_\sigma \ge c\sqrt{b}/\log^{3/2}(2+b)$ for large $b$. Can one reach $c\sqrt{b}$ with fixed local dimension and finite interaction range?
 
-[Entanglement, tensor representations and circuits](thermal-area-law/README.md#what-follows-from-the-proof) · [Submit a note](thermal-area-law/notes/)
+**Start here:** [Consequences for entanglement, MPS/MPOs & circuits](thermal-area-law/README.md#what-follows-from-the-proof) · [Submit an area-law note](thermal-area-law/notes/)
+
+---
 
 ### Dynamical area laws
 
-**How fast can a local probe spread through a thermal state?** Let $P$ be a local contraction, $P(t)=e^{itH}Pe^{-itH}$ and $X(t)=\sigma^{1/4}P(t)\sigma^{1/4}$. For a fixed cut, $D_\varepsilon$ is the minimum operator Schmidt rank at absolute Hilbert–Schmidt error $\varepsilon$. The [dynamics draft](thermal-area-law/dynamics.pdf#page=4) gives
+**Does the $\sqrt{b}$ low-temperature scaling survive real-time evolution?** Consider a local operator $P$ with $\lVert P \rVert \le 1$, its Heisenberg evolution $P(t) = e^{itH} P e^{-itH}$, and the thermally regularized probe $X(t) = \sigma^{1/4} P(t) \sigma^{1/4}$. Across a fixed cut of $a$ edges, let $D_\varepsilon(X(t))$ be the minimum operator Schmidt rank achieving absolute Hilbert–Schmidt error at most $\varepsilon$. With $b = \beta J$, the [dynamics draft](thermal-area-law/dynamics.pdf#page=4) proves
 
 $$
-\log D_\varepsilon(X(t))\le K_\varepsilon a\log(2+b)
-\left(\sqrt{1+b}+\frac{J|t|}{\sqrt{1+b}}\right).
+\log D_\varepsilon(X(t)) \le K_\varepsilon a \log(2+b)
+\left(\sqrt{1+b} + \frac{J|t|}{\sqrt{1+b}}\right).
 $$
 
-For $|t|\le c\beta$, this retains square-root scaling up to a logarithm. Is the long-time slope proportional to $1/\sqrt b$ up to logarithms, or can its temperature dependence be improved? A physical local quench can already exceed square-root scaling at $t=\beta$.
+For thermal times $|t| \le c\beta$, both terms stay $O_c(\sqrt{1+b})$ up to the logarithmic factor. By contrast, a **physical local quench** $e^{-itH} U \sigma U^\dagger e^{itH}$ can already exceed $\sqrt{b}$ scaling by $t = \beta$.
 
-[Probe growth](thermal-area-law/README.md#a-thermally-regularized-probe) · [Quench counterexamples](thermal-area-law/README.md#a-physical-local-quench) · [Sampler dynamics](thermal-area-law/README.md#a-gibbs-sampler-with-coherent-bath-records)
+**Open question on long-time growth:** Can the temperature prefactor $(1+b)^{-1/2}$ multiplying $J|t|$ be tightened to $(1+b)^{-\alpha}$? A counterexample rules out $\alpha \gt 3/4$ (even up to logs), leaving the range $1/2 \le \alpha \le 3/4$ open.
+
+**Start here:** [Regularized probes](thermal-area-law/README.md#a-thermally-regularized-probe) · [Quench counterexamples](thermal-area-law/README.md#a-physical-local-quench) · [Sampler bath dynamics](thermal-area-law/README.md#a-gibbs-sampler-with-coherent-bath-records)
+
+---
 
 ### Are 2D Gibbs states short-range entangled?
 
-Fix the temperature, site dimension, interaction range and local strength on an $L\times L$ square torus. **Can every Gibbs state, including those of noncommuting Hamiltonians, be approximated by a mixture of shallow pure circuits?**
+Fix a positive inverse temperature $\beta$, local site dimension $q$, interaction range $R$, and local interaction strength $J$ on an $L \times L$ square torus—with **no gap, symmetry, commutation, or clustering assumption**. **Can every 2D Gibbs state, including those of general noncommuting Hamiltonians, be approximated by a classical mixture of shallow local unitary circuits?**
 
-Let $D_\varepsilon$ be the smallest depth of nearest-neighbor unitary circuits on the original spins starting from a product state. Allow shared classical randomness and require global trace distance at most $\varepsilon$ after averaging. The [precise question](2d-gibbs/README.md#the-precise-question) is whether
-
-$$
-\sup_H D_\varepsilon(\rho_{\beta,L}(H))\le K[\log(L/\varepsilon)]^k.
-$$
-
-The [commuting draft](2d-gibbs/thermal-circuits.pdf) gives size-independent depth for restricted classes. In the general case, [Theorem 108](2d-gibbs/noncommuting/thermalpt.tex) bounds [logarithmic negativity](2d-gibbs/README.md#what-logarithmic-negativity-measures) between regions at distance $r$, with no restriction on their shape.
+Formally, let $D_\varepsilon(\rho)$ be the minimum depth of nearest-neighbor unitary circuits acting on the original spins from a product state (with unrestricted shared classical randomness, no ancillas, and no postselection) whose average output lies within global trace distance $\varepsilon$ of $\rho$. The [precise question](2d-gibbs/README.md#the-precise-question) asks whether there exist constants $K, k$ independent of $L$ and $H$ such that
 
 $$
-r\ge K\log^2(2L)
+\sup_H D_\varepsilon\left(\rho_{\beta,L}(H)\right) \le K\left[\log(L/\varepsilon)\right]^k
+$$
+
+(or even $o(L)$ at fixed $\varepsilon$).
+
+**What is known here.** For commuting Hamiltonians and restricted near-commuting classes, the [commuting draft](2d-gibbs/thermal-circuits.pdf) gives exact decompositions of size-independent depth. For general noncommuting Hamiltonians, [Theorem 108](2d-gibbs/noncommuting/thermalpt.tex) bounds [logarithmic negativity](2d-gibbs/README.md#what-logarithmic-negativity-measures) between any two regions $A, C$ at distance $r$, with no restriction on their shape:
+
+$$
+r \ge K\log^2(2L)
 \quad\Longrightarrow\quad
-\log\lVert\rho_{AC}^{\Gamma_C}\rVert_1\le K e^{-c\sqrt r}.
+\log\lVert\rho_{AC}^{\Gamma_C}\rVert_1 \le K e^{-c\sqrt{r}}.
 $$
 
-This leaves a global preparation problem. For example, the grid argument still needs a joint state on the unmeasured registers. Can we prepare it cheaply on average over the measurement outcomes?
+**Why the circuit question stays open.** Vanishing negativity between distant regions does not automatically produce a global shallow-circuit ensemble. In one attempted approach, measuring a thin spatial grid decouples the remaining regions into rectangles, leaving a correlated joint state on the unmeasured registers—**can that conditional state be prepared cheaply on average over the measurement outcomes?**
 
-[Where the proofs stopped](2d-gibbs/README.md#where-the-attempted-proofs-stopped) · [Negativity and its limits](2d-gibbs/README.md#negativity-at-a-distance) · [Submit a note](2d-gibbs/notes/)
+**Start here:** [Where the proofs stopped](2d-gibbs/README.md#where-the-attempted-proofs-stopped) · [Negativity and its limits](2d-gibbs/README.md#negativity-at-a-distance) · [Submit a 2D Gibbs note](2d-gibbs/notes/)
+
+---
 
 ## Publish a research note
 
-Anyone can publish a new Markdown note without waiting for approval. Add a file to the notes folder for any collection, open a pull request and post a comment containing only `/merge`. [See the filename rules and example](CONTRIBUTING.md). These notes are **unreviewed**. The command cannot change existing files.
+Anyone with a GitHub account can publish a new Markdown research note **without waiting for maintainer approval**:
+
+1. Add a new Markdown file directly inside one of the four `notes/` folders (`equivalences/notes/`, `mixing-times/notes/`, `thermal-area-law/notes/`, or `2d-gibbs/notes/`), leaving all existing files unchanged.
+2. Open a ready-for-review pull request against `main`.
+3. As the pull request author, post a standalone conversation comment containing only `/merge`.
+
+An automated workflow validates the filename and path, then squash-merges the note as an **unreviewed** community submission. It cannot modify existing files. See [CONTRIBUTING.md](CONTRIBUTING.md) for filename rules, the note template, and review standards.
 
 ## Contribute a check
 
-[Open a discussion](https://github.com/xiaotai-yang/open-math-physics/discussions) for a short calculation, [report a gap](https://github.com/xiaotai-yang/open-math-physics/issues/new/choose) or [submit a note](CONTRIBUTING.md) from your fork. Identify the exact cell, model or lemma you checked. A precise obstruction is welcome.
+- **Short calculation or idea:** [Open a GitHub Discussion](https://github.com/xiaotai-yang/open-math-physics/discussions).
+- **Specific flaw, gap, or task:** [Open an Issue](https://github.com/xiaotai-yang/open-math-physics/issues/new/choose) citing the exact table cell, model, theorem, or equation.
+- **New research note:** Publish directly via `/merge` ([instructions](CONTRIBUTING.md#publish-a-new-note-without-review)).
+- **Edits to existing proofs, tables, or Lean code:** Open a regular pull request for maintainer review.
 
-You can use your own AI assistant. No shared credentials or model subscription are required by this repository. Give your assistant the [agent instructions](AGENTS.md) and a focused task.
+### Using your own AI assistant
 
-> Read AGENTS.md and the equivalence tables. Focus on row 5 in dimensions at least three. Trace how the local proof uses open restrictions and isolate the first step that would require a new argument for the global case. Cite the exact theorem and draft a note for me to review before posting.
+You are welcome to use any AI assistant with your own account—no shared credentials or subscriptions are required. Point your assistant to [AGENTS.md](AGENTS.md) and give it a single, concrete step. For example:
+
+> Read `AGENTS.md` and the equivalence tables. Focus on row 5 in dimensions at least three. Trace how the local proof uses open restrictions and isolate the first step that would require a new argument for the global case. Cite the exact theorem and draft a note for me to review before posting.
