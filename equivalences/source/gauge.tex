@@ -1,49 +1,36 @@
-\chapterproof{gauge}{A remote change detected by a loop}{Examples \enspace/\enspace A gauge model}
-For $d\ge3$ this gives local $\C$ and failure of global $\B$, independently of the conjectures about zeros. Put a qubit at each edge midpoint of the cubical complex $[0,n]^3$, doubling coordinates to make them integral. Use the full side $[0,2n]$ in each axis and fix extra coordinates. Use
+\chapterproof{gauge}{Two gauge models in dimensions at least three}{Examples \enspace/\enspace Gauge models}
+\panel{The open box has $\C$ on all cuts but fails $\B$ globally. Constraining two faces gives $\Z$ on all cuts but destroys even ordinary clustering. Both statements hold at a fixed finite penalty $K$. The entry point is \texttt{Gibbs.Verified.gauge}.}
+
+\hstage{The same Hamiltonian with two choices of boundary}
+Double the grid coordinates. In three chosen directions put vertices at even coordinates, an edge qubit at the midpoint of each edge and a check at each plaquette center. There is an independent copy in each active slice of the remaining coordinates. Write $s$ for the bits, $L$ for the plaquette parity map and
 \[
-        D(s)=K\sum_p (ds)_p,\qquad (ds)_p=\sum_{e\in\partial p}s_e\pmod 2
+             D(s)=K|Ls|,\qquad (Ls)_p=\sum_{e\in\partial p}s_e\pmod2.
 \]
-with bits $s_e$, plaquettes $p$ and large fixed $K$. Add a small fixed transverse field as in \eqref{diag}. A plaquette survives a cut exactly when all its vertices do, by the extrema of the four midpoints. Along each axis count even coordinates in the cut. The resulting box has side lengths differing by at most one. All unused spins are idle. Bounded boxes cause no difficulty.
+An idle qubit is present at every unused site. In the second model set horizontal edge values on the two even end planes among $z=0,w$ to zero in the checks, leaving these qubits idle. Omit checks contained in either plane. In the open model no edge values are fixed.
 
-\key{Repair}A set $F$ of excited plaquettes is possible exactly when it has even parity at each cube. Indeed prescribe edges in one direction zero, solve on an initial transverse plane by integration along a coordinate, and propagate by the mixed plaquettes. Cube parity gives the remaining equations. Group plaquettes sharing a cube into connected components $f$. Each satisfies parity separately. There are at most $C^j$ components of size $j$ through a cell by walking a spanning tree.
+\key{Cuts}The original cube is $[0,w]^d$. The assigned set of a check at $p$ contains all $q$ within one step with $q_i=p_i$ whenever $p_i$ is even. Thus a cut retains an odd coordinate only with its two even neighbors. At an even coordinate it just retains the site. In each retained slice this is exactly a rectangular complex, with only the original constrained faces that survive. The range is two and the incident norm is at most $3^d K$. See \texttt{Gauge.energy}.
 
-Choose $b_f$ with $db_f=f$ within $C|f|$ of $f$. If $|f|$ is at least a small fixed fraction of the side, use the full box. Otherwise enclose $f$ with two steps of margin, clipped to the box. On each newly made face impose zero tangential edges. This is possible because any initial solution is flat there, and the new faces together form either a sphere or a connected surface without holes. Indeed at most one original face from each opposite pair is met. Thus the field there is a gradient. Subtract that gradient extended to the enclosure and extend the result by zero. This proves the claim. Conditional on $F$ in the diagonal reference the law is
-\[
-                s=\sum_{f\subset F} b_f+dg
-\]
-for independent fair vertex bits $g$, since every flat field on a box is a gradient.
+\key{The two positive statements}\jump{gaugeproof}{Appendix AA} proves the required uniform estimates. It uses the same local repairs on both boxes. The extra fact for $\C$ is that every perfectly flat edge field in the open model is a vertex gradient. The complex perturbations for $\Z$ and the Hermitian perturbations for $\C$ need not commute.
 
-\begin{minipage}[c]{.44\linewidth}
+\hstage{Read a defect-corrected bit}
+Take $w=2000n$, $n\ge1$, and join defects at distance at most 50. Except on an event of probability at most $|\Lambda|e^{-n}$, every component $P$ has fewer than $n$ sites. The \jump{gaugeprob}{probability proof} does not assume independent defects. Choose once and for all a correction $t_P$ with $Lt_P=P$ within $120|P|$ of each such component. Their sum over $\fb$ turns the observed configuration into a flat one.
+
+The corrected bits on any set $X$ are determined by the original bits in $X[221n]$ on this good event. A relevant component has a point within $120|P|$ of $X$, diameter at most $50|P|$, and a 50-step collar containing no further defect. Its checks use one more step. Thus two good extensions give identical corrections there. A test on the tube can use any good extension, with an arbitrary sign if none exists.
+
+
+\partproof{gaugecl}{What the two measurements see}
+Fix a slice with all other coordinates zero and take the full $xz$ rectangle at $y=0$. Summing the plaquette checks in the rectangle cancels each interior edge twice. The four boundary sums therefore add to zero for a flat field. In particular, the two vertical parities agree if both horizontal sums vanish. This is \texttt{Loop.stokes}.
+
 \input{loop-fig}
-\end{minipage}\hfill
-\begin{minipage}[c]{.535\linewidth}
-\key{Observation}Take a central horizontal square loop $L$ of side near $n/2$. Within distance $n/30$ read the complete flux components staying away from the edge of the tube. Measure
-\[
- (-1)^{\sum_{e\in L}(s_e+\sum_{f\ {\rm read}} b_f(e))}.
-\]
-By \eqref{diag} and component deletion, the probability of any $|f|\ge\eta n$ is at most $C n^3\sum_{j\ge\eta n} C^j e^{-(K-\epsilon)j}$. For small fixed $\eta$, otherwise all relevant repairs are read. A gradient sums to zero, so the mean tends to one.
-\end{minipage}
+\hstage{Open faces give a boundary-sensitive loop}
+Put $h=1000n+1$. Flip the vertical edge bits at $z=h$ with $x>h$ throughout the box. Exactly the $xz$ plaquettes centered at $x=z=h$ change parity. Write $u$ for the flip mask. Replacing $D(s)$ by $D(s+u)$ reverses only these preferences and sends an original sample $s$ to $s+u$ with the same weight. This is an allowed exterior change for the tube of width $221n$ about the four walls $x,z\in\{0,w\}$, with an additional buffer of $n$. Indeed every changed support is still disjoint from the buffer.
 
-Reverse one horizontal plaquette penalty in the center of each layer. This column is at distance $\Omega(n)$ from the tube and is even at each cube. It is $db$ for some $b$. The change is conjugation by the corresponding product of flips, preserving the transverse field. The tube fluxes stay fixed but the loop parity toggles, by summing $db$ on its spanning square. The mean therefore tends to minus one. This violates $\B$ for a joint region of fixed aspect.
+Use the sign $+1$ if the tube admits a good original extension and $-1$ otherwise. If good strings $s,t$ agreed there after shifting $t$, the local corrections would coincide on the walls. Indeed $Lu$ is absent on the enlarged tube used to identify each relevant component, so the known checks of $s$ and $t$ agree there. The sum of the two corrected strings would be flat and agree with $u$ on the walls. Its horizontal sums vanish, yet exactly one vertical parity is odd. This contradicts the rectangle identity.
 
-\partproof{gaugecl}{Clustering under arbitrary weak Hermitian perturbations}
-We need bounds on growing quantum tests. An expansion of the tests in matrix entries would lose a factor exponential in their size. Instead we give a positive ensemble for the perturbed state. Use \eqref{dyson}, with $V$ Hermitian and all extra sites included.
+Consequently the expectation changes by at least $2-4|\Lambda|e^{-n}$ for an operator of norm at most one. The observed set has diameter at most $2000n$. Taking the fixed aspect 2000 disproves $\B$.
 
-\key{Positivity}Write every nonzero $A_P=\eta_P(B_P-\one)$ with $\eta_P=2\|A_P\|$, so $\one/2\le B_P\le3\one/2$. Fix the selected $B_P$ terms. The remaining scalar terms sum to the gas with activities $-\eta_P$ restricted to labels compatible with these choices. Its log terms are $-c_g\le0$ as proved in \eqref{gas}, each retained exactly when the whole tuple is allowed. Use
-\[
- e^{-c_g\one_{\rm allowed}}=
-                 e^{-c_g}\big[1+(e^{c_g}-1)\one_{\rm blocked}\big].
-\]
-Drop the common constants. The optional factors have weights $\le2c_g$ and depend only on neighboring selected patches. Their absolute estimates follow from \eqref{gas}.
+\hstage{Two constrained faces give persistent covariance}
+The horizontal values on the top and bottom faces now vanish. Read the corrected vertical parity from each of the two bands of width $221n$ around $x=0,w$. On the good event the signs coincide and each is fair. Indeed flipping \emph{all} vertical bits at height $h$ leaves every check and every correction unchanged while reversing both parities. This pairs configurations of equal weight.
 
-Fix all exterior bits outside the disjoint operator supports of the chosen patches. Split the diagonal energy into its exterior part and $D_P$ meeting each patch. No term meets two. The block of the operator is, up to the exterior scalar, a product of $M_P=e^{-D_P/2}B_Pe^{-D_P/2}$. Expand each as the sum of outer products of $\sqrt{M_P}|s_P\rangle$. With the exterior basis vector the resulting products have squared weights
-\[
-            e^{-D(s)}\prod_{P\ {\rm selected}}\langle s|B_P|s\rangle .
-\]
-Normalized vectors use only the bits in their enlarged patches.
+With $\epsilon=|\Lambda|e^{-n}$ the absolute means are at most $2\epsilon$ and the mean product is at least $1-2\epsilon$. Thus the covariance exceeds $1/2$ once $\epsilon\le1/16$. The bands are more than $n$ apart. Even the product of both volumes times any fixed exponential decay tends to zero. This disproves ordinary clustering and hence $\C$.
 
-\key{Local dependence}Insert the vertex representation and average the diagonal factors over the independent bits, including unused spins. The factors involve disjoint groups. A patch of mass $m$ sees a flux component $f$ only within $C\min(m,|f|)$. The bound in $|f|$ follows from $b_f$. For the other bound, if $f$ is absent in a box of diameter $O(m)$ enclosing the patch, $b_f$ there is a gradient absorbed by shifting the vertex bits. Use a box clipped to the retained complex. The flux weights $e^{-K|f|}$, selected weights $\le3\eta_P/2$, and optional factors therefore give a positive measure factoring between connected components as in \eqref{gas}. Conditional on the selection, the vertex and idle bits are tilted independently in the disjoint input groups of the patches. Bits outside these groups stay independent and fair.
-
-\key{Two copies}In one copy or the union of two independent colored copies, deleting a specified connected component injectively bounds its probability by the product of its majorants. By \eqref{gas}, a component of mass $\ge l$ meeting $X$ costs $\le C|X|e^{-cl}$, also within distance proportional to its mass by polynomial growth. Diameters are linear in mass. The conditional mean of a contraction on $X$ has modulus at most one. At separation $r$ from $Y$ it can be computed from the object list in $X[r/4]$ except at cost $C|X|e^{-cr}$. Indeed omit patches and repairs of mass $\ge c_0 r$ for small $c_0$, after which every relevant bit, tilt and representative is local. A normalized patch vector and the adjacent edge bits use at most one patch input group and nearby free bits per site. At large separation the two tests therefore factor after averaging these bits, except when one patch reaches both neighborhoods. The same tail bound covers that event.
-
-For the resulting local means $a,b$ use $\frac12\EE[(a-a')(b-b')]$. Exchange colors on all components reaching $X[r/4]$. The product weight is unchanged and the sign reverses unless a component also reaches $Y[r/4]$. Such a component has mass $\Omega(r)$. The preceding bound, absorbing polynomial factors in $r$, proves $\C$ on every cut.

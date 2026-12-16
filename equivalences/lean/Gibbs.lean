@@ -68,6 +68,21 @@ import Gibbs.Potential.Width
 import Gibbs.Tiling.Theorem
 import Gibbs.Tables.Robust
 import Gibbs.Tables.Planar
+import Gibbs.Marked.Expansion
+import Gibbs.Polymer.Observations
+import Gibbs.Bicolor.Family
+import Gibbs.Gauge.Repair
+import Gibbs.Gauge.Family
+import Gibbs.Loop.Shared
+import Gibbs.Loop.Counterexamples
+import Gibbs.Merge.Perturbation
+import Gibbs.Circuit.Template
+import Gibbs.Tiles.Border
+import Gibbs.Seams.Join
+import Gibbs.Dilation.Uniform
+import Gibbs.Physical.Zeros
+import Gibbs.Terminals.Counterexample
+import Gibbs.Padding.Counterexample
 
 /-! # Exact Gibbs sampling on finite open cubes
 

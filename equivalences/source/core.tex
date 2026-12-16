@@ -13,7 +13,7 @@
 For the exact on-site CKG sampler, including noncommuting interactions. \textbf{Global} means uniform on the given family. \textbf{Local} includes every open-cube restriction. In the first table the planar column covers both choices. The precise hypotheses are on \jump{scope}{page 2}.
 
 \smallskip
-{\small\yes{general}\ Lean proof\hfill\noo{sheetmodel}\ Lean refutation\hfill\draftn{examples}\ Draft refutation\hfill\jump{conjectures}{Open 1--3 on page 6}}\par
+{\small\yes{general}\ Lean proof\hfill\noo{sheetmodel}\ Lean refutation\hfill\jump{conjectures}{Open 1--3 on page 6}}\par
 \smallskip
 \begingroup
 \renewcommand{\arraystretch}{1.25}
@@ -29,10 +29,10 @@ Rapid mixing $\Rightarrow$ MLSI & \yes{planar}&\pending{1}&\yes{localrapid}\\
 Spectral gap $\Rightarrow$ MLSI & \yes{planar}&\pending{1}&\pending{2}\\
 MLSI stability under weak perturbations & \same{stable}\\
 Boundary insensitivity $\Rightarrow$ robust clustering & \same{cutproof}\\
-Robust clustering $\Rightarrow$ boundary insensitivity & \yes{pressure}&\draftn{loopmodel}&\draftn{loopmodel}\\
+Robust clustering $\Rightarrow$ boundary insensitivity & \yes{pressure}&\noo{loopmodel}&\noo{loopmodel}\\
 Boundary insensitivity $\Rightarrow$ zero-freeness & \same{analytic}\\
 Robust clustering $\Rightarrow$ zero-freeness & \yes{analytic}&\pending{3}&\pending{3}\\
-Zero-freeness $\Rightarrow$ robust clustering & \draftn{planarwire}&\draftn{planarwire}&\draftn{planarwire}\\
+Zero-freeness $\Rightarrow$ robust clustering & \noo{planarwire}&\noo{roughmodel}&\noo{roughmodel}\\
 \bottomrule
 \end{tabular*}
 
@@ -46,7 +46,7 @@ Rapid mixing &\yes{inherit}&\noo{sheetmodel}\\
 MLSI &\yes{inherit}&\noo{sheetmodel}\\
 Boundary insensitivity &\yes{inherit}&\noo{sheetmodel}\\
 Robust clustering &\yes{inherit}&\noo{sheetmodel}\\
-Original zero-freeness &\draftn{endfields}&\noo{sheetmodel}\\
+Original zero-freeness &\noo{endfields}&\noo{sheetmodel}\\
 \bottomrule
 \end{tabular*}
 \endgroup
@@ -61,7 +61,7 @@ Original zero-freeness &\draftn{endfields}&\noo{sheetmodel}\\
 \]
 Each property passes to every open subsquare and implies weak zero-freeness. A gap on the original squares suffices.}
 
-\smallref{Select a mark to go to its argument. Lean checks 37 of the 43 proposals.\ifdefined\fullproof\quad\jump{proofmap}{Index of technical proofs}\else\quad The proof edition includes all technical appendices.\fi}
+\smallref{Select a mark to go to its argument. Lean checks all 43 proposals.\ifdefined\fullproof\quad\jump{proofmap}{Index of technical proofs}\else\quad The proof edition includes all technical appendices.\fi}
 
 \guide{scope}{Definitions and inputs}{01 \enspace / \enspace SCOPE}
 Fix a spatial dimension $d$ and $0<\beta<\infty$. Use qubits on finite open cubes $\Lambda\subset\ZZ^d$. For $D=\beta H=\sum_XD_X$ take a uniform finite range and $\normloc D=\sup_x\sum_{X\ni x}\|D_X\|\le J$. Use maximum distance, $N=|\Lambda|$, $Z(D)=\tr e^{-D}$, $\rho_D=e^{-D}/Z(D)$. Scalars may be dropped. Interactions may be inhomogeneous, many-body and noncommuting.
@@ -160,27 +160,21 @@ This proves $\C\Rightarrow\B$ in \texttt{Robust.planar\_boundary}. The exchange 
 In every dimension, $\B\Rightarrow\Z$ by \auxref{complex}{Appendix C}. The proof maximizes an unnormalized test of $e^{-(D+W)/2}$ with a penalty for its spatial support. An estimate for a single imaginary-time insertion controls the local energy. The truncated preparation and the quadratic bound from \auxref{factor}{Appendices N--O} then remove every counted site, leaving $|Z(D+W)|>0$. In the plane, $\C\Rightarrow\B$ gives $\C\Rightarrow\Z$ as well. The higher-dimensional case is \jump{conj3}{open}.
 
 \guide{examples}{Three constructions for the negative entries}{04 \enspace / \enspace COUNTEREXAMPLES}
-All three examples have uniformly bounded range and strength. They permit a fixed positive transverse field on constrained spins. In proving a neighborhood statement we choose that field first, then for each prescribed further range choose a permissible perturbation size. \auxref{tools}{Appendix D proves the two estimates used in all the examples.}
+All examples have uniformly bounded interaction range and strength. The counterexamples are diagonal. Their positive hypotheses allow the full noncommuting perturbations specified on \jump{scope}{page 2}.
 
 \goal{sheetmodel}\hstage{An exposed Ising plane \quad $d\ge3$}
-For each bond $ij$ of a square below a cut, put a private spin $a$ above the cut. In the diagonal reference,
-\[
-   e^{Js_i s_j}\sum_{a=\pm1} e^{\kappa a(s_i-s_j)}
-         =2e^J\qquad\text{when}\quad\cosh(2\kappa)=e^{2J}.
-\]
-Tracing the auxiliaries cancels every bond and gives exact boundary screening beyond a bounded radius. Stability handles a small nonzero transverse field. The full samples therefore have all six properties in Table 2.
+Use a disagreement penalty on each bond below a cut. Assign its negative to a larger set that includes a site just above the cut. The two terms cancel on the original cube, so all six properties in Table 2 hold. The cut deletes the canceling terms. It leaves a low-temperature Ising square with large magnetization fluctuations. These contradict clustering and a common zero-free disk. A gap would imply clustering, so the dynamical properties also fail. See the checked proof in \auxref{vflat}{Appendix V}. \auxref{sheet}{Appendix E} gives an alternative with auxiliary spins that enter the energy explicitly.
 
-The cut deletes every auxiliary. For the exposed $n$ by $n$ square at large $J$, the variance of the magnetization is of order $n^4$. This contradicts clustering. A gap would imply clustering by \auxref{parentloc}{Appendix I}. Thus rapid mixing and MLSI also fail. The log partition function has curvature of order $n^4$ in a uniform field, while a common zero-free disk would give $O(n^2)$. \auxref{sheet}{Appendix E} gives this construction. \auxref{vflat}{Appendix V} gives a Lean-verified example for all six failures using the specified supports.
+\goal{loopmodel}\hstage{A loop detects a remote change \quad $d\ge3$}
+Penalize odd plaquette parity for edge spins in an open box. Small connected groups of defects can be repaired locally. The parity around a rectangle distinguishes the original system from one with a reversed column of plaquette terms, even though the change is far from the observation. Thus $\B$ fails. A positive expansion proves $\C$ on every open restriction, including for arbitrary quantum tests.
 
-\goal{loopmodel}\hstage{A loop surrounding a distant change \quad $d\ge3$}
-Penalize odd plaquette parity for edge spins in an open three-dimensional box. Small connected defects admit local repairs. A loop measurement corrected using its surrounding tube reads $+1$ with high probability. Reversing the preference on a column of plaquettes through the hole changes this sign while leaving every local repair in the tube unchanged. The change is far from the observed region, so $\B$ fails.
+\goal{roughmodel}\hstage{A shared bit invisible to weak fields \quad $d\ge3$}
+Constrain the horizontal edges on the top and bottom faces to be zero by omitting them from the checks. Two distant vertical paths can now read the same fair bit after correction. Their covariance stays bounded away from zero. Yet a finite expansion gives $\Z$ on all cuts. See \auxref{gauge}{Appendix F} for both models and \auxref{gaugeproof}{Appendix AA} for the perturbation arguments. In Lean see \texttt{Verified.gauge}.
 
-A positive expansion controls arbitrary quantum tests under weak Hermitian perturbations, even on every open restriction. This gives $\C$ with both quantifiers. \auxref{gauge}{Appendix F} establishes the two negative entries without a conjecture about $\Z$.
+\goal{planarwire}\hstage{The planar counterexamples \quad $d=2$}
+A planar array has $\Z$ on every cut, but the two ends read a common bit. Their sign observables have covariance at least $1/2$ at arbitrarily large separation. Thus $\Z\Rightarrow\C$ fails even locally.
 
-\goal{planarwire}\hstage{Two ends that read the same bit \quad $d\ge2$}
-A planar array encodes one bit in many rows of parity shares. Two repair properties, one for failed equations and one for characters of the spins, give a convergent log expansion for arbitrary weak complex interactions on every cut. Yet two distant growing regions can correct their readings and recover the same fair bit. Thus even local $\Z$ does not imply global $\C$. The array embeds in every higher dimension.
-
-\goal{endfields}\key{Losing $\Z$ on a planar cut}Prescribe compatible or incompatible terminal words, then add exterior auxiliary spins canceling the terminal fields in the diagonal reference. The full systems retain $\Z$. On the cuts, the log ratio of the two partition functions is tiny at weak fields and large at a fixed strong field. A common zero-free neighborhood along the interval would propagate the first estimate to the other end by the three-circles theorem. This contradicts the second estimate. \auxref{wire}{Appendix G proves both uses of the array.}
+\goal{endfields}\key{Losing $\Z$ under restriction}Add terminal fields and put the negative of each on a pair containing an extra site. Removing one layer exposes the fields. Two reports have a likelihood ratio greater than two. A common zero-free neighborhood would bound it by two. See \auxref{wire}{Appendix G} and \texttt{Verified.planar\_zero\_local}.
 
 \guide{conjectures}{Five open cells, three conjectures}{05 \enspace / \enspace HIGHER DIMENSIONS}
 Fix $d\ge3$. The five open entries in Table~1 reduce to the three statements below. The first two predict implications. The third predicts a counterexample.

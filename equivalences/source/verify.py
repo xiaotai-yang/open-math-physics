@@ -7,21 +7,17 @@ expected = [
     ["loop"]*3, ["loop"]*3, ["mix"]*3, ["gap"]*3,
     ["planar", "conj1", "localrapid"], ["planar", "conj1", "conj2"],
     ["stable"]*3, ["cutproof"]*3, ["pressure","loopmodel","loopmodel"],
-    ["analytic"]*3, ["analytic","conj3","conj3"], ["planarwire"]*3,
+    ["analytic"]*3, ["analytic","conj3","conj3"], ["planarwire","roughmodel","roughmodel"],
 ] + [["inherit","sheetmodel"] for _ in range(5)] + [["endfields","sheetmodel"]]
-OPEN,NEG="conj",{"loopmodel","sheetmodel","planarwire","endfields"}
-# Positive and negative cells still awaiting full formal verification, zero-based.
-proposed={25,26,33,34,35,46}
+OPEN,NEG="conj",{"loopmodel","roughmodel","sheetmodel","planarwire","endfields"}
 def mark(name,i):
-    if i in proposed:
-        return "−" if name in NEG else "+"
     if name.startswith(OPEN):
         return 'Open '+name[-1]
     return '×' if name in NEG else '✓'
 
 def index_links(doc):
-    targets="exchange plane complex tools sheet gauge wire inheritance sampler recovery equilibrium planargap grid correct factor entropy gradient lift transport elementary finitevelocity vflat direct upgrade closure calculus".split()
-    starts=[7,10,14,20,22,23,25,33,37,42,46,49,53,56,60,63,66,69,72,76,81,84,87,88,92,101,len(doc)]
+    targets="exchange plane complex tools sheet gauge wire inheritance sampler recovery equilibrium planargap grid correct factor entropy gradient lift transport elementary finitevelocity vflat direct upgrade closure calculus gaugeproof".split()
+    starts=[7,10,14,20,22,23,25,33,37,42,46,49,53,56,60,63,66,69,72,76,81,84,87,88,92,101,105,len(doc)]
     page=doc[-1]
     entries=[link for link in page.get_links() if link.get("nameddest") in targets]
     assert len(entries)==3*len(targets)
@@ -30,13 +26,13 @@ def index_links(doc):
     for i,dest in enumerate(targets):
         rows=entries[3*i:3*i+3]
         first,last=starts[i],starts[i+1]-1
-        letter=chr(ord("A")+i)
+        letter=chr(ord("A")+i) if i<26 else "AA"
         span=str(first) if first==last else f"{first}–{last}"
         assert all(x["page"]+1==first and x["nameddest"]==dest for x in rows)
         assert page.get_textbox(rows[0]["from"]+(-2,-2,2,2)).strip()==letter
         assert page.get_textbox(rows[2]["from"]+(-2,-2,2,2)).strip()==span
         assert heads[i][2]==first and heads[i][1].startswith(letter+" ")
-    print("All 26 entries in the proof index agree with the appendix bookmarks and page ranges.")
+    print("All 27 entries in the proof index agree with the appendix bookmarks and page ranges.")
 
 def verify(name):
     file = HERE / (name+".pdf")
@@ -58,7 +54,7 @@ def verify(name):
             assert mark(x['nameddest'],k) in t,(k,t,x)
         assert [mark(x,i)[0] for i,x in enumerate(names)].count("O")==5
         symbols=[mark(x,i) for i,x in enumerate(names)]
-        assert [symbols.count(s) for s in ('✓','×','+','−')]==[31,6,0,6]
+        assert [symbols.count(s) for s in ('✓','×','+','−')]==[31,12,0,0]
         n=0
         for page in doc:
             raw=page.get_text()
@@ -75,7 +71,7 @@ def verify(name):
                 assert 25<y0<=y1<page.rect.height-24
                 if y0<775:
                     assert y1<790,(page.number,y1)
-        assert len(doc)==(6 if name=='tables' else 105),len(doc)
+        assert len(doc)==(6 if name=='tables' else 114),len(doc)
         toc=doc.get_toc()
         assert all(1<=x[2]<=len(doc) for x in toc)
         if name=="full":
