@@ -5,7 +5,7 @@
 At fixed positive temperature, **can every two-dimensional Gibbs state—including those of arbitrary noncommuting local Hamiltonians—be approximated by a classical mixture of shallow local unitary circuits?**
 
 > [!NOTE]
-> **Status — Open in this project.** The manuscripts here establish exact size-independent depth decompositions for restricted (commuting and near-commuting) classes, prove strong entanglement-at-a-distance bounds for general noncommuting Hamiltonians, and identify an obstruction to a natural shortcut. Global shallow circuit preparation for arbitrary noncommuting 2D interactions remains open. All drafts await independent verification (there is no Lean formalization here).
+> **Status — Open in this project.** Shallow circuit preparation for arbitrary noncommuting 2D Hamiltonians remains open. The drafts await independent verification and have no Lean formalization.
 
 ---
 
@@ -17,7 +17,7 @@ Take an $L \times L$ periodic square torus with fixed local site dimension $q$. 
 **No extra assumptions** are placed on $H$—no spectral gap, symmetry, commutation, or correlation-decay hypothesis.
 
 ### Circuit model and depth $D_\varepsilon(\rho)$
-Let $D_\varepsilon(\rho)$ be the minimum circuit depth $h$ for which there exists a probability distribution $\{p_z\}$ over circuits $\{U_z\}$ such that
+Let $D_\varepsilon(\rho)$ be the minimum circuit depth $h$ for which there exists a probability distribution $\lbrace p_z\rbrace$ over circuits $\lbrace U_z\rbrace$ such that
 
 $$
 \frac{1}{2}\left\lVert \rho - \sum_z p_z U_z \Omega U_z^\dagger \right\rVert_1 \le \varepsilon,
@@ -44,11 +44,10 @@ $$
 
 ## What the drafts establish in restricted cases
 
-| Class of 2D Hamiltonians | Drafted depth bound | Reference & remarks |
-| --- | --- | --- |
-| **Classical (diagonal in a product basis)** | Exact depth $D_0 = 1$ | Sample a classical spin configuration from the Gibbs distribution and apply one layer of on-site rotations. Long-range classical correlations coexist with depth $1$. |
-| **Commuting, small pairwise commutators, or weak noncommuting perturbations** | Exact depth $D_0$ independent of $L$ | [Theorem 1, p. 1](thermal-circuits.pdf#page=1) & [hypotheses](thermal-circuits/front.tex). Depth is doubly exponential in $1 + \beta J$ in general, and singly exponential for the commuting Pauli class. |
-| **Commuting toric-code family (temperature scaling)** | Worst-case depth over $L$ grows exponentially as $\beta \to \infty$ | [Theorem 10, p. 14](thermal-circuits.pdf#page=14). Explains why $\beta$ must be held fixed; leaves the fixed-temperature question open. |
+[Theorem 1](thermal-circuits.pdf#page=1) gives exact decompositions with depth independent of system size under the [stated assumptions](thermal-circuits/front.tex#L35-L65) for two classes.
+
+- Almost-commuting Hamiltonians
+- Weak noncommuting perturbations of commuting Hamiltonians
 
 ---
 
@@ -88,7 +87,7 @@ E_N(A:C) = \ln\lVert \rho_{AC}^{\Gamma_C} \rVert_1
 = \ln\left(1 + 2\sum_{\lambda_j \lt 0} |\lambda_j|\right),
 $$
 
-where the trace norm is the sum of absolute eigenvalues and $\mathcal{N} = \sum_{\lambda_j \lt 0} |\lambda_j|$ is the ordinary negativity ($E_N = \ln(1 + 2\mathcal{N})$). We use natural logarithms ([Vidal and Werner, eqs. (1)–(2)](https://arxiv.org/abs/quant-ph/0102117) use base $2$).
+where the trace norm is the sum of absolute eigenvalues and $\mathcal{N} = \sum_{\lambda_j \lt 0} |\lambda_j|$ is the ordinary negativity, so $E_N = \ln(1 + 2\mathcal{N})$. We use natural logarithms ([Vidal and Werner, eqs. (1)–(2)](https://arxiv.org/abs/quant-ph/0102117) use base $2$).
 
 - **Example (Bell pair vs. classical mixture):** For the Bell state $(|00\rangle + |11\rangle)/\sqrt{2}$, the eigenvalues of $\rho^{\Gamma_C}$ are $(1/2, 1/2, 1/2, -1/2)$, giving $E_N = \ln 2$. By contrast, the classical 50/50 mixture of $|00\rangle\langle 00|$ and $|11\rangle\langle 11|$ has identical computational-basis correlations, yet $\rho^{\Gamma_C} \succeq 0$ and $E_N = 0$.
 - **What $E_N$ does and doesn't certify:** Every separable state satisfies $\rho^{\Gamma_C} \succeq 0$ (transposing one factor of each product state preserves positivity), so $E_N \gt 0$ certifies entanglement. However, $E_N = 0$ only guarantees positive partial transpose (PPT)—[PPT-entangled states exist](https://arxiv.org/abs/quant-ph/9703004).
@@ -113,7 +112,7 @@ $$
 \left\lVert \rho_{AC}^{\Gamma_C} - \nu_{A\bar C} \right\rVert_1 \le K e^{-c\sqrt{r}}.
 $$
 
-Since $\nu_{A\bar C}$ is a state, the triangle inequality and $\log(1+x) \le x$ yield the negativity bound. *(An earlier bound, [Theorem 105](noncommuting/crossnorm.tex), placed the partial transpose on $\nu$ instead; because partial transposition can enlarge trace norm, moving it requires the separate proof of [Theorem 108](noncommuting/thermalpt.tex).)*
+Since $\nu_{A\bar C}$ is a state, the triangle inequality and $\log(1+x) \le x$ yield the negativity bound. An earlier bound, [Theorem 105](noncommuting/crossnorm.tex), placed the partial transpose on $\nu$ instead. Because partial transposition can enlarge trace norm, moving it requires the separate proof of [Theorem 108](noncommuting/thermalpt.tex).
 
 #### 2. PPT-bounded tests at linear perimeter
 
@@ -131,7 +130,7 @@ This controls all bounded measurements on $A \cup C$, though a global circuit en
 
 ### Why this leaves the circuit question open
 
-If a state admits an exact depth-$h$ pure-circuit mixture, then whenever $r \gt 2h$ the backward light cones of $A$ and $C$ are disjoint: every branch has a product marginal on $A \cup C$, so the averaged marginal $\rho_{AC}$ is separable (or within trace distance $\varepsilon$ of separable at global error $\varepsilon$). Going in reverse—from small negativity to a global shallow-circuit decomposition—does not follow automatically.
+If a state admits an exact mixture of pure circuits of depth $h$, then whenever $r \gt 2h$ the backward light cones of $A$ and $C$ are disjoint: every branch has a product marginal on $A \cup C$, so the averaged marginal $\rho_{AC}$ is separable (or within trace distance $\varepsilon$ of separable at global error $\varepsilon$). Going in reverse—from small negativity to a global shallow-circuit decomposition—does not follow automatically.
 
 **Sanity check (the pure GHZ state):** For $(|0\cdots 0\rangle + |1\cdots 1\rangle)/\sqrt{2}$, tracing out even a single spin leaves a classical mixture on the rest, so *every* separated pair of regions has $E_N = 0$. Yet an exact pure-state decomposition of a pure projector must put that same vector in every branch, and its long-range correlations force linear circuit depth by the light-cone bound. *(The pure GHZ state lies outside the finite-temperature Gibbs family, but cleanly illustrates why vanishing negativity at a distance alone cannot imply shallow global preparation.)*
 
