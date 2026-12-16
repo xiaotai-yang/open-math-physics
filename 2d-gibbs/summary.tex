@@ -1,0 +1,180 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tabularx,enumitem,microtype,xcolor,fancyhdr,hyperref}
+\usepackage[left=17mm,right=17mm,top=17mm,bottom=17mm,headheight=13pt,headsep=7pt,footskip=16pt]{geometry}
+
+\definecolor{ink}{HTML}{153047}
+\definecolor{sea}{HTML}{00635D}
+\definecolor{navy}{HTML}{224F83}
+\definecolor{rust}{HTML}{98341E}
+\definecolor{amber}{HTML}{8E5300}
+\definecolor{fog}{HTML}{E7F4F1}
+\definecolor{sand}{HTML}{FFF4DC}
+\definecolor{slate}{HTML}{455B70}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=sea,
+  urlcolor=navy,
+  pdftitle={Short-range entanglement in 2D Gibbs states — Two-page summary},
+  pdfauthor={Open Mathematical Physics}
+}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}Short-range entanglement in 2D Gibbs states}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}Collection 4 summary \enspace/\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Analytical research drafts awaiting independent verification}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}Summary\enspace{\color{sea}/}\enspace\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.8pt plus 0.3pt minus 0.2pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+\linespread{1.02}
+\setlist{leftmargin=1.3em,topsep=1.5pt,itemsep=1.5pt,parsep=0pt}
+
+\newcommand{\tagline}[1]{{\footnotesize\sffamily\bfseries\color{sea}#1}}
+\newcommand{\secbar}[1]{\par\addvspace{5pt}{\normalsize\sffamily\bfseries\color{ink}#1}\par\nobreak\vspace{1pt}}
+\newcommand{\panel}[2][fog]{\par\smallskip\begingroup\setlength{\fboxsep}{6pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\begin{document}
+
+% ==================== PAGE 1 ====================
+\tagline{OPEN MATHEMATICAL PHYSICS \enspace/\enspace COLLECTION 4 SUMMARY}\par\vspace{1pt}
+{\Large\sffamily\bfseries\color{ink}Are all 2D Gibbs states short-range entangled?\par}
+
+\panel[fog]{%
+  \textbf{\color{ink}Core question}\hfill\textbf{\color{amber}Open problem / Analytical drafts}\par\vspace{2pt}
+  At fixed positive temperature, can every 2D Gibbs state---including those of arbitrary noncommuting local Hamiltonians---be approximated by a mixture of shallow local unitary circuits?\par\vspace{2pt}
+  {\footnotesize Shallow global preparation for general noncommuting 2D Hamiltonians remains open. All drafts await independent verification (no Lean formalization). Full proofs live in \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/2d-gibbs/thermal-circuits.pdf}{\texttt{thermal-circuits.pdf}} (20 pp.) and \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/2d-gibbs/noncommuting.pdf}{\texttt{noncommuting.pdf}} (305 pp.).}%
+}
+
+\secbar{1 \quad The precise circuit-depth question}
+
+Take an $L\times L$ periodic square torus with fixed local site dimension $q$, interaction range $R$, local strength bound $J$, and fixed inverse temperature $0\le\beta<\infty$, with \textbf{no gap, symmetry, commutation, or clustering assumption}:
+\[
+  H = \sum_X h_X,\quad \diam(X)\le R,\quad \sup_x\sum_{X\ni x}\norm{h_X}\le J,
+  \qquad
+  \rho_{\beta,L}(H) = \frac{e^{-\beta H}}{\Tr(e^{-\beta H})}.
+\]
+Starting every branch from $\Omega=(|0\rangle\langle 0|)^{\otimes L^2}$, sample a circuit $U_z$ with probability $p_z$ (unrestricted shared classical randomness) using at most $h$ layers of disjoint single-site and nearest-neighbor two-site unitaries on the original $L^2$ spins---\textbf{no ancillas, discards, or postselection}. Let $D_\varepsilon(\rho)$ be the minimum depth $h$ such that the averaged output $\widetilde{\rho}=\sum_z p_z U_z\Omega U_z^\dagger$ satisfies $\frac12\norm{\rho-\widetilde{\rho}}_1\le\varepsilon$.
+\begin{itemize}
+\item \textbf{Main target (polylogarithmic depth):} Do there exist constants $K,k$ depending only on $(q,R,J,\beta)$ such that
+\[
+  \sup_H D_\varepsilon\bigl(\rho_{\beta,L}(H)\bigr) \le K\left[\log\left(\frac{L}{\varepsilon}\right)\right]^k
+  \qquad\text{for all } L\ge 2,\ 0<\varepsilon<1/2\ ?
+\]
+\item \textbf{Weaker target:} At fixed accuracy $\varepsilon$, can one at least show $\sup_H D_\varepsilon(\rho_{\beta,L}(H)) = o(L)$?
+\end{itemize}
+
+\secbar{2 \quad Restricted classes with size-independent depth (\texttt{thermal-circuits.pdf}, 20 pp.)}
+
+Theorem~1 proves exact ($D_0$) decompositions of depth independent of $L$ (doubly exponential in $1+\beta J$ generally; singly exponential for commuting Pauli checks) for two Hamiltonian classes under the hypotheses in \texttt{thermal-circuits/front.tex}:
+\begin{itemize}
+\item \textbf{Almost-commuting Hamiltonians} (sufficiently small pairwise commutators $\max_{i,j}\norm{[k_i,k_j]}\le\delta_*(b)$, including all commuting Hamiltonians);
+\item \textbf{Weak noncommuting perturbations of commuting Hamiltonians} ($\norm{V}_{\mathrm{loc}}\le e^{-cb}$).
+\end{itemize}
+Theorem~10 gives a commuting toric-code family whose worst depth over $L$ grows exponentially as $\beta\to\infty$, showing why $\beta$ must be held fixed.
+
+\secbar{3 \quad Four attempted routes for general noncommuting interactions (\texttt{noncommuting.pdf})}
+
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Approach} & \textbf{Progress in \texttt{noncommuting.pdf}} & \textbf{Missing step} \\
+\midrule
+Buffer recovery &
+Thm.~46 (p.~93) bounds conditional mutual information $I(A:C\mid B)$ for any full partition. &
+Recovery uses the full buffer from a correlated marginal; how to prepare that input and realize recovery via shallow pure branches? \\
+Rotated thin grid &
+Thm.~124 (p.~276) reduces preparation to a joint pure state on $O(L^2/E)$ unmeasured sites ($E=\log(L/\varepsilon)$). &
+Preparing the conditional joint state is open: couplings to measured grid spins can correlate distant rectangles. \\
+Channel conversion &
+Thm.~125 (p.~279) converts bounded-storage channel preparations into layers of block unitaries. &
+Assumes channel preparation exists; synthesizing log-diameter block unitaries from 2-site gates can be costly. \\
+Disjoint thermal filters &
+Thm.~131 (p.~290) confines remaining filters to small cells. &
+Inputs cross cell boundaries; branch normalization is global (volume-dependent success probability); depth exceeds polylog. \\
+\bottomrule
+\end{tabularx}}
+
+\panel[sand]{%
+  {\footnotesize\textbf{\color{ink}Obstruction \& concrete next step.}\enspace
+  \textbf{Theorem 133 (p.~299)} builds full-rank states from two layers of locally invertible factors that still decode a Bell pair at distance $\Theta(L)$, ruling out proofs based on local invertibility alone (though these states stay a positive trace distance from the Gibbs family). \textbf{Next sub-question (\texttt{beyond.tex}):} In the grid reduction, can one prepare the conditional states on unmeasured sites to small \emph{mean} trace distance $\sum_x p_x\delta_x$ over measurement outcomes while keeping every retained branch shallow?}%
+}
+
+\clearpage
+
+% ==================== PAGE 2 ====================
+\tagline{ENTANGLEMENT AT A DISTANCE \enspace/\enspace GENERAL NONCOMMUTING INTERACTIONS}\par\vspace{1pt}
+{\Large\sffamily\bfseries\color{ink}Negativity decay, separability, and its limits\par}
+
+\vspace{1pt}
+Let $A,C$ be disjoint regions at distance $r=\dist(A,C)$, let $\rho_{AC}=\Tr_{(AC)^c}(\rho)$ be the reduced Gibbs state, and let $\Gamma_C$ denote partial transposition on $C$. Whereas Collection~3 bounds correlations across an adjacent cut, here we ask whether \textbf{quantum entanglement survives between separated regions}, even when their boundaries are arbitrarily long.
+
+\secbar{4 \quad What logarithmic negativity measures}
+
+In a product basis, partial transpose swaps the $C$ indices while fixing the $A$ indices:
+\[
+  \langle i,\mu\mid \rho_{AC}^{\Gamma_C}\mid j,\nu\rangle
+  = \langle i,\nu\mid \rho_{AC}\mid j,\mu\rangle,
+  \qquad
+  E_N(A:C) = \ln\norm{\rho_{AC}^{\Gamma_C}}_1 = \ln\bigl(1 + 2\mathcal N(A:C)\bigr),
+\]
+where $\rho_{AC}^{\Gamma_C}$ is Hermitian with trace $1$, $\mathcal N(A:C)=\sum_{\lambda_j<0}|\lambda_j|$ sums the magnitudes of its negative eigenvalues, and $E_N$ is the \textbf{logarithmic negativity} (natural log; Vidal--Werner use base $2$).
+
+{\small\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xcc@{}}
+\toprule
+\textbf{Two-qubit example} & \textbf{State} & \textbf{Eigenvalues of $\rho^{\Gamma_C}$} & \textbf{$E_N$} \\
+\midrule
+Bell pair & $|\Phi^+\rangle = (|00\rangle+|11\rangle)/\sqrt{2}$ & $\tfrac12,\ \tfrac12,\ \tfrac12,\ -\tfrac12$ & $\ln 2$ \\
+Classical mixture & $\rho_{\mathrm{mix}}=\tfrac12(|00\rangle\langle 00|+|11\rangle\langle 11|)$ & $\tfrac12,\ \tfrac12,\ 0,\ 0$ & $0$ \\
+\bottomrule
+\end{tabularx}}
+{\footnotesize Every separable state has $\rho^{\Gamma_C}\succeq 0$, so $E_N>0$ certifies entanglement. Conversely, $E_N=0$ only certifies positive partial transpose (PPT); PPT-entangled states exist.}
+
+\secbar{5 \quad Separation bounds for arbitrary noncommuting 2D Gibbs states (\texttt{noncommuting.pdf})}
+
+At fixed $(q,R,\beta J)$, the general draft proves three progressively stronger separation estimates depending on the geometry of $A$ and $C$:
+
+\begin{enumerate}
+\item \textbf{Shape-independent logarithmic negativity decay (Theorem 108, p.~249, eq.~(434)).} For \emph{arbitrary} shapes of $A$ and $C$,
+\[
+  r \ge K\log^2(2L)
+  \quad\Longrightarrow\quad
+  E_N(A:C) = \ln\norm{\rho_{AC}^{\Gamma_C}}_1 \le K e^{-c\sqrt{r}}.
+\]
+Separation $K_M\log^2(L/\varepsilon)$ makes $E_N(A:C)\le(\varepsilon/L)^M$ for any fixed $M>0$. The proof establishes a stronger trace-norm bound against an actual density matrix $\nu_{A\bar C}$ (the marginal on $A$ and the purifying copy of $C$ in the canonical purification):
+\[
+  \norm{\rho_{AC}^{\Gamma_C} - \nu_{A\bar C}}_1 \le K e^{-c\sqrt{r}}.
+\]
+Since $\nu_{A\bar C}\succeq 0$ has trace $1$, the triangle inequality and $\ln(1+x)\le x$ give the $E_N$ bound. (Earlier Theorem~105 placed the transpose on $\nu$ instead; moving it requires the separate proof of Theorem~108 because partial transpose can enlarge trace norm.)
+
+\item \textbf{PPT-bounded tests at linear perimeter (Theorem 100, p.~233).} When $\min(|\partial A|,|\partial C|)=O(r)$, $\rho_{AC}$ is exponentially close to a separable state with matching marginals against all tests bounded in operator norm both before and after partial transpose.
+
+\item \textbf{Full trace-norm separability at quadratic perimeter (Theorem 119, p.~264).} There exist $a_0,c,K>0$ such that whenever $\min(|\partial A|,|\partial C|)\le a_0 r^2$, there exists a separable state $\gamma_{AC}$ with the same marginals on $A$ and $C$ satisfying
+\[
+  \norm{\rho_{AC} - \gamma_{AC}}_1 \le K e^{-cr}.
+\]
+\end{enumerate}
+
+\secbar{6 \quad Why vanishing negativity leaves the circuit question open}
+
+An exact depth-$h$ pure-circuit mixture has disjoint backward light cones whenever $r>2h$, forcing $\rho_{AC}$ to be separable (or $\varepsilon$-close to separable at global error $\varepsilon$). Going in reverse does not follow automatically: a global ensemble must also prepare the buffer spins and bound every branch's depth.
+
+\textbf{Sanity check (pure GHZ state).} For $|\mathrm{GHZ}\rangle=(|0\cdots 0\rangle+|1\cdots 1\rangle)/\sqrt{2}$, tracing out even one spin leaves a classical mixture on the rest, so $E_N(A:C)=0$ for \emph{every} separated pair of regions. Yet any pure-state decomposition of $|\mathrm{GHZ}\rangle\langle\mathrm{GHZ}|$ must output $|\mathrm{GHZ}\rangle$ in every branch, forcing linear circuit depth by light cones. (Although $|\mathrm{GHZ}\rangle$ is not a finite-temperature Gibbs state, it isolates why $E_N=0$ at a distance alone cannot imply shallow global preparation.)
+
+\panel[fog]{%
+  {\footnotesize\raggedright\textbf{\color{ink}Full proof manuscripts in \texttt{2d-gibbs/}:}\enspace
+  \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/2d-gibbs/thermal-circuits.pdf}{\texttt{thermal-circuits.pdf}} (20 pp., almost-commuting \& perturbed commuting classes) $\cdot$
+  \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/2d-gibbs/noncommuting.pdf}{\texttt{noncommuting.pdf}} (305 pp., general noncommuting recovery, negativity, separability, and obstructions).}%
+}
+
+\end{document}

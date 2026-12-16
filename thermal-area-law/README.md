@@ -1,6 +1,6 @@
 # 3 · Thermal and Dynamical Area Laws
 
-[Home](../README.md) · [Main proof (PDF)](square-root.pdf) · [LaTeX](square-root.tex) · [Dynamical area laws](#dynamical-area-laws) · [Dynamics PDF](dynamics.pdf) · [Research notes](notes/)
+[Home](../README.md) · [Two-page summary (PDF)](summary.pdf) · [Main proof (PDF)](square-root.pdf) · [LaTeX](square-root.tex) · [Dynamical area laws](#dynamical-area-laws) · [Dynamics PDF](dynamics.pdf) · [Research notes](notes/)
 
 This collection investigates **how much mutual information and entanglement can cross a spatial cut in a quantum lattice system at low temperature**—first at thermal equilibrium, and then under three kinds of real-time dynamics.
 
@@ -183,6 +183,7 @@ At fixed temperature, the [area bound](dynamics/PatchBound.tex) still holds at u
 
 | Draft | What to check | Source |
 | --- | --- | --- |
+| [Two-page summary](summary.pdf) | Compact overview of equilibrium and dynamical area laws | [summary.tex](summary.tex) |
 | [Square-root area law](square-root.pdf) | Thermal mutual information, the Schmidt sum and a one-cut lower bound | [square-root.tex](square-root.tex) |
 | [Gibbs and metastable states](thermal-area-laws-proof-techniques.pdf) | Earlier log-loss bound, entanglement hierarchy, chain algorithm, and circuit lower bounds | [thermal-area-laws-proof-techniques.tex](thermal-area-laws-proof-techniques.tex) |
 | [Exact negativity under the sitewise test](negativity-power.pdf) | Dependence on stationarity residual, cut area, and smaller volume | [negativity-power.tex](negativity-power.tex) |

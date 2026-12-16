@@ -1,6 +1,6 @@
 # 4 · Are All 2D Gibbs States Short-Range Entangled?
 
-[Home](../README.md) · [Restricted cases (PDF)](thermal-circuits.pdf) · [General interactions (PDF)](noncommuting.pdf) · [Research notes](notes/)
+[Home](../README.md) · [Two-page summary (PDF)](summary.pdf) · [Restricted cases (PDF)](thermal-circuits.pdf) · [General interactions (PDF)](noncommuting.pdf) · [Research notes](notes/)
 
 At fixed positive temperature, **can every two-dimensional Gibbs state—including those of arbitrary noncommuting local Hamiltonians—be approximated by a classical mixture of shallow local unitary circuits?**
 
@@ -190,6 +190,7 @@ Tracing out even a single spin leaves a classical mixture on the rest, so *every
 
 | Manuscript | Length / PDF | LaTeX source |
 | --- | --- | --- |
+| Two-page summary of main results and open questions | [2 pages (PDF)](summary.pdf) | [summary.tex](summary.tex) |
 | Local circuit decompositions of two-dimensional thermal states | [20 pages (PDF)](thermal-circuits.pdf) | [main.tex](thermal-circuits/main.tex) · [all sections](thermal-circuits/) |
 | Local recovery and preparation bounds in two-dimensional Gibbs states | [305 pages (PDF)](noncommuting.pdf) | [main.tex](noncommuting/main.tex) · [all sections](noncommuting/) |
 
