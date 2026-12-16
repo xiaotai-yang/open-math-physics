@@ -1,0 +1,122 @@
+\clearpage\phantomsection\hypertarget{StaticInput}{}\addcontentsline{toc}{subsection}{Static inputs and their verification}\noindent{\small\color{accent}\sffamily\bfseries NOTE 3\quad / \quad StaticInput}\par\medskip{\Large\bfseries\sffamily Static inputs and their verification\par}\medskip
+
+This is a proof of the static statements used by \hyperlink{ThermalWords}{ThermalWords} and \hyperlink{Chain}{the chain algorithm}, following the collar argument in \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/thermal-area-laws-proof-techniques.tex}{M, Section 2 and Appendix A}. It includes the auxiliary-register bookkeeping because losing a factor of $\log a$ in this step would affect the arbitrary-cut conclusion. It uses the \hyperlink{ComplexFilter}{scalar filter} at the real target one, whose proof does not depend on this file.
+
+Use strength-one energy units before multiplication by $b$. Constants depend on the fixed lattice dimension, local dimension and range. A collar of parameter $u$ has at most $Cau$ sites, two distinguished ends $P_\pm$ of size at most $Ca$, and $u$ ordered interior cuts from one end to the other. Every physical term crosses at most one cut. Terms crossing cut $j$ are supported in a strip $I_j$ disjoint from both ends, strictly to the right of all earlier cuts and strictly to the left of all later ones. The strips are disjoint. This abstract version also applies to intervals on a chain with $a=O(1)$ and $u$ proportional to interval length.
+
+\hypertarget{StaticInput-1}{}
+\subsection*{1. Geometry in a box}
+
+Reflect the indicator $f$ of $A$ in every face onto a torus with doubled side lengths, using the sequence $1,\ldots,n_i,n_i,\ldots,1$ in direction $i$. Average translates over the integer cube of radius $\lceil64(1+r_0)u\rceil$ to get $g$. Every original edge occurs $2^D$ times with the same difference, and seams have zero difference. Averaging preserves reflection symmetry. Translation telescoping and cancellation of all but the two opposite cube faces give in the original box
+\[
+\sum|f-g|\le Cau,\quad \sum_{v\sim w}|g(v)-g(w)|\le a,\quad
+ \operatorname{osc}_Z(g)<1/(128u)
+\]
+for every allowed interaction $Z$. These bounds hold with repetitions if the averaging cube wraps around the torus.
+
+By integrating the boundary sizes of the two superlevels at $s,s+1/6$ over $s\in[1/3,1/2]$, some choice has total size at most $6a$. Put $X=\{g\ge s+1/6\}$, $B=\{g\ge s\}$, $W=B\setminus X$, $R=B^c$. Then $|W|+|B\triangle A|\le Cau$ by the first estimate. Sites of $W$ at distance at most $r_0$ from $X,R$ define $P_-,P_+$ and have total count $O(a)$. Each lies near a boundary edge, and these two sets are disjoint. The superlevels at $s+1/6-(2j-1)/(12u)$ for $1\le j\le u$ define the ordered cuts. The bands of radius $1/(128u)$ about each level contain the corresponding crossing terms and enjoy the stated separations. No term meets both exteriors. This construction allows empty or repeated cuts. If either exterior is empty the smaller physical volume is at most $Cau$ and the spatial rank conclusions also follow from dimension.
+
+\hypertarget{StaticInput-2}{}
+\subsection*{2. Compression of one strip}
+
+Let $V_j$ denote the sum of its crossing terms. Expand in bounded Hermitian product bases on the bounded supports. After combining terms on identical supports one obtains
+\[
+V_j=\frac{\alpha_j}{n_j}\sum_{q=1}^{n_j}L_q\otimes R_q,\quad
+ \|L_q\|,\|R_q\|\le1,\quad \sum_j(n_j+\alpha_j)\le C au .
+\]
+Indeed the number of supports per site is bounded, and local norms are bounded. For an empty strip use $n_j=1,\alpha_j=0$. Place two $n_j$-dimensional registers across that cut. For all other cuts both registers lie on the corresponding side of this strip. The common working space on these registers is $\mathcal J_j=\operatorname{span}\{|q,q\rangle\}$. Write $F_j$ for the orthogonal projector onto their unit uniform vector.
+
+There exists a symmetric convex combination of a constant number of permutations on $n_j$ labels whose lazy walk has a uniform gap. Here are details to avoid an arithmetic restriction on $n_j$. Choose $d_0$ independent uniform permutations. For a fixed $m$-set, $m\le n_j/2$, the probability that at least $0.95 d_0 m$ of its outgoing edges stay inside is at most
+\[
+\exp[H(0.95)d_0m]\,(m/n_j)^{0.95d_0m}.
+\]
+Here $H(x)=-x\log x-(1-x)\log(1-x)$. A prescribed set of successes has probability at most the indicated power by sampling without replacement within each permutation. Count choices of at most $0.05d_0m$ failures by the binomial entropy bound. Multiply by $(e n_j/m)^m$ and sum over $m$. For a sufficiently large constant $d_0$ this sum is less than one. Symmetrization and averaging with identity give a positive semidefinite stochastic matrix with conductance at least a positive constant $\phi$. For a nonnegative vector $x$ supported on at most half the labels, level sets of $x^2$ give $\sum_{ij}P_{ij}|x_i^2-x_j^2|\ge2\phi\|x\|^2$. Cauchy–Schwarz bounds the square by $8\langle x,(I-P)x\rangle\|x\|^2$. Apply to the positive and negative parts after subtracting a median to obtain the spectral gap on mean-zero vectors. For one label use identity.
+
+Lift each permutation simultaneously to the two registers and take a fixed power to obtain a Hermitian contraction $T$ of bounded operator Schmidt rank with $\|(T-F_j)|_{\mathcal J_j}\|\le1/4$ and $TF_j=F_j$. Set
+\[
+D_j=\alpha_j\left(\sum_q L_q\otimes |q\rangle\langle q|\right)
+             \otimes\left(\sum_q R_q\otimes |q\rangle\langle q|\right),
+ \qquad B_{j,l}=T^l D_j T^l+\alpha_j(I-T^{2l}).
+\]
+Each preserves $\mathcal J_j$. On the full label registers $\|B_{j,l}\|\le\alpha_j$ by $-\alpha_j I\le D_j\le\alpha_j I$ and the rank is $e^{O(l+1)}$ across this strip. Compression to $F_j$ gives $V_j F_j$. On $\mathcal J_j$ the limit is $V_j F_j+\alpha_j(I-F_j)\ge V_j\otimes I$, with norm error at most $C\alpha_j4^{-l}$. Thus increments $B_{j,l}-B_{j,l-1}$, $B_{j,-1}=0$, have that decay up to a constant on the reducing subspace, and rank $e^{O(l+1)}$ on the full tensor product. Inserting arbitrary complex marks preserves the block structure. The combined log dimension is $O(au)$.
+
+\hypertarget{StaticInput-3}{}
+\subsection*{3. Two clipping facts}
+
+For a block Hermitian matrix with upper-left block positive, lower-right block at least $R I$ and off-diagonal norm at most $c$, completing the square bounds the whole matrix below by $-c^2 I/R$.
+
+First let $K+D-F_--F_+$ act either on split or shared registers as in the next section. On split registers $K,-F_-,-F_+$ have disjoint supports. Shift each to have minimum zero in both comparisons using the same scalars. If $\|D\|\le g$ the split minimum lies in $[-g,g]$. Replace $-F_\pm$ by their spectral caps at $M>2g$. The shared minimum can only decrease. Subtract the old split minimum in the new split problem and project onto the joint sector where neither cap changed anything. The complementary diagonal block is at least $M-2g$ and only $D$ contributes off-diagonal terms. Thus the split minimum falls by at most $g^2/(M-2g)$.
+
+Second let $G=H_W+V-U_--U_+\ge0$ where $H_W,U_-,U_+$ are on disjoint factors and $\|V\|\le g$. Shift the bottom of $H_W$ to zero while compensating in the fields. Testing on its ground state and the two top field eigenvectors shows the sum of the two field maxima is at most $g$. If it is below $-g$, increase it to $-g$ by a scalar. This still gives positivity. Shift the individual maxima to $0$ and a number in $[-g,g]$ without changing their sum. Clip each field from below at $-M$ with $M>2g$. By the block argument the result is bounded below by $-e I$ for $e=g^2/(M-2g)$. Subtract $eI$ from one clipped field and restore the scalar of $H_W$ in the fields. The resulting $G'$ satisfies
+\[
+0\le G'\le G+e I,\qquad
+ \|U_\pm'\|\le M+g+e+|\lambda_{\min}(H_W)|.
+\]
+This is the version used for the separated reference and the chain optimization.
+
+\hypertarget{StaticInput-4}{}
+\subsection*{4. Why splitting the common register costs $O(a\log^2(2+u)/u)$}
+
+Let $V$ have dimension $q=\dim\mathcal H_W$. Take arbitrary Hermitian fields on $VP_-$ and $P_+V$. Compare bottom energies of $H_W-F_--F_+$ with a single $V$ shared by the fields or separate registers $V_1,V_2$. We seek an upper bound on split minus shared.
+
+Group all terms of $H_W$ meeting the two end neighborhoods into $D$, of norm at most $Ca$. The rest is disjoint from both fields. Use the first clipping argument with $M=C'au$ to reduce to fields of norm $O(au)$ at a cost $O(a/u)$. For bounded $u$, a product across a cut of the two reduced states of a shared ground vector, duplicating $V$, breaks only the crossing terms of norm sum $O(au)$. Thus take $u$ large. Replace all strips by their lifts at $l=\lceil C\log(2+u)\rceil$. Testing with uniform labels cannot raise the shared minimum. On $\mathcal J=\bigotimes\mathcal J_j$ the comparison with the infinite lift lowers the split minimum by at most $Cau4^{-l}\le Ca/u$. Let $G$ and $G_0$ be the lifted split and shared Hamiltonians on the working spaces, after subtracting the new shared minimum. Write $d_*=\dim(\mathcal H_W\otimes\mathcal J)$. Then $\log(qd_*)=O(au)$. If the new difference $\Delta$ is nonpositive we are done. Otherwise
+\[
+\Delta I\le G\le C au I,\qquad 0\le G_0\le C au I,\qquad \min G_0=0.
+\]
+\textbf{Compression of a time history.} Take $v=M_0 a u\log^2(2+u)$ and the real-target scalar filter $\mathcal F=Q(-\partial_z)|_0$ of degree at most
+$k=C(\sqrt{M_0}a u^2\log(2+u)+M_0 a u\log^2(2+u))$ at frequency cap $C a u^3$. Take ceilings and increase the degree bound to at least $2u$. For any integer $N\ge1$, use $U(z)=e^{-u^2 z G/N}$. At slice $s$ take input and output labels $(a_s,b_s)$ on $V_1$ and $(c_s,d_s)$ on $V_2$. Form the matrix
+\[
+C_N(z)_{(a,b),(c,d)}=
+ \operatorname{Tr}_{W,\mathcal J}\prod_{s=N}^{1}
+           \langle b_s,d_s|U(z)|a_s,c_s\rangle .
+\]
+The product is in descending slice order. Apply $\mathcal F$ entrywise and permute the column history to $a'_s=d_s,b'_s=c_{s+1}$ cyclically. Call the resulting square matrix $T_N$.
+
+\textbf{Spectral radius.} Multiply $m$ such matrices with independent filter variables. The connection from one cell to the next within slice $s$ sends its right output to the next left input. The next left output returns to the preceding cell's right input at slice $s+1$. Thus at each slice one applies cells in increasing order on the tensor product of all working spaces with $m-1$ internal registers. Outer matrix elements are contractions of norm at most that of the gates, and the trace closes these internal registers and the $m$ working spaces. Each variable has frequencies in $[0,C a u^3]$ before the filter since its $N$ gates have nonnegative spectrum in the exponent at scale $1/N$. Each evaluated cell costs either $e^{-u^2\Delta}$ for the true value at one or $e^{-v}$ for the integral of imaginary, hence unitary, evaluations. The resulting entry bound is $d_*^m q^{m-1}(e^{-u^2\Delta}+e^{-v})^m$. Letting $m\to\infty$ at fixed $N$ eliminates the outer history dimension and gives
+\[
+\operatorname{spr}(T_N)\le q d_* (e^{-u^2\Delta}+e^{-v}).
+\]
+\textbf{Trace.} In a single closed cell, $d_s=a_s$ and $b_s=c_{s+1}$. The gate becomes $\mathcal M(U(z))$ for $\mathcal M(L\otimes D\otimes R)=LR\otimes D$. In particular $\mathcal M(I)=I$ and $\mathcal M(G)=G_0$ since the individual fields do not jointly use both registers. The trace of $T_N$ is $\mathcal F\operatorname{Tr}[\mathcal M(U(z))^N]$. This is a polynomial $p(1/N)$ of degree at most $k$. Indeed the order $j$ coefficient using $h\le j$ nonidentity slices has factor $\binom{N}{h}N^{-j}$, and the only terms surviving at $1/N=0$ use first-order letters on distinct slices. Therefore
+\[
+p(0)=\operatorname{Tr}Q(u^2G_0)\ge1-q d_* e^{-v}.
+\]
+For the needed interpolation estimate set $j=\lfloor k/u\rfloor$, $K=k+1+j$, $t_i=16K^3/i^2$. Use the $k+1$ reciprocal nodes $1/N_i$ for $j<i\le K$ with $N_i$ the nearest integer to $t_i$. On the full unrounded grid the Lagrange weight at zero is bounded by
+\[
+\prod_{l\ne i}\frac{l^2}{|l^2-i^2|}
+ =\frac{2(K!)^2}{(K-i)!(K+i)!}\le2.
+\]
+Omitting the first $j$ nodes multiplies this by at most $(eK/j)^{2j}$. Rounding costs at most $(k+2)^C$ because $t_i\ge16K$ and $|t_i-t_l|\ge32|i-l|$, so the log loss is bounded by the harmonic sum and a constant. Also $N_i\le C(k+1)u^2$. Thus for some such $N$,
+\[
+|\operatorname{Tr}T_N|\ge |p(0)|e^{-C(\log(2+k)+(k/u)\log(2+u))}.
+\]
+\textbf{Rank at this $N$.} Work on the full label space with one projection onto $\mathcal J$ inside the temporal trace. It commutes with the gates and costs rank at most $n_j$ across strip $j$. Expand the exponential gates through total degree $k$. Each word has a first candidate strip with at most $\lfloor k/u\rfloor$ crossings. Fix this strip and $h$ crossing positions. Nondecreasing slice choices cost $\binom{N+h-1}{h}$. The product labels cost $\exp[O(h\log(2+u))]$ by the finite strip lift. In the slices containing a crossing there are at most $2h$ gaps. Record the left and right letter counts per gap, at cost $\binom{k+4h}{4h}$. All interleavings within a gap have the same product, since the one-sided factors commute with each other across the cut, so the factorial and multiplicity become fixed scalars. In slices without crossings the two sides factor as exponentials before the total degree restriction. Fixing total left and right degrees, at cost $(k+1)^2$, handles this restriction and the scalar differential weights. The condition on earlier strips is entirely on the left. Tracing the two working-space sides now gives a single product of functions of the two histories for each configuration. The column permutation does not change rank. Using the bound on $N$ and monotonicity of $h\log(2+(N+k)/h)$,
+\[
+\log\operatorname{rank} T_N\le C[\log(2+au)+\log(2+k)+(k/u)\log(2+u)].
+\]
+Choosing $M_0$ large and then the lower cutoff on $u$ large puts the sum of this bound, $\log(qd_*)$ and the trace interpolation loss below $v/2$. Also $|p(0)|\ge1/2$. The inequality $|\operatorname{Tr} T_N|\le\operatorname{rank}(T_N)\operatorname{spr}(T_N)$ now gives
+$\tfrac12\le e^{v/2}(e^{-u^2\Delta}+e^{-v})$.
+It follows that $\Delta\le C a\log^2(2+u)/u$, and the two initial $O(a/u)$ errors preserve this bound.
+
+\hypertarget{StaticInput-5}{}
+\subsection*{5. The join and the separated reference}
+
+Let two density matrices on $XW$ and $WR$ share the marginal $\tau_W$, and let $\psi_{VW}$ purify it. Minimize $\operatorname{Tr} H_W(\omega_W-\tau)$ on positive $\omega$ on $V_1 W V_2$ with marginals on $V_1P_-$ and $P_+V_2$ fixed to those of $\psi$. A product of the constraints with arbitrary padding is feasible since the ends are disjoint. The dual objective is $\operatorname{Tr}\psi(F_-+F_+-H_W)$ under $F_-+F_+\le H_W$ on the split space. Strict feasibility by negative scalars gives equality of optima by finite-dimensional semidefinite duality. Every feasible dual objective is bounded by minus the shared minimum, hence by split minus shared. Thus the optimum is at most $Ca\log^2(2+u)/u$.
+
+Apply the two channels taking the purifying register of $\tau$ to $X$ and $R$ in the respective extensions. They exist by purifying the extensions and tracing unused registers. Applied separately to $V_1,V_2$, they yield a join $\Omega$ preserving $XP_-$ and $P_+R$ exactly, with the same window energy and $I_\Omega(X:R)\le2\log q$ by data processing. Consequently
+\[
+S(\Omega)\ge S(\Omega_X)+S(\Omega_R)-3\log q
+           \ge S(\rho_{XW})+S(\gamma_{WR})-5\log q .
+\]
+Here $\rho,\gamma$ denote the input extensions. When both come from a state $\eta$, every exterior and seam term is preserved. Applying the Gibbs variational principle to the join gives
+\[
+S(\eta_X)+S(\eta_R)-b\operatorname{Tr}(H\eta)
+ \le\log Z(H)+3\log q+C b a\log^2(2+u)/u .                           \tag{A}
+\]
+Now write $H=H_X+H_R+H_W+V$ where $V$ comprises the physical seams. Minimize $\log\operatorname{Tr}e^{-b K'}$ for
+$K'=H_X+U_X+H_R+U_R$ constrained by $G=H-K'\ge0$, $b>0$. Negative scalars give strict feasibility. Sublevel sets are compact after fixing opposite scalar shifts, since feasibility bounds the sum of the field maxima above and the objective bounds the sum of their minima below. At an optimum the positive multiplier $b\eta$ satisfies $\operatorname{Tr}\eta G=0$ and stationarity identifies its two exterior marginals with those of the reference Gibbs state after division by $b$ in the multiplier. In particular $\eta$ has trace one. This follows by differentiating in each Hermitian field separately. The reference is a product over the two exteriors and the maximally mixed window. Its log partition function therefore equals the left side of (A) plus $\log q$. Use the second clipping bound with $g=O(a)$ and $M=4g+au+1$, increasing $\log Z(K')$ by at most $Cba/u$. We obtain
+\[
+K_0=bK'_{\rm clipped},\quad 0\le bH-K_0\le C b a u I,\qquad
+ \log(\operatorname{Tr}e^{-K_0}/Z(H))
+ \le C[au+b a\log^2(2+u)/u].
+\]
+The perturbation can be split into crossing strips, physical one-sided terms, and two exterior fields with sum of norms $O(bau)$. At $u\asymp\sqrt{1+b}\log(2+b)$ the log ratio is $O(au)$, as needed. In trivial small-volume cases dimension suffices for the rank conclusions.

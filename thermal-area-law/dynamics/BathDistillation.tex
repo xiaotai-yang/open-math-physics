@@ -1,0 +1,240 @@
+\clearpage\phantomsection\hypertarget{BathDistillation}{}\addcontentsline{toc}{subsection}{Extracting Bell pairs from the two baths alone}\noindent{\small\color{accent}\sffamily\bfseries NOTE 45\quad / \quad BathDistillation}\par\medskip{\Large\bfseries\sffamily Extracting Bell pairs from the two baths alone\par}\medskip
+
+The joint output of a stationary process can be highly entangled across a spatial cut. Are its two \textbf{bath outputs} entangled after the final lattice and the entire initial reference are both discarded? A lower bound on the mutual information of a classical jump log would leave this question open. Here we prove an entanglement lower bound for the coherent records themselves.
+
+\subsection*{Result}
+
+Use the \hyperlink{ManyLevels}{fixed-range qubit example} with a sufficiently large fixed constant $C_*$, $M$ divisible by eight, $n=3M$ qubits, $R=C_*\sqrt{\log M}$, $b=\Theta(MR^2)$ and a one-edge cut. All three Pauli jump types run with the same weight $0<w_M\le1$ at every site for bath duration one. Let $\omega$ be the state on the two sides' complete chronological records alone. If $T_M=w_M M/R\to\infty$, there is a two-party LOCC map $\mathcal D_M$ acting only on these two records such that
+\[
+\boxed{\quad
+  \tfrac12\|\mathcal D_M(\omega)-\Phi_2^{\otimes k_M}\|_1=o(1),
+   \qquad k_M\ge c\,\frac{w_M M}{R}
+       \ \ge\ c'\,\frac{w_M b}{\log^{3/2}(2+b)} .
+ \quad}                                                            \tag{1}
+\]
+Here $\Phi_2$ is the density matrix of one Bell pair. The map succeeds in the trace-distance sense in a \textbf{single run} of the sampler. It is allowed arbitrary operations on each side and classical communication. Its time complexity is not bounded. In particular any fixed positive constant rate violates a square-root temperature bound even for distillable entanglement of the two baths. The result needs coherence of the jump times. Measuring the entire record in a classical basis would destroy that resource. The physical spins remain exactly Gibbs.
+
+The proof has three ingredients.
+
+\par 1. Two jumps in different orders have different probabilities when one frequency is marked. This forces a nonvanishing averaged squared commutator of the jump operators.
+\par 2. In a short window, two local temporal projections convert this commutator into an approximate Bell pair. Each side needs just three time intervals. The two baths only communicate classically.
+\par 3. On this example the effects for successful extraction and for a Bell error are nearly functions of the angular variable. A stationary mixing estimate gives concentration of both counts. Elementary error correction removes sparse correlated errors.
+
+For the \textbf{asymptotic} distillable rate alone one can skip Section 4 and use Section 5.1 immediately after the temporal projections.
+
+\hypertarget{BathDistillation-1}{}
+\subsection*{1. The rescaled experiment and its moments}
+
+We use \hyperlink{ManyLevels}{ManyLevels, Sections 1–4}. Its projection estimate is in \textbf{joint vector norm} on the true purification, uniformly through the full duration. Consequently every output protocol proved here on the projected system transfers to the actual two bath state with $o(1)$ trace distance error. No approximation is repeated once per observation window in this transfer.
+
+In the projected experiment the only relevant probes are the three on the first qubit of each cell. Probes on the other two qubits compress to scalars. A scalar probe has only zero transfer, so its records are an independent factor which we trace out. In units $R/M$ of the original unit-rate process the available duration is $T_M$. Write $L_\xi$ for the remaining jump operators including the factor $\sqrt{R/M}$. The index $\xi$ includes cell number, type and frequency. Use integration notation for the sum and integral. Write
+\[
+\mathcal J(X)=\int L_\xi^\dagger X L_\xi\,d\xi,\quad
+ D=\mathcal J(I),\quad F_s=e^{-sD/2},\quad
+ \mathcal B(X)=\mathcal J(X)-\{D,X\}/2 .
+\]
+The projected stationary state is $\mu$. Because the phase sum over \textbf{all} cells kills off-diagonal angular blocks of $D$, the drift is exactly $D/2$, $[D,\mu]=0$, and $\mathcal J^*(\mu)=D\mu$. We require no other first-qubit jumps in a window when selecting exactly two of them. This is why $F_s$ uses all cells even though only certain cells yield successful outcomes.
+
+Let $\|Y\|_\mu^2=\operatorname{Tr}\mu Y^\dagger Y$ and $F[f]=\sum_\theta f(\theta)\Pi_\theta$ for an angular function. Square brackets distinguish this from the no-jump contraction $F_s$. With $l=M/2$ and $E_\theta=\beta(2/\sin(\pi/M))(1-\cos(\theta/M))$, recall the scalar comparison
+\[
+k(\theta,\zeta)=\frac{3R}{l}|B_{\zeta\theta}|^2 r(E_\zeta-E_\theta),
+ \qquad
+ Jf(\theta)=\sum_\zeta k(\theta,\zeta) f(\zeta),\quad
+ \lambda=J1,\quad \mathcal L_{\rm cl}f=Jf-\lambda f .
+\]
+The overlap $B_{\zeta\theta}$ is between two charge seas with the first cell empty. The rate $r(y)=\int\gamma(\omega)g(\omega-y)^2d\omega$ is strictly decreasing and satisfies $r(y)=e^{-y}r(-y)$. The law $\pi_\theta\propto e^{-E_\theta}$ is reversible. Angular probabilities under $\mu$ have relative error $O(l2^{-l/2})$ from $\pi$.
+
+For a subset $S$ of cells and an optional mark $0\le h(\omega)\le1$, denote the restricted gain by $\mathcal J_{S,h}$ and define
+\[
+f_h(y)=\frac{\int h(\omega)\gamma(\omega)g(\omega-y)^2d\omega}{r(y)},
+ \qquad
+ (J_h f)(\theta)=\sum_\zeta k(\theta,\zeta) f_h(E_\zeta-E_\theta) f(\zeta).
+\]
+Then
+\[
+\left\|\mathcal J_{S,h}(F[f])-\frac{|S|}{M}F[J_h f]\right\|_\mu
+      \le C\sqrt{R^3/l}\,\|f\|_\infty .                              \tag{2}
+\]
+This is (6) of \hyperlink{ManyLevels}{ManyLevels} with a multiplication by $h$ inside the two-frequency overlap. That proof uses only that each such inner product is at most one in modulus and its diagonal is the marked rate. The estimate may be composed any fixed number of times with error $o(1)$ for bounded input. Indeed $\|D\|\le CR$ by the column norm bound and $\mathcal J_{S,h}^*(\mu)\le D\mu$. Hence the gain norm on $\|\cdot\|_\mu$ is at most $CR$ by completely positive Schwarz, and its scalar counterpart has sup norm at most $CR$. Such fixed powers of $R$ cost only powers of $\log M$.
+
+We will use
+\[
+\operatorname{Tr}\mu D^4\le C.               \tag{3}
+\]
+In fact $\lambda(\theta)\le C(1+|R\theta|)$ by summing its Gaussian tail, while $\pi_\theta\le C(R/l)e^{-c(R\theta)^2}$ as in \hyperlink{ManyLevels}{ManyLevels, Section 5}. This bounds all fixed moments of $\lambda$. Replace $D$ by $F[\lambda]$ in its fourth moment using (2). Both commute with $\mu$ and with each other, and the cost is at most $C R^3\sqrt{R^3/l}=o(1)$.
+
+\hypertarget{BathDistillation-2}{}
+\subsection*{2. A time-order witness for the commutator}
+
+Take $S_A$ and $S_B$ to be the \textbf{odd-numbered cells} of the ring belonging to the two spatial sides, each with $M/4$ cells. We mark the jump in $S_A$ by $h(\omega)=1_{\omega>0}$ and impose no frequency condition on $S_B$. In the formulas below $\xi,\eta$ range over these two sets of jumps respectively, with the frequency restriction included. With $A_\xi=L_\xi$, $B_\eta=L_\eta$, we claim
+\[
+\int\!\!\int\left(\|B_\eta A_\xi\|_\mu^2-\|A_\xi B_\eta\|_\mu^2\right)
+                  d\xi d\eta\ \ge\ c_1>0 .                          \tag{4}
+\]
+This is a statement about ordered two-event \textbf{densities} with no intervening evolution. By (2), the left side equals
+\[
+\begin{aligned}
+ &\operatorname{Tr}\mu\big(\mathcal J_{S_A,h}\mathcal J_{S_B,1}
+                       -\mathcal J_{S_B,1}\mathcal J_{S_A,h}\big)(I)\\
+ &\qquad=\frac1{16}\sum_{\theta,\zeta}\pi_\theta k(\theta,\zeta)
+       f_h(y)\big[\lambda(\zeta)-\lambda(\theta)\big]+o(1)\\
+ &\qquad=\frac1{32}\sum_{\theta,\zeta}\pi_\theta k(\theta,\zeta)
+       \big[f_h(y)-f_h(-y)\big]\big[\lambda(\zeta)-\lambda(\theta)\big]+o(1),
+ \end{aligned}                                                      \tag{5}
+\]
+where $y=E_\zeta-E_\theta$. The second line uses reversibility to evaluate the unmarked outer gain in the opposite order. The last uses it to symmetrize. The function $f_h$ is strictly increasing. The conditional frequency density at transfer $y$ is an exponential tilt by $e^{y\omega}$ of the one at zero, and differentiating gives a strictly positive covariance of $\omega$ with $1_{\omega>0}$.
+
+To verify strict positivity uniformly, set $x=R\theta$, $z=R\zeta$. The energy on compact sets converges uniformly to $x^2/\pi$ at $x$, and the mesh is $2\pi R/l\to0$. On every prescribed compact set the modulus of $B_{\zeta\theta}$ is arbitrarily close to $1/2$ for all sufficiently large $M$ by choosing $C_*$ sufficiently large. For instance center the phase generator $\sum_j(j/M)n_j$ at its mean in the untwisted sea. Its variance is $O(\log M)$ by \hyperlink{LongTimeLower}{LongTimeLower, equation (3)}. The change of each centered vector from the untwisted one is at most $C|x|/C_*$ or $C|z|/C_*$. The occupation projection in the overlap is a contraction.
+
+It follows that the sum in (5) can be made arbitrarily close to its continuum version with angle density proportional to $e^{-x^2/\pi}$ and transition density
+\[
+k_\infty(x,z)=\frac{3}{8\pi}r((z^2-x^2)/\pi).
+\]
+Indeed $\pi_\theta k(\theta,\zeta)\le C(R/l)^2e^{-c(x^2+z^2)}$ by $r(y)\le\min(1,e^{-y})$. The bound on $\lambda$ handles both tails. For the inner integral defining $\lambda$ with $x$ in a compact set use the Gaussian tail in $z$ directly. One therefore chooses the compacts first, then a single large \textbf{fixed} $C_*$, then the mesh fine enough. The limiting $\lambda_\infty(x)=\int k_\infty(x,z)dz$ is strictly increasing in $x^2$ by strict decrease of $r$. The symmetrized integrand is positive whenever $|x|\ne|z|$. Its integral is positive, proving (4).
+
+Each of the two ordered squared norms integrated in (4) is at most $\operatorname{Tr}\mu D^2$ by summing over all labels and using $\mathcal J^*(\mu)=D\mu$. By Cauchy–Schwarz in the Hilbert space of labeled amplitudes, (3) and (4) imply
+\[
+\int\!\!\int\|B_\eta A_\xi-A_\xi B_\eta\|_\mu^2\,d\xi d\eta
+                                \ge c_2>0 .                           \tag{6}
+\]
+The frequency mark is only a local projection onto a half-line. Neither party has measured the order of the two jumps.
+
+\hypertarget{BathDistillation-3}{}
+\subsection*{3. Local time filters}
+
+Take a short rescaled window of length $t>0$, independent of $M$. Partition it into six equal intervals, in order
+\[
+A_1,\ B_1,\ A_2,\ B_2,\ A_3,\ B_3 .
+\]
+Alice locally requires exactly one event among \textbf{all} her first-qubit streams, in the selected set $S_A$ and frequency half-line. Bob does likewise using $S_B$ without the frequency condition. Each projects the time amplitude onto the three normalized constant functions on their respective intervals. They keep this as one three-dimensional quantum register. They do not read which interval it was. These operations are local projections on the original record Hilbert spaces.
+
+Let $U_{ij}=1_{i\le j}$ for $1\le i,j\le3$. Choose a real $2\times3$ matrix $P$ with orthonormal rows orthogonal to the constant vector. The matrix $T=PU$ has full row rank. Choose $Q^T=\kappa T^T(TT^T)^{-1}$ with a positive constant $\kappa$ small enough that $Q$ is a contraction. Locally apply $P,Q$ and keep the output qubit pair only when both filters succeed. The two coefficient matrices obey
+\[
+PUQ^T=\kappa I_2,\qquad
+       P(\mathbf1\mathbf1^T-U)Q^T=-\kappa I_2.                       \tag{7}
+\]
+If all intervening no-jump propagators were identities, the two time-order amplitudes would be $B_\eta A_\xi$ and $A_\xi B_\eta$. The two-by-two matrix of amplitudes on success is then exactly
+\[
+\kappa(t/6) I_2\,(B_\eta A_\xi-A_\xi B_\eta),
+                                                                        \tag{8}
+\]
+because integration against the two normalized time indicators contributes $t/6$. The qubit vector of $I_2$ is $\sqrt2$ times a Bell vector. The norm of the entire ideal successful component is at least $c t$ by (6), with the remaining labels, system and a purification of $\mu$ still present.
+
+\textbf{Error of ignoring the drift within the window.} For the first order of events the actual integrand is
+$F_{s_3} B_\eta F_{s_2} A_\xi F_{s_1}$ with $s_i\ge0$, $\sum s_i=t$. Its difference from $B_\eta A_\xi$ has norm at most $Ct$ in the integrated $\mu$-norm of (6), at every pair of ordered times. To prove this use
+\[
+(F_{s_3}-I)B A+F_{s_3}B(F_{s_2}-I)A+
+                      F_{s_3} B F_{s_2} A(F_{s_1}-I).
+\]
+In the squares of the norms enlarge both jump sets to all labels. The outer contractions can be dropped. In the last term, after summing over $B$, use $F_{s_2} D F_{s_2}\le D$. Since $|I-F_s|\le sD/2$, the three squared norms are bounded respectively by $t^2/4$ times
+\[
+\operatorname{Tr}\mu D\,\mathcal J(D^2),\qquad
+        \operatorname{Tr}\mu D^4,\qquad
+        \operatorname{Tr}\mu D^2\mathcal J(D).
+\]
+Both outside expressions are bounded by the middle. In the common eigenbasis of $\mu,D$, the positive weights
+$\mu_j\int|(L_\xi)_{ij}|^2d\xi$ have marginals $\mu_iD_i,\mu_jD_j$ by stationarity. Apply $u^2v\le(2u^3+v^3)/3$ and its reverse-order version. This proves the estimate by (3), also in the other time order.
+
+Integrating squared error over the time square and taking a square root gives at most $Ct^2$ vector error. All the temporal filters are contractions. Writing $p_s$ for the probability of successful projection and $p_e$ for success \textbf{and} an outcome orthogonal to the Bell vector on the two output qubits, we have for all sufficiently small fixed $t$ and large $M$
+\[
+p_s\ge p_0=c_3 t^2,\qquad p_e\le C_4 t^4 .            \tag{9}
+\]
+The Bell test is a hypothetical test for error analysis. The protocol keeps the two qubits. At the beginning of each window the unconditioned physical marginal is $\mu$, so (9) applies to every window, even when the observations in different windows are correlated.
+
+\hypertarget{BathDistillation-4}{}
+\subsection*{4. The two counts concentrate in one run}
+
+We show that the $m=\lfloor T_M/t\rfloor$ consecutive windows have at least $p_0m/2$ successes and at most $2C_4 t^4m$ Bell errors with probability $1-o(1)$. The main point is a bound on the effects of the coherent temporal operations. Classical jump statistics alone would not justify it.
+
+\subsubsection*{4.1. Each of the two effects is approximately angular}
+
+Let $V$ be the map from the system input of one window to its successful output including all labels and physical system. Write
+\[
+E_s=V^\dagger V,\qquad E_e=V^\dagger(I-\Phi_2)V
+\]
+with the identity on all unlisted factors. For either $E$ we claim that there is a function $0\le f\le1$ with
+\[
+\|E-F[f]\|_\mu=o(1).                       \tag{10}
+\]
+We give a direct proof for the products that have two jump operators on each side of the effect, in either of their two orders. Both the bra and the ket have the same two site, type and frequency labels, since the remaining labels are traced. Their times can be different.
+
+Let $\tau=2^{-l}\operatorname{Tr}$ be the normalized trace on the colors. We first work in the tracial norm $\|\cdot\|_{2,\tau}$. The proof of (2) before its final change of state gives
+\[
+\|D-F[\lambda]\|_{2,\tau}\le CR/\sqrt l .
+\]
+Indeed the block sum is precisely the one in \hyperlink{ManyLevels}{ManyLevels, (7)}, with squared error $O(R^2/l)$ before the factor $O(R)$ from $\mu$. Consequently each $F_v$ for $0\le v\le t$ can be replaced by $F[\exp(-v\lambda/2)]$ at this tracial error up to a constant, by Duhamel for positive generators.
+
+Let $U_{\rm c}$ denote the cyclic left shift of the $l$ colors. For odd cell $i$ put $p=(i+1)/2$. In an angular basis with the charge-sea phases centered as in Section 2 the jump matrix has the form
+\[
+L_{i,\alpha,\omega}=\sqrt{R/M}
+     \sum_{a,b\in\mathbb Z/l} c_{ab}(\omega)\,
+             U_{\rm c}^a\,\sigma_{p,\alpha}\,U_{\rm c}^b,\qquad
+        \sum_{a,b}\|c_{ab}\|_{L^2(d\omega)}
+                              \le (\log M)^C .                       \tag{11}
+\]
+Here $\sigma_{p,\alpha}$ is a Pauli on color $p$. In fact conjugating $\sigma_1$ by $U_{\rm c}^{-(i-1)/2}$ gives precisely the phase of \hyperlink{ManyLevels}{ManyLevels, (3)}. Changing the sea gauge merely changes the angular identification and the phase of $B_{\zeta\theta}$. The coefficients are the two-dimensional Fourier coefficients on the angle grid of
+\[
+B_{\zeta\theta}\sqrt{\gamma(\omega)}
+                         g\big(\omega-(E_\zeta-E_\theta)\big).
+\]
+To see the absolute bound, on the principal square without identifying its endpoints this function and its derivatives of orders $(1,0),(0,1),(1,1)$ are bounded in $L^2(d\omega)$ by $(\log M)^C$. Each derivative of a centered sea has norm $O(\sqrt{\log M})$ by the variance estimate. A mixed derivative of the overlap differentiates each vector once. Energy derivatives are $O(R^2)$ and the Gaussian and its first two derivatives have bounded $L^2$ norm. The optional frequency projector has norm one.
+
+For completeness, if the above uniform function and derivative bounds are $B_0$, the sum of norms of all \textbf{mixed cyclic first differences} on the grid is $O(B_0)$. Interior squares cost $O(B_0/l^2)$ each, boundary squares along the two wrapping edges cost $O(B_0/l)$ by the remaining ordinary derivative, and the corner costs $O(B_0)$. Similarly one-dimensional differences summed over the grid cost $O(lB_0)$. Discrete summation by parts gives
+\[
+\|c_{ab}\|_2\le
+         \frac{C B_0}{(1+|a|_l)(1+|b|_l)}
+\]
+with $|a|_l$ distance to zero on the cycle. This proves (11) including at the angular seam. Also the one-variable angular functions $\exp(-v\lambda/2)$ have Fourier coefficient sum at most $(\log M)^C$ uniformly in $0\le v\le t$. The same first-difference proof works since $\lambda$ and its derivative on the principal interval are at most $(\log M)^C$ by its finite sum, the bounds just given and the bounded derivative of $r$.
+
+We can now account for the drift replacements inside $E$. Each term is a time integral of a product of four jumps or adjoints and a fixed number of $F_v$'s. The absolute integrals of the temporal test kernels are bounded by constants for fixed $t$. Equation (11) gives $\int\|L_{i,\alpha,\omega}\|^2d\omega\le (R/M)(\log M)^C$ at each selected site. Use the tracial Hilbert–Schmidt estimate for a single drift replacement and operator norms for all other factors on either side. Each pair of labels occurs twice, so summing and integrating costs at most $(\log M)^C$ after the site factors cancel. Thus the total replacement error in tracial norm is at most $(\log M)^C/\sqrt M$.
+
+After all replacements expand (11) and the angular functions in Fourier powers. The resulting coefficients, after frequency and time integration, have absolute sum at most $(\log M)^C$ when the sum over each pair of sites is normalized by $M^{-2}$. This follows from Cauchy–Schwarz for the two occurrences of each frequency and the absolute Fourier bounds. Crucially no coefficient now depends on which of the selected odd cells is used. For fixed Fourier indices move all shift powers to the right. The remaining average is over $p$ on Alice's side and $q$ on Bob's side and consists of words
+\[
+\frac1{M^2}\sum_{p,q}
+       W_{p,q}\,U_{\rm c}^{d},\qquad
+ W_{p,q}=\text{a product in fixed order of Paulis at }
+           p+a_1,\ p+a_2,\ q+b_1,\ q+b_2 .                         \tag{12}
+\]
+All shifts here are fixed modulo $l$. The two $p$-Paulis have the same type, and so do the two $q$-Paulis. Each original event label was traced against itself.
+
+The scalar Pauli strings in (12) give a multiple of $U_{\rm c}^d$. For any \textbf{nonidentity} string, pick one position in its support. At least one of the four positions must equal that position, fixing $p$ or $q$. Thus its multiplicity is at most $4l$, even counting arbitrary phases and collisions. Orthogonality of distinct Pauli strings in normalized trace bounds the squared norm of the remaining sum by $4l\,O(M^2)/M^4=O(M^{-1})$. Right multiplication by the shift preserves this norm. Summing over coefficients proves that $E$ is within $(\log M)^C/\sqrt M$ of the angular algebra in tracial norm. Passing to $\|\cdot\|_\mu$ costs at most $C\sqrt R$. The best angular approximation in this last norm is $f(\theta)=\operatorname{Tr}(\Pi_\theta E)/\operatorname{rank}\Pi_\theta$ since $\mu$ is scalar on each angular block. It lies in $[0,1]$. This proves (10) for both effects.
+
+\subsubsection*{4.2. Concentration without independence}
+
+For every $\delta>0$ there is a \textbf{fixed} wait $g$ such that, uniformly over $0\le f\le1$,
+\[
+\|e^{g\mathcal B}F[f]-(\operatorname{Tr}\mu F[f])I\|_\mu
+                           \le\delta+o(1).                          \tag{13}
+\]
+Use \hyperlink{ManyLevels}{ManyLevels, Sections 4 and 6}. In detail, the comparison to $e^{g\mathcal L_{\rm cl}} f$ costs $O(g\sqrt{R^3/l})$ by Duhamel and $\mu$-norm contraction. On a compact interval $|R\theta|\le K$ containing all but a small fixed fraction of $\pi$, the scalar rates between any two angles are at least $c_K\pi_\zeta$ by the overlap lower bound and detailed balance. The scalar Dirichlet form therefore controls variance up to twice the omitted tail probability for functions in $[0,1]$. Differentiating the variance proves (13) by choosing $K$, then $g$, then $M$. Contractivity gives the bound for all longer waits with the same error. Equation (10) extends it to $E_s$ and $E_e$.
+
+For either binary observation, success or Bell error, consider two windows with an intervening duration at least $g$. The earlier outcome leaves a subnormalized state $\nu$ at its end satisfying $0\le\nu\le\mu$ because the unconditional state is $\mu$. Intervening windows are unobserved for this joint probability, so the covariance equals
+\[
+\operatorname{Tr}\nu\left(e^{v\mathcal B}E-
+                                      (\operatorname{Tr}\mu E)I\right),
+                           \qquad v\ge g .
+\]
+Its absolute value is at most $\delta+o(1)$ by Cauchy–Schwarz and (13). In the variance of the empirical mean the other pairs contribute $O((1+g/t)/m)$. Since $m\to\infty$ and $\delta$ was arbitrary, both variances go to zero. Chebyshev's inequality and (9) give the two required count bounds. All Bell tests in this variance argument can be treated as mathematical projections on disjoint pairs.
+
+\hypertarget{BathDistillation-5}{}
+\subsection*{5. Entanglement distillation}
+
+\subsubsection*{5.1. A shortcut for the asymptotic rate}
+
+After the two local filters, communicate flags and replace failures by a common pure product with a failure flag. A successful pair has conditional infidelity at most $C t^2$ by (9). Its coherent information in bits is at least $1/2$ for sufficiently small fixed $t$, by trace-distance continuity of entropy in dimension four. The flagged pair has coherent information at least $p_0/2$ since both sides know the flag. For all $m$ windows together the coherent information is at least the sum of the individual values. Indeed $S(A_1\cdots A_m|B_1\cdots B_m)\le\sum_j S(A_j|B_j)$ by the chain rule and strong subadditivity. This argument also works for the true outputs because their one-window finite flagged marginals differ by $o(1)$ in trace distance. The \href{https://arxiv.org/abs/quant-ph/0306078}{Devetak–Winter hashing inequality} now gives asymptotic distillable entanglement $\Omega(m)$, allowing the initial two-way flag communication. This proof of the asymptotic statement uses only Sections 1–3.
+
+\subsubsection*{5.2. A single large record}
+
+To obtain (1) choose $t$ sufficiently small and fixed. Keep the first $h_0=\lfloor p_0m/2\rfloor$ successful pairs and output a failure state if there are fewer. By Section 4 this failure has probability $o(1)$. On the successful pairs independently apply a uniform common Pauli and its conjugate, then forget the random labels. This is a local twirl with shared randomness. It removes all off-diagonal terms between different Bell-product vectors because the four Bell states have distinct characters under the bilateral Pauli actions. Their probabilities agree with the hypothetical Bell-basis measurements. Thus with probability $1-o(1)$ the Bell product has at most $h_0/100$ Pauli errors on Bob's side, by (9) and the concentration result since $2 C_4 t^4/(p_0/2)$ can be made less than $1/100$.
+
+Here is a direct correction proof for this correlated error law. Put $h=h_0$. There are at most $2^{0.2h}$ strings of $h$ Paulis with at most $h/100$ nonidentities for large $h$, by the binomial entropy bound. Randomize all the pairs by $\bar U\otimes U$ where the conjugation action of $U$ on Pauli strings modulo phases is uniform over the finite group generated by Hadamard, phase, swap and controlled-NOT gates. This preserves perfect Bell pairs and permutes error labels. The action is transitive on nonzero labels. Local gates turn all nonidentity factors into $X$ and controlled-NOTs remove all but one of them, which can be moved anywhere. Hence the difference of any two distinct labels becomes a uniform nonzero Pauli string.
+
+Measure the first $\lceil h/2\rceil$ pairs in the computational basis on both sides, compare results by classical communication and keep the other pairs. Each comparison gives the bit-flip bit of the transformed error. For two distinct input errors the chance of a collision in these bits is at most $2^{1-\lceil h/2\rceil}$ by uniformity. Given any actual sparse error, the chance that a different sparse error agrees on all measured bits is at most $2^{0.2h+1-\lceil h/2\rceil}$. Search for the unique sparse input and correct its predicted error on the remaining pairs. If uniqueness fails, use any output of the prescribed size. Thus the failure probability tends to zero without an independence hypothesis on the Pauli string. Randomness in this protocol can be generated locally and communicated. The output is within $o(1)$ trace distance of $\lfloor h/2\rfloor$ Bell pairs, and transfer from the projected process adds only $o(1)$ once. This proves (1).
+
+\hypertarget{BathDistillation-6}{}
+\subsection*{6. Other consequences and scope}
+
+\par\noindent\textbullet\enspace A vector of Schmidt rank $D$ across the whole spatial split can yield squared Bell overlap at most $D/2^{k_M}$ under this LOCC procedure. Each branch has a product Kraus operator and the estimate follows by Cauchy–Schwarz against the maximally entangled vector, also after discarding local subsystems. Normalizing a vector within Hilbert error $\epsilon<1$ of the true one gives pure-state trace distance at most $\epsilon$. Thus $D_\epsilon(\Xi)\ge(1-\epsilon-o(1))2^{k_M}$, independently rederiving the rank conclusion. This argument actually allows \textbf{any} purification of $\omega$ with local assignment of the other registers.
+\par\noindent\textbullet\enspace Even the record-only $\delta$-smoothed logarithmic negativity is at least $k_M\log 2+\log(1-\delta-o(1))$ for any fixed $0\le\delta<1$. Indeed the output of any such perturbed state has squared Bell overlap at least $1-\delta-o(1)$. The partial transpose of the maximally entangled projector has operator norm $2^{-k_M}$. Trace norm after partial transpose cannot increase under the LOCC map because conjugating the Kraus operators on Bob's side gives a trace-preserving completely positive map on the partially transposed input. An infinite input trace norm poses no problem. The same argument applies to trace-class partial transposes on the continuous input spaces by finite-dimensional approximation, or by applying each local filter directly to the trace-class operator.
+\par\noindent\textbullet\enspace By the hierarchy of entanglement measures and the finite-output protocol this lower bound on distillable entanglement also witnesses large formation cost, squashed entanglement and relative entropy of entanglement. The single-run statement (1) and the finite-dimensional flags in Section 5.1 avoid assumptions about typicality on an infinite-dimensional output space.
+\par\noindent\textbullet\enspace For $w_M=1/(3M)$ the number $T_M$ of rescaled time units goes to zero, so the construction has no such implication. The \hyperlink{CKG}{bounded-total-rate upper bound} applies. The conclusion here uses the chronological \textbf{coherent} record. Discarding the baths altogether yields the original thermal state, and permitting arbitrary nonlocal changes of the environment in a Stinespring dilation is a different convention.

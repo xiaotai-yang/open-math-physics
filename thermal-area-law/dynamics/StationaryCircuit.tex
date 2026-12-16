@@ -1,0 +1,254 @@
+\clearpage\phantomsection\hypertarget{StationaryCircuit}{}\addcontentsline{toc}{subsection}{A smaller upper power for full-rate CKG evolution on a chain}\noindent{\small\color{accent}\sffamily\bfseries NOTE 31\quad / \quad StationaryCircuit}\par\medskip{\Large\bfseries\sffamily A smaller upper power for full-rate CKG evolution on a chain\par}\medskip
+
+Consider one bond of a chain, with all records kept on their spatial sides as in \hyperlink{CKG}{CKG}. Each integrated rate $c_i$ is between zero and $w\le1$. These rates include the duration. Let $\ell=\lceil1+b\rceil$ and $x=\log(C\ell/\epsilon)$ for $0<\epsilon<1/2$. In this proof, powers $x^C$ have fixed finite exponents depending only on the locality parameters. The construction proves existence of a spatial approximation. It does not give a classical algorithm for the large rate budget.
+
+The bound is
+\[
+\boxed{\quad
+ \log D_\epsilon(\Xi)
+ \le \frac{C x^C}{\epsilon}
+       \{\ell+(1+w\ell)\sqrt{\ell}\},\qquad
+ S(AA'E_A)_\Xi
+ \le C\log^C(2+\ell)\{\ell+(1+w\ell)\sqrt\ell\}.
+ \quad}                                                           \tag{1}
+\]
+At rate one this gives a temperature power $3/2$ for a one-edge cut. The \hyperlink{ManyLevels}{fixed-range lower bound} has power one up to logarithms. For normalized rates use the \hyperlink{CKG}{sharper direct theorem}. The \hyperlink{PatchBound}{local comparison method} treats arbitrary cuts in general dimension, and \hyperlink{TiltedExterior}{tilted exterior contractions} sharpen the single-bond rate and accuracy dependence. This note supplies an independent argument.
+
+\subsection*{Strategy}
+
+The number of baths close enough to act across the cut is about $\ell$ up to logarithms. Compress the time evolution into $O((1+w\ell)x^C)$ real-time Hamiltonian queries in this neighborhood, separated by arbitrary operations which are inexpensive across any candidate cut. All registers of these queries are retained coherently. The compressed evolution is a unitary circuit on a larger space. During its execution the typical \textbf{physical} energy above the local ground energy is at most $x^C$, since each short segment starts from a state with Gibbs physical marginal. An estimate on intervals where no bath term was used will be needed for the inverse portions of the circuit.
+
+Damp \textbf{all} query gates at once by a small amount of heat. A squared-distance inequality charges only the sum of the expected absorbed energies along the original circuit. Two common differential filters now replace the damped queries by a polynomial of controlled \textbf{total} degree. A candidate cut receives few crossing letters. Applying one filter to the entire product avoids composing state-dependent approximations on shifted inputs.
+
+We give details below. All errors designated $e^{-A x}$ can be made that small for any prescribed fixed $A$ by choosing the construction constants. Only finitely many such choices are used. In particular factors which are polynomial in $\ell/\epsilon$ can be absorbed. We specify how error choices avoid a dependence on the physical chain length.
+
+\hypertarget{StationaryCircuit-1}{}
+\subsection*{1. Only a polynomial number of active baths is needed}
+
+By \hyperlink{SpatialBathTime}{SpatialBathTime, Sections 2–4}, up to local changes of purification and norm error $e^{-A x}$ we need only keep baths centered within
+\[
+R_0=C_A \ell(\ell+x)
+\]
+of the cut. Indeed use (4) there with $\xi=w$, $a=1$ and the bounds for individual rates at most $w$ in the hidden evolution. The cases $w=0$ and missing baths present no issue. Omit the distant baths on one side, then the other. With the remaining set and the original Hamiltonian the physical marginal is still exactly Gibbs at every time. This gives a reference trajectory for all subsequent comparisons. Its joint input is always the original canonical purification.
+
+Set $r=\lceil C_A'\ell x\rceil$. For every active bath at distance at most $3r$ from the chosen bond, use a \textbf{common} Hamiltonian on the interval $C$ of sites within distance $5r$ of the bond, intersected with the chain. These are called central baths. For the other active baths use the physical Hamiltonian in the radius-$r$ interval around the site. These are called exterior baths. All restrictions keep exactly the original terms contained in the interval. The error of this replacement, for any input and times up to one, is at most $e^{-A x}$ in vector norm after enlarging $C'_A$. This is the column and drift estimate (2) and overlap derivative of \hyperlink{SpatialBathTime}{SpatialBathTime}, summed over $O(R_0)$ sites. Exterior channels and their records now act strictly to one side of every candidate cut within $r$ of the bond. If one physical side has length less than $r$, use the following direct estimate on that side of the reduced trajectory, before truncating the Hamiltonians.
+
+For a short side there is also a direct rank bound with the accuracy dependence in (1). The side has $O(r)$ physical and reference sites of bounded dimension and its $O(r)$ baths have total intensity $O(r)$. The count tail above $C(r+x)$ is smaller than $e^{-A x}$ by the ordered jump expansion with no-jump contractions, or the exponential moment of the count. The latter follows from the squared-norm derivative when every jump of this side is multiplied by $e$: the derivative is at most $C r$ times the squared norm and all other terms cancel. By the one-site estimates (2) of \hyperlink{FullRateUpper}{FullRateUpper}, discarding frequency indices above $e^{C_A x}$ and time Haar levels above $C_A x$ on this side costs at most $e^{-A x}$ in norm by bounding the probability of any occupation there by its expected count. At most $e^{O_A(x)}$ modes remain per site. The Fock space through the retained total count has log dimension $O((r+x)x)$, even counting ordered choices as distinct. This proves (1) in this branch. Henceforth assume there are at least $r$ sites on both sides.
+
+Use physical strength units, writing $H$ for the strength-one Hamiltonian and $bH$ for the dimensionless one. For any interval $I$ put $H_I^+=H_I-\lambda_{\min}(H_I)I_{\rm id}$, using only terms contained in $I$. The common dimensionless query matrix will be
+\[
+K=bH_C^+,\qquad 0\le K\le C b r I_{\rm id}.
+\]
+Shifting the energy does not change a generator. The case $b=0$ is a product of local processes and needs no query. For $b<1$ the proof below uses $\ell$ in place of small denominators.
+
+\hypertarget{StationaryCircuit-2}{}
+\subsection*{2. A short-interval unitary implementation}
+
+Divide the unit time into $M_0=\lceil C_0(1+w r)\rceil$ equal pieces, where $C_0$ is sufficiently large. We show that \textbf{one} piece admits a unitary implementation on fresh ancillary spaces with the following properties.
+
+\par\noindent\textbullet\enspace Acting on the vacuum input to the piece, the output differs from the actual localized isometry with extra ancillas in a fixed pure state by at most $e^{-A x}$ in operator norm. All timing and frequency records of the physical process are included.
+\par\noindent\textbullet\enspace Each implementation makes $x^{O(1)}$ controlled calls to $\exp(\pm it K)$ for $0\le t\le x^{O(1)}$, with at most $\exp(x^{O(1)})$ discrete settings. The other operations consist of ancilla unitaries, controlled local probes and controlled exterior evolution on subintervals, with the extension specified below. In each piece there are at most $x^{O(1)}$ such operations after grouping adjacent ancilla gates. Every nonquery operation has log operator Schmidt rank at most $x^{O(1)}$ across any candidate cut. This counts the entire exterior operation as one controlled operation. Its internal dimensions need not be bounded.
+
+Here are the construction and its accuracy checks.
+
+\subsubsection*{2.1. Microintervals}
+
+Write the piece length as $\tau=1/M_0$, and divide it into $N$ microintervals of duration $\Delta=\tau/N$ with $N\le e^{C_A x}$ chosen sufficiently large. On each interval use the central column
+\[
+|0\rangle(I-\Delta G_{\rm c})+\sqrt\Delta\,L_{\rm c}
+\]
+followed by the exact exterior isometry on that interval. In the one-event component of $L_{\rm c}$ use the normalized constant time function on the microinterval. Adjacent exterior intervals without any intervening central operation concatenate exactly on fresh records. The total central rate is $O(wr)$ and the total rate of all retained baths is $P_0\le C R_0$. We can use $P_0+1$ in place of $P_0$ in estimates below.
+
+For a single microinterval the new column $V'$ and the exact localized isometry $V$ have
+\[
+\|{V'}^\dagger V-I\|+\|{V'}^\dagger V'-I\|\le C(P_0\Delta)^2
+ \quad(P_0\Delta\le c).
+\]
+The vacuum pieces agree through first order by the expansion of the two drifts. The one-jump pieces agree to error $O((P_0\Delta)^{3/2})$ in norm by the column bounds and expansion of their surrounding propagators. They have norms $O(\sqrt{P_0\Delta})$. The two-or-more-jump pieces have norms $O(P_0\Delta)$ by the ordered expansion. Orthogonality between counts proves the two overlap estimates. In a product of $N$ microintervals, telescope overlaps, using the bound $(1+C(P_0\Delta)^2)^N$ on the squared norms. The vector error for the piece is $O(P_0\tau/\sqrt N)$ uniformly on all physical inputs including purifications. This proves the claimed accuracy with $N$ exponential in $O_A(x)$. The circuit below controls these intervals by their indices, without using $N$ central calls.
+
+\subsubsection*{2.2. Bounded normalizations for individual calls}
+
+For a linear map we use a unitary with fresh input ancillas and a fixed successful output subspace, whose successful block is that map divided by a known normalization. One-sided contractions can always be extended to unitaries by adjoining a failure space. A linear combination of such blocks of total absolute weighted normalization $\alpha$ can be realized divided by $\alpha$: prepare their labels with square roots of the normalized absolute weights, apply the selected blocks with phases and project the label back onto its prepared vector. For a direct column with orthogonal outputs keep the index and use the Euclidean normalization instead. These identities follow by multiplying the prepared amplitudes. They apply to controlled subspaces as well.
+
+The central jump column has such a realization with normalization $C\sqrt{wr}$, to absolute operator error $e^{-A x}$. To see this, put the Gaussian time wave function of the Fourier transform of the filter into a register. At time $t$ apply $e^{itK}P_\alpha e^{-itK}$, perform the inverse Fourier transform into the frequency record and multiply by the contraction $\sqrt\gamma$. Normalize each probe by its bounded norm. A superposition over the site and type labels with their square-root rate weights gives the stated factor. The same construction works for the residual column $R_{\rm c}=[K,L_{\rm c}]-\omega L_{\rm c}$, replacing the Gaussian by the Fourier transform of a linear polynomial times the Gaussian. Discard $|t|>C_A x$ and round $t$ inside to mesh $e^{-C_A x}$. The $L^2$ tail and the derivative bound $2\|K\|\|P_\alpha\|$ give the uniform operator error by Plancherel. The resulting record functions can be kept exactly as a finite span in the original $L^2$ space. The controlled time values are a finite list of at most $e^{C_A x}$ possibilities.
+
+For the drift use
+\[
+G_{\rm c}=D_{\rm c}/2+h(\operatorname{ad}_K)
+          (L_{\rm c}^\dagger R_{\rm c}-R_{\rm c}^\dagger L_{\rm c}),
+ \quad D_{\rm c}=L_{\rm c}^\dagger L_{\rm c},
+ \qquad h(y)=\frac{(1+e^{y/2})^{-1}-1/2}{y}.
+\]
+The exponentially weighted Fourier integrability of $h$ was proved in \hyperlink{SpatialBathTime}{SpatialBathTime}. Integrate by a linear combination of conjugations at mesh times in $[-C_A x,C_A x]$, with the exact integrals of the scalar coefficients on each mesh cell. The same derivative and tail estimates give accuracy $e^{-A x}$ and absolute weight bounded by a constant. Products and adjoints of successful blocks use fresh registers and the reversed unitaries between the indicated projections. This yields drift normalization $Cwr$ (with zero terms omitted), using a bounded number of controlled calls. There is no growth of the normalization with $b$ from taking absolute values of an inverse Gaussian. When $wr$ is arbitrarily small, implement the unweighted normalized site sums first and multiply their known factors at the end. The displayed errors can be taken relative to these budget factors.
+
+\subsubsection*{2.3. Group the sparse central operations and amplify}
+
+Expand the microinterval product by choosing $k$ central jumps and $p$ central drift terms at distinct ordered indices. Use the exterior isometry on the stretches between such operations, beginning with the exterior evolution before the first central operation and ending with the remaining exterior evolution. The stretched intervals depend on the indices. Every operation is defined on its correct physical system and own fresh record. For each $k,p$ the block normalization is at most
+\[
+\sqrt{\binom Nk}\,(C\sqrt{wr\Delta})^k
+       \binom{N-k}{p}(Cwr\Delta)^p
+ \ \le\ \frac{(Cwr\tau)^{k/2}}{\sqrt{k!}}\,
+          \frac{(Cwr\tau)^p}{p!}.                                    \tag{2}
+\]
+Indeed keep the ordered $k$ jump-bin indices coherently with uniform normalized amplitude. For the remaining $p$ positions among the other indices use a uniform sum with projection back, as they are not recorded. Signs of the drift terms are phases. Sort the two sets reversibly to control the operations. The jump indices, types, sites and frequency functions produce exactly the orthogonal output labels of the central bins. At the end of a successful branch all redundant jump indices can be erased by reading those output labels. In particular this step costs no projection on an equal superposition of jump times. One can first keep the central records in slot registers, with $k$ fixed, using a common encoding of the entire sparse list on the output side across the different $k,p$. For the outer linear combination, the $k,p$ selector is an additional label projected back, while the count is retained in the output encoding. Thus (2) is unaffected by the selector.
+
+Choose $C_0$ large enough that the sum of the right sides over all $k,p$ is at most $3/2$. Truncating $k+p>C_A x$ costs $e^{-A x}$ even in absolute operator norm by the factorial tails. Errors of normalized blocks telescope inside the retained products of contractions and can be made smaller than the same tolerance. Pad the total normalization to two by a zero block. All selectors, time values, successful central outputs, workspace and flags in one piece live on at most $x^{O(1)}$ qubits after choosing bases in the finite spans. These ancillary spaces can be assigned to a fixed side until the final spatial routing. The central output is routed into its sites' records by the isometric embedding into the indicated time bins. Even with all central outputs assigned to one side initially, this costs log rank at most $x^{O(1)}$ per piece by summing over the retained labels and a basis of each frequency span. Unused work spaces on unsuccessful components may be kept in extra registers. The target state has those registers fixed. For products over pieces one uses separate time subintervals in each site's Fock space.
+
+Let $U$ be the resulting unitary, $\Pi$ its input vacuum projection (identity on the physical system), and $Q$ the successful output projection including arbitrary exterior records. Then $Q U\Pi$ is within $e^{-A x}$ of half the desired localized isometry on that input. The amplification circuit
+\[
+-U(I-2\Pi)U^\dagger(I-2Q)U
+\]
+is a unitary and its successful block is $3B-4BB^\dagger B$ with $B=QU\Pi$. At half an isometry this is exactly that isometry. The block error is $O(e^{-A x})$ by the triangle inequality, and the unsuccessful vector norm is at most $O(e^{-A x/2})$ by unitarity. Increase the input precision constant for the desired final error. Both reflections have bounded or $\exp(x^{O(1)})$ operator Schmidt rank. In particular the input vacuum projection on the fresh exterior records is a product across the cut. We postpone any routing of the central output until \textbf{after} amplification.
+
+For each selected stretch the exterior isometry is a tensor product of two isometries on the two sides, supported off the candidate cuts. Extend each side separately to a unitary, with a fresh flag, by swapping its input vacuum subspace with the isometric image in a distinct flag subspace and acting by identity on the orthogonal complement. Correct the output flag by a deterministic bit flip. More explicitly for the partial isometry $T$ between the two orthogonal subspaces the swap is $T+T^\dagger+I-T^\dagger T-TT^\dagger$. The input projection is vacuum on that stretch and identity on the system. The flags return to fixed values for the forward vacuum input. Different stretches in an ordered schedule are disjoint in time and their exact products give the correct exterior records. Each selected extension is a product across the cut. Summing the control labels contributes at most $x^{O(1)}$ to the log rank per piece. The inverse and forward calls in the amplification circuit use these same extensions. This completes the unitary realization.
+
+\hypertarget{StationaryCircuit-3}{}
+\subsection*{3. Local energy estimates for the intermediate circuit states}
+
+We prove that immediately before \textbf{each} controlled query in the enlarged circuit at the true real times, its state $\psi$ satisfies
+\[
+\langle\psi|K|\psi\rangle\le C\ell x^C.                               \tag{3}
+\]
+All ancillas and all past outputs are allowed. The use of actual query states in this estimate will be important in the damping step.
+
+\subsubsection*{3.1. Exponentials of local physical energy}
+
+Fix a sufficiently small $\alpha>0$ depending only on the interaction range. The following estimates concern the strength-one Hamiltonian, with \textbf{no} inverse temperature in the exponent. If an interval $J$ is cut into at most three consecutive pieces and $H_{\rm dec}$ is the sum of their internal Hamiltonians, then
+\[
+\|e^{\alpha H_J}e^{-\alpha H_{\rm dec}}\|,
+ \quad \|e^{\alpha H_{\rm dec}}e^{-\alpha H_J}\|\le C .
+ \tag{4}
+\]
+The same estimates hold for the negatives of these exponents and if the individual ground energies are subtracted. Indeed the difference consists of a bounded number of seams of bounded total strength. For a bounded-support operator $O$ the nested commutator series for $e^{aH}Oe^{-aH}$ is bounded by $C\|O\|$ for $|a|\le 2\alpha$: at order $j$ the norm sum is at most $C^j j!\|O\|$ by connected supports in one dimension. This holds also for the disconnected Hamiltonian. Differentiating the products in (4) and integrating the resulting norm inequality proves the estimates. The ground energy changes under cutting by at most the seam norm. In particular, if $I\subseteq J$ are intervals, then
+\[
+\|e^{\alpha H_I^+}e^{-\alpha H_J^+}\|\le C                             \tag{5}
+\]
+by the nonnegative energies on the remaining pieces. For $I$ containing $C$, any controlled query $e^{\pm itK}$ has norm bounded by a constant under conjugation by $e^{\alpha H_I^+}$, uniformly in real $t$, by (4) cutting at the ends of $C$. The same is true for a controlled single-site probe dilation in $C$ by the local commutator series. Ancilla-only unitaries commute with energy.
+
+For a localized bath centered at $i$ whose full defining interval $B_i$ lies in $J$, conjugating its jump column or drift by $e^{\pm\alpha H_J}$ costs only a constant in the estimates
+\[
+\|e^{\pm\alpha H_J}L_i e^{\mp\alpha H_J}\|_{\rm col}\le C\sqrt{c_i},
+ \qquad
+ \|e^{\pm\alpha H_J}G_i e^{\mp\alpha H_J}\|\le C c_i .                 \tag{6}
+\]
+First use $H_{B_i}$, which commutes with the real-time evolutions in the Fourier formula. It suffices to conjugate the single-site probes, using the commutator estimate above. The same proof applies to the residual column. For adjoint columns use the opposite sign. The integrable Fourier formula for the drift in Section 2.2 proves its bound as well. Then pass to $J$ by (4). Consequently any trajectory isometry $W$ for such baths on a duration $v$ obeys
+\[
+\| e^{\pm\alpha H_J^+} W e^{\mp\alpha H_J^+}\|
+ \le \exp(C v \sum_i c_i).                                           \tag{7}
+\]
+This follows by the jump expansion with (6), or by differentiation of its squared norm. The bound for $W^\dagger$ follows by the opposite sign.
+
+\subsubsection*{3.2. An exterior time stretch, in both directions}
+
+An exterior stretch can affect many sites. We require an estimate which uses only a short neighborhood of the interval whose energy is being tested. For each such isometry $W$ in Section 2.3, each $I\supseteq C$, and any fixed $A>0$, there is an approximation $\widetilde W$ with operator error at most $e^{-A x}$ such that
+\[
+\begin{aligned}
+ \|e^{\alpha H_I^+}\widetilde W e^{-\alpha H_J^+}\| &\le e^{x^{O(1)}},\\
+ \|e^{\alpha H_I^+}\widetilde W^\dagger e^{-\alpha H_J^+}\| &\le e^{x^{O(1)}} ,
+ \end{aligned}                                                        \tag{8}
+\]
+where $J$ enlarges $I$ by at most $C_A r x$ sites at each end. Energy acts trivially on record factors. We use this with $|I|\le r x^{O(1)}$. The notation for the adjoint uses the opposite input and output record spaces.
+
+Choose $K_1=\lceil C_A x\rceil$ disjoint groups of exterior bath centers, as follows. At distance $4jr$ from each end of $I$ make a possible cut, $1\le j\le K_1$, clamping to the physical chain ends. Group $j$ contains all centers within distance $r+1$ of these two possible cuts, with no centers needed on a side already at the physical end. Use $r$ sufficiently large. These groups are disjoint, have size at most $C r$ and intercept every defining interval of a bath meeting both sides of the corresponding cut. If some group is empty there is already an exact split there.
+
+For each group multiply its jump amplitudes by a variable $z_j$ and its drift by $z_j^2$. The resulting trajectory column $W(z)$ is entire with values in operators into the record space by the uniformly convergent norm expansion on compact sets. It is $W$ at all ones. At zero a group is absent, with its records in the vacuum. On $|z_j|=4$, the norm is at most
+\[
+\|W(z)\|\le\exp(C v w r K_1),\qquad 0\le v\le\tau .
+\]
+Indeed, for each input differentiate the squared norm using the jump and drift identity. All unchanged baths cancel. A changed bath contributes at most $C c_i|z_j|^2$ times that squared norm since its old column and drift are bounded. Thus the bound has no dependence on the number of unchanged baths. By Cauchy, the sum at all ones of coefficients of strictly positive degree in \textbf{every} group has norm at most
+\[
+3^{-K_1}\exp(C v w r K_1)\le e^{-c K_1}.
+\]
+Increase the fixed $C_0$ in $M_0$ so that the last estimate holds. By inclusion-exclusion, discarding this sum leaves
+\[
+\widetilde W=
+ \sum_{\varnothing\ne S\subseteq [K_1]}(-1)^{|S|+1}
+ W(z_j=0 \text{ for }j\in S,\ z_j=1 \text{ otherwise}).
+\]
+Each summand is the product of independent isometries on a larger inner interval $I'$ between the two cuts of one missing group, and its exterior. The tensor product identity is exact upon sorting records by site, since the generators have disjoint supports. Now $I\subseteq I'\subseteq J$, with $J$ chosen as the largest such interval. Apply (5) on either side of (7) for $I'$. Its cost is at most $\exp(C v w |I'|)$ with $|I'|\le |I|+C rK_1$. The outer isometry has norm one, as has its adjoint. Summing the $2^{K_1}$ terms proves (8) since $v w r=O(1)$.
+
+Embedding a stretch as a partial isometry on the vacuum sector does not affect these arguments. A swap extension or its inverse uses sums of products of at most two such partial isometries or adjoints, by the explicit formula in Section 2.3. In each product apply (8) with two successive enlargements, inserting opposite exponentials on the intermediate interval. Either direction has an operator approximation with error $O(e^{-A x})$ and the bound in (8) after increasing the enlargement constant. Control by schedule labels is a direct sum in the control basis and therefore preserves the norm bounds. Ancilla permutations or changes of basis before and after this operation do not change physical energies. This step is the reason for specifying the unitary extension rather than using arbitrary behavior away from its vacuum input.
+
+\subsubsection*{3.3. Apply the estimates to a prefix of one piece}
+
+Let $T$ be the prefix up to a particular query in a single piece, including any amplification calls already used in this piece. Use (8) backwards from the output interval $C$, enlarging at each exterior operation. Use (4)–(5) on the other operations. There are at most $x^{O(1)}$ operations in the piece, so the final enlarged interval $J$ has length at most $r x^{O(1)}$. Inserting exponentials between operations proves the existence of $\widetilde T$ with
+\[
+\|T-\widetilde T\|\le e^{-A x},\qquad
+ \|e^{\alpha H_C^+}\widetilde T e^{-\alpha H_J^+}\|\le e^{x^{O(1)}} .
+\]
+For the first bound, telescope in the ordinary norm, where approximate unitaries have norm at most one plus their tiny errors. For the second, multiply the weighted bounds, allowing a larger fixed power of $x$. The approximations here are only an energy estimate. They are never substituted into the filter or the rank argument.
+
+For some $h=x^{O(1)}$, uniform in $y\ge0$, the spectral projection estimate is
+\[
+\|1_{\{H_C^+>y+h\}}\, T\,1_{\{H_J^+\le y\}}\|
+      \le e^{-A x}+ e^{-\alpha h+x^{O(1)}}\le 2 e^{-A x}.
+ \tag{9}
+\]
+Use the actual unitarity of $T$ on the high-energy part of its input. Therefore at every threshold the square root of the output tail probability is bounded by the square root of the input tail probability at $y$ plus $2e^{-A x}$. Integrating from zero up to $\|H_C^+\|=O(r)$ gives
+\[
+\langle H_C^+\rangle_{\rm out}\le
+ \langle H_J^+\rangle_{\rm in}+h+O(r e^{-A x}) .
+\]
+The input physical marginal of each piece is within $e^{-A x}$ in trace norm of $\rho$, by comparison with the untruncated Hamiltonian baths on the active set and telescoping the unitary implementation errors of previous pieces. This comparison is used only at the true query values. For $\rho$, the Gibbs variational principle, testing a ground state on $J$ tensored with the old exterior marginal, gives
+\[
+b \operatorname{Tr}\rho H_J^+\le |J|\log d+C b .
+\]
+The omitted seam energy difference costs $O(b)$ and the entropy difference is at most $|J|\log d$. Since $|J|=O(\ell x^C)$, the last two estimates prove (3), also for $b<1$ without division by $b$. It suffices to choose all fixed exponential error constants well above those for the polynomial factors $|J|$, $r$, $b$, $M_0$ and $1/\epsilon$. The enlarged intervals need not fit in the chain, since they can always be intersected with it.
+
+\hypertarget{StationaryCircuit-4}{}
+\subsection*{4. Joint damping of the entire trajectory}
+
+The circuit for all pieces, before the final routing, is a unitary on a common space of physical sites, references, time registers and work spaces. Each controlled call, also inside reversed circuits, has a finite set of alternatives of the form $e^{\pm i t K}$ with $0\le t\le x^C$. Split a sign-dependent call into positive and negative calls controlled on disjoint sets. We can write every call as $e^{\pm i B_j}$ with $B_j$ a nonnegative time-control matrix tensored with $K$. The total number $N_q$ of calls and the relevant bounds satisfy
+\[
+N_q\le C(1+w\ell)x^C,\quad
+ \sum_j\|B_j\|\le C N_q\ell^2 x^C,\quad
+ \sum_j\langle\psi_j|B_j|\psi_j\rangle\le C N_q\ell x^C ,
+ \tag{10}
+\]
+where $\psi_j$ is the original state immediately before the call. The control matrix need not commute with the reduced state. The last estimate follows from the operator inequality $0\le B_j\le x^C K$ and (3).
+
+Replace each query by $e^{\pm i B_j}e^{-\eta B_j}$ with $\eta=c\epsilon^2/[(1+N_q)\ell x^C]$. The total vector error is at most $\epsilon/10$ for suitable constants. In fact for a positive contraction $D$ and arbitrary vectors $u,v$,
+\[
+\|D u-v\|^2\le \|u-v\|^2+
+                     \langle v|(1-D)(1+D)^{-1}|v\rangle .
+\]
+Complete the square in each scalar spectral component of $D$ to prove it. Apply to the damped and original inputs $u,v$ of each query, using $(1-e^{-y})/(1+e^{-y})\le y$ for $y\ge0$. Squared error is therefore bounded by $\eta$ times the last sum in (10). Unitaries between queries preserve distances. No assumption on local energy in the damped circuit has been made.
+
+\hypertarget{StationaryCircuit-5}{}
+\subsection*{5. Two filters for all calls}
+
+In place of the queries put $e^{-z_+B_j}$ or $e^{-z_-B_j}$ according to the sign in the original query. The damped targets are $\eta+i$ and $\eta-i$. On imaginary arguments and at either target every query is a contraction, including in mixed patterns. The entire circuit as an operator-valued function is a finite Laplace sum in the two variables, with nonnegative frequencies at most $B=C(1+N_q)\ell^2 x^C$. This assertion holds even with infinite exterior record spaces since the query matrices have finite spectra.
+
+Apply \hyperlink{UniformFilter}{the uniform differential filter} after rescaling $z_\pm=\eta y_\pm$. Use the actual frequency cap $\eta B$, the targets $1\pm i/\eta$ and $v=\log(100/\epsilon)$. The filter holds for every positive cap, even below one. At zero cap the query factors are identities and need no approximation.
+
+Using $B'=\eta B$ and $D=|1+i/\eta|$, we obtain for each variable
+\[
+k\le C\{\sqrt{B x/\eta}+x\}
+   \le C(1+N_q)\ell^{3/2} x^C/\epsilon .                            \tag{11}
+\]
+Indeed $|\log\eta|+\log(2+B)=O(x)$ and $\eta\le1$. The polynomial operation at the origin in the two variables gives an operator within $2e^{-v}+e^{-2v}$ in norm of the damped circuit. To see this, expand each functional as evaluation at its target plus an integral on the imaginary axis of total absolute weight at most $e^{-v}$. The mixed evaluations are contractions. The filtered circuit therefore has operator norm at most two before it is applied to the thermal input.
+
+\hypertarget{StationaryCircuit-6}{}
+\subsection*{6. Rank of the filtered circuit}
+
+Use $\Theta(r)$ candidate cuts in the region within $r$ of the desired cut, separated by more than twice the interaction range. Fix a term in the product expansions of the nonquery operations and all query-control projectors. There are at most $\exp[C(1+N_q+M_0)x^C]$ choices. For a controlled exterior operation the control can be fixed and the remaining operator is a product across every candidate cut. In the central vacuum and record operations the controls are ancilla factors or ordinary local gates. One can keep the central ancillary spaces on the same side for every candidate cut. Earlier-strip constraints will concern only the physical letters of $H_C^+$. These facts also hold for the reversed circuit. The final routing into the actual spatial record registers can be done after returning to the desired cut at the same order of log cost.
+
+In the common polynomial expansion each surviving word has at most $2k$ physical Hamiltonian letters in all queries together. The scalar energy shift is a one-sided letter and does not cross a cut. Assign a word to its first candidate cut with at most $C k/r$ crossings. There are constantly many interaction types crossing a given cut on a chain, each with bounded product rank. For $h$ crossings specify the ordered list of their query indices and product labels, costing at most $(C(1+N_q))^h$. For every query specify the two one-sided letter counts in each gap between its crossing letters, including the outside gaps. At most $2(N_q+h)$ counts between zero and $2k$ are needed. Once these are fixed, interleaving the two sides contributes just a scalar multinomial since left and right factors commute \textbf{within each gap}. The total query degrees and differential coefficients are fixed as well. All restrictions on earlier candidate cuts can be imposed on the left alone. Thus every choice gives a product of two operators across the assigned cut. Shifting that cut back costs $\exp(O(r))$ for physical indices. No exterior records are moved since the corresponding bath centers are farther than $3r$ away. The resulting log rank of the operator, including final routing, is bounded by
+\[
+C\left[r+(1+N_q+M_0)x^C+
+                 (1+N_q+k/r)\log(2+k+N_q)\right].
+ \tag{12}
+\]
+The selection of a low-crossing cut is a counting argument on the exact coefficient expansion. It does not require truncating the circuit at intermediate times.
+
+Finally start from an $\epsilon/20$ approximation of the canonical input at this cut of log rank $O(\sqrt\ell\log(2+\ell)+x)$ by \hyperlink{ThermalWords}{ThermalWords} at time zero. The extra ancillas are initially products. The filtered circuit costs at most twice the input error. Combining the earlier errors and applying the local changes of purification from Section 1 yields total error less than $\epsilon$. Equations (10)–(12) with $r=\Theta(\ell x)$ give the first part of (1).
+
+\hypertarget{StationaryCircuit-7}{}
+\subsection*{7. Entropy of the exact output}
+
+At $\epsilon=e^{-j}$, $j\ge1$, the log ranks provided by (1) grow at most as
+\[
+C e^{j}\,[\log(2+\ell)+j]^C
+       \{\ell+(1+w\ell)\sqrt\ell\}.
+\]
+The true squared Schmidt weights beyond these ranks sum to at most $e^{-2j}$. Group the ordered indices between successive increasing rank bounds. The block probabilities have bounded entropy and each block contributes at most its probability times the logarithm of the next rank, beyond the entropy of the block labels. The series converges since $e^{-2j}e^{j}=e^{-j}$. This proves the second part of (1) directly on the original continuous pure output.

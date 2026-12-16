@@ -1,0 +1,212 @@
+\clearpage\phantomsection\hypertarget{LinkSpins}{}\addcontentsline{toc}{subsection}{Two frequency modes and the Bell pair yield}\noindent{\small\color{accent}\sffamily\bfseries NOTE 41\quad / \quad LinkSpins}\par\medskip{\Large\bfseries\sffamily Two frequency modes and the Bell pair yield\par}\medskip
+
+This is a counterexample to the \textbf{square-root temperature dependence} for the spatially recorded CKG trajectory at a fixed positive rate per site. It uses the full Hamiltonian, all three Pauli types on every qubit and the shifted Gaussian Metropolis rule. The sole nonconstant local parameter of the Hamiltonian is a hopping phase. All norms and ranges stay bounded. The initial and final physical density matrices are identical.
+
+\subsection*{Claim and mechanism}
+
+There is a sequence of qubit chains with $n=2M$, range at most five, $J=2$, $b=\Theta(M\log M)$ and a single cut edge. Run the \hyperlink{CKG}{chronological sampler} at weight $w=w_M\in(0,1]$ on \textbf{each} Pauli type for duration one. Assume $wM\to\infty$. Let $\omega$ be its two coherent bath outputs alone, with all physical and reference qubits discarded. There exists an LOCC protocol on $\omega$ which in a single run produces $k\ge c w M$ Bell pairs within $o(1)$ trace distance. Consequently for the full purified output $\Xi$, with each side keeping its references and baths, and any fixed $0<\epsilon<1$,
+\[
+\boxed{\quad
+  \log D_\epsilon(\Xi),\quad S(AA'E_A)_\Xi,\quad I(E_A:E_B)_\omega
+       \ \ge\ c_\epsilon\,\frac{w b}{\log(2+b)} .
+ \quad}                                                            \tag{1}
+\]
+Each of the three quantities satisfies the same bound. This includes weights $n^{-\gamma}$ for $0\le\gamma<1$, contradicting the square-root conjecture for $\gamma<1/2$. At weight $1/n$ the duration in the proof below stays bounded and the \hyperlink{CKG}{positive square-root theorem} applies.
+
+A ring of hopping particles sees a total phase determined by classical control bits on the links. The thermal state concentrates on one charge sea per bit string. Flipping a bit changes the total phase by one step. When the phase goes from $-1$ to $0$ to $1$ in step units, the first jump lowers the energy and the second raises it. Their frequency labels are distinguishable by local filters. Either side can flip first. Erasing time locally and retaining frequency converts those two amplitudes into a Bell pair. The spins left behind are the same for both orders.
+
+The proof consists of a free-particle calculation, a projection estimate, the two-jump filter, and a bounded-rate drift estimate. In particular it does not use the other full-rate lower bounds.
+
+\hypertarget{LinkSpins-1}{}
+\subsection*{1. Chain and thermal subspace}
+
+Take $M$ a multiple of four. Choose $q=2h+1$ the smallest odd integer at least $C_*\sqrt{\log M}$ for a sufficiently large fixed $C_*$. Put
+\[
+\delta=2\pi/q,\qquad \beta=Mq^2/2 .
+\]
+There is a matter qubit $m_j$ and a control qubit $s_j$ for each $j=1,\ldots,M$. Let $n_{s_j}=|1\rangle\langle1|$ and $T_j=|01\rangle\langle10|_{m_j,m_{j+1}}$ with cyclic indices. Set
+\[
+H=-\sum_{j=1}^M\left(e^{i\delta n_{s_j}}T_j+
+                        e^{-i\delta n_{s_j}}T_j^\dagger\right).
+                                                                    \tag{2}
+\]
+Place the cells in the cyclic sequence of positions $1,3,\ldots,M-1,M,M-2,\ldots,2$ on an open line, using two adjacent qubits per position. Consecutive cells are at most two positions apart. Each summand has norm one and each matter site meets two summands. Thus $J=2$ and $b=Mq^2$. Cut between positions $M/2$ and $M/2+1$. Each side has $M/2$ control spins.
+
+Write $s$ for a control string, $d(s)=\sum_j s_j$ and $k(s)\in\{-h,\ldots,h\}$ for $d(s)$ reduced modulo $q$. Put $\theta_s=\delta k(s)$. At fixed $s$ the matter particles are hard-core hopping particles with total flux $\theta_s$. In the $N$-particle space the one-particle momenta are
+\[
+p_l=(2\pi(l+\chi)-\theta_s)/M,\qquad
+ \chi=0\text{ for odd }N,\quad \chi=1/2\text{ for even }N .
+\]
+In fact the ordered wedge acquires the sign $(-1)^{N-1}$ at a seam hop, giving this choice of $\chi$. For a plane wave include the additional site factor $\exp(i\sum_{j<m}\delta s_j)$ at site $m$ to account for the actual link phases. Substitution on each bond gives the energies $-2\cos p_l$. Filling the $N$ smallest absolute momenta yields, by the geometric sum,
+\[
+E_N(\theta_s)=-\frac{2\sin(\pi N/M)}{\sin(\pi/M)}\cos(\theta_s/M).
+\]
+This minimum is unique since $|\theta_s|<\pi$. The empty and full sectors have energy zero.
+
+Let $Q=2/\sin(\pi/M)$ and $|\psi_s\rangle$ be the half-filled lowest sea at fixed $s$. Write $|s_*\rangle=|s\rangle|\psi_s\rangle$, and let $P$ project onto their span. This is a spectral subspace in the sense $[P,H]=0$. In $P$ the dimensionless energies above the global minimum are
+\[
+E_k=\beta Q(1-\cos(\delta k/M)),\qquad
+                 c k^2\le E_k\le C k^2,\qquad E_1\to 2\pi .          \tag{3}
+\]
+The lowest state is attained at $k=0$. In the projected Gibbs ensemble the weights of strings are proportional to $e^{-E_{k(s)}}$.
+
+We record precise tail estimates used later. In a uniform random string the residue $k$ has probabilities $q^{-1}(1+o(1))$ uniformly. Indeed its nonconstant Fourier coefficients have magnitudes $|\cos(\pi j/q)|^M\le e^{-c M/q^2}$ for $1\le j<q$. Thus the partition function relative to $e^{\beta Q}$ within $P$ is comparable to $2^M/q$. In the projected ensemble $\Pr(|k|\ge t)\le C e^{-ct^2}$, and the probability of any event on strings is at most $Cq$ times its uniform probability.
+
+For absolute constants $c_0>0$ and sufficiently large $C_*$, every state outside $P$ costs at least $c_0 q^2$ in dimensionless energy above the minimum. The Gibbs weight outside $P$, or above energy $c_0q^2/2$, is at most $M^{-120}$. Here are the multiplicity details.
+
+\par\noindent\textbullet\enspace The loss of a number-sector minimum is at least $c(N-M/2)^2/M$ in physical energy by the sine in $E_N$. Numbers outside $[M/4,3M/4]$ therefore cost order $M$ even before multiplying by $\beta$. The full dimension $4^M$ is harmless there.
+\par\noindent\textbullet\enspace In the middle range the last occupied and first unoccupied absolute momenta are $(\pi N\mp(\pi-|\theta_s|))/M$. For $|\theta_s|\le\pi/2$ each particle-hole replacement costs at least $c/M$. At larger twist the sector itself has lost at least $c/M$, and all but possibly one replacement cost at least $c/M$. To see the latter assertion, the second unoccupied radius exceeds the last occupied one by $2\pi/M$. The cosine slope is bounded away from zero near these Fermi radii.
+\par\noindent\textbullet\enspace There are at most $M^{2j}$ ways to make $j$ replacements. At small twist sum the geometric series with ratio $M^2 e^{-c q^2}$, omitting the half-filled zero-replacement term when bounding the complement. At large twist allow one extra factor $M^2$ for the exceptional replacement. Sum over at most $M+1$ number sectors and $2^M$ strings, and divide by the preceding partition lower bound. The tail of the retained seas at energies above $c_0q^2/2$ is bounded by $Cq e^{-c_0 q^2/2}$. Increasing $C_*$ proves the stated estimates, including $e^{-c_0q^2/2}\le M^{-120}$.
+
+\hypertarget{LinkSpins-2}{}
+\subsection*{2. A control flip has constant overlap}
+
+Fix phases by writing, for a set $S$ of occupied sites,
+\[
+\psi_s(S)=\psi_{\boldsymbol 0}(S)
+   \exp\!\left(i\sum_{m\in S}
+        \left[\delta\sum_{j<m}s_j-\theta_s\,m/M\right]\right).
+                                                                    \tag{4}
+\]
+The occupied momentum indices are the same for all $s$. Let $s^j$ toggle bit $j$. For an upward bit flip $s_j=0$ that does not wrap from $k=h$ to $-h$, the overlap is
+\[
+\langle\psi_{s^j}|\psi_s\rangle=z_j
+    =\mathbb E_0\exp\!\left(-i\delta
+           \sum_{m=1}^M (1_{\{m>j\}}-m/M)n_m\right),               \tag{5}
+\]
+with $n_m$ the occupations in the untwisted sea. In particular there is \textbf{no dependence on the other bits}. Downward nonwrapping flips have the conjugate overlap. All $|z_j|$ are equal by cyclic translation of the sawtooth coefficients, which adds only a constant at fixed particle number. For a wrapping flip the coefficients in the exponent acquire an extra integer winding. Their exponentials are still translates of one another up to a common phase. More explicitly the extended phase at site $m$ for a raising flip is
+\[
+\delta 1_{\{m>j\}}-\Delta\theta\,m/M,\qquad
+     \Delta\theta\in\{\delta,\delta-2\pi\}.
+\]
+This equals $-\Delta\theta((m-j-1\bmod M)+1)/M-\Delta\theta\,j/M+\delta$ modulo $2\pi$ both for $m>j$ and $m\le j$. Thus the wrapping overlap also has magnitude independent of $j$. We need only its upper bound one.
+
+In (5) the variance of the statistic multiplied by $\delta$ before exponentiation is $O(\delta^2\log M)$. For clarity the untwisted one-particle projection $C$ has $C_{mm}=1/2$ and $|C_{mn}|\le C'/\min(|m-n|,M-|m-n|)$ off the diagonal by a geometric sum. The two-point determinant of a filled wedge gives
+\[
+\operatorname{Var}_0\Big(\sum_m f_m n_m\Big)
+          =\tfrac12\sum_{m,n}|C_{mn}|^2(f_m-f_n)^2 .
+\]
+Indeed the joint occupation at distinct sites is $C_{mm}C_{nn}-|C_{mn}|^2$, and $C^2=C$. At circular distance $r$ only $O(r)$ pairs cross the single discontinuity of the sawtooth, the others differ by at most $r/M$. Summing $C(r+M(r/M)^2)/r^2$ gives $O(\log M)$. Centering the statistic in (5) changes only a phase. Using $\cos y\ge1-y^2/2$ and enlarging $C_*$ proves
+\[
+|z_j|^2\ge 3/4.                            \tag{6}
+\]
+This choice of $q$ keeps the change in wave function small while $\beta$ keeps the first energy step nonzero.
+
+\hypertarget{LinkSpins-3}{}
+\subsection*{3. The actual trajectory is close to the projected one}
+
+Use the exact CKG rule on $P$ with Hamiltonian $PHP$ and projected Pauli probes. Its own Gibbs input is $\rho_P=P\rho/\operatorname{Tr}P\rho$. We verify that projecting costs $o(1)$ \textbf{in the joint vector over the whole run}. This justifies transferring even protocols that use a growing number of windows.
+
+Let $L$ denote the full jump column including site weights, Pauli type and continuous frequency, $D=L^\dagger L$ and $G=m(\operatorname{ad}_{\beta H})D$ with $m(y)=(1+e^{y/2})^{-1}$. On the projected space the column equals $L_P=PLP$ exactly since $P$ commutes with $H$. Its drift $G_P$ uses $L_P^\dagger L_P$. Both column norms are $O(\sqrt M)$, and both drift norms are $O(M)$ by \hyperlink{CKG-1}{the Gaussian column estimates}. For a dimensionless transfer $y$ write
+\[
+f_y(\omega)=\sqrt{\min(1,e^{-\omega-1/2})}\,(2\pi)^{-1/4}e^{-(\omega-y)^2/4},
+ \quad r(y)=\|f_y\|_2^2=\Phi(-y-1/2)+e^{-y}\Phi(y-1/2),
+\]
+where $\Phi$ is the standard normal distribution function. Integrating the two pieces gives this formula and $r(y)=e^{-y}r(-y)\le\min(1,e^{-y})$. From any retained eigenvector below $c_0 q^2/2$, all transitions outside $P$ cost at least $c_0q^2/2$. The remaining initial Gibbs weight is at most $M^{-120}$. Summing over all $6M$ probe types therefore gives
+\[
+\|(1-P)LP\sqrt\rho\|_2^2\le C M^{-119},\qquad
+ \|(PGP-G_P)\sqrt\rho\|_2\le
+             \|L\|\|(1-P)LP\sqrt\rho\|_2.
+\]
+In the latter bound use the entrywise contraction by $m$ in the energy basis on the difference of loss matrices.
+
+The physical marginal of the full trajectory is $\rho$ at every time by \hyperlink{LowerBounds}{stationarity}. Differentiate the overlap of the projected bra with the full ket at the last infinitesimal interval. Their common vacuum and one-event terms insert $L_P^\dagger L-G_P^\dagger-G$, with the projected matrices embedded by zero. On $P$ on both sides this is $G_P-PGP$. Its action on the full vector has norm at most the preceding weighted bound after projection. On the complementary part of the ket use the $O(M)$ operator norm and $\|(1-P)\Xi\|\le M^{-60}$. The overlap starts at $\sqrt{\operatorname{Tr}P\rho}$, so integrating over duration one proves a vector error $O(M^{-29})$. All rates $w\le1$ obey these estimates. There is no approximation of the projected process by a classical process over long times.
+
+\hypertarget{LinkSpins-4}{}
+\subsection*{4. Exact projected dynamics and a frequency filter}
+
+On $P$ every matter Pauli vanishes. Indeed $X,Y$ change particle number, and $Z$ has diagonal expectation zero at half filling and no matrix elements between different control strings. On a control qubit $Z$ is diagonal with entries $\pm1$. A fixed unitary on the two record labels $X,Y$ permits using $(X\mp iY)/\sqrt2$, which are $\sqrt2$ times the bit-raising and bit-lowering maps. The unitary changes neither the sum of gains nor the loss matrix. For a control raising at $j$ the projected operator sends $|s_*\rangle$ with $s_j=0$ to $|(s^j)_*\rangle$ with scalar frequency amplitude
+\[
+\sqrt{2/M}\,\langle\psi_{s^j}|\psi_s\rangle f_{u_k},
+ \qquad u_k=E_{k+1}-E_k,                                           \tag{7}
+\]
+using cyclic addition for $k$. Here and below time is measured in units for which the total duration is $T=w M$, so every unit-weight contribution is divided by $M$ and every jump by $\sqrt M$. Lowering has the corresponding reverse transfer. Control $Z$ contributes $M^{-1/2}(\pm1)f_0$ at each site.
+
+The projected loss is diagonal and depends only on $d=d(s)$. In these units its value is
+\[
+\lambda_d=r(0)+
+ \frac{2(M-d)}M\,a_k r(E_{k+1}-E_k)
+ +\frac{2d}M\,a_{k-1} r(E_{k-1}-E_k),\qquad
+ a_k=|\langle\psi_{s^j}|\psi_s\rangle|^2                             \tag{8}
+\]
+for a raising move at residue $k$, using cyclic indices. Section 2 shows that $a_k$ is well-defined, at most one and at least $3/4$ except possibly at $h$. Since this loss commutes with the Hamiltonian, $G_P$ in these units is exactly $\operatorname{diag}(\lambda_d)/2$. Thus $\lambda_d\le3$. There is no omitted coherent rotation. On diagonal inputs the unobserved process is exactly the continuous-time chain on strings with the indicated bit-flip rates. The $Z$ labels add events without changing the bits.
+
+We need one fixed local contraction of the frequency space for each $M$. The $q$ transfers $u_k$ have pairwise spacing at least six for all sufficiently large $M$. Indeed $u_h=0$, $u_{-1}=-E_1$ and $u_0=E_1\to2\pi$. All other nonwrapping transfers increase in steps
+\[
+u_{k+1}-u_k=2E_1\cos((k+1)\delta/M)
+\]
+whenever both are nonwrapping. To bound their Gram matrix put $v_y=f_y/\sqrt{r(y)}$. Completing the square gives
+\[
+0\le\langle v_y,v_z\rangle
+    =e^{-(y-z)^2/8}\frac{r((y+z)/2)}{\sqrt{r(y)r(z)}}
+    \le e^{-(y-z)^2/8+|y-z|/2}.
+\]
+The last step uses $r(x)/r(y)\le e^{|x-y|}$ by translating the shifted weight under the Gaussian. The absolute row sum off the diagonal is at most $2\sum_{j\ge1}e^{-36j^2/8+3j}<1/2$. The Gram matrix is therefore at least $I/2$. The linear map sending $v_{u_k}$ to the $k$th standard basis vector has norm at most $\sqrt2$ on their span. Project first to that span and retain just two output labels, scaled by $1/\sqrt2$. This gives a contraction $F$ with
+\[
+Ff_{u_{-1}}=\sqrt{r(-E_1)/2}\,|0\rangle,\qquad
+ Ff_{u_0}=\sqrt{r(E_1)/2}\,|1\rangle,\qquad
+ Ff_{u_k}=0\quad(k\ne-1,0).                                        \tag{9}
+\]
+Both retained constants are uniformly positive. Gaussian tails are never treated as disjoint. The operation is an exact probabilistic filter implemented by a local measurement with a success flag.
+
+\hypertarget{LinkSpins-5}{}
+\subsection*{5. One exact pair in a short window}
+
+Use a window of length $\tau>0$ in the rescaled time. Each side requires exactly one event, a control raising, keeping its site label. It projects its time variable coherently onto the normalized constant function on the window and applies (9) to its frequency. No one reads the earlier side. The records of the two sides are separate tensor factors.
+
+For any pair of sites $i\in A$, $j\in B$ this can succeed only if both bits were zero and the initial $k=-1$. Indeed two successive raising transfers must both belong to the set in (9). Only the succession $-1\to0\to1$ does. Consider either order with earlier time $u$ and later time $v$. From (8) the scalar waiting amplitude is
+\[
+e^{-[\lambda_d u+\lambda_{d+1}(v-u)+\lambda_{d+2}(\tau-v)]/2}.
+\]
+It is identical for the two orders. So is the product $z_i z_j$ in (5), including its phase. Both local time projections contribute the same scalar
+\[
+B_d=\frac1\tau\int_{0<u<v<\tau}
+           e^{-[\lambda_d u+\lambda_{d+1}(v-u)+\lambda_{d+2}(\tau-v)]/2}
+                         \,du\,dv
+                  \ \ge\ \tfrac{\tau}{2}e^{-3\tau/2}.
+\]
+The output of the successful branch on $|s_*\rangle$ is exactly
+\[
+\frac{z_i z_j}{M}\sqrt{r(-E_1)r(E_1)}\,B_d\,
+                 |(s^{ij})_*\rangle
+       \otimes (|0\rangle_A|1\rangle_B+|1\rangle_A|0\rangle_B).
+                                                                    \tag{10}
+\]
+The Bell factor is independent of every other variable. It factors out even on a superposition correlated with past or future records. Summing squared norms over successful site labels shows that if both sides have at least $M/8$ zero bits and $k=-1$, the probability is at least $p(\tau)>0$ uniform in $M$. The protocol uses only the bath outputs and a comparison of the local success flags. A local bit flip takes (10) to the usual Bell convention.
+
+\hypertarget{LinkSpins-6}{}
+\subsection*{6. Many successes in one run}
+
+We show that with probability tending to one the protocol generates a positive constant times $T$ pairs. Only a classical drift estimate on the \textbf{projected} process is required. No independence assumption about the windows is needed.
+
+Call a string regular when between one third and two thirds of each side's bits are zero. The projected stationary probability of irregular strings is at most $Cq e^{-cM}$ by the uniform comparison below (3) and the binomial tail. Let $Y(s)=|k(s)|$. For the unobserved classical generator $\mathcal Q$ in rescaled units, $|\mathcal QY|\le 2$ since every flip changes $Y$ by at most one, including a wrap. At a regular string with $Y>0$ the aggregate rate toward zero is at least
+\[
+2\cdot(1/3)\cdot(3/4)\,r(0)>1/4
+\]
+using (6), (8) and $r(0)=2\Phi(-1/2)>1/2$. The aggregate rate away is at most $2e^{-6}$ since the energy increases by at least six. At an end of the residue interval a wrap leaves $Y$ unchanged. Thus $\mathcal QY\le-c$ there for a fixed $c>0$.
+
+Take blocks of a sufficiently small fixed length $a_0>0$. Run Section 5 on the \textbf{second half} of each block, with $\tau=a_0/2$, ignoring all records in the first half. From any regular string with $k=0$, the first half has a probability bounded below of exactly one lowering and no other events. Indeed the total lowering rate at that string is at least $(1/2)r(E_1)$ and the waiting probabilities over the two pieces multiply to at least $e^{-3\tau}$. The resulting residue is $-1$ and each side still has at least $M/8$ zero bits. Hence, conditional on any such starting string, the block yields an exact Bell pair with probability at least $p_*>0$ independent of $M$.
+
+We justify the use of hidden classical strings for this argument. The initial projected spin density after discarding the reference is diagonal in $|s_*\rangle$. Every unobserved block maps diagonal states to diagonal states. The successful subchannel also does so after extracting the Bell factor, by (10) and the unobserved first half. The unsuccessful subchannel after discarding its records is the difference of the full and successful subchannels on the system, and has the same diagonal property. Thus one may track a classical hidden string at the start of each block, along with the success indicators. There is no physical measurement of the spins in the protocol. The averaged transition of the string is exactly $e^{a_0\mathcal Q}$, and its marginal remains stationary at each block.
+
+Here are details for concentration. Write $s_j$ for the string at block $j$, $Y_j=Y(s_j)$, and $\mathcal F_j$ for the joint hidden and observed history up to its start. Let $G_j$ indicate that the string is regular with $Y_j=0$, and $B_j$ indicate irregularity. The probability of any flip by time $u$ is at most $2u$. Integrating the drift during one block therefore gives
+\[
+\mathbb E[Y_{j+1}-Y_j\mid\mathcal F_j]
+ \le -c'a_0+C a_0(G_j+B_j)
+\]
+for sufficiently small fixed $a_0$, since the drift changes by at most four and is unchanged until the first flip. The conditional second moment of this increment is bounded by a constant, by domination of the number of flips by a Poisson variable of mean $2a_0$. For $m=\lfloor T/a_0\rfloor\to\infty$ the sum of the centered increments divided by $m$ goes to zero in probability by orthogonality of martingale differences. Also $Y_0/m\to0$ in probability by (3), and $\sum_{j<m}B_j/m\to0$ by the stationary probability estimate. Summing and using $Y_m\ge0$ proves $\sum_{j<m}G_j\ge c'' m$ with probability tending to one. The block success indicators have conditional means at least $p_* G_j$ and bounded martingale differences. Applying the same second-moment argument gives at least $c'''m$ successes with probability tending to one.
+
+Keep a fixed number $\lfloor c'''m\rfloor$ of successful pairs, supplying a dummy output in case of shortage. Each actual pair factors exactly in the projected experiment. Thus the trace-distance error there tends to zero. By Section 3 and contractivity the same protocol has vanishing error for the true two baths. The time-to-pair conversion uses $T=w M$ and $b=Mq^2$.
+
+\hypertarget{LinkSpins-7}{}
+\subsection*{7. Consequences for spatial rank, entropy and mutual information}
+
+A pure vector of Schmidt rank at most $D$ cannot yield squared fidelity greater than $D/2^k$ with $k$ Bell pairs by LOCC, including local discards. Indeed expand the protocol into product Kraus branches. In each branch the rank is at most $D$, and Cauchy–Schwarz against a maximally entangled vector bounds the squared overlap by $D/2^k$ times the branch probability. Sum the probabilities. A vector approximation of Hilbert norm error $\epsilon<1$, after normalization, has pure-state trace distance at most $\epsilon$ from the target, by projecting on its one-dimensional span. The successful protocol therefore implies
+\[
+D_\epsilon(\Xi)\ge(1-\epsilon-o(1))\,2^k .
+\]
+The fixed-error estimate implies a linear entropy lower bound by a Schmidt tail, for example at $\epsilon=1/2$ every rank below $2^{k/2}$ misses squared mass at least $1/4$. Each later probability is at most $2^{-k/2}$.
+
+For mutual information there is also a direct argument without attributing a data-processing inequality to arbitrary LOCC. In this protocol each side locally records a success flag for each block and retains the local frequency qubit on success. Before any communication, measure the retained qubits in the computational basis, applying a bit flip on Bob's side. For the projected state, conditioned on \textbf{both} flag strings, all jointly successful positions are independent shared fair bits by the factorization in (10). If $X,Y$ are the two flag strings and $U,V$ the local result strings padded on failures, then $I(XU:YV)\ge I(U:V\mid X,Y)$ by the chain rule. The conditional mutual information is at least the mean number of joint successes times $\log 2$, by selecting these positions at each fixed value of the flags. It is therefore $\Omega(m)$. The neglected projection error changes the mutual information of these finite strings by $o(m)$ by entropy continuity, since their alphabets have log size $O(m)$. The measurements are local, so the actual two baths have at least this mutual information. This proves (1).
+
+For matching bounds on this same family at all rates see \hyperlink{LinkCounts}{the count reduction}. The example needs the specified spatially assigned, coherent Stinespring records. The local time projection is a quantum operation before any readout of individual times. Measuring the complete trajectory in a classical basis gives a different quantity. The lower bound does not apply to the equilibrium density matrix itself, to every possible dilation of the same channel, or to the generator averaged over sites.

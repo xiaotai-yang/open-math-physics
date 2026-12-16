@@ -6,7 +6,7 @@ Research on quantum Gibbs sampling, thermal correlations and entanglement. Explo
 | --- | --- | --- |
 | [1 · Equivalences and restrictions](equivalences/README.md) | [Implication and inheritance tables](equivalences/gibbs-two-tables.pdf) · [Verification status](equivalences/gibbs-verification-status.pdf) | [Proofs](equivalences/gibbs-two-tables-proofs.pdf) · [LaTeX](equivalences/source/) · [Lean project](equivalences/lean/) |
 | [2 · Mixing times by model](mixing-times/README.md) | [Linked table PDF](mixing-times/Mixing-by-model-table.pdf) · [Model definitions](mixing-times/Mixing-by-model.pdf) | [Proofs and source by model](mixing-times/README.md) |
-| [3 · Thermal area laws](thermal-area-law/README.md) | [Square-root mutual information bound](thermal-area-law/square-root.pdf) · [Consequences](thermal-area-law/README.md#what-follows-from-the-proof) | [Proofs and LaTeX](thermal-area-law/README.md#proof-files) |
+| [3 · Thermal and dynamical area laws](thermal-area-law/README.md) | [Square-root mutual information bound](thermal-area-law/square-root.pdf) · [Dynamical area laws](thermal-area-law/README.md#dynamical-area-laws) | [Proofs and LaTeX](thermal-area-law/README.md#proof-files) |
 | [4 · Short-range entanglement in 2D](2d-gibbs/README.md) | [Circuit question](2d-gibbs/README.md#the-precise-question) · [Negativity at a distance](2d-gibbs/README.md#negativity-at-a-distance) | [Restricted cases](2d-gibbs/thermal-circuits.pdf) · [Partial results and obstructions](2d-gibbs/noncommuting.pdf) |
 
 The qubit formalization covers 31 positive cells and six refutations. Six proposed refutations await verification. The mixing-time, area-law and 2D circuit manuscripts are analytical drafts for independent review.
@@ -91,7 +91,20 @@ $$
 
 **Can the lower example match the upper bound?** Writing $b=\beta J$, the one-cut chains in [Theorem 3](thermal-area-law/square-root.tex#L68-L82) reach $c\sqrt b/\log^{3/2}(2+b)$ for large $b$. Can one reach $c\sqrt b$ with fixed local dimension and range?
 
-[Free energy and conditional information](thermal-area-law/README.md#the-claim) · [Entanglement, tensor representations and circuits](thermal-area-law/README.md#what-follows-from-the-proof) · [Submit a note](thermal-area-law/notes/)
+[Entanglement, tensor representations and circuits](thermal-area-law/README.md#what-follows-from-the-proof) · [Submit a note](thermal-area-law/notes/)
+
+### Dynamical area laws
+
+**How fast can a local probe spread through a thermal state?** Let $P$ be a local contraction, $P(t)=e^{itH}Pe^{-itH}$ and $X(t)=\sigma^{1/4}P(t)\sigma^{1/4}$. For a fixed cut, $D_\varepsilon$ is the minimum operator Schmidt rank at absolute Hilbert–Schmidt error $\varepsilon$. The [dynamics draft](thermal-area-law/dynamics.pdf#page=4) gives
+
+$$
+\log D_\varepsilon(X(t))\le K_\varepsilon a\log(2+b)
+\left(\sqrt{1+b}+\frac{J|t|}{\sqrt{1+b}}\right).
+$$
+
+For $|t|\le c\beta$, this retains square-root scaling up to a logarithm. Is the long-time slope proportional to $1/\sqrt b$ up to logarithms, or can its temperature dependence be improved? A physical local quench can already exceed square-root scaling at $t=\beta$.
+
+[Probe growth](thermal-area-law/README.md#a-thermally-regularized-probe) · [Quench counterexamples](thermal-area-law/README.md#a-physical-local-quench) · [Sampler dynamics](thermal-area-law/README.md#a-gibbs-sampler-with-coherent-bath-records)
 
 ### Are 2D Gibbs states short-range entangled?
 
@@ -103,7 +116,7 @@ $$
 \sup_H D_\varepsilon(\rho_{\beta,L}(H))\le K[\log(L/\varepsilon)]^k.
 $$
 
-The [commuting draft](2d-gibbs/thermal-circuits.pdf) gives size-independent depth for restricted classes. In the general case, [Theorem 108](2d-gibbs/noncommuting/thermalpt.tex) bounds logarithmic negativity between regions at distance $r$, with no restriction on their shape.
+The [commuting draft](2d-gibbs/thermal-circuits.pdf) gives size-independent depth for restricted classes. In the general case, [Theorem 108](2d-gibbs/noncommuting/thermalpt.tex) bounds [logarithmic negativity](2d-gibbs/README.md#what-logarithmic-negativity-measures) between regions at distance $r$, with no restriction on their shape.
 
 $$
 r\ge K\log^2(2L)

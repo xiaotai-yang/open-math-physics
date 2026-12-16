@@ -1,0 +1,68 @@
+\clearpage\phantomsection\hypertarget{StableEvolution}{}\addcontentsline{toc}{subsection}{Real-time evolution with controlled accumulation of truncation errors}\noindent{\small\color{accent}\sffamily\bfseries NOTE 16\quad / \quad StableEvolution}\par\medskip{\Large\bfseries\sffamily Real-time evolution with controlled accumulation of truncation errors\par}\medskip
+
+One can also construct the all-time single-probe approximation using ordinary local unitary gates and matrix product state compression. This is a second implementation of 6 and a constructive version of 7 on a chain. It uses the real-temperature part of \hyperlink{Chain}{Chain} only at time zero. All subsequent temperature dependence follows from \hyperlink{ThermalWords}{the one-cut rank theorem}.
+
+\hypertarget{StableEvolution-1}{}
+\subsection*{1. A stable truncation inequality}
+
+At one bond view the vector as a matrix. Let $W$ be the target, $V$ the current matrix, and suppose there is a matrix $W_0$ of rank at most $d$ with $\|W-W_0\|_2\le\delta$. Here $\|\cdot\|_2$ is Frobenius norm. Let $P$ be a rank-$r$ orthogonal projection on the row-index space with
+\[
+\|(I-P)V\|_{\rm op}\le s_{r+1}(V)+\xi,\qquad r>d.
+\]
+If the dimension is smaller, use the identity. Then
+\[
+\boxed{\displaystyle
+ \|PV-W\|_2\le (1+\sqrt{d/(r-d)})(\|V-W\|_2+\delta)
+                     +\delta+\sqrt d\,\xi .}                         \tag{1}
+\]
+In particular the multiplicative growth can be made $1+O(1/M)$ over a calculation with $M$ compressions by using rank $O(dM^2)$.
+
+To prove it set $E=(I-P)V$, $z=\|V-W_0\|_2$ and $u=\sqrt d\|E\|_{\rm op}$. The residual is orthogonal to $PV$. Thus
+\[
+\begin{aligned}
+ \|PV-W_0\|_2^2
+ &= z^2-\|E\|_2^2+2\Re\langle E,(I-P)W_0\rangle\\
+ &\le z^2-\|E\|_2^2+2u(\|E\|_2+z)\le (z+u)^2 .
+ \end{aligned}
+\]
+Use operator/trace duality and rank at most $d$ in the middle step. The best rank-$d$ error for $V$ is at most $z$, hence $(r-d)s_{r+1}(V)^2\le z^2$. The triangle inequality gives (1). No spectral gap at the truncation index is required.
+
+\hypertarget{StableEvolution-2}{}
+\subsection*{2. Evolution and target ranks}
+
+Rescale to strength one and put $\tau=J|t|$, $x_0=\log(n/\eta)$ with desired error $0<\eta<1/2$. For a single insertion the input at time zero is $X(0)=\rho^{1/4}P\rho^{1/4}$. The exact dynamics $X(t)=e^{itH}X(0)e^{-itH}$ is a local unitary on the doubled chain. It preserves Hilbert norm, which is at most one. The same holds for the half factor $e^{-bH/2}/\sqrt Z$ with a \textbf{one-sided} unitary, using strength units for $H$.
+
+For any one bond at any time up to $\tau$ the log rank for error $e^{-x}$, $x\ge1$, obeys
+\[
+B_x\le C\{x+A_\tau\log(2+b+x)\},\qquad
+ A_\tau=\sqrt{1+b}+\tau/\sqrt{1+b}.                                   \tag{2}
+\]
+For $b\ge1$ take $u=\max(u_0,\lceil x\rceil)$ in \hyperlink{ThermalWords}{ThermalWords, equations (4)–(5)} at area one. Then $L=u\gtrsim x$ and $k/u=O(1+D\sqrt b)$ with $D=O(1+\tau/b)$. The derivation applies directly to the one-sided thermal factor with just one gap, since it never uses cancellation of the sum of the imaginary parts after the complex exponentials are specified. For $0\le b<1$ the direct product estimate gives the sharper $C(1+\tau+x)$. The constants on the chain include regrouping a bounded number of sites.
+
+Block the fixed range into nearest-neighbor interactions. Use a first-order product step of duration $\Delta$ with one gate per bond and boundedly many on-site gates at each site. It has operator error at most $Cn\Delta^2$ relative to the exact unitary for that step. For two Hermitian generators, the interaction picture and the fundamental theorem of calculus give the error bound $\Delta^2\|[A,B]\|/2$ by integrating the change of the second generator under the first. Telescoping gives the sum of these pair commutator bounds, $O(n)$ by the fixed range. Take $N=\lceil 1+C n\tau^2/\eta\rceil$ steps, $\Delta=\tau/N$, with a large constant. There are $M\le C'n N$ gates and the summed ideal step errors are at most $\eta/100$.
+
+For the target at an intermediate gate, start at the \textbf{exact} state at the beginning of that step and apply the same partial product. At any bond this increases rank by at most a fixed factor since only one gate crosses it in a step. Therefore (2) provides rank $d=\lceil C e^{B_x}\rceil$ at error $\delta=\eta/(1000(M+1))$, $x=1+\log(1/\delta)$, at every intermediate gate. At the end of a step replace this comparison target by the next exact one, charging the step error. This construction avoids requiring an exponentially small time increment for the comparison of intermediate states.
+
+Make $X(0)$ by \hyperlink{Chain}{Chain} at error at most $\eta/100$, using two real quarter factors controlled in Schatten 4, a local probe and a relative approximation to $\sqrt Z$. Enlarge $d$ if necessary to bound its initial bond dimension. Choose $r=\lceil (1+100(M+1)^2)d\rceil$. After each gate truncate its affected bond to $r$ by (1) with $\xi\le\delta/\sqrt d$. All other bonds are unchanged or reduced by this operation when the projection is made in the current row span. Allocate an additional $\delta$ per gate for numerical roundoff, including gate application. The error recursion multiplies previous errors by at most $1+1/[10(M+1)]$ and adds at most $6\delta$ plus the step-boundary errors. The total error stays below $\eta$, since the product of all amplification factors is at most $e^{1/10}$.
+
+For $\tau\le n\sqrt{1+b}$ we have $x=O(x_0+\log(2+b))$. The resulting bond and bit complexity satisfy
+\[
+\boxed{\log D_{\rm bond},\ \log(T_{\rm bit}/n)
+ \le C\{x_0+A_\tau\log(2+b+x_0)\}.}                                 \tag{3}
+\]
+For larger times dense calculation costs $e^{O(n)}$ times a polynomial in $1+b+\tau+n/\eta$ under the same precision convention, which fits (3). For $b<1$ one can remove the logarithm on $A_\tau$ using the direct estimate in (2). For $|t|\le c\beta$ the bound reduces to $O_c(\sqrt{1+b}\log(2+b)+x_0)$, since $\sqrt{1+b}\log(2+x_0/(1+b))=O(\sqrt{1+b}+x_0)$.
+
+For the two-point function use $X_V(t)$ and $X_W(0)$ and take $\operatorname{Tr}(X_V(t)X_W(0))$. For the four-point function take $\operatorname{Tr}(V X_W(t)V X_W(t))$. Cyclicity gives exactly the required scalar expressions, also for non-Hermitian probes with the stated product order. By Hilbert–Schmidt Cauchy–Schwarz either contraction costs at most $2\eta+\eta^2$ in additive error. Reducing $\eta$ by a fixed factor yields the requested tolerance.
+
+\hypertarget{StableEvolution-3}{}
+\subsection*{3. Bit implementation of a single compression}
+
+We give details because a stability argument in exact real arithmetic alone does not certify a deterministic bit algorithm. The following operations cost polynomial time in $n,r$ and the working bit lengths. Start from dyadic tensor entries. For each gate first approximate the bounded-size unitary in operator norm by a rational Taylor matrix to the allocated error, with smaller tolerance if the norm of the vector is above one. That norm is at most two by the preceding induction. A two-site gate temporarily enlarges only its bond by a constant factor. One-site gates can be grouped with neighboring gates.
+
+At the affected bond form the two lists of left and right contraction vectors, one vector per bond value. The lists need not be expanded in the physical spaces. Their Gram matrices are computed by exact contractions. At every earlier left cut select independent columns and orthogonalize by subtracting the projection onto the preceding ones, using inverse Gram minors. Normalize each resulting nonzero column by a square root of its positive rational squared norm. This gives a basis $Q_j=L_j F_j$ for the column space of the true left contraction matrix $L_j$, where each column of $F_j$ is rational divided by a single square root. The entries of the transition tensors $(Q_{j-1}^\dagger\otimes I)Q_j$ can be computed from these coefficients, the preceding Gram matrix and the current tensor. They are contractions, since the span at $j$ lies in the preceding span tensored with the next physical site. Use the same construction on the right. The center in these orthonormal bases has dimension at most a constant times $r$ per side. Its entries follow by contracting $Q^\dagger L$ on the two sides with their matching bond values. Entrywise they are rational divided by square roots of positive rationals. All Gram, contraction and minor bit lengths are polynomial: use common denominators for original tensors along each finite prefix, and determinant bounds for the minors. No iterated product of rounded triangular inverses is needed.
+
+For the center $C$ compute a rational Hermitian approximation $A$ of $CC^\dagger$ to operator error at most $\xi^2/10$. Diagonalize approximately by rational plane rotations. Take a largest off-diagonal entry, rotate its two coordinates to reduce its magnitude by at least half, and continue until the off-diagonal Frobenius norm is at most $\xi^2/10$. A complex phase followed by a real planar Jacobi rotation diagonalizes that two-by-two block exactly over square roots. Both can be approximated by exactly unitary rational rotations using rational half-angle parameters, with the phase reduced to a suitable quadrant first. Before stopping the chosen entry is at least $\xi^2/(10\dim A)$ in modulus. The matrix norm stays bounded, so polynomially many bits in $\log(\dim A/\xi)$ suffice for each rotation. Use the bounded root of the Jacobi tangent equation or a phase-adjusted angle in $[-\pi/4,\pi/4]$. Each rotation reduces the squared off-diagonal norm by a fraction at least $c/(\dim A)^2$, since the squared sum involving other coordinates is preserved. Only polynomially many rotations are required and exact products of their rational entries have polynomial bit length.
+
+In the resulting basis keep the largest $r$ diagonal positions. The squared residual operator norm is at most $s_{r+1}(C)^2+2\xi^2/5$ by the min-max inequality for the diagonal approximation. The resulting projection has the property in (1). Its range lies in the chosen left span. Insert the retained unitary columns and the projected center into the adjacent tensors. This uses bond $r$, while the previous left and right transition tensors stay isometric. If the rank is already small, an ordinary canonical reset suffices. A zero center gives the zero train directly.
+
+Finally round the canonical factors, including the center of norm at most two, back to dyadics of $O(\log(n r/\delta))$ bits per real or imaginary entry with a sufficiently large fixed coefficient. A tensor reshaped as a map has Frobenius perturbation at most its entry error times a polynomial in $r$ and the fixed site dimension. The isometries and bounded center then give total vector error at most the roundoff allocation by telescoping. Square roots of rationals can be approximated by bisection with polynomial working bits even for very small gram minors, since their numerator and denominator lengths were bounded. Resetting the output entries after every gate prevents compounded bit growth. These observations establish the bit cost in (3).
