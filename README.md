@@ -142,7 +142,12 @@ $$
 
 (or even $o(L)$ at fixed $\varepsilon$).
 
-**What is known here.** For commuting Hamiltonians and restricted near-commuting classes, the [commuting draft](2d-gibbs/thermal-circuits.pdf) gives exact decompositions of size-independent depth. For general noncommuting Hamiltonians, [Theorem 108](2d-gibbs/noncommuting/thermalpt.tex) bounds [logarithmic negativity](2d-gibbs/README.md#what-logarithmic-negativity-measures) between any two regions $A, C$ at distance $r$, with no restriction on their shape:
+**What is known here.** Our [circuit draft](2d-gibbs/thermal-circuits.pdf#page=1) gives exact decompositions with depth independent of system size in two cases.
+
+- Almost-commuting Hamiltonians
+- Weak noncommuting perturbations of commuting Hamiltonians
+
+For general noncommuting Hamiltonians, [Theorem 108](2d-gibbs/noncommuting/thermalpt.tex) bounds [logarithmic negativity](2d-gibbs/README.md#what-logarithmic-negativity-measures) between any two regions $A, C$ at distance $r$, with no restriction on their shape:
 
 $$
 r \ge K\log^2(2L)
