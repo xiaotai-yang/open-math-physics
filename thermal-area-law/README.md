@@ -15,7 +15,7 @@ Consider a finite rectangular box $\Lambda\subset\mathbb Z^D$ with local dimensi
 
 $$
 \sigma=\frac{e^{-\beta H}}{\mathrm{Tr}(e^{-\beta H})},
-\qquad g(b)=\min(b,\sqrt b).
+\qquad g(b)=\min\bigl(b,\sqrt b\,\log(2+b)\bigr).
 $$
 
 Count the nearest-neighbor edges crossing the cut $A:A^c$ and call that number $a$. Using natural logarithms, the mutual information across the cut is
@@ -24,34 +24,34 @@ $$
 I(A:A^c)_\sigma=S(\sigma_A)+S(\sigma_{A^c})-S(\sigma).
 $$
 
-[Theorem 1](square-root.tex#L55-L60) gives a bound uniform in the volume. The constant $K$ depends only on $D,d,R$.
+[Theorem 1.1](square-root.tex#L152-L159) bounds mutual information, reflected entropy $S_R$, and logarithmic negativity $E_N$ on every cut. The constant $K$ depends only on $D,d,R$.
 
 $$
-I(A:A^c)_\sigma\le K a g(b)
-=K a\min\bigl(\beta J,\sqrt{\beta J}\bigr).
+\max\bigl\{I(A:A^c)_\sigma,S_R(\sigma),E_N(\sigma)\bigr\}
+\le S_R^{(1/2)}(\sigma)
+\le K a g(b).
 $$
 
-**Example.** On a chain with a single cut edge, increasing $b$ from $100$ to $400$ doubles the bound.
-
-**How sharp is the power?** For large $b$, [Theorem 2](square-root.tex#L64-L71) constructs one-cut chains satisfying
+**How sharp is the power?** The [one-dimensional shuttle construction](square-root.tex#L827-L846) gives a sequence of chains with a single cut edge as $b$ tends to infinity. Stacking independent copies across $a$ cut edges gives examples in every fixed dimension with distillable entanglement $E_D$ satisfying
 
 $$
-I(A:A^c)_\sigma\ge\frac{c\sqrt b}{\log^{3/2}(2+b)}.
+\frac{1}{2}I(A:A^c)_\sigma\ge E_D(\sigma)
+\ge c a\frac{\sqrt b}{\log^4(2+b)}.
 $$
 
-Can the [middle-cut argument](square-root.tex#L498-L520) be strengthened to remove the logarithmic loss while keeping the local dimension and interaction range fixed?
+The upper and lower bounds agree on the power of $b$. Can the logarithmic gap be closed at fixed local dimension and interaction range?
 
 ---
 
 ## What follows from the proof
 
-Let $s_j$ be the Schmidt coefficients of the normalized canonical purification $\mathrm{vec}(\sqrt{\sigma})$ across the doubled cut $AA':A^c(A^c)'$. [Proposition 1](square-root.tex#L78-L88) at exponent $1/2$ controls their sum $m$. The [positive block matrix argument](square-root.tex#L90-L128) then bounds the mutual information.
+Let $s_j$ be the Schmidt coefficients of the normalized canonical purification $\mathrm{vec}(\sqrt{\sigma})$ across the doubled cut $AA':A^c(A^c)'$. The [proof of Theorem 1.1](square-root.tex#L486-L501) bounds their sum $m$ by grouping the coefficients into blocks and controlling the tail of each block. The [entropy inequalities](square-root.tex#L222-L233) then give
 
 $$
 \begin{aligned}
 m &= \sum_j s_j,\\
-\log m &= O\bigl(a g(b)\bigr),\\
-I(A:A^c)_\sigma &\le 2\log m.
+I(A:A^c)_\sigma &\le S_R(\sigma)\le S_R^{(1/2)}(\sigma) = 2\log m,\\
+2\log m &\le K a g(b).
 \end{aligned}
 $$
 
@@ -66,11 +66,11 @@ E_N(\sigma) &= \ln\lVert\sigma^{\Gamma_A}\rVert_1\le 2\log m.
 \end{aligned}
 $$
 
-For the logarithmic negativity $E_N$, taking the partial transpose of the pure projector across the doubled cut gives trace norm $m^2$, and tracing out the purifying copies contracts trace norm. Thus the square-root law also bounds [exact logarithmic negativity](../2d-gibbs/README.md#what-logarithmic-negativity-measures) across a cut. See the [measure hierarchy (p. 5)](thermal-area-laws-proof-techniques.pdf#page=5) for squashed entanglement, entanglement of formation, and related quantities; the [2D separation bound](../2d-gibbs/README.md#negativity-at-a-distance) asks what remains after tracing out a wide buffer.
+For the logarithmic negativity $E_N$, taking the partial transpose of the pure projector across the doubled cut gives trace norm $m^2$, and tracing out the purifying copies contracts trace norm. Thus the square-root law also bounds [exact logarithmic negativity](../2d-gibbs/README.md#what-logarithmic-negativity-measures) across a cut. See the [measure hierarchy (p. 5)](square-root.pdf#page=5) for squashed entanglement, entanglement of formation, and related quantities; the [2D separation bound](../2d-gibbs/README.md#negativity-at-a-distance) asks what remains after tracing out a wide buffer.
 
 ### Tensor representations on a chain
 
-On an $n$-site 1D chain, the sharper Schmidt-sum estimate implies the **existence** of a matrix product state (MPS) approximating the canonical purification to vector error at most $\varepsilon \in (0,1)$ with bond dimension $D_{\mathrm{pur}}$ satisfying
+On an $n$-site 1D chain, the Schmidt-sum estimate implies the **existence** of a matrix product state (MPS) approximating the canonical purification to vector error at most $\varepsilon \in (0,1)$ with bond dimension $D_{\mathrm{pur}}$ satisfying
 
 $$
 \log D_{\mathrm{pur}} = O\left(g(b) + \log(n/\varepsilon)\right).
@@ -78,7 +78,7 @@ $$
 
 Tracing out the purifying copies gives a positive matrix product operator (MPO) of bond dimension at most $D_{\mathrm{pur}}^2$ within trace distance $\varepsilon$ of $\sigma$.
 
-**Explicit algorithm:** The [deterministic construction (Theorem 1.4)](thermal-area-laws-proof-techniques.pdf#page=4) loses one logarithm in temperature, bounding both $\log(\text{bond dimension})$ and $\log(\text{bit time})$ by
+**Explicit algorithm:** For $0 < \varepsilon < 1/2$ and the input precision specified in [Theorem 1.4](square-root.tex#L203-L213), the deterministic construction bounds both $\log(\text{bond dimension})$ and $\log(\text{bit time})$ by
 
 $$
 O\left(\min(b, \sqrt{b}\log(2+b)) + \log(n/\varepsilon)\right).
@@ -96,8 +96,8 @@ Project onto the top $k$ left Schmidt vectors of the original state at each cut,
 
 ### Circuit depth and approximate stationarity
 
-- **Low-temperature circuit lower bound:** The [shuttle construction (Corollary 5.3)](thermal-area-laws-proof-techniques.pdf#page=15) exhibits a family requiring local circuit depth at least $c\sqrt{b}/\log^4(2+b)$ even at trace distance $0.20$ (under the stated gate and wire bounds). Here depth grows with inverse temperature $\beta$; by contrast, the [2D Gibbs question](../2d-gibbs/README.md) fixes $\beta$ and varies system size $L$.
-- **Approximate stationarity (metastable states):** [Theorem 1.2](thermal-area-laws-proof-techniques.pdf#page=3) extends area-law bounds to states with small residual under each sitewise shifted-Metropolis generator, with an error depending on the smaller subsystem volume. The [one-sided comparison](negativity-power.pdf) refines this residual bound for exact negativity on arbitrary cuts (conditional on its companion lemmas), leaving a boundary-dependent loss.
+- **Low-temperature circuit lower bound:** The [shuttle construction (Corollary 5.3)](square-root.pdf#page=21) exhibits a family requiring local circuit depth at least $c\sqrt{b}/\log^4(2+b)$ even at trace distance $0.20$ (under the stated gate and wire bounds). Here depth grows with inverse temperature $\beta$; by contrast, the [2D Gibbs question](../2d-gibbs/README.md) fixes $\beta$ and varies system size $L$.
+- **Approximate stationarity (metastable states):** [Theorem 1.2](square-root.pdf#page=4) extends area-law bounds to states with small residual under each sitewise Gaussian-filtered Metropolis generator, with an error depending on the smaller subsystem volume. The [one-sided comparison](negativity-power.pdf) refines this residual bound for exact negativity on arbitrary cuts (conditional on its companion lemmas), leaving a boundary-dependent loss.
 
 ---
 
@@ -184,12 +184,12 @@ At fixed temperature, the [area bound](dynamics/PatchBound.tex) still holds at u
 | Draft | What to check | Source |
 | --- | --- | --- |
 | [Two-page summary](summary.pdf) | Compact overview of equilibrium and dynamical area laws | [summary.tex](summary.tex) |
-| [Square-root area law](square-root.pdf) | Thermal mutual information, the Schmidt sum and a one-cut lower bound | [square-root.tex](square-root.tex) |
-| [Gibbs and metastable states](thermal-area-laws-proof-techniques.pdf) | Earlier log-loss bound, entanglement hierarchy, chain algorithm, and circuit lower bounds | [thermal-area-laws-proof-techniques.tex](thermal-area-laws-proof-techniques.tex) |
+| [Square-root area law](square-root.pdf) | Equilibrium and metastable states, a spin-chain algorithm, and matching powers up to logarithms | [square-root.tex](square-root.tex) |
+| [Gibbs and metastable states](thermal-area-laws-proof-techniques.pdf) | Companion draft on proof techniques, entanglement measures, and circuit lower bounds | [thermal-area-laws-proof-techniques.tex](thermal-area-laws-proof-techniques.tex) |
 | [Exact negativity under the sitewise test](negativity-power.pdf) | Dependence on stationarity residual, cut area, and smaller volume | [negativity-power.tex](negativity-power.tex) |
 | [Dynamical area laws](dynamics.pdf) | Regularized probes, local quenches, algorithms, and coherent bath records | [dynamics/main.tex](dynamics/main.tex) · [all 45 notes](dynamics/) |
 
-**Building the PDFs:** Run `pdflatex` repeatedly on each standalone `.tex` file until cross-references stabilize. For `dynamics.pdf`, run `pdflatex main.tex` from inside `thermal-area-law/dynamics/`.
+**Building the PDFs.** The [66-page manuscript](square-root.pdf) includes its references. Rebuilding the bibliography from [square-root.tex](square-root.tex) requires the separate `arealaw.bib` database and the `unsrturl` bibliography style. The database is absent from this repository. For the other standalone drafts, run `pdflatex` until cross-references stabilize. For `dynamics.pdf`, run `pdflatex main.tex` from inside `thermal-area-law/dynamics/`.
 
 ---
 

@@ -51,7 +51,7 @@
 \panel[fog]{%
   \textbf{\color{ink}Core question}\hfill\textbf{\color{amber}Analytical research drafts}\par\vspace{2pt}
   How much mutual information and entanglement can cross a spatial cut in a local quantum lattice system at low temperature---both at thermal equilibrium and under real-time dynamics?\par\vspace{2pt}
-  {\footnotesize All manuscripts here await independent verification (no Lean formalization). Full proofs live in \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/square-root.pdf}{\texttt{square-root.pdf}} (11 pp.) and \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/dynamics.pdf}{\texttt{dynamics.pdf}} (199 pp., 45 notes).}%
+  {\footnotesize All manuscripts here await independent verification (no Lean formalization). Full proofs live in \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/square-root.pdf}{\texttt{square-root.pdf}} (66 pp.) and \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/dynamics.pdf}{\texttt{dynamics.pdf}} (199 pp., 45 notes).}%
 }
 
 \secbar{1 \quad Equilibrium square-root area law (\texttt{square-root.pdf})}
@@ -60,22 +60,21 @@
 \[
   \sigma = \frac{e^{-\beta H}}{\Tr(e^{-\beta H})},
   \qquad
-  g(b) = \min\bigl(b,\sqrt{b}\bigr).
+  g(b) = \min\bigl(b,\sqrt{b}\log(2+b)\bigr).
 \]
 
-\textbf{Theorem 1 (Mutual information upper bound).} Improving on the linear-in-$b$ thermal area law at low temperature, there is a constant $K=K(D,d,R)$ independent of system volume such that for every cut,
+\textbf{Theorem 1.1 (Equilibrium on every cut).} A constant $K=K(D,d,R)$ independent of the volume bounds mutual information, reflected entropy, and logarithmic negativity simultaneously:
 \[
-  I(A:A^c)_\sigma \le K\,a\,g(b) = K\,a\,\min\bigl(\beta J,\sqrt{\beta J}\bigr).
+  \max\bigl\{ I(A:A^c)_\sigma, S_R(\sigma), E_N(\sigma)\bigr\}
+  \le S_R^{(1/2)}(\sigma) \le K\,a\,g(b).
 \]
-On a 1D chain with one cut edge ($a=1$), quadrupling $b$ from $100$ to $400$ at most doubles the bound, uniformly in chain length.
+Here $S_R^{(1/2)}(\sigma)=2\log\sum_j s_j$, where $s_j$ are the Schmidt coefficients of the canonical purification $\vecop(\sqrt{\sigma})$ across the doubled cut $AA':A^c(A^c)'$. The proof controls their sum using a bound on the tail of the Schmidt coefficients.
 
-\textbf{Theorem 2 (One-cut lower bound \& open logarithmic gap).} For all sufficiently large $b$, there exist 1D open chains of fixed local dimension and finite range with a single cut edge satisfying
+\textbf{Theorem 5.1 (Lower bound from a one-dimensional shuttle).} For a sequence of open chains with one cut edge and $b\to\infty$, the draft gives a lower bound on distillable entanglement $E_D$. Stacking independent copies across $a$ cut edges gives examples in every fixed dimension with
 \[
-  I(A:A^c)_\sigma \ge \frac{c\sqrt{b}}{\log^{3/2}(2+b)}.
+  \tfrac12 I(A:A^c)_\sigma \ge E_D(\sigma) \ge c\,a\,\frac{\sqrt{b}}{\log^4(2+b)}.
 \]
-\emph{Open question:} Can one eliminate the $\log^{3/2}(2+b)$ loss and achieve $c\sqrt{b}$ at fixed local dimension and interaction range?
-
-\textbf{Proof engine (Proposition 1 \& positive block matrix).} Let $s_j$ be the operator Schmidt coefficients of the normalized canonical purification $\vecop(\sqrt{\sigma})$ across the doubled cut $AA':A^c(A^c)'$, and set $m=\sum_j s_j$. Complex-time approximation of $\sigma^z$ at $z=1/2$ bounds $\log m = O(a\,g(b))$, and a positive block-matrix inequality gives $I(A:A^c)_\sigma \le 2\log m$.
+\emph{Open question.} Can the logarithmic gap be closed at fixed local dimension and interaction range?
 
 \secbar{2 \quad Consequences for entanglement, tensor networks, and circuits}
 
@@ -85,19 +84,19 @@ On a 1D chain with one cut edge ($a=1$), quadrupling $b$ from $100$ to $400$ at 
 \textbf{Topic} & \textbf{Result in the drafts} & \textbf{Source} \\
 \midrule
 Entanglement across a cut &
-$E_P(\sigma)\le S_R(\sigma)\le 2\log m$ and logarithmic negativity $E_N(\sigma)=\ln\norm{\sigma^{\Gamma_A}}_1\le 2\log m$; all three inherit the $O(a\,g(b))$ area law at equilibrium. &
+For $m=\sum_j s_j$, $E_P(\sigma)\le S_R(\sigma)\le 2\log m$ and logarithmic negativity $E_N(\sigma)=\ln\norm{\sigma^{\Gamma_A}}_1\le 2\log m$. &
 \texttt{square-root.pdf} \\
 1D MPS / MPO existence &
 On an $n$-site chain, the canonical purification admits an MPS of vector error $\le\varepsilon$ with $\log D_{\mathrm{pur}}=O\bigl(g(b)+\log(n/\varepsilon)\bigr)$, giving a positive MPO of bond $\le D_{\mathrm{pur}}^2$ at trace distance $\le\varepsilon$. &
 \texttt{README.md} \\
 1D explicit algorithm &
-Deterministic approximation with both $\log(\text{bond})$ and $\log(\text{bit time})$ bounded by $O\bigl(\min(b,\sqrt{b}\log(2+b))+\log(n/\varepsilon)\bigr)$ (one extra log in temperature). &
-\texttt{proof-techniques.pdf} \\
+Deterministic approximation with both $\log(\text{bond})$ and $\log(\text{bit time})$ bounded by $O\bigl(g(b)+\log(n/\varepsilon)\bigr)$ under the input precision assumptions of Theorem~1.4. &
+\texttt{square-root.pdf} \\
 Low-$T$ circuit lower bound &
 Shuttle construction requires local circuit depth $\ge c\sqrt{b}/\log^4(2+b)$ even at trace distance $0.20$ under the stated gate/wire bounds (depth grows with $\beta$, unlike Collection~4). &
-\texttt{proof-techniques.pdf} \\
+\texttt{square-root.pdf} \\
 Approximate stationarity &
-Area-law bounds for states with small residual under each sitewise shifted-Metropolis generator (Thm.~1.2); refined one-sided negativity bound with a boundary-dependent loss. &
+Area-law bounds for states with small residual under each sitewise Metropolis generator (Thm.~1.2); refined one-sided negativity bound with a boundary-dependent loss. &
 \texttt{negativity-power.pdf} \\
 \bottomrule
 \end{tabularx}}
@@ -164,7 +163,7 @@ Unit weight per site, range-5 chain (\texttt{LinkCounts}, \texttt{LinkSpins}) & 
 
 \panel[sand]{%
   {\footnotesize\raggedright\textbf{\color{ink}Full proof manuscripts in \texttt{thermal-area-law/}:}\enspace
-  \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/square-root.pdf}{\texttt{square-root.pdf}} (11 pp., equilibrium area law) $\cdot$
+  \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/square-root.pdf}{\texttt{square-root.pdf}} (66 pp., equilibrium and metastability) $\cdot$
   \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/thermal-area-laws-proof-techniques.pdf}{\texttt{thermal-area-laws-proof-techniques.pdf}} (54 pp., entanglement hierarchy, algorithms, lower bounds) $\cdot$
   \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/negativity-power.pdf}{\texttt{negativity-power.pdf}} (13 pp., stationarity residual) $\cdot$
   \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/dynamics.pdf}{\texttt{dynamics.pdf}} (199 pp., 45 dynamical notes).}%
