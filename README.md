@@ -1,4 +1,4 @@
-# Open Mathematical Physics
+# Open Mathematical Physics for Quantum Thermalization
 
 We study **quantum Gibbs states at finite positive temperature** for local lattice Hamiltonians $H$, including those with noncommuting terms. At inverse temperature $\beta$ the state is
 
