@@ -1,0 +1,117 @@
+\chapterproof{correct}{Improving the approximation}{Foundations \enspace/\enspace Preparation}
+First improve the spatial estimate using a fresh grid at each scale. Then use rotations to build one exact unitary with fixed on-site dimensions. Keep $F$ from \jump{grid}{Appendix M} and choose
+\[
+ c_0=10(4^d+d+1),\quad L=100(c_0+1)F,\quad A_*=20(c_0+1)L.
+\]
+Use $s_n=FSL^n$, $b_n=b_{A_*F}(s_n/F)$, starting at the tested radius $S$. Suppress $n$ when working at one scale $s$.
+
+\key{A local test for purity}Write $C=J^c$, $B=J\setminus I$ for $I\subset J$. Suppose $\|\psi_{IC}-\psi_I\otimes\psi_C\|_1\le e$. There is an effect $A_J$ on $J$ of mean $\le e$ in $\psi$. For every input $\lambda$ on $J$ and any memory $G$, set $\eta=\tr\lambda A_J$ and $\sigma=\psi_I\otimes\lambda_G$. Then
+\begin{equation}\label{pulocal}
+ \|\lambda_{IG}-\sigma\|_1\le4\sqrt\eta,\qquad
+ \tr\sigma Y\le 2\eta\quad(0\le Y\le1\text{ on } IG,\ \tr\lambda Y=0).
+\end{equation}
+
+View $\psi$ as a matrix from $B$ to $IC$. Polar decomposition gives a contraction $T$ acting only on $B$, with output $I'C'$, taking $\psi$ to $\vecm{\sqrt{\psi_{IC}}}$. Indeed if the matrix is $\sqrt{\psi_{IC}}\,V$, take $T=(V^\dagger)^{\mathsf T}$. Let $P$ project $II'$ onto $\vecm{\sqrt{\psi_I}}$ and put $D=T^\dagger PT$, $A_J=1-D$. The product purification passes $P$ exactly. Square-root continuity bounds the squared norm of the failed component by $e$, as required.
+
+For any effect $Y$ on $IG$,
+\[
+ D Y D\le T^\dagger PYP T=D\otimes \tr_I(\psi_I Y),
+ \qquad \tr\lambda D Y D\le\tr\sigma Y .
+\]
+Here $TT^\dagger\le1$ commutes with $Y$. Expand $D=1-A_J$. By Cauchy--Schwarz $|\tr\lambda A_J Y|\le\sqrt{\eta\,\tr\lambda Y}$. Hence $\tr\lambda Y\le\tr\sigma Y+2\sqrt\eta$, giving the trace bound by maximizing over effects. If $\tr\lambda Y=0$, apply the display to $1-Y$. The cross term is now exactly $-2\eta$ and the quadratic term is nonnegative. This proves \eqref{pulocal}.
+
+Take $J=I[s]$ for $\diam I\le(A_*-5)s$. By \eqref{double}, $e\le Cb^8+Ce^{-cs}$. For the grid output $\xi=U\Omega$ this gives $\eta\le C(b^4+e^{-cs})$ and hence local decoupling as $b\to0$. Put $\tau=U^\dagger(\psi\otimes\xi_G)U$ in density notation. For $\diam D\le2s$ let $P_D$ project off its vacuum. Then $\delta=\max_D\sqrt{\tr\tau P_D}\le C(b^2+e^{-cs})$ by \eqref{pulocal} with $Y=UP_DU^\dagger$ on $D[c_0s]$, since $\tr\xi Y=0$.
+
+\key{The spatial estimate by itself}Use cells of side $s$, clipping the last interval in each direction. Take an exterior change off $I[Ls/F]$ with $\diam I\le M Ls$. Keep the cells meeting $I[c_0s]$, at most $C_M$ of them. In $\tau$ replace $\psi$ by the changed canonical vector with any bath traced out. Each kept failure probability increases by at most $Cb^8+Ce^{-cs}$ by \eqref{double}, since its enlarged cell has clean margin $s$. The commuting union bound makes the kept input close to the pure vacuum. Apply $U$ and repeat without the change. Thus
+\begin{equation}\label{fresh}
+                  b_{MF}(Ls/F)\le C_M(b^2+e^{-cs}) .
+\end{equation}
+Take $M=A_*$ and then arbitrary fixed $M$. This step uses only a finite grid at the current scale.
+
+\partproof{rotations}{Canceling the first-order error}
+Keep the first grid's registers. At level $n$ write $s=s_n$, $b=b_n$, $U=U_n$ and recompute $\xi,\tau,\delta$ as on the previous page. Assume propagation $\le c_0s$ both ways. Write $R_D$ for the vacuum projection on $D$, $P_D=1-R_D$ and $\omega$ for vacuum expectation. For every region of diameter $O(Ls)$ the union bound gives $\tau(P_D)\le C\delta^2$. We write states as expectations here.
+
+\key{One gate per box}Put $z=Ls$. Use centers of the occupied grid cells of side $2z$. Each core $X$ has radius $2z$ and its gate region $W$ has radius $3z$, clipped at the boundary. For $E$ outside $W$ of diameter $O(z)$,
+\begin{equation}\label{rare2}
+ \tau(P_X P_E)\le C(\delta^4+b^8+e^{-cs}).
+\end{equation}
+Conjugation by $U$ leaves the two supports separated by more than $2c_0s+s$. The auxiliary state factors there by disjoint input neighborhoods. Apply \eqref{double} on the data, then multiply the two marginal bounds.
+
+Order the cores. For gate $j$ let $T$ be the union of earlier cores. On any region $D$ put $q_D^j=R_{D\cap T}P_{D\cap X}$. These are differences of consecutive vacuum projections, so $\sum_j q_D^j=P_D$. For example, if two cores see the same failed site, the first includes that failure and the second requires that site to pass. Suppressing $j$, define
+\[
+ B_j=q_W\tau_W R_W-R_W\tau_W q_W,\qquad
+ V_j=(1+B_j/2)(1-B_j/2)^{-1}.
+\]
+Here $\tau_W$ is the marginal matrix. Factor it into two square roots. The first satisfies $\|q_W\sqrt{\tau_W}\|_2^2=\tau(q_W)\le\tau(P_X)$ and the second has norm at most one. Thus $\|B_j\|\le 2\sqrt{\tau(P_X)}$. The skew adjoint $B_j$ has imaginary spectrum, so the inverse exists and $V_j$ is unitary. From $V_j-1=(V_j+1)B_j/2$ we get
+\[
+        \|V_j-1\|\le\|B_j\|,\qquad \|V_j-1-B_j\|\le\|B_j\|^2/2.
+\]
+Color the grid modulo four in each coordinate. Gates of a color are disjoint. Their product over all colors $V$ adds propagation $\le6\cdot4^dz$, so $U_{n+1}=UV$ meets the new bound.
+
+\key{The cancellation}For $D$ of diameter $O(z)$ let $Y=R_D Y P_D$ be a contraction. Set $\sigma'=V^\dagger\tau V$. We claim
+\begin{equation}\label{column}
+ \sigma'(P_D)\le C\delta,\qquad
+ |\sigma'(Y)|\le C(\delta^2+b^4+e^{-cs}).
+\end{equation}
+Moving the test through one layer enlarges it by at most $6z$. Thus only boundedly many gates enter its support through all $4^d$ layers. They change the first probability by $O(\delta)$. In the second expectation use $V_jYV_j^\dagger=Y+[B_j,Y]+O(\delta^2)$. Multiplying two linear terms already costs $O(\delta^2)$. Thus
+\[
+ \sigma'(Y)=\tau(Y)-\sum_j\omega(YB_j)+O(\delta^2).
+\]
+Indeed the whole input region has failure probability $O(\delta^2)$, hence trace distance $O(\delta)$ from vacuum. In each linear term this replacement costs $O(\delta^2)$. Also $\omega(B_jY)=0$ since $Y$ kills the vacuum. Gates with $W$ disjoint from $D$ have zero commutator.
+
+\partproof{limit}{Comparing the two regions}
+\key{Why each gate cancels its share}Fix one touching gate, omit $j$, and set $S=D\cup W$, $E=D\setminus W$, $F_1=W\setminus D$. Compress $Y$ against the vacuum on $E$ to get a contraction $Z$ on $W$. Thus $R_E Y R_E=ZR_E$. Taking the vacuum expectation first on $E$ and then on $W$ gives
+\[
+                   \omega(YB_j)=\tau(R_W Z q_W).
+\]
+In fact $q_W$ kills the vacuum, so only the first summand of $B_j$ contributes. On the overlap the test $Z$ acts as the vacuum matrix element of $Y$ on $E$. Extend $Z$ by the identity on $W\setminus D$.
+\input{rot-fig}
+In this last expectation insert $R_E$ on both sides. In $\tau(Yq_D)$ insert $R_{F_1}$ on both sides. Each insertion costs $O(\delta^2)$ since the projection commutes with the test and the omitted block has this probability. The two resulting operators are respectively
+\[
+             R_{F_1}Yq_S R_E,\qquad R_{F_1}Yq_S .
+\]
+Indeed $R_WR_E=R_{F_1}R_D$, $R_DY=Y$, $q_WR_E=q_SR_E$ and $q_DR_{F_1}=q_SR_{F_1}$. Their expectation difference is at most $\sqrt{\tau(P_X P_E)}$ by Cauchy--Schwarz since $q_S\le P_X$. Sum over touching gates and use $\sum_jYq_D^j=Y$ to prove \eqref{column}.
+
+\key{Updating the auxiliary state}Take any next test region of diameter $\le2Ls$ with failure $p$. Enlarge by $c_0Ls$ to get $I$ and use $A_J$ from \eqref{pulocal} at scale $s$. Put $D_0=U_{n+1}^\dagger A_J U_{n+1}$, $f=\omega(D_0)$. Its support $D$ has diameter $O(Ls)$. The state $U_{n+1}\sigma'U_{n+1}^\dagger$ has data exactly $\psi$. As $D_0$ is an effect, $\|R_DD_0 P_D\|^2\le f$. Dropping the positive excited block and applying \eqref{column} gives
+\[
+ C(b^8+e^{-cs})\ge \sigma'(D_0)
+ \ge (1-C\delta)f-C(\delta^2+b^4+e^{-cs})\sqrt f .
+\]
+For small $\delta$ the coefficient of $f$ is at least $1/2$. Bound the cross term using $a\sqrt f\le f/4+a^2$. Thus $f\le C(\delta^4+b^8+e^{-cs})$. The observable $U_{n+1}pU_{n+1}^\dagger$ is null on $\xi_{n+1}$, so its probability after replacing the data by $\psi$ with the \emph{new} auxiliary marginal is at most $2f$ by \eqref{pulocal}. Thus
+\begin{equation}\label{deltan}
+          \delta_{n+1}\le C(\delta_n^2+b_n^4+e^{-cs_n}) .
+\end{equation}
+
+\partproof{limitproof}{One good radius and the exact limit}
+\key{One error bound for both recurrences}Set $x_n=\max(\delta_n,b_n)$. By \eqref{fresh} and \eqref{deltan}, whenever $x_n$ is below a fixed threshold we have
+\[
+ x_{n+1}\le C(x_n^2+e^{-cs_n}).
+\]
+Choose $0<K\le1$ below the threshold with $2CK\le1$. Choose the tested radius $S$ large enough and $b_{A_*F}(S)$ small enough that $e^{-cs_0}\le K^2e^{-2}$ and $x_0\le K/e$. This is possible by the initial grid estimate on \jump{correct}{page 56}. Then
+\[
+ x_n\le K e^{-2^n}.
+\]
+Indeed $s_n\ge2^ns_0$, so the remainder is at most $K^2e^{-2^{n+1}}$. Both terms in the recurrence fit the same bound. All thresholds depend only on the local data. In \eqref{fresh} enlarge $M$ by a factor $L$ and use monotonicity in the width between consecutive scales. With $\nu=\log 2/\log L$ this gives
+\begin{equation}\label{stretch}
+                  b_M(r)\le C_M e^{-c_M r^\nu}\qquad(M<\infty).
+\end{equation}
+
+\key{Exact preparation in finite volume}Telescoping over the occupied cells gives $\|V_n-1\|\le C|\Lambda|\delta_n$. Thus $U_n$ converges in norm to a unitary $W_0$. Eventually the whole cube is a test region, so $\tau_n$ tends to vacuum in trace norm. Conjugate back by $U_n$. The data marginal is always $\psi$, hence the pure limit $W_0\Omega$ factors as $\psi\otimes\varphi$ for a pure auxiliary vector $\varphi$.
+
+\key{A bound independent of the volume}For a contraction on a ball of radius $l$, the gates at step $n$ need only meet the ball enlarged by $c_0s_n$. This holds for either direction of conjugation by telescoping the product against the unchanged test. The centers have spacing $2Ls_n$ and the gates have radius $3Ls_n$, so at most $C(1+l)^d$ gates count. Each costs $O(\delta_n)$ even with spectator registers. Since the successive bounds $K e^{-2^n}$ decrease by at least a factor of two, the entire tail costs at most $C(1+l)^d e^{-2^n}$. At the last $c_0s_n\le r$ we have $2^n\ge (r/(c_0s_0 L))^\nu$. Truncate there, enlarging the constant for smaller $r$. This yields approximation on the ball enlarged by $r$ with error
+\begin{equation}\label{Wloc}
+               C(1+l)^d e^{-c r^\nu}
+\end{equation}
+where the constants can depend on $S$.
+
+\key{A static consequence independent of the rotations}The same single radius implies the stronger form of \eqref{stretch}
+\[
+ \sup_{V\ {\rm off}\ I[r]}\|(\rho_{D+V})_I-(\rho_D)_I\|_1
+       \le C\sqrt{|I|}\, e^{-c r^\nu}
+\]
+for \emph{every} finite test region $I$. Indeed in the fresh grid argument on \jump{correct}{page 56}, count cells meeting $I[c_0s]$ separately around each site of $I$. There are at most $C|I|$ cells. The union bound adds the probabilities before taking a single square root. Use the estimate with and without the change, then interpolate radii as above. The constants can depend on the common witness $S$.
+
+This estimate implies $\Q$ by absorbing the polynomial volume of each fixed-aspect region. Conversely $\Q$ gives the required test, so these three static statements are equivalent. The perturbation bound on \jump{stable}{page 3} preserves that test. Applying the cut argument there to the union of two supports gives stretched-exponential covariance decay for the perturbed family.
+
+\panel{The full exponential rate in the tables requires a further step. The exact preparation now supplies the coordinates in which we shall prove complete MLSI.}
+

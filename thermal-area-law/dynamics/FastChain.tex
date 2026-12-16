@@ -1,0 +1,200 @@
+\clearpage\phantomsection\hypertarget{FastChain}{}\addcontentsline{toc}{subsection}{Almost linear bit time for thermal-time chain dynamics}\noindent{\small\color{accent}\sffamily\bfseries NOTE 17\quad / \quad FastChain}\par\medskip{\Large\bfseries\sffamily Almost linear bit time for thermal-time chain dynamics\par}\medskip
+
+This proof draft strengthens \hyperlink{Chain}{the chain algorithm}, including its real-temperature specialization. The important distinction is between a bound of the form $n\,\mathrm{poly}(n)$ and $n^{1+o(1)}$. We must control \textbf{both} the time spent finding the boundary fields and the bit lengths of intermediate contractions.
+
+\hypertarget{FastChain-1}{}
+\subsection*{1. Result}
+
+Use the same finite-range chain, input precision and fixed bounds on the number, support sizes, norms and time ratios of probes as in \hyperlink{Chain}{Chain}. Put
+\[
+x=1+\log(n/\epsilon),\quad y=1+b,\quad l=\log(2+x).
+\]
+For $y\le C_0 x^2/l^2$ take
+\[
+\boxed{\quad u=\left\lceil C\left[x^{2/3}
+        +(yx^3)^{1/5}+(yxl^2)^{1/3}\right]\right\rceil .\quad}          \tag{1}
+\]
+Here and below a fixed choice of $C_0$ is allowed. In this range the bit time for the two-point function and regularized four-point OTOC at $|t|\le c\beta$ is
+\[
+T_{\rm bit}\le n\exp(O_c(u)).
+\]
+This also gives rational MPOs of bond $\exp(O_c(u))$ approximating the complex slices of \hyperlink{Chain}{Chain} in their respective relative Schatten norms. The real half slice gives a purified MPS up to one normalization scalar. The algorithm computes the scalar, or $\log Z$, to the required accuracy. In particular $b=o(x^2/l^2)$ gives $u=o(x)$, hence $T=n(n/\epsilon)^{o(1)}$. For fixed or inverse-polynomial accuracy this is $n^{1+o(1)}$. For higher $b$ use \hyperlink{Chain}{Chain} with $w=O(1+\sqrt b\log(2+b)+x)$ instead. These are uniform upper bounds and make no assertion of optimality in $x$.
+
+For comparison, \href{https://arxiv.org/abs/2007.11174}{Kuwahara, Alhambra and Anshu} give a quasi-linear Gibbs MPO algorithm in a regime that includes $b=o(\log n)$. The argument here uses a different real flag optimization and handles complex slices. It is a mathematical bit bound. The constants in the circuit and in the precision requirements are large.
+
+\hypertarget{FastChain-2}{}
+\subsection*{2. Scales and the real comparison input}
+
+If the chain has length $O(u)$ use the dense branch of \hyperlink{Chain}{Chain}. Otherwise use the cores, windows and guards of \hyperlink{Preprocessing}{Preprocessing} of lengths $\Theta(u)$, with $m$ cores, and put $J=1$. Work with dimensionless matrices $K=bH$ and $A'_j=bA_j$ where $A_j$ includes core $j$ and the two seams. Each trial splits $K$ as a sum of positive tag terms $G'_j$ with $\|G'_j\|\le Cyu$ plus a sum of buffer Hamiltonians. The split uses fields on the two windows of each core. Scalar terms can be placed on either incident window. Use a dummy one-dimensional window for a missing end. For the parity circuit assign any scalar at a missing end to the incident gate of that core.
+
+The first section of \hyperlink{Preprocessing}{Preprocessing} supplies dimensionless fields $U_j^*$ with operator norms at most $R=Cyu$, satisfying $G'_j=A'_j-U^*_{j,-}-U^*_{j,+}\ge0$ and
+\[
+\log\sum_{S\subseteq[m]}e^{-\alpha_* |S|}
+  \operatorname{Tr}\exp\left(-K+\sum_{j\in S}G'_j\right)\le\log Z+1/2,
+ \qquad \alpha_*=O\left(\log(2m)+u+b\log^2(2+u)/u\right).
+                                                                    \tag{2}
+\]
+This is just the comparison proof there before setting $w$, including the clipping cost $O(b/u)$. In (1), $u=O(x)$, $u\ge c\log(2+x)$ and $b\log^2(2+u)/u=O(x)$, so $\alpha_*=O(x)$. The optimum in (2) is only an existence input. The iterative method of that note with a polynomial dependence on $m$ would be too costly here.
+
+We use the same mixed-pattern circuit with dimensionless generators, slice duration $s/N$, and
+\[
+N=\left\lceil C_1 y(1+u)\exp(C_2 x/u)\right\rceil,\qquad
+ M_T=\left\lceil C_3(x+\log N)\right\rceil,\qquad
+ v=C_4 x,\qquad k=O(\sqrt{yux}+x).                                   \tag{3}
+\]
+All tolerances written $e^{-C' x}$ below allow any fixed $C'>0$ by increasing the constants in (3). Bounded slopes are assumed. Indeed the total guard defect is at most
+\[
+Cny(1+u)[Cy(1+u)/N]^{c_0u-O(1)}
+\]
+by \hyperlink{Chain}{Chain, Section 1}. The buffer tails and the positive-frequency filter with cap $Cyu$ give the stated degrees and tolerance. The power-counting proof in \hyperlink{Preprocessing}{Preprocessing, Section 4} works at every prefix on the \textbf{full} nilpotent shift spaces before any initial or terminal contraction. A fixed tag contributes one power of its shift at a time, on its assigned side. Consequently
+\[
+\log D\le C\{u+(1+k/u)\log(2+N+M_T+k)\}
+ \le C'\{u+(1+\sqrt{yx/u}+x/u)(l+x/u)\}=O(u).                         \tag{4}
+\]
+The last step uses $u^3\gtrsim x^2$, $u^5\gtrsim yx^3$ and $u^3\gtrsim yxl^2$. In particular $N$, all local dimensions, and all local bit costs polynomial in $x,N,e^u$ are $e^{O(u)}$.
+
+The remaining sections deal with the nonlocal steps. Sections 3 and 4 give a smooth optimization and a rule for finding a useful coordinate from interval sums. Sections 5 and 6 implement these sums and the final MPOs.
+
+\hypertarget{FastChain-3}{}
+\subsection*{3. A smooth unconstrained real flag problem}
+
+The fields $U_j=(U_{j,-},U_{j,+})$ now range over Hermitian pairs. Use the real Hilbert space inner product $\operatorname{Tr}(X Y)$ and its product Frobenius norm. Let $\mathcal C_j$ impose the operator bounds $-RI\le U_{j,\pm}\le RI$. Write $\Pi$ for the nearest point in this box, by eigenvalue clipping. Put
+\[
+\begin{aligned}
+ q_j(U_j)&=\log\operatorname{Tr}_{T_j}
+       e^{U_{j,-}+U_{j,+}-A'_j}+\tfrac12\operatorname{dist}(U_j,\mathcal C_j)^2,\\
+ G'_j(U_j)&=A'_j-U_{j,-}-U_{j,+}+q_j(U_j)I,\\
+ f(U,\alpha)&=\log\sum_S e^{-\alpha|S|}
+              \operatorname{Tr}\exp\left(-K+\sum_{j\in S}G'_j(U_j)\right).
+ \end{aligned}                                                        \tag{5}
+\]
+The scalar $q_j$ may be negative. It dominates $\lambda_{\max}(U_{j,-}+U_{j,+}-A'_j)$, so $G'_j$ is always positive. At $U^*$ it is at most $\log\dim T_j\le Cu$. Choose $\alpha=2h\log 2$ with $h=O(x)$ an integer and $\alpha-1\ge\alpha_*+\max_j\log\dim T_j$. Then $f(U^*,\alpha-1)\le\log Z+1/2$. The function $f$ is jointly convex in $(U,\alpha)$ by monotonicity and convexity of log trace exponential, or the variational principle on the block diagonal direct sum. All scalar corrections fit in the fields by subtracting $q_j I$ from one window.
+
+Write $p_j$ for the probability of flag $j$ under (5), $P=\sum_j p_j$ and $g_j=\nabla_{U_j} f$. The gradient is
+\[
+g_j=p_j\big(U_j-\Pi U_j+\rho_j^{\rm win}-\omega_j^{\rm win}\big).    \tag{6}
+\]
+Here $\rho_j^{\rm win}$ is the pair of window marginals of the normalized exponential in $q_j$. The pair $\omega_j^{\rm win}$ is the average of the same two marginals of the full sector Gibbs states conditional on $j\in S$. The latter is only used multiplied by $p_j$. This expression follows by differentiating the trace, with the distance term differentiated by projection onto a closed convex set. For the latter formula one can bound the two one-sided increments by testing the old and new nearest points, using that $I-\Pi$ is nonexpansive by the projection variational inequality.
+
+Start at zero and maintain
+\[
+\|U_j-\Pi U_j\|_F\le 5.                       \tag{7}
+\]
+In this region $\|U_{j,\pm}\|\le R+5$, $|q_j|\le Cyu$ and $\|G'_j\|\le Cyu$. Each density pair has Frobenius norm $\le\sqrt2$. A step $U_j\gets U_j-\gamma g_j/\lambda_j$ with $\lambda_j=p_j+1/m$ and fixed $0<\gamma\le1$ preserves (7) since the new distance is at most $(1-\gamma p_j/\lambda_j)$ times the previous distance plus $2\sqrt2\,\gamma p_j/\lambda_j$.
+
+There is an absolute $C$ such that along a change of size $\le1$ of this single coordinate the gradient Lipschitz constant of that block is at most $C p_j$ with $p_j$ evaluated \textbf{before} the change. In fact the conditional log weight of sectors with $j$ present equals $q_j$ plus a log trace exponential of an affine block diagonal matrix. Its gradient is bounded by a constant throughout the distance-six region and its gradient Lipschitz constant is bounded there as well. For log trace exponential the second variation is bounded by the squared generator norm, by bounding the logarithmic mean by the arithmetic mean in the eigenbasis. Here the directional generator on the two windows has norm at most $\sqrt2$ for a unit direction. The squared distance term has 1-Lipschitz gradient. The other sectors have constant weight. Combining their weights by scalar log-sum-exp multiplies the curvature bound by at most $C p_j$ since the conditional log weight changes by $O(1)$. Thus for small fixed $\gamma$, the indicated step decreases $f$ by at least $c\|g_j\|_F^2/\lambda_j$.
+
+\hypertarget{FastChain-4}{}
+\subsection*{4. Finding a coordinate by interval sums}
+
+Let $F=f(U,\alpha)-\log Z\ge0$ and let $D_0=e^{O(u)}\ge1$ be an upper bound on each $\|U_j-U_j^*\|_F$ from (7). Convexity comparing with $(U^*,\alpha-1)$ gives
+\[
+D_0\sum_j \|g_j\|_F \ \ge\ F-1/2+P,
+ \qquad \partial_\alpha f=-P .
+\]
+For an interval $I$ of cores use
+\[
+A_I=\sum_{j\in I}\|g_j\|_F^2,\qquad L_I=|I|/m+\sum_{j\in I}p_j .
+\]
+If $F\ge1$, Cauchy–Schwarz gives
+\[
+\frac{A_{[m]}}{L_{[m]}}\ge
+ \frac{(F-1/2+P)^2}{mD_0^2(1+P)}\ \ge\ \frac{F}{4mD_0^2}.              \tag{8}
+\]
+Every parent ratio is a weighted average of the two child ratios. In a balanced binary tree descend to the larger ratio at each step. This finds one useful coordinate with $O(\log(2m))$ queries and no randomization.
+
+For precision, ask for each of $A_I,L_I,\|g_j-\widehat g_j\|_F$ with absolute error at most $\delta=e^{-C_5x}$, meaning that the last norm is bounded by $\delta$. Since $L_I\ge1/m$, each ratio error is at most $C m^3\delta$. By increasing $C_5$, a selected coordinate when $F\ge1$ has true ratio at least $F/(8mD_0^2)$. Stop if the estimated selected ratio is below $1/(16mD_0^2)$. Stopping implies $F<1$ and does not require knowing $Z$. Otherwise $p_j\ge c/(mD_0)$ by (6) and $\lambda_j\ge1/m$. The rounding error in the step using estimated $\lambda_j,g_j$ and a fresh dyadic field is at most $C m^2\delta$ in Frobenius norm, taking the field mesh fine enough for its dimension. This is absorbed by the slack in (7) and by half the decrease proved in Section 3. In particular $F$ never increases. As long as $F\ge1$ it contracts by a factor at most $1-c/(mD_0^2)$. Initially $F\le C m y u$ by the norm bounds. After $O(mD_0^2\log(2+myu))$ iterations, or upon early stopping, $F\le1$. All precision exponents needed here are $O(x)$ because $u=O(x)$.
+
+At every call the true trial fields are the current dyadics. Compute the scalar $q_j$ \textbf{upwards} within $e^{-C_6x}$, keeping $G'_j\ge0$. The resulting sector log weights change by at most $m e^{-C_6x}$ and the sector density matrices do not change, since the adjustments are scalar. This gives arbitrary required slack for (6) and the final real comparison. The two matrix functions in (5) and (6) are local. Taylor approximation to absolute precision $e^{-C(yu+x)}$ suffices for the exponential after a shift or with an explicit norm bound. A scalar logarithm follows by power-of-two scaling and the convergent series for $2\operatorname{arctanh}((z-1)/(z+1))$ on $1\le z\le2$. For clipping one may use the positive part $(X+|X|)/2$ on the two shifted matrices. Replace $|X|$ by $(X^2+\delta'^2 I)^{1/2}$ at operator cost $\delta'=e^{-C_7x}$. For this square root $A^{1/2}$ iterate $Y\mapsto(Y+A Y^{-1})/2$ from a scalar upper bound. The exact matrices commute with $A$ and the eigenvalue errors halve at each step. They stay $\ge\delta'I$. Rounded Hermitian iterates with $O((x+\log(2+yu))^2)$ bits per entry suffice, increasing the constant. Indeed on the $\delta'/2$ tube the Lipschitz bound per step is $1+2\|A\|/\delta'^2$, and there are $O(x+\log(2+yu))$ steps. Dimension factors for entrywise rounding are $e^{O(u)}$. These local procedures use $e^{O(u)}$ bit operations.
+
+
+\hypertarget{FastChain-5}{}
+\subsection*{5. Compile the circuit locally before terminating the shifts}
+
+We need a data structure for an update to one tag. A global sequence of exact tensor gauge changes could modify every stored tensor and involve rationals of length proportional to $n$. The following construction uses only short restrictions.
+
+Let $\mathcal U$ denote the rational parity circuit with the shifts in place. Leave all shift inputs and outputs open. Its depth is $O(N)$ and every gate acts on $O(u)$ consecutive sites, counting the shift as attached to its core. Every gate is invertible on the full space. For instance in a forward gate the exact exponential expanded in buffer variables and the nilpotent shift, with both buffer degrees capped separately, has nonconstant part bounded by $e^{Cyu/N}-1<1/2$ in norm by the absolute series. The middle gate obeys the same bound. Thus each inverse has norm at most two. This argument uses (3) with a large constant. The ordinary filtered MPO itself is not required to be invertible.
+
+Group the physical chain into blocks of length $\Theta(Nu)$ large enough that the forward or backward supports of all gates meeting a given interface do not reach those at the next interface. More precisely one can take the minimum length to be at least ten times the depth times the maximum gate diameter. Cut inside central guards. If the chain is too short take a single block. Let $\mathcal U_I$ denote the subcircuit on a union of consecutive blocks obtained by omitting gates not wholly contained there. For a single block write $U_i$ and for a neighboring pair $U_{i,i+1}$. The prefix bound (4) holds for every restriction, since whole gates are omitted, every core is kept whole, and cuts near an end are within $O(u)$ of an intact core. For any one, two or three neighboring blocks, exact rational compilation from \hyperlink{Preprocessing}{Preprocessing, Section 4} costs $e^{O(u)}$ including bit costs. In that proof the length and number of gates are now $e^{O(u)}$ even for a very large total $n$. Local dimensions, prefix ranks and lengths of all gate denominators have the same bound.
+
+\textbf{Joining identity.} On the open shift spaces define
+\[
+B_i=(U_i\otimes U_{i+1})^{-1} U_{i,i+1}.
+\]
+Then $\mathcal U=(\bigotimes_i U_i)\prod_i B_i$, and the $B_i$ have disjoint supports near their interfaces. To see this, write the interaction picture with all internal gates as the background circuit. Each crossing gate becomes its conjugate by the preceding internal gates. Conjugation expands the support by at most the depth times the gate diameter, since gates and inverses away from it cancel. This also proves the identity on every restriction. These inverses are for the proof only.
+
+Use a full-rank factorization of the pair unfolding
+\[
+U_{i,i+1}=\sum_\alpha L_{i,\alpha}\otimes R_{i+1,\alpha}.
+\]
+Each family is independent and admits dual linear functionals, $\ell_{i,\alpha}$ and $r_{i+1,\alpha}$. Obtain them with a maximal invertible minor using the two-block tensor train. They can be taken to be linear combinations of at most $e^{O(u)}$ elementary entry evaluations with coefficients of $e^{O(u)}$ bits. In particular their norms are at most $\exp(e^{O(u)})$. The columns of the corresponding factorization for $B_i$ are $U_i^{-1}L_{i,\alpha}$ and $U_{i+1}^{-1}R_{i+1,\alpha}$. Independence implies each is supported at the designated end, by contraction against a dual on the other block.
+
+The middle block tensor with auxiliary indices $\alpha,\beta$ is obtained by evaluating
+\[
+(\ell_{i-1,\alpha}\otimes{\rm id}\otimes r_{i+1,\beta})
+       \mathcal U_{[i-1,i+1]}.
+\]
+By the joining identity this is exactly
+$U_i(U_i^{-1}R_{i,\alpha})(U_i^{-1}L_{i,\beta})$. Use the corresponding one-sided formulas at the chain ends. Contraction over the auxiliary indices reproduces the full circuit. Each block tensor is already a short tensor train with its two auxiliary legs, by contraction of the three-block train. Direct sums over these indices, carried through the block if necessary, increase the bond by at most $e^{O(u)}$. A local field change only requires recomputing a bounded number of these trains, including every train using a changed pair basis. All choices of minors can be deterministic functions of the relevant local data.
+
+Finally apply the local initial shifts and terminal functionals. For the real flag calculation take the two outputs at tag $j$ to be the ordinary coefficient sum and $2^{-h}$ times the zeroth coefficient. This gives the flag vector $Y$ approximating
+\[
+X=\bigoplus_S 2^{-h|S|}
+        e^{(-K+\sum_{j\in S}G'_j)/2}.
+\]
+Here and in Section 6 use the rounded-up fields. \hyperlink{Preprocessing}{Preprocessing, Section 2}, (3) and the injective map $S\mapsto S\cup T$ for sectors disjoint from $T$ give
+$\|Y-X\|_2\le e^{-C_8x}\|X\|_2$ even at a poor trial point. Thus normalized measurements have arbitrarily small error of this order. For the final complex slices take just the ordinary terminal functionals, invoking (2) with the fields found in Section 4 and a total additive slack at most two. This last assertion means $f(U,\alpha)\le\log Z+2$ with the chosen $\alpha$, which is exactly the sector comparison needed in \hyperlink{Chain}{Chain, Section 2}.
+
+\hypertarget{FastChain-6}{}
+\subsection*{6. Stable interval contractions for the real flag calculation}
+
+We give details because a per-entry bound on an individual tensor does not control the cancellation over a long product. Use the transfer matrix of $Y$ and its conjugate. Thus a full contraction is a squared norm or an expectation numerator. Write $Z_I^{\rm f}$ for the exact squared flag norm of the \textbf{physically isolated} interval of blocks $I$, keeping the same fields and dropping physical terms across its two ends. It includes the scalar weights $2^{-2h|S|}$. If adjacent intervals $I,J$ are joined,
+\[
+e^{-Cb} Z_I^{\rm f} Z_J^{\rm f}
+      \le Z_{I\cup J}^{\rm f}
+      \le e^{Cb} Z_I^{\rm f} Z_J^{\rm f}.                             \tag{9}
+\]
+Indeed only an ordinary physical seam in a guard is involved and its norm is bounded in strength units. Apply eigenvalue monotonicity in each sector and sum. The quantities $Z_I^{\rm f}$ are used for analysis only.
+
+\textbf{Open-index bound.} Fix any two external auxiliary indices of the block train on $I$. After local termination the vector between these indices has Hilbert norm bounded by
+\[
+e^{B_0}\sqrt{Z_I^{\rm f}},\qquad B_0=e^{O(u)},      \tag{10}
+\]
+uniformly in the length of $I$. Here are the details.
+
+\par\noindent\textbullet\enspace Before termination the interval with open indices equals $\mathcal U_I$ times a right factor at either exposed end by Section 5. The factors are supported on $O(Nu)$ sites and their norms are at most $\exp(e^{O(u)})$ by the local bit bounds and the bounds on the gate inverses. One may replace $\mathcal U_I$ by the parity circuit for the physically isolated interval at the cost of another right factor of this kind. Indeed the two uncontracted circuits differ only in gates at the two ends, and pulling the changes to the input uses the same finite-depth cancellation. At an end having a half buffer, use the truncated buffer in its incident forward gate and, for the missing opposite parity, an extra forward gate on the part $K_i$ off that tag. This and the corresponding middle gate reproduce the same guard argument. There is no adjacent tag across the outer end. All changes are confined to the stated strips and all the new gates have the same inverse bound.
+\par\noindent\textbullet\enspace For an arbitrary set $E$ of $O(N)$ end tags incident to these strips, leave their shift operators uncontracted. We need a bound on each coefficient with degree at most $k$ there, while the other tags carry the usual two terminal values. Use Cauchy's formula on $|z_j|=1$ at the end tags. In the mixed-pattern estimate in \hyperlink{Chain}{Chain}, compare with $z_j=0$ on $E$. In each parity slab every changed gate appears at the outside of its parity product, since it commutes with the other gates in that slab. For the end tags its norm and the inverse norm at zero are at most $e^{Cyu/N}$ by the series bound. The modified even gates can therefore be factored on the left and the odd ones on the right, at cost $e^{Cyu |E|/N}$ per slice. The other tag variables may be arbitrary imaginary numbers when required by the filter. Schatten Hölder over the slices gives, for the non-end deleted set $S$ and an additional filter-error set $T$, the bound
+\[
+2 e^{Cyu |E|}
+      Z_I(S\cup T\cup E)^{1/2}.
+\]
+Here $Z_I(S')$ is the ordinary sector partition function without the scalar flag weights. Cauchy on unit circles costs no extra factor per coefficient. Summing the filter errors and taking the Euclidean norm over non-end flags as in \hyperlink{Preprocessing}{Preprocessing} costs at most $2^{h|E|}(1+2^h e^{-v})^m$ times $\sqrt{Z_I^{\rm f}}$ in place of the sector square root. All costs are at most $\exp(e^{O(u)})$.
+\par\noindent\textbullet\enspace Reconstruct the open end shifts from the coefficient bounds since each shift power has norm at most one. The remaining right factors act only on the physical inputs and shifts in the strips. Expand on a matrix-unit basis there and then apply the end functionals. A fixed coefficient on the physical space times an input operator has Hilbert–Schmidt norm bounded by its Hilbert–Schmidt norm times the operator norm. The number of strip matrix units, all local terminal norms and all factors in this expansion are at most $\exp(e^{O(u)})$. This proves (10), also for a single block with overlapping end strips.
+
+A transfer matrix entry over $I$, optionally with one bounded local measurement, is therefore bounded in modulus by $e^{O(B_0)} Z_I^{\rm f}$. For two copies of this transfer the power of $Z_I^{\rm f}$ is two. Increase $B_0$ to absorb $e^{O(u)}$ insertions per site and a sum over at most $n$ possible marked sites, since $\log n\le x=e^{O(u)}$.
+
+\textbf{Which insertions are required?} The one-copy transfer gives $\|Y\|_2^2$ and the sum of single-flag numerators on any interval. In real Frobenius coordinates $a$, (6) is the expectation of a local observable $O_{j,a}$, namely the flag projection times the corresponding coordinate of $U_j-\Pi U_j+\rho_j^{\rm win}$ minus the same flag times the corresponding window operator. Use real diagonal coordinates and the real and imaginary Hermitian off-diagonal basis, with the standard factors of $\sqrt2$ or their equivalent rational squared weights. The two-copy transfer inserts
+$\sum_a O_{j,a}\otimes O_{j,a}$ on the two independent copies at the same tag. Its expectation is $\|g_j\|_F^2$ up to the specified rounding and flag error. All supports stay in a single block. A marked transfer over an interval is built by summing the two possibilities for the child containing the one mark, ordinary transfers on the other child. This computes the sums $A_I,L_I$ after contracting with the outside unmarked transfers and dividing by one or two copies of the full norm. Store these ordinary and marked matrices in a balanced tree over blocks. Inside a block one can scan all its tags in $e^{O(u)}$ time. The accuracy of the exact approximate vector and of the local matrices can be made $e^{-C_9 x}$, which absorbs the number of fields and coordinates.
+
+\textbf{Rounding the tree.} For $r=1,2$ copies divide the maximum entry error on interval $I$ by $(Z_I^{\rm f})^r$ in the analysis. The exact scaled entries are at most $e^{C B_0}$. Round a matrix to a common dyadic mesh with absolute error at most $2^{-P_0}$ times its largest absolute entry, with a zero matrix stored exactly. From (9), ordinary matrix multiplication and the two possibilities for a mark, the scaled error at a parent is bounded by
+\[
+e^{C' B_0}\big(\mathrm{err}_{\rm left}
+                    +\mathrm{err}_{\rm right}+2^{-P_0}\big)
+\]
+as long as the children have error at most one. Include the transfer dimension in the constant. Leaf contractions can be done by exact rational arithmetic before this rounding, since their length is $e^{O(u)}$. At the root $\|Y\|_2^2\ge Z^{\rm f}_{[m]}/2$, writing $[m]$ for the whole chain. Queries involving outside products add only $O(\log(2n))$ multiplication depth, with (9) valid at each concatenation. Thus $P_0=C''(B_0+x)\log(2n)=e^{O(u)}$ bits suffice for normalized answers with the prescribed tolerance. This is an error bound for the current exact leaves, independent of the number of past updates, since changed nodes are recomputed from their current children.
+
+For completeness a common exponent does not require arithmetic with huge zero-filled integers. Round stored entries to $P_0+O(1)$ mantissa bits on their common scale. For sums of products on different scales align only through $P_0+O(\log D+1)$ bits below the larger scale. If two products have comparable scales, add exactly before rounding. If their scales are far apart, the discarded part is bounded in terms of the larger parent summand and gives the same scaled recurrence, even under cancellation. Equivalently store ordinary and one-mark matrices as one block upper triangular transfer with a common exponent. Products of such matrices have a single exact common scale before rounding. Their exponents in absolute value grow by at most addition of the two previous magnitudes and $O(P_0+\log D+1)$ per multiplication, from leaf exponents bounded by $e^{O(u)}$. Thus the exponent \textbf{bit lengths} are $O(\log n+u)$, and all per-node work is $e^{O(u)}$.
+
+The initial tree costs $n e^{O(u)}$. A coordinate update, the queries choosing it and the recomputation of the affected leaves and ancestors cost $e^{O(u)}$ including the powers of $\log n$. Section 4 now gives total bit time $n e^{O(u)}$ for the fields. No iteration multiplies this by another factor of $n$.
+
+
+\hypertarget{FastChain-7}{}
+\subsection*{7. Final traces without a condition number}
+
+For the final complex traces in \hyperlink{Chain}{Chain, Section 4}, one option is to keep the rational tensors of Section 5 and use \textbf{exact} balanced products. This avoids any relative conditioning assumption for a correlator that may vanish. At each site, clear the denominators of its transfer matrix, retaining the scalar denominator separately. All transfer dimensions and local bit lengths are $e^{O(u)}$ since only a constant number of trains are combined. Products on length $d'$ have entries and denominators with $d'e^{O(u)}$ bits by the triangle inequality. Scalar denominators are multiplied in the same balanced tree. This also computes the squared Hilbert norm of the real half slice, a positive rational relative approximation to $Z$.
+
+Here is an elementary large-integer cost estimate sufficient for the stated exponent. For the bit upper bound $M=n e^{O(u)}$, fix $q=\max(8,\lceil e^{\sqrt{\log M}}\rceil)$. To multiply $m'\le M$ bit integers use schoolbook multiplication up to $q^3$ bits, costing $m' q^{O(1)}$ there. Otherwise split into $q$ chunks of $\lceil m'/q\rceil$ bits and treat them as polynomial coefficients. Evaluate both polynomials at $0,\ldots,2q-2$, multiply pointwise and interpolate exactly by the integer-scaled Lagrange formula. Each recursive problem has at most $m'/q+O(q\log q)\le 2m'/q$ bits for large $q$. The evaluation and interpolation use $m' q^{O(1)}$ other bit operations, since each small coefficient and a common interpolation denominator have $\mathrm{poly}(q)$ bits. This follows directly from the products defining the Lagrange polynomials and the common denominator $(2q-2)!$. Multiplication and exact division by such small integers may be done by the elementary digit algorithms. The total size of recursive inputs increases by at most four per level for $O(\sqrt{\log M})$ levels. Thus the bit cost is $m'e^{O(\sqrt{\log M})}$. For complex rationals use the ordinary real and imaginary parts over a common integer denominator. This overhead, rank powers, and all balanced tree levels fit $e^{O(u)}$ since $u\gtrsim\sqrt x$.
+
+For the final ratio, the numerator has absolute value at most a fixed constant times the positive denominator after clearing all scalar denominator factors, by Hölder and the relative slice tolerances. Keep the leading $O(x)$ bits on the denominator scale and divide the resulting small mantissas. Signs and an exact zero cause no problem. For $\log Z$, take the difference of two logarithms of positive integers using their bit lengths and leading bits, allowing $O(x+\log(2+u))$ working bits to multiply by the binary exponent. For exact normalization of the purified MPS one may give the reciprocal square root of the computed positive rational norm squared as a single algebraic scalar attached to one site. The exact numerator and denominator of that scalar have $n e^{O(u)}$ bits in total. This convention avoids rounding an exponentially small normalization into individual site tensors.
+
+Together these operations prove (1) with the error accounting of \hyperlink{Chain}{Chain}.

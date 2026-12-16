@@ -1,0 +1,90 @@
+\section{Tracking observables under channels}\label{sec:kms}
+
+We first recall the two channel estimates from \cite{Planar}. For a state $\sigma$ and an observable $X$ write
+\[
+ \vct{X}{\sigma}=\sigma^{1/4}X\sigma^{1/4},\qquad
+ m_\sigma(X)=\|\vct{X}{\sigma}\|_2^2 .
+\]
+A channel $\Phi$ taking $\sigma$ to $\tau$ has a contraction $T_\Phi$ between Hilbert--Schmidt spaces given by
+\begin{equation}\label{kmscontract}
+ T_\Phi \vct{X}{\tau}=\vct{\Phi^*(X)}{\sigma}.
+\end{equation}
+For completeness, interpolate the maps
+\[
+ Z\longmapsto \sigma^{z/2}\Phi^*(\tau^{-z/2} Z\tau^{-(1-z)/2})
+                                      \sigma^{(1-z)/2}
+\]
+on $0\le\Re z\le1$. On the boundary lines the outer imaginary powers are unitary. The two real endpoint bounds on Hilbert--Schmidt norm follow from the Schwarz inequality for the unital completely positive $\Phi^*$ and $\Phi(\sigma)=\tau$. This gives \eqref{kmscontract}. The adjoint contraction is realized by the reverse channel
+\[
+ \Phi^{\rm rev}(Z)=\sigma^{1/2}\Phi^*(\tau^{-1/2}Z\tau^{-1/2})\sigma^{1/2},
+\]
+by direct substitution. This is the Petz channel from $\tau$ to $\sigma$. For singular states one can first restrict to supports, since Kraus operators map the input support into the output support, and extend a channel arbitrarily on unused orthogonal subspaces.
+
+Two consequences will be useful. First, partial trace means inclusion of the test, so $m_\sigma(X)$ can only increase upon reducing a state to a subsystem containing $X$. Second, for an extension $\sigma_{AE}$ of $\sigma=\sigma_A$, any contraction $Y$ on $E$ and any test $X$ on $A$,
+\begin{equation}\label{spectator}
+ |\tr\sigma_{AE}(X\otimes Y)|\le \sqrt{m_\sigma(X)}.
+\end{equation}
+Indeed lift the extension to a channel on the reference of the canonical purification $\sqrt\sigma$. The expression has the form $\tr(\sqrt\sigma X\sqrt\sigma Y')$ for a contraction $Y'$, and $m_\sigma(Y')\le1$ by H\"older. We shall also use the elementary estimate
+\begin{equation}\label{mcont}
+ |m_\sigma(X)-m_\tau(X)|\le 2\sqrt{\|\sigma-\tau\|_1}\qquad(\|X\|\le1),
+\end{equation}
+from the Powers--St{\o}rmer inequality $\|\sqrt\sigma-\sqrt\tau\|_2^2\le\|\sigma-\tau\|_1$.
+
+\subsection{A deficit bounded by an entropy derivative}
+Let $i,R$ be subsystems and $x\subseteq R$ a cell of a fixed number of qubits. Write $\rho_R=\tr_i\sigma$ in this section. For a unitary Pauli word $X$ on $x$ put
+\[
+ \Delta_{i,X}=m_{\rho_R}(X)-m_\sigma(X).
+\]
+Use natural logarithms and $\mi(A:B)$ for mutual information. Depolarization at rate one on $x$ has generator
+\[
+ {\cal D}_{x,*}\sigma=\frac{\id_x}{\dim x}\otimes\tr_x\sigma-\sigma
+ =\frac1{|\pa_x|}\sum_{X\in\pa_x}(X\sigma X-\sigma),
+\]
+where the Paulis have no extra phase. Superscript $(t)$ denotes application of the selected depolarizations for time $t$.
+
+\begin{lem}\label{lemdelta}
+If all the cells in $iR$ are independently depolarized at rate one and have dimension bounded by $d_*$, then
+\begin{equation}\label{deltasum}
+ \int_0^\infty\sum_{x\subseteq R}\sum_{X\in\pa_x}\Delta_{i,X}^{(t)}\dif t
+ \le C_{d_*}\mi(i:R)_\sigma ,
+\end{equation}
+where $x$ runs through the cells of $R$. Also, without noise,
+\begin{equation}\label{localdelta}
+ \Delta_{i,X}\le C_{d_*}\left(\sqrt u+
+    u^{-1}\mi(i:x\mid R\setminus x)_\sigma\right)
+                 \qquad (0<u\le1).
+\end{equation}
+\end{lem}
+
+\begin{proof}
+We first show
+\begin{equation}\label{entropycompare}
+ 0\le\Delta_{i,X}\le\pi^{-1}
+ \big[\Drel{\sigma}{X\sigma X}-\Drel{\rho_R}{X\rho_R X}\big]
+\end{equation}
+for faithful inputs. Put $\alpha=X\sigma X$, $\beta=\sigma$ and consider the positive Hilbert--Schmidt operator $\mathfrak D(Z)=\alpha Z\beta^{-1}$. The isometry $V(Y\sqrt{\beta_R})=(\id_i\otimes Y)\sqrt{\beta}$ compresses $\mathfrak D$ to the corresponding operator of the reduced pair. The difference of full and reduced expectations of $(\mathfrak D+s)^{-1}$ in vectors $\sqrt\beta,\sqrt{\beta_R}$ is nonnegative by compression, for every $s>0$. Affine functions have zero difference. For the function $-\sqrt t$ the difference is $\Delta_{i,X}$, since the expectation of $\mathfrak D^{1/2}$ is $\tr\sqrt\alpha\sqrt\beta$. For $(t-1)\log t$ the difference is twice the relative entropy difference in \eqref{entropycompare}, by symmetry under $X$. The weights of the resolvents for these two functions, modulo affine terms, are $\sqrt s/\pi$ and $1+s$. Indeed integrate $-t/(t+s)$ against $s^{-1/2}\dif s/\pi$ for the first, and multiply the resolvent formula for $\log t$ by $t-1$ for the second. Subtract before integrating. Now $\sqrt s\le(1+s)/2$ gives \eqref{entropycompare}.
+
+The mean over $X\in\pa_x$ of the relative entropy difference equals the negative derivative of $\mi(i:R)$ under depolarization at $x$. This follows by differentiating the two changing entropies. Under simultaneous independent noise the derivatives add, with each nonpositive by data processing. This proves \eqref{deltasum}. For \eqref{localdelta} apply only noise at $x$ for time up to $u$. It can decrease mutual information by at most $\mi(i:x\mid R\setminus x)$ since the state on $i(R\setminus x)$ remains unchanged. The change of $\Delta_{i,X}$ throughout this small interval is bounded by $C\sqrt u$ by \eqref{mcont}. Average \eqref{entropycompare} in time to obtain the claim. Approximation by faithful states on finite systems proves the assertions for general states by continuity and nonnegativity.
+\end{proof}
+
+\subsection{A bound for extending a line of states}
+The following elementary estimate will allow a remainder of small weight to be removed exactly.
+\begin{lem}\label{lemextrap}
+Let $T=\tau\otimes\rho_R$ be faithful on $iR$, and let $\xi_t=T+tH$, with $H=H^*$ and $\tr_i H=0$. For $X$ on $R$ define $f(t)=m_{\rho_R}(X)-m_{\xi_t}(X)$. Whenever $v\ge1$ and $T/2\le\xi_v\le3T/2$,
+\[
+ 0\le f(v)\le 3v^2 f(1).
+\]
+\end{lem}
+\begin{proof}
+Nonnegativity follows by inclusion. Also $f(0)=f'(0)=0$, because positivity holds on an open interval about zero. On Hilbert--Schmidt space let $L_t,M_t$ denote left and right multiplication by $\xi_t$. They commute for each $t$. For $s>0$ put $Q_t=L_t+sM_t$. The operator for $m_{\xi_t}$ has the integral
+\[
+ L_t^{1/2}M_t^{1/2}=\pi^{-1}\int_0^\infty
+ s^{-1/2} M_t Q_t^{-1} L_t \dif s,\qquad
+ M_t Q_t^{-1}L_t=M_t-s M_t Q_t^{-1} M_t .
+\]
+For the matrix fraction $M_t Q_t^{-1} M_t$, the remainder after subtracting its affine Taylor polynomial at zero is
+\[
+ t^2(\dot M-\dot Q Q_0^{-1}M_0)^*Q_t^{-1}(\dot M-\dot Q Q_0^{-1}M_0).
+\]
+Expand the square, or complete it with $M_t-Q_t Q_0^{-1}M_0$. The derivatives of the integral at zero are allowed by finite-dimensional faithfulness, using the first representation at large $s$. The remainder for $f$ is therefore a positive weighted integral of these quadratic forms tested against $X$. The inequality $Q_v^{-1}\le3Q_1^{-1}$ gives the result.
+\end{proof}

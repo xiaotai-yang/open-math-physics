@@ -1,0 +1,175 @@
+\clearpage\phantomsection\hypertarget{SparseChain}{}\addcontentsline{toc}{subsection}{A sharper chain algorithm by recording rare mergers of neighboring gates}\noindent{\small\color{accent}\sffamily\bfseries NOTE 18\quad / \quad SparseChain}\par\medskip{\Large\bfseries\sffamily A sharper chain algorithm by recording rare mergers of neighboring gates\par}\medskip
+
+This proof draft gives the most efficient bound here for the regularized two-point function, the four-point OTOC and the real half-temperature MPO. It uses \hyperlink{FastChain}{FastChain} for the real field search and local exact arithmetic. Its new step replaces the fine time mesh of that proof by a polynomial-size mesh. The new rank bound matches the \textbf{powers} in \hyperlink{ExclusionLower}{the explicit tensor-output lower bounds} through the crossover range. Those lower bounds do not concern scalar-output algorithms.
+
+\hypertarget{SparseChain-1}{}
+\subsection*{1. Statement and parameters}
+
+Use the fixed locality and precision conventions of \hyperlink{Chain}{Chain}, bounded time ratios $|t|\le c\beta$, $x=1+\log(n/\epsilon)$, $l=\log(2+x)$, $y=1+b$. In the range $y\le C_0 x^2/l^2$ set
+\[
+\boxed{\quad
+ u=\left\lceil C\left[\sqrt{x l}+(y x l^2)^{1/3}\right]\right\rceil .
+ \quad}                                                             \tag{1}
+\]
+There is a deterministic algorithm with
+\[
+\log D\le C_c u,\qquad T_{\rm bit}\le n e^{C_c u}
+\]
+for the same complex slices, contractions and real specialization as in \hyperlink{FastChain}{FastChain}. For higher $b$ use \hyperlink{Chain}{Chain} with exponent $C_c(1+\sqrt b\log(2+b)+x)$. Consequently across the two ranges the joint exponents can be bounded by $\widetilde O_c(\sqrt{1+b}+\sqrt x+(b x)^{1/3})$, with the logarithms specified above. In particular the almost-linear regime $b=o(x^2/l^2)$ is unchanged and the dependence on $x$ below that scale improves. If $b=0$ the allowed real times vanish and no circuit is needed.
+
+The reason to change the circuit is a positional cost. In the original parity formula an error of order $e^{-C x}$ needed $\log N=O(l+x/u)$ for the number of slices $N$. Recording the slice of a crossing paid this logarithm repeatedly. We now use $\log N=O(l)$. Corrections to the short-slice parity formula are needed only when a buffer is crossed. At each position we keep at most $H$ such correction times, and on each time slice forbid long runs of them. We bound the error by summing over \textbf{specified bad occurrences with all other occurrences summed exactly}. An absolute sum over all low-order corrections throughout $n$ sites could lose an exponential factor in $n$.
+
+Work in dimensionless generators as in \hyperlink{FastChain}{FastChain, Section 2}. The same real comparison and field optimization apply since $u=O(x)$ and $b\log^2(2+u)/u=O(x)$ from (1). Choose
+\[
+\rho_* = 2+\lceil x\rceil,\qquad
+ H=\left\lceil C_1 x/(u l)\right\rceil,\qquad
+ N=\lceil C_2 (2+x)^{C_3}\rceil,\qquad M_T=\lceil C_4 x\rceil.
+                                                                     \tag{2}
+\]
+Here $C_3$ is a fixed sufficiently large exponent. In particular $N\gg \rho_*\,yu(1+H)$ and the constants can accommodate every bounded slope. The letter $H$ in (2) is an integer counting possible mergers, not the physical Hamiltonian. We continue to write $K=\beta H_{\rm phys}$. As before a chain of length $O(u)$ uses the dense branch.
+
+\hypertarget{SparseChain-2}{}
+\subsection*{2. A family of parity splittings}
+
+Partition the chain as in \hyperlink{Preprocessing}{Preprocessing}. Adjust lengths by constant factors so the cores are indexed $0,1,\ldots,2p$, with both endpoints even. Every internal buffer $e$ is incident to one even and one odd core, and has terms $K_e$ away from the tags and $V_{e,0}, V_{e,1}$ at its even and odd ends. Their sum is the buffer generator, including window fields. Here $K_e$ consists of ordinary physical terms on the guard. Every tag term $G'_j$ is positive, acts on its core and two windows and has norm at most $Cyu$. Its terms crossing candidate cuts inside the core are the original local interactions there. The tag variable is $z_j$ as in \hyperlink{Chain}{Chain}, with target $\zeta=1+i\nu$. All buffer terms carry $\zeta$. Set $\tau=s/N$, $p_{\rm Sch}=1/s$ for the desired real fraction $s$.
+
+On each time slice select a subset $S$ of the odd cores. Merge each selected odd core with both neighboring even cores, taking the connected components. Apply the following three slabs, listed as a matrix product from left to right.
+
+\par 1. On each merged component, including each isolated even core, use one forward exponential of $-\tau$ times the sum of its $z_jG'_j$ and its incident buffer terms. Include the whole $\zeta(K_e+V_{e,0}+V_{e,1})$ on an internal buffer, and $\zeta(K_e+V_{e,0})$ at an unmerged interface.
+\par 2. On the interfaces incident to unselected odd cores use $e^{\tau\zeta K_e}$.
+\par 3. At each unselected odd core use a forward exponential of $-\tau$ times $z_jG'_j$ plus the two terms $\zeta(K_e+V_{e,1})$ inside that same generator.
+
+The first slab consists of disjoint gates and so does the third. With no mergers this is the original parity slice. With all odd cores merged it is the exact slice. A tag variable always appears in just one forward exponential on each slice. In particular no inverse exponent contains a tag.
+
+Let $\mathcal I$ consist of all pairs (odd core, slice). For $S\subseteq\mathcal I$ let $U(S)$ be the ordered $N$-slice product with exactly those mergers. Initially all exponentials are exact. Introduce three scalar variables per buffer and slice, multiplying the buffer portions in slabs 1, 2, 3 separately, with absent terms ignored. In slab 1 a single variable scales the entire included portion of that buffer, whether merged or unmerged. Default values are one. Since each such variable belongs to just one gate, Taylor truncating \textbf{each} at degree $M_T$ and then evaluating at one is gate-local. Write $U^{\rm cap}(S)$ for this truncation.
+
+For a function of merger sets define
+\[
+D(T)=\sum_{S\subseteq T}(-1)^{|T\setminus S|}U^{\rm cap}(S).
+\]
+Then $\sum_T D(T)=U^{\rm cap}(\mathcal I)$. Partition the ordered list of odd cores into consecutive tiles of $H$ odd cores, ignoring a final shorter tile in the following spatial restriction. Call $T$ allowed if
+
+\par\noindent\textbullet\enspace at each odd core it contains at most $H$ slices, and
+\par\noindent\textbullet\enspace at each slice no full tile has all its odd cores in $T$.
+
+In particular every run of consecutive odd cores selected in any $S\subseteq T$ on one slice has length at most $2H$. This also holds if there is no full tile. Our circuit before the tag filter is
+\[
+F(z)=\sum_{T\ {\rm allowed}}D(T).             \tag{3}
+\]
+\hypertarget{SparseChain-3}{}
+\subsection*{3. Mixed-pattern estimate with a polynomial slice count}
+
+Fix any set of tags at their target $\zeta$ and let $A$ denote the other tags, whose variables are arbitrary imaginary numbers. Write $K_A=K-\sum_{j\in A}G'_j$ and $Z_A=\operatorname{Tr}e^{-K_A}$. We prove, for any prescribed fixed $a>0$,
+\[
+\|F(z)-U(\mathcal I)\|_{p_{\rm Sch}}\le e^{-a x} Z_A^s .             \tag{4}
+\]
+All buffer variables in $U(\mathcal I)$ on the left are at one. In this pattern $\|U(\mathcal I)\|_{p_{\rm Sch}}\le Z_A^s$ by the product formula and Hölder. With the imaginary tags set to zero its value is $e^{-s\zeta K_A}$. These are exactly the hypotheses for the independent tag filters in \hyperlink{Chain}{Chain} and \hyperlink{Preprocessing}{the real flag compiler}.
+
+\subsubsection*{3.1. A finite difference with the other sites completely merged}
+
+For $Q\subseteq\mathcal I$, ordinary inclusion-exclusion gives
+\[
+B(Q)=\sum_{T\supseteq Q}D(T)
+     =\sum_{S\subseteq Q}(-1)^{|Q\setminus S|}
+            U^{\rm cap}((\mathcal I\setminus Q)\cup S).               \tag{5}
+\]
+There are only $2^{|Q|}$ terms. In each of them every unmerged location belongs to $Q$. We will show, with a fixed $c>0$,
+\[
+\|B(Q)\|_{p_{\rm Sch}}\le 2 e^{-c u l |Q|} Z_A^s,\qquad
+       \|B(\varnothing)-U(\mathcal I)\|_{p_{\rm Sch}}
+                       \le \tfrac12 e^{-a x} Z_A^s .                 \tag{6}
+\]
+Expand the Taylor cap on each buffer variable as evaluation at one minus its Taylor tail at one. Consider a fixed set $J$ of tails in that expansion. In each slice call an odd location in $Q$ touched if any of its at most six incident buffer variables belongs to $J$. A variable touches just one odd location. On each untouched location of $Q$, before evaluation, identify all its incident variables with a single scalar $\xi$. This is legitimate here because none of them has a tail operation.
+
+The finite difference in (5) has no terms of $\xi$ degree below $c_0 u$ for every such location. To check this, expand the physical buffer terms on both incident guards with separate formal marks for their physical summands, consistently in all three slabs. Both guards have $\Theta(u)$ separated candidate cuts. A word of smaller total incident degree has, on each guard, a cut with no marked crossing among the terms it uses. Set the crossing terms at these two cuts to zero without changing that coefficient. The marked odd core is now separated from both neighboring merged components. Splitting or merging it gives exactly the same operator. On each separated half of a buffer the extra copy of its $K_e$ in the far forward gate acts on a disjoint factor of that gate and cancels its adjacent positive middle exponential. The near half remains in its own forward exponential. This equality holds for the common scalar and arbitrary marks on the remaining terms, even with other mergers or other buffer parameters fixed. The difference of the two terms in (5) therefore kills the coefficient. More formally extract a monomial in the physical marks of total degree below $c_0 u$ after choosing the unused cuts, then sum over marks of that degree. The incident supports of the scalar variables are disjoint as \textbf{sets of variables} for different odd locations. Thus these degree restrictions hold simultaneously. No differentiation of an imaginary tag is involved.
+
+Use radius $\rho_*$ for the untouched $\xi$ variables and the variables bearing tails, and one for every other buffer value. On these circles any one term before the finite difference has norm bounded by
+\[
+Z_A^s\exp[C \tau \rho_* y u (|Q|+|J|)].                             \tag{7}
+\]
+Indeed in a slice all even and merged gates together are a single exponential of a sum of disjoint generators. The Hermitian part of this generator differs from $K_A$ only by the missing odd tags, their incident buffer terms and the modified buffer variables. This costs in operator norm at most $C\rho_* y u$ per such location. Imaginary tags, of any size, have zero Hermitian part. The Schatten $p_{\rm Sch}N$ norm of the first slab is bounded by the trace exponential of its Hermitian part to the reciprocal power, by the Lie product formula and Hölder. Eigenvalue monotonicity gives the slice factor $Z_A^{s/N}$ and the stated exponential cost. The two other slabs cost the same exponential factor in operator norm without a partition function. Multiply using Hölder over slices. This is the point of summing the unassigned mergers first.
+
+Cauchy and geometric summation give a factor $2\rho_*^{-c_0 u}$ per untouched location, $2\rho_*^{-M_T}$ per tail. There are at most $|J|$ touched locations. Pay for them from half the tail exponent since $M_T\ge C u$ by increasing $C_4$ in (2). Absorb $2^{|Q|}$ and (7), using $\tau\rho_* y u=O(1)$. The bound for each set of tails is then
+\[
+Z_A^s e^{-c u l |Q|}\,e^{-c' M_T l |J|}.
+\]
+There are at most $3nN$ buffer variables. Summing all tail subsets costs at most $(1+e^{-c'M_T l})^{3nN}\le 2$. For $Q=\varnothing$ the nonempty tail sum alone is at most $e^{-a x}/2$. This proves (6).
+
+\subsubsection*{3.2. The forbidden sets}
+
+Expand the indicator of forbidden $T$ as $\sum_Q b_Q 1_{\{Q\subseteq T\}}$. The coefficient bound $|b_Q|\le2^{|Q|}$ follows by finite differences of an indicator. Every nonzero $Q$ is a nonempty union of forbidden events, each of which consists of $H+1$ slices at one odd core, or one whole tile at a single slice. This follows also by expanding one minus the product of the indicators of avoiding each event.
+
+Set $z_0=2e^{-c u l}<1$. Given any such union $Q$, record all its columns (one odd core over all slices) of size at least $H+1$ as subsets of slice indices, and all its full tile occurrences. Their union is exactly $Q$. The total number of recorded locations counting repeats is between $|Q|$ and $2|Q|$, since each location lies in one column and at most one tile occurrence. Therefore
+\[
+\sum_{Q:b_Q\ne0} z_0^{|Q|}
+ \le
+ \left(1+\sum_{h>H}\binom Nh z_0^{h/2}\right)^n
+             (1+z_0^{H/2})^{nN}-1 .
+\]
+As $\log N=O(l)$, $u$ is large and $u l H\ge C_1 x$, this is at most $e^{-a x}/4$ by choosing constants in (2). Conventions for small bounded $x$ can be covered by the dense branch. Now (5)–(6) give (4).
+
+Every term of (3) has nonnegative Laplace frequencies in each $z_j$ through cap $Cyu$ because that tag enters exactly one forward gate in each slice and buffer truncation leaves ordered positive-time tag factors. Sums and differences preserve the frequency support. The filtered result thus has precisely the error bounds of \hyperlink{Chain}{Chain, Section 2} for the final comparison and \hyperlink{Preprocessing}{Preprocessing, Section 2} at every trial field, with $v=C_5 x$ and tag degree
+\[
+k=O(\sqrt{y u x}+x).                        \tag{8}
+\]
+No absolute value is taken on the sum of all valid configurations in this error estimate.
+
+
+\hypertarget{SparseChain-4}{}
+\subsection*{4. A circuit with small prefix ranks}
+
+We now compile (3). The following details are needed because the longest merged gate can be much wider than $u$, so writing it as a dense matrix would give the wrong time bound.
+
+\subsubsection*{4.1. Keep the choices at the odd cores}
+
+Use a local diagonal control register at each odd core. Its basis consists of $T_j\subseteq [N]$ with $|T_j|\le H$, together with $S_j\subseteq T_j$. Its log dimension is $O(H\log(2+N))=O(u)$ by (1)–(2). Keep the entire diagonal-controlled operator until the last step, with the usual tag shifts also left open. A common choice of these registers specifies the mergers in every slice.
+
+For a fixed slice, include a possible first-slab gate for every maximal run of at most $2H$ consecutive selected odd cores and its even neighbors, including the single even gate for a run of length zero. Its controls test that all internal odd cores are selected and the immediately adjacent outside odd cores are unselected, omitting nonexistent neighbors. Apply each gate conditionally, with identity otherwise. For a run longer than $2H$ simply omit its gate on that control sector. Such sectors cannot occur in the final allowed sum. Middle and third slabs are locally controlled by the unselected-odd condition. All active first-slab gates in a fixed sector have disjoint physical supports. Even as controlled gates these commute because the controls are diagonal and all ineligible products of overlapping active pieces vanish. A fixed ordering is sufficient. Interval coloring of their supports, including the controls, gives depth $\mathrm{poly}(x)$ since there are $O((1+H)^2)$ possible first-slab intervals through any one site. The gate diameter is $O((1+H)u)=\mathrm{poly}(x)$.
+
+Each controlled gate, including the buffer cap, is invertible on the full operator space. The absolute series for its nonconstant part gives norm at most $\exp(C\tau(1+H)y u)-1<1/2$ since the shifts have norm one. The control projections are orthogonal. In particular all inverse norms are at most two. We will use this statement \textbf{before} summing the controls.
+
+At the last step take the sum of the diagonal sectors with factors $(-1)^{|T_j|-|S_j|}$ at each odd core, and impose the tile restriction. The latter has a tensor train of log bond $O(H\log(2+N))$: within one tile remember the intersection of the sets $T_j$ read so far, testing emptiness at the end. Initialize by the first set in that tile. Reset at the next tile. The final shorter tile uses no test. The input and output control indices can also be contracted by all-ones vectors with the indicated diagonal weight and test, since the operator has preserved them. This gives (3) exactly. The flag and tag terminations are those in \hyperlink{FastChain}{FastChain}.
+
+\subsubsection*{4.2. Count crossings at every prefix}
+
+Consider the operator after any ordered prefix of the controlled gates, including also a restriction omitting any subset of whole gates. Work at an interior candidate cut in a fixed core. We explain why the conditional choices do not require paying one time label per slice.
+
+Fix the control labels at the nearest odd cores on either side and at the core itself if odd, a bounded number of registers. For all but $O(H)$ slices these nearest odd cores are unselected. The only crossing gate on those slices is then the known isolated-core forward gate if present. A neighboring gate may test the fixed label, but contributes no other condition across this cut. At exceptional slices record how far the selected run incident to the core continues on each side, stopping at the first unselected odd core or after $2H+1$ selected ones. The number of descriptors is $(2+H)^{O(H)}$. These data determine the unique possible crossing forward gate or its absence, for every prefix and every gate omission. The distance tests to the left and right are conditions on their respective sides. If the core is odd and unselected, no merged gate passes through it. If it is even, only the two adjacent odd labels can start a run through it. A possible gate confined to one physical side can test the opposite side only at the fixed neighboring label. These observations show that after fixing the descriptors all other gates, controls and control restrictions split. The same reasoning works for a very long ineligible run, using the stopping rule.
+
+For the resulting known crossing gates apply the counting argument in \hyperlink{Preprocessing}{Preprocessing, Section 4}. In detail, at most $k$ letters of this core survive the nilpotent power. One can choose the first of $\Theta(u)$ interior candidate cuts having $O(k/u)$ crossings. The control descriptors above were for the \textbf{core} and can be fixed before choosing this candidate. Each crossing specifies a gate, a bounded product label and one-sided counts in its intervening gaps. Each gate has total relevant degree at most
+\[
+P_* = C(1+H)(k+M_T)=\mathrm{poly}(x)
+\]
+since each buffer and tag variable is capped. In a crossing-containing gate the interleavings give scalar multinomials once the two side counts per gap are fixed. In a gate with no crossing letters the two sides factor as exponentials before the common tag cap. Every buffer cap in this gate concerns a single buffer, wholly on one side. Every tag shift other than that of the chosen core is also one-sided. For the chosen tag first use a formal scalar variable and fix total left and right degrees, then restore its shift on the appropriate side. Earlier-strip constraints are on the left. This proves a prefix log rank at most
+\[
+C\Big[u+ H\log(2+N+H)
+        +(1+k/u)\log(2+N+P_*)\Big]=O(u).                             \tag{9}
+\]
+Moving a cut by $O(u)$ positions crosses only a bounded number of extra control and tag registers. This cost is included. For (9), $H\log(2+N+H)=O(l+x/u)$ and
+\[
+(k/u)l\le C\big(\sqrt{yx/u}\,l+x l/u\big)=O(u)
+\]
+by $u^3\gtrsim y x l^2$ and $u^2\gtrsim x l$. Even the largest merged gate need not be dense.
+
+\subsubsection*{4.3. Construct one wide gate}
+
+On the gate interval attach a temporary nilpotent buffer shift of order $M_T+1$ at each used buffer, with the permanent tag shifts of order $k+1$. The generator is a sum of $O((1+H)u)$ local or window operators times individual shifts. It has a tensor train constructible in $e^{O(u)}$ time, using dense windows of $O(u)$ sites. Form its successive powers to degree $P_*$ and sum with the exponential coefficients. For a single power the preceding crossing proof applies without conditional labels. If there are no crossings in that power, fix the total counts on the two sides to obtain a scalar binomial. At least one tag or buffer degree is used by every letter, so the power cap is exact. The extra temporary shifts are one-sided on an interior core cut and only $O(1)$ are crossed when moving to the desired bond. Thus each single power has log rank $O(u)$, as does a sum of polynomially many such powers. Reset exactly after multiplying the tensor trains as in \hyperlink{Preprocessing}{Preprocessing, Section 4}. Each temporary multiplication has log rank $O(u)$ since the ranks multiply. Contract temporary buffer shifts against the degree-summing functional. Apply the product of the diagonal control tests to the gate minus identity and add identity. This constructs the desired controlled train. Middle and single-core gates are covered as well.
+
+Before a reset the exact entries of these powers, partial sums and short products have numerator and common denominator bit lengths $e^{O(u)}$. Indeed the number of sites, input bit lengths, number of powers and gates in a polynomial-length restriction are all at most $e^{O(u)}$, with the logarithms of the total Hilbert dimensions also at most that large. Products of the actual denominators and factorials and a sum-of-absolute-values estimate give the assertion independently of the tensor gauge. The maximal-minor reset gives fresh bit bounds from those entries. This proves the required local compilation cost. Multiplying a previous prefix by the complete gate train temporarily multiplies two ranks of log size $O(u)$, after which (9) applies.
+
+\hypertarget{SparseChain-5}{}
+\subsection*{5. Using the local compiler and the dynamic transfer tree}
+
+For clarity we verify how the additional controls interact with the bit proof in \hyperlink{FastChain}{FastChain, Sections 5–7}.
+
+\textbf{Joining.} Use blocks of polynomial length in $x$ large compared with the depth times the maximum diameter of the new circuit. Place divisions in guards between complete tiles of odd cores, including a final incomplete tile in the last block. One can enlarge the blocks by up to a tile length for alignment and absorb a short leftover in the last block. Both the depth and diameter are polynomial, so this costs only $e^{O(u)}$ per block. Use one block if the whole chain is shorter. The controlled gates with open shifts are invertible, and every restriction to one, two or three consecutive blocks has the prefix bound (9). Thus the two-block factorization and three-block dual formula in \hyperlink{FastChain}{FastChain, Section 5} apply verbatim. A change of trial fields only affects gates within polynomial distance of that core and necessitates recomputing a bounded number of block trains and the adjacent dual bases. Impose all final local operations, including the tile tests, after joining.
+
+\textbf{Interval bound.} The only additional stability issue is (10) in \hyperlink{FastChain}{FastChain}, the Hilbert norm bound on the real flag vector with fixed boundary indices of a long interval. We give the details. An interval of entire blocks has no tile test across either exposed end. As in that proof the open uncontracted operator equals the restricted circuit times two end factors on polynomially many sites, of norms at most $\exp(e^{O(u)})$. Replace the restriction by the circuit for the physically isolated interval, dropping physical seams at its two endpoints. This costs another pair of such factors by finite-depth cancellation. Use the same even/odd labels throughout. If a terminal core is odd one may adjoin a dummy even endpoint of dimension one, with zero tag and the retained half-buffer between it and the terminal core. For a terminal even core include any dangling half-buffer in its own forward component, with no sign reversal needed. Changes of controls and possible gates are confined to polynomial-size end strips and the tile membership of original odd cores is unchanged. These boundary conventions preserve all the estimates in Section 3.
+
+Extend each end strip to contain full tiles for every touched control, with polynomially many end tags in total. Expand the end factors in matrix units and the open tag shifts in powers as in \hyperlink{FastChain}{FastChain}. This costs at most $\exp(e^{O(u)})$. It suffices to bound the isolated circuit with arbitrary fixed control values on those end tiles, ordinary allowed signed control sums on the interior tiles, and arbitrary shift coefficients of the designated end tags. The control variables in the circuit are diagonal, so an open entry either vanishes or gives a fixed control value there. Since the exposed strips contain complete tiles, no admissibility constraint needs to be propagated to an interior tile. For arbitrary fixed controls use only the values \textbf{on the circuit side} that satisfy the tile tests at termination. If a fixed value is ineligible the corresponding tested term is zero. Concretely in a product $\mathcal U_I B_{\rm end}$ the diagonal control index of $\mathcal U_I$ equals its terminal control index even when $B_{\rm end}$ changes the incoming control. Thus no long run is omitted for the sectors retained in this bound.
+
+Use unit Cauchy circles for the exposed tag coefficients. The proof of (7) now has two changes. The time locations belonging to fixed end controls may be unmerged irrespective of $Q$, but there are only $\mathrm{poly}(x)$ of them. The Hermitian contribution of each open end tag on its unit circle differs by $O(yu)$ from the reference in which that tag is deleted. The cost of both changes, including any scalar summation over end labels, is at most $\exp(e^{O(u)})$, independently of the vector length. To see this directly in (5), keep the fixed end mergers, and sum all interior mergers outside $Q$ exactly. The cancellation at an untouched interior odd location is unchanged because its two guards still separate the tag from arbitrary neighboring components. The Cauchy and forbidden-union arguments of Section 3 apply on the interior columns and tiles. Buffer Taylor tails on the fixed end gates can be estimated with the same radii and norm bound or included in the end cost. Consequently the mixed bound is at most $\exp(e^{O(u)}) Z_I(A\cup E)^s$, with $E$ the set of open end tags and $A$ the designated interior deleted tags. Here $Z_I$ is the partition function of the physically isolated interval in the specified sector.
+
+Apply the ordinary differential filters on all other tags. The Euclidean weighted sector bound of \hyperlink{Preprocessing}{Preprocessing, Section 2} gains at most $2^{h |E|}$ for deleting the exposed tags and a factor $(1+2^h e^{-v})^m$ for filter errors. The prescribed coefficients cost no amplification on unit Cauchy circles. The reconstruction of the end factors and local terminations is precisely the matrix-unit estimate in \hyperlink{FastChain}{FastChain}. This proves the required open-index bound with $B_0=e^{O(u)}$. In particular the norm control is independent of the total number of control histories on the interior, which should never be estimated by summing absolute values.
+
+\textbf{Completion.} The interval partition comparison, two-copy gradient calculation, coordinate search and balanced rounding now have the same bit bounds as in \hyperlink{FastChain}{FastChain, Sections 3–6}. The final complex contractions there require only exact balanced arithmetic and the local bit and rank bounds just proved. In particular the large-integer overhead $e^{O(\sqrt{\log(n e^{O(u)})})}$ is absorbed by (1). The slice error and observable accuracy follow from Section 3 and \hyperlink{Chain}{Chain, Section 4}. This completes the improvement.

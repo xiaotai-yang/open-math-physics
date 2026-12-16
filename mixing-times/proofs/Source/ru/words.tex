@@ -1,0 +1,60 @@
+\section{Removing a cut between groups of contacts}\label{sec:decor}
+Identify a matrix $Y$ with the vector $\sum_{ij}Y_{ij}\ket i_{\rm P}\ket j_{\rm R}$ on physical and reference spins. Its norm is the Hilbert--Schmidt norm $\|Y\|_2$ and its physical marginal is $YY^\dagger$. Write
+\[
+       \psi=\sqrt\rho,\qquad \Psi=\proj{\psi},\qquad
+       \tau_t(F)=e^{itD}Fe^{-itD}.
+\]
+A region of this vector space includes both spins at every specified site. We use $\|\cdot\|$ for operator norm, including for operators on vectors of matrices. All constants in the quantum estimates may depend on the fixed dimensionless local bound. No reality or sign condition is used.
+
+\sub{Local transport of the amplitude}
+For a contraction $V$ on $k$ sites, restricting the Hamiltonian in $\tau_t(V)$ to the $r$-neighborhood of the support costs at most $\min(2,C k e^{v|t|-cr})$ in norm. Here one can use the interaction graph distance or the lattice distance. For clarity, the Lieb--Robinson estimate \cite{LR} follows by iterating the commutator integral inequality over chains of intersecting terms. The norm sum for the first link is $O(k)$ and for every next link is bounded since each preceding term has at most two sites. An exit requires at least $cr-O(1)$ links. The exponential series for the time integrals bounds the tail by $C k e^{v|t|-cr}$. Counting the first exit link by Duhamel gives the restriction estimate, with a factor $|t|$ available for $|t|\le1$. In graph distance isolated vertices cause no error.
+
+Take $D_s=D_0+s\Delta$, $0\le s\le1$, for a change of local terms with total norm $B$ and a uniform local bound along the path. In the formulas below write $x=\ad_{D_s}$, and interpret quotients at zero by continuity. Solve
+\begin{align*}
+ A_0&=I,\qquad A_s'=-\left[\frac{\tanh(x/2)}{x}(\Delta)\right]A_s,
+ &U_s&=e^{D_s/2}A_s e^{-D_0/2}.
+\end{align*}
+The derivative formula for the exponential gives
+\[
+             U_s'=\left[\frac{\sech(x/2)-1}{x}(\Delta)\right]U_s.
+\]
+Indeed the scalar numerator is $e^{x/2}-1-e^{x/2}\tanh(x/2)$. The last generator is skew-Hermitian since its multiplier is real and odd, so $U_s$ is unitary. In particular the map $T(Y)=A_1 Y U_1^\dagger$ satisfies
+\begin{equation}\label{eq:transport}
+    T(e^{-D_0/2})=e^{-D_1/2},\qquad
+    \|T\|,\|T^{-1}\|\le e^{CB},\qquad
+    \|T-T^{[r]}\|\le C B e^{CB-cr}.
+\end{equation}
+Here $T^{[r]}$ recomputes the map within distance $r$ of the changed terms and has the same norm and inverse bounds. Both multipliers are analytic for $|\Im z|<\pi$ and $O(1/(1+|z|))$ on smaller strips. Plancherel on two shifted lines followed by Cauchy--Schwarz gives an exponential $L^1$ moment of their Fourier kernels. Hence each generator has norm at most $CB$. For the restriction error apply the real-time estimate term by term up to a small multiple of $r$, and the Fourier tail beyond it, then use Duhamel on the two matrix evolutions. This is the two-sided form of quantum belief propagation \cite{QBP}.
+
+\sub{A word estimate for several contact groups}\label{sec:series}
+In $\Gamma$ ignore all the weak terms and keep the one-site and induced strong interactions, with dimensionless Hamiltonian $D_\Gamma$. Use the same set and bound for one or two physical qubits per site. Remove the marked group just for a graph test, keeping all vertices. Partition the internal contact vertices into classes by connectivity in this remaining graph inside $\Gamma$. Two contacts at the same vertex belong to one class. We restore the entire strong Hamiltonian, including the marked interactions, when taking the trace.
+
+For a word of $j$ contractions supported singly at internal contact sites, and $0\le t_1\le\cdots\le t_j\le1$, write
+\[
+ W(B;t)=
+ \frac{\Tr\!\left(e^{-(1-t_j)D_\Gamma}B_j
+          e^{-(t_j-t_{j-1})D_\Gamma}\cdots B_1 e^{-t_1D_\Gamma}\right)}
+      {\Tr e^{-D_\Gamma}} .
+\]
+Let $W^a$ denote the same quantity using only the sublist in class $a$, at the original times. An empty word is one.
+
+\begin{lem}\label{lem:multiword}
+For fixed $j$, $|W-\prod_a W^a|$ is uniformly as small as desired by first choosing $k$ sufficiently large, then $s$ sufficiently large. All local interaction bounds and $M'$ are fixed in advance.
+\end{lem}
+\begin{proof}
+We use the $k$ internal cuts to separate the contacts. For fixed $k$ choose $d=d(s)\to\infty$ with $d$ much smaller than the minimum geometric separation of cuts, contacts and the central marked group. Partition the at most $M'$ edges of each cut by joining edges at graph distance at most $d$ in the original induced strong graph, then taking components. A group has graph diameter at most $C M'd$. This partition prevents a single transport from joining distant portions of one cut.
+
+Remove all the cuts and put them back one group at a time by local thermal transport of the unnormalized Gibbs vector. Restrict each map to the union of graph collars of radius $d/10$ around the endpoints of its group, in the graph with all cuts removed. These collars are disjoint and miss any fixed graph neighborhoods of the contacts for large $s$. A collar contains every point needed for the restricted insertion since all other removed edges are remote. For each group the total changed norm is at most $C M'$. The norm and inverse norm of the map are bounded by constants depending on $M'$ and the local bound. Telescoping the maps in \eqref{eq:transport}, then normalizing using their inverse bounds, gives a normalized vector error at most $C M' k e^{C M' k-cd}$.
+
+Take two copies of this restricted output and trace out everything except the neighborhoods of the contacts. Each transport on the traced sites gives an effect $(T^\dagger T)^{\otimes2}$. Split it as $a I$ and its positive remainder, where $a>0$ is less than half the common lower eigenvalue bound. These effects commute on their disjoint supports. The resulting normalized trace weights are probabilities, with conditional chance at least $a'>0$ of selecting the scalar at each group given any other choices. Call this an erasure. Given the choices on other cuts, the chance of erasing all groups of one cut is at least $(a')^{M'}$. Thus the chance of no entirely erased cut is at most $(1-(a')^{M'})^k$.
+
+Fix one entirely erased cut. All groups on any other cut have their endpoints in a single connected component of the original induced graph with just that erased cut deleted. Indeed the short joining paths cannot reach the erased cut. Every vertex of their collars belongs to the same component. The neighborhoods of distinct contact classes are disconnected in this graph, since a path between them would have to use a central marked edge, which is unreachable from any contact once this cut has been deleted. Interchange the two replicas on every component containing any chosen subset of the contact classes. This preserves the initial product vector on the two replicas and every effect. After reduction it interchanges precisely the chosen subset. The full reduced state therefore differs from its image under this interchange by at most
+\[
+            2(1-(a')^{M'})^k+C M' k e^{C M'k-c d}.
+\]
+Here one may decrease $c$ to absorb the collar factor. Tracing the second replica shows approximate product structure between the chosen subset and the rest. Successively separating at most $M'$ classes proves factorization up to a vanishing error. If any cut is empty the separation already holds for the unaltered product over components. The case of no contacts is vacuous.
+
+For real times in a compact interval, the real-time translates of these contractions can be restricted to fixed graph neighborhoods with arbitrarily small error, by real-time locality. Thus their product expectations factor between classes in the same limits. Replace each $t_i$ in the normalized traces by $z t_i$. The functions of $z$ are analytic on $0<\Re z<1$, bounded by one on the closed strip by Schatten H\"older, and uniformly Lipschitz there for fixed $j$. Indeed differentiation combines adjacent insertions of $D_\Gamma$ into commutators $t_i[D_\Gamma,B_i]$ of bounded norm. On the imaginary axis the traces are product expectations of real-time translates. If the assertion failed, choose a sequence $k\to\infty$ and $s$ arbitrarily large for each $k$, so the cut separations tend to infinity fast enough in the preceding bound. Extract a locally uniform limit of the differences on the closed strip. It vanishes on the imaginary axis, hence throughout by reflection and the identity principle. Continuity at $z=1$ contradicts the failure. This proves the lemma.
+\end{proof}
+
+The grouping step avoids an assumption that a transport concentrated on several far-flung pieces preserves a separate symmetry on each piece. It also allows the selected set $\Gamma$ to be disconnected.

@@ -1,0 +1,96 @@
+\clearpage\phantomsection\hypertarget{RecordCompiler}{}\addcontentsline{toc}{subsection}{An explicit chain algorithm for the normalized CKG trajectory}\noindent{\small\color{accent}\sffamily\bfseries NOTE 23\quad / \quad RecordCompiler}\par\medskip{\Large\bfseries\sffamily An explicit chain algorithm for the normalized CKG trajectory\par}\medskip
+
+\subsection*{Result and output format}
+
+Use the \hyperlink{CKG}{trajectory convention}. In particular each site contributes $n^{-1}\mathcal L_i^{\rm M}$, so every Pauli jump carries amplitude $1/\sqrt n$ and each site's drift carries coefficient $1/n$. More generally one may use efficiently specified nonnegative weights with bounded sum. Use the full Hamiltonian and the original continuous time and frequency records at bath time $s\in[0,1]$.
+
+Let $x=1+\log(1/\epsilon)$ for $0<\epsilon<1/2$. On a chain, the pure trajectory vector on physical sites, references and all site baths can be approximated in Hilbert norm to error $\epsilon$ by one explicitly computed matrix product state with
+\[
+\boxed{\quad
+ \log D_{\rm bond},\quad \log(T_{\rm bit}/n)
+ \le C\left[\log(n/\epsilon)+
+     \sqrt{1+b}\,x\log(2+b+x)\right].\quad}                            \tag{1}
+\]
+The constants can depend on the fixed total-rate bound and the locality parameters. At fixed error this gives a deterministic classical construction with the square-root temperature power for the \textbf{whole} normalized CKG trajectory. The powers of $x$ here have not been optimized. The all-dimensions one-cut estimate in \hyperlink{CKG}{CKG} is independent of $n$.
+
+The site tensor's physical index includes a finite list of explicitly represented functions in the local bath Hilbert space. Each is a product of polynomials on specified time and frequency intervals with fixed jump labels and times in chronological order. Vacuum is a separate vector. The list need not be orthogonal. All overlaps within it can be evaluated by elementary polynomial integration, as explained below. This defines an actual vector in the original continuous record space, with no classical measurement of its outcomes. A normalized version can be supplied by dividing by its Hilbert norm, starting with tolerance $\epsilon/3$.
+
+\hypertarget{RecordCompiler-1}{}
+\subsection*{1. Order and time truncations}
+
+Use the jump and drift counting proof in \hyperlink{CKG}{CKG, Sections 1–3}. Let $k$ denote the number of jumps, $l$ the total Taylor order of the no-jump factors and $r=k+2l$. Retain $k+l\le K_*=\lceil C x/\log(2+x)\rceil$. Include every composition of $l$ into the $k+1$ time gaps, and all bounded basis labels for the $k+l$ operators, padding by zero at sites of smaller dimension. Site choices are \textbf{not} enumerated. The discarded norm is at most $\epsilon/20$ with a suitable constant. The order count and all these discrete choices cost $e^{O(x)}$.
+
+The remaining ordered-time functions are
+\[
+1_{\{0<u_1<\cdots<u_k<s\}}
+ \prod_{j=0}^k\frac{(u_{j+1}-u_j)^{l_j}}{l_j!},
+ \quad u_0=0,\ u_{k+1}=s .
+\]
+The sign is $(-1)^l$ in the scalar coefficient. We need an explicit \textbf{sum of products over slots} of size $e^{O(x)}$. A full grid of spacing $\epsilon^{O(1)}$ on all $k$ times would cost too much.
+
+For $s>0$ use binary expansions of $z_j=u_j/s\in[0,1]$, ignoring the null set of dyadic endpoints. For each adjacent pair let $h_j\ge0$ be the length of its common binary prefix. Then $z_j<z_{j+1}$ means the next bit on the left is zero and that on the right is one. Fix all these lengths with $\sum h_j\le C_1 x$, and the common prefix for each pair. Intersect the resulting two interval constraints on each interior slot, dropping empty intersections. The resulting rectangles have ordered, mutually disjoint slot intervals up to endpoints. They are disjoint from one another up to null sets. For $k=0,1$ use the vacuum or full interval directly. For $s=0$ the output is just the initial purification.
+
+There are at most $2^{C_1x}\binom{\lfloor C_1x\rfloor+k}{k}$ choices, with harmless rounding. The omitted volume in the unit cube is at most
+\[
+\sum_{\sum h_j>C_1 x} 2^{-\sum h_j}
+ \le 2^{-C_1 x/2}(1-2^{-1/2})^{-(k-1)}\qquad(k\ge2).
+\]
+Indeed under the uniform product law the probability that neighboring coordinates agree for at least the specified numbers of bits is $2^{-\sum h_j}$, obtained by integrating out one endpoint at a time. This avoids treating intersecting pairs as disjoint events. The Taylor factor has modulus at most one. Apply the volume estimate \textbf{before} expanding the polynomial and multiply its square root by the integrated weight $e^{C x}$ of \hyperlink{CKG}{CKG, Section 3}. Choose $C_1$ to make this loss at most $\epsilon/20$. On the retained boxes the Taylor polynomial has a product expansion of at most $2^l$ terms and absolute coefficient sum at most $2^l$. The number of boxes, their total absolute coefficient budget, and their bit descriptions fit $e^{O(x)}$.
+
+\hypertarget{RecordCompiler-2}{}
+\subsection*{2. A positive-width Fourier contour and efficient quadrature}
+
+In each retained operator word take the contour of \hyperlink{CKG}{CKG, Section 3},
+\[
+\ell_j=(1+(t_j-t_{j+1})^2)^{1/2},\quad L_t=\sum_{j=0}^r \ell_j,\quad
+ \tau_j=t_j+i v_j,\quad v_j=\frac{\sum_{a<j}\ell_a}{2L_t},
+ \quad t_0=t_{r+1}=0.
+\]
+There is no contour when $r=0$. Include the Jacobian $\det(I+i\,\partial_t v)$. Keep all unit lattice cubes in $\mathbb R^r$ with lower corner $m\in\mathbb Z^r$ satisfying $\sum |m_j|\le C_2x+r$. They cover the ball $\|t\|_1\le C_2x$ and lie in the ball $\|t\|_1\le C_2 x+2r$. Their number is at most $(C(1+x))^r=e^{O(x)}$. The discarded part is below $\epsilon/20$ by the weighted integral estimate in \hyperlink{CKG}{CKG}, enlarging $C_2$ after the time expansion. In the retained cubes
+\[
+L_t=O(x),\qquad v_{j+1}-v_j\ge c/x,\qquad
+ |t_j-t_{j+1}|/(v_{j+1}-v_j)\le Cx .
+\]
+\textbf{Analyticity with a quantitative radius.} The full integrand in the physical and frequency Hilbert space, for each fixed discrete choice, has holomorphic continuation to a polydisc of radius $c'/x$ at every retained real point. Its norm there is at most $e^{C x}$ with constants independent of the system size. Here are the details. Use the square-root branch positive on the real line. For complex deviations of max norm at most $a\le1/8$ the derivative of $\sqrt{1+z^2}$ is uniformly bounded when $|\Im z|\le2a$. Thus the changes in the $\ell_j$ are $O(a)$, and those in any height $v_j$ are $O(a)$ since the original $L_t\ge r+1$. The complexified $\tau_j$ retain imaginary gaps at least $c/(2x)$ when $a=c'/x$. Their imaginary parts still fall strictly between zero and $1/2$. The partial derivatives of $v_j$ are bounded by $C/L_t$ and the determinant by $C^r$. At any such point, the physical Hilbert norm is at most one for normalized probe weights by the thermal gaps and Hölder. The frequency multiplier norms cost at most $(C x)^r$, using the same strip estimates as for the contour. These arguments apply to the analytic product $P_1(\beta\tau_1)\cdots P_r(\beta\tau_r)\sqrt\rho$ directly. No holomorphic continuation of a complex conjugate of this expression is used. As $r\log(2+x)=O(x)$ this proves the bound.
+
+Subdivide each real coordinate into intervals of length at most $c'/(4x)$. On each use $p=\lceil C_3 x\rceil$ Chebyshev nodes
+$\cos(\pi(j+1/2)/p)$, affinely rescaled, with the interpolating polynomial integrated against ordinary uniform measure. This rule has absolute weight sum at most two for the \textbf{average}. Indeed the discrete cosine expansion has weight $1/p$ in its constant mode, at most $2/p$ in the other modes, and $T_m$ has uniform average zero for odd $m$ and $1/(1-m^2)$ for even $m$. The nonconstant even absolute averages sum to $1/2$. Cauchy expansion in one variable on the available complex disc gives a polynomial approximation to degree $p-1$ with error at most $C e^{C x}4^{-p}$ on the subinterval. Telescoping the $r$ quadratures gives a further factor at most $3r2^r$. Summing over cubes and all discrete terms still gives error below $\epsilon/20$ for large $C_3$. There are at most $(C x)^{O(r)}=e^{O(x)}$ total samples per discrete term and absolute scalar weight sum $e^{O(x)}$.
+
+The same neighborhood bound and Cauchy's estimate permit rational node and height approximations within $e^{-C_4x}$ for a sufficiently large constant, keeping endpoints $v_0=0,v_{r+1}=1/2$ exact. Small height errors are allowed independently of node errors: with the contour Jacobian treated as a separate scalar, the rest is holomorphic also in the tube coordinates themselves, with the same polynomially small strip and norm estimates. Evaluate square roots, trigonometric nodes, scalar weights and Jacobians to the same overall tolerance. These elementary evaluations cost $e^{O(x)}$ or less by convergent series and rational bisection. For instance $\pi$ can be evaluated by an arctangent series at rational arguments of modulus below one. Leave a further $\epsilon/20$ for this rounding.
+
+\hypertarget{RecordCompiler-3}{}
+\subsection*{3. Frequency functions}
+
+We give formulas to specify the bit implementation. At a node with $\tau=t+i v$ a jump has the frequency vector
+\[
+f(\omega)=\frac{(2\pi)^{-1/4}}{\sqrt\pi}
+     e^{-\tau^2-i\tau\omega}\sqrt{\gamma(\omega)} .
+\]
+This follows by Fourier transformation of the Gaussian in its transfer argument. Each drift contributes two adjacent probes, with scalar Fourier coefficient $\widehat B_1(\xi)\widehat B_2(\eta')$, where
+\[
+\xi=(\tau_j+\tau_{j+1})/2,\quad \eta'=\tau_{j+1}-\tau_j,\quad a'=-i\eta',
+\]
+
+\[
+\widehat B_1(\xi)=\frac1{2\pi}\int_{\mathbb R}
+       \frac{e^{-q^2/8-i\xi q}}{1+e^{q/2}}\,dq,\qquad
+ \widehat B_2(\eta')=\frac{e^{-(\eta')^2/2-a'/2}}{2\pi a'(1-a')}.
+\]
+The change of transfer coordinates to $(q,z)=(x_1+x_2,(x_2-x_1)/2)$ has determinant one. For the second formula integrate $\gamma(\omega)e^{a'\omega}$ on the two half-lines, using $0<\Re a'<1$. These signs are useful for distinguishing the adjoint in the drift from a second jump.
+
+All relevant times have modulus $O(x)$ with the required heights and height differences at least $c/x$ away from their respective integrability edges. Each jump norm and each drift coefficient is bounded by $C x$. To make the individual errors at most $e^{-C_5x}$, truncate $|\omega|\le C_6x^2$ using the two exponential tails in $|f|^2$. On each side of the kink $-1/2$ approximate the exponential by rational Taylor polynomials of degree $O(x^3+1)$, increasing constants as necessary since the argument has magnitude $O(x^3+1)$. The uniform absolute remainder, with the interval lengths included, can be made smaller than the required error. For $\widehat B_1$ truncate $|q|\le C_6 x$ by Gaussian decay. On this compact interval the first derivative is bounded by $C(1+x)$ using the Gaussian and the bounded imaginary part of $\xi$. A deterministic mesh of spacing $e^{-C_7 x}$ and elementary rational evaluations suffice. The real part of $a'$ is at least $c/x$ and at most $1/2$, so the second formula has no small-denominator problem beyond a polynomial in $x$. Polynomial coefficients can be computed with polynomially many bits in $x$ before integration. The final terms have absolute errors below $\epsilon/20$ by telescoping at most $r$ factors, using $(Cx)^r=e^{O(x)}$ and the preceding coefficient and term bounds. Approximation of a mathematical Stinespring vector does not require sampling frequencies.
+
+\hypertarget{RecordCompiler-4}{}
+\subsection*{4. Inserting the site choices and assembling the tensors}
+
+Each remaining term uses \textbf{one} \hyperlink{WordCompiler}{joint word compilation}, with real gaps $s_j=v_{j+1}-v_j$ and slopes $\nu_j=(t_j-t_{j+1})/s_j$, and tolerance $e^{-C_8 x}$. Every jump slot adds a separate binary track with one coherent site choice and amplitude $1/\sqrt n$. Each adjacent drift pair creates and closes a temporary track, implementing the common site with weight $1/n$. For uniform rates the factors $n^{-k/2-l}$ can be applied once as an overall scalar, using one square root with the requisite precision. Rescale the finitely many basis probes to contractions by a bounded constant. The removed factors cost $e^{O(r)}$.
+
+At each site map the subset of jump tracks present there to the time monomials on their prescribed intervals, their frequency functions and their type labels, in the order dictated by the bath times. In particular a slot's probe in the operator product and its jump in the time record use the reverse orders appropriate to left multiplication. The time intervals belonging to distinct slots are disjoint in a single term. Distinct assignments therefore have orthogonal record images in that term, even when two jumps have identical basis label and frequency function. Each assignment's norm is at most the product of the individual slot norm bounds. Thus the norm of this local replacement on the valid assignment subspace is at most $e^{O(x)}$ \textbf{independently of $n$}. The exact rational word compiler preserves the one-mark-per-track constraints. If an extra numerical approximation outside this subspace is used, project first onto it by a bond-$2^k$ placement counter. A drift has no retained record. For nonuniform weights one may approximate their square roots to accuracy $e^{-C x}/n$ and correct by a known normalization, or take the weights as part of the input precision budget.
+
+The number of resulting trains is $e^{O(x)}$ and their combined scalar and norm expenses are at most $e^{O(x)}$. Increasing $C_8$ puts the total physical approximation error below $\epsilon/10$. Physical inputs specified with $C\log(n(2+b)/\epsilon)$ bits in strength units are sufficient by the perturbation estimate in \hyperlink{WordCompiler}{WordCompiler, Section 4}, or by taking rational data as the input. The bath time can be taken rational. If it is rounded, embed all records into the time interval $[0,1]$ with empty extension. The change of norm from a time change $\Delta$ is $O(\sqrt{|\Delta|})$ by the bounded total jump rate and bounded no-jump drift, so polynomially many inverse-error levels suffice. These allocations leave slack for scalar arithmetic and final normalization.
+
+Take a direct sum of the trains with a common list of local functions. Each site needs at most $e^{O(x)}$ such functions, as a term has at most $2^k$ possible subsets there. Inner products vanish for different local counts or ordered label sequences. For matching labels the overlap is a product of single-slot integrals on interval intersections. Within a term the intervals are ordered and disjoint, so the ordered simplex adds no extra condition on these intersections. Time integrals are monomial integrals. Frequency integrals are polynomial integrals on the shared subintervals. Thus the local Gram matrices have explicit rational descriptions. If desired, independent basis functions and an orthonormal basis can be obtained by Gram minors and normalization by square roots.
+
+Finally $D=1+\max|\nu_j|\le C x$, $r\log(2+r)\le C x$, and $w=O(\sqrt{1+b}\log(2+b)+\log n+x)$ in \hyperlink{WordCompiler}{WordCompiler}. Its bound
+$w+r\log(2+r)+(1+D\sqrt{1+b})\log(2+(1+b)w)$
+is at most the exponent in (1). To check the only potentially mixed term use $A\log(2+y)\le C A\log(2+A)+C y$ with $A=x\sqrt{1+b}$ and $y=\log n$. The sum over all terms, basis changes and precision work costs only $e^{O(x)}$ times a polynomial in the stated sizes. This proves (1).

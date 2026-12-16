@@ -1,0 +1,264 @@
+\section{Loss of quantum information under thermal dynamics}
+\label{sec:open}
+
+The exact single-site Petz update in Section~\ref{sec:stable}
+can be replaced by an exponentially localized continuous-time
+evolution. This also gives an application to frequency-resolved
+generators without requiring a lower bound on the spacing of Bohr
+frequencies. Throughout this section $H$ is rescaled to strength at
+most one, $\rho=e^{-\theta H}/\tr e^{-\theta H}$, and the initial
+state in the test is $|\sqrt\rho\rangle$. We measure the time to
+loss of quantum correlations with a reference, allowing arbitrary
+classical correlations to remain.
+
+\subsection{An entropy-production inequality}
+
+Use a finite-dimensional lattice register $Y$, a reference $R_0$ and a
+joint state $\tau$ with faithful marginal $\rho$ on $Y$. The next
+lemma holds without a spatial hypothesis. For a channel $\cN$
+preserving $\rho$, write $\tau'=(\id\ot\cN)\tau$. Let $D_u(\tau)$
+denote the column of Section~\ref{sec:stable},
+\[
+ D_u(\tau)=\tau^{1/2+iu}
+   \left(\rho^{-1/2-iu}\ot|\Omega\rangle_{R_0\overline{R_0}}\right),
+ \qquad \dd\lambda(u)=\frac{\pi}{2}\operatorname{sech}^2(\pi u)\,\dd u .
+\]
+For a column $D$, $[D,K]=D K-(K\ot\Id)D$, and
+$\|D\|_\rho=\|D\sqrt\rho\|_2$.
+
+\begin{lemma}\label{lem:jump}
+For any Kraus representation $\{M_j\}$ of $\cN$,
+\begin{equation}\label{eq:intD}
+ \int\sum_j\|D_u(\tau')M_j-M_j D_u(\tau)\|_\rho^2\,\dd\lambda(u)
+                    \le I(R_0:Y)_\tau-I(R_0:Y)_{\tau'}.
+\end{equation}
+If $\cL$ is a Lindblad generator preserving $\rho$,
+\[
+  \cL(X)=-i[B,X]+\sum_j K_j X K_j^\dagger-\tfrac12\{W,X\},
+      \qquad W=\sum_j K_j^\dagger K_j,\quad B=B^\dagger ,
+\]
+then with $\tau_t=(\id\ot e^{t\cL})\tau$,
+\begin{equation}\label{eq:jumpK}
+ \int\sum_j\|[D_u(\tau),K_j]\|_\rho^2\,\dd\lambda(u)
+       \le\liminf_{t\downarrow0}
+                  \frac{I(R_0:Y)_\tau-I(R_0:Y)_{\tau_t}}{t}.
+\end{equation}
+An integral of jumps with finite $\int\|K_j\|^2\,\dd j$ is allowed.
+\end{lemma}
+
+\begin{proof}
+Let $V=\sum_j M_j\ot|j\rangle$ and let the auxiliary register be $F$.
+Apply \eqref{eq:MLtwo} to $V\tau V^\dagger$ with retained system
+$R_0Y$, discarded system $F$ and reference for relative entropy
+$\Id_{R_0}/\dim R_0\ot V\rho V^\dagger$.
+The entropy loss is the right side of \eqref{eq:intD}.
+After the right multiplication in the proof of Lemma~\ref{lem:twoRot},
+the two matrices being compared are
+\[
+ V\tau^\alpha V^\dagger,\quad
+ ((\tau')^\alpha(\Id\ot\rho^{-\alpha})\ot\Id_F)
+                   (\Id\ot V\rho^\alpha V^\dagger),
+                  \qquad\alpha=1/2+iu.
+\]
+These formulas continue to hold when there are kernels. For example
+mix the state on $R_0YF$ with a small multiple of the normalized
+identity, use continuity of the displayed positive-real-part powers
+and faithfulness of $\rho$ on $Y$, and apply Fatou's lemma.
+Removing the common right factor $V^\dagger$ preserves the
+Hilbert--Schmidt norm. Vectorizing the $R_0$ input and removing the
+common right unitary $\rho^{iu}$ gives exactly the left side of
+\eqref{eq:intD}. For continuous records one may first compress the
+Kraus family by using a basis of its coefficient functions in $L^2$.
+The number of independent functions is finite and the squared norm
+integral is unchanged by Parseval.
+
+To pass to continuous time put $G=-W/2-iB$.
+Expanding the evolution in occurrences of the CP jump map, the
+one-jump Kraus operators include
+$e^{(t-s)G}K_j e^{sG}$ with measure $\dd s$ on $0\le s\le t$.
+Indeed the expansion is the convergent Duhamel series around
+$X\mapsto e^{tG}X e^{tG^\dagger}$. Keep just these nonnegative
+terms in \eqref{eq:intD}, divide by $t$ and substitute $s=t v$.
+For fixed $u$, $D_u(\tau_t)\to D_u(\tau)$, also at singular initial
+states. Fatou's lemma gives \eqref{eq:jumpK}.
+\end{proof}
+
+\subsection{Two choices of jumps}
+
+Fix a Hermitian basis of one-site matrices consisting of contractions,
+with corresponding operators $P$ at every site. The number of matrices
+per site and their basis constants are fixed. Write
+$P_\nu=\sum_{E'-E=\nu}\Pi_{E'} P\Pi_E$ in the spectral projections
+of $H$. We allow either of the following families among the jumps.
+Jump labels include the site and the basis matrix.
+\begin{enumerate}[label=(\roman*)]
+\item For fixed $a>0$ use
+\begin{equation}\label{eq:CKG}
+ K_{P,\omega}=\sqrt{\gamma(\omega)}\,F_\omega(P),\qquad
+ F_\omega(P)=\sqrt{a/\pi}\sum_\nu e^{-a(\nu-\omega)^2}P_\nu
+             \qquad(-\infty<\omega<\infty)
+\end{equation}
+with Lebesgue measure. Assume $\gamma(\omega)$ bounded above and
+$\gamma(\omega)\ge c\exp[-C(1+|\omega|^p)]$, $p\ge1$.
+\item For the frequency-resolved choice use
+$K_{P,\nu}=\sqrt{\gamma(\nu)}P_\nu$, one for each distinct
+frequency, with the same lower bound on the rates.
+\end{enumerate}
+We require that the full generator preserve $\rho$. Further jumps
+and the Hamiltonian part are otherwise unrestricted. Rates may vary
+with the site and basis matrix subject to the uniform bounds. One
+may scale all the indicated rates by a common $L^{-b}$ for fixed $b$.
+
+For clarity, the following is an exact example of (i) in the
+Gaussian-filter construction of Chen, Kastoryano and Gily\'en
+\cite{CKG}, up to choices of normalization. Set
+\begin{equation}\label{eq:Metrop}
+ \gamma(\omega)=\exp[-\theta\max(\omega+\theta/(8a),0)],
+ \qquad B=\frac{i}{2}\tanh\left(\frac{\theta\,\mathrm{ad}_H}{4}\right)W ,
+ \quad \mathrm{ad}_H(X)=[H,X].
+\end{equation}
+In particular $p=1$. In the energy basis
+\[
+ \sqrt\rho\,K_{P,\omega}^\dagger\rho^{-1/2}
+                       =K_{P,-\omega-\theta/(4a)}.
+\]
+This follows by completing a square and uses $P=P^\dagger$.
+Thus the jump map takes $\rho$ to $\sqrt\rho W\sqrt\rho$.
+The odd multiplier gives a Hermitian $B$ and
+$-i[B,\rho]=\{W,\rho\}/2-\sqrt\rho W\sqrt\rho$,
+as is seen entry by entry. This verifies stationarity. For (ii)
+one can use the rates $\exp[-\theta\max(\nu,0)]$ and $B=0$,
+by the same pairing with $\nu\mapsto-\nu$ and $[W,H]=0$.
+
+We give the locality check for \eqref{eq:Metrop}.
+Fourier inversion gives
+\[
+    F_\omega(P)=\frac{1}{2\pi}\int_\R
+                e^{-t^2/(4a)-i\omega t}e^{itH}Pe^{-itH}\,\dd t .
+\]
+Shifting a constant distance in the direction giving damping
+in $\omega$, using the short imaginary-time bound in
+Lemma~\ref{lem:filter}, shows $\|F_\omega(P)\|\le C e^{-c|\omega|}$.
+The same lemma's real-time estimate gives an error at most
+$C e^{-c r}$ on restriction by normalized partial trace to a radius
+$r$ ball. Taking a geometric mean with the first bound gives an
+integrable exponentially localized expansion in operator norm.
+Hence each site's contribution to $W$ and to the dissipative
+part has a bounded expansion with exponentially small tails,
+in operator norm and induced trace norm with an arbitrary reference,
+respectively. For the contribution to $B$ apply the sine formula
+for $\tanh$ from Section~\ref{sec:tfdisom} to the expansion of $W$.
+On a term on a radius $l$ ball the difference of the evolutions at
+opposite times is at most $C(1+l)^2 |t|$ times its norm near zero
+by the commutator with $H$. For its tail beyond $l+d$ one can
+take the geometric mean of this estimate and
+$C(1+l)^2 e^{v|t|-\mu d}$ times the norm by \eqref{eq:LR}.
+Integrating to $|t|\le c' d$ with small $c'$ and then using the
+exponential tail of the kernel proves exponential localization,
+after summing in $l$. At $\theta=0$ this term vanishes.
+Thus this generator is a sum of bounded terms per site with
+exponential spatial tails, uniformly in $L$ at fixed parameters.
+
+\subsection{A time bound for the reference test}
+
+\begin{theorem}\label{thm:open}
+Suppose the generator contains (i) or (ii) and has stationary
+state $\rho$ as above. Take $E=\log(L/\epsilon)$ sufficiently large,
+$0<\epsilon<1/4$, and $L\ge C_0 E$. For all
+$t\ge\exp(C E^{2p})$ there is an entanglement-breaking channel
+$\mathcal Q_t$ on the lattice such that
+\begin{equation}\label{eq:open}
+ \left\|\left(\id\ot(e^{t\cL}-\mathcal Q_t)\right)
+                 (|\sqrt\rho\rangle\langle\sqrt\rho|)\right\|_1
+                                              \le\epsilon .
+\end{equation}
+All constants depend only on the fixed parameters and rate bounds.
+The same channel works on every extension of $\rho$.
+\end{theorem}
+
+\begin{proof}
+The mutual information of the canonical reference with the lattice
+is nonincreasing with total drop at most $2L^2\log q$.
+In a time interval of length $\exp(C E^{2p})$ there is a time $s$
+of differentiability with negative derivative of magnitude at most
+$\exp(-C_1 E^{2p})$, allowing a zero derivative. The constant $C_1$
+can be prescribed first. This follows by integrating the derivative
+of a monotone function. Choose the constant $C$ in the
+time bound sufficiently large. At that time \eqref{eq:jumpK} gives
+one $u$ for which the corresponding column $D$ satisfies
+\[
+             \sum_j \|[D,K_j]\|_\rho^2\le 2 e^{-C_1 E^{2p}}.
+\]
+In (i) use $\int F_\omega(P)\,\dd\omega=P$. Cut the integral at
+$|\omega|\le\Omega=C_2 E^2$, bounding the omitted part by the
+exponential tail just proved and $\|D\|=1$. By Cauchy--Schwarz
+on the retained interval the commutator with $P$ is bounded in
+thermal norm by
+\[
+ C e^{-c\Omega}+
+ C\sqrt{\Omega}L^{b/2}\exp(C\Omega^p-C_1 E^{2p}/2).
+\]
+This can be made at most $e^{-C_3 E^2}$ for any prescribed $C_3$,
+choosing $C_2$ and then $C_1$ large enough.
+
+In (ii) we may use covariance for the evolution containing only
+frequency-resolved terms, but we give an argument allowing general
+additional terms. Let $\widetilde P=\sum f_\nu P_\nu$ use the
+filter in Lemma~\ref{lem:filter} at the same cutoff $\Omega$.
+Its Fourier multiplier satisfies
+$|f_\nu|\le C\exp[-c(|\nu|-\Omega-2)_+^2]$, by convolution of
+the interval indicator with the triangular transform of the squared
+sinc and a Gaussian. For $p>2$ use instead a hard cutoff at
+$|\nu|\le 2\Omega+4$ \emph{in the following mean square only}.
+More explicitly, in all cases
+\[
+ \sum_{|\nu|>2\Omega+4}
+          \|[D,f_\nu P_\nu]\|_\rho^2\le C e^{-c\Omega^2}
+\]
+because $\sum P_\nu^\dagger P_\nu\preceq\Id$ (pinching $P^2$)
+and $D$ is an isometry. For smaller frequencies the rate bound
+gives $\sum\|[D,f_\nu P_\nu]\|_\rho^2
+ \le C L^b\exp(C\Omega^p-C_1 E^{2p})$.
+By taking the long-time mean of squared norms, these sums together
+are exactly the mean of
+$\|[D,e^{ivH}\widetilde P e^{-ivH}]\|_\rho^2$
+over $v$, since distinct frequencies are orthogonal in this mean.
+Sum over all the basis matrices. There is one real $v$ for which
+all these commutators are small, absorbing the number of matrices
+into the constants. By \eqref{eq:filerr} the same conclusion holds
+for $P$ with accuracy $e^{-C_3 E^2}$ as above. Rotate the state at
+time $s$ by $e^{-ivH}$ on the lattice. This conjugates the column
+by the same rotation, since $\rho$ commutes with it.
+No bound on the size of $v$ or on the spacing of the frequencies
+has been used. This rotation is needed only in a proof of
+entanglement breaking.
+
+By linearity we now have the desired bound for every one-site
+unitary, in either case. Starting at the single-site commutator
+bound in the proof of Theorem~\ref{thm:stable}, the same proof gives
+two disjoint recovery channels preserving the joint state to
+$e^{-M E}$, for any required fixed $M$ by increasing the constants.
+In fact that part uses just that $D$ is an isometry,
+$\tr_{\overline{R_0}}D\rho D^\dagger$ is the joint state, and its
+commutators are small. Theorem~\ref{thm:broadcast} gives a
+measurement and preparation preserving this state within $\epsilon$.
+Undo any rotation by conjugating that channel. Inserting it at time
+$s$ and continuing to $t$ proves \eqref{eq:open} by contractivity.
+The assertion about extensions follows as in
+Corollary~\ref{cor:thermalbreak}.
+\end{proof}
+
+For example an encoding of an $m$-dimensional register whose
+maximally mixed input gives the thermal state has entanglement
+fidelity at most $1/m+\epsilon/2$ after this time and any decoding.
+Indeed the encoded maximally entangled pair is an extension of
+$\rho$, and a separable state has overlap at most $1/m$ with
+that pair. The same bound with error $z\epsilon/2$ holds if the
+encoded average is at most $z\rho$ in positive order. To see this
+complete the joint input divided by $z$ to an extension of $\rho$
+using a separate classical flag, then retain its original flag block.
+This equilibrium test is related to the question of quantum memories
+discussed, for example, in \cite{LMF}. It gives no assertion for
+an arbitrary encoding concentrated on a thermally rare subspace.
+Moreover \eqref{eq:open} does not bound the depth of preparing the
+states produced by $\mathcal Q_t$.

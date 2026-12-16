@@ -1,0 +1,466 @@
+\section{Circuits for polar factors along one-dimensional sets}
+\label{sec:linepolar}
+
+We now address the implementation cost in the fixed-width
+grid construction. The relevant input is a two-dimensional
+Hamiltonian with a row or column of general local filters.
+Some of the sites on these lines can be fixed to pure states.
+There is no bound $\exp(o(E))$ on the condition number along
+an entire line. We give a recursive algorithm in which only a
+much smaller condition number multiplies the cost of the recursive
+calls.
+
+Use a patch of polynomially many sites in $E$ in the square lattice,
+in a coordinate chart without wraparound. Let $F$ be parts of
+a fixed number of horizontal or vertical lines and let $I\subseteq F$.
+Take an isometry $P$ adjoining a specified pure product on $I$,
+and a dimensionless Hamiltonian $H$ on the remaining sites with
+the interaction bounds in the question. It may act trivially
+on $F\setminus I$. In formulas acting on the larger space we extend
+operators on the smaller space by identity on $I$.
+Use $T=V_F^\dagger$ from Section~\ref{sec:adaptive} on the patch,
+with the large radius $s/100$. The interaction data in that
+construction can be independent of $H$.
+Thus $T$ uses boundedly many rounds of the generators of
+\eqref{eq:gauss}, anchored on or a bounded distance from $F$.
+Define
+\begin{equation}\label{eq:linepolar}
+    R=T P,\qquad A=R e^{-H/2},\qquad
+    K=\log(A^\dagger A),\qquad Y=A e^{-K/2}.
+\end{equation}
+The columns of $Y$ are orthonormal.
+
+\begin{theorem}[An isometry with a line of filters]\label{thm:linepolar}
+For any fixed target exponent $M$ the isometry $Y$ can be
+implemented on its input with zero work registers to vector error
+$e^{-M E}$, uniformly on the input and any reference. Also $K$
+has a Hermitian block implementation at polynomial scale to this
+operator-norm accuracy. The gate counts are $\exp(o(E))$, with
+$O(E\log^C E)$ working sites including controls and labels.
+The large constant $K_s$ in $s$ can be chosen to accommodate
+any fixed required internal precision. The number of lines,
+the polynomial patch size bound and the local interaction bounds
+are fixed.
+\end{theorem}
+
+We prove the theorem with a quantitative distinction between the
+cost of operations not involving a recursive call and the number of
+calls. The former may include $\exp(C s)$ per node. We bound the
+latter by $\exp(O(\sqrt E\log^C E))$ per node. A factor
+$\exp(C s)$ at each of $O(\log E)$ levels in this latter count
+would be too expensive.
+
+\subsection{Changing block scales}
+
+We will use the following elementary form of uniform singular
+value amplification \cite{QSVT}. Suppose a matrix $D$ has a block
+at scale $\alpha$ and $\|D\|\le\lambda\le\alpha$ with
+$\alpha+\lambda^{-1}\le\exp(o(E))$. Then it has a block of scale
+$C\lambda$ to precision $e^{-M E}$ with
+$\poly(E)(1+\alpha/\lambda)^C$ gates and uses of the original
+block, apart from the costs of its controls, inverse and the
+success tests. For an approximate block, start with sufficiently
+high accuracy and use an upper bound on the norm of the actually
+represented matrix, for instance $2\lambda$.
+
+For the proof it suffices to consider $\lambda/\alpha$ small.
+Choose an odd integer $n$ comparable to $\alpha/\lambda$ with
+$n\arcsin(\lambda/\alpha)\le 1/3$. The reflections of
+Lemma~\ref{lem:block} give a block $D_1$ of singular values
+$y=\sin(n\arcsin x)$ for $x$ the singular values of $D/\alpha$,
+with the same left and right singular vectors. Recover $nx$ by
+the series of $n\sin((\arcsin y)/n)$. This odd series has initial
+coefficient one and subsequent coefficients satisfying
+\[
+       c_{k+2}=\frac{k^2-1/n^2}{(k+1)(k+2)}\,c_k
+                                  \qquad(k=1,3,\ldots),
+\]
+by its scalar differential equation. They are nonnegative and
+sum to $n\sin(\pi/(2n))\le\pi/2$. Use the odd powers
+$D_1(D_1^\dagger D_1)^j$, which implement the scalar odd powers
+in singular directions. Since $y<1/2$, degree $O(E)$ suffices.
+The resulting scale is at most $C\alpha/n$. The product and
+sum implementation of Lemma~\ref{lem:block} gives the claimed
+bounds. This procedure is used only on matrices that do not
+depend on a recursive call.
+
+\subsection{Conjugation past the line}
+
+For any matrix $D$ on the smaller space define
+\[
+             \widetilde D=T D T^{-1},\qquad
+             \widehat D=T^{-\dagger} D T^\dagger .
+\]
+Then $R D=\widetilde D R$ and $D R^\dagger=R^\dagger\widehat D$.
+The maps are multiplicative and
+$(\widehat D)^\dagger=\widetilde{D^\dagger}$.
+Throughout the recursion the generators of $T$ may be restricted
+to a subregion of the patch, dropping the terms across earlier cuts
+both in the anchor lists and inside the real-time Hamiltonians.
+The estimates here hold after any such restriction.
+
+Put $d=\lceil\sqrt E\rceil$. Let $H_\lambda$ be any real segment
+of allowed local Hamiltonians obtained by scaling some couplings,
+and write $\alpha_t(X)=e^{-it H_\lambda}X e^{it H_\lambda}$.
+For an operator $X$ of norm at most one on a fixed-radius ball
+we need the following estimates:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For $|t|\le c_0 d$, the two conjugations of $\alpha_t(X)$
+can be computed as blocks at scale $e^{C s}$ to error $e^{-M'E}$
+for any required fixed $M'$ by increasing $K_s$.
+\item If $X$ is at distance at least $d/2$ from the lines,
+for a sufficiently small $c_0>0$ the differences of either
+conjugation from $\alpha_t(X)$ have norm at most $e^{-c_1 d}$
+and can be implemented as blocks at scale $e^{-c d}$.
+\item For each anchor of the square-root comparison for $H_\lambda$,
+the two conjugations of its contribution to the right generator
+have bounded norm times the local strength and have blocks at
+this scale. For anchors at distance at least $d$ from the lines
+the changes under conjugation have blocks at scale $e^{-c d}$
+times the strength.
+\end{enumerate}
+In all three statements the costs are $\exp(o(E))$ gates and
+$O(E\log^C E)$ work sites, with no use of $K,Y$.
+
+We detail the estimates. By \eqref{eq:lineAraki}, applied now to
+a bounded number of entire lines, conjugation of an operator on
+a ball of radius $r$ costs at most $C e^{C r}$ in norm. If the
+ball is at distance $D_0$ from these lines, the change is bounded
+by $C_a e^{C_a r-a D_0}$ times the original norm for every fixed
+$a>0$. Indeed the first nonzero commutator has a generator term
+reaching the ball from its anchor, so in the expansion of
+\eqref{eq:lineAraki} an additional exponential weight in $D_0$
+is paid by the radius of this occurrence. This holds for adjoints
+and inverses as well. The real-time restriction differences of
+$\alpha_t(X)$ at radius $r$ are bounded by
+$C_\lambda e^{v_\lambda |t|-\lambda r}$ for any fixed positive
+spatial exponent, here temporarily denoted by $\lambda$.
+Taking a sufficiently large exponent, summing the differences,
+and using $D_0\ge \dist(\supp X,F)-r-O(1)$ gives the small
+change in (ii) for small $c_0$. The corresponding bound for
+the conjugated operator at arbitrary real time is $C e^{C|t|}$.
+The generator integrals in \eqref{eq:gauss} thus give the
+asserted norm bounds in (iii).
+
+For the block computation, restrict the real-time dynamics to
+radius $s$ about $X$. For $r\ge s$ use the same real-time estimate
+with spatial exponent $c_R\log r$ for small fixed $c_R$.
+The time growth exponent is at most $C d r^{1/4}=o(r)$
+uniformly for these $r$. Thus even after the factor $C e^{C r}$
+the tail is at most $C e^{-c s\log s}$. The conjugation by $T$
+or its adjoint inverse now uses only a bounded number of gates
+on scale $s$ by exact cancellation. Their block costs are those
+in the proof of \eqref{eq:Tsum}, also for inverses by reversing
+the evolution. This gives (i), including real-time simulation
+on the smaller lattice. Subtract the unchanged operator and
+use the preceding block scale change to obtain (ii). For (iii)
+truncate the generator integrals at $c_0 d$; the discarded tails
+are smaller than $e^{-M'E}$ by the doubly exponential kernels.
+Use positive quadrature for the real and imaginary signed parts
+as in \eqref{eq:Tsum}. Equivalently conjugate the entire integral
+of restricted operators after quadrature and use the bound on
+its norm to reduce the scale. This avoids any loss from a
+large conjugated value at a single time. All these computations
+can take a binary parameter $\lambda$ coherently in the elementary
+couplings, with the same space and precision argument as for
+\eqref{eq:Tsum}. The upper bounds for scale reduction are uniform
+over the controlled real parameters.
+
+\subsection{A bounded change of a large matrix}
+
+We record the cost for updating a full-column-rank matrix $A_0$
+when $A_1=B A_0 U$ with $U$ unitary and
+$\|B^{\pm1}\|\le e^{C d}$. Suppose $U$ is available as a unitary
+and $B$ at scale $e^{C d}$ as a block, independently of the known
+$Y_0,K_0$ of $A_0$. The new $Y_1,K_1$ can be obtained with at
+most $e^{C' d}\poly(E)$ calls to those old blocks and the new
+subroutines. We assume the logarithm norm and its block scale
+are polynomial in $E$.
+
+Indeed choose $\alpha\le e^{C d}$, increasing $C$, so that
+$D=B Y_0/\alpha$ has a unit-scale block and
+\[
+         p\Id\preceq W=D^\dagger D\preceq\Id,\qquad
+                                   p^{-1}\le e^{C d}.
+\]
+Take $\sqrt\sigma=e^{K_0/2}$ and
+$\sqrt\sigma\sqrt W=\sqrt\mu\,V_0$ as in
+Section~\ref{sec:wiener}. Then
+\begin{equation}\label{eq:BAU}
+     Y_1=D W^{-1/2} V_0^\dagger U,\qquad
+     K_1=U^\dagger(\log\mu+2\log\alpha\,\Id)U .
+\end{equation}
+This follows by multiplying $A_1$ out using
+$\sqrt W\sqrt\sigma=V_0^\dagger\sqrt\mu$.
+Use Lemmas~\ref{lem:block} and~\ref{lem:wiener} and the
+logarithm construction following \eqref{eq:tinycost}.
+All sums and iteration counts there have costs polynomial in
+$E,p^{-1}$, including the isometry conversion. The scale for
+the logarithm is polynomial because the small real-time step
+used for $\arcsin$ can have inverse polynomial size.
+We can choose the largest needed polynomial bound uniformly
+over the recursion, using an a priori bound on $\|K\|$ from
+$\|H\|+2\max\{\log\|R\|,\log\|R^{-1}_{\rm ran}\|\}$, with
+inverse on the range. The logarithmic norms are polynomial by
+the total strength of the filters. Adding scalar bounds as
+necessary for intermediate changes is harmless.
+
+For the error count, the construction uses products of
+contractions in the block entries, real-time calls from
+Hermitian blocks, sums with total scales at most
+$\poly(E,p^{-1})$, and a bounded number of series and
+amplification steps of length polynomial in $E,p^{-1}$.
+A complementary block for $W$ is obtained from the actual
+implemented contraction $D$ as in Lemma~\ref{lem:block}.
+It differs from its desired value by at most twice the error
+of $D$. The telescoping bounds for powers and the singular-plane
+estimate for isometry conversion thus multiply the old operator
+errors by at most $\poly(E,p^{-1})$. Real-time simulation incurs
+the time times the Hermitian matrix error in addition to its
+own accuracy. This reasoning uses the selected blocks, and
+does not need the unitaries outside their selected input and
+output to be close to a specific completion.
+
+\subsection{Merging the distant part of a cut}
+
+At a recursive merge the filters are temporarily held fixed.
+Turn on any list of couplings of $H$ at distance at least $d$
+from the lines by $H_\lambda=H_0+\lambda Z$, $0\le\lambda\le1$.
+We show that $K,Y$ at the end can be computed from the starting
+blocks with at most $\exp(C\sqrt E\log^C E)$ calls, allowing
+$\exp(o(E))$ other work. We spell out the changes to the
+calculation of Section~\ref{sec:multipolar} for the rectangular
+matrix and the overlapping supports.
+
+Write $S=e^{-H_\lambda/2}$ and
+$\dot S=-A_g S+S F_g$ by \eqref{eq:gauss}.
+For $L=S R^\dagger$ we have
+\[
+                \dot L=-A_g L + L\widehat F_g .
+\]
+The range of $Y$ is fixed, equal to the range of $R$, and
+$\widehat F_g^\dagger=\widetilde{F_g^\dagger}$ preserves it.
+Thus the off-range term in \eqref{eq:polarevo} vanishes.
+Put $\Psi(O)=Y^\dagger OY$ and $\Delta_g=\widehat F_g-F_g$.
+For
+\[
+                      \mathcal R=\dot K+ Z,\qquad
+                      \mathcal C=Y^\dagger\dot Y
+\]
+the exact right sides are those of
+\eqref{eq:manyR}--\eqref{eq:manyC} with $H=H_\lambda$,
+$A_0,F_0$ there replaced by $A_g,F_g$, plus respectively
+\begin{align}
+ & f_1(\cL_K)\Psi(\Delta_g+\Delta_g^\dagger),\nonumber\\
+ & \tfrac12\Psi(\Delta_g^\dagger-\Delta_g)
+         -\tfrac12 f_2(\cL_K)\Psi(\Delta_g+\Delta_g^\dagger).
+                                                       \label{eq:linedelta}
+\end{align}
+Here the operators subtracted inside differences of maps act
+on the input, and those passed to $\Psi$ use the identity on $I$.
+The reference with $R=P$ has $K=-H_\lambda$, $Y=P$, and
+$P^\dagger X P=X$ on operators extended by identity. This
+proves the formulas by subtraction. By (iii), the new terms
+can be implemented at scale $e^{-c d}$, using the Fourier integrals
+as in Section~\ref{sec:multipolar}. Polynomial factors from
+the principal value and the number of anchors are absorbed.
+
+For the remaining terms use the damped contour of
+\eqref{eq:manyintegral}. The tests $P_0$ in it can be taken
+to be $\alpha_v(X)$ for individual seam terms or normalized
+seam terms $X$ and $|v|\le c_0 d/8$. Indeed these tests
+suffice for $A_g,F_g$ by \eqref{eq:gauss}, since the larger
+times give a doubly exponentially small error. Use the actual
+evolution of $H_\lambda$ in these tests, with either sign of
+$v$. The sum of the absolute quadrature weights is polynomial.
+For
+\[
+       D_t(z)=e^{-izK}\alpha_{z-t}(P_0)e^{izK}
+\]
+the exact upper and lower boundary values are
+\begin{align*}
+ D_t(x+i/2)&=e^{-ixK}\Psi(\widetilde{\alpha_{x-t}(P_0)})e^{ixK},
+ \\
+ D_t(x-i/2)&=e^{-ixK}\Psi(\widehat{\alpha_{x-t}(P_0)})e^{ixK}.
+\end{align*}
+For instance use $Y^\dagger R=e^{K/2}S^{-1}$ and
+$\widetilde D R=R D$ on the upper edge. The lower edge follows
+by taking adjoints with the adjoint test. In particular the
+derivative $D_0'(0)=-i[K+H_\lambda,P_0]$ is unchanged.
+At $x=t$ one must subtract the correction
+\[
+      e^{-itK}\Psi(\widetilde{P_0}-P_0)e^{itK}
+\]
+from the upper boundary value to obtain the first term on
+the right of the second formula of \eqref{eq:manyvalues}.
+This correction has scale $e^{-c d}$ by (ii).
+
+Choose $t_*=c_0 d/8$ in the damped contour. For $|t|\le t_*/4$
+and $|x|\le2t_*$ all the arguments on the two edges are
+conjugations of $\alpha_{x-t+v}(X)$ with $|x-t+v|\le c_0 d$.
+After subtracting the common unmodified test, the differences
+therefore have blocks of scale $e^{-c d}$ by (ii). The common
+test has the exponentially small damping difference or kernel
+weight from \eqref{eq:manyintegral}. The omitted tail again
+beats $e^{\poly(E)}$ since $d=\lceil\sqrt E\rceil$. Both
+$\|K\|$ and $\|H_\lambda\|$ are polynomial. This is all that
+the analytic quadratures of that argument require. The isometric
+compression $\Psi$ has norm one and uses just the supplied block
+and its adjoint. For the $f_1,f_2$ multipliers at $|t|\ge t_*/4$
+use the direct real-time differences, at polynomial block
+cost before the exponentially small Fourier weight. Thus
+both right sides have block scale $e^{-c d}$ with at most
+polynomially many $K,Y$ calls. In particular the changes of scale
+in (ii)--(iii) are carried out inside the arguments of $\Psi$,
+and include no such calls.
+
+We justify the regularity needed for the outer quadrature in
+$\lambda$. The unconjugated $A_g,F_g$ have polynomial
+approximations of polynomial degree in $\lambda$, accurate
+to $e^{-M'E}$, by truncating the time integrals and expanding
+the bounded real times in all the matrix exponentials. For
+$\widehat F_g$ the same assertion follows by using higher
+polynomial degree before multiplying by the constant matrices
+$T^{-\dagger},T^\dagger$, whose norms may be $e^{\poly(E)}$.
+All resulting polynomials have polynomial norm on the real
+interval by (iii) and the integrated norm bounds. They have
+polynomial norm on a complex neighborhood of inverse polynomial
+width. To see this expand in Chebyshev polynomials after
+rescaling the interval to $[-1,1]$. The coefficients are
+bounded by twice the supremum on the interval by the cosine
+integral, and the first $n$ Chebyshev polynomials are bounded
+on the $c/n^2$ neighborhood by their formula
+$T_j((z+z^{-1})/2)=(z^j+z^{-j})/2$.
+Use these analytic approximants in the differential equation
+before the contour, including its adjoint, as in the argument
+after \eqref{eq:picard}. Its local analytic solutions provide
+the polynomial-size quadratures on the exact path since the
+dropped residual can be made $e^{-M'E}$ with arbitrarily large
+fixed $M'$.
+
+Apply \eqref{eq:picard} with the present $\mathcal R,\mathcal C$.
+Now there are $O(1+E/d)$ levels, since the coefficient of the
+old iterate's error is at most $\poly(E)e^{-c d}$.
+The starting blocks $K(0),Y(0)$ are reused in the inhomogeneous
+part of the recursion, and any error in them adds at most a
+polynomial times that error at each level. In particular the
+geometric sum remains polynomial. A rectangular isometry works
+in the conversion of the new $Y$ at scale two, with the very
+same singular-plane proof. The number of calls to the previous
+iterate at a node is polynomial, and each other subroutine costs
+$\exp(o(E))$ gates. Thus the total call multiplier for the
+starting blocks is at most $\poly(E)^{O(1+E/d)}$.
+No recursively implemented operator occurs in the expensive
+changes of scale for the line conjugations. This proves the
+distant-merge assertion.
+
+\subsection{Merging the remaining terms and the filters}
+
+For a cut at a fixed diagonal coordinate $x+y$ there are at most
+$C d$ terms of bounded total strength per site on the seam within
+distance $d$ of $F$, by the bounded number of lines. Add these
+remaining couplings in a single square-root comparison. If $S_0,S_1$
+are the two square roots, its adjoint gives
+\[
+        S_1=W_g^\dagger S_0 U,\qquad
+        R S_1=\widetilde{W_g^\dagger}\, R S_0 U ,
+\]
+where $W_g$ is the right propagator and $U$ unitary.
+By (iii) the new left factor and its inverse have norms at most
+$e^{C d}$. There is a block for this factor at scale $e^{C d}$
+with $\exp(o(E))$ gates, independently of the starting blocks.
+Indeed the conjugated generator has summed block scale at most
+$C d$ by (iii), including its controlled-parameter version.
+Use the ordered series for the propagator with $O(E)$ terms,
+positive quadrature on the simplices and the controlled products
+as in \eqref{eq:Tsum}. The total weight is at most
+$\sum_n (C d)^n/n!$. For the quadrature proof use the polynomial
+approximation of the conjugated generator from the previous
+paragraph, uniformly accurate on real parameters. Replacing all
+occurrences in the ordered integrals or the positive quadratures
+costs at most $e^{C d}$ times the uniform error by telescoping
+and the simplex masses. The substitutions $t_i=x_1\cdots x_i$
+keep the degree polynomial in each variable. At the selected
+real parameters compute the generator blocks by (iii), without
+a polynomial coefficient expansion. Coherent calculation of each
+needed $t_i$ and its reversal uses $O(E\log^C E)$ work sites
+as in Section~\ref{sec:fastrestore}; uniform rounding is allowed
+by the polynomial bounds for the approximants and their real
+derivatives. The unitary $U$ uses Section~\ref{sec:compile}.
+Apply \eqref{eq:BAU} to this update.
+
+It remains to remove the corresponding cut in the filter data.
+Use the factor $B=T T_0^{-1}$ where $T_0$ has the cut in all
+anchor interactions and real-time Hamiltonians. This factor
+and its inverse have norms bounded by a constant, independent
+even of $s$. For a proof, scale back the crossing terms in those
+data. The derivative of a contribution at anchor $z$ caused by
+varying one interaction at $z'$ has all the exponential moments
+of Section~\ref{sec:adaptive}, with an additional factor
+$C_a e^{-a\dist(z,z')}$, by increasing the moment exponents
+before the estimate. Conjugating to form the logarithmic derivative
+of $T$ has the bound \eqref{eq:lineAraki}. The resulting sum is
+bounded by
+\[
+        C\sum_{z\ {\rm near}\ F}\sum_{z'\ {\rm near\ the\ cut}}
+                              e^{-\dist(z,z')}\le C'
+\]
+with bounded widths in these two sums. Indeed every line of $F$
+crosses the diagonal transversely. This argument includes terms
+omitted at the cut by zeroing their coefficients. Integration gives
+the asserted bounds. Moreover the two truncated circuits are
+identical except at gates within $Cs$ of the bounded number of
+intersections, so cancellation through the layers gives a block
+at scale $e^{C s}$ on these patches with $\exp(o(E))$ gates.
+Change the scale to a constant as above and apply
+\eqref{eq:BAU} once more, this time with $U=\Id$. This update
+involves no other change of coordinates on the input.
+
+\subsection{The recursion and its cost}
+
+Bisect the range of the integer coordinate $x+y$ until it is one
+level. In both children restrict all interactions to the child,
+leaving anchor radii, schedules and the original assignment of
+sites fixed. At a leaf only a bounded number of filter anchors
+remain, so a direct block for $R$ has bounded scale and smallest
+singular value bounded below by a constant. Start from
+$P e^{-H/2}$, with known polar isometry $P$ and logarithm $-H$,
+and use \eqref{eq:BAU} with $B=T$. Real-time simulation of this
+local $H$ is polynomial cost. A parent begins with the tensor
+of the children's isometries and the sum of their logarithms.
+Merge the distant couplings, then the remaining ones, then the
+filters, as just proved. This computes exactly the required
+objects up to the specified numerical errors.
+
+There are $O(\log E)$ levels, since the patch lies in a box of
+polynomial side; we use such boxes, or subsets thereof, throughout.
+Any scale for the sum of two logarithms can grow by a factor two
+at a level, still polynomial over the recursion. For the
+iterates of \eqref{eq:picard} fix a polynomial scale within
+each merge, bounding the sum of the starting scale, the scale of
+the added interactions and one for the corrections. The logarithm
+obtained by the small-step sine formula in \eqref{eq:BAU}
+can be reset to a fixed polynomial scale using the norm bound
+already noted. There is thus no iteration of raising the scale
+to a power greater than one across levels.
+
+The multiplier of the two child costs and of propagated errors
+per level can be bounded by
+$\exp(C\sqrt E\log^C E)$. Its product over the levels is
+$\exp(o(E))$. Other work at any one node, including block
+scale changes at cost $e^{C s}\poly(E)$ to a fixed power, is
+$\exp(o(E))$ without child calls. This proves the gate bound.
+A sufficiently large fixed internal accuracy exponent absorbs
+all the propagated errors, choosing $K_s$ sufficiently large
+for the real-time truncations. In a depth-first execution of
+the block products, the polynomial node labels and product
+counters of the integral recursion require $O(\log^C E)$ sites
+per level; the longer series of \eqref{eq:BAU} use $O(d+\log^C E)$
+sites per merge for labels and counters, since their lengths are
+$\poly(E)e^{O(d)}$. The $O(E\log^C E)$ work registers for
+nonrecursive line blocks are reused. The recursion on the two
+children introduces $O(\log E)$ further nested levels. Input
+and output data occupy their own patch sites, including those
+of $I$ on the output. These counts prove the stated workspace
+bound and complete the proof of Theorem~\ref{thm:linepolar}.
+\hfill$\square$

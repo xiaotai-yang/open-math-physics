@@ -1,0 +1,393 @@
+\section{Physical circuits on separated squares}\label{sec:islands}
+
+We now allow the number of sites of a separated party to grow
+quadratically in the clearance. We also bound the depth of the
+circuits \emph{within} the parties. The parties can cover a strictly
+positive fraction of the original lattice.
+
+\begin{theorem}[Separated squares with arbitrary local operations]
+\label{thm:islands}
+Fix $q,R,\theta$, a desired error exponent $M>0$, and a desired
+depth exponent $\zeta>0$. For sufficiently large $E=\log(L/\epsilon)$,
+there are constants $K,\alpha,\alpha_0>0$ and one faithful $\omega$
+from Theorem~\ref{thm:longer} with
+$\|\rho-\omega\|_1\le e^{-ME}$. Suppose $KE\le r\le L/4$.
+Take squares $A_i$ of side $b_i\le\alpha r$ and one arbitrary
+set $F$ (possibly empty), with all pairwise distances at least $r$.
+On each $A_i$ use any nonzero completely positive map $\cM_i$,
+with finite output $X_i$, including the choice of leaving it
+untouched. Denote the normalized joint output from $\omega$ on
+the $X_i$ and $F$ by $\xi$.
+
+There is a state
+\begin{equation}\label{eq:commonsep}
+       \chi=\sum_z p_z\left(\bigot_i\sigma_{i,z}\right)\ot\tau_{F,z},
+       \qquad \chi_F=\xi_F,
+\end{equation}
+such that for \emph{every} completely positive map $\cN$ on $F$,
+\begin{equation}\label{eq:seprel}
+              \|\cN(\xi-\chi)\|_1\le e^{-ME}\tr\cN(\xi).
+\end{equation}
+At each untouched square with $b_i\le\alpha_0 E$, all $\sigma_{i,z}$
+can be taken pure, prepared on that square alone with depth
+at most $e^{\zeta E}$ in the given gate model. For sides bounded
+by a common $b(E)=o(E)$ the depth there can be taken $e^{o(E)}$.
+No bound on success probabilities or on the spectra of the
+local operations is needed.
+\end{theorem}
+
+\begin{corollary}[Circuit bound on the true marginal]\label{cor:islands}
+For $L/E$ sufficiently large, the marginal of $\rho$ on any such
+union of squares with $b_i\le\alpha_0 E$ is within trace distance
+$e^{-ME}$ of a mixture of products of circuits of depth $e^{\zeta E}$
+on the individual squares. One can cover a fraction bounded below
+by a positive constant depending only on the fixed parameters and
+the two exponents. For fixed or inverse polynomial accuracy the
+depth on this fraction can in particular be made $O(L^\delta)$
+for any prescribed $\delta>0$, adjusting that constant fraction.
+With $b_i=o(E)$ the simultaneous depth is $e^{o(E)}$.
+\end{corollary}
+\begin{proof}
+Take $F$ empty and use the identity on each square. The two trace
+norm errors sum to at most $2e^{-ME}$. Run the circuits in parallel,
+using the common classical random variable in \eqref{eq:commonsep}.
+For the density claim pack squares of side $\lfloor\alpha_0 E\rfloor$
+at pitch $\lfloor\alpha_0 E\rfloor+\lceil KE\rceil$, with $\alpha_0$
+decreased if necessary. Discard incomplete periods on the torus.
+\end{proof}
+
+\subsection{A common space for an untouched square}
+
+Here and below choose the parameters of the regular approximation
+at sufficiently high fixed precision $e^{-M_0 E}$ before choosing
+$K$. We can take $M_0$ arbitrarily large compared with $M+1$.
+In particular we impose this accuracy, with extra slack for polynomial
+factors in $L$, in \eqref{eq:nearZ}, in the prefix estimates with
+deleted terms, and in the operator norm bound in \eqref{eq:trueH}.
+For the latter it also suffices to use \eqref{eq:nearZ}, operator
+monotonicity of the logarithm and $\|\beta H\|\le C L^2$ after
+removing the scalar term.
+
+Take an untouched square $A$ of side $b\le E$ and an arbitrary
+single matrix $N$ acting at distance at least $r$ from it. Restrict
+the output to its range, so its dimension is at most the original
+dimension there. Set $\mu=N\omega N^\dagger/\tr N\omega N^\dagger$.
+We claim there is a subspace $\mathcal V_A$ of $A\overline A$,
+independent of $N$, with
+\begin{equation}\label{eq:islandspace}
+ \|(\Id-\Pi_{\mathcal V_A})|\sqrt\mu\rangle\|\le e^{-M_1 E},
+ \qquad M_1=10(M+10).
+\end{equation}
+Every vector in the subspace has Schmidt rank at most $D$ at
+each paired cut of the binary rectangle tree inside $A$ from
+Section~\ref{sec:compress}. For $b=o(E)$ we can take
+$\log D=o(E)$. For $b\le\alpha_0 E$ we can take $\log D\le\gamma E$
+for any fixed $\gamma>0$ by decreasing $\alpha_0$.
+
+To prove this, use a rectangle $Q$ made of fine cells, with
+$A$ at distance at least $B s$ from its complement and with sides
+$O(b+s)$, where $B$ exceeds all fixed layer radii in the construction.
+Delete interactions crossing the boundary of $Q$ while retaining the
+schedule of gates. Denoting the resulting matrices inside and outside
+by $L_Q,L_{\rm out}$ gives
+\begin{equation}\label{eq:islandcollar}
+              L_*=U_b^\dagger (L_Q\ot L_{\rm out})G,
+              \qquad \|G\|\|G^{-1}\|\le e^{C(b+s)} .
+\end{equation}
+In fact $S_{\rm cells}$ is unchanged. In the ratios of the old and
+new left and right circuits, all changes start within $O(s)$ of
+the boundary by the local convention of Section~\ref{sec:univ}.
+Cancellation through boundedly many layers leaves only $O(1+b/s)$
+gates per layer there, each of norm and inverse norm at most $e^{Cs}$.
+The left ratio $U_b$ is unitary. Both ratios act away from $A$ and
+the support of $N$. By Lemma~\ref{lem:prefix} the normalized vector
+of $L_Q$ agrees, up to phase and vector error $C e^{-M_0 E}$, with
+the canonical purification for the isolated Hamiltonian on $Q$.
+This follows also by factoring the overlap for the whole lattice with
+the crossing terms deleted.
+
+For this isolated canonical vector, project parent before child on
+the paired rectangle tree, including the root $A\overline A$. By
+Lemma~\ref{lem:tail} the vector error is at most
+\begin{equation}\label{eq:islandtree}
+          2b^2\exp(C(1+\theta)e^{C/p} b)\,D^{1-1/p},
+                           \qquad 0<p\le1/2.
+\end{equation}
+Indeed each rectangle has boundary bounded by $C b$ and we telescope
+the projections on the original vector. The resulting vector has
+rank at most $D$ on every tree cut. Take $\mathcal V_A$ to be its
+Schmidt support on the paired square. Every vector in this support
+is a contraction on the complement of the square and inherits all
+the internal rank bounds.
+
+Choose $M_2$ sufficiently large relative to $M_1$ and the constant
+in \eqref{eq:islandcollar}, then take $M_0$ larger still. The gate
+norm constant in \eqref{eq:islandcollar} depends on the fixed local
+parameters and layer count, with $s=o(E)$ even after fixing $M_0$.
+Use $D=\lceil e^{4 M_2 p E}\rceil$. For $b=o(E)$ take $p\downarrow0$
+slowly enough that $e^{C/p}b=o(E)$. For the fixed exponent version
+take $p$ small relative to $\gamma/M_2$, and then $\alpha_0$ sufficiently
+small relative to $p$. These choices make \eqref{eq:islandtree}
+at most $e^{-M_2 E}$ for large $E$.
+
+It remains to justify the use of this space after the conditioning.
+For the normalized vector of $N L_*$ the norm outside this subspace
+is at most
+\[
+            e^{C(b+s)}\big(e^{-M_2 E}+C e^{-M_0 E}\big).
+\]
+Indeed $N$ commutes with $U_b$ and acts solely on the exterior
+in the middle tensor product. The left unitary and the transpose of
+the right ratio commute with the projector. The condition number in
+\eqref{eq:islandcollar} bounds the change of the relative error.
+For the normalized vector of $N\sqrt\omega$ the additional error is
+at most $C(1+L^2)e^{-M_0 E}$. This follows from \eqref{eq:polarlip}
+and \eqref{eq:nearZ}, since the unitary polar factor of $L_*$
+is this close to identity and acts on the mirror, even after applying
+$N$. Finally the normalized vector of $N\sqrt\omega$ is obtained from
+$|\sqrt\mu\rangle$ by the conjugated isometry $J_N(\omega)$ on the
+mirror. By \eqref{eq:longerJ} this can be replaced with an isometry
+off $\overline A$ at cost $C L^C e^{-cr}$. Taking $K$ large proves
+\eqref{eq:islandspace}.
+
+Any density operator supported on $\mathcal V_A$, after discarding
+$\overline A$, lies in the convex hull of the desired circuit states.
+Decompose it into vectors and contract the copy in the product basis.
+Every nonzero resulting physical vector still has ranks at most
+$D$ on the tree. The construction at the end of
+Section~\ref{sec:compress} uses depth $\poly(b)D^{O_q(1)}$ and
+only sites of $A$. Choose $\gamma$ small enough for $\zeta$.
+
+\subsection{Conditioning at both ends of a collar}
+
+We first prove a statement for a fixed positive definite $P$ on $F$
+with $\tr \xi_F P=1$. All operations $\cM_i$ can be treated as single
+matrices by retaining their dilation records and identifying each
+range with a space of dimension at most the input dimension.
+The final local isometries and partial traces need only be applied
+after the comparison. In this paragraph we keep those records.
+Write $\mu$ for the normalized full state after applying the selected
+operations and $\sqrt P$ on $F$. Consider one $i$. Use an inner
+square $D$ consisting of $A_i$ with an extra $\lceil\alpha r\rceil$
+layers of sites, with the output replacing the input of $A_i$.
+For untouched squares use simply $D=A_i$. Give $D$ a further
+collar $B$ of width $\lfloor r/10\rfloor$, and call its exterior $C$.
+Use square collars in the coordinate maximum metric. For $\alpha$
+sufficiently small all the enlarged squares are disjoint and miss $F$.
+
+Put $a=D\overline D$, $e=\overline B$, $c=C\overline C$ in the
+canonical vector of $\mu$, tracing $B$. We have
+\begin{equation}\label{eq:islandcmi}
+              I(a:c|e)\le C L^C e^{-c_0 r}
+\end{equation}
+with $c_0$ independent of small $\alpha$. Indeed combine all
+operations other than $\cM_i$ into $\cP$ supported on $C$.
+The composition formula for $J_{\tr_C}(\mu)$ gives, with the
+appropriate identity on the trace record, the product
+\[
+     J_{\cP}(\cM_i(\omega))^\dagger
+                J_{\tr_C\circ\cP}(\cM_i(\omega)).
+\]
+Replace $\cM_i(\omega)$ by $\omega$ in both factors using
+\eqref{eq:twoiso}, then localize off $D$ by \eqref{eq:longerJ}.
+The operator norm cost is $C L^C e^{-cr}$. Take the local polar
+isometry and apply \eqref{eq:mirrorcmi} as in \eqref{eq:tiltmirror}.
+This proves \eqref{eq:islandcmi}.
+
+To bound the rank needed on $a$, use \eqref{eq:twolog} and
+\eqref{eq:longerK}, with localization radii $\lfloor\alpha r/3\rfloor$
+for the two separate log corrections. Increase $K$ after choosing
+$\alpha$ to put these radii in range. Up to a scalar, $\log\mu$ is
+within
+\[
+                  e^{-M_0 E}+C L^C e^{-c\alpha r}
+\]
+in operator norm of a sum of arbitrary terms entirely on either
+side of the cut and the original terms of $-\beta H$ crossing the
+boundary of $D$. For an untouched square the inner correction
+vanishes. Otherwise the extra layers ensure that all crossing terms
+avoid the operated registers. To remove unused input registers
+in the log comparison take the normalized partial trace over them.
+The operation is contractive and fixes the crossing terms.
+The Duhamel and square-root estimates from
+Section~\ref{sec:uniformsplit} now compare the canonical vectors.
+The proof of \eqref{eq:schmidt} allows arbitrary interior and exterior
+terms. Since the crossing strength is at most $C\theta(1+\alpha r)$,
+the weight missed by a rank $d$ projection on $a$ is bounded by
+\begin{equation}\label{eq:islandrank}
+        u\le C e^{C\theta(1+\alpha r)}/d+
+                       C e^{-M_0 E}+C L^C e^{-c\alpha r}.
+\end{equation}
+Here the two vector errors were added before squaring.
+This step incurs a perimeter cost even if the original map on $A_i$
+selects a very rare outcome.
+
+Choose $\lambda>0$ with $12\lambda<c_0/2$, then choose $\alpha$
+so small that the exponent coefficient $C\theta\alpha$ in
+\eqref{eq:islandrank} is below $\lambda/2$. Apply Lemma~\ref{lem:steer}
+with $d=\lceil e^{\lambda r}\rceil$, $k=\lceil e^{8\lambda r}\rceil$,
+using the identity projection if $d$ exceeds the dimension.
+The right side of \eqref{eq:steer} is at most $e^{-M_1 E}$ for $K$
+sufficiently large. The error from $u$ enters additively, which matters
+when $r/E$ grows.
+
+Perform the chosen measurements on the disjoint $\overline B$'s.
+For each $i$ the other measurements act on the $c$ side. As in
+Section~\ref{sec:ensemble}, contractivity and the triangle inequality
+increase the mean product defect by at most a factor four.
+Discard the collars, keeping each paired $D$ and the physical $F$.
+In each branch the distance from the product of all its individual
+marginals is bounded by the sum of the individual product defects,
+by telescoping over the parties. On the small untouched squares
+project each conditional paired marginal onto $\mathcal V_{A_i}$
+and normalize. The mean trace norm cost is at most $2e^{-M_1 E}$
+per square by \eqref{eq:islandspace} and Cauchy--Schwarz, using
+an arbitrary supported state on a zero projection. The average
+paired marginal is unchanged by the measurements before these
+projections, which is all that is needed for this estimate.
+Retain the exact conditional marginal on $F$ throughout. Discard
+the unused systems and undo the dilation conventions. This gives
+a separable approximation to $\sqrt P\,\xi\sqrt P$ with the required
+circuit restriction, the exact marginal $\sqrt P\,\xi_F\sqrt P$
+and trace norm error at most $C L^2 e^{-M_1 E}$.
+
+\subsection{Removing dependence on the last operation}
+
+Apply $P^{-1/2}$ on $F$ to the comparison state just constructed.
+It has trace one after this step. Let $\mathcal K$ be the compact
+convex set of states \eqref{eq:commonsep} with the required circuit
+restriction and the prescribed marginal. Compactness follows from
+the finite gate layouts at a fixed depth, compactness of their
+gate spaces and finite-dimensional convexity. We have shown that
+for each $P>0$ as above there is $\chi\in\mathcal K$ with
+\[
+          f(\chi,P)=\|\sqrt P\,(\xi-\chi)\sqrt P\|_1
+                     \le C L^2 e^{-M_1 E}.
+\]
+The same holds for $P\ge0$ by compactness and continuity. The set
+of $P\ge0$ with $\tr\xi_F P=1$ is compact because $\xi_F$ is faithful.
+The function $f$ is convex in $\chi$ and concave in $P$. Indeed
+\[
+          f(\chi,P)=
+           \max_{-\Id\ot P\le Y\le\Id\ot P}\tr Y(\xi-\chi),
+\]
+and convex combinations of feasible tests remain feasible at the
+corresponding combination of $P$'s. The convex--concave minimax
+theorem gives one $\chi$ for all $P$. For any nonzero $\cN$ use
+$P=\cN^*(\Id)/\tr\cN(\xi)$ and the polar decomposition of a
+dilation of $\cN$, followed by contractivity under partial trace.
+This proves \eqref{eq:seprel} and Theorem~\ref{thm:islands}.
+\hfill$\square$
+
+The operations on the squares are fixed before the common
+approximation is chosen. The uniform relative claim is for $\omega$.
+The corollary for $\rho$ uses ordinary trace distance and has no
+postselection requirement. Sites in the separating corridors are
+absent in that corollary. Preparing them with their quantum
+correlations to the squares is a further problem.
+
+\subsection{A separate choice at each square and an exterior filter}
+
+The approximations above admit a locality refinement. The label
+produced for a square can be read from its own surrounding ring.
+Even for trace-decreasing maps the other squares need not be told
+which local approximation is used.
+
+Keep the geometry of Theorem~\ref{thm:islands}, increasing $K$ and
+decreasing $\alpha$ by constants. Put $D_i=A_i[\lfloor r/4\rfloor]$
+and now use the \emph{entire} exterior
+$G=(\bigcup_i D_i)^c$ as the last party. Write $\sigma=\omega_G$.
+The following approximation also works on $F\subset G$ by restriction.
+Use the algebras $\cA_i$ of Section~\ref{sec:alglocal} on $G$.
+We can use rings $J_i$ of thickness $C s$ in \eqref{eq:kstrict},
+since \eqref{eq:bsidentity} holds already at that distance.
+Use $R_i$ as there with mutual distance parameter $r/2$.
+
+\begin{proposition}\label{prop:localchoices}
+For each $i$ and each nonzero $\cM_i$ as in
+Theorem~\ref{thm:islands}, there is a finite family
+$(\sigma_{i,x},P_{i,x})$, where $\sigma_{i,x}$ are output states
+obeying the same circuit restriction and $P_{i,x}\in\cA_i$
+are positive. The choice at $i$ is independent of all the
+other maps. Define
+\begin{equation}\label{eq:smallring}
+     K_{i,x}=\sqrt\sigma\,\sqrt{P_{i,x}}\,\sigma^{-1/2}.
+\end{equation}
+These matrices act just on $J_i$. With
+$K_{\mathbf x}=\prod_i K_{i,x_i}$ the state
+\begin{equation}\label{eq:jointisland}
+    \chi=\frac1z\sum_{\mathbf x}
+        \left(\bigot_i \sigma_{i,x_i}\right)
+                    \ot K_{\mathbf x}\,\sigma K_{\mathbf x}^\dagger
+\end{equation}
+has the exact exterior marginal of the normalized joint output,
+and satisfies \eqref{eq:seprel} with $G$ in place of $F$.
+Here $z$ is the actual joint success weight.
+If the maps preserve trace, the exterior factors in
+\eqref{eq:jointisland}, including their labels, can alternatively
+be produced to total trace norm error $e^{-ME}$ from $\sigma$
+by a product of instruments on the disjoint $R_i$. This last
+error is relative to the output weight under any one further
+operation on $G$ at distance at least $r/4$ from the $D_i$.
+\end{proposition}
+
+\begin{proof}
+Use the unnormalized one-square output $\xi_i$ on $X_i G$,
+and set $Z_i=\sigma^{-1/2}\xi_i\sigma^{-1/2}$. Its entries belong
+to $\cA_i$. By the one-square theorem, with a larger error exponent,
+there is a positive separable $\widehat Z_i$ with the stated circuit
+restriction and
+\begin{align}
+  \tr_{X_i}\widehat Z_i&=\tr_{X_i}Z_i=:Q_i, \nonumber\\
+  \|N(Z_i-\widehat Z_i)N^\dagger\|_1
+                   &\le \eta\,\tr NQ_iN^\dagger,
+                         \qquad \eta=e^{-(M+5)E} .
+                    \label{eq:completeisland}
+\end{align}
+Here $N$ is any rectangular matrix on the exterior, acting by identity
+on the current output. Indeed use the theorem with
+$N\sigma^{-1/2}$, and multiply its comparison by the original
+success weight before the congruence. Average the factors on $G$
+over the unitaries in the commutant of $\cA_i$, as in
+Section~\ref{sec:spaced}. This does not increase the error in
+\eqref{eq:completeisland} since the estimate holds for every $N$
+and both $Z_i,Q_i$ are fixed by the averaging. Thus we can write
+$\widehat Z_i=\sum_x \sigma_{i,x}\ot P_{i,x}$
+with the desired algebra constraint.
+
+By \eqref{eq:localentry} the joint unnormalized true output is
+$\sqrt\sigma\,(\prod_i Z_i)\sqrt\sigma$. Replace the factors one at
+a time by their hats. For a replacement at $i$ let $T$ be the product
+of all the other factors, with whatever replacements have already
+been made. The algebras commute across sites, so $T$ is positive
+and commutes with both versions of the current factor. For any
+matrix $W$ on $G$, including a dilation of a further operation,
+the change after applying $W$ is the congruence of
+$(Z_i-\widehat Z_i)\ot\Id_{\rm other}$ by
+$W\sqrt\sigma\sqrt T$. Expand the identity on the other output
+registers into basis projections. Each summand now uses a
+rectangular $N$ in \eqref{eq:completeisland}. Their error bounds
+sum to precisely $\eta$ times the current total weight under $W$,
+since $Q_i$ is the partial trace of either choice. This weight is
+the same at every step, by the first identity in
+\eqref{eq:completeisland} for all $i$. Summation proves the relative
+estimate. Expanding the hats, using \eqref{eq:kstrict} and the
+multiplicative similarity in \eqref{eq:smallring}, gives
+\eqref{eq:jointisland} and its stated support.
+
+When the maps preserve trace, $Q_i=\Id$. Apply
+Corollary~\ref{cor:instruments} to the $P_{i,x}$ with trivial
+appended registers, then attach the specified output state.
+The dimension convention for the exterior operation is harmless
+here. Keep a dilation and identify its range with a space no larger
+than the input, then re-embed and discard its environment.
+\end{proof}
+
+The $K_{i,x}$ of \eqref{eq:smallring} describe subnormalized
+states. The per-label equality does not require the $K_{i,x}$
+to form a trace-preserving instrument on the thinner rings.
+The instruments on $R_i$ can have larger support, and this argument
+gives no efficient synthesis of them. Moreover the annuli
+$D_i\setminus A_i$ were traced out. Neither the ring formula nor
+its trace-preserving implementation prescribes the joint state
+on those annuli.

@@ -1,0 +1,75 @@
+
+\section{Reducing a test to smaller tests}\label{sec:tree}
+For a point $x$ of the square or its boundary let $B_r(x)$ be the closed square in maximum distance clipped at the true sides. A test at $(x,r)$ is any operator $B$ of norm at most one on doubled $B_r(x)$. Define
+\[
+  \delta(B;x,r)=\sup_V\|B\psi_{D+V}\|_2 ,
+         \qquad V\text{ arbitrary strictly off }B_{2r}(x).
+\]
+The original $D$ is used at every scale. Fix a large integer $M$, say $M=100$, and use $r=L/M^j$. Set $s=r/(8M)$ so that $L/s$ is an integer and a grid of the preceding section fits by dividing each direction as evenly as possible. Children have radius $r'=8s=r/M$. All estimates below apply for sufficiently large $s$.
+
+\begin{prop}\label{prop:reduction}
+There is a fixed $H<\infty$ with the following property. For any test at $(x,r)$, select the bounded grid patch described below and let $w=1+\sum_g a_g$ on that patch. There are at most $H$ child tests $B_i$ at $(x_i,r')$, $\dist(x_i,x)\le 6r$, with
+\begin{align}
+ \delta(B_i;x_i,r')&\le C e^{Cw-cs}, \label{eq:child}\\
+ \|B Y\|_2
+     &\le C e^{Cw}\left(\delta(B;x,r)+e^{-cs}
+                            +\sum_i\|B_iY\|_2\right)\label{eq:parent}
+\end{align}
+for every unit amplitude $Y$. The children and the patch can be indexed by a deterministic list of centers independent of the disorder.
+\end{prop}
+\begin{proof}
+Take all middle groups with centers within $4r$ of $x$ and all corner groups with centers within $5r$, using true-edge clipping. This meets the endpoint requirement. The number of groups is bounded in terms of $M$. The tiles meeting $B_{3r}(x)$ are fully isolated after these deletions. On each such tile $i$ let $\Pi_i$ be projection onto its open Gibbs amplitude, acting as identity beyond the doubled tile. Put $\Pi=\prod_i\Pi_i$. Use $T,S$ of Section~\ref{sec:grid} for the selected groups.
+
+\sub{The two errors before the final test}
+We exhibit the required child operators before normalization. First expand
+\[
+                 ST-I=S_c(S_m T_m-I)T_c+(S_c T_c-I).
+\]
+Within a layer expand the product minus identity by telescoping over the disjoint pairs $S_g T_g$. The last term uses child tests $S_g T_g-I$ for the corners. In the first term, for a middle $g$ commute all forward corner maps except the two at its endpoints to the left of $S_g T_g-I$. This gives child tests
+\[
+                  (S_g T_g-I)\prod_{h\text{ endpoint of }g}T_h .
+\]
+Only the norm of each remaining left factor is used, bounded by $e^{C w}$. On every original Gibbs extension with the ordinary data within $2r'$ of the indicated center the child outputs have norm at most $C e^{Cw-cs}$. In fact the necessary charts fit there, the endpoint maps make the middle change admissible and each immediately reversed pair has scalar product one.
+
+Next expand $(I-\Pi)T$ or just use the sum of the separate errors $\|(I-\Pi_i)TY\|_2$. For tile $i$, commute all but the middle maps on its sides to the left. Of the forward corner maps keep just those at its vertices. This gives the child
+\[
+     (I-\Pi_i)
+        \prod_{g\text{ side of }i} T_g
+        \prod_{h\text{ vertex of }i} T_h .
+\]
+Here sides or vertices without a change contribute identity. Nonincident maps moved to the left are disjoint from the tile and the relevant maps they cross, by the grid margins. This child is small on the same class of extensions because the specified changes isolate tile $i$ exactly, and its Gibbs amplitude then factors. Center this child at the center of the tile.
+
+All the displayed children are supported on $B_{r'}(x_i)$, and all required ordinary interactions lie inside $B_{2r'}(x_i)$. Divide each child by the larger of its norm and one. The factors thereby lost are at most $C e^{Cw}$. This proves \eqref{eq:child} and gives
+\begin{equation}\label{eq:twolocal}
+       \|(ST-I)Y\|_2 + \|(I-\Pi)TY\|_2
+                       \le C e^{Cw}\sum_i\|B_iY\|_2 .
+\end{equation}
+In particular these tests act directly on $Y$. No estimate on the energy of $TY$ enters this step.
+
+\sub{The remaining product subspace}
+It remains to bound $\|B S\Pi\|$. Retain in $S$ the corner restorations with centers at distance at most $2r+2s$ from $x$, and middle restorations at distance at most $2r+4s$. Every middle incident to a retained corner is included. All omitted corner factors commute through $B$ to the left. The omitted middle factors can then be commuted to the left through $B$ and the retained corners. Bound these omitted factors by their norms. Denote the retained product by $S_{\rm near}$.
+
+The support of $B S_{\rm near}$ lies within the isolated tiles in $\Pi$. Hence $\|B S_{\rm near}\Pi\|$ equals its vector norm on the actual normalized Gibbs amplitude after the selected deletions. Indeed that amplitude has precisely the prescribed product of pure factors on these tiles. Apply the retained reversals to this amplitude. All required middle restorations are performed first, and then the corners are admissible. Every removed interaction meeting $B_{2r}(x)$ is restored. The resulting Gibbs amplitude thus belongs to the class defining $\delta(B;x,r)$. The bounded-list estimate gives
+\[
+                \|B S\Pi\|\le C e^{Cw}(\delta(B;x,r)+e^{-cs}).
+\]
+Combine this with \eqref{eq:twolocal} and the norm bounds for $S,T$, by writing
+$Y=(I-ST)Y+S(I-\Pi)TY+S\Pi TY$. This proves \eqref{eq:parent}.
+\end{proof}
+
+\sub{The terminal scale}
+Use the positive CKG parent
+\[
+       \mathcal K=-\mathcal I\mathcal L\mathcal I^{-1},
+          \qquad \mathcal I(X)=\rho^{1/4}X\rho^{1/4},\qquad
+                 \mathcal E(Y)=\ip{Y}{\mathcal K Y}.
+\]
+It is self-adjoint in Hilbert--Schmidt norm, with kernel spanned by $\psi_D$. For any test at $(x,r)$ we use
+\begin{equation}\label{eq:leaf}
+        \|BY\|_2\le 4\delta(B;x,r)+ C e^{-r}
+                                  +e^{Cr}\sqrt{\mathcal E(Y)}
+\end{equation}
+for unit $Y$ and sufficiently large $r$. Indeed on $B_{2r}(x)$ the local free-energy lemma of \cite[Section 7 and Appendix B]{Sharp} gives the following statement. A positive unit amplitude with local energy at most $e^{-dr}$ is within $e^{-2r}$ of a Gibbs amplitude with all terms meeting this square retained, or a limit of such amplitudes. Here $d$ is fixed according to the microscopic bounds. This uses just the deterministic lemma in that paper. Its range includes clipped squares of the present dimensions. Local energy is at most total energy.
+
+For a general amplitude split into Hermitian real and imaginary parts, then positive and negative parts. Each piece has energy at most the original. In fact the parent preserves adjoints, and its semigroup preserves positive matrices by the two positive sandwiches and complete positivity of the original semigroup. Differentiating a pairing of orthogonal positive matrices gives a nonpositive off-diagonal form for the parent. For each piece use the positive lemma upon normalization, or if the threshold is exceeded pay the norm of the piece using $e^{dr/2}\sqrt{\mathcal E(Y)}$. This gives \eqref{eq:leaf}.
+

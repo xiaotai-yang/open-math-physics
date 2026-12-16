@@ -1,0 +1,45 @@
+\section{Reattaching the pieces}
+
+Let $A$ be the union of disjoint pieces $i$, each with at most $m$ qubits. For two faithful states $\alpha,\beta$ on $A$ define
+\[
+  e_i=\|\alpha_i-\beta_i\|_1+
+       \sum_{\omega=\alpha,\beta}
+        \|\omega-\omega_i\otimes\omega_{A\setminus i}\|_1 .
+\]
+Here the sum uses both inputs, even if identical.
+
+\begin{lem}\label{gm:join}
+There is a channel $\Gamma$ from $\alpha$ to $\beta$ exactly, such that for every Hermitian contraction $X$ on piece $i$ and $0<h\le1/4$,
+\[
+ \|T_\Gamma\vct X\beta-\vct X\alpha\|_2
+             \le C h^{1/16}+P_1(m,1/h)e_i^{1/16}.
+\]
+One channel works for all the indicated $i,X$ at fixed $h$. The polynomial $P_1$ is absolute. The same assertion applies with $\alpha,\beta$ interchanged.
+\end{lem}
+
+\begin{proof}
+First map a state $\omega$ to the product of its piece marginals by exact separation in any fixed order. Use Proposition~\ref{gm:long} at each step on the unprocessed pieces, acting trivially on the separated factors. For a test on piece $i$, the later steps pull that test back exactly. At its own step the current distance to the product across $i$ is at most $e_i$, by tracing out the earlier pieces. Thus \eqref{gm:own} and \eqref{gm:disturb} give a forward norm error at most
+$Ch^{1/8}+P_2(m,1/h)e_i^{1/8}$.
+
+For all earlier steps use their contractions after discarding the pieces already extracted. This is valid for the pullback of the test with identities on those factors. Use \eqref{gm:rest} and send an arbitrary initial dual unit vector through the successive adjoints. As in the qubit proof, the additional squared norm error is bounded by $P(m,1/h)$ times the sum of the deficits. For this particular test the deficits telescope to
+\[
+ m_{\omega_{\rm remaining}}(X)-m_\omega(X)
+    \le m_{\omega_i}(X)-m_\omega(X)\le 2\sqrt{e_i}.
+\]
+Here the last step follows from \eqref{mcont} by comparing with the product across $i$. Thus the forward norm error for the whole separation is at most $Ch^{1/8}+P_3(m,1/h)e_i^{1/8}$. For the reverse channel use \eqref{gm:reverse} and $m_{\omega_i}(X)\ge m_\omega(X)$.
+
+To go from $\alpha$ to $\beta$, separate $\alpha$, apply the exact local correction independently from each $\alpha_i$ to $\beta_i$, then apply the reverse of the separation of $\beta$. The local corrections cost at most $Ce_i^{1/8}$ on the test by \eqref{gm:disturb}. The norm errors add by contraction. This proves the lemma.
+\end{proof}
+
+\sub{Extending the channels to a region}
+Let $B$ contain $A$, with $\alpha,\beta$ the restrictions of faithful states $\sigma,\tau$ on $B$. Trace to $A$, apply $\Gamma$ and then apply the reverse of the trace from $\tau$ to $\beta$. This is an exact channel $\Lambda$ from $\sigma$ to $\tau$. For $X$ on piece $i$ it costs at most
+\begin{equation}\label{gm:attach}
+ \|T_\Lambda\vct X\tau-\vct X\sigma\|_2\le
+       \sqrt{m_\beta(X)-m_\tau(X)}
+               +Ch^{1/16}+P_1(m,1/h)e_i^{1/16}.
+\end{equation}
+Indeed the ordinary inclusion pulls a test back exactly and the reverse estimate is \eqref{gm:reverse} with $l=0$. For a contraction $Y$ on a spectator system and any extension $\sigma'$ of $\sigma$, \eqref{spectator} now bounds
+\[
+ \left|\Tr(X\otimes Y)\big((\Lambda\otimes{\rm id})(\sigma')-\sigma'\big)\right|
+\]
+by the same quantity. This is the reason for controlling the pullback in the KMS norm.

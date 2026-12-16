@@ -1,0 +1,250 @@
+\section{A grid of arbitrary cell channels}\label{sec:network}
+
+The number of parallel strips in Theorem~\ref{thm:crossing} can
+be extensive if they are spaced out. They can also cross. This
+requires avoiding a simultaneous use of \eqref{eq:cellorder} at
+all the crossings. A second chain rule achieves this.
+
+Work with $\nu$ or $U\rho U^\dagger$ as in
+Theorem~\ref{thm:crossing}. Choose complete horizontal rows and
+vertical columns of fine cells and call their union $F$.
+Assume the selected rows have successive distances at least
+$100 m$, and similarly the columns, where $m=\lceil e^{C_0 s}\rceil$
+and $C_0$ is sufficiently large. Distances here are in original
+lattice units. Assume $L\ge 100m$. On each cell of $F$ apply any
+quantum channel, independently as a tensor product. This includes
+the option of no action at some cells. We keep outputs at the
+coordinates of their cells, for example at representative sites
+of these cells, and may split an output into several registers.
+Unused sites retain their original coordinates.
+
+\begin{theorem}[Markov estimate and local reversal on a grid]
+\label{thm:gridCMI}
+For any prescribed fixed $M$, take the constants sufficiently
+large and $E$ sufficiently large. For any full partition $A B C$
+of the resulting registers with $\dist(A,C)\ge 20m$,
+\begin{equation}\label{eq:gridCMI}
+                      I(A:C|B)\le e^{-M E}.
+\end{equation}
+This holds uniformly for channels with output dimension per cell
+at most $q^{b_* L^2}$ for any fixed $b_*$. In addition, the
+original state can be recovered from the processed state, in
+trace norm to error $e^{-M E}$, by a bounded number of layers of
+channels on balls of radius $O(m)$. The channels for this second
+statement may use private environments.
+\end{theorem}
+
+\subsection{One environment against distant systems}
+
+Dilate each channel with an environment $Y_i$, so that keeping
+$Y_i$ is just an isometric operation on its cell. Minimal dilations
+suffice. Throughout, any subset of the environments can already
+be retained. Take one cell $i$ and include its environment. Let
+$X_i$ be that environment alone, or any subset of the outputs
+and environment at $i$. For all the systems $Z$ at distance
+at least $3m$ from its center we have
+\begin{equation}\label{eq:oneenv}
+        I(X_i:Z\mid \text{all remaining registers})\le e^{-M' E}
+\end{equation}
+for any prescribed fixed $M'$ after adjusting the constants.
+The conditioning here includes the other, nearby outputs.
+To see this take $f$ to be the graph distance from that
+center, minus $m/10$. Use consecutive intervals as in
+Section~\ref{sec:crossing}, between radii $m/10$
+and $m$ with $O(s)$ clearance. Any channel cells in the inner
+region, including the whole cell $i$, can be assigned to the left
+end and any outer ones to the right end. At most one horizontal
+row and one vertical column meet this square. On each of the selected rows or columns
+the graph distance has slope $\pm1$ apart from its turning
+points. Thus each interval has $O(1+\ell/s)$ active cells, and
+at most $C(1+b_1)$ in the middle band in
+\eqref{eq:crossgeo}. For $E$ large there are enough intervals.
+Use the entire unprocessed cell $i$ on the left and all the
+distant inputs on the right. Operations on these ends, taking
+subsystems and conditioning on the unused outputs give
+\eqref{eq:oneenv} by the chain rule. The estimate for the true
+rotated state follows as before, applying continuity before
+the final processing of the ends. The environment can be restored
+by a channel acting on the remaining registers within distance
+$3m$ of the cell, with trace-norm error $C e^{-M' E/2}$, by the
+recovery theorem \cite{FR}.
+
+\subsection{Inserting a separating set of environments}
+
+Round the supports of $A$ and $C$ outwards to whole cells, assigning
+unused outputs of those cells to the respective ends. This can only
+increase the desired upper bound, by the chain rule.
+Use a band of cells between distances $7m$ and $11m$ from the
+enlarged $A$, taking representative sites and including empty
+output cells in the geometry. Let $Y$ collect the environments
+of the operations there. Then
+\begin{align*}
+ I(A:C|B)&\le I(A:C Y|B)\\
+         &=I(A:Y|B)+I(A:C|B Y).
+\end{align*}
+The second term is small by \eqref{eq:crossfull}. Indeed the
+operations in that band are now isometric, so they preserve
+the conditional information. Enlarge each end to include its
+side up to this band. Each side is the result of channels
+on that end, and the separating band has full input thickness
+at least $3m$. Apply data processing and the chain rule.
+
+For the first term, order the environments of the band in any way.
+The contribution for $Y_i$ conditioning on $B Y_{<i}$ is bounded
+by \eqref{eq:oneenv} with exactly the previous environments
+retained. In detail, all registers outside the $3m$ neighborhood
+of $i$ can be assigned to the distant end, then the parts in the
+conditioning system put back there and the unused $C$ discarded.
+The entire original $A$ is distant. Thus this term costs only
+$L^2 e^{-M' E}$, regardless of the number of parallel crossings.
+In using \eqref{eq:crossfull} for the true rotated state one
+can first bound the full-input information by entropy continuity
+and then perform the end operations. This proves \eqref{eq:gridCMI}.
+
+\subsection{Parallel recovery}
+
+For recovery, group the operated cells into boxes of side between
+$m$ and $2m$ and color the boxes with a bounded number of colors
+so that the $4m$ neighborhoods in a color are disjoint.
+Within each box restore the environments in succession by the
+channels following \eqref{eq:oneenv}, for the ideal states with
+exactly the preceding environments retained. Every step's error
+is added in trace norm by contractivity. The maps for one box
+compose into a single channel on the enlarged box. Boxes of a
+color can be run simultaneously since their restoring supports
+are disjoint. After all restorations apply local left inverses
+of the dilations. Increasing $M'$ absorbs the number of steps
+and proves the recovery assertion.
+\hfill$\square$
+
+\section{Replacing a measured grid by unitaries in each branch}
+\label{sec:gridunit}
+
+For measurements with a single Kraus matrix per recorded outcome
+one can avoid the environments just used. This gives a reduction
+in the mixture model. The gates in this reduction act on large
+regions, and we keep their size explicit. In particular a depth
+bound in nearest-neighbor gates does not follow just by counting
+these layers.
+
+Let $\xi$ be either of the two input states in the preceding section.
+On each selected cell fix an instrument with Kraus matrices
+$K_{i,x}$, one per outcome, of full row rank, taking the cell to
+some specified subset of its sites. A choice of identification with
+a subspace, followed by zero padding, works as well when the output
+dimension is not a power of $q$. In particular, rank-one measurements
+may remove all the sites of a cell. Write
+\[
+      K_{\mathbf x}=\bigotimes_i K_{i,x_i},\qquad
+      p_{\mathbf x}\xi_{\mathbf x}
+                  = K_{\mathbf x}\xi K_{\mathbf x}^\dagger .
+\]
+The branches on the right contain just the quantum output, with
+the classical label held separately. We take at most
+$q^{b_* L^2}$ outcomes per cell. The instruments are fixed, while
+the subsequent unitaries may depend on the entire label.
+
+\begin{theorem}[Branchwise reversal]\label{thm:gridunit}
+With the spacing, size regime and adjustable constants of
+Theorem~\ref{thm:gridCMI}, there are unitaries $W_{\mathbf x}$
+composed of a bounded number of layers on disjoint regions of
+diameter $O(m)$ such that
+\begin{equation}\label{eq:gridunit}
+ \left\|\xi-
+  \sum_{\mathbf x}p_{\mathbf x}
+      W_{\mathbf x}(\xi_{\mathbf x}\otimes
+        |0\rangle\langle0|_{\rm removed}) W_{\mathbf x}^\dagger
+                  \right\|_1\le e^{-M E}.
+\end{equation}
+No additional sites or final partial traces are used.
+\end{theorem}
+
+\begin{proof}
+We give the local step. Let $\tau$ be a state on $A B C$, with a
+single-Kraus-per-outcome instrument $K_x$ on $A$ and outputs $A'$.
+Here $A$ is one cell, $B$ its nearby available systems and $C$ the
+rest. Use faithful states on their supports and use full output
+ranges. Write $p_x\tau_x=K_x\tau K_x^\dagger$. Put
+$\alpha=1/2+iu$. There are exact isometries, acting on the whole
+remaining system,
+\[
+    J_x=\tau^\alpha K_x^\dagger (p_x\tau_x)^{-\alpha}.
+\]
+Their isometry identity uses $\alpha+\bar\alpha=1$, and
+\[
+                 \sum_x p_x J_x\tau_x J_x^\dagger=\tau .
+\]
+Use $J_{x,B}$ for the same expression constructed using only
+the $AB$ marginal, extended by identity on $C$.
+We claim that
+\begin{equation}\label{eq:localrotate}
+ \int\sum_x p_x \|(J_x-J_{x,B})\sqrt{\tau_x}\|_2^2
+       \,\dd\lambda(u)\le 4 I(A:C|B)_\tau ,
+ \qquad \dd\lambda(u)=\tfrac\pi2\operatorname{sech}^2(\pi u)\dd u .
+\end{equation}
+
+Use \eqref{eq:MLtwo} with the extension of $C$ on the mirror
+side. In matrix form put
+\[
+ T_B=(\tau_B^{-\alpha}\otimes\Id_C)\tau_{BC}^\alpha.
+\]
+Then the integral of
+$\|\tau^\alpha-(\tau_{AB}^\alpha\otimes\Id_C)T_B\|_2^2$
+is at most $I(A:C|B)_\tau$. Right multiply by $K_x^\dagger$
+and sum squared norms. This preserves the bound by completeness
+of the Kraus matrices. The multiplier $T_B$ commutes through
+the rectangular $K_x^\dagger$. Similarly apply the estimate to
+the output with the label retained, with the label and $A'$
+as the new left end. Its $BC$ marginal is unchanged and the
+conditional information is at most the original one. Block by
+block, the second estimate integrates the sum of
+\[
+  \|(p_x\tau_x)^\alpha-
+                  ((p_x(\tau_x)_{A'B})^\alpha\otimes\Id_C) T_B\|_2^2 .
+\]
+Multiply each of these differences on the left by $J_{x,B}$.
+Subtract the two approximations, using
+$J_{x,B}(p_x(\tau_x)_{A'B})^\alpha=\tau_{AB}^\alpha K_x^\dagger$.
+The squared triangle inequality yields \eqref{eq:localrotate}.
+Indeed $J_x (p_x\tau_x)^\alpha=\tau^\alpha K_x^\dagger$ and
+right multiplication by a unitary removes the extra phases.
+
+Choose a global ordering of cells as for parallel recovery.
+At each step in the forward order, condition on all earlier
+labels. Their probability-weighted mean conditional information
+for the current cell versus all sites at distance beyond $20m$,
+conditioned on the remaining quantum systems nearby, is at most
+$e^{-M' E}$ by \eqref{eq:gridCMI}. For this application retain the
+earlier labels as outputs of the earlier channels. Put the nearby
+labels in the conditioning system, move the distant labels from
+the distant end into the conditioning system by the chain rule,
+and use the classical conditioning formula. Unoperated cells
+can be treated as having identity channel. We can therefore
+choose $u$ at this step, separately for each earlier history,
+so that the mean squared error in \eqref{eq:localrotate} is at
+most $4e^{-M'E}$. For each history the isometry $J_{x,B}$ can
+be completed to a unitary on the original nearby systems using
+the removed cell sites in their zero state. No other removed sites
+are needed.
+
+Run these isometries in reverse order from the fully measured
+branches. At a given step their replacement of the exact isometries
+costs at most $4e^{-M'E/2}$ in mean trace norm, by
+Cauchy--Schwarz and the trace-norm bound on the difference of
+purifications. The exact averaged step returns the pre-instrument
+state at each earlier history. Thus errors add by contractivity,
+even though the input at an individual label need not be close to
+the state before that label. Use boxes with disjoint $22m$
+neighborhoods in each color, still a bounded number of colors.
+The classical record is available before the circuits are run.
+Consequently the unitaries within one box form one operation and
+different boxes of a color run in parallel. Summing the errors
+and increasing $M'$ proves \eqref{eq:gridunit}.
+\end{proof}
+
+Taking rank-one instruments on the entire grid gives conditional
+states on disjoint tiles. They can still be correlated across
+the tiles. Two quantitative questions remain even in this
+specialization. One is the choice of instruments to control those
+conditional states. The other is the cost of implementing the
+resulting large unitaries in the gate set of the question.

@@ -1,0 +1,705 @@
+\section{A finer comparison at the crossing}\label{sec:adaptive}
+
+In this section we improve the length in
+Theorem~\ref{thm:crossing} for a strip of fixed physical width.
+There are two accuracy requirements. The estimate across a
+fully retained buffer must be exponentially good in $E$. In
+contrast, in \eqref{eq:crossproj}--\eqref{eq:crossclip} one
+may change the metric by a constant factor in positive order.
+This permits the use of much smaller cells near one passage of
+the strip. We give the construction and its locality checks.
+
+\begin{theorem}[Fixed-width processing]\label{thm:thinline}
+Fix $q,R,\theta,M$ and a positive integer $k$.
+For $E=\log(L/\epsilon)$ sufficiently large set
+\begin{equation}\label{eq:tinyscales}
+\begin{gathered}
+ s=\lceil K_s E/\log E\rceil,\quad h=\lceil K_h E\rceil,\\
+ b=\lceil K_b\log E/\log\log E\rceil,\quad
+ h'=\lceil K' \log E\rceil,\\
+ \ell_E=h'\exp\!\big[-c_*\sqrt{\log(h'/b)}\big],\qquad
+ m_*=\lceil E^2 e^{C_* \ell_E}\rceil .
+\end{gathered}
+\end{equation}
+Here $c_*>0$ is sufficiently small and $C_*$ sufficiently large.
+In particular $m_*=E^{2+o(1)}$. Constants can be chosen so that
+the following holds. Let $F$
+consist of at most $k$ horizontal rows of \emph{sites}. There
+is a unitary $U_F$ made of a bounded number of layers of gates
+of diameter $O(s)$ along $F$ such that the state $U_F\rho U_F^\dagger$
+obeys \eqref{eq:crossing} after arbitrary separate one-site
+channels on $F$. Here the two gaps between the vertical bands
+are required to be at least $m_*$. The unitary depends on $H$,
+the set $F$ and the grid, and is independent of the channels
+and the bands. The same conclusion holds exchanging directions.
+\end{theorem}
+
+We also prove the version with the $1$-Lipschitz function $f$
+of Section~\ref{sec:crossing}, when $F$ consists of a bounded number
+of horizontal or vertical lines, including intersections, and
+\begin{equation}\label{eq:thinlevels}
+    |\{z\in F:|f(z)-u|\le d\}|\le C_f(1+d)
+          \qquad (1\le d\le\ell)
+\end{equation}
+at each interval midpoint $u$. Use $\ell=K E$ and at least
+$E e^{C_4\ell_E}$ intervals, with fixed sufficiently large $K,C_4$.
+Use the left and right end conventions there with margins $O(s)$.
+The stated band version follows using horizontal distance in both
+gaps, with the interval range limited by the nearer end of the
+opposite band. The radial version for the grid below will use
+graph distance. For subsets of lines use the same level-count
+condition on the full containing lines. Constants can depend on $C_f$.
+
+\subsection{The reference on the whole lattice}
+
+Use the $h,s$ grid of Section~\ref{sec:univ}, subdividing the
+$s$-cells further into rectangles of sides in $[b,2b]$.
+When we refer to a size $a$ cell on this grid its sides are
+in $[a,2a]$. Let $G=\Lambda_L\setminus F$. Start with the
+individual $s$-cell Hamiltonians on $G$, and identity square
+roots on $F$. Add all missing interactions on $G$ by the two
+stages of Section~\ref{sec:reversible}. Finally add all interactions
+meeting $F$. In every round use an $s$-cell coloring, subdividing
+each color further by the $b$-cell colors of the anchors. Both
+colorings have bounded size, using the disjointness rule of
+Section~\ref{sec:reversible}. Fix all choices even when some
+terms vanish. Use the generator restriction to anchor balls of
+radius $\lfloor s/100\rfloor$ on both sides. Denote the two
+unitaries by $U_G,U_F$ and the two right products by $V_G,V_F$
+in this order, using the evolution convention of \eqref{eq:gauss}.
+In particular $U_F$ uses just the path from the full Hamiltonian
+on $G$ to the original full Hamiltonian.
+
+Let $S_{\cG}$ denote the product of isolated $s$-cell square
+roots on $G$, with identity on $F$. Put
+\[
+       L_0=S_{\cG} V_G V_F,\qquad
+       \nu_0=L_0L_0^\dagger/\tr L_0L_0^\dagger .
+\]
+For any required fixed $M_0$ we have
+\begin{equation}\label{eq:largeaccurate}
+ \|\nu_0-U_G U_F\rho U_F^\dagger U_G^\dagger\|_1\le e^{-M_0 E}.
+\end{equation}
+Indeed the last stage has at most $C h$ total anchor strength
+per $h$-box, like the second stage, since there are boundedly many
+lines. Its gates and their inverses have norm at most $e^{C s}$.
+The proof of Lemma~\ref{lem:prefix} applies with these additional
+rounds, including in the estimate for propagation of earlier errors.
+The subdivisions of the colors increase the number of rounds only
+by an absolute factor. The same proof allows a mask of missing
+sites in $G$. In particular \eqref{eq:crossfull} holds for $\nu_0$
+with any required fixed exponent, by \eqref{eq:largeaccurate},
+strict unitary cones and the full-partition estimate of
+Section~\ref{sec:interface}.
+
+Two further conventions will be used. In the support arguments
+on the whole lattice one can group the $F$ sites in each
+$s$-cell with the $G$ sites there. In the one-cell comparison
+\eqref{eq:onepositive} any such site of $F$ can instead be
+taken separately, since its square root is identity. Gates incident
+to it have the same cone and norm bounds. This comparison, with
+$e^{-M_0 E}$ error after telescoping, applies to $\nu_0$ at
+separation at least $6h$, discarding whole $G$ parts of $s$-cells
+or individual $F$ sites. Indeed the sign proof uses only the
+local square comparison and path estimates, which hold unchanged
+with the last stage added. Take seams following $s$-cell lines.
+
+\subsection{A line estimate for the nonunitary layers}
+
+We detail an estimate that will allow a local alteration of the
+right product. It will also be used to compare matrix signs in
+the part of the lattice where the cell size changes. Say that
+an operator anchored at $z$ has a decomposition with all exponential
+moments if it is a sum of terms $D_r$ on $z[r]$ with
+\[
+             \sum_{r\ge0} e^{a r}\|D_r\|\le C_a
+                                  \quad\text{for each fixed }a>0 .
+\]
+The same definition is used with uniform bounds on the summands
+over an evolution parameter. The cardinality of the exterior
+Hilbert space is immaterial.
+
+Each restricted contribution to a generator has such a decomposition,
+with an extra factor $\|v_X\|$ in the bound, by successive
+differences of restriction radii. For every fixed $a$ use the
+real-time Lieb--Robinson estimate with a sufficiently large fixed
+spatial exponent, integrated against the doubly exponential
+kernels in \eqref{eq:gauss}. This works also for intermediate
+restrictions or their interpolation. In particular, the difference
+of restrictions to radii $\lfloor b/100\rfloor$ and
+$\lfloor s/100\rfloor$ has weighted sum at most
+$C_a e^{-c b\log b}\|v_X\|$ for large $b$. Use
+$\lambda=c_R\log r$ and times up to $\sqrt r$ at each radius $r$
+as in \eqref{eq:smulti}.
+
+The parameter derivative when varying one coupling at $z_0$
+also has all exponential moments about $z_0$, after summing over
+generator anchors. For clarity, the term differentiating the
+evolved operator itself has the preceding bound. The derivative
+of an evolution, by Duhamel, is an integral of a commutator with
+the varied interaction at an intermediate time. This gives
+$C_a e^{-a\dist(z,z_0)}\|v_X\|$ after time integration, for any
+fixed $a$, with the range offsets absorbed. For the successive
+differences at radius $r$ there is also a bound
+$C_a e^{-a r}\|v_X\|$ when $\dist(z,z_0)\le r/3$.
+Indeed restrict both evolutions of the commutator to the smaller
+ball, using the real-time estimate from each of the two anchors,
+which have clearance at least $r/2-O(R)$. For the other anchors
+use the first bound. A contribution with nonzero derivative has
+$\dist(z,z_0)\le r+O(R)$; summing the polynomial counts and
+increasing the spatial exponent proves the assertion. This proof
+uses finite range and bounded strength throughout the path.
+
+Consider a bounded time evolution from such generators with
+anchors of bounded total strength per value of $x+y$ modulo $L$.
+For an operator $P$ on $z[r_0]$, conjugation by the propagator
+or its inverse admits an expansion into $P_j$ on $z[r_0+j]$ with
+\begin{equation}\label{eq:lineAraki}
+                 \sum_{j\ge0}e^{a j}\|P_j\|
+                  \le C_a e^{C_a r_0}\|P\| .
+\end{equation}
+This is a version of the one-dimensional imaginary-time estimate
+\cite{Araki}. In the ordered nested commutator expansion, an
+occurrence of radius $r$ adds at most $2r+O(1)$ to the reach
+in the original lattice and has projection contained in an interval
+of length $2r+O(1)$ in $x+y$. Charge the weight
+$e^{a(2r+C)}$ to each such occurrence. Track the interval reached
+in the projected coordinate, allowing a circle or a lift until
+the whole circle is reached. If the interval currently has length
+$l$, all nonextending steps have summed cost at most $C_a l$.
+An extending step has at most $C(r+1)$ possible anchor coordinates
+for its given radius. Write $g_r$ for the weighted bound per
+coordinate at this radius, including the commutator norm factor.
+It still has all exponential moments. For $n$ extending steps of
+radii $r_1,\dots,r_n$ the maximal interval length is at most
+$C(1+r_0+\sum_i(1+r_i))$. Sum over the other occurrences first.
+The ordered simplex volumes and the interleavings of $p$ other
+occurrences give at most $C^{n+p}/(n!p!)$. Thus the entire sum,
+apart from $\|P\|$, is bounded by
+\[
+ e^{C_a(1+r_0)}
+     \sum_{n\ge0}\frac1{n!}\left(
+          \sum_r C(r+1)g_r e^{C_a(1+r)}\right)^n .
+\]
+This proves \eqref{eq:lineAraki}. For a bounded succession of
+these conjugations one increases the earlier moment exponents
+to absorb the later $C_a r_0$.
+
+In an $s$-round only a bounded number of $s$-cells meet the cone
+of an operator initially contained in a bounded number of adjacent
+$s$-cells. Inside these cells the relevant anchors are on, or
+within $O(R)$ of, a bounded number of horizontal and vertical
+lines. The same statement holds in a $b$-round for an operator
+in a bounded number of $b$-cells. Thus \eqref{eq:lineAraki}
+applies to each of the required conjugations. This argument uses
+the projected coordinate only to count the expansion. The moments
+charge for the full lattice distance, including motion along a
+diagonal. In particular a derivative summand in $V^{-1}\dot V$
+for a product of these layers has all exponential moments about
+the varied coupling, provided the smaller cells are used first.
+Indeed in the small-cell stages it has a bounded cone in those
+cells, and it subsequently passes through a bounded cone in the
+larger grid. This includes partial rounds by the integral formula
+for a logarithmic derivative. An $s$-round with the smaller
+restriction radius used at some anchors still has the same bound
+using the $s$-cell lines.
+
+\subsection{Changing the right factors locally}
+
+Choose a union $\Omega$ of $s$-cells of polynomial size in $E$,
+with degree of the polynomial fixed. In the eventual application
+$|\Omega|\le C E^3$ in sites. We will use a new state only to
+compare weighted norms. All the unitaries changing coordinates
+within $\Omega$ act only on its $G$ sites.
+
+Within each $s$-cell of $\Omega$ use isolated $b$-cell square
+roots on $G$, adding the remaining interactions internal to
+that $s$-cell by $b$-color rounds. Use the full exact left
+unitary $U_{\rm in}$ of these rounds. It is a product over the
+original $s$-cells. On the right use radius $\lfloor b/100\rfloor$
+in the internal rounds. Also change the generator restriction
+radius on the right in $V_G,V_F$ from $\lfloor s/100\rfloor$
+to $\lfloor b/100\rfloor$ for all anchors in $\Omega$.
+Do not change the original color schedules of these latter
+products. Write
+\begin{equation}\label{eq:newmodel}
+ L_1=S_{\rm new} V,\qquad V=V_{\rm in} V_G^{(1)} V_F^{(1)},\qquad
+                   \nu_1=L_1 L_1^\dagger/\tr L_1 L_1^\dagger .
+\end{equation}
+Here $S_{\rm new}$ uses the $b$-cells in $\Omega$, the original
+$s$-cells elsewhere, and identity on $F$ throughout.
+The layers of $V$ have a strict $Cs$ cone everywhere. At distance
+greater than $C_5 s$ from $\Omega^c$ their cone has radius $C b$.
+Indeed the secondary coloring applies in every outer round,
+and all gates there can be grouped on the $b$-cells, of norm
+and inverse norm at most $e^{C b}$. We have, for sufficiently
+large fixed $K_b$,
+\begin{equation}\label{eq:changingmetric}
+    \tfrac12 U_{\rm in}\nu_0 U_{\rm in}^\dagger
+     \ \preceq\ \nu_1\ \preceq\ 2 U_{\rm in}\nu_0 U_{\rm in}^\dagger .
+\end{equation}
+
+Here is a proof of the relative estimate, including why the
+larger gates do not cost $e^{C s}$ for the small errors.
+In the added internal rounds use the proof of \eqref{eq:smulti}
+in each $s$-cell with $b$ in place of $s$. There are only
+$\poly(E)$ labels and $b$-cells, and
+$\exp(\sqrt b)$ eventually dominates every fixed power of $E$.
+For an error contribution at anchor $z$, its projection to a
+set $\mathcal J$ of $j$ active $b$-cells has norm at most
+\[
+                   C e^{-c b\log b (1+j)} .
+\]
+The change from normalized partial trace to restriction of
+the Hamiltonian has the same bound after adjusting $c$ since
+the extra term is on a bounded number of cells. For nonempty
+$\mathcal J$ let $r_0$ be the greatest distance from $z$ to
+a cell in $\mathcal J$, measuring distance to the nearest site
+of that cell. For empty $\mathcal J$ use zero. The ordinary
+single-anchor estimate also bounds this norm by
+$C_a 2^j e^{-a r_0}$ for each fixed $a$, since a piece localized
+strictly inside the farthest distance is killed by that cell's
+projection. Use the geometric mean of these two bounds.
+Conjugation through any remaining internal truncated rounds
+costs $e^{C b j}$ by the cone bound. The support stays in the
+original $s$-cell and within $r_0+C b$ of the anchor. Thus the
+conjugated sum has exponentially weighted norm at most
+$E^{-D}$ for any required fixed spatial exponent and any
+required fixed $D$, choosing $K_b$ sufficiently large. Indeed
+the factor $\poly(E)^j$ in the sum is absorbed by
+$e^{-c' b\log b (1+j)}$ since $b\log b\ge (K_b/2)\log E$
+eventually.
+
+The remaining rounds use the $s$ grid. For the preceding
+summands, \eqref{eq:lineAraki} now costs at most a fixed
+exponential in $r_0+C b$ and a constant factor, absorbed by
+the spatial exponent just allowed. For errors in the outer
+rounds themselves, the change in a generator at one anchor
+has all the required exponential moments with prefactor
+$C_a e^{-c b\log b}$ and lies within one $s$ patch.
+Use \eqref{eq:lineAraki} again. The estimates include any
+remaining fraction of the current round. Only $\poly(E)$
+changed anchors enter. Apply the reversed-generator argument
+of \eqref{eq:relativeT} to the entire ordered product. Its
+exact comparison here uses the untruncated internal right
+product followed by the \emph{original truncated} $V_G V_F$.
+Hence $L_1=U_{\rm in}L_0(\Id+R_1)$ with $\|R_1\|\le E^{-D}$
+for any required fixed $D$. Taking positive products and
+normalizing proves \eqref{eq:changingmetric}.
+
+\subsection{The sign estimate where the cell size changes}
+
+The following details ensure that a small clearance on one part
+of a seam can be used even if that seam also passes through the
+change in cell size. Let $D,T$ be the left and right supports
+of a sign test as in Section~\ref{sec:positive}. Use a seam
+along the new cell lines, and assume the following clearances.
+Here $B$ is a sufficiently large constant.
+\begin{itemize}
+\item Outside $\Omega[10h]$ use clearance at least $h$ and
+$w_e=h$.
+\item Within $\Omega[10h]$ use $w_e=\min(h',\dist(e,D\cup T))$
+and suppose $w_e\ge B b$.
+\item Any of the latter seam edges with $\dist(e,D\cup T)<C_6s$
+lies at distance at least $10C_6s$ inside $\Omega$. The fixed
+$C_6$ can be taken arbitrarily large relative to all cone constants.
+\end{itemize}
+For the sign of $L_1^\dagger(T_\ell\otimes S_r)L_1$ with invertible
+Hermitian $T_\ell$ on $D$ and positive definite $S_r$ on $T$,
+the disconnected sign is again on the left only, and
+\begin{equation}\label{eq:adaptivesign}
+       \|Z-Z^0\|\le C\sum_{e\in\Gamma}e^{-c w_e}.
+\end{equation}
+
+For edges outside $\Omega[10h]$ the earlier proof applies directly.
+The local square can be taken wholly outside the change, and at
+each step of the interpolation all the generators there use the
+large grid. Consider an edge in the enlarged region. First take a
+test $P$ of norm one in a ball of radius $c_0 w_e$ about that
+edge for a sufficiently small constant $c_0$. Choose a square $Q$
+of radius about $w_e/10$ centered there with boundaries on the
+uniform auxiliary $b$-grid. It can cut unrefined $s$-cells.
+For $w=w_e$ its perimeter is $O(w)$ and both the test-to-perimeter
+and perimeter-to-operation distances are at least $c_1 w$.
+Use the unnormalized cell roots throughout. Remove interactions
+meeting both $Q$ and its complement and denote the changed
+products by a superscript $0$ locally in this argument. We obtain
+\begin{equation}\label{eq:cutnew}
+ L_1=U_\partial^\dagger(L_{1,Q}^0\otimes L_{1,Q^c}^0)\,G_\partial,
+ \qquad G_\partial=(V^0)^{-1} T_\partial V .
+\end{equation}
+Indeed, whenever the perimeter cuts a square-root cell, it is
+an unrefined $s$-cell. Use the exact flow \eqref{eq:gauss}
+\emph{inside} that cell to put back its internal terms crossing
+this perimeter. This gives $U_\partial S_{\rm new}
+ =S_{\rm new}^0 T_\partial$. If there are no such cuts use identities.
+All changed supports, including the support of $U_\partial$, are
+disjoint from $D,T$ by the clearance assumptions. More explicitly
+in the interior everything changes within $C b$ of the perimeter.
+When a larger cone is needed the clearance from the original edge
+is at least $C_6s$, and the changed supports are within $Cs$
+of that edge.
+
+We check that the same strip argument applies even though the
+ratio in \eqref{eq:cutnew} may reach the test.
+First, for a fixed $C_7$,
+\begin{equation}\label{eq:cutnewsize}
+       \|G_\partial\|+\|G_\partial^{-1}\|\le e^{C_7 w}.
+\end{equation}
+Moreover, replacing $G_\partial$ by an invertible supported
+within $c_1 w/4$ of the perimeter costs at most $e^{-D_1 w}$
+in norm, also on its inverse, for any required fixed $D_1$,
+for sufficiently large $E$. To verify these assertions, write
+the ratio as the product of $(V^0)^{-1}T_\partial V^0$ and
+$(V^0)^{-1}V$. The first is generated by the $O(w)$ perimeter
+contributions conjugated through $V^0$. Before conjugation they
+are confined to unrefined $s$-cells, so they commute with
+$V_{\rm in}^0$. They retain all exponential moments after the
+other conjugations by \eqref{eq:lineAraki}. The second ratio
+is generated along the path scaling the perimeter interactions.
+Its generators have all exponential moments by the derivative
+argument above, again with $O(w)$ terms. Thus the total norms of
+the generators are $O(w)$ and their truncation to this belt
+costs $C_a w e^{-a c_1w/4}$ for any fixed $a$. Duhamel's formula
+with $a$ sufficiently large proves both assertions. No estimate
+on the inverse of the entire circuit is involved.
+
+For this square we also have
+\begin{equation}\label{eq:smalllog}
+       \|\log[(L_{1,Q}^0)^\dagger L_{1,Q}^0]+H_Q\|
+                                                    \le e^{-D_2 w}
+\end{equation}
+for any required fixed $D_2$, by increasing $K_b$ after $K'$.
+In fact the square has $O((h')^2)$ sites and the internal
+$b$-round errors satisfy the same multiple-collar proof just
+given, now with bound $e^{-c b\log b}$ after summing in the
+square. Subsequent rounds in this square have total strength
+$O(w)$ because only a bounded number of $s$-grid lines and of
+the lines in $F$ meet the square. For these rounds a large
+restriction ball already contains the whole square, as
+$h'=o(s)$, and the smaller restriction errors cost at most
+$C w e^{-c b\log b}$. Thus the total right error after removing
+a unitary on the left is bounded by
+$C e^{C w-c b\log b}$. This argument uses only the original
+schedule restricted to the square, which factors exactly when
+the perimeter interactions vanish. Pass to the logarithm as
+in \eqref{eq:signQ}, with polynomial loss in $w$. This proves
+\eqref{eq:smalllog} since $w\le K'\log E+1$.
+
+With the same $D(z),D_-(z)$ as in Section~\ref{sec:sign}, now
+using $G_\partial$ for $G$, the two boundary formulas hold
+exactly. For $|t|\le c_2 w$ the local test evolved in $Q$
+misses the perimeter belt to error $e^{-(2C_7+3)w}$, using
+\eqref{eq:smalllog} and the real-time estimate as in
+\eqref{eq:signQ}. By \eqref{eq:cutnewsize} and the localized
+ratio approximation, both conjugations of this evolved test in
+the boundary formulas change it by at most $C e^{-2w}$.
+Consequently the same antiperiodic boundary estimate and contour
+integral apply. For the last step to $z=0$, note that the
+support of $G_\partial^{-1}P G_\partial$ and its enlargement
+by the circuit cone still avoid $D,T$. The same holds when
+$P$ is replaced by an operator on $Q$. Conjugation of these
+operators by the signed test matrix $M$ or its inverse costs
+at most $e^{C(w+b)^2}$ in the interior and $e^{C s^2}$ when
+a large cone is needed. This follows by cancellation through
+the layers, counting at most the area in sites for cell roots
+and incident bounded-strength terms. In the latter case
+$w=h'$ and $s^2\le E^2$ for large $E$. The small imaginary
+step in the proof of \eqref{eq:sgntest} can therefore be taken
+to be $\delta=e^{-C_8 w}$, for a sufficiently large fixed
+$C_8$. The bound via three-lines costs a polynomial in $w+b$
+in the interior or a polynomial in $E$ in the latter case,
+times $e^{2 C_7 w}\delta$. Finally $D(0)$ differs from $P$
+by at most $C e^{-2w}$ by the perimeter localization.
+This proves $\|[Z,P]\|\le C e^{-c w}$.
+
+For the derivative along the original seam use the summands
+of $V^{-1}\dot V$ assigned to each varied coupling. Inside the
+enlargement their terms outside radius $c_0 w$ have arbitrarily
+fast fixed exponential decay as a sum of norms, and have strict
+support within $C b$ of the edge in the interior or $C s$
+otherwise. For these tails use the trivial opposite-sign block
+bound and the small-time commutator bound with $\log|M|$ coming
+from the same conjugation estimate. The sine integral costs
+at most $C(1+\log(2+w+b))$ or $C(1+\log(2+s))$ per unit
+norm, respectively. For the other terms use the just proved
+commutator estimate and the opposite-sign formula of
+Section~\ref{sec:sign}. In the second regime $w=h'$ so
+$\log(2+s)=O(w)$. In both cases the result per varied coupling
+is $C e^{-c w}$ after reducing $c$. Only boundedly many local
+interaction labels need be assigned to each seam edge since
+the range is fixed. The path does not change a square-root cell
+because the actual seam follows the new cell lines. Integration
+gives \eqref{eq:adaptivesign}.
+
+\input{harmonic}
+
+\subsection{The geometry for one interval}
+
+Return to the proof of \eqref{eq:stepclaim}. Use $\nu_0$,
+and let $H$ consist of the sites of $F$ in the current interval,
+with $\ell$ a sufficiently large fixed multiple of $h$. Sites
+not requiring a change can have identity channel. Put $J_0$
+equal to the sites of $H$ with $|f-u|<B_1 b$, and take $H_l,H_r$
+to either side. In particular $|J_0|\le C(1+B_1 b)$ in sites.
+Choose $\Omega$ to be the $s$-cells meeting the $1000h$
+neighborhood of
+\[
+               \{z\in F:|f(z)-u|\le1000h\}.
+\]
+Use $\ell>10^5h$, increasing it further if needed. Thus $\Omega$
+has at most $C E^3$ sites by \eqref{eq:thinlevels}. Its $G$ sites
+are in the untouched conditioning system, disjoint from $X_0$.
+One can ignore an empty $\Omega$. Keep $a$ on the left, and
+allow the original end regions off the active part of $F$.
+In particular unprocessed sites of $F$ at either end can be
+assigned to that end. All $G$ sites of the right end may be
+rounded outwards to whole original cells.
+
+The input and output pairs in the variational argument can be
+conjugated by $U_{\rm in}$, with the same conjugation of $X_1$.
+The operator $X_0$ is unchanged. In the two squared norms
+defining $r_t^2$ and in all comparisons of squared distances
+between trial matrices, the weights can then be replaced by
+those from $\nu_1$ at cost at most a factor two in each
+direction. This follows from \eqref{eq:changingmetric}, including
+after any of the CP maps used to obtain the weights. We do
+\emph{not} compare logarithms or maximizers by perturbing the
+density matrices. The original $X_1$ (in the new coordinates)
+and $X_0$ stay fixed during this argument.
+
+For the support proof of \eqref{eq:crossproj} take the left part
+through $f=u-\ell/4$ and $H_l$ as before. In enlarging this
+union to $S_0$ use the actual cone of conjugation by $\nu_1$.
+It is contained in a $Cs$ collar, and near the middle crossings
+in a $C b$ collar. To verify the identity used there for such
+an enlargement, it suffices to check conjugation of single-site
+operators since they generate the algebra of the union. The
+partial-trace proof of \eqref{eq:bsidentity} then applies.
+Define $P_0=S_0\setminus J_0$ and $T_0=H_r\cup Q$ in original
+coordinates. In support rounding use the following units:
+individual sites of $F$, the $G$ parts of $b$-cells more than
+$200h$ inside $\Omega$, and the $G$ parts of $s$-cells elsewhere.
+For this rule take the decision to subdivide on each whole
+$s$-cell, requiring the whole cell to meet the depth condition.
+Ignore empty parts. Round $S_0$ outwards in these units. The
+right-end group and $H_r$ still miss $S_0$ by taking $B_1$ large.
+
+For precision, when a pair of units of $P_0,T_0$ is at distance
+at most $100h$, the latter unit is in $H_r$ and the former
+is within $C b$ of $H_l$. Indeed the original left through
+$f=u-\ell/4$ is too far from the right. The whole $Cs$-enlarged
+$H_l$ is too far from $Q$. The only possible close pairs therefore
+come from sites of $F$ at $f$-distance at most $100h+Cs$ from
+$u$, well inside $\Omega$, so the small cone and small rounding
+apply. In particular $\dist(P_0,T_0)\ge 4 B_2 b$ for any
+required fixed $B_2$ by taking $B_1$ large enough.
+
+Use the intermediate region $P_1$ consisting of units $i$ outside
+$J_0$ satisfying
+\[
+     \dist(i,P_0)<8h,\qquad
+                      \dist(i,P_0)\le\dist(i,T_0).
+\]
+Let $T_1$ be the rest outside $P_1\cup J_0$.
+The two pairs $(P,T)=(P_0,T_1),(P_1,T_0)$ obey
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\dist(P,T)\ge B_2 b$;
+\item all pairs of units at distance below $7h$ are well
+inside $\Omega$, at depth at least $300h$, with at most
+$\poly(E)$ such units;
+\item all pairs of units at distance below $7h'$ are within
+$C h'$ of $\{z\in F:|f(z)-u|\le C h'\}$, so there are at
+most $\poly(\log E)$ such units.
+\end{enumerate}
+Indeed a close pair at distance $d<7h$ for either new pair
+forces a pair for $P_0,T_0$ at distance at most $2d+Cs$,
+by the defining inequalities for $P_1$. The preceding observation
+then permits $2d+C b$ in place of $2d+Cs$, giving all the claims
+by \eqref{eq:thinlevels}. This choice of $P_1$ is useful when
+$H_r$ is long. Only its very beginning can give the shortest
+clearances.
+
+\subsection{Three passes for positive tests}
+
+We claim that for either pair and $\mu$ obtained by any CP
+operation on $P$ from $\nu_1$,
+\begin{equation}\label{eq:threepasses}
+              p_{\tr_T\mu}(H_*)\le C p_\mu(H_*)
+\end{equation}
+for every test on $P$, including left auxiliaries. Use three
+passes as follows.
+
+First discard the part at distance at least $7h$, grouping
+together all $G$ units in a single original $s$-cell and
+discarding such a group at this step only if it is entirely in
+$T$ and at the indicated distance. Treat $F$ sites individually.
+Here use \eqref{eq:changingmetric} and the large-grid positive
+comparison following \eqref{eq:largeaccurate}. To justify this
+transfer, $U_{\rm in}$ preserves the division into removed and
+remaining systems for this first step. On the latter systems
+the rotations of cells meeting $P$ can be included in the left
+operation, enlarging its input support by at most $Cs$. Other
+rotations on retained cells away from the operation and test
+do not affect $p$, by unitary invariance. The clearance for the
+large-grid estimate is thus at least $6h$. Monotonicity of $p$
+in positive order gives the first pass with a constant factor.
+
+The units left to discard are polynomially many and are all
+deep inside $\Omega$. For the grouping proviso, a partially
+discardable $G$ group is either close to $P$, in the subdivided
+part of $\Omega$, or near $J_0$; $J_0$ itself consists of
+$F$ sites. More explicitly, if a group is split by $P,T$,
+a $G$ unit in neither set is also possible for
+$(P_0,T_1)$ or $(P_1,T_0)$. But any split group is by definition
+subdivided and hence more than $200h$ inside $\Omega$.
+An unsplit group left over by distance is covered by (b) up
+to its cell diameter. For the next pass take all remaining
+units of $T$ at distance at least $7h'$ from $P$.
+For the final pass take the others. The last list has only
+$\poly(\log E)$ members by (c).
+
+For each of these two passes use the sign bound
+\eqref{eq:adaptivesign}, separating $P$ from the union of the
+previously discarded and currently discarded units. A seam
+assigning each new cell to its nearer side suffices. The distances
+at the seam differ by at most $Cs$ and, deep inside $\Omega$,
+by at most $C b$. In particular if either distance is below
+$2h$ then the corresponding pair is at distance below $7h$
+and the edge is deep inside $\Omega$ by (b). Likewise distances
+below $h'$ occur only at $\poly(\log E)$ edges by (c).
+The second pass has no such edges. For the third pass the
+minimum clearance is at least $B_2 b/3$, choosing $B_2$ large.
+This verifies the hypotheses of \eqref{eq:adaptivesign}, also
+when $F$ and $G$ units were counted separately, since the
+positive clearance permits whole new cells at the seam.
+
+For each unit traced in these passes the factorization
+$V=V_0 G_i$ used in \eqref{eq:onepositive} takes place within
+$C b$ of it and costs $e^{C b}$. Its cell square root is one
+product factor of $S_{\rm new}$, using a scalar multiple of
+identity on a site of $F$. Thus the second pass has per-unit
+error parameter bounded by
+\[
+       C e^{C b}\big[L^2 e^{-c h}+\poly(E)e^{-c h'}\big]
+\]
+in \eqref{eq:onepositive}; the third pass adds at most
+$e^{C b}\poly(\log E)e^{-c B_2 b/3}$. Increase $K_h,K'$ to
+absorb the polynomial counts and choose $B_2$ sufficiently
+large. As $b=o(\log E)$, the products of the factors in both
+passes are bounded. This proves \eqref{eq:threepasses}.
+
+\subsection{Order comparison for the middle sites}
+
+There is one remaining cost, that of making $J_0$ independent.
+The proof of \eqref{eq:cellorder} now gives factors $e^{\pm C b}$
+even though $J_0$ can have $C b$ sites. Indeed all those sites
+are on the fixed number of lines in $F$, within $C b$ in
+$f$ of the midpoint. The number of $b$-cells they meet is
+bounded when the lines intersect this band in a bounded number
+of intervals of length $O(b)$, as for the horizontal and radial
+coordinates used here. More generally, any maximal set of these
+sites at mutual distances at least $b$ has bounded size by
+\eqref{eq:thinlevels}: on the full lines the disjoint intervals
+of radius $b/3$ about them lie in the band enlarged by $b$.
+For this last generalization we require $F$ to consist of full
+lines, or the same level count for the full containing lines.
+Use the gates in the $C b$ cone of these sites. The total
+strength is $O(b)$ and the isolated roots on them are identities.
+This proves the order statement by removing gates and comparing
+partial traces. Constants can depend on $B_1$.
+
+\input{shortharmonic}
+
+\subsection{Contraction on the new scales}
+
+Now follow \eqref{eq:crossproj}--\eqref{eq:crossclip} in the
+metric from $\nu_1$. For the clipping step use \eqref{eq:threepasses} and
+the order comparison for $J_0$. For the joint cost use
+\eqref{eq:shortjoint}. The final comparisons of squared distances are
+transferred back by \eqref{eq:changingmetric}. In particular
+the integrand of \eqref{eq:lossquad} for $x_i$, on the central
+range $e^{-K_2 E}\le t\le e^{K_2 E}$, is bounded by
+\[
+ e^{C\ell_E}\left[r_t^2
+                           +C e^{-K_3 E/2}(1+t)/t\right],
+\]
+where $r_t^2$ still refers to the original state $\nu_0$.
+The inverse rotation of the trial matrix is entirely on $B$.
+Integrating and choosing exponents as before proves
+\begin{equation}\label{eq:shortcontraction}
+              x_i\le e^{C\ell_E}(x_{i-1}-x_i)+e^{-M_1 E}.
+\end{equation}
+The geometric sum costs at most $1+e^{C\ell_E}$, so
+$E e^{C_4\ell_E}$ steps suffice for the asserted final accuracy
+when $C_4$ is large enough. Each interval has length $O(E)$.
+This gives the scale in \eqref{eq:tinyscales}.
+
+The choices can be made in the following order. Fix the requested
+error exponent and the larger fixed exponents in the variational
+integral. Choose the large-grid constants $K_h,K_s$ and the
+interval coefficient $K$ to give the needed full-buffer accuracy
+and the geometric clearances, with $K_s$ large enough for the
+large square comparisons. Choose $K'$ for the polynomial counts
+in the enlarged region, then $K_b$ for the relative errors and
+\eqref{eq:smalllog}. The spatial rates in the contour argument
+are independent of these grid coefficients: the bound
+\eqref{eq:cutnewsize} uses only the fixed line counts, strengths
+and layer counts. Choose $B_2,B_1$ then $c_*$ and finally $C_4,C_*$
+sufficiently large. All comparisons using $b\ll h'\ll s\ll h$
+then hold for large $E$.
+
+Use \eqref{eq:largeaccurate} to go back to the actual state,
+with an increased exponent to absorb continuity costs as before.
+Finally undo $U_G$ on $G$ by the end-enlargement argument of
+\eqref{eq:crossfull}. It acts off all processed sites, so it
+commutes with their channels. Only the end clearances need
+change by $O(s)$. This proves Theorem~\ref{thm:thinline}.
+\hfill$\square$
+
+\subsection{Grid consequence in physical width one}
+
+Let $F$ be the union of arbitrary horizontal rows and vertical columns
+of sites with spacings at least $100 m_*$ in each family, and
+$L\ge100m_*$. Define $U_F$ by exactly the same last-stage rule,
+including the two colorings, for all terms meeting $F$.
+The number of colors and the $Cs$ cone are unchanged. Then
+Theorems~\ref{thm:gridCMI} and \ref{thm:gridunit} hold on
+$U_F\rho U_F^\dagger$ with $m_*$ in place of $m$ and
+\emph{one-site} channels and instruments on the selected grid.
+In particular arbitrary rank-one measurements with at most
+$q^{b_* L^2}$ labels per site can be reversed in the mean by
+outcome-dependent unitaries on regions of diameter
+\[
+                  O(m_*)=(\log(L/\epsilon))^{2+o(1)}
+\]
+in a bounded number of layers.
+
+For the proof of \eqref{eq:oneenv} use just the lines that meet
+the $10m_*$ ball about the site under consideration. There are
+at most two. The entire $\ell$-interval construction can be
+made within graph radii $m_*/10$ and $m_*$ about that site,
+since \eqref{eq:thinlevels} holds there on both full lines.
+The central site is treated as an unprocessed site of the left
+end, then its dilation may be applied there. The unitary for
+the full grid differs from the one for the selected lines by
+a final unitary supported outside the $8m_*$ ball. Indeed the
+schedules and data of all gates agree at distance greater
+than $C s$ from the missing lines. Cancel through the bounded
+number of layers. Include that exterior difference in the
+operations on the distant end, taking as distant end all
+sites outside radius $2m_*$ and then reducing to the required
+systems. This proves \eqref{eq:oneenv} at the new scale.
+The full-input estimate follows from the strict cone of
+$U_F$ and Section~\ref{sec:interface}. Both chain-rule arguments
+and the branchwise proof now apply without further changes.
+
+These results do not require a global change of coordinates on
+the complement of the grid. The actual change $U_F$ is supported
+within $C s$ of it. Its generator is a sum of restricted real-time
+integrals as in Section~\ref{sec:compile}; inside each patch its
+unitary can be implemented to accuracy $e^{-D E}$ with
+$\poly(E)$ depth in the gate set of the question, for any fixed
+$D$, by the same quadrature and simulation proof. The unitaries
+in \eqref{eq:gridunit} need a separate synthesis argument. Their
+diameters alone do not give such a cost.

@@ -1,0 +1,178 @@
+\section{When a circuit with discards can be converted}\label{sec:convert}
+
+Here is a sufficient condition for a sublinear depth bound stated in
+terms of an enlarged circuit. The proof addresses two potential losses
+in passing to the gate model in the question. It controls both the
+number of discarded qudits and the accumulation of errors in replacing
+many channels at once.
+
+\begin{theorem}[From a purification circuit to physical gates]\label{thm:convert}
+Suppose a depth-$t$ circuit on $k$ qudits of dimension $q$ per site,
+with gates within sites and between neighbors, starts in a pure product
+state and produces a pure vector $|\Phi\rangle$. Retain one qudit per
+site and trace out the other $k-1$. Suppose the result $\widetilde\rho$
+is within trace distance $\delta\le1/4$ of the Gibbs state $\rho$.
+For $0<\epsilon<1/4$ put
+\[
+      E=\log(L/\epsilon),\qquad u=k(1+t),\qquad
+      l=\left\lceil C_0 e^{C_0\theta}(u+\sqrt E)\right\rceil .
+\]
+If $L\ge 2l$, there is a mixture of the physical circuits of the question
+of depth $\exp(Cu l)$ within trace distance
+\[
+                           C\sqrt\delta+\epsilon
+\]
+of $\rho$. The constants $C,C_0$ depend only on $q,R$.
+\end{theorem}
+
+In particular at fixed temperature and fixed or inverse-polynomial
+precision, $k(1+t)=o(\sqrt{\log L})$ gives $L^{o(1)}$ physical depth
+with the stated precision loss. This hypothesis requires a single
+purification circuit. An arbitrary distribution of such circuits
+using a shared classical input can have low-entropy conditional outputs
+and long-range classical correlations, so the hypothesis is substantive.
+We give a separate sufficient condition for such distributions below.
+
+\subsection{Separating the boundary input}
+
+Partition into boxes of sides in $[l,2l]$. Factor the circuit as a product
+of the within-box circuits $V_i^{\rm full}$, applied after a circuit on the
+boundary belts of width $t+1$ inside the boxes. Indeed let $B_j$ be
+the product of internal layers up to and including layer $j$, ignoring
+all crossing gates. If $X_j$ denotes the crossing gates of layer $j$,
+the boundary circuit has layers $B_{j-1}^\dagger X_j B_{j-1}$ in
+chronological order. This follows by cancellation, since internal and
+crossing gates in one layer have disjoint qudits. The support statement
+follows from the light cones of the crossing gates. One may first absorb
+a general product initialization into an extra one-site layer, with a
+corresponding harmless increase of belt widths.
+
+Each box has at most $C u l$ belt qudits including the extra copies.
+Encode these into the same number of physical sites of the box, possible
+by the choice of $l$. Denote the pure state after the boundary circuit
+on these roots by $|\chi\rangle$. It can be prepared in depth
+$\exp(Cu l)$ on the designated sites with all others initialized to zero.
+For example, conjugate each two-site crossing gate separately by its
+internal prefix. It acts on the two neighboring belts and admits exact
+synthesis in depth $\exp(Cu l)$ including routing. In each original
+layer there are at most $C k l$ crossing gates incident to a box, so
+a scheduling by disjoint pairs of boxes and sequential execution within
+each pair adds only polynomial factors. When $t=0$ there is no boundary
+circuit.
+
+Write $V_i$ for the isometry from the root, adjoining fixed product
+inputs off the belt and applying $V_i^{\rm full}$. Denote its physical
+output by $P_i$ and the remaining output by $Q_i$. Then
+$|\Phi\rangle=(\bigotimes_i V_i)|\chi\rangle$.
+For every rectangle in the binary subdivision of a box used above,
+the entire image of $V_i$ is supported on a subspace of dimension at most
+\[
+                             D=\lceil\exp(C_1 u l)\rceil
+\]
+on that rectangle, including both kinds of output there. Indeed for
+each basis input on the belt the Schmidt rank is multiplied by at most
+$q^2$ per gate crossing the rectangle, with $O(k t l)$ such gates.
+The number of inputs is at most $q^{C u l}$. These bounds use a fixed
+$C_1$ independent of $C_0$. In particular the root dimension is at most
+$D$, and the dimension of $P_i$ is at least $D$ for suitable $C_0$.
+
+\subsection{High spectral weights and simultaneous errors}
+
+Let $M=20(\log D+E)$. Use $\Pi_i$ for the spectral projector of
+$\widetilde\rho_{P_i}$ onto eigenvalues at most $e^{-10M}$, and set
+$p_i=\tr\widetilde\rho_{P_i}(\Id-\Pi_i)$.
+The excluded rank is at most $e^{10M}$.
+By \eqref{eq:minentropy} and the choice of $l$,
+$\norm{\rho_{P_i}}\le e^{-14M}$ after increasing $C_0$.
+Consequently in the target Gibbs state the probability that any
+$\Pi_i$ fails is at most $L^2e^{-4M}$ by the union bound.
+In the circuit output this probability is at most
+$\delta_0=\delta+L^2 e^{-4M}$ by trace distance.
+This uses the approximation to the target just once.
+
+Color the boxes with $O(1)$ colors so that boxes of the same color
+are separated by more than $2t+2$. Their outputs on $P_i Q_i$ are
+jointly product, by the disjoint backward light cones in the original
+circuit. Their roots in $\chi$ are therefore jointly product as well,
+by applying the inverses of the output isometries on their ranges.
+For each color class $I$,
+$\prod_{i\in I}(1-p_i)\ge 1-\delta_0$. Hence
+\begin{equation}\label{eq:failures}
+               \sum_i p_i\le C[-\log(1-\delta_0)]\le C\delta_0 .
+\end{equation}
+
+\subsection{Replacement in each box}
+
+Use one box and omit its index. Project just this box's physical
+system by $\Pi$, and normalize the vector to obtain $|\Phi_*\rangle$.
+Its marginal on $P$ has purity at most $e^{-10M}/(1-p)\le 2e^{-10M}$.
+With $R_0$ the other boxes, the rank on $R_0$ stays at most $D$.
+Apply Lemma~\ref{lem:sparse} with $K=\lceil e^{2M}\rceil$ to $|\Phi_*\rangle$
+in a product basis of $Q$, keeping the measurement vectors including the
+separate zero-weight effects. It gives a joint state on the record and
+$R_0$ within trace norm $C e^{-M/2}$ of the product of its marginals.
+
+For states $\alpha,\gamma$ use the root fidelity
+$f(\alpha,\gamma)=\norm{\sqrt\alpha\sqrt\gamma}_1$ and the Bures
+distance $\sqrt{2-2 f}$. It is contractive, is at most the square root
+of trace-norm difference and obeys the triangle inequality, all by
+the purification characterization and the fidelity inequalities.
+The Bures distance from $|\Phi_*\rangle$ to $|\Phi\rangle$ is at most
+$\sqrt{2p}$. Apply the same measurement to the original $|\Phi\rangle$.
+Let $s_y,\omega^y$ be its probabilities and states on $R_0$, with
+$\omega=\sum_y s_y\omega^y$. Comparing both the measured state and the
+product of its marginals with the projected versions costs at most
+$3\sqrt{2p}$ in Bures distance in total. Thus the squared Bures distance
+of the original measured state to the product of its marginals is at most
+$C(p+e^{-M/2})$. For a classical record this says
+\begin{equation}\label{eq:bures}
+                  2-2\sum_y s_y f(\omega^y,\omega)
+                     \le C(p+e^{-M/2}).
+\end{equation}
+
+Use Uhlmann's theorem on the \emph{unprojected} conditional vectors as in
+Theorem~\ref{thm:fixed}. It gives isometries $W_y$ from the root to $P$
+with the indicated fidelities as real nonnegative overlaps. Their image
+spaces admit the same dimension bound $D(D^2+1)+D$ on each descendant
+rectangle, by sparseness and the subspaces for $V_i$ proved above.
+The spectral projection $\Pi$ was used to choose the measurement, and
+need never be implemented.
+
+To combine boxes, the original local channel $\tr_Q V_i(\cdot)V_i^\dagger$
+has an isometric dilation $J_i$ obtained by applying $V_i$ and coherently
+writing the rank-one measurement record on $Q$. Concretely, the bras
+including their weights are the rows of an isometry from $Q$ to the
+record space. The replacement has dilation
+$J_i'=\sum_y \sqrt{s_y}|y\rangle\ot W_y$. By \eqref{eq:bures} the
+overlap on $\chi$ of these two dilations at one box is nonnegative and
+within $C(p_i+e^{-M/2})$ of one. For one color class it is the product
+of those overlaps since the corresponding root marginal is product.
+Replacing an entire color class therefore costs at most
+$C(\sum_{i\in I}p_i+L^2 e^{-M/2})^{1/2}$ in vector norm, even with
+any choices of isometries on the other boxes.
+Sum this over the bounded number of colors and use
+\eqref{eq:failures}. Tracing out the records and adding the initial
+$\delta$ proves Theorem~\ref{thm:convert}, with the exponential errors
+absorbed into $\epsilon$. Physically, the replacement is implemented
+by independently choosing $y$ with probabilities $s_y$ and synthesizing
+$W_y$ in each box. The internal tree construction costs $\exp(Cu l)$
+and the record spaces are absent from this preparation.
+\hfill$\square$
+
+\begin{corollary}[A criterion allowing a shared classical input]
+\label{cor:conditioned}
+Suppose a classical mixture of such purification circuits has mean
+physical output within trace distance $\delta$ of $\rho$. Use the same
+bounds $k,t,l,D,M$ and boxes for each circuit. If in each branch $x$
+the physical marginal in every box has operator norm at most $e^{-10M}$,
+then there is a mixture of physical circuits of depth $\exp(Cu l)$
+within $\delta+\epsilon$ of $\rho$.
+More generally, if the mean over $x$ of $\sum_i p_i(x)$ is at most
+$\eta$, with $p_i(x)$ the spectral weight defined above in that branch,
+the error bound becomes $\delta+\epsilon+C\sqrt{\eta}$.
+\end{corollary}
+\begin{proof}
+Apply the replacement argument branch by branch. For branches with
+$\sum_i p_i(x)>1/2$ use the trivial distance bound one, which is at most
+$\sqrt{2\sum_i p_i(x)}$. Average and use Jensen's inequality.
+\end{proof}

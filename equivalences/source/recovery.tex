@@ -1,0 +1,114 @@
+\chapterproof{recovery}{Recovery through a full separating layer}{Foundations \enspace/\enspace Recovery}
+Let $A,T,C$ partition the sample with a full buffer $T$ between $A$ and $C$. The ends may contain extra systems and arbitrary internal Hamiltonians. Only the original interaction across $A\mid TC$ contributes to the sum $g$ of crossing norms. Write $h=\dist(A,C)$, $\omega$ for the resulting Gibbs state, $D_0=AT$, $\sigma=\omega_{D_0}$ and $Q$ for a copy of $A$.
+\begin{equation}\label{window}
+ \|\delta-\eta\|_1\le C_1(1+g)e^{-ch},\qquad
+ \delta=(\vecm{\sqrt\omega})_{D_0Q},\quad
+ \eta=(\vecm{\sqrt\sigma})_{D_0Q}.
+\end{equation}
+Here reduced vectors mean density matrices. We will also construct a channel on $T$ recovering $TC$ to trace error $\le2\sqrt{\|\delta-\eta\|_1}$. The strip argument follows T.~H.~Yang's manuscript \emph{A global approximate Markov property for quantum Gibbs states at arbitrary positive temperature} and [B, Section 10]. The proof below gives the estimates used in the Lean formalization.
+
+\key{From a midpoint to two edges}Put $P=\sum_{ij}|i\rangle\langle j|_A\otimes|i\rangle\langle j|_Q$ with identities suppressed. For $0\le\Re z\le1$ set
+\[
+ F(z)=\sigma^{1/2-z}\tr_C(\omega^z P\omega^{1-z})\sigma^{z-1/2}.
+\]
+Then $F(1/2)=\delta$, $F(0)=F(1)=\eta$. Fix a Hermitian contraction $V$ and write $f(z)=\tr VF(z)$. The two edge values at height $t$ are conjugate. The short-time estimate will control their difference. For a column $X=(X_i)$ put
+\[
+ c(X)=\|\textstyle\sum_i X_i^\dagger X_i\|^{1/2},\qquad
+ n(X)=\sup_\phi|\phi(X)|.
+\]
+Here $\phi$ ranges over linear functionals bounded by one on every $UZ$ with $\|U\|\le1$ and $Z$ a $D_0$-supported column with $c(Z)\le1$. Testing one component at a time gives $n(X)\le\sum_i\|X_i\|$. Common left contractions do not increase $n$.
+
+\key{The column test}For $B(X,Y)_{ij}=\sqrt\sigma\,\tr_C(X_i^\dagger Y_j\omega)\sigma^{-1/2}$ one has $\|B(X,Y)\|_1\le n(X)c(Y)$. Indeed test against a contraction $W$ and take $X=UZ$ as above. Put $N_j=\sum_i W_{ji}\sqrt\sigma Z_i^\dagger$. Then $\sum_j\|N_j\|_2^2\le\sum_i\|\sqrt\sigma Z_i^\dagger\|_2^2\le1$. Cycle the trace and apply Cauchy--Schwarz to
+\[
+ \sum_j\tr\sqrt\omega\,\sigma^{-1/2}N_j U^\dagger Y_j\sqrt\omega .
+\]
+The first factors $\sqrt\omega\,\sigma^{-1/2}N_j$ have squared Hilbert--Schmidt norms summing to $\sum_j\|N_j\|_2^2$. The remaining factors cost at most $c(Y)$. Conjugating this scalar gives an admissible linear test after division by $c(Y)>0$.
+
+Set $K_i=|0\rangle\langle i|_A$, $L=\omega^{\ii t}K\omega^{-\ii t}$. Thus $c(L)=1$ and $F(\ii t)=\sigma^{-\ii t}B(L,L)\sigma^{\ii t}$. For a $D_0$-supported $L_0$ with $c(L_0)\le1$, $B(L_0,L_0)$ is Hermitian. Subtract it in two steps, changing the first argument first. Since $c\le n$ by norm duality,
+\begin{equation}\label{edge}
+                 |f(\ii t)|\le n(L),\qquad |\Im f(\ii t)|\le2n(L-L_0).
+\end{equation}
+
+\partproof{recprop}{Why the number of sites at the ends does not enter}
+Absorb all terms internal to $A$ into its arbitrary Hamiltonian. Expand each remaining original term on $S$ in at most $b=4^{(2R+1)^d}$ product Pauli matrices $P_i$ with real coefficients of absolute value at most $c_i=\|D_S\|$. This follows by orthogonality for normalized trace. Write $S_i=S$ and put
+\[
+ N=\{i:S_i\cap A\ne\varnothing\},\quad E=\{i:S_i\not\subset D_0\},
+ \quad m=\sum_{i\in N}c_i\le bg.
+\]
+Allow arbitrary piecewise constant choices of these coefficients within their bounds and arbitrary Hamiltonians at the ends, as well as instantaneous conjugations by the $P_i$. Duration counts only the Hamiltonian pieces. These controls include both signs of the original dynamics. Every conjugation preserves $c$. A common left contraction can pass through any subsequent conjugations, since $U(BX)U^\dagger=(UBU^\dagger)(UXU^\dagger)$.
+
+\key{A bound for all times}Start from any $A$-supported column of $c$-norm at most one. Let $M_s$ be the supremum of $n$ on the resulting columns up to time $s$. It is finite by the component bound. Compare with the evolution keeping just the $A$ end and all instantaneous conjugations. The comparison column stays on $A$. Duhamel's formula inserts only terms from $N$ into that column. Each insertion uses
+\[
+ \Delta_i X=P_i X P_i-X,\qquad [P_i,X]=-P_i\Delta_i X .
+\]
+The two terms of $\Delta_i$ are allowed choices of a pulse. After the remaining evolution the left multiplier still costs at most one. Thus, for the supremum $M$ of $e^{-4mt}n$ at durations $t\le s$,
+\[
+                 M\le1+2mM\int_0^s e^{-4mu}\dd u\le1+M/2.
+\]
+In particular $n(L(t))\le2e^{4m|t|}$. Parallel independent chains can make this edge norm very large. We need better control of its imaginary test for short times.
+
+\key{A second comparison}Now delete the arbitrary $C$ term and all labels in $E$. Every comparison trajectory $X(t)$ stays on $D_0$. Suppose positive weights $w_i$ satisfy $w_i\ge1$ on $N$ and
+\[
+ 4\sum_{j:P_iP_j\ne P_jP_i}c_jw_j\le v w_i\quad(i\notin N),\qquad
+                              q=\sum_{i\in E}c_iw_i .
+\]
+Let $B$ be the supremum of $e^{-vt}n(\mathcal U\Delta_i X(t))/w_i$ over all these trajectories, indices and subsequent full evolutions $\mathcal U$ of duration at most $s-t$. For $i\in N$ the quotient is at most $2M_s$. For other $i$ the difference starts at zero. During a piece with cut Hamiltonian $H_0$, evolve the difference by $P_iH_0P_i$. The source is the commutator of $P_iH_0P_i-H_0$ with $X(t)$, up to a phase. Only the displayed neighbors contribute, each with coefficient at most $2c_j$. Pulse conjugations commute with each other even for anticommuting matrices.
+
+\partproof{shortwindow}{Small edge differences and the midpoint}
+Duhamel's formula, including the prescribed subsequent evolution, bounds the quotient off $N$ by $B\int_0^t (v/2)e^{-v(t-u)}\dd u\le B/2$. All later pieces are admissible because conjugating by a Pauli only changes coefficient signs in the cut evolution. Hence $B\le4M_s$. Comparing the full and cut paths now inserts only the labels in $E$. The $C$ term commutes with the cut column. Consequently
+\[
+ n(L(t)-L_0(t))\le4M_s q e^{vs}|t|,\qquad M_s\le1+4M_s q e^{vs}s .
+\]
+The second inequality uses the same comparison for every initial column and control. For $8qe^{vs}s\le1$, we have $M_s\le2$.
+
+\key{Choosing the weights}Choose $x_i\in S_i$ and $x_0\in A$ (an empty observed lattice region requires no propagation). With lattice distance denoted by $|x-y|$, use
+\[
+ p(x)=e^{-|x-x_0|}+\sum_{j\in N}c_j e^{-|x-x_j|},
+ \qquad w_i=\one_{i\in N}+p(x_i).
+\]
+Neighbors overlap, so their anchors are at distance $\le2R$. Thus $p(x_j)\le e^{2R}p(x_i)$ for each neighbor, and the total cost of neighbors in $N$ is at most $e^{2R}p(x_i)$. The total cost of all neighbors is at most $bJ(2R+1)^d$. This gives $v=4e^{2R}(1+bJ(2R+1)^d)$.
+
+Assume $h>2R+1$ and put $r=h-2R-1$. Each exit anchor is at distance at least $r$ from every source anchor and $x_0$. Also $E\cap N=\varnothing$. The cost at each lattice point is $\le bJ$, so summing the exponential tail gives
+\[
+ q\le C(1+m)e^{-r/2},\qquad
+ s=\frac{r}{2(v+2)},\qquad qe^{vs}\le C(1+m)e^{-2s}.
+\]
+If $s<1$, $h\le2R+1$ or $8qe^{vs}s>1$, the bound two gives \eqref{window} on enlarging its constant. In the last case use $s\le e^s$. Otherwise \eqref{edge} gives $|f|\le2$, $|\Im f|\le16qe^{vs}|t|$ on both edges for $|t|\le s$.
+
+\key{Damping the large times}Take $\lambda=1+4m$, $a=4\lambda(s+1)e^{-s}$ and put
+\[
+ G(z)=e^{-a\cos(z-1/2)}f(z),\qquad H(z)=\frac{G(z)-G(0)}{\sin(\pi z)} .
+\]
+The zeros at both endpoints cancel. On the edges $|\Re H|=|\Im G|/|\sinh(\pi t)|$ by continuity at zero. Up to time $s$, damping adds at most $2a|\sinh t|$ to $|\Im f|$. Later, $|f|\le e^{\lambda|t|}$ and $ae^{|t|}/4\ge\lambda|t|$, so $|G|\le1$. Hence $|\Re H|\le16qe^{vs}+2a$. For each sample $f$ is bounded on the strip by spectral expansion. Thus $H$ vanishes uniformly at large heights. Apply the maximum principle to $\pm\Re H$ and evaluate at $1/2$. Removing the two real damping factors costs $\le2a$. This proves \eqref{window} since $(1+s)e^{-s}\le2e^{-s/2}$.
+
+\partproof{channelproof}{Constructing the channel from the window}
+We give a direct argument for the recovery step. Write $j$ for the inclusion of $A$ into $D_0$ and $F$ for that of $D_0$ into the full system. Our goal is a trace-preserving map of the form
+\[
+ \mathcal R(B)=W^\dagger F(B)W+V^\dagger F(B)V,
+ \quad [W,F(j(a))]=[V,F(j(a))]=0\quad\text{for all }a .
+\]
+These commutations mean that both operators act only on $TC$. The formula is completely positive since the same two sandwiches work with any untouched register.
+
+\key{Matching two amplitudes}On Hilbert--Schmidt matrices use the commuting left and right actions
+\[
+ \pi(B\otimes a)X=F(B)X F(j(a^{\mathsf T})),\qquad
+ \pi_0(B\otimes a)Z=BZ j(a^{\mathsf T}).
+\]
+Both are unital star representations. By the definition of a canonical vector, $\br{\sqrt\omega}{\pi(L)\sqrt\omega}=\tr\delta L$ and $\br{\sqrt\sigma}{\pi_0(L)\sqrt\sigma}=\tr\eta L$. These equalities can be checked on matrix units. Put $D=\sqrt\eta\,(\sqrt\delta)^+$ using the inverse on the support and zero on its kernel. Then $D\delta=\sqrt\eta\sqrt\delta$ and $D\delta D^\dagger\le\eta$. Thus $Y=\pi(D)\sqrt\omega$ satisfies
+\[
+ \br{\sqrt\omega}{Y}=\tr\sqrt\eta\sqrt\delta,\qquad
+ \|\pi(L)Y\|_2^2=\tr D\delta D^\dagger L^\dagger L\le\|\pi_0(L)\sqrt\sigma\|_2^2 .
+\]
+The inequality transfers every exact linear relation on the second vector to the first.
+
+\key{Normalizing}Set $W=F(\sigma^{-1/2})Y$. In the last inequality take $L=\sqrt\sigma j(a)\sigma^{-1/2}\otimes\one-\one\otimes a^{\mathsf T}$. The right side vanishes, giving $[W,F(j(a))]=0$. Taking $L=B\sigma^{-1/2}\otimes\one$ gives $\|F(B)W\|_2\le\|B\|_2$. Hence $G=\one-\tr_C WW^\dagger\ge0$ by testing against $B^\dagger B$, and $G$ commutes with $j(a)$. For $V=F(\sqrt{G/\dim C})$ the same commutation holds. Now $\tr_C(WW^\dagger+VV^\dagger)=\one$, which proves trace preservation.
+
+\key{The error}Stack $X=(\sqrt\omega,0)$ and $Z=(Y,F(\sqrt\sigma)V)$ vertically. They have Hilbert--Schmidt norm one and $Z^\dagger Z=\mathcal R(\sigma)$. Therefore
+\[
+ \|\omega-\mathcal R(\sigma)\|_1\le2\|X-Z\|_2
+     =2\|\sqrt\delta-\sqrt\eta\|_2\le2\sqrt{\|\delta-\eta\|_1}.
+\]
+Expand the difference of the two Gram matrices to get the first inequality. Use the overlap above for the equality and the square-root inequality of \jump{elementary}{Appendix T} for the last step.
+
+\smallref{For bounded higher site dimensions use product Weyl matrices with their inverses. Conjugation multiplies each coefficient by a phase, so its change is still $\le2c_i$. Use $[P_i,X]=-P_i\Delta_{P_i^\dagger} X$ and equal weights on adjoint pairs. The Lean lattice result uses qubits.}
+

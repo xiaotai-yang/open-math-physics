@@ -1,0 +1,106 @@
+\chapterproof{closure}{Which estimates survive the change of coordinates?}{Complete MLSI \enspace/\enspace Details of the reduction}
+This appendix expands the short arguments on \jump{exchangeentropy}{page 68} and \jump{productdrop}{page 71}. We first prove that auxiliary systems do not change the order of the estimates. We then give the constants in \eqref{assemble}. Everything is in finite volume. No lower bound on the nonzero eigenvalues of a memory state is assumed.
+
+\key{Keep track of the spaces}The letters $A,B,C$ below label layers of doubled spins. The physical rows are the first halves of these spins and the memory. The other halves are columns. Further column indices allow mixed states of the doubled spins and memory. At a site, $B$ and $C$ each have room for a full augmented site. Use the preparation $W_{AG}$ on $A$ and its auxiliary system $G$ from \jump{factor}{page 60}. The two fresh layers start in the vacuum. The reference vector and preparation on the augmented space are
+\[
+  \psi_A\otimes\varphi_G\otimes\Omega_B\otimes\Omega_C,\qquad
+  \mathcal W=W_{AG}\otimes\one_{BC}.
+\]
+Only the reference vector of $G$ is inserted on the input side. The memory and any further column indices are spectators.
+
+\key{A single list of failures}For an amplitude $Y$ on $ABC$ put $V=\mathcal W^\dagger(Y\otimes\varphi_G)$, with the factors ordered as above. At each $i$ use the three complementary vacuum projections $p_{i,h}$ on $AG,B,C$, respectively, and write
+\[
+  e_i=\sum_h\sqr{p_{i,h}V}^2,\qquad
+  e(i)=\sum_j\mm{d_{ij}}^{-s} e_j,\qquad E=\sum_i e_i .
+\]
+To estimate an operator annihilating the reference, conjugate by $\mathcal W$. Order $(j,h)$ by distance from the chosen center, then break ties. The projections onto a first failure are mutually orthogonal and sum to one minus the joint vacuum projection. Before a failure at $j$, every strictly nearer site has passed all three tests. The approximation argument on \jump{substitute}{page 62} therefore gives precisely the same power of $3+d_{ij}$ for each of the three coefficients.
+
+\key{Expand each failure on the unchanged input}For $AG$ apply \eqref{expansion} component by component in an orthonormal basis of $BC$ and sum. For $B,C$ use the normalized Pauli identity on \jump{annihilate}{page 64}. The identity for a site with $q$ row levels follows by expanding
+\[
+ \frac1{2q^2}\sum_P(L_P-R_P)^\dagger(L_P-R_P)
+    =1-\frac1{q^2}\sum_P L_P R_{P^\dagger}=p .
+\]
+The average sends $X$ to $\one\tr X/q$ on that site, by canceling every nonidentity Pauli. No inversion on the spectator space is needed. In particular the coefficients retain \eqref{moments}, and the count of indices per site increases by a fixed factor.
+
+\smallref{The extension uses only the identities for the original cube and the one-site trace. There is no hypothesis on the boundary behavior of a new family of Hamiltonians.}
+
+\partproof{skewlayers}{The entropy derivative along the exchange}
+\key{Apply the logarithmic bound on all three layers}On $ABC$ the logarithm $m$ of the reference amplitude is $-D_A/2$ up to a scalar. Take the original filtered list on $A$ and the site Paulis on $B,C$. The new letters have frequency zero. Their residuals and their adjoint partners are bounded by the corresponding single-site failure norms times two. Equivalently this follows by applying the first-failure bound on the preceding page. At every site the additional lists have bounded length. Reduce $\lambda$ on \jump{logs}{page 65} by a fixed factor so that both norm sums are still at most $1/2$.
+
+For a new bare Pauli the envelope itself controls the commutator on \jump{gradient}{page 66}, with no filter error. Each additional pinch costs at most the largest commutator on that site. The absorption for the old letters still works by increasing the fixed filter cutoff first. Thus \eqref{logcomm} holds with volume-independent constants. For a new letter the calculation on \jump{firstorder}{page 67} has only $y=0$. The moment bounds of \jump{closure}{page 92} now extend it to any local annihilator. Explicitly, at center $i$ the $j,h$ term in the cancellation on page 68 costs at most
+\[
+ C_r\mm{d_{ij}}^{-r+s+k}(e(i)+\epsilon)
+\]
+for some fixed $k$ from \eqref{first}. Take $r>s+k+d+1$. Sum first over the three labels, then over $j$, then over $i$. For each fixed volume let $\epsilon$ tend to zero. This proves
+\[
+  \sum_i\left|\real\br{T_iY}{\grad(Y)}\right|\le C E
+\]
+for uniformly localized skew operators $T_i$ on $ABC$ killing $\psi_A\Omega_B\Omega_C$.
+
+\key{Use a literal swap}Let $S_i$ exchange $B_i,C_i$ and $b_i=\ii(1-S_i)$. It is skew, kills the two vacua and commutes with $p_{i,B}+p_{i,C}$. The two eigenvalues of $S_i$ give $e^{\pi b_i/2}=S_i$. The operators $T_i=Zb_i Z$ have the required localization by \jump{projection}{page 61}. Write $Y(t)=e^{t\sum_i T_i}(Y\otimes\Omega\otimes\Omega)$. Immediately before the outer $Z$, the $AG$ tests all pass and the $BC$ count equals $\eng(Y)$. After $Z$, each failure test pulls back to a localized projection killing the reference. Its squared norm on the input is bounded by $C e(i)$ by the first-failure norm estimate. Hence $E(t)\le C'\eng(Y)$.
+
+\key{Endpoints}The row derivative of relative entropy is $4\real\br{\dot Y(t)}{\grad(Y(t))}$, with fixed memory marginal. At $t=0$ and $\pi/2$ the reference factors cancel by additivity of the tensor logarithm. Integrating gives \eqref{coord} with $a=\frac\pi2\,4CC'$. The next page handles singular inputs. Lean checks the integrated bound for paths satisfying the localization and reference assumptions in \texttt{Turn.uniform}. The verification for the padded implementation is on \jump{placedpath}{pages 99--100}.
+
+\key{Using the same estimates in the padded cube}An alternative avoids adding any new types of letters. Work on the larger cube from \jump{auxiliary}{page 96} in dimension $d+1$ with its own preparation and its own failure observables $L_i$. This preparation is used to bound the entropy derivative. The $W_B$ used to define $Z$ is still the original one. These two unitaries can be chosen independently.
+
+Write $\mu$ for the input state on the doubled cube and memory. Along the rotation, $U(t)^\dagger L_i U(t)$ is Hermitian, annihilates the same reference, and has the required moment by \jump{placedcost}{page 100}. Apply the Hermitian estimate on \jump{annihilate}{page 64} at the input and sum in $i$. This gives $E(U(t)\mu U(t)^\dagger)\le C E(\mu)$ with the new failure count. Apply \eqref{skew} on the larger cube to the terms $Zb_yZ$ and integrate. The resulting comparison is between the entropy of the original row in that cube and the row after the final unitary. This is precisely the pair used on \jump{rateformula}{page 95}.
+
+\partproof{faithfulrow}{Differentiate the row, then choose an amplitude}
+Let $\mu_t$ be a differentiable state on doubled spins and the memory. Write $S_t$ for its reduction to rows and memory. In physical coordinates let $B=\rho_D\otimes\eta$, and in product coordinates let $B=\pi\otimes\eta$. Here $\eta$ is the fixed memory marginal. Along the exchange take the product of the three row references with the same $\eta$.
+
+\key{Take care of kernels first}Let $v$ be the doubled reference vector in the coordinates in use and let $\eta_*$ be tracial. Replace $\mu_t$ and $\eta$ by
+\[
+  (1-\delta)\mu_t+\delta |v\rangle\langle v|\otimes\eta_*,
+      \qquad \eta_\delta=(1-\delta)\eta+\delta\eta_*,
+                 \qquad 0<\delta<1.
+\]
+The added term is fixed by each evolution. For the lifted dynamics this follows termwise from $B_{ju}v=A_j v=0$ in the notation of \jump{derivative}{page 70}. The embedding sends the added vector to the product vacuum by construction. Equivalently append the two amplitudes in disjoint column labels with coefficients $\sqrt{1-\delta}$ and $\sqrt\delta$. All failures vanish on the added vector. Thus their probabilities scale by $1-\delta$. The new rows dominate $\delta$ times the faithful reference on spins tensored with $\eta_*$. This suffices even if the full doubled state has a kernel.
+
+\key{Only the row path needs a derivative}Omit $\delta$ from the notation. The log derivative on \jump{loewner}{page 65} gives $\tr S_t\,\dd\log_{S_t}(\dot S_t)=\tr\dot S_t=0$. Since the memory is fixed, its logarithm pairs to zero with $\dot S_t$. At the instant considered put $J=\tfrac12\log S_t-m$. For every row test $O$, lift it to $\widetilde O$ by adjoining the identity on the spin copy. Then
+\[
+  \dot F=2\tr \dot S_t J=2\tr \dot\mu_t\widetilde J .
+\]
+For a skew evolution $\dot\mu_t=[T,\mu_t]$ this is $4\real\br{TY}{JY}$. For a lifted evolution insert \eqref{liftdef} in the trace, or its conjugate on the embedded subspace. The result is
+\[
+ -\dot F=4\sum_j\real\br{A_jY}{JY}
+             -2\sum_{j,u}\br{B_{ju}Y}{J B_{ju}Y}.
+\]
+Here $Y$ is \emph{any} amplitude for $\mu_t$ at this instant, since each expression is a trace against $\mu_t$. In product coordinates choose an embedded amplitude. This proves the starting identity on page 70 without differentiating a choice of purifications, logarithmic weights or corrections.
+
+\key{Removing the two parameters}First send the column correction $\epsilon$ to zero at each fixed time and volume, after eliminating every occurrence of $N_i$. Integrate the resulting scalar inequality. Finally send $\delta$ to zero. For a spin reference $\omega>0$, the entropy is $-H(S)-\tr S(\log\omega\otimes\one)+H(\eta)$. All three terms are continuous, including at zero eigenvalues.
+
+\partproof{rateformula}{Choosing constants and reading off the rate}
+\key{1. Choose the exponent before the jump cells}Fix $s$ and the product list of single-site Paulis in \eqref{envelope}. This fixes $h$ in \eqref{prodweight} and $k$ in the displacement bound on \jump{productdrop}{page 71}. Indeed $R_{ju}$ kills the vacuum and has the required moments bounded by $Ce^{-c|u|}$ by \jump{parentloc}{page 41} and conjugation by $W$. Apply \eqref{first} using only the product list. The exponent is independent of the physical jump cells chosen next.
+
+Take $p\ge k+h+d+2$ in \eqref{moments}. For fixed $i,j$,
+\[
+ \sum_{I,r}\|M_{ijI,r}\|\mm r^k v_{ij}^h
+  \le v_{ij}^{-d-2}\sum_{I,r}\|M_{ijI,r}\|\mm{r+d_{ix_j}}^p
+  \le C_p v_{ij}^{-d-2}.
+\]
+Thus with $w_{ij}=v_{ij}^{-d-2}$ the displacement at $i$ satisfies
+\[
+ \sqr{N_i B_{aP}X}^2
+   \le C\left(\sum_j w_{ij}\sqrt{P_j+C_1g_i}\right)^2
+   \le C\left(\sum_j w_{ij}\right)\sum_j w_{ij}(P_j+C_1g_i).
+\]
+Both row and column sums of $w$ are uniformly bounded by shell counting on \jump{uniformlimits}{page 104}, with three seeds per site. Summing gives $C'(\sum_jP_j+\sum_i g_i)$ since each augmented site has boundedly many one-qubit displacements. The physical-coordinate lists in \eqref{loss} can be chosen separately for the same preparation.
+
+\key{2. Integrate}Combining the reset bound with the estimate of $\sum_jP_j$ and eliminating $\epsilon$ gives $X'(t)\le-c X(t)+b_0 E(t)$ for $X(t)=F_0(X_t)$ and $E(t)=\eng_t$, with $c>0$. Write $E(t)\le K E(0)$ on $[0,1]$ by \eqref{grow}. Multiplication by $e^{ct}$ gives
+\[
+ X(1)\le\theta X(0)+bE(0),\qquad
+       \theta=e^{-c},\qquad b=b_0K(1-\theta)/c .
+\]
+
+\key{3. Combine just two one-sided estimates}Write $F(t)=F_D(Y_t)$, $I=I(S_0)$. Take $E(0)\le JI$ and $F(0)-F(1)\le CI$ with $C>0$. Use \eqref{coord} once in each direction. Then
+\[
+ F(1)\le X(1)+aE(1)\le\theta F(0)+(b+a(\theta+K))E(0),
+ \qquad \boxed{\ \alpha=\frac{1-\theta}{C+(b+a(\theta+K))J}\ } .
+\]
+Subtract from $F(0)$ to obtain $\alpha F(0)\le I$. Apply this at each time with the same constants and use the last paragraph of \jump{entropy}{page 63}. 
+
+\key{Where the proof in Lean uses these inequalities}It is enough to establish $X(0)-F(0)\le a E(0)$ and $F(1)-X(1)\le a E(1)$. Neither sign at the opposite endpoint enters. The symbols $F$ and $X$ may therefore denote any two row entropies for which these comparisons, growth, loss and the strict decrease hold.
+
+Place the original cube at height zero in one more spatial dimension, with one parallel layer per qubit of $B,C$. Any cube wide enough to include all these layers works. Keep only the interactions of the original system. Now $F$ is the entropy in this cube and $X$ is the entropy of the rotated row. The reset estimate on \jump{productdrop}{page 71} applies to any subset of idle qubits for which the remaining marginal is already correct. Indeed the telescope then ends at the full reference, and the entropy difference equals the relative entropy because the logarithm of that reference acts as a scalar on the reset factors.
+
+\smallref{Lean checks both estimates and their combination in \texttt{Rotated.pointwise}. Pages 96--100 prove the reduction and construct the path. The result is a uniform complete MLSI in every fixed dimension.}

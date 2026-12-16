@@ -1,0 +1,30 @@
+\pg{critical}{Critical dilution on the square lattice}{A proposed logarithmic cutwidth bound for critical bond percolation gives a polynomial upper bound through the draft cutwidth theorem.}
+Keep each axial edge of the open square independently with probability $1/2$. For a vertex order, its width is the largest number of retained edges joining a prefix to its complement. Write $\cw(G)$ for the minimum over orders.
+\call{\textbf{Graph claim.} For every $A>0$ there is $C_A<\infty$ such that
+$\Pr\{\cw(G)>C_A\log(2+L)\}\le L^{-A}$. The argument below uses the box-crossing and disjoint-occurrence inequalities in [1].}
+\sub{A recursive layout}
+At a node take a deterministic rectangle containing the current set of vertices. Write its longer side in lattice intervals as $[0,m]$. Stop for $m<8$ and use any order. Otherwise put $a=\lfloor m/4\rfloor$, $b=\lfloor3m/8\rfloor$. Consider two full-height strips with coordinate intervals $[a,b]$ and $[m-b,m-a]$. In each, compute a minimum open-edge cut between the two vertical faces. Use the cheaper one, of cost $D$.
+
+Extend the two sides of that cut left and right outside its strip. Order the current vertices on the left first. Recurse on both sets using the predetermined, overlapping child rectangles with intervals $[0,m-a]$ and $[a,m]$, keeping the other coordinate. No crossing edge can escape the strip, since the two terminal faces have prescribed sides. Inactive vertices were included in the cut calculation, so restricting to the current set only decreases its cost. A prefix crosses at most a leaf constant plus the sum of $D$ along one branch.
+\begin{center}\vspace{-3pt}
+\begin{tikzpicture}[x=.67cm,y=.46cm,font=\sffamily\footnotesize]
+\fill[grey] (0,0) rectangle (12,3.4);
+\fill[teal!21] (3,0) rectangle (4.5,3.4);
+\fill[rust!14] (7.5,0) rectangle (9,3.4);
+\draw[muted] (0,0) rectangle (12,3.4);
+\draw[teal,line width=1pt] (3.4,0)--(3.4,.65)--(4,.65)--(4,1.75)--(3.6,1.75)--(3.6,2.7)--(4.25,2.7)--(4.25,3.4);
+\draw[rust,line width=1pt] (8.65,0)--(8.65,1.1)--(8,1.1)--(8,2.35)--(8.5,2.35)--(8.5,3.4);
+\fill[ink] (2.25,1.7) circle(2pt) node[left] {$v$};
+\node[teal] at (3.75,-.66) {Strip 1};
+\node[rust] at (8.25,-.66) {Strip 2};
+\node[anchor=west, text width=65mm,align=left,muted] at (12.6,1.55) {The order uses the cheaper cut. In this example the proof uses strip 2 to bound its cost, because strip 2 lies far from the chosen leaf point $v$.};
+\end{tikzpicture}\vspace{-6pt}
+\end{center}
+\sub{Controlling costs on nested rectangles}
+The aspect ratios stay bounded and the larger span decreases by a factor at most $5/6$ every two steps. Thus depth is $O(\log L)$ and the full deterministic binary tree has polynomially many paths. For either fixed strip, max-flow/min-cut identifies the cost with the number of edge-disjoint open crossings. The box-crossing bound makes the probability of one crossing at most $q<1$ uniformly. The BK inequality bounds the probability of at least $k$ by $q^k$.
+
+Fix one deterministic root-to-leaf path and a point $v$ in its final rectangle. At every ancestor at least one candidate strip is at distance $\ge m/8$ from $v$. Choose such a strip by geometry alone. Its cost bounds $D$ above and it lies in the maximum-distance annulus $[m/8,m]$ about $v$. Group levels modulo 28. Within each group these annuli are disjoint since $(5/6)^{14}<1/8$. The chosen costs within a group are independent and have uniformly bounded exponential moments. A Chernoff bound gives a tail smaller than any prescribed inverse power of $L$ at a sufficiently large multiple of $\log L$. Union bound over the 28 groups and the polynomially many paths proves the claim.
+\sub{Application to a random quantum magnet}
+Take $H=\sum_{xy}J_{xy}\mathbf S_x\cdot\mathbf S_y$, $\mathbf S=\boldsymbol\sigma/2$. Conditional on retention choose iid $J_{xy}\sim\mathrm{Unif}[-1,1]$ and zero otherwise. Weighted cutwidth of $\beta H$ is at most $3\beta\cw(G)/4$. Draft [A], Theorem 1, gives $t_L,\lambda^{-1}\le L^C$ with high probability at any fixed $\beta$. At low fixed temperature [B], Theorem 1, gives the lower $e^{c\sqrt{\log L}}$ for both, since the mixture retains the required support. Its subcritical Theorem 2 is not invoked.
+\fn{Open question. Can one remove the polynomial overhead, or prove a polynomial lower bound? A geometric upper bound alone cannot distinguish these possibilities. The argument covers the open axial lattice.}
+

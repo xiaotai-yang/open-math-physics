@@ -1,0 +1,171 @@
+\newcommand{\sem}{\Phi}
+\newcommand{\eng}{\mathcal E}
+\newcommand{\me}{\mathcal I}
+\newcommand{\sqr}[1]{\|#1\|_2}
+\chapterproof{sampler}{One sampler, two useful estimates}{Foundations \enspace/\enspace Sampler}
+We derive the facts about the dynamics used on \jump{general}{page 3}, in the planar argument and in the proof of complete MLSI. We follow [P, Section 3]. The doubled vector $\vecm Y$ has reductions $YY^\dagger$ and $(Y^\dagger Y)^{\mathsf T}$. Write $\psi=\sqrt{\rho_D}$, $\theta(A)=\psi^{-1}A\psi$ and $\row A Y=AY-Y\theta(A)$.
+
+\key{Conventions}For a single-site Pauli $P$ write $[D,P_\nu]=\nu P_\nu$, $P=\sum_\nu P_\nu$. With $\tau_t(A)=e^{\ii tD}Ae^{-\ii tD}$ set
+\[
+ \phi(u)=(2\pi)^{-1/4}e^{-u^2/4},\qquad
+ A_{u,t}=\tau_t\widehat P_D(u)=\sum_\nu\phi(u-\nu)e^{\ii t\nu}P_\nu,\quad
+ \gamma(u)=e^{-\max(u+1/2,0)}.
+\]
+The jump is $J_u=\sqrt{\gamma(u)}A_{u,0}$. The state generator is the sum over $P$ of
+\[
+ \LL_{P,*}(S)=\int J_u S J_u^\dagger\dd u-L_P S-SL_P^\dagger,\quad
+ L_P+L_P^\dagger=\int J_u^\dagger J_u\dd u,\quad L_P\psi=\psi L_P^\dagger.
+\]
+The last equations uniquely fix the drift entrywise. Since $\theta(J_u)=J_{-u-1}^\dagger$, each seed separately fixes $\rho_D$, even for arbitrary exterior terms and baths.
+
+\key{Parent}Put $\me(O)=\rho_D^{1/4}O\rho_D^{1/4}$ and $K_P=-\me\LL_P\me^{-1}$ with $\LL_P$ the observable generator. For $g(t)=\sech(2\pi t)$,
+\begin{equation}\label{parentform}
+ e_P(Y)=\br{Y}{K_PY}=\int g(t)\gamma(u)\sqr{\row{A_{u,t}}Y}^2\dd u\,\dd t.
+\end{equation}
+To see this, put $b_{\nu\mu}=\int\gamma(u)\phi(u-\nu)\phi(u-\mu)\dd u$ and $k_{\nu\mu}=b_{\nu\mu}/(2\cosh((\nu-\mu)/4))$. The denominator comes from the Fourier transform of $g$. The coefficient of $P_\nu^\dagger P_\mu$ in $L_P$ is $k_{\nu\mu}e^{(\nu-\mu)/4}$ by the two drift equations. Conjugation by $\me$ cancels the exponential on each drift. For the square in \eqref{parentform}, reflect $u\mapsto-1-u$ and use $P_{-\nu}=P_\nu^\dagger$. This gives $b_{-\nu,-\mu}=e^{(\nu+\mu)/2}b_{\nu\mu}$. Thus the two squares give the same $k_{\nu\mu}$ on left and right. The two cross terms contribute $-k_{\nu\mu}(e^{\mu/2}+e^{\nu/2})=-b_{\nu\mu}e^{(\nu+\mu)/4}$ on $P_\nu^\dagger YP_\mu$, exactly the transformed negative gain.
+
+Thus $K=\sum_P K_P$ is positive and the sampler is KMS symmetric. Write $e_B=\sum_{P\text{ in }B}e_P$. The kernel is spanned by $\psi$. Indeed zero energy gives all rows by continuity, hence $PY=Y\theta(P)$ by integrating at $t=0$. Thus $Y\psi^{-1}$ commutes with the full matrix algebra.
+
+\panel{With an idle memory, replace $\rho_D$ by $\rho_D\otimes\eta$ for any faithful memory state. The two memory factors in the similarity cancel. The parent and rows simply act as the identity on the extra indices.}
+
+\partproof{harnack}{From entropy production to individual rows}
+Let $B=\rho_D\otimes\eta>0$ be the reference, $S>0$ a density matrix, $Y=\sqrt S$ and $I(S)=-\tr\LL_*(S)(\log S-\log B)$. We use \arx{2611.21411}{Wang's endpoint inequality}, as in [P]. Our $I$ is twice the $p=1$ Dirichlet form in that normalization. We give the short proof.
+\begin{equation}\label{harnack}
+ I(S)\ge\pi e_\Lambda(Y),\qquad
+              \sum_P\int\sqr{\row{J_u}Y}^2\dd u\le C e_\Lambda(Y).
+\end{equation}
+
+\key{A double zero}Set $X_z=B^{-z/2}S^z B^{-z/2}$ and
+\[
+ f(z)=-\tr\big[\sqrt B\,X_{1-z}\sqrt B\,\LL(X_z)\big].
+\]
+This entire function is bounded on $0\le\Re z\le1$ since imaginary powers are unitary. KMS symmetry gives $f(z)=f(1-z)$. For $z$ imaginary, $U=X_z$ is unitary and $\sqrt B X_{1-z}\sqrt B\,U=B^{z/2}SB^{-z/2}$ is a state. Thus $\Re f(z)\ge0$ by
+\[
+ -2\Re(U^\dagger\LL(U))=\sum_P\int [U,J_u]^\dagger[U,J_u]\dd u\ge0 .
+\]
+Apply three lines to $e^{-f}$ to get $\Re f\ge0$ throughout. Write $a=f(1/2)=e_\Lambda(Y)$ by \eqref{parentform}. If $a>0$, $(f-a)/(f+a)$ maps the strip to the closed disk with a double zero at its center. In the coordinate $w=(e^{\ii\pi z}-\ii)/(e^{\ii\pi z}+\ii)$, Schwarz twice bounds its modulus by $|w|^2$. For $0<x<1$,
+\[
+ \Re f(x)\ge a\frac{1-|w(x)|^2}{1+|w(x)|^2}=a\sin(\pi x).
+\]
+This also holds for $a=0$. Since $\LL(1)=0$, $f(0)=0$ and $f'(0)=I(S)$ by $X'_0=\log S-\log B$. Divide by $x$ and let $x\downarrow0$. This proves the first bound in \eqref{harnack}.
+
+\key{Integrating without differentiating the logarithm}For a faithful trajectory put $d(t)=D(S_t\Vert B)$. At each $t$ the function
+\[
+ s\longmapsto\tr S_s(\log S_t-\log B)
+\]
+touches $d$ from below since the difference is $D(S_s\Vert S_t)\ge0$. Its slope at $t$ is $-I(S_t)$. Thus $d(t)+\pi\int_0^t e_\Lambda(\sqrt{S_s})\dd s-\epsilon t$ cannot attain a maximum on $[0,T]$ at $t>0$. The corresponding lower support would have a strictly negative slope there. Let $\epsilon\downarrow0$ to get $\pi\int_0^T e_\Lambda(\sqrt{S_t})\dd t\le d(0)-d(T)$. Mixing the trajectory with $B$ and passing to the limit covers singular inputs. The same argument with $e^{\alpha t}d(t)$ gives entropy decay as soon as $I(S)\ge\alpha D(S\Vert B)$ along the trajectory.
+
+\key{Two real Gaussian averages}Write $c=(2\pi)^{-1/4}$ and $h(s)=\sqrt{2/\pi}\,e^{-2s^2}$. Then
+\[
+ A_{u,t}=c\iint\phi(v-u)h(s)e^{-\ii us} A_{v,t+s}\dd v\,\dd s .
+\]
+Indeed on frequency $\nu$ the overlap $\int\phi(v-u)\phi(v-\nu)\dd v$ and the Fourier transform $\int h(s)e^{\ii(\nu-u)s}\dd s$ both equal $e^{-(u-\nu)^2/8}$.
+
+Put $R(u,t)=\sqr{\row{A_{u,t}}Y}^2$ and $k(x)=e^{-x^2/8}$. Cauchy--Schwarz gives
+\begin{equation}\label{gaussrow}
+ e^{-2\pi|t|}\gamma(u)R(u,t)
+ \le C\iint k(v-u)g(b)\gamma(v)R(v,b)\dd v\,\dd b .
+\end{equation}
+Indeed $\gamma(u)/\gamma(v)\le e^{|u-v|}$ and $e^{-2\pi|t|}/g(t+s)\le e^{2\pi|s|}$. Thus $C$ is at most the integral of $c^2\phi(x)^2h(s)^2e^{|x|+2\pi|s|}/k(x)$, which is finite. Take $t=0$ and integrate in $u$ for \eqref{harnack}. Use $k\le1$ for the pointwise estimate.
+
+\partproof{current}{Two estimates for static tests}
+For a physical matrix $F$ and an amplitude $Y$, measure one commutator at each site by
+\[
+ d_i(F,Y)=\max_{P\ {\rm at}\ i}\sup_{t\in\rr} e^{-|t|}\sqr{[F,\tau_t^D(P)]Y},
+ \qquad {\cal J}(F,Y)=\sum_i d_i(F,Y)^2 .
+\]
+Here each $P$ is a one-site Pauli and the orbit is always that of the original Hamiltonian. We prove two bounds used in \jump{planargap}{Appendix L}. There is a universal $c_0$ such that, for every set $B$,
+\begin{equation}\label{filtercost}
+ e_B(FY)\le 2\|F\|^2e_B(Y)+c_0\sum_{i\in B}d_i(F,Y)^2 .
+\end{equation}
+Indeed $\row{A_{u,t}}(FY)=F\row{A_{u,t}}Y+[A_{u,t},F]Y$. Square and integrate using \eqref{parentform}. In the second term drop $\gamma\le1$. By the \jump{filterproof}{Gaussian square identity}, integration in $u$ gives the average of $\sqr{[\tau^D_{t+v}(P),F]Y}^2$ under $p(v)=\sqrt{2/\pi}\,e^{-2v^2}$. Both $p(v)e^{2|v|}$ and $g(t)e^{2|t|}$ are integrable. Absorb the three axes in $c_0$.
+
+\key{Tilting the Hamiltonian}For Hermitian $F$ put $D'=D-bF$, $b>0$, and $Y=\sqrt{\rho_{D'}}$. With the same constant enlarged if necessary,
+\begin{equation}\label{tiltcost}
+ e_\Lambda(Y)\le c_0 b^2 {\cal J}(F,Y).
+\end{equation}
+Differentiate $\tau^{D'}_{t-s}\tau_s^D(P)$ in $s$. The outer rotation preserves the norm after right multiplication by $Y$, since $Y$ commutes with $D'$. Integrating bounds
+\[
+ \sqr{(\tau^D_t(P)-\tau^{D'}_t(P))Y}\le b\,d_i(F,Y)e^{|t|}.
+\]
+Set $U_{u,t}=\sqrt{\gamma(u)}(A^D_{u,t}-A^{D'}_{u,t})Y$. For either Hamiltonian, the reflection identity on \jump{sampler}{page 37} is
+\[
+ \sqrt{\gamma(u)}\,\theta_D(A^D_{u,t})
+ =\sqrt{\gamma(-1-u)}\,(A^D_{-1-u,t})^\dagger,\qquad
+ \theta_D(A)=e^{D/2}A e^{-D/2}.
+\]
+Subtract the vanishing row at $D'$ to get
+\[
+ \sqrt{\gamma(u)}\row{A^D_{u,t}}Y=U_{u,t}-U_{-1-u,t}^\dagger .
+\]
+Integrate the square, using the same Gaussian identity on both frequency lists together. The two terms have equal integrated squares. This proves \eqref{tiltcost}.
+
+\key{Using a gap only at $D$}Let $\rho=\rho_D$ and fix $M,L,\epsilon>0$. There is $\xi>0$ such that for any fixed $C$ and all sufficiently large $m$,
+\begin{equation}\label{pressuregap}
+ \begin{gathered}
+ \|F\|\le Mm^2,\qquad
+ {\cal J}(F,\sqrt\omega)\le \xi m^2+C e_\Lambda(\sqrt\omega)
+       \quad\text{for every state }\omega\\
+ \Longrightarrow\quad
+ \tr(\sigma-\rho)F\le\epsilon m^2\qquad
+         \text{if }D(\sigma\Vert\rho)\le Lm .
+ \end{gathered}
+\end{equation}
+Take $b=T/m$ with $T>2L/\epsilon$. Absorb $c_0 b^2 C$ in \eqref{tiltcost} to obtain $e_\Lambda(Y)\le2c_0T^2\xi$. The gap $\lambda$ gives $1-|\br{\sqrt\rho}Y|^2\le e_\Lambda(Y)/\lambda$. Partial trace of the two pure states gives $\|Y^2-\rho\|_1\le 2\sqrt{e_\Lambda(Y)/\lambda}$. Choose $\xi$ so this is $\le\epsilon/(2M)$. Finally $b\tr(\sigma-Y^2)F\le D(\sigma\Vert\rho)$ by adding the two nonnegative divergences $D(\sigma\Vert Y^2)$ and $D(Y^2\Vert\rho)$. Thus $\tr(\sigma-Y^2)F\le Lm^2/T$. Adding the trace-distance bound gives \eqref{pressuregap}.
+
+\smallref{The order of choices matters. Fix $\xi$ from the gap, $M,L,\epsilon$. The coefficient $C$ may then depend on $\xi$. Only after fixing $C$ must $m$ be large. See \texttt{Deflection.uniform} in Lean.}
+
+\partproof{locality}{One comparison for both mixing arguments}
+Let $I[r]\subset Q\subseteq\Lambda$ with $Q$ an open cube, possibly $\Lambda$. Write $T_t$ for the observable evolution rebuilt on $Q$. Let $\nu$ be any Gibbs state obtained by a change off $I[r]$, possibly on a larger system, and let $\sigma$ be any state on $Q$ with $\sigma_{I[r]}=\nu_{I[r]}$. For a contraction $O$ on $I$ we claim
+\begin{equation}\label{track}
+       |\sigma(T_t O)-\nu(O)|\le C|I|e^{vt-cr}\qquad(t\ge0).
+\end{equation}
+Every observable in a larger system is extended by identities. All constants below are independent of the exterior, including its norm.
+
+\key{The two locality estimates}\jump{finitevelocity}{Appendix U} proves the following facts. With $m_x=\dist(x,I)$ and $d_x(A)$ the norm error on averaging out site $x$,
+\[
+ d_x(T_t O)\le B_t e^{-a m_x},\qquad
+ \|\LL^Q_{x,p}(T_t O)\|\le C B_t e^{-a m_x},\qquad B_t=8e^{v_0t}.
+\]
+Here $p$ is a Pauli axis. If two Hamiltonians agree around $x$ up to distance $n$ then the two seed actions differ by at most $Ce^{-4an}$ on contractions, with identities on extra sites. Agreement through distance $n-R$ suffices, where $R$ is the interaction range. The constant covers $n<2R$.
+
+\key{Replacing the input}Average out the sites of $Q\setminus I[r]$. The inputs give the same answer on the resulting test. Thus
+\[
+ |(\sigma-\nu)(T_tO)|\le 2 B_t\sum_{m_x>r} e^{-am_x}
+     \le C B_t |I|e^{-ar/2}.
+\]
+Indeed the shell $m_x=j$ contains at most $|I|(2j+1)^d$ sites, so $\sum_x e^{-a m_x/2}\le C|I|$.
+
+\key{Moving the exterior state}Differentiate $\nu(T_t O)$ and bound each seed separately. If $2m_x\le r$ take $n=r-m_x$. The changed Hamiltonian and the one on $Q$ agree through $n-R$ at $x$. Subtract the seed rebuilt in the changed Hamiltonian. Its expectation vanishes by stationarity of this one seed. The remainder costs $CB_t e^{-4an}$. If $2m_x>r$ use the direct bound $CB_t e^{-am_x}$. In both cases
+\[
+    |\nu(\LL^Q_{x,p}T_tO)|\le C B_t e^{-ar/4} e^{-a m_x/2}.
+\]
+Summing costs only $C|I|$. Integrate in time and combine with the previous inequality to get \eqref{track} with $v=v_0+1$ and $c=a/4$.
+
+\panel{Choose $t=ar/(8v)$. The right side is now $C|I|e^{-ar/8}$. This comparison uses neither a gap nor a mixing hypothesis on any system.}
+
+\partproof{parentloc}{What a gap gives at the original Hamiltonian}
+\key{Frequency and spatial decay}By the bounded incident norm and fixed range, $\|\ad_D^j P\|\le C^{j+1}j!$. Indeed after $k$ commutators the next interaction must meet at most $1+Ck$ sites in each term. The commutator series bounds $\|\tau_{-\ii s}(P)\|$ for $|s|\le c$ small. Take $s=c\sgn u$. Completing the square for each frequency gives
+\[
+ \widehat P_D(u)=e^{-su+s^2}\widehat{(\tau_{-\ii s}P)}_D(u-2s),
+ \qquad \|\widehat P_D(u)\|\le C e^{-c|u|}
+\]
+by the Gaussian integral on \jump{complex}{page 14}. The real-time locality bound in the same integral gives spatial truncation error $Ce^{-cr}$ independently of $u$. For the difference between consecutive open-ball approximants take the geometric mean. Consequently $J_u$ and $\theta(J_u)=J_{-u-1}^\dagger$ have decompositions on balls of radius $r\ge0$ with norms at most $Ce^{-c(r+|u|)}$. The estimate on each open approximant uses only the original local bounds. The drift $L_P$ has exponential tails by the exact formula on \jump{frequencies}{page 82}. Integrate the two shifted filters, using their exponential frequency bounds and the same truncation estimate with time growth $e^{|t|}$ absorbed by $g(t)$.
+
+\key{Ordinary covariance directly from the sampler}Suppose $\G$ holds with gap $\lambda>0$. For physical contractions $A,B$ on disjoint sets $X,Y$ at distance $r$,
+\begin{equation}\label{cov0}
+  |\cov_\rho(A,B)|\le C\min(|X|,|Y|)e^{-c r},\qquad \rho=\rho_D .
+\end{equation}
+First use $[A,B]_\rho=\tr\sqrt\rho A\sqrt\rho B$. Cauchy--Schwarz gives $|[A,B]_\rho|\le\|A\|\|B\|$. By detailed balance the sampler is self-adjoint for the inner product $[A^\dagger,B]_\rho$. Diagonalize on the centered subspace. Thus
+\[
+  |[A,T_t B]_\rho-\rho(A)\rho(B)|\le 4e^{-\lambda t}.
+\]
+For short times differentiate $[A,T_t B]_\rho$. Each seed kills constants and is separately reversible. Move it to the farther test. By the \jump{locality}{seed estimates}, with $u=\dist(x,X)$ and $w=\dist(x,Y)$, its contribution is bounded by
+\[
+   Ce^{v_0t-a\max(u,w)}\le Ce^{v_0t-a r/4-a u/4},
+\]
+since $r\le u+w$. Sum and integrate to $t=\kappa r$ for small fixed $\kappa>0$. This proves the bound with $|X|$ for the square-root pairing.
+
+For the ordinary pairing use the last calculation on \jump{inheritance}{page 33}. It only needs $\|B\|\le1$ and separation. The error is at most $C |X[r]|^3e^{-cr}$ by the commutator estimate there. Absorb the polynomial in $r$ and take the geometric mean of one copy of this bound and two copies of the trivial bound $2$. The result is $C'|X|e^{-c'r}$. Exchange the tests to obtain \eqref{cov0}. This is a statement at the given Hamiltonian.
+
+\key{Bounded local dimensions}For site dimension at most $q$ use a Hermitian basis orthonormal for normalized trace, with identity as the first element. The identity seed vanishes. Each basis element has norm $\le\sqrt q$. Use $d_B=\prod_{i\in B}q_i\le q^{|B|}$ in \jump{equilibrium}{Appendix K}. In estimates replace $4^n$ by $q^{2n}$ and $\log 2$ from site dimension by $\log q$. Absorb the basis norms into fixed exponential costs. In \jump{planargap}{Appendix L} use $q^{2|B|}$ to count matrix units and include the extra axes in $c_0$. Use local Weyl unitaries for the expansions in \jump{recprop}{Appendix J} and the one-site twirls. These changes affect only constants. The separating examples already use qubits.

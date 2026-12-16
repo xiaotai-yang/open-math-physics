@@ -1,0 +1,188 @@
+\section{A test that detects antisymmetric correlations}\label{sec:swap}
+
+Classical tests of correlations can miss large trace-norm deviations.
+A basic example is the normalized antisymmetric projector for two
+equal-dimensional systems. Its swap expectation is $-1$, while
+product states have nonnegative swap expectation. We give a uniform
+bound for this test after arbitrary separate local decoding. There
+is no dimension factor for the two output systems. The proof uses
+a bound on the quantum memory needed to generate a sequence with
+large antisymmetric components.
+
+\begin{theorem}\label{thm:swap}
+In any state $\tau_{ace}$ write $\delta=I(a:c|e)$ and
+$g=\log\dim e$. For arbitrary channels $\mathcal U$ on $a$ and
+$\mathcal V$ on $c$ to a common output space, let $F$ exchange
+their two outputs. Then
+\begin{equation}\label{eq:swap}
+ \tr F(\mathcal U\ot\mathcal V)(\tau_{ac})
+                      \ \ge\ -C[(1+g)\sqrt\delta]^{1/12}.
+\end{equation}
+The constant is numerical. In particular, for the Gibbs state of
+the question, separated sets $A,C$ and arbitrary channels on the
+individual sets, the same expectation is bounded below by
+\[
+                  -C L^C \exp[-c\,\dist(A,C)e^{-C\theta}].
+\]
+The latter conclusion also holds for the two \emph{paired} regions
+$A\overline A,C\overline C$ of the canonical purification.
+\end{theorem}
+
+An output of any ensemble of circuits of depth less than half the
+separation gives nonnegative expectation, since each branch has
+product output and $\tr F(\rho_1\ot\rho_2)=\tr\rho_1\rho_2$.
+Thus the estimate gives a necessary shallow-circuit test on the
+Gibbs state itself. It does not test all entanglement witnesses.
+
+\subsection{Antisymmetry in a state with a small sequential memory}
+
+Use $N$ registers of a common dimension, optionally with private
+extra systems at each position in a linear order. Suppose their
+joint pure state, including the extra systems, has Schmidt rank
+at most $D$ at every initial-segment cut. Write $P_S^-$ for the
+projector onto complete antisymmetry of the registers indexed by
+$S$, leaving extra systems alone. If $|S|=k$ and $b=2^t\le k$,
+we claim
+\begin{equation}\label{eq:wedge}
+ \langle P_S^-\rangle
+        \le D^{b-1}
+          \exp[-\gamma k(t-1)],\qquad
+                \gamma=\tfrac14\log(4/3).
+\end{equation}
+
+Divide the linear order into $b$ intervals by recursively halving
+the number of selected positions, rounding the two parts up and
+down. First take a state product over these intervals. In a node
+of the resulting binary tree with $j$ selected registers,
+antisymmetrize each half, then antisymmetrize the union.
+The earlier projections leave a product across the two halves
+conditional on success. The final projection at this node is
+dominated by the tensor product of antisymmetric projections on
+$\lfloor j/2\rfloor$ disjoint matched pairs across the two halves.
+We use the bound of Christandl, Schuch and Winter
+\cite[Lemma 12]{CSW}: a pure state supported in the product of $l$
+antisymmetric pair spaces has marginal purity at most $(3/4)^l$
+on the first sides of the pairs. Thus the squared overlap with
+a product vector is at most $(3/4)^{l/2}$ by the largest Schmidt
+probability. The maximum acceptance probability of the projection
+on product inputs obeys the same bound, by normalizing its projection
+of a maximizing vector. Mixed product inputs follow by convexity.
+This argument discards unmatched registers and extra systems,
+so no independence within a half is assumed.
+
+At level $i=0,\ldots,t-1$ counted from the root there are at least
+$(k-2^i)/2$ matched pairs in total. Multiplying the conditional
+bounds from leaves to root gives the exponential in \eqref{eq:wedge}.
+For a general initial vector use successive Schmidt decompositions at
+the $b-1$ boundaries to expand it into normalized product vectors
+with sum of absolute coefficients at most $D^{(b-1)/2}$.
+Indeed each split costs at most $\sqrt D$ by Cauchy--Schwarz, and
+fixing an earlier Schmidt label is a contraction on the prefix that
+cannot increase the rank at a later cut. The triangle inequality
+for the projected vector gives \eqref{eq:wedge}.
+
+\subsection{A permutation estimate}
+
+Number the registers $1,\ldots,N$ in any order, independently of the
+linear order just used. Write $F_{ij}$ for swaps and
+$J_j=\sum_{i<j} F_{ij}$, $J_1=0$. For $1\le k\le N$ the spectral
+projector onto $J_N\le-k$ satisfies
+\begin{equation}\label{eq:content}
+      \mathbf 1_{\{J_N\le-k\}}
+            \ \preceq\ \sum_{S:\,|S|=k} P_S^- .
+\end{equation}
+This is a consequence of the content rule for the Jucys--Murphy
+elements. We give an elementary verification to keep track of the
+union bound on the right.
+
+The $J_j$ commute since $J_j$ is invariant under all permutations
+of the preceding indices. For a simultaneous unit eigenvector with
+list $z_1,\ldots,z_N$, let $s_i=F_{i,i+1}$. The group relations give
+$J_{i+1}s_i=s_i J_i+\Id$ and the corresponding reversed relation.
+Thus $\langle s_i\rangle=1/(z_{i+1}-z_i)$, so the difference has
+absolute value at least one. If it has absolute value one the
+vector is an eigenvector of $s_i$ of the indicated sign. For a
+larger absolute value, applying
+$s_i-\Id/(z_{i+1}-z_i)$ gives a nonzero simultaneous eigenvector
+with the two entries exchanged, as follows from the same relations.
+
+Every entry after the first has an earlier entry differing by one.
+Indeed otherwise move it to the beginning by these exchanges.
+An earlier equal entry would lead to forbidden adjacency. A value
+other than zero cannot be first, and a later zero already has an
+earlier equal entry. Thus all entries are integers. Between two
+equal entries $z$ one must find both $z-1$ and $z+1$.
+To prove this, consider a violating pair with least separation.
+There is no other $z$ between them. If neither neighbor occurs,
+move them together. If only one type of neighbor occurs, it cannot
+occur twice by least separation, since there would be no intervening
+$z$. Move the equal entries inwards to surround the one neighbor.
+The two adjacent swaps now act on the same vector by opposite
+signs, contradicting the braid relation.
+
+If $z_N\le-k$, the first occurrences of $0,-1,\ldots,1-k$ must
+therefore appear in this order. They can be moved to the first $k$
+positions in that order: before the first $-j$ there cannot be a
+second $1-j$, and all other entries to cross differ by at least two.
+The resulting vector is antisymmetric on these positions, since
+each consecutive difference there is $-1$. All steps stay inside
+any given invariant subspace containing the original vector.
+Now decompose into irreducible representations of the finite
+permutation group, including multiplicities. On any irreducible
+summand meeting the spectral subspace, at least one $P_S^-$ has
+nonzero range, by the preceding argument. The span of the ranges
+of its permutation translates fills that summand. The sum of all
+these distinct subset projections is central, so on that summand
+it is scalar and has trace at least the dimension by the spanning
+property. This proves \eqref{eq:content}.
+
+\subsection{The cost of a negative swap expectation}
+
+Put $n=N-1$ and $g=\log D$. Choose
+\[
+      k=\left\lceil 32 N\left(\frac{1+g}{N}\right)^{1/11}\right\rceil,
+          \qquad t=\left\lceil 10\log_2(N/k)\right\rceil+48.
+\]
+If $k>N$ the lower bound below is trivial by increasing its constant.
+Otherwise $b=2^t\le 2^{49}(N/k)^{10}$ and $b(1+g)\le k$ by the
+choice of $k$. Apply \eqref{eq:wedge} for every subset in
+\eqref{eq:content}. Since $\gamma>\log(2)/10$ and
+$\binom Nk\le(eN/k)^k$, the weight on the indicated spectral subspace
+is at most
+\[
+      \exp\{ k\log(eN/k)+b g-\gamma k(t-1)\}\le e^{-k}.
+\]
+As $J_N\succeq-n\Id$, we obtain
+\begin{equation}\label{eq:mpsswap}
+    \frac1n\sum_{i=1}^n \langle F_{iN}\rangle
+             \ge -C\left(\frac{1+\log D}{n}\right)^{1/11}.
+\end{equation}
+There is no assumption that the original vector has permutation
+symmetry. Only the projector argument used a permutation representation.
+
+\begin{proof}[Proof of Theorem~\ref{thm:swap}]
+Start from $\tau_{ce}$ with a purification in the first group of
+systems along a line. Iteratively apply the recovery isometry
+$e\to a_i f_i e$ of Lemma~\ref{lem:steer} to the current memory,
+leaving all the earlier outputs alone.
+Use a dilation of $\mathcal V$ on $c$ at the first position, and
+dilations of $\mathcal U$ on each $a_i$ at its own position.
+Keep the environments at the corresponding positions and put
+the final memory at the last position. At each initial-segment cut
+the pure vector has rank at most $\dim e$, since all later positions
+are generated isometrically from that memory. Label the output of
+$\mathcal V$ by $N=n+1$ for \eqref{eq:mpsswap}. Each decoded pair
+is within trace norm $C n\sqrt\delta$ of the desired one, by the
+same contractivity iteration as in Lemma~\ref{lem:steer}.
+Thus its target swap expectation is at least
+\[
+         -C\left[\left(\frac{1+g}{n}\right)^{1/11}
+                                        +n\sqrt\delta\right].
+\]
+Balance the terms by choosing
+$n=\lceil (1+g)^{1/12}\delta^{-11/24}\rceil$ when
+$0<(1+g)\sqrt\delta<1$. Take a limit for $\delta=0$ and use the
+trivial bound otherwise. This proves \eqref{eq:swap}.
+For the two applications use respectively \eqref{eq:longcmi} and
+\eqref{eq:longmirror}, with $g\le L^2\log q$.
+\end{proof}

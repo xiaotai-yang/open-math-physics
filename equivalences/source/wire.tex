@@ -1,0 +1,149 @@
+\newcommand{\word}{\mathcal W}
+\chapterproof{wire}{A planar array with a shared bit}{Examples \enspace/\enspace Planar array}
+This example has two uses. The free array has $\Z$ even on every open cut. Yet two distant regions can read the same fair bit, contradicting $\C$. By adding auxiliary spins at its ends we also obtain global $\Z$ without local $\Z$. We keep the small fixed transverse field of \eqref{diag}. In larger dimensions place the entire array in a coordinate plane of a cube of the same side. A cubical cut meets the plane in an open square or misses it. Extra sites and perturbations involving them are included in \eqref{dyson}.
+
+\hstage{What is needed from the array}
+Let $s$ denote the bits, $L$ a local linear map over $\fb$ with a bounded number of equations per block. Call $Ls$ its syndrome and use the diagonal energy $K\wt(Ls)$, where the weight counts nonzero blocks. Work at large fixed $K$. For a patch $P$ of diameter at most $r$, $r\ge1$, write $P^+=P[C_0 r]$ with a sufficiently large fixed $C_0$. We will verify the following two properties on every cut, enlarging $C_0$ for the zero hypothesis if needed.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item \textbf{Repair of violations.} If $Ls=0$ on $P^+\setminus P$, then $(Ls)|_P$, extended by zero, equals $Lt$ for some $t$ supported on $P^+$.
+\item \textbf{Repair of a local reading.} If $Ls=0$ on $P^+$, then some $t\in\ker L$ supported on $P^+$ agrees with $s$ on $P$.
+\end{enumerate}
+The second property gives the corresponding repair of characters. If $u\in\im L^{\mathsf T}$ has no sites in $P^+\setminus P$, then $u|_P=L^{\mathsf T}v$ with $v$ supported on $P^+$. Indeed $u|_P$ annihilates every $s$ with $Ls=0$ on $P^+$, by evaluating $u$ on the compact $t$ just constructed. Take the orthogonal complement of this local kernel.
+
+\hstage{Physical implementation}
+A square cell has at most one wire bit on each side, shared with its neighbor. Relations are equality, copying, binary addition, two independent wires crossing, a zero pin, a free end, or an empty cell. Put centers on a grid of spacing ten, wires at side midpoints, and four private qubits at offsets $(\pm6,0),(0,\pm6)$ from each center. A single term charges $K$ if the relation fails or any private bit is one. Its equation block contains the relation and the four private pins. Every private spin is essential and their extrema enclose all wire positions.
+
+A term survives exactly when all four private sites fit. Thus a square cut gives a rectangle of cells, with free wires toward deleted cells and idle bits elsewhere. Center the array with just enough margin for its private sites. Consequently the side lengths in cells differ by at most a fixed constant on every cut. This is used when a patch is already comparable in size to the whole retained array.
+
+\partproof{tile}{Encoding and checking a bit}
+A level $j$ tile is an $A^j$ by $A^j$ square of cells for a large fixed even integer $A$. It implements one of the same relations on logical bits, one per used side, called a port. At level zero a port word for $x$ is just $x$. At the next level let $\word_{j+1}(x)$ consist of encodings of a rectangular array of shares $t_{ah}$ with
+\[
+      \sum_{h=1}^{s_0} t_{ah}=x\quad\text{in }\fb\quad(1\le a\le b).
+\]
+Concatenate arbitrary words from $\word_j(t_{ah})$ in a fixed order along the port. The two word sets are disjoint and the all-zero word encodes zero.
+
+\key{Template}A level $j+1$ parent is a grid of level $j$ children. Their port labels are ordinary bits at this stage. For its desired port relation $R$, implement the following tests.
+\begin{itemize}
+\item At each port, compare the parities of every pair of rows.
+\item In each row, apply every defining equation of $R$ to the row parities across the ports.
+\end{itemize}
+Each test is one vanishing sum. Give each share a separate copy tree feeding its uses. To each sum add $g$ private inputs from \emph{each} side, normally fixed to zero by unary pins. Call them guards. Each goes to just this test on its own wire.
+
+For each summand use a tree of binary additions in reverse to split its value into $p_0$ bits having that sum. Sum all the summands' first bits, all their second bits and so on, separately. Sum the $p_0$ results and pin the output to zero. This enforces exactly the test. When the test holds, one can route all inputs through any one of the $p_0$ positions, leaving the other positions and all final sums zero. Different tests share only the distribution of input shares, with independent crossings allowed.
+
+The four constants $b,s_0,g,p_0$ can all be $1000$. We will need to avoid or tolerate at most $f_*=16$ children at a time. Their large fixed values make the counts below independent of the depth.
+
+\key{Transmission on a complete tile}For a tile at level $j$ with relation $R$, the permitted complete words at its ports are exactly
+\begin{equation}\label{tilewords}
+          w_i\in\word_j(x_i),\qquad (x_1,\ldots,x_m)\in R.
+\end{equation}
+Induct from a single cell. Shared words have the same bit by disjointness. In any solution the tests enforce the row conditions and $R$. Conversely assign all scalar wires as above, choose an encoding on each internal seam and fill the children inductively, keeping any prescribed outer words. For zero assignments one may use zero throughout.
+
+Take the full array to be a high-level tile implementing equality of its top and bottom ports. These ports will be the two readings. We next check the geometry needed for uniformity under restrictions.
+
+\partproof{layout}{What survives an arbitrary square cut}
+\input{tiles-fig}
+\key{Layout rules}All gates, distributions and crossings lie in a central square. In the four outer bands use only isolated straight rays normal to that side, transversely in the central half. Port rays reach the edge. Guard rays end in unary pin children in a common row or column at depth about $A/8$, well inside the band. The inward neighbor of every pin is a straight wire. On one side give all pins the same coordinate parities and orientation, so their recursive layouts are translates.
+
+On a vertical seam choose one of two disjoint sets of child rows for the ports, according to the parity of the seam's column index in the entire level grid. Use the analogous rule for horizontal seams. Neighboring descriptions of a word then agree, while opposite ports of one tile use disjoint transverse indices. Because $A$ is even, only a fixed finite list of parity templates is needed at every level.
+
+These requirements can be met after fixing the counts. Lay out each finite bounded-degree circuit with small gate boxes, distinct routing columns for leads and a distinct routing row for each connection. Use equality gates for bends and crossings of independent wires at transverse intersections. Spread the lines to avoid gates and coincident segments. Choose $A$ large enough for all templates, reserving the bands and the two sets of port indices first.
+
+\key{Effect of clipping}At the scale used below, the retained square is much larger than a parent, so at most one side per axis cuts into it. A parent stays active if the cut removes only outer portions of port rays. If a cut clips a row of guard tips, the inward neighbors are intact unless a deeper cut occurs from another side. All rays lie transversely in the central half, so cuts confined to the outer bands act on different rays. Test whether a clipped tip can accept some valid incoming word encoding one. All tips of that side give the same answer by translation. If no, they still force zero on valid words. If yes, that side is released. A cut past the tips also releases the side. Any parent with a released side is passive. The others are active. A cut beyond a tip row takes priority when choosing a released side.
+
+\partproof{robusttile}{Two facts about a partially retained tile}
+\key{Filling a passive parent}A passive parent accepts arbitrary individual incoming shares with valid child encodings, without a parity condition. Put each test residual into a free guard on a released side. If the tips are partly present, choose an accepted encoding for the required guard bit and use the adjacent intact wire. For a deeper cut, solve the full template with that side's tip pins omitted, then restrict. The omitted pins are all outside. At a corner the same virtual solution is restricted in both coordinates. Prescribe a retained strand using the restriction of any full share encoding. If a guard tip remains but cannot accept one, the zero word is always available to it.
+
+In an active parent a clipped outward port faces no neighbor in that direction. Complete it virtually when filling a solution. When reading a label use the intact central part of each such input ray. A port leading to a retained neighbor is fully present on the active side, by transverse centrality. For a partial terminal child facing an actual open edge, its dangling wire is free.
+
+\hstage{1. A few violations leave the label determined}
+Allow at most $f_*$ children of an active parent to have arbitrary violations. A faulty child spoils at most four objects, each a share in its distribution or an individual test, including both paths at a crossing. Discard the row of each spoiled share and the at most two rows used by each spoiled test, simultaneously at all ports. At most $8f_*$ rows are lost. Every pair of remaining rows has equal parity at each port, and every remaining row satisfies $R$. This determines a unique majority label satisfying $R$. A fault-free clipped guard of an active parent enforces zero whenever its neighbor supplies a valid word. A spoiled input of that guard affects just its test.
+
+Two adjacent active parents have a common good row, hence agree on the logical bit of their shared port. On a clean full port of a fault-free active parent the actual word encodes that label. The same row argument forces label zero when the raw port bits are pinned to zero except for at most $f_*$ faulty children.
+
+\hstage{2. A few observed children can be set to zero}
+For prescribed logical labels, mark at most $f_*$ children whose incident bits must all be zero. Mark the shares or guards met in entry wires, distribution trees or individual splitting trees, with at most four marks per child. At a crossing mark the paths separately. Make these shares zero and realize each required row parity using an unmarked share. Marked guards are also zero. A required free guard can always be chosen unmarked.
+
+For each test choose a position among the $p_0$ avoiding all marked position-specific wires and summation gates. Route all input summands through it. Observed splitting trees have zero input, all final sums are zero and the unused positions are zero. Thus every observed child can be filled entirely by zeros, including all its raw words. A clipped guard tip may use the zero solution. A passive parent uses the same construction with the released guard and virtual completion. Only ports internal to the repair region will need changed shares.
+
+\partproof{seams}{Keeping the repair region bounded}
+For a patch of diameter $r$, take $j$ minimal with $A^j$ larger than its span in cells plus a fixed margin for incidences. It touches at most two by two level $j$ children, including cells incident to observed spins and to the tested equations. If level $j+1$ is absent or the retained box has side less than $30A^{j+1}$, its whole active part fits in an enlargement of order $r$. Use $t=s$ there for either repair, handling idle sites independently. Otherwise work with level $j+1$ parents.
+
+\key{Seams that have to be changed together}Call a seam unclean when a used terminal child on either side is partly cut, including unmatched strands due to a thin sliver. Fully deleted strands need no match. Components joined by unclean seams have bounded diameter in parent units.
+\begin{itemize}
+\item A transverse cut on vertical seams affects only an outer row of parents, at one common child-row index. By the disjoint parity choices these seams form a matching. The horizontal analogue lies in an outer column. These matchings can meet only at corners.
+\item A normal cut into a terminal child leaves an outer column less than one child wide. Its parents have no top or bottom ports left, by transverse centrality. They attach only as leaves to the next column. The same holds for a thin row.
+\end{itemize}
+
+Take the parents touched by the patch, add a margin of two parent steps and close under unclean seams. Require a further fault-free collar in the hypothesis. All this costs $O(r)$ since $A$ is fixed. On the boundary of this domain each strand either joins two whole children or needs no match on a deleted side. Thus only whole valid child words are prescribed. Keep those words fixed. The two-step margin puts every observed or faulty child off the outside interfaces.
+
+\key{First repair}Keep the majority labels in active parents. On internal active--active seams use a fresh encoding of the common bit. At an active--passive seam use the active bit, accepted share by share on the passive side by virtual completion. Set passive--passive seams to zero. At outside interfaces the clean active words already have the required label and passive parents accept the presented shares, completing missing ones arbitrarily. Fill all interiors as above. This eliminates the violations in the domain and leaves the outside unchanged. Adding the old and new assignments over $\fb$ gives the first repair.
+
+\key{Second repair}With no violations in the enlargement, additionally mark the observed children on both sides of every observed interface. On a newly chosen port accommodate both sides' zero-share requests, at most $8f_*$ per row. Use the zero word on those shares. By the second fact every observed child can now be zeroed. Outside the domain nothing changes. Subtraction gives the desired compact kernel element.
+
+\key{Extra pins}On a whole array the first repair still works if all raw terminal bits are separately pinned to zero. Count each violated pin in its incident child. Every used parent port at this boundary is a complete pinned word, so a common good row forces label zero. Refill these ports by zeros. Locally near just one terminal any other valid pin word reduces to this case by subtracting a kernel assignment realizing it by \eqref{tilewords}.
+\partproof{reading}{The two distant readings}
+For a nonempty set $P$ write $l(P)=1+\diam(P)$. Start with the occupied blocks of a syndrome as singletons and repeatedly merge two parts when
+\begin{equation}\label{merge}
+       \dist(P,Q)\le B\min(l(P),l(Q))
+\end{equation}
+with $B$ larger than the repair enlargement. The final partition is independent of choices. Every merge is forced in any stable coarsening, by monotonicity. Conversely any mutually separated list of internally mergeable parts decomposes back into that list.
+
+\key{Counting}A merged part of $k$ blocks has $l\le C k^p$ for a fixed $p<\infty$, and at most $C^k$ labeled possibilities go through a site. The same holds when the starting objects have positive integer masses totaling $k$, connected footprints of size and diameter at most a constant times their mass, and $\le C^m$ labels of mass $m$ through a site.
+
+Indeed $l_{\rm new}\le l_1+l_2+B\min(l_1,l_2)$. Induct using $(1+x)^p\ge 1+(1+B)x^p$ on $[0,1]$ for integer $p\ge B+2$. For the count join closest points at each merge and retain the internal trees. Joining masses $u\le v$ costs $O(1+\log u)$ bits for a displacement vector by the diameter bound. Charge equally to the $u$ units. Every time a given unit is charged its containing mass at least doubles after that merge. Thus the charges per unit have bounded sum. A traversal rooted at a specified site, recording returns, internal footprint walks, inter-object displacements and labels at first entrance costs $O(k)$ bits. Use separate copies for overlapping footprints and self-delimiting displacement codes. This proves the count.
+
+\key{Independent admissibility}A smallest-diameter final part is isolated at its own scale. The first repair gives a compact preimage. Subtract this part and repeat. Thus each part is separately possible, and conversely their sum is possible by linearity. Fix one preimage $t_P$ within $C_0l(P)$ for every possible part $P$. By \eqref{diag} each specified part of mass $k$ occurs with probability at most $e^{-(K-\epsilon)k}$ by deletion. Hence on a full array of physical side $N$, at large fixed $K$,
+\[
+          \PP(\exists P:\ l(P)\ge u)\le C N^2 e^{-c u^{1/p}} .
+\]
+
+\key{Local decoding}Subtract all chosen preimages. Conditional on the syndrome the result is uniform on $\ker L$. The complete terminal words encode the same fair bit by \eqref{tilewords} and translation by a label-one solution. Each end can decode from its own band of width $N/10$. Compute the complete blocks there, merge and use only parts reaching the nearer half of the band. If all global parts have $l(P)<\eta N$ for small fixed $\eta$, those parts are fully present, with all needed repairs. Removing outside blocks can only refine the global partition and cannot split a fully retained part. Read the corrected word, assigning any sign to an invalid word. The two signs therefore have covariance $1-O(e^{-cN^{1/p}})$ at distance $\Omega(N)$. This contradicts $\C$.
+
+\partproof{wiregas}{Why small complex perturbations have no zeros}
+We check $\Z$ uniformly on all square cuts. In the diagonal reference each syndrome has the same number of preimages. Use \eqref{dyson} for the transverse field together with arbitrary weak complex $V$, choosing the box masses before their coefficients. Expand each diagonal entry $\langle s|A_P|s\rangle$ in the characters $(-1)^{u\cdot s}$. Each coefficient is bounded by $\|A_P\|$, and the choices cost at most exponentially many labels in the mass.
+
+\key{Two kinds of parts}First merge the occupied syndrome blocks by \eqref{merge}. Their parts have weights $e^{-K|P|}$ and preimages $t_P$. Separately merge all selected insertion objects, with their Fourier labels, by the same rule on their enlarged footprints. Keep their original exclusions within each part. Include even insertions with the trivial character.
+
+At fixed syndrome the average of a character over the preimages vanishes unless the sum of its labels lies in $\im L^{\mathsf T}$. By the second repair, removing a smallest-diameter part first as before, survival is equivalent to separate survival of every insertion part $Q$. Choose
+\[
+       u_Q=L^{\mathsf T}v_Q,\qquad
+       \supp v_Q\subseteq S_Q[C_0 l(Q)]
+\]
+for each surviving part, with $S_Q$ the union of its footprints. Its weight before signs is the product of its Fourier coefficients.
+
+\key{Why the two repairs are both needed}The only additional factor between a syndrome part $P$ and an insertion part $Q$ is
+\[
+             (-1)^{u_Q\cdot t_P}=(-1)^{v_Q\cdot P}.
+\]
+The first expression localizes it within $C_0 l(P)$ and the second within $C_0 l(Q)$. Thus a possible dependence costs at most a polynomial in the \emph{smaller} mass. The same holds for the within-type exclusions \eqref{merge}. The geometric count and the insertion bounds give \eqref{gas} on the original union footprints. Take $K$ large, then $h$ small and then the allowed perturbation radius for its range. Group permitted connected collections with their signs. The log estimate of Appendix~\ref{tools} proves nonvanishing of the numerator. The reference normalization is positive. This proves local $\Z$.
+
+\key{A consequence for the two terminal fields}Let $U,V$ now denote sums of small complex onsite fields at the two ends. Write $Z(U,V)$ for the partition sum at the transverse-field array with these additions. The log expansion gives, with branches from zero fields,
+\begin{equation}\label{terminal}
+ \big|\log Z(U,V)-\log Z(U,0)-\log Z(0,V)+\log Z(0,0)\big|
+                        \le C e^{-cN^\gamma}
+\end{equation}
+for some $\gamma>0$. Indeed only clusters using both source lists remain. Their diameter is at least of order $N$ and at most polynomial in their total mass by the merge bound and \eqref{gas}. The reserved exponential in mass absorbs the volume factor. This controls small local fields even though the joint readings above use many spins.
+
+\partproof{wirecut}{A restriction that loses zero-freeness}
+On the full wire tile let $Z_{ab}(t)$ charge $t$ for each raw mismatch with terminal words $a,b$ at the top and bottom. Keep the transverse field. Let $0$ denote the zero word and $w$ a valid bottom encoding of one. With only a bottom field the two partition sums are equal, since a label-one kernel solution acts by flips commuting with the transverse field. Thus \eqref{terminal} gives on a fixed disk about zero
+\[
+     |f_N(t)|\le C e^{-cN^\gamma},\qquad
+       f_N(t)=\log Z_{00}(t)-\log Z_{0w}(t).
+\]
+
+\key{Incompatible prescriptions}At $t=K$ append the two lists of raw pin equations to the syndrome map. The $00$ failures form a linear image $\mathcal S$. The $0w$ failures form a disjoint affine translate by exact transmission. Every syndrome has the same multiplicity in its respective sum.
+
+Merge the occupied blocks of an incompatible syndrome. Remove all parts with $l<\eta N$ in increasing diameter, for sufficiently small fixed $\eta$. Each belongs to $\mathcal S$ by the first repair with extra pins. Its repair neighborhood can see at most one terminal, where a ground translation reduces to the zero target. Subtracting it preserves the affine translate. At least one large part must remain, since zero is not in that translate.
+
+The list of large parts and the compatible union of the small ones determine the original syndrome. By \eqref{diag} the same function $g$ is used in both partition sums. Comparing to that compatible union gives
+\[
+ \frac{Z_{0w}(K)}{Z_{00}(K)}
+ \le \prod_{P:\, l(P)\ge\eta N}(1+e^{-(K-\epsilon)|P|})-1
+ \le C e^{-cN^{\gamma'}}
+\]
+by the geometric count, allowing even impossible large parts.
+
+\key{Continuation}If both sums had a common zero-free neighborhood of $[0,K]$, their log difference, real on the segment, would be $O(N^2)$ on a smaller neighborhood by Borel--Carath\'eodory. The ambient norm bound gives this for the planar sample, and independent added spins cancel. Cover the segment by a fixed chain of disks of radius $4u$, centers at most $u$ apart, with the first radius-$u$ disk inside the initial estimate. The three-circles inequality at $u,2u,4u$ propagates a bound $M$ to $(MCN^2)^{1/2}$ at the next small disk. This gives $f_N(K)=o(1)$, a contradiction.
+
+\key{Making these samples into cuts}Use both targets and $0\le t\le K$. Outside the original square, give each prescribed spin a private auxiliary $a=\pm1$ at bounded distance in a slightly larger square. With $x=1$ for a correct spin, add the term $-u(t)a(1-x)/2$ to the energy $t(1-x)/2$, with $\cosh u(t)=e^t$. The diagonal trace over $a$ gives two independently of $x$. Thus the full samples have global $\Z$ by the preceding expansion. In its diagonal reference, average each insertion over the conditionally independent auxiliaries, enlarging its footprint first so these dependencies are disjoint. This preserves the norm bounds uniformly in $t$, even with transverse fields on auxiliaries. The inner square drops every auxiliary. Local $\Z$ for these cuts would give precisely the forbidden neighborhood by varying the on-site fields. One can also select a sequence with one target and one real $t$ per size, by choosing zeros approaching the segment and their nearest real points. Each fixed size has a positive distance by compactness.

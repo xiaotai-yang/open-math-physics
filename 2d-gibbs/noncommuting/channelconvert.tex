@@ -1,0 +1,319 @@
+\section{Removing local discards at logarithmic length scales}
+\label{sec:channelconvert}
+
+For a preparation from a product input, there is a way to trade
+local discards for additional classical randomness and larger gates.
+The argument uses two properties of the target. A sufficiently wide
+collar recovers the interior of a tile. Also the recovered state of a
+large tile has small operator norm even for arbitrary inputs on a
+sufficiently narrow collar. The latter bound will hold after any
+classical conditioning in the proposed preparation. No entropy
+assumption is needed on its individual branches.
+
+\subsection{Two classes of preparation circuits}
+
+Write $\mathsf C_{k,s}$ for the closed convex hull of outputs of
+the following channel circuits. The initial state is a product
+across sites. Each layer consists of independent quantum channels
+on disjoint sets of sites, with maximum support diameter $b_j$ in
+layer $j$. Require $\sum_j b_j\le s$. Between layers, and at input
+and output, there are at most $k$ qudits of dimension $q$ per site.
+The final output keeps one qudit per site. Local environments
+internal to a gate may have arbitrary dimension and be discarded.
+Classical registers passed between gates count toward the same
+dimension bound. Classical randomness sampled before the circuit
+may determine the entire circuit. There is no additional communication
+of measurement results between gates.
+
+Let $\mathsf U_{d,w}$ be the convex hull of outputs from the
+all-zero physical state by $d$ layers of unitaries on disjoint
+sets per layer of maximum diameter $w$. These act only on the
+original sites. In particular $d$ counts layers of gates with
+the specified diameter. Define $d_{\rm tr}(\rho,\mathcal S)$ as
+the infimum of trace distance to a set of states $\mathcal S$.
+
+\begin{theorem}[From local channels to unitary branches]
+\label{thm:channelconvert}
+There is a numerical $d_*$ and a constant $C$ depending only
+on $q,R,\theta$ such that for every Gibbs state in the question,
+every integer $k\ge1$, $s\ge0$ and $0<\epsilon<1/2$,
+\begin{equation}\label{eq:channelconvert}
+ d_{\rm tr}(\rho,\mathsf U_{d_*,w})
+       \le d_{\rm tr}(\rho,\mathsf C_{k,s})+\epsilon,\qquad
+ w=\left\lceil C\big[\log(L/\epsilon)+k s\big]\right\rceil .
+\end{equation}
+Consequently, at any decay rate $\mu>0$ the same bound holds
+with $\mathsf U_{d_*,w}$ replaced by the closed convex hull of
+quasi-local unitary outputs from the all-zero state in time
+\[
+                    C'(1+w)^2 e^{\mu w}.
+\]
+\end{theorem}
+
+In particular when $k s=O(\log(L/\epsilon))$, the conversion
+uses a constant number of layers of gates of logarithmic diameter.
+At fixed accuracy this yields $o(L)$ quasi-local time for a
+sufficiently small fixed positive $\mu$. For the uniform version
+of QL-I the constant in $k s=O(\log L)$ must be bounded uniformly
+over the desired fixed accuracies, or one can assume a bound
+$O(\log(L/\epsilon))$ with a common constant.
+The converse inclusion at the level of the two circuit classes
+is immediate, $\mathsf U_{d,w}\subset\mathsf C_{1,dw}$.
+Thus at this length scale the two preparation bounds are
+equivalent up to constants and the additional accuracy parameter.
+The cost of synthesizing the resulting unitaries by nearest-neighbor
+two-site gates is a different issue.
+
+\subsection{A dimension-free replacement estimate}
+
+\begin{lemma}\label{lem:randiso}
+Let $\Phi$ be a channel from a space of dimension $D$ to one
+of dimension at least $D$. There is a finite probability
+distribution of isometries $W$ such that for every state
+$\zeta$ on the input and an arbitrary reference,
+\begin{equation}\label{eq:randiso}
+  \tfrac12\left\|(\Phi\otimes\id)(\zeta)
+       -\mathbb E_W (W\otimes\Id)\zeta(W^\dagger\otimes\Id)\right\|_1
+                                  \le\sqrt{\|\Phi(\Id)\|}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\Phi(X)=\sum_j K_j X K_j^\dagger$. For independent
+uniform fourth roots of unity $z_j$ let $M=\sum_j z_j K_j$.
+Then $\mathbb E M X M^\dagger=\Phi(X)$ and
+$\mathbb E M^\dagger M=\Id$. The fourth moment gives
+\[
+ \mathbb E(M^\dagger M-\Id)^2
+     =\sum_{i\ne j} K_i^\dagger K_j K_j^\dagger K_i
+     \preceq \Phi^*(\Phi(\Id))\preceq \|\Phi(\Id)\|\Id .
+\]
+Indeed after subtracting the diagonal, only reversed pairs
+of the off-diagonal indices survive. Take the isometric
+extension of the polar factor $W$ with $M=W|M|$. By scalar
+functional calculus,
+\[
+    (M-W)^\dagger(M-W)=(|M|-\Id)^2
+                                \preceq(M^\dagger M-\Id)^2 .
+\]
+Stack the $M$'s as a column with the square roots of the
+probabilities, and similarly for the $W$'s. Both columns are
+isometries. The operator norm of their difference is at most
+$\sqrt{\|\Phi(\Id)\|}$. Apply them to a purification, use the
+pure-state trace-distance bound by vector distance, and trace
+out the column label and any purifying registers.
+\end{proof}
+
+\subsection{A channel that fills a tile}
+
+Assume $q\ge2$. Consider a rectangular tile $Q$ of side lengths
+in $[\ell,2\ell]$, and a boundary collar $B$ of width
+$h=\lfloor \alpha\ell\rfloor$, with $0<\alpha<1/4$ a small
+fixed constant. Write $A=Q\setminus B$ and $C_0=Q^c$.
+For sufficiently large $\ell$ there is a channel
+$\mathcal R:B\to Q$ with
+\begin{align}
+  \mathcal R(\rho_B)&=\rho_Q,\quad
+  \tfrac12\|(\mathcal R\otimes\id)(\rho_{B C_0})-\rho\|_1
+                                        \le C e^{-c\ell},
+                                      \label{eq:refill}\\
+  \|\mathcal R(\sigma)\|&\le e^{-c_0\ell^2}
+                        \quad\text{for every state $\sigma$ on $B$}.
+                                      \label{eq:refillmax}
+\end{align}
+Here $\alpha,c,c_0,C$ depend only on $q,R,\theta$.
+
+For \eqref{eq:refill} use the recovery by rotated Petz maps
+\cite{JRSWW}, or directly \eqref{eq:MLtwo}. Indeed for
+$\gamma=1/2+it$ some $t$ gives
+\[
+ \|\rho^\gamma-
+       \rho_Q^\gamma\rho_B^{-\gamma}\rho_{B C_0}^\gamma\|_2
+                            \le C\sqrt{I(A:C_0\mid B)_\rho}.
+\]
+The right matrix is the vectorization obtained by applying
+the isometry of the channel
+\[
+  \mathcal R(X)=
+     \rho_Q^\gamma
+      \left(\Id_A\otimes\rho_B^{-\gamma}
+                   X\rho_B^{-\bar\gamma}\right)\rho_Q^{\bar\gamma}
+\]
+to the physical $B$ half of $|\rho_{BC_0}^\gamma\rangle$.
+Equivalently multiply the right matrix by its adjoint to get
+the recovered density. Trace preservation and the marginal
+identity follow from $\gamma+\bar\gamma=1$. Apply
+Theorem~\ref{thm:linear} with distance at least $h$.
+If $C_0$ is empty, the marginal identity suffices.
+
+To see \eqref{eq:refillmax}, note the two spectral bounds
+\[
+ \|\rho_Q\|\le e^{C\ell-c_1\ell^2},\qquad
+ \rho_B\succeq q^{-|B|}e^{-2\theta |B|}\Id_B .
+\]
+The first is \eqref{eq:minentropy}. For the second, write the
+dimensionless Hamiltonian as $H_{B^c}+D$, with
+$\|D\|\le\theta |B|$. For a unit vector $v$ on $B$ and an
+eigenbasis $|j\rangle$ of $H_{B^c}$, scalar Jensen in the
+spectral measure at $v\otimes|j\rangle$ gives
+\[
+ \langle v,j| e^{-H_{B^c}-D}|v,j\rangle
+                   \ge e^{-\theta |B|} e^{-E_j}.
+\]
+Sum over $j$ and use the partition function upper bound
+$q^{|B|}e^{\theta |B|}\sum_j e^{-E_j}$ from eigenvalue
+monotonicity. Thus $\sigma\preceq e^{(\log q+2\theta)|B|}\rho_B$,
+and positivity and \eqref{eq:refill} imply \eqref{eq:refillmax}
+by $|B|\le8\alpha\ell^2$ and a sufficiently small choice of
+$\alpha$. No property of the channel preparation enters here.
+
+In particular for \emph{any} channel $\mathcal N$ from a register
+of dimension $D\le e^{c_0\ell^2/2}$ to $B$ we have
+\begin{equation}\label{eq:smallimage}
+       \|(\mathcal R\circ\mathcal N)(\Id_D)\|
+         =D\|\mathcal R(\mathcal N(\Id_D/D))\|
+                                  \le e^{-c_0\ell^2/2}.
+\end{equation}
+Lemma~\ref{lem:randiso} replaces the composite channel by
+a mixture of isometries on \emph{all} inputs up to trace
+distance $e^{-c_0\ell^2/4}$, reducing $c_0$ to ensure the
+output dimension bound. In particular no comparison of
+rare event probabilities is necessary.
+
+\subsection{Compressing the communication of a channel circuit}
+
+Take $\ell\ge 20(1+s)$ and $L\ge 10\ell$. Tile by a product
+of interval partitions with lengths in $[\ell,2\ell]$.
+We claim that the output of each circuit in the definition of
+$\mathsf C_{k,s}$ before averaging can be produced exactly by
+the following two steps.
+\begin{enumerate}
+\item Prepare a pure state on registers $X_i$ in the tiles by
+a numerical constant number of layers of physical unitaries
+of diameter at most $C_2\ell$. Require
+$\log\dim X_i\le C_3 k s\ell\log q$.
+\item Apply independent channels $X_i\to Q_i$ on the respective tiles.
+\end{enumerate}
+The claim is used with $\ell$ sufficiently large compared with
+$k s$ so that the registers in the first step fit. All constants
+$C_2,C_3$ in this step are numerical. Here are details, including
+why many layers of local discards do not contribute a volume
+factor.
+
+Dilate the circuit with fresh environments at each gate, retaining
+all discarded registers without using them again. Product inputs
+may be purified locally. Pad the active wires to $k$ qudits
+per site. Each gate on a set $D$ can use a unitary with at
+most $2k|D|$ additional fresh qudits, by taking at most
+$q^{2k|D|}$ Kraus operators and extending the isometry.
+Place these additional registers at a site of $D$.
+The space of this mathematical dilation can be arbitrarily
+large. The following construction will use only small subspaces
+of it.
+
+Call a gate crossing if its support meets two or more tiles.
+In each layer every crossing gate is supported within distance
+$b_j$ of a tile boundary. For a specified tile, the union of
+supports of crossing gates meeting it is in a neighborhood
+of its boundary of size at most $C b_j\ell$ if $b_j\ge1$,
+since $b_j\le s\le\ell/20$. These supports are disjoint in
+the layer, so their total cardinality is bounded by the
+same number. A crossing gate on $D$ has operator Schmidt
+rank at most $q^{6k|D|}$ across this tile versus its complement,
+by matrix-unit expansion. The local gates have rank one.
+Submultiplicativity therefore bounds the operator Schmidt
+rank across each tile of the entire dilation, or of any
+circuit obtained by deleting gates, by
+\begin{equation}\label{eq:tileosr}
+                          q^{C k s\ell}.
+\end{equation}
+The same bound holds for an inverse. No crossing is possible
+in a layer with $b_j<1$.
+
+Assign every crossing gate to one of its incident tiles.
+Color the tiles with a numerical number of colors so that
+the $2s$-neighborhoods of the tiles enlarged to whole
+neighboring tiles are disjoint within a color. For instance,
+a greedy coloring forbidding index distance at most four
+in maximum norm suffices. Let $U_0$ be the dilation with
+all crossing gates omitted, replacing their unitaries by
+identities on the full wire space. Restore the crossing gates
+one color at a time in their original time positions, yielding
+$U_1,\ldots,U_a$ with $U_a$ the original dilation.
+
+For one color, $U_j U_{j-1}^\dagger$ is a product of
+unitaries on disjoint groups of tiles of diameter $O(\ell)$.
+Indeed insert the gates of that color one at a time.
+The output ratio for an insertion is the inserted gate
+conjugated by the later gates in the current circuit.
+Its support grows by at most the sum of their layer
+diameters and starts within distance $s$ of its assigned
+tile. Group insertions assigned to the same tile and use the
+color separation. This proves the support assertion. By
+\eqref{eq:tileosr}, the rank across each individual tile
+of this whole ratio is at most $q^{C k s\ell}$, with an
+enlarged numerical $C$. The same holds for its group
+factor meeting the tile, as the other factors act entirely
+on the other side.
+
+After $U_0$ the pure state is a product of vectors in the
+dilated tiles. Start with these one-dimensional tile subspaces.
+After each color, enlarge or replace the subspace in each
+affected tile by the span of the images of its previous
+subspace under the local Schmidt factors for that tile's cut.
+Its dimension is multiplied by at most $q^{C k s\ell}$.
+Each group unitary sends the tensor product of the old
+subspaces into the tensor product of the new ones, since it
+satisfies this inclusion separately on each output tile.
+Thus it acts isometrically between the encoded spaces.
+The number of colors is numerical. Encode each successive
+space on at most $\lceil C_3 k s\ell\rceil$ physical sites
+of the tile with all other sites blank. Identify the starting
+one-dimensional spaces with blanks. Each group isometry
+extends to a unitary on the physical group by completing
+orthonormal bases. The encoded output on the final tile
+spaces gives the $X_i$ in step one. Decoding and discarding
+the dilating systems within each tile defines the channels
+of step two. These latter maps need never be implemented.
+
+\subsection{Proof of the conversion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:channelconvert}]
+There is nothing to prove for $q=1$. Take
+$\ell=\lceil K(E+k s)\rceil$, with $E=\log(L/\epsilon)$
+and $K$ a sufficiently large fixed constant. If $L<10\ell$,
+allow a single unitary on the whole torus per pure state in
+a spectral ensemble, choosing the constant in $w$ accordingly.
+Otherwise use the tile construction above with $K$ large
+enough for $\log\dim X_i\le c_0\ell^2/2$.
+
+For every tile define $\mathcal P_i=\mathcal R_i\circ\tr_{A_i}$
+on that tile. The maps act on disjoint tiles. By
+\eqref{eq:refill} and telescoping against the original
+$\rho$ using contractivity,
+\[
+       \tfrac12\|(\bigotimes_i\mathcal P_i)(\rho)-\rho\|_1
+                          \le C L^2e^{-c\ell}\le\epsilon/2 .
+\]
+Hence applying the same product channel to the proposed
+mixture increases its distance to $\rho$ by at most
+$\epsilon/2$. For each branch combine its output channel
+$X_i\to Q_i$ with $\tr_{A_i}$ to make $\mathcal N_i$.
+By \eqref{eq:smallimage} and Lemma~\ref{lem:randiso} replace
+$\mathcal R_i\mathcal N_i$ independently on each tile by
+random isometries. A second telescope costs at most
+$L^2e^{-c_0\ell^2/4}\le\epsilon/2$ even if the $X_i$ are
+entangled. Each isometry extends to a physical tile unitary
+on its encoded inputs with blanks. This last layer and step
+one prove \eqref{eq:channelconvert} by taking the infimum,
+since the finite-size convex hull of the unitary outputs
+is compact. Finally a gate of diameter $w$ meets at most
+$C(1+w)^2$ sites and has a Hermitian logarithm of norm at
+most $\pi$. Rescaling the disjoint generators gives the
+claimed quasi-local time.
+\end{proof}
+
+The conclusion concerns the Gibbs state that the original circuit
+approximates. The procedure need not simulate the proposed channel
+on arbitrary inputs or preserve its individual classical branches.
+It also does not produce a short channel circuit from a recovered
+marginal. Such a circuit would have to start from a product input.

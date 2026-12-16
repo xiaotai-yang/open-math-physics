@@ -1,0 +1,111 @@
+\section{Separating one subsystem while protecting the rest}\label{sec:extract}
+
+Here $\sigma$ is faithful on $iR$, $\tau=\sigma_i$, $r=\sigma_R$ and $T=\tau\otimes r$. We will use this step when $i$ is a single qubit with least marginal eigenvalue at least $1/4$. We construct a channel with output exactly $T$. Two distinct error estimates are needed. We can afford a small fixed disturbance on $i$ itself. At sites of $R$ the errors of many successive steps must be summed without a factor equal to the number of steps.
+
+\begin{prop}\label{propextract}
+Let $0<p<1/2$. There is a channel $\Phi$ taking $\sigma$ to $T$. For a Hermitian contraction $X$ on $i$,
+\begin{equation}\label{own}
+ \|T_\Phi\vct X T-\vct X\sigma\|_2
+ \le C p^{1/4}+C\sqrt{K\|\sigma-T\|_1},
+\end{equation}
+where $K\ge1$ here is an integer bounded by a fixed polynomial in $\dim i,\lambda_{\min}(\tau)^{-1},p^{-1}$. For the channel followed by discarding $i$, let $S$ be its KMS contraction from $r$ to $\sigma$. For every test $X$ on $R$ and every Hilbert--Schmidt vector $y$ on $iR$,
+\begin{equation}\label{other}
+ \left|\br y{\vct X\sigma-S\vct Xr}\right|\le
+ C\sqrt{(K/p)\big(m_r(X)-m_\sigma(X)\big)}
+       \sqrt{\|y\|_2^2-\|S^* y\|_2^2}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Write $J$ for the inclusion in KMS coordinates, $J\vct Xr=\vct X\sigma$ for $X$ on $R$, and $D_0=J^*J$. Decompose
+\begin{equation}\label{decomp}
+ \sqrt\sigma=\sum_{j=0}^{(\dim i)^2-1} U_j\otimes A_j
+\end{equation}
+in a Hilbert--Schmidt orthonormal Hermitian basis on $i$ with $U_0=\sqrt\tau$. The $A_j$ are Hermitian and $\sum_j A_j^2=r$. The Kraus operators $A_j r^{-1/2}$ form an instrument on $R$ whose unconditioned channel fixes $r$. Its KMS contraction is precisely $D_0$. Indeed for tests $X,Y$ on $R$ the KMS pairing of $Y$ with its adjoint applied to $X$ is $\sum_j\tr Y^* A_j X A_j$, equal by \eqref{decomp} to the KMS pairing of their inclusions in $\sigma$.
+
+\medskip\noindent\textbf{A first channel.}
+Choose $k$ uniformly in $0,\ldots,K-1$ and run this instrument $k$ times on $R$. When all recorded indices are zero, leave $i$ untouched. Otherwise reset it to $\tau$. Let $\Phi_1$ be the resulting channel, with output $\sigma'=\Phi_1(\sigma)$. Both $\sigma'$ and $T$ have marginal $r$ on $R$. The probability of a reset is bounded by
+\begin{equation}\label{resetprob}
+ K\sum_{j\ne0}\tr A_j^2\le K\|\sqrt\sigma-\sqrt T\|_2^2
+ \le K\|\sigma-T\|_1
+\end{equation}
+by the union bound at the stationary $R$ input and orthogonal projection in \eqref{decomp}. For an $i$ test of norm at most one, the adjoint difference from that test is $(\tr(\tau X)\id-X)\otimes M_{\rm bad}$, where $0\le M_{\rm bad}\le\id_R$ has expectation bounded by \eqref{resetprob}. The KMS norm of a Hermitian is bounded by its ordinary weighted second moment norm. Thus this step contributes at most $2\sqrt{K\|\sigma-T\|_1}$ in \eqref{own}.
+
+For any desired $\epsilon>0$ we can choose $K$ polynomial in $\dim i,\lambda_{\min}(\tau)^{-1},1/\epsilon$ so that
+\begin{equation}\label{sandwich}
+ (1-\epsilon)T\le \sigma'\le(1+\epsilon)T.
+\end{equation}
+Put $B_j=r^{-1/2} A_j$, $B=B_0$. Then $\sum_j B_jB_j^*=\id$. In coordinates obtained by sandwiching the state with $\id\otimes r^{-1/2}$, the contribution of the all-zero history at fixed $k$ is
+\[
+ \sum_{j,h} U_j U_h\otimes B^k B_j B_h^*(B^*)^k .
+\]
+Its $R$ marginal in those coordinates is $B^k(B^*)^k$. All other histories already give product with $\tau$ on $i$. Subtracting the product contribution for the all-zero history changes the $j=h=0$ term to $-\tau\otimes B^k(\id-BB^*)(B^*)^k$. Its average has norm at most $1/K$ by telescoping. For $j\ne0$,
+\[
+ K^{-1}\sum_{k=0}^{K-1} B^k B_jB_j^*(B^*)^k \le K^{-1}\id .
+\]
+For $j=0$ the bound $\id$ suffices. Operator Cauchy--Schwarz for the average of each cross term therefore costs at most $K^{-1/2}$, since at least one index is nonzero. Summation costs at most $(\dim i)^4$ plus the first contribution, up to a fixed factor. Sandwich on $i$ with $\tau^{-1/2}$ to obtain \eqref{sandwich} with the stated choice. For a qubit with $\tau\ge\id/4$ and $\epsilon=p/2$ we can thus take $K=\lceil C p^{-2}\rceil$.
+
+Write $J'$ for inclusion at $\sigma'$ and $d(v)=K^{-1}\sum_{k=0}^{K-1}v^k$. The first channel satisfies
+\begin{equation}\label{first}
+ T_{\Phi_1}J'=Jd(D_0).
+\end{equation}
+This holds because for tests on $R$ resetting $i$ has no effect. With $x=\vct Xr$ and $\Delta=\br x{(\id-D_0)x}$,
+\begin{equation}\label{firstloss}
+ 0\le m_r(X)-m_{\sigma'}(X)
+ \le \br x{(\id-D_0d(D_0)^2)x}\le(2K+1)\Delta .
+\end{equation}
+Here we used contractivity and $1-v^a\le a(1-v)$ for $0\le v\le1$ and integer $a\ge1$.
+
+\medskip\noindent\textbf{Exact product output.}
+Choose $\epsilon=p/2$, $A=(1-p)T$, $C_0=\sigma'-A$. Then $T/2\le C_0/p\le3T/2$. Use two Kraus operators $\sqrt A(\sigma')^{-1/2}$, $\sqrt{C_0}(\sigma')^{-1/2}$. On the second branch reset $i$ to $\tau$. This gives a channel $\Phi_2$ taking $\sigma'$ to $T$, since $\tr_i C_0=p r$. Set $\Phi=\Phi_2\Phi_1$.
+For a Hermitian contraction $X$ on $i$ the overlap of the KMS pullback with its input test is
+\[
+ \br{\vct X{\sigma'}}{T_{\Phi_2}\vct XT}
+ =(1-p)m_T(X)+(\tr\tau X)\tr(C_0(X\otimes\id_R)).
+\]
+The last term has absolute value at most $p$ because $C_0\ge0$ has trace $p$. Only the $R$ marginal of $\sigma'$ is prescribed. Contractivity, \eqref{mcont} and $\|\sigma'-T\|_1\le p$ show that the norm difference is at most $C p^{1/4}$. Combining the two channels proves \eqref{own}.
+
+For tests on $R$, the second step gives $T_{\Phi_2}\vct XT=M J'x$, with
+\[
+ M(Z)=(\sigma')^{-1/4}
+  \left(\sqrt A\, Z'\sqrt A+\sqrt{C_0}\, Z'\sqrt{C_0}\right)(\sigma')^{-1/4},
+ \qquad Z'=(\sigma')^{-1/4}Z(\sigma')^{-1/4}.
+\]
+This is a positive contraction. Indeed the map taking an observable to the same observable on each of the two flag blocks, in KMS coordinates for $\sigma'$ and $A\oplus C_0$, is a contraction by \eqref{kmscontract} applied to forgetting the flag. Its adjoint times itself is $M$. Thus
+\begin{align*}
+ \br{J'x}{(\id-M)J'x}
+  &=m_{\sigma'}(X)-(1-p)m_r(X)-p\,m_{C_0/p}(X)\\
+  &\le (3/p)\left(m_r(X)-m_{\sigma'}(X)\right)
+  \le (3/p)(2K+1)\Delta .
+\end{align*}
+Use Lemma~\ref{lemextrap} on the line from $T$ through $\sigma'$ up to $C_0/p$ and then \eqref{firstloss}.
+
+\medskip\noindent\textbf{The summable form.}
+Here $S=T_{\Phi_1}M J'$. With $z=T_{\Phi_1}^*y$ the discrepancy in \eqref{other} pairs $y$ against
+\[
+ J(\id-d(D_0))x+T_{\Phi_1}(\id-M)J'x .
+\]
+For the second term Cauchy--Schwarz with $\id-M$ gives the square root of the preceding bound times
+\[
+ \sqrt{\br z{(\id-M)z}}\le\sqrt{\|y\|_2^2-\|J'^*M z\|_2^2}.
+\]
+For the first term, use $0\le\id-d(D_0)\le K(\id-D_0)$. By \eqref{first},
+\[
+ \br{J^*y}{(\id-d(D_0))J^*y}
+ \le\|y\|_2^2-\|d(D_0)J^*y\|_2^2
+ =\|y\|_2^2-\|J'^*z\|_2^2 .
+\]
+To account for the intermediate contraction $J'$, use
+\[
+ \|y\|_2^2-\|J'^*z\|_2^2
+ =\|y\|_2^2-\|z\|_2^2+
+         \|(\id-J'J'^*)^{1/2}z\|_2^2.
+\]
+The final norm on the right is at most
+$\|(\id-J'J'^*)^{1/2}Mz\|_2+\|(\id-M)z\|_2$.
+Its square is bounded by twice
+$\|Mz\|_2^2-\|J'^*Mz\|_2^2+\|z\|_2^2-\|Mz\|_2^2$.
+Consequently $\|y\|_2^2-\|J'^*z\|_2^2\le2(\|y\|_2^2-\|S^*y\|_2^2)$.
+Cauchy--Schwarz with $\id-d(D_0)$ now costs at most $\sqrt{2K\Delta}$ times the final dual loss to power $1/2$. This proves \eqref{other}.
+\end{proof}
+

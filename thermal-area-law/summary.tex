@@ -1,0 +1,172 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,tabularx,enumitem,microtype,xcolor,fancyhdr,hyperref}
+\usepackage[left=17mm,right=17mm,top=17mm,bottom=17mm,headheight=13pt,headsep=7pt,footskip=16pt]{geometry}
+
+\definecolor{ink}{HTML}{153047}
+\definecolor{sea}{HTML}{00635D}
+\definecolor{navy}{HTML}{224F83}
+\definecolor{rust}{HTML}{98341E}
+\definecolor{amber}{HTML}{8E5300}
+\definecolor{fog}{HTML}{E7F4F1}
+\definecolor{sand}{HTML}{FFF4DC}
+\definecolor{slate}{HTML}{455B70}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=sea,
+  urlcolor=navy,
+  pdftitle={Thermal and dynamical area laws — Two-page summary},
+  pdfauthor={Open Mathematical Physics}
+}
+
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}Thermal and dynamical area laws}
+\fancyhead[R]{\footnotesize\sffamily\color{slate}Collection 3 summary \enspace/\enspace December 2026}
+\fancyfoot[L]{\footnotesize\sffamily\color{slate}Analytical research drafts awaiting independent verification}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}Summary\enspace{\color{sea}/}\enspace\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2.8pt plus 0.3pt minus 0.2pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\abovedisplayskip}{4pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{4pt plus 1pt minus 1pt}
+\linespread{1.02}
+\setlist{leftmargin=1.3em,topsep=1.5pt,itemsep=1.5pt,parsep=0pt}
+
+\newcommand{\tagline}[1]{{\footnotesize\sffamily\bfseries\color{sea}#1}}
+\newcommand{\secbar}[1]{\par\addvspace{5pt}{\normalsize\sffamily\bfseries\color{ink}#1}\par\nobreak\vspace{1pt}}
+\newcommand{\panel}[2][fog]{\par\smallskip\begingroup\setlength{\fboxsep}{6pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vecop}{\operatorname{vec}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\begin{document}
+
+% ==================== PAGE 1 ====================
+\tagline{OPEN MATHEMATICAL PHYSICS \enspace/\enspace COLLECTION 3 SUMMARY}\par\vspace{1pt}
+{\Large\sffamily\bfseries\color{ink}Thermal and dynamical area laws\par}
+
+\panel[fog]{%
+  \textbf{\color{ink}Core question}\hfill\textbf{\color{amber}Analytical research drafts}\par\vspace{2pt}
+  How much mutual information and entanglement can cross a spatial cut in a local quantum lattice system at low temperature---both at thermal equilibrium and under real-time dynamics?\par\vspace{2pt}
+  {\footnotesize All manuscripts here await independent verification (no Lean formalization). Full proofs live in \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/square-root.pdf}{\texttt{square-root.pdf}} (66 pp.) and \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/dynamics.pdf}{\texttt{dynamics.pdf}} (199 pp., 45 notes).}%
+}
+
+\secbar{1 \quad Equilibrium square-root area law (\texttt{square-root.pdf})}
+
+\textbf{Setup.} Consider a finite rectangular box $\Lambda\subset\mathbb Z^D$ with site dimension at most $d$ and a local Hamiltonian $H=\sum_X h_X$ of interaction range $R\ge 1$ and local strength $\sup_x\sum_{X\ni x}\norm{h_X}\le J$. Write $b=\beta J$ for the dimensionless inverse temperature and let $a=|\partial A|$ count nearest-neighbor edges crossing a cut $A:A^c$. Using natural logarithms, $I(A:A^c)_\sigma=S(\sigma_A)+S(\sigma_{A^c})-S(\sigma)$, set
+\[
+  \sigma = \frac{e^{-\beta H}}{\Tr(e^{-\beta H})},
+  \qquad
+  g(b) = \min\bigl(b,\sqrt{b}\log(2+b)\bigr).
+\]
+
+\textbf{Theorem 1.1 (Equilibrium on every cut).} A constant $K=K(D,d,R)$ independent of the volume bounds mutual information, reflected entropy, and logarithmic negativity simultaneously:
+\[
+  \max\bigl\{ I(A:A^c)_\sigma, S_R(\sigma), E_N(\sigma)\bigr\}
+  \le S_R^{(1/2)}(\sigma) \le K\,a\,g(b).
+\]
+Here $S_R^{(1/2)}(\sigma)=2\log\sum_j s_j$, where $s_j$ are the Schmidt coefficients of the canonical purification $\vecop(\sqrt{\sigma})$ across the doubled cut $AA':A^c(A^c)'$. The proof controls their sum using a bound on the tail of the Schmidt coefficients.
+
+\textbf{Theorem 5.1 (Lower bound from a one-dimensional shuttle).} For a sequence of open chains with one cut edge and $b\to\infty$, the draft gives a lower bound on distillable entanglement $E_D$. Stacking independent copies across $a$ cut edges gives examples in every fixed dimension with
+\[
+  \tfrac12 I(A:A^c)_\sigma \ge E_D(\sigma) \ge c\,a\,\frac{\sqrt{b}}{\log^4(2+b)}.
+\]
+\emph{Open question.} Can the logarithmic gap be closed at fixed local dimension and interaction range?
+
+\secbar{2 \quad Consequences for entanglement, tensor networks, and circuits}
+
+{\small\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X l@{}}
+\toprule
+\textbf{Topic} & \textbf{Result in the drafts} & \textbf{Source} \\
+\midrule
+Entanglement across a cut &
+For $m=\sum_j s_j$, $E_P(\sigma)\le S_R(\sigma)\le 2\log m$ and logarithmic negativity $E_N(\sigma)=\ln\norm{\sigma^{\Gamma_A}}_1\le 2\log m$. &
+\texttt{square-root.pdf} \\
+1D MPS / MPO existence &
+On an $n$-site chain, the canonical purification admits an MPS of vector error $\le\varepsilon$ with $\log D_{\mathrm{pur}}=O\bigl(g(b)+\log(n/\varepsilon)\bigr)$, giving a positive MPO of bond $\le D_{\mathrm{pur}}^2$ at trace distance $\le\varepsilon$. &
+\texttt{README.md} \\
+1D explicit algorithm &
+Deterministic approximation with both $\log(\text{bond})$ and $\log(\text{bit time})$ bounded by $O\bigl(g(b)+\log(n/\varepsilon)\bigr)$ under the input precision assumptions of Theorem~1.4. &
+\texttt{square-root.pdf} \\
+Low-$T$ circuit lower bound &
+Shuttle construction requires local circuit depth $\ge c\sqrt{b}/\log^4(2+b)$ even at trace distance $0.20$ under the stated gate/wire bounds (depth grows with $\beta$, unlike Collection~4). &
+\texttt{square-root.pdf} \\
+Approximate stationarity &
+Area-law bounds for states with small residual under each sitewise Metropolis generator (Thm.~1.2); refined one-sided negativity bound with a boundary-dependent loss. &
+\texttt{negativity-power.pdf} \\
+\bottomrule
+\end{tabularx}}
+
+\clearpage
+
+% ==================== PAGE 2 ====================
+\tagline{DYNAMICAL AREA LAWS \enspace/\enspace THREE REAL-TIME EXPERIMENTS}\par\vspace{1pt}
+{\Large\sffamily\bfseries\color{ink}Does $\sqrt{\beta J}$ scaling survive dynamics?\par}
+
+\vspace{1pt}
+The 45 analytical notes in \texttt{dynamics.pdf} test whether square-root temperature scaling persists under time evolution. The answer depends sharply on \emph{what} evolves and \emph{which records} are kept.
+
+{\small\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Experiment} & \textbf{Object tracked} & \textbf{$\sqrt{b}$ survives?} & \textbf{Headline result} \\
+\midrule
+Regularized probe & $X(t)=\sigma^{1/4}P(t)\sigma^{1/4}$ & \textbf{\color{sea}Yes} ($|t|\le c\beta$) & Long-time slope $\alpha\in[1/2,3/4]$ (\textbf{\color{amber}open}). \\
+Physical quench & $\rho_t=e^{-itH}U\sigma U^\dagger e^{itH}$ & \textbf{\color{rust}No} ($t=\beta$) & Exceeds $\sqrt{b}$ ($b^\alpha$, $\alpha<5/9$; $E_N\gtrsim b/\log b$). \\
+Coherent bath & Joint state + records $\Xi$ & \textbf{\color{amber}Rate-dep.} & Holds at $1/n$/site; fails at unit rate/site. \\
+\bottomrule
+\end{tabularx}}
+
+\secbar{3 \quad Thermally regularized local probes (\texttt{ThermalWords}, \texttt{LongTimeLower}, \texttt{Chain})}
+
+Let $P$ be a contraction ($\norm{P}\le 1$) on a bounded support, $P(t)=e^{itH}Pe^{-itH}$, and $X(t)=\sigma^{1/4}P(t)\sigma^{1/4}$. Across a fixed cut of $a$ edges, let $D_\varepsilon(X)$ be the minimum operator Schmidt rank achieving absolute Hilbert--Schmidt error at most $\varepsilon$. Equation (2) of \texttt{ThermalWords} proves
+\[
+  \log D_\varepsilon\bigl(X(t)\bigr) \le K_\varepsilon\,a\log(2+b)
+  \left(\sqrt{1+b} + \frac{J|t|}{\sqrt{1+b}}\right).
+\]
+\begin{itemize}
+\item \textbf{Thermal window ($|t|\le c\beta$):} Both terms inside the parentheses stay $O_c(\sqrt{1+b})$. Setting $P=I$ recovers $X(t)=\sqrt{\sigma}$.
+\item \textbf{Open question on long-time growth:} Can the prefactor $(1+b)^{-1/2}$ multiplying $J|t|$ be improved to $(1+b)^{-\alpha}$? The construction in \texttt{LongTimeLower} rules out any uniform $\alpha > 3/4$ (even up to logs), leaving $1/2 \le \alpha \le 3/4$ open.
+\item \textbf{1D correlation algorithms:} Deterministic algorithms (\texttt{Chain}, \texttt{SparseChain}) estimate regularized two-point functions and OTOCs to additive error $\varepsilon$ for $|t|\le c\beta$ in bit time satisfying $\log(T_{\mathrm{bit}}/n) \le O_c\bigl(1+\sqrt{b}\log(2+b)+\log(n/\varepsilon)\bigr)$.
+\end{itemize}
+
+\secbar{4 \quad Physical local quenches (\texttt{QuenchUpper}, \texttt{DirectionalLoading}, \texttt{NearLinear})}
+
+Applying a single-site unitary $U$ to $\sigma$ and evolving gives $\rho_t = e^{-itH}U\sigma U^\dagger e^{itH}$. On a 1D chain with a single cut edge, \textbf{square-root scaling breaks already at $t=\beta$}:
+\begin{itemize}
+\item \textbf{Super-square-root lower bounds:} \texttt{DirectionalLoading} achieves $I, S_R, E_N \ge c_\alpha b^\alpha$ for any $1/2<\alpha<5/9$ (fixed interaction range per $\alpha$). \texttt{NearLinear} achieves $E_N(\rho_t)\ge c b/\log(2+b)$ via a rare component.
+\item \textbf{Thermal-time upper bound:} For any bounded-support quench and $|t|\le c\beta$, \texttt{QuenchUpper} proves
+\[
+  I(A:A^c)_{\rho_t} \le S_R(\rho_t) \le K_c\bigl[a\sqrt{1+b} + (ab)^{2/3}\bigr]\log(2+b).
+\]
+\end{itemize}
+
+\secbar{5 \quad CKG Gibbs sampler with coherent bath records (\texttt{CKG}, \texttt{FourBins}, \texttt{LinkCounts})}
+
+Starting from the canonical purification of $\sigma$ and retaining each site's purifying reference and coherent jump record on its side of the cut keeps the physical marginal stationary at $\sigma$, while the joint pure state $\Xi$ can entangle across the cut ($D_\varepsilon(\Xi)$ = approximate vector-norm Schmidt rank at fixed $0<\varepsilon<1$):
+
+{\small\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Rate convention (at unit sampler time)} & \textbf{Entanglement of the joint pure state $\Xi$} \\
+\midrule
+Bounded total rate (weight $1/n$ per site; \texttt{CKG}) & $\log D_\varepsilon(\Xi) = O_\varepsilon\bigl(a\sqrt{1+b}\log(2+b)+1\bigr)$ \\
+Unit weight per site, critical Ising chain (\texttt{FourBins}) & Single cut requires $\log D_\varepsilon(\Xi) = \Omega_\varepsilon(b^{3/4})$ with $b\propto n$ \\
+Unit weight per site, range-5 chain (\texttt{LinkCounts}, \texttt{LinkSpins}) & Order $b/\log(2+b)$; the two baths alone distill this order of Bell pairs \\
+\bottomrule
+\end{tabularx}}
+{\footnotesize At fixed temperature, the area bound (\texttt{PatchBound}) survives at unit per-site rates; the counterexamples target temperature scaling under coherent jump records.}
+
+\panel[sand]{%
+  {\footnotesize\raggedright\textbf{\color{ink}Full proof manuscripts in \texttt{thermal-area-law/}:}\enspace
+  \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/square-root.pdf}{\texttt{square-root.pdf}} (66 pp., equilibrium and metastability) $\cdot$
+  \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/thermal-area-laws-proof-techniques.pdf}{\texttt{thermal-area-laws-proof-techniques.pdf}} (54 pp., entanglement hierarchy, algorithms, lower bounds) $\cdot$
+  \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/negativity-power.pdf}{\texttt{negativity-power.pdf}} (13 pp., stationarity residual) $\cdot$
+  \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/thermal-area-law/dynamics.pdf}{\texttt{dynamics.pdf}} (199 pp., 45 dynamical notes).}%
+}
+
+\end{document}

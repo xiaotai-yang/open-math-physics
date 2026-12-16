@@ -1,0 +1,187 @@
+\chapterproof{transport}{Bounding the physical loss by its initial rate}{Complete MLSI \enspace/\enspace Physical entropy}
+Only \eqref{loss} remains. We will differentiate a sum of squares at each site. The logarithmic corrections of \jump{logs}{page 65} enter only through inequalities at a fixed time. For the lifted state $\mu$ put
+\[
+ X_{B,C}=\tr_{\rm col}(B\mu C^\dagger)=(BY)(CY)^\dagger,\quad
+ X_B=X_{B,\one},\qquad \mathcal P_B=-\sum_j[B,Z_j^\dagger].
+\]
+Here $Z_j$ denotes the drift on \jump{lift}{page 69}. Write $J=\row V$ for a jump and $\mathcal U_i$ for the original cell rows at $i$ from \eqref{expansion}. Use the following positive correction and metric,
+\begin{align*}
+ P_i&=\sum_{j:x_j=i}\int X_{J,J}\dd u,\qquad
+ R_i=P_i+\sum_{B\in\mathcal U_i}\big(X_{B,B}+X_{\mathcal P_B,\mathcal P_B}\big),\\
+ \Xi_i&=S+R_i,\quad q(i)=\sum_{B\in\mathcal U_i}\qform_{\Xi_i,S}(X_B),
+ \qquad \qt=\sum_i q(i).
+\end{align*}
+The commutator estimate on \jump{annihilate}{page 64} makes $\mathcal P_B$ local at $i$. It kills $\psi$, so $\tr R_i\le Ce(i)$ by \eqref{ann}. All these quantities depend only on $\mu$.
+
+\key{Changing the denominator}For $D>0$, $G\ge0$, $l>0$ and $0\le X\le lD$,
+\begin{equation}\label{switchlevel}
+ \tr X(\log A-\log D)\le\tr G+(\log l)\tr X\qquad(0<A\le lD+G).
+\end{equation}
+For $l=1$ increase $A$ to $D+G$, then $X$ to $D$, and use $D_*(D\Vert D+G)\ge0$. For general $l$ apply this to $lD$ and split $\log(lD)$. In particular, if $ZZ^\dagger\le\Xi_i$, then
+\[
+ \qform_{\Xi_i,S}(ZY^\dagger)\le 2\sqr{N_iZ}^2+\tr G_i .
+\]
+To see this write $g(D)=\log(L_D+R_T)-\log L_D$. For $E=\Xi_i+G_i$, the positive logarithm increases, so \eqref{switchlevel} gives
+\[
+ \br Z{g(\Xi_i)Z}\le \br Z{g(E)Z}+\tr G_i .
+\]
+Apply \eqref{scalarweight} twice, first $\kappa\le1+\log(1+t)$ at $\Xi_i$, then $\log(1+t)\le\kappa$ at $E$. The resulting bound is $\sqr Z^2+\qform_{E,S}(ZY^\dagger)+\tr G_i$. Use $E\ge\Sigma_i$ and \eqref{metricupper} to cancel $\sqr Z^2$.
+
+\key{The initial bound}For $B\in\mathcal U_i$ take $Z=BY$. Each cell has length at most one and the cells are disjoint. Cauchy--Schwarz on each cell, with the same $N_i$ throughout, gives
+\[
+ \sum_{B\in\mathcal U_i}\sqr{N_i BY}^2
+  \le\sum_{j:x_j=i}\int\sqr{N_i JY}^2\dd u .
+\]
+Sum over $i$. Use \eqref{weight} with $i=x_j$, the bound on $\tr G_i$ and then $\epsilon\downarrow0$. At time zero apply \eqref{costinit}. This gives
+\begin{equation}\label{qstart}
+          \qt_t\le I(S_t)+C\eng_t,\qquad \qt_0\le C'I(S_0).
+\end{equation}
+
+\key{Reverse comparison}For $B\in\mathcal U_j$, $Z=BY$,
+\begin{equation}\label{qdown}
+ \sqr{N_i Z}^2\le C\big(q(j)+(1+\log\mm{d_{ij}})e(j)+e(i)+\epsilon\big).
+\end{equation}
+In $N_i^2=1+h_i-M_i$, replace $h_i$ by $h$ using \eqref{bandcost} and Cauchy--Schwarz. Replace $\log\Sigma_i$ by $\log\Xi_j$ using \eqref{switchlevel} with $G=R_j$ and $l=C_0\mm{d_{ij}}^a$ from \eqref{envelope}. Increase $S$ in $h$ to $\Xi_j$ and use $\log(1+t)\le\kappa(t)$. The errors satisfy $\sqr Z^2+\tr R_j\le C e(j)$.
+
+\smallref{Lean checks \eqref{qstart} in \texttt{Start.pointwise} and \texttt{Start.uniform}. See \texttt{LogScale.swap} and \texttt{LogScale.residual} for the logarithmic cost.}
+
+\partproof{transport2}{Following a corrected matrix}
+\key{Two contractions from one test}Use $Q_t$ from \eqref{metric}. Complete the square to write
+\[
+ M_t(A)=\br A{Q_t^{-1}A}=
+  \max_f\{2\real\br A f-(1-t)\tr D_1 ff^\dagger-t\tr S f^\dagger f\}.
+\]
+Its integral is $\qform_{D_1,S}(A)$. With $A=S-D_1$ we also have
+\[
+                 D_*(S\Vert D_1)=\int_0^1(1-t) M_t(A)\dd t.
+\]
+Indeed $(1-t)A=S-Q_t(\one)$, so the right side is $\br A{\Phi_{D_1,S}(S)-\one}$. Move $\Phi$ to $A$ and use $\Phi_{D_1,S}(A)=\log S-\log D_1$. Pulling $f$ back through a Schwarz map decreases both integrals under its dual. Indeed Schwarz on $ff^\dagger$ and $f^\dagger f$ bounds the new test by the pulled-back one.
+
+\key{One contraction argument}Write $\Phi_s=e^{sL}$ for a positive Heisenberg flow, $L(X)=\sum V^\dagger X V-B^\dagger X-XB$, $L(\one)\le0$. For $Y=\Phi_{u-s}X$,
+\[
+ \partial_s\Phi_s(Y^\dagger Y)=
+ \Phi_s\left(\sum [Y,V]^\dagger [Y,V]-Y^\dagger L(\one)Y\right)\ge0.
+\]
+Integrate from $0$ to $u$ to get Schwarz. This includes the drift alone when $B+B^\dagger\ge0$. See \texttt{CommonFlow.Good.schwarz} and \texttt{CommonFlow.alone}.
+
+\key{A derivative independent of small eigenvalues}Suppose $S=YY^\dagger>0$, $D>0$, $A=WY^\dagger$, $WW^\dagger\le D$, and
+\[
+  \dot S=L_*S,\qquad \dot D=L_*D+F,\qquad \dot A=L_*A+Z+E .
+\]
+Then
+\begin{equation}\label{mdot}
+ \partial_t\qform_{D,S}(A)\le
+      \qform_{D,S}(A)+\qform_{D,S}(Z)+2\|E\|_1+\|F\|_1 .
+\end{equation}
+The common flow contracts. The $Z$ term uses $2ab\le a^2+b^2$ in the metric. For $E,F$, differentiate \eqref{metric} by $\dot R_D=-sR_D\dot D R_D$ in the algebra of continuous functions on $[0,1]$. Integration is bounded there. With $U=R_D W$, $V=R_S Y$, one has
+\[
+ \int UU^\dagger\le\one,\quad \int VV^\dagger=\one,\quad
+ \left\|\int UV^\dagger\right\|\le1,\quad
+ \int sR_D A R_S A^\dagger R_D\le\one .
+\]
+The first two follow from $\Phi_{D,D}(D)=\one$ and its counterpart for $S$, the third by Cauchy--Schwarz, the fourth by $sY^\dagger R_S Y\le\one$. The last two tests pair with $2E$ and $-F$. See \texttt{CommonFlow.moving}.
+
+\key{Two derivatives of local inputs}Write $\partial=\partial_t-\LL_*$. Moving the two operators through \eqref{liftdef} and using the row evolution on $B\mu C^\dagger$ gives
+\[
+ \partial X_{B,C}=X_{\mathcal P_B,C}+X_{B,\mathcal P_C}
+        +\sum_{j,u}\big(X_{[B,J],CJ}+X_{JB,[C,J]}\big).
+\]
+Take any rapidly localized $B$ at $i$ killing $\psi$, and $C=B$ or $\one$. Then $\mathcal P_B$ has the same properties. Intersecting shells and \eqref{ann} give
+\[
+ \sqr{[B,J]Y}\le C_p e^{-c|u|}\mm{d_{ix_j}}^{-p}\sqrt{e(i)},\qquad
+ \sqr{CJY}+\sqr{JBY}\le C'e^{-c|u|}(\sqrt{e(x_j)}+\sqrt{e(i)}).
+\]
+Trace H\"older and summation give
+\begin{equation}\label{dlocal}
+ \|\partial X_{B,B}\|_1\le C'e(i),\qquad
+      \partial X_B=X_{\mathcal P_B}+E_B,\qquad \|E_B\|_1\le C'e(i).
+\end{equation}
+The first bound is quadratic in the moment of $B$, so the exponential tail permits integration for $P_i$. See \texttt{BlockFlow.square} and \texttt{BlockFlow.cross}.
+
+\partproof{correctiontransport}{Paying for the correction only once}
+For any uniformly localized $B_i$ killing $\psi$ at their centers $i$,
+\begin{equation}\label{qall}
+ \sum_i\sqr{N_i B_i Y}^2\le C(\qt+\eng+|\Lambda|\epsilon).
+\end{equation}
+Insert \eqref{ann} with coefficients $A$ centered at $i$. For $Z=BY$ at $j$, $N_i\ge1$ gives
+\[
+ \sqr{N_i A Z}\le(\|A\|+\|[N_i,A]\|)\sqr{N_i Z}.
+\]
+By \eqref{logcomm} and \eqref{moments} the prefactor decays faster than any power of $d_{ij}$. Absorb the square root of the logarithm in \eqref{qdown} and keep $w_{ij}=\mm{d_{ij}}^{-d-2}$. Cauchy--Schwarz now gives
+\[
+ \sqr{N_i B_i Y}^2\le C\sum_j w_{ij}\big(q(j)+e(j)+e(i)+\epsilon\big).
+\]
+Sum in $i$ using the bounded row and column sums. For jump moments decaying as $e^{-c|u|}$ the right side gains $e^{-2c|u|}$, so we can also integrate.
+
+\smallref{Lean checks both estimates in \texttt{ApplyWeight.family} and \texttt{ApplyWeight.jumps}. The extra cost $\sum_i\tr R_i$ is at most $C\eng$ by \texttt{MovingMetric.trace\_bound}.}
+
+\key{Why include the drift squares}Each term defining $R_i$ is the square of a local direction killing $\psi$. Apply \eqref{dlocal} once to each, including $B=\mathcal P_C$ for $C\in\mathcal U_i$. Thus
+\[
+  F_i=\partial R_i,\qquad \tr R_i+\|F_i\|_1\le C e(i).
+\]
+For $B\in\mathcal U_i$, the choice $W=BY$ gives $A=X_B$ and $WW^\dagger\le\Xi_i$. Apply \eqref{mdot} with $D=\Xi_i$, $F=F_i$, $Z=X_{\mathcal P_B}$ and $E=E_B$. The extra metric is controlled by \jump{transport}{page 72}, since $(\mathcal P_B Y)(\mathcal P_B Y)^\dagger\le\Xi_i$ too. Sum over cells, apply \eqref{qall} and send $\epsilon$ to zero. We get
+\begin{equation}\label{paid}
+                         \dot{\qt}\le C(\qt+\eng).
+\end{equation}
+Only $\Xi_i$ moves in the correction. No smooth choice of the auxiliary weights is needed. Lean checks the bound on $F_i$ in \texttt{BlockFlow.correction\_bound} and \eqref{paid} in \texttt{Transit.derivatives}.
+
+\key{Charge a whole seed at once}Fix one Pauli seed $j$ at $i$. As on \jump{lift}{page 69}, factor the Gram matrix of the scalar filters and write $V_k$ for its finite jump list, $B_k=\theta(V_k)$. Then
+\[
+ \sum_k B_kB_k^\dagger=\sum_k V_k^\dagger V_k=L_P+L_P^\dagger\le\one.
+\]
+Indeed $V_k\psi=\psi B_k$ turns stationarity into the first equality using $L_P\psi=\psi L_P^\dagger$. For the bound drop $\gamma\le1$ in the integrated square and use the \jump{filterproof}{Gaussian identity} for the filter and the unitary $\tau_t(P)$.
+
+Put $D=S+R=\Xi_i$, $O(X)=\sum_k V_k X V_k^\dagger$ and $E=\sum_k Z_kZ_k^\dagger$ for $Z_k=V_kY-YB_k$. Thus $E\le P_i\le R$. Since $\sum_k YB_kB_k^\dagger Y^\dagger\le S$, expanding a square gives both
+\[
+ E\le 2O(S)+2S,\qquad O(S)\le 2E+2S .
+\]
+Write $A=\log D-\log S$ and $K=\one-\dd\log_D(S)$. Both are positive, $K\le\one$, $\tr DK=\tr R$ and $\tr SA\le\tr R$. Hence
+\begin{equation}\label{surplus}
+ \tr E A\le 2\tr O(S)A+2\tr R,\qquad
+ \tr O(D) K\le 2\tr(E+S)K+\tr O(R)\le5\tr R .
+\end{equation}
+\smallref{Lean checks the equal sums in \texttt{PairGain.partner} and both cost estimates in \texttt{PairGain.costs}.}
+
+\partproof{conclusion}{Closing the complete MLSI estimate}
+\key{Paying for the logarithm}Let $\mathcal J_j(S,D)$ be minus the derivative of $D_*(S\Vert D)$ under the common action of seed $j$. It is nonnegative by \jump{transport2}{page 73}. The derivative in directions $S',D'$ is
+\[
+ -\tr S'A+\tr D' K,\qquad A=\log D-\log S,\quad K=\one-\dd\log_D(S)
+\]
+by self-adjointness of $\dd\log_D$. The drift alone also contracts since $L_P+L_P^\dagger\ge0$. Keeping the gain gives $\mathcal J_j(S,D)\ge\tr O(S) A-\tr O(D)K$. Thus \eqref{surplus} gives
+\[
+ \tr E A\le2\mathcal J_j(S,D)+12\tr R .
+\]
+Sum the three axes, then include all other seeds using their nonnegative contributions. Writing $\mathcal J=\sum_j\mathcal J_j$ we get
+\[
+ \tr P_i(\log\Xi_i-\log S)\le2\mathcal J(S,\Xi_i)+36\tr R_i .
+\]
+Sum \eqref{prodweight} in physical coordinates at $i=x_j$. Apply \eqref{qall} to the squares. For the logarithms use $P_i\le\Xi_i$ and $\Sigma_i\le\Xi_i+G_i$. By \eqref{switchlevel},
+\[
+ \tr P_i(\log\Sigma_i-\log S)\le \tr G_i+\tr P_i(\log\Xi_i-\log S).
+\]
+Sum and send $\epsilon$ to zero to obtain
+\[
+ -\dot F_D\le 2\sum_i\mathcal J(S,\Xi_i)+C(\qt+\eng).
+\]
+\smallref{Lean checks this estimate for the actual entropy production in \texttt{DriftMetric.upper}.}
+
+\key{One differential inequality}Put $\mathcal A=\sum_i D_*(S\Vert\Xi_i)$. The extra motion $F_i$ in $\dot\Xi_i$ contributes $\tr F_i(\one-\dd\log_{\Xi_i}(S))$, of magnitude at most $\|F_i\|_1$. Thus
+\[
+ \dot{\mathcal A}\le-\sum_i\mathcal J(S,\Xi_i)+C\eng .
+\]
+Add twice this inequality to the previous one, \eqref{paid} and $\dot{\eng}\le C\eng$. For
+\[
+  H(t)=F_D(Y_0)-F_D(Y_t)+2\mathcal A_t+\qt_t+\eng_t
+\]
+we have $\dot H\le C(\qt+\eng)\le CH$ since the entropy loss is nonnegative by data processing. Also $\mathcal A_0\le\sum_i\tr R_i(0)\le C\eng_0$ by log monotonicity. Hence
+\[
+ F_D(Y_0)-F_D(Y_1)\le H(1)\le e^C H(0)
+                   \le C'(\qt_0+\eng_0)\le C'' I(S_0)
+\]
+by \eqref{qstart} and \eqref{costinit}. This proves \eqref{loss} and closes \eqref{assemble}.
+
+\smallref{Lean verifies all four derivatives in \texttt{Transit.Data.rates}. The theorem \texttt{Transit.uniform} proves \eqref{loss} for every finite time $t\ge0$ with constant $C(t)$ independent of volume and memory.}
+
+\panel{\textbf{One-radius criterion.} For fixed local data there are $a_*,S_{\min},\epsilon_*>0$ such that $b_{a_*}(S)\le\epsilon_*$ at any one integer $S\ge S_{\min}$ gives complete MLSI. Here $a_*=A_* F$ from \jump{correct}{page 56}. The rate may depend on $S$ and the local data. The proof used no restriction closure, perturbation assumption, or mixing estimate.}
+
+\smallref{This closes the last input to the \jump{general}{common proof}. The five open entries are collected on \jump{conjectures}{page 6}. None enters the derivation.}

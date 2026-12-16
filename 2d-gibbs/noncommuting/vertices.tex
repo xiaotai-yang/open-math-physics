@@ -1,0 +1,405 @@
+\section{Removing all four-cell junctions}\label{sec:vertices}
+
+There is a reduction on a larger length scale that preserves the
+two-dimensional physical circuit model. It puts the intercell
+operations on \emph{disjoint} edge strips, even at their ends.
+One must separate a small square at each junction. Around such a
+square we change only the terms crossing its boundary, so that the
+probability estimate pays for its perimeter. Its interior will supply
+working sites for the circuit.
+
+Put $E=\log(L/\epsilon)$, with $0<\epsilon<1/4$, and fix $q,R,\theta$.
+Use sufficiently large fixed $K_h,K_s,B_0$ in
+\[
+       h=\lceil K_h E\rceil,\qquad
+       s=\lceil K_s E/\log E\rceil,\qquad
+       m=\lceil e^{B_0 s}\rceil .
+\]
+They are chosen in this order. We assume $E$ is sufficiently large and
+$L\ge 8m$. For fixed or inverse-polynomial accuracy this size condition
+holds eventually.
+
+\begin{theorem}[Disjoint intercell strips]\label{thm:vertices}
+There is a family of states $\zeta$ on subsets of the physical sites
+with the following description.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item The regions $Q_v$ are deformed square cells of diameter $O(m)$
+on a bipartite square grid on the torus. A square of side $O(s)$
+is omitted at each junction. Write $\gamma_v$ for the exact Gibbs
+state of the original interactions internal to $Q_v$.
+\item For each grid edge $e=vw$, an invertible $G_e$ acts in
+$Q_v\cup Q_w$, in a strip of width $O(s)$ along the common side.
+All these strips are disjoint. On the union of the cells the state is
+\begin{equation}\label{eq:vertform}
+                  \zeta=
+       \frac{G(\bigotimes_v\gamma_v)G^\dagger}
+            {\tr G(\bigotimes_v\gamma_v)G^\dagger},
+                 \qquad G=\prod_e G_e .
+\end{equation}
+Each $G_e$ is a bounded number of layers of invertibles on patches
+of diameter $O(s)$ of norm and inverse norm at most $e^{Cs}$.
+The specific matrices are given below.
+\item Using $\widetilde D$ with the omitted sites initially and
+finally in their zero states, one has
+\begin{equation}\label{eq:vertdepth}
+               D_{\eta+\epsilon}(\rho)
+                \le\sup_{\zeta}\widetilde D_\eta(\zeta)
+                     +\exp(o(E))\qquad(0\le\eta<1-\epsilon).
+\end{equation}
+In particular only a distribution of ordinary physical circuits
+is used to pass from these inputs to the thermal state.
+\end{enumerate}
+There is also a restriction on the edge matrices for \emph{every}
+subgraph on the same cells. Each $G_e=M_e T_e^\dagger$ with $M_e$ a
+product of positive contractions on disjoint patches a distance
+$\Omega(h)$ apart, each within $e^{-c s}$ of identity. If one uses only
+$T_e^\dagger$ and retains any subset of edges in \eqref{eq:vertform},
+the state is within trace distance $e^{-5E}$ of the Gibbs state
+containing just the cell terms and the original interactions crossing
+the retained edges. This conclusion also holds in relative operator
+order with a factor $e^{\pm e^{-5E}}$ after conjugating by a unitary
+within $e^{-5E}$ of identity.
+\end{theorem}
+
+The theorem addresses two features that are costly in this problem.
+The square side $s$ is large enough for accuracy better than any
+specified inverse power of $L$ in the square-root comparison.
+Yet $e^{Cs}$, including the reciprocal probability of isolating a
+square, remains subpolynomial. The other feature is the orientation
+of \eqref{eq:vertform}. Applying a measurement on the copy can leave
+operators between two square roots of a state. The proof moves
+these to the outside using unitaries implementable in the stated
+gate model.
+
+\subsection{Local operations at proposed junctions}
+
+Choose an even number of intervals of lengths between $m$ and $2m$
+on each coordinate circle, with endpoints at half integers. This is
+possible by rounding the side counts and lengths. In each horizontal
+line through grid vertices, propose locations at half integers within
+$m/20$ horizontally of each vertex, at spacings at least $100h$.
+There are at least $c m/h$ such proposals per vertex. Around every
+proposed center $i$ take a square $P_i$ of radius $100s$ in maximum
+norm. The constants in this geometry are inessential. In particular
+$s/h\to0$. We can and do keep all radius-$10h$ neighborhoods of the
+squares disjoint.
+
+Let $S=e^{-\beta H/2}$. Starting from the actual Hamiltonian, turn
+\emph{off} just the terms crossing $P_i|P_i^c$, and call the new
+square root $S_i$, still unnormalized. The sum of dimensionless
+norms of the changed terms is at most $C s$.
+Use \eqref{eq:gauss} in one round with the Hamiltonians for its
+real-time evolutions restricted to the belt of width $s$ about the
+perimeter. Denote the truncated matrices by $U_i,K_i$,
+where $U_i$ is unitary. For any prescribed fixed $M$ we have
+\begin{equation}\label{eq:candidate}
+  \|S K_i-U_i S_i\|_2\le e^{-ME}\|S\|_2,\qquad
+  \|K_i\|+\|K_i^{-1}\|\le e^{C s}.
+\end{equation}
+This is the single-square comparison of
+Section~\ref{sec:fastrestore} with the sign of the change reversed.
+The possible ratio of the Hilbert--Schmidt norms costs at most
+$e^{Cs}$ by interpolation of the partition functions. In particular
+it is absorbed by $e^{-c s\log s}$ upon choosing $K_s$ large.
+
+Set $\lambda=e^{-b s}$ with $b$ a sufficiently large fixed constant.
+Consider the following matrices acting on the right, so their transposes
+are measurement operators on the copy:
+\[
+             D_{i,1}=\sqrt\lambda K_i,\qquad
+             D_{i,0}=(\Id-\lambda K_i K_i^\dagger)^{1/2}.
+\]
+They satisfy $\sum_j D_{i,j}D_{i,j}^\dagger=\Id$,
+$D_{i,1}D_{i,1}^\dagger\succeq e^{-C_1s}\Id$ and
+$\|D_{i,0}-\Id\|\le e^{-cs}$. Outcome one is a success.
+On each list test sequentially until the first success, then stop.
+Unperformed tests are identity. The probability of missing a given
+list in the vectorization of $S/\|S\|_2$ is at most
+\[
+                    \exp[-c(m/h)e^{-C_1s}].
+\]
+This follows from the operator lower bound even after conditioning
+on earlier outcomes. Choosing $B_0>C_1+1$, the total probability
+of these misses is at most $e^{-10E}$ for large $E$.
+
+\subsection{Moving every result to the physical side}
+
+For a success put $V_{i,1}=U_i$. Taking the adjoint of
+\eqref{eq:candidate} gives
+\[
+   \|S D_{i,1}-V_{i,1}D_{i,1}^\dagger S V_{i,1}\|_2
+                              \le 2e^{-ME}\|S\|_2 .
+\]
+For failure, let $V$ be the unitary polar factor of $S D_{i,0}$.
+Then $S D_{i,0}=V D_{i,0} S V$. By \eqref{eq:polarlocal} there is a
+unitary $V_{i,0}$ supported within distance $h$ of the belt, obtained
+by using the restricted Hamiltonian, with
+$\|V-V_{i,0}\|\le e^{-ME}$ for sufficiently large $K_h$.
+Thus for either answer the displayed comparison holds. All unitaries
+and matrices for distinct proposals commute with each other by the
+disjointness of their supports.
+
+Write $z$ for a full leaf of the decision tree, $D_z$ and $V_z$
+for the indicated products. The estimate for the whole tree is
+\begin{equation}\label{eq:moveall}
+  \left(\sum_z\|S D_z-V_z D_z^\dagger S V_z\|_2^2\right)^{1/2}
+                          \le C L^2 e^{-ME}\|S\|_2 .
+\end{equation}
+To verify it, move the factors from the right side of $S$ to
+the left one at a time in testing order, commuting each new
+right-hand unitary past the as yet unprocessed factors.
+In an error at one step all later matrices on the right contract
+in the sum of squares, since a subtree of measurements is complete.
+Earlier right-hand unitaries can be commuted past those later matrices
+and removed in the norm. The earlier factors on the left are products
+of $V_{i,j}D_{i,j}^\dagger$. These are themselves complete Kraus
+families on the left since their squares in that order of application
+sum to identity. More explicitly, the sum of $B^\dagger B$ for
+$B=V_{i,j}D_{i,j}^\dagger$ is $\sum_j D_{i,j}D_{i,j}^\dagger$.
+For a fixed proposal the one-step error matrix for each answer is
+independent of the past on paths testing it. Summing over the
+corresponding histories on the left can therefore only decrease
+its squared norm. One can schedule skipped tests by identity and
+use the triangle inequality in the direct sum over leaves. This proves
+\eqref{eq:moveall} without multiplying by the number of leaves.
+
+Trace out the copy, so the unitary at the far right is immaterial.
+The average of the original unnormalized branch states divided by
+$\tr S^2$ is exactly $\rho$. The trace-norm error after the replacement
+is at most twice the relative direct-sum error by Cauchy--Schwarz,
+since the two direct-sum vectors are normalized. Both leaf probabilities
+are in fact the same, by cyclicity of trace. Discard the unsuccessful
+lists and renormalize. Up to the stated small errors it remains to
+prepare, for each retained leaf, the normalized density of the matrix
+$D_z^\dagger S$ followed by $V_z$ on the physical side.
+
+\subsection{Separate edge strips}
+
+Move each grid vertex horizontally to its successful proposal. Keep
+all horizontal lines horizontal and interpolate the vertical segments
+linearly. The cells are the resulting quadrilaterals with the selected
+squares removed, assigning boundary ties consistently.
+The map from the undeformed grid, linear in each variable inside each
+cell, and its inverse have Lipschitz constants at most two in maximum
+norm. Indeed the vertical displacement is zero, the slope of the
+horizontal displacement along a horizontal side is at most $1/10$,
+and its slope in the vertical direction is at most $1/10$.
+For large $E$, the $5s$-neighborhoods of distinct open sides outside
+the removed squares, even allowing $O(R+1)$ extension at their ends,
+are disjoint when the side segments are trimmed to the exterior of
+the squares. This follows also by pulling back to the original grid,
+where the trimmed sides stay at least $50s-O(R)$ away from their common
+vertex. All remaining interaction terms not internal to a cell cross
+one edge only. A tested failure lies on a horizontal side at least
+$100h$ horizontally from its selected endpoint, and its entire
+$O(s)$ patch meets only the two incident cells. This last patch can
+be much wider than $5s$, and remains disjoint from every other side
+by the proposal spacing and the bound on the slopes.
+
+Let $S_* $ be the unnormalized thermal square root after removing the
+perimeter interactions for every successful proposal. The interiors
+of the squares now factor as independent thermal states.
+Let $S_{\mathrm{cell}}$ be the square root after also removing all
+remaining intercell terms, so it is a tensor product over cells and
+omitted squares. Add back the intercell terms with the flow
+\eqref{eq:gauss}. In each round assign anchors to fine boxes of side
+between $s$ and $2s$ and use boundedly many colors as in
+Lemma~\ref{lem:prefix}. Truncate to balls of radius
+$\lfloor s/100\rfloor$ about the anchors, taking the generator on the
+exterior of the isolated squares. One may use real-time evolutions
+restricted to these balls instead of conditional expectations, as
+justified below. Call the resulting operators $U_{\mathrm{side}}$
+and $T_{\mathrm{side}}=\prod_e T_e$. Each edge factor is a product
+of the indicated gates on that edge, on disjoint supports from
+other edges. An anchor may be chosen on a site of the changed term.
+The sum of strengths at one fine box is $O(s)$ by the bound on the
+length of the sides inside its fixed enlargement. Hence each gate and
+its inverse have norm at most $e^{Cs}$.
+
+Let $K_+=\prod_{i\text{ successful}}K_i$ and
+$M_-=\prod_{i\text{ failed}}D_{i,0}=\prod_e M_e$, grouping failures on
+their horizontal edges. The two comparisons required here are
+\begin{align}
+          S K_+ M_- &=
+                Z_1 S_* M_- (\Id+E_1),\label{eq:vertcompare1}\\
+          S_{\mathrm{cell}} T_{\mathrm{side}} M_- &=
+                Z_2 S_* M_- (\Id+E_2),\label{eq:vertcompare2}
+\end{align}
+with unitary $Z_1,Z_2$ and $\|E_j\|\le e^{-10E}$.
+For the first use the flow turning off all successful perimeters
+in one round. Its belt restrictions are precisely the individual
+$K_i$ by separation. For the second use the just described addition
+of edge terms. We include details of the relative estimates so that
+conditioning on a very unlikely leaf is covered as well.
+
+\subhead{Relative error with the failed proposals included}
+For either flow let $T_{\rm ex}$ be its exact right evolution and
+$T_0$ the truncated one. The generator comparison in the proof of
+Lemma~\ref{lem:prefix} gives
+\begin{equation}\label{eq:withfail}
+     \left\|M_-^{-1}(T_{\rm ex}^{-1}T_0-\Id)M_-\right\|
+                      \le e^{-10E}.
+\end{equation}
+Here are the changes to that proof. Use an auxiliary square grid
+of mesh between $h$ and $2h$ for bounding the errors, independent
+of the moved vertices. In either flow any such box or a fixed
+enlargement contains total changed strength $O(h)$.
+Conjugation of an operator supported on $k$ such boxes by any
+truncated subinterval costs at most $e^{C h k}$, enlarging the
+set of boxes by a bounded factor. Each box meets at most a bounded
+number of tested failures, with norm and inverse bounded by two.
+Thus the final fixed conjugation by $M_-$ fits in the very same
+bound with an increased $C$. In the reversed-generator proof of
+\eqref{eq:relativeT} apply this fixed conjugation to the differential
+equation for the ratio.
+
+Split the error first at the projection to radius $\lfloor h/100\rfloor$.
+The part outside uses Lemma~\ref{lem:collars} at scale $h$,
+summing over at most $C L^2$ boxes and $C L^2$ labels with the above
+cost. This is smaller than $e^{-12E}$ for sufficiently large $K_h$.
+For the other part the difference from the restricted evolution
+is supported in a bounded number of $h$-boxes and is at most
+$C\|v_X\| e^{-c s\log s}$ per anchor term $v_X$. This is the
+single-ball estimate in Lemma~\ref{lem:prefix}, valid also for
+restrictions by Duhamel comparison at the edge of the ball or belt.
+Indeed the restriction contains a ball of radius $c s$ about the
+anchor, or its intersection with the domain of the Hamiltonian.
+Take $K_s$ sufficiently large to absorb $C L^2 e^{C h}$.
+Integrating proves \eqref{eq:withfail}. The exact gauge identity
+now gives \eqref{eq:vertcompare1} and \eqref{eq:vertcompare2}.
+
+The same reasoning applies to adding just a subset of the edges,
+with $M_-=\Id$. The matrices on retained edges are unchanged because
+the restricted evolutions use only their own neighborhoods, with
+a common fixed coloring and schedule. For the relative order assertion,
+the expression initially obtained is a right error
+$S_{\mathrm{cell}}\prod_e T_e=Z S_* (\Id+E_2)$.
+Taking the adjoint times the matrix gives a congruence by
+$\Id+E_2$, rather than a direct order estimate. The left density
+is between $e^{\pm C\|E_2\|} Z S_*^2 Z^\dagger$ by singular values.
+The unitary polar part of $S_*(\Id+E_2)$ differs from identity by
+at most $C(1+L^2)\|E_2\|$ by \eqref{eq:polarlip}. Transport the left
+density to the right density by this polar unitary after removing $Z$.
+Normalizing changes the order exponents by at most a factor two.
+This proves the subgraph assertion with the indicated slack.
+
+On a fixed retained leaf the density of $D_z^\dagger S$, up to the
+irrelevant success scalars, is the adjoint times the matrix on the left
+side of \eqref{eq:vertcompare1}. By both comparisons this normalized
+density is within $C e^{-10E}$ in trace norm of the adjoint times
+the matrix on the left of \eqref{eq:vertcompare2}, normalized.
+Indeed a right error of norm $\eta$ changes a matrix of Hilbert--Schmidt
+norm one by at most $\eta$ in that norm, before normalization.
+The result is precisely \eqref{eq:vertform} with
+$G_e=M_e T_e^\dagger$, tensored with the thermal states on the
+omitted squares.
+
+\subsection{Physical implementation}
+
+The successful squares can be prepared last among the input pieces.
+Begin with $\zeta$ and these squares blank. Apply all the $V_{i,0}$
+on failures, working on one list sequentially and on separate lists
+in parallel. Each is a localized polar unitary from
+Section~\ref{sec:wiener}. A block for $\sqrt\lambda K_i$ at scale one
+is available by Section~\ref{sec:fastrestore}, with $b$ chosen larger
+than twice the coefficient in its exponential scale bound, and a
+rotation supplying any excess scaling. Using its adjoint in
+Lemma~\ref{lem:block} gives blocks for $\lambda K_i K_i^\dagger$ and
+its complement. The approximation of $K_i$ can have any required
+precision $e^{-M'E}$, and $D_{i,0}^2\succeq\Id/2$. By the polar
+stability bound following \eqref{eq:polarlocal} and
+Lemma~\ref{lem:wiener}, $V_{i,0}$ is implementable to accuracy
+$e^{-ME}$ with $\exp(o(E))$ gates, using $O(E\log^C E)$ temporary
+sites returned to zero up to the same error. The restricted Hamiltonian
+is on $O(h^2)$ sites with norm $\poly(E)$, so its real-time calls
+are covered by Section~\ref{sec:compile}.
+
+A selected square of the same list supplies more than this number of
+blank sites since $s^2/(E\log^C E)\to\infty$ for every fixed $C$.
+Reversible swaps in a neighborhood of diameter $O(m)$ implement all
+routing with at most polynomial overhead in $m$ and $E$. Lists have
+$O(m)$ proposals and their neighborhoods can be scheduled in boundedly
+many colors. Their total depth is still $\exp(o(E))$.
+The errors can be summed on the ideal inputs with the temporary sites
+blank, by telescoping the actual unitaries against the ideal isometries.
+
+Now prepare the independent Gibbs states of the selected squares.
+Their sides are $O(s)$ and each admits the binary tree construction of
+Section~\ref{sec:compress} without any remaining input register.
+In \eqref{eq:tail} choose $p=C_0/\log\log E$ and
+$\log D=C_1E/\log\log E$. The perimeter term is $O(s)$ before its
+$p$-dependent multiplier, and the estimate gives error $e^{-ME}$
+for suitably large $C_0,C_1$, as in Section~\ref{sec:encode}.
+Thus the physical tree circuits take depth $\exp(o(E))$ on these squares.
+Finally apply the $V_{i,1}=U_i$ on the successes by the unitary part
+of Section~\ref{sec:fastrestore}, with no temporary sites. These
+commute with all the ideal failure corrections by the spacings.
+There are at most $C L^2$ errors per type, each at most $e^{-ME}$ for
+the chosen sufficiently large $M$. Summing with the discarded weight
+and the comparison errors proves \eqref{eq:vertdepth} by convexity and
+contractivity. This proves Theorem~\ref{thm:vertices}.
+\hfill$\square$
+
+\subsection{The other orientation and a local sufficient condition}
+
+Define $S_v=\sqrt{\gamma_v}$ and
+\begin{equation}\label{eq:bondform}
+        \widehat\zeta\ \propto\
+                 \left(\bigotimes_v S_v\right)
+                    \left(\prod_e G_e^\dagger G_e\right)
+                 \left(\bigotimes_v S_v\right).
+\end{equation}
+The bound \eqref{eq:vertdepth} holds also with $\widehat\zeta$ in
+place of $\zeta$. In fact if the input includes the thermal squares at
+the junctions, the additional depth in this orientation is only
+$\poly(E)$.
+
+To see this, return to the original branches $S D_z$ of the
+measurement on the copy, without the replacement in \eqref{eq:moveall}.
+Equations~\eqref{eq:vertcompare1} and \eqref{eq:vertcompare2} compare
+this matrix, up to a scalar and $O(e^{-10E})$ relative vector error,
+to $Z_1 Z_2^\dagger S_{\mathrm{cell}} T_{\mathrm{side}} M_-$.
+Both $Z$'s are the exact left comparison unitaries of their flows.
+Their corresponding truncated versions approximate them to
+$e^{-10E}$ by the same generator estimates, now without conjugation.
+The truncated versions and their inverses are physical unitaries in a
+bounded number of layers of patches of diameter $O(s)$, compilable by
+Section~\ref{sec:compile} to error $e^{-ME}$ per patch with
+$\poly(E)$ gates. Forming the matrix times its adjoint proves the
+claim. In particular no polar decomposition of a product of many
+failed tests is needed in either orientation.
+
+Here is one way the bipartite form \eqref{eq:vertform} could be used.
+Color the cells black and white. For a black vertex $v$ write $P_{ve}$
+for the part of edge strip $e$ inside that vertex. Write $P_v$ for
+the union of these disjoint sets, and $I_v=Q_v\setminus P_v$.
+Suppose $\gamma_v$ has a pure ensemble in which each vector has
+a product marginal on the $P_{ve}$, allowing a different product for
+every outcome. This hypothesis is required on black vertices only.
+For each such vector one can use disjoint registers of $I_v$ to purify
+the different marginal factors provided they fit. More precisely, it
+suffices that the sum of the base-$q$ logarithms of the factor ranks,
+each rounded up, be at most $|I_v|$. This holds here even with the
+full dimensions since $|P_v|=O(ms)$ and $|I_v|=\Omega(m^2)$.
+A unitary on $I_v$ alone then maps the tensor of these purifications
+and blank sites to the given vector, by uniqueness of purification.
+This unitary commutes with all $G_e$.
+
+Conditional on the black labels, before applying those unitaries the
+filtered state is a product over white vertices. Each factor consists
+of the white cell and the separate purifications of its incident
+black legs, acted on by just the corresponding $G_e$. The labels are
+sampled with their original weight times the product of the normalization
+traces of these factors, followed by global normalization.
+This proves the preparation rule by expanding the original ensembles,
+with no rejection step. An approximation that costs $\eta$ in trace
+distance \emph{after} normalization in \eqref{eq:vertform} incurs just
+that additional cost in \eqref{eq:vertdepth}.
+
+There are two independent issues with this condition. The required
+product marginals have to hold across whole strips, including near
+their ends, with appropriate control after filtering. Also, both the
+purification unitaries and the white-cell states would need efficient
+synthesis within a cell and its incident legs. Arbitrary synthesis
+on $O(m^2)$ sites is too expensive. The reduction does not assume
+that disjointness of the strips implies either property.

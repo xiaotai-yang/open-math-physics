@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,enumitem,graphicx}
+\usepackage[left=21.5mm,right=21.5mm,top=22.5mm,bottom=22mm,headheight=15pt,headsep=9pt,footskip=22pt]{geometry}
+\usepackage{microtype,xcolor,tikz,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{153047}
+\definecolor{sea}{HTML}{00635D}
+\definecolor{navy}{HTML}{224F83}
+\definecolor{rust}{HTML}{98341E}
+\definecolor{amber}{HTML}{8E5300}
+\definecolor{sand}{HTML}{FFF4DC}
+\definecolor{pale}{HTML}{F0F4F8}
+\definecolor{fog}{HTML}{E7F4F1}
+\definecolor{slate}{HTML}{455B70}
+\hypersetup{pdfauthor={Research draft},pdftitle={Gibbs sampling and thermalization on open cubes},colorlinks=true,linkcolor=sea,urlcolor=navy,citecolor=navy,bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\band}{Proof guide}
+\fancyhead[L]{\small\sffamily\color{ink}\hyperlink{opening}{Gibbs sampling on open cubes}}
+\fancyhead[R]{\small\sffamily\color{slate}\band}
+\fancyfoot[L]{\small\sffamily\color{slate}Exact CKG sampler \enspace / \enspace Fixed positive temperature}
+\fancyfoot[R]{\small\sffamily\color{ink}\hyperlink{opening}{Tables}\enspace{\color{sea}/}\enspace\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 0.6pt minus 0.4pt}
+\setlength{\emergencystretch}{1.8em}
+\setlist{leftmargin=1.55em,topsep=2pt,itemsep=2pt,parsep=2pt}
+\setlength{\abovedisplayskip}{6pt plus 1.5pt minus 2pt}
+\setlength{\belowdisplayskip}{6pt plus 1.5pt minus 2pt}
+\setlength{\abovedisplayshortskip}{2pt plus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\linespread{1.065}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\tr}{Tr}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\cov}{Cov}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\wt}{wt}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cc}{\mathbb C}
+\newcommand{\rr}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\br}[2]{\langle #1,#2\rangle}
+\newcommand{\op}[1]{\left\|#1\right\|}
+\newcommand{\tn}[1]{\left\|#1\right\|_1}
+\newcommand{\D}[2]{D\left(#1\,\middle\Vert\,#2\right)}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\panel}[2][fog]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#2}}\par\endgroup\smallskip}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\fb}{\mathbb F_2}
+\newcommand{\normloc}[1]{\|#1\|_{\rm loc}}
+\newcommand{\M}{\mathsf M}
+\newcommand{\CM}{\mathsf M_{\rm c}}
+\newcommand{\G}{\mathsf G}
+\newcommand{\R}{\mathsf R}
+\newcommand{\B}{\mathsf B}
+\newcommand{\C}{\mathsf C}
+\newcommand{\Z}{\mathsf Z}
+\newcommand{\Q}{\mathsf Q}
+\newcommand{\tagline}[1]{{\small\sffamily\bfseries\color{sea}#1}}
+\newcommand{\hstage}[1]{\par\addvspace{5pt}{\large\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\key}[1]{\textbf{\color{ink}#1.}\enspace}
+\newcommand{\jump}[2]{\hyperlink{#1}{#2}}
+\newcommand{\goal}[1]{\hypertarget{#1}{}}
+\newcommand{\guide}[3]{\clearpage\phantomsection\pdfbookmark[0]{#2}{bm#1}\goal{#1}\tagline{#3}\par\vspace{1pt}{\LARGE\bfseries\color{ink}#2\par}\nobreak\smallskip}
+\newcommand{\chapterproof}[3]{\clearpage\gdef\band{#3}\goal{#1}\section{#2}\label{#1}}
+\newcommand{\partproof}[2]{\clearpage\phantomsection\pdfbookmark[2]{#2}{bm#1}\goal{#1}{\Large\bfseries\color{ink}#2\par}\nobreak\medskip}
+\newcommand{\auxref}[2]{\ifdefined\fullproof\hyperlink{#1}{#2}\else #2\fi}
+\newcommand{\smallref}[1]{{\small\color{slate}#1}}
+\newcommand{\hs}[2]{[#1]_{#2}}

@@ -1,0 +1,128 @@
+\newcommand{\grad}{\mathcal F}
+\newcommand{\qform}{\mathfrak m}
+\newcommand{\qt}{\mathcal Q}
+\newcommand{\dth}{\mathrm d}
+\newcommand{\tw}{\mathcal T}
+\newcommand{\idcol}{\mathbf 1}
+\newcommand{\real}{\operatorname{Re}}
+\newcommand{\leftm}[1]{L_{#1}}
+\newcommand{\rightm}[1]{R_{#1}}
+\chapterproof{entropy}{The remaining entropy comparison}{Complete MLSI \enspace/\enspace Strategy}
+We now have everything except one implication. We must turn the expansion \eqref{expansion} into an entropy inequality with an arbitrary idle memory. We give the argument of [B, Sections 13--20] in a form that uses the same estimates twice.
+
+\key{Two coordinates}Write $S=YY^\dagger$ for a state on the spins and a memory of marginal $\eta$. The column indices of $Y$ carry the spin copy and any additional purifying labels. Set $X=W^\dagger(Y\otimes\varphi)$ as in \jump{factor}{Appendix O}, grouping the two halves of the local auxiliaries into rows and columns, respectively. The vacuum amplitude is $\sqrt\pi$ with $\pi$ the normalized identity on the augmented row spins. Set
+\[
+ F_D(Y)=D(S\Vert\rho_D\otimes\eta),\qquad
+                F_0(X)=D(XX^\dagger\Vert\pi\otimes\eta).
+\]
+The following estimates suffice. For $S_0>0$, start at $Y_0=\sqrt{S_0}$ and use the lifted evolution below, giving amplitudes $Y_t$ with physical state $S_t=\sem_t S_0$. The constants are independent of memory, system size and small eigenvalues.
+\begin{align}
+ |F_D(Y)-F_0(X)|&\le C\eng(Y)\qquad\text{for every amplitude},\label{coord}\\
+ \eng_t&\le e^{Ct}\eng_0\quad(0\le t\le1),\label{grow}\\
+ F_0(X_1)&\le e^{-c} F_0(X_0)+C\eng_0,\label{drop}\\
+ F_D(Y_0)-F_D(Y_1)&\le C I(S_0).\label{loss}
+\end{align}
+Indeed \eqref{coord}--\eqref{drop} imply $F_D(Y_1)\le e^{-c}F_D(Y_0)+C'\eng_0$. Therefore
+\begin{equation}\label{assemble}
+ (1-e^{-c})F_D(Y_0)
+      \le F_D(Y_0)-F_D(Y_1)+C'\eng_0\le C'' I(S_0)
+\end{equation}
+by \eqref{loss} and the initial estimate $\eng_0\le C I(S_0)$. The latter follows directly from \jump{direct}{Appendix W}, independently of \eqref{expansion}.
+
+\key{From the pointwise inequality to complete MLSI}For $t>0$, write the estimate at $S_t$ with the same rate $\alpha=(1-e^{-c})/C''$. Apply the lower-support argument of \jump{harnack}{page 38} to $e^{\alpha t}F_D(\sqrt{S_t})$. One can first mix the full trajectory with a small stationary product $\rho_D\otimes\eta_*$, where $\eta_*$ is tracial. The mixed trajectory and its memory marginal are faithful. Send the mixing weight to zero using continuity of $\tr S\log S-\tr S\log\rho_D-\tr\eta\log\eta$ in finite dimensions.
+
+\smallref{Lean verifies this reduction in \texttt{Decay.complete}, \eqref{grow} in \texttt{Grow.uniform} and \eqref{loss} in \texttt{Transit.uniform}. For details of \eqref{coord}, \eqref{drop} and the rate, see \jump{closure}{Appendix Y}.}
+
+\panel[sand]{\textbf{Why the extra step with a memory?} With one tracial qubit, one memory qubit and a traceless Pauli $Z$, take the state in memory block order
+\[
+ S=\tfrac12\begin{pmatrix}
+ (1-p)\one&\sqrt{p(1-p)}Z\\ \sqrt{p(1-p)}Z&p\one
+ \end{pmatrix}.
+\]
+It is half a rank-two projection. For $X=\sqrt S=\sqrt2 S$ the product entropy is the binary entropy $h_2(p)$, whereas the failure probability is $2p(1-p)$ from the off-diagonal blocks. Their ratio diverges. We must retain a logarithmic weight.}
+
+\partproof{annihilate}{Two uses of the local expansion}
+Use $\mm u=1+u$ and $e(i)$ from \eqref{costs}. Then $\sum_i e(i)\le C\eng$ and $e(j)\le\mm{d_{ij}}^s e(i)$. Call $B$ a local operator here if it has the rapid localization of \jump{factor}{Appendix O} at a specified center $i$. Constants below are controlled by finitely many of its radius moments, linearly for linear bounds.
+
+\key{Operators killing the reference}For joint $B$ on data and auxiliaries with $B\psi^\sharp=0$ we have
+\begin{equation}\label{joint}
+ \sqr{B Y^\sharp}\le C\sqrt{e(i)},\qquad
+            BY^\sharp=\sum_j\sum_{C\in\Fletters_j} A_{jC}\row C Y^\sharp
+\end{equation}
+with the coefficient bounds of \eqref{moments}. Take $s$ integral. Put $A=W^\dagger BW$, so $A\Omega=0$. As on \jump{substitute}{page 62}, write $A=\sum_j A_jp_j$ with $A_j=AP_{ij}$. For $w_{ij}=3+d_{ij}$ the first-failure estimate gives
+\[
+ |A_j|_{i,l}\le C_{l,q}w_{ij}^{-q}|A|_{i,l+q},\quad
+ \sqr{AX}\le C_s |A|_{i,s}\,u_i,\qquad
+ u_i=\sum_j w_{ij}^{-s}\sqrt{e_j}\le C\sqrt{e(i)} .
+\]
+The last inequality is weighted Cauchy--Schwarz. If $A^\dagger\Omega=0$ as well, then $A_j^\dagger\Omega=0$. Apply the norm estimate again and use $|\br X{AX}|\le\sum_j\sqr{A_j^\dagger X}\sqrt{e_j}$. This gives $|\br{Y^\sharp}{BY^\sharp}|\le C_s|A|_{i,2s}u_i^2$. It covers both Hermitian and skew operators.
+
+For the expansion insert \eqref{expansion} on the unchanged $X$, then conjugate the coefficients back by $W$. The product estimate on page 62 and locality of $W$ give the stated moments. For a data operator $B$ with $B\psi=0$ compress the coefficients against $\varphi$. This preserves support and gives the operator equality
+\begin{equation}\label{ann}
+        \sqr{BY}\le C\sqrt{e(i)},\qquad B=\sum_{j,C}A_{jC}\row C .
+\end{equation}
+\smallref{Lean verifies the two expansions in \texttt{Direction.joint} and \texttt{Direction.uniform}. See \texttt{Smear.quadratic} for the second use of the norm estimate. For $Y=\sqrt S$, \texttt{Smear.uniform} controls the sum over $i$ of $\sqr{B_iY}^2$ by $C I(S)$ for any such family with bounded $(d+2)$-moment and faithful input.}
+
+\key{Only one amplitude is needed}For the logarithms add each filtered Pauli $P_b$ of \jump{equilibrium}{page 46} and close the lists under $C^\flat=\theta(C)^\dagger$. Keep \eqref{costinit} on the original cells. Since $\theta(C^\flat)=C^\dagger$,
+\[
+                \row C(Y^\dagger)=-(\row{C^\flat}Y)^\dagger .
+\]
+This also holds along $C(s,t)=e^{(s+\ii t)\ad_D}C$, since $C(s,t)^\flat=C^\flat(-s,t)$. For $|s|\le1$, both residuals cost $C_0\sqrt{e(j)}e^{\pi |t|}$ in Hilbert--Schmidt norm. Indeed the shift translates the Gaussian bands by $2s$ with bounded prefactor by \jump{equilibrium}{page 46}. Each radius moment then grows polynomially in $|t|$ by \jump{locality}{locality}. Apply \eqref{ann} on $Y$.
+
+\key{Product version}The same facts hold in product coordinates, with Hamiltonian zero, $W=1$, no auxiliaries, and the same numerical $e(i)$. For the list use a unitary Weyl basis at each augmented site. Indeed with $L_C,R_C$ denoting left and right multiplication,
+\[
+ p_i=(2q_i^2)^{-1}\sum_{P\ {\rm at}\ i}(L_P-R_P)^\dagger(L_P-R_P)
+\]
+by the twirl on one spin of row dimension $q_i$. One can also use a Hermitian basis orthonormal for normalized trace, since the sum is basis independent.
+
+\key{Summing commutators}Two ball terms of radii $r,l$ at different sites can fail to commute only within center distance $r+l$. There are $O(\mm{r+l}^d)$ such centers. Their joint support has radius $\le2(r+l)$ about either. Thus a commutator with a sum of uniformly local terms is local, and at a fixed pair one may retain any inverse polynomial in the distance. We use this also for local maps with spectators.
+
+\partproof{logs}{Regularizing the logarithms locally}
+In either coordinate system write $Y$ for the amplitude, $S=YY^\dagger>0$, $T=Y^\dagger Y$ and $m$ for the log of the reference amplitude on row spins alone. Thus $m=-D/2$ up to a scalar in physical coordinates. Put
+\[
+ \grad(Y)=(\tfrac12\log S-m)Y,\qquad
+            \dot F=4\real\br{\dot Y}{\grad(Y)}
+\]
+on differentiable unit-vector paths with fixed memory marginal. Indeed differentiate $\tr S\log S-2\tr Sm$, using $\tr\dot S=0$.
+
+\key{One regularization for both paths}For \eqref{coord} and \eqref{drop} mix in a fraction $\delta$ of the doubled reference with tracial memory, using a fresh column label. This state maps to the product vacuum. Both paths fix their reference, so rows stay faithful and failure counts scale by $1-\delta$. After integration send $\delta\downarrow0$ by entropy continuity. Columns may have a kernel.
+
+Use the enlarged lists from \jump{annihilate}{page 64}, with $b$ large but fixed. For even $a>s+d+2$ and small $\lambda>0$ put
+\[
+ \tw_i(U)=\lambda\sum_{j,C}\mm{d_{ij}}^{-a}CUC^\dagger,\qquad
+ K_i(Y)=\lambda\sum_{j,C}\mm{d_{ij}}^{-a}(\row C Y)(\row C Y)^\dagger .
+\]
+Take $\lambda$ so the weighted sums of $\|C\|^2$ and $\|\theta(C)\|^2$ are each $\le1/2$. Thus $\tr\tw_i(G)\le\tfrac12\tr G$ for $G\ge0$. With $L=2K_i(Y)$, maximize $\tr G$ over $0\le G\le L+\tw_i(G)$. This set is closed with $\tr G\le2\tr L$. Since $L+\tw_i(G)$ is feasible too, a maximizer satisfies $G_i=L+\tw_i(G_i)$. Put $\Sigma_i=S+G_i$. For columns use $L'=2K_i(Y^\dagger)+\epsilon\one/d_2$ with column dimension $d_2$ and put $\Sigma'_i=T+G'_i$. Thus both levels are positive definite and \eqref{ann} gives $\tr G_i+\tr G'_i\le C(e(i)+\epsilon)$. Squaring $CY=Y\theta(C)+\row C Y$ gives $\tw_i(S)\le S+L$. Hence
+\begin{equation}\label{envelope}
+ \tw_i(\Sigma_i)\le\Sigma_i,\quad \tw_i(\Sigma'_i)\le\Sigma'_i,\qquad
+       (\row C Y)(\row C Y)^\dagger\le C_0\mm{d_{ij}}^a\Sigma_i
+                         \quad(C\in\Fletters_j).
+\end{equation}
+The last bound uses one summand. Define
+\[
+ h_i=\tfrac12\log(L_{\Sigma_i}+R_{\Sigma'_i}),\quad M_i=\tfrac12\log L_{\Sigma_i},
+ \quad N_i^2=1+h_i-M_i,\quad N_i\ge1,\qquad H_i=h_i-L_m .
+\]
+For any contraction $A$ on doubled sites in $B_r(j)$,
+\begin{equation}\label{logcomm}
+       \|[h_i,A]\|+\|[M_i,A]\|+\|[N_i,A]\|+\|[L_m,A]\|
+                           \le C\mm{r+d_{ij}}^{C} .
+\end{equation}
+This remains true for joint tests, extending the multipliers by identity on auxiliaries. We prove it next. The logarithms here never include an auxiliary density or a memory reference.
+
+\goal{loewner}\key{One integral for the logarithms and the entropy metric}For positive definite $D,E$, possibly of different sizes, put
+\[
+ R_D(t)=((1-t)\one+tD)^{-1},\qquad
+ \Phi_{D,E}(A)=\int_0^1 R_D(t)A R_E(t)\dd t .
+\]
+In the eigenbases of $D$ and $E$ this multiplies the $(d,e)$ entry by $(\log d-\log e)/(d-e)$, equal to $1/d$ if $d=e$. Indeed integrate the derivative of
+$(\log(1-t+td)-\log(1-t+te))/(d-e)$, or of $t/(1-t+td)$ on the diagonal. Thus
+\[
+ \Phi_{D,E}(DA-AE)=(\log D)A-A\log E,\qquad
+                      \Phi_{D,D}(D)=\one.
+\]
+The map $\Phi_{D,D}$ is positive by its integral. The resolvent identity also gives
+$\Phi_{D,D}(D-E)\le\log D-\log E\le\Phi_{E,E}(D-E)$
+for equal sizes. For the first inequality the difference of the integrands is
+$t R_D(D-E)R_E(D-E)R_D\ge0$. Exchange the inputs for the other. This proves log monotonicity and, by taking limits in the tangents, $\dd\log_D=\Phi_{D,D}$.
+

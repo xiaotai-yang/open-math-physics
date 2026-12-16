@@ -1,0 +1,109 @@
+\chapterproof{calculus}{Matrix calculus used in the arguments}{Foundations \enspace/\enspace Matrix and scalar estimates}
+\panel{\textbf{Starting point.} We use elementary finite-dimensional linear algebra, the spectral theorem, singular values, real calculus and integration, and Cauchy's integral theorem and formula. The trace norm, entropy, purifications and quantum channels are treated in \jump{elementary}{Appendix T}. We supply here the analytic estimates that enter the proofs, including those for complex changes of a noncommuting Hamiltonian.}
+
+\key{Differentiate an exponential}For arbitrary square matrices $A,B$,
+\[
+ e^{A+B}-e^A=\int_0^1 e^{(1-s)(A+B)}B e^{sA}\dd s .
+\]
+Differentiate $e^{(1-s)(A+B)}e^{sA}$ in $s$ and use the endpoints. Replace $B$ by $tB$, divide by $t$ and let $t\to0$ to obtain the derivative. The exponential series converges uniformly on each bounded ball by the scalar exponential bound. Under a trace the derivative reduces to $\tr B e^A$ by cyclicity.
+
+\key{Curvature of the log partition function}For Hermitian $A,D$, set $p(t)=\log\tr e^{-D+tA}$, $\rho_t=e^{-D+tA-p(t)}$, and $B=A-\tr(\rho_t A)\one$. Then $p'(t)=\tr\rho_t A$. Differentiate once more, using $\tr\rho_t B=0$. In an eigenbasis of $\rho_t$, with eigenvalues $p_i$,
+\[
+ p''(t)=\sum_{ij}|B_{ij}|^2\int_0^1 p_i^s p_j^{1-s}\dd s .
+\]
+Pair $s$ with $1-s$ and use the arithmetic--geometric mean inequality for a lower bound $\sqrt{p_i p_j}$. The upper bound $(p_i+p_j)/2$ follows by integrating $p_i^s p_j^{1-s}\le s p_i+(1-s)p_j$. The upper sum equals $\Var_{\rho_t}A$. The loss from this sum is at most
+\[
+ \tfrac12\sum_{ij}|B_{ij}|^2(\sqrt{p_i}-\sqrt{p_j})^2
+ \le\tfrac12\tr\rho_t[A,[D-tA,A]].
+\]
+Indeed $\log x\ge1-1/x$ for $x\ge1$ gives $(\sqrt p-\sqrt q)^2\le(p-q)(\log p-\log q)$ by taking $x=\sqrt{p/q}$ and exchanging $p,q$ if needed. Expand the commutators with $D-tA=-\log\rho_t-p(t)\one$. These are the two curvature estimates on \jump{plane}{pages 10} and \jump{sheet}{22}.
+
+\key{Complex directions need only triangularization}In an orthonormal basis making $M$ upper triangular, $\tr e^M=\sum_i e^{M_{ii}}$. Such a basis follows by taking a unit eigenvector and iterating on the remaining diagonal block. For $A=(M+M^\dagger)/2$, scalar convexity in its eigenbasis gives
+\[
+  |\tr e^M|\le\sum_i e^{A_{ii}}\le\tr e^A .
+\]
+Integrate the bound $|p'|\le\|A_{\rm test}\|$ on a real segment to get
+$|\tr e^{-D+V}|\le e^{\|V\|}\tr e^{-D}$ for arbitrary complex $V$. This argument requires no simultaneous eigenbasis.
+
+\partproof{filterproof}{Gaussian squares and a polynomial threshold}
+\key{The Gaussian identity}Use $\phi(u)=(2\pi)^{-1/4}e^{-u^2/4}$ from \jump{sampler}{page 37} and $p(v)=\sqrt{2/\pi}\,e^{-2v^2}$. For a finite list of Hilbert space vectors $z_\nu$, expanding both squares gives
+\[
+ \int_{\rr}\left\|\sum_\nu\phi(u-\nu)z_\nu\right\|^2\dd u
+     =\int_{\rr}p(v)\left\|\sum_\nu e^{\ii v\nu} z_\nu\right\|^2\dd v .
+\]
+Indeed the coefficient of $\br{z_\nu}{z_\mu}$ on either side is $e^{-(\nu-\mu)^2/8}$ by \jump{frequencies}{page 82}. For \eqref{filtercost} take $z_\nu=e^{\ii t\nu}[F,P_\nu]Y$. For \eqref{tiltcost} concatenate the lists $e^{\ii t\nu}P_\nu^D Y$ and $-e^{\ii t\mu}P_\mu^{D'}Y$. The identity permits repeated frequencies. There is no dimension factor.
+
+\key{A polynomial with a narrow derivative}Fix $0<a\le1/4$ and any $\zeta>0$. On $[0,1]$ we need a polynomial $g$ with derivative $h$ satisfying
+\begin{equation}\label{polycut}
+ 0\le g(z)\le1,\qquad z\le2a+g(z),\qquad g(z)\le 2z/a,\qquad
+ |z-a|\ge a/100\ \Longrightarrow\ |h(z)|\le\zeta .
+\end{equation}
+Write $b=a/100$ and $p_N(z)=(1-(z-a)^2)^N$. Normalize its primitive,
+\[
+ g(z)=\frac{\int_0^z p_N(u)\dd u}{\int_0^1 p_N(u)\dd u}.
+\]
+The denominator is at least $(b/2)(1-b^2/4)^N$ by integrating on $[a,a+b/2]$. Off the $b$-neighborhood of $a$, the numerator of $h$ is at most $(1-b^2)^N$. Choose $N$ so $h\le\min(\zeta,1)$ there. Monotonicity gives the first bound. For $z\ge2a$, $1-g(z)\le1-z$. For $z\le a/2$, $g(z)\le z$. These prove the remaining bounds. In particular the coefficient $2/a$ is independent of the precision $\zeta$.
+
+\key{Two commutators suffice}For any real polynomial $f$, any contraction $A$ and any matrix $P$ set $R_f=[f(A),P]-[A,P]f'(A)$. Then
+\[
+ \|f(A)\|\le C_f,\qquad
+ \|[f(A),P]\|\le C_f\|[A,P]\|,\qquad
+ \|R_f\|\le C_f\|[A,[A,P]]\| .
+\]
+For constants both commutators and the remainder vanish. Add the constants under addition of polynomials. Multiplying $f$ by the variable $z$ gives
+\[
+ [f(A)A,P]=[f(A),P]A+f(A)[A,P],\qquad
+ R_{zf}=R_fA+[f(A),[A,P]] .
+\]
+Thus $2C_f$ suffices at this step. This proves the estimates by induction, without assuming $P$ commutes with $A$.
+
+\smallref{In Lean see \texttt{Threshold.choose}, \texttt{Threshold.Cut.lift} and \texttt{Threshold.cost}. The order of choices is used on \jump{intermediate}{page 51}.}
+
+\partproof{strips}{Bounds on a strip, a disk and an annulus}
+All functions below are analytic inside the indicated domain and continuous up to its finite boundary. We use the maximum principle in its elementary form. An interior maximum of the modulus forces constancy, since the circle average equals the central value and equality in the triangle inequality forces every value on a small circle to agree with the center. Applying this to the exponential gives the real-part version.
+
+\key{A bounded strip function}Suppose $|f|\le M_j$ on $\Re z=j$ for $j=0,1$, and $f$ is bounded throughout the strip. For $M_j>0$ apply the maximum principle on expanding rectangles to
+\[
+ f(z)M_0^{z-1}M_1^{-z}e^{\delta(z^2-1)} .
+\]
+The modulus on the sides is at most one, and on the horizontal edges it tends uniformly to zero as their heights tend to infinity. Let $\delta\downarrow0$ to get $|f(x+\ii y)|\le M_0^{1-x}M_1^x$. For a zero bound add a positive constant to the bounds and take a limit. An affine change gives any vertical strip. On \jump{factor}{page 60} the Gaussian factor in that argument makes the function bounded on the whole strip by the displayed estimate at imaginary translates.
+
+\key{One or two zeros}If $|f|\le1$ on the unit disk and $f$ has a zero of order at least $k$ at zero, apply the maximum principle to $f(z)/z^k$ on radius $r<1$. Let $r\uparrow1$ to get $|f(z)|\le|z|^k$. On \jump{harnack}{page 38}, $z\mapsto e^{\ii\pi z}$ carries the open strip bijectively to the upper half-plane by polar coordinates, and $w\mapsto(w-\ii)/(w+\ii)$ sends that plane bijectively to the disk. The midpoint goes to zero, so the estimate applies with $k=2$.
+
+\key{A nonzero partition function}On a zero-free disk about $z_0$ define $F=\log(Z/Z(z_0))$ by integrating $Z'/Z$. The integral is path independent and $F(z_0)=0$. If $\Re F\le M$ on radius $R$ and $M>0$, then $|F/(2M-F)|\le1$ by expanding both squares. The one-zero bound gives
+\[
+   \max_{|z-z_0|\le r}|F(z)|\le\frac{2Mr}{R-r},\qquad
+   |F''(z_0)|\le\frac{4M}{r(R-r)} \quad(0<r<R).
+\]
+The second bound follows from Cauchy's formula. This is the curvature obstruction in \jump{sheet}{Appendix E}. For the continuation in \jump{wire}{Appendix G}, center each disk on the real segment. The central values of each real log have size $O(N^2)$ by the energy bound, which also controls its real part on the larger disk. Adjacent branches agree on the real overlaps.
+
+\key{Propagate smallness}For an analytic function on the annulus of radii $u,4u$ about $z_0$, apply the strip estimate to $f(z_0+u4^z)$. At radius $2u$ the bound is the geometric mean of the two boundary bounds. With the function analytic on the whole disk the same estimate holds inside radius $2u$. After $m$ steps an initial bound $a$ becomes at most $a^{2^{-m}}(CN^2)^{1-2^{-m}}$. The chain length is fixed, so an exponentially small $a$ still gives a vanishing bound.
+
+\partproof{uniformlimits}{Which estimates are uniform?}
+\key{A gap gives a finite-size estimate}For the padding calculation on \jump{conjectures}{page 6} write $H_t=\sem_t(\sigma)-\rho$ on the original spins. By the similarity on \jump{sampler}{page 37} and taking adjoints,
+\[
+   \rho^{-1/4}H_t\rho^{-1/4}
+       =e^{-tK}(\rho^{-1/4}H_0\rho^{-1/4}) .
+\]
+The input on the right is orthogonal to $\sqrt\rho$ since $\tr H_0=0$. For any contraction $O$, in an eigenbasis of $\rho$ with eigenvalues $p_i$,
+\[
+ \sqr{\rho^{1/4}O\rho^{1/4}}^2
+  =\sum_{ij}\sqrt{p_i p_j}\,|O_{ij}|^2
+  \le \sum_{ij}\tfrac12(p_i+p_j)|O_{ij}|^2\le1 .
+\]
+Apply trace duality and Cauchy--Schwarz to get
+$\tn{H_t}\le e^{-gt}\sqr{\rho^{-1/4}H_0\rho^{-1/4}}$.
+Moreover $\sqr{\rho^{-1/4}\sigma\rho^{-1/4}}\le\|\rho^{-1}\|^{1/2}$ since $\sqr\sigma\le1$. Subtracting the equilibrium component can only improve this bound. The prefactor may be exponential in the active volume, which explains the size of the padding used there.
+
+\key{Continuity is used at fixed size}For a continuous scalar function $f$ on $[0,1]$ the polynomials
+\[
+ B_n f(x)=\sum_{j=0}^n f(j/n){n\choose j}x^j(1-x)^{n-j}
+\]
+converge uniformly to $f$. Indeed view the sum as an average at $J/n$ for $n$ independent Bernoulli trials of mean $x$. Its variance is at most $1/(4n)$. The part farther than $\delta$ from $x$ costs at most $2\|f\|_\infty/(4n\delta^2)$ in the difference, and uniform continuity bounds the rest. By the spectral theorem $f(S)$ is a uniform limit of continuous polynomials on positive contractions. This proves the continuity used for $\sqrt x$, $x\log x$ and the spectral cutoffs. Taking a trace costs at most the dimension. Accordingly we remove regularizations in each fixed system with its fixed finite memory, after obtaining inequalities with constants independent of both.
+
+\key{Summable bounds are uniform}A shell of integer radius $n$ in maximum distance contains at most $(2n+1)^d$ sites, also on a clipped cube. Consequently, for $a>d+1$,
+\[
+ \sup_i\sum_j (1+d_{ij})^{-a}
+    \le 2^d\sum_{n\ge0}(1+n)^{d-a}<\infty .
+\]
+For a coefficient array with absolute row sums at most $R$ and column sums at most $C$, apply Cauchy--Schwarz with weights $|A_{ij}|$ to each row and sum to get $\sum_i\|\sum_j A_{ij}v_j\|^2\le RC\sum_j\|v_j\|^2$. This also works for operator entries using their norms. Any fixed polynomial times $e^{-cn^\gamma}$, $\gamma>0$, is bounded by a constant times $e^{-cn^\gamma/2}$ by maximizing the ratio. These estimates use only the displayed parameters, so no dimension factor from a memory can enter.

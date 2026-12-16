@@ -1,0 +1,375 @@
+\section{Tests bounded before and after partial transpose}
+\label{sec:pptgroups}
+
+Here we remove the small proportionality constant in a
+perimeter-versus-distance condition, at the cost of restricting
+the tests. For Hermitian $Z$ on $R Y$ put
+\[
+  \mathcal P(Z)=
+       \max\{|\tr M Z|:\ M=M^\dagger,\quad
+                      \max(\|M\|,\|M^{\Gamma_R}\|)\le 1\},
+ \qquad
+  P(\xi_{RY})=\mathcal P(\xi_{RY}-\xi_R\ot\xi_Y).
+\]
+Here $\Gamma_R$ is partial transpose on $R$. The value is independent
+of local bases or the side transposed. Local channels contract
+$\mathcal P$ since transposing both input and output of a local
+channel yields another channel. For a POVM all of whose effects have
+positive partial transpose (PPT), the signed difference of the effects
+of an event and its complement is an allowed test. Thus
+$\mathcal P/2$ on a state difference bounds the variation distance
+of every such measurement.
+
+\begin{theorem}\label{thm:pptgeometry}
+Fix $q,R,\theta=\beta J$ and any finite $D_0$. Take two regions $A,C$
+of separation $r\ge1$, with $\min(|\partial A|,|\partial C|)\le D_0 r$.
+For the marginal $\xi$ of the canonical purification on
+$a=A\overline A$, $c=C\overline C$, there is a separable state
+$\gamma$ on $a:c$ with the same two marginals and
+\begin{equation}\label{eq:pptgeometry}
+                 \mathcal P(\xi-\gamma)\le C_1 e^{-c_1 r}.
+\end{equation}
+The constants depend on the fixed parameters including $D_0$, with
+$c_1>0$. The conclusion holds also on the physical regions alone.
+\end{theorem}
+
+For example a square can have side $100r$, with an arbitrarily large
+second region outside the buffer. The constants need not be useful
+numerically for such a ratio. The point is that the error still goes
+to zero exponentially with $r$, with no system-size factor.
+This section proves an estimate for a common separable state. It
+does not estimate trace distance to that state.
+
+\subsection{A bound for a sequence of receivers}
+
+\begin{lemma}\label{lem:pptgroups}
+Let $\xi$ be any state on $R Y_1\cdots Y_n$, with $n\ge2$,
+$\dim R\le n^D$, $D\ge1$, and
+$\max_i\log\dim Y_i\le n^{1/10}$. Write
+$\gamma_0=j_1(Y_1\cdots Y_n\to R)$ as in
+Section~\ref{sec:binary}. Then
+\begin{equation}\label{eq:pptgroups}
+        \frac1n\sum_i P(\xi_{R Y_i})
+               \le \gamma_0+C_D n^{-c_D}
+\end{equation}
+for constants $C_D,c_D>0$. No exchangeability is assumed.
+\end{lemma}
+
+\begin{proof}
+We work with $n$ sufficiently large in terms of $D$. Fix
+$k=\lceil 50(D+1)\rceil$, $m_0=\lceil n^{1/10}\rceil$,
+$M=2^{k+1}m_0$, and use the list of sizes
+$\mathcal S=\{1,m_0,2m_0,\ldots,M\}$.
+All tuples below have distinct entries and are ordered.
+In a state $\tau$ on the remaining registers $R Y_J$, $|J|\ge n/2$,
+write
+\[
+ b_m=\sup_{\|X_U\|,\|Z_V\|\le1}
+   \left|\mathbb E_{U,V}
+   \tr(\tau_{UV}-\tau_U\ot\tau_V)X_U\ot Z_V\right| .
+\]
+Here $U,V$ are uniform disjoint $m$-tuples in $J$, the system $Y_U$
+is abbreviated to $U$, and the two tests have access only to
+their respective indices. In particular this formula defines a
+bilinear form on two direct sums of matrix spaces with their operator
+norms. Equation~\eqref{eq:ngroth} applies with $\|u\|=b_m$, as is
+also seen by extending the form by block diagonal compression.
+
+\subhead{Choosing a history}
+Take $\lfloor n/(2M)\rfloor$ successive uniformly random batches
+of size $M$ from the unused sites. Before each batch choose $m$
+maximizing $b_m$ over $\mathcal S$ in the conditional state.
+On the first $m$ entries of the ordered batch perform a two-outcome
+measurement using an effect depending on those entries, and discard
+the whole batch. Keep the result and all selected indices.
+One can choose the effect so that the expected decrease in
+\[
+            \sum_{l\in\mathcal S}\mathbb E_{V:|V|=l} S(\tau_V)
+\]
+is at least $c b_m^2$. Indeed, for each $l$ draw $V$ from the
+remaining sites after the batch. Before reading the result the
+average entropy is unchanged since the joint list is uniform and
+the mean state on each untouched tuple is unchanged. The further
+mean decrease is the average mutual information of $V$ with the
+result, given the indices and prior history. For $l=m$ the first
+$m$ entries and $V$ have precisely the joint law above. Passing
+from a contraction $X_U$ to an effect costs a numerical factor by
+real and imaginary parts and shifting, since constants on $U$
+give zero. Testing the conditional covariance on the outcome and
+$V$ with the event indicator and $Z_V$, then using Pinsker and
+Jensen, gives the claimed lower bound. All other sizes contribute
+nonnegative decreases.
+
+Stop just before an independently uniform batch number. The initial
+potential is at most $C M n^{1/10}$. Thus
+\[
+       \mathbb E_h\max_m b_m^2\le C M^2 n^{-9/10},
+       \qquad
+       \Pr_h\{\max_m b_m> n^{-1/5}\}\le C_D n^{-3/10}.
+\]
+Write $h$ for the full history at that stop. If $z$ denotes the
+left side of \eqref{eq:pptgroups}, then
+\[
+             \mathbb E_h\frac{1}{|J|}\sum_{i\in J}
+                       P(\xi^h_{R Y_i})\ \ge\ z-\gamma_0 .
+\]
+In fact replacing the conditional marginal of $R$ in the product
+by $\xi_R$ costs at most $\gamma_0$ on average. The whole history
+is a measurement on the receivers. Conditional on the selected
+list and stopping index, forgetting the outcomes restores every
+untouched pair. Use convexity of $\mathcal P$ and uniformity of
+the list. This also shows why the batch size was held fixed.
+
+\subhead{A test on the first group}
+Fix any good history and write $\tau=\xi^h$, $\sigma=\tau_R$,
+$q_0=|J|^{-1}\sum_{i\in J}P(\tau_{R Y_i})$.
+For each site choose an optimizing test with positive sign, subtract
+its expectation over $\tau_{Y_i}$ as an operator on $R$, and divide
+by two. Call the result $H_i$. It and its partial transpose are
+Hermitian contractions, $\tr_i(\tau_i H_i)=0$, and the mean of
+$\tr\tau H_i$ is $q_0/2$. On an $m_0$-tuple use the test
+$H_U=m_0^{-1}\sum_{i\in U}H_i$. For every density matrix $\nu$ on
+$R$,
+\begin{equation}\label{eq:initialcost}
+       \mathbb E_U\tr(\nu\ot\tau_U)H_U^2
+                           \le m_0^{-1}+C b_1 .
+\end{equation}
+Indeed take $\nu$ pure and use a basis with it in the first position.
+A cross term after the partial expectation is
+$\sum_j (H_i)_{1j}\ot(H_l)_{j1}$.
+The square sums of this row in both orders are at most identity,
+by the norm bounds before and after partial transpose. The same
+holds for the column. The product expectation vanishes by centering.
+Apply \eqref{eq:ngroth} to the bilinear form for distinct singleton
+indices. The repeated indices cost at most $m_0^{-1}$.
+
+\subhead{Passing to a nearly flat part of the reference}
+Split $\sigma$ into dyadic spectral intervals above
+$1/(n\dim R)$, omitting total weight at most $1/n$. The number
+of retained intervals is at most $C_D\log n$. By the gentle
+projection bound, some diagonal block or some pair of opposite
+off-diagonal blocks of $H_U$ has mean score at least
+\[
+               s\ \ge\ (q_0/2-2/\sqrt n)_+/(C_D\log^2 n)
+\]
+when the numerator is positive, the only case of interest.
+The blocks are the same for all $U$. Denote this Hermitian test
+by $G_U$. It still has both norm bounds by the block form, and
+\eqref{eq:initialcost} holds for $G_U$ since its square is at
+most the sum of the corresponding diagonal compressions of $H_U^2$.
+
+For disjoint tuples put $G_U\circ G_V=(G_U G_V+G_V G_U)/2$.
+Whenever two tests share only $R$, partial transposition on $R$
+reverses their multiplication order, because their other matrix
+entries commute. Thus this new test is again a contraction in
+both norms. Its mean score is at least $s^2-C M^2/n$. Indeed,
+for independent choices the expectation is the score of
+$(\mathbb E_U G_U)^2$, at least $s^2$ by nonnegative variance.
+The chance of an overlap is at most $C M^2/n$, and the tests are
+bounded on the whole state even with overlaps. Also
+\[
+            (G_U\circ G_V)^2
+        \preceq (G_V G_U^2 G_V+G_U G_V^2 G_U)/2
+        \preceq (G_U^2+G_V^2)/2 .
+\]
+The new test is block diagonal on at most two spectral intervals.
+Keep the one with larger mean score, calling its projection $P$
+and its dimension $d$. We obtain a test $A_W$ on a uniform
+$2m_0$-tuple $W$, supported on $P$ on the reference side, with
+\begin{align}
+  \mathbb E_W\tr\tau A_W&\ge s^2/2-C M^2/n,\nonumber\\
+  \mathbb E_W\tr(\pi\ot\tau_W) A_W^2
+               &\le m_0^{-1}+C b_1,\qquad
+      \pi=P/d,\qquad P\sigma P\preceq2\pi .
+                                      \label{eq:binstart}
+\end{align}
+We have kept the original state for all scores, without conditioning
+the receivers on the interval.
+
+\subhead{A step that reduces the second moment}
+Consider any such family of tests $A_U$ on $m$-tuples, with $2m\le M$,
+and write
+\[
+             q=\mathbb E_U\tr\tau A_U,\qquad
+             p=\mathbb E_U\tr(\pi\ot\tau_U) A_U^2 .
+\]
+For $\eta=n^{-1/100}$ we claim the existence of a family on
+$2m$-tuples, on the same reference block, with both norm bounds
+and
+\begin{align}
+      q' &\ge (q-C\sqrt\eta)_+^2-C M^2/n,\nonumber\\
+      p' &\le C(p/\eta)^2+C b_m p/\eta .             \label{eq:pptren}
+\end{align}
+All partial traces on $R$ in this step are on the block.
+For $p=0$ every score vanishes by support, so assume $p>0$.
+
+First reduce large conditional square moments. For a marginal
+$\lambda$ and a positive operator $W$ define
+\[
+       T=\lambda+(\eta/p)\sqrt\lambda W\sqrt\lambda,\qquad
+                         K=\sqrt\lambda\,T^{-1/2}
+\]
+with inverse on the support. Then $K$ is a contraction,
+$K\lambda K^\dagger\preceq\lambda$, $K^\dagger W K\preceq(p/\eta)\Id$
+and
+\[
+     \|(\Id-K)\sqrt\lambda\|_2^2
+       \le\|\sqrt T-\sqrt\lambda\|_2^2
+       \le(\eta/p)\tr\lambda W .
+\]
+These follow from $K\sqrt T=\sqrt\lambda$, the two positive terms
+in $T$, and monotonicity of the square root.
+Use the pairs
+\[
+  (\lambda,W)=\big(\pi,\mathbb E_U\tr_U(\tau_U A_U^2)\big),\qquad
+               \big(\tau_U,\tr_R(\pi A_U^2)\big)
+\]
+to give $K_R,K_U$. Write $B_U=(K_R\ot K_U)^\dagger A_U(K_R\ot K_U)$.
+This preserves both norm bounds. The mean score changes by at
+most $C\sqrt\eta$, by applying the vector estimate above to a
+purification and using $P\sigma P\preceq2\pi$. In detail, restrict
+the purifying vector to $P$ before the comparison. Its unnormalized
+$U$ marginal is dominated by $\tau_U$, so the mean squared vector
+change is at most $C\eta$ by the triangle inequality and the two
+bounds just proved. From $B_U^2\preceq(K_R\ot K_U)^\dagger
+A_U^2(K_R\ot K_U)$ and the marginal inequalities we have
+\begin{equation}\label{eq:bothcuts}
+  \tr_R B_U^2\preceq d(p/\eta)\Id_U,\qquad
+      \mathbb E_U\tr_U(\tau_U B_U^2)\preceq(p/\eta)P .
+\end{equation}
+In particular the second estimate is only needed on average.
+Large individual values of $\tr(\pi\ot\tau_U) A_U^2$ cause no
+problem for the averaged disturbance.
+
+Take $B_U\circ B_V$ on a uniform disjoint pair. The score estimate
+in \eqref{eq:pptren} follows by the same variance argument as
+before. To estimate the product cost it suffices by symmetry to
+bound the mean expectation of $B_V B_U^2 B_V$ against
+$\pi\ot\tau_{UV}$. For the product of the two receiver marginals,
+put $T_U=\tr_U(\tau_U B_U^2)$. The expression to bound becomes
+$\mathbb E_{U,V}\tr_R(T_U T_V)/d$ by cyclicity on $R$ and the
+product structure. It is nonnegative term by term. Replacing
+disjoint sampling with independent sampling costs at most a factor
+two for large $n$, so \eqref{eq:bothcuts} bounds it by $2(p/\eta)^2$.
+
+For the covariance part we use the identity
+\begin{equation}\label{eq:sandwichblocks}
+ \frac1d\tr_R B_V B_U^2 B_V
+       =\frac1d\sum_{i,j=1}^d
+                 (B_U^2)_{ij}\ot\big((B_V^{\Gamma_R})^2\big)_{ij}.
+\end{equation}
+Indeed the factor on $V$ is $\sum_l(B_V)_{li}(B_V)_{jl}$.
+For $N=B_U^2$ the two square sums of all its blocks equal
+$\tr_R N^2\preceq\tr_R B_U^2$. For
+$N=(B_V^{\Gamma_R})^2$ they are at most
+$\tr_R (B_V^{\Gamma_R})^2=\tr_R B_V^2$, using the second
+contraction bound. Equation~\eqref{eq:bothcuts} and the bilinear
+estimate \eqref{eq:ngroth} now give $C b_m p/\eta$. This proves
+\eqref{eq:pptren}.
+
+\subhead{Finishing the iteration}
+Start with \eqref{eq:binstart} and iterate \eqref{eq:pptren}
+$k$ times. The initial $p$ is at most $n^{-8/100}$, and for
+large $n$ each step reduces it by a factor at least $n^{5/100}$.
+The last $p$ is at most $n^{-(8+5k)/100}$. For a positive joint
+state restricted to a reference block of dimension $d$,
+\[
+         (P\ot\Id)\tau_{R U}(P\ot\Id)
+                    \preceq d P\ot\tau_U=d^2\pi\ot\tau_U .
+\]
+Indeed pinching in a basis in the block costs a factor $d$ and
+each diagonal entry is at most $\tau_U$. Thus the final score is
+at most $d\sqrt p\le n^{-1/2}$, by Cauchy--Schwarz. Applying
+$q\le C\sqrt\eta+\sqrt{(q')_++C M^2/n}$ backwards a fixed
+number of times, then using \eqref{eq:binstart}, gives
+$q_0\le C_D n^{-c_D}$ with some $c_D>0$. The two logarithms in
+the initial choice of blocks can be absorbed by decreasing $c_D$.
+The bad histories have vanishing probability at a fixed power of
+$n$ and their scores are at most two. This proves the lemma.
+\end{proof}
+
+\subsection{Conditioning the original state}
+
+\begin{corollary}\label{cor:pptsteer}
+Let $\tau_{aec}$ be a state and write $\delta=I(a:c|e)$.
+Take any $n\ge2$ with $2\log\dim e\le n^{1/10}$. Suppose a
+projection of rank at most $n^D$ on $a$ misses weight at most $u$,
+with $D\ge1$. There exists a POVM on $e$ whose conditional states
+on $ac$ obey
+\begin{equation}\label{eq:pptsteer}
+  \mathbb E_h P(\tau^h_{ac})
+              \le C\sqrt u+C_D n^{-c_D}+C n^2\sqrt\delta .
+\end{equation}
+The measurement can require effects of rank larger than one.
+\end{corollary}
+\begin{proof}
+First compress $a$ by a channel projecting into the given subspace
+and mapping the discarded weight to a fixed state there. Assume
+the subspace is nonzero, since otherwise the assertion is trivial.
+The trace-norm cost after re-embedding is at most $3\sqrt u$ and
+the conditional mutual information cannot increase. The mean
+conditional product defect is Lipschitz with a numerical constant
+for any fixed measurement, by the block argument of
+Lemma~\ref{lem:steer}. We can therefore work with $\dim a\le n^D$.
+
+As in that lemma run $n^2$ recovery isometries, now emitting $c$
+from $e$ with reference $a$. Keep the whole output $Y_i=c_i f_i$
+including the dilation register. Each $Y_i$ has support in a fixed
+space of dimension at most $(\dim e)^2$, by expanding the isometry
+in the input and output memory indices. Divide the sequence into
+$n$ successive batches of size $n$. Apply the reverse measurement
+argument of Lemma~\ref{lem:weaksteer}, measuring each whole batch
+including its dilation registers. There is a batch with later
+history $h$ such that
+\[
+          \mathbb E_h\,j_1(Y_1\cdots Y_n\to a)_{\xi^h}
+                     \le C\sqrt{\log(\dim e)/n}
+\]
+in the conditional state of that batch, renumbered from $1$.
+Indeed the sum of the conditional mutual informations of the batch
+records with $a$ is at most $2\log\dim e$. Maximize the measured
+signal at each step and use Pinsker and Jensen.
+
+Use Lemma~\ref{lem:pptgroups} for each history with $R=a$ and
+discard $f_i$. The mean of $P$ over histories and positions is
+at most $C_D n^{-c_D}$ after decreasing the exponent. To implement
+the comparison on the original $e$, draw a uniform position
+$i$ in that batch, run all recovery steps strictly after $i$ in
+the batch, discard their outputs and then perform the later
+history measurement. Record $i,h$. For a given $i$, before the
+later steps, the $a c_i e$ marginal is within $C n^2\sqrt\delta$
+in trace norm of the original $a c e$ state, by the one-step
+recovery estimate and contractivity. The block Lipschitz estimate
+after these same operations proves \eqref{eq:pptsteer}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pptgeometry}]
+Take $|\partial A|\le D_0 r$ by interchanging the ends if necessary.
+Enlarge $C$ to all sites of distance at least $r$ from $A$ and
+use the intervening sites as $B$. The buffer has at most
+$C|\partial A|(1+r)^2$ sites by covering it by balls about boundary
+edges. Use the canonical vector with $a=A\overline A$,
+$c=C\overline C$ for this enlarged $C$, and $e=\overline B$,
+tracing the physical $B$. Equation~\eqref{eq:longmirror} gives
+$\delta\le C e^{-c r}$ and $\log\dim e=O((1+r)^3)$. The sum of
+norms of interactions crossing the boundary of $A$ is at most
+$C J|\partial A|$ by bounded range. Thus \eqref{eq:schmidt}
+gives a projection of rank at most $\exp(C' r)$ missing weight
+at most $e^{-r}$, with $C'$ sufficiently large. Choose
+$n=\lceil e^{\alpha r}\rceil$ with $\alpha>0$ sufficiently small
+for $n^2\sqrt\delta$ to be exponentially small, then $D$ sufficiently
+large that $n^D\ge\exp(C' r)$. For all sufficiently large $r$,
+Corollary~\ref{cor:pptsteer} applies. Average the products of the
+two conditional marginals. This state is separable and has the
+original marginals. Convexity gives \eqref{eq:pptgeometry}.
+Trace out unused sites, and for bounded $r$ increase $C_1$.
+\end{proof}
+
+The second norm bound entered the proof in two places, the row
+and column estimate in \eqref{eq:initialcost} and the square
+sum for the last factor of \eqref{eq:sandwichblocks}. The latter
+can be much larger for general tests. For example, when $B$ is
+the swap of two $d$-dimensional systems,
+$\tr_R(B^{\Gamma_R})^4=d^3\Id$, while $\tr_R B^2=d\Id$.
+Section~\ref{sec:swap} addresses this individual example by a
+different argument.

@@ -1,0 +1,76 @@
+\section{A local sum of thermal gradients}\label{sec:grad}
+Always use the full dimensionless Hamiltonian on the physical qubits, here denoted by $H$ temporarily. It can be a Hamiltonian of two replicas with their pair interactions changed. It has uniformly bounded range and incident norm. Put
+\[
+ \tau_t F=e^{itH}Fe^{-itH},\quad
+ \theta F=e^{H/2}Fe^{-H/2},\quad
+ \psi_H=e^{-H/2}/\sqrt{\Tr e^{-H}},\quad
+ \Grad_F Y=FY-Y\theta F.
+\]
+Amplitudes $Y$ are matrices in Hilbert--Schmidt norm $\|\cdot\|_2$. Write $\LS_F,\RS_F$ for multiplication on the left and right, so $\Grad_F=\LS_F-\RS_{\theta F}$ and $\Grad_F\psi_H=0$. Use
+$\widehat F(z)=\varphi(\ad_H-z)F$.
+For a one-qubit Pauli $P$ this is $A_{P,z}$. We take the compact family of tests
+\[
+         C_i=\tau_t\widehat P(z),\qquad i=(x,P,t,z),
+                      \quad |t|,|z|\le T .
+\]
+Here $P$ ranges over the three proposals on each qubit at $x$. Index sums include Lebesgue integration on this fixed rectangle. Write $x_i=x$, $D_i=\Grad_{C_i}$ and
+\[
+      e_x(Y)=\sum_{i:x_i=x}\|D_iY\|_2^2 .
+\]
+By the physical Dirichlet form identity of Section~\ref{sec:form},
+\[
+       \E^H_x(Y)=\sum_{P\ {\rm at}\ x}
+       \int_{\R^2}\frac{\gamma(z)}{\cosh(2\pi t)}
+                \|\Grad_{\tau_t\widehat P(z)}Y\|_2^2\,dt\,dz .
+\]
+Thus $e_x\le C_T\E^H_x$. The compact tests are used to differentiate in $H$.
+
+\sub{Relative estimates on the compact family}
+An operator has shell cost $l$ at rate $\mu>0$ about $x$ if it is a sum of terms supported on $B_j(x)$ with $\sum_{j\ge0}e^{\mu j}\|F_j\|\le l$. We use maximum distance, with integer radii. Such bounds at all fixed rates allow constants depending on the rate. The same convention applies to a neighborhood of a set. The real-time locality estimate \cite{LR} at any fixed exponential rate is available since the range is bounded. In particular an operator on $B_j(x)$ has restriction error at added distance $l$ bounded by
+\[
+            C_\mu (1+j)^2 e^{C_\mu|t|-\mu l}\|F\|
+\]
+after real evolution through $t$. One can use normalized partial traces as the restrictions. This form follows by weighting each path of the commutator bound by $e^{2\mu\,{\rm distance}}$ and summing the resulting commutators with all exterior single-site unitaries. Telescoping gives the shell formulation with arbitrary fixed slack in the exponent.
+
+\begin{lem}[Local control by compact tests]\label{lem:atom}
+There are fixed $T,\mu_*,C$ and $\alpha>0$ such that if $F,\theta F$ have shell cost at most $l$ at rate $\mu_*$ about $x$, then
+\[
+               \|\Grad_FY\|_2^2
+                   \le C l^2\sum_y e^{-\alpha\dist(x,y)}e_y(Y).
+\]
+\end{lem}
+We prove this planar estimate in the appendix, adapting the partial swaps of \cite{Planar}. No gap or spatial mixing is used. The proof treats the individual qubits at a site successively.
+
+For later use, for every $h>0$ there is $C_h$ such that for $R\ge1$
+\begin{equation}\label{eq:back}
+        \E^H_x(Y)\le C_h e^{C_hR}\sum_y e^{-\alpha\dist(x,y)} e_y(Y)
+                             +C_he^{-hR}\|Y\|_2^2 .
+\end{equation}
+Indeed the operator norms of $\widehat P(z)$ and $\sqrt{\gamma(z)}\theta\widehat P(z)$ are at most $Ce^{-c|z|}$. For the second use $\theta\widehat P(z)=e^{z/2+1/4}\widehat P(z+1)$. For the first, shift the Gaussian Fourier integral by a small imaginary time, since $\|\ad_H^k P\|\le C^{k+1} k!$ by the incident norm bound. This controls the complement of $|z|,|t|\le C_h'R$. Within the rectangle both test and mirror have shell costs at most $C e^{C(|t|+|z|)}$ at rate $\mu_*$, by Gaussian averaging of real translations. Apply Lemma~\ref{lem:atom} and integrate. This also proves the all-rate ordinary shell bounds for the compact tests and their mirrors.
+
+\sub{A spatial weight}
+Fix a large square $B_0$ of side $O(m)$, clipped at the true boundary. For a fixed $0<\zeta<\alpha/4$ use
+\begin{equation}\label{eq:taper}
+       a_i=e^{-\zeta\dist(x_i,B_0)},\qquad
+       \Ker=\sum_i a_i D_i^\dagger D_i,\qquad
+       \form(Y)=\ip{Y}{\Ker Y}.
+\end{equation}
+All adjoints on amplitudes use the Hilbert--Schmidt pairing. We have $\sum_i a_i\le C m^2$ and $\|\Ker\|\le C m^2$. We use the same weights throughout a change of Hamiltonian. For $\zeta$ decreased if needed,
+\begin{equation}\label{eq:convolve}
+         \sum_i a_i\sum_y e^{-\alpha\dist(x_i,y)}e_y(Y)\le C\form(Y).
+\end{equation}
+This follows by $a_i/a_j\le e^{\zeta\dist(x_i,x_j)}$ and summability. In particular the inner sum is bounded by $C\form(Y)$ at every $x_i\in B_0$.
+
+\sub{An estimate on applying two tests}
+For use in differentiating $\form$, let $\Omega=\sum_i a_i\proj{D_iY}$, a positive operator on amplitudes of trace $\form(Y)$. Then
+\begin{equation}\label{eq:two}
+       \Tr(\Ker\Omega)=\sum_{i,j} a_i a_j\|D_jD_iY\|_2^2
+             \le C\big(\|\Ker Y\|_2^2+\form(Y)\big).
+\end{equation}
+To check this write
+\[
+ \ip{D_jD_iY}{D_jD_iY}
+  =\ip{D_jD_iY}{D_iD_jY}
+                         +\ip{D_jD_iY}{[D_j,D_i]Y}.
+\]
+The commutator is $\Grad_{[C_j,C_i]}$. The matrix in this gradient and its mirror have shell cost $\le C e^{-c\dist(x_i,x_j)}$ about $x_i$ at rate $\mu_*$. Indeed the shells must intersect and their union lies within twice the sum of the two radii of the first center. Start at a sufficiently large rate. Lemma~\ref{lem:atom} and \eqref{eq:convolve} bound the sum of squared commutator norms on $Y$ with weights $a_i a_j$ by $C\form(Y)$. Use Cauchy--Schwarz to absorb half the left side of \eqref{eq:two}. In the first pairing move the leftmost $D_j$ to the second argument. Commuting $D_j^\dagger$ through $D_i$ leaves a sum of $\ip{D_i^\dagger D_iY}{D_j^\dagger D_jY}$, which gives $\|\Ker Y\|_2^2$ with the weights. The error costs $C\form(Y)$ because $\|[D_j^\dagger,D_i]\|\le C e^{-c\dist(x_i,x_j)}$. This proves \eqref{eq:two}.

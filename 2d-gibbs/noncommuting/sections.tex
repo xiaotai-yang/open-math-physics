@@ -1,0 +1,337 @@
+\section{A positive decomposition of the remaining coupling}
+\label{sec:sections}
+
+We give a structural refinement of Theorem~\ref{thm:erasegrid}.
+The coupling remaining on the sides of the tiles is supported
+on a connected set if both directions of grid lines are used.
+It has a positive decomposition into products on disjoint sets
+of diameter $O(E)$. Importantly, this remains a high-probability
+description \emph{after} the tiles have been included in the
+normalization. We prove a bound that allows any positive linear
+functional in that normalization.
+
+Use widths at least $R$, let $G=F^c$, let $H_G$ be the
+dimensionless restricted Hamiltonian and $S_G=e^{-H_G/2}$.
+This is a product of square roots over the separate tiles.
+For just one direction the separate regions are parallel strips.
+Write $\mathcal T=F[s]$ for the union of tubes, where
+$s=\lceil K_s E/\log E\rceil$. We use the exact final-stage
+truncated propagator $V_F$ of Section~\ref{sec:adaptive}.
+
+\begin{theorem}[Coupling on short sections]\label{thm:sections}
+Fix the parameters of Theorem~\ref{thm:erasegrid}. Up to the
+same depth cost and total error $\epsilon$, the input of that
+theorem can be taken to be a mixture of the marginals off $P_*$
+of states of the following form on $G$,
+\begin{equation}\label{eq:sections}
+              \frac{S_G(\bigotimes_j W_j)S_G}
+                   {\tr S_G(\bigotimes_j W_j)S_G}.
+\end{equation}
+Each $W_j$ is positive definite on a section of
+$\mathcal T\setminus F$ of diameter at most $C E$, with identity
+understood on unused sites. The sections are disjoint. Each
+meets at most two tiles along a side or at most four near a
+junction. One may take $\|W_j\|,\|W_j^{-1}\|\le e^{C E}$ up
+to scalar multiples. The mixture and the factors are specified
+by finite sums of matrices. There is no bound here on the cost
+of sampling the classical description.
+\end{theorem}
+
+The individual $W_j$ can couple the two faces of a removed
+strip. In \eqref{eq:sections} the square roots on a tile can
+also join several different sections. The decomposition alone
+does not implement the normalized state by a circuit.
+
+\subsection{A local change at a transverse cut}
+
+In this subsection and the next, all constants can depend on
+$q,R,\theta,k$ and the fixed geometric conventions. Add all
+terms meeting $F$ to $H_G$, extended by identity, as in the last
+stage defining $U_F,V_F$. For arbitrarily large fixed $M$ take
+the precision constants large enough that
+\begin{equation}\label{eq:sectionsinput}
+ (U_F\rho U_F^\dagger)_G
+    \simeq \frac{S_G W S_G}{\tr S_G W S_G},\qquad
+          W=q^{-|F|}\tr_F(V_F V_F^\dagger)
+\end{equation}
+to trace-norm accuracy $e^{-M E}$. This is the single-stage
+version of the proof of Lemma~\ref{lem:prefix}. The crossing
+strength of this stage in each $h$-box is $O(h)$, the gates
+at scale $s$ have norm and inverse norm $e^{O(s)}$, and all
+real-time restrictions are the same as in
+\eqref{eq:largeaccurate}. The square root before the stage
+is exactly $S_G$ with identity on $F$. Normalization and partial
+trace give \eqref{eq:sectionsinput}.
+
+Along each straight part of a tube between junctions, propose
+transverse cuts at a fixed spacing greater than $4R+4$,
+avoiding the region within $C_0s$ of each junction, with $C_0$
+a sufficiently large constant. A cut passes between columns
+on a horizontal tube and between rows on a vertical tube.
+For periodic intervals round spacings by bounded factors so
+the number of proposals in any long subinterval away from
+the junctions is comparable to its length. Let $\mathcal I$
+be the list, and $z_i$ a point of $F$ next to cut $i$.
+For $J\subseteq\mathcal I$ define $V^J$ by deleting every
+term crossing a cut of $J$ inside the tube, both in the
+lists of generators and in the Hamiltonians in their
+real-time integrals. Keep the original schedules throughout.
+Only terms within the tube can enter because the anchor
+radii are at most $s/100$ and the anchors are within a fixed
+distance of $F$. One may assign a term of diameter at most
+$R$ to a crossing by the local coordinate across that cut.
+This convention also treats the case of a single cut on a
+periodic component. Thus $V^\varnothing=V_F$, and $V^J$
+factors over the sections separated by $J$. Put
+\[
+                 B_J=V^J(V^J)^\dagger .
+\]
+
+We need the following uniform estimate for adding a cut $i\notin J$:
+\begin{equation}\label{eq:secratio}
+ R_i(J)=(V^J)^{-1}V^{J\cup\{i\}},\qquad
+              \|R_i(J)\|+\|R_i(J)^{-1}\|\le C .
+\end{equation}
+There is an expansion
+\begin{equation}\label{eq:secmoment}
+ R_i(J)=\sum_{1\le l\le C s} R_{i,l}(J),\qquad
+ \sum_l e^{a l}\sup_J\|R_{i,l}(J)\|\le C_a
+                           \quad\text{for every fixed }a>0.
+\end{equation}
+Each piece is supported on $z_i[l]$ and depends on the list $J$
+only through cuts whose centers lie in that ball. Fixed
+enlargements of radii in these statements can be absorbed in
+$l$ and the constants. In particular there is no factor
+$e^{Cs}$ in \eqref{eq:secratio}.
+
+Here are details on the dependence on the list. Scale the
+couplings crossing the new cut linearly to zero, with parameter
+$\lambda$. The logarithmic derivative $V^{-1}\partial_\lambda V$
+is the integral of the differentiated right generators conjugated
+by inverses of suffix propagators. Use successive differences
+of anchor-ball restrictions in the proof of \eqref{eq:lineAraki}.
+Before conjugation a piece at an anchor $z$ of radius $r$
+has norm bounded by $C_b e^{-b r}$ times the strength, with
+arbitrarily large fixed $b$. The same bound, with adjusted
+constants, holds for its derivative for one varied interaction
+as proved just before \eqref{eq:lineAraki}. Such a derivative
+vanishes unless the varied interaction is inside the larger
+ball, or is the very term assigned at the anchor. There are
+at most $C(1+r)$ varied terms per ball and at most $C(1+r)^2$
+possible anchors for a nonzero piece of radius $r$ near the
+given cut. In that case the whole ball is within
+$C(1+r)$ of $z_i$. This proves the exponential moment bounds
+about $z_i$ for the differentiated generators, including their
+data dependence. A summand depending on another cut has used
+a changed term in the ball. Its center along the grid is within
+the same enlarged radius, since these balls meet only the
+straight line near $i$.
+
+Conjugation preserves all the stated moments by
+\eqref{eq:lineAraki}. Indeed for a nested commutator use the
+bounding balls in testing intersections. The enlarged radius
+covers every ball used and thus all interaction data. This also
+bounds the sum of the individual norm majorants uniformly on
+lists since the propagation bounds used only absolute strengths.
+Only a bounded number of gates through the $s$-layers can enlarge
+the original $O(s)$ support. At every layer, one can omit the
+disjoint gates outside this cone before expanding the remaining
+ones. Thus all the data and operator supports are within $Cs$
+of the cut, taking $C_0$ large enough, and the number of relevant
+lines is bounded. If a series assigns still larger radii, one
+can cap them at this last deterministic bound. Integrating the
+logarithmic derivative uses an ordered product series of bounded
+time. For products of summands about the same center the radius
+is at most the sum of the radii, so this preserves every fixed
+exponential moment, by the factorial denominators. Integrating
+also for the inverse proves \eqref{eq:secratio}--\eqref{eq:secmoment}.
+
+\subsection{Positive inclusion and exclusion}
+
+For a fixed small $p>0$ define, for disjoint lists $P,J$,
+\begin{equation}\label{eq:secZ}
+               Z(P;J)=\sum_{D\subseteq P}(-p)^{|D|} B_{J\cup D}.
+\end{equation}
+We prove
+\begin{equation}\label{eq:secpositive}
+ Z(P;J)>0,\qquad
+ c\, Z(P;J)\preceq Z(P;J\cup\{i\})\preceq C\, Z(P;J)
+                                  \quad (i\notin P\cup J)
+\end{equation}
+uniformly in the lengths of the lists. A direct subtraction
+with a norm bound for each summand would need a size-dependent
+$p$. We use that the ratios at well separated cuts can be
+expanded on disjoint supports. We give the details for matrix
+products because overlapping factors need not commute.
+
+Fix $J$ and conjugate \eqref{eq:secZ} by $(V^J)^{-1}$ and
+its adjoint. For $D$ in the sum, in a fixed order on proposals
+let $D_{<i}$ denote its earlier labels. The conjugated summand,
+apart from the scalar, is $X_D X_D^\dagger$, where
+\[
+      X_D=(V^J)^{-1} V^{J\cup D}
+          =\prod_{i\in D}^{\longrightarrow} R_i(J\cup D_{<i}).
+\]
+Expand the two occurrences for each label using
+\eqref{eq:secmoment}. Assign the label with radii $l,l'$
+a set of grid sites, its footprint,
+\[
+                 S_{i,l,l'}= F\cap z_i[3(l+l'+1)] .
+\]
+This set has size at most $C(l+l'+1)$ by the grid spacing.
+Two disjoint footprints imply disjoint operator supports,
+and neither coefficient can depend on the other label in
+$D$. For instance if the two operator balls meet, the center
+of the smaller one is in the footprint at the larger one.
+The same reasoning applies to the dependence on earlier
+labels. Each footprint contains its own center.
+
+Join labels whose footprints overlap. For a connected
+configuration $\mathcal P$ of distinct labels with their
+radius pairs, let $S(\mathcal P)$ be the union of its
+footprints, and let $z(\mathcal P)$ be the matrix obtained from
+those pieces in their prescribed two product orders, including
+$(-p)$ per label. The coefficient at each label uses only
+the earlier labels in this same configuration, with the
+fixed $J$ still included. Write $b(\mathcal P)$ for the bound
+on its norm given by the product of $p$ and the two single-piece
+norm bounds per label. Distinct components have disjoint
+footprints and commuting operators. Thus the conjugated sum
+is a sum over unordered collections of disjoint connected
+configurations of the products of their matrices, including
+identity for the empty collection.
+
+For each fixed $A>0$ and sufficiently small $p$,
+\begin{equation}\label{eq:seccount}
+ \sup_{x\in F}\sum_{\mathcal P:\,x\in S(\mathcal P)}
+                b(\mathcal P)e^{A|S(\mathcal P)|}\le C_A p .
+\end{equation}
+To prove it, a single label with its two radii is called an
+item. Its weight $b_u$ includes $p$ and its footprint is
+$S_u$. Then
+$\sup_x\sum_{u:x\in S_u}b_u e^{(A+1)|S_u|}\le C'_A p$
+by \eqref{eq:secmoment} and the polynomial count of possible
+centers at given radii. Root a spanning tree at an item
+covering $x$ and sum over children meeting their parent.
+With a bound $T_n$ on the sum of rooted trees of height at
+most $n$ covering a prescribed root point, the next bound is
+\[
+ T_{n+1}\le\sup_x\sum_{u:x\in S_u}
+                 b_u e^{A|S_u|}\exp(|S_u|T_n).
+\]
+In this upper bound children are unordered. One can sum
+ordered lists with the factorial denominator because all actual
+child labels are distinct, then drop the distinctness requirement.
+The exponential bounds the sum over these lists. Starting from
+the one-item estimate gives $T_n\le C'_A p<1$ at all heights.
+The trees overcount connected configurations, proving
+\eqref{eq:seccount}. With one fixed marked label $i$ and
+\emph{no} factor $p$ there, the same sum over components
+containing $i$ is bounded by $C_A$. The sum over those also
+containing another label is $O_A(p)$, using
+$\exp(|S_u|T_n)-1$ at the marked root.
+
+For $\Gamma\subseteq F$ write $Z_\Gamma$ for the sum over
+collections whose footprints are contained in $\Gamma$,
+with the fixed allowed list $P$. It need not be Hermitian
+on a restricted domain. For $x\in\Gamma$,
+\[
+ Z_\Gamma=Z_{\Gamma\setminus\{x\}}+
+     \sum_{\substack{x\in S(\mathcal P)\\S(\mathcal P)\subseteq\Gamma}}
+                   z(\mathcal P)Z_{\Gamma\setminus S(\mathcal P)}.
+\]
+Inductively all these matrices are invertible and
+\begin{align}
+ \|Z_{\Gamma\setminus D} Z_\Gamma^{-1}\|&\le e^{C_*p |D|},
+ \nonumber\\
+ \|Z_{\Gamma\setminus D} Z_\Gamma^{-1}-\Id\|
+                    &\le e^{C_*p |D|}-1,\qquad D\subseteq\Gamma .
+                                                      \label{eq:secinv}
+\end{align}
+For the induction start at the empty domain. Multiply the
+recursion on the right by $Z_{\Gamma\setminus\{x\}}^{-1}$.
+The resulting difference from identity has norm at most
+$C_1 p$ by the induction hypothesis and \eqref{eq:seccount}
+at $A=1$, provided $C_*p\le1$. The Neumann series gives the
+one-site bounds by choosing $C_*>2C_1$ and $p$ sufficiently
+small. For more sites multiply the one-site ratios in order,
+using $\|\prod_j(\Id+E_j)-\Id\|\le\prod_j(1+\|E_j\|)-1$.
+This proves the claim. In particular $Z_F$, the full conjugated
+sum, is invertible for the entire parameter interval from zero
+to $p$. It is Hermitian there by its original formula and is
+identity at zero. This proves positivity.
+
+For the comparison, impose also a cut $i$ without its scalar
+factor, keeping the congruence by $(V^J)^{-1}$ as before.
+Denote the new full sum by $Z_F^{(i)}$. Expand the component
+of the marked label first:
+\[
+ Z_F^{(i)} Z_F^{-1}
+     =\sum_{\mathcal P\ni i} z^{(i)}(\mathcal P)
+                                Z_{F\setminus S(\mathcal P)} Z_F^{-1}.
+\]
+Here the superscript denotes omission of the mark's scalar.
+Terms with any additional label cost $O(p)$ in norm by the
+marked count and \eqref{eq:secinv}. In the singleton terms,
+replacing the last ratio by identity costs $O(p)$ by the
+second bound of \eqref{eq:secinv} and the single-item moments.
+The remaining sum is exactly $R_i(J)R_i(J)^\dagger$. Its
+spectrum is between two positive constants by \eqref{eq:secratio}.
+Thus the same is true with adjusted constants for the eigenvalues
+of $Z_F^{(i)} Z_F^{-1}$ by the resolvent estimate for a Hermitian
+matrix under an operator-norm perturbation. These eigenvalues
+are those of the Hermitian congruence
+$Z_F^{-1/2} Z_F^{(i)} Z_F^{-1/2}$. Undoing the congruence
+proves \eqref{eq:secpositive}.
+
+\subsection{Length of the sections after weighting}
+
+Starting from $B_\varnothing=Z(\varnothing;\varnothing)$,
+test the proposals one by one using the exact positive identity
+\[
+        Z(P;J)=p\,Z(P;J\cup\{i\})+ Z(P\cup\{i\};J).
+\]
+A success adds the cut to $J$ and a failure adds it to $P$.
+Thus $B_\varnothing$ is the sum of
+$p^{|J|} Z(\mathcal I\setminus J;J)$ over the final lists.
+For any nonzero positive linear functional on these matrices,
+divide by the initial weight to get a probability law.
+By \eqref{eq:secpositive} the conditional success probability
+is at least $c p$, even given all the previous results. Hence the
+probability of no success in a given run of $n$ consecutive proposals
+is at most $(1-cp)^n$. This uses successive conditioning and does
+not require independence.
+
+Use the functional
+\[
+                    X\longmapsto
+      \tr_G[S_G(q^{-|F|}\tr_F X)S_G] .
+\]
+A union bound over at most $C L^2$ initial proposals shows
+that, except for probability $e^{-M E}$, all gaps on straight
+portions are at most $C_M E$. The excluded parts near junctions
+cost only $O(s)$. Every remaining component contains at most
+one junction and has total grid length $O(E)$, since $m\gg E$.
+A component made of a single straight portion has no junction.
+Conditional on $J$, \eqref{eq:secZ} factors across these components.
+Indeed each term has every cut of $J$ and all additional
+deletions are independently summed within the components.
+The factors are positive definite by the same proof on the
+component with its boundaries fixed. They have norm and inverse
+norm at most $e^{C E}$ since the total generator strength there
+is $O(E)$ and the conjugated sums have these bounds by
+\eqref{eq:secinv} on their $O(E)$ relevant grid sites. For the
+norm bound use also the forward one-site ratios in its proof.
+Equivalently in restricting the footprint argument to a short
+component, one can retain its $Cs$ enlargement for the grid
+sites in the expansion. The enlargement still has size $O(E)$.
+Normalized partial trace over the grid sites in each component
+preserves the two order bounds. This gives the $W_j$ of
+\eqref{eq:sections}.
+
+Discarding the exceptional lists and normalizing changes the
+state by at most their probability in trace distance. Apply
+\eqref{eq:sectionsinput} and take the marginal off $P_*$.
+Use the restoration in Theorem~\ref{thm:erasegrid} at a suitable
+fraction of the desired error, which adds only a constant to $E$.
+This proves Theorem~\ref{thm:sections}. \hfill$\square$

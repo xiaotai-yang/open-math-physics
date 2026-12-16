@@ -1,0 +1,133 @@
+\chapterproof{planargap}{A gap on the original squares suffices}{Foundations \enspace/\enspace The planar gap}
+Assume the exact sampler has a common gap $\lambda>0$ on the given squares. We prove $\B$ without assuming a gap on their restrictions. Write $\rho=\rho_D$. For a change off $I[m]$, write $\nu$ for the changed physical state after tracing out any bath. Fix nonempty $I$ with $\diam I\le\alpha m$, $G=I[\lfloor m/2\rfloor]$ and a patch radius $\ell_0$. Our goal is
+\begin{equation}\label{gapmean}
+ \sum_{z\in G}\|(\nu-\rho)_{B_{\ell_0}(z)}\|_1=o(m^2)
+             \qquad\text{uniformly in the sample and the change.}
+\end{equation}
+Here $B_l(x)$ denotes the square clipped to the sample. The gap gives ordinary clustering by \eqref{cov0}. Thus \jump{cut}{pages 11--13} turn \eqref{gapmean} into qualitative boundary insensitivity and \jump{general}{page 3} then gives $\B$.
+
+\key{The fixed tolerance we will need}Put $h=2R+1$, $b=4+h$, $k=2+b$ and $w=2+4b$. For some fixed $\ell\ge\ell_0$ and $\theta>0$, all large $r$ and every $J$ of diameter $\le4r$, a Gibbs change $\xi$ off $J[4br]$ satisfies
+\begin{equation}\label{threshold}
+ \sum_{z\in J[br]}\|(\xi-\rho)_{B_\ell(z)}\|_1\le\theta r^2
+       \quad\Longrightarrow\quad \|(\xi-\rho)_J\|_1\le1/64 .
+\end{equation}
+Indeed run \jump{cut}{the cut argument} at width $4br$. Only sites in its last layer $J[br]$ or earlier enter the discrepancy sum. Choose the entropy cost per $r$ small enough for the final bound on \jump{cutoff}{page 13}. The proof there fixes finitely many patch radii and a tolerance for their sum, for this single change. Increase to their maximum by partial trace. This is \texttt{PatchTest.single}.
+
+\key{A physical test for a patch}For every $\delta>0$ there is $C>0$ such that for every $\eta>0$ we can choose $s$ and positive contractions $f_z$ supported in $B_s(z)$, with
+\begin{equation}\label{physicaldet}
+ \rho(f_z)\le\eta,\qquad
+ \|(\xi-\rho)_{B_\ell(z)}\|_1\le\delta+C\xi(f_z)
+\end{equation}
+for all changes off $B_s(z)$. The tests can depend on $D$, never on the change. To prove this, take each matrix unit $X$ on the patch. Put $P=T_t(X-\rho(X))$. Its norm is $\le2$, and $|[A^\dagger,P]_\rho|\le4\|A\|e^{-\lambda t}$ by \jump{parentloc}{page 41}. Smooth $P$ by
+\[
+ A=\int\sech(\pi v)\,\tau_v^D(P)\dd v,\qquad
+           \{\rho,A\}/2=\sqrt\rho P\sqrt\rho .
+\]
+The identity follows entrywise from \jump{frequencies}{page 82}. Hence $\rho(A^\dagger A)\le 2|[A^\dagger,P]_\rho|$. Since $\|A\|\le2$, this goes to zero uniformly.
+
+\key{Localizing the test}First choose $t$ large. By \jump{locality}{page 40}, $P$ can be truncated in norm to a fixed patch with arbitrarily small error and $\xi(P)$ is arbitrarily close to $\xi(X)-\rho(X)$ for a sufficiently distant change. For the truncated $P$, compute the smoothing using an enlarged open patch. The result $A_X$ approximates $A$ in norm and $\xi(A_X)$ approximates $\xi(P)$, uniformly. Indeed truncate the integrable time tail and use \jump{finitevelocity}{real-time locality} at bounded times for both Hamiltonians. The smoothing for the changed Hamiltonian preserves its Gibbs expectation.
+
+There are at most $N=4^{(2\ell+1)^2}$ matrix units. Put $f_z=(100N)^{-1}\sum_X A_X^\dagger A_X$. These are contractions since we can take $\|A_X\|\le10$. Their reference expectation can be made arbitrarily small. Trace duality bounds the discrepancy by the sum of the absolute matrix-unit errors. Use $|\xi(A_X)|\le\sqrt{\xi(A_X^\dagger A_X)}$ and $\sqrt u\le q+u/(4q)$ with $q=\delta/(2N)$. Make the approximation errors sum to at most $\delta/2$. This proves \eqref{physicaldet} with $C=25N/q$, independent of $\eta$.
+
+\smallref{In Lean, \texttt{Readout.available} proves this order of choices and \texttt{Watch.prepare} constructs the field at all lattice sites simultaneously.}
+
+\partproof{empirical}{Two block averages force a local energy cost}
+\panel{A state concentrated near a small positive reading would be distinguishable from the reference. But if the energy were small, the larger square would force those states to agree on the smaller one. This gives a quantitative alternative at each fixed radius.}
+
+\key{Average on the full lattice}Set $f_z=0$ outside the sample, $V_l=(2l+1)^2$ and
+\[
+ A_{x,l}=V_l^{-1}\sum_{|z-x|_\infty\le l} f_z .
+\]
+Choose $\delta$, then $C$, then $0<a\le1/4$ so $(\delta+2Ca)V_k\le\theta$. We can take $\delta$ and then $a$ arbitrarily small. Use $\eta=(a/8)^2$ and fix $s$.
+
+For every sufficiently large fixed $r\ge s$, let $U=A_{y,r}$, $V=A_{y,kr}$, $J=B_{2r}(y)$ and $B=B_{wr}(y)$. We claim that for some $M_r<\infty$, uniformly in $y$ and all matrices $Z$,
+\begin{equation}\label{rare}
+ (a/4)^2\sqr Z^2\le\sqr{(U-a)Z}^2+\sqr{(V-a)Z}^2+M_r e_B(Z).
+\end{equation}
+\input{scale-fig}
+
+\key{Low energy gives agreement}Normalize $\sqr Z=1$. Choose $n\ge V_{wr}$ large enough for \eqref{eqtest} with exponent one and $e^{-n}<a/4$. Put $M_r=(a/4)^2 e^{D_1n^2}$. If $M_r e_B(Z)\ge(a/4)^2$ we are done. Otherwise \eqref{eqtest} and partial trace put $\tau=ZZ^\dagger$ within $a/4$ of a Gibbs change $\xi$ off $B$. If $\sqr{(V-a)Z}\ge a/4$ we are again done. Otherwise
+\[
+ \xi(V)\le a+\sqr{(V-a)Z}+\|\xi-\tau\|_1\le2a.
+\]
+The set $J[br]$ lies in $B_{kr}(y)$. Every test there fits in $B$ and $J[4br]\subseteq B$. By positivity and \eqref{physicaldet} the sum in \eqref{threshold} is at most $(\delta+2Ca)V_{kr}\le\theta r^2$. Thus $\|\tau_J-\rho_J\|_1\le a/4+1/64\le1/4$.
+
+\key{The inner average separates}Write $X=\sqrt{\rho_J}$ and $Y=\sqrt{\tau_J}$. Then $\sqr{X-Y}\le1/2$ by \jump{compression}{the square-root bound}, so $|\tr XY|\ge1/2$. As $U$ acts on $J$ and $U^2\le U$,
+\[
+ a/2\le|\tr XUY|+|\tr X(U-a)Y|\le\sqrt\eta+\sqr{(U-a)Z}.
+\]
+Here $\sqr{(U-a)Y}^2=\tau_J((U-a)^2)=\sqr{(U-a)Z}^2$. Since $\sqrt\eta=a/8$, the first norm in \eqref{rare} is at least $a/4$. Homogeneity finishes the proof. The argument includes the empty $J$, where both marginals are scalars.
+
+\partproof{intermediate}{Where the derivative of a test can be large}
+Fix a precision $\zeta>0$. Use \jump{filterproof}{the polynomial on page 102}, $0\le g\le1$ on $[0,1]$, $h=g'$, with
+\[
+ z\le2a+g(z),\qquad g(z)\le 2z/a,\qquad
+ (z-a)^2h(z)^2\le (a/100)^2h(z)^2+\zeta^2 .
+\]
+Take any state $\omega$, $Y=\sqrt\omega$ and a finite set $Q$ of lattice centers. Put
+\[
+ F_l(Q)=\sum_{x\in Q}g(A_{x,l}),\qquad D_{x,l}=\sqr{h(A_{x,l})Y}.
+\]
+The quantity $D_{x,l}$ measures how much of the state lies near the transition of the cutoff. We bound the cost in \eqref{pressuregap} by these quantities, then control them using \eqref{rare}. Constants $c$ are independent of the polynomial. Constants $c_g$ may depend on it.
+
+\key{Summing commutators}For a Pauli at $i$ write $P(t)=\tau^D_t(P)$. There is a kernel $q_i(z)\ge0$ with row and column sums $\le1$ on the full lattice, such that
+\[
+ \|[f_z,P(t)]\|\le c q_i(z)e^{|t|},\quad
+ \|[f_y,[f_z,P(t)]]\|\le c q_i(y)q_i(z)e^{|t|}.
+\]
+Indeed \jump{finitevelocity}{locality} and the trivial bound two give the first bound with $e^{-2\mu |i-z|_\infty}$ by taking a small geometric power of the locality estimate. For disjoint probes use Jacobi to interchange them and take the geometric mean of the two bounds. Otherwise $|y-z|_\infty\le2s$ and one bound suffices. Normalize $e^{-\mu |i-z|_\infty}$ by its lattice sum.
+
+Averaging replaces $q_i(z)$ by its mean $q_{ix}$ on the radius-$l$ square. Row and column sums remain $\le1$, and $q_{ix}\le1/V_l$. With $A=A_{x,l}$ the \jump{filterproof}{polynomial remainder} gives
+\[
+ d_i(g(A),Y)\le q_{ix}(cD_{x,l}+c_g/V_l),\qquad
+ d_i(h(A),Y)\le c_g/V_l .
+\]
+The leading term comes from $[A,P(t)]h(A)Y$. Cauchy--Schwarz gives $\sum_i(\sum_x q_{ix}u_x)^2\le\sum_x u_x^2$ by summing first the rows, then columns. Hence
+\begin{equation}\label{layercost}
+ {\cal J}(F_l(Q),Y)\le c\sum_{x\in Q} D_{x,l}^2+c_g|Q|/V_l^2 .
+\end{equation}
+
+\key{Apply the local alternative}In \eqref{rare} take $Z=h(A)Y$. For $U=A_{y,r}$, commute $h(A)$ past $U-A$. Counting overlapping probes gives $\|[U,A]\|\le 2V_{2s}/V_l$. Thus
+\[
+ \sqr{(U-a)Z}\le\|h\|_\infty\sqr{(U-A)Y}
+                      +\sqr{(A-a)Z}+c_g/V_l .
+\]
+The same holds at $kr$. Square with a factor three. The middle square is at most $(a/100)^2D_{x,l}^2+\zeta^2$. By \eqref{filtercost} and the bound on $d_i(h(A),Y)$,
+\[
+ e_B(Z)\le 2\|h\|_\infty^2 e_B(Y)+c_g V_{wr}/V_l^2.
+\]
+Since $6(a/100)^2+(a/8)^2\le (a/4)^2$, the middle contributions can be absorbed, giving
+\begin{equation}\label{pointcost}
+ (a/8)^2D_{x,l}^2\le c_g\!\!\sum_{j\in\{r,kr\}}\!\!\sqr{(A_{y,j}-A)Y}^2
+             +6\zeta^2+c_{g,r}\big(V_l^{-2}+e_B(Y)\big).
+\end{equation}
+
+\partproof{closegap}{A finite cancellation and one small tilt}
+Write $M_l(Q)=\sum_{x\in Q}\sqr{A_{x,l}Y}^2$ and $T_l(Q)=M_l(Q)+M_{kl}(Q)$. Take $S$ containing the full $kl$-neighborhood of $Q$ in the lattice. For $j=r,kr$ and $l\ge kr$,
+\[
+ \sum_{x\in Q}\underset{|y-x|_\infty\le l}{\operatorname{avg}}
+      \sqr{(A_{y,j}-A_{x,l})Y}^2
+ \le M_j(S)-M_l(Q)+O(j/l)|Q|.
+\]
+To see this, expand the square. The average of $A_{y,j}$ differs from $A_{x,l}$ by at most $2(1-V_{l-j}/V_l)$ in norm. Each center inside radius $l-j$ has the same weight in both averages, whose weights sum to one. Use this for the cross term. In the first square the total weight of any $y$ is at most one. Similarly the summed, averaged $e_{B_{wr}(y)}(Y)$ is at most $V_{wr}e_\Lambda(Y)$.
+
+\key{One step}Let $U_l(Q)=(F_l(Q)+F_{kl}(Q))/2$. Given $\xi>0$, we can arrange
+\begin{equation}\label{cancelstep}
+ {\cal J}(U_l(Q),Y)\le \xi |Q|+P\big(T_r(S)-T_l(Q)\big)+C_r e_\Lambda(Y)
+\end{equation}
+for all large $r$ and then all sufficiently large $l$ depending on $r$. Insert the average of \eqref{pointcost} into \eqref{layercost} at $l$ and $kl$. The moment differences before averaging are $T_r(S)-2M_l(Q)$ and $T_r(S)-2M_{kl}(Q)$. Use convexity of $\mathcal J$ in the test. First make the term from $6\zeta^2$ less than $\xi/2$ per center, since its multiplier is independent of $g$. This fixes $g$ and $P$ independently of $r$. Then take $l$ large for the terms involving $1/V_l$ or $kr/l$.
+
+\key{Averaging steps}Choose $N>2P/\xi$. Fix successively $r_0,\dots,r_N$ satisfying \eqref{cancelstep} for consecutive pairs. Choose nested lattice squares $Q_0,\dots,Q_N$ with $Q_N$ containing $G[kr_N]$ and $Q_{j-1}$ containing $Q_j[kr_j]$, without clipping. Center them at a point of $I$ and start with radius $(\alpha+1)m+kr_N$ for $Q_N$. For large $m$ all sizes are at most $W=(2\alpha+5)^2m^2$. For $F=N^{-1}\sum_{j=1}^N U_{r_j}(Q_j)$, convexity and $0\le T_{r_0}(Q_0)\le2W$ give
+\[
+       \|F\|\le W,\qquad {\cal J}(F,Y)\le2\xi W+C e_\Lambda(Y).
+\]
+Indeed the total moment contribution equals $P(T_{r_0}(Q_0)-T_{r_N}(Q_N))/N\le\xi W$. The coefficient $C=N^{-1}\sum_j C_{r_{j-1}}$ can be large but is fixed before $m$. There is no need to control how fast $M_r$ grows.
+
+\key{Conclusion}Take the extension $\sigma$ on \jump{plane}{page 10} of entropy cost $\le Lm$, matching $\nu$ on $G[s]$. Each $z\in G$ has total weight one in each layer. By positivity, $\sum_{z\in G}\sigma(f_z)\le\sum_{x\in Q_j}\sigma(A_{x,l})$ for $l=r_j,kr_j$. By \eqref{polycut}, $\sigma(A_{x,l})\le 2a+\sigma(g(A_{x,l}))$ and $\rho(g(A_{x,l}))\le2\eta/a$. Averaging gives
+\[
+ \sum_{z\in G}\nu(f_z)\le\tr(\sigma-\rho)F+(2a+2\eta/a)W .
+\]
+For any chosen $a$, \eqref{pressuregap} bounds the first term by $am^2$ if $\xi$ was small enough. By \eqref{physicaldet}, the sum in \eqref{gapmean} is at most $\delta W+C_{\rm test}(am^2+3aW)$, where $C_{\rm test}$ depends on $\delta$ alone once $\ell$ is fixed. Choose $\delta$ small and then $a$ small. This proves \eqref{gapmean}, hence $\G\Rightarrow\B$.
+
+\panel[pale]{\raggedright\small In Lean, \texttt{MultiSquare.progression} gives \eqref{cancelstep}, \texttt{MultiSquare.cheap} constructs $F$ and \texttt{Gap.mean\_agreement} gives \eqref{gapmean}. The table statements are \texttt{Verified.planar\_four} and \texttt{Verified.planar\_full}.}
+

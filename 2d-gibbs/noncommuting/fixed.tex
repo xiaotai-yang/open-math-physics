@@ -1,0 +1,157 @@
+\section{Compression with one fixed input and independent unitaries}\label{sec:fixed}
+
+We can keep the input of Theorem~\ref{thm:compress} the same in every
+branch, and make all the decompression choices independent from box
+to box. The input is a local compression of the canonical purification.
+This is a useful distinction when studying which part of circuit
+preparation could carry the long-distance correlations.
+
+\begin{theorem}[A single pure input]\label{thm:fixed}
+In Theorem~\ref{thm:compress} one may replace $\chi_x$ by a fixed pure
+state $\chi$ on $F$ and use an independent random circuit in each box.
+The same depth and site bounds hold after increasing the constants.
+More precisely, there are isometries $V_i$ from the active labels in
+each box to the box and its copy such that
+\[
+ \left\|(\bigotimes_i V_i)|\chi\rangle-|\sqrt\rho\rangle\right\|
+                     \le e^{-100 N_*}.
+\]
+Each $V_i$ admits a binary tree of isometries with all intermediate
+dimensions at most $\exp(C_{\theta,\gamma}N_*/\log N_*)$.
+\end{theorem}
+
+For a classical ordered model the canonical vector can carry a coherent
+superposition of far-apart regions' order parameters, even though the
+mixed state has a product-state ensemble. Thus the pure input in this
+theorem can have a harder preparation problem than the original state.
+
+\subsection{Decoupling with few basis vectors}
+
+A Haar measurement as in Lemma~\ref{lem:haar} can introduce complex
+entanglement inside the measured box. We instead use a sparse rank-one
+measurement. The large sample in the proof is entirely classical.
+
+\begin{lemma}[Sparse measurements]\label{lem:sparse}
+Let $|\Phi\rangle$ be pure on $P Q R_0$, and let its two marginals on $P$
+and $R_0$ be $\omega_P$ and $\omega$. Suppose $\rank\omega\le D$ and
+$\tr\omega_P^2\le \mu$. Fix an arbitrary basis of $Q$.
+For any positive integer $K$ there is a rank-one POVM on $Q$, each
+vector having at most $D^2+1$ nonzero coordinates in this basis, with
+outcome probabilities $p_y$ and conditional states $\omega^y$ on $R_0$
+satisfying
+\begin{equation}\label{eq:sparse}
+ \sum_y p_y\norm{\omega^y-\omega}_1
+      \le C\sqrt D\big(K^{-1/2}+K\sqrt\mu\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Expand $|\Phi\rangle=\sum_a\sqrt{s_a}|a\rangle_Q|\phi_a\rangle_{P R_0}$
+in the prescribed basis with normalized vectors for positive $s_a$.
+We omit zero weights and include their basis projections separately
+in the POVM. Put $Z_{ab}=\tr_P|\phi_a\rangle\langle\phi_b|$.
+These matrices act on $\supp\omega$, with
+\[
+ \sum_a s_a Z_{aa}=\omega,\qquad
+ \sum_{a,b}s_a s_b\norm{Z_{ab}}_2^2
+     =\tr(\omega_{Q R_0}^2)=\tr(\omega_P^2)\le\mu .
+\]
+Sample $a_1,\ldots,a_K$ independently with law $s$. The sample mean
+$M=K^{-1}\sum_j Z_{a_j a_j}$ satisfies
+$\mathbb E\norm{M-\omega}_1\le\sqrt{D/K}$ by the Hilbert--Schmidt
+variance and Cauchy--Schwarz.
+
+Conditioned on the sample, the uniform weights on its $K$ positions
+belong to the polytope
+\[
+         w_j\ge0,\quad \sum_j w_j=1,\quad
+                         \sum_j w_j Z_{a_j a_j}=M .
+\]
+Decompose the uniform weights into a convex combination of extreme
+points, and sample one with the corresponding probabilities. Every
+extreme point has at most $D^2+1$ nonzero entries, since otherwise
+the real linear constraints have a nonzero null direction on the
+support. In particular $\mathbb E(w_j\mid a_1,\ldots,a_K)=1/K$.
+
+For independent uniform signs $\epsilon_j$ take the measurement vector
+\[
+               v=\sum_j \epsilon_j\sqrt{w_j/s_{a_j}}\,|a_j\rangle .
+\]
+All these choices have a finite law, say $\pi_y$ on the records $y$.
+The effects are $\pi_y|v_y\rangle\langle v_y|$. Their sum is the identity
+on the positive-weight basis labels by averaging first the signs, then
+the sparse weights, then the samples. The unnormalized marginal from
+the bra $\langle v|$ before multiplying by $\pi_y$ equals
+\[
+        X=M+\sum_{j\ne l}\epsilon_j\epsilon_l
+                        \sqrt{w_j w_l}\, Z_{a_j a_l}.
+\]
+By Cauchy--Schwarz and $\sum_{j,l}w_j w_l=1$, the last sum has squared
+Hilbert--Schmidt norm at most $\sum_{j\ne l}\norm{Z_{a_j a_l}}_2^2$.
+This bound does not depend on how the extreme points were chosen.
+Its mean is at most $K^2\mu$, even when the sample has repetitions.
+It follows that $\mathbb E\norm{X-\omega}_1$ is at most
+$\sqrt{D/K}+K\sqrt{D\mu}$. Replacing $\omega$ by $(\tr X)\omega$ costs
+at most the same again. Since $p_y=\pi_y\tr X_y$, this proves the lemma.
+\end{proof}
+
+\subsection{Converting the local channels to isometries}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+First perform the tree truncations of Theorem~\ref{thm:compress} directly
+on the canonical vector, keeping each site with its copy. Increase $A_1$
+in the choice of $D$ to make the norm error at every node at most
+$e^{-130 N_*}$. As before the normalized final vector $|\Phi\rangle$ has
+rank at most $D$ at each node and is within $e^{-110 N_*}$ of
+$|\sqrt\rho\rangle$ for sufficiently large $N_*$. In particular
+$|\Phi\rangle=(\bigotimes_i V_i)|\chi\rangle$ for tree isometries
+$V_i$ and root dimensions $r_i\le D$. One may use logical subspaces of
+the designated sites of dimensions $r_i$.
+
+In a box $i$ take $P$ to be its physical sites, $Q$ their copies and
+$R_0$ all other physical and copy sites. Equation~\eqref{eq:minentropy}
+bounds $\norm{\rho_P}$ for the original Gibbs state by
+$\exp(C l-c e^{-C\theta}l^2)$, since $g\le C l$. As $2\gamma>1$ and
+$\theta$ is fixed, the corresponding marginal of $|\Phi\rangle$ has
+purity at most $e^{-100N_*}$ by trace-norm continuity. Its partner $R_0$
+has rank at most $D$. Take $K=\lceil e^{20 N_*}\rceil$ in
+Lemma~\ref{lem:sparse} with a product basis on $Q$. The average
+trace-norm defect in \eqref{eq:sparse} is at most $e^{-8 N_*}$.
+
+For clarity, define the local channel
+$\mathcal N_i(X)=\tr_Q V_i X V_i^\dagger$.
+Apply the lemma to $|\Phi\rangle$ and denote by $|\varphi_y\rangle$
+the normalized pure conditional vectors on $P R_0$.
+With $V_i$ removed from the expression for $|\Phi\rangle$, the
+resulting vector is a purification of $\omega$ on the root and $R_0$.
+For each $y$, Uhlmann's theorem gives an isometry
+$W_{i,y}$ from the root to $P$ making this purification within trace
+distance $\sqrt{\norm{\omega^y-\omega}_1}$ of $|\varphi_y\rangle$.
+Here $\dim P\ge D$ for the large boxes under consideration.
+The range of $W_{i,y}$ may be chosen inside the support on $P$ of
+$|\varphi_y\rangle$, enlarged to dimension $r_i$ by adding product
+basis vectors. Indeed $|\varphi_y\rangle$ has Schmidt rank at most $r_i$
+and the optimizing polar isometry can be extended inside this enlarged
+space.
+
+The support on $P$ just described is contained in the span of contractions
+of $V_i$ with at most $D^2+1$ product bras on $Q$.
+At every descendant rectangle the support of that span lies in a
+space of dimension at most $D(D^2+1)$, since each contraction uses at
+most $D$ node labels. The additional product basis vectors cost at most
+$r_i$ further dimensions. Thus the entire range of $W_{i,y}$ has a
+tree representation with node dimensions at most $D(D^2+1)+r_i$.
+As in Theorem~\ref{thm:compress}, synthesize it on the original qudits
+in depth $D^{O_q(1)}\poly(l)$, initialized to zero except at the root.
+For the root use only the original $r_i$ input labels.
+
+Replace $\mathcal N_i$ by the mixture of these isometries with the
+outcome probabilities. The trace-distance error on the specified input
+with the other roots as reference is at most $e^{-4 N_*}$ by Jensen's
+inequality. The other $V_j$ used to describe $R_0$ are isometries and may
+be omitted in evaluating that error. Hence a telescope over boxes,
+applying all other channels by contractivity in each summand, costs at
+most $L^2e^{-4 N_*}$. The original product of the $\mathcal N_i$ on
+$\chi$ gives the physical reduction of $|\Phi\rangle$, within $e^{-110N_*}$
+of $\rho$. This proves the claim with independent classical randomness
+and no discarded systems during circuit preparation.
+\end{proof}

@@ -1,0 +1,102 @@
+\chapterproof{exchange}{An exchange channel with no dimension factor}{Planar converse \enspace/\enspace Channel}
+We want to change an interior state exactly while barely changing selected correlations across a cut. The construction uses a single register. All weights $A,B$ below are positive definite. They need not commute. Write
+\[
+ m_A(Y,X)=\Re\tr Y^\dagger\sqrt A\,X\sqrt A,\qquad
+ m_A(X)=m_A(X,X)=\|A^{1/4}XA^{1/4}\|_2^2 .
+\]
+This is a real inner product, with $m_A(X)\le(\tr A)\|X\|^2$ by Hilbert--Schmidt Cauchy--Schwarz. Channels act on tests. A unital completely positive map $T$ sends $A$ to $B$ when its trace dual satisfies $T_*(A)=B$. Its reverse
+\[
+ S(Y)=B^{-1/2}T_*(\sqrt A\,Y\sqrt A)B^{-1/2}
+ \quad\text{satisfies}\quad m_A(Y,TX)=m_B(SY,X).
+\]
+To check this, if $T(X)=\sum_i V_i^\dagger X V_i$, then $T_*(A)=\sum_iV_i A V_i^\dagger$. In the formula for $S$ this gives Kraus operators $\sqrt A V_i B^{-1/2}$ whose squared products sum to $1$. Moving factors cyclically inside the trace gives the displayed identity. Conversely this adjoint relation and unitality give both state transfers by testing against the identity.
+
+\key{A bounded iteration}Both maps contract the operator norm. Indeed a unital Kraus sum $\sum V_i^\dagger X V_i$ is a compression of copies of $X$ by the isometry with rows $V_i$. They also contract the corresponding $m$ norms. To see this, alternate $T,S,T,S,\ldots$ starting from $X$, and write $a_j$ for the successive squared norms, starting with $a_0=m_B(X)$. The adjoint relation gives $2a_{j+1}\le a_j+a_{j+2}$ by expanding the square of the difference of tests two steps apart. Any increase would persist forever, contradicting boundedness.
+
+\key{Two branches}Put $C=A+B$, $L(Y)=C^{-1/2}\sqrt A\,Y\sqrt A\,C^{-1/2}$, and define $M$ with $B$ in place of $A$. Then
+\[
+ m_C(X,LY+MZ)=m_A(X,Y)+m_B(X,Z).
+\]
+Thus $(Y,Z)\mapsto LY+MZ$ and $X\mapsto(X,X)$ are unital adjoints. The same iteration, using the maximum operator norm on pairs, gives
+$D(X):=m_C(X)-m_A(X)-m_B(X)\ge0$. Write $D(Y,X)$ for the associated bilinear form.
+
+\key{One improvement step}Given $T,S$, define $P,Q$ by
+\[
+ P X=L(T(P X))+M X,\qquad QY=LY+M(S(QY)).
+\]
+Both $L(1),M(1)$ lie strictly between zero and one. The compression bound gives $\|L\|,\|M\|<1$, so geometric series solve both equations uniquely. Each sum is completely positive by closure of positive Choi matrices. The identity solves both equations at input $1$. Expanding $m_C(QY,PX)$ in the two ways above cancels $m_A(QY,T(PX))=m_B(S(QY),PX)$, leaving $m_A(Y,PX)=m_B(QY,X)$. Thus the new pair has the same exact transfers.
+
+\key{Why complete positivity passes to the limit}For any linear map $U$, form the matrix with entries $U(E_{ij})_{ab}$ indexed by $(i,a),(j,b)$. A Kraus sum makes this a Gram matrix with vectors $(V_{\ell,ia})_\ell$. Conversely a Gram factorization recovers the Kraus matrices by reshaping these entries, since the $E_{ij}$ span. Positivity of the matrix passes to the limit by testing on each vector. This also proves the assertion for the geometric sums above, whose finite terms are sums of compositions of Kraus maps.
+\partproof{channelcheck}{Two differences that telescope}
+Let $A,B$ be faithful states, $\delta=\|A-B\|_1$. Start with a channel $T_0$ sending $A$ to $B$ and fixing $B$ in the state picture. Apply the preceding improvement $n=k^2$ times, $k\ge1$ an integer. Denote the final pair by $T_n,S_n$. For contractions $X,Y$ put
+\[
+ d(Y,Z)=m_A(Y,X)-m_B(Z,X),\quad
+ \ell(Y,Z)=m_A(Y)-m_B(Z),\quad \Delta=m_B(X)-m_A(X).
+\]
+We prove the following estimate simultaneously for all tests, with $Z=S_nY$.
+\begin{equation}\label{own}
+ 2k|d(Y,Z)|\le \ell(Y,Z)+k^4\Delta+
+ \begin{cases}
+ 0 & T_0X=X,\\
+ 1+(4k+8k^4)\sqrt\delta & \text{always}.
+ \end{cases}
+\end{equation}
+
+\key{One step}At level $j\ge1$, write $Z=S_jY$ and $W=S_{j-1}Z$. Then $Z=LY+MW$. Pairing this equation with $X$ and $Z$ respectively gives
+\begin{align*}
+ d(Y,Z)-d(Z,W)&=D(Z,X),\\
+ E:=\ell(Y,Z)-\ell(Z,W)&=m_A(Y-Z)+m_B(W-Z)+2D(Z).
+\end{align*}
+Thus $E\ge0$. Iterating down to level zero costs at most $\ell(Y,Z)$ in total, since the final loss is nonnegative. For any $t\ge0$,
+\[
+ 2t|D(Z,X)|\le D(Z)+t^2D(X)
+\]
+by expanding $D(Z\pm tX)$. If $T_0X=X$, the last difference $d$ vanishes. Also $m_C(X)\le m_{2B}(X)=2m_B(X)$ by applying $T_0$ from $C$ to $2B$. Thus $D(X)\le\Delta$. Summing with $t=k$ proves the first line.
+
+\key{An arbitrary test}Changing the two square roots one at a time gives
+$|m_A(Z,X)-m_B(Z,X)|\le2\sqrt\delta$ by \jump{purifications}{Powers--St\o rmer} and Hilbert--Schmidt Cauchy--Schwarz. Comparing $C$ with $2B$ costs at most $4\sqrt\delta$, hence $D(X)\le6\sqrt\delta$. Every intermediate $Z$ is still a contraction. Expanding $m_A(Y-Z\pm tX)$ gives
+\[
+ 2t|d(Y,Z)|\le m_A(Y-Z)+t^2+4t\sqrt\delta .
+\]
+Sum over the $n$ levels with $t=1/k$. To replace each $d$ by the initial one, each intervening $D(Z,X)$ occurs at most $n$ times, hence with coefficient at most $2k$. Its cost is bounded by $D(Z)+k^2D(X)$. The $m_A(Y-Z)$ and $D(Z)$ terms together cost at most the initial loss. In detail, let $Y_n=Y$, $Y_{j-1}=S_jY_j$ and $d_j=d(Y_j,Y_{j-1})$. Then $d_j-d_{j-1}=D(Y_{j-1},X)$. The sum just described reads
+\begin{align*}
+ 2k|d_n|&\le \frac2k\sum_{j=1}^{n}|d_j|
+        +\frac2k\sum_{j=2}^n(j-1)|D(Y_{j-1},X)|\\
+ &\le\sum_{j=1}^n E_j+\frac{n}{k^2}+\frac{4n}{k}\sqrt\delta+nk^2D(X)\\
+ &\le\ell(Y,Z)+1+4k\sqrt\delta+k^4D(X).
+\end{align*}
+Using $\Delta\ge-2\sqrt\delta$ proves the second line. This explains the choice $n=k^2$. After division by $k$ the term independent of the distance is $O(1/k)$, and at any fixed $k$ the distance term tends to zero.
+\partproof{twoway}{Exchanging two interiors}
+Let $\eta,\zeta$ be faithful states on $B_0$ and let $P_1,\ldots,P_s$ be disjoint pieces. Starting separately from $\omega=\eta,\zeta$, replace the unused sites by a fixed independent faithful state. Then in order replace $P_i$ by $\beta_i=\zeta_{P_i}$ independently of the rest. At each piece use the improved channel of \eqref{own} starting from the indicated replacement. The exact state after each step is therefore the same as under plain replacement. Both routes end at the same product $\pi$.
+
+\key{The starting maps}For a replacement on $P$, take $V_{ij}=\sqrt{\beta_P}\,E_{ij}\otimes1$ as Kraus operators, where the complement includes all other pieces. Then
+\[
+ T_0(U\otimes V)=\tr(\beta_P U)\,1\otimes V .
+\]
+This proves the two state assertions by linearity. In particular the complement is preserved even when it is entangled. All intermediate states are faithful since each retained marginal is faithful.
+
+\key{One test}Fix a contraction $X$ on $F\subset P_j$. Let $R_j$ be the union of later pieces. The distance paid at step $j$ is
+\[
+ \delta_j^\omega=\|\omega_{P_jR_j}-\beta_j\otimes\omega_{R_j}\|_1
+ \le u_j^\omega+\|\omega_{P_j}-\beta_j\|_1,\qquad
+ u_j^\omega=\|\omega_{P_jR_j}-\omega_{P_j}\otimes\omega_{R_j}\|_1.
+\]
+Earlier product factors have trace norm one. Every other replacement fixes $X$. Pass a contraction $Y$ along the successive reverse maps and sum \eqref{own}. Both $\ell$ and $\Delta$ telescope. The initial replacement also satisfies the zero-cost line, since it fixes $X$. With $T,S$ the resulting pair and $b=m_\pi(X)-m_\omega(X)$, take $Y=X$. The total loss is at most one. Expanding both squares and using contraction gives
+\begin{equation}\label{productbound}
+ k\max\{m_\omega(TX-X),m_\pi(SX-X)\}
+ \le 2+(4k+8k^4)\sqrt{\delta_j^\omega}+(k+k^4)b.
+\end{equation}
+Indeed each square is at most $b+2[m_\omega(X)-m_\pi(SX,X)]$. By discarding all but $F$ and comparing the two marginals,
+$b\le b_X^\omega+2\sqrt{\delta_j^\omega}$ where $b_X^\omega=m_{\omega_F}(X)-m_\omega(X)$. If $X$ acts on a cell $x\subset F$, \jump{deficitproof}{Appendix T} proves for Hermitian tests
+\begin{equation}\label{cmi}
+ b_X^\omega\le34\epsilon+4 I_\omega(x:B_0\setminus F\mid F\setminus x)/\epsilon^2,
+ \quad 0<\epsilon\le1/2.
+\end{equation}
+
+In particular $b_X^\omega\le38\epsilon$ whenever the information is at most $\epsilon^3$.
+
+\key{Two directions}Compose the first route with the reverse of the second and vice versa. By contraction and $m(U+V)\le2m(U)+2m(V)$ the squared errors cost at most twice the sum of the two bounds. First choose $k$ large, then make the two distances and deficits small. The bound is independent of $s$. For weighted sums one can restrict to the tests with both distances and deficits below a fixed threshold. Markov's inequality bounds the remaining weight by the corresponding weighted sums divided by the threshold, and the error in any expectation there is at most two.
+
+\key{Exterior tests}For any extension $\xi$ of $\omega$ and exterior Hermitian contraction $Y$, write $\tr\xi(G\otimes Y)=\tr HG$. Testing on positive $G$ gives $-\omega\le H\le\omega$. Thus $H=\sqrt\omega Z\sqrt\omega$ for a Hermitian contraction $Z$, so $|\Re\tr HG|^2\le m_\omega(G)$. Apply this to the error on each Pauli test. The same channel works for all of them.
+
+\smallref{Lean proves the estimates for one piece and the exterior in \texttt{Gibbs.Feedback.stage} and \texttt{spectator}. The full construction for two inputs and an arbitrary ordered list of disjoint pieces is \texttt{Gibbs.Pieces.swap}. See also \texttt{Marginals.local\_deficit} for \eqref{cmi} and \texttt{Marginals.swap} for the combined estimate.}
