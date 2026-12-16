@@ -63,11 +63,11 @@ $$
 
 | Exchange law on the open square | Proposed upper bound $B_N$ |
 | --- | --- |
-| All axial bonds present, uniform exchange on $[-1,1]$ | $N^C$ |
-| All axial bonds present, independent fair signs of unit magnitude | $\exp(C\sqrt{\log N})$ |
+| All nearest-neighbor bonds present, uniform exchange on $[-1,1]$ | $N^C$ |
+| All nearest-neighbor bonds present, independent fair signs of unit magnitude | $\exp(C\sqrt{\log N})$ |
 | Four continuous laws above the covered dilution interval, $p \gt p_c(G)+\delta_\beta(G)$ | $\exp(C\sqrt{\log N})$ |
 
-For the uniform signed axial law at full occupation, the third bound would imply the first. The fair-sign law is separate, and even a polynomial upper bound remains open there. [Precise targets](mixing-times/proofs/Source/sixopen.tex) · [Comparison of the bounds](mixing-times/notes/compare-heisenberg-bounds.md)
+For the uniform signed nearest-neighbor law at full occupation, the third bound would imply the first. The fair-sign law is separate, and even a polynomial upper bound remains open there. [Precise targets](mixing-times/proofs/Source/sixopen.tex) · [Comparison of the bounds](mixing-times/notes/compare-heisenberg-bounds.md)
 
 **Isotropic Heisenberg exchange in 3D.** Can one prove the [local chiral-order premise](mixing-times/dilution/source/live/premises.tex), or obtain matching lower bounds without it? The targets below should hold with probability tending to one.
 
