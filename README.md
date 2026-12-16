@@ -4,7 +4,7 @@ We study **quantum Gibbs states at finite positive temperature** for local latti
 
 $$
 \rho_\beta=\frac{e^{-\beta H}}{Z_\beta},
-\qquad Z_\beta=\operatorname{Tr}(e^{-\beta H}).
+\qquad Z_\beta=\mathrm{Tr}(e^{-\beta H}).
 $$
 
 How quickly do Gibbs samplers reach equilibrium? How do correlations and entanglement grow across boundaries and in time? Can shallow local circuits prepare every two-dimensional thermal state?
@@ -110,56 +110,6 @@ N^c & \text{range-two columnar dilution}.
 $$
 
 **Start here:** [Full model table & assumptions](mixing-times/README.md#parameters-and-open-questions) · [Submit a mixing-time note](mixing-times/notes/)
-
----
-
-### Thermal mutual information
-
-Let $\sigma=\rho_\beta$ on a finite box in $\mathbb Z^D$. Write $J$ for the local interaction strength bound and $b=\beta J$ for the dimensionless inverse temperature. Let $a$ count nearest-neighbor edges crossing the cut $A:A^c$.
-
-The [square-root area-law draft](thermal-area-law/square-root.pdf) gives the following upper bound. At low temperature it improves on the linear dependence on $b$.
-
-$$
-I(A:A^c)_\sigma \le K a\min(b,\sqrt b).
-$$
-
-**Can the lower bound match the square root without a logarithmic loss?** For large $b$, [Theorem 2](thermal-area-law/square-root.tex#L64-L71) constructs a chain with one cut edge and
-
-$$
-I(A:A^c)_\sigma \ge \frac{c\sqrt b}{\log^{3/2}(2+b)}.
-$$
-
-Can one reach $c\sqrt b$ with fixed local dimension and finite interaction range?
-
-**Start here:** [Consequences for entanglement, MPS/MPOs & circuits](thermal-area-law/README.md#what-follows-from-the-proof) · [Submit an area-law note](thermal-area-law/notes/)
-
----
-
-### Dynamical area laws
-
-**Does the square-root scaling survive real-time evolution?** For a local operator $P$ with $\lVert P\rVert\le 1$, define its Heisenberg evolution and its thermally regularized form by
-
-$$
-\begin{aligned}
-P(t) &= e^{itH} P e^{-itH},\\
-X(t) &= \sigma^{1/4} P(t) \sigma^{1/4}.
-\end{aligned}
-$$
-
-Across a fixed cut of $a$ edges, let $D_\varepsilon(X(t))$ be the minimum operator Schmidt rank achieving absolute Hilbert–Schmidt error at most $\varepsilon$. With $b=\beta J$, the [dynamics draft](thermal-area-law/dynamics.pdf#page=4) gives
-
-$$
-\begin{gathered}
-\log D_\varepsilon(X(t)) \le K_\varepsilon a \log(2+b) f_b(t),\\
-f_b(t)=\sqrt{1+b}+\frac{J\lvert t\rvert}{\sqrt{1+b}}.
-\end{gathered}
-$$
-
-For thermal times $\lvert t\rvert \le c\beta$, both terms of $f_b(t)$ stay $O_c(\sqrt{1+b})$. By contrast, a **physical local quench** $e^{-itH} U \sigma U^\dagger e^{itH}$ can already exceed $\sqrt{b}$ scaling by $t = \beta$.
-
-**Open question on long-time growth:** Can the temperature prefactor $(1+b)^{-1/2}$ multiplying $J|t|$ be tightened to $(1+b)^{-\alpha}$? A counterexample rules out $\alpha \gt 3/4$ (even up to logs), leaving the range $1/2 \le \alpha \le 3/4$ open.
-
-**Start here:** [Regularized probes](thermal-area-law/README.md#a-thermally-regularized-probe) · [Quench counterexamples](thermal-area-law/README.md#a-physical-local-quench) · [Sampler bath dynamics](thermal-area-law/README.md#a-gibbs-sampler-with-coherent-bath-records)
 
 ---
 

@@ -14,7 +14,7 @@ This collection investigates **how much mutual information and entanglement can 
 Consider a finite rectangular box $\Lambda\subset\mathbb Z^D$ with local dimension at most $d$. For the Hamiltonian $H=\sum_X h_X$, assume interaction range $R\ge 1$ and local strength $\sup_x\sum_{X\ni x}\lVert h_X\rVert\le J$. Let $b=\beta J$.
 
 $$
-\sigma=\frac{e^{-\beta H}}{\operatorname{Tr}(e^{-\beta H})},
+\sigma=\frac{e^{-\beta H}}{\mathrm{Tr}(e^{-\beta H})},
 \qquad g(b)=\min(b,\sqrt b).
 $$
 
@@ -45,7 +45,7 @@ Can the [middle-cut argument](square-root.tex#L498-L520) be strengthened to remo
 
 ## What follows from the proof
 
-Let $s_j$ be the Schmidt coefficients of the normalized canonical purification $\operatorname{vec}(\sqrt{\sigma})$ across the doubled cut $AA':A^c(A^c)'$. [Proposition 1](square-root.tex#L78-L88) at exponent $1/2$ controls their sum $m$. The [positive block matrix argument](square-root.tex#L90-L128) then bounds the mutual information.
+Let $s_j$ be the Schmidt coefficients of the normalized canonical purification $\mathrm{vec}(\sqrt{\sigma})$ across the doubled cut $AA':A^c(A^c)'$. [Proposition 1](square-root.tex#L78-L88) at exponent $1/2$ controls their sum $m$. The [positive block matrix argument](square-root.tex#L90-L128) then bounds the mutual information.
 
 $$
 \begin{aligned}
@@ -94,7 +94,6 @@ $$
 
 Project onto the top $k$ left Schmidt vectors of the original state at each cut, moving from right to left. Later projections act on smaller prefixes, preserving every previously established rank bound. Telescoping the contractions bounds the unnormalized vector error by $(n-1)m_{\max}/\sqrt{k}$, and renormalizing at most doubles it. Choosing $k \ge (2n m_{\max}/\varepsilon)^2$ and using $\log m_{\max} = O(g(b))$ yields $\log D_{\mathrm{pur}} = O(g(b) + \log(n/\varepsilon))$. Tracing out the purifying copies gives a positive MPO of bond dimension at most $k^2$ and trace distance at most $\varepsilon$.
 
-
 ### Circuit depth and approximate stationarity
 
 - **Low-temperature circuit lower bound:** The [shuttle construction (Corollary 5.3)](thermal-area-laws-proof-techniques.pdf#page=15) exhibits a family requiring local circuit depth at least $c\sqrt{b}/\log^4(2+b)$ even at trace distance $0.20$ (under the stated gate and wire bounds). Here depth grows with inverse temperature $\beta$; by contrast, the [2D Gibbs question](../2d-gibbs/README.md) fixes $\beta$ and varies system size $L$.
@@ -134,6 +133,7 @@ $$
 
 - **Thermal time window:** For $|t| \le c\beta$, both terms stay $O_c(\sqrt{1+b})$ in $f_b(t)$. Setting $P = I$ recovers $X(t) = \sqrt{\sigma}$, connecting directly to the equilibrium purification. For multi-point probes, relative time differences must be controlled against the intervening thermal factors.
 - **Open question (long-time slope):** Can the factor $(1+b)^{-1/2}$ multiplying $J|t|$ be improved to $(1+b)^{-\alpha}$? The [long-time counterexample](dynamics/LongTimeLower.tex) rules out any uniform $\alpha \gt 3/4$ (even allowing logarithmic factors), leaving $1/2 \le \alpha \le 3/4$ open.
+
 **Computing correlations on a chain.** The [deterministic algorithm](dynamics/Chain.tex) estimates regularized two-point functions and out-of-time-order correlators to additive error $\varepsilon$ for $\lvert t\rvert\le c\beta$. Its bit time satisfies
 
 $$

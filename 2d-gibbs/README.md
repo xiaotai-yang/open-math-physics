@@ -16,8 +16,8 @@ Take a periodic $L\times L$ square with fixed site dimension $q$. Each interacti
 
 $$
 \begin{aligned}
-H &= \sum_X h_X, & \operatorname{diam}(X)&\le R,\\
-\rho_{\beta,L}(H) &= \frac{e^{-\beta H}}{\operatorname{Tr}(e^{-\beta H})},
+H &= \sum_X h_X, & \mathrm{diam}(X)&\le R,\\
+\rho_{\beta,L}(H) &= \frac{e^{-\beta H}}{\mathrm{Tr}(e^{-\beta H})},
 & \sup_x\sum_{X\ni x}\lVert h_X\rVert &\le J.
 \end{aligned}
 $$
@@ -84,7 +84,7 @@ For commuting Hamiltonians, Gibbs operators factor cleanly into local pieces. Fo
 
 ## Negativity at a distance
 
-Let $A, C$ be disjoint regions separated by distance $r = \operatorname{dist}(A, C)$, let $\rho_{AC}$ be the reduced Gibbs state after tracing out everything else, and write $\Gamma_C$ for the partial transpose on $C$. Whereas the [thermal area law](../thermal-area-law/README.md) bounds correlations across an adjacent cut, here we ask whether **quantum entanglement survives between separated regions**, even when their boundaries are arbitrarily long.
+Let $A, C$ be disjoint regions separated by distance $r = \mathrm{dist}(A, C)$, let $\rho_{AC}$ be the reduced Gibbs state after tracing out everything else, and write $\Gamma_C$ for the partial transpose on $C$. Whereas the [thermal area law](../thermal-area-law/README.md) bounds correlations across an adjacent cut, here we ask whether **quantum entanglement survives between separated regions**, even when their boundaries are arbitrarily long.
 
 ### What logarithmic negativity measures
 
@@ -126,8 +126,8 @@ $$
 
 | State | Eigenvalues after partial transpose | $E_N$ |
 | --- | --- | --- |
-| Bell pair | $\tfrac12,\ \tfrac12,\ \tfrac12,\ -\tfrac12$ | $\ln 2$ |
-| Classical mixture | $\tfrac12,\ \tfrac12,\ 0,\ 0$ | $0$ |
+| Bell pair | $\tfrac{1}{2}, \tfrac{1}{2}, \tfrac{1}{2}, -\tfrac{1}{2}$ | $\ln 2$ |
+| Classical mixture | $\tfrac{1}{2}, \tfrac{1}{2}, 0, 0$ | $0$ |
 
 **What the test certifies.** Partial transpose preserves positivity for every separable state, so $E_N\gt 0$ certifies entanglement. A zero result guarantees only a positive partial transpose (PPT). [PPT-entangled states exist](https://arxiv.org/abs/quant-ph/9703004).
 
