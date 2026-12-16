@@ -1,6 +1,6 @@
 # 1 · Equivalences and Restrictions
 
-[Home](../README.md) · [Six-page guide (PDF)](gibbs-two-tables.pdf) · [Full proofs & 26 appendices (PDF)](gibbs-two-tables-proofs.pdf) · [Verification report (PDF)](gibbs-verification-status.pdf) · [Verification table (XLSX)](gibbs-verification-status.xlsx)
+[Home](../README.md) · [Six-page guide (PDF)](gibbs-two-tables.pdf) · [Full proofs & 26 appendices (PDF)](gibbs-two-tables-proofs.pdf) · [Verification report (PDF)](gibbs-verification-status.pdf) · [Verification table (XLSX)](gibbs-verification-status.xlsx) · [Edit proofs and tables](../CONTRIBUTING.md#publish-research)
 
 This collection maps out **which dynamical thermalization properties and static correlation properties of quantum Gibbs states imply one another**, and **which properties survive restricting a system to every open subcube**.
 
