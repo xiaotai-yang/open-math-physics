@@ -1,0 +1,235 @@
+\section{Moving a full array of filters through the square root}
+\label{sec:arraypolar}
+
+The cost of implementing the polar factor on a patch need not
+be paid for the condition number of all filters on the torus.
+For this purpose we use the regular approximation globally, and
+the true Hamiltonian only on small patches. The distinction between
+these two steps avoids an assumption on a product of exponentially
+many condition numbers.
+
+Use the scales
+\[
+          s=\lceil K_s E/\log E\rceil,\qquad
+          a=\lceil s(\log E)^\gamma\rceil,\qquad 0<\gamma<1 .
+\]
+Take a Cartesian grid on the torus with coordinate spacings
+in $[a/3,2a]$. At any subset of its points allow a target inside
+the square of radius $a/15$ in maximum distance about the point.
+The targets can have smaller supports or be disconnected.
+Assume $E$ large and $L\ge E^3$. In using the results on gates
+we take $q\ge2$.
+
+\begin{theorem}[Array of selected outcomes]\label{thm:arraypolar}
+Fix $M>0$. There is one regular approximation $\omega$ of the
+thermal state as in Theorem~\ref{thm:longer} for which the following
+holds. Take a product $N=\prod_i N_i$ of invertible matrices on the
+targets, up to arbitrary positive scalar factors. Assume
+\[
+        \|N_i\|+\|N_i^{-1}\|\le e^{C a}
+\]
+after scaling. Suppose blocks for these scaled matrices at scales
+at most $e^{C a}$ are available with $\exp(o(E))$ gates and
+$S_{\rm work}$ temporary sites, to error $e^{-M' E}$ with any
+needed fixed $M'$. Then
+\[
+          J_{\ad_N}(\omega)
+            =\sqrt\omega\,N^\dagger(N\omega N^\dagger)^{-1/2}
+\]
+is implementable to operator norm error $e^{-M E}$ on the data
+with initially blank work sites. More precisely the circuit
+approximates the isometry with the work returned blank. It
+has $\poly(E)$ rounds of disjoint patches of diameter
+$O(E\log E)$, costing $\exp(o(E))$ gates and
+$S_{\rm work}+O(E\log^C E)$ work sites per patch in a round.
+The precision of the state approximation can be made at least
+$e^{-M E}$. One can omit masked sites, on which the Hamiltonian and
+all the matrices act trivially.
+\end{theorem}
+
+Here the locations of temporary sites and routing are left open.
+We account for both on the original lattice in
+Section~\ref{sec:stars}. Constants defining the regular approximation
+can be chosen independently of the choice of matrices on the targets.
+In particular its fine scale $s'$ can be any sufficiently large
+constant multiple of $E/\log E$, chosen after the desired precisions.
+We still have $a/s'\to\infty$.
+
+\begin{proof}
+Order the targets by coloring so that patches of the size used
+below in one color are disjoint. For a target $i$ let $N_{<i}$
+be the preceding product. The composition identity factors the
+unitary in the theorem into the unitaries
+\begin{equation}\label{eq:arraystep}
+              J_{\ad_{N_i}}(N_{<i}\omega N_{<i}^\dagger)
+\end{equation}
+in list order from left to right. We approximate each one to
+$e^{-(M+5)E}$. This estimate costs nothing for the condition
+number of the preceding product.
+
+\subhead{Disconnecting a patch}
+Use midlines of the Cartesian grid rounded to the nearest fine
+cell lines of the regular approximation. About the selected point
+take the rectangle of its midlines, then successive rectangles
+adding one complete row and column on each side at each step.
+Use the annuli, the first rectangle and the remaining exterior as
+blocks in Section~\ref{sec:gaps}. Let $w=B s'$ as there, rounding
+up. Each target stays farther than $30w$ from every seam for large
+$E$. The seams have polynomial total length if the number of rings
+is $\lceil D_0 E/w\rceil$. For clarity, the core of the $j$th
+block can be assigned value $j w$ beginning with zero. Interpolate
+from one value to the next by a linear ramp of slope at most one
+within distance $2w$ of the common boundary, using signed graph
+distance to the boundary, with a constant adjustment at the
+unit lattice step. Equivalently sum ramps of the distance to the
+successive closed rectangles, each zero inside its rectangle
+and constant $w$ beyond distance $w$. Their changing edges are
+disjoint. The resulting function has oscillation at most $w$
+in any one block.
+
+Turn off interactions across the outermost rectangle.
+By Lemma~\ref{lem:gapcut} the cost in \eqref{eq:arraystep} is
+at most $C e^{-c D_0 E}$. Take $D_0$ a sufficiently large fixed
+constant. As in the proof of that lemma, the decay rate is fixed
+by local estimates and bounded oscillation. Increasing the fixed
+range of the interval norm only requires increasing the calibration
+precision and the large-$E$ threshold. The diameter of the
+rectangle $Q$ is $O(a(1+E/w))=O(E\log E)$. The bounded-layer
+construction with the same schedules factors at the disconnected
+endpoint, since $Q$ is a union of fine cells. Thus the desired
+matrix now uses just $\omega_Q^0$, the factor of this disconnected
+construction on $Q$, and the preceding targets in $Q$. The
+superscript distinguishes this state from a marginal.
+
+\subhead{Changing to the true square root locally}
+Write $S_Q=e^{-H_Q/2}$ for the unnormalized square root for the
+restricted dimensionless Hamiltonian. Up to scalar factors use
+$L_Q=Z_Q S_Q(\Id+F_Q)$ in the disconnected construction, as in
+\eqref{eq:nearZ}. We claim that for either the preceding product
+in $Q$ or that product including the current matrix, denoted by $P$,
+\begin{equation}\label{eq:arrayZ}
+ \|P Z_Q P^{-1}-\Id\|+\|F_Q\|+\|Z_Q-\Id\|
+                                         \le e^{-M_2 E}
+\end{equation}
+for any required fixed $M_2$.
+
+Here are details for the conjugated unitary. On the polynomial-size
+patch one can use \eqref{eq:smulti} at the fine scale $s'$ in
+\emph{both} stages. To see this, decompose each real-time restriction
+error into exact supports in fine cells, by the tensor product of
+the identity-removing projections and the normalized partial traces
+on the unused cells. The piece on $k$ cells has norm at most
+\[
+          C\|v_X\|\exp[-c s'\log s'(1+k)]
+\]
+after integration. The difference of partial-trace truncation
+and ball restriction is supported on a bounded number of cells
+and satisfies the same bound after decreasing $c$. For the tail
+$|t|>\sqrt{s'}$ the doubly exponential bound dominates the norm
+loss of all the projections on this polynomial-size patch.
+These are exactly the estimates used in \eqref{eq:smulti}.
+The unitary comparing exact and truncated left evolutions is a
+product integral of these generator errors conjugated by truncated
+unitary subintervals, by differentiating the relative propagator.
+The convention for the ratio can also give its inverse. These
+subintervals have boundedly many layers, so each such piece acts
+on at most $Ck$ fine cells after conjugation. Each enlarged cell
+meets a bounded number of targets and the additional norm cost
+from $P$ is at most $e^{C a k}$. Since $a=o(s'\log s')$ and
+there are only $\poly(E)^k$ choices of cells, the sum of the new
+generator norms is at most $e^{-c' s'\log s'}$. The differential
+equation for the ratio proves the first bound in
+\eqref{eq:arrayZ}. The other two also follow from the prefix
+estimates, with constants increased for $M_2$.
+
+The positive square root of $L_Q L_Q^\dagger$ is
+$Z_Q S_Q(\Id+F_Q)Y_Q Z_Q^\dagger$, where $Y_Q$ is the polar
+isometry of $S_Q(\Id+F_Q)$, in the convention of
+\eqref{eq:polarlip}. Thus $\|Y_Q-\Id\|\le \poly(E)e^{-M_2 E}$.
+Consequently multiplying this positive square root on the left
+by $P$ gives $P S_Q$ with one near-identity left and one
+near-identity right factor, by \eqref{eq:arrayZ}. For square
+invertible matrices \eqref{eq:polarlip} applies to either side,
+using adjoints for the other. Thus $J_{\ad_P}(\omega_Q^0)$
+differs from the corresponding unitary for the true restricted
+state by at most $\poly(E)e^{-M_2 E}$. Use the adjoint of
+the preceding-product unitary times the enlarged-product unitary
+to obtain \eqref{eq:arraystep} locally. The use of \eqref{eq:arrayZ}
+before the polar comparison is important for this argument.
+
+\subhead{Implementing the two local products}
+Factor $P=U_P T$ with $T=\sqrt{P^\dagger P}$ and $U_P$ the product
+of the individual polar unitaries. Normalize each matrix separately
+so that its block is a contraction at scale one. Its squared
+positive part then lies between $e^{-C a}\Id$ and identity.
+Use Lemma~\ref{lem:block} for the squared parts, their complements
+and $U_P$. The adjoint polar factor of $P S_Q$ is the adjoint of the unitary
+of Theorem~\ref{thm:multipolar} for $S_Q T$, followed on its right
+by $U_P^\dagger$. In applying that theorem, $a$ and $s$ can be
+changed by fixed factors, and the targets have separation much
+larger than the required fixed multiple of the fine scale.
+The polynomial patch size and the assumed costs give exactly the
+bounds in the statement. Numerical block errors can be absorbed
+using the singular value lower bounds for the individual matrices,
+the right or left polar comparison after factoring the product of
+the individual near-identity errors, and the internal precisions
+of Theorem~\ref{thm:multipolar}.
+
+The number of colors is polynomial in $E$ by bounded spacing,
+and the at most $L^2$ operator norm errors add by telescoping.
+Masked sites can be dropped throughout the disconnected and local
+calculations by tensor factorization. This proves the result.
+\end{proof}
+
+\subsection{A change of orientation averaged over all outcomes}
+
+For a use below we record a precision detail. Let $S$ now denote
+the normalized true square root and let $D$ be a positive definite
+product on patches spaced by at least a sufficiently large fixed
+multiple of the coarse scale $h$ of the regular approximation.
+Assume that their diameters are $O(s)$ and the factors and inverses
+are bounded by two. The identity is allowed. Then
+\begin{equation}\label{eq:pilotcompare}
+             \|(\sqrt\omega-S)D\|_2
+                                    \le e^{-M E}\|S D\|_2
+\end{equation}
+with the precision choices increased. In fact writing
+$L_*=Z S(\Id+F)$ up to a scalar as before, the argument of
+\eqref{eq:arrayZ} gives
+$\|D^{-1}Z^\dagger D-\Id\|\le e^{-(M+4)E}$.
+On the full lattice use \eqref{eq:smulti} inside each first-stage
+box. In the second stage use the coarse-scale split in the proof
+of Lemma~\ref{lem:prefix}. A piece on $k$ coarse boxes meets
+only $C k$ factors even after conjugation by a bounded number of
+truncated unitary layers, so the extra conjugation costs $e^{Ck}$
+and is absorbed in the coarse-scale bound. The fine truncation
+inside a bounded number of coarse boxes has the same property.
+The square root formula above, now taken in the adjoint orientation,
+gives $\sqrt\omega=Z(\Id+F') S Z^\dagger$ with
+$\|F'\|\le C(1+L^2)\|F\|+C\|F\|$, up to the harmless
+normalization factor $1+O(\|F\|)$. This proves
+\eqref{eq:pilotcompare}, since $Z$ is close to identity.
+
+Suppose now $\sum_y B_y B_y^\dagger=\Id$ and every $D B_y$
+is, up to scalar factors, a product on targets as above, with the
+indicated block bounds for the adjoints. Then $S D$ can be
+replaced by the direct sum of matrices $S D B_y$ when forming
+its left density and summing over $y$. There is a circuit unitary
+$V_y$ with the work convention of Theorem~\ref{thm:arraypolar}
+such that
+\begin{equation}\label{eq:arraymove}
+   \left(\sum_y\|S D B_y-
+                     V_y B_y^\dagger D S V_y\|_2^2\right)^{1/2}
+                        \le C e^{-M E}\|S D\|_2 .
+\end{equation}
+In this formula one can first take the exact unitary
+$V_y=J_{\ad_{B_y^\dagger D}}(\omega)$ and then implement its
+actions with the stated accuracy. Indeed its identity with
+$\sqrt\omega$ in place of $S$ follows by polar decomposition.
+On both sides the sum of the squared replacement errors is the
+square of the left side of \eqref{eq:pilotcompare}, by completeness
+and taking adjoints. In particular the left density of $S D$,
+normalized, is approximated by applying the selected $V_y$ on the
+physical side of the densities of $B_y^\dagger D S$, with their
+actual weights. No accuracy was multiplied by the condition number
+of the full array.

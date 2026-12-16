@@ -1,0 +1,162 @@
+\section{A circuit reduction to fewer active sites}\label{sec:compress}
+
+The preceding pure ensemble controls correlations for selected geometries.
+Here we use a different ensemble, obtained by a product-basis measurement
+of the entire copy. We show that arbitrary Gibbs states can be compressed
+inside mesoscopic squares by the allowed unitary circuits. In the reduced
+problem the remaining sites can still share an arbitrary joint state.
+For background on thermal operator approximations and area laws see
+\cite{KAA}. We give the rank estimate used below directly.
+
+\begin{theorem}[Compression]\label{thm:compress}
+Let $N_*=\log(L/\epsilon)$, $0<\epsilon<1/2$, and fix $\theta=\beta J$.
+For any fixed $1/2<\gamma<1$, set $l=\lceil N_*^\gamma\rceil$.
+When $L\ge2l$, partition the lattice into boxes with side lengths in
+$[l,2l]$. Within trace distance $\epsilon$ the thermal state is a mixture
+of pure states
+\begin{equation}\label{eq:compress}
+           U_x\big(|\chi_x\rangle_F\ot|0\rangle_{F^c}\big)
+\end{equation}
+with the following properties for sufficiently large $N_*$.
+The fixed set $F$ contains at most $C_{\theta,\gamma}N_*/\log N_*$
+sites in each box. The circuit $U_x$ acts separately in each box and
+has nearest-neighbor depth
+\begin{equation}\label{eq:compressdepth}
+                  \exp(C_{\theta,\gamma}N_*/\log N_*).
+\end{equation}
+No extra systems are used.
+\end{theorem}
+
+For fixed or inverse-polynomial accuracy, the fraction of active sites
+tends to zero and the circuit depth in \eqref{eq:compressdepth} is
+$L^{o(1)}$. The state $|\chi_x\rangle_F$ is a joint pure state of the
+active sites in \emph{all} boxes. The theorem bounds the cost of local
+decompression. It gives no bound of this size on the preparation of
+$|\chi_x\rangle_F$.
+
+\subsection{A tail estimate at arbitrary small positive powers}
+
+For a cut $A|A^c$ let $b_\partial$ count the interaction terms meeting
+both sides, omitting zero terms. With fixed $q,R$ this is bounded by a
+constant times the number of sites near the boundary. The following
+bound is useful even when $A$ is irregular.
+
+\begin{lemma}\label{lem:tail}
+For $0<p\le1/2$, across $(A\overline A)|(A^c\overline{A^c})$ the canonical
+purification has an approximation of Schmidt rank at most $D$ with
+vector norm error at most
+\begin{equation}\label{eq:tail}
+            \exp\big(C(1+\theta)e^{C/p} b_\partial\big)
+                        D^{1-1/p}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Assume $J>0$ and scale the interaction to strength one, denoting the new
+Hamiltonian by $H$. Remove the crossing terms to get $H_0$. Write
+\[
+ t=\theta/(2M),\qquad R(t)=e^{tH_0}e^{-tH},
+ \qquad e^{-\theta H/2}=(e^{-tH_0}R(t))^M
+\]
+where $M$ is an integer chosen below. Expand both exponentials in $R(t)$
+and group words by their set $S$ of distinct interaction labels, using
+the same labels for terms common to both exponentials. Let $R_S$ be the
+sum using precisely $S$, with $R_\varnothing=\Id$. Then
+\[
+       \norm{R_S}\le (e^{2t}-1)^{|S|}.
+\]
+Indeed summing over multiplicities in the two series allows each label
+at least one occurrence, and each term has norm at most one. On the graph
+of labels intersecting in support the contributions factor over connected
+components, by interleaving the words within each exponential. A nonempty
+component with no crossing label contributes zero. This also follows by
+introducing a separate scalar variable on each label and observing that
+the two exponentials restricted to such a component are inverses for
+all those variables.
+
+A term $R_S$ is supported on at most $C|S|$ sites. Expand it in product
+matrix units across the cut, using at most $C_1^{|S|}$ summands, each
+with product of the two operator norms at most $\norm{R_S}$.
+There are at most $C_2^n$ connected sets of size $n$ containing a specified
+label, by bounded degree. Choose $M=\lceil C(1+\theta)e^{C/p}\rceil$
+so that $C_1 C_2(e^{2t}-1)^p\le1/2$. It follows that there is an expansion
+$R(t)=\sum_i L_i\ot R_i'$ with
+\[
+             \sum_i(\norm{L_i}\norm{R_i'})^p\le e^{C b_\partial}.
+\]
+In fact the sum for a single connected component rooted at a crossing
+label is bounded by a geometric series. For collections one can drop
+all compatibility constraints and bound the product of one plus each
+connected weight by the exponential of the weight sum.
+
+Expand all $M$ copies of $R(t)$, leaving the factors $e^{-tH_0}$ intact
+as simple tensors. In the normalized vectorization denote the vector
+norms of the resulting simple tensors by $u_i$. Schatten H\"older with
+exponents $2M$ for the $M$ factors $e^{-tH_0}$ bounds their contribution
+by $(\tr e^{-\theta H_0})^{1/2}$ before normalization. The partition
+function ratio then costs at most $e^{\theta b_\partial/2}$. Thus
+\[
+                \sum_i u_i^p\le e^{C(M+\theta)b_\partial}.
+\]
+In decreasing order $u_i\le i^{-1/p}(\sum_j u_j^p)^{1/p}$.
+Keep the first $D$ simple tensors and bound the rest by the triangle
+inequality and an integral of $x^{-1/p}$. Absorb $1/p$ into an enlarged
+constant in $e^{C/p}$. This gives \eqref{eq:tail}. The $J=0$ case is
+immediate.
+\end{proof}
+
+\subsection{Rank truncations inside boxes}
+
+\begin{proof}[Proof of Theorem~\ref{thm:compress}]
+On the copy measure every site in a fixed orthonormal basis. Write
+$|\psi_x\rangle$ for the resulting normalized physical vectors and $p_x$
+for their distribution. For any subset $A$, the mean of the squared
+Schmidt tail beyond $D$ in this ensemble is at most the square of
+\eqref{eq:tail}. Indeed measure the rank-$D$ approximant instead, keeping
+unnormalized vectors. Each has rank at most $D$ across $A|A^c$, since the
+measurement is a product across this cut. The sum of the squared vector
+errors is precisely the original squared approximation error. For each
+label the best rank-$D$ approximation has no larger squared error.
+
+In each box use a binary tree of rectangles obtained by halving a longer
+side, down to individual sites. There are at most $2L^2$ nodes altogether,
+and for each node $b_\partial\le C l$. Choose
+\[
+           p=\frac{A_0}{\log N_*},\qquad
+           D=\left\lceil\exp\left(\frac{A_1N_*}{\log N_*}\right)\right\rceil .
+\]
+Take $A_0$ large so $\gamma+C/A_0<1$ in \eqref{eq:tail}. For large $N_*$
+we have $p\le1/2$, and the positive term in the logarithm of the error
+is $o(N_*)$. Take $A_1$ sufficiently large relative to $A_0$ to make the
+error at most $e^{-6N_*}$ at every node.
+
+For each pure branch choose the projector onto the leading $D$ Schmidt
+vectors on the inside of each node, or the identity if its dimension
+is at most $D$. Apply the projectors to this vector from parents to
+children. The final unnormalized vector has Schmidt rank at most $D$
+at every node cut. After a given projection all later projections are
+on one side or the other of its cut, so cannot increase that rank.
+By telescoping the product of contractions the norm of the change
+is at most the sum of the individual projection errors on the original
+vector. The average change is thus at most $2L^2 e^{-6N_*}$. Normalize
+the nonzero vectors, using an arbitrary product vector for a zero output.
+This increases the error bound by at most a factor two. Vector norm
+bounds pure-state trace distance, so the resulting mixture is within
+$\epsilon$.
+
+For every final pure state the support of a parent marginal is contained
+in the tensor product of the two child supports. Consequently a basis
+of each parent support is given by an isometry into the two child
+supports. Encode each node label using at most $\lceil\log_q D\rceil$
+of its own sites, or fewer when its physical size is smaller. The
+representatives can be chosen recursively so the sites at a parent are
+a subset of the union of the two child sets. At the root of each box
+the compressed state on those labels is $|\chi_x\rangle_F$. At every
+internal node extend the isometry on its initial label and zero sites
+to a unitary on at most $2\lceil\log_q D\rceil$ sites. Use these
+unitaries in parent-before-child order. Exact synthesis has cost
+$D^{O_q(1)}$ per node \cite{Qudit}. Swaps along paths inside the box
+and sequential execution within one box add only a polynomial in $l$,
+while all boxes run in parallel. This proves \eqref{eq:compressdepth}
+using the given physical qudits. The projections above specify the
+approximating ensemble, and are not circuit operations.
+\end{proof}

@@ -1,0 +1,179 @@
+\section{Restoring many regions by random local unitaries}\label{sec:restore}
+
+A recovery channel may need a pure input, an environment and a final
+partial trace. We show that in sufficiently large regions one can
+replace it by a mixture of isometries on the original lattice. The input
+is the \emph{actual marginal} on the remaining sites. The cost of
+synthesizing the isometries is a separate issue.
+
+\begin{theorem}[Restoration from the marginal]\label{thm:restore}
+Let $A_i,B_i,C_i$ be full partitions of the square torus with the
+$A_i B_i$ pairwise disjoint. Write
+\[
+  g_i=J^{-1}\!\sum_{X:\,X\cap A_i\ne\varnothing,\,X\cap A_i^c\ne\varnothing}
+                   \norm{h_X},\quad r_i=\dist(A_i,C_i),\quad
+  b_i=1+|\partial A_i|,\quad \theta=\beta J
+\]
+with the conventions from Theorem~\ref{thm:ensemble}, and
+$r_i=\infty$ if $C_i=\varnothing$. Put $F=\Lambda_L\setminus\bigcup_i A_i$.
+There are independent distributions of unitaries $U_i$ on $A_i B_i$ such
+that for $U=\prod_i U_i$,
+\begin{align}
+ &\frac12\left\|\rho-\mathbb E_U U\left(
+                |0\rangle\langle0|^{\otimes |F^c|}\otimes\rho_F
+                                   \right)U^\dagger\right\|_1
+   \le\sum_i \delta_i,\label{eq:restore}\\
+ &\delta_i=C b_i^C\exp[-c r_i e^{-C\theta}]
+               +C\exp[C(1+\theta)g_i-c |A_i| e^{-C\theta}].
+                                                        \label{eq:rd}
+\end{align}
+All constants depend only on $q,R$.
+\end{theorem}
+
+In particular, tile by squares or rectangles of side lengths between
+$l$ and $2l$ and leave boundary collars of width
+$w=\lceil K e^{K\theta}\log(L/\epsilon)\rceil$, with $K$ sufficiently large
+and $l\ge4w$. Take the interiors as $A_i$ and the collars as $B_i$.
+Since $g_i\le C l$, the error in \eqref{eq:restore} is at most $\epsilon$.
+The remaining set $F$ has $O(L^2 w/l)$ sites on a grid of strips.
+Increasing $l/w$ makes its density arbitrarily small. The input state
+$\rho_F$ can retain correlations induced by the deleted interiors.
+
+For a precise circuit consequence, let $\widetilde D_\eta(\rho_F)$
+denote $D_\eta$ on the full lattice of the state
+$|0\rangle\langle0|^{\otimes |F^c|}\otimes\rho_F$.
+For the preceding tiling and $\epsilon+\eta<1$,
+\begin{equation}\label{eq:restoredepth}
+     D_{\epsilon+\eta}(\rho)
+       \le \widetilde D_\eta(\rho_F)+\exp(C l^2).
+\end{equation}
+Indeed choose the pure input branch and the restoration unitaries by
+classical randomness. Apply exact unitary synthesis \cite{Qudit} and
+routing in parallel inside the tiles. This bound makes the two costs
+explicit. The last term is too large for the conjectures at $l\gtrsim\log L$.
+
+\subsection{A local spectral estimate}
+
+Assume $q\ge2$, as $q=1$ is trivial.
+For every set $A$ and $g$ defined as in the theorem,
+\begin{equation}\label{eq:minentropy}
+              \norm{\rho_A}\le \exp[Cg-c |A|e^{-C\theta}].
+\end{equation}
+We give the details, using the depolarized ground state method
+of \cite{GLMT} and King's minimum output entropy theorem \cite{King}.
+
+First let $\sigma$ be the Gibbs state with the crossing interactions
+removed. For the isolated system on $A$ put $n=|A|$, let $E_0$ be the
+ground energy and let $Z_A$ be its partition function. Starting from
+a ground state, apply independently at each site the channel that replaces
+the site by $\Id/q$ with probability $p$ and otherwise leaves it alone.
+For each local term the energy increase is at most
+$2p |X|\norm{h_X}$ by the union bound. Thus the total increase is at
+most $2p J n$. The entropy of the result is at least
+$n(1-1/q)p\log(1/p)$ by additivity of the minimum output entropy of the
+depolarizing channel \cite{King}. This uses the one-site output spectrum
+$1-(1-1/q)p,p/q,\ldots,p/q$ on pure inputs.
+The variational principle applied to this trial state gives
+\[
+ \log Z_A+\beta E_0
+       \ge n p[(1-1/q)\log(1/p)-2\theta]\ge c n e^{-C\theta}
+\]
+by taking $p=e^{-K'(1+\theta)}$ with $K'$ sufficiently large.
+It follows that $\norm{\sigma_A}\le \exp[-c n e^{-C\theta}]$.
+
+To transfer the estimate use $u=c_0/(1+\theta)$ in
+\eqref{eq:moment}. For a rank-one projection $P_A$ set
+$P=P_A\ot\Id_{A^c}$. By Schatten H\"older,
+\begin{align*}
+  \tr\rho P=\norm{\rho^{1/2}P}_2^2
+  &\le \norm{\rho^{(1-u)/2}}_{2/(1-u)}^2\,
+       \norm{\rho^{u/2}\sigma^{-u/2}}^2\,
+       \norm{\sigma^{u/2}P}_{2/u}^2\\
+  &\le e^{C g}\norm{\sigma_A}^u .
+\end{align*}
+In the last factor the product form of $\sigma$ makes the complementary
+factor have Schatten norm one. This proves \eqref{eq:minentropy},
+absorbing $u$ into the constants in the exponent. In particular no
+inverse power of the smallest eigenvalue of the full system is needed.
+
+\subsection{Measuring one half of a paired region}
+
+The following elementary decoupling bound concerns a general pure vector.
+In the application, $R_0$ contains the entire complement and its copy.
+
+\begin{lemma}\label{lem:haar}
+Let $|\Psi\rangle$ be pure on $A\overline A R_0$, with marginals denoted
+by $\omega$. There is a projective basis measurement of $\overline A$
+with probabilities $p_y$ and normalized conditional states $\omega^y_{R_0}$
+such that
+\begin{equation}\label{eq:haar}
+    \sum_y p_y\norm{\omega^y_{R_0}-\omega_{R_0}}_1
+       \le C(1+\tr\sqrt{\omega_{R_0}})\norm{\omega_A}^{1/4}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $m=\dim\overline A$ and $|v\rangle$ be a Haar random unit vector.
+Set $X_v=m\langle v|\omega_{\overline A R_0}|v\rangle$ on $R_0$.
+Averaging gives $\mathbb E X_v=\omega_{R_0}$ and
+\[
+ \mathbb E\norm{X_v-\omega_{R_0}}_2^2
+    =\frac{m\tr(\omega_{\overline A R_0}^2)-\tr(\omega_{R_0}^2)}{m+1}
+    \le \tr\omega_A^2\le \mu,\qquad \mu=\norm{\omega_A}.
+\]
+This uses $\mathbb E(|v\rangle\langle v|)^{\otimes2}
+=(\Id+\mathrm{Swap})/(m(m+1))$ and purity.
+Project on the leading $D=\lceil\mu^{-1/2}\rceil$ eigenvectors of
+$\omega_{R_0}$, or all of them if there are fewer. Inside this space
+the mean trace norm of the difference is at most $\sqrt{D\mu}$.
+The missing weight is at most $(\tr\sqrt{\omega_{R_0}})^2/D$.
+For any positive $X$ and projector $\Pi$,
+\[
+       \norm{X-\Pi X\Pi}_1\le
+             2\sqrt{\tr X\cdot\tr((\Id-\Pi)X)}
+\]
+by factoring with $\sqrt X$. By Cauchy--Schwarz the cost to remove the
+two projections is thus at most $4\tr\sqrt{\omega_{R_0}}/\sqrt D$
+in expectation. Average over the columns of a Haar random basis. Each
+has the same distribution and $X_{v_y}=mp_y\omega_{R_0}^y$.
+Replacing the coefficient $1/m$ of the comparison state by $p_y$
+costs at most the same error by taking traces. Some basis achieves
+\eqref{eq:haar}.
+\end{proof}
+
+\subsection{Local unitary restoration}
+
+\begin{proof}[Proof of Theorem~\ref{thm:restore}]
+Start with one partition. In Lemma~\ref{lem:haar} use
+$|\Psi\rangle=|\sqrt\rho\rangle$ and $R_0=BC\overline{BC}$.
+By \eqref{eq:schmidt} and \eqref{eq:minentropy}, the right hand side
+of \eqref{eq:haar} is at most
+$C\exp[C(1+\theta)g-c |A| e^{-C\theta}]$.
+Trace out $B$ from the comparison on $R_0$, leaving
+$R_1=C\overline{BC}$. By Theorem~\ref{thm:interface} with $A,C$
+exchanged, the unconditional state on $R_1$ is within trace norm
+$C b^C\exp[-c r e^{-C\theta}]$ of the corresponding reduction of
+$|\sqrt{\rho_{BC}}\rangle$. Indeed the isometry there acts on physical
+$B$ and appends $A\overline A$, all absent from $R_1$. For empty $C$
+the latter comparison is exact.
+
+For each outcome the resulting vector on $AB R_1$ is pure. Compare
+its marginal on $R_1$ with that of
+$|0\rangle_A^{\otimes|A|}|\sqrt{\rho_{BC}}\rangle$.
+By Uhlmann's theorem and the trace distance--fidelity bounds, there
+is a unitary $U_y$ on $A B$ making the two pure states within trace
+distance at most the square root of the marginal trace-norm difference.
+Take the mean, use Jensen's inequality and absorb the square roots into
+the constants of \eqref{eq:rd}. Tracing out $\overline{BC}$, the original
+conditional vectors average to $\rho$. The comparison vectors average
+to the specified mixture of unitaries acting on
+$|0\rangle\langle0|^{\otimes |A|}\otimes\rho_{BC}$.
+
+For several regions let $\cD_i$ be the channel that discards $A_i$,
+sets it to zero and applies the one-region mixture on $A_i B_i$.
+The one-region error bounds the trace distance of $\cD_i(\rho)$ from
+$\rho$. Telescoping the product of channels and using contractivity
+gives a bound by the sum of errors. Disjointness allows all discards
+to be done first. Thus the only input required for the actual unitary
+preparation is the marginal on $F$ with the other sites set to zero.
+This proves \eqref{eq:restore}.
+\end{proof}

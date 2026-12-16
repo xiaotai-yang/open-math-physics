@@ -1,0 +1,212 @@
+\section{Transmission along an interface with unrestricted local spaces}
+\label{sec:transmit}
+
+This section studies a difficulty with eliminating a thin set of sites.
+One needs a statement that survives arbitrary, possibly very large local
+spaces on either side of the thin set. We prove an estimate for a
+weighted Hilbert-space angle. The weight can contain arbitrarily
+ill-conditioned filters on the conditioning system. The next section
+connects this estimate to cuts in a two-dimensional thermal state.
+
+\subsection{An inequality for a sequence of positive maps}
+
+Think of a sequence of completely positive (CP) maps as passing a
+register $W_j$ to the next step and retaining a register $K_j$ at the
+current step. The maps need not preserve trace. Write
+$\Phi\le_{\mathrm{cp}}\Psi$ if $\Psi-\Phi$ is CP.
+
+\begin{lemma}[Contraction of a Schur complement]\label{lem:variance}
+For $1\le j\le m$, let $\Phi_j:W_{j-1}\longrightarrow K_j W_j$
+denote maps on matrix spaces satisfying
+\[
+ p_j\Psi_j\le_{\mathrm{cp}}\Phi_j\le_{\mathrm{cp}}\Psi_j,\qquad
+ \Psi_j(Z)=(\tr Z)\tau_j,\qquad \tau_j\ge0,\quad 0<p_j\le1.
+\]
+Tensor each map with the identity on all previous registers.
+Start with a positive block matrix
+\[
+                    \begin{pmatrix} A_0& X_0\\ X_0^\dagger&G_0\end{pmatrix}
+\]
+on the direct sum of two initial registers tensored with $W_0$,
+and apply these maps to obtain $A_j,X_j,G_j$.
+A final CP map $f$ acts on $K_m W_m$, leaving the previous registers
+unchanged. Write $a=f(A_m), x=f(X_m), g=f(G_m)$.
+Then with all inverses on supports,
+\begin{equation}\label{eq:qvariance}
+ 0\ \preceq\ f(X_m G_m^{-1} X_m^\dagger)-x g^{-1}x^\dagger
+     \ \preceq\ \prod_{j=1}^m(1-p_j)\,(a-x g^{-1}x^\dagger).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $X,G$ from a positive block matrix put
+$Q(X,G)=X G^{-1} X^\dagger$.
+One has $X\Pi_G=X$ for the support projection, and
+$\left(\begin{smallmatrix}Q(X,G)&X\\X^\dagger&G\end{smallmatrix}\right)$
+is positive by a Gram factorization.
+Thus $Q(\mathcal E X,\mathcal E G)\preceq\mathcal E Q(X,G)$
+for every CP map $\mathcal E$ acting entrywise, by taking the Schur
+complement. The same proof using sums of positive blocks gives
+\[
+           Q(X_1+X_2,G_1+G_2)
+                        \preceq Q(X_1,G_1)+Q(X_2,G_2).
+\]
+These facts hold also for rectangular off-diagonal blocks, using the
+untouched direct sum of initial registers.
+
+Write $f_i=f\Phi_m\cdots\Phi_{i+1}$ and
+\[
+          F_i=f_i Q(X_i,G_i)-Q(x,g).
+\]
+These are positive and $F_0\preceq a-Q(x,g)$.
+For $i<m$, choose a matrix $Y$ on the registers preceding the current
+$W_i$, acting as the identity on that wire, such that
+$Z=X_i-YG_i$ has $\tr_{W_i}Z=0$. Take
+$Y=(\tr_{W_i}X_i)(\tr_{W_i}G_i)^{-1}$ on the preceding registers,
+which works by the support condition after partial trace.
+Let $\Phi=\Phi_{i+1},\Psi=\Psi_{i+1},p=p_{i+1}$.
+Subtracting $YG_i$ leaves the one-step defect
+\[
+            \Phi Q(X_i,G_i)-Q(\Phi X_i,\Phi G_i)
+\]
+unchanged by expanding the products, as $Y$ acts on untouched registers.
+With $Z$ in place of $X_i$ the defect is at least $p\Psi Q(Z,G_i)$.
+Indeed split $\Phi=p\Psi+(\Phi-p\Psi)$, use the two Schur inequalities,
+and use $\Psi Z=0$. This lower bound dominates $p\Phi Q(Z,G_i)$.
+Likewise
+\[
+        F_i=f_i Q(Z,G_i)-Q(x-Yg,g)\preceq f_i Q(Z,G_i),
+\]
+where $Y$ is tensored with identity on subsequent outputs.
+Applying $f_{i+1}$ to the defect gives
+$F_i-F_{i+1}\succeq p F_i$. Induction proves \eqref{eq:qvariance}.
+\end{proof}
+
+\subsection{Angles for a filtered product of subspaces}
+
+Let $H_j=L_j\otimes D_j\otimes R_j$ for $0\le j\le m$ with
+$L_0,R_m$ trivial. In each $H_j$ choose a nonzero subspace
+$\mathcal V_j$, allowing any dimension. Apply invertible operators
+$G_j'$ on $R_{j-1}L_j$ to the product of these subspaces.
+The operators act on disjoint tensor factors. Write $G'=\prod_j G_j'$
+and $\kappa_j=\norm{G_j'}\norm{(G_j')^{-1}}$.
+Define the subspaces
+\begin{align*}
+ \mathcal S&=G'\bigotimes_{j=0}^m\mathcal V_j,\\
+ \mathcal S_\ell&=G'(H_0\otimes\mathcal V_1\otimes\cdots\otimes\mathcal V_m),\\
+ \mathcal S_r&=G'(\mathcal V_0\otimes\cdots\otimes\mathcal V_{m-1}\otimes H_m).
+\end{align*}
+
+\begin{theorem}[Uniform angle through a chain]\label{thm:angle}
+Let $P,P_\ell,P_r$ be the orthogonal projections on the preceding
+subspaces, respectively. Then
+\begin{equation}\label{eq:angle}
+        \norm{P_r P_\ell-P}
+           \le \prod_{j=1}^m\sqrt{1-\kappa_j^{-2}} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+By rescaling the filters assume $M_j=(G_j')^\dagger G_j'$
+satisfies $p_j\Id\preceq M_j\preceq\Id$, $p_j=\kappa_j^{-2}$.
+The weighted Gram matrices of the product embeddings before filtering
+use the metric $\bigotimes_j M_j$, with identities on unused factors.
+We specify how to obtain those matrices in Lemma~\ref{lem:variance}.
+
+Use isometries $V_j$ onto $\mathcal V_j$. Start with the direct-sum
+map $[\Id_{H_0}\ \ V_0]$ into $H_0$.
+Give $R_0$ an auxiliary copy $W_0$. With
+$\Gamma_{R_0 W_0}=|\Omega\rangle\langle\Omega|$ for
+$|\Omega\rangle=\sum_i |i i\rangle$, the initial positive block matrix
+is the compression of $\Id_{D_0}\ot\Gamma_{R_0W_0}$ by this direct-sum
+map, acting identically on $W_0$.
+
+In step $j$, use on $W_{j-1}$ the CP map to $L_j$ with Choi matrix
+$M_j$ on $R_{j-1}L_j$. Thus it sends $|i\rangle\langle k|$ to
+$\langle i|M_j|k\rangle$, with the indices on $R_{j-1}$.
+Append $\Id_{D_j}$ and $\Gamma_{R_jW_j}$ for $W_j$ a copy of $R_j$.
+For $j<m$, compress $H_j$ by $V_j$, retaining its input label as
+$K_j$. At $j=m$ take $K_m=H_m$, with no compression, and use $f$ to
+compress by $V_m$ at the end. Replacing the Choi matrix by the identity
+gives a map of the form $\Psi_j$ in the lemma. The CP order bounds
+follow directly from those on $M_j$, including through appending and
+compressing.
+
+At each step applying the Choi map to the auxiliary half of $\Gamma$
+replaces that pair by $M_j$. This works also after all compressions
+on the previous registers. Consequently just before $f$, the two
+column maps whose Gram matrix we obtained are
+\[
+      G'(\Id\ot V_1\ot\cdots\ot V_{m-1}\ot\Id),\qquad
+      G'(V_0\ot V_1\ot\cdots\ot V_{m-1}\ot\Id).
+\]
+After $f$ use $V_m$ at the last site for both. In particular the second
+range is $\mathcal S_r$ before $f$ and $\mathcal S$ afterwards.
+Write $J$ for the first column map after the final compression.
+For two column maps $D,E$ the Schur term associated with $D^\dagger E$
+and $E^\dagger E$ is $D^\dagger P_{\mathrm{ran}\,E}D$.
+Thus \eqref{eq:qvariance} is precisely
+\[
+ J^\dagger(P_r-P)J
+        \preceq\prod_j(1-p_j)\,J^\dagger(\Id-P)J .
+\]
+Since $\mathrm{ran}\,J=\mathcal S_\ell$ and
+$\mathcal S_\ell\cap\mathcal S_r=\mathcal S$ by invertibility, taking
+square roots of quadratic forms gives \eqref{eq:angle}.
+\end{proof}
+
+The rate in \eqref{eq:angle} depends only on the condition numbers of
+the filters across the line. The local subspaces may encode arbitrary
+correlations among all their internal degrees of freedom.
+
+\subsection{A uniformly gapped family of constraints}
+
+For $I\subseteq\{0,\ldots,m\}$ let $P_I$ be the projection on the space
+obtained by imposing the subspace conditions only at sites in $I$
+before applying $G'$. Each $P_{\{j\}}$ acts on at most three consecutive
+sites since the filters avoiding $j$ can be removed by invertibility.
+
+\begin{corollary}\label{cor:gap}
+With $\kappa=\max_j\kappa_j$, the positive operator
+$H_*=\sum_j(\Id-P_{\{j\}})$ satisfies
+\[
+       H_*\succeq \exp[-C(1+\log\kappa)^2]\,(\Id-P).
+\]
+This estimate holds throughout the interpolation that replaces each
+positive $G_j'$ by $(G_j')^s$, $0\le s\le1$.
+\end{corollary}
+\begin{proof}
+For an interval $I$ split into consecutive $A,B,C$ with nonempty ends
+and possibly empty $B$. By grouping everything to the left of $B$ as
+one end and everything to its right as the other, \eqref{eq:angle} gives
+\[
+          \norm{P_{AB}P_{BC}-P_I}
+             \le \alpha_{|B|}=(1-\kappa^{-2})^{(|B|+1)/2}.
+\]
+Indeed the filters internal to the two ends are absorbed into their
+chosen local subspaces, also when sites outside $I$ are included in
+the ends. For any two projections $P_1,P_2$ with intersection $P_0$,
+on the orthogonal complement of that intersection
+$\norm{P_1+P_2}\le 1+\norm{P_1P_2-P_0}$. This follows by using the
+block Gram matrix of the two range inclusions after removing the
+intersection. Thus
+\[
+  (1-\alpha_{|B|})(\Id-P_I)
+             \preceq(\Id-P_{AB})+(\Id-P_{BC}).
+\]
+Let $C(n)$ bound the constant relating $\Id-P_I$ to the sum of
+single-site violations for all intervals of size at most $n$.
+For $n\le n_0=\lceil C_0(1+\kappa)^6\rceil$, bisect intervals with empty
+overlap. Each level costs at most $2\kappa^2$, giving
+$C(n_0)\le(2\kappa^2)^{\lceil\log_2 n_0\rceil}$.
+
+For a larger interval of size $n$ use disjoint possible overlaps of
+length $\lfloor\sqrt n\rfloor$ in the middle third. There are at least
+$c\sqrt n$ choices, with both subinterval lengths at most $3n/4$ for
+large $C_0$. Averaging over them counts each site at most
+$1+C/\sqrt n$ times. For this overlap
+$\alpha_{|B|}\le e^{-c\sqrt n/\kappa^2}\le C/\sqrt n$ uniformly for
+$n>n_0$ after fixing $C_0$ large. Thus the cost per recursive level is
+at most $1+C'/\sqrt n$. Along any descending sequence of subintervals
+the product of these factors is bounded by an absolute constant since
+the lengths decrease geometrically. This proves the inequality and
+the interpolation assertion follows from the same condition numbers.
+\end{proof}

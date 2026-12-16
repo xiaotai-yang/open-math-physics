@@ -1,0 +1,486 @@
+\section{One layer on disjoint sets of small registers}
+\label{sec:stars}
+
+We combine the two orientations of the square root with the positive
+cuts. This gives a reduction in which the input vectors are prepared
+by actual physical circuits, and every remaining normalization
+matrix is positive definite on $o(E)$ qudits. The number of
+\emph{original tiles} met by one such matrix is at most four.
+This stays true on branches with failed cuts. A failed cut will
+enlarge some of the input groups instead.
+
+\begin{theorem}[Disjoint filters at grid vertices]\label{thm:stars}
+Fix $q,R,\theta$, $0<\gamma<1$, $0<\epsilon<1/4$ and use
+\[
+   E=\log(L/\epsilon),\quad
+   s=\lceil K_s E/\log E\rceil,\quad
+   a=\lceil s(\log E)^\gamma\rceil,\quad
+   m=\lceil e^{B_0s}\rceil .
+\]
+Take sufficiently large fixed constants, $E$ sufficiently large
+and $L\ge 10m$. There is an ensemble such that
+\begin{equation}\label{eq:stars}
+ \tfrac12\left\|\rho-\sum_z p_z U_z
+        \frac{P_z|\phi_z\rangle\langle\phi_z|P_z}
+                        {\|P_z|\phi_z\rangle\|^2}
+                                       U_z^\dagger\right\|_1
+                                          \le\epsilon .
+\end{equation}
+In each branch the following statements hold.
+\begin{enumerate}
+\item The lattice has a regular rectangular tiling of sides
+in $[a,2a]$. Group the tiles into connected sets of at most
+$C(1+E/a)$ tiles. The vector $\phi_z$ is a tensor product over
+these groups. It is the \emph{exact} output of an ordinary
+circuit of depth $\exp(o(E))$ on the original sites.
+\item Each tile has at most four designated registers, one for
+each of its corners. Each register uses at most
+$C E/\log\log E$ physical qudits in the tile. At a subset of
+grid vertices $j$, take one positive definite matrix $P_{z,j}$
+acting only on the four corresponding registers in the incident
+tiles. The matrices have disjoint supports, and
+\begin{equation}\label{eq:starcond}
+             P_z=\prod_j P_{z,j},\qquad
+                  e^{-Ca}\Id\preceq P_{z,j}\preceq\Id .
+\end{equation}
+Unused registers may be trivial. A group consisting of one tile
+has at most $C E/\log\log E$ further nonblank sites in $\phi_z$.
+\item The unitary $U_z$ is also an ordinary circuit of depth
+$\exp(o(E))$. Neither circuit needs any sites external to the
+original lattice.
+\end{enumerate}
+All the little-oh bounds are uniform in the Hamiltonian. The
+probability law and matrix entries can require unrestricted
+classical computation.
+\end{theorem}
+
+In particular at fixed or inverse-polynomial accuracy the two
+depths, the dimension of every matrix in \eqref{eq:starcond},
+and its condition number are all $L^{o(1)}$. The matrix
+$P_z$ is still applied and normalized \emph{jointly}. The
+condition bound in \eqref{eq:starcond} is individual.
+
+\subsection{Reserving physical work sites}
+
+Use the tiling of Section~\ref{sec:tileform}. We will need
+$O(s^2)+O(E\log^C E)$ blank sites for the circuit of
+Section~\ref{sec:arraypolar} in any one active patch. This is
+$O(s^2)$. We first reserve a sufficiently large constant times
+$s^2$ sites in each box of an auxiliary partition into squares
+or rectangles with sides in $[m,2m]$. All constants for local
+blocks below can be fixed before the number of such reserved
+sites. Alternatively reserve a fixed number of separate squares
+of the size in Section~\ref{sec:vertices} in each box.
+
+Use the square proposals of Section~\ref{sec:vertices}, now
+centered at \emph{tile centers}. The proposal squares and belts
+have diameter $O(s)$, hence lie well inside their respective
+tiles. Keep the centers at least $100h$ apart, increasing the
+constant in $h=K_h E$ for all the comparisons, and away from
+the auxiliary box boundaries by the same amount. There are
+at least $c m/h$ such centers per list for any fixed number
+of lists per box, since $a=o(h)$ and $m/h\to\infty$.
+Propose in order up to the first success in each list. As there,
+the chance of any missed list is at most
+$C L^2\exp[-c(m/h)e^{-C_1s}]$, at most $e^{-10E}$ on increasing
+$B_0$. The successful squares are the reserved sites.
+
+Here is the state left to prepare on a retained leaf. Write $S$
+for the normalized thermal square root on the complement of
+the successful squares with just the restricted interactions.
+Write $D$ for the product of the failed square factors $D_{i,0}$
+of Section~\ref{sec:vertices}, now acting on this complement.
+The desired exterior state is, to error $e^{-8E}$,
+\begin{equation}\label{eq:extleft}
+                         S D^2 S /\|S D\|_2^2 .
+\end{equation}
+One must also prepare the separate successful thermal squares
+and undo the successful perimeter changes by a physical unitary.
+Indeed use \eqref{eq:vertcompare1} on the original
+\emph{right} measurement branch, retaining its left density. Its
+left unitary can be implemented by the truncated unitary factors
+on the successful belts with error $e^{-10E}$ by the same
+comparison. The success scalars disappear on normalization.
+The $D$ factors have norms and inverse norms at most two. Their
+blocks and inverse blocks follow from the success test and the
+series of Lemma~\ref{lem:block}, as in Section~\ref{sec:vertices}.
+
+\subsection{A complete family of changes at edge midpoints}
+
+Let $S_0$ be the product of normalized thermal square roots in
+the tiles, omitting all the reserved sites. Use $V$ from
+Section~\ref{sec:tileform}, adding back the intertile interactions
+in two stages. It is unchanged near the tile boundaries by
+the missing sites at the centers. The construction gives, up to
+a positive scalar,
+\begin{equation}\label{eq:starbase}
+             S_0 V D=Z S D(\Id+F),\qquad
+                         \|F\|\le e^{-M_0 E}
+\end{equation}
+with $Z$ unitary, for any required fixed $M_0$. In detail, the
+first-stage estimate uses \eqref{eq:smulti} inside each coarse box.
+In passing the right errors through the second stage each affected
+coarse box costs $e^{Ch}$, as in Lemma~\ref{lem:prefix}. Each
+enlarged box meets only boundedly many failed square factors.
+The additional conjugation through $D$ costs $e^{Ck}$ on $k$
+affected coarse boxes, absorbed in both stages just as in
+\eqref{eq:withfail}. The disjoint bound on the number of failures
+here counts those \emph{within one enlarged coarse box}.
+Neither this comparison nor the pilot comparison charges for
+their total number. The factors of $D$ commute with the tube
+operators, by the separation of tile centers from the tubes.
+
+On each grid edge take the transverse proposals in an interval
+of length $a/30$ about its midpoint, at the fixed spacing of
+Section~\ref{sec:sections}. Test in order up to and including
+the first success on this edge, or stop when the interval is
+exhausted. An edge with no success is called failed in the
+rest of this proof. The positive identity \eqref{eq:secZ}
+and its two-child expansion allow this stopping rule, leaving
+untested locations out of both lists. Apply the positive
+refinement of Section~\ref{sec:sources} to each final list.
+Denote by $J$ the successful transverse cuts, by $V^J$ the
+corresponding modified propagator, and by $D_y'$ the product
+of the positive correction matrices in \eqref{eq:sourced}.
+Here $y$ includes the lists and the refinement. For positive
+scalars $w_y$ we have
+\begin{align}
+       V V^\dagger
+          &=\sum_y w_y V^J (D_y')^2 (V^J)^\dagger ,\nonumber\\
+       B_y&=\sqrt{w_y}\, V^{-1} V^J D_y',\qquad
+               \sum_y B_y B_y^\dagger=\Id .                \label{eq:starB}
+\end{align}
+
+We verify the locality of this family carefully. In $V^{-1}V^J$
+only changes in the $C s$ neighborhoods of the cut proposals
+survive, by cancellation through bounded layers. Cones from
+different midpoint intervals are disjoint, and the same holds
+for the supports of all corrections attached to those intervals,
+by their radius bound in Section~\ref{sec:sources}. A single
+correction with many labels is confined to the union of the
+corresponding neighborhoods. Thus $B_y$, apart from the scalar,
+is a product of invertibles supported in the squares of radius
+$a/15$ at the midpoints. Each factor and inverse have norm at most
+$e^{Ca}$. Indeed the sum of strengths in one enlarged interval
+is $O(a)$ and there are at most $C a$ correction matrices there
+of norm and inverse norm at most two. Blocks at scales $e^{Ca}$
+for each factor and inverse use $\exp(o(E))$ gates by
+Sections~\ref{sec:fastrestore} and~\ref{sec:sources}.
+The blocks use $O(s^2)+O(E\log^C E)$ temporary sites. The
+maximally entangled pairs for one partial-trace difference use
+$O(s^2)$ sites, and a counter for block products permits reuse of
+the work. A bound for the inverse is also obtained by reversing
+the individual factors and using their inverse blocks.
+
+Apply \eqref{eq:arraymove} with these $B_y$ and $D$. The
+Cartesian grid for the theorem consists of the two coordinate
+lists of tile boundaries with their midpoints inserted. It
+contains all edge midpoints and tile centers. If sites were
+reserved, use the zero-interaction mask on them. We have reduced
+\eqref{eq:extleft} to the normalized right densities of $S D B_y$
+weighted by their squared norms and followed by the selected
+unitaries in \eqref{eq:arraymove}. By \eqref{eq:starbase} we may
+replace all these right densities by those of $S_0 V D B_y$.
+Indeed the direct sum of the differences of the matrices after
+aligning the left unitary has the same Hilbert--Schmidt norm as
+the difference before the $B_y$ were applied, by
+\eqref{eq:starB}. After normalizing both direct sums, the vector
+error and hence the total trace norm error with labels are
+$O(e^{-M_0 E})$. This permits using the new weights as well.
+
+We therefore have positive terms with a common normalization
+given by
+\begin{equation}\label{eq:starphys}
+      \sum_y w_y\, G_y S_0^2 G_y^\dagger,\qquad
+                      G_y=D D_y' (V^J)^\dagger .
+\end{equation}
+The conditional probability bound in \eqref{eq:secpositive}
+applies with the positive weight $X\mapsto\tr S_0^2 D X D$,
+which gives these exact weights after summing the refinements.
+In particular for every specified set of $t$ edges the
+probability they all fail is at most $e^{-c a t}$.
+This follows by revealing proposals in order and requiring
+failure on the at least $c_1 a$ proposals for every one of
+the specified edges. No independence is asserted.
+
+\subsection{Grouping exceptional tiles}
+
+A grid vertex is regular if its four incident edges succeeded.
+The cuts split the tube exactly into components. A regular vertex
+has its own separate component, made of the pieces of the four
+incident edges ending at those cuts. Each of its factors in
+\eqref{eq:starphys} is confined to that component. In fact
+the rule defining $V^J$ deletes every crossing of the transverse
+cut in the relevant generators and their interaction data.
+The support splitting for $D_y'$ is the one used in
+\eqref{eq:sourced}, refining separately on either side of
+successful cuts. The component is contained in the union of the
+four tiles meeting at the vertex. Write its filter as $G_j$.
+It has
+\begin{equation}\label{eq:starblock}
+      \|G_j\|+\|G_j^{-1}\|\le e^{C a}
+\end{equation}
+and blocks at scale $e^{C a}$ with the same costs as for
+the midpoint changes, by the length bound on its arms.
+Different $G_j$ use disjoint sets of physical sites.
+
+For each failed edge group all tiles incident to either endpoint.
+Take the transitive closure of these groupings, leaving every
+other tile alone. All components of the tube without a regular
+vertex lie within the resulting groups. Indeed a nonregular
+vertex is an endpoint of a failed edge, and a full connection
+between successive vertices uses a failed edge. There is only
+one success at most on each edge. The failed square factors of
+$D$ act in single tiles. Thus
+\[
+                    G_y=\Big(\prod_{j\ {\rm regular}}G_j\Big)
+                                  \bigotimes_g H_g ,
+\]
+where $H_g$ acts in group $g$ off all the regular components.
+The symbol $H_g$ in this section denotes a filter, with no
+Hamiltonian meaning.
+
+The graph on potential failed edges, joining two if their
+associated tile sets intersect, has bounded degree. A connected
+set of $t$ such edges containing a fixed edge can be enumerated
+by a walk of length at most $2(t-1)$ on a spanning tree, hence
+there are at most $C^t$ choices. A set with at least $t$ members
+contains a connected subset of exactly $t$ when it is connected.
+Using the probability just proved, the probability of any
+component of size at least $t$ is at most
+$C L^2 C^t e^{-c a t}$. Discard these outcomes and renormalize
+for $t=\lceil C_2 E/a\rceil+1$ with $C_2$ sufficiently large.
+The cost is at most $e^{-8E}$ in trace distance. Every group is
+connected, contains $n\le C(1+E/a)$ tiles and has diameter $O(E)$.
+
+\subsection{Tile vectors and active registers}
+
+The following approximation is made \emph{after} choosing $y$,
+retaining the probabilities of the accepted $y$'s. In each tile
+use the tree approximation to the canonical vector of its
+isolated thermal state to vector error $e^{-M_3 E}$. Masked sites
+may be omitted. Include the following initial partition before
+the individual rectangle trees. In a tile the parts of the
+regular components are contained in disjoint pieces of a rim of
+width $C s$. Use the transverse cuts as the division points of
+these pieces. Each part is a union of boundedly many rectangles,
+by partitioning also at the corners. Expose a center square
+containing any failed square factor. Partition the remaining
+interior into boundedly many rectangles, omitting any reserved
+sites. The cuts at these initial tree nodes have boundary $O(a)$,
+as do all subsequent cuts. Use \eqref{eq:tail} with
+$p=C_3/\log\log E$, taking $C_3$ sufficiently large that
+$a e^{C/p}=o(E)$. Thus the ranks can all be bounded by
+\begin{equation}\label{eq:starrank}
+                     d_*=\exp(C_4 E/\log\log E)
+\end{equation}
+by choosing $C_4$ large. The tree and mask variations have only
+boundedly many initial pieces, so the proof of
+Section~\ref{sec:compress} applies to this partition.
+
+Replacing the tile densities by the physical marginals of
+these pure approximants costs at most $C L^2 e^{Ca-M_3E}$ in
+trace norm even after the normalization in \eqref{eq:starphys}
+for this $y$. To see this, for a single tile remove the factors
+of $G_y$ near it to leave a product acting off the tile.
+For $V^J$ group the gates of each layer meeting a given row
+of the tile partition or vertex patch into fixed adjacent-tile
+supports. More explicitly assign each disjoint gate of a layer
+to a tile containing an anchor, grouping all gates assigned to
+the same tile. A group touches only that tile and its bounded
+neighborhood, and has norm and inverse norm bounded by $e^{Ca}$,
+since the total strength is $O(a)$. Apply the same grouping to
+the corrections in a midpoint patch and include the center
+factors. This gives boundedly many layers on the tile graph,
+by a bounded coloring, each of bounded range. In the ratio of
+the original product to the product with gates meeting the tile
+deleted, only boundedly many such grouped gates remain, by
+cancellation through the layers. Hence $G_y=G_{\rm near}G_{\rm off}$
+with $\|G_{\rm near}^{\pm1}\|\le e^{Ca}$ and $G_{\rm off}$ acting
+off this tile. Applying $G_{\rm off}$ to the product and normalizing
+leaves the tile independent. Applying $G_{\rm near}$ and normalizing
+is Lipschitz on states with constant at most
+$2\|G_{\rm near}\|^2\|G_{\rm near}^{-1}\|^2$, by the trace norm
+inequality and the lower bound on the output trace. This proves
+the estimate by hybrids.
+
+Measure each tile copy in a product basis, sampling the branches
+with their squared norms \emph{after} filtering. Before filtering
+the resulting tile vectors $u_v$ are products between tiles and
+have tree ranks at most $d_*$. In a regular component meeting tile
+$v$, encode its leg by the Schmidt support of $u_v$ there. Denote
+the isometry from the label to the leg by $V_{v,j}$. Its rank is
+at most $d_*^C$ since there are boundedly many pieces. Compress
+also the unused interior in each tile to its tree labels.
+The uncompressed data for the other filters can be left on the
+rim and exposed center. They use $O(as+s^2)$ sites per tile.
+All these changes of representation are exact on the selected
+vectors. The remaining label vector per tile, with the exposed
+pieces prepared and the other labels unexpanded, can be prepared
+exactly in depth $\exp(o(E))$ by the tree isometries. In particular
+all but $o(a^2)$ sites in each nonreserved tile are available
+for temporary use. This holds also in a tile with a reserved
+center, leaving those reserved sites untouched since $s=o(a)$.
+The interior isometries can be applied at the end because no
+filter acts there.
+
+\subsection{Normalization inside one exceptional group}
+
+In this paragraph operate on the compressed coordinates of the
+previous paragraph, in which $H_g$ acts only on the exposed sites.
+We show that the normalized output of $H_g$ on the known product
+of $n$ tile vectors can be prepared to error $e^{-M_4 E}$ for any
+fixed $M_4$, by an actual circuit returning all its work to zero.
+Its cost is $\exp(o(E))$ even when $n$ is as large as $C E/a$.
+
+The grouped gates above give a bounded-layer description of
+$H_g$ with bounded range on the tile grid. A gate or its inverse
+has a block at scale $e^{C a}$, with errors as small as
+$e^{-M_5 E}$ for any fixed $M_5$. Use the factors in
+\eqref{eq:starblock} only for the regular components later.
+For the others the same block bound holds \emph{per grouped gate}
+by the identical strength and correction counts. If an original
+gate has contributions in different components, its generator
+splits over them, and we use the restricted factors in forming
+these groups.
+
+Bisect the $n$ tiles into parts of sizes at most $3n/4$,
+with $O(\sqrt n)$ gates meeting both, for $n$ above a numerical
+constant. Here is an elementary construction. In a coordinate
+chart containing the group, cut the tile indices into boxes of
+side $\lfloor\sqrt{n/2}\rfloor$ with a uniformly shifted grid.
+The expected number of grouped gates meeting more than one
+box is $O(\sqrt n)$ by bounded range and bounded incidence.
+Choose a shift achieving this bound. Each box contains at most
+$n/2$ of the tiles. Accumulate boxes until at least $n/4$
+tiles are present. The two resulting parts have the asserted
+sizes. Repeat on each child, using the same construction on
+its remaining tiles. Connectivity of a child is unnecessary.
+
+At each node keep just the ordered gates internal to its tile
+set. The ratio of this product to the tensor product of the
+children's products is an invertible $B$ on the output side.
+Cancellation through the layers leaves $O(\sqrt n)$ gates or
+inverses at a node of size $n$. Thus $B$ and its inverse have
+norm and block scale at most $e^{C a\sqrt n}$, with the same
+bound at constant-size leaves. The work for a block can be
+reused. Start with the prepared child vectors, apply a block
+for $B$ and amplify its success amplitude as in
+Section~\ref{sec:frames}. The amplitude of the actually
+implemented block is determined by the branch and the known
+child circuits. For sufficiently small block error it is at
+least $e^{-C a\sqrt n}$. The additional rotation and reflections
+there give the actual normalized success vector with all work
+exactly zero. The leaves use the prepared input tile vectors.
+Along a path, the sum of the square roots of node sizes is
+$O(\sqrt n)$ by geometric decrease. The total gate cost is bounded
+by a polynomial in the node count times the individual tile and
+block costs times
+\[
+                    \exp(C a\sqrt n)=\exp(O(\sqrt{a E}))=\exp(o(E)).
+\]
+Approximation errors add with at most the same exponential
+amplification up to changed constants, by the elementary
+normalization bound for a matrix with bounded inverse at each
+node. This proves the claimed accuracy by increasing $M_5$.
+Blocks, control and reflection work fit in the unused interiors
+since $s^2+E\log^C E=o(a^2)$. Routing even inside a disconnected
+child can use paths inside the full group, restoring spectators.
+The group contains only polynomially many sites in $E$.
+All groups can be treated in parallel.
+
+Call the product of the actual normalized group outputs
+$|\phi_z\rangle$. Changing the ideal group outputs to these
+vectors before the remaining filters costs at most
+$C L^2 e^{C_5 E-M_4 E}$ in final trace norm. Indeed a group
+meets at most $4n$ regular components, of total condition number
+at most $e^{C a n}\le e^{C_5 E}$. The other components commute
+past these and act away from the input group. The same normalized
+hybrid argument used for a tile applies, enlarging $C_5$ for
+squares of condition numbers. Choose $M_4>C_5+10$. All choices
+of $M_4,M_5$ here concern numerical approximations to the explicit
+gates and preparation vectors, and require no change in the
+probability estimate for failed edges. For a singleton group
+without a failed edge at a corner all rim legs can be compressed.
+If it has a center factor, one may compress its output again:
+this factor acts on the center alone, so the Schmidt rank across
+the center is still at most $d_*^C$. We detail an efficient way
+to do this next.
+
+\subsection{The final isometries}
+
+For any of the isolated center factors in a singleton tile,
+write $W$ for its input Schmidt isometry and $D_i$ for the
+positive center filter. Use $D_i W=Y_i P_i$ with $Y_i$ an
+isometry and $P_i$ positive on its input. The latter is a
+matrix of dimension at most $d_*^C$, with condition number
+bounded by two up to an absolute constant. Apply $P_i$ to
+the tile labels in the classical specification of the singleton
+vector, normalizing and preparing that small vector directly.
+Defer $Y_i$ to the output. Its implementation follows from
+Lemma~\ref{lem:block} applied to $D_i W$, with the square
+tree and $D_i$ blocks as above. This convention can be used
+from the start of the preceding construction. It avoids
+synthesizing an arbitrary isometry on the center square.
+It gives the singleton label bound in the theorem.
+
+For a regular component at $j$ put
+\[
+       R_j=G_j\bigotimes_{v\ni j} V_{v,j},\quad
+       P_j=(R_j^\dagger R_j)^{1/2},\qquad Y_j=R_j P_j^{-1}.
+\]
+All isometries on legs can be implemented by their tree
+descriptions, including a change of the basis of the roots of
+a bounded number of pieces. The individual $P_j$ can be
+rescaled as in \eqref{eq:starcond} by \eqref{eq:starblock}.
+If necessary extend them on unused label levels by the identity
+after this rescaling. A rectangular isometry need only be
+implemented on its specified label subspace. Equivalently use
+unused input levels as an orthogonal completion of the initial
+leg isometry before forming $R_j$, choosing a basis on the small
+root registers and retaining any extra root levels for padding.
+One may also amplify just on the specified initial projection,
+by reflecting that projection in place of the full input space
+in Lemma~\ref{lem:block}. The inverse bound applies on it.
+Thus $Y_j$ is implementable in depth $\exp(o(E))$ to the required
+precision by \eqref{eq:starblock} and that lemma. This last step
+does not apply the nonunitary $P_j$ to its input. It implements
+the isometry on the already normalized input in \eqref{eq:stars}.
+The small labels may be placed on their own legs, with extra
+root space borrowed temporarily from the interiors. All controls,
+work and routing fit as before by a bounded coloring of the
+vertices sharing tiles. Apply the remaining interior and center
+isometries. Errors for these final isometries telescope on the
+ideal vectors, with no condition numbers.
+
+Now implement the physical unitary in \eqref{eq:arraymove} with
+the reserved squares still blank. Each patch of
+Theorem~\ref{thm:arraypolar} has access to the work in a box
+within distance $O(m)$. In each round assign a patch to the box
+of its center. Use a bounded coloring of nearby boxes so routes
+to the work are disjoint between active boxes. Serialize all
+assigned patches within each box. There are $O(m^2)$ such
+patches per box and the routing to bring sites to each other
+and return them costs $\poly(m)$ per gate. These bounds are
+$\exp(o(E))$. If a patch overlaps a reserved square its data
+omit that square by the mask convention. The reserved sites
+are returned to zero to the prescribed vector accuracy.
+Using isometry errors with arbitrary references and telescoping
+allows their reuse.
+
+Finally prepare the successful thermal squares independently by
+the tree ensemble of Section~\ref{sec:compress} with sides $O(s)$
+and undo the successful perimeter changes. The square preparations
+and all phases of the construction use the original sites.
+All numerical errors can be taken smaller than $e^{-5E}$ in total
+by choosing the indicated precisions. Together with the discarded
+probabilities they give \eqref{eq:stars}. All records, including
+the weights of normalized branches, specify the classical mixture.
+\hfill$\square$
+
+The number of sites used by each individual filter has decreased
+from the area of a tile to $O(E/\log\log E)$, and the bound on its
+log condition number is $O(a)$. Both are $o(E)$. On the other
+hand neighboring filters can act on different legs of the same
+entangled input group. A separate normalization of each of them
+would generally give a different state.

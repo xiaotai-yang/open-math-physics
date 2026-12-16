@@ -1,0 +1,254 @@
+\section{A polar unitary using only real-time evolutions}\label{sec:wiener}
+
+For a positive matrix $\sigma$ the unitary in a polar decomposition
+of $\sqrt\sigma\sqrt W$ might seem to require resolving the smallest
+eigenvalues of $\sigma$. We give a construction whose dependence on
+$\sigma$ is through real-time evolution by $\log\sigma$. It is efficient
+in the regime needed here, in which the condition number of $W$ is
+$\exp(o(E))$. All the statements about gates in this and the next
+section are existence statements. In particular, classical
+computations for choosing gate parameters are unrestricted.
+
+\subsection{Using matrices implemented as blocks}\label{sec:block}
+
+We list a few elementary circuit facts, including their workspace costs.
+All working registers below have to fit on the physical sites in the
+application.
+
+\begin{lemma}\label{lem:block}
+Suppose a contraction $A_0$ has a unitary block implementation at
+scale one. Put $W=A_0^\dagger A_0$ and suppose $p\Id\preceq W\preceq\Id$
+with $p^{-1}=\exp(o(E))$. Then:
+\begin{enumerate}
+\item $W$ and $\Id-W$ have unit-scale blocks using the given unitary
+and its inverse. To precision $e^{-M E}$ in operator norm for any
+fixed $M$, $W^{-1/2},\sqrt W$ have blocks at scale $\exp(o(E))$.
+\item An approximate block for an isometry at scale $\exp(o(E))$
+can be converted into a deterministic unitary implementation on
+its input with vector error $e^{-M E}$, using enough initial
+accuracy $e^{-M' E}$. In particular this applies to $A_0 W^{-1/2}$.
+\end{enumerate}
+The number of uses is $\exp(o(E))$ with $o(E)$ additional label and
+counter sites, apart from the workspace to control elementary gates.
+\end{lemma}
+
+\begin{proof}
+If the output success projection of the given unitary is $P$, sandwich
+$P$ or $\Id-P$ between the unitary on the right and its inverse on
+the left, retaining the initial subspace. A projection onto the success
+condition is implemented as a block by writing a test bit.
+For the inverse square root use
+\[
+            W^{-1/2}=\sum_{n\ge0}4^{-n}\binom{2n}{n}(\Id-W)^n .
+\]
+The tail after $N$ terms is at most $p^{-1}(1-p)^N$.
+Take $N=\lceil C p^{-1}(M'E+\log(2/p))\rceil$, and multiply by
+$W$ for the square root if needed. The sum of absolute coefficients
+is at most $N$. The controlled-sum construction of
+Section~\ref{sec:encode} implements such sums, using generic synthesis
+on $O(\log N)$ label sites if necessary.
+
+Repeated blocks with the same working space can be multiplied with a
+counter of modulus greater than the number of factors. After each
+unitary increment the counter if the output is outside the success
+subspace. The output with counter zero has followed only successful
+blocks, since no wraparound is possible from zero. Each increment is
+a reversible controlled increment. If all earlier tests succeeded,
+the same workspace is again available in the required initial state.
+On other paths any unitary extension suffices. This also implements
+different powers controlled by the term label. Success subspaces
+defined by zero registers admit tests by reversible elementary gates.
+For a test of $n$ registers one may compute and uncompute the binary
+tree of conjunctions with $O(\log^2(2n))$ bits of work by recursively
+computing both children, copying the conjunction and reversing the
+children. The gate count is polynomial in $n$. A fixed-dimensional
+site can use two levels for flags, with arbitrary unitary extension.
+
+For the conversion let $P_0,P_1$ be the projections onto the specified
+input and output with zero work registers, and $U$ the implementing
+unitary. Increase the scale by a one-site rotation to
+$\csc(\pi/(4j+2))$ for an integer $j\ge1$ with $2j+1$ at most a
+constant times the previous scale plus a constant. Use reflections
+about $U P_0 U^\dagger$ and $P_1$. In each singular direction of
+the block, $U$ maps the input to a superposition of the left singular
+direction and an orthogonal failure direction, with coefficients
+$\sin\phi$ and $\cos\phi$ where $\sin\phi$ is the corresponding
+singular value. These planes are orthogonal for distinct basis
+directions. Each iteration of the two reflections, with the standard
+choice of the overall sign, replaces the angle by the current angle
+plus $2\phi$. This follows by multiplying the two planar reflection
+matrices. After $j$ iterations the success amplitude is
+$\sin((2j+1)\phi)$. In the exact case the chosen scale makes it one.
+For the approximate block the singular values before scaling are
+within $e^{-M'E}$ of one. The angle error after all rotations is
+$O((2j+1)e^{-M'E})$, and the polar isometry differs from the target
+by at most $2e^{-M'E}$ by the singular-value decomposition and the
+triangle inequality. This proves the stated uniform vector bound,
+including the workspace. It also holds with an arbitrary reference.
+\end{proof}
+
+In these applications the total number of working sites is polynomial
+in $E$. Controls of the elementary gates by labels or test bits cost
+polynomial factors in the number of sites, by the same reversible
+conjunctions and fixed-dimensional synthesis. All gate counts in
+$\exp(o(E))$ are therefore unchanged by routing within a connected
+patch of polynomial size.
+
+\subsection{An equation on the two edges of a strip}
+
+Let $G$ be Hermitian, $\sigma=e^G$,
+$0<p\Id\preceq W\preceq\Id$ (we allow $p=1$), and define
+\[
+  \mu=\sqrt\sigma W\sqrt\sigma,\qquad
+           \sqrt\sigma\sqrt W=\sqrt\mu\,V,\qquad
+                 D(z)=\mu^{-iz}\sigma^{iz}.
+\]
+Thus $V$ is unitary, $D(i/2)=V\sqrt W$ and
+$D(-i/2)=V W^{-1/2}$. In particular
+\begin{equation}\label{eq:whjump}
+  D(t+i/2)=D(t-i/2)W(t),\qquad W(t)=e^{-itG} W e^{itG}.
+\end{equation}
+The norms of $D$ and its inverse are at most $p^{-1/2}$ throughout
+the strip, by the boundary values and three-lines. We first assume
+$\norm G\le\poly(E)$ after a scalar shift. Only local restrictions
+will require this bound.
+
+\begin{lemma}\label{lem:wiener}
+Suppose $p^{-1}=\exp(o(E))$, $\norm G\le\poly(E)$, and
+$\Id-W$ has a unit-scale block. Assume real-time evolutions
+$e^{itG}$ for $|t|\le C_M E$ can be implemented with precision
+$e^{-M E}$ for any needed fixed $M$. Then $V$ has a deterministic
+unitary implementation to precision $e^{-M E}$ with $\exp(o(E))$
+uses of these blocks, their inverses and the evolutions, and $o(E)$
+additional label and counter sites. The gate count outside the
+subroutines is $\exp(o(E))$ for registers of polynomial size in $E$.
+Here the final factor $\sqrt W$ may be obtained by the method of
+Lemma~\ref{lem:block} when both $W,\Id-W$ have unit-scale blocks.
+\end{lemma}
+
+\begin{proof}
+With the Fourier convention
+$\widehat F(\xi)=\int F(t)e^{-i\xi t}\,\dd t$ set
+\[
+ F(t)=\frac{D(t-i/2)}{\cosh(\pi t)},\qquad
+           H(t)=F(t)(\Id-W(t)).
+\]
+Integrate $e^{-i\xi z}D(z)/\sinh(\pi z)$ on the oriented strip
+boundary, closing the contour at real parts tending to infinity.
+Only the residue at zero contributes, and $D(0)=\Id$.
+The lower edge goes from left to right, with
+$\sinh(\pi(t-i/2))=-i\cosh(\pi t)$. The upper edge goes in reverse.
+Equation~\eqref{eq:whjump} gives
+\[
+       e^{-\xi/2}\widehat F(\xi)
+             + e^{\xi/2}\widehat{FW(\cdot)}(\xi)=2\Id .
+\]
+Consequently
+\begin{equation}\label{eq:wh}
+  \widehat F(\xi)=\operatorname{sech}(\xi/2)\Id
+                             +p_+(\xi)\widehat H(\xi),
+                \qquad p_+(\xi)=(1+e^{-\xi})^{-1}.
+\end{equation}
+The two operations in its linear term are multiplication on the right
+by the positive contraction $\Id-W(t)$ and a Fourier multiplier of
+norm at most one. The first has norm at most $1-p$.
+
+\subhead{A finite equation}
+Take period $T=C M' E$ and $N$ odd, with time grid $t_j=jT/N$ and
+frequencies $\xi_l=2\pi l/T$, both indices from $-(N-1)/2$
+to $(N-1)/2$. We can use $N=\poly(E)$ so that for the block row
+$\mathbf F=[F(t_j)]_j$,
+\begin{align}
+ \bnorm{\mathbf F-\mathbf g\ot\Id-\mathbf F\,\mathsf B\,\mathsf P}
+                         &\le e^{-M'E},\label{eq:gridrow}\\
+ g_j&=T^{-1}\sum_l e^{i\xi_l t_j}\operatorname{sech}(\xi_l/2),
+       \qquad\mathsf B=\operatorname{diag}_j(\Id-W(t_j)),\nonumber\\
+ \mathsf P_{ij}&=N^{-1}\sum_l
+        e^{-i\xi_l t_i}p_+(\xi_l)e^{i\xi_l t_j}\Id.\nonumber
+\end{align}
+Here $M'$ can be taken arbitrarily large.
+
+For the error estimate, order gives
+$\norm{\log\mu}\le\norm G+\log(1/p)$. Both $F(t)$ and $H(t)$ are
+analytic for $|\operatorname{Im}t|\le\eta$ with
+$\eta=c/(1+\norm G+\log(1/p))$, and their norms there are bounded
+by $C p^{-1/2}e^{-\pi|\operatorname{Re}t|}$. This follows by shifting
+from the real axis in each matrix power and using the bound for
+$\cosh$ off its zeros. Shifting the Fourier integrals shows that
+their transforms have norms at most $C p^{-1/2}e^{-\eta|\xi|}$.
+For either function the sum of all its translates by multiples of
+$T$ differs at the grid sites from its original value by
+$C p^{-1/2}e^{-\pi T/2}$. This periodic sum has Fourier coefficients
+$T^{-1}$ times the continuous Fourier transforms at $\xi_l$,
+by absolute convergence and integration. The sum of the coefficient
+norms outside the grid is bounded by
+$C p^{-1/2}(1+\eta^{-1})e^{-c\eta N/T}$.
+Sampling the retained Fourier series on the grid inverts by finite
+Fourier orthogonality, with omitted frequencies contributing at most
+the same tail to each discrete coefficient. Thus \eqref{eq:wh}
+implies \eqref{eq:gridrow} after allowing polynomial factors in $N,T$
+for all sums and the block row norm. Choosing $C$ large and
+$N$ a sufficiently large polynomial in $E$ makes these errors
+at most $e^{-M' E}$. This argument uses matrix operator norms directly,
+without a factor equal to the dimension of the matrix.
+
+\subhead{Recovery of the value at zero}
+The norm of $\mathsf B\mathsf P$ is at most $1-p$. Therefore
+the middle column of
+\[
+              (\mathbf g\ot\Id)\sum_{j=0}^{N_1}
+                                       (\mathsf B\mathsf P)^j
+\]
+approximates $F(0)$ with error at most
+$p^{-1}(e^{-M'E}+\norm{\mathbf g}(1-p)^{N_1+1})$.
+The row $\mathbf g$ has norm at most $\poly(E)$ and is classically
+specified. We may take $N_1=\exp(o(E))$ to make the error as small
+as required. In this row convention the order $\mathsf B\mathsf P$
+is ordinary matrix multiplication. Its right factor is a contraction
+on the time register alone, diagonal in a Fourier basis, so has a
+unit-scale block. The other factor uses the real-time evolutions
+controlled on $j$ before and after the block of $\Id-W$.
+The normalized row of coefficients is obtained by a unitary on the
+time register. Products and the sum are implemented as in
+Lemma~\ref{lem:block}. Taking initial and final time-register labels
+as prescribed thus gives the indicated matrix at scale $\exp(o(E))$.
+Precision errors in the controlled unitary simulations cost at most
+$\exp(o(E))$ times their per-use error by telescoping.
+
+Finally $V=F(0)\sqrt W$. The square root may also be implemented
+using $W=\Id-(\Id-W)$ as a sum of two blocks and the inverse
+square-root series of Lemma~\ref{lem:block}. Use the isometry
+conversion there and increase $M'$ and the per-use accuracy to
+finish the proof.
+\end{proof}
+
+\subsection{Localizing the polar unitary in space}
+
+Suppose now $G$ is a sum of finite-range terms of bounded local strength
+on a subset of the lattice and $W$ is supported on $S$ there.
+Let $G_0$ drop all terms except those in $S[l]$, $l\ge C E$.
+For the corresponding unitary $V_0$ one has
+\begin{equation}\label{eq:polarlocal}
+       \norm{V-V_0}\le C (1+L)^C p^{-C} e^{-c l}.
+\end{equation}
+In fact we can compare $D(z)$ with $D_0(z)$ defined using $G_0$ by
+the same periodic contour as before. The function $D(z)D_0(z)^{-1}$
+equals identity at zero and has norm at most $p^{-1}$ in the strip.
+Its two values at $t\pm i/2$ differ by at most
+$p^{-C}\norm{W(t)-W_0(t)}$ by \eqref{eq:whjump}.
+This is at most
+$C L^C p^{-C} |t|e^{-c l}$ for $|t|\le c' l$ by Duhamel and
+real-time locality. The common time-zero value of the jumps removes
+the singularity of the kernel at zero. The periodic integral with
+vertical sides at $\pm c'l$ gives \eqref{eq:polarlocal} since the
+value of the ratio at $i/2$ is $V V_0^\dagger$.
+In particular this is an operator-norm estimate even when
+$\norm G$ is large.
+
+If $p\Id\preceq W,W'\preceq\Id$ and one replaces $W$ by $W'$,
+the change of the polar unitary costs at most
+$C\log(2n)p^{-C}\norm{W-W'}^{1/2}$ when the right side is small,
+where $n$ is the matrix dimension. Indeed
+$\sqrt\sigma\sqrt{W'}=(\sqrt\sigma\sqrt W)(\Id+Z)$ with
+$\norm Z\le p^{-1/2}\norm{W-W'}^{1/2}$.
+Use \eqref{eq:polarlip} and take adjoints.

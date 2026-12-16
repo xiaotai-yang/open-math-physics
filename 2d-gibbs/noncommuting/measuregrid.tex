@@ -1,0 +1,344 @@
+\section{An efficient reversal of a measured grid}\label{sec:measuregrid}
+
+We combine the grid estimate, a comparison on two different
+measurement histories and the isometry construction. We obtain
+a second circuit reduction for arbitrary two-dimensional
+Hamiltonians. In this reduction the remaining inputs can be
+conditioned on measurements on a separating set. The wires
+that have already been measured are missing from the input.
+We include the argument that permits using a circuit derived
+with some of them still present.
+
+Use the parameters in \eqref{eq:tinyscales} and write $m=m_*$.
+Take horizontal and vertical strips of any fixed positive widths
+at most $k$, with spacings in each direction between $2000m$
+and $4000m$. Use their union as $F$, and put $G=F^c$.
+Use the unitary $U_F$ of Section~\ref{sec:adaptive}. For a
+fixed choice of one-site orthonormal bases on $F$, write
+$K_I=\bra{x_I}\otimes\Id_{I^c}$ for the partial scalar product
+on $I\subseteq F$, suppressing the label in the notation.
+Define probabilities and states by
+\begin{equation}\label{eq:measdata}
+             p_x\tau_x=K_F U_F\rho U_F^\dagger K_F^\dagger .
+\end{equation}
+For $q=1$ all results are immediate, so assume $q\ge2$.
+
+\begin{theorem}[Circuits from conditional states]\label{thm:measgrid}
+Fix $q,R,\theta,k$, $0<\epsilon<1/4$ and let $E=\log(L/\epsilon)$.
+For suitable constants in \eqref{eq:tinyscales}, let $E$ be
+sufficiently large with $L\ge 20000m$. There is a set $B_*$ of
+squares in $G$, of total area $O(L^2 E^2/m^2)$, independent of
+the couplings. Write $G'=G\setminus B_*$, identifying $B_*$
+with its union. There are distributions of unitary circuits $W_x$
+on the original sites of depth $\exp(o(E))$ in the stated gate set
+such that
+\begin{equation}\label{eq:measgrid}
+ \frac12\left\|\rho-\sum_x p_x \mathbb E\, W_x
+  \left((\tau_x)_{G'}\otimes
+       |0\rangle\langle0|^{\otimes |F\cup B_*|}\right) W_x^\dagger
+                                             \right\|_1\le\epsilon .
+\end{equation}
+In particular if the inputs on the right with their specified
+blanks can be approximated in mean trace distance $\eta$ by
+mixtures of depth $d$ circuits, then
+$D_{\epsilon+\eta}(\rho)\le d+\exp(o(E))$ for $\epsilon+\eta<1$.
+\end{theorem}
+
+Widths at least $R$ leave disjoint tiles for the \emph{restricted}
+Hamiltonian on $G$. The matrices $\tau_x$ can still couple them.
+This issue remains even with the freedom to choose the bases.
+The additional squares provide clean work sites and are restored
+from an actual marginal at the very end.
+
+\subsection{Regularization and choice of precision}
+
+Use the construction for $\nu_0$ in Section~\ref{sec:adaptive} and
+write
+\[
+  L_*=U_F^\dagger U_G^\dagger S_{\cG}V_G V_F,\qquad
+  \omega=L_*L_*^\dagger/\tr L_*L_*^\dagger,\qquad
+  \xi=U_F\omega U_F^\dagger=U_G^\dagger\nu_0 U_G .
+\]
+Use full-lattice $G$-operators extended by identity on $F$.
+Up to any required precision $e^{-D h}$ in trace norm,
+$\omega$ agrees with $\rho$ by \eqref{eq:nearZ}. Indeed the
+last stage has boundedly many colors and $O(h)$ strength
+per coarse box, and the subdivision of colors uses fixed schedules.
+For the same reason \eqref{eq:longerJ} and Lemma~\ref{lem:path}
+hold for $\omega$ with constants independent of the chosen
+larger precision $D$. To check the boundary estimates used there,
+a square of side $l\ge h$ has only $O(l/s)$ changed gates along
+its boundary, including in the extra stage. In one coarse box
+these gates have total strength $O(h)$. The support and derivative
+bounds in \eqref{eq:pathF} hold with the same exponents after
+changing constants. The estimate \eqref{eq:trueH} uses the original
+full Hamiltonian. The regularization estimates continue to apply
+upon disconnection across any coarse grid lines.
+
+We need the following precision convention. For any fixed $D_0$
+we can have
+\begin{equation}\label{eq:allmeascmi}
+              I(A:C\mid B)\le e^{-D_0 h}
+\end{equation}
+on $\xi$ with any of the measurements performed and their
+labels retained, for every full partition with
+$\dist(A,C)\ge20m$. For the fixed-width strips use the end of
+Section~\ref{sec:adaptive} with at most $2k$ lines in the
+$10m$ ball. All choices can be made with $D_0$ specified
+\emph{before} fixing the constants in $h,s$. Here are the
+details concerning exponents. First take $D$ in the accuracy
+of $\omega$ a sufficiently large multiple of $1+D_0$. In the
+three passes for positive tests in Section~\ref{sec:adaptive}
+we need only a bounded factor in \eqref{eq:threepasses}. The
+errors with rate $e^{-c h}$ there need just absorb fixed powers
+of $L$ and polynomial counts in $E$. Hence $K_h$ can be fixed
+large enough for those uses and for the chosen $D$ in
+\eqref{eq:nearZ}. Choose $K_s$ sufficiently large. For the
+full-buffer term in \eqref{eq:shortcontraction} we can take
+$\ell$ an arbitrarily large fixed multiple of $h$, by the
+estimate of Section~\ref{sec:interface} and entropy continuity.
+The cutoffs of the variational integral and the needed number
+of steps can now use a fixed exponent in $E$ proportional to
+$D_0 K_h$. Increase the small-grid parameters and then the
+constant in $m$. The arguments for full partitions, for
+undoing $U_G$ and for the chain rule over crossing environments
+are the same, including the comparison to the true state and
+back, with sufficient margin in $D$. This gives
+\eqref{eq:allmeascmi} without demanding an improved intrinsic
+rate $c$ from the sign estimate.
+
+\subsection{Comparison to a common local isometry}
+
+Order the measurements by colors so that two centers in a
+color are at least $1000m$ apart. This takes $O(m^2)$ colors
+by a greedy coloring, with any order within a color. At a
+given step let $i$ be the site to be measured, $I$ the set
+already measured, $I_0=I\cap i[30m]$ and $I_b=I\cap i[20m]$.
+Use the following notation on the regularized input, without
+normalization:
+\[
+     \mu_S=K_S\xi K_S^\dagger,\quad
+     J_{i\mid S}=\mu_S^{1/2}K_{\{i\}}^\dagger
+                             \mu_{S\cup\{i\}}^{-1/2},
+                              \qquad S=I,\ I_0 .
+\]
+For each fixed prior history and $S$ this is an isometry, and
+summing the evolved input over $x_i$ returns $\mu_S$. Define
+$J_b$ by the same formula from the marginal on $i[20m]$
+with only the labels of $I_b$ selected, before performing any
+measurement outside. Extend by identities.
+
+For any fixed $D_1$, with $D_0$ sufficiently large we have
+\begin{equation}\label{eq:commonJ}
+ \sum_{x_{S\cup\{i\}}}
+ \|(J_{i\mid S}-J_b)\sqrt{\mu_{S\cup\{i\}}}\|_2^2
+                         \le e^{-D_1 h},\qquad S=I,\ I_0 .
+\end{equation}
+In particular the common isometry does not use the distant
+labels. To prove this apply \eqref{eq:localrotate} on the state
+after measuring $S$, to the site $i$, nearby registers in
+$i[20m]$ including the nearby labels, and the rest \emph{including}
+the other labels. The classical blocks in the exact isometry use
+the whole history, and those in its local version just the nearby
+history. The latter are identical for both choices of $S$ by
+trace preservation on the exterior.
+
+We spell out the passage to the unrotated isometry at $u=0$.
+For a normalized input $\zeta$ write $\sigma_j=K_j\zeta K_j^\dagger$
+and $\sigma_{j,b}$ for its near marginal, including the output
+of the instrument, using $j$ for its new outcome. In the direct
+sum of Hilbert--Schmidt spaces the vector with components
+\[
+           \zeta^\alpha K_j^\dagger-J_{j,b}(u)\sigma_j^\alpha,
+                      \qquad\alpha=1/2+iu,
+\]
+has squared norm the integrand of \eqref{eq:localrotate}.
+Its derivative has norm at most $C\log(2N)$ where $N$
+bounds the dimensions of the input and the output including
+all records. Indeed $\|\sqrt\zeta\log\zeta\|_2\le C\log(2N)$
+by splitting eigenvalues at $1/N^2$, and likewise for
+$\bigoplus_j\sigma_j$ and the near marginals. The sum of squares
+for the term differentiating $J_{j,b}$ is unchanged if one
+replaces $\sigma_j^\alpha$ there by $\sigma_{j,b}^\alpha$,
+by partial trace. Now differentiate
+$J_{j,b}(u)\sigma_{j,b}^\alpha=\zeta_b^\alpha K_j^\dagger$
+and use the same bounds and the isometry property. Averaging
+on $|u|\le e^{-D_0 h/3}$, where the integration density is
+bounded below, proves \eqref{eq:commonJ} since $\log(2N)=O(L^2)$.
+This argument uses no uniform lower bound on probabilities.
+
+\subsection{A circuit on the larger ball}
+
+Let $Q$ be the ball of radius $30m+C_1h$ about $i$ rounded
+outwards to whole $h$-boxes, with fixed $C_1$ sufficiently large.
+Let $J_Q$ be $J_{i\mid I_0}$ calculated after disconnecting $Q$
+from its complement in the original Hamiltonian, with all schedules
+and the regularization held fixed. It acts just in $Q$, by
+factorization. For a fixed target exponent $M$ we have
+\begin{equation}\label{eq:locmeas}
+             \|J_Q-J_{i\mid I_0}\|\le e^{-M E}
+\end{equation}
+uniformly on labels. The constant $C_1$ can be chosen before
+$D_1$. For this, let $J_S(\xi)=\sqrt\xi\,K_S^\dagger\mu_S^{-1/2}$.
+We have exactly $J_{i\mid I_0}=J_{I_0}(\xi)^\dagger
+J_{I_0\cup\{i\}}(\xi)$. For either $S$ in this product write
+$U_F=U_{\rm out}U_{\rm in}$ by keeping in $U_{\rm in}$ just the
+gates in the backward cone of $S$. Then $U_{\rm out}$ acts off
+$S$ and $U_{\rm in}$ is unchanged by the disconnection.
+Thus
+\[
+       J_S(\xi)=U_F J_{K_S U_{\rm in}}(\omega) U_{\rm out}^\dagger ,
+\]
+where the middle subscript specifies the single Kraus matrix.
+Apply Lemma~\ref{lem:path} to that fixed operation. Also
+$U_F(1)U_F(0)^\dagger=U_{\rm out}(1)U_{\rm out}(0)^\dagger$
+acts within $Cs$ of the cut, by layer cancellation, using
+$0,1$ for the endpoints of the path. The isometry at endpoint
+zero on the left is supported, to error $CL^C e^{-c C_1 h}$,
+within $S[C_1 h/2]$ by \eqref{eq:longerJ} and the strict cones
+of the unitaries. Hence the two outer changes cancel to that
+precision. These comparisons give \eqref{eq:locmeas}.
+
+Here is a circuit for $J_Q$. All matrices for the remainder of
+this subsection are on the patch. Use the polar isometries
+$\cY_S$ of
+\[
+       A_S=V_F^\dagger V_G^\dagger S_{\cG}U_G K_S^\dagger ,
+                 \qquad S=I_0,\ I_0\cup\{i\}.
+\]
+Then $J_Q=\cY_{I_0}^\dagger\cY_{I_0\cup\{i\}}$,
+as follows by multiplying the two polar expressions. Write
+$H_G$ for the dimensionless Hamiltonian of the retained terms
+on $G\cap Q$. By the proof of \eqref{eq:nearZ} up to the
+penultimate stage we have
+\[
+  V_G^\dagger S_{\cG} U_G
+           =(\Id+E_G)^\dagger e^{-H_G/2} Z_G^\dagger ,
+\]
+where $Z_G$ is a near-identity unitary on $G\cap Q$. Moreover
+\[
+           \|V_F^{-1} E_G V_F\|+\|Z_G-\Id\|\le e^{-M' E}
+\]
+for any required fixed $M'$ with the constants chosen accordingly.
+Indeed append the \emph{same truncated} $F$-stage to both
+right products in the error comparison of
+Lemma~\ref{lem:prefix}. Each coarse box still has conjugation
+cost $e^{C h}$ for the enlarged suffix. This bounds precisely
+the displayed conjugate, independently of the length of the
+lines. Thus $A_S$ is
+\[
+   (\Id+V_F^\dagger E_G^\dagger V_F^{-\dagger})
+                    V_F^\dagger K_S^\dagger e^{-H_G/2}Z_G^\dagger ,
+\]
+using the identity action on the unused sites of $F$.
+By \eqref{eq:polarlip} applied to the adjoint, and covariance
+of polar factors under a right unitary, we can use instead the
+polar isometry of $V_F^\dagger K_S^\dagger e^{-H_G/2}$ to error
+$\poly(E)e^{-M' E}$. This step avoids estimating an inverse
+of the conditional state.
+
+Apply Theorem~\ref{thm:linepolar} to these two isometries.
+Taking the product of their blocks with the first one
+adjointed gives a block for $J_Q$, whose exact target is
+an isometry. Apply Lemma~\ref{lem:block} with adequate initial
+precision. We obtain a unitary implementation with vector
+error $e^{-M E}$, using site $i$ as a new blank for the output
+and at most $O(E\log^C E)$ additional sites for labels, controls
+and workspace, with all temporary sites returned to zero to
+this accuracy. There are polynomially many sites in $Q$ and
+only boundedly many lines of $F$ in its chart. The cost is
+$\exp(o(E))$, uniform on all inputs and references.
+
+\subsection{Supplying the missing sites}
+
+The calculation of $J_Q$ still treats the sites
+\[
+                         P=(I\setminus I_0)\cap Q
+\]
+as inputs, even though they were measured earlier.
+On the full lattice $P$ consists of $O(1)$ line segments
+of length $O(h)$ or subsets of them. Indeed the two boundaries
+of the annulus differ by $O(h)$ and the distance along each
+of the boundedly many lines has slopes $1,-1$.
+For $S=I_0\cup\{i\}$ we have the operator inequality
+\begin{equation}\label{eq:missing}
+    |0\rangle\langle0|_P\otimes\tr_P\mu_S
+                                   \preceq e^{C_2 h}\mu_S .
+\end{equation}
+To see this first remove from $V_F$ the gates incident to
+$P$. Their right ratio after cancellation through the layers
+and its inverse have norms bounded by $e^{C h}$, since at most
+$C(1+h/s)$ gates of cost $e^{Cs}$ remain. In the resulting
+unnormalized state the sites of $P$ have identity roots and
+no incident operation. $U_G$ is off these sites. Sandwich the
+two positive-order bounds by $K_S$, take the partial trace
+in one, and include the dimension of $P$. This proves
+\eqref{eq:missing}. The constant $C_2$ depends on $C_1$
+and the fixed gate strength and geometry bounds, and is
+independent of $D_1$ and the large grid coefficients.
+
+Take $D_1>C_2+2M+10$. In \eqref{eq:commonJ} for $I_0$
+replace the density in the squared norm by the left side of
+\eqref{eq:missing}. This costs at most the indicated factor
+$e^{C_2 h}$. \emph{After} this step replace $J_{i\mid I_0}$
+by $J_Q$ using \eqref{eq:locmeas} and the fact that the
+new input weights still sum to one. The resulting squared
+norm for $J_Q-J_b$ depends only on the input inside $Q$.
+Consequently it is exactly the mean squared norm on the
+actual post-measurement inputs for $I\cup\{i\}$, with $P$
+blank. Indeed summing the additional labels and reducing to
+$Q\setminus P$ just traces over $P$ and the other measured
+sites outside $Q$. Both isometries in this comparison use
+only the $I_0\cup\{i\}$ labels. $J_b$ leaves the new blanks
+intact. Use \eqref{eq:commonJ} for $I$ on these actual inputs
+to compare $J_b$ to $J_{i\mid I}$, extending both by
+identity on blanks. By the triangle inequality and the circuit
+error just proved, the mean trace norm error in replacing
+the exact step, with all its required blanks, is $O(e^{-M E})$.
+Here we used Cauchy--Schwarz on the label average and the
+trace-norm estimate by twice the vector error on purifications.
+
+\subsection{Scheduling and work sites}
+
+Place square work regions of side $a-4s$ as in
+Theorem~\ref{thm:fastrestore}, at the precision $\epsilon/4$
+of that theorem. The difference in the definition of $E$
+is an additive constant. For instance take a maximal
+$m$-separated set among sites at distance at least $90m$
+from $F$ and center one such square at each selected site.
+The squares have total area as asserted by packing.
+Every $i\in F$ is within $200m$ of a center, up to increasing
+this constant to $300m$: shift each coordinate as needed to
+distance $90m$ from its strip family, then use maximality.
+These work regions are disjoint from all the $Q$'s and from
+the support of $U_F$. Each has $\gg E\log^C E$ sites for
+every fixed $C$. Route gates by swaps inside the $400m$ ball,
+undoing the routing on all spectators. Distinct centers of
+measurement in one color have disjoint such balls. The depth,
+including the $O(m^2)$ colors, remains $\exp(o(E))$.
+
+To see the comparison with \eqref{eq:measdata} first imagine
+ideal isometries $J_Q$ without the temporary workspace on
+the full regularized state. The errors just bounded add in
+reverse order, since averaging the exact step at any given
+prior history restores the state for that history. Now reduce
+throughout to the complement of $B_*$: all the $J_Q$'s act
+there, so the same final estimate holds by contractivity.
+Their physical circuits using $B_*$ blank approximate these
+steps with any reference, including their return of the work
+sites. These errors also add. This argument never needs the
+global $J_{i\mid I}$ to avoid $B_*$. Replacing $\xi$ by
+$U_F\rho U_F^\dagger$ before the measurements and at the target
+costs at most $2e^{-D h}$ in trace norm by contractivity with
+all labels retained.
+
+Undo $U_F$ with precision $e^{-M E}$ by
+Section~\ref{sec:compile}, with the accuracy increased at
+each gate to absorb their count. The result approximates
+the actual marginal of $\rho$ off $B_*$ with blank $B_*$.
+Take $M$ sufficiently large to absorb the $L^2$ steps.
+Restore the squares by Theorem~\ref{thm:fastrestore}.
+This proves \eqref{eq:measgrid}; every circuit has only the
+sites of the original lattice. The depth assertion follows
+by convexity and contractivity.
+\hfill$\square$

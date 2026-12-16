@@ -1,0 +1,145 @@
+\section{A positive reduction to a grid of vanishing density}
+\label{sec:dense}
+
+For larger density of the removed squares we can give a reduction
+with an explicitly modified input. In particular the input is a
+mixed state on an ordinary physical grid. We specify both its reference
+Hamiltonians and its filters. This trades the actual marginal of
+Theorem~\ref{thm:fastrestore} for fewer surviving sites. In contrast
+to a fixed compressed canonical vector, the input need not retain
+coherences of a purification of classical order.
+
+\begin{theorem}\label{thm:dense}
+At fixed $q,R,\theta$ use \eqref{eq:scalescode} and let
+$h=\lceil K_h E\rceil$ with sufficiently large fixed constants,
+choosing $K_h$ before $K_s$. Suppose $E$ is sufficiently large and
+$L\ge 2h$. There is a set $F$ of at most
+\[
+                            C u^{-1/4} L^2
+\]
+sites and a state $\xi_F$ on it with
+\begin{equation}\label{eq:densered}
+            D_{\epsilon+\eta}(\rho)
+                 \le \widetilde D_\eta(\xi_F)+\exp(o(E))
+                \qquad(0\le\eta<1-\epsilon).
+\end{equation}
+Here the tilde includes all omitted sites initialized to zero.
+The state $\xi_F$ has the following form.
+\begin{itemize}
+\item Take rectangular boxes of sides in $[h,2h]$. In each remove
+squares of side $a$, leaving grid strips of width $O(s)$, also
+leaving a strip along the box boundary. The surviving sites form $F$.
+Let $\sigma_0$ be the product over the boxes of the restricted
+Gibbs states on their surviving sites.
+\item There is a bounded-depth product $T_{\rm seam}$ of invertible
+matrices in a strip of width $O(s)$ along the box boundaries.
+Each acts in diameter $O(s)$ with norm and inverse norm at most
+$e^{C s}$. There are positive invertible $W_i$ on disjoint exterior
+rims of the removed squares $A_i$, of width $s$, with norm and
+inverse norm at most $e^{C a}$. Their supports avoid the seam factors.
+Then
+\begin{equation}\label{eq:denseform}
+ \xi_F \ \propto\
+      \left(\prod_i\sqrt{W_i}\right)
+          T_{\rm seam}^\dagger\sigma_0 T_{\rm seam}
+      \left(\prod_i\sqrt{W_i}\right).
+\end{equation}
+The $W_i$ are the contractions with the thermal squares in
+Section~\ref{sec:fastrestore}.
+\end{itemize}
+The depth term in \eqref{eq:densered} is for the permitted
+unitaries on the physical lattice, using independent choices near
+each square.
+\end{theorem}
+
+\begin{proof}
+Lay out a regular grid of squares of side $a$ in each coarse box,
+leaving gaps of at least $6s$ and edge margins of at least $6s$.
+This can be done with all gaps and margins at most $8s$ for large
+$E$. In fact along a coordinate of length $n\in[h,2h]$ fit the
+maximum number with the minimum margins. The leftover is less than
+$a+6s$ and can be divided between the gaps and margins with an
+extra $O(1+a^2/h)=o(s)$ per gap since
+$a^2/(hs)=O(u^{1/2}/\log E)$. Rounding to integers is harmless.
+Thus $|F|\le C(s/a)L^2$ as claimed.
+
+Use the cut reference Hamiltonian whose Gibbs state is
+$\gamma_0=(\bigotimes_i\gamma_i)\ot\sigma_0$, with each $\gamma_i$
+the isolated thermal square. Include first the interactions between
+each square and the surviving sites in its own coarse box, and then
+include the coarse boundary interactions. In the first stage use
+one round with the restriction to a belt of width $s$ at each
+square, exactly as in Section~\ref{sec:fastrestore}. In each box
+these belts are disjoint. The truncated right factor in that box
+is $\prod_i T_i$ over its squares. The total strength of its changes
+is at most $C h^2/a$, so a direct global condition-number estimate
+on the box is insufficient. We detail the relative comparison needed
+here.
+
+In a coarse box, subdivide into rectangles of sides between $s$ and
+$2s$ as in Lemma~\ref{lem:prefix}. In a truncated first-stage
+subinterval, each small rectangle meets at most a bounded number of
+the disjoint square belts. Thus an operator on $k'$ small rectangles
+pays at most $e^{C a k'}$ in conjugation by this evolution. The
+multiple-collar bound \eqref{eq:smulti} for individual anchor errors
+still holds, with exponent $-c s\log s(1+k')$, on all projected
+pieces of the difference from partial-trace truncation to a ball of
+radius $s/100$. The discrepancy of the belt restriction from that
+ball truncation is supported on one entire belt and has norm at
+most $C\norm{v_X} e^{-c s\log s}$. This follows from ordinary
+real-time locality for the two restrictions since the anchor is at
+distance at least $s-O(R)$ from the omitted sites of its own belt
+in the cut box, with the same Fourier tail as before. Its conjugation
+uses just the one belt and costs $e^{C a}$. Since $a=o(s\log s)$
+and there are only $\poly(h)$ small rectangles and terms per
+coarse box, the reversed-generator comparison gives a right
+relative error $e^{-c' s\log s}$ in each box. Numerical approximations
+of $T_i$ to absolute error $e^{-M E}$ as in
+Section~\ref{sec:fastrestore} cost at most
+$\poly(h)e^{C a-M E}$ in this relative error, by disjointness
+and the inverse norms. The exponent $M$ can be chosen arbitrarily
+large.
+
+For the coarse boundary changes use the second stage of
+Lemma~\ref{lem:prefix} with fine radius $s/100$, yielding
+$T_{\rm seam}$. The relative estimates there apply directly:
+there are $O(h/s)$ gates meeting one coarse box, with a total
+conjugation cost $e^{C h}$ for an error supported on that box.
+Thus the first-stage right errors stay small after conjugation
+through the second stage. Choose the constants so their total
+contribution together with the second-stage relative error is at
+most $e^{-5E}$. All first-stage and second-stage truncated factors
+have disjoint supports between stages because of the margins.
+As in \eqref{eq:both1}, use the adjoint times the original square-root
+identity, which eliminates the final unitary. The full Gibbs state
+is within trace distance $C e^{-5E}$ of the normalized state
+\begin{equation}\label{eq:denseinput}
+       \left(\prod_i T_i^\dagger\right)
+          \left[(\bigotimes_i\gamma_i)\ot
+                    T_{\rm seam}^\dagger\sigma_0 T_{\rm seam}\right]
+       \left(\prod_i T_i\right).
+\end{equation}
+The use of relative errors before normalizing avoids any multiplication
+by the condition number of the full product.
+
+For each square take $W_i=\tr_{A_i}[(\gamma_i\ot\Id)T_i T_i^\dagger]$.
+Applying the channels \eqref{eq:physchannel} in parallel to
+\eqref{eq:denseform} gives exactly the normalization of
+\eqref{eq:denseinput}. In particular these two unnormalized expressions
+have the same trace. Implement each channel by
+\eqref{eq:simulateGamma} and its isometries, using the input register
+$B$ of the encoding theorem in an independent maximally mixed state
+prepared by random basis choices on blank sites. One can also take
+that register trivial here. There is no polar conversion of the
+exterior input in this construction. The $S_y$ isometries require
+only the individual square and its exterior belt, which are disjoint
+between squares. Their errors telescope by the version of
+\eqref{eq:simulateGamma} with a reference and contractivity.
+Finally a preparation of the input within $\eta$ incurs at most
+that much additional error. This proves the theorem.
+\end{proof}
+
+The reduction gives no direct preparation bound for
+\eqref{eq:denseform}. In particular, a positive filter on an entire
+rim can couple its distant parts, and normalization can enhance
+small components of the input. The grid remains two-dimensional.

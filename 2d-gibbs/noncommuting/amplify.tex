@@ -1,0 +1,236 @@
+\section{A stronger receiver bound from a spectral filter}
+\label{sec:amplify}
+
+This section gives a dimension improvement in
+Lemma~\ref{lem:pptgroups}. It permits a number of successive
+squarings proportional to $\log n$. An ordinary mean score
+can decay too quickly under these squarings. We use a second
+vector on which the new tests have expectation close to their
+largest possible value. In particular we do not assume the high
+score is attained on a state with the original marginals.
+
+\begin{theorem}\label{thm:amplify}
+There exist numerical $c_0,c_1,C>0$ such that for any state
+$\xi$ on $R Y_1\cdots Y_n$ with $n\ge2$,
+\[
+    \log\dim R\le c_0(\log n)^2,\qquad
+                      \max_i\log\dim Y_i\le n^{1/10},
+\]
+one has
+\begin{equation}\label{eq:amplify}
+       \frac1n\sum_{i=1}^n P(\xi_{R Y_i})
+                 \le j_1(Y_1\cdots Y_n\to R)_\xi+C n^{-c_1}.
+\end{equation}
+Here $P$ uses the simultaneous norm constraints of
+Section~\ref{sec:pptgroups}. Natural logarithms are used.
+\end{theorem}
+
+\begin{proof}
+We give the parameters to separate the different errors. It suffices
+to work with large $n$, $c_0=10^{-5}$, $c_1=10^{-4}$. Set
+\[
+ m_0=\lceil n^{0.1}\rceil,\quad l=2m_0,\quad
+ N=\lceil n^{0.060}\rceil,\quad
+ k=\lfloor0.003\log_2 n\rfloor,\quad
+ m_*=2Nl,\quad M=2^k m_* \le n^{0.18}.
+\]
+Use the history construction in Lemma~\ref{lem:pptgroups}
+with the list of sizes
+$\{1,m_0,l\}\cup\{2^j m_*:0\le j\le k\}$.
+Its sum is at most $C M$. The proof there gives
+$\mathbb E_h \max_m b_m^2\le C M^2n^{-0.9}$. Discard histories
+with some $b_m>n^{-0.15}$, of probability at most $C n^{-0.24}$.
+In each remaining conditional state $\tau$ we will show
+$q_0=|J|^{-1}\sum_{i\in J}P(\tau_{R Y_i})\le n^{-0.0001}$.
+This proves \eqref{eq:amplify} by the history estimate, using
+the same comparison to the original marginal of $R$.
+
+Assume instead $q_0>n^{-0.0001}$. The construction up to
+\eqref{eq:binstart} applies with $O(1+\log^2 n)$ spectral
+intervals in place of $O_D(\log n)$. It gives a reference block
+with projection $P_0$, dimension $d$, $\pi=P_0/d$ and
+$P_0\tau_R P_0\preceq2\pi$. It gives Hermitian contractions
+$A_V$ supported in this block on $R$ and on an ordered
+$l$-tuple $V$ of the receivers, also contractions under
+$\Gamma_R$. With $\overline A=\mathbb E_V A_V$ extended
+to all the registers, we have
+\begin{equation}\label{eq:amplifystart}
+       \tr\tau\overline A\ge n^{-0.0004},\qquad
+       p_0=\mathbb E_V\tr(\pi\ot\tau_V)A_V^2\le C n^{-0.1}.
+\end{equation}
+Indeed the first lower bound from that argument is at least
+$c(q_0/2-2/\sqrt n)^2/(1+\log n)^8-C M^2/n$.
+
+\subsection*{A new vector and its marginal bounds}
+Fix a purification $|\psi\rangle$ of $\tau$.
+For $|v\rangle=\overline A|\psi\rangle$ let $P'$ be the spectral
+projection in $P_0$ of $v_R=\tr_{\ne R}|v\rangle\langle v|$
+onto eigenvalues at most $n^{0.004}/d$. Define
+\[
+              |\chi\rangle=P'\overline A|\psi\rangle .
+\]
+We use its unnormalized marginals. They satisfy
+\begin{equation}\label{eq:champ}
+   \chi_R\preceq n^{0.004}\pi,\qquad
+               n^{-0.001}\le\|\chi\|^2\le1 .
+\end{equation}
+In fact the discarded rank is at most $d n^{-0.004}$. Replacing
+$\langle\psi|v\rangle$ by $\langle\psi|P'v\rangle$ therefore
+loses at most $\sqrt{2} n^{-0.002}$ by the marginal bound on
+$\tau_R$. This proves \eqref{eq:champ} by \eqref{eq:amplifystart}.
+
+For any tuple $U$ of at most $M$ receivers and any operator
+$D_U$ acting only on those receivers we also have
+\begin{equation}\label{eq:chiu}
+      \|D_U|\chi\rangle\|
+         \le \|D_U|\psi\rangle\|+ C M l\,\|D_U\|/n .
+\end{equation}
+Indeed the summands $P'A_V$ with $V$ disjoint from $U$ commute
+with $D_U$ and are contractions. The other summands have total
+sampling probability at most $C M l/n$. In particular these
+bounds do not require the second vector to be a substate of
+the first.
+
+\subsection*{Filtering with distinct tuples}
+Construct a family of Hermitian tests $B_U$ on $m_*$-tuples
+with both contraction bounds on the same reference block and
+\begin{align}
+ p&=\mathbb E_U\tr(\pi\ot\tau_U)B_U^2\le n^{-0.070},
+                                                        \label{eq:ampcost}\\
+ d_*&=\langle\chi|(\Id-\mathbb E_U B_U)|\chi\rangle
+                                  \le C n^{-0.024}.     \label{eq:ampscore}
+\end{align}
+Here and below $\Id$ on the reference block is its own identity
+$P_0$.
+
+Use a two-dimensional auxiliary register with basis $0,1$
+and put, on the reference block,
+\[
+   D_V=\begin{pmatrix}0&P'A_V\\ A_V P'&0\end{pmatrix},
+             \qquad D=\mathbb E_V D_V .
+\]
+Each $D_V$ is a Hermitian contraction, also after transposing
+the full reference including this auxiliary register. Indeed
+the off-diagonal entries after that transpose are the two
+adjoint products with $A_V^{\Gamma_R}$ and $(P')^{\mathsf T}$.
+Moreover $|0\rangle|\chi\rangle=D|1\rangle P_0|\psi\rangle$.
+
+Take $T=n^{0.012}$. A further auxiliary register has an
+orthonormal basis labelled by a finite uniform mesh of times
+$t\in[-T,T]$, with $|w\rangle$ their uniform superposition.
+Choose the mesh fine enough that
+$\langle w|\sum_t |t\rangle\langle t|\ot e^{itD}|w\rangle$
+differs from $\sin(TD)/(TD)$ in norm by at most $n^{-2}$.
+This follows from the Lipschitz bound one on the integrand.
+Give the auxiliary registers to the reference side. For each
+tuple $V$ use the controlled matrix
+\[
+    C_V=\sum_t |t\rangle\langle t|\ot
+              \frac{\Id+i(t/N)D_V}{\sqrt{1+(t/N)^2}} .
+\]
+It is contractive in both norms. Divide $U$ into $2N$ successive
+$l$-tuples. Use the first $N$ to form an ordered product $J_1$
+of the $C_V$ and the other $N$ an ordered product $J_2$.
+Let $B_U$ be the Hermitian part of the compression of
+\[
+             J_1^\dagger Q J_2,\qquad
+              Q=(\Id-|w\rangle\langle w|)\ot\Id ,
+\]
+onto $|w\rangle|0\rangle$. The ordinary norm is at most one.
+The transpose on the enlarged reference reverses the factors,
+since all receiver tuples are disjoint. Compression after
+transposition uses the conjugate auxiliary vector. This proves
+the second contraction bound as well. The auxiliary systems
+are only used to specify observables.
+
+To compute the mean, temporarily sample all the $l$-tuples
+independently. The cost in operator norm of changing this
+sampling law is $O(M^2/n)$ by the probability of any intersection.
+Even in the presence of intersections each ordinary norm is at
+most one. The expectation of each product $J_i$ has blocks
+\[
+       \left(\frac{\Id+i(t/N)D}{\sqrt{1+(t/N)^2}}\right)^N
+                =e^{itD}+O(T^2/N)
+\]
+in operator norm by a one-step Taylor bound and telescoping.
+The two products are independent. Consequently the mean test
+is within $C(M^2/n+T^2/N+n^{-2})$ in norm of the compression
+to the $0$ block of
+$\Id-(\sin(TD)/(TD))^2$.
+Since $\|D\sin(TD)/(TD)\|\le1/T$, \eqref{eq:ampscore} follows.
+
+For the cost use a purification of $\pi\ot\tau_J$ as input,
+including $|w\rangle|0\rangle$. On this input $Q$ gives zero.
+Thus for either $J_i$ we can bound $Q J_i$ by using $J_i-\Id$.
+Expand as a telescoping sum with the factors to the right of
+each changed factor set to identity. Each single change on this
+input has root mean square norm at most
+\[
+                   (T/N)\sqrt{p_0}+C T^2/N^2 .
+\]
+Indeed the $0$ block of $D_V^2$ is $P'A_V^2P'$ and taking
+the tracial reference expectation can only decrease the second
+moment under this compression. Each $V$ is marginally uniform,
+regardless of sampling without replacement. Use the triangle
+inequality in root mean square and the other product's
+contractivity. Taking both orders for the Hermitian part gives
+$p\le C(T^2p_0+T^4/N^2)\le n^{-0.070}$ for large $n$.
+This proves \eqref{eq:ampcost}.
+
+\subsection*{Repeated squaring on the new vector}
+Use the second-moment construction of \eqref{eq:pptren} on
+the current family $B_U$, with $\eta=n^{-0.020}$.
+Keep the original marginal $\tau$ for all costs and clippings.
+The two clipping operators $K_R,K_U$ of that construction satisfy
+\[
+ \|(\Id-K_R)\sqrt\pi\|_2^2\le\eta,\qquad
+     \mathbb E_U\|(\Id-K_U)\sqrt{\tau_U}\|_2^2\le\eta .
+\]
+By \eqref{eq:champ} and \eqref{eq:chiu}, the mean change of
+the expectation on $|\chi\rangle$ after this compression of
+the test is at most
+$C(n^{0.002}\sqrt\eta+ M l/n)\le C n^{-0.008}$.
+Let $d_j$ be its deficit before compression, defined as in
+\eqref{eq:ampscore} at step $j$. The expected Jordan product
+of two independently chosen compressed tests is the square
+of their mean. Since $\Id-H^2\preceq2(\Id-H)$ for Hermitian
+$H$, passing to disjoint tuples gives
+\[
+              d_{j+1}\le 2d_j+C n^{-0.008}+ C M^2/n .
+\]
+This bound does not divide by the squared norm of the new vector.
+The cost proof for \eqref{eq:pptren} used only the indicated
+marginals and the norm bounds. It still gives
+\[
+       p_{j+1}\le C(p_j/\eta)^2+C n^{-0.15}p_j/\eta
+                             \le n^{-0.025}p_j
+\]
+whenever $p_j\le n^{-0.070}$. A zero cost would force zero
+expectation on $\chi$ up to the error in \eqref{eq:chiu},
+as also follows from the final comparison below.
+
+After $k$ steps the deficit is at most $C n^{-0.005}$, whereas
+$p_k\le n^{-0.070-0.025 k}$. To bound the score from above,
+for each final tuple $U$ replace $\chi$ by
+\[
+   |\chi^{(U)}\rangle=
+       P'\mathbb E_V[\mathbf 1_{V\cap U=\varnothing} A_V]|\psi\rangle .
+\]
+The change is at most $C M l/n$ in norm. This vector has $U$
+marginal bounded above by $\tau_U$ since the applied contraction
+acts off $U$. Its joint marginal on the reference block and $U$
+is therefore at most $d^2\pi\ot\tau_U$ by pinching.
+Cauchy--Schwarz bounds the final mean score on $\chi$ by
+\[
+            d\sqrt{p_k}+C M l/n\le n^{-0.4}
+\]
+for large $n$, by the choice of $c_0$. This contradicts
+\eqref{eq:champ} and the deficit bound. This completes the proof.
+\end{proof}
+
+Consequently \eqref{eq:pptsteer} holds with the rank condition
+replaced by $\log\rank\Pi_a\le c_0(\log n)^2$ and with
+$C n^{-c_1}$ in place of $C_D n^{-c_D}$, decreasing $c_1$ if
+necessary. Indeed the reverse measurement and recovery proof of
+Corollary~\ref{cor:pptsteer} uses the dimension of $a$ only when
+invoking the receiver estimate.

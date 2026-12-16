@@ -1,0 +1,432 @@
+\section{A full-partition Markov estimate in two dimensions}\label{sec:interface}
+
+The following comparison has a polynomial boundary prefactor for
+arbitrary tripartitions of the square torus. In particular, the length
+scale in the exponent is at most singly exponential in $\beta J$.
+Here $|\partial A|$ counts nearest-neighbor lattice edges with exactly
+one endpoint in $A$, regardless of which terms of $H$ are nonzero.
+
+\begin{theorem}[Localized purification and conditional mutual information]
+\label{thm:interface}
+For any full partition $\Lambda_L=A\sqcup B\sqcup C$ with $A,C$ nonempty,
+let $r=\dist(A,C)$, $D=AB$, $b=1+\min(|\partial A|,|\partial C|)$
+and $\theta=\beta J$. There is an isometry $W:B\to BC\overline C$ such that
+\begin{align}
+ \bnorm{|\sqrt\rho\rangle-(\Id_{A\overline D}\ot W)
+                         |\sqrt{\rho_D}\rangle}
+     &\le \Delta,\label{eq:longiso}\\
+ I(A:C|B)_\rho&\le \Delta,\label{eq:longcmi}\\
+ I(A\overline A:C\overline C\,|\,\overline B)_{|\sqrt\rho\rangle}
+     &\le \Delta,\label{eq:longmirror}\\
+ \Delta&= C b^C\exp[-c r e^{-C\theta}].\nonumber
+\end{align}
+\end{theorem}
+
+The full-partition qualification is important. The proof allows no
+unassigned region traced out of the Gibbs state in \eqref{eq:longcmi}.
+For example, the theorem applies across a strip of length $L$ with buffer
+width $O(e^{C\theta}\log(L/\epsilon))$. It does not give a corresponding
+estimate across the two arcs of a thin annulus after the interior and
+exterior are discarded.
+
+\subhead{Outline}
+Cut on grid lines inside the buffer. Add the removed terms in a bounded
+number of rounds. Use a square-root flow whose Fourier kernels on both
+sides have doubly exponential tails. After truncation, each round on
+the nonunitary side is a product on disjoint patches with condition
+numbers at most $e^{C\theta h}$, where $h$ is the grid spacing. To control
+the truncation in \emph{relative} norm, we exploit the fact that an
+operator reaching many patches must traverse many disjoint collars.
+For related multiple-commutator estimates see \cite{MYLZ}.
+Finally, an analytic strip argument localizes the unitary in a polar
+decomposition away from $A$. This step controls the effect of right
+multiplication on the purification.
+
+\subsection{The grid and a comparison flow}
+
+Put $d=1+\theta$. It suffices to treat
+\begin{equation}\label{eq:wide}
+            h=\lfloor r/100\rfloor\ge e^{K d}\log(2b)
+\end{equation}
+for a sufficiently large constant $K=K(q,R)$. For smaller $r$, the
+bounds follow by increasing $C$ and reducing $c$ in the conclusion.
+Indeed the vector distance is at most two and both conditional mutual
+informations are at most $4\log(q)\min(|A|,|C|)\le C b^2$.
+The latter area estimate follows from
+$\min(|X|,|X^c|)\le C|\partial X|^2$ on the square torus.
+For a direct proof, the number of coordinate rows meeting both sets
+is at most $|\partial X|$, and likewise for columns. If either count
+is $L$ the bound follows. Otherwise there is a monochromatic row and
+column, of the same color. The opposite color occurs only at intersections
+of mixed rows and mixed columns.
+
+Divide each coordinate circle into intervals of integer lengths in
+$[h,2h]$. Suppose first $|\partial A|\le|\partial C|$.
+Let $Q$ be the union of boxes containing a site at distance at most
+$r/3$ from $A$. Otherwise take $Q^c$ to be the corresponding union for $C$.
+Every box has graph diameter at most $4h$. Write $Q=A B_1$,
+$Q^c=B_2 C$. All crossing terms for $Q|Q^c$ are within $O(R+1)$ of grid
+lines and at distance at least $r/4$ from $A$ and $C$ for large $h$.
+They are also within distance $2r$ of the smaller boundary used to
+define the cut, by following a shortest path back to its set.
+Thus the number of such terms and the number of grid boxes meeting their
+$h$-neighborhoods are both at most
+\begin{equation}\label{eq:Ngrid}
+          N=C_R b(1+h)^2.
+\end{equation}
+Here we used bounded participation at fixed range. Throughout we can
+enlarge $K$ in \eqref{eq:wide} to ensure
+$h\ge e^{K'd}\log(2N)$ for any required fixed $K'$.
+
+Use dimensionless Hamiltonians. Write $H_{\rm cut}$ for $\beta H$ with the
+crossing terms $v_X=\beta h_X$ removed. Assign each such term to the box
+containing a chosen site $z_X\in X$. Color the boxes in a bounded number
+$m$ of colors so boxes of the same color have disjoint $h/10$-neighborhoods.
+This is possible by bounded degree. For $j-1\le t\le j$ add the terms of
+color $j$ linearly, leaving all earlier colors in place. This gives
+$H_0=H_{\rm cut}$, $H_m=\beta H$, and on each open interval the derivative
+$V_t$ is the sum of the corresponding terms. All $H_t$ have local strength
+at most $\theta$.
+
+Set $S_t=e^{-H_t/2}$. For this section use the probability density
+$\mu(u)=c_0\exp(-\cosh u)$ on $\mathbb R$ and $\mu_1(u)=\mu(u+i/2)$.
+One has
+\[
+ \varphi(x)=\int\mu(u)e^{iux}\,\dd u,\qquad
+ \int\mu_1(u)e^{iux}\,\dd u=e^{x/2}\varphi(x).
+\]
+The contour shift is justified by
+$|\mu(u+iv)|=c_0\exp[-\cos(v)\cosh u]$ for $|v|\le1/2$.
+In particular both kernels have integral one.
+Replace the functions of \eqref{eq:sqrtflow} by
+\begin{equation}\label{eq:gauss}
+     a(x)=\frac{1-\varphi(x)}{x},\qquad
+     f(x)=\frac{1-e^{x/2}\varphi(x)}{x}.
+\end{equation}
+Put $A_t=a(\mathcal L_{H_t})(V_t)$ and $G_t=f(\mathcal L_{H_t})(V_t)$.
+The same divided differences give
+\[
+ S_t'+A_t S_t=S_t G_t,\qquad U_t S_t=S_0 T_t,\qquad
+ U_t'=U_t A_t,\quad T_t'=T_t G_t,\quad U_0=T_0=\Id .
+\]
+Here $A_t$ is anti-Hermitian because $a$ is real and odd. We allow
+$G_t$ to be non-Hermitian. The scalar identity is
+$(1-e^{x/2})/x+e^{x/2}a(x)=f(x)$.
+The two multipliers have the form
+\[
+       -i\int_{\mathbb R}\mu_j(u)\int_0^u e^{ivx}\,\dd v\,\dd u,
+                       \qquad \mu_0=\mu,\quad j=0,1.
+\]
+
+Let $A_{t,X},G_{t,X}$ be the contributions of $v_X$. Each has norm
+at most $C\norm{v_X}$ by this representation. Truncate each by the
+projection $\mathbb E_{z_X[l_0]}$ onto the ball of radius
+$l_0=\lfloor h/100\rfloor$ about $z_X$, using normalized partial trace
+over its complement. Write $U,T$ for the truncated propagators at time
+$m$. Both are supported on $B$, and $U$ is unitary. We will estimate
+$T_m^{-1}T-\Id$ without paying an exponential in the total cut length.
+
+\subsection{Conjugation by the truncated propagator}
+
+Let $\mathcal B$ be the list of grid boxes meeting the union of the
+truncation balls. Thus $|\mathcal B|\le N$. In any round the truncated
+$T$ evolution is a product of gates with disjoint supports. Each gate
+is assigned to a box and meets only boxes at bounded grid distance.
+It and its inverse have norms at most $e^{C\theta h}$, even for a
+partial round. Indeed, all crossing sites assigned to one box lie within
+$O_R(1)$ of its perimeter. The sum of the $\norm{v_X}$ assigned there
+is at most $C_R\theta h$. This is the use of two-dimensional geometry.
+
+For every subinterval propagator $T'$ of the truncated evolution, including
+its inverse or adjoint, it follows that
+\begin{equation}\label{eq:araki}
+                  \norm{T'O(T')^{-1}}\le e^{C_1\theta h k}\norm O
+\end{equation}
+if $O$ acts on at most $k$ of the boxes in $\mathcal B$ and arbitrarily
+on their joint exterior. At most $C k$ gates can meet this support
+in one round, and the number of incident boxes can increase by at most
+a constant factor per round. There are only $m=O(1)$ rounds. In
+particular for $k=0$ the conjugation is trivial.
+
+\subsection{Reaching multiple boxes}
+
+For one box $b'$ let $E_{b'}$ be normalized partial trace on that box,
+tensoring the identity back there. For $\mathcal J\subseteq\mathcal B$ put
+\[
+   \mathcal P_{\mathcal J}
+       =\prod_{b'\in\mathcal J}(\id-E_{b'})
+                   \prod_{b'\in\mathcal B\setminus\mathcal J}E_{b'}.
+\]
+These projections sum to the identity superoperator. They split an operator
+into pieces covered by \eqref{eq:araki} with $k=|\mathcal J|$.
+
+\begin{lemma}[Multiple disjoint collars]\label{lem:collars}
+Let $O$ be a contraction supported within fixed radius $R$ of a site $z$.
+Let $\tau_u$ be real-time evolution by a finite-range Hamiltonian of local
+strength at most $\theta$. For every fixed $M>0$ there is $C_M$ such that
+for $|u|\le e^{-C_M d}h$, $h\ge e^{C_M d}$, and $|\mathcal J|=k\ge0$,
+\begin{equation}\label{eq:multi}
+  \bnorm{\mathcal P_{\mathcal J}(\id-\mathbb E_{z[l_0]})\tau_u(O)}
+                      \le e^{-M d h (k+1)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For one support and a distance $l$, the finite-range commutator bound
+may use any spatial exponent $\lambda\ge1$ with time growth rate at most
+$C_R\theta e^{C_R\lambda}$. To see the dependence, in the iterated
+Lieb--Robinson inequality a path of $n$ overlapping interaction labels
+can advance at most $nR$. Multiplying the path weights by
+$e^{\lambda nR}$ costs an $e^{\lambda R}$ factor per step. The unweighted
+sum at each step is at most $C_R\theta$ by local strength, and the ordered
+integral gives $|u|^n/n!$. After summation over exterior sites for the
+partial-trace projection, use an initial exponent $2\lambda$ to retain
+$\lambda$ as in \eqref{eq:LR}. Thus at distances of any fixed positive
+fraction of $h$, rates $e^{-M' d h}$ for any fixed $M'$ are available
+by taking $\lambda=C M' d$ and then $C_M$ sufficiently large.
+This proves \eqref{eq:multi} for $k$ bounded by a sufficiently large
+numerical constant $k_0$, paying $2^k$ for the projections.
+
+For larger $k$ choose at least $k/C$ of the indicated boxes with
+disjoint collars of thickness $\lfloor h/5\rfloor$, separated from
+each other by more than $R$, all avoiding the support of $O$.
+One can do this by discarding a bounded number of boxes near $z$ and
+greedily taking an independent set in a bounded-degree graph of nearby boxes.
+Call the enlarged boxes $N_i$, their cores $b_i$.
+Split the Hamiltonian into $H^{(0)}+\sum_i V_i$ by removing the interactions
+between $N_i$ and its exterior. The unperturbed $H^{(0)}$ acts independently
+in the enlarged boxes and on the exterior. The interaction-picture
+generators $V_i(t)=e^{itH^{(0)}}V_i e^{-itH^{(0)}}$ therefore miss every other
+$N_j$. They also satisfy
+\[
+                      \norm{V_i(t)-E_{b_i}V_i(t)}\le e^{-M' d h}
+\]
+for any desired fixed $M'$ by increasing $C_M$.
+This is the single-collar estimate, summed over the $O_R(h)$ local terms
+on the boundary, at distance at least $h/5-O(R+1)$ from the core.
+
+Write $K(t)=e^{itH^{(0)}}e^{-it(H^{(0)}+\sum_i V_i)}$.
+Then $K'=-i\sum_i V_i(t)K$. Factor $K=K_0 K_1$ with $K_0$ solving the
+same equation using $E_{b_i}V_i(t)$ instead. The unitary $K_0$ acts off
+\emph{all} cores, and the generators for $K_1$ are the omitted terms
+conjugated by $K_0$. Each has norm at most $e^{-M'dh}$ and still misses
+every other core. The observable
+$K_0(u)^\dagger e^{iuH^{(0)}}O e^{-iuH^{(0)}}K_0(u)$ acts off all cores.
+Conjugating it by $K_1(u)$ gives the desired $\tau_u(O)$.
+In its ordered commutator expansion every selected label has to occur
+at least once for the product of $\id-E_{b_i}$ to survive. Summing over
+multiplicities costs at most
+\[
+                \prod_i\big(\exp(2|u|e^{-M'dh})-1\big)
+\]
+before the projection norms. Indeed the multinomial count cancels the
+ordered-integral factorial except for a factorial for each label.
+The partial-trace projections on arbitrary site sets commute with one
+another. Thus the extra projection $\id-\mathbb E_{z[l_0]}$ and all box
+projections cost at most $2^{k+1}$ in total. Take $M'$ large enough
+in terms of $M$ and the packing constant. This proves the bound also
+for negative times by reversing the interval.
+\end{proof}
+
+\subsection{Relative control of the truncated comparison}
+
+Write $G_t^0$ for the truncation of $G_t$. For any fixed $M>0$ and
+$K$ in \eqref{eq:wide} sufficiently large, the truncation error of one
+contribution to $G_t$, projected by $\mathcal P_{\mathcal J}$, has norm
+at most $C\norm{v_X}e^{-M d h(k+1)}$. Indeed for real evolution times
+of magnitude at most $e^{-C_M d}h$ use Lemma~\ref{lem:collars}, increasing
+$M$ slightly. In the integral the portion with $|u|>e^{-C_M d}h$ has
+total absolute weight including the inner integral at most
+$C\exp[-c\exp(e^{-C_M d}h)]$ by the choice of $\mu_j$. This beats
+$2^{k+1}e^{M d h(k+1)}$ in the denominator for all $k\le N$ by
+\eqref{eq:Ngrid} and \eqref{eq:wide}.
+
+Conjugate $G_t-G_t^0$ by any truncated propagator, its inverse or adjoint.
+There are at most $N$ original labels and at most $N^k$ sets of $k$
+boxes. Choose $M>C_1+2$ in \eqref{eq:araki}. The sum of conjugated norms
+is at most
+\[
+     C d N e^{-Mdh}\sum_{k\ge0}N^k e^{-(M-C_1)dh k}
+                      \le C e^{-d h}.
+\]
+This uses a fixed $M$ independent of $\theta$.
+
+For two right evolutions $F'=F G$ and $F_0'=F_0 G^0$ from identity,
+$F F_0^{-1}$ has right generator $F_0(G-G^0)F_0^{-1}$. Use this
+identity for the reversed generators $-G_{m-t}$ and $-G^0_{m-t}$,
+whose final propagators are $T_m^{-1}$ and $T^{-1}$. The bound just
+proved applies to all their subintervals. Integrating and using
+unitarity for the $U$ flow gives
+\begin{equation}\label{eq:relativeT}
+       \norm{U-U_m}+\norm{T_m^{-1}T-\Id}\le C e^{-d h}.
+\end{equation}
+For $U$ it suffices to use the same generator error without conjugation.
+The order in the relative estimate matters for the Hilbert--Schmidt
+error below.
+
+\subsection{Locality of the polar unitary}\label{sec:polar}
+
+Let $\sigma=S_0^2/\tr S_0^2$. In this subsection put
+$S=\sqrt{\sigma_D}$, and on $D$ define
+\[
+              \Omega=S T T^\dagger S,\qquad
+              S T=\sqrt\Omega\,Y=Y\sqrt{T^\dagger\sigma_D T}
+\]
+by polar decomposition. We prove
+\begin{equation}\label{eq:polar}
+       \inf_{Y_B\ {\rm unitary\ on}\ B}\norm{Y-\Id_A\ot Y_B}
+                       \le C b^C \exp[-c h e^{-C\theta}].
+\end{equation}
+The input $\sigma_D=\sigma_{AB_1}\ot\sigma_{B_2}$ may have a complicated
+second factor. Its first factor is exactly Gibbs for the Hamiltonian
+on $A B_1$.
+
+For a single-site contraction $P$ at any site $z$ of $A$, let
+$\alpha_t(P)=\sigma_D^{it}P\sigma_D^{-it}$. This is a local real-time
+evolution in $A B_1$. For $|t|\le t_*=e^{-C_2 d}h$,
+\begin{equation}
+ \bnorm{T^\dagger\alpha_t(P)T^{-\dagger}-\alpha_t(P)}
+ +\bnorm{T^{-1}\alpha_t(P)T-\alpha_t(P)}
+        \le C e^{-d h}.\label{eq:realT}
+\end{equation}
+Indeed the approximation $\mathbb E_{z[l_0]}\alpha_t(P)$ commutes with
+$T$ and $T^\dagger$. The remainder has the multiple-box estimates
+\eqref{eq:multi} under the local Hamiltonian on $Q$ extended by zero
+outside. Use \eqref{eq:araki} and sum over box sets as in the preceding
+subsection. Choose $C_2$ sufficiently large for the required value of $M$.
+Here $T^{-\dagger}$ denotes $(T^\dagger)^{-1}$.
+
+\subhead{Analytic step}
+Consider the entire matrix function
+\[
+          F(z')=\Omega^{-iz'}\sigma_D^{iz'}P\sigma_D^{-iz'}\Omega^{iz'}.
+\]
+It satisfies $F(0)=P$, and on the two edges of a horizontal strip,
+\begin{align}
+ F(t+i/2)&=\Omega^{-it}Y T^\dagger\alpha_t(P)T^{-\dagger}
+                        Y^\dagger\Omega^{it},\nonumber\\
+ F(t-i/2)&=\Omega^{-it}Y T^{-1}\alpha_t(P)T
+                        Y^\dagger\Omega^{it}.\label{eq:jump}
+\end{align}
+For example $\sqrt\Omega S^{-1}=Y T^\dagger$ and
+$\Omega^{-1/2} S=Y T^{-1}$ by the polar decomposition.
+In particular $F(i/2)=Y P Y^\dagger$ since $P$ commutes with $T$.
+Let
+\[
+          D_0=1+\log(\norm T\norm{T^{-1}})\le C d N .
+\]
+The last bound follows by integrating the total generator norm.
+The three-lines inequality applied to scalar matrix elements gives
+$\norm{F(z')}\le e^{D_0}$ everywhere in $|\operatorname{Im} z'|\le1/2$
+by \eqref{eq:jump}. Boundedness on this strip before using three-lines
+follows in each finite system from positivity and invertibility. Also,
+the jump across the two edges is bounded by $C d e^{D_0}|t|$ for every
+real $t$, since the conjugations agree on $P$ and
+$\norm{\alpha_t(P)-P}\le2\theta|t|$ by the local strength bound.
+
+Suppose that on $|t|\le t_0$ the two edge values have norm at most two
+and their difference has norm at most $\delta\le 1/2$. Assume
+$t_0\ge C\log(2D_0)$ for a sufficiently large absolute $C$. On the
+rectangle with vertical sides at $\pm t_0$ apply the maximum principle to
+the logarithm of the absolute value of each scalar matrix element between
+unit vectors. A harmonic majorant is
+\[
+       \log 2 + C' D_0
+             \frac{\cosh(\pi\,\operatorname{Re}z'/2)}
+                  {\cosh(\pi t_0/2)}\cos(\pi\,\operatorname{Im}z'/2).
+\]
+It follows that $\norm{F(z')}\le3$ on the narrower rectangle
+$|\operatorname{Re}z'|\le t_0/2$, $|\operatorname{Im}z'|\le1/2$.
+
+For $z'=i(1/2-\eta)$, $0<\eta<1/4$, integrate around the boundary of the
+narrower rectangle to obtain
+\[
+ F(z')-F(0)=\frac1{2i}\oint
+    [\coth(\pi(u-z'))-\coth(\pi u)]F(u)\,\dd u .
+\]
+The residues are the displayed values. On the vertical sides the
+kernel difference is $O(e^{-\pi t_0})$. By imaginary period $i$ its
+two horizontal values agree, so they multiply just the jump in
+\eqref{eq:jump}. On either horizontal side the kernel is bounded by
+$C/|t|$ for $0<|t|\le1$ and by $Ce^{-2\pi|t|}$ for $|t|>1$, uniformly
+in $\eta$. Integrate against $\min(\delta,Cd e^{D_0}|t|)$ and take
+$\eta\downarrow0$ using continuity of $F$. This proves
+\begin{equation}\label{eq:periodic}
+ \norm{Y P Y^\dagger-P}\le
+ C e^{-\pi t_0}+C\delta\big(1+D_0+\log(d/\delta)\big).
+\end{equation}
+
+\subhead{Summation over sites}
+The choices $t_0=t_*$ and $\delta=C e^{-d h}$ satisfy the hypotheses
+by \eqref{eq:wide} and \eqref{eq:realT}. To sum over all sites of $A$
+without a volume dependence, also use the following bound. Let $Z$ be
+the union of the truncation balls and $l=\dist(z,Z)$, taking $T=\Id$
+and $Y=\Id$ directly if $Z$ is empty. For $l\ge C(D_0+d\log(2D_0)+dh)$,
+approximate $\alpha_t(P)$ on the ball of radius $\lfloor l/2\rfloor$
+by ordinary Lieb--Robinson. Its error is at most $C e^{-c l}$ for
+$|t|\le c' l/d$. It commutes there with $T$ after approximation.
+Paying $e^{D_0}$ for conjugation leaves the two edge values of norm at
+most two, with jump at most $e^{-c''l}$ for large enough threshold
+constant. Thus \eqref{eq:periodic} applies to these sites also with
+$t_0=c'l/d$, $\delta=e^{-c''l}$.
+
+There are at most $C N(1+h+l)^2$ sites within distance $l$ of $Z$.
+Below the last threshold the number of sites is polynomial in $N,h,d$.
+Beyond it the second estimate sums to at most a polynomial in $N,h,d$
+times $e^{-c h}$ by geometric summation. The total bound is therefore
+at most
+\[
+            \poly(N,h,d)\exp[-c h e^{-C d}]
+                 \le C b^C \exp[-c' h e^{-C'\theta}].
+\]
+For the last inequality enlarge $K$ in \eqref{eq:wide} so the exponent
+absorbs any fixed multiple of $\log(dh)$. Average successively over the
+on-site unitary groups in $A$, with the errors adding by contractivity.
+This gives $\Id_A\ot Z_B$ within the stated error of $Y$. When the error
+is small, take the unitary polar part of $Z_B$, increasing the error by
+at most a factor two by singular-value perturbation. The trivial bound
+two covers larger errors. This proves \eqref{eq:polar}.
+
+\subsection{Assembling the isometry}
+
+By \eqref{eq:relativeT} the normalized vectorization of
+$U^\dagger\sqrt\sigma\,T$ is within $C e^{-d h}$ of $|\sqrt\rho\rangle$.
+Indeed before normalizing, replace $T_m$ by $T_m(\Id+E)$ with
+$\norm E$ small and use the Hilbert--Schmidt norm relative to
+$\norm{\sqrt\sigma T_m}_2$. The change of $U$ costs at most its
+operator-norm error.
+
+Let $W_0:B\to BC\overline C$ be the isometry defined at the end of
+Lemma~\ref{lem:isom}, now using $\sigma=\sigma_{AB_1}\ot\sigma_{B_2 C}$.
+It acts identically on $B_1$ and uses the marginal of $\sigma_{B_2 C}$
+to extend $B_2$. Then, as vectors,
+\[
+ |\sqrt\sigma\,T\rangle=(\Id\ot W_0)|S T\rangle,\qquad
+ \frac{|S T\rangle}{\norm{S T}_2}
+       =(Y\ot\Id_{\overline D})|\sqrt{\widehat\rho_D}\rangle,
+ \qquad
+ \widehat\rho_D=\frac{T^\dagger\sigma_D T}{\tr T^\dagger\sigma_D T}.
+\]
+The first equality holds since $T$ acts by right multiplication on
+$D$, or equivalently on its copy. The reduced state on $\overline D$
+of the approximating vector is $\widehat\rho_D^{\mathsf T}$,
+whereas that of the exact vector is $\rho_D^{\mathsf T}$.
+Their trace distance is bounded by the vector error. The inequality
+$\norm{\sqrt X-\sqrt Y}_2^2\le\norm{X-Y}_1$ for positive matrices
+therefore allows replacing $\widehat\rho_D$ by $\rho_D$ at the cost of a
+square root of twice that error. Finally use \eqref{eq:polar}. The
+isometry in \eqref{eq:longiso} is $U^\dagger W_0 Y_B$, since $U$ acts
+only in $B$. All errors have the claimed form since $h=\lfloor r/100\rfloor$.
+
+For \eqref{eq:longmirror} use $I(a:c|\overline B)=2 S(a|\overline B)$
+as in \eqref{eq:mirrorcmi}. For \eqref{eq:longcmi}, purity gives
+$I(A:C\overline C|B)=S(A|B)+S(A|\overline D)$ in the full vector. The
+first entropy is that of $\rho_D$. The second is within the conditional
+entropy continuity error of its value in $|\sqrt{\rho_D}\rangle$ by
+the isometry, and the two reference values sum to zero by purity.
+Discarding $\overline C$ cannot increase this conditional mutual information.
+In both arguments exchange $A,C$ if needed, using the corresponding
+isometry, so that $|A|=\min(|A|,|C|)\le C b^2$.
+Conditional entropy continuity \cite{Winter} then costs at most
+$C(1+b^2)\sqrt{\eta}$ when the vector error is $\eta\le1$, independently
+of the size of the conditioning system. This proves the theorem.
+\hfill$\square$

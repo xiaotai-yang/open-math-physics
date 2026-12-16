@@ -1,0 +1,189 @@
+\section{A quantitative form of one-sided local broadcasting}
+\label{sec:broadcast}
+
+The next ingredient turns simultaneous recovery from two disjoint
+regions into an approximation by a measurement followed by a state
+preparation. The error pays only for the logarithms of the dimensions.
+We give the information-theoretic argument first. It will be combined
+with the strip estimates in Section~\ref{sec:stable}.
+
+For a state $\xi_{RY}$ call a channel $\cB:Y\to Y_1 Y_2$ a
+broadcast of error $\eta$ if $Y_1,Y_2$ are copies of $Y$ and
+\[
+          \big\|((\id\ot\cB)\xi)_{RY_i}-\xi_{RY}\big\|_1
+                                      \le\eta,\qquad i=1,2 .
+\]
+Only the designated input with its reference is tested. There need
+not be independent copies in the output. For the exact one-sided
+local broadcasting problem see \cite{Broadcast}.
+\begin{theorem}[From broadcasting to a classical record]
+\label{thm:broadcast}
+Suppose a broadcast of error $0\le\eta\le1$ exists. Set
+$d=1+\log\dim R+\log\dim Y$. There are a POVM $\{M_h\}$ on $Y$
+and states $\gamma_h$ on $Y$ such that
+\begin{equation}\label{eq:broadEB}
+ \left\|\xi_{RY}-\sum_h\tr_Y[(\Id\ot M_h)\xi_{RY}]
+                                      \ot\gamma_h\right\|_1
+                                      \le C d\,\eta^{1/64}.
+\end{equation}
+The right side of the approximation is the output of an
+entanglement-breaking channel on $Y$. In particular one can obtain
+a classical label by measuring $Y$ with loss of mutual information
+at most $C d^2\eta^{1/128}$.
+\end{theorem}
+
+The conclusion about mutual information follows by continuity
+\cite{Winter} and data processing. The proof of the approximation
+will use the purifying copy of $R$. A measurement producing a
+classical signal about $R$ together with its copy need not itself
+reveal a comparable signal about $R$. We use the copy to choose
+measurements, and the actual record will come entirely from the
+broadcast outputs.
+
+\subsection{A pure-state estimate}
+
+Consider a pure state on $X Y_1\cdots Y_n V$, where $n\ge2$.
+Write $Y_* =Y_1\cdots Y_n$. Suppose
+\begin{equation}\label{eq:redundant}
+           I(X:Y_*)=S(X),\qquad I(X:Y_i)\ge S(X)-b
+                             \quad(1\le i\le n).
+\end{equation}
+There is a measurement of $Y_1,\ldots,Y_{n-1}$ in this order,
+each choice allowed to depend on the previous results, giving a
+record $h$ with
+\begin{equation}\label{eq:purifyX}
+ \mathbb E_h(1-\tr(\rho_X^h)^2)
+                \le C\left(\sqrt b+\sqrt{\frac{\log\dim Y_n}{n-1}}\right).
+\end{equation}
+
+\begin{proof}
+Use rank-one measurements to keep the conditional vector pure.
+At step $i<n$, condition on the previous record, also denoted $h$.
+Write $T=Y_i\cdots Y_n$ for the remaining outputs.
+For every remaining $Y_j$,
+\begin{align}
+       \mathbb E_h I(X:T\setminus Y_j\mid Y_j)_h&\le b,
+              \label{eq:remainI}\\
+       \mathbb E_h S(X|Y_j)_h&\le b.\label{eq:remainS}
+\end{align}
+Here a set difference of registers denotes the other tensor factors.
+For the first bound use
+$I(X:h T)\le I(X:Y_*)$ and $I(X:hY_j)\ge I(X:Y_j)$,
+where the latter unconditioned marginal is unchanged.
+For the second use $S(X|hY_j)\le S(X|Y_j)$ and
+\eqref{eq:redundant}. These are average estimates for an arbitrary
+preceding measurement procedure.
+
+We also have
+\begin{equation}\label{eq:remainV}
+                   \mathbb E_h I(X:V|Y_n)_h\le3b.
+\end{equation}
+Indeed, in each pure conditional state
+\[
+       I(X:V|Y_n)=S(X|T)+S(X|Y_n)+I(X:Y_n|V).
+\]
+The last term equals $I(X:Y_n|T\setminus Y_n)$ by duality.
+As $T\setminus Y_n$ contains $Y_i$, its mean is at most $b$ by
+\eqref{eq:remainI} and the chain rule. The other two means are
+bounded above by $b$ each by \eqref{eq:remainS} and strong
+subadditivity. No pointwise bound on a possibly negative conditional
+entropy is needed.
+
+For the current history put $s_h=1-\tr(\rho_X^h)^2$.
+By \eqref{eq:noclon} there is a measurement on $X$ with classical
+output $B$ for which the trace-norm distance to product with either
+$T$ or $V$ is at least $c s_h$. Indeed each squared trace distance
+is at most twice the trace distance. We claim that the same measurement
+has distance to product with $Y_n$ at least
+\begin{equation}\label{eq:hypothetical}
+    c s_h-C\sqrt{I(X:T\setminus Y_n|Y_n)_h}
+                -C\sqrt{I(X:V|Y_n)_h}.
+\end{equation}
+In the first case use recovery of $T$ from $Y_n$ with reference
+$X$, and in the second recovery of $Y_n V$ from $Y_n$ with the
+same reference, followed by discarding $Y_n$. The trace-norm
+errors are at most a constant times the square roots indicated
+\cite{FR}. Distance to product cannot increase under such channels,
+and changes by at most three times the trace-norm error.
+
+The measurement on $X$ is hypothetical. To obtain a record,
+use recovery from $Y_i$ to $X Y_i$ with reference $Y_n$, and
+perform that measurement on the recovered $X$. This is a POVM
+on $Y_i$ and produces a record $Z$ whose distance to product
+with $Y_n$ is bounded below by \eqref{eq:hypothetical} minus
+$C\sqrt{I(X:Y_n|Y_i)_h}$. Refine to rank one, which cannot
+decrease the distance. Denote the refined record also by $Z$.
+Pinsker's inequality, \eqref{eq:remainI}, \eqref{eq:remainV}
+and Cauchy--Schwarz give
+\[
+                  \mathbb E_h s_h\le
+                   C\sqrt{I(Z:Y_n|h)}+C\sqrt b .
+\]
+The information terms, before taking square roots, sum over
+steps to at most $\log\dim Y_n$. The expected $s_h$ can only
+decrease when more records are obtained, by convexity of purity.
+Averaging the last bound over the $n-1$ steps proves
+\eqref{eq:purifyX}.
+\end{proof}
+
+\subsection{Obtaining the pure state from the broadcast}
+
+\begin{proof}[Proof of Theorem~\ref{thm:broadcast}]
+Iterate the broadcast on one continuing output, keeping the other
+at each step. Write $\tau_{R Y_*}$ for the resulting state with
+$n$ outputs. Each $R Y_i$ is within trace norm $n\eta$ of $\xi$ by
+contractivity. Consequently, for $n\eta\le1$,
+\begin{equation}\label{eq:dropbroadcast}
+    I(R:Y_*\setminus Y_i|Y_i)_\tau
+              \le I(R:Y)_\xi-I(R:Y_i)_\tau\le C d\sqrt{n\eta},
+\end{equation}
+using conditional entropy continuity on $R$ \cite{Winter}.
+
+Apply Lemma~\ref{lem:twoRot} in its integrated form with $B=Y_i$
+and $C$ there denoting all other outputs. One common $u$ exists
+such that the vector $|\tau^{1/2+iu}\rangle$ can be obtained
+from $|\tau_{R Y_i}^{1/2+iu}\rangle$ within vector error
+\[
+                 a=C\big(n d\sqrt{n\eta}\big)^{1/2}
+\]
+by an isometry on $Y_i$, and also within that error by an isometry
+on $\overline Y_i$, for every $i$. To see this sum the integrated
+squared errors over the choices and use \eqref{eq:dropbroadcast}.
+Put $X=R\overline R$ and $V=\overline{Y_*}$.
+The two isometries show that the $X Y_*$ marginal can be recovered
+from its own $X Y_i$ marginal by a channel on $Y_i$, up to trace
+norm $C a$. Indeed the mirror isometry leaves $X Y_i$ unchanged
+and one then uses the physical isometry as in Section~\ref{sec:reflect}.
+Thus
+\[
+          I(X:Y_*)-I(X:Y_i)\le b=C d\sqrt a
+\]
+by continuity on $X$ and data processing, with the trivial bound
+if $a\ge1$. Moreover $S(Y_*)=S(V)$ because the two full marginals
+of the power vector are $\tau$ and its transpose.
+Hence $I(X:Y_*)=S(X)$ exactly.
+
+Apply \eqref{eq:purifyX}. For any joint state whose $X$ marginal
+has purity at least $1-s$, its trace-norm distance to the product
+of its marginals is at most $C\sqrt s$. Indeed project a purification
+onto the largest eigenvector on $X$, of probability at least $1-s$,
+and compare both marginals after projection. Discarding $\overline R$
+and using Jensen's inequality, the actual measurement on the physical
+$Y_1,\ldots,Y_{n-1}$ therefore gives
+\[
+     \mathbb E_h\|\tau^h_{R Y_n}-\tau^h_R\ot\tau^h_{Y_n}\|_1
+           \le C\left(b^{1/4}+(d/(n-1))^{1/4}\right).
+\]
+Composition of the broadcast steps and this measurement, discarding
+all but the record, is a measurement $\{M_h\}$ on the original
+$Y$. Use $\gamma_h=\tau^h_{Y_n}$, and include $n\eta$ for the
+change of the original marginal. For small positive $\eta$
+take $n=\lceil\eta^{-1/16}\rceil$. In particular
+$b^{1/4}\le C d^{5/16} n^{3/32}\eta^{1/32}$,
+and the resulting error is at most that in \eqref{eq:broadEB}.
+Use a trivial estimate for larger $\eta$. For $\eta=0$ pass
+to the limit, using compactness of the entanglement-breaking
+channels. This follows from the compactness of separable Choi
+matrices with the prescribed marginal, or directly by a finite
+convex hull argument.
+\end{proof}

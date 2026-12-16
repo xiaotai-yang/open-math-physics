@@ -4,13 +4,13 @@ Anyone with a GitHub account can participate. No invitation or AI subscription r
 
 ## Pick the smallest useful step
 
-1. Choose an [equivalence cell](equivalences/README.md) or [mixing regime](mixing-times/README.md). Search existing discussions, issues and pull requests for the claim or model.
+1. Choose an [equivalence cell](equivalences/README.md), [mixing regime](mixing-times/README.md), [area-law claim](thermal-area-law/README.md) or [2D circuit question](2d-gibbs/README.md). Search existing discussions, issues and pull requests for the claim or model.
 2. Post short observations in [Discussions](https://github.com/xiaotai-yang/open-math-physics/discussions). For a precise flaw or task, [open an issue](https://github.com/xiaotai-yang/open-math-physics/issues/new/choose). Include the exact equation or claim. There is no need to reserve a problem.
 3. Read your submission before posting. Share only work you are entitled to publish. Credit prior work, including earlier attempts you build on. Keep personal details, private correspondence, chat logs and account information out of submissions.
 
 ## Publish a new note without review
 
-1. Choose [equivalence notes](equivalences/notes/) or [mixing notes](mixing-times/notes/). Use **Add file → Create new file** on GitHub, or work in [your fork](https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project).
+1. Choose [equivalence notes](equivalences/notes/), [mixing notes](mixing-times/notes/), [area-law notes](thermal-area-law/notes/) or [2D Gibbs notes](2d-gibbs/notes/). Use **Add file → Create new file** on GitHub, or work in [your fork](https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project).
 2. Add a new Markdown file directly in that folder. For example, use `mixing-times/notes/critical-dilution-check.md`. Start the filename with a lowercase English letter or digit and use lowercase English letters, digits and hyphens before `.md`. Use the template below.
 3. Open a ready-for-review pull request against `main`. Include only **new notes**. The directory lists them automatically, so leave the README unchanged.
 4. As the pull request author, post a new conversation comment containing exactly `/merge`. The [publishing workflow](.github/workflows/publish-notes.yml) checks the changed paths and file types, then squash-merges the checked revision. It does not evaluate the mathematics or require a reviewer.

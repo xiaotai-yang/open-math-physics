@@ -1,0 +1,247 @@
+\section{Reversal without the measurement outcomes}\label{sec:erasegrid}
+
+We now discard the whole grid, including every classical label.
+We use the same preassigned change of coordinates $U_F$ near
+the grid. The remaining data form a single marginal on the
+complement. We account for the environment of every channel
+by reserving physical sites which are restored as thermal
+squares at the end.
+
+Take fixed $q,R,\theta$ and $k$ as in Section~\ref{sec:measuregrid},
+$0<\epsilon<1/4$, $E=\log(L/\epsilon)$ and
+$m=m_*=E^{2+o(1)}$ as in \eqref{eq:tinyscales}. Use the same grid
+$F$ with spacings between $2000m$ and $4000m$ in both directions,
+or just one of the two families of parallel strips. Assume that
+$E$ is sufficiently large and $L\ge 20000m$, increasing fixed
+constants if necessary. A site not used in the specified input
+is initialized to zero.
+
+\begin{theorem}[An unconditioned input on disjoint regions]
+\label{thm:erasegrid}
+There is a set $P_*$ of squares at distance at least $80m$ from $F$,
+with total area
+\[
+                |P_*|\le C\,\frac{L^2}{m}(\log\log E)^{1/4},
+\]
+and a distribution of unitary circuits $W$ of depth $\exp(o(E))$
+on the original lattice such that, with $D=\Lambda_L\setminus(F\cup P_*)$,
+\begin{equation}\label{eq:erasegrid}
+ \frac12\left\|\rho-
+        \mathbb E_W W\left[(U_F\rho U_F^\dagger)_D
+             \otimes |0\rangle\langle0|_{F\cup P_*}^{\otimes |F\cup P_*|}
+                      \right]W^\dagger\right\|_1\le\epsilon .
+\end{equation}
+In the blank-state notation the tensor power refers to the
+one-site zero vector on the indicated set. In particular
+\[
+ D_{\epsilon+\eta}(\rho)\le
+       \widetilde D_\eta((U_F\rho U_F^\dagger)_D)+\exp(o(E))
+                         \qquad(\epsilon+\eta<1).
+\]
+The tilde allows the whole lattice and requires the stated blanks
+at the output of the input preparation. The choices of $P_*$ are
+independent of the interactions. There are no extra output registers
+or final partial traces in the circuits.
+\end{theorem}
+
+For widths at least $R$, the Hamiltonian restricted to $G=F^c$
+has no interaction between different regions. With both families
+these regions are rectangles of diameter $O(m)$. With one family
+they are strips running around the torus. The joint input can
+still be correlated across these regions. Also, $U_F$ can act
+on both sides of a removed strip. For the theorem we use the
+marginal \emph{after} this basis change.
+
+\subsection{Absorbing a quantum record in a thermal square}
+
+Keep $s,a$ of \eqref{eq:scalescode} for the restoration of a square.
+The constants used for these squares may be chosen independently
+of the grid construction. Write $A^0$ for the square of side
+$a-4s$, $A$ for the one of side $a$ and $B=A\setminus A^0$.
+Let $P\subset A^0$ be any set of at most $\lfloor as\rfloor$
+sites. Instead of requiring all the sites of $A^0$ to start at zero,
+we may allow an \emph{arbitrary} state on $P$, including arbitrary
+entanglement with the exterior, keeping just $A^0\setminus P$
+at zero. The restoration still uses a mixture of unitaries with
+the same depth. Its averaged action depends only on the input
+marginal off $A^0$. It still restores the correct single-square
+thermal input to the accuracy of Theorem~\ref{thm:fastrestore}.
+
+Indeed twirl the sites of $P$ by independent Weyl unitaries,
+leaving their maximally mixed state in product with the
+exterior after averaging. In \eqref{eq:physchannel}--\eqref{eq:simulateGamma}
+apply Theorem~\ref{thm:encode} with input register $B P$ in place
+of $B$. Its size is $O(as)$, and the physical output rim and the
+isolated thermal square have not changed. The unitary $U$ before
+twirling $B$ misses $P$. The new input to the isometry calculation
+is exactly $\tau_{BP}\otimes X$ and the reference operator for the
+Gram matrix is $\Id_{BP}\otimes W$ in \eqref{eq:gramclose}.
+The block and polar steps have the same bounds, including with a
+reference. The added input occupies $o(a^2)$ sites and can first
+be routed into the input register of the code. The other
+work sites and the compressed output still occupy $o(a^2)$ sites.
+Decompression yields the full square. For disjoint restoration
+neighborhoods, twirl all the used $P$'s first and apply the same
+contractivity argument as for \eqref{eq:fastrestore}.
+This implements the effect of forgetting records on the stated
+input by classical randomization and the restoration unitaries.
+No record is erased by a unitary acting on that register alone.
+
+\subsection{Local isometries for a partial trace}
+
+Use $\omega,\xi=U_F\omega U_F^\dagger$ and the fixed schedules of
+Section~\ref{sec:measuregrid}. For $S\subseteq F$ write
+$\mathcal N_S=\tr_S$, $\mu_S=\mathcal N_S(\xi)$, and let
+$P_i$ append an unnormalized pair
+$\sum_j|j\rangle_i|j\rangle_{i'}$ at a missing site and a new
+record of dimension $q$. For $i\notin S$ the isometry
+\begin{equation}\label{eq:eraseJ}
+      J_{i\mid S}=(\mu_S^{1/2}\otimes\Id_{i'})P_i
+                                  \mu_{S\cup\{i\}}^{-1/2}
+\end{equation}
+returns $\mu_{S\cup\{i\}}$ to $\mu_S$ on forgetting its record.
+It is defined with the ordinary unrotated square root.
+Identities on record systems are implicit below.
+
+Order the traces by the colors of Section~\ref{sec:measuregrid},
+and set $I$ to be the earlier sites at the step $i$,
+$I_0=I\cap i[30m]$. Let $J_b$ use just the marginal on $i[20m]$
+after tracing the earlier sites in that ball. By
+\eqref{eq:allmeascmi} in the version with traces we have, at
+both $S=I,I_0$,
+\begin{equation}\label{eq:erasecommon}
+          \|(J_{i\mid S}-J_b)\sqrt{\mu_{S\cup\{i\}}}\|_2^2
+                                                  \le e^{-D_1h}
+\end{equation}
+with any required fixed $D_1$. The nearby marginal is identical
+for the two histories by trace preservation. To justify the
+estimate, the grid result in Section~\ref{sec:adaptive} allows
+arbitrary channels on these sites. For the isometry version of
+\eqref{eq:localrotate}, right multiply the first matrix comparison
+there by the column $P_i$, which preserves the Hilbert--Schmidt
+norm. Apply the second comparison to the marginal after
+$\tr_i$, with a trivial new left end, and left multiply by the
+near isometry. In this case the second comparison is an equality
+with zero error. The same triangle inequality and the derivative
+bound in the proof of \eqref{eq:commonJ}, now with just one
+column and no classical sum, give \eqref{eq:erasecommon}.
+
+Use the patch $Q$ of \eqref{eq:locmeas} and disconnect it.
+For $J_Q$ given by \eqref{eq:eraseJ} on this patch with $S=I_0$,
+\begin{equation}\label{eq:eraseloc}
+                     \|J_Q-J_{i\mid I_0}\|\le e^{-M E}.
+\end{equation}
+Indeed the composition formula now reads
+\[
+ J_{i\mid I_0}= (J_{\mathcal N_{I_0}}(\xi)^\dagger\otimes\Id_{i'})
+                              J_{\mathcal N_{I_0\cup\{i\}}}(\xi)
+\]
+with the old records identified. The cancellation of $U_{\rm out}$
+in the proof of \eqref{eq:locmeas} applies to the two trace maps
+as to a single Kraus operator, since $U_{\rm out}$ misses the
+operated sites. The path lemma applies to the whole row of
+Kraus matrices. The missing sites $P=(I\setminus I_0)\cap Q$
+are again set to zero. Bound \eqref{eq:missing} follows from the
+identical ratio estimate followed by the positive map
+$\tr_{I_0\cup\{i\}}$. Its use in \eqref{eq:erasecommon} for $I_0$,
+then \eqref{eq:eraseloc}, and finally \eqref{eq:erasecommon}
+for $I$ proves a vector error $O(e^{-ME})$ on the actual input
+with the missing sites blank, increasing $D_1$ as before.
+In this case taking the needed marginal outside $Q$ and on $P$
+is a direct partial trace and there is no summation over outcomes.
+The vector error is the Hilbert--Schmidt norm weighted by the
+square root of that input, so it holds with every purification.
+
+\subsection{Synthesis including the record}
+
+For $S=I_0,I_0\cup\{i\}$ let $P_S^0$ append the product of
+\emph{normalized} maximally entangled pairs on $S$ and the
+matching record sites. On $Q$ let $\mathcal Y_S$ be the
+column polar isometry of
+\[
+        (V_F^\dagger V_G^\dagger S_{\mathcal G} U_G
+                    \otimes\Id_{S'}) P_S^0 .
+\]
+The normalization of the input pairs cancels from the polar
+isometry. As a result $J_Q=(\mathcal Y_{I_0}^\dagger\otimes
+\Id_{i'})\mathcal Y_{I_0\cup\{i\}}$. In detail the Gram matrix of
+the displayed column is proportional to the marginal obtained by
+tracing $S$. Multiplying the two polar expressions leaves the
+square root of the first marginal times the pair column times the
+inverse square root of the second, with the unnormalized pair in
+\eqref{eq:eraseJ}.
+
+Exactly the penultimate-stage comparison in
+Section~\ref{sec:measuregrid} reduces each column polar isometry
+to that of
+\begin{equation}\label{eq:erasepolar}
+                  (V_F^\dagger\otimes\Id_{S'})P_S^0 e^{-H_G/2},
+\end{equation}
+with $H_G$ acting trivially on all grid sites. The relative error
+bound and the dimension factor in \eqref{eq:polarlip} allow
+these record sites since the log dimension on $Q$ is polynomial
+in $E$. Apply Theorem~\ref{thm:linepolar} with the appended pairs
+as the fixed states. More explicitly, group the newly added
+physical site and its record as one local factor of dimension
+$q^2$, on which every generator of $V_F^\dagger$ acts by
+identity on the extra factor. Its local starting isometry
+prepares the fixed pair. The conjugation formulas involve
+only the smaller-space Hamiltonian, acting off the pairs, so
+the estimates of that theorem hold with the same costs.
+Every split in the recursion keeps the two members together.
+The old $|I_0|=O(m)$ record sites are temporary. Use the two
+blocks in the indicated order and the isometry conversion of
+Lemma~\ref{lem:block}. All temporary sites return to zero to
+the prescribed vector accuracy. In addition to these sites one
+new site $i'$ remains as the output of the isometry. In particular
+the cost per step is $\exp(o(E))$ elementary gates and
+$O(m+E\log^C E)$ temporary sites.
+
+\subsection{Placement and final restoration}
+
+One can use the following explicit arrangement. Take a maximal
+$m$-separated set of centers within the band at distances from
+$100m$ to $300m$ from $F$. The number is at most $C L^2/m^2$,
+and every site of $F$ is within $400m$ of a center by shifting
+the coordinates away from the grid lines and using maximality.
+Assign each site of $F$ to one such center. At most $C_k m$
+sites are assigned to it since only a bounded number of strips
+meet the ball. Near each center, within $m/10$, reserve
+\[
+                     n_*=\left\lceil C_* m/(as)\right\rceil
+\]
+squares $A^0$ of the above kind, with disjoint restoration
+neighborhoods of radius $C E$. This is possible since
+$(m/E)^2\gg m/(as)$ and $m\gg E$. All these squares are outside
+every patch $Q$ and the support of $U_F$. Let $P_*$ be their union.
+The area bound follows from $m\gg as$ and
+$a/s\le C(\log\log E)^{1/4}$. Each center has space for all
+assigned records using at most $\lfloor as\rfloor$ sites per
+square, and for all temporary sites, by choosing $C_*$ large.
+The sites carrying previous records are left untouched.
+Use a coloring with distance $2000m$ within one color,
+with $O(m^2)$ colors. This only increases the earlier separation.
+Each step can be routed by swaps in a ball of radius $600m$,
+including undoing the routing on spectators.
+
+First compare the composition of the ideal patch maps with the
+global reversals, tracing each new record mathematically. By
+contractivity the step errors add in the reverse order, since
+each exact step restores the preceding marginal. Reduce this
+comparison to the complement of $P_*$. All patch maps act there,
+so the same final error bound holds. Replace $\xi$ by
+$U_F\rho U_F^\dagger$ at input and target by trace-norm
+contractivity. The physical implementations keep all records and
+reuse only the near-zero work sites. Ignoring the records in the
+comparison is legitimate since they have no subsequent use.
+Each circuit approximation holds with the previously produced
+records as reference. Undo $U_F$, which misses $P_*$, with the
+circuit of Section~\ref{sec:compile}. Twirl the designated record
+sites, then use the square restorations above. The twirl leaves
+exactly the required marginal tensored with independent maximally
+mixed records, up to the preceding errors. The remaining blank
+sites have been returned to zero up to the accumulated synthesis
+error. Taking all fixed precision exponents large enough absorbs
+the count of steps, squares and gates. The only sampling is of
+unitaries, and the samples can all be drawn before starting.
+This proves Theorem~\ref{thm:erasegrid}. \hfill$\square$

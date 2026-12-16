@@ -1,0 +1,348 @@
+\section{Encoding a thermal square with a fixed boundary state}
+\label{sec:encode}
+
+We now return to the gate model. The next construction allows an
+unknown quantum input in a small part of a square while keeping
+the boundary of that square in essentially the same state for each
+classical record. We need uniform control even if a matrix on the
+boundary is coupled to another system. We will use the construction
+to reduce the synthesis cost of a local restoration.
+
+Throughout Sections~\ref{sec:encode}--\ref{sec:fastrestore},
+$q\ge2$ and $q,R,\theta$ are fixed, $E=\log(L/\epsilon)$ is
+sufficiently large, and we use the scales
+\begin{equation}\label{eq:scalescode}
+ u=\log\log E,\quad s=\lceil K_s E/\log E\rceil,\quad
+ a=\lceil s u^{1/4}\rceil,\quad v=\lceil E/u^{1/3}\rceil,\quad
+ k=\lfloor v/u^{1/6}\rfloor .
+\end{equation}
+Here $K_s$ is a fixed, possibly large, constant. Thus $a=o(E)$,
+$a^2\gg E$ and $k=o(v)$. Constants in $o(E)$ estimates can depend
+on any of the fixed requested error exponents. The estimates will
+be uniform over the interactions and locations.
+
+For a matrix $G$ we call a unitary a block implementation of $G$
+at scale $\alpha$ if a specified submatrix is $G/\alpha$. The
+submatrix takes an input with all unused sites zero and retains
+only outputs with specified unused sites zero. We also allow
+the input and output registers to be arranged differently by swaps.
+The construction below only uses blocks as an intermediate device.
+The final circuits use unitaries, with no success test or discard.
+
+\begin{theorem}[Quantum input and a fixed rim]\label{thm:encode}
+Let $\gamma$ be the restricted Gibbs state on a square $A$ of side
+$a$. Let $P$ be its inner rim of width at most $C_P s$, $Q=A\setminus P$.
+Take an input register $B$ on at most $C_B a s$ sites of $A$, with
+$\tau_B=\Id_B/\dim\cH_B$. For any fixed $M>0$ there is a finite
+probability distribution of matrices $H_y:B\to P Q$ satisfying
+\begin{align}
+ \bnorm{\mathbb E_y H_y\tau_B H_y^\dagger-\gamma}_1
+                                  &\le e^{-M E},\label{eq:encavg}\\
+ \bnorm{H_y^\dagger X H_y-
+       \Id_B\ot\tr_P[(\gamma_P\ot\Id)X]}
+                            &\le e^{-M E}\norm X .\label{eq:enccb}
+\end{align}
+In the second line $X$ acts on $P$ and any external register, the
+identities on untouched systems are implicit, and the bound holds
+for every retained record. In particular $H_y^\dagger H_y$ is close
+to identity.
+
+For each record the output on $Q$ can be encoded in at most half
+its sites, up to local isometries of depth $\exp(o(E))$. With that
+encoding, $H_y$ has a block implementation at scale $\exp(o(E))$
+on $A$ with depth $\exp(o(E))$, leaving at least a fixed positive
+fraction of $A$ unused for further workspace.
+\end{theorem}
+
+The use of a code addresses a problem with separate measurements
+in small tiles. An error exponentially small in the tile volume
+would be too large when that volume is $o(E)$. Instead we retain
+all contributions from a limited number of exceptional tiles.
+The code makes such contributions independent of the input, and
+a final sparse superposition fixes the boundary state.
+
+\subsection{The tree and the exceptional subspaces}
+
+Take an error exponent $M_1$ sufficiently large compared with $M$.
+All estimates below can use arbitrarily large fixed $M_1$.
+Tile the square $Q$ by $m$ rectangles with sides between
+$\lceil\sqrt v\rceil$ and $2\lceil\sqrt v\rceil$, using coordinate
+subdivisions. Write $Q_i$ for a tile. In particular
+\[
+       m\asymp a^2/v,\qquad
+       m k\gg a s,\qquad m\gg E/v .
+\]
+The second relation follows from $a/s\asymp u^{1/4}$ and
+$k/v\asymp u^{-1/6}$. We will keep
+\[
+                b=\lceil C_b E/v\rceil
+\]
+exceptional tiles, where $C_b$ may depend on $M_1$. In particular
+$b(k+\log m)=o(E)$.
+
+Approximate the canonical vector for $\gamma$ by a normalized tree
+vector $|\Phi\rangle$. First split $P$ and $Q$ with their copies,
+then split $P$ into its rectangular portions and down to single
+sites, and split $Q$ recursively along the tile lines down to the
+individual tiles. Each cut has $O(a)$ crossing labels. By
+Lemma~\ref{lem:tail} and the projection argument of
+Theorem~\ref{thm:compress}, the tree has an approximation with
+\begin{equation}\label{eq:treerim}
+ \bnorm{|\Phi\rangle-|\sqrt\gamma\rangle}\le e^{-100 M_1 E},
+       \qquad D=\lceil\exp(C E/u)\rceil
+\end{equation}
+as the bound on all edge dimensions. Indeed use $p=C'/u$
+with $C'$ large so $e^{C/p}a=o(E)$, then choose the constant in $D$.
+Note that $\log D=o(k)$. We can write
+\[
+      |\Phi\rangle=(\Id_{P\overline P}\ot\bigotimes_i V_i)|\phi\rangle,
+       \qquad V_i:\C^{r_i}\to Q_i\overline Q_i,\quad r_i\le D,
+\]
+where each $V_i$ is an isometry. The vector $|\phi\rangle$ on the
+paired rim and the tile labels has Schmidt rank $d\le D$ across
+the rim versus the labels. Its tree preparation needs
+$\exp(o(E))$ gates by the construction in Section~\ref{sec:compress}.
+
+Choose $\delta>0$ sufficiently small depending only on $q,R,\theta$.
+On $Q_i$ let $\Pi_i^b$ project onto eigenvalues above $e^{-\delta v}$
+of $\tr_{\overline Q_i} V_iV_i^\dagger$, and let
+$\Pi_i^g=\Id-\Pi_i^b$. The superscripts denote the exceptional
+and ordinary subspaces. Then $\rank\Pi_i^b\le D e^{\delta v}$.
+Let $\Pi$ retain the joint patterns with at most $b$ exceptional tiles.
+For any $b$ specified tiles the joint probability that all are
+exceptional in the physical state $\gamma$ is bounded by
+\[
+        (D e^{\delta v})^b
+          \exp[C b\sqrt v-c_\theta b v]\le e^{-c'_\theta b v}
+\]
+by \eqref{eq:minentropy} applied to their union within $A$.
+The number of choices is at most $m^b$. The same estimate for the
+probability of the union of the excluded patterns transfers to
+$|\Phi\rangle$ with a single additive $2 e^{-100 M_1 E}$.
+Consequently, writing $\gamma^\Phi$ for its physical marginal,
+\begin{equation}\label{eq:tilebad}
+                \bnorm{\Pi\gamma^\Phi\Pi-\gamma}_1
+                            \le e^{-20 M_1 E}
+\end{equation}
+for large $C_b$, by gentle measurement. We may further increase
+$C_b$ below. No independence of different tiles was assumed.
+
+\subsection{Encoding and random contractions}
+
+Take a carrier of dimension $n=2^{\lfloor k\log_2 q\rfloor}$ at
+each tile, representable on $k$ sites. Encode $\overline P$ and
+the extra input $B$ isometrically into the $m$ carriers by a code
+$J$ for which
+\begin{equation}\label{eq:erascode}
+             J^\dagger O J\text{ is scalar on }\overline P B
+       \quad\text{if } O\text{ acts on at most }2b\text{ carriers}.
+\end{equation}
+Here is a direct construction. In the field of $n$ elements choose
+$m$ distinct points. Use the evaluations of a polynomial of degree
+less than $m-2b$, with its highest $m-4b$ coefficients specifying
+the basis label and its lowest $2b$ coefficients in uniform coherent
+superposition. By interpolation the basis vectors are orthonormal.
+After retaining any $2b$ evaluations the off-diagonal reduced entries
+between distinct basis labels vanish, since the omitted evaluations
+determine the polynomial. The diagonal reduced state is maximally
+mixed since the retained evaluations are uniform by the Vandermonde
+matrix for the low coefficients. This proves \eqref{eq:erascode}.
+The required input embeds by groups of $\lfloor\log_q n\rfloor$
+sites per field symbol since $m k\gg a s$. Field operations and
+the invertible linear evaluation transform can be implemented by
+$O(\poly(m))$ arbitrary unitaries on at most two field symbols,
+extending on unused levels. For example, append $2b$ zero
+coefficients for the missing highest powers and use Gaussian
+elimination on the full evaluation matrix. This costs $\exp(o(E))$
+gates. The code can be applied to an unknown input.
+
+For every tile and carrier basis label $l$, choose a vector $g_{il}$
+on $\overline Q_i$ whose entries in a fixed basis are independent
+uniform signs, independently over all indices. Define
+\[
+  M_i|j,l\rangle=\langle g_{il}|V_i|j\rangle,\qquad
+  M_i^g=\Pi_i^g M_i,\qquad M_i^b=\Pi_i^b M_i .
+\]
+Let $x$ denote all these choices. Define the rectangular map $H_x^0$
+by preparing $|\phi\rangle$, applying $J$ to $\overline P B$,
+then the $M_i$ to the respective label and carrier pairs, and
+retaining the output patterns indicated by $\Pi$.
+Averaging these contractions traces out all carriers and all copy
+tiles: the expected product of two sign entries at a tile is the
+Kronecker delta in both the carrier and the copy label. Since $J$
+is isometric, this gives exactly
+\begin{equation}\label{eq:encodingmean}
+             \mathbb E_x H_x^0\tau_B(H_x^0)^\dagger
+                          =\Pi\gamma^\Phi\Pi .
+\end{equation}
+
+We record the concentration estimates needed for these maps.
+For fixed $c_1>0$ sufficiently small, a single sample satisfies
+\begin{align}
+ \norm{(M_i^g)^\dagger M_i^g-
+          (V_i^\dagger\Pi_i^g V_i)\ot\Id_n}
+                         &\le e^{-c_1 v},\qquad
+              \norm{M_i}\le e^{C k}\quad\text{for every }i.
+                                               \label{eq:ordinary}
+\end{align}
+Here and below this means outside probability at most
+$\exp[-\exp(c k)]$. For two independent samples $x,x'$,
+with the same type of exception,
+\begin{equation}\label{eq:crosscode}
+               \norm{M_i^g(x)^\dagger M_i^g(x')}
+                                \le e^{-c_1 v}\quad\text{for every }i .
+\end{equation}
+
+To verify these bounds, write $V_i|j\rangle$ as a matrix $A_j$
+from the copy to $Q_i$. Each matrix has Hilbert--Schmidt norm one
+and $\norm{\Pi_i^g A_j}\le e^{-\delta v/2}$ by the definition of
+$\Pi_i^g$. An entry in the first centered matrix in
+\eqref{eq:ordinary}, or the entries in \eqref{eq:crosscode},
+is a centered quadratic form in signs, with coefficient matrix
+of Hilbert--Schmidt norm at most $e^{-\delta v/2}$ since its
+nonzero block is $A_j^\dagger\Pi_i^g A_{j'}$.
+Its $L^p$ norm for $p\ge2$ is bounded by $C p e^{-\delta v/2}$.
+For a short proof, omit the diagonal of a centered sign form and
+randomly bipartition its indices. Keeping directed pairs from the
+first part into the second has expectation one quarter of the
+original form. For each fixed bipartition the two sets of signs
+are independent. Apply the scalar linear sign bound
+$\|\sum a_j\epsilon_j\|_{L^p}\le C\sqrt p\,(\sum|a_j|^2)^{1/2}$
+twice using Minkowski on the sum of coefficient squares.
+The linear bound follows by the Gaussian tail from
+$\cosh t\le e^{t^2/2}$, separately on real and imaginary parts.
+This proves the quadratic estimate. Taking an even $p$ of order
+$e^{\delta v/8}$ and a union bound over at most $m(D n)^2$
+entries proves the claimed small matrix errors, since $\log(D n)=o(v)$.
+For the norm of $M_i$, Minkowski and the linear bound give
+$\|\norm{M_i}_2\|_{L^p}\le C\sqrt{p D n}$. Take $p$ of order
+$e^k$ and then a large constant in $e^{Ck}$.
+Without any good event, the crude bound $\norm{M_i}\le e^{C v}$
+follows by the sizes of the sign vectors and label spaces.
+
+Discard samples violating \eqref{eq:ordinary}, and renormalize.
+This changes \eqref{eq:encodingmean} by less than $e^{-20 M_1 E}$
+in trace norm for large $E$, since the crude squared norm bound
+is $e^{C m v}$ and $m v$ is polynomial in $E$.
+Each retained $H_x^0$ now has norm at most
+\begin{equation}\label{eq:branchcost}
+   \sum_{j=0}^b \binom mj e^{C k j}(1+e^{-c_1 v})^m
+                                     =\exp(o(E)).
+\end{equation}
+The contraction bound is from a sum over the joint exceptional patterns.
+
+\subsection{Using the code and fixing the remaining small matrix}
+
+We show that for each retained $x$ the map
+$X\mapsto (H_x^0)^\dagger X H_x^0$ on the rim operators is close to
+a scalar-valued functional tensored with the input identity.
+For the moment the functional depends on $x$.
+
+Different retained patterns are orthogonal on $Q$, so the expression
+for this map is a sum of diagonal-pattern contributions.
+For a fixed pattern, expand each ordinary factor
+$(M_i^g)^\dagger M_i^g$ into its mean and error in
+\eqref{eq:ordinary}. Drop terms with more than $b$ errors.
+Summing the omitted norm, also with an auxiliary register for $X$,
+costs at most
+\[
+ \norm X\left(\sum_{j\le b}\binom mj e^{C k j}\right)
+             \sum_{j>b}\binom mj e^{-c_1 v j}
+                  \le \norm X e^{-20 M_1 E}
+\]
+after increasing $C_b$. This uses $k=o(v)$ and $\log m=o(v)$.
+In each retained term at most $2b$ carriers are nontrivial.
+All other matrices act just on the tile labels. Thus
+\eqref{eq:erascode}, by expansion in label matrix entries, turns the
+sum of retained terms after compression by $J$ into
+$Z_x\ot\Id_{\overline P B}$, where $Z_x$ acts on the labels.
+The sum is Hermitian and $\norm{Z_x}\le e^{o(E)}$ by the same
+estimates including the retained terms. Consequently
+\begin{equation}\label{eq:encfunctional}
+ (H_x^0)^\dagger X H_x^0
+       =\Id_B\ot \langle\phi|(X\ot Z_x)|\phi\rangle
+              +O_{\|\cdot\|}\big(e^{-20 M_1 E}\norm X\big).
+\end{equation}
+Only the compression $Z_x'$ of $Z_x$ to the $d$-dimensional Schmidt
+space of $|\phi\rangle$ on the labels matters here. Equation
+\eqref{eq:encodingmean} with \eqref{eq:tilebad} shows that the mean
+functional is within $C e^{-20 M_1 E}$ of the one for $\gamma_P$.
+The comparison also holds with the external register, since the
+norm of $X\mapsto\tr_P[(D_0\ot\Id)X]$ is at most $\norm{D_0}_1$
+by a singular vector expansion.
+
+Draw $N=\lceil e^{100 M_1 E}\rceil$ independent retained samples.
+Outside probability $e^{-30M_1 E}$ their empirical mean of $Z_x'$
+is within $e^{-10 M_1 E}$ in norm of its expectation.
+Indeed the expected squared Hilbert--Schmidt error is at most
+$d e^{o(E)}/N$. We can also impose \eqref{eq:crosscode} on
+all distinct sample positions by a union bound, having chosen
+independent samples from the retained law. For such pairs the cross
+contraction for an operator on the rim has norm at most
+\[
+ \bnorm{(H_x^0)^\dagger X H_{x'}^0}
+      \le \norm X
+         \sum_{j\le b}\binom mj e^{C k j-c_1 v(m-j)}
+                        \le \norm X e^{-20 M_1 E}.
+\]
+It again uses orthogonality of different patterns, and now uses
+$m v\gg E$. This bound holds with any external register.
+
+As in Lemma~\ref{lem:sparse}, decompose the uniform weights on
+the $N$ positions into extreme points preserving the empirical mean
+of $Z_x'$. Each extreme point has at most $d^2+1$ nonzero weights.
+Sample one with the associated probabilities and use independent signs
+to form the matrix
+\[
+                        H_y=\sum_j \epsilon_j\sqrt{w_j}\,H_{x_j}^0 .
+\]
+The signs kill cross terms in the average density and the mean weights
+are uniform. Discard the exceptional batches just specified and
+renormalize. Their cost is at most $e^{-10 M_1 E}$ by
+\eqref{eq:branchcost} and the bound $d^2+1=e^{o(E)}$ on support size.
+The diagonal terms of the last display in the map of
+\eqref{eq:encfunctional} now give the common empirical mean.
+The cross terms cost at most $(d^2+1)e^{-20 M_1 E}\norm X$.
+These estimates prove \eqref{eq:encavg} and \eqref{eq:enccb}.
+
+\subsection{Cost of the block implementation}
+
+For each record only $d^2+1$ sample positions and at most
+$\sum_{j\le b}\binom mj=e^{o(E)}$ joint patterns are needed.
+For one such pattern the matrix after encoding is a product of tile
+maps, each of input dimension at most $D n$. On each tile the
+span of all the possible output ranges for this record has dimension
+at most $2(d^2+1)D n=\exp(o(v))$. Encode this span on $o(v)$
+sites of the tile. The final isometry into the tile uses
+$\exp(O(v))$ gates by exact synthesis.
+
+Before these final isometries, the tree preparation, the input code
+and all of the compressed tile maps need
+$O(|P|+|B|+m(\log D+k))=o(a^2)$ sites, with a fixed number of
+registers of each type. This counts the tree labels simultaneously,
+using a tree on the $m$ leaves and on the rim sites, with internal
+labels reused as they split as in Section~\ref{sec:compress}.
+In particular the rim subtree can always use its own physical
+and copy sites. Move the unknown input out of the way first
+by swaps.
+
+Divide each compressed tile map by the upper bound on its norm
+used in \eqref{eq:branchcost}, then use a unitary dilation with one
+success flag, padding input and output to equal dimension.
+For example a contraction $M_0$ maps any input $z$ isometrically
+to the column with components $M_0 z$ and
+$(\Id-M_0^\dagger M_0)^{1/2}z$. The extension to a unitary on
+these registers needs $\exp(o(E))$ gates. Retaining zero flags
+gives the indicated product block. For the sum over patterns and
+samples use a label register with initial amplitudes proportional
+to the square roots of the absolute coefficients, including the
+scales divided out. Control the unitaries by that label and include
+the phases, then undo the initial label preparation.
+Its zero block gives the sum divided by the sum of the absolute
+coefficients. This total scale is at most $\sqrt{d^2+1}$ times
+\eqref{eq:branchcost}. The number of labels is $\exp(o(E))$,
+and their control and workspace cost no more than this bound in
+gates and $o(a^2)$ in sites. All routing within the square has
+polynomial overhead in $a$. This proves the remaining assertions of
+Theorem~\ref{thm:encode}.
+\hfill$\square$

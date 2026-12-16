@@ -1,0 +1,276 @@
+\section{A counterexample to using invertibility alone}\label{sec:counter}
+
+The following test of the reductions uses two-dimensional tensor
+networks, with no assertion that their logarithms are local.
+It isolates a real obstruction to turning the short invertible circuit
+into an ensemble of short unitaries. The construction uses a spatial
+version of concatenated error detection. The broader fault-tolerance
+principle is familiar from, for example, \cite{AB}. We give a direct
+construction and probability bound here, including the effect of
+conditioning on all tensor contractions.
+
+\begin{theorem}[Two layers can retain an encoded Bell pair]\label{thm:bad}
+For a fixed site dimension $q$ there are faithful states $\nu_L$ on
+a sequence of square tori and constants $c,K>0$ such that
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\nu_L=G G^\dagger/\tr G G^\dagger$. The circuit $G$ consists
+of a product of on-site positive matrices followed by positive matrices
+on pairs of neighboring sites, disjoint on the individual qubit
+factors of the sites. Every matrix and inverse has norm at most $K$.
+The latter layer can be split into boundedly many layers on disjoint
+sites.
+\item Equation~\eqref{eq:bsidentity} holds exactly beyond a constant
+distance, simultaneously for all full partitions.
+\item Two regions at distance at least $cL$ have local decoding
+channels whose two-qubit output converges in trace distance to
+a Bell pair. In particular
+\[
+       \inf_{\sigma\in\SRE_{\lfloor cL/3\rfloor}}
+              \tfrac12\norm{\nu_L-\sigma}_1\ \ge\ \tfrac12-o(1).
+\]
+\end{enumerate}
+For every fixed choice of the thermal parameters in the question,
+$\nu_L$ stays a positive trace distance from all the corresponding
+Gibbs states for large $L$.
+\end{theorem}
+
+\subsection{Networks of binary linear subspaces}
+
+A vertex of degree $m\le4$ carries a qubit for each incident leg.
+Open legs are unpaired qubits on the boundary. We use real tensors
+\[
+            |D\rangle=|D|^{-1/2}\sum_{x\in D}|x\rangle ,
+                    \qquad D\le\mathbb F_2^m
+\]
+for binary linear subspaces $D$, writing $|D|$ for cardinality in the
+prefactor. Connect internal legs with the bra of
+$|\Phi\rangle=(|00\rangle+|11\rangle)/\sqrt2$.
+This notation allows tensors of degree one for $|0\rangle,|+\rangle$
+and their bras, degree two for straight or bent wires and degree four
+for a controlled-NOT or a swap. A tensor for a gate is the normalization
+of $\sum_x |x\rangle|g(x)\rangle$ for its binary linear permutation $g$.
+Contraction implements the ordinary circuit up to positive scalars.
+A crossing of two wires is allowed as a degree-four tensor with the
+appropriate matching of opposite ports.
+
+A fault at a vertex can put any Pauli on its legs.
+We ignore overall phases. An edge fault can be put on just one endpoint
+since a matrix on one side of a Bell vector equals its transpose on
+the other. We use the following fact both locally and globally.
+
+\begin{lemma}\label{lem:synd}
+For a fixed network of the displayed tensors, the Pauli patterns
+with nonzero contracted vector form a binary linear subspace of all
+patterns, with the phase of each Pauli ignored. Each nonzero output
+has the same norm as the ideal one and equals a Pauli on the open legs
+applied to the ideal output, up to an overall phase.
+\end{lemma}
+\begin{proof}
+Introduce one binary variable per half-edge, including open legs.
+Write the Paulis as $X^u Z^v$. The constraints on the variables
+are a fixed linear system with right side linear in $u$, and the
+amplitude has a sign given by a binary linear form from $v$ up to
+a common phase. Consistency of the system is linear in $u$.
+Sum over the internal variables with the open variables fixed.
+This vanishes unless the sign form is zero on the kernel with
+open variables zero, a condition linear in $v$. Otherwise the
+amplitude has the same absolute value on each permitted open
+assignment as in the ideal network. These assignments form a
+translate of the ideal output subspace. Their signs are an affine
+binary function on that translate, since one can choose an affine
+section for the internal variables. Translation and the signs are
+implemented by Paulis. The ideal network has nonzero output because
+the all-zero assignment is allowed with positive amplitude.
+\end{proof}
+
+\subsection{A fixed replacement patch}
+
+We describe a fixed integer $b$ and a replacement of any of the
+allowed vertices by a $b$ by $b$ square network. Each occupied port
+on a side is replaced by $n$ ordered ports on that side. The other
+directional ports remain absent. The ordering of ports on shared
+sides is chosen to agree, so that adjacent patches connect by $n$
+parallel wires. A patch with no occupied ports can be left empty.
+
+For clarity use the real encoding of one qubit into $n=d^2$ qubits,
+$d=9$, given by
+\[
+ V|a\rangle=\bigotimes_{i=1}^d
+            \frac{|0^d\rangle+(-1)^a|1^d\rangle}{\sqrt2}
+                    \quad(a=0,1).
+\]
+Its common stabilizers are the products of two consecutive $Z$'s
+in each row and the products of the all-$X$ operators of consecutive
+rows. These commuting Pauli operators have the displayed two-dimensional
+code as their common $+1$ space. For a Pauli commuting with them,
+the $X$ pattern must be constant on each row and the $Z$ parity
+the same in all rows. If its weight is less than $d$, there is no
+all-$X$ row and each row has even $Z$ parity, so it is a stabilizer
+up to phase. In general a commuting Pauli acts as a logical Pauli,
+as an all-$X$ row and one $Z$ in each row give the two logical generators.
+A noncommuting Pauli sends the code to an orthogonal syndrome subspace.
+An ideal decoder measures these stabilizers and corrects a
+minimum-weight Pauli of the observed syndrome before inverting $V$.
+It corrects errors of weight at most four, and a general Pauli maps
+to a definite logical Pauli. These claims follow by multiplying the
+actual error by the correction and using the preceding classification.
+
+The desired patch output is $V^{\otimes m}|D\rangle$. This is again
+a uniform state on a linear subspace. In fact each encoded row is
+constant with a binary value, and summing over $a\in D$ imposes that
+the vector of row parities, one per block, belongs to $D^\perp$.
+Here the parity for a block is the sum of its $d$ row values.
+We construct the patch to have the following property.
+\begin{quote}
+If at most one of its vertices is faulty, the contracted vector is
+zero or is the desired encoded output up to a Pauli of weight at
+most two on each block, with the same ideal scalar.
+\end{quote}
+
+Here are details of the preparation and checks proving this property.
+A uniform subspace state on $N_0$ qubits can be prepared by starting
+with $|+\rangle$'s and $|0\rangle$'s and applying an invertible binary
+linear change of basis, synthesized by controlled-NOTs and swaps.
+For a subspace $D'$ the positive checks are $X^u$ for a basis of $D'$
+and $Z^v$ for a basis of $(D')^\perp$. They commute and their joint
+positive projector has rank one. Prepare the target, then project
+onto the $+1$ eigenspace of every one of its checks.
+If the fault is in the initial preparation, faultless projection
+gives zero or the target.
+
+For an $X$ check of weight $w$, prepare a fresh cat
+$(|0^w\rangle+|1^w\rangle)/\sqrt2$ by controlled-NOTs.
+Verify the equalities of all neighboring bits by projecting each
+$Z_iZ_{i+1}$ onto $+1$. This uses a fresh $|0\rangle$ target,
+two controlled-NOTs from the two cat bits, and a final $\langle0|$.
+After this verification, each cat bit controls a single
+controlled-NOT onto its own data bit, followed by contracting the
+cat with $\langle+|^{\otimes w}$. The two cat components give the sum
+of identity and the check, as required. For $Z$ checks interchange
+$X$ and $Z$, interchange zero and plus and reverse controlled-NOT
+directions. This is conjugation by Hadamards on all wires expressed
+using the same allowed tensors.
+
+Only one check is processed at a time. For an $X$ check, a cat preparation
+fault is followed by the faultless equality tests, so a surviving cat
+can have only a common bit flip and a relative sign. A common flip
+preserves the cat up to phase, and the relative sign cannot propagate
+a data error. During the equality tests, the only cat errors that can
+propagate to data are $X$ components. They cannot spread between cat
+bits through the parity target, because $X$ on the target of a
+controlled-NOT stays on the target. A single two-wire fault thus
+contaminates at most two data positions, counting both direct data
+errors and cat positions with a propagating error. The subsequent
+transversal gates couple each cat bit to just one data bit. An error
+on the data can give a phase on a control but cannot spread to another
+data bit. A fault in those gates or the final bras has the same bound.
+The $Z$ check has the interchanged argument. Faultless later checks
+either annihilate a Pauli applied to the target or preserve it, because
+it is a simultaneous eigenvector. This proves the property.
+
+All these are finite circuits of fixed sizes. Route gates in a strip
+by swaps bringing the chosen wires together and reversing the routing.
+A faulty swap is an ideal swap followed by errors on at most two
+wires, since input Paulis can be moved to the output. Faultless routing
+only moves errors. One can use a fresh row for each adjacent gate,
+vertical identities on idle wires, and a single gate tensor with
+two incoming and two outgoing paths bent into its four ports.
+After the preparation, route the output legs to their prescribed
+boundary positions by paths with ordinary two-wire crossings, which
+also move errors without spreading. For instance draw the finite
+paths in a surrounding annulus with only transverse double crossings,
+then refine to a square grid, placing one tensor at each crossing
+and bending the intervening disjoint arcs along grid paths. The
+circuit strip can be refined in the same way. There are only finitely
+many tensors with their port choices. Thus one common sufficiently
+large side $b$ and common ordered port positions on each side suffice.
+For multiple faults the weaker statement of Lemma~\ref{lem:synd}
+still applies, with no weight bound.
+
+\subsection{Concatenation and positivity}
+
+Start with a single Bell tensor with opposite open ports. Replace every
+vertex $r$ times to obtain a square of side $b^r$. Put it in a torus
+of side $L=4b^r$. Recursively label a patch bad if at least two of
+its child vertices or patches are bad. At the bottom a faulty vertex
+is bad. We show that for a nonzero contraction, if the top patch is
+good, ideal recursive decoding of the two open bundles gives a Bell
+pair.
+
+Indeed contract one scale of patches internally. On a shared bundle
+the remaining transversal Bell bras contract two encoded qubits with
+Paulis $P,Q$ on the blocks. Up to a nonzero common scalar the resulting
+bilinear form has matrix $V^{\mathsf T}P^{\mathsf T} Q V$.
+Since $V$ is real this vanishes unless the combined Pauli preserves
+the code, and in that case is a logical Pauli up to phase.
+If both patches are good, the weight is at most four, so this is
+the ideal Bell contraction up to a scalar. Otherwise assign the
+logical Pauli to a bad endpoint. On an open bundle the decoder
+removes all good errors and leaves at most a logical Pauli on a bad
+endpoint. A fixed Pauli gives a definite syndrome, so the decoder can
+be passed through all other contractions on disjoint legs. We now
+have the same kind of network one scale up, with faults only on bad
+patches. Induction proves the assertion.
+
+We implement the contraction as the boundary marginal of a faithful
+physical state. At each occupied vertex put the positive matrix
+\[
+               M_v=(1-p)|D_v\rangle\langle D_v|+p\,\Id/2^{m_v}.
+\]
+For each joined pair of legs use the matrix
+$N_e=(1-p)|\Phi\rangle\langle\Phi|+p\,\Id/4$.
+Here $p>0$ is a sufficiently small constant. On the qubits of the
+network take
+\[
+                G=\left(\prod_e N_e^{1/2}\right)
+                  \left(\bigotimes_v M_v^{1/2}\right) .
+\]
+Pad to four qubits per site with identities. This has the required
+bounded inverses and locality with $q=16$.
+The proof of \eqref{eq:bsidentity} using finite cones applies exactly.
+
+Trace all the internal legs of $G G^\dagger$. For each edge the two
+square roots combine inside the trace. By Pauli twirling, expand each
+$M_v$ and $N_e$ by independently flagging with probability $p$,
+applying a uniformly random Pauli on the tensor if flagged, and using
+the ideal tensor otherwise. Each term on the open legs is the
+outer product of the corresponding contracted vector. By
+Lemma~\ref{lem:synd}, normalization therefore amounts exactly to
+conditioning on membership of the Pauli pattern in a linear subspace.
+
+This conditioning cannot increase the probability that any specified
+list of $k$ flags are all set above $p^k$. To prove it, expand the
+indicator of the linear subspace as the average of all binary characters
+in its orthogonal complement. Every character has expectation zero or
+one on a flagged variable and one on an unflagged variable. Forcing
+some flags to be set can only decrease the average expectation.
+Bayes' rule gives the claim. Assign edge flags to one incident vertex
+each. The probability that any specified $k$ vertices all have at least
+one assigned flag is then at most $(5p)^k$ by a union bound, including
+their own flags.
+
+A bad top patch would have a binary tree of flags, requiring $2^r$
+distinct flagged vertices. The number of choices is at most
+$(b^4)^{2^r-1}$ by selecting two children at each internal node.
+The probability is at most $(5b^4 p)^{2^r}$, tending to zero for
+fixed $p<1/(5b^4)$. This proves convergence to a Bell pair after
+decoding.
+
+The two open bundles are on opposite sides of the square at distance
+at least $L/4-1$. When this exceeds twice the circuit depth, their
+marginal in each pure circuit branch is product by disjoint backward
+cones. The resulting decoded mixture is separable and has Bell
+probability at most $1/2$. Testing this projection proves the
+trace-distance lower bound in the theorem.
+
+Finally use these bundles as $A,C$ and their full complement as $B$.
+For a Gibbs state at fixed parameters Theorem~\ref{thm:interface}
+gives $I(A:C|B)=o(1)$, still an upper bound after decoding the ends
+to $a,c$. By weak monotonicity and strong subadditivity,
+\[
+                I(a:c|B)\ge -2 S(a|c).
+\]
+For a state sufficiently close to a Bell pair the right side exceeds
+a positive constant by entropy continuity in fixed dimension. This
+proves the claimed exclusion of thermal approximations.
+\hfill$\square$

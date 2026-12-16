@@ -1,0 +1,134 @@
+\section{Uniform accuracy after all tile normalizations}\label{sec:frames}
+
+The normalization in Theorem~\ref{thm:tileform} raises two
+separate issues. One is whether replacing the source preparation
+by an actual circuit gives a good ensemble after normalization.
+The other is how to perform the normalization itself. We can
+resolve the first issue, with a bound uniform even under arbitrary
+additional positive weighting. Estimating individual column
+errors and summing over basis labels would in general lose a
+factor exponential in the area of the section.
+
+\begin{theorem}[Actual circuit inputs]\label{thm:frames}
+Theorems~\ref{thm:sources} and \ref{thm:tileform} remain valid if
+each input $\phi$ to the square roots is required to be the
+\emph{exact} output of its preparation circuit, with zero work
+sites restored exactly. The label probabilities are adjusted.
+The circuits may use arbitrary real parameters as in the question.
+
+More precisely, after selecting any of the retained lists and
+the positive refinements \eqref{eq:sourced}, let
+$W_{\rm all}=\bigotimes_j W_j$ include identity on the bulk.
+For any fixed $M$ we can realize a positive linear combination
+$\widehat W_{\rm all}$ of these actual product-section circuit
+states with
+\begin{equation}\label{eq:frames}
+          (1-e^{-M E}) W_{\rm all}
+              \preceq\widehat W_{\rm all}
+              \preceq(1+e^{-M E}) W_{\rm all}.
+\end{equation}
+Consequently the normalized approximation still works after any
+common nonzero positive linear map, with the outputs weighted by
+their actual traces. This assertion concerns the retained
+matrices. The initial error of the thermal approximation and
+the removal of exceptional lists were trace estimates for the
+specified weighting.
+\end{theorem}
+
+\subsection{One common unnormalized matrix}
+
+At a node $v$ of the recursion in Section~\ref{sec:sources} put
+$R_v=\sqrt{W_v}$ and
+\[
+             C_v=R_v\Big(\bigotimes_{u\ {\rm child\ of}\ v}
+                                           R_u\Big)^{-1}.
+\]
+At a leaf use identity for the empty product on its data.
+By \eqref{eq:sourcevector}, $C_v=Y_v^\dagger B_v Y_0$
+with $Y_0$ the tensor of the child isometries or $P_0$ at a leaf.
+The blocks already constructed implement a single matrix
+$\widehat C_v$ within operator norm $e^{-M' E}$ of $C_v$,
+where $M'$ is arbitrarily large. Here $\widehat C_v$ means the
+actual selected block times its known scale. All subroutines
+are circuits with definite input and output work spaces.
+The scale, norm and inverse norm are at most $e^{C s}$ except
+at the possible simultaneous join, where the bound is
+$e^{C s(1+E/a)}$. The inverse bound for the implemented matrix
+follows by perturbation. No basis label is used in constructing
+this operator.
+
+Use the tree product of these implemented matrices, without
+normalizing, to define $\widehat R$ at the root. Thus
+$\widehat R_v=\widehat C_v\bigotimes_{u}\widehat R_u$,
+with $\widehat R_v=\widehat C_v$ at leaves.
+There are $O(1+E/s)$ nodes, since a straight arm of length $l$
+uses $O(1+l/s)$ nodes and there are at most $O(1+E/a)$ arms.
+The whole tree product is an ordinary ordered product of the
+node matrices extended by identities on disjoint data as needed.
+Its ideal value telescopes to $R=\sqrt W$. The product of all
+upper bounds for norms, and the corresponding product for
+inverse norms, are at most $e^{C E}$. In particular
+\begin{equation}\label{eq:frameop}
+            \|R^{-1}\|\le e^{C E},\qquad
+            \|\widehat R-R\|\le e^{C E-M'E}.
+\end{equation}
+The constants in these bounds can be fixed before choosing $M'$:
+the number and geometry of sections were fixed first, and the
+bounds on the implemented norms can use the ideal norms plus one.
+Only the arithmetic precision of the circuit construction
+is increased.
+
+\subsection{Exact preparation of the implemented columns}
+
+For each product basis label $x$ we prepare precisely
+$\widehat R|x\rangle/\|\widehat R|x\rangle\|$.
+Suppose the exact normalized child columns are available by
+unitary circuits returning their work to zero. Feed their tensor
+product to the block for $\widehat C_v$. If this block's scale
+is $\alpha_v$, its actual success amplitude $b$ on this unit vector
+is at least $1/(\alpha_v\|\widehat C_v^{-1}\|)$. The successful
+vector is proportional to the desired column at $v$, since the
+child normalizations are scalars. The amplitude is independent
+of any other section. It is a number determined classically by
+the chosen finite circuits and label, with no bound required on
+the cost of determining gate parameters.
+
+Take the smallest integer $j\ge0$ with
+$\sin(\pi/(4j+2))\le b$. Multiply the amplitude by
+$\sin(\pi/(4j+2))/b$ using a one-site rotation and include its
+flag in the success test. Use $j$ amplitude amplification steps
+on the prepared vector and the success subspace, reflecting the
+prepared vector by the preparation circuit and its inverse.
+The elementary rotation in the plane of success and failure
+now gives the desired normalized column exactly, with the success
+work space blank. The number of uses is $O(1/b)$.
+This amplification is specific to the label, but its result
+has exactly the direction of the corresponding column of the
+\emph{common} linear matrix $\widehat R_v$. The same argument
+starts the induction at a leaf. The bounds for $1/b$ are precisely
+of the size allowed for the corresponding joins. This proves
+the exact circuit assertion with the previous costs.
+
+\subsection{Order comparison}
+
+Give the normalized columns their unnormalized weights
+$\|\widehat R|x\rangle\|^2$. Their sum as positive operators is
+$\widehat R\widehat R^\dagger$. Write $\widehat R=R(\Id+Z)$.
+By \eqref{eq:frameop} one can make $\|Z\|\le e^{-(M+6)E}$
+by increasing $M'$. The singular values of $\Id+Z$ are between
+$1-\|Z\|$ and $1+\|Z\|$. Conjugating the squared bounds by $R$
+gives the order comparison with $W$ for one section. Taking
+tensor products over at most $L^2$ nonempty sections proves
+\eqref{eq:frames}. Positive sums and positive maps preserve
+both inequalities. If $(1-t)X\preceq Y\preceq(1+t)X$ with
+$t<1/2$ and $X>0$, the normalized matrices differ in trace distance
+by at most $2t/(1-t)$, also on their common support for singular $X$.
+This follows by testing all effects and using the trace bounds.
+With the square-root congruence and the earlier scalar weights,
+the new probabilities are proportional to the actual output traces.
+Using slack in the earlier error budgets proves the theorem.
+\hfill$\square$
+
+This argument needs bounds only for the partial changes of the
+source matrices. It does not bound the probability of a physical
+postselection implementing the final product of tile square roots.
