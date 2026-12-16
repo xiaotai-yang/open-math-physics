@@ -2,14 +2,19 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
 \usepackage[letterpaper,left=.97in,right=.97in,top=.9in,bottom=.92in]{geometry}
-\usepackage{xcolor}
+\usepackage{xcolor,fancyhdr}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{link}Thermal mutual information}
+\fancyhead[R]{\small\sffamily\color{link}Research draft\quad\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
 \definecolor{link}{HTML}{0B5761}
-\usepackage[colorlinks,allcolors=link,pdftitle={Square-root area laws with excess free energy}]{hyperref}
+\usepackage[colorlinks,allcolors=link,pdftitle={A square-root area law for thermal mutual information}]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
 \newcommand{\Tr}{\operatorname{Tr}}
-\newcommand{\dist}{\operatorname{dist}}
 \newcommand{\osr}{\operatorname{osr}}
 \newcommand{\rank}{\operatorname{rank}}
 \newcommand{\one}{\mathbf1}
@@ -19,87 +24,57 @@
 \newcommand{\dd}{\mathrm d}
 \newcommand{\rh}{r_H}
 \newcommand{\norm}[1]{\lVert #1\rVert}
-\newcommand{\ord}{\mathrm{ord}}
 \newcommand{\cI}{\mathcal I}
 \newcommand{\cP}{\mathcal P}
 \setlength{\emergencystretch}{1.5em}
 \raggedbottom
 \begin{document}
+\thispagestyle{plain}
 \begin{center}
-{\Large\bfseries Square-root area laws with excess free energy\par}
+{\small\sffamily\color{link} OPEN MATHEMATICAL PHYSICS \quad / \quad RESEARCH DRAFT\par}
+\medskip
+{\Large\sffamily\bfseries A square-root area law for thermal mutual information\par}
 \end{center}
 \begin{abstract}
-For local spin systems, we bound the mutual information of any state by its excess free energy plus a boundary term of order $\sqrt{\beta J}$ per cut edge. For conditional mutual information the same boundary term decays exponentially in the separation, with decay length $O(\beta J)$ at low temperature. We derive both bounds from a single estimate on complex powers of the Gibbs state. In the boundary layer it suffices to remember the relative order of interactions meeting at a common site. We give spin chains witnessing the square-root power up to a factor $\log^{3/2}(2+\beta J)$, and the decay length up to constants.
+For a finite-range spin Hamiltonian of local strength $J$, we bound the mutual information of its Gibbs state across any cut by a constant times $\min\{\beta J,\sqrt{\beta J}\}$ per cut edge. The argument bounds the sum of the operator Schmidt coefficients of the square root of the Gibbs state. A family of spin chains with one cut edge attains the low-temperature power up to a factor of $\log^{3/2}(2+\beta J)$.
 \end{abstract}
 
-\section{Main results}
+\section{The thermal mutual information bound}
 Let $\Lambda$ be a finite rectangular box in $\mathbb Z^D$ with graph distance, and let the Hilbert space at each site have dimension at most $d$. Suppose $H_{\rm phys}=\sum_Z h_Z$ with $h_Z$ self-adjoint on $Z$, $\operatorname{diam}(Z)\le\rh$ and $\sup_y\sum_{Z\ni y}\norm{h_Z}\le J$, where $\rh\ge1$ is integral. Use units $H=H_{\rm phys}/J$, write $b=\beta J>0$, and set
 \[
- Z(H)=\Tr e^{-bH},\qquad \sigma=e^{-bH}/Z(H),\qquad F(\rho)=b\Tr(H\rho)-S(\rho).
+ Z(H)=\Tr e^{-bH},\qquad
+ \sigma=\frac{e^{-bH}}{Z(H)},\qquad
+ g(b)=\min\{b,\sqrt b\}.
 \]
-We use natural logarithms. Write $S_P=S(\rho_P)=-\Tr\rho_P\log\rho_P$, $I(A:B)=S_A+S_B-S_{AB}$ and $I(A:C\mid B)=S_{AB}+S_{BC}-S_B-S_{ABC}$. The excess free energy in these units is
+For a region $A$ let $a=|\partial A|$ count the nearest-neighbor edges crossing from $A$ to its complement $A^c$. Counting inner boundary sites changes the estimates by at most a factor $2D$. Constants in the upper bounds, including those in $\lesssim$, depend only on $D,d,\rh$. We use natural logarithms and write
 \[
- D(\rho\Vert\sigma)=\Tr\rho(\log\rho-\log\sigma)=F(\rho)-F(\sigma).
-\]
-Write $a=|\partial A|$ for the number of nearest-neighbor edges across $A:A^c$. Counting inner boundary sites changes the estimates by at most $2D$. Constants, including those in $\lesssim$, depend only on $D,d,\rh$. Put
-\[
-                 g(b)=\min\{b,\sqrt b\},\qquad q(b)=b/(1+b).
+ S(\rho)=-\Tr\rho\log\rho,\qquad
+ I(A:A^c)_\rho=S(\rho_A)+S(\rho_{A^c})-S(\rho).
 \]
 
-\begin{theorem}[Mutual information]\label{thm:mi}
-For every state $\rho$ on $\Lambda$,
+\begin{theorem}[Thermal mutual information]\label{thm:mi}
+For every cut of the box, the Gibbs state satisfies
 \begin{equation}\label{eq:mi}
- I(A:A^c)_\rho\le D(\rho\Vert\sigma)+C a\,g(b).
+ \boxed{I(A:A^c)_\sigma\le C a\,\min\{b,\sqrt b\}.}
 \end{equation}
 \end{theorem}
 
-\begin{theorem}[Conditional mutual information]\label{thm:cmi}
-Let $A,B,C$ partition $\Lambda$, and put $r=\dist(A,C)$. There are constants $M,c>0$ such that for every state $\rho$,
-\begin{equation}\label{eq:cmi}
- I(A:C\mid B)_\rho\le D(\rho\Vert\sigma)+M a\,g(b)\,q(b)^{c(r-\rh)_+},
- \qquad y_+=\max\{y,0\}.
+At $b=0$ the state is a product and the bound holds with both sides zero. At low temperature the upper bound grows as $\sqrt b$ per cut edge, uniformly in the volume.
+
+\begin{theorem}[One-cut lower bound]\label{thm:low}
+There is an absolute constant $c>0$ such that for every sufficiently large $b$ there is an open spin chain of fixed local dimension and range whose Gibbs state satisfies, across a cut with one crossing edge,
+\begin{equation}\label{eq:low}
+ I(A:A^c)_\sigma\ge \frac{c\sqrt b}{\log^{3/2}(2+b)}.
 \end{equation}
 \end{theorem}
 
-At equilibrium the free-energy term vanishes. At $b=0$ both statements hold with zero correction, by subadditivity and the chain rule.
+Appendix~\ref{app:scale} constructs the chain. Independent parallel copies give the factor $a$ in higher dimensions by additivity. Whether the logarithmic loss in \eqref{eq:low} can be removed remains open here.
 
-\paragraph{Sharpness.}
-Appendices~\ref{app:scale} and~\ref{app:xx} give chains of fixed local dimension and range. Independent parallel copies give the factor $a$ in higher dimensions by additivity.
-\begin{theorem}[Lower bounds]\label{thm:low}
-There are absolute constants $c,C>0$ with the following properties for one-dimensional chains with one cut edge.
-\begin{enumerate}
-\item For all sufficiently large $b$ there is a Gibbs state with
-\[
- I(A:A^c)_\sigma\ge I(A:C\mid B)_\sigma
- \ge \frac{c\sqrt b}{\log^{3/2}(2+b)}
- \qquad\left(1\le r\le c\sqrt{\frac{b}{\log(2+b)}}\right).
-\]
-\item For every $b>0$ and integer $r\ge1$ there is a nearest-neighbor Gibbs state with
-\[
-                 I(A:C\mid B)_\sigma\ge c\,q(b)^{C r}.
-\]
-\end{enumerate}
-\end{theorem}
-These examples test the temperature power and decay length separately. The second has exact rate $2\operatorname{arsinh}(\pi/b)$, ruling out a faster order even with a temperature-dependent prefactor. We do not settle the joint amplitude at $r\asymp b$ or remove the logarithm in the first example. See the end of Appendix~\ref{app:xx}.
+\paragraph{Proof outline.}
+A positive block matrix bounds mutual information in terms of a Schmidt sum. To control that sum we approximate complex powers of the Gibbs state by operators of low Schmidt rank. The main counting step in Section~\ref{sec:time} records the relative order of interactions that meet at a site. Approximating the interaction times at several cuts makes the errors multiply.
 
-Both examples allow \emph{any prescribed excess} $s\ge0$. Extend the two outer ends by uncoupled qubit pairs, one qubit in $A$ and one in $C$. Each Bell pair adds $2\log2$ to $D$, MI and CMI alike. Mixing the last pair with $\one/4$ interpolates continuously down to zero, since the marginals stay maximally mixed. Thus the coefficient one is sharp even at fixed area and distance.
-
-For two spins at distance $\rh$ with sole interaction $H=-Z_1Z_2$, take $\rho$ uniform on $00,11$ with any intervening spins maximally mixed and independent. Then
-\[
- I(A:C\mid B)_\rho-D(\rho\Vert\sigma)=b-\log\cosh b\sim b\qquad(b\downarrow0).
-\]
-This explains both the linear branch and the shift in \eqref{eq:cmi}.
-
-\paragraph{Why use the joint state?}
-For $r>\rh$, $I-D=S_{AB}+S_{BC}-S_B-b\langle H\rangle-\log Z(H)$ only involves two marginals. Maximizing over all pairs agreeing on $B$ can lose the square root. For example take
-$H=-(Z_A Z_B+X_B X_C)/2$ on three qubits and use $(\one+Z_A Z_B)/4$ and $(\one+X_B X_C)/4$. Both give $\one_B/2$, yet the two Pauli products anticommute. Since $H^2=\one/2$, the relaxed value from this pair is
-$b-\log4-\log\cosh(b/\sqrt2)=(1-1/\sqrt2)b+O(1)$.
-At short distances we use the joint state via the chain rule.
-
-\paragraph{Idea of proof.}
-At $z=1/2$ one positive block matrix converts the Schmidt sum of $\sigma^z$ into Theorem~\ref{thm:mi}. For Theorem~\ref{thm:cmi} we express $I-D$ as a derivative at zero. We use a rectangle of height proportional to $(\lceil r/\rh\rceil-1)\log(1+1/b)$. The horizontal sides supply the square root, and their distance to zero supplies the exponential decay. To avoid a logarithm we approximate interaction times at several cuts. A telescoping identity makes the errors multiply.
-
-\section{From complex powers to information}
+\clearpage
+\section{From the Schmidt sum to mutual information}
 Write $\norm{\cdot}_p$ for the unnormalized Schatten norm and $\norm{\cdot}$ for the operator norm. Define
 \[
  \pi_p(T)=\inf_{T=\sum_j L_j\otimes R_j}\sum_j\norm{L_j}_p\norm{R_j}_p
@@ -112,13 +87,25 @@ For $z=x+\ii t$, $0<x\le1$,
 \end{equation}
 \end{proposition}
 
-\subsection{Mutual information}
-For every faithful bipartite state $\sigma$,
+\subsection{A variational bound}
+For faithful $\sigma$, let $D(\rho\Vert\sigma)=\Tr\rho(\log\rho-\log\sigma)$ be the relative entropy.
+We will need a bound uniform in the trial state $\rho$ for the partition-function comparison in Section~\ref{sec:complex}. Taking $\rho=\sigma$ in the maximum gives the first inequality below.
 \begin{equation}\label{eq:schmidt}
-     \Delta:=\max_\rho\big\{I(A:A^c)_\rho-D(\rho\Vert\sigma)\big\}
+     I(A:A^c)_\sigma\le\Delta:=\max_\rho\big\{I(A:A^c)_\rho-D(\rho\Vert\sigma)\big\}
                    \le 2\log\pi_2(\sqrt\sigma).
 \end{equation}
-Indeed take a Schmidt decomposition $\sqrt\sigma=\sum_j s_j X_j\otimes Y_j$ with Hermitian orthonormal factors, by using a real singular value decomposition in Hermitian bases. Write $m=\sum_j s_j$, $\alpha=m^{-1}\sum_j s_j X_j^2$ and $\gamma=m^{-1}\sum_j s_jY_j^2$. Both $\alpha$ and $\gamma$ are density matrices. The block matrix
+A real singular value decomposition in Hermitian bases gives
+\[
+ \sqrt{\sigma}=\sum_j s_j X_j\otimes Y_j,\qquad
+ m=\sum_j s_j=\pi_2(\sqrt{\sigma}),
+\]
+where each family of Hermitian factors is orthonormal in the Hilbert--Schmidt inner product.
+Define the density matrices
+\[
+ \alpha=\frac{1}{m}\sum_j s_j X_j^2,\qquad
+ \gamma=\frac{1}{m}\sum_j s_j Y_j^2.
+\]
+The block matrix
 \[
  \begin{pmatrix}m\alpha\otimes\one&\sqrt\sigma\\
       \sqrt\sigma&m\one\otimes\gamma\end{pmatrix}
@@ -133,78 +120,12 @@ Taking the operator square root gives $\sqrt\sigma\preceq m\sqrt{\alpha\otimes\g
  D(\rho\Vert\sigma)+2\log m\ge D(\rho\Vert\alpha\otimes\gamma)
   =I(A:A^c)_\rho+D(\rho_A\Vert\alpha)+D(\rho_{A^c}\Vert\gamma).
 \]
-This proves \eqref{eq:schmidt}. Theorem~\ref{thm:mi} follows from \eqref{eq:complex} at $z=1/2$.
-
-\subsection{Conditional mutual information}
-If $r\le\rh$ use $I(A:C\mid B)=I(A:A^c)-I(A:B)$. Otherwise $H$ is a sum of operators on $AB$ and $BC$. By continuity we may assume $\rho$ faithful. Let
-\begin{equation}\label{eq:f}
- \ell_z(T)=\Tr(\rho_B^{z-1}\rho_{AB}^{1-z}T\rho_{BC}^{1-z}),\qquad
- f(z)=\ell_z(\sigma^z),\qquad 0\le\Re z\le1/2 .
-\end{equation}
-Here and below operators are extended by identities. The functional $\ell_0$ agrees with $\rho$ on each of the two algebras, hence on $\log\sigma$. Differentiating gives
-\begin{equation}\label{eq:df}
- f(0)=1,\qquad f'(0)=S(\rho_{AB})+S(\rho_{BC})-S(\rho_B)+\Tr\rho\log\sigma
-          =I(A:C\mid B)_\rho-D(\rho\Vert\sigma).
-\end{equation}
-
-
-For the left edge we use the ordered norm
+This proves \eqref{eq:schmidt}. With $z=1/2$, Proposition~\ref{prop:complex} gives
 \[
- \norm T_{\ord}=\inf_{T=\sum_j L_j R_j}\sum_j\norm{L_j}\norm{R_j},
- \qquad L_j\in\mathrm{Alg}_{AB},\quad R_j\in\mathrm{Alg}_{BC}.
+ I(A:A^c)_\sigma\le 2\log\pi_2(\sqrt{\sigma})
+ \lesssim a\min\{b,\sqrt{2b}\}\lesssim a\,g(b),
 \]
-The order matters because the factors overlap on $B$. We need the following path bound, proved in Appendix~\ref{app:real}.
-\begin{proposition}[Real time]\label{prop:real}
-For $r>\rh$, $m=\lceil r/\rh\rceil$ and a constant $C_0$,
-\begin{equation}\label{eq:path}
- \log\norm{\sigma^{\ii t}}_{\ord}\lesssim a\sum_{n\ge m}\frac{(C_0 b|t|)^n}{n!}.
-\end{equation}
-\end{proposition}
-
-The two edges satisfy
-\begin{equation}\label{eq:edges}
- |\ell_{\ii t}(T)|\le\norm T_{\ord},\qquad
- |\ell_{1/2+\ii t}(T)|\le\norm T_2 .
-\end{equation}
-For the first, write $\ell_{\ii t}(LR)=\Tr_B(\rho_B^{\ii t}PQ)$ where
-$P=\rho_B^{-1/2}\Tr_A(\rho_{AB}^{1-\ii t}L)$ and
-$Q=\Tr_C(R\rho_{BC}^{1-\ii t})\rho_B^{-1/2}$.
-The adjoint of the Hilbert--Schmidt isometry $Y\mapsto\sqrt{\rho_{AB}}\,\rho_B^{-1/2}Y$ sends $\rho_{AB}^{1/2-\ii t}L$ to $P$. Thus $\norm P_2\le\norm L$, and similarly $\norm Q_2\le\norm R$. The second follows from
-$\norm{\rho_{BC}^{1-z}\rho_B^{z-1}\rho_{AB}^{1-z}}_2^2=\Tr_B(\rho_B^{\bar z-1}\rho_B\rho_B^{z-1}\rho_B)=1$ on that edge.
-
-Inside the strip we claim
-\begin{equation}\label{eq:interior}
-                   |\ell_z(T)|\le\pi_{1/x}(T).
-\end{equation}
-In fact take $L,R$ on the disjoint sets $A,A^c$ with $\norm L_p=\norm R_p=1$, $p=1/x$. Write $L=U|L|$ and $L(w)=U|L|^{p(w-\ii t)}$ on the support, and similarly for $R$. On the left these have operator norm one, and on the right Hilbert--Schmidt norm one. By \eqref{eq:edges} the three-lines theorem applies to $\ell_w(L(w)\otimes R(w))$. Evaluating at $w=z$ and taking the infimum proves \eqref{eq:interior}.
-
-The remaining step is a maximum principle on one rectangle, valid at every temperature. Put
-\[
-  u(z)=\log|f(z)|,\qquad L=\log(1+1/b),\qquad T=\kappa(m-1)L ,
-\]
-where $\kappa>0$ is a small constant. It suffices to show $u_x(0)\lesssim a\,g(b)e^{-cT}$ by \eqref{eq:df} and $m-1\ge (r-\rh)/\rh$. If $T<1$ use Theorem~\ref{thm:mi} and the chain rule.
-
-Suppose $T\ge1$. On $0\le x\le1/2$, $|t|\le T$, the function $u$ is subharmonic and nonpositive on the right edge. On the left edge insert $e^{\lambda(n-m)}\ge1$ into \eqref{eq:path} with $\lambda=1+L/2$. Since $e^\lambda bL=eL/(2\sinh(L/2))\le e$, summing from $n=2$ gives
-\begin{align*}
- u(\ii t)&\lesssim a t^2 b^2 e^{-(m-2)\lambda+C_0 b e^\lambda |t|}
- \lesssim a t^2 b(1+b)e^{-m/2-mL/2}
- \lesssim a t^2 g(b)e^{-mL/2}.
-\end{align*}
-Here $\kappa\le1/(2eC_0)$ and $b\le\kappa(m-1)$ because $T\ge1$. On the horizontal edges, \eqref{eq:interior} and Proposition~\ref{prop:complex} give
-\begin{equation}\label{eq:sides}
-            u(x\pm\ii T)\lesssim a\,g(b)(1+T)/\sqrt x .
-\end{equation}
-The function
-\[
- V(z)=M\Re(z/2-z^2)+N\sum_{\pm}\Re\frac1{\sin\pi(z\pm\ii T)},
- \quad M=C a\,g(b)e^{-mL/2},\quad N=C a\,g(b)(1+T),
-\]
-majorizes $u$. Both terms are nonnegative. The first equals $Mt^2$ on the left edge and the second is at least $N/(\pi x)$ on the horizontal edges. At the two poles the first term alone bounds the corner values of $u$, so $\limsup(u-V)\le0$ there as well. The maximum principle and $u(0)=V(0)=0$ now give
-\begin{equation}\label{eq:deriv}
- f'(0)=u_x(0)\le V_x(0)=M/2+2\pi N\frac{\cosh(\pi T)}{\sinh^2(\pi T)}
- \lesssim a\,g(b)e^{-cT}.
-\end{equation}
-This proves Theorem~\ref{thm:cmi}.
+which proves Theorem~\ref{thm:mi} once the proposition is established.
 
 \section{A complex-time area law}\label{sec:complex}
 We prove Proposition~\ref{prop:complex}. The bound $Cab|z|$ follows by writing $H=H_0+V$ with $H_0$ the two internal Hamiltonians. Expand the crossing terms $V$ in products of norm-one factors with coefficient sum $\nu\lesssim a$. Each gap $\theta$ in the Duhamel series for $e^{-zbH}$ gives the product $e^{-\theta zbH_0}$. H\"older on each side with exponents $1/(x\theta)$ for the gaps and $\infty$ for the insertions gives
@@ -405,42 +326,8 @@ Finally $k/u\le (C_3+1)v/L$, so the log rank is at most $CU+v/32$ by taking $L$ 
 This proves Lemma~\ref{lem:approx} and completes the proof of Proposition~\ref{prop:complex}.
 
 
+\clearpage
 \appendix
-\section{A path estimate for the ordered norm}\label{app:real}
-Work at physical time $\tau=b|t|$ in strength-one units. Allow any piecewise continuous generator $H(s)$ with the same range and strength bounds, including its negative. Let $U_Y(s)$ denote evolution generated by terms contained in $Y$. Write $U=U_\Lambda$ and
-\[
- G(s)=\sup_{H(\cdot)}\norm{U(s)}_{\ord}.
-\]
-This is finite by finite dimensionality and nondecreasing by allowing idle time. Left multiplication by an $AB$ unitary and right multiplication by a $BC$ unitary preserve the ordered norm. Left multiplication by a product of on-site unitaries also preserves it, since the $C$ factors pass through the $AB$ operators.
-
-Put $Q=U_B^\dagger U_{BC}$ and, for $X$ on $BC$, let
-\[
- \tau_s^{BC}(X)=U_{BC}(s)^\dagger X U_{BC}(s),\qquad
- D_X(s)=XU(s)-U(s)\tau_s^{BC}(X).
-\]
-Since $r>\rh$, $H_R=H-H_{AB}=H_{BC}-H_B$ consists of terms touching $C$. Differentiating $U_{AB}^\dagger U Q^\dagger$ gives $-\ii U_{AB}^\dagger D_{H_R} Q^\dagger$, so
-\begin{equation}\label{eq:int}
- \norm{U(\tau)}_{\ord}\le1+\int_0^\tau\norm{D_{H_R(s)}(s)}_{\ord}\,\dd s .
-\end{equation}
-For fixed $X$ and $U(\tau,s)=U(\tau)U(s)^\dagger$, differentiation also gives
-\begin{align*}
- D_X(\tau)&=-\ii\int_0^\tau U(\tau,s)\left(D_{[X,H_{BC}(s)]}(s)+[X,H(s)-H_{BC}(s)]U(s)\right)\dd s,\\
- D_{XY}(s)&=X D_Y(s)+D_X(s)\tau_s^{BC}(Y).
-\end{align*}
-Expand an operator on a set of diameter $\le\rh$ in products of on-site unitaries with coefficient sum $\le C\norm X$ using local unitary bases. The second identity reduces each product to one active site. At each iteration the commutator at that site picks a term meeting it. If the term touches $A$, the path stops. Otherwise expand again, selecting a new active site in that term. The coefficient sum per step is at most a constant by bounded strength and support size.
-
-A path of $n$ steps has factors $U(\tau,s_1)P_1 U(s_1,s_2)\cdots P_n U(s_n)R$ with on-site products $P_i$ and a $BC$ unitary $R$. Moving the $P_i$ to the left conjugates the piecewise generator without changing its bounds. The remaining evolution has total duration $\tau$, hence this path costs only $G(\tau)$. The remainder after $n$ steps costs at most $C\norm X G(\tau)(C\tau)^n/n!$ by expanding the last $D$, and tends to zero. Thus for $X$ supported on $Z\subset BC$ of diameter at most $\rh$,
-\[
- \norm{D_X(s)}_{\ord}\le C\norm X G(s)
- \sum_{\substack{n\ge1\\ n\rh\ge\dist(Z,A)}}\frac{(Cs)^n}{n!}.
-\]
-A term of $H_R$ counted at step $n$ meets $C$ within $(n+1)\rh$ of $A$. These sites are covered by balls about inner boundary sites, so the total strength is at most $Ca(n+1)^D$, and $(n+1)\rh\ge r$. Absorb the polynomial in $C^n$. Taking the supremum in \eqref{eq:int} and using Gronwall gives
-\[
- \log G(\tau)\le Ca\int_0^\tau\sum_{n\ge m-1}(Cs)^n/n!\,\dd s
- \le Ca\sum_{j\ge m}(C_0\tau)^j/j!,
-\]
-which proves Proposition~\ref{prop:real}.
-
 \section{A chain with large mutual information}\label{app:scale}
 
 The starting point is the alternating tensor on $N$ registers of dimension $N$. Across the middle cut it has entropy $\log\binom{N}{N/2}$. Two things need proof. The low-energy space must be small enough at the temperature of interest, and the registers must be implemented with \emph{fixed} local dimension. We treat them in that order.
@@ -450,7 +337,7 @@ Let $N=2^m$ and let $S_{ij}$ exchange registers $i,j$. On $M\le N$ consecutive r
 \[
                   P_M=\sum_{i<M}(\one+S_{i,i+1}).
 \]
-We will use $M=N$ for the full chain and $M=N/8$ for the buffer. We claim
+The application below uses $M=N$. We claim
 \begin{equation}\label{eq:heat}
   \log\Tr e^{-tM^2P_M}\le\log\binom NM+\epsilon(t)N,\qquad
      \epsilon(t)\longrightarrow0\quad(t\to\infty).
@@ -497,9 +384,6 @@ by counting positions left over at the preceding level. There are at most $\prod
  \prod_{j=1}^p\sum_{h=0}^N\binom Nh^2\binom{2^j N}h e^{-t2^{j-1}h}.
 \]
 Each sum is at most $(1+e^{-t2^{j-1}/3})^{(2+2^j)N}$ by allowing the three counts to vary independently. The logarithm of the bound divided by $N$ tends to zero uniformly. Eigenvalue monotonicity in \eqref{eq:levels} proves \eqref{eq:heat}.
-
-
-
 
 \subsection{Exchanging two registers with fixed local dimension}\label{sec:move}
 
@@ -591,150 +475,47 @@ On each tape apply $S(\eta)\le\Tr H'\eta+\log\Tr e^{-H'}$ (positivity of relativ
 \begin{equation}\label{eq:clockS}
  S(\omega)\le N\log3+Cl\sum_e\langle Q_e\rangle\lesssim N .
 \end{equation}
-For any fixed $\delta>0$, choose $t$ large and then $K$ large. On $M=N$ or $N/8$ consecutive registers $J$, \eqref{eq:heat} and \eqref{eq:clockcomp} give
+Fix a small $\delta>0$. By the Gibbs variational principle on the full register chain, \eqref{eq:heat} with $M=N$ and \eqref{eq:clockcomp} give
+\begin{align*}
+ S(\tau)
+ &\le tN^2\Tr(P_N\tau)+\log\Tr e^{-tN^2P_N}\\
+ &\le CtN^2l^3 E+\epsilon(t)N
+ \le \delta\beta_* E+\delta N .
+\end{align*}
+Here we first choose $t$ so that $\epsilon(t)\le\delta$ and then $K$ so that $Ct\le\delta K$.
+Combining this estimate with \eqref{eq:energyl} and \eqref{eq:clockS} gives
 \[
- S(\tau_J)\le tM^2\Tr(P_M\tau_J)+\log\Tr e^{-tM^2P_M}
-            \le \delta\beta_* E+\log\binom NM+\delta N ,
+ (1-\delta-C l^3/\beta_*)\beta_* E\le (C+\delta)N .
 \]
-since $P_M$ there is a subsum of $P_N$. Taking $M=N$ and using \eqref{eq:energyl} and \eqref{eq:clockS} gives $\beta_*E\le C_0N$ for small $\delta$ and large $N$, with $C_0$ independent of $\delta$. By starting with $\delta/(C_0+1)$ in place of $\delta$, we obtain
+For $\delta\le 1/4$ and large $N$, this yields $\beta_* E\le C_0 N$ with $C_0$ independent of $\delta$. Starting with $\delta/(C_0+1)$ in place of $\delta$ therefore gives
 \begin{equation}\label{eq:dataentropy}
-             S(\tau)\le\delta N,\qquad S(\tau_J)\le\log\binom N{N/8}+\delta N
-                   \quad (|J|=N/8).
+ S(\tau)\le\delta N .
 \end{equation}
 
 Conversely, any $h$ registers have entropy at least $\log\binom Nh$. Indeed the decoded Hamiltonian commutes with every simultaneous unitary $U^{\otimes N}$. Every nonzero eigenspace of the $h$-register marginal has dimension at least $\binom Nh$. To see this, take in it a weight vector with as many distinct labels as possible. If a label $i$ repeats, moving one occurrence to an unused label $j$ by $E_{ji}$ gives a nonzero vector with more labels, since $E_{ij}E_{ji}$ acts on this vector before the move by the occupation number $n_i$. Invariance under the $E_{ji}$ follows by differentiating the unitaries and taking complex linear combinations. Permuting the $h$ distinct labels through all subsets gives the dimension claim, hence the entropy bound.
 
-\paragraph{Keeping the buffer.}
-Take $A,B,C$ to hold $N/2,N/8,3N/8$ consecutive registers. Let $R_D,F_D$ denote the registers and clock cells in region $D$, respectively. By the preceding lower bound on register entropies and \eqref{eq:dataentropy},
-\[
- I(R_A:R_C\mid R_B)_\tau
- \ge\log\binom N{5N/8}+\log\binom N{N/2}-\log\binom N{N/8}-2\delta N
- \ge \log\binom N{N/2}-2\delta N .
-\]
-Restoring the clocks costs little. By the chain rule and strong subadditivity, the decoded state's conditional mutual information is at least
+\pagebreak[2]
+\paragraph{The middle cut.}
+Cut the chain between registers $N/2$ and $N/2+1$. Denote the two sets of data registers by $R_A$ and $R_{A^c}$. The preceding entropy lower bound on each half and \eqref{eq:dataentropy} on the whole register chain give
 \begin{align*}
- I(R_A:R_C\mid R_BF_B)
- &\ge I(R_A:R_C\mid R_B)-I(R_A:F_B\mid R_B)\\
- &\ge I(R_A:R_C\mid R_B)-2 S(\tau),
+ I(R_A:R_{A^c})_\tau
+ &=S(\tau_{R_A})+S(\tau_{R_{A^c}})-S(\tau)\\
+ &\ge 2\log\binom{N}{N/2}-\delta N
+ \ge (2\log 2-\delta)N-2\log(N+1).
 \end{align*}
-since $I(R_A:F_B\mid R_B)\le I(R_{ABC}:F_B)$. This is $\Omega(N)$ for small fixed $\delta$.
+The last inequality uses $\binom{N}{N/2}\ge 2^N/(N+1)$. Tracing out the clock cells on each side is a local channel, so data processing gives at least this much mutual information across the full cut in the decoded state.
 
-Undoing the change of basis costs only $O(\log N)$. It is a product of clock-controlled permutations on adjacent registers, applied on even and then odd bonds, since the nonidentity permutations on every legal configuration are disjoint. Only two gates cross a region boundary. Each can change any of the four entropies by at most twice the log dimension of its support, by tracing out that support first. The illegal sector has Gibbs weight at most $\exp(O(N\log N)-\beta_*)$. Mixing it back costs $o(1)$, since the entropy of a mixture lies between the average entropy and that average plus the entropy of the mixing label.
+Undoing the change of basis costs $O(\log N)$ in mutual information. The clock-controlled permutations of adjacent registers can be applied on even and then odd bonds, since the nonidentity permutations are disjoint on every legal configuration. Only the gate on the middle bond crosses the cut. It acts on $O(\log N)$ sites of bounded dimension. Tracing out its support first shows that the entropy of each half changes by at most twice the log dimension of that support, while the total entropy is unchanged.
 
-Finally divide $H_*$ by a fixed strength bound $J_*$. Given large $b$, choose the largest power of two $N$ with $\beta_*=b/J_*\ge K N^2l^3$. Then $N\asymp\sqrt b/\log^{3/2}(2+b)$ and the buffer length is $mN/8\asymp\sqrt{b/\log(2+b)}$. Grouping a constant number of sites makes the interactions nearest-neighbor if desired. Shortening the buffer by moving sites to $C$ can only increase $I(A:C\mid B)=I(A:A^c)-I(A:B)$. This proves the first part of Theorem~\ref{thm:low}.
+Finally the illegal sector has Gibbs weight at most $\exp(O(N\log N)-\beta_*)$. For each of the three entropies in the mutual information, the entropy of a mixture lies between the mean entropy and that mean plus the entropy of the mixing label. Since the log dimension of the chain is $O(N\log N)$, including the illegal sector changes the mutual information by $o(1)$. Thus the physical Gibbs state has $I(A:A^c)_\sigma=\Omega(N)$.
 
-\section{A chain with the full decay length}\label{app:xx}
-
-Let $A,C$ be the end blocks of length $L=1$ for $b\le1$ and $L=\lceil 4+b\rceil$ for $b>1$ in a chain of $n=2L+r-1$ spins. Take the Hamiltonian
+Divide $H_*$ by a fixed strength bound $J_*$. Given large $b$, choose the largest power of two $N$ such that $\beta_*=b/J_*\ge K N^2l^3$. Since $l=2\log_2 N$, we have
 \[
-             H=\tfrac14\sum_{i<n}(X_iX_{i+1}+Y_iY_{i+1})
+ N\asymp\frac{\sqrt b}{\log^{3/2}(2+b)}.
 \]
-with the usual Pauli matrices. Its strength is one. Let $h$ be the $n$ by $n$ matrix with $1/2$ on the two adjacent diagonals and zero elsewhere. Put
+The cut crosses one lattice edge. Combining the two estimates gives
 \[
-        G=(\one+e^{bh})^{-1},\qquad T=\one-2G=\tanh(bh/2).
+ \boxed{I(A:A^c)_\sigma\ge \frac{c\sqrt b}{\log^{3/2}(2+b)}.}
 \]
-In fact, writing $I_r=I(A:C\mid B)_\sigma$ and $\alpha=\operatorname{arsinh}(\pi/b)$, we show
-\begin{equation}\label{eq:two}
-      I_r\gtrsim \frac{e^{-2r\alpha}}{1+r/(1+b)},\qquad
-      \lim_{r\to\infty}-\frac1r\log I_r=2\alpha\quad\text{for fixed }b>0 .
-\end{equation}
-Since $\alpha\asymp\log(1+1/b)$ this implies the second part of Theorem~\ref{thm:low}. The growing end blocks keep the bound uniform as $b$ increases.
-
-\paragraph{Turning four entropies into a positive integral.}
-For an interval $J$ we have
-\[
- S(\sigma_J)=\Tr h_2(G_J),\qquad h_2(p)=-p\log p-(1-p)\log(1-p),
-\]
-with $G_J$ the principal submatrix. Here is a verification. The operators $c_j=Z_1\cdots Z_{j-1}|0\rangle\langle1|_j$ satisfy
-$\{c_i,c_j\}=0$, $\{c_i,c_j^\dagger\}=\delta_{ij}\one$ by multiplication, and $H=\sum h_{ij}c_i^\dagger c_j$. Orthogonally diagonalizing $h$ gives modes with independent occupations $(1+e^{b\epsilon})^{-1}$. Indeed products of distinct creation operators on the vacuum form an orthonormal basis by the anticommutation relations. In the original basis the expectation of
-$c_{i_1}^\dagger\cdots c_{i_k}^\dagger c_{j_k}\cdots c_{j_1}$ is $\det[G_{i_p j_q}]$, by expanding in the independent modes and using the alternating signs. Unequal numbers of creations and annihilations have zero expectation. On $J$ one can start the strings at its left endpoint, since the common external string cancels in even products and odd expectations vanish by parity. Diagonalizing $G_J$ now gives the same moments as independent occupations. These moments determine the state by reordering products, proving the formula.
-
-Direct differentiation and the value at zero give
-\[
-         h_2(p)=\int_0^\infty\log\frac{(s+p)(s+1-p)}{s(s+1)}\,\dd s .
-\]
-In the four entropies each of $M=s\one+G,s\one+\one-G$ contributes
-\[
- \log\frac{\det M_{AB}\det M_{BC}}{\det M_B\det M}
- =\log\frac{\det R_A\det R_C}{\det R_{AC}}
- =-\log\det(\one-W^\dagger W),\qquad
- W=R_A^{-1/2}R_{A,C}R_C^{-1/2}.
-\]
-Here $R$ is any positive multiple of $M^{-1}$, $R_{AC}$ is its principal submatrix on the union, and both equalities follow by Schur complements. Set $u=\pm(2s+1)^{-1}$ for the two choices of $M$ and take $R=(\one-uT)^{-1}$. Using $|\dd s|=|\dd u|/(2u^2)$ gives
-\[
- I_r=\tfrac12\int_{-1}^1-\log\det(\one-W^\dagger W)\,\frac{\dd u}{u^2}.
-\]
-The negative log determinant is at least $\norm W^2$. For $|u|\le1/2$, $\norm R\le2$, so
-\begin{equation}\label{eq:xxintegral}
- I_r\gtrsim\int_0^{1/2}\norm{R_{A,C}/u}^2\dd u,\qquad
- \frac{R_{A,C}}u=\frac{[\tanh(b(h-s_u\one)/2)]_{A,C}}{1-u^2},\quad
- s_u=\frac{2\operatorname{artanh}u}{b}.
-\end{equation}
-The last identity is just the subtraction formula for $\tanh$, with the scalar multiple of the identity dropping out of the rectangular block.
-
-\paragraph{The resolvent.}
-For real $y$ we have
-\[
- \tanh(by/2)=\frac4b\sum_{k\ge0}\Re\frac1{y-\ii\nu_k},
- \qquad \nu_k=(2k+1)\pi/b .
-\]
-For instance integrate $\tanh(bz/2)/(z^2-y^2)$ around expanding squares with sides at real and imaginary coordinates $\pm 2\pi m/b$. The integrand is $O_b(m^{-2})$ there. Summing the residues at $\pm y$ and $\pm\ii\nu_k$ gives the formula, with $y=0$ by continuity.
-
-For $\nu>0$ let $D_j(s)$ be the length-$j$ determinant of $h-(s+\ii\nu)\one$. Put $\theta=\operatorname{arsinh}(\nu-\ii s)$ and $F_j=e^{j\theta}-(-1)^j e^{-j\theta}$. Then
-\begin{equation}\label{eq:corner}
- D_j(s)=(-\ii/2)^j\frac{F_{j+1}}{2\cosh\theta},\quad
- L_{ij}(s,\nu):=[(h-(s+\ii\nu)\one)^{-1}]_{ij}
-                 =(-1/2)^{j-i}\frac{D_{i-1}(s)D_{n-j}(s)}{D_n(s)}\quad (i<j).
-\end{equation}
-The first identity solves $D_j=-(s+\ii\nu)D_{j-1}-D_{j-2}/4$, $D_0=1$, $D_1=-(s+\ii\nu)$. The second follows by taking a cofactor. At $s=0$ the phase is independent of $\nu$. For odd $j-i$ the entry is real of sign $(-1)^{(j-i-1)/2}$, and for even $j-i$ it is purely imaginary.
-
-\paragraph{A uniform lower bound.}
-Restrict the integral in \eqref{eq:xxintegral} to
-\[
-          \varepsilon(1+b)/n\le u\le 2\varepsilon(1+b)/n
-\]
-for a sufficiently small absolute $\varepsilon>0$. We show on this interval that $\norm{R_{A,C}/u}\gtrsim e^{-r\alpha}$.
-
-First suppose $b>1$. Take odd $i\in A$ with $i\ge L/2$ and even $j\in C$ with $n+1-j\ge L/2$. There are $\gtrsim L$ choices of each. All the entries $L_{ij}(s_u,\nu_k)$ stay within a factor $1+O(\varepsilon)$ of their values at zero, in the sense of complex ratios. Indeed
-\[
- |\theta-\operatorname{arsinh}\nu_k|\lesssim |s_u|/\sqrt{1+\nu_k^2}
-                 \lesssim\varepsilon/n
-\]
-by integrating the derivative, since $|s_u|\le\nu_k/2$. For each index $p=i,n+1-j,n+1$, we have $p\operatorname{arsinh}\nu_k\gtrsim1$. Thus both the difference and the sum defining $F_p$ are stable under this change, as seen by dividing through by the growing exponential in \eqref{eq:corner}.
-
-In particular the real parts have the same sign at every frequency. Keep just $\nu_0=\pi/b$ in the expansion of $\tanh$. Equation~\eqref{eq:corner} gives
-\[
- \left|(R_{A,C}/u)_{ij}\right|\gtrsim\frac{e^{-(j-i)\alpha}}{b\cosh\alpha}
-                                      \gtrsim L^{-1}e^{-r\alpha}
-\]
-since $L\alpha=O(1)$. The signs factor into a row sign and a column sign. Testing on unit vectors of constant modulus with those signs on the chosen rows and columns proves the claim.
-
-For $b\le1$ the end blocks are single spins. A small shift also handles even distances, where the real part vanishes at zero. By \eqref{eq:corner}, for eigenvalues $\lambda_j$ of $h$,
-\[
- \frac{\partial}{\partial s}\log L_{1n}(s,\nu)
-              =\sum_{j=1}^n\frac1{\lambda_j-s-\ii\nu}.
-\]
-Its modulus is at most $n/\nu$ and its imaginary part is comparable to $n/\nu$ for $0\le s\le s_u$, since $\nu\ge\pi$, $|\lambda_j|\le1$ and $s_u\le\nu/2$. All the entries therefore rotate in the same direction by at most $O(\varepsilon)$, and the first by at least $c\varepsilon$. For either parity the real parts have a common sign and the first has magnitude $\gtrsim |L_{1n}(0,\nu_0)|$. Thus
-\[
- \norm{R_{A,C}/u}\gtrsim b^{-1}|L_{1n}(0,\nu_0)|
-           \gtrsim b^{-1}\cosh\alpha\,e^{-(n+1)\alpha}\gtrsim e^{-r\alpha}.
-\]
-The interval has length comparable to $(1+r/(1+b))^{-1}$, proving the first assertion in \eqref{eq:two}.
-
-\paragraph{Matching rate.}
-For fixed $b$, $\norm T<1$ uniformly in $n$. Thus $R$ and its inverse are bounded and $\one-W^\dagger W$ is bounded below by a positive constant by the Schur complement. The integral is at most $C_b\int_{-1}^1\norm{R_{A,C}/u}^2\dd u$, since $L$ is fixed. For any $0<a<\alpha$ the functions
-\[
-       \frac{\tanh(by/2)}{1-u\tanh(by/2)}
-       =\frac{e^{by}-1}{(1-u)e^{by}+1+u},\qquad -1\le u\le1 ,
-\]
-are uniformly analytic and bounded on and inside the ellipse $y=\cos(t+\ii a)$, where $|\Im y|<\pi/b$. Shifting the Fourier contour as in Section~\ref{sec:complex} gives polynomial approximants of degree $r-1$ with error $O_{a,b}(e^{-ar})$ on $[-1,1]$. Such polynomials in $h$ have zero $A,C$ block, whereas the functions of $h$ have block $R_{A,C}/u$. Hence $I_r\lesssim_{a,b}e^{-2ar}$. Letting $a\uparrow\alpha$ proves the limit.
-
-\paragraph{Where the two parameters match.}
-To compare directly with \eqref{eq:cmi}, write $E=I(A:C\mid B)_\rho-D(\rho\Vert\sigma)$. For $b\le1$, the two-spin example gives $E\gtrsim b$ at any $r\le\rh$ by placing the interaction at that distance. For $r>\rh$, use $r\le(\rh+1)(r-\rh)$ in Theorem~\ref{thm:low}. Thus examples give $E\gtrsim b\,q(b)^{C(r-\rh)_+}$ throughout this regime.
-
-For large $b$, the first example gives the square-root power up to $\log^{3/2}(2+b)$ for $r\lesssim\sqrt{b/\log(2+b)}$ with a sufficiently small implicit constant. At the far end, if $r\log(1+1/b)\ge\tfrac12\log b$, the second gives
-\[
-              E\gtrsim q(b)^{C r}\ge \sqrt b\,q(b)^{(C+1)r}.
-\]
-Here the exponent constant can again absorb the range shift for $r>\rh$. Between these regimes, in particular at $r\asymp b$, the examples establish the decay length but leave a gap in the amplitude.
+This proves Theorem~\ref{thm:low}.
 \end{document}

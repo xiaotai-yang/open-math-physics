@@ -48,18 +48,23 @@ Use Pauli matrices $X,Y,Z$ and spin operators $\mathbf S=(X,Y,Z)/2$. Count each 
 **Shastry–Sutherland (SS).** On the periodic square, $\mathcal D$ is the covering by alternating diagonal dimers. The second sum runs over horizontal and vertical nearest-neighbor bonds. The field is $J+J'$.
 
 $$
-H_{\mathrm{SS}}=
-J\sum_{xy\in\mathcal D}\mathbf S_x\cdot\mathbf S_y
-+J'\sum_{\langle x,y\rangle}\mathbf S_x\cdot\mathbf S_y
--(J+J')\sum_x S_x^z.
+\begin{aligned}
+H_{\mathrm{SS}}
+&= J\sum_{xy\in\mathcal D}\mathbf S_x\cdot\mathbf S_y\\
+&\quad + J'\sum_{\langle x,y\rangle}\mathbf S_x\cdot\mathbf S_y\\
+&\quad -(J+J')\sum_x S_x^z.
+\end{aligned}
 $$
 
 **Chiral tiles.** Group four spins on each tile and put $\mathbf T_i=\sum_{r=1}^4\mathbf S_{ir}$. Couple neighboring tiles by the exchange matrix $J_{rs}(\epsilon)$.
 
 $$
-H_{\mathrm{tile}}=\frac12\sum_i\mathbf T_i^2
-+\sum_{\langle i,j\rangle}\sum_{r,s=1}^4
+\begin{aligned}
+H_{\mathrm{tile}}
+&= \frac12\sum_i\mathbf T_i^2\\
+&\quad +\sum_{\langle i,j\rangle}\sum_{r,s=1}^4
 J_{rs}(\epsilon)\mathbf S_{ir}\cdot\mathbf S_{js}.
+\end{aligned}
 $$
 
 See the [dimer coordinates and explicit coupling matrices](table-source/byPeriodic.tex#L1-L30). Use the temperature scale for the chosen model in all three regimes.
