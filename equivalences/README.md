@@ -1,13 +1,17 @@
 # 1 · Equivalences and Restrictions
 
-[Home](../README.md) · [Six-page guide (PDF)](gibbs-two-tables.pdf) · [Full proofs & 26 appendices (PDF)](gibbs-two-tables-proofs.pdf) · [Verification report (PDF)](gibbs-verification-status.pdf) · [Verification table (XLSX)](gibbs-verification-status.xlsx) · [Edit proofs and tables](../CONTRIBUTING.md#publish-research)
+[Home](../README.md) · [Six-page guide (PDF)](gibbs-two-tables.pdf) · [Full proofs and appendices (PDF)](gibbs-two-tables-proofs.pdf) · [Verification report (PDF)](gibbs-verification-status.pdf) · [Verification table (XLSX)](gibbs-verification-status.xlsx) · [Edit proofs and tables](../CONTRIBUTING.md#publish-research)
 
 This collection maps out **which dynamical thermalization properties and static correlation properties of quantum Gibbs states imply one another**, and **which properties survive restricting a system to every open subcube**.
 
 > [!IMPORTANT]
-> **Headline result (Lean 4 machine-checked for qubits):** In **two dimensions**, six properties of the exact on-site Chen–Kastoryano–Gilyén (CKG) Gibbs sampler are all equivalent, all six pass to every open subsquare, and they imply weak complex zero-freeness:
+> **43/43 proposed results verified in Lean 4 for qubits.** Of the 48 cells in the two tables, 31 are proved, 12 are refuted by counterexamples, and five remain open.
+>
+> In **two dimensions**, six properties of the exact on-site Chen–Kastoryano–Gilyén (CKG) Gibbs sampler are all equivalent, all six pass to every open subsquare, and they imply weak complex zero-freeness:
 >
 > **Spectral gap ⇔ Rapid mixing ⇔ MLSI ⇔ Complete MLSI ⇔ Boundary insensitivity ⇔ Robust clustering**
+>
+> The converse from weak zero-freeness to robust clustering fails even when every open subsquare is zero-free. In a separate example, removing one outer layer destroys zero-freeness.
 >
 > In **dimensions $d \ge 3$**, inheritance to open subcubes fails for **all six** properties (Lean-verified), and five implication cells remain open, reducing to three conjectures.
 
@@ -39,8 +43,7 @@ This collection maps out **which dynamical thermalization properties and static 
 ### Legend for table entries
 
 - **`✓ Lean`** — Machine-checked proof in Lean 4 (**31 positive cells**).
-- **`✗ Lean`** — Machine-checked counterexample in Lean 4 (**6 cells**).
-- **`Draft −`** — Analytical counterexample awaiting independent verification (**6 cells**).
+- **`✗ Lean`** — Machine-checked counterexample in Lean 4 (**12 cells**).
 - **`Open 1–3`** — Open conjecture in $d \ge 3$ (**5 cells**, reducing to the three questions on [page 6 of the guide](gibbs-two-tables.pdf#page=6) and summarized on the [homepage](../README.md#equivalences-in-three-or-more-dimensions)).
 
 *(Each equivalence `⇔` counts as one cell and requires both directions.)*
@@ -59,10 +62,10 @@ This collection maps out **which dynamical thermalization properties and static 
 | 6 | Spectral gap ⇒ MLSI | ✓ Lean | **Open 1** | **Open 2** |
 | 7 | MLSI stability under weak perturbations | ✓ Lean | ✓ Lean | ✓ Lean |
 | 8 | Boundary insensitivity ⇒ robust clustering | ✓ Lean | ✓ Lean | ✓ Lean |
-| 9 | Robust clustering ⇒ boundary insensitivity | ✓ Lean | Draft − | Draft − |
+| 9 | Robust clustering ⇒ boundary insensitivity | ✓ Lean | ✗ Lean | ✗ Lean |
 | 10 | Boundary insensitivity ⇒ zero-freeness | ✓ Lean | ✓ Lean | ✓ Lean |
 | 11 | Robust clustering ⇒ zero-freeness | ✓ Lean | **Open 3** | **Open 3** |
-| 12 | Zero-freeness ⇒ robust clustering | Draft − | Draft − | Draft − |
+| 12 | Zero-freeness ⇒ robust clustering | ✗ Lean | ✗ Lean | ✗ Lean |
 
 ## Inheritance under all open restrictions
 
@@ -75,7 +78,7 @@ Does a property holding uniformly on the original cubes $\mathcal{F}$ automatica
 | 3 | MLSI | ✓ Lean | ✗ Lean |
 | 4 | Boundary insensitivity | ✓ Lean | ✗ Lean |
 | 5 | Robust clustering | ✓ Lean | ✗ Lean |
-| 6 | Original zero-freeness | Draft − | ✗ Lean |
+| 6 | Original zero-freeness | ✗ Lean | ✗ Lean |
 
 > [!NOTE]
 > In $d \ge 3$, all six failures of inheritance are witnessed by a single commuting family in Lean (an exposed low-temperature Ising plane whose couplings are canceled in the full cube by auxiliary spins above the cut).
@@ -84,16 +87,20 @@ Does a property holding uniformly on the original cubes $\mathcal{F}$ automatica
 
 ## Trace a claim to its proof
 
-- **Interactive PDF:** Download the [full proof PDF](gibbs-two-tables-proofs.pdf) to use its internal hyperlinks—click any table mark on page 1 to jump straight to its proof or conjecture. Page 105 indexes all 26 appendices.
+- **Interactive PDF:** Download the [full proof PDF](gibbs-two-tables-proofs.pdf) to use its internal hyperlinks—click any table mark on page 1 to jump straight to its proof or conjecture. The last page links to each technical appendix.
 - **Companion spatial tests:** [Separated complex fields](spatial-tests/boundary-zeros.pdf) · [Four real partition functions](spatial-tests/Four-partition-functions.pdf).
-- **Lean 4 entry points:**
+- **[Cell-by-cell Lean checks](lean/CheckTables.lean)** state each of the 43 results with its hypotheses. Open cells appear only in comments. The table below links to the proofs.
 
 | Table cells covered | Lean file |
 | --- | --- |
-| Implications 1–4, 7, 8, and 10 (all dimensions), plus the local direction of row 5 | [Restrictions.lean](lean/Gibbs/Tables/Restrictions.lean) |
+| Implications 1–4, 7, 8, and 10 in all dimensions | [Verified.both_seven](lean/Gibbs/Tables/Restrictions.lean#L35-L36) |
+| Local rapid mixing implies local MLSI, row 5 | [local_rapid_mlsi](lean/Gibbs/Tables/Restrictions.lean#L8-L9) |
 | Planar implications 5–6 and the six-property equivalence with inheritance | [Planar.lean](lean/Gibbs/Tables/Planar.lean) |
 | Planar implications 9 and 11, plus robust clustering under restrictions | [Robust.lean](lean/Gibbs/Tables/Robust.lean) |
-| All six higher-dimensional failures of inheritance | [Verified.lean](lean/Gibbs/Tables/Verified.lean) |
+| Implications 9 and 12 fail for both global and local families in $d \ge 3$ | [Verified.gauge](lean/Gibbs/Loop/Counterexamples.lean#L43-L48) |
+| Implication 12 fails in 2D even with zero-freeness on every open subsquare | [Verified.planar_zero_robust](lean/Gibbs/Terminals/Counterexample.lean#L10-L18) |
+| Inheritance of zero-freeness fails in 2D, row 6 | [Verified.planar_zero_local](lean/Gibbs/Padding/Counterexample.lean#L8-L11) |
+| All six higher-dimensional failures of inheritance | [Verified.failures](lean/Gibbs/Tables/Verified.lean) |
 
 **Sources & verification:** [Modular LaTeX & finite checks](source/README.md) · [Single-file LaTeX](gibbs-two-tables-proofs.tex) · [Lean build & proof guide](lean/README.md) · [Axiom audit script](lean/Audit.lean) · [Recorded audit output](lean/Verification.txt)
 
@@ -104,7 +111,6 @@ Does a property holding uniformly on the original cubes $\mathcal{F}$ automatica
 - **Open 1 (global gap / rapid mixing $\Rightarrow$ MLSI in $d \ge 3$):** Pinpoint where open restrictions enter the local proof from rapid mixing (row 5) or from the spectral gap, and test whether a new argument or counterexample separates global from local behavior.
 - **Open 2 (local spectral gap $\Rightarrow$ local MLSI in $d \ge 3$):** Test the higher-dimensional spectral-gap hypothesis across the entire restricted family $\mathcal{F}^{\square}$.
 - **Open 3 (robust clustering $\Rightarrow$ zero-freeness in $d \ge 3$):** Distinguish the original weak complex zero-free condition from criteria allowing weaker perturbations, or check whether a higher-dimensional counterexample keeps robust clustering on every open cut.
-- **Draft refutations (`Draft −`):** Independently check any of the six proposed counterexamples, state the exact step you verified (or found flawed), and assess whether it can be formalized in Lean.
 
 ---
 

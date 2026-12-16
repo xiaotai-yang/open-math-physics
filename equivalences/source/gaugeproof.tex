@@ -1,0 +1,251 @@
+\renewcommand{\thesection}{AA}
+\chapterproof{gaugeproof}{Local repairs and perturbation bounds}{Gauge models \enspace/\enspace Proofs}
+\panel{The \jump{gauge}{gauge examples} use two elementary facts about a small region. Isolated defects can be removed nearby. A flat local pattern can be copied by a flat field with small support. We prove both, then show why they suffice for arbitrary weak complex perturbations. Clustering uses one additional fact about the whole box.}
+
+\hstage{One-dimensional integration}
+Use $\fb$ throughout the geometric argument. Write $I$ for the three chosen axes. At each retained site require every even coordinate to be allowed and every odd coordinate to have both neighbors in its raw interval. Only the two original constrained end coordinates, when present, are forbidden. This is the active set. The degree of a site is the number of odd coordinates in $I$. A field of degree $j$ vanishes off active sites of that degree.
+
+Extend fields by zero. For $i\in I$ define
+\[
+ \partial_i f(x)=f(x-e_i)+f(x+e_i)
+\]
+at odd $x_i$ with both neighbors in the interval, and zero elsewhere. This raises degree by one. The maps commute across axes and square to zero, so $\partial=\sum_i\partial_i$ satisfies $\partial^2=0$. The syndrome $Ls$ is $\partial f$ for the field of active edge bits. We identify a binary field with its support when taking sets.
+
+Choose an even anchor $b$ in the raw interval of axis $i$. On a free even coordinate $x_i$, set $T_i f(x)$ equal to the sum on the odd sites strictly between $b$ and $x_i$ along that line. Set it to zero at other coordinates. We may further restrict the output to any fixed interval in coordinate $i$. It lowers degree and commutes with every $\partial_j$ for $j\ne i$. Thus for a closed field,
+\[
+        f+\partial T_i f=f+\partial_i T_i f+T_i\partial_i f .
+\]
+Each summand on the right preserves the parity class of every coordinate.
+
+\key{At most one forbidden even coordinate per axis}
+Use no extra output restriction. Anchor at the forbidden coordinate if present, otherwise at any even coordinate. If the raw interval contains no even coordinate the active set is empty. Two neighboring partial sums differ by the intervening value, even at a forbidden anchor. Thus the new field vanishes on odd $x_i$. It remains closed. After all three steps a positive-degree field vanishes. In particular every flat edge field is $\partial g$ for a vertex potential $g$, the sum of the three successive primitives.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Forms.square, Forms.exactness}. The zero-field identities apply also to cuts with empty active set.}
+
+\partproof{gaugerepair}{Two repairs on a small set}
+Let $C$ be nonempty, $m=|C|$, $\diam C\le50m$. Suppose the retained cube has a point farther than $120m$ from $C$. Its width is therefore greater than $120m$ in every direction. Fix $z\in C$. All neighborhoods below are clipped to the cube.
+
+\hstage{Remove separated defects}
+Assume $Ls$ has no point in $C[50]\setminus C$. The field $f=(Ls)|_C$ extended by zero is closed. Indeed, any two inputs to a single output of $\partial$ lie within two steps. If the output uses a nonzero input from $C$, it sees exactly the same nonzero inputs as for $Ls$, and $\partial Ls=0$.
+
+Process the axes in order. Before step $j+1$, $0\le j<3$, the field is supported within $50m+j$ of $z$. Choose an even anchor more than $50m+3$ from $z_i$ by taking a farther even extreme. Restrict the output of $T_i$ to $|x_i-z_i|\le50m+j$. On every free even coordinate in this interval,
+\[
+      T_i\partial_i f(x)=f(x)+f(x\text{ with }x_i=b)=f(x)
+\]
+by telescoping. The same equality holds at the remaining even coordinates since both sides vanish. Hence $f+\partial T_i f$ now vanishes at every even $x_i$. The extra output restriction keeps the primitive inside the old radius. Differentiation enlarges it by at most one.
+
+After three steps the only possible sites have three odd coordinates. The degree is two, so nothing remains. Writing the sum of the primitives on the edge bits gives a string $t$ with
+\[
+          Lt=Ls\cap C,\qquad \supp t\subset C[120m].
+\]
+
+\hstage{Copy a locally flat reading}
+Assume instead that $Ls$ is empty on $C[120m]$. Intersect the cube with the box of radius $50m+3$ about $z$. Restriction to its active sites commutes with differentiation there, since every required endpoint inside the smaller box has the same forbidden status. The smaller box cannot meet both forbidden levels. The previous page now gives $f=\partial g$ there for the restricted edge field.
+
+Keep $g$ on $C[3]$ and set it to zero elsewhere. Its global gradient matches every active edge in $C[2]$ and vanishes outside $C[4]$. Copy the idle bits in $C[2]$ as well. The resulting string is flat and supported in $C[6]$. With open faces the same cutoff works for any globally flat field on any set, since $g$ exists globally. In particular it separates two readings more than six steps apart.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Forms.compact, Gauge.repair}. The two conclusions are exactly the removal and copying conditions.}
+
+\partproof{gaugeprob}{Why large defects are rare}
+\panel{For any binary linear map $L$, weight strings by $p^{|Ls|}$ with $0<p\le1$. For every prescribed set of checks $C$,
+\[
+                        \PP(C\subseteq Ls)\le p^{|C|}.
+\]
+This includes dependent checks and defects that cannot occur on their own.}
+
+\hstage{The most likely prescribed pattern}
+For disjoint check sets $S,T$ and $B\subseteq S$ put
+\[
+ M(B,S,T)=\sum_{s:\,Ls\cap S=B} p^{|Ls\cap T|}.
+\]
+We claim $M(B,S,T)\le M(\varnothing,S,T)$. For empty $T$ this follows from linearity. Every nonempty fiber is a translate of the zero fiber. For $y\in T$ put $T'=T\setminus\{y\}$. The factor at $y$ is $p+(1-p)\one_{\{y\notin Ls\}}$. Hence
+\[
+ M(B,S,T)=p M(B,S,T')+(1-p)M(B,S\cup\{y\},T').
+\]
+Induction proves the claim. Apply it at $B=S=C$ and $T$ the complement. The required event has unnormalized weight $p^{|C|}M(C,C,T)$. The total weight includes $M(\varnothing,C,T)$, proving the estimate.
+
+\hstage{Count connected sets once}
+In a graph of maximum neighborhood size $D_0$, a connected set of size $j$ containing a specified vertex has a spanning tree. Walk its edges twice starting there. The $2(j-1)$ steps identify the visited set, so at most $D_0^{2(j-1)}$ such sets exist. For the graph joining sites at distance at most 50 take $D_0=101^d$.
+
+If any component has at least $n$ points it contains a connected subset of exactly $n$ points, by deleting tree leaves. A union bound thus gives
+\[
+       \PP(\text{some component has size at least }n)
+                  \le |\Lambda| D_0^{2(n-1)}p^n\le|\Lambda|\ee^{-n}
+\]
+as soon as $pD_0^2\le\ee^{-1}$. We may always decrease $p=\ee^{-K}$ further. The choice remains independent of the cube.
+
+\key{Choice of corrections}For $w=2000n$ a component of size $m<n$ has diameter at most $50m$ and a point of the cube farther than $120m$ from it. Otherwise the cube has diameter at most $290m$. The preceding repair applies. Fix a preimage using only the component as input. Its use in \jump{gauge}{the two detectors} is deterministic, so a translation by any flat string commutes with the correction.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Decode.occupation, Decode.reliable, Decode.decoding}. The formal counting argument uses the rooted estimate on the next page.}
+
+\partproof{gaugedelete}{A finite sum with small weights}
+On a finite reflexive undirected graph write $N(C)$ for the union of the neighborhoods of vertices in $C$, including $C$. A product indexed by a set is denoted by a subscript, for instance $z_C=\prod_{i\in C}z_i$.
+
+\hstage{A rooted estimate}
+Take nonnegative $z_i,p_i,m_i$ with $z_i\ee^{m_i}\le p_i$ and $\sum_{j\in N(i)}p_j\le m_i$. Then for $x\in S$,
+\[
+ \sum_{\substack{x\in C\subseteq S\\ C\ \mathrm{connected}}}z_C\le p_x .
+\]
+Expand $\prod_{i\in S}(1+p_i)$, retaining subsets containing $x$. Group by the component $C$ of $x$ and divide by the full product. The sum is $p_x/(1+p_x)$. Each group's contribution is
+\[
+ \frac{p_C}{\prod_{i\in S\cap N(C)}(1+p_i)}
+ \ge p_C\exp\Big(-\sum_{i\in C}m_i\Big)\ge z_C .
+\]
+
+\hstage{Deletion for scalars and matrices}
+Let $w(\varnothing)=1$ and let $w$ multiply on sets with no edge between them. Suppose $\op{w(C)}\le z_C$. Strengthen the bounds to $p_i\le1$ and $z_i\ee^{2m_i}\le p_i/2$. Put $Z(S)=\sum_{U\subseteq S}w(U)$. We claim
+\[
+ \begin{array}{ll}
+ |Z(S)|\ge |Z(S\setminus\{x\})|/(1+p_x) &\text{for complex weights},\\
+ Z(S)\succeq Z(S\setminus\{x\})/(1+p_x) &\text{for self-adjoint weights}.
+ \end{array}
+\]
+In particular scalar sums are nonzero and matrix sums are positive definite.
+
+Induct from the empty set. The difference after deleting $x$ is the sum of $w(C) Z(S\setminus N(C))$ over the connected sets above. For matrices the two factors commute by multiplicativity. The second factor is positive by induction, so the product lies between its multiples by $\pm z_C$. Compare that second factor to the sum with just $x$ deleted by successively deleting the remaining neighbors. This costs at most $\prod_{i\in S\cap N(C)}(1+p_i)\le\exp(\sum_{i\in C}m_i)$. The scalar estimate uses absolute values in the same steps.
+
+The total relative loss is at most $p_x/2$ by the rooted estimate with activities $z_i\ee^{m_i}$ and budgets $p_i/2$. Now $1-p_x/2\ge1/(1+p_x)$, closing the induction.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Dilute.Budget.rooted, Dilute.Reserve.nonzero, Dilute.Reserve.positive}. Both conclusions use the same neighborhood bound.}
+
+\partproof{gaugemask}{A local expansion for a quantum perturbation}
+Let $D$ be the diagonal range-two energy, $J$ its incident norm bound. Write $W=\sum_i W_i$ with fixed range and incident norm at most $\delta$. Enclose each support and its two-step neighborhood in a connected box $B_i\subseteq\Lambda$ of at most $b$ sites. Here $b$ depends only on dimension and range. Put $W_S=\sum_{B_i\subseteq S} W_i$.
+
+\hstage{Differences indexed by sets}
+Define $\Delta_T(t)$ uniquely by summing over subsets, starting with the empty set,
+\[
+ Y_S(t)=\ee^{(t-1/2)D}\ee^{-t(D+W_S)}\ee^{D/2}
+       =\sum_{T\subseteq S}\Delta_T(t),\qquad 0\le t\le1.
+\]
+The derivative of $Y_S$ is $\sum_{B_i\subseteq S} V_i Y_S$, where
+$V_i=-\ee^{(t-1/2)D}W_i\ee^{-(t-1/2)D}$. Only diagonal terms meeting the support contribute. Hence $V_i$ acts inside $B_i$ and $\op{V_i}\le\ee^{2Jb}\op{W_i}$. The initial value is identity. The solution is supported in $S$ and factors across disconnected sets. Indeed, the product of the solutions on the components obeys the same equation, since each box lies in one component. Uniqueness follows by multiplying on the left by the inverse of the displayed exponential product and differentiating. Both properties pass to $\Delta$ by uniqueness of the subset sums. Collecting the terms with $B_i\cup U=T$ gives
+\[
+       \Delta'_T=\sum_{B_i\subseteq T} V_i
+                  \sum_{T\setminus B_i\subseteq U\subseteq T}\Delta_U.
+\]
+Take $0<r\le1$. Let $M$ be the maximum of $\op{\Delta_T(t)}/(r^{|T|}\ee^{t|T|})$. The inner sum costs at most $(2/r)^b$ times the denominator times $M$. If $\delta\ee^{2Jb}(2/r)^b\le1/2$, the derivative is bounded by $(M/2)|T|r^{|T|}\ee^{t|T|}$. Integrating from zero, where only the empty term survives, gives $M\le1+M/2$. Thus $\op{\Delta_T(1)}\le(2\ee r)^{|T|}$ for nonempty $T$.
+
+\hstage{Average over marked sites}
+Fix $\rho>0$ and set
+\[
+ F_S=\sum_{T\subseteq S}\big((1+\rho)/\rho\big)^{|T|}\Delta_T(1).
+ \qquad
+ \sum_S\rho^{|S|} F_S=(1+\rho)^{|\Lambda|}Y_\Lambda(1).
+\]
+The identity follows by summing first over supersets of $T$. These operators factor across separated sets. For Hermitian perturbation terms every summand is self-adjoint. Choose $r$ so the scaled differences satisfy the deletion bounds on the site graph with $m_i=1$, $p_i$ the reciprocal maximum neighborhood size. This gives $F_S\succeq0$ in that case and $\op{F_S}\le2^{|S|}$ in both cases by the triangle inequality.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Mask.Dynamics.final\_bound, Marked.uniform}. Only the perturbation radius depends on the chosen range.}
+
+\partproof{gaugeweights}{Two colors record the whole expansion}
+A flag set $U$ consists of defects $A$ and marks $S$, each a subset of $\Lambda$. Both may occur at one site. Write $p=\ee^{-K}$ and $N=|\ker L|$. Every nonempty fiber of $L$ has $N$ elements.
+
+\key{Complex perturbations}Use $\rho=p$ on the previous page. Give $U$ weight
+\[
+          w(U)=\frac{p^{|U|}}{N}\sum_{Ls=A}\langle s|F_S|s\rangle .
+\]
+Then $w(\varnothing)=1$, $|w(U)|\le(2p)^{|U|}$. Summing first over marks, then over strings, yields $(1+p)^{|\Lambda|}\tr\ee^{-D-W}/N$ since $\ee^{-D(s)}=p^{|Ls|}$.
+
+\key{Hermitian perturbations}Take $c=2\exp(2J5^d)$, $\rho=p/c^2$. Put
+\[
+  B_S=c^{-|S|}\ee^{-D/2}\sqrt{F_S}\,\ee^{D/2},
+  \qquad
+  w_H(U)=\frac{p^{|U|}}{N}\sum_{Ls=A}
+                        \langle s|B_S^* H B_S|s\rangle .
+\]
+Only terms of $D$ meeting $S$ affect the conjugation. Thus $B_S$ acts in $S[2]$, has norm at most one and multiplies for marks separated by more than four steps. Here the square root of a product of commuting positive operators is the product of their positive square roots.
+
+For $\op H\le1$ one has $|w_H|\le w_1\le p^{|U|}$ and $w_1(\varnothing)=1$. The identity $c^{|S|}B_S\ee^{-D/2}=\ee^{-D/2}\sqrt{F_S}$ gives
+\[
+        \sum_U w_H(U)=(1+\rho)^{|\Lambda|}\tr(H\ee^{-D-W})/N .
+\]
+
+\hstage{Factoring a fiber average}
+Split the flags into left and right groups with respective defects $A,E$. Use disjoint windows containing the marks enlarged by two and the respective test supports. Suppose for any $Ls=A\cup E$ there is $t(s)$ with $Lt=E$, zero on the left window and equal to $s$ on the right. For disjoint defects the map
+\[
+        (u,v)\longmapsto (u+t(u+v),\,v+t(u+v))
+\]
+is an involution between fiber pairs $(A\cup E,\varnothing)$ and $(A,E)$. It preserves the left reading of $u$ and transfers the right reading of $u$ to the second output. Thus sums of products factor after division by $N$. If there is no joint string, no pair of individual strings exists either, since they could be added. This proves the weight identities whenever the following splitting argument applies.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Parity.CanSplit.product, Bicolor.joint\_sum}. The involution applies to the diagonal entries of operators with disjoint supports.}
+
+\partproof{gaugesplit}{How to split the readings}
+Project each group of flags to sites and form its components by joining points at distance at most 50. Write $C$ for a left component, $D'$ for a right one. Take test supports $X,Y$ more than 50 apart. Assume
+\[
+ \dist(C,D')>480\min(|C|,|D'|),\qquad
+ \dist(C,Y)>480|C|,\quad \dist(D',X)>480|D'|.
+\]
+Distances to the empty set are infinite. For the constrained model we need this argument only for empty tests. Let $Ls$ be supported in the two groups. We want a string $t$ carrying just the right defects, zero on $X$ and all $C[2]$, agreeing with $s$ on $Y$ and all $D'[2]$.
+
+\hstage{Keep a fixed part of each window}
+Enlarge $X$ to $X_*$ by adjoining $C[2]$ for every $C$ within six of $X$. Define $Y_*$ likewise. Each $C[2]$ is included in $X_*$ or $C$ lies more than six from $X_*$. The latter follows from separation of distinct components on one side.
+
+Also $C$ lies farther than $240|C|$ from $Y_*$. For an attached $D'$ at least as large as $C$, use the cross-group separation. For a smaller one, every point of $D'[2]$ is within $2+50|D'|+6$ of $Y$, so use the bound on $\dist(C,Y)$. The same reasoning applies with sides reversed. In particular $X_*,Y_*$ are more than six apart.
+
+\hstage{Remove a smallest remaining component}
+Induct on the total number of components, retaining the fixed windows throughout. If needed exchange sides, replacing the answer $t$ by $s+t$. Let the smallest component be $C$ on the left. If the right window is empty take $t=0$. Otherwise it lies entirely outside $C[120|C|]$, providing the distant point needed for repair.
+
+Remove the defects in $C$ by adding a string supported in $C[120|C|]$. It leaves the right window unchanged. Apply induction without $C$. The answer has the required defects. It may need adjustment on $C[2]$ unless this was fixed in $X_*$. Its defects are all on the right, so the second repair copies its reading on $C[2]$ by a flat string supported on $C[6]$. Adding the copy zeros that reading without disturbing the other windows.
+
+With no components left the input is flat. The global cutoff on open faces copies it on $Y_*$ while vanishing on $X_*$. For constrained faces both fixed windows are empty and the zero string suffices. This proves the splitting used on the preceding page.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Gluing.Repair.weak, Gluing.Repair.strong}. The stronger conclusion includes the two external windows.}
+
+\partproof{gaugelabels}{Choose the penalty before the perturbation range}
+\panel{The only labels used below are connected sets of flags. Their geometry depends on dimension alone. Thus one fixed $K$ works for perturbations of every fixed range, with the permitted perturbation strength adjusted to that range.}
+
+\hstage{From flags to labels}
+Join flags at sites within 50 of one another, regardless of color. A label $i$ is any nonempty connected flag set, of mass $m_i=|i|$. Distinct labels are incompatible if any flags coincide or are joined. Give an incompatible collection weight zero. For a compatible collection use the weight of the union of its flags. This preserves the partition sum since every flag set has a unique decomposition into components.
+
+On labels put an edge whenever their site distance is at most $480\min(m_i,m_j)$, including self-edges. Say $i$ hits $X$ if its distance to $X$ is at most $480m_i$. Nonadjacent groups have the separation of the previous page since projection to sites can only decrease mass. If no label on either side hits the opposite test, the splitting argument and the involution give
+\[
+   w_{AB}(U\cup V)=w_A(U)w_B(V)
+\]
+for contractions $A,B$ on $X,Y$ with $U$ left and $V$ right. This includes either or both tests equal to identity. The scalar complex weights multiply in the absence of tests.
+
+\hstage{A uniform budget}
+By the walk count, at most $2D_1^{2(j-1)}$ labels of mass $j$ pass through a given site, where $D_1=2\cdot101^d$. Choose $0<s<1$ so small that
+\[
+        \sum_{j\ge1} 2D_1^{2(j-1)}(960j+1)^d s^j\le1 .
+\]
+The series converges and tends to zero with $s$ by geometric domination. For $p_i=s^{m_i}$, summing first over sites within $480j$ of a test shows $\sum_{i\ \mathrm{hits}\ X}p_i\le |X|$. Taking the sites of a label instead gives $\sum_{j\in N(i)}p_j\le m_i$.
+
+Now choose $K$ so large that $p=\ee^{-K}$ meets the earlier probability bound and $6\ee^2p\le s$. For the complex weights, use $z_i=(2p)^{m_i}$. The deletion conditions $z_i\ee^{2m_i}\le p_i/2$ hold. The scalar partition sum therefore never vanishes. Since the mark expansion works uniformly for a sufficiently small incident norm at each fixed range, this proves local $\Z$ on the constrained boxes.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Polymer.Scale.nonzero, Bicolor.zeros, Gauge.both\_plates}. The formal proof uses a summable exponential in place of counting the polynomial volume.}
+
+\partproof{gaugecov}{A covariance needs a connected chain}
+Use the Hermitian weights for the open boxes. Write $w=w_1$, $a=w_A$, $b=w_B$, $h=w_{AB}$, with tests of norm at most one on $X,Y$ more than 50 apart. All arguments of the weights are now collections of labels. Define
+\[
+ (f*g)(H)=\sum_{U\cup V=H} f(U)g(V),\qquad
+           E=h*w-a*b,\qquad W=w*w .
+\]
+The subsets may overlap. Writing $Z=\sum_U w(U)>0$, the covariance equals $\sum_H E(H)/Z^2$, while $\sum_H W(H)=Z^2$. Pointwise $|E(H)|\le2W(H)$. The nonnegative weight $W$ multiplies across nonadjacent groups by splitting both subsets. Also
+\[
+                W(H)\le\prod_{i\in H} 3p^{m_i},
+\]
+since each label occurs in one or both copies.
+
+\hstage{Cancellation before estimating}
+If no connected component of $H$ hits both tests, group the components hitting $X$ on the left and all others on the right. The factorizations on the previous page apply to every subcollection. For each pair in $h*w$ exchange the right portions of the two copies, keeping their exact union. This produces the corresponding term of $a*b$ with unchanged weight. Hence $E(H)=0$.
+
+\hstage{Pay for the connecting component}
+Under the probability $W(H)/Z^2$ the chance that a specified connected set $C$ occurs as an entire component is at most $W(C)$. Indeed, the remaining labels lie outside $N(C)$ and their total nonnegative weight is at most $Z^2$.
+
+Suppose the tests are farther than $r$ apart. A component hitting both contains a simple path between the two hits. Each label spans at most $50m_i$ and the lengths of contacts and jumps are at most 480 times the corresponding mass, charging each jump to its departing label. Thus $\sum_{i\in C}m_i\ge r/1491$. The rooted estimate with $z_i=3p^{m_i}\ee^{m_i}$ applies by the choice of $K$. Sum it over starting labels hitting $X$ to obtain
+\[
+       |\cov(A,B)|\le 2\ee^{-r/1491}\sum_{i\ \mathrm{hits}\ X}p_i
+                         \le 2|X|\ee^{-r/1491}.
+\]
+For short distances increase the prefactor by $\ee^{50/1491}$ using $|\cov|\le2$. Rescale arbitrary tests by their norms. This proves local $\C$ on all open boxes and completes both \jump{gaugecl}{counterexamples}.
+
+\smallref{\textbf{Lean}\enspace\texttt{Dilute.Tests.correlation, Bicolor.robust, Gauge.all\_open}. The formal proof obtains cancellation by uniqueness of finite subset sums.}
+
+

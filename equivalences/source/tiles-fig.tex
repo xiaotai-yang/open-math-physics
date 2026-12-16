@@ -1,51 +1,37 @@
 \begin{center}
-\begin{tikzpicture}[font=\sffamily\small,x=1cm,y=1cm]
-\begin{scope}
-\fill[fog] (0,0) rectangle (4.4,4.4);
-\draw[ink] (0,0) rectangle (4.4,4.4);
-\fill[sea!18] (1,1) rectangle (3.4,3.4);
-\node[ink,align=center] at (2.2,2.2) {copy trees,\\parity tests\\and crossings};
-\foreach \t in {0,90,180,270}{
-\begin{scope}[rotate around={\t:(2.2,2.2)}]
-\foreach \x in {1.32,1.64,2.92,3.22}{
- \draw[sea,thick] (\x,3.4)--(\x,4.4);
- \fill[sea] (\x-.045,4.356) rectangle (\x+.045,4.445);
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[ink,rounded corners=1pt,thick] (2.5,.2) rectangle (3.5,2.35);
+\draw[ink,->,thick] (2.5,1.17)--(2.5,1.58);
+\draw[ink,->,thick] (3.5,1.53)--(3.5,1.14);
+\draw[sea,thick] (0,.74)--(4.55,.74);
+\draw[sea,thick] (1.34,2.66)--(1.34,1.78)--(4.55,1.78);
+\fill[sea] (0,.74) circle (.056);
+\fill[rust] (1.34,2.66) circle (.073);
+\foreach \y in {.74,1.78}{
+ \fill[navy] (2.5,\y) circle (.087);
+ \draw[fill=white,draw=ink] (3.5,\y) circle (.074);
 }
-\foreach \x in {1.96,2.2,2.44,2.68}{
- \draw[rust] (\x,3.4)--(\x,3.91);
- \fill[rust] (\x,3.91) circle(.057);
+\node[anchor=west,sea] at (-.10,1.04) {share};
+\node[anchor=east,rust] at (1.23,2.59) {guard};
+\node[anchor=west,ink] at (4.85,2.03) {Update on the left};
+\node[anchor=west,ink] at (4.85,1.49) {Copy on the right};
+\node[anchor=west,ink] at (4.85,.72) {One loop per test};
+\draw[navy] (2.57,1.86) -- (2.98,2.05)--(4.75,2.05);
+\draw[ink] (3.57,1.73)--(4.1,1.49)--(4.75,1.49);
+\draw[slate!40] (8.8,.08)--(8.8,2.75);
+\foreach \x in {9.3,10.95,12.6,14.25}{\draw[slate] (\x,.13)--(\x,2.56);}
+\draw[slate] (9.3,.13) rectangle (14.25,2.56);
+\foreach \x in {9.3,12.6}{
+ \foreach \y in {1.65,1.99,2.33}{\draw[sea,very thick] (\x-.14,\y)--(\x+.14,\y);}
 }
-\end{scope}}
-\draw[dashed,ink] (-.12,4.16)--(4.52,4.16);
-\node[anchor=west,ink] at (4.57,4.16) {shallow cut};
-\draw[dashed,rust] (-.12,3.66)--(4.52,3.66);
-\node[anchor=west,rust] at (4.57,3.66) {cuts off tips};
-\draw[rust] (3.91,2.2)--(4.74,2.77);
-\node[anchor=west,rust] at (4.73,2.77) {guard tips};
-\draw[sea] (4.4,1.32)--(4.74,1.08);
-\node[anchor=west,sea] at (4.73,1.08) {port rays};
-\node[ink,font=\sffamily\small\bfseries] at (2.2,4.76) {One parent};
-\end{scope}
-\begin{scope}[shift={(7.65,.62)}]
-\foreach \i in {0,...,3}{
- \filldraw[fill=fog,draw=ink] (1.46*\i,0) rectangle (1.46*\i+1.46,2.92);
+\foreach \x in {10.95,14.25}{
+ \foreach \y in {.50,.84,1.18}{\draw[sea,very thick] (\x-.14,\y)--(\x+.14,\y);}
 }
-\foreach \x in {1.46,4.38}{
- \foreach \y in {1.63,1.9,2.17}{
- \draw[sea,very thick] (\x-.26,\y)--(\x+.26,\y);
- \fill[sea] (\x,\y) circle(.06);}
-}
-\foreach \y in {.72,.99,1.26}{
-\draw[sea,very thick] (2.66,\y)--(3.18,\y);\fill[sea] (2.92,\y) circle(.06);}
-\fill[rust,opacity=.13] (0,1.94) rectangle (5.84,2.92);
-\draw[dashed,rust,thick] (-.14,1.94)--(5.98,1.94);
-\foreach \x in {1.46,4.38}{
- \draw[rust,very thick] (\x,1.9) circle(.14);}
-\node[ink,font=\sffamily\small\bfseries] at (2.92,4.14) {Staggered terminal rows};
-\node[ink,align=center] at (2.92,-.44) {Repair each circled pair together.\\The middle seam has no clipped port.};
-\node[rust] at (2.92,2.57) {deleted};
-\node[ink] at (2.92,.31) {retained};
-\end{scope}
+\draw[rust,dashed] (9.04,1.99)--(14.55,1.99);
+\draw[rust] (12.6,1.99) circle (.19);
+\node[font=\sffamily\small,rust,fill=white,inner sep=1pt] at (11.77,1.99) {cut};
+\draw[sea,very thick,->] (10.35,1.39)--(10.88,1.39);
+\node[font=\sffamily\small,anchor=east,sea] at (10.42,1.39) {use};
 \end{tikzpicture}\par
-\small\emph{Schematic geometry. Port counts are reduced for display. The right panel shows a cut through a child of one transverse index. The disjoint index sets prevent a long chain of affected parents.}
+\small\emph{Left, two of the many inputs to a check. Right, the two layouts on successive grid lines. A cut through a data slot of one layout misses every data slot of the other. Spacings are schematic.}
 \end{center}

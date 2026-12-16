@@ -1,6 +1,6 @@
 # Gibbs sampling and thermalization on open cubes
 
-These are proposed mathematical arguments for independent review. The two PDFs use the same six opening pages. The marks distinguish full results checked in Lean from proposed counterexamples and conjectures. Both directions are required for an equivalence. The first page has the two tables. Every mark links to the corresponding argument or conjecture. The last page of the longer edition links to all 26 appendices.
+These are proposed mathematical arguments for independent review. The two PDFs use the same six opening pages. The marks distinguish proofs and counterexamples checked in Lean from open conjectures. Both directions are required for an equivalence. The first page has the two tables. Every mark links to the corresponding argument or conjecture. The last page of the longer edition links to all 27 appendices.
 
 * `tables.tex` builds the six-page guide.
 * `full.tex` builds the guide plus the technical proofs. Select this file as the main document in an online LaTeX editor.
@@ -15,7 +15,7 @@ The reference is the [exact CKG sampler](https://arxiv.org/abs/2311.09207) at fi
 
 Global constants are uniform over the given cubes. The local family also contains all their open-cube restrictions, with crossing terms deleted and the Gibbs state and generator recomputed. Rapid mixing includes the accuracy term for every accuracy. The boundary test concerns a joint marginal. The exterior can include arbitrary interactions with a finite bath. Robust clustering tests arbitrary supports after weak Hermitian changes of each prescribed finite range. Zero-freeness tests weak complex changes of each prescribed finite range.
 
-Lean verifies 37 of the 43 proposed entries for qubits. All 31 positive entries and six counterexamples are checked. Six proposed counterexamples remain under review and five other cells are conjectural. Conjectures 1 and 2 predict implications. Conjecture 3 predicts failure of both higher-dimensional implications from robust clustering to the original zero-free condition. Its direction is a choice of conjecture. No proof relies on a conjecture or on the thin-slab candidate discussed separately.
+Lean verifies all 43 proposed entries for qubits. There are 31 positive cells, 12 refuted cells and five further cells that remain open. Conjectures 1 and 2 predict implications. Conjecture 3 predicts failure of both higher-dimensional implications from robust clustering to the original zero-free condition. Its direction is a choice of conjecture. No proof relies on a conjecture or on the thin-slab candidate discussed separately.
 
 The research manuscripts [B] and [P] are credited on pages 2 and 105. The needed derivations are included in this edition. No copy of a private manuscript, external figure, bibliography database or generated data is needed for a build. The finite checks below cannot establish any claim uniform in system size.
 
@@ -35,6 +35,10 @@ Appendix B, page 10, derives mean agreement by a finite-difference bound on pres
 
 Appendix B, page 13, uses a single bounded function of the score to handle events with small probability in the unaltered state. In Lean, `Gibbs.Separation.Sublinear.boundary` assumes ordinary clustering and extensions matching each altered shell, at sublinear relative entropy cost. It only needs arbitrarily large radii at a fixed aspect. Pages 11–12 give a deterministic minimization and covering proof for this cost under mean agreement and ordinary clustering. `Gibbs.Sweep.shell` and `Gibbs.Crossing.MeanAgreement.boundary` verify this reduction. `Gibbs.Robust.planar_boundary` and `Gibbs.Verified.planar_robust` give the conclusions for robust clustering. Pages 39, 49–52 and 102 use a static change of field and finitely many block sizes to derive mean agreement directly from a spectral gap. The entry points are `Gibbs.Gap.mean_agreement`, `Gibbs.Verified.planar_four` and `Gibbs.Verified.planar_full`.
 
+The two variants in Appendix F give four higher-dimensional counterexample cells. Appendix AA supplies a self-contained proof of the two perturbation estimates, including the finite expansion and the treatment of arbitrary quantum tests. The model-specific Lean declarations are `Gibbs.Gauge.all_open`, `Gibbs.Gauge.both_plates`, `Gibbs.Loop.no_boundary`, `Gibbs.Loop.no_clusters` and `Gibbs.Verified.gauge`.
+
+Appendix G treats the two planar counterexamples. `Gibbs.Verified.planar_zero_robust` refutes the implication from zero-freeness to robust clustering and `Gibbs.Verified.planar_zero_local` refutes inheritance of zero-freeness.
+
 Appendix H gives a separate proof of planar inheritance for boundary insensitivity. The Lean theorem `Gibbs.Contour.boundary_strips` proves stability under one bounded strip change. Four applications and an exact bath extension give `Gibbs.Boundary.planar`. Global and local boundary insensitivity are consequently equivalent on a regular planar family. This proof uses boundary insensitivity as its only spatial input. In the plane `Gibbs.Gap.planar_boundary` supplies that input from a gap on the given family.
 
 On page 38, the generator proof of the entropy-production inequality gives the constant π with arbitrary idle memory. The Lean entry points are `Gibbs.Production.physical`, `Gibbs.Production.complete` and `Gibbs.Production.complete_rows`. They concern faithful states at a fixed time. The integrated estimate for all input ranks is `Gibbs.Decay.integrated`. The pointwise-to-flow reduction on page 63 is `Gibbs.Decay.complete`, with its rate inequality as an explicit hypothesis.
@@ -49,7 +53,7 @@ Appendix X shows that qualitative boundary insensitivity gives exponential decay
 | --- | --- |
 | `exchange.tex`, `planar.tex` | Two channels and the planar implication from robust clustering |
 | `complex.tex` | Weak complex zero-freeness from boundary insensitivity |
-| `tools.tex`, `sheet.tex`, `gauge.tex`, `wire.tex` | Shared estimates and the three counterexample constructions |
+| `tools.tex`, `sheet.tex`, `gauge.tex`, `gaugeproof.tex`, `wire.tex` | Shared estimates and the three counterexample constructions |
 | `inherit.tex` | Conditioning, contraction and the planar change of boundary |
 | `sampler.tex`, `recovery.tex`, `equilibrium.tex` | Exact sampler estimates, recovery and local equilibrium |
 | `planargap.tex` | The planar gap argument |

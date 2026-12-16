@@ -114,7 +114,7 @@
 For the exact on-site CKG sampler, including noncommuting interactions. \textbf{Global} means uniform on the given family. \textbf{Local} includes every open-cube restriction. In the first table the planar column covers both choices. The precise hypotheses are on \jump{scope}{page 2}.
 
 \smallskip
-{\small\yes{general}\ Lean proof\hfill\noo{sheetmodel}\ Lean refutation\hfill\draftn{examples}\ Draft refutation\hfill\jump{conjectures}{Open 1--3 on page 6}}\par
+{\small\yes{general}\ Lean proof\hfill\noo{sheetmodel}\ Lean refutation\hfill\jump{conjectures}{Open 1--3 on page 6}}\par
 \smallskip
 \begingroup
 \renewcommand{\arraystretch}{1.25}
@@ -130,10 +130,10 @@ Rapid mixing $\Rightarrow$ MLSI & \yes{planar}&\pending{1}&\yes{localrapid}\\
 Spectral gap $\Rightarrow$ MLSI & \yes{planar}&\pending{1}&\pending{2}\\
 MLSI stability under weak perturbations & \same{stable}\\
 Boundary insensitivity $\Rightarrow$ robust clustering & \same{cutproof}\\
-Robust clustering $\Rightarrow$ boundary insensitivity & \yes{pressure}&\draftn{loopmodel}&\draftn{loopmodel}\\
+Robust clustering $\Rightarrow$ boundary insensitivity & \yes{pressure}&\noo{loopmodel}&\noo{loopmodel}\\
 Boundary insensitivity $\Rightarrow$ zero-freeness & \same{analytic}\\
 Robust clustering $\Rightarrow$ zero-freeness & \yes{analytic}&\pending{3}&\pending{3}\\
-Zero-freeness $\Rightarrow$ robust clustering & \draftn{planarwire}&\draftn{planarwire}&\draftn{planarwire}\\
+Zero-freeness $\Rightarrow$ robust clustering & \noo{planarwire}&\noo{roughmodel}&\noo{roughmodel}\\
 \bottomrule
 \end{tabular*}
 
@@ -147,7 +147,7 @@ Rapid mixing &\yes{inherit}&\noo{sheetmodel}\\
 MLSI &\yes{inherit}&\noo{sheetmodel}\\
 Boundary insensitivity &\yes{inherit}&\noo{sheetmodel}\\
 Robust clustering &\yes{inherit}&\noo{sheetmodel}\\
-Original zero-freeness &\draftn{endfields}&\noo{sheetmodel}\\
+Original zero-freeness &\noo{endfields}&\noo{sheetmodel}\\
 \bottomrule
 \end{tabular*}
 \endgroup
@@ -162,7 +162,7 @@ Original zero-freeness &\draftn{endfields}&\noo{sheetmodel}\\
 \]
 Each property passes to every open subsquare and implies weak zero-freeness. A gap on the original squares suffices.}
 
-\smallref{Select a mark to go to its argument. Lean checks 37 of the 43 proposals.\ifdefined\fullproof\quad\jump{proofmap}{Index of technical proofs}\else\quad The proof edition includes all technical appendices.\fi}
+\smallref{Select a mark to go to its argument. Lean checks all 43 proposals.\ifdefined\fullproof\quad\jump{proofmap}{Index of technical proofs}\else\quad The proof edition includes all technical appendices.\fi}
 
 \guide{scope}{Definitions and inputs}{01 \enspace / \enspace SCOPE}
 Fix a spatial dimension $d$ and $0<\beta<\infty$. Use qubits on finite open cubes $\Lambda\subset\ZZ^d$. For $D=\beta H=\sum_XD_X$ take a uniform finite range and $\normloc D=\sup_x\sum_{X\ni x}\|D_X\|\le J$. Use maximum distance, $N=|\Lambda|$, $Z(D)=\tr e^{-D}$, $\rho_D=e^{-D}/Z(D)$. Scalars may be dropped. Interactions may be inhomogeneous, many-body and noncommuting.
@@ -261,27 +261,21 @@ This proves $\C\Rightarrow\B$ in \texttt{Robust.planar\_boundary}. The exchange 
 In every dimension, $\B\Rightarrow\Z$ by \auxref{complex}{Appendix C}. The proof maximizes an unnormalized test of $e^{-(D+W)/2}$ with a penalty for its spatial support. An estimate for a single imaginary-time insertion controls the local energy. The truncated preparation and the quadratic bound from \auxref{factor}{Appendices N--O} then remove every counted site, leaving $|Z(D+W)|>0$. In the plane, $\C\Rightarrow\B$ gives $\C\Rightarrow\Z$ as well. The higher-dimensional case is \jump{conj3}{open}.
 
 \guide{examples}{Three constructions for the negative entries}{04 \enspace / \enspace COUNTEREXAMPLES}
-All three examples have uniformly bounded range and strength. They permit a fixed positive transverse field on constrained spins. In proving a neighborhood statement we choose that field first, then for each prescribed further range choose a permissible perturbation size. \auxref{tools}{Appendix D proves the two estimates used in all the examples.}
+All examples have uniformly bounded interaction range and strength. The counterexamples are diagonal. Their positive hypotheses allow the full noncommuting perturbations specified on \jump{scope}{page 2}.
 
 \goal{sheetmodel}\hstage{An exposed Ising plane \quad $d\ge3$}
-For each bond $ij$ of a square below a cut, put a private spin $a$ above the cut. In the diagonal reference,
-\[
-   e^{Js_i s_j}\sum_{a=\pm1} e^{\kappa a(s_i-s_j)}
-         =2e^J\qquad\text{when}\quad\cosh(2\kappa)=e^{2J}.
-\]
-Tracing the auxiliaries cancels every bond and gives exact boundary screening beyond a bounded radius. Stability handles a small nonzero transverse field. The full samples therefore have all six properties in Table 2.
+Use a disagreement penalty on each bond below a cut. Assign its negative to a larger set that includes a site just above the cut. The two terms cancel on the original cube, so all six properties in Table 2 hold. The cut deletes the canceling terms. It leaves a low-temperature Ising square with large magnetization fluctuations. These contradict clustering and a common zero-free disk. A gap would imply clustering, so the dynamical properties also fail. See the checked proof in \auxref{vflat}{Appendix V}. \auxref{sheet}{Appendix E} gives an alternative with auxiliary spins that enter the energy explicitly.
 
-The cut deletes every auxiliary. For the exposed $n$ by $n$ square at large $J$, the variance of the magnetization is of order $n^4$. This contradicts clustering. A gap would imply clustering by \auxref{parentloc}{Appendix I}. Thus rapid mixing and MLSI also fail. The log partition function has curvature of order $n^4$ in a uniform field, while a common zero-free disk would give $O(n^2)$. \auxref{sheet}{Appendix E} gives this construction. \auxref{vflat}{Appendix V} gives a Lean-verified example for all six failures using the specified supports.
+\goal{loopmodel}\hstage{A loop detects a remote change \quad $d\ge3$}
+Penalize odd plaquette parity for edge spins in an open box. Small connected groups of defects can be repaired locally. The parity around a rectangle distinguishes the original system from one with a reversed column of plaquette terms, even though the change is far from the observation. Thus $\B$ fails. A positive expansion proves $\C$ on every open restriction, including for arbitrary quantum tests.
 
-\goal{loopmodel}\hstage{A loop surrounding a distant change \quad $d\ge3$}
-Penalize odd plaquette parity for edge spins in an open three-dimensional box. Small connected defects admit local repairs. A loop measurement corrected using its surrounding tube reads $+1$ with high probability. Reversing the preference on a column of plaquettes through the hole changes this sign while leaving every local repair in the tube unchanged. The change is far from the observed region, so $\B$ fails.
+\goal{roughmodel}\hstage{A shared bit invisible to weak fields \quad $d\ge3$}
+Constrain the horizontal edges on the top and bottom faces to be zero by omitting them from the checks. Two distant vertical paths can now read the same fair bit after correction. Their covariance stays bounded away from zero. Yet a finite expansion gives $\Z$ on all cuts. See \auxref{gauge}{Appendix F} for both models and \auxref{gaugeproof}{Appendix AA} for the perturbation arguments. In Lean see \texttt{Verified.gauge}.
 
-A positive expansion controls arbitrary quantum tests under weak Hermitian perturbations, even on every open restriction. This gives $\C$ with both quantifiers. \auxref{gauge}{Appendix F} establishes the two negative entries without a conjecture about $\Z$.
+\goal{planarwire}\hstage{The planar counterexamples \quad $d=2$}
+A planar array has $\Z$ on every cut, but the two ends read a common bit. Their sign observables have covariance at least $1/2$ at arbitrarily large separation. Thus $\Z\Rightarrow\C$ fails even locally.
 
-\goal{planarwire}\hstage{Two ends that read the same bit \quad $d\ge2$}
-A planar array encodes one bit in many rows of parity shares. Two repair properties, one for failed equations and one for characters of the spins, give a convergent log expansion for arbitrary weak complex interactions on every cut. Yet two distant growing regions can correct their readings and recover the same fair bit. Thus even local $\Z$ does not imply global $\C$. The array embeds in every higher dimension.
-
-\goal{endfields}\key{Losing $\Z$ on a planar cut}Prescribe compatible or incompatible terminal words, then add exterior auxiliary spins canceling the terminal fields in the diagonal reference. The full systems retain $\Z$. On the cuts, the log ratio of the two partition functions is tiny at weak fields and large at a fixed strong field. A common zero-free neighborhood along the interval would propagate the first estimate to the other end by the three-circles theorem. This contradicts the second estimate. \auxref{wire}{Appendix G proves both uses of the array.}
+\goal{endfields}\key{Losing $\Z$ under restriction}Add terminal fields and put the negative of each on a pair containing an extra site. Removing one layer exposes the fields. Two reports have a likelihood ratio greater than two. A common zero-free neighborhood would bound it by two. See \auxref{wire}{Appendix G} and \texttt{Verified.planar\_zero\_local}.
 
 \guide{conjectures}{Five open cells, three conjectures}{05 \enspace / \enspace HIGHER DIMENSIONS}
 Fix $d\ge3$. The five open entries in Table~1 reduce to the three statements below. The first two predict implications. The third predicts a counterexample.
@@ -765,7 +759,7 @@ for all large $n$. This completes the single-insertion estimate and the proof of
 % --- end complex.tex ---
 % --- tools.tex ---
 \chapterproof{tools}{Two estimates for the examples}{Examples \enspace/\enspace Common estimates}
-All examples can have a fixed nonzero transverse field on the spins carrying the constraints. We use a diagonal reference $D$ with bounded local data, then add $-h\sum_x X_x$ for small fixed $h>0$, with $X_x$ the Pauli flip. A further interaction $V$ may be completely general of any prescribed finite range. The order of these quantifiers is important.
+For the optional transverse-field example in Appendix E we use two estimates. Appendices F and G instead use the finite expansion of Appendix AA. We use a diagonal reference $D$ with bounded local data, then add $-h\sum_x X_x$ for small fixed $h>0$, with $X_x$ the Pauli flip. A further interaction $V$ may be completely general of any prescribed finite range. The order of these quantifiers is important.
 
 \hstage{Counting a dilute collection}
 Objects $u$ have integer masses $m_u\ge1$, footprints $S_u$ with $|S_u|\le C m_u$, and absolute weight bounds $w_u$. Include every possible dependence or exclusion as a neighbor edge. Assume, for a fixed finite exponent $p$,
@@ -858,279 +852,277 @@ Only plane seeds contribute by tensor factorization. Each costs $O(1)$ by the \j
 \key{Complex fields}The curvature of $\log Z(D_{\rm cut}-zM)$ at zero, including the transverse field, is at least $\Var_\rho M-C\tr\rho[M,[D_{\rm cut},M]]=\Omega(n^4)$. Indeed the logarithmic mean dominates the geometric mean and $(\sqrt p-\sqrt q)^2\le(p-q)(\log p-\log q)$. Only the transverse field contributes, at cost $O(n^2)$. A fixed zero-free disk would bound the curvature by $O(n^2)$ by Borel--Carath\'eodory and Cauchy, since the log modulus of the partition ratio is at most $|z|n^2$ by \jump{calculus}{triangularization}. Hence local $\Z$ fails.
 % --- end sheet.tex ---
 % --- gauge.tex ---
-\chapterproof{gauge}{A remote change detected by a loop}{Examples \enspace/\enspace A gauge model}
-For $d\ge3$ this gives local $\C$ and failure of global $\B$, independently of the conjectures about zeros. Put a qubit at each edge midpoint of the cubical complex $[0,n]^3$, doubling coordinates to make them integral. Use the full side $[0,2n]$ in each axis and fix extra coordinates. Use
+\chapterproof{gauge}{Two gauge models in dimensions at least three}{Examples \enspace/\enspace Gauge models}
+\panel{The open box has $\C$ on all cuts but fails $\B$ globally. Constraining two faces gives $\Z$ on all cuts but destroys even ordinary clustering. Both statements hold at a fixed finite penalty $K$. The entry point is \texttt{Gibbs.Verified.gauge}.}
+
+\hstage{The same Hamiltonian with two choices of boundary}
+Double the grid coordinates. In three chosen directions put vertices at even coordinates, an edge qubit at the midpoint of each edge and a check at each plaquette center. There is an independent copy in each active slice of the remaining coordinates. Write $s$ for the bits, $L$ for the plaquette parity map and
 \[
-        D(s)=K\sum_p (ds)_p,\qquad (ds)_p=\sum_{e\in\partial p}s_e\pmod 2
+             D(s)=K|Ls|,\qquad (Ls)_p=\sum_{e\in\partial p}s_e\pmod2.
 \]
-with bits $s_e$, plaquettes $p$ and large fixed $K$. Add a small fixed transverse field as in \eqref{diag}. A plaquette survives a cut exactly when all its vertices do, by the extrema of the four midpoints. Along each axis count even coordinates in the cut. The resulting box has side lengths differing by at most one. All unused spins are idle. Bounded boxes cause no difficulty.
+An idle qubit is present at every unused site. In the second model set horizontal edge values on the two even end planes among $z=0,w$ to zero in the checks, leaving these qubits idle. Omit checks contained in either plane. In the open model no edge values are fixed.
 
-\key{Repair}A set $F$ of excited plaquettes is possible exactly when it has even parity at each cube. Indeed prescribe edges in one direction zero, solve on an initial transverse plane by integration along a coordinate, and propagate by the mixed plaquettes. Cube parity gives the remaining equations. Group plaquettes sharing a cube into connected components $f$. Each satisfies parity separately. There are at most $C^j$ components of size $j$ through a cell by walking a spanning tree.
+\key{Cuts}The original cube is $[0,w]^d$. The assigned set of a check at $p$ contains all $q$ within one step with $q_i=p_i$ whenever $p_i$ is even. Thus a cut retains an odd coordinate only with its two even neighbors. At an even coordinate it just retains the site. In each retained slice this is exactly a rectangular complex, with only the original constrained faces that survive. The range is two and the incident norm is at most $3^d K$. See \texttt{Gauge.energy}.
 
-Choose $b_f$ with $db_f=f$ within $C|f|$ of $f$. If $|f|$ is at least a small fixed fraction of the side, use the full box. Otherwise enclose $f$ with two steps of margin, clipped to the box. On each newly made face impose zero tangential edges. This is possible because any initial solution is flat there, and the new faces together form either a sphere or a connected surface without holes. Indeed at most one original face from each opposite pair is met. Thus the field there is a gradient. Subtract that gradient extended to the enclosure and extend the result by zero. This proves the claim. Conditional on $F$ in the diagonal reference the law is
-\[
-                s=\sum_{f\subset F} b_f+dg
-\]
-for independent fair vertex bits $g$, since every flat field on a box is a gradient.
+\key{The two positive statements}\jump{gaugeproof}{Appendix AA} proves the required uniform estimates. It uses the same local repairs on both boxes. The extra fact for $\C$ is that every perfectly flat edge field in the open model is a vertex gradient. The complex perturbations for $\Z$ and the Hermitian perturbations for $\C$ need not commute.
 
-\begin{minipage}[c]{.44\linewidth}
+\hstage{Read a defect-corrected bit}
+Take $w=2000n$, $n\ge1$, and join defects at distance at most 50. Except on an event of probability at most $|\Lambda|e^{-n}$, every component $P$ has fewer than $n$ sites. The \jump{gaugeprob}{probability proof} does not assume independent defects. Choose once and for all a correction $t_P$ with $Lt_P=P$ within $120|P|$ of each such component. Their sum over $\fb$ turns the observed configuration into a flat one.
+
+The corrected bits on any set $X$ are determined by the original bits in $X[221n]$ on this good event. A relevant component has a point within $120|P|$ of $X$, diameter at most $50|P|$, and a 50-step collar containing no further defect. Its checks use one more step. Thus two good extensions give identical corrections there. A test on the tube can use any good extension, with an arbitrary sign if none exists.
+
+
+\partproof{gaugecl}{What the two measurements see}
+Fix a slice with all other coordinates zero and take the full $xz$ rectangle at $y=0$. Summing the plaquette checks in the rectangle cancels each interior edge twice. The four boundary sums therefore add to zero for a flat field. In particular, the two vertical parities agree if both horizontal sums vanish. This is \texttt{Loop.stokes}.
+
 % --- loop-fig.tex ---
 \begin{center}
 \begin{tikzpicture}[font=\sffamily\small,x=1cm,y=1cm]
-\foreach \u in {0}{
- \begin{scope}[shift={(\u,0)}]
- \fill[fog,rounded corners=3pt] (-.4,-.33) rectangle (6.4,4.25);
- \draw[ink!45] (.6,0)--(4.2,0)--(5.55,.85)--(5.55,3.55)--(1.95,3.55)--(.6,2.7)--cycle;
- \draw[ink!45] (.6,2.7)--(4.2,2.7)--(5.55,3.55) (4.2,0)--(4.2,2.7);
- \draw[dashed,ink!40] (.6,0)--(1.95,.85)--(5.55,.85) (1.95,.85)--(1.95,3.55);
- \end{scope}}
-\node[ink,font=\small\bfseries\sffamily] at (3,3.95) {Free faces};
-\draw[rust,very thick] (3.075,.425)--(3.075,3.125);
-\draw[sea!20,line width=7.8pt,line join=round] (1.84,1.54)--(3.81,1.54)--(4.31,2.01)--(2.34,2.01)--cycle;
-\draw[sea,very thick,line join=round] (1.84,1.54)--(3.81,1.54)--(4.31,2.01)--(2.34,2.01)--cycle;
-\draw[rust,very thick] (3.075,1.64)--(3.075,2.42);
-\node[anchor=west,sea] at (.63,.94) {loop};
-\draw[sea,thin] (1.13,1.04)--(1.84,1.54);
-\node[anchor=east,rust,align=right] at (5.96,2.39) {flipped\\penalties};
-\draw[rust] (4.83,2.37)--(3.075,2.37);
+\foreach \u/\txt in {0/All faces open,7.9/Constrained top and bottom}{
+\begin{scope}[shift={(\u,0)}]
+  \fill[pale,rounded corners=4pt] (0,-.14) rectangle (7.48,3.07);
+  \node[ink,font=\sffamily\bfseries\small] at (3.74,2.76) {\txt};
+  \draw[step=.34cm,ink!13,very thin] (.34,.34) grid (3.40,2.38);
+  \draw[ink!55] (.34,.34) rectangle (3.40,2.38);
+\end{scope}}
+\draw[sea!21,line width=5pt,line join=round] (.34,.34) rectangle (3.40,2.38);
+\draw[sea,line width=1pt] (.34,.34) rectangle (3.40,2.38);
+\draw[rust,dashed,thick] (1.87,1.19)--(3.4,1.19);
+\fill[rust] (1.87,1.19) circle (2.9pt);
+\draw[rust] (1.87,1.19)--(2.78,1.93)--(3.82,1.93);
+\node[rust,anchor=west] at (3.82,1.93) {changed check};
+\draw[sea] (3.4,.63)--(3.82,.63);
+\node[sea,anchor=west] at (3.82,.63) {corrected loop};
+\begin{scope}[shift={(7.9,0)}]
+\draw[sea!21,line width=5pt] (.34,.34)--(.34,2.38) (3.4,.34)--(3.4,2.38);
+\draw[sea,thick] (.34,.34)--(.34,2.38) (3.4,.34)--(3.4,2.38);
+\draw[navy,very thick] (.34,.34)--(3.4,.34) (.34,2.38)--(3.4,2.38);
+\draw[rust,dashed,thick] (.34,1.19)--(3.4,1.19);
+\draw[rust] (3.4,1.19)--(3.82,1.19);
+\node[rust,anchor=west] at (3.82,1.19) {full flip};
+\draw[navy] (3.4,2.38)--(3.82,2.11);
+\node[navy,anchor=west] at (3.82,2.11) {fixed edge values};
+\draw[sea] (3.4,.63)--(3.82,.51);
+\node[sea,anchor=west] at (3.82,.51) {equal parities};
+\end{scope}
 \end{tikzpicture}
 \end{center}
 % --- end loop-fig.tex ---
-\end{minipage}\hfill
-\begin{minipage}[c]{.535\linewidth}
-\key{Observation}Take a central horizontal square loop $L$ of side near $n/2$. Within distance $n/30$ read the complete flux components staying away from the edge of the tube. Measure
-\[
- (-1)^{\sum_{e\in L}(s_e+\sum_{f\ {\rm read}} b_f(e))}.
-\]
-By \eqref{diag} and component deletion, the probability of any $|f|\ge\eta n$ is at most $C n^3\sum_{j\ge\eta n} C^j e^{-(K-\epsilon)j}$. For small fixed $\eta$, otherwise all relevant repairs are read. A gradient sums to zero, so the mean tends to one.
-\end{minipage}
+\hstage{Open faces give a boundary-sensitive loop}
+Put $h=1000n+1$. Flip the vertical edge bits at $z=h$ with $x>h$ throughout the box. Exactly the $xz$ plaquettes centered at $x=z=h$ change parity. Write $u$ for the flip mask. Replacing $D(s)$ by $D(s+u)$ reverses only these preferences and sends an original sample $s$ to $s+u$ with the same weight. This is an allowed exterior change for the tube of width $221n$ about the four walls $x,z\in\{0,w\}$, with an additional buffer of $n$. Indeed every changed support is still disjoint from the buffer.
 
-Reverse one horizontal plaquette penalty in the center of each layer. This column is at distance $\Omega(n)$ from the tube and is even at each cube. It is $db$ for some $b$. The change is conjugation by the corresponding product of flips, preserving the transverse field. The tube fluxes stay fixed but the loop parity toggles, by summing $db$ on its spanning square. The mean therefore tends to minus one. This violates $\B$ for a joint region of fixed aspect.
+Use the sign $+1$ if the tube admits a good original extension and $-1$ otherwise. If good strings $s,t$ agreed there after shifting $t$, the local corrections would coincide on the walls. Indeed $Lu$ is absent on the enlarged tube used to identify each relevant component, so the known checks of $s$ and $t$ agree there. The sum of the two corrected strings would be flat and agree with $u$ on the walls. Its horizontal sums vanish, yet exactly one vertical parity is odd. This contradicts the rectangle identity.
 
-\partproof{gaugecl}{Clustering under arbitrary weak Hermitian perturbations}
-We need bounds on growing quantum tests. An expansion of the tests in matrix entries would lose a factor exponential in their size. Instead we give a positive ensemble for the perturbed state. Use \eqref{dyson}, with $V$ Hermitian and all extra sites included.
+Consequently the expectation changes by at least $2-4|\Lambda|e^{-n}$ for an operator of norm at most one. The observed set has diameter at most $2000n$. Taking the fixed aspect 2000 disproves $\B$.
 
-\key{Positivity}Write every nonzero $A_P=\eta_P(B_P-\one)$ with $\eta_P=2\|A_P\|$, so $\one/2\le B_P\le3\one/2$. Fix the selected $B_P$ terms. The remaining scalar terms sum to the gas with activities $-\eta_P$ restricted to labels compatible with these choices. Its log terms are $-c_g\le0$ as proved in \eqref{gas}, each retained exactly when the whole tuple is allowed. Use
-\[
- e^{-c_g\one_{\rm allowed}}=
-                 e^{-c_g}\big[1+(e^{c_g}-1)\one_{\rm blocked}\big].
-\]
-Drop the common constants. The optional factors have weights $\le2c_g$ and depend only on neighboring selected patches. Their absolute estimates follow from \eqref{gas}.
+\hstage{Two constrained faces give persistent covariance}
+The horizontal values on the top and bottom faces now vanish. Read the corrected vertical parity from each of the two bands of width $221n$ around $x=0,w$. On the good event the signs coincide and each is fair. Indeed flipping \emph{all} vertical bits at height $h$ leaves every check and every correction unchanged while reversing both parities. This pairs configurations of equal weight.
 
-Fix all exterior bits outside the disjoint operator supports of the chosen patches. Split the diagonal energy into its exterior part and $D_P$ meeting each patch. No term meets two. The block of the operator is, up to the exterior scalar, a product of $M_P=e^{-D_P/2}B_Pe^{-D_P/2}$. Expand each as the sum of outer products of $\sqrt{M_P}|s_P\rangle$. With the exterior basis vector the resulting products have squared weights
-\[
-            e^{-D(s)}\prod_{P\ {\rm selected}}\langle s|B_P|s\rangle .
-\]
-Normalized vectors use only the bits in their enlarged patches.
-
-\key{Local dependence}Insert the vertex representation and average the diagonal factors over the independent bits, including unused spins. The factors involve disjoint groups. A patch of mass $m$ sees a flux component $f$ only within $C\min(m,|f|)$. The bound in $|f|$ follows from $b_f$. For the other bound, if $f$ is absent in a box of diameter $O(m)$ enclosing the patch, $b_f$ there is a gradient absorbed by shifting the vertex bits. Use a box clipped to the retained complex. The flux weights $e^{-K|f|}$, selected weights $\le3\eta_P/2$, and optional factors therefore give a positive measure factoring between connected components as in \eqref{gas}. Conditional on the selection, the vertex and idle bits are tilted independently in the disjoint input groups of the patches. Bits outside these groups stay independent and fair.
-
-\key{Two copies}In one copy or the union of two independent colored copies, deleting a specified connected component injectively bounds its probability by the product of its majorants. By \eqref{gas}, a component of mass $\ge l$ meeting $X$ costs $\le C|X|e^{-cl}$, also within distance proportional to its mass by polynomial growth. Diameters are linear in mass. The conditional mean of a contraction on $X$ has modulus at most one. At separation $r$ from $Y$ it can be computed from the object list in $X[r/4]$ except at cost $C|X|e^{-cr}$. Indeed omit patches and repairs of mass $\ge c_0 r$ for small $c_0$, after which every relevant bit, tilt and representative is local. A normalized patch vector and the adjacent edge bits use at most one patch input group and nearby free bits per site. At large separation the two tests therefore factor after averaging these bits, except when one patch reaches both neighborhoods. The same tail bound covers that event.
-
-For the resulting local means $a,b$ use $\frac12\EE[(a-a')(b-b')]$. Exchange colors on all components reaching $X[r/4]$. The product weight is unchanged and the sign reverses unless a component also reaches $Y[r/4]$. Such a component has mass $\Omega(r)$. The preceding bound, absorbing polynomial factors in $r$, proves $\C$ on every cut.
+With $\epsilon=|\Lambda|e^{-n}$ the absolute means are at most $2\epsilon$ and the mean product is at least $1-2\epsilon$. Thus the covariance exceeds $1/2$ once $\epsilon\le1/16$. The bands are more than $n$ apart. Even the product of both volumes times any fixed exponential decay tends to zero. This disproves ordinary clustering and hence $\C$.
 % --- end gauge.tex ---
 % --- wire.tex ---
 \newcommand{\word}{\mathcal W}
-\chapterproof{wire}{A planar array with a shared bit}{Examples \enspace/\enspace Planar array}
-This example has two uses. The free array has $\Z$ even on every open cut. Yet two distant regions can read the same fair bit, contradicting $\C$. By adding auxiliary spins at its ends we also obtain global $\Z$ without local $\Z$. We keep the small fixed transverse field of \eqref{diag}. In larger dimensions place the entire array in a coordinate plane of a cube of the same side. A cubical cut meets the plane in an open square or misses it. Extra sites and perturbations involving them are included in \eqref{dyson}.
+\chapterproof{wire}{A planar array with a shared bit}{Planar counterexamples}
+\panel{A uniform complex neighborhood cannot detect every long-range correlation. Here a bit can be read at either end of a square. Any small selection of spins misses it. A second example exposes terminal fields by removing one outer layer. Both examples use qubits at one fixed finite coupling.}
 
-\hstage{What is needed from the array}
-Let $s$ denote the bits, $L$ a local linear map over $\fb$ with a bounded number of equations per block. Call $Ls$ its syndrome and use the diagonal energy $K\wt(Ls)$, where the weight counts nonzero blocks. Work at large fixed $K$. For a patch $P$ of diameter at most $r$, $r\ge1$, write $P^+=P[C_0 r]$ with a sufficiently large fixed $C_0$. We will verify the following two properties on every cut, enlarging $C_0$ for the zero hypothesis if needed.
-\begin{enumerate}[label=\textbf{\arabic*.}]
-\item \textbf{Repair of violations.} If $Ls=0$ on $P^+\setminus P$, then $(Ls)|_P$, extended by zero, equals $Lt$ for some $t$ supported on $P^+$.
-\item \textbf{Repair of a local reading.} If $Ls=0$ on $P^+$, then some $t\in\ker L$ supported on $P^+$ agrees with $s$ on $P$.
-\end{enumerate}
-The second property gives the corresponding repair of characters. If $u\in\im L^{\mathsf T}$ has no sites in $P^+\setminus P$, then $u|_P=L^{\mathsf T}v$ with $v$ supported on $P^+$. Indeed $u|_P$ annihilates every $s$ with $Ls=0$ on $P^+$, by evaluating $u$ on the compact $t$ just constructed. Take the orthogonal complement of this local kernel.
+\hstage{The two claims}
+The first family has $\Z$ on \emph{every} open cut, but fails even ordinary clustering on the original squares. For the second family, $\Z$ holds globally and fails on the open cuts already at perturbation range zero. Both reference Hamiltonians are diagonal. In the two proofs of $\Z$ the perturbations may be arbitrary complex matrices of any fixed range.
 
-\hstage{Physical implementation}
-A square cell has at most one wire bit on each side, shared with its neighbor. Relations are equality, copying, binary addition, two independent wires crossing, a zero pin, a free end, or an empty cell. Put centers on a grid of spacing ten, wires at side midpoints, and four private qubits at offsets $(\pm6,0),(0,\pm6)$ from each center. A single term charges $K$ if the relation fails or any private bit is one. Its equation block contains the relation and the four private pins. Every private spin is essential and their extrema enclose all wire positions.
+\hstage{From local equations to a Hamiltonian}
+Work over $\fb$, writing $+$ for exclusive or. A cell has four incident bits, one on each side, shared across common edges. A gate specifies which sides are used and a set of homogeneous linear equations on those bits. A used bit may be free. An unused bit has no constraint, a distinction needed when a bit is encoded by a whole word. The top gate uses only north and south and equates them.
 
-A term survives exactly when all four private sites fit. Thus a square cut gives a rectangle of cells, with free wires toward deleted cells and idle bits elsewhere. Center the array with just enough margin for its private sites. Consequently the side lengths in cells differ by at most a fixed constant on every cut. This is used when a patch is already comparable in size to the whole retained array.
+Replace a gate by an $N\times N$ array of gates by the fixed rule on the next two pages. After $k$ replacements there are $M=N^k$ cells in each direction. Fix an integer stride $S$ at least three and large enough for the finite list of possible equations. The physical square is $[0,SM]^2\cap\ZZ^2$. Cell $c$ is assigned the entire closed square $Sc+[0,S]^2$. Put each edge bit one lattice step from the low end of its side. Choose distinct interior sites as labels for the possible equations. All other qubits are idle.
 
-\partproof{tile}{Encoding and checking a bit}
-A level $j$ tile is an $A^j$ by $A^j$ square of cells for a large fixed even integer $A$. It implements one of the same relations on logical bits, one per used side, called a port. At level zero a port word for $x$ is just $x$. At the next level let $\word_{j+1}(x)$ consist of encodings of a rectangular array of shares $t_{ah}$ with
+For a spin string $s$ let $Ls$ denote the set of labels of its violated equations, identifying a binary vector with its support. A violated equation costs $K$, so the Boltzmann weight is $p^{|Ls|}$ with $p=\ee^{-K}$. Each equation acts diagonally with identity on unused sites of its assigned square. The range and incident norm are bounded independently of $k$. A cut retains exactly the complete cells, a rectangle. Even inside the padded square $[-1,SM+1]^2$, a cut of width $w$ retains at least $w/S-2$ cells in each direction.
+
+\hstage{The local operation we need}
+For $X$ of diameter at most $r\ge1$, assume $Ls$ has no point in $X[br]\setminus X$. We will find a string $v$ satisfying
 \[
-      \sum_{h=1}^{s_0} t_{ah}=x\quad\text{in }\fb\quad(1\le a\le b).
+     Lv=Ls\setminus X,\qquad v|_X=0,\qquad v=s\ \text{outside }X[br].
 \]
-Concatenate arbitrary words from $\word_j(t_{ah})$ in a fixed order along the port. The two word sets are disjoint and the all-zero word encodes zero.
+Here $b$ is fixed. The simultaneous removal of violations and erasure of the observed bits is what lets us factor complex weights on \jump{wiregas}{page 30}.
 
-\key{Template}A level $j+1$ parent is a grid of level $j$ children. Their port labels are ordinary bits at this stage. For its desired port relation $R$, implement the following tests.
+\smallref{\textbf{Lean}\enspace\texttt{Physical.energy, Physical.clear, Merge.Clearing}.}
+
+
+\partproof{tile}{How a side of a square encodes one bit}
+A depth-$j$ square is called a tile. A side carries $N^j$ raw bits. Its \emph{tag} consists of its normal axis and a bit choosing one of two layouts. Both neighbors use the same tag. On outer sides of the original tile use the low or high bit of that side. For children use the parity of the grid line in their parent's $N\times N$ grid, so a shared edge is unambiguous. Since $N$ is even, the next tag down on a parent side has bit zero. Opposite sides of each tile have distinct tags. These rules continue to agree across different parents.
+
+\hstage{Recursive words and a decoder}
+At depth zero the only word for $x$ is $x$. At depth $j+1$ divide the side into $N$ child slots. Use $64^2$ distinct slots specified by the tag. In slot $(i,h)$ put any depth-$j$ word for $a_{ih}$, subject to
+\[
+          \sum_{h=1}^{64}a_{ih}=x \qquad (1\le i\le64).
+\]
+The remaining slots are arbitrary. Decode even a corrupted side by decoding its used slots, taking the 64 row parities and voting by majority, breaking ties with the first row. Write $D(v)$ for this result. Two useful facts follow by induction.
+\begin{enumerate}[label=\textbf{\arabic*.}]
+\item If $v$ is a word for $x$, then $D(u+v)=D(u)+x$ for every $u$. All row parities change by $x$, including the one used in a tie.
+\item Fewer than $2^j$ prescribed raw positions can be zero in a word for 1 at depth $j$. At the next step at most one child slot can contain $2^j$ or more prescribed positions. Choose one other slot for 1 in every row and apply induction. Use all zeros elsewhere.
+\end{enumerate}
+
+\hstage{What the children must test}
+For each used side bring all its shares into the tile. Regard missing inputs as zero. In every row the side parities form a four-bit vector $m_i$. Use two kinds of linear tests.
 \begin{itemize}
-\item At each port, compare the parities of every pair of rows.
-\item In each row, apply every defining equation of $R$ to the row parities across the ports.
+\item on each side compare every pair of row parities,
+\item in each row apply every equation of the parent gate to $m_i$.
 \end{itemize}
-Each test is one vanishing sum. Give each share a separate copy tree feeding its uses. To each sum add $g$ private inputs from \emph{each} side, normally fixed to zero by unary pins. Call them guards. Each goes to just this test on its own wire.
+Use a fixed list of all possible tests, assigning zero to absent ones. To each test add the sum of 64 separate \emph{guard} bits from each of the four sides. Each guard is required to be zero at its own tip. The tests thus enforce precisely the intended relation when the tile is intact. If a cut frees all the guards from one side, one guard per test can absorb an arbitrary residual.
 
-For each summand use a tree of binary additions in reverse to split its value into $p_0$ bits having that sum. Sum all the summands' first bits, all their second bits and so on, separately. Sum the $p_0$ results and pin the output to zero. This enforces exactly the test. When the test holds, one can route all inputs through any one of the $p_0$ positions, leaving the other positions and all final sums zero. Different tests share only the distribution of input shares, with independent crossings allowed.
+\smallref{\textbf{Lean}\enspace\texttt{Words.Word.shift, Words.private\_word, Relay.Checks.valid}.}
 
-The four constants $b,s_0,g,p_0$ can all be $1000$. We will need to avoid or tolerate at most $f_*=16$ children at a time. Their large fixed values make the counts below independent of the depth.
 
-\key{Transmission on a complete tile}For a tile at level $j$ with relation $R$, the permitted complete words at its ports are exactly
-\begin{equation}\label{tilewords}
-          w_i\in\word_j(x_i),\qquad (x_1,\ldots,x_m)\in R.
-\end{equation}
-Induct from a single cell. Shared words have the same bit by disjointness. In any solution the tests enforce the row conditions and $R$. Conversely assign all scalar wires as above, choose an encoding on each internal seam and fill the children inductively, keeping any prescribed outer words. For zero assignments one may use zero throughout.
+\partproof{layout}{Implementing every test with four-bit gates}
+Call any data share or guard a source. Number the sources using tags in place of sides. Let $B$ be at least 100 plus the numbers of possible sources and tests. Set $N=100B$ and number child cells from 0. Give source number $a$, starting at zero, coordinate $u=40B+2a$. Data coordinates are the slots specified on the preceding page. Each test $t$ has its own two columns $v=56B+10t$ and $v+4$. Thus $u\le42B$ and $v+4\le66B$.
 
-Take the full array to be a high-level tile implementing equality of its top and bottom ports. These ports will be the two readings. We next check the geometry needed for uniformity under restrictions.
+\hstage{Routing a source}
+Run a horizontal line for each used source in row $u$. A west input runs from the west edge to column $75B$. An east input runs from column $25B$ to the east edge. A south or north input comes vertically in column $u$, turns east at $(u,u)$ and ends at column $75B$. Guard lines begin at a unary zero gate instead of the boundary, at normal cell coordinate $10B$ or $90B$ according to their side. The inward bit is its only used port. Each line simply equates its consecutive bits, with its free end unconstrained. Different lines cross without sharing an edge, since the coordinates are distinct.
 
-\partproof{layout}{What survives an arbitrary square cut}
 % --- tiles-fig.tex ---
 \begin{center}
-\begin{tikzpicture}[font=\sffamily\small,x=1cm,y=1cm]
-\begin{scope}
-\fill[fog] (0,0) rectangle (4.4,4.4);
-\draw[ink] (0,0) rectangle (4.4,4.4);
-\fill[sea!18] (1,1) rectangle (3.4,3.4);
-\node[ink,align=center] at (2.2,2.2) {copy trees,\\parity tests\\and crossings};
-\foreach \t in {0,90,180,270}{
-\begin{scope}[rotate around={\t:(2.2,2.2)}]
-\foreach \x in {1.32,1.64,2.92,3.22}{
- \draw[sea,thick] (\x,3.4)--(\x,4.4);
- \fill[sea] (\x-.045,4.356) rectangle (\x+.045,4.445);
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[ink,rounded corners=1pt,thick] (2.5,.2) rectangle (3.5,2.35);
+\draw[ink,->,thick] (2.5,1.17)--(2.5,1.58);
+\draw[ink,->,thick] (3.5,1.53)--(3.5,1.14);
+\draw[sea,thick] (0,.74)--(4.55,.74);
+\draw[sea,thick] (1.34,2.66)--(1.34,1.78)--(4.55,1.78);
+\fill[sea] (0,.74) circle (.056);
+\fill[rust] (1.34,2.66) circle (.073);
+\foreach \y in {.74,1.78}{
+ \fill[navy] (2.5,\y) circle (.087);
+ \draw[fill=white,draw=ink] (3.5,\y) circle (.074);
 }
-\foreach \x in {1.96,2.2,2.44,2.68}{
- \draw[rust] (\x,3.4)--(\x,3.91);
- \fill[rust] (\x,3.91) circle(.057);
+\node[anchor=west,sea] at (-.10,1.04) {share};
+\node[anchor=east,rust] at (1.23,2.59) {guard};
+\node[anchor=west,ink] at (4.85,2.03) {Update on the left};
+\node[anchor=west,ink] at (4.85,1.49) {Copy on the right};
+\node[anchor=west,ink] at (4.85,.72) {One loop per test};
+\draw[navy] (2.57,1.86) -- (2.98,2.05)--(4.75,2.05);
+\draw[ink] (3.57,1.73)--(4.1,1.49)--(4.75,1.49);
+\draw[slate!40] (8.8,.08)--(8.8,2.75);
+\foreach \x in {9.3,10.95,12.6,14.25}{\draw[slate] (\x,.13)--(\x,2.56);}
+\draw[slate] (9.3,.13) rectangle (14.25,2.56);
+\foreach \x in {9.3,12.6}{
+ \foreach \y in {1.65,1.99,2.33}{\draw[sea,very thick] (\x-.14,\y)--(\x+.14,\y);}
 }
-\end{scope}}
-\draw[dashed,ink] (-.12,4.16)--(4.52,4.16);
-\node[anchor=west,ink] at (4.57,4.16) {shallow cut};
-\draw[dashed,rust] (-.12,3.66)--(4.52,3.66);
-\node[anchor=west,rust] at (4.57,3.66) {cuts off tips};
-\draw[rust] (3.91,2.2)--(4.74,2.77);
-\node[anchor=west,rust] at (4.73,2.77) {guard tips};
-\draw[sea] (4.4,1.32)--(4.74,1.08);
-\node[anchor=west,sea] at (4.73,1.08) {port rays};
-\node[ink,font=\sffamily\small\bfseries] at (2.2,4.76) {One parent};
-\end{scope}
-\begin{scope}[shift={(7.65,.62)}]
-\foreach \i in {0,...,3}{
- \filldraw[fill=fog,draw=ink] (1.46*\i,0) rectangle (1.46*\i+1.46,2.92);
+\foreach \x in {10.95,14.25}{
+ \foreach \y in {.50,.84,1.18}{\draw[sea,very thick] (\x-.14,\y)--(\x+.14,\y);}
 }
-\foreach \x in {1.46,4.38}{
- \foreach \y in {1.63,1.9,2.17}{
- \draw[sea,very thick] (\x-.26,\y)--(\x+.26,\y);
- \fill[sea] (\x,\y) circle(.06);}
-}
-\foreach \y in {.72,.99,1.26}{
-\draw[sea,very thick] (2.66,\y)--(3.18,\y);\fill[sea] (2.92,\y) circle(.06);}
-\fill[rust,opacity=.13] (0,1.94) rectangle (5.84,2.92);
-\draw[dashed,rust,thick] (-.14,1.94)--(5.98,1.94);
-\foreach \x in {1.46,4.38}{
- \draw[rust,very thick] (\x,1.9) circle(.14);}
-\node[ink,font=\sffamily\small\bfseries] at (2.92,4.14) {Staggered terminal rows};
-\node[ink,align=center] at (2.92,-.44) {Repair each circled pair together.\\The middle seam has no clipped port.};
-\node[rust] at (2.92,2.57) {deleted};
-\node[ink] at (2.92,.31) {retained};
-\end{scope}
+\draw[rust,dashed] (9.04,1.99)--(14.55,1.99);
+\draw[rust] (12.6,1.99) circle (.19);
+\node[font=\sffamily\small,rust,fill=white,inner sep=1pt] at (11.77,1.99) {cut};
+\draw[sea,very thick,->] (10.35,1.39)--(10.88,1.39);
+\node[font=\sffamily\small,anchor=east,sea] at (10.42,1.39) {use};
 \end{tikzpicture}\par
-\small\emph{Schematic geometry. Port counts are reduced for display. The right panel shows a cut through a child of one transverse index. The disjoint index sets prevent a long chain of affected parents.}
+\small\emph{Left, two of the many inputs to a check. Right, the two layouts on successive grid lines. A cut through a data slot of one layout misses every data slot of the other. Spacings are schematic.}
 \end{center}
 % --- end tiles-fig.tex ---
-\key{Layout rules}All gates, distributions and crossings lie in a central square. In the four outer bands use only isolated straight rays normal to that side, transversely in the central half. Port rays reach the edge. Guard rays end in unary pin children in a common row or column at depth about $A/8$, well inside the band. The inward neighbor of every pin is a straight wire. On one side give all pins the same coordinate parities and orientation, so their recursive layouts are translates.
+\hstage{One freely chosen bit per closed loop}
+For each test use the rectangle with the specified columns and rows $25B,75B$. Carry a bit around it. At the crossing of the left column with each source, add that source times its coefficient in the test. Elsewhere copy the bit. A crossing uses four ports, two for the source and two for the loop. The equations have a solution exactly when the increments sum to zero. Start with any bit, use the successive partial sums on the left and return with the initial bit on the right. An inactive source has coefficient zero.
 
-On a vertical seam choose one of two disjoint sets of child rows for the ports, according to the parity of the seam's column index in the entire level grid. Use the analogous rule for horizontal seams. Neighboring descriptions of a word then agree, while opposite ports of one tile use disjoint transverse indices. Because $A$ is even, only a fixed finite list of parity templates is needed at every level.
+\key{Exact realization}Induct on depth. A valid realization in each child gives a common decoded bit on each used shared edge. Closing all loops forces the tests, so the used outer sides are words for an allowed vector. Conversely take any such words. Put zero on the guards and fill the loops as above. On each internal edge prescribe one word for its bit, common to both children. Apply induction inside each child. Unused outer bits are arbitrary since no equation touches them. This last freedom persists if some equations are removed.
 
-These requirements can be met after fixing the counts. Lay out each finite bounded-degree circuit with small gate boxes, distinct routing columns for leads and a distinct routing row for each connection. Use equality gates for bends and crossings of independent wires at transverse intersections. Spread the lines to avoid gates and coincident segments. Choose $A$ large enough for all templates, reserving the bands and the two sets of port indices first.
+\smallref{\textbf{Lean}\enspace\texttt{Tracks.device, Circuit.realize, Tiles.feasible, Tiles.Good.adjust}.}
 
-\key{Effect of clipping}At the scale used below, the retained square is much larger than a parent, so at most one side per axis cuts into it. A parent stays active if the cut removes only outer portions of port rays. If a cut clips a row of guard tips, the inward neighbors are intact unless a deeper cut occurs from another side. All rays lie transversely in the central half, so cuts confined to the outer bands act on different rays. Test whether a clipped tip can accept some valid incoming word encoding one. All tips of that side give the same answer by translation. If no, they still force zero on valid words. If yes, that side is released. A cut past the tips also releases the side. Any parent with a released side is passive. The others are active. A cut beyond a tip row takes priority when choosing a released side.
 
-\partproof{robusttile}{Two facts about a partially retained tile}
-\key{Filling a passive parent}A passive parent accepts arbitrary individual incoming shares with valid child encodings, without a parity condition. Put each test residual into a free guard on a released side. If the tips are partly present, choose an accepted encoding for the required guard bit and use the adjacent intact wire. For a deeper cut, solve the full template with that side's tip pins omitted, then restrict. The omitted pins are all outside. At a corner the same virtual solution is restricted in both coordinates. Prescribe a retained strand using the restriction of any full share encoding. If a guard tip remains but cannot accept one, the zero word is always available to it.
-
-In an active parent a clipped outward port faces no neighbor in that direction. Complete it virtually when filling a solution. When reading a label use the intact central part of each such input ray. A port leading to a retained neighbor is fully present on the active side, by transverse centrality. For a partial terminal child facing an actual open edge, its dangling wire is free.
-
-\hstage{1. A few violations leave the label determined}
-Allow at most $f_*$ children of an active parent to have arbitrary violations. A faulty child spoils at most four objects, each a share in its distribution or an individual test, including both paths at a crossing. Discard the row of each spoiled share and the at most two rows used by each spoiled test, simultaneously at all ports. At most $8f_*$ rows are lost. Every pair of remaining rows has equal parity at each port, and every remaining row satisfies $R$. This determines a unique majority label satisfying $R$. A fault-free clipped guard of an active parent enforces zero whenever its neighbor supplies a valid word. A spoiled input of that guard affects just its test.
-
-Two adjacent active parents have a common good row, hence agree on the logical bit of their shared port. On a clean full port of a fault-free active parent the actual word encodes that label. The same row argument forces label zero when the raw port bits are pinned to zero except for at most $f_*$ faulty children.
-
-\hstage{2. A few observed children can be set to zero}
-For prescribed logical labels, mark at most $f_*$ children whose incident bits must all be zero. Mark the shares or guards met in entry wires, distribution trees or individual splitting trees, with at most four marks per child. At a crossing mark the paths separately. Make these shares zero and realize each required row parity using an unmarked share. Marked guards are also zero. A required free guard can always be chosen unmarked.
-
-For each test choose a position among the $p_0$ avoiding all marked position-specific wires and summation gates. Route all input summands through it. Observed splitting trees have zero input, all final sums are zero and the unused positions are zero. Thus every observed child can be filled entirely by zeros, including all its raw words. A clipped guard tip may use the zero solution. A passive parent uses the same construction with the released guard and virtual completion. Only ports internal to the repair region will need changed shares.
-
-\partproof{seams}{Keeping the repair region bounded}
-For a patch of diameter $r$, take $j$ minimal with $A^j$ larger than its span in cells plus a fixed margin for incidences. It touches at most two by two level $j$ children, including cells incident to observed spins and to the tested equations. If level $j+1$ is absent or the retained box has side less than $30A^{j+1}$, its whole active part fits in an enlargement of order $r$. Use $t=s$ there for either repair, handling idle sites independently. Otherwise work with level $j+1$ parents.
-
-\key{Seams that have to be changed together}Call a seam unclean when a used terminal child on either side is partly cut, including unmatched strands due to a thin sliver. Fully deleted strands need no match. Components joined by unclean seams have bounded diameter in parent units.
-\begin{itemize}
-\item A transverse cut on vertical seams affects only an outer row of parents, at one common child-row index. By the disjoint parity choices these seams form a matching. The horizontal analogue lies in an outer column. These matchings can meet only at corners.
-\item A normal cut into a terminal child leaves an outer column less than one child wide. Its parents have no top or bottom ports left, by transverse centrality. They attach only as leaves to the next column. The same holds for a thin row.
-\end{itemize}
-
-Take the parents touched by the patch, add a margin of two parent steps and close under unclean seams. Require a further fault-free collar in the hypothesis. All this costs $O(r)$ since $A$ is fixed. On the boundary of this domain each strand either joins two whole children or needs no match on a deleted side. Thus only whole valid child words are prescribed. Keep those words fixed. The two-step margin puts every observed or faulty child off the outside interfaces.
-
-\key{First repair}Keep the majority labels in active parents. On internal active--active seams use a fresh encoding of the common bit. At an active--passive seam use the active bit, accepted share by share on the passive side by virtual completion. Set passive--passive seams to zero. At outside interfaces the clean active words already have the required label and passive parents accept the presented shares, completing missing ones arbitrarily. Fill all interiors as above. This eliminates the violations in the domain and leaves the outside unchanged. Adding the old and new assignments over $\fb$ gives the first repair.
-
-\key{Second repair}With no violations in the enlargement, additionally mark the observed children on both sides of every observed interface. On a newly chosen port accommodate both sides' zero-share requests, at most $8f_*$ per row. Use the zero word on those shares. By the second fact every observed child can now be zeroed. Outside the domain nothing changes. Subtraction gives the desired compact kernel element.
-
-\key{Extra pins}On a whole array the first repair still works if all raw terminal bits are separately pinned to zero. Count each violated pin in its incident child. Every used parent port at this boundary is a complete pinned word, so a common good row forces label zero. Refill these ports by zeros. Locally near just one terminal any other valid pin word reduces to this case by subtracting a kernel assignment realizing it by \eqref{tilewords}.
-\partproof{reading}{The two distant readings}
-For a nonempty set $P$ write $l(P)=1+\diam(P)$. Start with the occupied blocks of a syndrome as singletons and repeatedly merge two parts when
-\begin{equation}\label{merge}
-       \dist(P,Q)\le B\min(l(P),l(Q))
-\end{equation}
-with $B$ larger than the repair enlargement. The final partition is independent of choices. Every merge is forced in any stable coarsening, by monotonicity. Conversely any mutually separated list of internally mergeable parts decomposes back into that list.
-
-\key{Counting}A merged part of $k$ blocks has $l\le C k^p$ for a fixed $p<\infty$, and at most $C^k$ labeled possibilities go through a site. The same holds when the starting objects have positive integer masses totaling $k$, connected footprints of size and diameter at most a constant times their mass, and $\le C^m$ labels of mass $m$ through a site.
-
-Indeed $l_{\rm new}\le l_1+l_2+B\min(l_1,l_2)$. Induct using $(1+x)^p\ge 1+(1+B)x^p$ on $[0,1]$ for integer $p\ge B+2$. For the count join closest points at each merge and retain the internal trees. Joining masses $u\le v$ costs $O(1+\log u)$ bits for a displacement vector by the diameter bound. Charge equally to the $u$ units. Every time a given unit is charged its containing mass at least doubles after that merge. Thus the charges per unit have bounded sum. A traversal rooted at a specified site, recording returns, internal footprint walks, inter-object displacements and labels at first entrance costs $O(k)$ bits. Use separate copies for overlapping footprints and self-delimiting displacement codes. This proves the count.
-
-\key{Independent admissibility}A smallest-diameter final part is isolated at its own scale. The first repair gives a compact preimage. Subtract this part and repeat. Thus each part is separately possible, and conversely their sum is possible by linearity. Fix one preimage $t_P$ within $C_0l(P)$ for every possible part $P$. By \eqref{diag} each specified part of mass $k$ occurs with probability at most $e^{-(K-\epsilon)k}$ by deletion. Hence on a full array of physical side $N$, at large fixed $K$,
+\partproof{robusttile}{What a damaged or clipped tile still enforces}
+\hstage{Reading past four errors}
+First consider all $N^2$ child gates with bits on their shared edges. Allow up to four children to violate their gates, anywhere. For each bad child, mark the sources whose coordinate is its row or column, and discard the test whose two columns bracket its column, if any. Remove from consideration the row indices used by these sources and tests. A data share uses its row, a guard uses the rows of its test. At most
 \[
-          \PP(\exists P:\ l(P)\ge u)\le C N^2 e^{-c u^{1/p}} .
+          4\,(2\ \text{sources}+1\ \text{test})\cdot 2=24<32
 \]
+row indices are lost. Every test on the remaining indices has an intact loop. Every input to it arrives unchanged, and its guards are zero. Indeed, each feed stays in its own row or column. Adding the loop equations proves the test. The remaining row vectors are therefore equal and accepted. They determine every majority. This proof uses only the child equations for the decoded bits. It works even if the raw words are corrupted.
 
-\key{Local decoding}Subtract all chosen preimages. Conditional on the syndrome the result is uniform on $\ker L$. The complete terminal words encode the same fair bit by \eqref{tilewords} and translation by a label-one solution. Each end can decode from its own band of width $N/10$. Compute the complete blocks there, merge and use only parts reaching the nearer half of the band. If all global parts have $l(P)<\eta N$ for small fixed $\eta$, those parts are fully present, with all needed repairs. Removing outside blocks can only refine the global partition and cannot split a fully retained part. Read the corrected word, assigning any sign to an invalid word. The two signs therefore have covariance $1-O(e^{-cN^{1/p}})$ at distance $\Omega(N)$. This contradicts $\C$.
+\hstage{A cut through the tile}
+Now the retained elementary cells form a rectangle. A guard tip is itself a child tile with only one used side, facing inward. Call a side \emph{released} if every guard tip on it admits some valid incoming child word for 1 consistent with its retained equations. A deleted tip admits any word. Zero is always possible. Call the parent \emph{active} if no side is released.
 
-\partproof{wiregas}{Why small complex perturbations have no zeros}
-We check $\Z$ uniformly on all square cuts. In the diagonal reference each syndrome has the same number of preimages. Use \eqref{dyson} for the transverse field together with arbitrary weak complex $V$, choosing the box masses before their coefficients. Expand each diagonal entry $\langle s|A_P|s\rangle$ in the characters $(-1)^{u\cdot s}$. Each coefficient is bounded by $\|A_P\|$, and the choices cost at most exponentially many labels in the mass.
+In an active parent the cut cannot pass beyond any row of tips at $10B,90B$. Hence the central part, the loops and the inward neighbors of the tips are intact. All tips on one side have identical clipping in local coordinates. Their layouts agree because their transverse coordinates are even and their normal coordinates coincide. Thus none can admit a valid 1. If up to four children are exceptional and all others satisfy their retained equations, every unmarked guard is zero. Its intact inward neighbor supplies a valid word, and its tip excludes 1.
 
-\key{Two kinds of parts}First merge the occupied syndrome blocks by \eqref{merge}. Their parts have weights $e^{-K|P|}$ and preimages $t_P$. Separately merge all selected insertion objects, with their Fourier labels, by the same rule on their enlarged footprints. Keep their original exclusions within each part. Include even insertions with the trivial character.
+Apply the preceding row argument, reading the data lines in the intact middle. Their central values produce an accepted vector. On a used side uncut in its normal direction, the surviving rows reach the edge, so that side decodes to the vector's entry. Without exceptional children the actual shares there have all the right parities. On a clipped side no agreement with the old outer word is required.
 
-At fixed syndrome the average of a character over the preimages vanishes unless the sum of its labels lies in $\im L^{\mathsf T}$. By the second repair, removing a smallest-diameter part first as before, survival is equivalent to separate survival of every insertion part $Q$. Choose
+\panel{A released side removes the need for a parent relation. For arbitrary valid child shares, each test can be balanced by one of its guards, using an incoming word accepted by that particular clipped tip.}
+
+\smallref{\textbf{Lean}\enspace\texttt{Circuit.Correct.majority\_ok, Pruning.Sound.seen, Pruning.Sound.agree}.}
+
+
+\partproof{seams}{Erasing a patch without changing distant bits}
+Take $b=400SN^2$. If the cut has width at most $br$, set everything to zero. Otherwise let $\ell=N^j$ be the first power greater than $2(r+2)$ and $H=N\ell$. Both retained cell dimensions exceed $20H$, since $H\le2N^2(r+2)$. Thus the following scales exist. Continue the grid through the cut, with no checks outside the retained rectangle.
+
+\key{Choose children}Around the cell index obtained by dividing one point of $X$ by $S$ and rounding down, take the square of cell indices of radius $r+2$. This includes every cell touching $X$. It meets at most two children of side $\ell$ per axis. Mark those children. All retained cells in the repair region below outside the marked children satisfy their equations, by the empty collar.
+
+\key{Choose internal words}Inside each parent of side $H$, forbid the data sources marked by the rule on the preceding page, using these children as exceptions. For each shared parent side choose the bit requested by an active parent using it, or zero if neither requests one. Two requests agree, since the retained rectangle reaches both centers and hence both facing sides are uncut in their normal direction. Both read the same old word. Make a fresh word for the chosen bit, avoiding at most $8+8$ forbidden slots. Each row has 64 choices. Use zero everywhere else, including all unused slots. Thus every slot facing a marked child is blank.
+
+\key{Blank the marked children}Use the inferred vector in active parents. In other parents use a released guard per test, avoiding marked sources. All marked feeds now vanish. In each loop hitting the marked $2\times2$ box on the update column, choose its free initial bit so the value between the two rows is zero. The increments at marked rows are zero. The box cannot reach the return column. Near a bend the running sum is zero since all increments lie in the middle and sum to zero. Other loops start at zero. Every used edge at a marked child is now zero. Choose zero words there, and on unused internal edges. Fill unmarked children by exact realization, except at released tips where we use the admissible word. Fill marked children entirely by zeros.
+
+\key{Stop at a perimeter}Take each enclosing parent grid line 4 to 7 steps from the central parent index. In the window of radius $10H$ there is at most one cut coordinate per axis. Pick the parity avoiding any partially cut transverse data slot. Of two such lines $2H$ apart choose one with no normal cut strictly within $H$. Thus each perimeter data slot either has a complete inner child or has no retained incident cells on either side. Keep old words in the former and use zero in the latter. Keep unused bits. These legal shares meet every active request by the undamaged case above. Outside cells are unaffected. All work lies within $10H$ cells of the center, hence within $br$ physical steps. This proves the operation on \jump{wire}{page 25} after also zeroing idle spins in $X$.
+
+\smallref{\textbf{Lean}\enspace\texttt{Pruning.Sound.repair, Seams.Domain.join, Placement.enclose, Dilation.uniform}.}
+
+
+\partproof{wiregas}{Why every unmodified cut is zero-free}
+\key{A finite expansion}Use the complex case of \jump{gaugemask}{pages 109--110}. Replace the two-step neighborhood there by the fixed range $S$ of this array. For every fixed perturbation range, choosing its incident norm small enough gives
 \[
-       u_Q=L^{\mathsf T}v_Q,\qquad
-       \supp v_Q\subseteq S_Q[C_0 l(Q)]
+ \frac{(1+p)^{|\Lambda|}}{|\ker L|}\tr\ee^{-D-W}
+  =\sum_U w(U),\quad
+ w(U)=\frac{p^{|U|}}{|\ker L|}\sum_{Ls=A}\langle s|F_T|s\rangle .
 \]
-for each surviving part, with $S_Q$ the union of its footprints. Its weight before signs is the product of its Fourier coefficients.
+The two colors of flags in $U$ are defects $A$ and marked sites $T$. Both may occur at one site. We have $w(\varnothing)=1$, $|w(U)|\le(2p)^{|U|}$ and $F_T$ acts on $T$ and factors for sets at distance greater than $S$. This step is valid for noncommuting $W$.
 
-\key{Why the two repairs are both needed}The only additional factor between a syndrome part $P$ and an insertion part $Q$ is
+\key{Group the flags}Fix $h=b+1$. Start with singletons. Merge groups of masses $n\le m$ at distance $\le b n^h$, adding masses. Call any set obtainable by merging a group. Its diameter is at most its mass to power $h$ since $(b+1)n^h+m^h\le(n+m)^h$. The final partition is unique. Any obtainable group lies in one final part by induction, since enlarging two groups preserves their ability to merge. Conversely, any collection of groups that cannot merge in pairs is the final partition of its union.
+
+A smallest final part $P$ is isolated by more than $b|P|^h$. Apply the erasure on \jump{wire}{page 25} to its sites with $r=|P|^h$. The resulting string has precisely the other defects, is zero on $P$ and is unchanged on the other parts. The fiber involution on \jump{gaugeweights}{page 110} gives $w(U)=w(P)w(U\setminus P)$. Repeat. We now sum products over collections of mutually nonmerging groups.
+
+\key{Count the groups}At every merge take one joining edge. The resulting tree for mass $m$ has
+$\prod_e n_e\le 2^{m-1}/m$, with $n_e$ the smaller mass at that merge. This follows by induction from $(n+m)/m\le2$ for $n\le m$. Traverse the tree out and back from a specified flag. Each step from $x$ to a flag at $y$ gets weight $(1+\dist(x,y))^{-4}$. The sum per step is uniformly bounded on the two-color square lattice. The product on the tour is at least $(1+b)^{-8(m-1)}\prod_e n_e^{-8h}$. The visited flags determine the group. Hence at most $C^m$ groups of mass $m$ contain a fixed site.
+
+Give a group $P$ budget $\eta^{|P|}$. The sum of budgets of its possible neighbors, including itself, is at most
+$|P|\sum_{m\ge1}(2bm^h+1)^2 C^m\eta^m\le |P|$
+for sufficiently small $\eta$. Choose $K$ so $2p\ee^2\le\eta/2$. The scalar deletion estimate on \jump{gaugedelete}{page 108}, with $m_P=|P|$, proves nonvanishing.
+
+\smallref{\textbf{Lean}\enspace\texttt{Merge.count, Merge.uniform, Physical.all\_open}.}
+
+
+\partproof{reading}{Distant readings and the effect of noise}
+\hstage{Two rare events}
+In the whole square read the north and south strings of $M=N^k$ bits. We also consider noisy reports, flipping each of these bits independently with probability $p/(1+p)$. A thermal fault at a cell means that some equation there fails. A reporting fault means that an incident terminal bit is flipped. A flipped bit touches only one cell.
+
+\key{Cost of a prescribed set}For any set $C$ of equations,
+$\PP(C\subseteq Ls)\le p^{|C|}$. Factor out $p^{|C|}$ and expand each remaining weight as $p+(1-p)\one_{\text{equation holds}}$. Each resulting count with the equations in $C$ fixed to 1 is at most the count with them fixed to 0. The former is empty or a translate of the latter by linearity. The resulting sum is at most the partition function. The reporting errors obey the same bound by independence.
+
+\key{A binary witness}For either fault type separately flag a faulty cell. Flag a larger tile if at least two distinct children are flagged. A flag at depth $j$ requires a binary tree with $2^j$ distinct marked leaves. With $D_0$ a uniform bound on possible fault labels per cell, the union bound costs
 \[
-             (-1)^{u_Q\cdot t_P}=(-1)^{v_Q\cdot P}.
+     u_0=D_0p,\qquad u_{j+1}=N^4 u_j^2 .
 \]
-The first expression localizes it within $C_0 l(P)$ and the second within $C_0 l(Q)$. Thus a possible dependence costs at most a polynomial in the \emph{smaller} mass. The same holds for the within-type exclusions \eqref{merge}. The geometric count and the insertion bounds give \eqref{gas} on the original union footprints. Take $K$ large, then $h$ small and then the allowed perturbation radius for its range. Group permitted connected collections with their signs. The log estimate of Appendix~\ref{tools} proves nonvanishing of the numerator. The reference normalization is positive. This proves local $\Z$.
+Indeed there are at most $N^4$ ordered pairs of children, and the two witness sets have disjoint labels. This counts sets of violations and requires no independence of thermal faults. Choose $K$ also large enough that $u_0\le1/(64+N^4)$. Then $u_j\le1/64$ at all depths.
 
-\key{A consequence for the two terminal fields}Let $U,V$ now denote sums of small complex onsite fields at the two ends. Write $Z(U,V)$ for the partition sum at the transverse-field array with these additions. The log expansion gives, with branches from zero fields,
-\begin{equation}\label{terminal}
- \big|\log Z(U,V)-\log Z(U,0)-\log Z(0,V)+\log Z(0,0)\big|
-                        \le C e^{-cN^\gamma}
-\end{equation}
-for some $\gamma>0$. Indeed only clusters using both source lists remain. Their diameter is at least of order $N$ and at most polynomial in their total mass by the merge bound and \eqref{gas}. The reserved exponential in mass absorbs the volume factor. This controls small local fields even though the joint readings above use many spins.
+If neither flag occurs at the root, each unflagged tile has at most two exceptional children in the union of the two types. Induction from the raw cells and the four-error argument on \jump{robusttile}{page 28} show that the decoded bits satisfy the top equation. The two reports disagree with probability at most $1/32$.
 
-\partproof{wirecut}{A restriction that loses zero-freeness}
-On the full wire tile let $Z_{ab}(t)$ charge $t$ for each raw mismatch with terminal words $a,b$ at the top and bottom. Keep the transverse field. Let $0$ denote the zero word and $w$ a valid bottom encoding of one. With only a bottom field the two partition sums are equal, since a label-one kernel solution acts by flips commuting with the transverse field. Thus \eqref{terminal} gives on a fixed disk about zero
+\hstage{A correlation and a ratio}
+Without reporting noise, adding a ground string carrying 1 at both ends preserves the energy and flips both readings. Such a string exists by exact realization. The two signs $(-1)^{D(v)}$ have zero mean and covariance at least $1-2/64>1/2$. These diagonal tests have norm one, support size $M$ and separation $SM$. This contradicts every bound $CM^2\ee^{-cSM}$. Together with \jump{wiregas}{page 30} it refutes $\Z\Rightarrow\C$ under both conventions.
+
+For the noisy law $P$ flip only the upper reported word by adding a fixed valid word for 1. Write $d$ for this mask on the two ends. It takes agreement to disagreement. Thus some report $r$ has $P(r)>2P(r+d)$, since otherwise the agreement probability would be at most $2/32$.
+
+\smallref{\textbf{Lean}\enspace\texttt{Decode.occupation, Votes.reliable, Terminals.no\_clusters, Noisy.separation}.}
+
+
+\partproof{wirecut}{A cut destroys the common zero-free radius}
+Let $E$ consist of the $2M$ terminal sites, $m=2^k$ and $\sigma(z)=\ee^{-z}-1$. For $A\subseteq E$ assign a penalty $z$ on each mismatch with a report $r$. Write $b_i(s,r)=\one_{s_i\ne r_i}$. The resulting partition function is
 \[
-     |f_N(t)|\le C e^{-cN^\gamma},\qquad
-       f_N(t)=\log Z_{00}(t)-\log Z_{0w}(t).
+ Z_r(A,z)=\sum_s p^{|Ls|}\prod_{i\in A}(1+\sigma(z)b_i(s,r)).
 \]
+At $A=E,z=K$ it is proportional to $P(r)$ with a common normalization, since each reported error multiplies its probability by $p$.
 
-\key{Incompatible prescriptions}At $t=K$ append the two lists of raw pin equations to the syndrome map. The $00$ failures form a linear image $\mathcal S$. The $0w$ failures form a disjoint affine translate by exact transmission. Every syndrome has the same multiplicity in its respective sum.
+\key{The padded family}Take every $k,r,A$ and every real $t\in[0,K]$. Add one lattice layer around the square. Place the onsite penalties $t b_i$ on $A$ and their negatives on pairs consisting of $i$ and its immediate outward neighbor. The second term acts as identity on that neighbor. This uses the assigned supports of \jump{scope}{page 2}. The new terms have range one and uniformly bounded incident norm. They cancel exactly before restriction. The argument on \jump{wiregas}{page 30} includes the idle layer, giving global $\Z$. Cutting off the layer leaves just the penalties.
 
-Merge the occupied blocks of an incompatible syndrome. Remove all parts with $l<\eta N$ in increasing diameter, for sufficiently small fixed $\eta$. Each belongs to $\mathcal S$ by the first repair with extra pins. Its repair neighborhood can see at most one terminal, where a ground translation reduces to the zero target. Subtracting it preserves the affine translate. At least one large part must remain, since zero is not in that translate.
+\key{Matching small sets}Compare reports $r,r+d$. On fewer than $m$ sites the mask $d$ agrees with a ground string. Use the fixed upper word and a lower word for 1 vanishing at the specified sites, by \jump{tile}{page 26}. Extend both by exact realization. Translating $s$ by this string preserves its weight and matches all the indicated mismatch factors. Expanding the product shows that the two functions agree through order $m-1$ at zero for every $A$.
 
-The list of large parts and the compatible union of the small ones determine the original syndrome. By \eqref{diag} the same function $g$ is used in both partition sums. Comparing to that compatible union gives
+\key{Add one field at a time}If local $\Z$ held, some $\delta>0$ would protect the whole tube $\dist(z,[0,K])<\delta$, even with an extra field $u$ of modulus below $\delta$ at $j\notin A$. Indeed these are onsite perturbations of a member at a nearest real $t$. Put $X=Z_r(A,z)$ and let $Y$ be the same sum restricted to mismatches at $j$. Then $X+\sigma(u)Y\ne0$. The values of $\sigma(u)$ contain a fixed disk about zero by $u=-\log(1+w)$. Thus $|Y/X|$ is uniformly bounded.
+
+The ratios $Z_r(A\cup\{j\},z)/X=1+\sigma(z)Y/X$ are uniformly bounded analytic functions. Their difference for the two reports vanishes to order $m$. By \jump{strips}{page 103} their difference at $K$ is at most $Cq^m$ with $q<1$. Both ratios are at least $p$ there. Multiplying the $2M$ successive ratios from the common empty-set value gives
 \[
- \frac{Z_{0w}(K)}{Z_{00}(K)}
- \le \prod_{P:\, l(P)\ge\eta N}(1+e^{-(K-\epsilon)|P|})-1
- \le C e^{-cN^{\gamma'}}
+       P(r)/P(r+d)\le (1+Cq^m/p)^{2M}\le \exp(2N^k Cq^{2^k}/p)\longrightarrow1 .
 \]
-by the geometric count, allowing even impossible large parts.
+This contradicts \jump{reading}{page 31}. Arbitrarily small onsite complex perturbations therefore give zeros on cuts.
 
-\key{Continuation}If both sums had a common zero-free neighborhood of $[0,K]$, their log difference, real on the segment, would be $O(N^2)$ on a smaller neighborhood by Borel--Carath\'eodory. The ambient norm bound gives this for the planar sample, and independent added spins cancel. Cover the segment by a fixed chain of disks of radius $4u$, centers at most $u$ apart, with the first radius-$u$ disk inside the initial estimate. The three-circles inequality at $u,2u,4u$ propagates a bound $M$ to $(MCN^2)^{1/2}$ at the next small disk. This gives $f_N(K)=o(1)$, a contradiction.
-
-\key{Making these samples into cuts}Use both targets and $0\le t\le K$. Outside the original square, give each prescribed spin a private auxiliary $a=\pm1$ at bounded distance in a slightly larger square. With $x=1$ for a correct spin, add the term $-u(t)a(1-x)/2$ to the energy $t(1-x)/2$, with $\cosh u(t)=e^t$. The diagonal trace over $a$ gives two independently of $x$. Thus the full samples have global $\Z$ by the preceding expansion. In its diagonal reference, average each insertion over the conditionally independent auxiliaries, enlarging its footprint first so these dependencies are disjoint. This preserves the norm bounds uniformly in $t$, even with transverse fields on auxiliaries. The inner square drops every auxiliary. Local $\Z$ for these cuts would give precisely the forbidden neighborhood by varying the on-site fields. One can also select a sequence with one target and one real $t$ per size, by choosing zeros approaching the segment and their nearest real points. Each fixed size has a positive distance by compactness.
+\smallref{\textbf{Lean}\enspace\texttt{Noisy.obstruction, Padding.global, Padding.zeros, Verified.planar\_zero\_local}.}
 % --- end wire.tex ---
 % --- inherit.tex ---
 \chapterproof{inheritance}{Exposing a boundary in two dimensions}{Planar restrictions \enspace/\enspace A contraction}
@@ -3577,7 +3569,7 @@ Thus $2C_f$ suffices at this step. This proves the estimates by induction, witho
 
 \smallref{In Lean see \texttt{Threshold.choose}, \texttt{Threshold.Cut.lift} and \texttt{Threshold.cost}. The order of choices is used on \jump{intermediate}{page 51}.}
 
-\partproof{strips}{Bounds on a strip, a disk and an annulus}
+\partproof{strips}{Bounds on a strip and a disk}
 All functions below are analytic inside the indicated domain and continuous up to its finite boundary. We use the maximum principle in its elementary form. An interior maximum of the modulus forces constancy, since the circle average equals the central value and equality in the triangle inequality forces every value on a small circle to agree with the center. Applying this to the exponential gives the real-part version.
 
 \key{A bounded strip function}Suppose $|f|\le M_j$ on $\Re z=j$ for $j=0,1$, and $f$ is bounded throughout the strip. For $M_j>0$ apply the maximum principle on expanding rectangles to
@@ -3586,16 +3578,20 @@ All functions below are analytic inside the indicated domain and continuous up t
 \]
 The modulus on the sides is at most one, and on the horizontal edges it tends uniformly to zero as their heights tend to infinity. Let $\delta\downarrow0$ to get $|f(x+\ii y)|\le M_0^{1-x}M_1^x$. For a zero bound add a positive constant to the bounds and take a limit. An affine change gives any vertical strip. On \jump{factor}{page 60} the Gaussian factor in that argument makes the function bounded on the whole strip by the displayed estimate at imaginary translates.
 
-\key{One or two zeros}If $|f|\le1$ on the unit disk and $f$ has a zero of order at least $k$ at zero, apply the maximum principle to $f(z)/z^k$ on radius $r<1$. Let $r\uparrow1$ to get $|f(z)|\le|z|^k$. On \jump{harnack}{page 38}, $z\mapsto e^{\ii\pi z}$ carries the open strip bijectively to the upper half-plane by polar coordinates, and $w\mapsto(w-\ii)/(w+\ii)$ sends that plane bijectively to the disk. The midpoint goes to zero, so the estimate applies with $k=2$.
+\key{A zero of order $k$}If $|f|\le1$ on the unit disk and $f$ has a zero of order at least $k$ at zero, apply the maximum principle to $f(z)/z^k$ on radius $r<1$. Let $r\uparrow1$ to get $|f(z)|\le|z|^k$. On \jump{harnack}{page 38}, $z\mapsto e^{\ii\pi z}$ carries the open strip bijectively to the upper half-plane by polar coordinates, and $w\mapsto(w-\ii)/(w+\ii)$ sends that plane bijectively to the disk. The midpoint goes to zero, so the estimate applies with $k=2$.
 
 \key{A nonzero partition function}On a zero-free disk about $z_0$ define $F=\log(Z/Z(z_0))$ by integrating $Z'/Z$. The integral is path independent and $F(z_0)=0$. If $\Re F\le M$ on radius $R$ and $M>0$, then $|F/(2M-F)|\le1$ by expanding both squares. The one-zero bound gives
 \[
    \max_{|z-z_0|\le r}|F(z)|\le\frac{2Mr}{R-r},\qquad
    |F''(z_0)|\le\frac{4M}{r(R-r)} \quad(0<r<R).
 \]
-The second bound follows from Cauchy's formula. This is the curvature obstruction in \jump{sheet}{Appendix E}. For the continuation in \jump{wire}{Appendix G}, center each disk on the real segment. The central values of each real log have size $O(N^2)$ by the energy bound, which also controls its real part on the larger disk. Adjacent branches agree on the real overlaps.
+The second bound follows from Cauchy's formula. This is the curvature obstruction in \jump{sheet}{Appendix E}.
 
-\key{Propagate smallness}For an analytic function on the annulus of radii $u,4u$ about $z_0$, apply the strip estimate to $f(z_0+u4^z)$. At radius $2u$ the bound is the geometric mean of the two boundary bounds. With the function analytic on the whole disk the same estimate holds inside radius $2u$. After $m$ steps an initial bound $a$ becomes at most $a^{2^{-m}}(CN^2)^{1-2^{-m}}$. The chain length is fixed, so an exponentially small $a$ still gives a vanishing bound.
+\key{From a disk to a real segment}Let $|f|\le C$ in the complex $\delta$-neighborhood of $[0,K]$, with $f$ analytic and vanishing to order at least $m$ at zero. Choose $a>0$ with $a(1+\pi)<\delta$ and put
+\[
+ \psi(z)=-a\log(1-z),\quad R=1-\ee^{-(K+a)/a},\quad x=1-\ee^{-K/a}.
+\]
+For $|z|<R$ the argument of the logarithm has positive real part and modulus between $\ee^{-(K+a)/a}$ and $2$. Hence $-a\le\Re\psi\le K+a$ and $|\Im\psi|\le a\pi$. This lies in the prescribed neighborhood. Since $\psi(0)=0$ and $\psi(x)=K$, the disk estimate applied to $f\circ\psi$ gives $|f(K)|\le C(x/R)^m$. The ratio $x/R<1$ depends only on $K,\delta$. See \texttt{Continuation.uniform} and \jump{wirecut}{page 32}.
 
 \partproof{uniformlimits}{Which estimates are uniform?}
 \key{A gap gives a finite-size estimate}For the padding calculation on \jump{conjectures}{page 6} write $H_t=\sem_t(\sigma)-\rho$ on the original spins. By the similarity on \jump{sampler}{page 37} and taking adjoints,
@@ -3626,10 +3622,261 @@ converge uniformly to $f$. Indeed view the sum as an average at $J/n$ for $n$ in
 \]
 For a coefficient array with absolute row sums at most $R$ and column sums at most $C$, apply Cauchy--Schwarz with weights $|A_{ij}|$ to each row and sum to get $\sum_i\|\sum_j A_{ij}v_j\|^2\le RC\sum_j\|v_j\|^2$. This also works for operator entries using their norms. Any fixed polynomial times $e^{-cn^\gamma}$, $\gamma>0$, is bounded by a constant times $e^{-cn^\gamma/2}$ by maximizing the ratio. These estimates use only the displayed parameters, so no dimension factor from a memory can enter.
 % --- end calculus.tex ---
+% --- gaugeproof.tex ---
+\renewcommand{\thesection}{AA}
+\chapterproof{gaugeproof}{Local repairs and perturbation bounds}{Gauge models \enspace/\enspace Proofs}
+\panel{The \jump{gauge}{gauge examples} use two elementary facts about a small region. Isolated defects can be removed nearby. A flat local pattern can be copied by a flat field with small support. We prove both, then show why they suffice for arbitrary weak complex perturbations. Clustering uses one additional fact about the whole box.}
+
+\hstage{One-dimensional integration}
+Use $\fb$ throughout the geometric argument. Write $I$ for the three chosen axes. At each retained site require every even coordinate to be allowed and every odd coordinate to have both neighbors in its raw interval. Only the two original constrained end coordinates, when present, are forbidden. This is the active set. The degree of a site is the number of odd coordinates in $I$. A field of degree $j$ vanishes off active sites of that degree.
+
+Extend fields by zero. For $i\in I$ define
+\[
+ \partial_i f(x)=f(x-e_i)+f(x+e_i)
+\]
+at odd $x_i$ with both neighbors in the interval, and zero elsewhere. This raises degree by one. The maps commute across axes and square to zero, so $\partial=\sum_i\partial_i$ satisfies $\partial^2=0$. The syndrome $Ls$ is $\partial f$ for the field of active edge bits. We identify a binary field with its support when taking sets.
+
+Choose an even anchor $b$ in the raw interval of axis $i$. On a free even coordinate $x_i$, set $T_i f(x)$ equal to the sum on the odd sites strictly between $b$ and $x_i$ along that line. Set it to zero at other coordinates. We may further restrict the output to any fixed interval in coordinate $i$. It lowers degree and commutes with every $\partial_j$ for $j\ne i$. Thus for a closed field,
+\[
+        f+\partial T_i f=f+\partial_i T_i f+T_i\partial_i f .
+\]
+Each summand on the right preserves the parity class of every coordinate.
+
+\key{At most one forbidden even coordinate per axis}
+Use no extra output restriction. Anchor at the forbidden coordinate if present, otherwise at any even coordinate. If the raw interval contains no even coordinate the active set is empty. Two neighboring partial sums differ by the intervening value, even at a forbidden anchor. Thus the new field vanishes on odd $x_i$. It remains closed. After all three steps a positive-degree field vanishes. In particular every flat edge field is $\partial g$ for a vertex potential $g$, the sum of the three successive primitives.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Forms.square, Forms.exactness}. The zero-field identities apply also to cuts with empty active set.}
+
+\partproof{gaugerepair}{Two repairs on a small set}
+Let $C$ be nonempty, $m=|C|$, $\diam C\le50m$. Suppose the retained cube has a point farther than $120m$ from $C$. Its width is therefore greater than $120m$ in every direction. Fix $z\in C$. All neighborhoods below are clipped to the cube.
+
+\hstage{Remove separated defects}
+Assume $Ls$ has no point in $C[50]\setminus C$. The field $f=(Ls)|_C$ extended by zero is closed. Indeed, any two inputs to a single output of $\partial$ lie within two steps. If the output uses a nonzero input from $C$, it sees exactly the same nonzero inputs as for $Ls$, and $\partial Ls=0$.
+
+Process the axes in order. Before step $j+1$, $0\le j<3$, the field is supported within $50m+j$ of $z$. Choose an even anchor more than $50m+3$ from $z_i$ by taking a farther even extreme. Restrict the output of $T_i$ to $|x_i-z_i|\le50m+j$. On every free even coordinate in this interval,
+\[
+      T_i\partial_i f(x)=f(x)+f(x\text{ with }x_i=b)=f(x)
+\]
+by telescoping. The same equality holds at the remaining even coordinates since both sides vanish. Hence $f+\partial T_i f$ now vanishes at every even $x_i$. The extra output restriction keeps the primitive inside the old radius. Differentiation enlarges it by at most one.
+
+After three steps the only possible sites have three odd coordinates. The degree is two, so nothing remains. Writing the sum of the primitives on the edge bits gives a string $t$ with
+\[
+          Lt=Ls\cap C,\qquad \supp t\subset C[120m].
+\]
+
+\hstage{Copy a locally flat reading}
+Assume instead that $Ls$ is empty on $C[120m]$. Intersect the cube with the box of radius $50m+3$ about $z$. Restriction to its active sites commutes with differentiation there, since every required endpoint inside the smaller box has the same forbidden status. The smaller box cannot meet both forbidden levels. The previous page now gives $f=\partial g$ there for the restricted edge field.
+
+Keep $g$ on $C[3]$ and set it to zero elsewhere. Its global gradient matches every active edge in $C[2]$ and vanishes outside $C[4]$. Copy the idle bits in $C[2]$ as well. The resulting string is flat and supported in $C[6]$. With open faces the same cutoff works for any globally flat field on any set, since $g$ exists globally. In particular it separates two readings more than six steps apart.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Forms.compact, Gauge.repair}. The two conclusions are exactly the removal and copying conditions.}
+
+\partproof{gaugeprob}{Why large defects are rare}
+\panel{For any binary linear map $L$, weight strings by $p^{|Ls|}$ with $0<p\le1$. For every prescribed set of checks $C$,
+\[
+                        \PP(C\subseteq Ls)\le p^{|C|}.
+\]
+This includes dependent checks and defects that cannot occur on their own.}
+
+\hstage{The most likely prescribed pattern}
+For disjoint check sets $S,T$ and $B\subseteq S$ put
+\[
+ M(B,S,T)=\sum_{s:\,Ls\cap S=B} p^{|Ls\cap T|}.
+\]
+We claim $M(B,S,T)\le M(\varnothing,S,T)$. For empty $T$ this follows from linearity. Every nonempty fiber is a translate of the zero fiber. For $y\in T$ put $T'=T\setminus\{y\}$. The factor at $y$ is $p+(1-p)\one_{\{y\notin Ls\}}$. Hence
+\[
+ M(B,S,T)=p M(B,S,T')+(1-p)M(B,S\cup\{y\},T').
+\]
+Induction proves the claim. Apply it at $B=S=C$ and $T$ the complement. The required event has unnormalized weight $p^{|C|}M(C,C,T)$. The total weight includes $M(\varnothing,C,T)$, proving the estimate.
+
+\hstage{Count connected sets once}
+In a graph of maximum neighborhood size $D_0$, a connected set of size $j$ containing a specified vertex has a spanning tree. Walk its edges twice starting there. The $2(j-1)$ steps identify the visited set, so at most $D_0^{2(j-1)}$ such sets exist. For the graph joining sites at distance at most 50 take $D_0=101^d$.
+
+If any component has at least $n$ points it contains a connected subset of exactly $n$ points, by deleting tree leaves. A union bound thus gives
+\[
+       \PP(\text{some component has size at least }n)
+                  \le |\Lambda| D_0^{2(n-1)}p^n\le|\Lambda|\ee^{-n}
+\]
+as soon as $pD_0^2\le\ee^{-1}$. We may always decrease $p=\ee^{-K}$ further. The choice remains independent of the cube.
+
+\key{Choice of corrections}For $w=2000n$ a component of size $m<n$ has diameter at most $50m$ and a point of the cube farther than $120m$ from it. Otherwise the cube has diameter at most $290m$. The preceding repair applies. Fix a preimage using only the component as input. Its use in \jump{gauge}{the two detectors} is deterministic, so a translation by any flat string commutes with the correction.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Decode.occupation, Decode.reliable, Decode.decoding}. The formal counting argument uses the rooted estimate on the next page.}
+
+\partproof{gaugedelete}{A finite sum with small weights}
+On a finite reflexive undirected graph write $N(C)$ for the union of the neighborhoods of vertices in $C$, including $C$. A product indexed by a set is denoted by a subscript, for instance $z_C=\prod_{i\in C}z_i$.
+
+\hstage{A rooted estimate}
+Take nonnegative $z_i,p_i,m_i$ with $z_i\ee^{m_i}\le p_i$ and $\sum_{j\in N(i)}p_j\le m_i$. Then for $x\in S$,
+\[
+ \sum_{\substack{x\in C\subseteq S\\ C\ \mathrm{connected}}}z_C\le p_x .
+\]
+Expand $\prod_{i\in S}(1+p_i)$, retaining subsets containing $x$. Group by the component $C$ of $x$ and divide by the full product. The sum is $p_x/(1+p_x)$. Each group's contribution is
+\[
+ \frac{p_C}{\prod_{i\in S\cap N(C)}(1+p_i)}
+ \ge p_C\exp\Big(-\sum_{i\in C}m_i\Big)\ge z_C .
+\]
+
+\hstage{Deletion for scalars and matrices}
+Let $w(\varnothing)=1$ and let $w$ multiply on sets with no edge between them. Suppose $\op{w(C)}\le z_C$. Strengthen the bounds to $p_i\le1$ and $z_i\ee^{2m_i}\le p_i/2$. Put $Z(S)=\sum_{U\subseteq S}w(U)$. We claim
+\[
+ \begin{array}{ll}
+ |Z(S)|\ge |Z(S\setminus\{x\})|/(1+p_x) &\text{for complex weights},\\
+ Z(S)\succeq Z(S\setminus\{x\})/(1+p_x) &\text{for self-adjoint weights}.
+ \end{array}
+\]
+In particular scalar sums are nonzero and matrix sums are positive definite.
+
+Induct from the empty set. The difference after deleting $x$ is the sum of $w(C) Z(S\setminus N(C))$ over the connected sets above. For matrices the two factors commute by multiplicativity. The second factor is positive by induction, so the product lies between its multiples by $\pm z_C$. Compare that second factor to the sum with just $x$ deleted by successively deleting the remaining neighbors. This costs at most $\prod_{i\in S\cap N(C)}(1+p_i)\le\exp(\sum_{i\in C}m_i)$. The scalar estimate uses absolute values in the same steps.
+
+The total relative loss is at most $p_x/2$ by the rooted estimate with activities $z_i\ee^{m_i}$ and budgets $p_i/2$. Now $1-p_x/2\ge1/(1+p_x)$, closing the induction.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Dilute.Budget.rooted, Dilute.Reserve.nonzero, Dilute.Reserve.positive}. Both conclusions use the same neighborhood bound.}
+
+\partproof{gaugemask}{A local expansion for a quantum perturbation}
+Let $D$ be the diagonal range-two energy, $J$ its incident norm bound. Write $W=\sum_i W_i$ with fixed range and incident norm at most $\delta$. Enclose each support and its two-step neighborhood in a connected box $B_i\subseteq\Lambda$ of at most $b$ sites. Here $b$ depends only on dimension and range. Put $W_S=\sum_{B_i\subseteq S} W_i$.
+
+\hstage{Differences indexed by sets}
+Define $\Delta_T(t)$ uniquely by summing over subsets, starting with the empty set,
+\[
+ Y_S(t)=\ee^{(t-1/2)D}\ee^{-t(D+W_S)}\ee^{D/2}
+       =\sum_{T\subseteq S}\Delta_T(t),\qquad 0\le t\le1.
+\]
+The derivative of $Y_S$ is $\sum_{B_i\subseteq S} V_i Y_S$, where
+$V_i=-\ee^{(t-1/2)D}W_i\ee^{-(t-1/2)D}$. Only diagonal terms meeting the support contribute. Hence $V_i$ acts inside $B_i$ and $\op{V_i}\le\ee^{2Jb}\op{W_i}$. The initial value is identity. The solution is supported in $S$ and factors across disconnected sets. Indeed, the product of the solutions on the components obeys the same equation, since each box lies in one component. Uniqueness follows by multiplying on the left by the inverse of the displayed exponential product and differentiating. Both properties pass to $\Delta$ by uniqueness of the subset sums. Collecting the terms with $B_i\cup U=T$ gives
+\[
+       \Delta'_T=\sum_{B_i\subseteq T} V_i
+                  \sum_{T\setminus B_i\subseteq U\subseteq T}\Delta_U.
+\]
+Take $0<r\le1$. Let $M$ be the maximum of $\op{\Delta_T(t)}/(r^{|T|}\ee^{t|T|})$. The inner sum costs at most $(2/r)^b$ times the denominator times $M$. If $\delta\ee^{2Jb}(2/r)^b\le1/2$, the derivative is bounded by $(M/2)|T|r^{|T|}\ee^{t|T|}$. Integrating from zero, where only the empty term survives, gives $M\le1+M/2$. Thus $\op{\Delta_T(1)}\le(2\ee r)^{|T|}$ for nonempty $T$.
+
+\hstage{Average over marked sites}
+Fix $\rho>0$ and set
+\[
+ F_S=\sum_{T\subseteq S}\big((1+\rho)/\rho\big)^{|T|}\Delta_T(1).
+ \qquad
+ \sum_S\rho^{|S|} F_S=(1+\rho)^{|\Lambda|}Y_\Lambda(1).
+\]
+The identity follows by summing first over supersets of $T$. These operators factor across separated sets. For Hermitian perturbation terms every summand is self-adjoint. Choose $r$ so the scaled differences satisfy the deletion bounds on the site graph with $m_i=1$, $p_i$ the reciprocal maximum neighborhood size. This gives $F_S\succeq0$ in that case and $\op{F_S}\le2^{|S|}$ in both cases by the triangle inequality.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Mask.Dynamics.final\_bound, Marked.uniform}. Only the perturbation radius depends on the chosen range.}
+
+\partproof{gaugeweights}{Two colors record the whole expansion}
+A flag set $U$ consists of defects $A$ and marks $S$, each a subset of $\Lambda$. Both may occur at one site. Write $p=\ee^{-K}$ and $N=|\ker L|$. Every nonempty fiber of $L$ has $N$ elements.
+
+\key{Complex perturbations}Use $\rho=p$ on the previous page. Give $U$ weight
+\[
+          w(U)=\frac{p^{|U|}}{N}\sum_{Ls=A}\langle s|F_S|s\rangle .
+\]
+Then $w(\varnothing)=1$, $|w(U)|\le(2p)^{|U|}$. Summing first over marks, then over strings, yields $(1+p)^{|\Lambda|}\tr\ee^{-D-W}/N$ since $\ee^{-D(s)}=p^{|Ls|}$.
+
+\key{Hermitian perturbations}Take $c=2\exp(2J5^d)$, $\rho=p/c^2$. Put
+\[
+  B_S=c^{-|S|}\ee^{-D/2}\sqrt{F_S}\,\ee^{D/2},
+  \qquad
+  w_H(U)=\frac{p^{|U|}}{N}\sum_{Ls=A}
+                        \langle s|B_S^* H B_S|s\rangle .
+\]
+Only terms of $D$ meeting $S$ affect the conjugation. Thus $B_S$ acts in $S[2]$, has norm at most one and multiplies for marks separated by more than four steps. Here the square root of a product of commuting positive operators is the product of their positive square roots.
+
+For $\op H\le1$ one has $|w_H|\le w_1\le p^{|U|}$ and $w_1(\varnothing)=1$. The identity $c^{|S|}B_S\ee^{-D/2}=\ee^{-D/2}\sqrt{F_S}$ gives
+\[
+        \sum_U w_H(U)=(1+\rho)^{|\Lambda|}\tr(H\ee^{-D-W})/N .
+\]
+
+\hstage{Factoring a fiber average}
+Split the flags into left and right groups with respective defects $A,E$. Use disjoint windows containing the marks enlarged by two and the respective test supports. Suppose for any $Ls=A\cup E$ there is $t(s)$ with $Lt=E$, zero on the left window and equal to $s$ on the right. For disjoint defects the map
+\[
+        (u,v)\longmapsto (u+t(u+v),\,v+t(u+v))
+\]
+is an involution between fiber pairs $(A\cup E,\varnothing)$ and $(A,E)$. It preserves the left reading of $u$ and transfers the right reading of $u$ to the second output. Thus sums of products factor after division by $N$. If there is no joint string, no pair of individual strings exists either, since they could be added. This proves the weight identities whenever the following splitting argument applies.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Parity.CanSplit.product, Bicolor.joint\_sum}. The involution applies to the diagonal entries of operators with disjoint supports.}
+
+\partproof{gaugesplit}{How to split the readings}
+Project each group of flags to sites and form its components by joining points at distance at most 50. Write $C$ for a left component, $D'$ for a right one. Take test supports $X,Y$ more than 50 apart. Assume
+\[
+ \dist(C,D')>480\min(|C|,|D'|),\qquad
+ \dist(C,Y)>480|C|,\quad \dist(D',X)>480|D'|.
+\]
+Distances to the empty set are infinite. For the constrained model we need this argument only for empty tests. Let $Ls$ be supported in the two groups. We want a string $t$ carrying just the right defects, zero on $X$ and all $C[2]$, agreeing with $s$ on $Y$ and all $D'[2]$.
+
+\hstage{Keep a fixed part of each window}
+Enlarge $X$ to $X_*$ by adjoining $C[2]$ for every $C$ within six of $X$. Define $Y_*$ likewise. Each $C[2]$ is included in $X_*$ or $C$ lies more than six from $X_*$. The latter follows from separation of distinct components on one side.
+
+Also $C$ lies farther than $240|C|$ from $Y_*$. For an attached $D'$ at least as large as $C$, use the cross-group separation. For a smaller one, every point of $D'[2]$ is within $2+50|D'|+6$ of $Y$, so use the bound on $\dist(C,Y)$. The same reasoning applies with sides reversed. In particular $X_*,Y_*$ are more than six apart.
+
+\hstage{Remove a smallest remaining component}
+Induct on the total number of components, retaining the fixed windows throughout. If needed exchange sides, replacing the answer $t$ by $s+t$. Let the smallest component be $C$ on the left. If the right window is empty take $t=0$. Otherwise it lies entirely outside $C[120|C|]$, providing the distant point needed for repair.
+
+Remove the defects in $C$ by adding a string supported in $C[120|C|]$. It leaves the right window unchanged. Apply induction without $C$. The answer has the required defects. It may need adjustment on $C[2]$ unless this was fixed in $X_*$. Its defects are all on the right, so the second repair copies its reading on $C[2]$ by a flat string supported on $C[6]$. Adding the copy zeros that reading without disturbing the other windows.
+
+With no components left the input is flat. The global cutoff on open faces copies it on $Y_*$ while vanishing on $X_*$. For constrained faces both fixed windows are empty and the zero string suffices. This proves the splitting used on the preceding page.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Gluing.Repair.weak, Gluing.Repair.strong}. The stronger conclusion includes the two external windows.}
+
+\partproof{gaugelabels}{Choose the penalty before the perturbation range}
+\panel{The only labels used below are connected sets of flags. Their geometry depends on dimension alone. Thus one fixed $K$ works for perturbations of every fixed range, with the permitted perturbation strength adjusted to that range.}
+
+\hstage{From flags to labels}
+Join flags at sites within 50 of one another, regardless of color. A label $i$ is any nonempty connected flag set, of mass $m_i=|i|$. Distinct labels are incompatible if any flags coincide or are joined. Give an incompatible collection weight zero. For a compatible collection use the weight of the union of its flags. This preserves the partition sum since every flag set has a unique decomposition into components.
+
+On labels put an edge whenever their site distance is at most $480\min(m_i,m_j)$, including self-edges. Say $i$ hits $X$ if its distance to $X$ is at most $480m_i$. Nonadjacent groups have the separation of the previous page since projection to sites can only decrease mass. If no label on either side hits the opposite test, the splitting argument and the involution give
+\[
+   w_{AB}(U\cup V)=w_A(U)w_B(V)
+\]
+for contractions $A,B$ on $X,Y$ with $U$ left and $V$ right. This includes either or both tests equal to identity. The scalar complex weights multiply in the absence of tests.
+
+\hstage{A uniform budget}
+By the walk count, at most $2D_1^{2(j-1)}$ labels of mass $j$ pass through a given site, where $D_1=2\cdot101^d$. Choose $0<s<1$ so small that
+\[
+        \sum_{j\ge1} 2D_1^{2(j-1)}(960j+1)^d s^j\le1 .
+\]
+The series converges and tends to zero with $s$ by geometric domination. For $p_i=s^{m_i}$, summing first over sites within $480j$ of a test shows $\sum_{i\ \mathrm{hits}\ X}p_i\le |X|$. Taking the sites of a label instead gives $\sum_{j\in N(i)}p_j\le m_i$.
+
+Now choose $K$ so large that $p=\ee^{-K}$ meets the earlier probability bound and $6\ee^2p\le s$. For the complex weights, use $z_i=(2p)^{m_i}$. The deletion conditions $z_i\ee^{2m_i}\le p_i/2$ hold. The scalar partition sum therefore never vanishes. Since the mark expansion works uniformly for a sufficiently small incident norm at each fixed range, this proves local $\Z$ on the constrained boxes.
+
+
+\smallref{\textbf{Lean}\enspace\texttt{Polymer.Scale.nonzero, Bicolor.zeros, Gauge.both\_plates}. The formal proof uses a summable exponential in place of counting the polynomial volume.}
+
+\partproof{gaugecov}{A covariance needs a connected chain}
+Use the Hermitian weights for the open boxes. Write $w=w_1$, $a=w_A$, $b=w_B$, $h=w_{AB}$, with tests of norm at most one on $X,Y$ more than 50 apart. All arguments of the weights are now collections of labels. Define
+\[
+ (f*g)(H)=\sum_{U\cup V=H} f(U)g(V),\qquad
+           E=h*w-a*b,\qquad W=w*w .
+\]
+The subsets may overlap. Writing $Z=\sum_U w(U)>0$, the covariance equals $\sum_H E(H)/Z^2$, while $\sum_H W(H)=Z^2$. Pointwise $|E(H)|\le2W(H)$. The nonnegative weight $W$ multiplies across nonadjacent groups by splitting both subsets. Also
+\[
+                W(H)\le\prod_{i\in H} 3p^{m_i},
+\]
+since each label occurs in one or both copies.
+
+\hstage{Cancellation before estimating}
+If no connected component of $H$ hits both tests, group the components hitting $X$ on the left and all others on the right. The factorizations on the previous page apply to every subcollection. For each pair in $h*w$ exchange the right portions of the two copies, keeping their exact union. This produces the corresponding term of $a*b$ with unchanged weight. Hence $E(H)=0$.
+
+\hstage{Pay for the connecting component}
+Under the probability $W(H)/Z^2$ the chance that a specified connected set $C$ occurs as an entire component is at most $W(C)$. Indeed, the remaining labels lie outside $N(C)$ and their total nonnegative weight is at most $Z^2$.
+
+Suppose the tests are farther than $r$ apart. A component hitting both contains a simple path between the two hits. Each label spans at most $50m_i$ and the lengths of contacts and jumps are at most 480 times the corresponding mass, charging each jump to its departing label. Thus $\sum_{i\in C}m_i\ge r/1491$. The rooted estimate with $z_i=3p^{m_i}\ee^{m_i}$ applies by the choice of $K$. Sum it over starting labels hitting $X$ to obtain
+\[
+       |\cov(A,B)|\le 2\ee^{-r/1491}\sum_{i\ \mathrm{hits}\ X}p_i
+                         \le 2|X|\ee^{-r/1491}.
+\]
+For short distances increase the prefactor by $\ee^{50/1491}$ using $|\cov|\le2$. Rescale arbitrary tests by their norms. This proves local $\C$ on all open boxes and completes both \jump{gaugecl}{counterexamples}.
+
+\smallref{\textbf{Lean}\enspace\texttt{Dilute.Tests.correlation, Bicolor.robust, Gauge.all\_open}. The formal proof obtains cancellation by uniqueness of finite subset sums.}
+% --- end gaugeproof.tex ---
 % --- map.tex ---
 \clearpage\renewcommand{\band}{Index and research context}
 \guide{proofmap}{Where to check each step}{TECHNICAL PROOFS \enspace / \enspace INDEX}
-The six-page guide gives the statements, hypotheses and implications. The links below go directly to the derivations. Read the rows in the order needed for the question at hand.
+Select a row for its proof. See the opening tables for the hypotheses and status.
 
 \newcommand{\mapentry}[4]{\jump{#1}{\textsf{\textbf{#2}}} & \jump{#1}{#3}&\jump{#1}{#4}\\}
 \begingroup
@@ -3641,9 +3888,9 @@ The six-page guide gives the statements, hypotheses and implications. The links 
 \mapentry{exchange}{A}{Two channels that exchange the interior states}{7--9}
 \mapentry{plane}{B}{Planar robust clustering implies the joint boundary test}{10--13}
 \mapentry{complex}{C}{A Lean-verified route from the boundary test to zero-freeness}{14--19}
-\mapentry{tools}{D}{Common estimates for the three examples}{20--21}
+\mapentry{tools}{D}{Estimates for the transverse-field example}{20--21}
 \mapentry{sheet}{E}{An exposed plane defeats inheritance in higher dimensions}{22}
-\mapentry{gauge}{F}{Robust clustering without boundary insensitivity}{23--24}
+\mapentry{gauge}{F}{Two gauge models and their macroscopic measurements}{23--24}
 \mapentry{wire}{G}{Two distant readings, with and without terminal fields}{25--32}
 \mapentry{inheritance}{H}{A Lean-verified route to planar boundary inheritance}{33--36}
 \midrule
@@ -3665,6 +3912,7 @@ The six-page guide gives the statements, hypotheses and implications. The links 
 \mapentry{upgrade}{X}{A Lean-verified route from one radius to exponential decay}{88--91}
 \mapentry{closure}{Y}{Three layers, differentiation and the explicit MLSI rate}{92--100}
 \mapentry{calculus}{Z}{Finite matrix calculus, filters and analytic estimates}{101--104}
+\mapentry{gaugeproof}{AA}{Local repairs and perturbation bounds for the gauge models}{105--113}
 \bottomrule
 \end{tabular*}
 \endgroup
@@ -3674,6 +3922,6 @@ The six-page guide gives the statements, hypotheses and implications. The links 
 
 \key{The one-radius criterion}Use I--K, the contraction on page 34 and M--S. Appendix C stops at O. These arguments adapt [B] and its sources, including the research drafts \emph{Complete entropy contraction and stability for quantum Gibbs sampling in two dimensions} and \emph{The CKG spectral gap for two-dimensional Heisenberg models with unfrustrated exchange signs}. The local energy and exchange methods in [P] also draw on the draft \emph{Rapid thermalization of the inhomogeneous square-lattice Heisenberg antiferromagnet}.
 
-\smallref{The labels [B] and [P] refer to research manuscripts. The opening tables distinguish checked claims from proposals. The \jump{conjectures}{five open entries} are excluded throughout.}
+\smallref{The labels [B] and [P] refer to research manuscripts. Lean checks 31 positive cells and 12 refutations. The \jump{conjectures}{five open entries} are excluded throughout.}
 % --- end map.tex ---
 \end{document}

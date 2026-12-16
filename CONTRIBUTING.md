@@ -44,7 +44,7 @@ The four collections are [equivalences](equivalences/), [mixing times](mixing-ti
 
 The workflow builds the proposed merge in isolation with the pinned toolchain. It runs `lake build Gibbs` and `lake env lean Audit.lean`, checks module coverage, and requires the listed theorems to pass the transitive axiom audit. Only `propext`, `Quot.sound`, and `Classical.choice` are allowed. See the [local build instructions](equivalences/lean/README.md#reproduce-the-checks).
 
-A passing run checks the formal statements as submitted. Explain any change to a theorem’s hypotheses or conclusion in your pull request. The [audit report](equivalences/lean/Verification.txt) and [checksums](equivalences/lean/SHA256SUMS) describe the initial Lean sources in this repository. Use the workflow run for evidence about later revisions.
+A passing run checks the formal statements as submitted. Explain any change to a theorem’s hypotheses or conclusion in your pull request. The [audit report](equivalences/lean/Verification.txt) and [checksums](equivalences/lean/SHA256SUMS) describe the Lean sources for the 43 verified results. Run `lake env lean CheckTables.lean` from [the Lean project](equivalences/lean/) to check each table statement. Use the workflow run for evidence about later revisions.
 
 ### If your pull request stays open
 

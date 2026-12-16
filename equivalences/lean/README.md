@@ -1,11 +1,11 @@
 # Finite-temperature Gibbs sampling in Lean
 
-This is a partial formalization of the two tables in the companion paper.
+This project formalizes the 43 proposed results in the two tables.
 It covers open lattice cubes, qubits, self-adjoint interaction terms of
 uniformly bounded range and incident norm, and the exact CKG sampler.
 Temperature is included in the interaction. Terms need not commute.
-No claim in the companion paper should be read as machine checked solely
-because its definitions occur here.
+Five further cells are conjectures. The names below identify exactly which
+statements have been checked.
 
 ## Reproduce the checks
 
@@ -15,6 +15,8 @@ With elan installed, run the following commands at the archive root.
 lake exe cache get
 lake build Gibbs
 lake env lean Audit.lean
+lake env lean CheckTables.lean
+lake env lean --run Replay.lean
 ```
 
 The first run fetches dependencies and may require substantial disk space.
@@ -26,6 +28,23 @@ It fails if it encounters an axiom outside `propext`, `Quot.sound` and
 `Classical.choice`. It also checks that selected results are theorems in the audited set.
 Generated constants contribute to the totals. The audit checks dependency
 use. Reading theorem statements is still essential to identify hypotheses.
+
+### Additional checks
+
+`CheckTables.lean` contains 43 explicit Lean examples, one per result.
+Search for a table, row and column such as `2.6.1` to inspect its exact
+quantifiers. These examples typecheck using the theorems in the project.
+The five unproved statements appear only as comments. They are never
+added as assumptions or axioms.
+
+`Replay.lean` uses Lean's own kernel checker on the compiled declarations.
+It starts the receiving environment with the external imports only and
+replays each Gibbs module in dependency order. The toolchain creates
+14 partial helpers named `._unsafe_rec` for implementing recursive
+definitions. Lean's replay algorithm omits those helpers. It rechecks
+the logical definitions and all theorem constants. The script rejects
+any other partial declaration, unsafe declaration, or new project axiom.
+The standard build and this replay use the same Lean kernel.
 
 ## How to check the table
 
@@ -46,10 +65,20 @@ The top-level results are in `Gibbs/Tables/`, especially
   states all six equivalences and their inheritance together.
 * `Verified.failures` gives one family witnessing all six failures
   of inheritance in the higher-dimensional column of Table 2.
+* `Verified.gauge` (in `Gibbs/Loop/Counterexamples.lean`) covers both
+  higher-dimensional columns of rows 9 and 12 of Table 1. Each witness
+  meets the local hypothesis and fails even the global conclusion.
+* `Verified.planar_zero_robust` (in `Gibbs/Terminals/Counterexample.lean`)
+  covers the planar cell of row 12 in Table 1 on both conventions.
+* `Verified.planar_zero_local` (in `Gibbs/Padding/Counterexample.lean`)
+  refutes the planar inheritance of zero-freeness in Table 2, row 6.
+  `Padding.zeros` gives arbitrarily weak onsite complex zeros.
 
-This accounts for all 31 proposed positive cells and 6 counterexamples.
-The 6 other proposed counterexamples and 5 conjectural entries remain outside this count.
-Each equivalence counts once, with both directions required.
+The 43 results comprise 31 positive cells and 12 counterexample cells.
+Each equivalence counts once, with both directions required. The five
+open cells are global rapid mixing to MLSI, gap to MLSI in both scopes,
+and robust clustering to weak zero-freeness in both scopes, all in
+dimension at least three.
 
 ## Reading order
 
@@ -108,7 +137,7 @@ Ising sheet. `Gibbs/Peierls` proves its correlation lower bound and
 witness is commuting and suffices to disprove the universal statements.
 The stronger decorated example in the paper is outside this theorem.
 
-## Progress toward the converse
+## Proof of the converse
 
 A useful way to follow the proof is to inspect the conclusions below
 in order. Each is proved with its stated hypotheses.
@@ -813,7 +842,7 @@ minus the input. The coefficient six absorbs the ordinary squared
 norms using Nᵢ ≥ 1. `Pulse.factor` verifies Bᵢⱼ pᵢ = Bᵢⱼ on the
 doubled lattice and `Pulse.local_bound` proves the radius bound.
 The comparison of the weighted displacements to the transformed
-CKG jumps on the preparation subspace remains separate.
+CKG jumps on the preparation subspace is supplied by the subsequent estimates.
 
 ## The lifted evolution on page 69
 
@@ -1275,3 +1304,215 @@ For the original family, `Gap.mean_agreement` proves the extra input to
 
 The proof is finite in each volume. The choice of scales grows with the desired accuracy and is made before choosing the sample and exterior. There is no assumption of uniform mixing, clustering for perturbations, or a gap for any subregion in `Gap.planar_mlsi`. Inheritance is deduced afterwards.
 
+
+### Finite expansions for the examples
+
+`Marked.uniform` handles a commuting reference and arbitrary complex perturbations. It gives an exact finite average of relative Gibbs operators over marked sites. For Hermitian perturbations every summand is positive. The weight of a mark can be fixed before choosing the range of the perturbation. The allowed incident norm depends on this range. This statement applies beyond the diagonal examples.
+
+To prove it, `Mask.Dynamics.major` bounds the mixed differences by differentiating the centered interaction picture. `Mask.integrate` inverts the finite differences and averages the result. `Dilute.Reserve.positive` proves positivity by deleting one connected component at a time in the operator order. `Dilute.Budget.rooted` counts connected sets using independent marks. The complex version `Dilute.Reserve.nonzero` and the two-copy bound `Dilute.Tests.correlation` use the same count. The spatial versions are `Polymer.Scale.nonzero` and `Polymer.Record.normalized`.
+
+The applications below verify the spatial factorization hypotheses for the specific examples.
+
+
+### Binary constraints and two independent activities
+
+* `Gibbs.Bicolor.robust` gives **Robust** for binary constraint Hamiltonians
+  satisfying `Strong` and a volume-independent smallness test on the cost
+  per defect. It includes weak noncommuting Hermitian perturbations of every
+  fixed range and observables on disconnected supports.
+* `Gibbs.Bicolor.zeros` gives **ZeroFree** for arbitrary weak complex
+  perturbations from the weaker geometric test `SplitAt ... ∅ ∅`.
+* The proofs in `Parity` and `Bicolor` pair two configurations by an
+  involution, with no choice of a basis in the kernel. In the Hermitian
+  case, the auxiliary random subset has activity p/C² while defects have
+  activity p. This absorbs the C per mark from conjugation by the Gibbs
+  square root. Only the perturbation radius depends on C.
+
+These are sufficient conditions. Counting a counterexample also requires an
+actual model and the failure of the claimed conclusion.
+
+### Cubical gauge calculations
+
+* `Gluing.Repair.strong` and `Gluing.Repair.weak` prove the geometric
+  conditions used by `Bicolor`. The induction removes a smallest component
+  and restores its bit readings with a flat field. It works for test sets
+  of arbitrary size.
+* `Forms.exactness` and `Forms.compact` implement the two parity
+  reductions on a doubled cubical lattice. The same one-coordinate
+  primitive is used in both. The proofs include clipped intervals and
+  vertices at which a potential must vanish.
+* `Gauge.repair` verifies local repair for the plaquette map on cubes.
+  `Gauge.strong` includes tests under an additional condition on the
+  boundary planes. `Gauge.weak` also allows opposite constrained faces.
+
+The gauge code and the estimates are separate from the thermal
+counterexample, which additionally requires a physical interaction table
+and a macroscopic observable.
+
+### Physical gauge Hamiltonians
+
+`Gauge.energy` proves the exact energy formula on an arbitrary open-cube
+restriction. The specified supports include the extrema of the cells.
+`Gauge.regular` supplies uniform range and strength.
+`Gauge.all_open` proves robust clustering on **all** restrictions of
+the ordinary family at sufficiently large fixed penalty, including arbitrary
+weak Hermitian changes. `Gauge.both_plates` proves zero-freeness under
+weak complex perturbations on **all** restrictions of the second family.
+These verify the hypotheses of the proposed higher-dimensional witnesses.
+The conclusions about failed properties require separate measurements.
+
+### Reliable measurements
+
+* `Decode.occupation` and `Decode.reliable` bound the probability of a
+  specified defect set and of a large connected component. The proof
+  conditions on one additional check at a time and compares to prescribing
+  zeros. No independence of plaquette checks is used.
+* `Loop.stokes` sums a rectangular strip. `Loop.distinguish` says the
+  ordinary wall tube distinguishes configurations from their half-sheet
+  translates on the high-probability event. `Loop.column` locates all
+  the changed plaquettes.
+* `Loop.flip` and `Loop.both_read` give a common bit, toggled by the full
+  sheet and recoverable from each of two distant bands in the second model.
+
+These are configuration-level separation statements. Passing to the operator
+inequalities and taking the size to infinity are separate steps.
+
+### From a sign test to the two higher-dimensional counterexamples
+
+`Signals.exterior` turns the half-sheet energy shift into an allowed
+exterior change. `Loop.responds` bounds the resulting change of a local
+expectation below by one. `Loop.correlated` gives a lower bound of 1/2
+on the absolute covariance of two contractions on separated bands in
+the second family. The proofs hold once the error probability is at
+most 1/16. `Loop.Size` chooses such cubes after the proposed decay
+constants are given. See `robust_not_boundary`, `zeroFree_not_robust`
+and `Verified.gauge` in `Gibbs/Loop/Counterexamples.lean`.
+
+The witness Hamiltonians themselves are diagonal. They are legitimate
+examples for the universal implications, and their hypotheses quantify over
+the full noncommuting perturbation classes in the tables.
+
+## Nonvanishing from repair at all length scales
+
+Gibbs.Merge.uniform proves a sufficient condition for the planar construction.
+For a commuting binary check energy, one must be able to clear a patch of
+diameter r inside a collar of width b r, whenever the collar has no other
+defects. Clearing sets every observed bit in the patch to zero and preserves
+the exterior, including its syndrome. The result allows arbitrary weak
+complex matrix perturbations of each fixed range.
+
+Gibbs.Merge.count controls groups formed by joining two smaller groups
+at distance at most b times a fixed power of the smaller mass. The proof
+uses finite walks and a summable step weight. The resulting nonvanishing
+theorem does not require a series for the logarithm. The construction below proves the clearing property for a specific planar array.
+
+## One level of the planar array
+
+Gibbs.Relay describes a four-port gate with binary linear constraints.
+Each active port has 64 rows of 64 shares, one parity per row. A majority
+of those parities reads the bit. Data and guard inputs have dedicated
+tracks. The test of an equation is performed by carrying the running
+parity around a closed loop, with a freely chosen starting bit.
+
+The statements in Gibbs.Circuit.Template verify exact transmission in
+both directions and show that four arbitrary faulty child cells still
+leave a valid decoded label. Gibbs.Circuit.fill hides all the live
+readings of a two-by-two patch. The proof chooses each loop offset at
+the middle seam of the observed patch. Gibbs.Circuit.Seen.decode
+applies when part of the tile is missing and the stated input and guard
+visibility assumptions hold. These results cover a single combinatorial
+tile. The passage to arbitrary depths, physical qubit squares and their
+cuts is proved in the next sections.
+
+## Arbitrary recursion depth
+
+For every depth, Gibbs.Tiles.feasible proves the exact characterization
+of admissible boundary tapes. The live inputs must be valid recursive
+words for a common label accepted by the gate. Every bit on the unused
+ports is free. Gibbs.Tiles.Good.adjust also shows this last fact for any
+subset of retained microscopic checks. Gibbs.Words.Word.shift gives the
+decoder's response to translation by a valid word even on noisy data.
+Gibbs.Words.private_word puts a word for 1 away from any prescribed set
+of fewer than 2^n positions in a depth n tape. These facts by themselves
+do not establish zero-freeness for the planar array.
+
+## Repair across a clipped array
+
+Each parent contains a square of marked children of side at most two.
+A cut may remove an arbitrary rectangle's complement. A guard input is
+released when the clipped unary check has a realization for a valid 1.
+If a parent is active, the checked inward neighbor forces every
+unspoiled guard reading to zero. Pruning.Sound.seen and
+Pruning.Sound.repair give the resulting inference and reconstruction
+rules. Seams.joint uses the common reading of the original seam to
+choose one replacement for both sides. Seams.perimeter keeps all bits
+seen by surviving neighbors at a suitably placed outside edge.
+Seams.Domain.join combines these operations for a domain satisfying the
+stated geometric conditions. Placement of that domain and application
+to physical spins are treated next.
+
+## Uniform repair on the raw grid
+
+Gibbs.Placement.enclose chooses a rectangle of parent squares around the
+marked patch. The two layouts use disjoint data slots, so one avoids the
+only possible transverse partial cut in this window. Two choices of a
+line of that parity suffice to avoid the normal cut. All changes are
+within eight parent steps. Gibbs.Dilation.uniform puts the scale back
+in microscopic units. For any positive integer radius r the formula
+40 N² r suffices whenever the stated rectangle and depth bounds hold.
+The constants depend on the fixed template alone. `Physical.clear` transfers this result to spins and handles small volumes.
+
+## The planar Hamiltonian and uniform zero-freeness
+
+Gibbs.Physical.all_open proves ZeroFree (localize (Physical.family w g K))
+for arbitrary top gate and style under the size-independent coupling
+bound Physical.Cold K. It allows weak complex matrix perturbations of
+any fixed range, including noncommuting ones. Each equation has a
+distinct label and costs K if violated. The assigned support is the
+entire closed physical cell, so all checks of a given cell are retained
+or removed together. A square cut retains a rectangle of complete cells.
+Physical.clear proves simultaneous defect removal and erasure of a local
+observation on every such cut. The energy identity and Merge.uniform
+then give the complex neighborhood. The following two arguments use this same estimate.
+
+## A common bit at opposite ends
+
+The gate in Gibbs.Terminals.Channel requires equality of the north and
+south values. A failed majority decoding forces at least two bad children
+and therefore a binary witness with 2^n distinct defects at depth n.
+The bound on the weight of every given set of defects follows from
+Decode.occupation. No independence assumption on those defects is used.
+The total error is at most 1/64 at a fixed finite coupling. Translation by
+a valid word for 1 reverses both signs while preserving the entire energy.
+The corresponding end observables have covariance at least 1/2 and
+operator norm at most 1. This disproves clustering with the allowed
+cardinality prefactor. All zero-freeness statements here retain the
+complex, possibly noncommuting perturbation quantifier.
+
+## Why the weak zero-free condition can be lost at a planar cut
+
+Each terminal spin is reported with independent error odds exp(−K).
+The real weights of the reports are partition functions with a mismatch
+penalty K. By `Noisy.loss` the decoded reports disagree with probability
+at most 1/32. A fixed flip of the upper terminal exchanges agreement with
+disagreement. `Noisy.separation` finds a pair of reports for which the
+ratio exceeds two. Yet on fewer than 2^k coordinates this flip is induced
+by a symmetry of the bulk Hamiltonian. `Noisy.moments` proves matching
+of all the corresponding low orders of the two partition functions.
+
+Suppose all subsets of terminal fields of strength t in [0,K] had a
+common complex neighborhood. A single extra field bounds the ratio
+for each insertion, by `Continuation.insertion`. A logarithmic change
+of variable and Schwarz's lemma propagate the high-order matching.
+Each insertion thus has error at most C q^(2^k) for fixed q below one.
+The number of sites is at most exponential in k. `Fields.Comparison.ratio`
+and `Fields.scales` would bound the ratio by two, a contradiction.
+
+Finally each real onsite field has its negative placed on a pair that
+includes one idle site in a padded layer. `Padding.global` transfers the
+original complex neighborhood to the padded family by exact cancellation.
+After the layer is cut off only the positive penalties remain.
+`Padding.partition_value` identifies the partition function and
+`Padding.zeros` gives a zero at arbitrarily small incident norm.
+Both inheritance counterexamples use the assigned-support convention
+in `Gibbs/Tables/Model.lean`.
