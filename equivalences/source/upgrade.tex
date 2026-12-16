@@ -1,0 +1,123 @@
+\chapterproof{upgrade}{Exponential decay from the one-radius test}{Lean proof \enspace/\enspace Boundary decay}
+\panel{\textbf{Theorem.} In every fixed dimension the one-radius test, $\Q$ and $\B$ are equivalent on the given regular family. A successful test at fixed scale gives uniform exponential decay even after sufficiently small real perturbations of any fixed range. This argument uses no entropy inequality.}
+
+Take the exact doubled parent $K=K_\Lambda$ of \eqref{parentform}, with $K_S$ the sum over centers in $S$. Put $\sigma=\ket\psi\langle\psi|$, where $\psi=\sqrt{\rho_D}$ is viewed as a unit vector. For a state $\xi$ write $\xi(A)=\tr(\xi A)$. We first need constant accuracy in the interior. The next three pages explain why this suffices for exponential accuracy.
+
+\hstage{1\quad A low-energy state passes every interior test}
+There is a $\delta>0$ such that for each fixed $\alpha$ and all sufficiently large integers $m$, if $\diam X\le\alpha m^2$ then
+\begin{equation}\label{isolation}
+ \xi(K_{X[4m^2]})\le\delta
+ \quad\Longrightarrow\quad
+ \xi(Q)\le\sigma(Q)+\tfrac14
+ \qquad\text{for every projection $Q$ on $X$.}
+\end{equation}
+Only the sites \emph{where a term is centered} determine its inclusion in $K_{X[4m^2]}$. No new Gibbs state is taken on this set. The state $\xi$ is arbitrary on the full doubled volume. The threshold $\delta$ is independent even of $\alpha$. Only the starting scale depends on $\alpha$.
+
+Repeat \jump{direct}{Appendix W}, calling its fixed scale $s$. Let $\omega=W^\dagger(\xi\otimes|\varphi\rangle\langle\varphi|)W$ and $f(U)=\sum_{i\in U}\omega(p_i)$. For $r\ge\max(M,7s)$, stop the telescoping sum at radius $r$. Each charged site belongs to $U[r]$. Since $\|A_i-A_{i,r}\|\le4\delta_r$, the same counting gives
+\[
+ f(U)\le\tfrac12 f(U[r])+4|U|\delta_r+B\,\xi(K_{U[r]}),
+ \qquad B=b_s(1+14s)^d .
+\]
+Start with $U=X[m]$, take $r=3m$ and iterate $m$ times. Every set lies in $S=X[4m^2]$, so positivity and $f(S)\le |S|$ give
+\[
+ f(X[m])\le (2^{-m}+8\delta_{3m})|S|+2B\,\xi(K_S).
+\]
+The first term tends to zero since $|S|=O_\alpha(m^{2d})$. Bound it by $1/8192$ and choose $\delta=1/(8192\cdot 2B)$.
+
+The probability of a vacuum failure on $X[m]$ is now at most $1/4096$. Projection onto its product vacuum changes any local contraction's expectation by at most $4/\sqrt{4096}$ by Cauchy--Schwarz. By \eqref{Wloc}, $W^\dagger(Q\otimes\one)W$ is within $1/32$ of an operator on $X[m]$ for large $m$. The approximant has norm at most $1+1/32$. Its expectation on the vacuum is the reference expectation up to $1/32$, since $W$ exactly prepares $\psi\otimes\varphi$. The two approximation errors and the vacuum estimate cost at most $2/32+(1+1/32)/16<1/4$. This proves \eqref{isolation}.
+
+\key{How the estimate will be used}An observable can be large on a rare subspace even when it has small expectation in the reference state. Apply the observable to a second state and normalize. If that output still has small energy, \eqref{isolation} rules out a large increase in the probability of the rare subspace. This is the reason to test every low-energy state.
+
+\smallref{Lean proves this step in \texttt{Qualitative.interior}. It needs only the part of Appendix O leading to \eqref{quad}. The vacuum comparison works for mixed states as well.}
+
+\partproof{upcontract}{2\quad Turn a constant-accuracy test into a contraction}
+Write $|A|_\xi=\|A\sqrt\xi\|_2$. Fix $X$ as in \eqref{isolation} and $J=K_{X[4m^2]}$. If $A$ is within $e$ of a Hermitian $D_0$ supported on $X$, then for any state $\rho$,
+\begin{equation}\label{detector}
+ |A|_\rho\le\delta^{-1}|JA|_\rho+8(|A|_\sigma+e).
+\end{equation}
+Indeed, if this fails, put $x=|A|_\rho>0$ and $\xi=A\rho A^\dagger/x^2$. Then $\xi(J)\le |JA|_\rho/x<\delta$. Let $Q$ be the spectral projection of $|D_0|$ above $x/4$. Since $|D_0|_\sigma\le |A|_\sigma+e<x/8$, we have $\sigma(Q)\le1/4$. But $\|(\one-Q)A\|\le x/4+e<x/2$ gives $\xi(Q)\ge3/4$, contradicting \eqref{isolation}.
+
+Take $X=\Lambda$ with $m$ large enough for that volume. For $\sigma(A)=0$ the normalized output from $\sigma$ is orthogonal to $\psi$. Use $Q=\one-\sigma$ in \eqref{isolation}. The same argument gives $|A|_\sigma\le\delta^{-1}|KA|_\sigma$.
+
+\key{Average}Put $T=9/\delta$, $L_H A=\ii T[H,A]$. For Hermitian $A_0$ with $\|A_0\|\le2$ and $\sigma(A_0)=0$, define
+\[
+ A_j-L_K A_j=A_{j-1},\qquad
+ A_j=\int_0^\infty e^{-t}e^{\ii Tt K}A_{j-1}e^{-\ii Tt K}\,\dd t .
+\]
+Differentiation verifies the equation. The resolvent is unique by diagonalization, preserves Hermiticity and centering, and contracts operator norm.
+
+Suppose $T|J|_\rho\le\eps$ and, for $e_j=2^j\eps$, both $\|(L_K-L_J)A_j\|$ and the cost of approximating $A_j$ on $X$ are at most $e_j$. We verify these estimates below. For $A=A_{j-1}$ and $B=A_j$,
+\[
+ T|JB|_\rho\le |B|_\rho+|A|_\rho+e_j+T\|B\|\,|J|_\rho .
+\]
+Indeed $L_JB$ differs from $B-A$ by at most $e_j$ and $|BJ|_\rho\le\|B\||J|_\rho$. Multiplying \eqref{detector} by $T\delta=9$ and moving the $|B|_\rho$ term to the left gives the first inequality below. Repeating the calculation on $\sigma$ with the full $K$ removes the errors since $K\psi=0$. This gives the second inequality.
+\[
+ 8|B|_\rho\le |A|_\rho+72|B|_\sigma+75e_j,\qquad
+ 8|B|_\sigma\le |A|_\sigma .
+\]
+\key{Two quantities to track}For $s(A)=|A|_\rho+32|A|_\sigma$, these inequalities give
+\[
+ s(B)\le |A|_\rho/8+41|A|_\sigma/8+75e_j/8\le s(A)/2+10e_j.
+\]
+On the other hand, replacing $L_K$ by $L_J$ in $\rho(B-A)$ and using Cauchy--Schwarz on both products gives $|\rho(B-A)|\le e_j+2T\|B\||J|_\rho\le5e_j$. Thus the norm falls while the expectation we want changes little. Starting at $s(A_0)\le66$, summation gives $s(A_n)\le66\cdot2^{-n}+16e_n$ and total drift at most $10e_n$. Hence
+\begin{equation}\label{signal}
+ |\rho(A_0)|\le 66\cdot 2^{-n}+26\cdot 2^n\eps .
+\end{equation}
+\smallref{In Lean, \texttt{Detector.Controls.local\_bound} proves \eqref{detector}. The finite-dimensional resolvent proof uses the defining equation and differentiation of the orbit. The estimate \eqref{signal} is \texttt{Detector.Trial.signal}.}
+
+\partproof{uplocal}{3\quad Keep the averaged observable local}
+Let $A_0$ be supported on $I$. Write $\tau_t=\exp(tL_K)$. We prove for $r\ge1$, $X=I[2r]$ and any $S\supseteq I[r]$,
+\begin{equation}\label{upfront}
+ \|(L_K-L_{K_S})A_j\|,\quad
+ \inf_{B=B^\dagger\text{ on } X}\|A_j-B\|
+ \ \le\ 2^j C |I[r]|e^{-cr}.
+\end{equation}
+
+\key{Separate the terms}By \jump{direct}{page 87}, each site's contribution is within $C_0 e^{-5a k}$ of a Hermitian operator on the ball of radius $k$ about that site. Take it exact when the ball fills $\Lambda$. Subtract consecutive approximants, starting at zero before radius zero. After a common rescaling we have
+\[
+ K=C_1\sum_p Y_p,\quad p=(x,k),\qquad
+ Y_p=Y_p^\dagger,\quad\|Y_p\|\le e^{-5ak},\quad\supp Y_p\subseteq B_k(x).
+\]
+The prefactor can be chosen as $C_1=C_0(1+e^{5a})$ after enlarging $C_0$ to bound the norm at each center. The sum is finite. Put $\partial_p A=\ii[Y_p,A]$, $d_x=\dist(x,I)$ and $w_p(a)=e^{-3ak-ad_x}$. Write $p\sim q$ for $q=(y,l)$ if $\dist(x,y)\le k+l$. In this case
+\[
+ e^{-5ak} w_q(a)\le w_p(a)e^{-al-a\dist(x,y)}
+\]
+by the triangle inequality. The last factor sums over $q$ to at most a constant $D$ by polynomial volume growth.
+
+\key{Propagate}In $\partial_p\tau_t A_0$ the terms with $q\not\sim p$ commute through $\partial_p$. Their sum generates an isometric evolution. Variation of constants for the remaining terms gives, for $t\ge0$,
+\[
+ F(t):=\max_p\frac{\|\partial_p\tau_t A_0\|}{w_p(a)}
+ \le 4+2TC_1D\int_0^t F(s)\,\dd s .
+\]
+Indeed the initial commutator vanishes unless $d_x\le k$, and $\|\partial_p\|\le2 e^{-5ak}$. Thus $F(t)\le16e^{4Mt}$ for $M=2TC_1D$, with slack. Set $b=a/(1+8M)$. If $t\le2bd_x$, then $4Mt-ad_x\le-bd_x$. Otherwise use $\|\partial_p\tau_t A_0\|\le4e^{-5ak}$. In both cases
+\[
+ \|\partial_p\tau_t A_0\|\le16w_p(b)e^{t/2}.
+\]
+The origin of the factor $2^j$ in \eqref{upfront} is now explicit. The operators $\tau_t$ form a group. Evaluating the orbit of an average at time $s$ replaces $e^{t/2}$ by $e^{(s+t)/2}$ inside the integral. Each average multiplies this bound by $\int_0^\infty e^{-t/2}\dd t=2$. Summing over centers outside $S$ yields the first estimate of \eqref{upfront}, since $\sum_{d_x>r}e^{-bd_x}\le C|I|e^{-br/2}$.
+
+\key{Replace the generator}Approximate $K_{I[r]}$ on $X$ by a Hermitian $H$ to error $C|I[r]|e^{-cr}$. Then $\|(L_K-L_H)A_j\|\le2^j C'|I[r]|e^{-c'r}$. Starting from $A_0$ iterate with $H$ instead. The difference at each step is at most the preceding difference plus this error, by contractivity of $(1-L_H)^{-1}$. In fact if $B_j$ is the new iterate then
+\[
+ (1-L_H)(A_j-B_j)=(A_{j-1}-B_{j-1})+(L_K-L_H)A_j .
+\]
+Summing the geometric series proves the other estimate in \eqref{upfront}.
+
+\partproof{upbath}{4\quad Allow arbitrary exterior couplings}
+Take $r=m^2$, $X=I[2r]$ and $S=X[4r]\subseteq I[6r]$. Let $E=D+V$ with $V$ off $I[8r]$, possibly on a bath as in \jump{scope}{page 2}. Embed the original doubled algebra by identities on both bath legs. Let $\rho$ be the restriction of the pure state of $\psi_E=\sqrt{\rho_E}$ to this algebra. For $J=K_S$,
+\begin{equation}\label{upexternal}
+ |J|_\rho=\|J\psi_E\|_2\le C |S|e^{-cr}.
+\end{equation}
+
+\key{Why the exterior costs no norm factor}For a Pauli at $x\in S$, denote the full row $\sqrt{\gamma(u)}\,\row{A_{u,t}}$ of \eqref{parentform} by $R_D$ and the corresponding exterior row by $R_E$. Each frequency satisfies $P_\nu\psi_E=\psi_E\theta_E(P_\nu)$ for the decomposition at $E$, so $R_E\psi_E=0$. Consequently
+\[
+ \|R_D^\dagger R_D\psi_E\|_2
+ \le\|R_D\|\ \|R_D-R_E\| .
+\]
+Only the first factor needs a frequency envelope. By \jump{parentloc}{page 41}, it is bounded by $C(e^{-a|u|}+e^{-a|u+1|})$. For the other factor compare real-time evolutions. The buffer around $x$ gives $C e^{-a' r+v|s|}$ at time $s$ by \jump{finitevelocity}{Appendix U}, and the trivial bound for the difference of the two evolved Pauli operators is $2$. Taking a sufficiently small fixed power of the first estimate and the complementary power of the second gives $C e^{-c r+|s|}$. Insert this into the Gaussian representation at $s=t+\sqrt2 z$. The integral of $e^{\sqrt2|z|}$ against the Gaussian is finite. The partner uses the reflected frequency $-1-u$ and the same estimate. Thus $\|R_D-R_E\|\le Ce^{-cr+|t|}$. The product is integrable in $u$ with integral at most $Ce^{-cr+|t|}$. Integrate against $g(t)=\sech(2\pi t)$ and sum over centers to obtain \eqref{upexternal}.
+
+\key{Why both factors matter}The first row acts as a filter in frequency and the second comparison supplies spatial decay. An estimate for the norm of $K_D-K_E$ would ask for extra information on high frequencies of the changed system. The identity $R_E\psi_E=0$ makes the displayed one-sided estimate sufficient.
+
+\key{Choose the averaging time}Assume $\diam I\le\alpha r$ and center a Hermitian contraction on the physical leg of $I$ by subtracting its expectation under $\sigma$. This gives $A_0$ as on \jump{upcontract}{page 89}. The region $X$ has diameter at most $(\alpha+4)r$. By \eqref{upfront} and \eqref{upexternal}, after absorbing polynomial volumes all three errors are covered by $\eps=C_\alpha e^{-b r}$ for large $m$. Choose $2^n\le e^{br/2}<2^{n+1}$ in \eqref{signal}. The result is at most $(132+26C_\alpha)e^{-br/2}$. Taking the sign of the marginal difference gives the same trace norm bound.
+
+For any large distance $L$ take $m=\lfloor\sqrt{L/8}\rfloor$. Then $8r\le L\le32r$. Use aspect $32\alpha$ and absorb small distances by the bound $2$. This proves $\B$. The reverse $\B\Rightarrow\Q$ is immediate. The test survives small changes by \jump{stable}{page 4}. For a fixed successful scale, take the union of all families with the same local bounds passing the test. The union still passes it. Choose the perturbation size for this union, then use the result just proved on its perturbed family. This puts the perturbation size before the aspect ratio and both decay constants before the choice of volume.
+
+\smallref{Lean proves the static equivalences in \texttt{Gibbs/Upgrade/Theorem.lean}. The uniform perturbation result is \texttt{single\_radius\_stable\_boundary}.}

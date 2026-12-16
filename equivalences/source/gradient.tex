@@ -1,0 +1,108 @@
+\chapterproof{gradient}{The logarithmic weight on a local direction}{Complete MLSI \enspace/\enspace Entropy gradient}
+\key{Proof of \eqref{logcomm}}If $U$ is Hermitian and $UDU\le k^2D$, expand $(k\one\pm\ii U)D(k\one\mp\ii U)\ge0$. This gives $\pm\ii[D,U]\le2kD$ for $k>0$. Apply $\Phi_{D,D}$ to obtain
+\[
+                         \|[\log D,U]\|\le2k .
+\]
+For $Q=P_b$ at $j$ take $U=L_Q$ or $R_Q$, and $D=L_{\Sigma_i}$ or $L_{\Sigma_i}+R_{\Sigma'_i}$. By \eqref{envelope} the hypothesis holds with bound $C_\lambda w_j$, $w_j=\mm{d_{ij}}^{a/2}$. For the term commuting with $U$ just use $\|Q\|$. 
+
+\key{From filtered letters to local tests}Write $a=2q$. Let $b_*$ be the least constant bounding the commutators of one of the three weights with every bare Pauli at $j$ by $b_*w_j$ on both legs. It is finite in each volume. Pinch the weight successively by those Paulis in $B_r(j)$, replacing $D$ by $(D+PDP)/2$. Each change costs at most the original commutator norm, since the pinches commute and contract. The result commutes with the entire ball algebra, also with any auxiliary register. Thus the commutator with a contraction there costs $Cb_* w_j\mm r^{d+q}$.
+
+Put $p=d+q+2$. For a test with $p$-moment $\eta$, telescope approximants of radii $2n$. Consecutive differences cost $\le 2\eta n^{-p}$ in norm, so the commutator costs at most $C b_*w_j\eta$ by $\sum n^{-2}<\infty$. For $P-P_b$ this moment tends to zero. Indeed its norm is $O(e^{-cb})$ by \jump{parentloc}{page 41}. Use zero up to radius $b$ and beyond that use the same filter with the Hamiltonian restricted to the ball, at error $O((1+b)e^{-cr})$ by the uniform bound at each frequency. Choose $b$ before $\lambda$ so the replacement costs at most $b_*w_j/2$. Then $b_*\le C_\lambda+b_*/2$. This applies directly to the square root by the eigenvector estimate below. For $L_m$ use the incident bound on the bare letters.
+
+\key{Square root}For a Hermitian filtered test $A$, set $Z=\ii[N_i,A]$. Test $N_i Z+ZN_i=\ii[h_i-M_i,A]$ in a unit eigenvector of $Z$ with eigenvalue of largest modulus. Since $N_i\ge\one$, the left side has expectation of modulus at least $2\|Z\|$.
+
+\smallref{In Lean, \texttt{FilteredList.uniform} constructs both levels by \texttt{Envelope.fixed} for the physical list. Use \texttt{Trim.Four.localized} or \texttt{Trim.Four.extended} for \eqref{logcomm} with arbitrary memory.}
+
+\key{Changing levels}Put $D=L_S+R_T$, $E=L_{\Sigma_i}+R_{\Sigma'_i}$ and $h=\tfrac12\log D$. For $Z=AY-YA'$ and $b=\|A\|+\|A'\|$,
+\begin{equation}\label{bandcost}
+ \sqr{(h_i-h)Z}\le b\big(\sqrt{\tr G_i}+\sqrt{\tr G'_i}\big).
+\end{equation}
+To see why no smallest eigenvalue enters, put $W=R_D(t)Z$ for $0<t<1$. Test $(1-t)W+t(SW+WT)=Z$ between unit left and right singular vectors $u,v$ for $\|W\|$. With $r^2=\|Y^\dagger u\|^2+\|Yv\|^2$ this gives
+\[
+  (1-t+t r^2)\|W\|\le br,\qquad 2\sqrt{t(1-t)}\,\|W\|\le b.
+\]
+The second inequality uses $1-t+t r^2\ge 2r\sqrt{t(1-t)}$. By \jump{loewner}{page 65},
+\[
+ 2(h_i-h)Z=\int_0^1 R_E(t)(G_iW+WG'_i)\dd t .
+\]
+On a unit eigenvector $e$ of $\Sigma_i$ of eigenvalue $d$, the first integrand has row norm at most $\|e^\dagger G_i\|\|W\|/(1-t+td)$. Use
+\[
+ \int_0^1\frac{\dd t}{2\sqrt{t(1-t)}(1-t+td)}\le\frac{2}{\sqrt d}.
+\]
+Indeed the integrand is bounded by the derivative of $2\sqrt t/(\sqrt{1-t}+\sqrt{dt})$. Sum the squared row bounds using $\sum_e\|e^\dagger G_i\|^2/d=\tr G_i\Sigma_i^{-1}G_i\le\tr G_i$. The last inequality holds because $0\le G_i\le\Sigma_i$ makes $\Sigma_i^{-1/2}G_i^{1/2}$ a contraction. Repeat on columns for the second term. Lean verifies \eqref{bandcost} in \texttt{Shift.changing}.
+
+\partproof{firstorder}{One calculation for the entropy gradient}
+For any local $B$ at $j$ killing the reference, we claim
+\begin{equation}\label{first}
+       \sqr{B\grad(Y)-H_i B Y}
+                 \le C\mm{d_{ij}}^{C}\sqrt{e(i)+\epsilon}.
+\end{equation}
+For joint $B$ killing $\psi^\sharp$, use $(\grad(Y))^\sharp,Y^\sharp$ instead and extend $H_i$ by identity. In either case the prefactor is linear in a bound on finitely many moments of $B$.
+
+\key{One row}Take $B=\row C$ and first replace $h_i$ by $h$. Write $[D,C_y]=yC_y$, so $\theta(C_y)=e^{y/2}C_y$. The two residuals are
+\[
+ Z_y=C_yY-e^{y/2}YC_y,\qquad Z'_y=C_yY^\dagger-e^{y/2}Y^\dagger C_y .
+\]
+Use eigenbases of $S,T$ with eigenvalues $s>0,t\ge0$. Put $W_y=S^{-1/2}Y Z'_y Y T^{-1/2}$ using zero inverse on the kernel. This costs no norm since both outside factors are contractions. At $t>0$ put $x=\log s-\log t$, $u=x+y$. In this entry write $p=(C_yY)_{st}$ and $q=\sqrt{t/s}(YC_y)_{st}$. Then
+\[
+ z=(Z_y)_{st}=p-e^{u/2}q,\qquad
+ w=(W_y)_{st}=q-e^{u/2}p .
+\]
+The contribution to \emph{twice} the error on the left of \eqref{first}, before taking its norm, is
+\[
+  (\log t-y)p-e^{u/2}(\log s)q-\log(s+t)z
+        =-up-\log(1+e^{-x})z .
+\]
+Indeed $2[m,C_y]=-y C_y$. At $t=0$ the first term vanishes since $Y$ kills that column and the other two cancel. We may project away those columns.
+
+\key{Reuse the two multipliers}Use $f(u)=(1+e^{u/2})^{-1}$, $g(u)=(2\cosh(u/4))^{-1}$ and $P(u)=u/(2\sinh(u/2))$ from \jump{twofreq}{page 47}. The same identity $u(p-f(u)z)=-P(u)(z+w)$ turns the error into
+\[
+ P(u)(z+w)-f(u)yz-\big[xf(x)+\log(1+e^{-x})\big]z
+       +xg(x)g(u)(e^{y/4}-e^{-y/4})z .
+\]
+Here $f(x)-f(u)=g(x)g(u)(e^{y/4}-e^{-y/4})$ by multiplication.
+
+\key{Sum in $y$ before taking norms}By \jump{annihilate}{page 64} both residual sums with factors $e^{(v+\ii r)y}$ cost $C_0\sqrt{e(j)}e^{\pi|r|}$ for $|v|\le1$. To insert $P(x+y)$ or $g(x+y)$ average over an extra time $r'$ with the kernels on page 47. The output phase $e^{\ii r'x}$ is an isometry and both kernels integrate against $e^{\pi|r'|}$. To insert $f$ use $f(u)=e^{-u/4}g(u)$ at $x\ge0$ and $1-e^{u/4}g(u)$ at $x<0$. This shifts $v$ by at most $1/4$. To obtain $y$ use $y=P(y)(e^{y/2}-e^{-y/2})$. The largest combined shift is $3/4$. Finally $|xg(x)|\le4$ and the bracket is even. For $x\ge0$ it is at most $xe^{-x/2}+e^{-x}\le3$. Apply \eqref{bandcost} to restore $h_i$. Lean verifies this step in \texttt{Gradient.corrected} from the two orbit bounds.
+
+\key{Any local direction}For $B$ at $j$, insert \eqref{ann} or \eqref{joint} on both inputs. Each term $A\row C$ from site $k$ contributes
+\[
+ A\big(\row C\grad(Y)-H_i\row C Y\big)+[A,H_i]\row C Y .
+\]
+For every fixed $r$ we can take $\|A\|+\|[A,H_i]\|\le C_r\mm{d_{ij}}^q\mm{d_{jk}}^{-r}$ by pages 64 and 66. The two row costs are bounded by $C_0\mm{d_{ik}}^s\sqrt{e(i)+\epsilon}$ since $e(k)\le\mm{d_{ik}}^s e(i)$. Use $\mm{d_{ik}}\le\mm{d_{ij}}\mm{d_{jk}}$ and choose $r=s+d+2$. The sum over $k$ is then bounded by a constant times $\mm{d_{ij}}^{q+s}\sqrt{e(i)+\epsilon}$. This proves \eqref{first} with the same $H_i$ for all $B$.
+
+\smallref{Lean chooses the constants in \texttt{FirstOrder.uniform}. Under \texttt{FirstOrder.Setup.Valid}, the theorems \texttt{physical} and \texttt{joint} give \eqref{first} for the two kinds of directions.}
+
+\partproof{exchangeentropy}{Exchanging entropy with a tracial layer}
+\key{Skew directions}If $B$ at $i$ kills $\psi$ and $B^\dagger=-B$, then
+\begin{equation}\label{skew}
+                   |\real\br{BY}{\grad(Y)}|\le C e(i).
+\end{equation}
+Suppress the auxiliary factor on $Y$ and $F=\grad(Y)$. The first-failure identity on \jump{annihilate}{page 64} gives $B=\sum_j L_j^\dagger Q_j$, where
+\[
+ Q_j=Wp_jW^\dagger,\qquad L_j^\dagger=W(W^\dagger B W)P_{ij} W^\dagger .
+\]
+Both $L_j$ and $Q_j$ kill the reference, since $B^\dagger$ does. The moments of $Q_j$ at $j$ are bounded. Those of $L_j$ at $i$ cost $C_r\mm{d_{ij}}^{-r}$ for any fixed $r$. Subtract the adjoint and use $H_i=H_i^\dagger$. Writing $R(A)=AF-H_iAY$, we obtain
+\[
+ 2\real\br{BY}F=\sum_j\real\big(
+       \br{Q_jY}{R(L_j)}-\br{L_jY}{R(Q_j)}\big).
+\]
+The two terms containing $H_i$ cancel in real part. Apply \eqref{joint} to the first factors and \eqref{first} to the second. Take $r$ larger than the total distance exponent plus $d+1$, sum and let $\epsilon\downarrow0$. 
+
+\smallref{Lean checks \texttt{Skew.cancellation}, \texttt{Skew.joint} and \texttt{Skew.Rates.summed}.}
+
+\key{Three layers}Keep the data $A$ and add two tracial layers $B,C$ of the full augmented dimensions. Use $W_{AG}$ and identity on $BC$. At each site count the three failures separately. In the first-failure ordering, break ties also by layer. On $AG$ insert \eqref{expansion} with $BC$ as spectators. On $B,C$ insert the one-site twirl on \jump{annihilate}{page 64}. The field acts only on $A$, so every new letter has frequency zero. Pinching uses the Paulis on all three layers. This proves \eqref{skew} with the same distance exponents and a bounded increase in the constants.
+
+Inside $B$ call the part corresponding to $A$ its data part $D_B$. Let
+\[
+ Z=W_B^\dagger\operatorname{SWAP}_{A,D_B}W_B,\quad
+ b_i=\ii(\one-\operatorname{SWAP}_{B_i,C_i}),
+\]
+so $e^{\pi b_i/2}$ swaps $B_i,C_i$. The involution $Z$ sends $Y\otimes\Omega$ to $\psi\otimes X$ and fixes $\psi\otimes\Omega$. The commuting local skew operators $Z b_i Z$ kill the reference. The path
+\[
+ e^{t\sum_i Z b_i Z}(Y\otimes\Omega\otimes\Omega)
+          =Z e^{t\sum_i b_i}(\psi\otimes X\otimes\Omega),\qquad 0\le t\le\pi/2
+\]
+ends at $\psi\otimes\Omega\otimes X$. Before the outer $Z$ the total failure cost is exactly $\eng$, since $b_i$ preserves the sum of the two tracial failure projections. Conjugating each test by $Z$ preserves rapid localization and annihilation of the joint reference. Equation \eqref{joint} and summation bound the new cost by $C\eng$.
+
+\input{entropy-fig}
+The memory stays fixed. Sum \eqref{skew} over $i$ to bound the entropy derivative by $C\eng$. Each unchanged reference factor contributes zero to relative entropy. Thus the endpoint values are $F_D(Y)$ and $F_0(X)$. Integrate and remove the regularization of \jump{logs}{page 65} to prove \eqref{coord}.

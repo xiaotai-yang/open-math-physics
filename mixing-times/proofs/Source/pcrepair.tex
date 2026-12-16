@@ -1,0 +1,41 @@
+
+\section{Exchanging a set of tiles}\label{sec:repair}
+Start from independent samples $u,v$ of $\pi$. Use square tiles of nominal side $s$ on a coordinate grid, with consistent rounding to lines between sites and $s$ sufficiently large. The grid is periodic on the torus, or used only around a square patch in one coordinate chart. We use at most a fixed number $H$ of tiles, with a bounded number of additional neighbors. Take $s<n/100$.
+
+For a subset $p$ of the available tiles, exchange $u$ and $v$ on their union. Denote this operation by $S_p$. We will correct the possibly large change in density near the interfaces, obtaining a pair whose first entry is $Z_p$. The construction uses the original samples and additional independent uniform random variables shared over all subsets.
+
+\begin{lem}\label{lem:correction}
+There is a construction with the following properties. Constants may depend on $H$.
+\begin{enumerate}
+\item The law of $Z_p$ is dominated by $C\pi$. For the empty selection $Z_p=u$ and for selection of the entire torus $Z_p=v$.
+\item When $p,p'$ differ only on tile $i$, $Z_p,Z_{p'}$ coincide off the square of radius $8s$ centered on $i$.
+\item Corrections only use data within $2s$ of the interface between selected and unselected tiles. In particular if every site within $3s$ of a set $A$ is in selected tiles, $Z_p$ is a function of $u_{A^c},v$ and the additional randomness.
+\end{enumerate}
+\end{lem}
+
+\begin{proof}
+For this construction only, drop from the log weight all terms of diameter greater than $s/1000$ that meet the available tiles or their $5s$ neighborhood. The absolute change is at most $C_H s^2 e^{-a s/1000}\le C'_H$. Write $\pi'$ for the resulting law. Thus $(\pi')^{\otimes 2}$ and $\pi^{\otimes 2}$ are within a constant density factor in both directions, also after any common conditioning with squared factors. No lattice inequality for the truncated law is required.
+
+\sub{Which interactions change}
+The law of $S_p$ on a pair from $(\pi')^{\otimes2}$ has the two-copy log weight with the two variables interchanged at every selected site. A term wholly in one tile, summed over copies, is unchanged. Partition the intertile terms as follows. A term meeting tiles across both coordinate lines at a vertex goes in that vertex's corner group. For terms crossing a single side, put those projecting into the middle $30$ percent of the side in its middle group, and the others at the nearer corner. Use the center of the bounding box for the projection and decide ties consistently. Only terms near changed tiles matter and they have diameter at most $s/1000$.
+
+To describe the correction, first consider changing the ordinary two-copy log weight to the swapped one. In the first layer change all corner groups according to $p$. In the second change all middle groups. Each change is confined to a square $I$. A larger square $Q$ will be used for resampling. The centers are the vertex or the side midpoint, respectively. The following are radii as fractions of $s$.
+\[
+\begin{array}{lccc}
+\toprule
+ & I & Q & \text{Neighborhood for the conditional law}\\ \midrule
+\text{Corner} & .36 & .41 & .44\\
+\text{Middle} & .16 & .21 & .24\\
+\bottomrule
+\end{array}
+\]
+All margins allow rounding at large $s$. In each layer the neighborhoods are disjoint, because distinct middle centers are separated by at least $s/2-O(1)$ and corner centers by $s-O(1)$. The conditional law in $Q$ only uses the stated neighborhood since the relevant interactions have been truncated.
+
+Before a corner change the conditional law in its $Q$ is ordinary for the truncated pair. For an active middle change the conditional law in $Q$ \emph{after} that change is ordinary up to interchanging copies at sites on one side of the straight line. Indeed all changed corner terms on the two ends of that side are already in their swapped form, and no other grid line crosses the neighborhood. The terms meeting $Q$ are precisely the relabeled ordinary terms. The activity of a middle depends only on whether its incident tiles have opposite labels. A corner uses only the labels of its incident tiles.
+
+\sub{Sampling in reverse}
+Starting at the actual pair $S_p(u,v)$, first restore the active middle groups and then the active corner groups. At each step resample inside $Q$ from the two-copy conditional law \emph{after} the restoration, leaving the exterior untouched. Skip an inactive group. The input is within a bounded density factor of the fully swapped truncated pair. At every restoration the two log weights differ only on $I$, and one of the conditional laws on $Q$ is ordinary up to the truncation and a sitewise relabeling. Section~\ref{sec:ratio} therefore gives a bounded loss at this step. There are boundedly many steps and the final comparison law is $(\pi')^{\otimes2}$. This proves the first assertion after taking the first copy. With all tiles selected on the torus or with none selected there are no changes.
+
+Use a fixed ordering of configurations and a common uniform seed for each resampling square to sample its conditional probabilities for all $p$. Within a layer an update depends only on the input in its neighborhood and incident labels. All changes are near the interface. Changing one tile changes the initial swapped data there only. After the first layer new discrepancies can occur only at neighborhoods meeting that tile or incident to it, and in the second only one further such propagation is possible. These regions fit within $8s$ of its center. Finally any resampled site and any inputs read for these corrections lie within $2s$ of the interface. All untouched sites in the selected interior use $v$. This proves the remaining assertions.
+\end{proof}
+

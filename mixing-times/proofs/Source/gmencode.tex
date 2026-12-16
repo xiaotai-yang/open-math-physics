@@ -1,0 +1,83 @@
+\section{Paying a polynomial in the number of qubits}\label{sec:encode}
+
+The direct estimate on a long piece contains the dimension of its Hilbert space. We first convert its marginal into a product of qubits using auxiliary qubits on that piece alone. The conversion and its inverse will preserve arbitrary extensions approximately. The auxiliary qubits can be discarded at the end.
+
+\begin{lem}\label{gm:reservoir}
+Let $\tau$ be a density matrix on $m\ge1$ qubits, $0<h\le1/4$. For some $k$ at most a fixed polynomial in $m,1/h$, there are a single qubit density $b_0\ge\id/4$ and a unitary $U$ on $m+k$ qubits with
+\[
+ \left\|U(\tau\otimes b_0^{\otimes k})U^\dagger-
+      (\id/2)^{\otimes m}\otimes b_0^{\otimes k}\right\|_1\le h.
+\]
+\end{lem}
+\begin{proof}
+Set $\zeta=h/100$, and let the two eigenvalues of $b_0$ have ratio $e^\zeta$. In each of the two spectra to be compared, sample an eigenvalue with probability equal to its weight, with multiplicities. A sampled log eigenvalue has the form
+\[
+   \log u +k\log b_-+\zeta J,\qquad
+     J\sim\mathrm{Bin}(k,b_+),
+\]
+where $b_+,b_-$ are the larger and smaller qubit eigenvalues. In the first spectrum $u$ is sampled from the spectrum of $\tau$ by weight. In the second $u=2^{-m}$. With probability at least $1-\zeta$ in the first, $u\ge \zeta 2^{-m}$. For such $u$ round $(\log u+m\log 2)/\zeta$ to an integer $s$, of magnitude at most $C(m+|\log\zeta|)/\zeta$. Couple the binomial counts $J,J'$ to have $J'=J+s$ except with probability at most $C|s|/\sqrt k$. Indeed a shift by one has total variation equal to the maximum point mass by unimodality, and this is at most $C/\sqrt k$ by the factorial bounds for the binomial coefficients. The second count has its binomial distribution conditionally on every $u$. Choose $k$ so that this failure probability is at most $\zeta$ on the indicated event. Thus the sampled eigenvalues $v,w$ satisfy $|\log v-\log w|\le\zeta$ except with probability $2\zeta$.
+
+For the decreasingly sorted spectra the sum of absolute differences equals $\int_0^1|N_1(t)-N_2(t)|\,dt$, where each $N_j(t)$ counts eigenvalues above $t$. Since $N_1(t)=\Ex[\id_{\{v>t\}}/v]$, this integral is bounded by
+\[
+ \Ex\int_0^1\left|\frac{\id_{\{v>t\}}}v-
+                        \frac{\id_{\{w>t\}}}w\right|dt
+   =2\Ex(1-e^{-|\log v-\log w|})\le6\zeta .
+\]
+Match the sorted eigenbases by $U$. Zero eigenvalues cause no issue as they have zero sampling weight.
+\end{proof}
+
+\sub{Two exact channels with small disturbance}
+For faithful densities $\alpha,\beta$ let $\delta=\|\alpha-\beta\|_1$. Set $B=\alpha+(\beta-\alpha)_+$, so $B\ge\alpha,\beta$. The operator $M=\sqrt\beta B^{-1/2}$ is a contraction with $M\alpha M^\dagger\le\beta$. On the complementary outcome replace the state by the normalized difference $\beta-M\alpha M^\dagger$ (any output if its trace vanishes). This defines a channel sending $\alpha$ to $\beta$ exactly. On any extension of $\alpha$ its trace norm disturbance is at most $C\sqrt\delta$, since
+\[
+  \|(M-\id)\sqrt\alpha\|_2
+     \le\|\sqrt B-\sqrt\beta\|_2\le\sqrt{\delta/2}.
+\]
+Indeed evaluate the first branch on a purification and include the trace of the other branch.
+
+For Proposition~\ref{propextract} there is also a bound on disturbance on \emph{any} extension of its input, when used on a qubit with $\tau\ge\id/4$. Put $\epsilon=\|\sigma-\tau\otimes r\|_1$ in this paragraph. The bound is
+\begin{equation}\label{gm:qubit}
+                C(\sqrt p+K\sqrt\epsilon),\qquad K=\lceil C p^{-2}\rceil.
+\end{equation}
+In the first channel, the all-zero branch of length $l$ acts by $(A_0 r^{-1/2})^l$ on the remaining system. This is a contraction and moves any input purification in vector norm by at most
+\[
+ l\|A_0-\sqrt r\|_2\le l\|\sqrt\sigma-\sqrt{\tau\otimes r}\|_2\le K\sqrt\epsilon
+\]
+by projection onto the first basis element in \eqref{decomp} and telescoping the powers. The other branches have total weight at most twice this vector error. Average over $l$. For the second channel the first operator moves a purification of $\sigma'$ by at most $\|\sqrt{\sigma'}-\sqrt A\|_2\le\sqrt p$, and the complementary branch has weight $p$. This proves \eqref{gm:qubit}.
+
+\begin{prop}\label{gm:long}
+For every $0<h\le1/4$, the exact separation $\sigma\mapsto T=\tau\otimes r$ of a faithful state on an $m$-qubit piece $i$ and the remainder $R$ is possible with the following bounds. There is a fixed polynomial $P=P(m,1/h)$, independent of the state. The channel $\Phi$ disturbs every extension of $\sigma$ in trace norm at most
+\begin{equation}\label{gm:own}
+          C\sqrt h+P\sqrt{\|\sigma-T\|_1}.
+\end{equation}
+The contraction $S$ for $\Phi$ followed by discarding the piece obeys
+\begin{equation}\label{gm:rest}
+ |\br{y}{\vct X\sigma-S\vct Xr}|\le
+    \sqrt{P\big(m_r(X)-m_\sigma(X)\big)}
+             \sqrt{\|y\|_2^2-\|S^*y\|_2^2}
+\end{equation}
+for every $X$ on $R$ and every Hilbert--Schmidt vector $y$.
+\end{prop}
+
+\begin{proof}
+Attach the $k$ qubits of Lemma~\ref{gm:reservoir}, use $U$, then the exact channel just described to set the local marginal to $\pi=(\id/2)^{\otimes m}\otimes b_0^{\otimes k}$. The new joint state differs from $\pi\otimes r$ by at most $\epsilon=\|\sigma-T\|_1$ in trace norm by contractivity. It is faithful since the input dominates a positive multiple of its product of marginals.
+
+Separate the $n=m+k$ encoded qubits one after another. Each remaining joint state is exactly the original encoded state reduced to the remaining qubits and $R$. The marginal of those qubits is a product, so before each step the distance to the product across the current qubit and the rest is at most $2\epsilon$. Already separated qubits are left untouched. At the end apply the exact local channel from $\pi$ back to $U(\tau\otimes b_0^{\otimes k})U^\dagger$, undo $U$ and discard the auxiliary qubits. This has exact output $T$. Both local corrections cost at most $C\sqrt h$ on any extension. By \eqref{gm:qubit}, taking $p=(h/n)^2$, all intermediate steps together cost at most $Ch+C n K\sqrt\epsilon$. This gives \eqref{gm:own}.
+
+For \eqref{gm:rest} when the piece is discarded the last decoding is immaterial. The first encoding acts locally and thus its KMS contraction pulls an $R$ test back exactly to the same test. Its adjoint can only decrease the norm of the dual vector. In the encoded space discard each qubit immediately after separating it. Write $S_j$ for these contractions and send the current dual vector $y_j$ through $S_j^*$ to get $y_{j+1}$. Telescoping the pullbacks and applying \eqref{other}, the sum of errors is bounded by
+\[
+ C\sqrt{(K/p)\sum_j\Delta_{j,X}}\,
+   \sqrt{\sum_j(\|y_j\|_2^2-\|y_{j+1}\|_2^2)} .
+\]
+The first sum of deficits telescopes to $m_r(X)-m_{\rm encoded}(X)$, at most $m_r(X)-m_\sigma(X)$ by contractivity for the local encoding. The other sum is at most $\|y\|_2^2-\|S^*y\|_2^2$. This proves the two polynomial bounds.
+\end{proof}
+
+\sub{Translating trace disturbance into a KMS bound}
+If a channel $\Lambda$ taking $\alpha$ to $\beta$ on the same space disturbs a purification of $\alpha$ by trace norm at most $e$, then for every Hermitian contraction $X$,
+\begin{equation}\label{gm:disturb}
+    \|T_\Lambda\vct X\beta-\vct X\alpha\|_2^2\le C\sqrt e .
+\end{equation}
+A purification including a reference for the full support suffices. Test the output of the channel on the canonical purification against $X\otimes X^T$. Its expectation is the KMS overlap $\br{\vct X\alpha}{T_\Lambda\vct X\beta}$ and differs from $m_\alpha(X)$ by at most $e$. Now use contractivity and \eqref{mcont}. For arbitrary $T_\Lambda$, if the forward norm error is at most $l$, the reverse squared error is at most
+\begin{equation}\label{gm:reverse}
+             m_\alpha(X)-m_\beta(X)+2l
+\end{equation}
+by taking the same overlap with the adjoint. We use this even for channels between different spaces, identifying the corresponding tests of norm at most one on each side.

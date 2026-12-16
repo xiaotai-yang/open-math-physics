@@ -1,0 +1,132 @@
+\partproof{auxiliary}{Why enlarging the cube costs no entropy}
+The following argument spells out the second construction on \jump{rateformula}{page 95}. It avoids extending the estimates for a single qubit to a new local dimension. Let $A$ be the sites of the original cube, embedded isometrically in a larger open cube. Let $I$ be its complement. In the tensor order $A,I$ use
+\[
+       \widehat D=D\otimes\one_I,\qquad
+       \widehat\rho=\rho_D\otimes\pi_I,\qquad
+       \pi_I=2^{-|I|}\one_I.
+\]
+Move each assigned interaction to its image, including the sites where it acts as identity. Its norm and diameter are unchanged. The incident sum at a new site is zero. All constants below are uniform over the placement, even when $|I|$ grows faster than $|A|$.
+
+\key{The buffered marginal}Fix a test $O$ supported on $U$ and an arbitrary exterior $V$ with a bath, commuting with the algebra on $U[r]$. For each $z\in I\cap U$, the energy $\widehat D+V$ commutes with all one-site unitaries there. Its Gibbs expectation, and likewise the unperturbed one, is unchanged on replacing the test by
+\[
+    E_z O=\tfrac14\sum_{P\in\{\one,X,Y,Z\}} P_z O P_z .
+\]
+This average kills the three nonconstant Pauli components. After all such averages the resulting $O'$ is supported on $U\cap A$ and $\|O'\|\le\|O\|$. If this set is empty both means agree. Otherwise its diameter fits the same aspect and its original radius-$r$ neighborhood lies in $U[r]$. Regroup $I$ and the bath into one finite bath. The same $V$ is then a permitted exterior for $D$, because it commutes with that smaller neighborhood. The original error bound $\delta\|O'\|$ proves the claim. This also proves qualitative insensitivity with the very same threshold radius.
+
+\key{The amplified generator}Write $j(O)$ for adjoining the identity on $I$, with a finite memory retained next to $A$. A Pauli seed in $A$ has precisely the same frequency components, tensored with $\one_I$. This follows by conjugating with $e^{\ii t\widehat D}$, or directly from the spectral projections of $D$. Hence the filtered jumps and drift on \jump{sampler}{page 37} are carried by $j$. An idle seed has frequency zero, so its observable generator is $\lambda(P_z O P_z-O)$ with $\lambda=\int\gamma(u)\phi(u)^2\dd u$. This vanishes on $j(O)$. Summing and expanding in memory matrix units gives $\widehat{\LL}j(O)=j(\LL O)$.
+
+\key{Two exact equalities}For a faithful input $S$ of marginal $\eta$ put $B=\rho_D\otimes\eta$ and $\widehat S=S\otimes\pi_I$ in the indicated order. The log difference for $\widehat S$ and $\widehat B$ is $j(\log S-\log B)$, since the two idle logarithms cancel. Using $\tr \widehat S j(O)=\tr S O$ and the generator identity gives
+\[
+ D(\widehat S\Vert\widehat B)=D(S\Vert B),\qquad
+ \widehat I(\widehat S)=I(S).
+\]
+Thus one may prove the rate just on the extended inputs, then use the faithful-input reduction on \jump{entropy}{page 63} in the original cube.
+
+\smallref{See \texttt{Layer.regular} and \texttt{Layer.boundary\_at} for the spatial estimates. The three transfer identities are checked in \texttt{Layer.Copy.amplified}, \texttt{Layer.Copy.entropy} and \texttt{Layer.Copy.production}.}
+
+
+\partproof{idleproof}{Why the doubled idle spins stay in their Bell states}
+An idle row being tracial is a weaker statement than we need. We will test both copies of the qubit. For $z\in I$ let $\Pi_z$ project onto $(\ket{00}+\ket{11})/\sqrt{2}$ on its two copies, with identity elsewhere. Write $v(F)=\vecm{F\sqrt{\widehat\rho}}$. These vectors exhaust the doubled space because $\widehat\rho$ is invertible.
+
+\key{Averaging is a projection}In the vector convention on \jump{sampler}{page 37}, $P\otimes P^{\mathsf T}$ sends a matrix $Y$ to $PYP$. Averaging over the four Paulis retains only the scalar component at $z$, the line spanned by the vectorized identity on that qubit. The idle Paulis commute with $\sqrt{\widehat\rho}$, so
+\[
+                   \Pi_z v(F)=v(E_z F).
+\]
+The canonical amplitude $\sqrt{\widehat S}$ has the factor $\sqrt{\pi_I}$, a product of precisely these normalized vectors. Thus $\Pi_z$ has initial expectation one, even after the purifying labels of the memory are traced out.
+
+\key{Seeds away from $z$}Use the notation of \jump{lift}{page 69}. Let $j$ be a seed at $y\ne z$, and write its lifted observable generator as
+\[
+ \mathcal M_j(T)=\int B_{ju}^\dagger T B_{ju}\dd u-Z_jT-TZ_j^\dagger,\quad
+ B_{ju}v(F)=v([J_{ju},F]),\quad Z_jv(F)=-v(\LL_j F).
+\]
+Every Pauli at $z$ commutes with the seed and with $\widehat D$. It therefore commutes with each frequency component, even when eigenvalues are degenerate. The same holds for all filtered jumps and the drift. Thus $[J_{ju},E_z F]=E_z[J_{ju},F]$ and $\LL_j E_z F=E_z\LL_j F$. Testing on all $v(F)$ proves that $B_{ju}$ and $Z_j$ commute with $\Pi_z$. Since $\mathcal M_j(\one)=0$, we obtain $\mathcal M_j(\Pi_z)=0$.
+
+\key{The three seeds at $z$}For an idle seed on this site, $\LL_j E_z F=0$ by its zero-frequency formula. Hence $Z_j\Pi_z=0$ and $\Pi_z Z_j^\dagger=0$. The gain remains positive,
+\[
+        \mathcal M_j(\Pi_z)=\int B_{ju}^\dagger\Pi_z B_{ju}\dd u\ \ge 0.
+\]
+In particular no lower bound for a jump rate is needed. Adding the terms and adjoining the identity on memory shows that $\tr\mu_t(\Pi_z\otimes\one)$ is nondecreasing. It starts at one and cannot exceed one.
+
+\key{The joint conclusion}For a projection $P$, $\tr\mu(\one-P)=\|(\one-P)\sqrt\mu\|_2^2$. Thus every $\Pi_z$ fixes the state on the left and right. The projections commute, and their product is rank one on \emph{all} doubled idle spins. Its range there is the vector $\Omega_I=\vecm{\sqrt{\pi_I}}$. Compressing any idle test $Y$ between the products replaces $Y$ by its expectation in $\Omega_I$. In particular, for every memory observable $T$,
+\[
+       \tr\mu_t(Y\otimes T)=\br{\Omega_I}{Y\Omega_I}\,\tr\eta T .
+\]
+Here and below identities on untouched factors are implicit.
+
+\smallref{Lean checks \texttt{Idle.separate}, \texttt{Idle.positive}, \texttt{Idle.passes} and \texttt{Idle.joint}. The proof in Lean obtains the joint projection by writing each column as $v(F)$ and imposing $E_z F=F$ at every idle site.}
+
+
+\partproof{idleendpoint}{A support criterion for the endpoint}
+Let $\widehat\psi=\psi_A\otimes\Omega_I$ be the reference on the doubled spins. Write $L_O$ for the row action of an operator $O$ on $A$. The next observation avoids tracking a purification of the evolving state through the exchange.
+
+\panel{\textbf{Endpoint test.} Suppose a unitary $U$ preserves $\widehat\psi$ up to phase and, for every row operator $O$ on $A$, $U^\dagger L_O U$ acts only on the doubled idle spins. Then after applying $U$ the marginal on the rows of $A$ and the memory is $\rho_D\otimes\eta$.}
+
+Indeed, put $Y=U^\dagger L_OU$. Its expectation in $\Omega_I$ is its expectation in $\widehat\psi$, which equals $\tr\rho_D O$. For every memory observable $T$, the identity on \jump{idleproof}{page 97} gives
+\[
+  \tr (U\mu_t U^\dagger)(L_O\otimes T)
+       =\tr\mu_t(Y\otimes T)
+       =\tr(\rho_D O)\,\tr(\eta T).
+\]
+Elementary tensors span the full marginal algebra. Averaging the idle rows now gives exactly $\widehat\rho\otimes\eta$. Equivalently, every test fixed by all the idle resets has the reference expectation. To see this with a memory present, expand the test in memory matrix units. Each coefficient is fixed by every idle twirl, so its Pauli expansion has only identity on $I$.
+
+\key{The concrete endpoint}In the construction on \jump{exchangeentropy}{page 68}, take $I$ large enough to contain $B$ and $C$ and put $S=\operatorname{SWAP}_{B,C}$. The endpoint is $U=ZSZ$. Both involutions preserve the reference. For $Z$ this follows because $W_B$ first prepares $\psi$ on $D_B$ independently of its auxiliary output, so interchanging $A$ and $D_B$ does nothing on this input. For any $O$, conjugating $L_O$ by the inner $Z$ gives
+\[
+              ZL_OZ=W_B^\dagger L_{O,D_B} W_B .
+\]
+Conjugation by $S$ moves this entire operator to $C$. The outer $Z$ acts on $AB$ only. This proves the support criterion. No property of the state away from the idle layers was used.
+
+\key{The reset estimate in the new coordinates}Let $B_{aP}$ be a displacement from \jump{productdrop}{page 71} at an idle site $a$. It kills the reference. Therefore $U^\dagger B_{aP}U$ also kills it, and the inverse locality bound gives the moments needed in \eqref{ann}. Apply that operator identity in the enlarged cube, then conjugate forward,
+\[
+     B_{aP}=\sum_{j,C}(UA_{jC}U^\dagger)(U\row C U^\dagger).
+\]
+The first factor retains the required moments. The second is the corresponding cell of the conjugated jump. The derivation of \eqref{prodweight} applies with the original row reference on the enlarged cube, since $U$ fixes its doubled vector. Its first-order estimate uses the forward bound for the jumps and drift. The commutator estimate then bounds each displacement as on page 71. This explains why both directions of locality enter. Reset only the idle sites. The complementary row and memory have the correct joint state by the endpoint test above, so the entropy increments telescope to the full relative entropy. See \texttt{Scatter.uniform}.
+
+\key{Combining the estimates}Let $U(s)$ denote the path from the identity to $U$ on page 68. The calculation on \jump{placedcost}{page 100} gives uniform localization in both directions. Its generator is a sum of localized skew terms killing the reference. Apply the two entropy estimates to the larger cube, using the endpoint test for the product reset. The entropy denoted by $X(t)$ in the scalar comparison on page 95 is now the row relative entropy after $U$, with reference $\widehat\rho\otimes\eta$. Only the two inequalities on that page enter the comparison. Finally the equalities on \jump{auxiliary}{page 96} return the same rate on the original family.
+
+\smallref{For the endpoint criterion see \texttt{Idle.exposed}. The next two pages check the path hypotheses of \texttt{Idle.complete}. This is the route used by Lean.}
+
+
+\partproof{placedpath}{How to make the path uniform in the cube}
+We give the details of the padded construction. This lets us use the estimates for one doubled qubit at each site throughout. The extra coordinate records which copy of a qubit is in use. Write $m$ for the number of doubled qubits in one augmented site of the original preparation $W$. It depends only on $d$. In the construction checked in Lean it is $2+2\cdot4^d$.
+
+\key{Placement}Place $A$ at height zero. Above each original site use heights $1,\ldots,m$ for $B$ and the next $m$ for $C$. The cube can have coordinate width equal to the original width plus $2m$. Every other new site is idle too. The joint reference on $AB$ is $\psi\otimes\Omega$ because the active state occupies height zero and the rest of the Gibbs amplitude factors into Bell vectors. If a reduced density is a pure projection $P$, the support of the full density lies under $P\otimes\one$, by the zero-trace argument on \jump{idleproof}{page 97}. This also proves the factorization from the individual marginals.
+
+\input{stack-fig}
+\key{One rotation per pair}For each $y\in B$, let $S_y$ exchange the \emph{two halves together} with their partners $m$ steps above. Put
+\[
+ P_y=\tfrac12(\one-S_y),\qquad R_y(t)=\one-P_y+e^{2\ii t}P_y,\qquad b_y=2\ii P_y .
+\]
+Since $S_y=S_y^\dagger=S_y^{-1}$, $P_y$ is an orthogonal projection. Thus $R_y(t)$ is unitary, $R_y(0)=\one$, $R_y(\pi/2)=S_y$ and $R_y'=b_yR_y$. The two Bell vectors are identical, so $S_y$ fixes their tensor product with phase $+1$ and $b_y$ kills it. The pairs are disjoint. With $Z$ as on \jump{idleendpoint}{page 98}, write
+\[
+ R(t)=\prod_{y\in B}R_y(t),\qquad U(t)=ZR(t)Z,\qquad
+ U'(t)=\left(\sum_{y\in B}Z b_y Z\right)U(t).
+\]
+The derivative follows by commuting $b_y$ past all other rotations and using $Z^2=\one$. Every summand is skew and kills the reference. Assign zero to unused sites. A test at a single site is affected by at most one pair. Thus for either direction of $R(t)$, an arbitrary test on $J$ remains in $J[2m]$, since products of one-site matrices span that algebra. This argument concerns exact support only and incurs no coefficient bound.
+
+\key{The endpoint}At time $\pi/2$ the rotations exchange the entire algebra on $B$ with that on $C$. By \jump{idleendpoint}{page 98}, $U(\pi/2)$ transports every original row test to $C$, including tests acting jointly on all the original sites.
+
+\smallref{See \texttt{Stack.pad} for the placement, \texttt{Pairs.fixes} for the phase and \texttt{SwapPath.terminal} for the support. The product rule is in \texttt{Assembly.evolve\_deriv}.}
+
+\partproof{placedcost}{A uniform locality bound in both directions}
+We prove the moment bound needed for $Z$, for $U(t)$ and for the skew summands on \jump{placedpath}{page 99}. The central issue is the support of a large observable which may already couple all three layers. Expanding it and summing the norms of its coefficients would introduce an uncontrolled factor.
+
+\key{Moving the preparation}For a test $A$ in a ball of radius $2l$ in the large cube, its part on $B$ lies over a base set of diameter at most $4l$. All other factors commute with the algebra on $B$. Therefore \eqref{Wloc} with spectators, applied to the \emph{whole} observable, gives an approximant to either conjugation by $W_B$ with error
+\[
+ C(1+4l)^d e^{-c l^\nu}\|A\| .
+\]
+Use the range-$l$ truncation and take $l\ge m+1$. In the extra coordinate the image of a single spin in $B$ stays within the thickness $m$. In the base it travels at most $l$. A spin outside $B$ is unchanged. Products span the input algebra, so the approximant is supported in the radius-$4l$ ball. The bare transposition in $Z$ and $R(t)$ and its inverse obey the same support bound with zero error when $l\ge2m$.
+
+\key{One estimate for all required orders}Fix the maximum order $p$ needed in the skew, jump, coefficient, displacement and failure estimates. Choose $L\ge2m+1$ such that the factor in front of $\|A\|$ above is at most $l^{-p}$ for every $l\ge L$. For $q\le p$, take a test $T$ of moment $a$ as defined on \jump{substitute}{page 62}. At radius $2l$ take $A$ with $\|T-A\|\le a l^{-q}$, hence $\|A\|\le2a$. For any elementary conjugation $f$ above, we have a test $Y$ of radius $4l$ with
+\[
+              \|Y-f(T)\|\le 2a l^{-p}+a l^{-q}\le3a l^{-q}.
+\]
+For a requested radius $2n$ with $n\ge2L$ take $l=\lfloor n/2\rfloor$, so $n\le3l$. For $n<2L$ use the zero test. Thus every order $q\le p$ costs at most the common factor $(2L)^p+3\cdot3^p$. Multiplying the factors for three conjugations bounds $Z$, and seven bound $U(t)$ in either direction. Each $b_y$ starts with moment at most $2(m+1)^p$, by its support and norm.
+
+\key{Order of choices}The estimates on the padded family use dimension $d+1$. Fix the moment orders there first. The preparation of the original family is available to every finite order. We can therefore choose $L$ before the sample, the memory or the time. The entropy argument on \jump{rateformula}{page 95} now gives one positive rate.
+
+\key{From one radius to a rate for all samples}Fix the dimension, range and incident bound. Take the thresholds on \jump{limitproof}{page 59}. For each successful scale $s$, form the family of \emph{all} samples satisfying the test there with these bounds. Page 59 gives qualitative insensitivity for this whole family. The preceding proof therefore gives one rate valid simultaneously for all these samples and every memory. This proves \texttt{one\_radius}. Applying the perturbation argument on \jump{stable}{page 3} to the same family gives the stronger \texttt{single\_radius\_stable\_complete}. Both the admissible perturbation strength and the rate can depend on $s$.
+
+\panel{\textbf{What this proves.} On the original family we obtain ordinary and complete MLSI on that family. Applying the theorem to the family of restrictions requires the boundary test there. In two dimensions, \jump{inheritance}{Appendix H} supplies that transfer.}
+
+\smallref{See \texttt{Stack.Placement.placed}, \texttt{Cascade.control} and \texttt{Assembly.gates}. Applying \texttt{Idle.complete} proves \texttt{Qualitative.complete}, hence both equivalences on \jump{general}{page 3}.}
+

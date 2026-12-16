@@ -1,0 +1,94 @@
+\input{head}
+\newcommand{\shorttitle}{Mixing times by model}
+\hypersetup{pdftitle={Mixing times by model | Noncommuting quantum magnets},pdfauthor={Research drafts}}
+\newcommand{\lab}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\pending}[1]{{\sffamily\bfseries\color{rust}#1}}
+\newcommand{\sharpT}{e^{\Theta(\sqrt{\log N})}}
+\newcommand{\weakT}{e^{c\sqrt{\log N}}}
+\newcommand{\limitT}{e^{C\sqrt{\log N}}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\gridstyle}{\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}}
+\newcommand{\ro}{\\\addlinespace[5pt]}
+\newcommand{\rulehead}[1]{\par\vspace{5pt}\lab{#1}\par\nobreak\vspace{1pt}}
+\begin{document}\color{ink}
+\pdfbookmark[0]{Mixing times by model}{tab}
+\titlefield{Mixing times by model}{Two-dimensional quantum magnets \enspace$\cdot$\enspace Results in the drafts}
+Let $N=L^2$ count physical spins and $T=t_{\rm mix}(1/4)$ denote worst-case trace-distance mixing time. The continuous-time CKG sampler runs each of $X,Y,Z$ at rate one per spin. Microscopic parameters and disorder laws are fixed independently of $L$.
+
+\rulehead{Periodic magnets at and away from the thermal transition}
+{\gridstyle
+\begin{tabularx}{\linewidth}{@{}P{43mm}P{35mm}P{39mm}Y@{}}
+\toprule
+\textbf{Model} & \textbf{Warmer} & \textbf{At $\beta_c$} & \textbf{Colder}\\
+& $0<b\le b_0-\Delta$ & $b=b_c$ & $b\ge b_0+\Delta$\\\midrule
+\textbf{Shastry--Sutherland}\newline $h=J+J'$, $g=J'/J$
+& $O(\log N)$ & $cN\le T\le N^C$ & $e^{\Theta(L)}$ \ro
+\textbf{Chiral tiles}\newline Four spins per tile
+& $O(\log N)$ & $cN\le T\le N^C$ & $e^{\Theta(L)}$ \\
+\bottomrule
+\end{tabularx}}\par
+{\small For dimers $b=\beta J'$, $b_0=4\log(1+\sqrt2)$ and $b_c=b_0+O(g)$. For chiral tiles $b=\beta\epsilon^3$, $b_0=\tfrac23\log(1+\sqrt2)$ and $b_c=b_0+O(\epsilon)$. Fix $0<\Delta<b_0$ before choosing $g>0$ or $\epsilon>0$ sufficiently small. The critical bounds use the actual transition. The exact dynamical exponent remains open in both models.}
+
+\rulehead{Heisenberg exchange on the open square}
+{\gridstyle
+\begin{tabularx}{\linewidth}{@{}P{43mm}P{64mm}Y@{}}
+\toprule
+\textbf{Model} & \textbf{Regime} & \textbf{Mixing time $T$}\\ \midrule
+\textbf{Unfrustrated signs}
+& $J_{xy}=-a_{xy}s_xs_y$, bounded $a_{xy}\ge0$, $s_x=\pm1$. Fixed $0<\beta<\infty$.
+& $\Theta(\log N)$\newline Every sample.\\\midrule
+\textbf{Critical dilution}
+& Axial bonds retained with $p=1/2$, uniform $[-1,1]$ if retained.
+& $\sharpT$\newline \lab{Matching bounds}\\\addlinespace[5pt]
+\textbf{Diluted exchange}
+& All four continuous laws below, $0<p\le p_c(G)+\delta_\beta(G)$.
+& $\sharpT$\newline \lab{Matching bounds}\\\addlinespace[5pt]
+\textbf{Full, biased signs}
+& Axial unit bonds. One sign has sufficiently small positive probability at this $\beta$.
+& $\sharpT$\newline \lab{Matching bounds}\\\addlinespace[5pt]
+\textbf{Full, two magnitudes}
+& Axial, fair signs. Magnitude $1$ with probability $0<p\le1/2+\delta_\beta(G_4)$, otherwise a sufficiently small $a>0$.
+& $\sharpT$\newline \lab{Matching bounds}\\\midrule
+\textbf{Full, uniform signed}
+& Axial, independent uniform $[-1,1]$.
+& $T\ge\weakT$\newline \pending{Open}\enspace $T\le N^C$\\\addlinespace[5pt]
+\textbf{Full, fair unit signs}
+& Axial, independent $+1$ and $-1$, each with probability $1/2$.
+& $T\ge\weakT$\newline \pending{Open}\enspace $T\le\limitT$\\\addlinespace[5pt]
+\textbf{Denser exchange}
+& All four continuous laws for $p>p_c(G)+\delta_\beta(G)$, including $p=1$.
+& $T\ge\weakT$\newline \pending{Open}\enspace $T\le\limitT$\\
+\bottomrule
+\end{tabularx}}\par
+{\small\textbf{Four continuous laws.} Use uniform $[-1,1]$ on axial bonds, uniform $[-1,1]$ or $[0,1]$ when adding both diagonals, and uniform $[0,1]$ on pairs at maximum distance one or two. The axial threshold is $1/2$. Each $\delta_\beta(G)>0$ depends on the graph and temperature.}
+
+\panel{\small The independent random rows use sufficiently large fixed finite $\beta$. For every $A>0$ the bounds hold with probability at least $1-N^{-A}$ for all large $L$. Constants may depend on $A$, $\beta$ and the law. The same guarantee is sought for the open bounds. Even a polynomial upper bound is open for full uniform signed and full fair unit exchange.}
+\newpage
+\pdfbookmark[0]{Sampler and exchange laws}{sampler}
+\titlefield{Time units and exchange laws}{Definitions for the model table}
+\input{ckglive}
+\sub{Heisenberg exchange}
+Use the open square $\{1,\ldots,L\}^2$ and $H=\sum_{xy}J_{xy}\mathbf S_x\cdot\mathbf S_y$, with no field. Each unordered pair is included once. The first Heisenberg row permits arbitrary bounded, finite-range exchange with the indicated sign constraint. For independent dilution each bond has law $(1-p)\delta_0+p\mu$. The sample is held fixed throughout evolution.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Graph}&\textbf{Allowed pairs}&\textbf{Continuous retained law $\mu$}\\\midrule
+$G_4$ & $\|x-y\|_1=1$ & Uniform $[-1,1]$\\
+$G_8$ & $\|x-y\|_\infty=1$ & Uniform $[-1,1]$ or $[0,1]$\\
+$G_{24}$ & $1\le\|x-y\|_\infty\le 2$ & Uniform $[0,1]$\\\bottomrule
+\end{tabular}
+\end{center}
+The bond threshold $p_c(G)$ is the infimum of retention probabilities giving a positive chance of an infinite occupied component on the infinite graph. The two dilution rows on page 1 overlap. In particular, critical dilution refers to the bond density $p=1/2$, whereas the periodic magnets are evaluated at a thermal transition.
+
+\sub{Full occupation}
+For the biased law take $J_e=\pm1$ independently with $0<\min(\Pr(J_e=1),\Pr(J_e=-1))\le q_\beta$ for some $q_\beta>0$. For the two-magnitude law the signs are fair and independent of the magnitudes. Take $0<\Pr(|J_e|=1)\le 1/2+\delta_\beta(G_4)$ and otherwise $|J_e|=a$ with $0<a<1$ sufficiently small at this temperature. No positive lower bound uniform in $\beta$ is claimed for these tolerances.
+
+\sub{What the open bounds mean}
+A matching upper bound at full occupation for the uniform signed axial law would imply its polynomial bound, since $\limitT=N^{C/\sqrt{\log N}}$. It would leave the fair binary law undecided. The drafts give sufficient tests for these upper bounds. Neither full law has been shown to pass them at low temperature.
+\newpage
+\pdfbookmark[0]{Periodic magnets and critical temperature}{periodic}
+\input{byPeriodic}
+\newpage
+\input{priorModels}
+\end{document}

@@ -1,0 +1,78 @@
+\newcommand{\er}{\mathsf e}
+\newcommand{\pd}{\mathsf P}
+\chapterproof{grid}{What one boundary test buys}{Foundations \enspace/\enspace A finite test}
+We prove the one-radius criterion used on \jump{general}{page 3}. The route is a local preparation, an exact correction, expansion in sampler rows, then entropy comparison. This is the argument of [B], with one common length convention. It never invokes a property of the Gibbs samples on smaller cubes.
+
+\key{Amplification}Take $F=2^{20}100^d$, $s$ a large multiple of $F$, and $A_*>20$ a fixed constant to be chosen. Write $b=b_{A_*F}(s/F)$. The following estimates are for $\diam I\le(A_*-5)s$, unless a different bound is given. Constants can depend on $A_*$. For a width at least $s/(8192\cdot100^d)$ the boundary error is at most
+\begin{equation}\label{power}
+                         2 b^{32}+Ce^{-cs}.
+\end{equation}
+Indeed apply \eqref{contract} with the parameter there equal to $s/F$, thirty-two times. At each step bound the norm on the shell by that on the whole enlargement. The half diameter is at most $b$ by comparing both states with the reference. The total enlargement $128s/F$ fits, and every diameter stays below $A_*s$.
+
+\key{Remote registers}Let $\omega$ be changed off $I[r]$, $s/(512\cdot100^d)\le r\le s$, and let $E$ be any part of that exterior, including a bath. Then
+\[
+      \|\omega_{IE}-\rho_I\otimes\omega_E\|_1\le C b^{32}+Ce^{-cs}.
+\]
+On $I$ together with $T=I[3r/4]\setminus I[r/2]$ use \eqref{power} twice, first to return to $\rho$, then to cut at $I[r/4]$ and obtain a product. This makes $\omega_{IT}$ close to $\rho_I\otimes\omega_T$. Recover the exterior from $T$ by \eqref{window} and its channel consequence. The errors include rounding at integer radii. In \eqref{power} the same proof works for diameters up to $(A_*-1)s$, allowing the enlargements just used.
+
+\key{Passing to both copies}Use $I$ also for the doubled sites, and $\psi^\omega=\vecm{\sqrt\omega}$. For $s/(64\cdot100^d)\le r\le s$, both expressions
+\begin{equation}\label{double}
+ \|(\psi^\omega)_I-\psi_I\|_1,\qquad
+ \|\psi_{IE}-\psi_I\otimes\psi_E\|_1
+               \quad\text{are at most}\quad C b^{16}+Ce^{-cs}.
+\end{equation}
+For the first use \eqref{window} on $I$ inside $I[r/2]$ in each state, then \eqref{power} and square-root continuity. For the second, take the observed set $I\cup I[r]^c$ inside $I[r/4]\cup I[3r/4]^c$ in \eqref{window}. The marginal on the latter union is close to a product by the remote estimate on $I[r/4]$ at width $r/4$. Apply square-root continuity, trace down and replace both factors by the actual marginals. The crossing norm is polynomial in $s$ even for the full exterior because its complement is small.
+
+\key{A compact change on two replicas}Let $H_0$ be two copies of $D$, optionally conjugated by any on-site swaps of replicas. Change the Hamiltonian arbitrarily on $J$ of diameter $\le3s$. For $s/(40\cdot100^d)\le r\le s/10$, the two canonical vectors before and after the change agree to trace error $Cb^8+Ce^{-cs}$ on the entire doubled exterior of $J[4r]$.
+
+Undo the swaps. Compare one replica with the original, treating the other as a bath. On $J[2r]\setminus J[r]$ the physical error is $O(b^{32}+e^{-cs})$ by \eqref{power}. The same bound holds on $J[2r]^c$ by the shell prediction of \jump{plane}{Appendix B} with the flag in $J[r]$. Indeed the two positive weights sum to at most the layer error and a contraction costs at most its weight. Now \eqref{window} inside that exterior gives doubled error $O(b^{16}+e^{-cs})$ on $J[3r]^c$.
+
+\partproof{patch}{Filling a patch with part of its layer missing}
+\key{Separating the replicas}Apply the \jump{correct}{purity test} of \eqref{pulocal} with $I=J[4r]^c$, testing on $J[3r]^c$. Its original failure is $O(b^{16}+e^{-cs})$ by \eqref{double} used from the small side $J[3r]$. Thus the changed failure has the same bound. The first exterior separates from the whole second replica at cost $O(b^8+e^{-cs})$. Use the doubled marginal bound on the second replica to finish.
+
+\key{One patch}Partition the sites into $A,B,C,D_1,E$. Keep $A$ untouched, retain $B$, fill $C$, omit $D_1$ and allow $E$ to be consumed. Assume
+\[
+ \diam(A^c)\le3s,\qquad \dist(A,C),\dist(B,D_1)\ge l,\qquad
+                         s/100^d\le l\le s/100 .
+\]
+There is a channel on doubled sites $\mathcal R:BE\to BC$ with
+\begin{equation}\label{patchclaim}
+       \|(\id_A\otimes\mathcal R)\psi_{ABE}-\psi_{ABC}\|_1
+                              \le C b^4+Ce^{-cs}.
+\end{equation}
+
+Write $r=\lfloor l/32\rfloor$, $W=C[\lfloor l/2\rfloor]$, $Q=(ABC)[4r]$, $Q'=(ACD_1)[4r]$. Start with two independent replicas. For every pair of corresponding terms, keep the pair if its support meets $Q$. Otherwise conjugate it by the swap on $W$. Call the result $H_*$.
+
+Only terms crossing the edge of $W$ can change. Each lies at distance $\ge l/2-O(1)$ from both $A$ and $C$. To meet both $Q$ and $Q'$ it would have to come within $4r$ of both $B$ and $D_1$, impossible since $8r+O(1)<l$. Thus $H_*$ agrees with the original on $Q$ and with its swapped version on $Q'$. Both differences have support inside $A^c$.
+
+Write $\Psi=\psi\otimes\psi$ and let $\chi$ be the canonical vector of $H_*$. Denote the swap acting also on the purifying copies by $S$. By the compact change estimate, on \emph{both} replicas $\chi$ agrees with $\Psi$ on $ABC$, and $S\chi$ agrees with $\Psi$ on $ACD_1$. Both errors are $O(b^8+e^{-cs})$.
+
+\input{patch-fig}
+\panel{By \jump{purifications}{purification alignment} a unitary $V$ on the two copies of $BE$ takes $\Psi$ within $O(b^4+e^{-cs})$ of $S\chi$ in trace norm. Apply $V$ and then $S$. The first output on $ABC$ is now correct to the claimed accuracy. The swap fixes $A$ and exchanges all of $C$. Thus the original $C,D_1$ are never needed. Supply the second replica only on $A^c$, in its exact marginal, and discard all unused outputs. This gives the required channel.}
+
+\partproof{gridlayers}{Filling boxes one color at a time}
+One patch rule handles every layer, starting with the empty set of certified sites. A site is certified together with a margin. Each later layer may spend a little of that margin. This gives a short variant of the local preparation in \arx{2410.23544}{Kim, Kim and Ranard}.
+
+\key{Boxes}Set $m=4^d$ and $l=s/100^d$, so $ml\le s/2$. Label $x$ by $p(x)=\lfloor x/s\rfloor$ coordinatewise. For each label $p$ occurring in $\Lambda$, put $u_p=sp+(s/2)\mathbf 1$. Use the two boxes
+\[
+ C_p=\Lambda\cap B_s(u_p),\qquad W_p=\Lambda\cap B_{3s/2}(u_p).
+\]
+Color labels by $p\bmod 4$ in every coordinate. Within one color the $W_p$ are disjoint, since their centers are separated by at least $4s$. Clipping to an open face only shrinks a box.
+
+\input{grid-fig}
+\key{One step}For the old certified region $X$ put $X^-=\{x\in\Lambda:B_l(x)\cap\Lambda\subset X\}$. For the current color fill every $C=C_p$ in parallel. With $W=W_p$ and $T=W\setminus C$ use
+\[
+ A=W^c,\quad B=T\cap X^-,\quad D_1=T\setminus X,\quad
+ E=T\setminus(B\cup D_1).
+\]
+We have $\dist(A,C)>s/2$ and $\dist(B,D_1)>l$. The new region can include $X^-$ and the union of all current $C_p$.
+
+\panel{\textbf{Why no gaps remain.} After $k$ colors certify the $(m-k)l$ neighborhood of all sites whose color has occurred. For each newly covered $x$, $\dist(x,u_{p(x)})\le s/2$, so its whole required neighborhood lies in $C_{p(x)}$. For earlier colors the required neighborhood is in $X^-$ by the triangle inequality. After $m$ colors this covers $\Lambda$.}
+
+\key{Error}Pull a joint test on that new region back one patch at a time. If its support $Y$ misses $W$, it stays unchanged. Otherwise \eqref{patchclaim} costs $O(b^4+e^{-cs})$ and the new support lies in
+\[
+                       (Y\setminus W)\cup(W\cap X).
+\]
+Indeed the channel uses only $BE$ inside $W$. Disjointness keeps it from reaching another box of this color. At the start of the layer the test is on $X$, with norm still at most one. At the start of the first layer it is a scalar. Per layer the support expands by at most $3s$. Starting at diameter $\le Ms$, only $O_{M,d}(1)$ boxes enter, by the spacing of the centers.
+
+\key{Unitary}Start with a product $\Omega$ of on-site Bell vectors. In each $W$ prepare a purification of its required auxiliary marginal on two fresh copies, then apply the patch unitary, keeping all outputs. Both operations form one gate on $W$. The resulting $U$ has propagation $\le3ms$ both ways and bounded on-site dimensions. The data marginal of $\xi=U\Omega$ on each such test region has error $\le C_M(b^4+e^{-c_Ms})$.

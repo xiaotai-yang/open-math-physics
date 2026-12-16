@@ -1,0 +1,41 @@
+\section{The average over cuts}
+For a center $x$ uniform on $[R]^2$, choose a height $u$ uniformly in $[r,2r]$. Partition the sample into a fixed grid of tiles of side $w$, clipping the final ones if necessary. Give each tile $a$ a representative $z_a$ and let $\ell_a=\|x-z_a\|_\infty$. Include the entire tile independently with probability
+\[
+ \pi_a(u)=
+ \begin{cases}
+   1,&\ell_a<r/2,\\
+   (1+\exp((\ell_a-u)/w))^{-1},&r/2\le\ell_a\le3r,\\
+   0,&\ell_a>3r .
+ \end{cases}
+\]
+Let $A$ be their union. It contains $B_{\lfloor r/3\rfloor}(x)$, is contained in $B_{4r}(x)$, and has diameter at most $8r$. All relative entropies and arrival calculations below are at a fixed time.
+
+\sub{The available entropy}
+We first show
+\begin{equation}\label{le:capacity}
+               \Ex_x F_{B_{4r}(x)}(\widehat\sigma)\le C r .
+\end{equation}
+The state $\sigma$ has relative entropy to $\rho$ at most $2H_0$ by monotonicity. Regularization can increase this by at most $C R^{-26}$ since the channel is a mixture of unitaries, so entropy does not decrease, and $\|D\|\le CR^2$. Color the centers with $O(r^2)$ periodic colors making boxes of one color disjoint with separation larger than the interaction range. Delete all terms crossing the boundary of any of the boxes for one color, at total norm cost at most $C r$ per box including those at a physical side. Relative entropy with respect to the new Gibbs density changes by at most twice the cost. It dominates the sum of marginal relative entropies to the isolated box Gibbs states by subadditivity.
+
+For any one box $Q$ the cost of its isolated relative entropy also controls $F_Q$ up to $C r$. Indeed use the state $\widehat\sigma_Q\otimes\rho_{Q^c}$ as first argument of relative entropy to $\rho$, and trace out the exterior. Its relative entropy differs from the sum of the two isolated relative entropies by at most $C r$. The exterior contribution is at most $C r$ by applying the same cut to $\rho$ and using data processing. Summing and dividing by $R^2$ proves \eqref{le:capacity}, since $r^2 H_0/R^2=o(r)$.
+
+\sub{How much an arrival costs}
+Use the same independent uniform random variables at all heights to make the sets increasing. For each nonconstant tile $a$ let $d_a$ be the increase in $F$ when one adds $a$ to the current set of other tiles, at fixed height. Differentiating a finite product of Bernoulli laws gives
+\begin{equation}\label{le:arrival}
+   \int_r^{2r}\sum_a w^{-1}\pi_a(1-\pi_a)\Ex[d_a\mid x,u]\,du
+                       \le F_{B_{4r}(x)}(\widehat\sigma).
+\end{equation}
+Each increment is nonnegative. Only tiles with nonconstant probabilities enter this sum.
+
+A proposal meets the boundary if $U_i$ meets both $A$ and its complement. Apart from events of negligible probability, all such proposals have
+$|\dist(z_i,x)-u|\le W$ with $W=10w(\log R)^2$. This follows from the logistic tails and a union bound over all tiles. There are $O(rW)$ possible proposals in this band. For each of them the tiles meeting $U_i$ number at most nine, their odds are comparable within a fixed factor, and their probabilities are nonconstant. Write $\Ex$ for the full average. We claim
+\begin{equation}\label{le:bdmass}
+       \Ex\sum_{i\ {\rm meeting\ boundary}}
+               \min(1,\delta_i^{1/5})\ \le\ P_{\log}\,r^{0.95}.
+\end{equation}
+
+In the band, if every one of these tiles has $\pi_a\ge1-r^{-1/20}$ then a boundary meeting has conditional probability at most $9r^{-1/20}$. This contributes at most $C W r^{0.95}$. Otherwise each relevant $1-\pi_a$ is at least $c r^{-1/20}$. Bound $\delta_i$ from above by deleting all the tiles meeting $U_i$, not just their intersection with it, using monotonicity. Telescope one tile at a time in fixed order. For the contribution from tile $a$, one pays $\pi_a$ for its presence and conditions at most eight other tiles to be absent. For a nonnegative increment, undoing these conditions costs at most $C r^{8/20}$. Thus its conditional expectation is bounded by
+\[
+             C r^{9/20}\pi_a(1-\pi_a)\Ex[d_a\mid x,u].
+\]
+There are at most $Cw^2$ relevant proposals per tile. Averaging with \eqref{le:arrival}, \eqref{le:capacity}, and the factor $1/r$ for the height shows that the total expected $\delta_i$ in this second case is at most $C w^3 r^{9/20}$. H\"older with $O(rW)$ proposals gives a contribution at most $P_{\log}r^{4/5+9/100}$ to \eqref{le:bdmass}. The probabilities outside the band are negligible. This proves the claim.

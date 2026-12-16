@@ -1,0 +1,116 @@
+\section{Worst-case mixing with no power of the volume}\label{sec:entropy}
+We give the details because the elementary general bound $t_{\rm mix}\le CN/\lambda$ would lose the claimed order. For a unit amplitude $Y$ write
+\[
+    \mathcal F(Y)=D(YY^\dagger\Vert\rho),\qquad
+    D(\sigma\Vert\rho)=\Tr\sigma(\log\sigma-\log\rho).
+\]
+The two uses of $D$ are distinguished by the relative entropy arguments. We prove
+\begin{equation}\label{eq:entgoal}
+       \mathcal F(Y)\le C b^{C} \ip{Y}{W\mathcal N W^\dagger Y}+N^{-10}.
+\end{equation}
+All logarithms are natural. We adapt the local entropy argument from the earlier strip proof \cite{Strip} to a circuit with a small error on the stationary vector.
+
+\sub{A local cancellation at equilibrium}
+For a set $A$ of sites let $\mathrm P_A,\mathrm R_A$ be its physical and reference spins. Write $a$ for its number of physical spins. Let $S(A|B)=S(AB)-S(B)$ denote conditional entropy. If $G$ contains the lattice $l$-neighborhood of $A$, we use
+\begin{equation}
+ S_\psi(\mathrm P_A\mid\mathrm P_{G\setminus A})+
+ S_\psi(\mathrm P_A\mid\mathrm R_G)\le C\exp(Ca-cl).                     \label{eq:window}
+\end{equation}
+The two conditional entropies cancel on the pure vector $\sqrt{\rho_G}$ of the actual marginal on $G$. The first has its exact value there, so it suffices to compare the second marginal.
+
+\sub{A real-time proof}
+Use the isometry $V(X\sqrt{\rho_G})=(X\otimes I)\sqrt\rho$ of matrix Hilbert spaces. For the positive modular operator $\Delta Y=\rho Y\rho^{-1}$ and its version on $G$, $\Delta_G=V^\dagger\Delta V$ by quadratic forms. Let $u=F\sqrt{\rho_G}$ for a contraction $F$ on $A$. For $z>0$, completing the square gives
+\begin{align*}
+ H_z&=V^\dagger(z+\Delta)^{-1}V-(z+\Delta_G)^{-1}\ge0,\\
+ \langle u,H_z u\rangle
+ &=\inf_v\|(z+\Delta)^{1/2}((z+\Delta)^{-1}Vu-Vv)\|^2 .
+\end{align*}
+This is bounded by $\min(z^{-1},z^{-2})$ since $\|u\|,\|\Delta_G^{1/2}u\|\le1$ and $(z+\Delta_G)^{-1}\ge I/z-\Delta_G/z^2$. Also
+\[
+ (z+\Delta)^{-1}=\frac1z\left(\frac I2-\int_0^\infty
+ \frac{\sin(t(\log\Delta-\log z))}{\sinh(\pi t)}\,dt\right).
+\]
+Here $\Delta^{it}Vu=\tau_{-t}(F)\psi$. Replace each orbit by evolution with only the terms inside $G$. The result on $Vu$ belongs to the image of $V$. Its error is $L\psi$ with $\|L\|\le C a e^{-cl}/z$ by the real-time estimate, keeping a factor $|t|$ at zero in the chain sum for orbits that leave $G$. For large $t$ split at a small multiple of $l$ and use the kernel tail. Since $\|\Delta^{1/2}(L\psi)\|_2=\|\psi L\|_2$, this gives a third bound $C a^2(1+z)e^{-2cl}/z^2$ on the infimum.
+
+The square-root integral gives $H=\Delta_G^{1/2}-V^\dagger\Delta^{1/2}V=\pi^{-1}\int_0^\infty \sqrt z H_z\,dz$. Split at $e^{\pm cl}$ using the third bound in between and the elementary bounds outside. Then $\langle u,H u\rangle\le Ca^2 e^{-c'l}$. For $v=E\sqrt{\rho_G}$ and any contraction $E$ on $G$, $\langle v,Hv\rangle\le1$. Cauchy--Schwarz for $H$ compares $\Tr E^\dagger\sqrt\rho F\sqrt\rho$ with the same expression on $G$ up to $Ca e^{-c'l/2}$.
+
+Expand tests on $\mathrm P_G\mathrm R_A$ in the $4^a$ reference Pauli words with physical coefficients of norm at most one by normalized partial trace. This gives trace norm error $\le C e^{Ca-c''l}$. Exchanging the legs and conjugating gives the same bound on $\mathrm P_A\mathrm R_G$. The conditional entropy continuity bound $2\delta a\log 2+2(1+\delta)H_2(\delta/(1+\delta))$ at half trace distance $\delta$ (with $H_2$ the binary entropy) gives \eqref{eq:window}, decreasing $c$ as needed.
+
+\sub{Reset a cell in the product basis}
+Set $\widehat\psi=W\zeta$. Choose an orthonormal basis of the doubled cell $i$ with $\ket 0=\zeta_i$. For $A_j=W(\ket0\bra j_i\otimes I)W^\dagger$ let $\mathcal R_i$ be the channel with Kraus operators $A_j$ on the doubled space. They are supported on a square $F$ of radius $O(b)$ around the center of cell $i$, intersected with the sample. Put $p_j=\|A_jY\|_2^2$ and $Y_j=A_jY/\sqrt{p_j}$ for positive weights. For $\omega=\proj{Y}$, $\omega'=\mathcal R_i(\omega)$, write $\mathcal D$ for $D=\beta H$ on just the physical leg. Let $G$ contain $F$ and its lattice neighborhood of radius $l=C_1(|F|+m)$, taking $G$ no larger than that neighborhood. Then
+\begin{align}
+ \Phi_i(Y)&=\mathcal F(Y)-\sum_jp_j\mathcal F(Y_j)\nonumber\\
+ &\le \Tr\omega(\mathcal D-\mathcal R_i^*(\mathcal D))
+      + S_{\omega'}(\mathrm P_F\mid\mathrm P_{G\setminus F})
+      + S_{\omega}(\mathrm P_F\mid\mathrm R_G).\label{eq:reset}
+\end{align}
+Indeed concavity bounds the average output entropy by the entropy after forgetting the branch. The exterior physical marginal is unchanged, so its entropy cancels. Strong subadditivity on the output permits discarding exterior physical conditioning systems. On the input use purity to change the sign of the conditional entropy by conditioning on all references, then discard the exterior references. This proves the inequality. The energy difference is supported in $G$, with norm $O(|F|)$. At $Y=\widehat\psi$ the reset fixes the vector state. By $\|\widehat\psi-\psi\|_2\le N^{-400}$, continuity of conditional entropy and \eqref{eq:window}, the right side is then at most $N^{-150}$ for large fixed $C_1$.
+
+For each joint state $\xi_0$ occurring in these two entropy terms at $\widehat\psi$, use
+$\vartheta=(1-N^{-140})\xi_0+N^{-140}I/d_0$ on its space of dimension $d_0$. Monotonicity of relative entropy under partial trace gives
+\[
+          S_\xi(A|B)\le\Tr\xi(I_A\otimes\log\vartheta_B-\log\vartheta).
+\]
+The slack at $\xi_0$ is at most $-\log(1-N^{-140})$. The log norms are $O(|G|+\log N)$. Pull the output operator back by $\mathcal R_i^*$ in \eqref{eq:reset}. The resulting Hermitian operator $B_i$ is supported on $G$ and satisfies
+\[
+   \Phi_i(Y)\le\ip{Y}{B_iY},\qquad \|B_i\|\le C(|G|+\log N),\qquad
+   0\le\ip{\widehat\psi}{B_i\widehat\psi}\le N^{-130}.
+\]
+
+\sub{Control the off-diagonal row}
+A global bound valid for every unit amplitude is
+\[
+                 \mathcal F(Y)\le CN(1-|\ip{\psi}{Y}|^2).
+\]
+For $0\le p\le1$ and $0<q\le1$, the scalar inequality
+$p\log(p/q)-p+q\le C(1+\log(1/q))(\sqrt p-\sqrt q)^2$ follows by splitting at $p/q=4$ and taking the continuous limit at $p/q=1$. Sum in the eigenbases of $\sigma=YY^\dagger$ and $\rho$ with squared overlaps. Use $-\log\lambda_{\min}(\rho)\le CN$ and
+\[
+       |\ip{\psi}{Y}|\le\|\sqrt\sigma\sqrt\rho\|_1
+                     \le\sqrt{\Tr\sqrt\sigma\sqrt\rho},
+\]
+where the last estimate follows by Schatten H\"older with factors $\sigma^{1/4}$, $\sigma^{1/4}\rho^{1/4}$ and $\rho^{1/4}$.
+
+Replacing $\psi$ by $\widehat\psi$ in the global bound adds at most $N^{-390}$ for large $N$. The mean squared overlap of the output branches with $\widehat\psi$ is at least the input squared overlap because $A_0$ is a projection fixing $\widehat\psi$. By nonnegativity of $\mathcal F(Y)$ and the global bound on the outputs,
+\[
+        B_i'=B_i+CN(I-\proj{\widehat\psi})+N^{-390}I\ge0 .
+\]
+Thus $\|B_i'\widehat\psi\|_2^2\le\|B_i'\|\ip{\widehat\psi}{B_i'\widehat\psi}\le C N^{-129}$. In particular $\|B_i\widehat\psi\|_2\le N^{-60}$.
+
+The operator $W^\dagger B_i W$ is supported on a set $U_i$ of cells within $O(b^2)$ lattice distance of the center of cell $i$. Its action on the local product vector there has norm at most $N^{-60}$. Removing that row and column gives
+\[
+   \Phi_i(Y)\le C b^C\ip{Y}{W(I-\pi_{U_i})W^\dagger Y}+3N^{-60}.
+\]
+Reset all cells once, retaining pure branches. The final amplitude is $\widehat\psi$ up to phase, whose relative entropy is at most $N^{-390}$ by the global bound. In the product basis the adjoint of a reset at $j$ sends $I-\pi_U$ to $I-\pi_{U\setminus\{j\}}\le I-\pi_U$. Hence each expected cost can use the initial value. The cell sets $U_i$ overlap at most $C b^C$ times by packing. Sum the last inequality and use $I-\pi_{U_i}\le\sum_{j\in U_i}P_j$ to obtain \eqref{eq:entgoal}.
+
+\sub{Entropy production for the exact sampler}
+
+We include the short KMS interpolation argument of Wang \cite{Wang} to specify the normalization.
+For a faithful input $\sigma$ and the state channel $\Phi_h$ at time $h$, use the scalar function on the strip $0\le\Re z\le1$,
+\[
+ G(z)=\Tr\!\left[\rho^{z/2}\sigma^{1-z}\rho^{z/2}\,
+         \Phi_h^*(\rho^{-z/2}\sigma^z\rho^{-z/2})\right].
+\]
+KMS symmetry gives $G(z)=G(1-z)$ by moving $\Phi_h^*$ through the bilinear trace pairing with a factor $\sqrt\rho$ on each side. At imaginary $z$ the first factor has trace norm one and the argument of the unital positive channel is unitary. The function is bounded on the strip at fixed finite volume. By three lines $|G(z)|\le1$, and $G(0)=1$.
+
+Use the disk coordinate $w=\tan(\pi(z-1/2)/2)$. Symmetry makes $G$ a function of $w^2$. The real part of one minus this function is nonnegative harmonic in the disk. For real $0<z<1$, Harnack's inequality and $(1-w^2)/(1+w^2)=\sin(\pi z)$ give
+\[
+                 1-G(z)\ge\sin(\pi z)(1-G(1/2)).
+\]
+Differentiate at zero, using $G(1/2)=\langle\sqrt\sigma,e^{-hK}\sqrt\sigma\rangle$. We get
+\[
+ -\Tr(\Phi_h(\sigma)-\sigma)(\log\sigma-\log\rho)
+       \ge \pi\big(1-\langle\sqrt\sigma,e^{-hK}\sqrt\sigma\rangle\big).
+\]
+Divide by $h$ and take $h\downarrow0$. Along the physical semigroup the entropy production satisfies
+\[
+      -\frac{d}{dt}D(\sigma_t\Vert\rho)\ge \pi\,\E_D(\sqrt{\sigma_t}).
+\]
+Initially singular states follow by approximation with the faithful stationary state after integration.
+
+\sub{Conclusion}
+Apply the form comparison in the preceding section to \eqref{eq:entgoal} with $Y=\sqrt{\sigma_t}$. Since $b^C\le e^{O(w)}$, the entropy satisfies
+\[
+             D(\sigma_t\Vert\rho)
+           \le C N\exp(-t e^{-Cw})+2 N^{-10}
+\]
+after increasing constants. This follows by integrating the differential inequality with initial entropy bounded by $CN$. Quantum Pinsker gives half trace distance at most $1/4$ by time $e^{C'w}$ uniformly over initial states. This finishes the proof of Theorem~\ref{thm:diags}. In the other direction $t_{\rm mix}\ge(\log 2)/\lambda$ follows by testing a norm-one Hermitian gap eigenobservable in a state attaining its norm.

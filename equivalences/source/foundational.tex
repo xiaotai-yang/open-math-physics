@@ -1,0 +1,162 @@
+\chapterproof{elementary}{Finite matrices behind the proof}{Foundations \enspace/\enspace States}
+\goal{testproof}
+Let $S$ be a density matrix. Write $\langle A\rangle_S=\tr SA$, $H(S)=-\tr S\log S$ and $D(S\Vert T)=\tr S(\log S-\log T)$. Use $0\log 0=0$ and set the divergence to infinity unless $\operatorname{supp}S\subseteq\operatorname{supp}T$. The trace norm is the sum of singular values. The singular value decomposition gives
+\[
+  \|C\|_1=\max_{\|A\|\le1}|\tr CA|.
+\]
+Each singular vector pair contributes at most its singular value and the polar isometry attains the sum. For Hermitian traceless $C$, the positive spectral projection gives $\max_{0\le A\le1}\tr CA=\|C\|_1/2$.
+
+\hstage{A two-basis proof of Pinsker}
+Use separate eigenbases $|i\rangle$ of $S$ and $|j'\rangle$ of $T$, with weights $p_i,q_j$. Restrict to the support of $T$ so $q_j>0$. Put $u_{ij}=\langle i|j'\rangle$ and $a_{ji}=\langle j'|A|i\rangle$. For $d(p,q)=p\log(p/q)-p+q$,
+\[
+ \tr(S-T)A=\sum_{ij}(p_i-q_j)u_{ij}a_{ji},\qquad
+ D(S\Vert T)=\sum_{ij}d(p_i,q_j)|u_{ij}|^2.
+\]
+Both identities follow by inserting the two resolutions of the identity. The scalar inequality
+\[
+ 3(p-q)^2\le 2(p+2q)d(p,q)
+\]
+follows after dividing by $q^2$. With $x=p/q$, the right side minus the left has value and slope zero at one and second derivative $4(\log x+1/x-1)\ge0$. Use continuity at zero. Cauchy--Schwarz gives
+\[
+  |\tr(S-T)A|^2
+   \le D(S\Vert T)\,\tfrac23\sum_{ij}(p_i+2q_j)|a_{ji}|^2
+   \le 2D(S\Vert T)\|A\|^2 .
+\]
+Each row and column has squared norm at most $\|A\|^2$. This proves nonnegativity and Pinsker without a measurement reduction.
+
+\key{Gibbs states}For Hermitian energies $D,K$, put $\rho=e^{-D}/Z(D)$ and $\tau=e^{-K}/Z(K)$. Substitution of $\log\rho=-D-\log Z(D)$ gives
+\[
+ \begin{aligned}
+ D(S\Vert\rho)&=\tr SD-H(S)+\log Z(D)\le \log\dim\mathcal H+2\|D\|,\\
+ D(\rho\Vert\tau)+D(\tau\Vert\rho)&=\tr(\rho-\tau)(K-D).
+ \end{aligned}
+\]
+Pinsker in both directions bounds the second line below by $\|\rho-\tau\|_1^2$. Thus $\|\rho-\tau\|_1\le\|K-D\|$. Nonnegativity in both directions separately gives $|\log Z(K)-\log Z(D)|\le\|K-D\|$. The first identity also gives the Gibbs variational principle by minimizing over $S$.
+
+\panel{The perturbation estimate here uses the total norm. To apply it to weak local perturbations, \jump{stable}{page 3} first reduces to the terms meeting one fixed neighborhood.}
+
+\partproof{positiveflow}{Why the exact sampler gives a physical evolution}
+Use the conventions of \jump{sampler}{Appendix I}. Diagonalize $D$ with eigenvalues $E_j$, write $w_j=e^{-E_j/2}$ and $W=\operatorname{diag}(w_j)$. In that basis a seed $P$ has gain
+\[
+ \Psi(A)_{jl}=\sum_{ik}\overline{P_{ij}}P_{kl}\,b_{E_i-E_j,E_k-E_l}A_{ik},
+ \qquad b_{\nu\mu}=\int f_\nu(u)f_\mu(u)\dd u,\quad
+ f_\nu(u)=\sqrt{\gamma(u)}\,\phi(u-\nu).
+\]
+The Gaussian envelope gives $0<b_{\nu\mu}\le e^{-(\nu-\mu)^2/8}$ by completing the square. On the finite frequency list $b=R^\dagger R$ by positivity of this Gram matrix. Thus $\Psi(A)=\sum_n F_n^\dagger A F_n$ with $(F_n)_{ij}=R_{n,(i,j)}P_{ij}$, indexing the list by transitions. This representation works unchanged with $F_n\otimes1$ on a memory.
+
+\key{The drift}Set $G=\Psi(1)$. The two equations $B+B^\dagger=G$, $BW=WB^\dagger$ have the unique solution $B_{jl}=G_{jl} w_j/(w_j+w_l)$. The generator $\LL A=\Psi(A)-B^\dagger A-AB$ kills the identity. For Hermitian $P$, reflection $f_{-\nu}(-1-u)=e^{\nu/2}f_\nu(u)$ gives
+\[
+  w_iw_k\, b_{E_j-E_i,E_l-E_k}=w_jw_l\, b_{E_i-E_j,E_k-E_l}.
+\]
+So the gain is self-adjoint in $\tr A^\dagger W C W$ by interchanging $(i,k)$ and $(j,l)$. Both drift terms are self-adjoint by $BW=WB^\dagger$ and cyclicity. Taking $A=1$ proves stationarity of $W^2/\tr W^2$ for each seed separately.
+
+\key{One square proves complete positivity}Sum the gains and drifts, still denoted by $\Psi,B$. For $s>0$ the map
+\[
+ T_s(A)=s^{-1}A+\LL A+sB^\dagger A B
+       =\Psi(A)+s^{-1}(1-sB)^\dagger A(1-sB)
+\]
+is positive on every amplification. So is $e^{-t/s}\exp(tT_s)$ for $t\ge0$ by the power series. This equals $\exp(t(\LL+s B^\dagger(\cdot) B))$. Let $s\downarrow0$ and use continuity and closedness of the positive cone. The limiting map is unital, hence its trace dual takes states to states. On a memory it fixes every memory test.
+
+\key{The dynamical arrows}For $N$ qubits let $C=1+2J$. The preceding page bounds initial divergence by $C(2+N)$. MLSI at rate $\alpha$ bounds squared error by $2C(2+N)e^{-\alpha t}$. In $\R$ take $A=(1+\log(2C)/\log2)/\alpha$ and $B=2/\alpha$. Conversely, for any centered eigenmode $\LL O=-zO$, choose a state with $a=|\tr SO|>0$ by polarization. At $t=A\log(2+N)+B\log(1/\epsilon)$,
+\[
+ a e^{-t\Re z}\le\epsilon\|O\|.
+\]
+Divide the logarithmic inequality by $\log(1/\epsilon)$ and send $\epsilon\downarrow0$ at fixed volume. This gives $\Re z\ge1/B$ and in particular $\G$ with gap at least $\alpha/2$ under MLSI.
+
+\partproof{compression}{Two monotonicity statements by completing squares}
+Use eigenbases $|i\rangle,|j'\rangle$ of states $\rho,\sigma$ with weights $p_i,q_j$ and $u_{ij}=\langle i|j'\rangle$. For $0<t<1$ set $d_{ij}=tp_i+(1-t)q_j$. Omit terms of zero denominator. For a matrix $Y$ put $Y_{ji}=\langle j'|Y|i\rangle$ and
+\[
+ F_t(Y)=2\Re\tr\rho Y-t\tr\rho Y^\dagger Y-(1-t)\tr\sigma YY^\dagger .
+\]
+Each entry contributes $2p_i\Re(u_{ij}Y_{ji})-d_{ij}|Y_{ji}|^2$. Hence
+\begin{equation}\label{minimum}
+ Q_t=\max_Y F_t(Y)=\sum_{ij}\frac{p_i^2}{d_{ij}}|u_{ij}|^2,\qquad
+ Q_t-F_t(Y)=\sum_{ij}d_{ij}|Y_{ji}-(Y_t)_{ji}|^2
+\end{equation}
+with $(Y_t)_{ji}=p_i\overline{u_{ij}}/d_{ij}$.
+
+\key{Relative entropy}Assume $\operatorname{supp}\rho\subseteq\operatorname{supp}\sigma$. Then
+\[
+ L(t)=\sum_{ij}p_i(\log p_i-\log d_{ij})|u_{ij}|^2,\qquad
+ L'(t)=\frac{1-Q_t}{1-t},\qquad L(0)=D(\rho\Vert\sigma),\quad L(1)=0 .
+\]
+Terms with $p_i u_{ij}=0$ vanish identically. Integration gives $D=\int_0^1(Q_t-1)/(1-t)\dd t$. Thus $D$ is jointly convex, since $F_t$ is affine in the pair. The support condition is preserved by mixing and by channels, as it is equivalent to $\rho\le c\sigma$ for some finite $c$.
+
+For a channel $\Phi$ its adjoint $T$ satisfies $T(X)^\dagger T(X)\le T(X^\dagger X)$. Indeed $T(X)=V^\dagger(X\otimes1)V$ with $V$ the isometry stacking the Kraus operators, and $VV^\dagger\le1$. Thus $F_t(TX)$ is at least the output trial value at $X$. Maximizing and integrating proves data processing.
+
+\key{Weighted tests}For faithful inputs and outputs the bounded iteration on \jump{exchange}{page 7} gives $m_S(TX)\le m_{\Phi(S)}(X)$. The proof still works for different dimensions, since it alternates the maps between the two test spaces. For partial trace this says that restricting a state increases $m$ on retained tests.
+
+\hstage{A square-root path with bounded endpoints}
+Take faithful $\rho,\sigma$. We will reuse the optimizers $Y_t$ in \eqref{minimum} to approximate a square root. For $0\le s\le1$, write
+\[
+ D=s^2+(1-s)^2,\quad t(s)=s^2/D,\quad
+ t'(s)=2s(1-s)/D^2,\quad w(s)=2/(\pi D)\le2 .
+\]
+For $p,q>0$ put
+\[
+ a_{pq}(s)=\frac{2\sqrt p}{\pi\sqrt q}
+ \left(\arctan\frac{s\sqrt p-(1-s)\sqrt q}{s\sqrt p+(1-s)\sqrt q}+\frac\pi4\right).
+\]
+The denominator is positive throughout. At $0,1$ the values are $0,\sqrt{p/q}$. The derivative of the angle is $\sqrt{pq}/(s^2p+(1-s)^2q)$ by the quotient rule. Hence the matrix $P_s$ with mixed entries $a_{p_i q_j}(s)\overline{u_{ij}}$ satisfies
+\[
+ P_0=0,\qquad \sqrt\sigma P_1=\sqrt\rho,\qquad
+ P'_s=w(s)Y_{t(s)}.
+\]
+Only matrices in the original finite space occur. This formula will let us use the ordinary mean value theorem, even at very small eigenvalues.
+
+\partproof{deficitproof}{How much can a local test gain?}
+Let $x\subset F\subset B_0$, $y=F\setminus x$ and $z=B_0\setminus F$. Write $r=\rho_{xy}$ for the restriction of a faithful state. For a Hermitian contraction $X$ on $x$ we claim
+\[
+ m_r(X)-m_\rho(X)\le34\epsilon+\frac4{\epsilon^2} I_\rho(x:z\mid y)
+ \qquad (0<\epsilon\le1/2).
+\]
+Here $I_\rho=H(xy)+H(yz)-H(y)-H(xyz)$ and $H$ is von Neumann entropy. This quantity is nonnegative by applying data processing to $\rho$ and $\rho_x\otimes\rho_{yz}$ under tracing out $z$. Expanding the logarithm of a tensor product gives exactly the four terms above.
+
+\key{A reflection first}Assume $X^2=1$, set $\sigma=(\rho+X\rho X)/2$ and $\tau=\sigma_{xy}$. Both commute with $X$. The expectation of $\log\sigma$ agrees in $\rho,\sigma$ by cyclicity, and similarly after restriction. The $yz$ and $y$ marginals are unchanged. Hence
+\[
+ 0\le\Delta=D(\rho\Vert\sigma)-D(r\Vert\tau)
+     = I_\rho-I_\sigma\le I_\rho .
+\]
+
+\key{Comparing the two paths}Use $P_s,Y_t,L$ from the preceding page, and $p_s,y_t,l$ for the reduced pair. Include smaller tests by tensoring with $1_z$. Put
+\[
+ V_s=\sqrt\sigma(P_s-p_s),\qquad b_s=L(t(s))-l(t(s)).
+\]
+Then $V_0=0$, $b_0-b_1=\Delta$. The lifted $y_t$ gives exactly the reduced trial value. Hence the difference of the two maxima equals the optimizer gap \eqref{minimum} at $y_t$. Each coefficient $d_{ij}$ in the gap is at least $(1-t)q_j$. From the formula for $L'$ this gives
+\[
+ -b'_s\ge t'(s)\|\sqrt\sigma(Y_t-y_t)\|_2^2
+       \ge \tfrac12s(1-s)\|V'_s\|_2^2 .
+\]
+Also $\|\sqrt\sigma Y_t\|_2^2\le 1+Q_0\le3$. Indeed $p_i/d_{ij}\le\max(1,p_i/q_j)$, so the sum of $q_j(p_i/d_{ij})^2|u_{ij}|^2$ is bounded by the sums for $1$ and $p_i/q_j$. Also $\rho\le2\sigma$ gives
+\[
+ F_0(Y)\le 2\Re\tr\rho Y-\tfrac12\tr\rho YY^\dagger
+       =2-\tfrac12\tr\rho(Y-2)(Y-2)^\dagger\le2.
+\] The identical reduced estimate bounds $\|\sqrt\sigma y_t\|_2=\|\sqrt\tau y_t\|_2$. Hence $\|V'_s\|_2\le8$ everywhere.
+
+\key{Two short tails}The outer intervals of length $\epsilon$ cost at most $16\epsilon$. In the middle $2s(1-s)\ge\epsilon$, so for $v=\|V'_s\|_2$ we have $\epsilon v^2\le-4b'_s$. Using $2\epsilon v\le\epsilon^2+v^2$ gives $v\le\epsilon-2b'_s/\epsilon^2$. Integrate, or pair against the unit direction of $V_1$ and apply the mean value theorem. Thus $\|V_1\|_2\le17\epsilon+2\Delta/\epsilon^2$.
+
+\key{Return to the test}The map $\sqrt\tau A\mapsto\sqrt\sigma(A\otimes1_z)$ is an isometry by partial trace and intertwines $X$ on both sides. It sends $\sqrt r$ to $\sqrt\rho-V_1$. Replacing both unit vectors in $\br{\sqrt\rho}{X\sqrt\rho X}$ costs at most $2\|V_1\|_2$. Finally the deficit is a positive quadratic form, hence convex. In an eigenbasis any Hermitian contraction is an average of reflections by assigning independent signs of means equal to its eigenvalues. This proves the claim.
+
+\smallref{For $0<I_\rho\le1/8$ choose $\epsilon=I_\rho^{1/3}$ to get $38I_\rho^{1/3}$. At zero let $\epsilon$ tend to zero. Lean checks the entire argument in \texttt{Radical.recover} and \texttt{Marginals.local\_deficit}.}
+
+\partproof{purifications}{Purifications, channels and entropy identities}
+\key{Purify by a square root}Identify $\sum Y_{ij}|i\rangle|j\rangle$ with $Y$. Its norm is $\|Y\|_2$ and its two reductions are $YY^\dagger$ and $(Y^\dagger Y)^{\mathsf T}$. Thus every purification of $S$ is given by $\sqrt S$ followed by an isometry on the purifying support, by polar decomposition. Purify an extension and then discard the extra register. This realizes any extension by a channel on the reference of $\sqrt S$.
+
+\key{Fidelity}After enlarging the purifiers to the same size, the largest absolute inner product between purifications is
+\[
+ F(S,T)=\max_U|\tr\sqrt S\sqrt T\,U|=\|\sqrt S\sqrt T\|_1
+\]
+by the same singular value argument as on \jump{testproof}{the first page of this appendix}. A partial isometry between the relevant supports suffices. When the target space is larger, extend the matching to an isometry. A channel can only increase $F$ since a common isometry preserves inner products and discarding factors enlarges the choice of purifications.
+
+For unit vectors $v,w$ the difference of their rank-one projectors has trace zero, rank at most two and squared Hilbert--Schmidt norm $2(1-|\br vw|^2)$. Hence $P(S,T)=\sqrt{1-F(S,T)^2}$ is the minimum half trace distance of purifications. It satisfies the triangle inequality by fixing the middle purification and optimizing the other two separately. Trace norm contracts under a channel by duality and the isometry formula for the adjoint. In particular $\|S-T\|_1\le2P(S,T)$.
+
+\key{A useful square-root estimate}Let $H=\sqrt S-\sqrt T$ and $U=\operatorname{sgn} H$. Then
+\[
+ \|S-T\|_1\ge\tr U(\sqrt S H+H\sqrt T)
+   =\tr |H|(\sqrt S+\sqrt T)\ge\tr H^2 .
+\]
+The last step is diagonal in an eigenbasis of $H$, where the sum of the two nonnegative diagonal entries dominates their absolute difference. Thus $1-F\le\|\sqrt S-\sqrt T\|_2^2/2$, giving $P^2\le\|S-T\|_1$.
+
+\key{Kraus form}For a completely positive map $\Phi$, apply $\id\otimes\Phi$ to the rank-one projector of the unnormalized vector $\sum_i|i,i\rangle$. Decomposing the positive result as a sum of outer products of $\sum_i |i\rangle K_j|i\rangle$ gives $\Phi(|i\rangle\langle k|)=\sum_j K_j|i\rangle\langle k| K_j^\dagger$ by taking a block. Trace preservation is equivalent to $\sum_jK_j^\dagger K_j=1$.
+
+\key{Entropy bounds}Nonnegativity against the maximally mixed state gives $H(A)\le\log d_A$, and against the product of marginals gives subadditivity. Purification identifies the nonzero spectra of complementary reductions by singular values. Applying subadditivity to the complementary pair gives $|H(AB)-H(B)|\le H(A)$. Finally, pinching on $A$ costs a factor at most $d_A$ in positive order by Cauchy--Schwarz on the $d_A$ block vectors. Each diagonal block is at most the sum of all blocks on the diagonal. Hence $S_{AB}\le d_A\,1_A\otimes S_B$.

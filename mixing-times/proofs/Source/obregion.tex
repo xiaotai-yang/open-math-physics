@@ -1,0 +1,69 @@
+\section{Testing a local projection by exchanging a region}\label{sec:local}
+This section and the next give a way of multiplying small errors without assuming any control after conditioning on a rare quantum outcome. Here $W$ is a square of side comparable to $R$, possibly clipped, and $U$ is a larger square containing it. The comparison constants below can depend on the fixed size ratio of $W$ to $R$ but are independent of the size of $U$. There may be a single extra control qubit inside $W$. In its computational basis the Hamiltonian $D_U$ is diagonal in that qubit, with two ordinary bounded finite-range Hamiltonians as diagonal blocks, including an allowed scalar difference $O(R)$. All controlled terms are strictly inside $W$, where they can change $O(R)$ bonds. The Hamiltonian across $W:U\setminus W$ is the same in both blocks. All these bounds allow a bounded number of physical qubits per ordinary site. Use an arbitrarily large unused exterior if necessary.
+
+Write $D_W$ for the restriction including the control, $W'$ for an isolated copy, and
+\[
+          H=D_U+D_{W'},\qquad \psi_{W'}=e^{-D_{W'}/2}/\sqrt{Z_{W'}} .
+\]
+Take $S$ to exchange the \emph{entire} physical regions $W,W'$, including the control. This is an auxiliary operator. The physical sampler of the theorem always uses just the one-site proposals. On matrices let $K_S$ be the positive parent of the single CKG proposal $S$ for $H$, namely $-\cI\cL_S\cI^{-1}$ with $\cI(F)=\rho_H^{1/4}F\rho_H^{1/4}$. Denote by $K_{W,U}$ its compression under $Y\mapsto Y\otimes\psi_{W'}$. These maps act as the identity on unused exterior spaces when tensoring. Put $\tau_v(X)=e^{ivH}Xe^{-ivH}$ and $\theta(X)=e^{\ad_H/2}X$. The form of \cite[Section 6]{Sharp}, valid for any Hermitian proposal by the same frequency calculation, is
+\begin{equation}\label{eq:form}
+ K_S=\int_{\R^2} \frac{T_{z,u}^\dagger T_{z,u}}{\cosh(2\pi u)}\,dz\,du,
+\quad
+ T_{z,u}Y=J_{z,u}Y-Y\theta(J_{z,u}),\quad
+ J_{z,u}=\sqrt{\gamma(z)}\,\tau_u(A_{S,z}) .
+\end{equation}
+The operator adjoint is for the Hilbert--Schmidt norm. This form preserves taking adjoints since the parent does. The semigroup of the parent preserves positive matrices by the two positive sandwiches with $\rho_H^{\pm1/4}$ and complete positivity of the CKG evolution. Thus for orthogonal positive matrices $Y_1,Y_2$,
+\[
+                    \ip{Y_1}{K_{W,U}Y_2}\le0 .
+\]
+Apply the semigroup before compression to the corresponding orthogonal positive matrices with $\psi_{W'}$ appended, and differentiate at zero. The same applies with any unused exterior.
+
+\begin{lem}\label{lem:charge}
+Suppose a doubled projection $P$ satisfies $\|P\sqrt\omega\|_2\le\delta$ on every Gibbs state obtained by keeping the terms of $D_U$ internal to $W$ and its crossing terms and choosing arbitrary terms strictly outside $W$. For all amplitudes $Y$,
+\begin{equation}\label{eq:charge}
+        \|P Y\|_2\le C(\delta+e^{-R})\|Y\|_2+
+                              e^{C R}\|K_{W,U}Y\|_2 .
+\end{equation}
+The constants do not depend on $\delta$.
+\end{lem}
+\begin{proof}
+We check the input needed from the local free-energy argument of \cite[Appendix B]{Sharp}. It asserts here that for some $d<\infty$, a positive matrix $Y$ with $\|Y\|_2=1$ and
+$\ip{Y}{K_{W,U}Y}\le e^{-dR}$ is within $e^{-2R}$ of $\sqrt\omega$ for one of the extensions or a limit thereof. The proof there uses a bound on a regularized full exchange derived from separate Pauli gradients. We supply this bound directly for \eqref{eq:form} and verify the remaining hypotheses, including the control qubit.
+
+\sub{Only boundary terms change}
+The difference $SHS-H$ is a sum of terms of total norm $O(R)$, each an ordinary crossing term or its exchanged version. For small $|v|\le v_0$ its individual terms translated by $e^{v\ad_H}$ have norms at most a fixed multiple of their original norms. Indeed they are diagonal in both controls, so the usual factorial commutator bound applies in each fixed physical block. It follows by integrating the relative evolution of $SHS$ and $H$ that $\|e^{v\ad_H} S\|\le e^{CR}$ for such $v$. The same estimate with one commutator with $H$ follows after slightly shrinking $v_0$.
+
+Let $\mathcal Y=-\ad_H$ and take $A=f_T(\mathcal Y)S$, where $f_T$ is the indicator of $[-T,T]$ convolved with the standard normal density. For any prescribed $p$ take $T=C_p R$ large enough. Then
+\begin{equation}\label{eq:reg}
+                  \|A-S\|+\|\mathcal Y(A-S)\|\le e^{-pR}.
+\end{equation}
+Indeed $(1-f_T(x))(1+ix)/(2\cosh(v_0 x))$ and its derivative have $L^2$ norms $O(e^{-cT})$. The $L^1$ Fourier bound and the two imaginary translates of $S$ prove the estimate for both parts, or use the two numerators $1,ix$ separately.
+
+\sub{The mirror estimate}
+Put $Z=Y\otimes\psi_{W'}$. For $|v|\le1/2$, $j=0,1$, and $t\in\R$, set $F=\tau_t e^{v\mathcal Y}\mathcal Y^j A$. We have
+\begin{align}
+ \|F\|+\|\theta(F)\|&\le e^{C_pR},\nonumber\\
+ \|FZ-Z\theta(F)\|_2
+      &\le e^{C_p R+\pi|t|}\sqrt{\ip{Y}{K_{W,U}Y}} .\label{eq:mirror}
+\end{align}
+For the first bound use Fourier inversion of the shifted Gaussian convolution, at cost $e^{C(1+T)}$ in Fourier $L^1$. For the second write $\int\varphi(z-w)^2\,dz=1$ and define $h_z$ by
+\[
+ \int_\R h_z(s)e^{isw}\,ds
+              =\varphi(z-w)e^{-vw}(-w)^j f_T(-w).
+\]
+Then $F=\int h_z(s)\tau_{t+s}A_{S,z}\,ds\,dz$. Completing the square in the two Gaussians before integrating over the cutoff interval gives
+\[
+       |h_z(s)|\le C e^{C T-c\,\dist(z,[-T,T])^2-cs^2}.
+\]
+The factor $(-w)^j$ only introduces a linear factor after Fourier transform, absorbed by decreasing $c$. Cauchy--Schwarz with density $\gamma(z)/\cosh(2\pi(t+s))$ now gives \eqref{eq:mirror}. These estimates apply to adjoints as well, by reversing translation signs where needed and using $A=A^\dagger$.
+
+\sub{Using the variational estimate}
+Equations \eqref{eq:reg}--\eqref{eq:mirror} are the full-exchange estimates of \cite[Appendix B, exchange with an isolated copy]{Sharp}, with no additive error in the second estimate. To spell out the other requirements, the crossing terms admit a tensor decomposition of total product norm $O(R)$ with bounded-size interior letters. These letters commute with the control, and still have ordinary short imaginary-time bounds under $D_W$ by taking the two diagonal blocks. Thus the domination and moment estimates for the entropy minimizer there apply. The dimension and norm estimates are $\log\dim\cH_W=O(R^2)$ and $\|D_W\|\le C R^2$ after an irrelevant common scalar is removed. The rest of that argument uses only these bounds and \eqref{eq:reg}--\eqref{eq:mirror}. In particular, the positive input controls the logarithmic commutator for the exchange, giving small relative entropy to the minimizer at its own fixed exterior marginal. This proves the asserted positive-matrix conclusion uniformly in the size of the exterior. This application uses no assumption about the gap for a square containing a control.
+
+For general $Y$, split into Hermitian real and imaginary parts and then into positive and negative parts. Each piece has norm at most $\|Y\|_2$ and energy at most $\ip{Y}{K_{W,U}Y}$ by the off-diagonal sign established above. On a piece of sufficiently small energy relative to its squared norm use the positive-matrix conclusion, and otherwise pay its norm using $e^{dR/2}\sqrt{\ip{Y}{K_{W,U}Y}}$. Sum the four estimates and use
+\[
+ e^{dR/2}\sqrt{\ip{Y}{K_{W,U}Y}}
+        \le e^{-R}\|Y\|_2+e^{(d+1)R}\|K_{W,U}Y\|_2.
+\]
+This proves \eqref{eq:charge}.
+\end{proof}

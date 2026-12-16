@@ -1,12 +1,12 @@
 ---
 name: Research question or correction
 about: Identify a specific step, propose a new question or report a possible gap.
-title: "[P0X] "
+title: "[Collection] "
 ---
 
 ## Problem and claim
 
-Give the problem ID, a link or a precise new question.
+Give the collection, table row or model, and a link to the relevant proof.
 
 ## Observation
 

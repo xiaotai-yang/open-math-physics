@@ -1,0 +1,25 @@
+\pg{physical}{Checks on four physical spins}{These tests exercise the normalization and local identities in the proofs. They do not test a thermodynamic limit. The code and numerical output are in the source archive.}
+\sub{Independent evaluations of the generator}
+In \texttt{checks/physical\_sampler.py}, evaluate the common filter integral $b_{xy}$ of the \hyperlink{energy}{positive form} by quadrature and by completing the square. With $m=(x+y)/2$ and $\Phi$ the standard normal cumulative distribution function, the latter expression is
+\[
+ b_{xy}=e^{-(x-y)^2/8}
+       [\Phi(-1/2-m)+e^{-m}\Phi(m-1/2)].
+\]
+In an energy eigenbasis form the observable generator directly, including the coherent correction. Compare its similarity transform to the symmetric expression for $K$. For a random complex test matrix compare this quadratic form with a separate sum of integrated squared residuals. Check the zero mode, stationarity, unitality, Hermiticity of $K$, and positivity of the first excited eigenvalue.
+
+On an open $2\times2$ square the dimensionless parameters are $\beta J=1.3$, $\beta u=0.085$ for XXZ and $\beta J=1.2$, $\beta h=0.21$ for the field model. For isotropic exchange use $\beta=1.6$ and $(1,-0.65,0.4,-0.87)$ on the edges $(01,02,13,23)$ in row order.
+\par{\sffamily\small\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{Xrr}
+\rowcolor{ink}\textcolor{white}{\textbf{Interaction}}&\textcolor{white}{\textbf{Sampler gap}}&\textcolor{white}{\textbf{Largest residual}}\\
+Easy-axis exchange&0.0247820&$3.38\times10^{-15}$\\
+\rowcolor{grey}Transverse field&0.0403261&$8.18\times10^{-15}$\\
+Mixed-sign exchange&1.6501515&$5.31\times10^{-15}$\\
+\bottomrule\end{tabularx}}\par
+\sub{One triangle between two dimers}
+For a local check take two dimers $A,B$, total spin $\mathbf T_A$ on the first and one spin $\mathbf S_{B,1}$ on the second. The energy up to a constant is
+\[
+ \beta J (q_A+q_B)+b\left(\mathbf T_A\cdot\mathbf S_{B,1}-T_A^z-T_B^z\right),
+ \qquad b=4\log(1+\sqrt2).
+\]
+Here $q$ has entries $0,0,1,2$ in singlet and triplet order $s,t_+,t_0,t_-$. Compare the exact measured label law $\mu$ to the normalized weights $\mu_0\propto\exp[b(\eta_A+\eta_B-\eta_A\eta_B/2)]$. The maximum absolute log ratio was $0.6542,0.3447,0.1724,0.0856,0.0426$ at $\beta J=8,16,32,64,128$. This finite fragment tests the local energy and the triplet-lowering identity. It has no periodic bulk transition.
+\fn{The exact integer check in \texttt{check\_two\_strengths.py} separately verifies all 16 matrix elements of the two-cell singlet calculation used in the chiral draft. This verifies only that algebraic step.}

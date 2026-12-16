@@ -1,0 +1,130 @@
+\chapterproof{plane}{From robust clustering to boundary insensitivity}{Planar converse \enspace/\enspace Spatial estimates}
+Write $\rho=\rho_D$ and $\nu=\rho_{D+V}$, where $V$ acts off $I[r]$, possibly on a bath, and $\diam I\le ar$. We prove $\Q$ assuming $\C$. Here and below neighborhoods are clipped to the sample. Two estimates work in any fixed dimension. The exchange between them uses $d=2$.
+
+\key{Recovery input}We use \jump{recovery}{Appendix J}, following [B, Lemma 6]. If a full layer $T$ separates ends $A,C$ at distance $h$, a channel $T\to TC$ recovers the Gibbs state from its $AT$ marginal to trace error $\le C_1(1+g)^{C_2}e^{-ch}$. Here $g$ is the original interaction norm summed across $A\mid TC$. Each end may contain extra systems and arbitrary internal terms. The same statement holds with the ends exchanged, with the corresponding crossing norm. The absence of a factor depending on the size or strength of the changed exterior matters.
+
+\hstage{Mean agreement on fixed patches}
+For every fixed $\ell$, setting $G=I[\lfloor r/2\rfloor]$ and $B_\ell(x)=\{x\}[\ell]$, we have
+\begin{equation}\label{mean}
+ \sum_{x\in G}\delta_x\le C_{\ell,a}r^{d-1/2},\qquad
+          \delta_x=\|\nu_{B_\ell(x)}-\rho_{B_\ell(x)}\|_1.
+\end{equation}
+Here are the two estimates behind \eqref{mean}. Absorb the temperature into $D$ and let $R$ bound the interaction range.
+
+\key{An input with the right marginal}Take $U=I[s]$ with $5r/8\le s\le3r/4$, so $U$ contains the patches for large $r$. Every crossing term meets $I[s+R]\setminus I[s]$. Choose candidate radii spaced $R+1$ apart. Their outer layers are disjoint in $I[r]$, which has $O_a(r^d)$ sites. The incident bound gives a candidate with total crossing norm $g\le C_a r^{d-1}$.
+
+Delete the crossings in both Hamiltonians. The new states factor across the cut with the same interior Gibbs state $\pi_U$. Write $\pi_{\rm out}$ for the exterior factor of the original system after deletion. By the \jump{testproof}{Gibbs identities}, changing a reference Hamiltonian by norm $g$ changes relative entropy to it by at most $2g$. Apply this to $\nu$, trace out the exterior and use \jump{compression}{data processing} to get $D(\nu_U\Vert\pi_U)\le2g$. Restore the original crossings to conclude
+\[
+ \sigma=\nu_U\otimes\pi_{\rm out},\qquad
+                  D(\sigma\Vert\rho)\le4g .
+\]
+
+\key{A finite difference estimate}Choose Hermitian contractions $A_x$ attaining $\delta_x$ with positive sign. Put $A=\sum_x A_x$, $\rho_t=\rho_{D-tA}$. Each site lies in at most $(2\ell+1)^d$ patches. For $0\le t\le t_\ell$ with fixed $t_\ell>0$, robust clustering gives $\Var_{\rho_t}A\le W=C_{\ell,a}r^d$. For each center, sum the covariances by distance, bounding the finitely many overlaps by two.
+
+For a step $h>0$ put $S=\rho_{t+h}$, $T=\rho_t$ and $m=\tr(S-T)A$. The two Gibbs divergences sum to $hm$, so $m\ge0$. In the first \jump{testproof}{Pinsker estimate} keep both second moments of $B=A-\tr TA$. Then
+\[
+ m^2\le\tfrac23D(S\Vert T)\tr(S+2T)B^2\le2hm(W+m^2).
+\]
+If $8h\|A\|\le1$, then $4hm\le1$ and $m\le4hW$. Subdivide the interval and sum. Since $D(\sigma\Vert\rho_t),D(\rho_t\Vert\rho)\ge0$, cancellation of the partition functions gives
+\[
+ \sum_x\delta_x=\tr(\sigma-\rho)A
+ \le D(\sigma\Vert\rho)/t+\tr(\rho_t-\rho)A\le4g/t+4tW .
+\]
+Take $t=r^{-1/2}$ for large $r$. This proves \eqref{mean} in every fixed dimension.
+
+\smallref{Lean proves this estimate in \texttt{Robust.average}. The next step in the plane is to reduce the linear cost to $o(r)$ while preserving the marginal on a smaller shell.}
+
+\partproof{cut}{Choosing the boundary by minimization}
+Fix a desired error $\tau>0$ per interior Pauli test. By \eqref{productbound} and \eqref{cmi}, choose $\eta>0$ so exchange works with both product errors $\le\eta^2$ and both conditional informations $\le\eta^3$. We will allow an arbitrarily small fraction of $r$ exceptional sites.
+
+\key{Overlapping squares}Put $h=2R+1$, $K=4(4+h)$, $n=\lfloor r/K\rfloor$. Sweep the sets $S_j=I[4n+hj]$ for $0\le j\le n$, writing $S=S_j$ and $W=S_{j+1}$ for one step. Choose a fixed $w\ge\max(1,R)$ and take $n\ge w$. For every lattice center $z$ within $(5+h)n$ of $I$, including centers outside the sample, let $B_z$ be its clipped radius-$2w$ square. Thus $B_z\subset I[r]$. For a retained region $U$ put
+\[
+ \Phi(U)=\frac{1}{(2w+1)^2}
+ \sum_{z,\ \omega=\rho,\nu} I_\omega(U\cap B_z:U\setminus B_z).
+\]
+This is nonnegative and increases under inclusion by strong subadditivity. There are $O_a(r^2)$ centers. Each summand is $O_R(w)$, even with a bath. Indeed it is at most the mutual information of the full block with everything else. Replacing the joint state by the product of its marginals gains this information in entropy. By Gibbs minimality this gain is at most the energy increase, bounded by twice the crossing norm. Only a rim of width $R$ in the square contributes. Hence $\Phi(S_n)\le C_a r^2/w$.
+
+\key{A deletion pays for its own information}For $x\in U\subseteq S_n$ write $X_x=U\cap B_R(x)$, $F_x=U\cap B_{3w}(x)$, with $B_t(x)$ a radius-$t$ square. For either state,
+\begin{equation}\label{cutcmi}
+ I_\omega(X_x:U\setminus F_x\mid F_x\setminus X_x)
+ \le \Phi(U)-\Phi(U\setminus X_x).
+\end{equation}
+Indeed each of the $(2w+1)^2$ centers within $w$ of $x$ has $X_x\subseteq U\cap B_z\subseteq F_x$. Its summand drops by precisely the left side with $F_x$ replaced by $U\cap B_z$, which only increases the loss. All other drops are nonnegative.
+
+\input{cut-fig}
+\key{A single finite minimum}Take $\theta>0$ small, $w$ large and then $r$ large so both $\Phi(S_n)$ and the sum in \eqref{mean} are $\le\theta r^2$ for the fixed patch radius chosen on the next page. Summing increments, one step $S\subset W$ has
+\[
+ |W\setminus S|\le C_a r,\qquad
+ \Phi(W)-\Phi(S)+\sum_{x\in W\setminus S}\delta_x\le C_a\theta r .
+\]
+For example minimize the sum of the two quantities after dividing the second by $\theta$. Choose $S\subseteq U\subseteq W$ minimizing $\Phi(U)+\lambda |W\setminus U|$ with $\lambda=\eta^3/h^2$. Comparison with $W$ bounds omissions by $C_a\theta r/\lambda$. Mark their $R$-neighborhood exceptional. Every other crossing has an interior site $x$ within $R$ of $W^c$, so $X_x$ misses $S$. Comparison with $U\setminus X_x$ bounds \eqref{cutcmi} by $\lambda|X_x|\le\eta^3$. Also mark layer sites with $\delta_x>\eta^2/6$. Both exceptional counts can be made arbitrarily small compared with $r$.
+
+\smallref{Here $I_\omega(A:B)=H_\omega(A)+H_\omega(B)-H_\omega(A\cup B)$. The conditional information in \eqref{cutcmi} is $H(F_x)-H(F_x\setminus X_x)-H(U)+H(U\setminus X_x)$. See \texttt{Potential.select} and \texttt{Potential.width} in Lean.}
+
+\partproof{pieces}{Separating pieces of the boundary}
+Let $D$ be the retained, nonexceptional sites in $W\setminus S$. We will cover all but a prescribed fraction of $D$ by disjoint pieces $P\subseteq U$. Covering $x$ means containing $F_x$. Each piece has scale $l$ and a site $x\in P\cap D$. We require $|P|,\diam P\le A l$ and distance $>bl$ to every later piece.
+
+\key{Why these conditions suffice}Put $s=bl$ and take the collar $T=P[2s]\setminus P[s]$. Use \eqref{mean} with a fixed radius $\ell\ge(A+2b)l$ for every scale, so the patch around $x$ contains $P[2s]$. For either state $\omega$ and the union $Y$ of later pieces,
+\begin{equation}\label{pieces}
+ \|\omega_{PY}-\nu_P\otimes\omega_Y\|_1
+ \le C4^{|P|}|P||T|e^{-cs}+3\delta_x+C'(1+s)^{C'}e^{-c's}.
+\end{equation}
+First compare $\rho_{PT}$ to $\rho_P\otimes\rho_T$. Expand a joint contraction in Pauli words on $P$. The $4^{|P|}$ operator coefficients on $T$ are contractions, by normalized partial trace after multiplication by a Pauli word. Covariance decay bounds each term. Passing to $\omega$ costs $\delta_x$ each on the joint test and its reset, and replacing $\rho_P$ by $\nu_P$ costs another $\delta_x$. Finally recover the exterior from $T$ as on \jump{plane}{page 10}. This preserves a product with $P$ and costs twice the recovery error, since we also compare the exterior marginals. Taking $b$ large depending on $A$ and then $l\ge l_0$ large gives $\eta^2$.
+
+\key{Linear local count}Write $W=I[t+h]$, $S=I[t]$. Any radius-$l$ square with $2l\le t$ meets $W\setminus S$ in at most $4(4l+1)h$ sites. For each choose a witness in $I$ within $t+h$ and sign each coordinate toward it. For each sign pair, group by the difference of the signed coordinates. On one such diagonal two points cannot differ by $h$ or more. Moving that far toward the first witness in both coordinates puts the second point within $t$ of the witness, since the displacement is at most $2l$. Thus the union of $F_x$ over sites in a square has size and diameter at most $Al$ for a fixed $A=A(w,R)$.
+
+\input{pieces-fig}
+\key{Covering by shifted squares}Induct on the number of scales. With no scales miss a fraction $p=1$. Suppose smaller scales up to $L$ miss at most $p$ of any input. Choose $l\gg bL+w$, $l\ge l_0,3w$, and put $m=bL+6w$, $q=(b+6)l$. Center radius-$l$ squares at one translate of $q\mathbb Z^2$. In each occupied square take the union of the $F_x$ for its sites in $D$. Recurse outside the enlarged radius-$l+m$ squares, placing smaller pieces first. The margins give the required separations. Averaging the translate, the uncovered fraction is at most
+\[
+ \frac{(2l+2m+1)^2-(2l+1)^2}{q^2}
+ +p\left(1-\frac{(2l+2m+1)^2}{q^2}\right)
+ \le p\left(1-\frac1{2(b+6)^2}\right)
+\]
+for large enough $l$. Each site sees exactly $(2l+1)^2$ of the $q^2$ shifts in the small squares, and likewise for enlarged squares. Fix enough scales, then take $r$ large so $2l\le t$ on all of them.
+
+\key{Total error}Include missed sites among the exceptions $Z$. The interior crossing sites $V$ satisfy $|V|\le C_a r+|Z|$. Pauli expansion and the incident bound give error $\le 2J(4^{h^2}\tau |V|+2|Z|)$ in \texttt{Screen.criterion}. Choose $\tau$ and $|Z|/r$ small, then $\eta,\theta,w,A,b$, the scales, $\ell$ and finally $r$.
+
+\partproof{cutoff}{Turning a sublinear cost into joint agreement}
+\key{What the exchange achieves}Apply both channels separately to the interiors of $\nu\otimes\rho$. The two interior entropies are interchanged, the exteriors stay fixed, and mutual information across the cut cannot increase. The sum of entropies therefore cannot decrease. Energies cancel except at the crossings. As in the first swap estimate, relative entropy to the original product is bounded by the crossing error. Retain the second interior. Since $I[4n]\subseteq U$ and the tolerance is arbitrary,
+\[
+      D(\nu_T\Vert\rho_T)=o(r),\qquad
+      S=I[4n],\quad T=S\setminus I[3n],\quad n=\lfloor r/K\rfloor .
+\]
+
+\key{A bounded score}Put $\tau=(\nu+\rho)/2$, $\Delta=(\nu-\rho)/2$. Add a fair flag $Z=\pm1$ choosing $\nu,\rho$ by balancing exterior partition functions with scalar shifts. Write $\langle\cdot\rangle$ for this joint state. Solve $\{\tau_T,F_T\}/2=\Delta_T$ by dividing entries by the positive half sums of eigenvalues. In each eigenvector of $F_T$, $-\tau_T\le\Delta_T\le\tau_T$ gives $|F_T|\le1$. The equation minimizes $\langle(Z-Y)^2\rangle$ over Hermitian $Y$ on $T$.
+
+Recover $S$ from $T$ while retaining the flag, with trace error $\epsilon\le C_a e^{-c_a r}$ by \jump{recovery}{Appendix J}. For any Hermitian contraction $O$ on $S$, pull back $F_T+tO$ through the channel. By minimality and operator Schwarz, for $|t|\le1$,
+\[
+ \langle(Z-F_T)^2\rangle
+ \le\langle(Z-F_T-tO)^2\rangle+9\epsilon .
+\]
+Indeed the squared loss is bounded by $9$. Taking $t$ half of $\Re\langle(Z-F_T)O\rangle$ gives $|\Re\langle(Z-F_T)O\rangle|\le4\sqrt\epsilon$. By trace duality $\rho_S$ differs from $\{\tau_S,1-F_T\}/2$ by at most $4\sqrt\epsilon$ in trace norm.
+
+\key{One effect on the shell}For $k>0$ let $\delta=e^{-k}$ and define
+\[
+ P=\delta(1+\delta-F_T)^{-1},\qquad 0\le P\le1,\qquad
+                 (1-F_T)P=\delta(1-P).
+\]
+Write $\rho(X)=\tr\rho X$ and likewise for $\nu,\tau$. The exact score equation on $T$ gives $q=\rho(P)=\delta\tau(1-P)\le\delta$. For a Hermitian contraction $O$ on $I$, use the joint estimate on $OP$. It commutes with the score. Thus
+\[
+ |\rho(OP)-\delta\tau(O(1-P))|\le4\sqrt\epsilon .
+\]
+Put $p=\nu(P)$ and let $u$ bound $|\rho(OP)-\rho(O)q|$. Subtract $\rho(O)q$ and divide by $\delta$. Since $|\tau(OP)|\le\tau(P)$ and $2\tau(P)=p+q$,
+\begin{equation}\label{raretransfer}
+ |\nu(O)-\rho(O)|\le 2\big((u+4\sqrt\epsilon)/\delta+p+\delta\big).
+\end{equation}
+
+\key{Why the new state also gives small weight}Write $D_T=D(\nu_T\Vert\rho_T)$. If $p>0$, use $Y=P/(t+\delta/p)$ in \eqref{minimum} for this pair. Since $P^2\le P$, the trial value is at least $p/(t+\delta/p)$. The identity test gives $1$. Taking their convex combination with weights $1-t,t$ and integrating as in \jump{compression}{Appendix T} gives
+\[
+ D_T\ge p\log(1+p/\delta)-1\ge pk-2 .
+\]
+The last step uses $p\log p\ge-1$. This bound holds also at $p=0$, and with $D_T$ replaced by $D(\sigma\Vert\rho)$ for \emph{any} extension $\sigma_T=\nu_T$.
+
+\key{Choice of scale}Ordinary clustering at $\rho$ makes $u+4\sqrt\epsilon\le C_a e^{-c_a r}$, absorbing polynomial factors. Choose $k=c_a r/2$ in \eqref{raretransfer} and take the supremum over $O$. We obtain
+\[
+ \|\nu_I-\rho_I\|_1\le C'_a e^{-c'_a r}
+                  + C'_a\,\frac{D_T+2}{r}=o(1).
+\]
+The one-radius criterion gives $\B$. This last step works in any fixed dimension. The planar input is the exchange cost $o(r)$. The general surface estimate $o(r^{d-1})$ would be insufficient for $d\ge3$.
+
+\smallref{In the Lean namespace \texttt{Gibbs.Separation}, see \texttt{rare\_linear}, \texttt{shell} and \texttt{Sublinear.boundary}. The last theorem assumes ordinary clustering and the existence of the low-cost extensions.}

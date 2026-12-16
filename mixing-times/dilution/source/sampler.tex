@@ -1,0 +1,30 @@
+\pg{sampler}{Exact CKG dynamics and mixing}{A gap measures the slowest exponential mode. Mixing tests the worst initial state. All three model classes use the same physical convention.}
+\sub{Dynamics and normalization}
+For $N$ qubits put $D=\beta H$ and $\rho=e^{-D}/\Tr e^{-D}$ at inverse temperature $\beta>0$. The exact Chen--Kastoryano--Gily\'en (CKG) sampler has unique stationary state $\rho$. Each Pauli $X,Y,Z$ at every site is attempted at unit rate. Dividing the generator by $N$ would multiply times by $N$.
+For each proposal $P$, write $P=\sum_\nu P_\nu$ with $[\beta H,P_\nu]=\nu P_\nu$. The Gaussian filter has physical frequency width $1/\beta$. In dimensionless frequency units,
+\[
+ A_\omega=(2\pi)^{-1/4}\sum_\nu e^{-(\omega-\nu)^2/4}P_\nu,\qquad
+ \gamma(\omega)=e^{-\max\{\omega+1/2,0\}}.
+\]
+This is shifted Metropolis acceptance. For each $P$ define
+\[
+ G_P=\int_{\mathbb R}\gamma(\omega) A_\omega^\dagger A_\omega\,d\omega,\qquad
+ B_P=\frac{i}{2}\tanh\!\left(\frac{[\beta H,\,\cdot\,]}4\right)G_P.
+\]
+The function of the commutator acts on each energy-difference component. On observables $F$ the generator and its channel on states are
+\[
+ \mathcal L(F)=\sum_P\!\left(i[B_P,F]+\int_{\mathbb R}\gamma(\omega) A_\omega^\dagger F A_\omega\,d\omega
+   -\frac12\{G_P,F\}\right),\qquad \Phi_t=e^{t\mathcal L^*}.
+\]
+\sub{Gap and worst-case trace mixing}
+The sampler gap $\lambda$ is the smallest positive eigenvalue of $-\mathcal L$, self-adjoint under $\langle F,G\rangle_\rho=\Tr(\sqrt\rho F^\dagger\sqrt\rho G)$. The Hamiltonian excitation gap is a different quantity. A uniform sampler gap means $\inf\lambda>0$ over the family.
+\[
+ t_{\mathrm{mix}}(\epsilon)=\inf\left\{t\ge0:\sup_\sigma\tfrac12\|\Phi_t(\sigma)-\rho\|_1\le\epsilon\right\}.
+\]
+\strong{Rapid mixing} means $t_{\mathrm{mix}}(\epsilon)\le C\log(2+N)+C'\log(1/\epsilon)$ for every $0<\epsilon<1/2$. The trace norm is $\|F\|_1=\Tr\sqrt{F^\dagger F}$. Diamond mixing optimizes also over entangled inputs with an idle memory, comparing the output to Gibbs replacement with that memory unchanged.
+
+\sub{Geometric assumptions and units}
+Unless specified, use an open square or cube with $N=L^d$ qubits, $d=2,3$. Write $D=\beta H=\sum_X D_X$, where $\operatorname{diam}_\infty X\le R$, $\sup_x\sum_{X\ni x}\|D_X\|\le J$ and $R,J$ are fixed. Use $\mathbf S=(X,Y,Z)/2$. Constants in asymptotic bounds can depend on all fixed microscopic parameters. Logarithms are natural. High probability means probability tending to one as $L\to\infty$ over the couplings. Each sample has its own worst-case initial state.
+
+\call{Write $t_L=\tm$. KMS contraction gives $t_L\le C N/\lambda$ since $\log(1/\lambda_{\min}(\rho))=O(N)$. A Hermitian gap observable of norm one has zero equilibrium mean. Starting in a state attaining its norm yields $t_L\ge(\log 2)/\lambda$.}
+\fn{The normalization follows \href{https://arxiv.org/abs/2311.09207}{Chen, Kastoryano and Gily\'en}. We suppress the proposal index of $A_{P,\omega}$ when it is clear. Constants are independent of size for fixed local bounds unless otherwise specified.}

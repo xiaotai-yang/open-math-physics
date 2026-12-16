@@ -1,0 +1,121 @@
+\chapterproof{lift}{The same evolution in two coordinates}{Complete MLSI \enspace/\enspace Entropy decay}
+For one seed $j$ at $x_j$ write $V=J_u$, $A=L_P$ and $\LL=\LL_P$ as in \jump{sampler}{Appendix I}. The vectors $v(X)=X\psi$ span matrix space since $\psi=\sqrt{\rho_D}$ is invertible. Define $Z_j v(X)=-v(\LL X)$. With $L_F,R_F$ denoting left and right multiplication,
+\[
+ \row V v(X)=v([V,X]),\qquad
+ Z_j=L_{A^\dagger}+R_{A^\dagger}-\int L_{V^\dagger}R_{\theta(V)}\dd u .
+\]
+Both formulas follow by applying them to $X\psi$, using $V\psi=\psi\theta(V)$ and $A\psi=\psi A^\dagger$. The product rule
+\[
+      (\LL F)X+F(\LL X)-\LL(FX)=\int [V^\dagger,F][V,X]\dd u
+\]
+follows by expansion since $A+A^\dagger=\int V^\dagger V\dd u$. Apply it first to $F,X$ and then to $F^\dagger,X$ under the stationary expectation $\tr\rho_D(\cdot)$. Since $\br{v(F)}{v(X)}=\tr\rho_D F^\dagger X$ this gives
+\begin{align*}
+ Z_j L_F+L_{\LL F}&=L_F Z_j+\int L_{[V^\dagger,F]}\row V\dd u,\\
+ Z_j+Z_j^\dagger&=\int \row V^\dagger\row V\dd u,\qquad
+                          Z_j\psi=Z_j^\dagger\psi=0.
+\end{align*}
+The first identity and $[\row V^\dagger,L_F]=L_{[V^\dagger,F]}$ now show that the adjoint of
+\begin{equation}\label{liftdef}
+       \int \row V\mu\row V^\dagger\dd u-Z_j^\dagger\mu-\mu Z_j
+\end{equation}
+sends $L_F$ to $L_{\LL F}$. Thus the sum is a Lindblad evolution fixing the vector state of $\psi$ and inducing the exact sampler on the physical row, also with idle memory. Locality follows from \jump{parentloc}{page 41} and $\theta(V)=J_{-u-1}^\dagger$.
+
+\smallref{Lean checks the product rule in \texttt{Lift.rule}. The finite factors from the Gram matrix of the scalar filters give the same integrals by \texttt{Synthesis.Frame.polar}. See \texttt{Synthesis.trajectory} for the evolution.}
+
+\key{Amplitudes}Start the doubled state on spins, their copy and memory with the purification $\sqrt{S_0}$, tracing out only extra column labels. At each time purify the evolved doubled state with any new column labels, calling the amplitude $Y_t$. Its row state is $S_t$. Adjoin $\varphi$ and conjugate by $W^\dagger$. In product coordinates the jumps and drifts are
+\[
+              R_{ju}=W^\dagger\row V W,\qquad
+              U_j=W^\dagger Z_j^\dagger W .
+\]
+They kill the vacuum, are rapidly localized and preserve the embedded subspace.
+
+\key{Counting failures}Compress $p_i$ to $L_i=\langle\varphi|Wp_iW^\dagger|\varphi\rangle$. Then $L_i\psi=0$ and $\eng_t=\sum_i\tr\mu_t L_i$, with identities on memory implicit. Write $B_{ju}=\row V$. The drift identity gives the entire derivative at site $i$ as the expectation of
+\[
+   D_i=\sum_j\left(\int B_{ju}^\dagger[L_i,B_{ju}]\dd u+[Z_j^\dagger,L_i]\right).
+\]
+This operator is Hermitian and kills $\psi$. It is rapidly localized at $i$. At positive separation, truncate both factors at a fifth of that distance. They commute, so the norm decays faster than any power of the distance. Moving the second center to $i$ costs a polynomial in each higher moment. For the error at radius $r$, choose the better of zero and the order-$2p$ approximant. Now $\min(a,b r^{-2p})\le\sqrt{ab}\,r^{-p}$ gives order $p$ with summable decay in $j$ and $u$.
+
+Apply the Hermitian estimate of \jump{annihilate}{page 64} to $D_i$ and sum. Then $\dot{\eng}\le C\sum_i e(i)\le C'\eng$, giving \eqref{grow} for every $t\ge0$.
+
+\smallref{Lean checks the spatial estimate in \texttt{DecaySpace.uniform} and the growth bound with arbitrary memory in \texttt{Grow.uniform}.}
+
+\partproof{derivative}{Entropy production and a quadratic form}
+In either coordinate system denote the instantaneous amplitude by $Y$, its row state by $S>0$, and its entropy by $F$. Use jumps and drifts $(B_{ju},A_j)=(\row V,Z_j^\dagger)$ or $(R_{ju},U_j)$. Let $t_j$ be the contribution of seed $j$ to $-\dot F$. Write $g_i=e(i)+\epsilon$ and $v_{ij}=1+d_{ix_j}$.
+
+\key{One identity}Write $Z=B_{ju}Y$, $E=B_{ju}\grad(Y)-H_i Z$ and $M_S=\tfrac12\log L_S$. For each jump,
+\begin{align*}
+ 2\real\br Z{B_{ju}\grad(Y)-(M_S-L_m)Z}
+ &=2\sqr{N_i Z}^2+\tr ZZ^\dagger(\log\Sigma_i-\log S)\\
+ &\qquad-2\sqr Z^2+2\real\br Z E .
+\end{align*}
+Indeed $H_i=h_i-L_m$ cancels the field, and $h_i-M_S=N_i^2-1+M_i-M_S$. The row derivative consists of gains $ZZ^\dagger$ and losses $(A_jY)Y^\dagger$ and their adjoints. Thus $-\dot F$ contains the drift $4\sum_j\real\br{A_jY}{\grad(Y)}$. Its skew part costs $C\eng$ by \eqref{skew}. Replacing $A_j+A_j^\dagger$ by $\int B_{ju}^\dagger B_{ju}\dd u$ leaves exactly the sum of the left sides.
+
+The last line costs at most $3\sqr Z^2+\sqr E^2$ per jump. By \eqref{ann} and \eqref{first} this is at most $Ce^{-c|u|}v_{ij}^{2h}g_i$ for a fixed $h$. The skew cost at seed $j$ is $\le Cg_{x_j}$. Thus, writing $D_{ij}=\int\sqr{N_i B_{ju}Y}^2\dd u$, we get
+\begin{align}
+ t_j &=2D_{ij}+\int\tr ZZ^\dagger(\log\Sigma_i-\log S)\dd u
+       +O(v_{ij}^{2h}g_i+g_{x_j}),\label{prodweight}\\
+ \sum_j D_{x_jj}&\le-\dot F/2+C(\eng+|\Lambda|\epsilon).\label{weight}
+\end{align}
+The second line takes $i=x_j$ and drops a nonnegative term since $\Sigma_i\ge S$.
+
+\key{Make the seed rates nonnegative}A single $t_j$ can have either sign. The centered case of \eqref{prodweight} gives $P_j=t_j+C_1g_{x_j}\ge0$ with a fixed $C_1$. Taking $C_1$ large enough to cover both errors at the center, the same equation at any $i$ gives
+\[
+ D_{ij}\le v_{ij}^{2h}(P_j+C_1g_i),\qquad
+       \sum_j P_j\le-\dot F+C(\eng+|\Lambda|\epsilon).
+\]
+This form lets us sum the expansion on the next page directly.
+
+\smallref{Lean checks the physical rate in \texttt{Flux.total} and the identity in \texttt{Flux.identity}. For physical coordinates with $i=x_j$, \texttt{Weighted.Constants.physical} proves both inequalities with uniform constants.}
+
+\key{One metric for both estimates}For positive definite $D_1,S$ put $Q_t=(1-t)L_{D_1}+t R_S$ and retain the resolvents of \jump{loewner}{page 65}. Then
+\begin{equation}\label{metric}
+ \qform_{D_1,S}(A)=\int_0^1\br A{Q_t^{-1}A}\dd t
+           =\br A{\Phi_{D_1,S}(A)}
+           =\int_0^1\tr A^\dagger R_{D_1}(t)A R_S(t)\dd t.
+\end{equation}
+Indeed at levels $d,s$ the first integrand has multiplier $((1-t)d+ts)^{-1}$, with integral the same divided logarithm. The first formula shows that increasing either denominator decreases the form, by order reversal under inversion. Write $\qform_L=\qform_{L,L}$. For $T=Y^\dagger Y$, $S=YY^\dagger$, singular value decomposition gives
+\begin{equation}\label{scalarweight}
+ \qform_{D_1,S}(Z Y^\dagger)=\br Z{\kappa(L_{D_1}^{-1}R_T)Z},
+ \qquad \kappa(t)=\frac{t\log t}{t-1},\quad 0\le\kappa(t)-\log(1+t)\le1.
+\end{equation}
+Take continuous limits at zero and one. For $0<t<1$, $\log(1+t)\le t\le\kappa(t)\le1$ by the tangent bounds for log. For $t>1$ the difference is unchanged under $t\mapsto1/t$. For $L\ge\Sigma_i$, monotonicity and $T\le\Sigma'_i$ inside $\log(1+t)$ give
+\begin{equation}\label{metricupper}
+      \qform_L(Z Y^\dagger)\le\qform_{\Sigma_i,S}(Z Y^\dagger)
+                                           \le2\sqr{N_i Z}^2-\sqr Z^2 .
+\end{equation}
+
+\partproof{productdrop}{Randomizing one product spin}
+For $P\ge0$ and $L>0$ define $D_*(P\Vert L)=\tr P(\log P-\log L)-\tr P+\tr L$. Two bounds follow from the log tangents of \jump{loewner}{page 65}.
+\[
+ 0\le D_*(P\Vert L)\le\qform_L(P-L),\qquad
+              \qform_L(R)\le\tr R\quad(0\le R\le L).
+\]
+For $P>0$ pair the two tangents for $\log P-\log L$ with $P$. The lower pairing is $\tr(P-L)$ since $\Phi_{P,P}$ is self-adjoint and sends $P$ to $\one$. In the upper pairing split $P=L+(P-L)$. The first summand gives the same trace and the second gives $\qform_L(P-L)$. Pass to singular $P$ by continuity. For the last bound use $0\le\Phi_{L,L}(R)\le\one$. The same variational argument gives contractivity of both forms on \jump{transport2}{page 73}.
+
+\smallref{Lean checks the log comparison in \texttt{Information.band}, the corrected bound in \texttt{Information.upper} and the tangent argument for $P>0$ in \texttt{Information.divergence\_le}.}
+
+\key{Information in an ensemble}Given unit amplitudes $X_j=X+Z_j$ with probabilities $a_j$, let $S=XX^\dagger$, $S_j=X_jX_j^\dagger$ and $L=\Sigma_i+\sum_j Z_jZ_j^\dagger$. Write $H$ for von Neumann entropy. Then
+\begin{align*}
+ H(\textstyle\sum_j a_j S_j)-\sum_j a_j H(S_j)
+ &\le\sum_j a_j D_*(S_j\Vert L)\\
+ &\le3\tr G_i+3\sum_j\sqr{Z_j}^2+12\sum_j a_j\sqr{N_i Z_j}^2.
+\end{align*}
+The first line drops the divergence of the mean. For the second use $S_j-L=Z_jX^\dagger+XZ_j^\dagger-R_j$, $R_j=G_i+\sum_{k\ne j}Z_k Z_k^\dagger\le L$. Apply the bounds above and \eqref{metricupper}, using invariance of $\qform_L$ under adjoints.
+
+\key{Reset one qubit}Split each augmented site into its bounded number of qubits. For a qubit $a$ at $i$ average the four amplitudes $PXP^\dagger$ over the identity and the three Paulis at $a$. The row average $E_a S$ replaces this qubit by the tracial state. The information is $H(E_a S)-H(S)=D(S\Vert E_a S)$, since $\log E_a S$ is fixed by $E_a$. These resets commute. If $T$ is any product of earlier resets, then
+\[
+ H(E_a T S)-H(T S)=D(T S\Vert T E_a S)\le D(S\Vert E_a S).
+\]
+The left sides telescope to $F_0(X)$. Set $B_{aP}=L_P R_{P^\dagger}-1=B_{aP}p_i$. Apply the ensemble estimate and absorb the ordinary squares using $N_i\ge1$. With $q$ the largest qubit count per augmented site,
+\[
+ F_0(X)\le 3q\sum_i\tr G_i+6\sum_{i}\sum_{a\text{ at }i,P}\sqr{N_i B_{aP}X}^2
+         \le C\Big(\sum_i g_i+\sum_j P_j\Big).
+\]
+\smallref{Lean proves the ensemble estimate in \texttt{Ensemble.information}, the first inequality in \texttt{Pulse.bound} with each qubit counted separately, and the factorization in \texttt{Pulse.factor}.}
+
+For the last inequality take $Z=\int_I R_{ju}X\dd u$ over one cell. Then $\sqr Z\le\sqr{N_i Z}\le \sqrt{D_{ij}}$ by $N_i\ge1$, $|I|\le1$ and Cauchy--Schwarz. Insert \eqref{expansion} in $B_{aP}p_iX$. For $A=B_{aP}M_{ijC,r}$ use \eqref{logcomm} to obtain
+\[
+ \sqr{N_i A Z}\le(\|A\|+\|[N_i,A]\|)\sqr{N_i Z}
+ \le C\|M_{ijC,r}\|\mm r^k v_{ij}^h\sqrt{P_j+C_1g_i}.
+\]
+Choose $p\ge k+h+d+2$ in \eqref{moments}. Sum the norms before squaring. The summable kernel $v_{ij}^{-d-2}$ gives the stated bound by \jump{rateformula}{page 95}. Substituting the sum of the $P_j$ and sending $\epsilon\downarrow0$ gives $-\dot F_0\ge c F_0-C\eng$. Integrate using \eqref{grow} and remove the regularization as on \jump{faithfulrow}{page 94} to get \eqref{drop}.

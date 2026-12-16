@@ -1,0 +1,162 @@
+\newcommand{\vecm}[1]{|#1\rangle\!\rangle}
+\newcommand{\wtS}{w_s}
+\newcommand{\Maj}{\mathcal M}
+\newcommand{\row}[1]{\mathcal D_{#1}}
+\newcommand{\Ttime}{T_*}
+\chapterproof{complex}{Weak complex perturbations}{Lean proof \enspace/\enspace Local tests}
+We prove $\Q\Rightarrow\Z$ (\texttt{Qualitative.zeroFree}). Put $H=D+W$, $E=e^{-H/2}$ and write $\vecm Y$ for Hilbert--Schmidt vectorization. We will show that the largest unnormalized test of $E$, with a penalty for its support, is the scalar $|\tr e^{-H}|$. This avoids dividing by a partition function that might vanish.
+
+\key{One real comparison}Use the preparation $W_0$ of \jump{limit}{page 59} on the doubled data $A$ and auxiliaries $G$. It sends a site product $\Omega$ to $\psi\otimes\varphi$, where $\psi=\vecm{\sqrt{\rho_D}}$. Write $p_i$ for failure of the product test on $AG$ at $i$. The estimate \eqref{quad}, as used on \jump{direct}{page 87}, gives
+\[
+ \langle\varphi|W_0p_iW_0^\dagger|\varphi\rangle
+ \le a_m\one+b_m K_{B},\quad B=B_{7m}(i),\qquad b_m=e^{C(1+m)^{2d}} .
+\]
+Here $a_m$ decays faster than every inverse power. $K_B$ sums the parent terms \eqref{parentform} for seeds in $B$. Take $n=m^{2d+3}$, $s=n^4$. All lower bounds on $m$ are independent of the volume.
+
+\key{Make both sides strictly local}Truncate $W_0$ to a unitary $U$ of propagation $\le s$ in both directions by \eqref{Wloc}. On a second copy $A'$ and the same $G$, put $\xi=U_{A'G}\Omega$. Let $K_i^s$ use the same seeds as $K_B$ with real open Hamiltonian $D_0=D|_{S}$ on $S=B_{3s}(i)$. Then
+\begin{equation}\label{zlocal}
+ L'_i=\langle\xi|U_{AG}p_iU_{AG}^\dagger|\xi\rangle
+ \le a'_m\one+b_m K_i^s .
+\end{equation}
+Two uses of \eqref{Wloc}, first on $AG$ and then on $A'G$ with $A$ as spectator, cost $C(1+s)^d e^{-cs^\nu}$. Replacing the parent costs $C b_m |B|e^{-cs}$ by \jump{parentloc}{page 41}. Thus $a'_m$ still decays faster than every inverse power.
+
+\key{Filter convention}For a one-site Pauli $P$ set
+\[
+ \widehat P_D(u)=c_\phi\int_{\rr} e^{-t^2-\ii tu} e^{\ii tD}P e^{-\ii tD}\dd t,
+ \qquad c_\phi=(2\pi)^{-1/4}/\sqrt\pi .
+\]
+A filtered letter in \jump{factor}{Appendix O} is $\int_{-b}^b f(u)\widehat P_D(u)\dd u$ with $b,\|f\|_2$ bounded. Here we use the whole parent directly.
+
+\partproof{zframe}{A maximum that detects a zero}
+Take $\normloc W\le\eps=(J+1)2^{-n}$, with both ranges at most $R$ and $\normloc D\le J$. Put $V_r=(1+2r)^d$, $\delta=1/(2V_{4s})$ and $U=U_{AG}$. For a contraction $T$ on $AG$ supported on $X$ with arbitrary access to $A'$, put
+\[
+ F(T)=(\vecm{E^\dagger}\otimes\xi)^\dagger U T U^\dagger(\vecm E\otimes\xi),
+ \qquad \Maj=\max_{X,T}e^{-\delta|X|}|F(T)|.
+\]
+The maximum exists by compactness. It is positive since the two vectors are nonzero and a full test can pair them. For $X=\varnothing$ the maximum is $|\tr E^2|$. The remaining factor is a state on $A'$.
+
+\key{Test the local energy}Set $\widetilde K=U^\dagger K_i^s U$. We prove on \jump{zmax}{page 16} that, for fixed constants,
+\begin{equation}\label{zenergy}
+ |F(T\widetilde K)|+|F(\widetilde K T)|\le
+ C(1+s)^C(\eps+e^{-cs}) e^{\delta|X|}\Maj .
+\end{equation}
+Let $Q$ be the product vacuum projection on $A'G$ in $B_{2s}(i)$ conjugated by $U_{A'G}$. It fixes $\xi$ and
+\[
+ Q U p_i U^\dagger Q=L'_i Q .
+\]
+Indeed conjugating the middle operator back on $A'G$ puts its support there inside $B_{2s}(i)$. Vacuum compression takes its expectation on those registers. Put $\lambda=2^{-n/2}$, $P=\one_{[0,\lambda]}(K_i^s)$, $L=U^\dagger P Q U$. The two projections commute. Thus $\|p_i L\|\le\sqrt{a'_m+b_m\lambda}$ by \eqref{zlocal}.
+
+\key{Remove one site}In $F(T)$ insert $L$ on both sides. Each insertion costs at most the right side of \eqref{zenergy} times $C/\lambda$. Indeed $Q$ fixes the outside vector, $1-P$ is $K_i^s$ times a local operator of norm $\le1/\lambda$, and each added test uses at most $V_{4s}$ sites. If $i\in X$, replace $T$ inside $LTL$ by its vacuum slice $T_0$ at $i$ extended by identity. Since $(1-p_i)(T-T_0)(1-p_i)=0$, the sandwich changes in norm by at most $4\|p_i L\|$. Remove the two projections by the same estimate. All errors divided by $e^{\delta|X|}\Maj$ are $o(\delta)$. A maximizing pair with $i\in X$ would therefore give
+\[
+                1\le e^{-\delta}+o(\delta).
+\]
+This is impossible for large $m$. The empty support wins and $Z(H)\ne0$.
+\partproof{zmax}{One insertion controls the local energy}
+For an arbitrary set $Y$, let
+\[
+ w(Y)=1+\sup_{r\ge s}|Y[r]|/V_r .
+\]
+The radii are integers and neighborhoods are clipped to the lattice. Write $\alpha_z^H=e^{z\,\mathrm{ad}_H}$, $\tau_v^H=\alpha_{\ii v}^H$. We need the following estimate for any linear functional $\Phi$ on physical matrices. Put $f(C)=\Phi(EC)$.
+
+\panel{\textbf{Single insertion.} Suppose for every $C$ supported on $Y$,
+\[
+ \max\{|\Phi(EC)|,|\Phi(CE)|\}\le a e^{w(Y)}\|C\|.
+\]
+For $0\le t\le1/2$ and all sufficiently large $n$,
+\[
+                 |f(\alpha_t^H C)|\le4a e^{2w(Y)}\|C\|.
+\]
+The required $n$ depends only on $d,R,J$. The next three pages prove this.}
+
+\key{Apply it to one row}In $F(T)$ vary the ket slot $E$ to define $\Phi$. The hypothesis holds with $a=e^{\delta|X|}\Maj$. Left or right multiplication of $E$ is an operator on its doubled space. Conjugating by $U^\dagger$ adds at most $Y[s]$, with $\delta |Y[s]|\le w(Y)$. Extra contractions on a ball of radius $O(s)$ cost a fixed factor in $a$.
+
+For a seed in $B$ use $C=\sqrt{\gamma(u)}\tau_v^{D_0}\widehat P_{D_0}(u)$ and $\row C Y=CY-Y\alpha^{D_0}_{1/2}C$. Put $b=1/2-t$ and $C_t=\alpha_b^{D_0}C$. Since $E\alpha_{1/2}^H C=CE$,
+\[
+ \Phi(\row C E)=\int_0^{1/2} f\big(\alpha_t^H[H-D_0,C_t]\big)\dd t .
+\]
+This follows by differentiating $f(\alpha_t^H C_t)$. Completing the square gives $C_t=\sqrt{\gamma(u)}e^{bu+b^2}\tau_v^{D_0}\widehat P_{D_0}(u+2b)$ with prefactor $\le1$, since $b^2\le b/2$. Thus the commutator is supported in $S[R]$, has bounded $w$, and has norm
+\[
+       \le C_1 |S|(\eps+e^{|v|-cs}).
+\]
+Indeed the perturbation sees at most $|S|\eps$. Terms of $D-D_0$ meeting $S$ lie by its edge. In their commutators replace the Gaussian orbit by one on the half-radius ball at the seed, using \jump{parentloc}{page 41}. The replacement commutes with those terms.
+
+Absorb $\row C^\dagger$ into the test at cost $C_2e^{-c|u|}$ by the same page. Integrate with $g(v)$ in \eqref{parentform} and sum the seeds. This proves the right insertion in \eqref{zenergy}. Take adjoints and use $H^\dagger$ for the left one.
+
+\partproof{imag}{A maximum principle for one operator}
+Let $A=2^n$, $\beta=1/n$, $d(t)=\min(t,1/2-t)$ and
+\[
+ b(t)=1+\beta\log(1+A d(t)),\qquad 1\le b(t)\le2 .
+\]
+Take the least $N$ with $|f(\alpha_t^H C)|\le N e^{b(t)w(Y)}\|C\|$ for all real $t\in[0,1/2]$ and all supports $Y$. It is finite by compactness for each sample. We show that $N>4a$ is impossible. Fix a contraction $C$ on $Y$ and write $w=w(Y)$.
+
+\key{Close to the endpoints}For $d(t)\le A^{-1}$ differentiate inwards from the nearer endpoint. The derivative in modulus is bounded above by
+\[
+       N e^{b(t)w}\,2(J+1)e^{2V_R} V_s w .
+\]
+Indeed sum $[H_Z,C]$ only over $Z$ meeting $Y$. Use $w(Y\cup Z)\le w(Y)+|Z|$, $|Z|\le V_R$ and $|Y|\le V_s w$. The inward derivative of $b$ is at least $A/(2n)$, more than twice the displayed constant multiplying $w$. Integrate from the endpoint, where the bound holds with $a$. This gives the coefficient $a+N/2$ in place of $N$.
+
+\key{In the interior}Take $d(t)\ge A^{-1}$, $\ell=d(t)+A^{-1}$, and a sign $\sigma$ pointing toward the midpoint. For a small constant $\rho\le1/4$ the disk $t+\sigma\ell z$, $|z|\le\rho$, stays in the strip. Put $x=\Re z$. The new distance is at most $d(t)+\ell x$, so
+\[
+ b(t+\sigma\ell x)\le b(t)+\beta\log(1+x)
+ \le b(t)+\beta(x-x^2/9).
+\]
+For the last inequality use $\log(1+x)\le2(\sqrt{1+x}-1)$ and rationalize. On $|z|=\rho$ the imaginary shift costs at most $\beta\rho^2 w/36$ in the exponent by the next two pages. Apply the maximum modulus principle to
+\[
+       f(\alpha_{t+\sigma\ell z}^H C)\exp\{\beta w(-z+z^2/18)\}.
+\]
+The extra real exponent at the circle is at most $-\beta w\rho^2/36$. This gives a strictly smaller coefficient at the center, uniformly since $w\ge1$. Together the two regions contradict minimality of $N$ when $N>4a$.
+
+\partproof{contour}{Short real times for a complex Hamiltonian}
+We close the remaining estimate in the maximum principle. Suppose a linear functional $L$ satisfies $|L(C)|\le K e^{b w(X)}\|C\|$ on every $X$, with $1\le b\le2$. For a contraction $C$ on $X$ we claim
+\begin{equation}\label{shorttime}
+ |L(\tau^H_u C)|\le K\exp\{(b+\beta\rho^2/36)w(X)\},\qquad |u|\le\rho .
+\end{equation}
+Apply this with $L=f\circ\alpha^H_{t+\sigma\ell x}$ and $u=\sigma\ell\Im z$ on the preceding page. The key issue is that the real-time evolution for $H$ need not preserve norms.
+
+\key{Absorb a neighborhood in the initial bound}Set $Y=X[n^2]$ and $D_1=D|_Y$. Enlargement costs little even if $X$ is disconnected. Indeed $Y[r]\subset X[r+n^2]$ and $V_{r+n^2}/V_r\le(1+1/n^2)^d$ for $r\ge s=n^4$. Hence
+\[
+ w(Y)\le(1+2^d/n^2)w(X).
+\]
+Write $u=\eta t$ with $t\ge0$, $|\eta|=1$ real. For $0\le r\le t$ put
+\[
+ L_r=L\circ\tau_{\eta r}^H\circ\tau_{\eta(t-r)}^{D_1},
+ \qquad V=H-D_1 .
+\]
+At $r=0$ we have a unitary evolution supported on $Y$. For any $T$ supported on $X\cup Q$ this gives
+\[
+     |L_0(T)|\le M e^{2|Q|}\|T\|,\qquad M=K e^{b w(Y)} .
+\]
+The interaction $V$ has incident bound $J'=J+1$ everywhere. On terms contained in $Y$ its incident bound is $\eps$.
+
+\key{Charge for newly reached sites}Put $q=V_R$ and
+\[
+ h_Q=\eps|X|+J'|Q|,\quad c_Q=8e^{3q}h_Q,\quad
+ p_Q(r)=\exp(2|Q|+c_Q r).
+\]
+Take the least nonnegative $N$ with $|L_r(T)|\le N p_Q(r)\|T\|$ for every such $r,Q,T$. As before this is finite. We prove $|L'_r(T)|\le (N/2)p'_Q(r)\|T\|$. Integrating gives $N\le\max(M,N/2)$, hence $N\le M$. No division by $h_Q$ is needed.
+
+\partproof{forest}{Counting the terms that reach a test}
+Differentiation and the fact that conjugation preserves commutators give
+\[
+      L'_r(T)=\ii\eta L_r([\tau^{D_1}_{-\eta(t-r)} V,T]).
+\]
+Choose $\rho$ small enough that $8e^{3q}J'\rho\le1$. Adding a set $Z$ to $Q$ then costs at most $e^{3|Z|}$ in $p_Q(r)$. We count by commutator order $j$ in the series for the displayed evolution.
+
+\key{Growth from a fixed term}Start at a term $V_I$. Each commutator with $D_1$ adds at most $q$ sites, all within distance $R$ of the previous support. Disjoint terms commute. At step $l$ the previous support has size at most $lq$, so the sum of possible new norms is bounded by $2J'lq$ times the old norm. At order $j$ the sum is at most
+\[
+     (2J'q)^j j!\|V_I\|.
+\]
+Each resulting term has at most $(j+1)q$ sites within distance $jR$ of $I$. The last commutator with $T$ vanishes unless $I$ meets $X[jR]$ or $Q[jR]$.
+
+\key{Sum the starting terms}If $j<n$ and $I$ meets $X[jR]$, then $I\subset Y$ since $(j+1)R\le n^2$. For $j\ge n$ use $J'\le2^j\eps$. Count the other terms by $Q[jR]$ with bound $J'$. As $V_{jR}\le e^{2jRd}$, the sum of the starting norms is at most $(2e^{2Rd})^j h_Q$.
+
+\key{Close the estimate}Include the cost $e^{3(j+1)q}$ of the added sites and the time coefficient $\rho^j/j!$. The derivative is bounded by
+\[
+ 2Np_Q(r)\|T\| e^{3q} h_Q
+ \sum_{j\ge0}\big(4J'q\,e^{2Rd+3q}\rho\big)^j .
+\]
+Fix $\rho>0$ so the ratio is at most $1/2$. This gives exactly the derivative bound required on page 18. With $Q=\varnothing$, $r=t$ we obtain \eqref{shorttime}, since the extra exponent divided by $w(X)$ is at most
+\[
+     2^{d+1}/n^2+8e^{3q}\eps V_s\le \rho^2/(36n)
+\]
+for all large $n$. This completes the single-insertion estimate and the proof of $\B\Rightarrow\Z$.

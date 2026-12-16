@@ -1,0 +1,212 @@
+\newcommand{\yes}[1]{\hyperlink{#1}{\textcolor{sea}{\ensuremath{\checkmark}}}}
+\newcommand{\noo}[1]{\hyperlink{#1}{\textcolor{rust}{\ensuremath{\times}}}}
+\newcommand{\draftp}[1]{\hyperlink{#1}{\textcolor{navy}{\ensuremath{+}}}}
+\newcommand{\draftn}[1]{\hyperlink{#1}{\textcolor{rust}{\ensuremath{-}}}}
+\newcommand{\pending}[1]{\hyperlink{conj#1}{\textcolor{amber}{\sffamily\bfseries Open #1}}}
+\newcommand{\same}[1]{\yes{#1}&\yes{#1}&\yes{#1}}
+\pdfbookmark[0]{The two tables}{tabletop}
+\hypertarget{opening}{}
+\tagline{QUANTUM SPINS \enspace / \enspace FIXED POSITIVE TEMPERATURE}\par
+\vspace{1pt}
+{\LARGE\bfseries\color{ink}Gibbs sampling and thermalization\par}
+\medskip
+For the exact on-site CKG sampler, including noncommuting interactions. \textbf{Global} means uniform on the given family. \textbf{Local} includes every open-cube restriction. In the first table the planar column covers both choices. The precise hypotheses are on \jump{scope}{page 2}.
+
+\smallskip
+{\small\yes{general}\ Lean proof\hfill\noo{sheetmodel}\ Lean refutation\hfill\draftn{examples}\ Draft refutation\hfill\jump{conjectures}{Open 1--3 on page 6}}\par
+\smallskip
+\begingroup
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+\textbf{1\quad Implication}&$d=2$&$d\ge3$ global&$d\ge3$ local\\
+\midrule
+Boundary insensitivity $\iff$ MLSI & \same{loop}\\
+MLSI $\iff$ complete MLSI & \same{loop}\\
+MLSI $\Rightarrow$ rapid mixing & \same{mix}\\
+Rapid mixing $\Rightarrow$ spectral gap & \same{gap}\\
+Rapid mixing $\Rightarrow$ MLSI & \yes{planar}&\pending{1}&\yes{localrapid}\\
+Spectral gap $\Rightarrow$ MLSI & \yes{planar}&\pending{1}&\pending{2}\\
+MLSI stability under weak perturbations & \same{stable}\\
+Boundary insensitivity $\Rightarrow$ robust clustering & \same{cutproof}\\
+Robust clustering $\Rightarrow$ boundary insensitivity & \yes{pressure}&\draftn{loopmodel}&\draftn{loopmodel}\\
+Boundary insensitivity $\Rightarrow$ zero-freeness & \same{analytic}\\
+Robust clustering $\Rightarrow$ zero-freeness & \yes{analytic}&\pending{3}&\pending{3}\\
+Zero-freeness $\Rightarrow$ robust clustering & \draftn{planarwire}&\draftn{planarwire}&\draftn{planarwire}\\
+\bottomrule
+\end{tabular*}
+
+\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+\textbf{2\quad Property inherited by every open restriction}&$d=2$&$d\ge3$\\
+\midrule
+Spectral gap &\yes{inherit}&\noo{sheetmodel}\\
+Rapid mixing &\yes{inherit}&\noo{sheetmodel}\\
+MLSI &\yes{inherit}&\noo{sheetmodel}\\
+Boundary insensitivity &\yes{inherit}&\noo{sheetmodel}\\
+Robust clustering &\yes{inherit}&\noo{sheetmodel}\\
+Original zero-freeness &\draftn{endfields}&\noo{sheetmodel}\\
+\bottomrule
+\end{tabular*}
+\endgroup
+
+\panel{\textbf{\color{sea}Planar equivalence verified in Lean}\hfill\jump{planar}{Argument on page 4}
+\[
+ \begin{gathered}
+ \text{Spectral gap}\iff\text{rapid mixing}\iff\text{MLSI}\\
+ \iff\text{complete MLSI}\iff\text{boundary insensitivity}\\
+ \iff\text{robust clustering}.
+ \end{gathered}
+\]
+Each property passes to every open subsquare and implies weak zero-freeness. A gap on the original squares suffices.}
+
+\smallref{Select a mark to go to its argument. Lean checks 37 of the 43 proposals.\ifdefined\fullproof\quad\jump{proofmap}{Index of technical proofs}\else\quad The proof edition includes all technical appendices.\fi}
+
+\guide{scope}{Definitions and inputs}{01 \enspace / \enspace SCOPE}
+Fix a spatial dimension $d$ and $0<\beta<\infty$. Use qubits on finite open cubes $\Lambda\subset\ZZ^d$. For $D=\beta H=\sum_XD_X$ take a uniform finite range and $\normloc D=\sup_x\sum_{X\ni x}\|D_X\|\le J$. Use maximum distance, $N=|\Lambda|$, $Z(D)=\tr e^{-D}$, $\rho_D=e^{-D}/Z(D)$. Scalars may be dropped. Interactions may be inhomogeneous, many-body and noncommuting.
+
+Test each property uniformly over either $\FF$, the original family, or $\FF^\square$, the family including all $D|_Q=\sum_{X\subseteq Q}D_X$ on open subcubes. Restrict the specified terms, then recompute both state and generator. There is no assumption that the original samples are nested.
+
+\hstage{Three spatial properties}
+\key{Boundary insensitivity $\B$}Write $I[r]$ for the closed neighborhood clipped to $\Lambda$. For every fixed $a<\infty$ require
+\[
+ b_a(r)=\sup_{\diam I\le ar,\, V\ {\rm off}\ I[r]}
+            \|(\rho_{D+V}-\rho_D)_I\|_1\le C_a e^{-c_a r},
+\]
+including the supremum over the chosen family. $V$ is an arbitrary Hermitian exterior change, possibly involving a finite bath, with no strength or range bound. Test the entire marginal on $I$, including disconnected sets and holes. Write $\Q$ for $b_a(r)\to0$ at every fixed $a$.
+
+For the following two properties fix any finite range $R$. Require a radius $\delta_R>0$ for perturbations of that range and $\normloc W\le\delta_R$.
+
+\key{Robust clustering $\C$}For Hermitian $W$ and contractions $A,B$ on arbitrary disjoint supports $X,Y$, including growing sets, require
+\[
+ |\cov_{\rho_{D+W}}(A,B)|\le C_R |X||Y|e^{-c_R\dist(X,Y)},\qquad
+ \cov_\rho(A,B)=\tr\rho AB-(\tr\rho A)(\tr\rho B).
+\]
+\key{Original zero-freeness $\Z$}For arbitrary complex $W$ require $Z(D+W)\ne0$. No additional arbitrary real boundary condition is imposed.
+
+\hstage{Four dynamical properties}
+Use the \arx{2311.09207}{exact Chen--Kastoryano--Gily\'en sampler} with all three Pauli inputs per site at unit rate, Gaussian filtering of width $1/\beta$ and shifted Metropolis acceptance. Let $\Phi_t$ act on states. $\G$ is a common positive spectral gap of minus the generator. $\R$ means worst-case trace-norm mixing time at most $A\log(2+N)+B\log(1/\epsilon)$ for every $0<\epsilon<1/2$. Write MLSI for the modified logarithmic Sobolev inequality. Its complete version, $\CM$, requires a common $\alpha>0$ with
+\[
+ D\big((\Phi_t\otimes\id_E)\sigma\ \big\Vert\ \rho_D\otimes\sigma_E\big)
+          \le e^{-\alpha t}D(\sigma\Vert\rho_D\otimes\sigma_E)
+\]
+for every finite memory $E$, state $\sigma$ and $t\ge0$. Ordinary MLSI, $\M$, uses trivial $E$. For the proposed extension to a bounded site dimension with a full Hermitian basis, see \auxref{parentloc}{Appendix~I}.
+
+\smallref{\textbf{Research drafts.} [B] \emph{Boundary influence and quantum thermalization on open cubes}. [P] \emph{Planar Gibbs sampling and complete entropy decay}. The \auxref{proofmap}{proof edition} includes derivations of the inputs used here, with changes to both arguments. Lean checks the qubit statements marked on page 1.}
+
+\guide{general}{The common proof in every dimension}{02 \enspace / \enspace SAMPLING}
+\goal{loop}
+\panel{\centering
+ $\displaystyle \B\Longrightarrow\Q
+   \xRightarrow{\ \text{one radius}\ }\CM
+   \Longrightarrow\M\Longrightarrow\B ,
+   \qquad \M\Longrightarrow\R\Longrightarrow\G.$\par}
+\key{One radius}By the \auxref{conclusion}{one-radius criterion} proved in Appendices M--S and Y, $b_{a_*}(S)\le\epsilon_*$ at one common $S\ge S_{\min}$ gives complete MLSI. The thresholds depend only on the local data. This needs no restriction hypothesis. $\Q$ supplies such an $S$, and trivial memory gives $\M$. For the separate Lean proof of $\Q\iff\B$ see \auxref{upgrade}{Appendix X}.
+
+\key{From MLSI back to the boundary}We prove a stronger bound, following [B, Proposition 5]. For any $I$, without an aspect constraint, and $V$ off $I[r]$,
+\begin{equation}\label{allsize}
+              \|(\rho_{D+V}-\rho_D)_I\|_1\le C(1+|I|)e^{-cr}.
+\end{equation}
+Put $F=I[r]$ and let $\sigma$ be the physical marginal of $\rho_{D+V}$. Start the full sampler at $\sigma_F\otimes\rho_{D|_{F^c}}$. Its divergence from $\rho_D$ is at most $(2J+\log2)|F|$. Indeed deleting the terms meeting $F$ costs at most $J|F|$ in energy and as much in log partition function. For the resulting product reference the divergence is $|F|\log2-H(\sigma_F)$.
+
+At time $t=\kappa r$ with $\kappa$ small, the output on $I$ is close to \emph{both} marginals. MLSI and Pinsker give error $O(\sqrt{|F|}e^{-\alpha t/2})$ from $(\rho_D)_I$. Since the input agrees with $\sigma$ on $F$, \auxref{locality}{the comparison in Appendix I} gives error $C|I|e^{-cr}$ from $\sigma_I$. Add the errors and use $|F|\le|I|(2r+1)^d$ to get \eqref{allsize}. For $\diam I\le ar$ this gives $\B$.
+
+\goal{mix}\key{Mixing}Every input has $D(\sigma\Vert\rho)\le\log\|\rho^{-1}\|\le(2J+\log2)N$. MLSI and Pinsker give $\R$.
+\par\goal{gap}\key{Gap}A nonzero centered mode $\LL O=-z O$ gives an error at least $c_Oe^{-t\Re z}$ on some state. Send $\epsilon\downarrow0$ at fixed $N$ in $\R$ to obtain $\Re z\ge1/B$. The \auxref{positiveflow}{explicit constants in Appendix T} give $\G$ with gap at least $\alpha/2$ under $\M$.
+
+\goal{localrapid}\key{The extra implication on restrictions}If $\R$ holds on $\FF^\square$, take a subcube $Q\supset F$ of side $O_a(1+r)$. Run the marginals of both Gibbs states on $Q$ under the same $Q$ sampler. At time $\kappa r$, each is within $e^{-br}$ of the $Q$ equilibrium for small $b>0$ and large $r$, since $\log(2+|Q|)=O_a(\log(2+r))$. The same comparison on $I$ recovers both initial marginals. Thus $\B$ holds on $\FF^\square$ and one radius gives $\M$. This step needs smaller cubes. The original volume can be arbitrarily large at fixed $r$.
+
+\goal{stable}\key{Stability}Fix the new range and choose the one-radius thresholds with the enlarged range and incident bound $J+1$. Take $S$ with $b_{a_*}(S)\le\epsilon_*/4$. Terms of a Hermitian perturbation $W$ meeting $I[S]$ cost at most $N_S\normloc W$, with $N_S=(1+(a_*+2)S)^d$. The rest is an exterior change. Deleting the near terms twice gives
+\[
+ b_{a_*}^{D+W}(S)\le 2b_{a_*}^D(S)+2N_S\normloc W,
+\]
+since $\|\rho_{D+Y}-\rho_D\|_1\le\|Y\|$ by symmetric relative entropy and Pinsker. Radius $\min(1,\epsilon_*/(4N_S))$ gives a uniform perturbed complete MLSI.
+
+\goal{cutproof}\key{Robust clustering}For $r=\dist(X,Y)$ large, delete all interactions crossing $X[\lfloor r/2\rfloor]$ in the perturbed Hamiltonian. The deletion is far from $X\cup Y$ and makes the joint state a product. Apply \eqref{allsize} to the union and compare the three expectations. This gives $\C$ since $|X|+|Y|\le2|X||Y|$. The Lean proof in \auxref{direct}{Appendix W} goes directly from one radius to a stable gap and then to $\C$.
+
+\panel{\textbf{Which systems are covered?} The equivalence $\B\iff\M\iff\CM$ holds with the same choice of family throughout. In particular, a global MLSI gives a global complete MLSI. Passing from $\FF$ to $\FF^\square$ is the separate question in Table~2.}
+
+\guide{planar}{The planar equivalence}{03 \enspace / \enspace DIMENSION TWO}
+\goal{inherit}
+\key{The checked implications}For a regular family of open squares, Lean proves
+\[
+ \C\iff\B\iff\Q\iff\CM\iff\M\iff\R\iff\G.
+\]
+For inheritance, \auxref{inheritance}{Appendix H} changes one strip at a time. Four cuts transfer $\B$ to every open subsquare. The equivalences then give inheritance of all the other properties. See \texttt{Verified.planar\_full}.
+
+\key{From the original gap}The gap gives ordinary clustering. \auxref{planargap}{Appendix L} turns each patch discrepancy into a positive test, averages these tests at finitely many scales and tilts the Hamiltonian. A telescoping estimate and the original gap bound the total discrepancy by $o(r^2)$. This is \texttt{Gap.mean\_agreement}. Steps 2 and 3 below then give $\B$.
+
+\hstage{From clustering to the joint boundary test}
+\goal{pressure}
+Put $\nu=\rho_{D+V}$ and $\rho=\rho_D$ as in $\B$, with $V$ arbitrary off $I[r]$. The following three steps use neither a gap nor mixing on the changed state.
+
+\key{1. Agreement on fixed patches}Among order $r$ cuts, choose one with crossing energy $O(r)$ in the plane. This bounds the cost of matching the changed state inside. For the sum of tests attaining the local trace discrepancies, robust clustering bounds the variance along a weak tilt by $O_l(r^2)$. A finite difference estimate with tilt $r^{-1/2}$ gives
+\[
+       \sum_{x\in I[r/2]}\|(\nu-\rho)_{B_l(x)}\|_1=O_l(r^{3/2}) .
+\]
+Lean verifies this mean agreement for each fixed $l$. See \auxref{plane}{Appendix B}.
+
+\key{2. Reducing the cost}Sweep through order $r$ possible layers. On one layer minimize a sum of block mutual informations plus a penalty for omitted sites. Comparison with a local deletion bounds the information lost near any ordinary crossing. Group these sites into separated pieces. The channels of \auxref{exchange}{Appendix A} then exchange the interiors at cost $o(r)$. See the \auxref{cut}{minimization and covering argument}. Lean combines both with the channel bounds in \texttt{Sweep.shell}.
+
+\key{3. Converting cost to agreement}Recovery and a single effect on the shell give \auxref{cutoff}{the estimate}
+\[
+     \|\nu_I-\rho_I\|_1
+      \le C_a e^{-c_a r}+\frac{C_a}{r}\big(D(\nu_T\Vert\rho_T)+2\big).
+\]
+This proves $\C\Rightarrow\B$ in \texttt{Robust.planar\_boundary}. The exchange gives the required $o(r)$ in dimension two. The surface bound $o(r^{d-1})$ alone would be insufficient in higher dimensions.
+
+\goal{analytic}\hstage{Where zero-freeness enters}
+In every dimension, $\B\Rightarrow\Z$ by \auxref{complex}{Appendix C}. The proof maximizes an unnormalized test of $e^{-(D+W)/2}$ with a penalty for its spatial support. An estimate for a single imaginary-time insertion controls the local energy. The truncated preparation and the quadratic bound from \auxref{factor}{Appendices N--O} then remove every counted site, leaving $|Z(D+W)|>0$. In the plane, $\C\Rightarrow\B$ gives $\C\Rightarrow\Z$ as well. The higher-dimensional case is \jump{conj3}{open}.
+
+\guide{examples}{Three constructions for the negative entries}{04 \enspace / \enspace COUNTEREXAMPLES}
+All three examples have uniformly bounded range and strength. They permit a fixed positive transverse field on constrained spins. In proving a neighborhood statement we choose that field first, then for each prescribed further range choose a permissible perturbation size. \auxref{tools}{Appendix D proves the two estimates used in all the examples.}
+
+\goal{sheetmodel}\hstage{An exposed Ising plane \quad $d\ge3$}
+For each bond $ij$ of a square below a cut, put a private spin $a$ above the cut. In the diagonal reference,
+\[
+   e^{Js_i s_j}\sum_{a=\pm1} e^{\kappa a(s_i-s_j)}
+         =2e^J\qquad\text{when}\quad\cosh(2\kappa)=e^{2J}.
+\]
+Tracing the auxiliaries cancels every bond and gives exact boundary screening beyond a bounded radius. Stability handles a small nonzero transverse field. The full samples therefore have all six properties in Table 2.
+
+The cut deletes every auxiliary. For the exposed $n$ by $n$ square at large $J$, the variance of the magnetization is of order $n^4$. This contradicts clustering. A gap would imply clustering by \auxref{parentloc}{Appendix I}. Thus rapid mixing and MLSI also fail. The log partition function has curvature of order $n^4$ in a uniform field, while a common zero-free disk would give $O(n^2)$. \auxref{sheet}{Appendix E} gives this construction. \auxref{vflat}{Appendix V} gives a Lean-verified example for all six failures using the specified supports.
+
+\goal{loopmodel}\hstage{A loop surrounding a distant change \quad $d\ge3$}
+Penalize odd plaquette parity for edge spins in an open three-dimensional box. Small connected defects admit local repairs. A loop measurement corrected using its surrounding tube reads $+1$ with high probability. Reversing the preference on a column of plaquettes through the hole changes this sign while leaving every local repair in the tube unchanged. The change is far from the observed region, so $\B$ fails.
+
+A positive expansion controls arbitrary quantum tests under weak Hermitian perturbations, even on every open restriction. This gives $\C$ with both quantifiers. \auxref{gauge}{Appendix F} establishes the two negative entries without a conjecture about $\Z$.
+
+\goal{planarwire}\hstage{Two ends that read the same bit \quad $d\ge2$}
+A planar array encodes one bit in many rows of parity shares. Two repair properties, one for failed equations and one for characters of the spins, give a convergent log expansion for arbitrary weak complex interactions on every cut. Yet two distant growing regions can correct their readings and recover the same fair bit. Thus even local $\Z$ does not imply global $\C$. The array embeds in every higher dimension.
+
+\goal{endfields}\key{Losing $\Z$ on a planar cut}Prescribe compatible or incompatible terminal words, then add exterior auxiliary spins canceling the terminal fields in the diagonal reference. The full systems retain $\Z$. On the cuts, the log ratio of the two partition functions is tiny at weak fields and large at a fixed strong field. A common zero-free neighborhood along the interval would propagate the first estimate to the other end by the three-circles theorem. This contradicts the second estimate. \auxref{wire}{Appendix G proves both uses of the array.}
+
+\guide{conjectures}{Five open cells, three conjectures}{05 \enspace / \enspace HIGHER DIMENSIONS}
+Fix $d\ge3$. The five open entries in Table~1 reduce to the three statements below. The first two predict implications. The third predicts a counterexample.
+
+\goal{conj1}\panel[sand]{\textbf{\color{amber}Conjecture 1 \quad Global gap and entropy decay}\par
+A uniform gap on a given family implies a uniform MLSI on that family. As a universal statement, this is equivalent to the same assertion with rapid mixing as its hypothesis.}
+\key{Why this covers two cells}Since $\R\Rightarrow\G$, the gap conjecture implies the rapid mixing conjecture. Conversely, suppose $\G$ holds and $\M$ fails on a family. Embed each $n$-site sample in a larger open cube with $N$ sites, $\log N\asymp n$, adding only independent idle qubits.
+
+On-site filtering respects a tensor sum of Hamiltonians. The padded channel is exactly $\Phi_t\otimes P_t^{\otimes(N-n)}$, where $P_t=e^{-bt}\id+(1-e^{-bt})P_\infty$ is a one-qubit depolarizing semigroup with fixed $b>0$. Testing inputs with idle spins at equilibrium preserves the obstruction to MLSI.
+
+For a gap $g>0$ on the original system, KMS reversibility, \auxref{uniformlimits}{trace duality} and the Gibbs eigenvalue bound give
+\[
+ \|\Phi_t(\sigma)-\rho\|_1
+ \le e^{-gt}\|\rho^{-1/4}(\sigma-\rho)\rho^{-1/4}\|_2
+ \le e^{-gt}\|\rho^{-1}\|^{1/2}\le e^{-gt+Cn}.
+\]
+The squared weighted norm of $\sigma-\rho$ is $\|\rho^{-1/4}\sigma\rho^{-1/4}\|_2^2-1$, since the equilibrium component has norm one. Replace the idle channels by $P_\infty$ one at a time. The total error is at most $2Ne^{-bt}$, even on correlated inputs, and the active input then reduces to its marginal. The padded family thus has $\R$ while still failing $\M$. This proves the universal equivalence. It makes no inference of rapid mixing on the original family from its gap alone.
+
+\goal{conj2}\panel[sand]{\textbf{\color{amber}Conjecture 2 \quad Gap on all restrictions}\par
+A uniform gap on $\FF^\square$ implies a uniform MLSI on $\FF^\square$.}
+Conjecture 1 would imply Conjecture 2 by taking $\FF^\square$ as the given family. Conversely, a counterexample to Conjecture 2 would refute both global implications by the argument above. The exposed plane only separates a hypothesis on the original family from a conclusion about its restrictions.
+
+\goal{conj3}\panel[sand]{\textbf{\color{amber}Conjecture 3 \quad Robust clustering and complex zeros}\par
+There is a family with robust clustering on every open restriction, including the original cubes, for which the original cubes have no uniform weak complex zero-free neighborhood.}
+\key{Why this covers both versions}Such a family refutes both $\C\Rightarrow\Z$ entries. In fact the conjecture is equivalent to failure of the local implication. Given a local counterexample, take $\FF^\square$ as the original family. It fails global $\Z$ and keeps local $\C$ because $(\FF^\square)^\square=\FF^\square$. Indeed for nested cubes, restricting twice is the same as restricting once.
+
+A separate thin-slab construction suggests this direction. The main issue to check is clustering on every cut under arbitrary weak noncommuting changes. None of the proofs here uses that construction.
+
+\smallref{The guide ends here. In the \auxref{proofmap}{proof edition}, Appendices A--H give the spatial arguments and counterexamples. Appendices I--S derive the sampler estimates, the planar gap implication and the one-radius criterion.}

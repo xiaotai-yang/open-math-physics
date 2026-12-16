@@ -1,0 +1,115 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,tabularx,booktabs,microtype,fancyhdr}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usepackage[margin=19mm,top=21.8mm,bottom=20mm,headheight=20pt,headsep=13pt,footskip=26pt]{geometry}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{112D43}
+\definecolor{teal}{HTML}{00665D}
+\definecolor{sea}{HTML}{087970}
+\definecolor{muted}{HTML}{405E72}
+\definecolor{rulegray}{HTML}{BDD0DA}
+\definecolor{pale}{HTML}{E6F4F0}
+\definecolor{stripe}{HTML}{F0F5F8}
+\definecolor{rust}{HTML}{9E4124}
+\definecolor{gold}{HTML}{895907}
+\hypersetup{pdftitle={Dilution in fixed dimension},pdfsubject={Companion proof note for quantum Gibbs mixing},colorlinks=true,linkcolor=teal}
+\renewcommand\familydefault{\sfdefault}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\bfseries\color{teal} QUANTUM GIBBS STATES \quad\textcolor{muted}{/}\quad \sector}
+\fancyhead[R]{\footnotesize\color{muted}16 DEC 2026}
+\renewcommand{\headrulewidth}{.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .5pt\hfill}}
+\newcommand{\sector}{RESEARCH SUMMARY}
+\fancyfoot[L]{\footnotesize\color{muted}\hyperlink{bounds}{Statement and upper bounds}\quad\hyperlink{lower}{Matching lower bounds}}
+\fancyfoot[R]{\footnotesize\bfseries\color{teal}\thepage\enspace/\enspace\pageref*{last}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\setlength{\tabcolsep}{6.2pt}
+\setlength{\emergencystretch}{1.5em}\raggedbottom
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcommand{\pg}[4]{\clearpage\renewcommand{\sector}{#1}\hypertarget{#2}{}\label{#2}\pdfbookmark[0]{#3}{bk#2}{\fontfamily{lmr}\fontsize{23.5}{27}\selectfont\bfseries#3\par}\vspace{5pt}{\fontsize{11.25}{14.3}\selectfont\color{muted}#4\par}}
+\newcommand{\sub}[1]{\par\vspace{12pt}{\fontsize{12.7}{15.4}\selectfont\bfseries\color{teal}#1\par}\vspace{4.5pt}}
+\newcommand{\bl}[1]{\par\vspace{5pt}#1\par}
+\newcommand{\hl}[1]{\par\vspace{8pt}\begingroup\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{\fontsize{10.45}{13.7}\selectfont #1}}\endgroup\par}
+\newcommand{\src}[1]{\par\vspace{7pt}\vfill{\color{rulegray}\hrule height .5pt}\vspace{4pt}{\color{muted}\fontsize{8.55}{10.8}\selectfont \textbf{Drafts for review}\enspace #1\par}}
+\newcommand{\note}[1]{\par\vspace{5pt}{\color{muted}\fontsize{9.7}{12.5}\selectfont #1\par}}
+\newcommand{\tab}{\fontsize{9.9}{12.55}\selectfont\renewcommand{\arraystretch}{1.43}\arrayrulecolor{rulegray}}
+\newcommand{\hh}[1]{\textcolor{white}{\bfseries #1}}
+\newcommand{\hi}{\rowcolor{ink}}
+\newcommand{\sh}{\rowcolor{stripe}}
+\newcommand{\yes}{\textcolor{teal}{\textbf{Yes}}}
+\newcommand{\no}{\textcolor{rust}{\textbf{No}}}
+\newcommand{\op}{\textcolor{gold}{\textbf{Open}}}
+\newcommand{\linkp}[2]{\hyperlink{#1}{\bfseries #2}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tm}{t_{\mathrm{mix}}}
+\newcommand{\eqbox}[1]{\par\vspace{6pt}\begingroup\setlength{\fboxsep}{8pt}\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep}{\centering$\displaystyle #1$}}\endgroup\par\vspace{5pt}}
+\begin{document}
+\color{ink}\fontsize{10.55}{13.65}\selectfont
+\setlength{\abovedisplayskip}{6.3pt}\setlength{\belowdisplayskip}{6.3pt}
+\setlength{\abovedisplayshortskip}{3.3pt}\setlength{\belowdisplayshortskip}{4.5pt}
+\pg{MIXING TIMES \quad / \quad PROOF NOTE}{bounds}{Dilution in fixed dimension}{We extend the two magnet results on p.\ 5 of \emph{Gibbs mixing proofs} to any fixed $d\ge2$.}
+\sub{Claim and inputs}
+Use the rate-one Pauli CKG generator of page 1 on $[L]^d$, $N=L^d$. Let $E$ be the retained nearest-neighbor edges, $T=t_{\rm mix}(1/4)$ and $\lambda$ the sampler gap. The Hamiltonians are
+\[
+ H=-\sum_{xy\in E}[K Z_xZ_y+u(X_xX_y+Y_xY_y)]
+ \quad\text{or}\quad H=-K\sum_{xy\in E} Z_x Z_y-h\sum_x X_x.
+\]
+Fix $K>0$, $\beta K\ge B_d$ and $0<u/K\le\epsilon_d$ or $0<h/K\le\epsilon_d$, respectively. For both $S=T$ and $S=1/\lambda$ the following hold with probability tending to one.
+\[
+ \log S=
+ \begin{cases}
+ \Theta((\log N)^{(d-1)/d})&\text{independent bonds},\quad 0<p<p_c(\Z^d),\\
+ \Theta(\log N)&\text{columnar bonds},\quad 0<p<p_c(\Z^{d-1}).
+ \end{cases}
+\]
+In the second law all vertical translates of a bond share one draw. Distinct translation orbits have independent Bernoulli $p$ draws, including one per vertical column. We use the subcritical exponential cluster tail of p.\ 18 and the sampler estimates of pp.\ 1, 18, 24 and 26--29.
+\sub{One explicit sufficient choice}
+These conservative cutoffs track the counting constants on the next page. They need not be optimal.
+\[
+ a=\frac{d}{d-1},\qquad \kappa=\frac{(1-2^{-1/d})^a}{4},\qquad
+ D_d=4d(1+2d),\qquad A_d=[6(d-1)]^2 .
+\]
+\eqbox{q=\left(\frac{\kappa}{24 e\, d A_d}\right)^{D_d},\qquad B_d=2\log(4/q),\qquad
+ \epsilon_d=\frac{q}{128\,d B_d}.}
+Here $q$ controls an auxiliary comparison event. It is independent of the retention probability $p$.
+\sub{Upper bounds}
+For $m$ sites and an order with at most $b$ edges crossing any prefix cut, p.\ 28 gives $\lambda^{-1}\le(m+2)^C e^{Cb}$ at fixed temperature and bounded interaction strength. In the independent model every component has $m=O(\log N)$ with high probability, by the cluster tail and a union bound.
+\bl{For a component of $m$ sites, partition the lattice by a translated grid of spacing $\lfloor(m/2)^{1/d}\rfloor$. For large $m$ each fixed-range edge crosses with probability $O(m^{-1/d})$ for a uniform offset. Some offset cuts $O(m^{1-1/d})$ edges. Order grid boxes consecutively and recurse inside each box, which has at most $m/2$ sites. At most one child is partly visited, so a geometric sum gives $b=O(m^{1-1/d})$. Small sets are absorbed in the constant.}
+\bl{The component generators add. The full gap is the smallest component gap. The diamond norm error on a component $V$ is at most $e^{Cm-\lambda_V t}$ by p.\ 18. Summing over $\le N$ components costs a factor $O(\log N)$ on the largest inverse gap, absorbed in the exponential. The same argument applies to finite-range graphs with the same cluster tail.}
+\bl{For columnar dilution, each component of the horizontal base has $m=O(\log N)$ sites with high probability. In base dimension one use the geometric run tail. Order the prisms consecutively and each prism by height. A cut crosses at most $2m$ vertical and $(d-1)m$ horizontal edges. The full-volume width estimate and $T\le CN/\lambda$ give both polynomial upper bounds.}
+\bl{\textbf{Scope.} The upper bounds need only bounded pair interactions and fields at fixed finite temperature.}
+\src{Page references are to Gibbs mixing proofs. This extension awaits independent mathematical verification.}
+\pg{MIXING TIMES \quad / \quad PROOF NOTE}{lower}{Matching lower bounds}{All estimates for a fully retained cube hold uniformly in the remaining bonds.}
+\sub{A comparison on a fully retained cube}
+Take $I$ of side $n$ and $Q=\sum_{x\in I}Z_x$. In the expansion on pp.\ 20--21 take $\Delta=\beta/M$ and set the unused $u$ or $h$ to zero. Up to scalars, $-H$ is a sum of equality projections with coefficient $2(K-u)$, swaps with coefficient $2u$ and resets $1+X$ with coefficient $h$. Expand the factors $1+\Delta w A$ for terms $wA$ on $M$ slices. Each equality component has one free sign. Thus the conditional odds of an equality are at least $\Delta(K-u)$ and those of a swap or reset at most $8u\Delta$ and $2h\Delta$, respectively.
+\bl{Sequential comparison with independent uniforms gives a sufficient event for joining the endpoints of a spatial edge at time zero. In the first $\lfloor\tau/\Delta\rfloor$ slices require a lower equality and no upper swap or reset meeting either endpoint. The failure probability is at most}
+\[
+ (1+\Delta(K-u))^{-\lfloor\tau/\Delta\rfloor}+4h\tau+32d u\tau .
+\]
+Take $\tau=B_d/K\le\beta$. As $M\to\infty$ the first term tends to at most $e^{-B_d/2}=q/4$, since $\epsilon_d<1/2$. The other terms sum to at most $q/4$ since one coupling is zero. Failure is thus below $q$ for large $M$. Events on edges at pairwise endpoint distance at least two are independent.
+\sub{The cut estimate in dimension $d$}
+If no joined component exceeds $3n^d/4$, a union of components has size between $n^d/4$ and $3n^d/4$. Its cut consists of failed edges. Decompose the cut by adjacency on a common elementary square. Each part is itself a cut, since it meets every elementary square evenly and these squares generate the cycle space of an open box. For smaller side $v$ and cut size $m$, projection along one axis gives
+\[
+ m\ge v^{(d-1)/d}-v/n\ge (1-2^{-1/d})v^{(d-1)/d}.
+\]
+Loomis--Whitney gives the projection size and at most $v/n$ full lines are possible. The symmetric difference of the smaller sides recovers the original set or its complement. Hence $\sum_j v_j\ge n^d/4$. Enlarging and merging into full failed components preserves $\sum_j m_j^a\ge\kappa n^d$.
+\bl{A tree walk of length $2(m-1)$ with at most $6(d-1)$ choices per step counts at most $dn^d A_d^m$ connected sets of $m$ edges. Each edge excludes at most $D_d$ nearby edges, so joint failure costs at most $q^{m/D_d}$. A union bound controls sizes $\ge n^{d-1}$ by $Ce^{-c n^{d-1}}$. For smaller components put $X=\sum m_j^a$. Expand $e^{X/n}$ as on p.\ 22. Since $m^a/n\le m$ and $x=eA_d q^{1/D_d}=\kappa/(24d)$,}
+\[
+ \log\mathbb E e^{X/n}\le d n^{d-1}\sum_{m\ge1}m^2 x^m\le 12d x n^{d-1}=\kappa n^{d-1}/2
+\]
+using $a\le2$ and $x\le1/2$. Markov's inequality and the slice limit give $\Tr\rho\,\mathbf1_{\{|Q|\le n^d/3\}}\le Ce^{-c n^{d-1}}$.
+\sub{From one cube to the sample}
+Global spin flip reverses $Q$. For $\operatorname{sgn}Q$, the estimate on p.\ 24 costs a polynomial in $n$ times the central mass for seeds within $n^{d-1}$, and the tail on p.\ 29 costs $C(1+n+n^{d-1})^d e^{-c n^{d-1}}$. Hence both times exceed $e^{c'n^{d-1}}$. In $k=d$ independent directions or $k=d-1$ base directions, at least $c(L/n)^k$ disjoint trials each succeed with probability $\ge e^{-C n^k}$. Take $n=\lfloor b(\log L)^{1/k}\rfloor$ with $Cb^k<k$. The chance of no success tends to zero, yielding both orders.
+\src{Gibbs mixing proofs, pp.\ 20--24 and 29. The rare-region argument uses the sign test on p.\ 24 and the spatial tail estimate on p.\ 29.}
+\label{last}
+\end{document}

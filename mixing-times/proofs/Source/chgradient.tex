@@ -1,0 +1,42 @@
+\section{A spin gradient with a physical current}
+Use an axis $a=1,2,3$ and a real site function $f$. Put
+\[
+ S_f^a=\sum_x f_x S_x^a,\qquad
+ \Q_f^a=\LS_{S_f^a}-\RS_{S_f^a},\qquad \Q^a=\Q_{\mathbf1}^a.
+\]
+For a single site subscript on a gradient we mean the function $\delta_x$. Define
+\begin{align}
+ F_f^a&=(1-\tanh(\ad_D/2))S_f^a,
+ &\theta F_f^a&=\sech(\ad_D/2)S_f^a,\nonumber\\
+ \Grad_f^a&=\LS_{F_f^a}-\RS_{\theta F_f^a},
+ & X_f^a&=(\Grad_f^a)^\dagger-\Grad_f^a
+             =2\LS_{\tanh(\ad_D/2)S_f^a}.\label{eq:Df}
+\end{align}
+The last equality follows because $\theta F_f^a$ is Hermitian and the odd filter on $S_f^a$ is skew-Hermitian. Extend all quantities by linearity to complex $f$, taking adjoints before this extension. Thus $(\Grad_f^a)^\dagger=\Grad_{\bar f}^a+X_{\bar f}^a$.
+
+\sub{Control by the sampler}
+For every $T\ge1$,
+\begin{equation}\label{eq:logs}
+       \|\Grad_x^aY\|_2\le C T\sqrt{\E_x(Y)}+Ce^{-c T}\|Y\|_2 .
+\end{equation}
+Indeed $S_x^a=P/2$. Use the inverse Fourier transform $h_z(t)$ defined by
+\[
+       \int e^{itw} h_z(t)\,dt
+         =\varphi(w-z)\frac{2}{1+e^w}.
+\]
+Multiplying by $\varphi(w-z)$ and integrating in $z$ gives the desired filter. We have
+$|h_z(t)|\le C e^{-\max(z,0)}e^{-\pi|t|}$. Shift the contour to $\Im w=\pm 2\pi$ in the decaying direction. The shifted integral obeys the bound by Gaussian decay and $2/(1+e^{\Re w})\le2\min(1,e^{-\Re w})$. The residue at imaginary part $\pm\pi$ has an extra Gaussian in $z$. On the square $|t|,|z|\le T$, Cauchy--Schwarz with \eqref{eq:proposals} costs $CT$. Outside this square use
+$\|A_{P,z}\|\le Ce^{-c|z|}$ and
+$\theta A_{P,z}=e^{z/2+1/4}A_{P,z+1}$. The first estimate follows by a small imaginary-time shift, or from the proof of the form identity in \cite{Random}. This proves \eqref{eq:logs}.
+
+\sub{The divergence}
+For $e=(x,y)$ put $(df)_e=f_y-f_x$. There are operators $J_e^a$ acting only by left multiplication, and operators $V_e^a$ on amplitudes, satisfying
+\begin{equation}\label{eq:div}
+        X_f^a=\sum_e (df)_e J_e^a,\qquad
+        \Grad_f^a=\Q_f^a+\sum_e(df)_e V_e^a,
+        \qquad (V_e^a)^\dagger-V_e^a=J_e^a .
+\end{equation}
+They are vectors under global rotations. Their norms are bounded, with restriction errors $Ce^{-cl}$ at distance $l$ from the edge. In particular $\sum_x\Grad_x^a=\Q^a$.
+
+To see this, each exchange term $D_e$ commutes with $S_x^a+S_y^a$, hence $[D,S_f^a]=\sum_e(df)_e[D_e,S_y^a]$. Apply the filters $\tanh(w/2)/w$ and $(1-\sech(w/2))/w$ to these edge letters in \eqref{eq:Df}. Both filters have integrable real-time kernels with exponential tails. They are integrals over $0\le s\le1$ of the respective derivatives at $sw$ of $\tanh(w/2)$ and $1-\sech(w/2)$. Each derivative has an exponentially decaying Fourier kernel by a contour shift, and the rescaling preserves a common exponential moment. Real-time locality \cite{LR} then proves the assertion by splitting at time $c_0 l$ for small $c_0$. Restricting the operators by normalized partial trace onto the indicated set preserves the vector transformations and the adjoint relations.
+
