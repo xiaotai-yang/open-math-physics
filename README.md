@@ -163,9 +163,3 @@ An automated workflow validates the filename and path, then squash-merges the no
 - **Specific flaw, gap, or task:** [Open an Issue](https://github.com/xiaotai-yang/open-math-physics/issues/new/choose) citing the exact table cell, model, theorem, or equation.
 - **New research note:** Publish directly via `/merge` ([instructions](CONTRIBUTING.md#publish-a-new-note-without-review)).
 - **Edits to existing proofs, tables, or Lean code:** Open a regular pull request for maintainer review.
-
-### Using your own AI assistant
-
-You are welcome to use any AI assistant with your own account—no shared credentials or subscriptions are required. Point your assistant to [AGENTS.md](AGENTS.md) and give it a single, concrete step. For example:
-
-> Read `AGENTS.md` and the equivalence tables. Focus on row 5 in dimensions at least three. Trace how the local proof uses open restrictions and isolate the first step that would require a new argument for the global case. Cite the exact theorem and draft a note for me to review before posting.
