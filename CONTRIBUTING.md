@@ -8,8 +8,9 @@ Anyone with a GitHub account can participate—no invitation or AI subscription 
 | --- | --- | --- |
 | Share a quick calculation, intuition, or question | [GitHub Discussions](https://github.com/xiaotai-yang/open-math-physics/discussions) | No |
 | Report a specific flaw, gap, or scoped task | [Open an Issue](https://github.com/xiaotai-yang/open-math-physics/issues/new/choose) | No |
-| Publish a standalone new research note | New `.md` file in `<collection>/notes/` + `/merge` PR | **No** (auto-merged as *unreviewed*) |
-| Edit existing notes, tables, proofs, Lean code, or docs | Regular pull request against `main` | **Yes** |
+| Add or edit a research note, proof, or table | Pull request + `/merge` | **No** |
+| Add or edit Lean proofs | Pull request + `/merge` | **No** after the automatic build and audit pass |
+| Change workflows, scripts, verification tools, or site-wide instructions | Regular pull request | **Yes** |
 
 ---
 
@@ -24,35 +25,30 @@ Anyone with a GitHub account can participate—no invitation or AI subscription 
 
 ---
 
-## Publish a new note without review
+## Publish research
 
-You can self-publish a new Markdown research note in four steps:
+1. Work in [your fork](https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project) or use GitHub’s file editor. Describe the claim you changed and link your evidence. Preserve credit for earlier work.
+2. Open a pull request against `main`. Mark it ready for review when you are ready to publish.
+3. As the pull request author, post a new conversation comment containing exactly `/merge`. The [workflow](.github/workflows/publish-notes.yml) checks the proposed merge and squash-merges eligible changes without waiting for a reviewer.
 
-1. **Choose the right folder:**
-   - [equivalences/notes/](equivalences/notes/)
-   - [mixing-times/notes/](mixing-times/notes/)
-   - [thermal-area-law/notes/](thermal-area-law/notes/)
-   - [2d-gibbs/notes/](2d-gibbs/notes/)
+### Eligible files
 
-   Use **Add file → Create new file** directly on GitHub, or work in [your fork](https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project).
+The four collections are [equivalences](equivalences/), [mixing times](mixing-times/), [thermal area laws](thermal-area-law/), and [2D Gibbs states](2d-gibbs/).
 
-2. **Follow the filename rules:**
-   - Place the file directly inside `<collection>/notes/` (no subdirectories).
-   - Start with a lowercase English letter or digit, and use only lowercase English letters, digits, and hyphens before `.md` (pattern: `[a-z0-9][a-z0-9-]*\.md`).
-   - Example: `mixing-times/notes/critical-dilution-check.md`.
-   - Use the [note template](#note-template) below.
+- **Proofs and tables** can be added or edited in the collections, including their `README.md` tables. Supported formats are `.md`, `.tex`, `.typ`, `.pdf`, `.tsv`, `.csv`, and `.xlsx`. Use letters, digits, underscores, and hyphens for directory and file names. File names may also contain periods. Keep source files and their rendered versions consistent.
+- **Notes** go directly in a collection’s `notes/` folder. Use a lowercase filename such as `critical-dilution-check.md` and the [template below](#note-template). You may also correct existing notes and their index.
+- **Lean proofs** belong in `equivalences/lean/Gibbs.lean` or `equivalences/lean/Gibbs/**/*.lean`. Import each new module directly or indirectly from `Gibbs.lean`. Any Lean edit requires verification of the entire pull request before it can merge.
+- **Maintainer review** applies to all other changes, including deletions, renames, executable files, scripts, workflows, the top-level README, contribution rules, and everything else in the Lean project. This keeps the toolchain, dependency pins, audit, and archived verification records separate from community edits.
 
-3. **Open a ready-for-review pull request against `main`:**
-   - Include **only new note files**. Do not modify any existing files—even the folder's `README.md` (GitHub lists files in the directory automatically).
+### Lean verification
 
-4. **Trigger publication with `/merge`:**
-   - As the pull request author, post a **new** conversation comment containing **exactly** `/merge`.
-   - The [publishing workflow](.github/workflows/publish-notes.yml) verifies the changed paths and file modes, then squash-merges the checked revision. It does **not** evaluate the mathematics or wait for a reviewer.
+The workflow builds the proposed merge in isolation with the pinned toolchain. It runs `lake build Gibbs` and `lake env lean Audit.lean`, checks module coverage, and requires the listed theorems to pass the transitive axiom audit. Only `propext`, `Quot.sound`, and `Classical.choice` are allowed. See the [local build instructions](equivalences/lean/README.md#reproduce-the-checks).
 
-> [!TIP]
-> **If your PR stays open:** Check the [workflow runs](https://github.com/xiaotai-yang/open-math-physics/actions/workflows/publish-notes.yml) to see why it did not merge (for example, a filename mismatch, a merge conflict, or an accidental edit to an existing file). Fix the issue and post a **fresh** `/merge` comment—editing an earlier comment does not re-trigger the workflow.
+A passing run checks the formal statements as submitted. Explain any change to a theorem’s hypotheses or conclusion in your pull request. The [original audit and checksums](https://github.com/xiaotai-yang/open-math-physics/tree/0af0a28402ff9e3837dec5c262a18262cc1b7ec6/equivalences/lean) describe that snapshot. Use the workflow run for evidence about later revisions.
 
-**Need to edit an existing file?** Open a regular pull request for maintainer review. To correct or respond to an already published note without modifying it, simply publish a new note linking back to the original.
+### If your pull request stays open
+
+Check the [workflow runs](https://github.com/xiaotai-yang/open-math-physics/actions/workflows/publish-notes.yml). A failed, cancelled, or incomplete Lean check blocks publication. If the proposed merge changed during verification, resolve any conflicts and post a fresh `/merge` comment. Editing a previous comment does not start a new run.
 
 ---
 
@@ -84,11 +80,11 @@ Record what you checked, what could fail, and the smallest next question.
 
 ## Review status and credit
 
-A merged note is not an endorsed proof—a contribution can be merged while still containing open gaps. Keep mathematical disagreements specific, evidence-based, and respectful.
+Self-published changes are unreviewed and can contain errors. Keep mathematical disagreements specific, evidence-based, and respectful.
 
 | Status | Requirements |
 | --- | --- |
-| **Unreviewed** | Default for every newly submitted note. Anyone may challenge a claim by citing a specific failed step with a calculation or reference; preserve original credit when correcting a note. |
+| **Unreviewed** | Default for every self-published change. Anyone may challenge a claim by citing a specific failed step with a calculation or reference; preserve original credit when correcting a note. |
 | **Independently reviewed** | Must link to a public review naming the reviewer, exact claim, git revision, and checks performed. A second answer from an AI model alone does not establish independent review. |
 | **Formally checked** | Must state the exact theorem, assumptions, toolchain, reproducible build/audit command, and any axioms used, and explain how the formal statement matches the physical question. Scope this label strictly to the checked statement. Formal Lean sources live in [equivalences/lean/](equivalences/lean/); mixing-time, area-law, and 2D circuit contributions are analytical drafts and reviews. |
 
@@ -96,4 +92,4 @@ A merged note is not an endorsed proof—a contribution can be merged while stil
 
 - **Numerical or symbolic computations:** Report all parameters, software versions, random seeds (where applicable), expected output, and error estimates. Keep large datasets and generated build products outside the repository.
 - **AI usage:** Recording model names, dates, and approximate usage can help others compare methods (reporting cost is optional). Never include API keys, credentials, or billing records.
-- **Status updates:** Maintainers update problem-status tables after reviewing public evidence.
+- **Status updates:** Anyone can update research tables. Link the public evidence for each status change, and distinguish proposed results from independently reviewed or formally checked claims.

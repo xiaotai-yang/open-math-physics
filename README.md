@@ -9,7 +9,7 @@ $$
 
 How quickly do Gibbs samplers reach equilibrium? How do correlations and entanglement grow across boundaries and in time? Can shallow local circuits prepare every two-dimensional thermal state?
 
-[Collections](#collections) · [Open questions](#open-questions) · [Publish a research note](#publish-a-research-note) · [How to contribute](#contribute-a-check)
+[Collections](#collections) · [Open questions](#open-questions) · [Publish research](#publish-research) · [How to contribute](#contribute-a-check)
 
 ---
 
@@ -23,6 +23,8 @@ How quickly do Gibbs samplers reach equilibrium? How do correlations and entangl
 | [4 · Short-range entanglement in 2D](2d-gibbs/README.md) | Can every 2D Gibbs state at fixed positive temperature be approximated by a mixture of shallow local unitary circuits? | [Circuit question](2d-gibbs/README.md#the-precise-question) · [Negativity at a distance](2d-gibbs/README.md#negativity-at-a-distance) | [Restricted cases](2d-gibbs/thermal-circuits.pdf) · [General noncommuting draft](2d-gibbs/noncommuting.pdf) |
 
 > [!NOTE]
+> **Community edits can appear without peer review.** Check the cited evidence before relying on a result.
+>
 > **Verification status:** Only **Collection 1** includes formal proofs. Its Lean 4 qubit formalization machine-checks **31 positive table cells and 6 counterexamples** (including a full equivalence of six properties in 2D); **6 proposed counterexamples** remain analytical drafts awaiting review. All manuscripts in **Collections 2, 3, and 4** are analytical drafts open for independent review.
 
 ---
@@ -147,19 +149,19 @@ $$
 
 ---
 
-## Publish a research note
+## Publish research
 
-Anyone with a GitHub account can publish a new Markdown research note **without waiting for maintainer approval**:
+Anyone with a GitHub account can add or edit **proofs, tables, research notes, and Lean proofs** without waiting for maintainer approval.
 
-1. Add a new Markdown file directly inside one of the four `notes/` folders (`equivalences/notes/`, `mixing-times/notes/`, `thermal-area-law/notes/`, or `2d-gibbs/notes/`), leaving all existing files unchanged.
-2. Open a ready-for-review pull request against `main`.
-3. As the pull request author, post a standalone conversation comment containing only `/merge`.
+1. Edit the research files in a collection, or add a Markdown note in its `notes/` folder.
+2. Open a pull request against `main` and mark it ready for review.
+3. As the author, post a new comment containing only `/merge`.
 
-An automated workflow validates the filename and path, then squash-merges the note as an **unreviewed** community submission. It cannot modify existing files. See [CONTRIBUTING.md](CONTRIBUTING.md) for filename rules, the note template, and review standards.
+Proofs, tables, and notes publish automatically after the file checks pass. If the pull request includes Lean code, the entire change waits for the automated Gibbs build and axiom audit. A successful check applies to the formal statements as written. It does not establish that a statement matches the physical claim.
+
+See the [eligible files and checks](CONTRIBUTING.md#publish-research) and [research note template](CONTRIBUTING.md#note-template).
 
 ## Contribute a check
 
-- **Short calculation or idea:** [Open a GitHub Discussion](https://github.com/xiaotai-yang/open-math-physics/discussions).
-- **Specific flaw, gap, or task:** [Open an Issue](https://github.com/xiaotai-yang/open-math-physics/issues/new/choose) citing the exact table cell, model, theorem, or equation.
-- **New research note:** Publish directly via `/merge` ([instructions](CONTRIBUTING.md#publish-a-new-note-without-review)).
-- **Edits to existing proofs, tables, or Lean code:** Open a regular pull request for maintainer review.
+- [Open a discussion](https://github.com/xiaotai-yang/open-math-physics/discussions) to share a quick calculation or idea.
+- [Open an issue](https://github.com/xiaotai-yang/open-math-physics/issues/new/choose) to report a gap. Cite the table cell, model, theorem, or equation.
