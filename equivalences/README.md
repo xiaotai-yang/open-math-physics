@@ -53,4 +53,4 @@ Download the [full PDF](gibbs-two-tables-proofs.pdf) to use its internal links. 
 
 For Open 1, locate where a restriction enters a proof from rapid mixing or from the gap. For Open 2, test the higher-dimensional gap hypothesis on the entire restricted family. For Open 3, distinguish the original complex zero-free condition from criteria allowing weaker perturbations. For a draft refutation, identify the precise step you checked and whether it can be formalized.
 
-[Submit a note](../CONTRIBUTING.md) · [Mixing times](../mixing-times/README.md)
+[Community notes](notes/) · [Submit a note](../CONTRIBUTING.md) · [Mixing times](../mixing-times/README.md)

@@ -1,0 +1,85 @@
+name: Publish research notes
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  publish:
+    if: >-
+      github.event.issue.pull_request &&
+      github.event.comment.body == '/merge' &&
+      github.event.comment.user.id == github.event.issue.user.id
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check new notes and squash the inspected revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import json
+          import os
+          import re
+          import subprocess
+
+          # Run only this default-branch script. Never check out or execute PR content.
+          def api(path, body=None):
+              args = ["gh", "api", "repos/" + os.environ["GITHUB_REPOSITORY"] + "/" + path]
+              if body is not None:
+                  args += ["--method", "PUT", "--input", "-"]
+              return json.loads(subprocess.check_output(
+                  args, input=json.dumps(body).encode() if body is not None else None))
+
+          def leaves(sha):
+              result = api("git/trees/" + sha + "?recursive=1")
+              if result["truncated"]:
+                  raise SystemExit("Cannot verify a partial tree.")
+              return {e["path"]: (e["mode"], e["type"], e["sha"])
+                      for e in result["tree"] if e["type"] != "tree"}
+
+          def validate(before, after):
+              if any(after.get(path) != entry for path, entry in before.items()):
+                  raise SystemExit("Existing files must remain unchanged.")
+              added = after.keys() - before.keys()
+              if not added:
+                  raise SystemExit("No new notes found.")
+              for path in added:
+                  if not re.fullmatch(r"(equivalences|mixing-times)/notes/[a-z0-9][a-z0-9-]*\.md", path):
+                      raise SystemExit("Only new notes with lowercase slug filenames qualify.")
+                  if after[path][:2] != ("100644", "blob"):
+                      raise SystemExit("Notes must be regular, non-executable files.")
+              return len(added)
+
+          def publish(event):
+              comment = event["comment"]
+              target = "pulls/" + str(event["issue"]["number"])
+              pr = api(target)
+              if (comment["user"]["id"] != pr["user"]["id"] or
+                  comment["body"].strip() != "/merge" or
+                  pr["state"] != "open" or pr["draft"] or pr["base"]["ref"] != "main"):
+                  raise SystemExit("Only the author of an open, ready PR to main may publish.")
+              head = pr["head"]["sha"]
+              base = pr["base"]["sha"]
+              common = api("compare/" + base + "..." + head + "?per_page=1")["merge_base_commit"]["sha"]
+              before = leaves(common)
+              after = leaves(head)
+              count = validate(before, after)
+              if common != base:
+                  current = leaves(base)
+                  if any(path in current for path in after.keys() - before.keys()):
+                      raise SystemExit("A note with this name is already on main.")
+              result = api(target + "/merge", {
+                  "merge_method": "squash", "sha": head,
+                  "commit_title": "Publish community research notes (#%d)" % pr["number"],
+                  "commit_message": "Unreviewed contribution submitted by its author."
+              })
+              if not result["merged"]:
+                  raise SystemExit("No merge. Resolve conflicts and retry on the current revision.")
+              print("Published", count, "unreviewed note(s).")
+
+          with open(os.environ["GITHUB_EVENT_PATH"]) as stream:
+              publish(json.load(stream))

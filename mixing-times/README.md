@@ -1,82 +1,47 @@
 # 2 · Mixing times by model
 
-[Home](../README.md) · [Proof index](proofs/README.md) · [Contribute](../CONTRIBUTING.md)
+[Home](../README.md) · [Download the linked table](Mixing-by-model-table.pdf) · [Table and model definitions](Mixing-by-model.pdf) · [Community notes](notes/) · [Contribute](../CONTRIBUTING.md)
 
-Analytical research drafts awaiting independent review · 16 December 2026
+These analytical drafts await independent review. Each row links to its proof and available source. **Test** gives a sufficient condition for an open upper bound. **Premise** points to the extra hypothesis needed for a lower bound. A PDF without a source link is an earlier manuscript available here only as a PDF.
 
-[One-page table](Mixing-by-model-table.pdf) · [Table with definitions and earlier models](Mixing-by-model.pdf) · [Detailed statements for the six questions](proofs/Statements/Six-mixing-questions.pdf)
+Write $T=t_{\rm mix}(1/4)$ for worst-case trace-distance mixing time and $N=L^d$ for the number of spins. The continuous-time Chen–Kastoryano–Gilyén sampler uses shifted Metropolis acceptance with each of the three single-site Pauli proposals running at rate one. Parameters and disorder laws stay fixed as the size grows.
 
-Write $T=t_{\rm mix}(1/4)$ for worst-case trace-distance mixing under the continuous-time Chen–Kastoryano–Gilyén sampler. Each physical spin has three Pauli proposals, each running at rate one. We use shifted Metropolis acceptance. Parameters are fixed independently of the system size. In 2D, $N=L^2$ counts spins.
-
-## Periodic quantum magnets
-
-| Model | Dimensionless inverse temperature | Warmer regime | At the actual transition | Colder regime |
-| --- | --- | --- | --- | --- |
-| Shastry–Sutherland, field $J+J'$, small $g=J'/J>0$ | $b=\beta J'$ | $O(\log N)$ | $cN\le T\le N^C$ | $e^{\Theta(L)}$ |
-| Four-spin chiral tiles, small $\epsilon>0$ | $b=\beta\epsilon^3$ | $O(\log N)$ | $cN\le T\le N^C$ | $e^{\Theta(L)}$ |
-
-For dimers $b_0=4\log(1+\sqrt2)$ and $b_c=b_0+O(g)$. For chiral tiles $b_0=\frac23\log(1+\sqrt2)$ and $b_c=b_0+O(\epsilon)$. Fix $0<\Delta<b_0$ before choosing the coupling sufficiently small. The warmer and colder columns refer to $0<b\le b_0-\Delta$ and $b\ge b_0+\Delta$. Critical mixing is at $b_c$, fixed independently of $L$. The precise dynamical exponent is open in each case. The comparison uses a binary law with corrections to the nearest-neighbor Ising weight.
-
-**Proofs.** The [critical mixing argument](proofs/Critical-mixing/Critical-mixing-by-squares.pdf) uses [fixed-coupling comparisons](proofs/Critical-mixing/Fixed-coupling-comparisons.pdf), [first gap loss](proofs/Critical-mixing/First-gap-loss.pdf), [boundary crossings](proofs/Critical-mixing/Gap-boundary-crossings.pdf) and the [static critical point](proofs/Critical-mixing/Static-critical-point.pdf). See [dimer I](proofs/Critical-mixing/Dimer-temperature-I.pdf), [dimer II](proofs/Critical-mixing/Dimer-temperature-II.pdf) and [chiral temperature](proofs/Critical-mixing/Chiral-critical-temperature.pdf) for the transition locations. For the endpoint regimes, see [orthogonal dimers, parts VIII, XIII and XXIII](proofs/Earlier-inputs/Orthogonal-dimers-and-disorder-I-XL.pdf) and the [chiral Ising threshold](proofs/Earlier-inputs/Chiral-Ising-threshold.pdf).
-
-## Two-dimensional Heisenberg exchange
-
-Use the open square and $H=\sum_{xy}J_{xy}\mathbf S_x\cdot\mathbf S_y$ with $\mathbf S=(X,Y,Z)/2$. For the independent random laws use a sufficiently large fixed finite $\beta$. For every $A>0$ each bound holds with probability at least $1-N^{-A}$ at all sufficiently large sizes, with constants allowed to depend on the law, $A$ and $\beta$. The same quantifiers apply to the proposed bounds.
-
-| Model | Regime | Bound in the drafts | Remaining target |
+| Model | Regime | Mixing time $T$ | Proofs and source |
 | --- | --- | --- | --- |
-| Unfrustrated signs | $J_{xy}=-a_{xy}s_xs_y$ with $s_x=\pm1$, $a_{xy}\ge0$ bounded and fixed finite range | $\Theta(\log N)$ for every sample at every fixed $0<\beta<\infty$ | Matching order |
-| Critical bond dilution | Axial, $p=1/2$, retained exchange uniform on $[-1,1]$ | $e^{\Theta(\sqrt{\log N})}$ | Matching order |
-| Dilution on all four continuous laws below | $0<p\le p_c(G)+\delta_\beta(G)$ | $e^{\Theta(\sqrt{\log N})}$ | Matching order |
-| Full axial, biased unit signs | Both signs occur, one with sufficiently small positive probability at the chosen temperature | $e^{\Theta(\sqrt{\log N})}$ | Matching order |
-| Full axial, fair signs and two magnitudes | Magnitude one with probability $0<p\le1/2+\delta_\beta(G_4)$, otherwise sufficiently small $a>0$ | $e^{\Theta(\sqrt{\log N})}$ | Matching order |
-| Full axial, uniform signed | Uniform $[-1,1]$ | $T\ge e^{c\sqrt{\log N}}$ | Any $T\le N^C$ |
-| Full axial, fair unit signs | $\Pr(J_e=1)=\Pr(J_e=-1)=1/2$ | $T\ge e^{c\sqrt{\log N}}$ | $T\le e^{C\sqrt{\log N}}$. Even a polynomial upper bound is open. |
-| Denser continuous exchange | $p>p_c(G)+\delta_\beta(G)$, including $p=1$ | $T\ge e^{c\sqrt{\log N}}$ | $T\le e^{C\sqrt{\log N}}$ |
+| Shastry–Sutherland | Warm, $0<b\le b_0-\Delta$ | $O(\log N)$ | [Warm PDF](proofs/Earlier-inputs/Orthogonal-dimers-and-disorder-I-XL.pdf) |
+| Shastry–Sutherland | Transition, $b=b_c$ | $cN\le T\le N^C$ | [Lower PDF](proofs/Critical-mixing/Static-critical-point.pdf) · [TeX](proofs/Source/static.tex)<br>[Upper PDF](proofs/Critical-mixing/Critical-mixing-by-squares.pdf) · [TeX](proofs/Source/squares.tex) |
+| Shastry–Sutherland | Cold, $b\ge b_0+\Delta$ | $e^{\Theta(L)}$ | [Cold PDF](proofs/Earlier-inputs/Orthogonal-dimers-and-disorder-I-XL.pdf) |
+| Chiral tiles | Warm, $0<b\le b_0-\Delta$ | $O(\log N)$ | [Warm PDF](proofs/Earlier-inputs/Chiral-Ising-threshold.pdf) |
+| Chiral tiles | Transition, $b=b_c$ | $cN\le T\le N^C$ | [Lower PDF](proofs/Critical-mixing/Static-critical-point.pdf) · [TeX](proofs/Source/static.tex)<br>[Upper PDF](proofs/Critical-mixing/Critical-mixing-by-squares.pdf) · [TeX](proofs/Source/squares.tex) |
+| Chiral tiles | Cold, $b\ge b_0+\Delta$ | $e^{\Theta(L)}$ | [Cold PDF](proofs/Earlier-inputs/Chiral-Ising-threshold.pdf) |
+| Heisenberg, 2D | Unfrustrated, $0<\beta<\infty$ | $\Theta(\log N)$ | [Thm. 1 PDF](proofs/Earlier-inputs/Mixed-sign-Heisenberg.pdf) · [Typst](proofs/Earlier-inputs/Mixed-sign-Heisenberg.typ) |
+| Heisenberg, 2D | Axial, $p=1/2$, uniform $[-1,1]$ | $e^{\Theta(\sqrt{\log N})}$ | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
+| Heisenberg, 2D | Four laws, $0<p\le p_c+\delta_\beta$ | $e^{\Theta(\sqrt{\log N})}$ | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
+| Heisenberg, 2D | Full axial, biased unit signs | $e^{\Theta(\sqrt{\log N})}$ | [Lower PDF](proofs/Random-exchange/Unit-exchange-IV.pdf) · [TeX](proofs/Source/binaryD.tex)<br>[Upper PDF](proofs/Upper-bound-tests/One-random-square.pdf) · [TeX](proofs/Source/criterion.tex) |
+| Heisenberg, 2D | Full axial, two magnitudes | $e^{\Theta(\sqrt{\log N})}$ | [Lower PDF](proofs/Random-exchange/Unit-exchange-IV.pdf) · [TeX](proofs/Source/binaryD.tex)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
+| Heisenberg, 2D | Full axial, uniform $[-1,1]$ | $T\ge e^{c\sqrt{\log N}}$ | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Test PDF](proofs/Upper-bound-tests/Polynomial-random-test.pdf) · [TeX](proofs/Source/hierarchy.tex) |
+| Heisenberg, 2D | Full axial, fair unit signs | $T\ge e^{c\sqrt{\log N}}$ | [Lower PDF](proofs/Random-exchange/Unit-exchange-IV.pdf) · [TeX](proofs/Source/binaryD.tex)<br>[Test PDF](proofs/Upper-bound-tests/Unmodified-gap.pdf) · [TeX](proofs/Source/barepath.tex) |
+| Heisenberg, 2D | Four laws, $p>p_c+\delta_\beta$ | $T\ge e^{c\sqrt{\log N}}$ | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Test PDF](proofs/Upper-bound-tests/Unmodified-gap.pdf) · [TeX](proofs/Source/barepath.tex) |
+| Heisenberg, 3D | Independent, $0<p<p_c(G)$ | $T\le e^{C(\log N)^{2/3}}$ | [Upper PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/percolation.tex)<br>[Premise PDF](dilution/Gibbs-mixing-proofs.pdf#page=6) · [TeX](dilution/source/live/premises.tex) |
+| Heisenberg, 3D | Columnar, range two | $T\le N^C$ | [Upper PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/columnheis.tex)<br>[Premise PDF](dilution/Gibbs-mixing-proofs.pdf#page=6) · [TeX](dilution/source/live/premises.tex) |
+| Easy-axis XXZ | Independent, $d\ge2$, $p<p_c(\mathbb Z^d)$ | $e^{\Theta((\log N)^{(d-1)/d})}$ | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
+| Easy-axis XXZ | Columnar, $d\ge2$, $p<p_c(\mathbb Z^{d-1})$ | $N^{\Theta(1)}$ | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
+| Easy-axis XXZ | Clean, $d=2,3$, $p=1$ | $e^{\Theta(L^{d-1})}$ | [Proof PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
+| Transverse-field Ising | Independent, $d\ge2$, $p<p_c(\mathbb Z^d)$ | $e^{\Theta((\log N)^{(d-1)/d})}$ | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
+| Transverse-field Ising | Columnar, $d\ge2$, $p<p_c(\mathbb Z^{d-1})$ | $N^{\Theta(1)}$ | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
+| Transverse-field Ising | Clean, $d=2,3$, $p=1$ | $e^{\Theta(L^{d-1})}$ | [Proof PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
 
-The four continuous laws use uniform $[-1,1]$ on axial edges, uniform $[-1,1]$ or $[0,1]$ when both diagonals are added, and uniform $[0,1]$ for all pairs at maximum distance one or two. Under dilution each bond is independently retained with probability $p$, otherwise set to zero. Each graph has its own bond threshold $p_c(G)$ and positive extension $\delta_\beta(G)$. The axial threshold is $1/2$.
+## Parameters and open questions
 
-The denser continuous row contains the full uniform signed axial case. A matching upper bound for that row would also imply the requested polynomial bound there. Fair unit signs are a different law. The finite-size tests remain conditional for these unresolved cases.
+**Periodic systems.** Shastry–Sutherland dimers have field $J+J'$, $g=J'/J$ and $b=\beta J'$. Their $b_0=4\log(1+\sqrt2)$ and $b_c=b_0+O(g)$. Four-spin chiral tiles use $b=\beta\epsilon^3$, $b_0=\tfrac23\log(1+\sqrt2)$ and $b_c=b_0+O(\epsilon)$. Fix $0<\Delta<b_0$ before choosing $g>0$ or $\epsilon>0$ sufficiently small. The critical rows use the actual transition. Both dynamical exponents remain open. See [dimer parts VIII, XIII and XXIII](proofs/Earlier-inputs/Orthogonal-dimers-and-disorder-I-XL.pdf), the transition arguments for [dimers I](proofs/Critical-mixing/Dimer-temperature-I.pdf), [dimers II](proofs/Critical-mixing/Dimer-temperature-II.pdf) and [chiral tiles](proofs/Critical-mixing/Chiral-critical-temperature.pdf).
 
-### Proofs by exchange law
+**Heisenberg exchange.** Use open boxes and $H=\sum_{xy}J_{xy}\mathbf S_x\cdot\mathbf S_y$ with $\mathbf S=(X,Y,Z)/2$. Unfrustrated exchange has $J_{xy}=-a_{xy}s_xs_y$, $s_x=\pm1$, bounded $a_{xy}\ge0$ and fixed finite range. This row holds for each sample. For random exchange use sufficiently large fixed finite $\beta$. In 2D, for each $A>0$ the bounds hold with probability at least $1-N^{-A}$ for sufficiently large $N$. Constants may depend on $A$, temperature and the law.
 
-| Rows | Supporting arguments |
-| --- | --- |
-| Unfrustrated signs | [Mixed-sign Heisenberg, Theorem 1](proofs/Earlier-inputs/Mixed-sign-Heisenberg.pdf) |
-| Critical and diluted continuous laws | [Upper bound, Theorem 1 and Corollary 2](proofs/Random-exchange/Random-exchange-upper.pdf) and [continuous lower bound](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf). Use the newer upper bound here at the threshold. |
-| Biased signs and two magnitudes | [One random square, Corollary 3](proofs/Upper-bound-tests/One-random-square.pdf), [unit exchange I](proofs/Random-exchange/Unit-exchange-I.pdf), [II](proofs/Random-exchange/Unit-exchange-II.pdf), [III](proofs/Random-exchange/Unit-exchange-III.pdf) and [IV](proofs/Random-exchange/Unit-exchange-IV.pdf). For two magnitudes see also the paragraph after Corollary 2 of the upper bound. |
-| Dense continuous and uniform signed | [Uniform spin gap](proofs/Random-exchange/Uniform-spin-gap.pdf), [lower bound](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf) and [conditional tests](proofs/Upper-bound-tests/). Check the hypotheses before applying any upper bound. |
-| Fair unit signs | [Unit exchange IV](proofs/Random-exchange/Unit-exchange-IV.pdf) and [open inequalities on page 12](proofs/Statements/Six-mixing-questions.pdf#page=12) |
+- **Four continuous laws.** Retain bonds independently with probability $p>0$. Use uniform $[-1,1]$ on axial edges, uniform $[-1,1]$ or $[0,1]$ when adding face diagonals, or uniform $[0,1]$ at maximum-coordinate distance one or two. Each graph has its own threshold $p_c(G)$ and 2D extension $\delta_\beta(G)>0$. The critical axial row is included in the wider interval. Its [sharper upper bound](proofs/Random-exchange/Random-exchange-upper.pdf) supersedes the older polynomial estimate.
+- **Fully occupied axial bonds.** Biased unit signs require both signs with one sufficiently rare. For two magnitudes use independent fair signs, magnitude one with probability $0<p\le1/2+\delta_\beta(G_4)$ and a sufficiently small positive magnitude otherwise. See [Corollary 3](proofs/Upper-bound-tests/One-random-square.pdf#page=11) for the lower-bound extension.
+- **Open upper bounds.** For full uniform signed axial exchange seek any polynomial bound. A matching $T\le e^{C\sqrt{\log N}}$ for denser continuous exchange would cover this case. Full fair unit signs are a separate law, where even a polynomial bound remains open. See [the precise targets](proofs/Statements/Six-mixing-questions.pdf#page=12).
+- **3D isotropic exchange.** Independent dilution uses the same four continuous laws on the corresponding cubic graphs. Columnar exchange uses the range-two uniform $[0,1]$ law with $0<1-(1-p)^5<p_c(G_{24})$ on its 2D base graph. The lower bounds $e^{c(\log N)^{2/3}}$ and $N^c$, respectively, require [local chiral order](dilution/source/live/premises.tex). The upper bounds do not require it.
 
-## Earlier results in two and three dimensions
+**Easy-axis XXZ and transverse-field Ising.** Take open boxes, axial bonds, sufficiently large $\beta J$ and sufficiently small positive $u/J$ or $h/J$, respectively. See [the Hamiltonians and proofs](dilution/Dilution-in-fixed-dimension.pdf) and [the clean case](dilution/Gibbs-mixing-proofs.pdf#page=20). Independent retention uses one draw per bond. Columnar retention repeats one draw over all vertical translates of a bond. Take $p>0$. In 2D the independent and columnar cutoffs are $1/2$ and $1$. In 3D they are $p_c(\mathbb Z^3)$ and $1/2$. The independent orders specialize to $e^{\Theta(\sqrt{\log N})}$ and $e^{\Theta((\log N)^{2/3})}$, respectively. The random estimates for these two models and for 3D isotropic exchange hold with probability tending to one.
 
-The following random estimates use probability tending to one. See [page 4 of the PDF](Mixing-by-model.pdf#page=4) for the Hamiltonians and conditional assumptions.
-
-| Model | Regime | Mixing time |
-| --- | --- | --- |
-| Easy-axis XXZ and transverse-field Ising | Independent subcritical axial bonds, 2D | $e^{\Theta(\sqrt{\log N})}$ |
-| Same two models | Independent subcritical axial bonds, 3D | $e^{\Theta((\log N)^{2/3})}$ |
-| Same two models | Columnar dilution, $0<p<1$ in 2D or $0<p<1/2$ in 3D | $N^{\Theta(1)}$ |
-| Same two models | Fully occupied in dimension $d=2,3$ | $e^{\Theta(L^{d-1})}$ |
-| 3D isotropic Heisenberg | Independent subcritical bonds, specified laws | $T\le e^{C(\log N)^{2/3}}$. Matching lower bound conditional on local chiral order. |
-| 3D isotropic Heisenberg | Columnar range-two exchange, $0<1-(1-p)^5<p_c(G_{24})$ | $T\le N^C$. The lower bound $N^c$ is conditional on local chiral order. |
-
-
-## Extension to fixed dimension
-
-For the low-temperature easy-axis XXZ and transverse-field Ising models with sufficiently small transverse terms, take $N=L^d$ with fixed $d\ge2$. The table uses the probability-tending-to-one convention. Here $p_c$ is the nearest-neighbor bond threshold, and columnar disorder repeats each bond decision under vertical translation.
-
-| Dilution | Fixed retention probability | Draft mixing time |
-| --- | --- | --- |
-| Independent | $0<p<p_c(\mathbb Z^d)$ | $\exp[\Theta((\log N)^{(d-1)/d})]$ |
-| Columnar | $0<p<p_c(\mathbb Z^{d-1})$ | $N^{\Theta(1)}$ |
-
-See [Dilution in fixed dimension](dilution/Dilution-in-fixed-dimension.pdf) and [Gibbs mixing proofs, pp. 5 and 18–24](dilution/Gibbs-mixing-proofs.pdf). For the earlier regimes see the [strip estimates](proofs/Earlier-inputs/Gibbs-mixing-strips.pdf) and [supporting inputs](dilution/inputs/). The two 3D isotropic Heisenberg lower bounds above require the additional local chiral-order hypothesis.
-
-## Source and review
-
-- [Main table source](table-source/byModel.tex) builds the four-page edition. The first page is the one-page table.
-- [Proof index](proofs/README.md) and [source-to-PDF map](proofs/Roots.tsv) cover the six questions. Compile from the [source directory](proofs/Source/).
-- [Fixed-dimensional dilution source](dilution/Dilution-in-fixed-dimension.tex) and [earlier proof volume](dilution/source/regimes.tex) give the dilution arguments. Compile each from its own directory with pdfLaTeX. Earlier inputs are included as PDFs.
-
-To contribute, choose one row, state its exact probability and temperature assumptions, and check one estimate. For an open upper bound, identify which additional premise would be needed. [Submission guide](../CONTRIBUTING.md)
+[Full bibliography and build instructions](proofs/README.md) · [Table source](table-source/model-table.tex) · [Model definitions](table-source/byModel.tex)
