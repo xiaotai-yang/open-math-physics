@@ -55,7 +55,7 @@ $$
 
 Here $z$ measures growth with side length $L$. See the [lower bound](mixing-times/proofs/Critical-mixing/Static-critical-point.pdf) and [upper bound](mixing-times/proofs/Critical-mixing/Critical-mixing-by-squares.pdf).
 
-**Random Heisenberg exchange in 2D.** How often can a sample mix unusually slowly? For each law below, fix a sufficiently low positive temperature. For every $A \gt 0$, can we choose a constant $C$ so that the following bound holds for all sufficiently large $N$?
+**Random Heisenberg exchange in 2D.** Here $p$ is the [probability of retaining each allowed bond](mixing-times/README.md#what-p-means). How often can a sample mix unusually slowly? For each law below, fix a sufficiently low positive temperature. For every $A \gt 0$, can we choose a constant $C$ so that the following bound holds for all sufficiently large $N$?
 
 $$
 \Pr\left(T_N \gt B_N\right) \le N^{-A}.
@@ -65,7 +65,7 @@ $$
 | --- | --- |
 | All nearest-neighbor bonds present, uniform exchange on $[-1,1]$ | $N^C$ |
 | All nearest-neighbor bonds present, independent fair signs of unit magnitude | $\exp(C\sqrt{\log N})$ |
-| Four continuous laws above the covered dilution interval, $p \gt p_c(G)+\delta_\beta(G)$ | $\exp(C\sqrt{\log N})$ |
+| [Four continuous laws](mixing-times/README.md#four-continuous-exchange-laws) above the covered dilution interval, $p \gt p_c(G)+\delta_\beta(G)$ | $\exp(C\sqrt{\log N})$ |
 
 For the uniform signed nearest-neighbor law at full occupation, the third bound would imply the first. The fair-sign law is separate, and even a polynomial upper bound remains open there. [Precise targets](mixing-times/proofs/Source/sixopen.tex) · [Comparison of the bounds](mixing-times/notes/compare-heisenberg-bounds.md)
 
