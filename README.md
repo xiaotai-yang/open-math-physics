@@ -68,7 +68,7 @@ $$
 Let $T_N = t_{\mathrm{mix}}(1/4)$ be the worst-case trace-distance mixing time for $N = L^d$ spins under the exact CKG sampler ([sampler conventions](mixing-times/Mixing-by-model.pdf#page=2)). Three sets of questions remain open across concrete 2D and 3D lattice models:
 
 #### Critical dynamics in 2D
-At the thermal critical point $\beta_c$ of both the Shastry–Sutherland dimer model and the tuned four-spin chiral-tile model, the drafts establish polynomial bounds. **Does the dynamical critical exponent $z$ exist, and what is its value for each model?**
+The [Shastry–Sutherland model](mixing-times/README.md#1-periodic-2d-models-with-thermal-transitions) here has strong diagonal dimers, $0 \lt J' \ll J$, and a field tuned to $h=J+J'$. For this model and the tuned four-spin chiral-tile model, the drafts establish polynomial mixing bounds at each model’s thermal critical point $\beta_c$. **Does the dynamical critical exponent $z$ exist, and what is its value for each model?**
 
 $$
 \begin{gathered}

@@ -19,7 +19,7 @@ This collection tracks **how worst-case Gibbs-sampler mixing time scales with sy
 
 | Model | Regime | Mixing time $T$ | Status | Proofs & source |
 | --- | --- | --- | --- | --- |
-| [Shastry–Sutherland (SS) and chiral tiles](#1-periodic-2d-models-with-thermal-transitions) | Warm, $0\lt b\le b_0-\Delta$<br>Critical, $b=b_c$<br>Cold, $b\ge b_0+\Delta$ | $O(\log N)$<br>$cN\le T\le N^C$<br>$\exp(\Theta(L))$ | Upper bound<br>Poly ($z$ open)<br>Matched | [SS](proofs/Earlier-inputs/Orthogonal-dimers-and-disorder-I-XL.pdf) · [Tiles](proofs/Earlier-inputs/Chiral-Ising-threshold.pdf)<br>[Lower](proofs/Critical-mixing/Static-critical-point.pdf) · [TeX](proofs/Source/static.tex) · [Upper](proofs/Critical-mixing/Critical-mixing-by-squares.pdf) · [TeX](proofs/Source/squares.tex)<br>[SS](proofs/Earlier-inputs/Orthogonal-dimers-and-disorder-I-XL.pdf) · [Tiles](proofs/Earlier-inputs/Chiral-Ising-threshold.pdf) |
+| [Shastry–Sutherland (SS) and chiral tiles](#1-periodic-2d-models-with-thermal-transitions)<br>**SS only**<br>$0 \lt J' \ll J$, $h=J+J'$ | Warm, $0\lt b\le b_0-\Delta$<br>Critical, $b=b_c$<br>Cold, $b\ge b_0+\Delta$ | $O(\log N)$<br>$cN\le T\le N^C$<br>$\exp(\Theta(L))$ | Upper bound<br>Poly ($z$ open)<br>Matched | [SS](proofs/Earlier-inputs/Orthogonal-dimers-and-disorder-I-XL.pdf) · [Tiles](proofs/Earlier-inputs/Chiral-Ising-threshold.pdf)<br>[Lower](proofs/Critical-mixing/Static-critical-point.pdf) · [TeX](proofs/Source/static.tex) · [Upper](proofs/Critical-mixing/Critical-mixing-by-squares.pdf) · [TeX](proofs/Source/squares.tex)<br>[SS](proofs/Earlier-inputs/Orthogonal-dimers-and-disorder-I-XL.pdf) · [Tiles](proofs/Earlier-inputs/Chiral-Ising-threshold.pdf) |
 | **Heisenberg, 2D** | Unfrustrated, $0 \lt \beta \lt \infty$ | $\Theta(\log N)$ | Matched | [Thm. 1 PDF](proofs/Earlier-inputs/Mixed-sign-Heisenberg.pdf) · [Typst](proofs/Earlier-inputs/Mixed-sign-Heisenberg.typ) |
 | Heisenberg, 2D | Nearest-neighbor bonds, $p = 1/2$, uniform $[-1,1]$ | $\exp\left(\Theta(\sqrt{\log N})\right)$ | Matched | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
 | Heisenberg, 2D | [Cases 1–4](#four-continuous-exchange-laws), $0 \lt p \le p_c + \delta_\beta$ | $\exp\left(\Theta(\sqrt{\log N})\right)$ | Matched | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
@@ -45,7 +45,7 @@ Use Pauli matrices $X,Y,Z$ and spin operators $\mathbf S=(X,Y,Z)/2$. Count each 
 
 ### 1. Periodic 2D models with thermal transitions
 
-**Shastry–Sutherland (SS).** On the periodic square, $\mathcal D$ is the covering by alternating diagonal dimers. The second sum runs over horizontal and vertical nearest-neighbor bonds. The field is $J+J'$.
+**Shastry–Sutherland (SS).** All three SS bounds use an even periodic $L\times L$ square with $L\ge 6$, antiferromagnetic exchanges $0 \lt J' \ll J$, and a field tuned to $h=J+J'$. The strong bonds of strength $J$ form the alternating diagonal dimers $\mathcal D$. The weaker bonds of strength $J'$ connect horizontal and vertical nearest neighbors. Write $g=J'/J$.
 
 $$
 \begin{aligned}
@@ -74,7 +74,7 @@ See the [dimer coordinates and explicit coupling matrices](table-source/byPeriod
 | Shastry–Sutherland dimers | $\beta J'$ | $4\log(1+\sqrt{2})$ | $b_0 + O(g)$ |
 | Four-spin chiral tiles | $\beta\epsilon^3$ | $\frac{2}{3}\log(1+\sqrt{2})$ | $b_0 + O(\epsilon)$ |
 
-**Order of limits:** Fix $0 \lt \Delta \lt b_0$ first, then choose $g \gt 0$ or $\epsilon \gt 0$ sufficiently small. The critical bound uses the exact transition $b = b_c$.
+**Order of limits.** Fix $0 \lt \Delta \lt b_0$ first, then choose $g \gt 0$ (SS) or $\epsilon \gt 0$ (tiles) sufficiently small. Hold the physical parameters fixed as $L \to \infty$. The polynomial bound in the critical row applies at the actual transition $b=b_c$. These three bounds give no general mixing-time classification for the rest of the window $b_0-\Delta \lt b \lt b_0+\Delta$.
 
 **Open question:** Both dynamical critical exponents $z = \lim_{L\to\infty}\frac{\log T_{L^2}(\beta_c)}{\log L}$ remain open.
 
