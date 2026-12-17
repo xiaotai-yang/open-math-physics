@@ -7,7 +7,7 @@ This collection tracks **how worst-case Gibbs-sampler mixing time scales with sy
 > [!NOTE]
 > **Verification.** Lean checks [four two-sided mixing laws](#four-mixing-laws-checked-in-lean). The broader manuscripts are analytical drafts awaiting independent review.
 > - **Mixing time & sampler:** $T = t_{\mathrm{mix}}(1/4)$ denotes the worst-case trace-distance mixing time for $N = L^d$ spins under the continuous-time exact Chen–Kastoryano–Gilyén (CKG) sampler with shifted Metropolis acceptance and all three single-site Pauli proposals at unit rate. All model parameters and disorder laws remain fixed as $L \to \infty$.
-> - **How to read the table:** **Matched** = matching upper and lower bounds (or exact order) drafted; **Poly ($z$ open)** = polynomial bounds drafted, exact critical exponent $z$ open; **Open upper** = lower bound drafted, upper bound open (**Test** links to a conditional sufficient criterion); **Lower conditional** = upper bound drafted, matching lower bound assumes an unproved **Premise**. PDFs without a source link are earlier PDF-only manuscripts.
+> - **How to read the table:** **Lean** = both bounds formally checked for the stated regime. **Matched** = matching upper and lower bounds (or exact order) drafted; **Poly ($z$ open)** = polynomial bounds drafted, exact critical exponent $z$ open; **Open upper** = lower bound drafted, upper bound open (**Test** links to a conditional sufficient criterion); **Lower conditional** = upper bound drafted, matching lower bound assumes an unproved **Premise**. PDFs without a source link are earlier PDF-only manuscripts.
 
 ---
 
@@ -24,6 +24,8 @@ Each theorem proves a lower and an upper bound for the same mixing time. The [ei
 
 The first row holds for every sample with at least two sites. In rows 2 and 3, fix $\beta J$ sufficiently large and the positive ratio $u/J$ or $h/J$ sufficiently small, depending only on $d$. For each fixed $A>0$ the random bounds in rows 2–4 hold with failure probability at most $N^{-A}$ for all sufficiently large $N$, with constants allowed to depend on $A$. For each law and a common choice of the two dimensionless parameters, the [simultaneous estimate](lean/Magnets/Dilution/Simultaneous.lean) covers both easy-axis Hamiltonians on the same bond sample. It also allows zero perturbation.
 
+For every finite exchange sample in these laws, [magnet_trace_minimum](lean/Magnets/Time/Attainment.lean#L80-L86) also proves that $T$ is positive and finite. The trace-distance test holds exactly for $t \ge T$, even on exceptional samples where the asymptotic bounds may fail.
+
 The critical random-exchange point $p=1/2$, other exchange laws and the other regimes in the larger table have separate draft arguments. Their status is unchanged here.
 
 [Proof guide](Four-mixing-laws.pdf) · [LaTeX](Four-mixing-laws.tex) · [Definitions](lean/Magnets/Targets.lean) · [Reproduce the checks](lean/README.md) · [Audit](lean/Verification.txt) · [Kernel replay](lean/KernelReplay.txt)
@@ -32,15 +34,17 @@ The critical random-exchange point $p=1/2$, other exchange laws and the other re
 
 ## Mixing-time summary table
 
-**Reading the table.** In diluted models, $p$ is the [bond retention probability](#what-p-means). The four [Heisenberg exchange laws](#four-continuous-exchange-laws) specify which sites can interact and how strong their exchange is. The four [XXZ and Ising dilution cases](#four-dilution-cases-in-2d-and-3d) specify the dimension and how bonds are sampled.
+**Reading the table.** Each **Lean** link opens both inequalities in the [statement checks](lean/CheckMixing.lean). Two dilution laws each apply to both XXZ and Ising, so four laws cover six rows. In diluted models, $p$ is the [bond retention probability](#what-p-means). The four [Heisenberg exchange laws](#four-continuous-exchange-laws) specify which sites can interact and how strong their exchange is. The four [XXZ and Ising dilution cases](#four-dilution-cases-in-2d-and-3d) specify the dimension and how bonds are sampled.
 
 [Periodic Hamiltonians](#1-periodic-2d-models-with-thermal-transitions) · [Heisenberg Hamiltonian](#2-heisenberg-exchange-models-2d-and-3d) · [XXZ and Ising Hamiltonians](#xxz-and-ising-hamiltonians)
 
 | Model | Regime | Mixing time $T$ | Status | Proofs & source |
 | --- | --- | --- | --- | --- |
-| **Heisenberg, 2D** | Unfrustrated, $0 \lt \beta \lt \infty$ | $\Theta(\log N)$ | Matched | [Thm. 1 PDF](proofs/Earlier-inputs/Mixed-sign-Heisenberg.pdf) · [Typst](proofs/Earlier-inputs/Mixed-sign-Heisenberg.typ) |
-| Heisenberg, 2D | Nearest-neighbor bonds, $p = 1/2$, uniform $[-1,1]$ | $\exp\left(\Theta(\sqrt{\log N})\right)$ | Matched | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
-| Heisenberg, 2D | [Cases 1–4](#four-continuous-exchange-laws), $0 \lt p \le p_c + \delta_\beta$ | $\exp\left(\Theta(\sqrt{\log N})\right)$ | Matched | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
+| **Heisenberg, 2D** | Unfrustrated, bounded couplings, fixed finite range, $0 \lt \beta \lt \infty$ | $\Theta(\log N)$ | [**Lean**](lean/CheckMixing.lean#L16-L28) | [Thm. 1 PDF](proofs/Earlier-inputs/Mixed-sign-Heisenberg.pdf) · [Typst](proofs/Earlier-inputs/Mixed-sign-Heisenberg.typ) |
+| Heisenberg, 2D | [Case 1](#four-continuous-exchange-laws), $0 \lt p \lt 1/2$, uniform $[-1,1]$, sufficiently large fixed $\beta$ | $\exp\left(\Theta(\sqrt{\log N})\right)$ | [**Lean**](lean/CheckMixing.lean#L91-L117) | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
+| Heisenberg, 2D | Case 1, critical, $p = 1/2$, uniform $[-1,1]$ | $\exp\left(\Theta(\sqrt{\log N})\right)$ | Matched | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
+| Heisenberg, 2D | [Case 1](#four-continuous-exchange-laws), $1/2 \lt p \le 1/2 + \delta_\beta$ | $\exp\left(\Theta(\sqrt{\log N})\right)$ | Matched | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
+| Heisenberg, 2D | [Cases 2–4](#four-continuous-exchange-laws), $0 \lt p \le p_c + \delta_\beta$ | $\exp\left(\Theta(\sqrt{\log N})\right)$ | Matched | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
 | Heisenberg, 2D | All nearest-neighbor bonds, biased unit signs | $\exp\left(\Theta(\sqrt{\log N})\right)$ | Matched | [Lower PDF](proofs/Random-exchange/Unit-exchange-IV.pdf) · [TeX](proofs/Source/binaryD.tex)<br>[Upper PDF](proofs/Upper-bound-tests/One-random-square.pdf) · [TeX](proofs/Source/criterion.tex) |
 | Heisenberg, 2D | All nearest-neighbor bonds, two magnitudes | $\exp\left(\Theta(\sqrt{\log N})\right)$ | Matched | [Lower PDF](proofs/Random-exchange/Unit-exchange-IV.pdf) · [TeX](proofs/Source/binaryD.tex)<br>[Upper PDF](proofs/Random-exchange/Random-exchange-upper.pdf) · [TeX](proofs/Source/randomupper.tex) |
 | Heisenberg, 2D | All nearest-neighbor bonds, uniform $[-1,1]$ | $T \ge \exp\left(c\sqrt{\log N}\right)$ | **Open upper** | [Lower PDF](proofs/Earlier-inputs/Random-Heisenberg-exchange.pdf)<br>[Test PDF](proofs/Upper-bound-tests/Polynomial-random-test.pdf) · [TeX](proofs/Source/hierarchy.tex) |
@@ -49,11 +53,11 @@ The critical random-exchange point $p=1/2$, other exchange laws and the other re
 | **Heisenberg, 3D** | Independent, [cases 1–4](#four-continuous-exchange-laws), $0 \lt p \lt p_c(G)$ | $T \le \exp\left(C(\log N)^{2/3}\right)$ | **Lower conditional** | [Upper PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/percolation.tex)<br>[Premise PDF](dilution/Gibbs-mixing-proofs.pdf#page=6) · [TeX](dilution/source/live/premises.tex) |
 | Heisenberg, 3D | Columnar, [case 4](#four-continuous-exchange-laws), $0\lt 1-(1-p)^5\lt p_c(G_{24})$ | $T \le N^C$ | **Lower conditional** | [Upper PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/columnheis.tex)<br>[Premise PDF](dilution/Gibbs-mixing-proofs.pdf#page=6) · [TeX](dilution/source/live/premises.tex) |
 | [Shastry–Sutherland (SS) and chiral tiles](#1-periodic-2d-models-with-thermal-transitions)<br>**SS only**<br>$0 \lt J' \ll J$, $h=J+J'$ | Warm, $0\lt b\le b_0-\Delta$<br>Critical, $b=b_c$<br>Cold, $b\ge b_0+\Delta$ | $O(\log N)$<br>$cN\le T\le N^C$<br>$\exp(\Theta(L))$ | Upper bound<br>Poly ($z$ open)<br>Matched | [SS](proofs/Earlier-inputs/Orthogonal-dimers-and-disorder-I-XL.pdf) · [Tiles](proofs/Earlier-inputs/Chiral-Ising-threshold.pdf)<br>[Lower](proofs/Critical-mixing/Static-critical-point.pdf) · [TeX](proofs/Source/static.tex) · [Upper](proofs/Critical-mixing/Critical-mixing-by-squares.pdf) · [TeX](proofs/Source/squares.tex)<br>[SS](proofs/Earlier-inputs/Orthogonal-dimers-and-disorder-I-XL.pdf) · [Tiles](proofs/Earlier-inputs/Chiral-Ising-threshold.pdf) |
-| **Easy-axis XXZ** | Independent, $d \ge 2$, $0 \lt p \lt p_c(\mathbb{Z}^d)$ | $\exp\left(\Theta((\log N)^{(d-1)/d})\right)$ | Matched | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
-| Easy-axis XXZ | Columnar, $d \ge 2$, $0 \lt p \lt p_c(\mathbb{Z}^{d-1})$ | $N^{\Theta(1)}$ | Matched | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
+| **Easy-axis XXZ** | Independent, $d \ge 2$, $0 \lt p \lt p_c(\mathbb{Z}^d)$ | $\exp\left(\Theta((\log N)^{(d-1)/d})\right)$ | [**Lean**](lean/CheckMixing.lean#L33-L59) | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
+| Easy-axis XXZ | Columnar, $d \ge 2$, $0 \lt p \lt p_c(\mathbb{Z}^{d-1})$ | $N^{\Theta(1)}$ | [**Lean**](lean/CheckMixing.lean#L61-L87) | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
 | Easy-axis XXZ | Clean, $d = 2, 3$, $p = 1$ | $\exp\left(\Theta(L^{d-1})\right)$ | Matched | [Proof PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
-| **Transverse-field Ising** | Independent, $d \ge 2$, $0 \lt p \lt p_c(\mathbb{Z}^d)$ | $\exp\left(\Theta((\log N)^{(d-1)/d})\right)$ | Matched | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
-| Transverse-field Ising | Columnar, $d \ge 2$, $0 \lt p \lt p_c(\mathbb{Z}^{d-1})$ | $N^{\Theta(1)}$ | Matched | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
+| **Transverse-field Ising** | Independent, $d \ge 2$, $0 \lt p \lt p_c(\mathbb{Z}^d)$ | $\exp\left(\Theta((\log N)^{(d-1)/d})\right)$ | [**Lean**](lean/CheckMixing.lean#L33-L59) | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
+| Transverse-field Ising | Columnar, $d \ge 2$, $0 \lt p \lt p_c(\mathbb{Z}^{d-1})$ | $N^{\Theta(1)}$ | [**Lean**](lean/CheckMixing.lean#L61-L87) | [Proof PDF](dilution/Dilution-in-fixed-dimension.pdf) · [TeX](dilution/Dilution-in-fixed-dimension.tex)<br>[Inputs PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
 | Transverse-field Ising | Clean, $d = 2, 3$, $p = 1$ | $\exp\left(\Theta(L^{d-1})\right)$ | Matched | [Proof PDF](dilution/Gibbs-mixing-proofs.pdf) · [TeX](dilution/source/regimes.tex) |
 
 ---
@@ -168,7 +172,7 @@ H_{\mathrm{XXZ}}=-\sum_{xy\in E}
 \left[J Z_x Z_y+u(X_x X_y+Y_x Y_y)\right].
 $$
 
-**Easy axis** means the $z$ coupling is stronger than the transverse couplings. The ferromagnet favors alignment along either $+z$ or $-z$. The draft requires $J\gt 0$, sufficiently large $\beta J$ and sufficiently small positive $u/J$.
+**Easy axis** means the $z$ coupling is stronger than the transverse couplings. The ferromagnet favors alignment along either $+z$ or $-z$. The low-temperature bounds require $J\gt 0$, sufficiently large $\beta J$ and sufficiently small positive $u/J$.
 
 $$
 H_{\mathrm{TFIM}}=-J\sum_{xy\in E} Z_x Z_y-h\sum_x X_x.
@@ -187,7 +191,7 @@ The two choices of dimension and two ways of drawing bonds give four cases for *
 | 2D | Columnar | $0\lt p\lt 1$ | $N^{\Theta(1)}$ |
 | 3D | Columnar | $0\lt p\lt 1/2$ | $N^{\Theta(1)}$ |
 
-The random bounds hold with probability tending to one. In the separate clean case, all bonds are present with identical couplings and $T=\exp(\Theta(L^{d-1}))$ for $d=2,3$.
+For any fixed $A>0$ and all sufficiently large $N$, the [independent](lean/CheckMixing.lean#L33-L59) and [columnar](lean/CheckMixing.lean#L61-L87) bounds each hold with probability at least $1-N^{-A}$. In the separate clean case, all bonds are present with identical couplings and $T=\exp(\Theta(L^{d-1}))$ for $d=2,3$.
 
 **References:** [Hamiltonians & dilution proofs](dilution/Dilution-in-fixed-dimension.pdf) · [Clean-case proofs](dilution/Gibbs-mixing-proofs.pdf#page=20)
 
