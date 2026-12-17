@@ -24,3 +24,4 @@ import Magnets.Tile.Plan
 import Magnets.Wire.Blueprint
 import Magnets.Dilution.Simultaneous
 import Magnets.Dilution.Dimensions
+import Magnets.Time.Attainment

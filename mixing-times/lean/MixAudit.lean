@@ -34,6 +34,11 @@ run_cmd do
   logInfo m!"The shared traversal visited {st.visited.size} distinct constants."
   let requested : Array Name := #[
     `Magnets.at_iff,
+    `Magnets.closed_at,
+    `Magnets.Upper.attained,
+    `Magnets.Upper.trace_iff,
+    `Magnets.magnet_clock,
+    `Magnets.magnet_trace_minimum,
     `Magnets.logarithmic_lower,
     `Magnets.planar_lower,
     `Magnets.lower_of_form,
