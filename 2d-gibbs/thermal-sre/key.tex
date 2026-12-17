@@ -1,0 +1,281 @@
+\section{Receiver tests with a large independent subsystem}
+\label{sec:key}
+The first step is to charge only the part of the reference that can
+carry correlations with the receivers. This modifies the arguments of
+\texttt{pptgroups.tex} and \texttt{amplify.tex} in \cite{Draft}.
+
+\subsection{Receiver tests when a subsystem is independent}
+For a bipartite state $\sigma$ on $R F$ define
+\[
+ P(\sigma)=\sup_{H=H^\dagger,\ \|H\|,\|H^{\Gamma_R}\|\le1}
+     |\tr H(\sigma-\sigma_R\otimes\sigma_F)|,
+\]
+where $\Gamma_R$ is partial transpose. A history below measures
+some of the receivers and leaves a uniformly chosen untouched
+one. The entire list of discarded indices and the stopping index
+are chosen independently of the quantum outcomes. The measurement
+on the discarded systems can depend on earlier outcomes.
+
+\begin{lemma}\label{lem:keyreceiver}
+Let $\xi$ be a state on $R F_1\cdots F_n$ with $R=aA$ and
+$\xi_{A F_1\cdots F_n}=\xi_A\otimes\xi_{F_1\cdots F_n}$.
+Suppose $\log\dim a\le10^{-6}\log^2 n$ and
+$\log\dim F_i\le n^{1/10}$. There is a history of the above
+kind for which the expected $P$ between $R$ and the selected
+receiver, conditional on the history, is $O(n^{-c})$. The
+selection is uniform among all $n$ indices before the history.
+There is no dimension bound on $A$.
+\end{lemma}
+
+\begin{proof}
+A history on any subset of the receivers preserves the stated
+independence exactly. In any resulting state $\sigma$ on $R$ and
+the remaining receivers $J$, for any tuple $U$ from $J$ we have
+\begin{equation}\label{eq:keydom}
+  \sigma_{RU}\preceq d_a^2\,\lambda\otimes\sigma_U,\qquad
+  \lambda=(\one_a/d_a)\otimes\xi_A,\quad d_a=\dim a .
+\end{equation}
+Indeed pinching in the $a$ basis costs a factor $d_a$ and
+each diagonal block is dominated by $\sigma_{AU}$.
+Use the history and parameters of \texttt{amplify.tex}. Specifically
+$m_0=\lceil n^{0.1}\rceil$, $l=2m_0$,
+$N=\lceil n^{0.060}\rceil$, $k=\lfloor0.003\log_2 n\rfloor$,
+$m_*=2Nl$ and $M=2^k m_*\le n^{0.18}$ at large $n$.
+The list of lengths is $1,m_0,l$ and $2^j m_*$ for $0\le j\le k$.
+For each length $m$ the number $b_m$ is the supremum of the
+absolute mean covariance of two contractions on a uniform disjoint
+pair of ordered $m$-tuples, each test knowing its own tuple only.
+Take a uniform stop among $\lfloor n/(2M)\rfloor$ batches of
+size $M$ in a random permutation, measuring all prior batches
+by the entropy-decreasing rule of \texttt{pptgroups.tex}. That
+rule selects a length attaining the largest $b_m$ before the batch,
+measures only its first $m$ receivers and discards the entire
+batch. The sum of the expected entropies of one tuple per listed
+length is initially $O(M n^{1/10})$. Its mean drop in a batch is
+at least $c\max_m b_m^2$ by the two-outcome covariance test and
+Pinsker's inequality. Thus except on a set of probability
+$O(n^{-0.24})$ all $b_m\le n^{-0.15}$. We work at such a history.
+Select an untouched receiver uniformly. This selection rule
+has the required prior uniformity.
+
+Suppose the mean $P$ on these receivers exceeds $n^{-0.0001}$.
+Use the initial averaged centered tests of
+\texttt{pptgroups.tex}, and split the reference using the spectral
+intervals of $\mu=(\lambda+\sigma_R)/2$. Both
+$\sigma_R\preceq 2\mu$ and $\lambda\preceq2\mu$ will be used.
+\paragraph{A weighted tracial algebra.}
+Restrict to the support of $\mu$. For each integer $j\ge0$ let
+$P_j$ be the spectral projection of $\mu$ in
+$(2^{-j-1},2^{-j}]$ and $w_j=\tr P_j\mu$. Drop empty intervals.
+Use
+\[
+  \pi=\sum_j w_j P_j/\rank P_j,\qquad
+        \sigma_R,\lambda\preceq4\pi .
+\]
+We work in the direct sum algebra of the $P_j$ blocks on which
+$\pi$ defines a trace. There is no bound on the number of blocks.
+
+We explain the loss on making the tests block diagonal. For a
+Hermitian contraction $H$ on $R U$ also contractive after partial
+transpose, and $t>0$, put $P=P_{j+t}$ and $Q=P_j$. Use a basis
+respecting the blocks. Then
+\begin{equation}\label{eq:offset}
+  |\tr\sigma P H Q|\le C d_a 2^{-t/2} w_j .
+\end{equation}
+Indeed its square is at most
+$(\tr\sigma Q)(\tr\sigma P H Q H P)$.
+The second factor is bounded using \eqref{eq:keydom} by
+$2 d_a^2 2^{-j-t}\tr[(\one\otimes\sigma_U)P H Q H P]$.
+The last trace is at most $\rank Q$. In fact the partial trace
+over $R$ sums the products $H_{ir}H_{ri}$ for $i$ in $P$ and $r$
+in $Q$, and for each $r$ the sum is bounded by the corresponding
+diagonal block of $(H^{\Gamma_R})^2$. Use
+$\tr\sigma Q\le2w_j$ and $2^{-j}\rank Q\le 2w_j$.
+This proves \eqref{eq:offset}.
+
+Take the averaged centered tests $H_U$ on $m_0$ receivers used in
+the display labelled \texttt{initialcost} in
+\texttt{pptgroups.tex}. They have mean score at least
+$n^{-0.0001}/2$ and satisfy
+\[
+      \E_U\tr(\nu\otimes\sigma_U)H_U^2
+                \le 1/m_0+C b_1
+\]
+for every reference density $\nu$. Discarding all the offsets
+$t>\lceil 4\log_2(n d_a)\rceil$ and their adjoints costs at most
+$C/n^2$ in mean score, by \eqref{eq:offset}. Each nonzero offset
+splits into two matchings of pairs of blocks, by coloring consecutive
+edges in the chains of step $t$ alternately. Thus one family of
+blocks, either the diagonals or a matching together with its adjoint,
+has mean score $\Omega(n^{-0.0001}/(1+\log^2 n))$.
+Denote its tests by $G_U$. They are contractions in both norms.
+Their squares are block diagonal and are bounded by the block
+pinching of $H_U^2$, so the same initial cost bound holds for $\pi$.
+
+Take the Jordan product of $G_U,G_{U'}$ on disjoint uniform tuples.
+As in the derivation of \texttt{binstart} in \cite{Draft}, the
+mean score is at least the square of the preceding score minus
+$O(M^2/n)$, by first sampling independently and then removing
+intersections. The resulting tests $A_V$ on $l$ receivers are block
+diagonal, Hermitian contractions in both norms. This follows since
+a matching squares to diagonal blocks and partial transposition
+reverses the order when the receiver tuples are disjoint. The square
+of the Jordan product is bounded by $(G_U^2+G_{U'}^2)/2$.
+Thus with $\overline A=\E_V A_V$ we have
+\begin{equation}\label{eq:keystart}
+  \tr\sigma\overline A\ge n^{-0.0004},\qquad
+  p_0=\E_V\tr(\pi\otimes\sigma_V) A_V^2\le C n^{-0.1}.
+\end{equation}
+
+\paragraph{Amplification.}
+Let $\psi$ purify $\sigma$. For $v=\overline A\ket\psi$,
+pinch its unnormalized reference marginal $v_R$ to the blocks.
+In each block keep eigenvalues of $P_j v_R P_j$ at most
+$n^{0.004}w_j/\rank P_j$, writing $P'$ for the sum of these
+projections. The discarded $\pi$ weight is at most $n^{-0.004}$,
+since $\|v\|\le1$. Hence $\ket\chi=P'v$ satisfies
+\begin{equation}\label{eq:overlap}
+   |\langle\psi|\chi\rangle|\ge \tfrac12 n^{-0.0004},
+ \quad n^{-0.001}\le\|\chi\|^2\le1,\qquad
+ \sum_j P_j\chi_R P_j\preceq n^{0.004}\pi .
+\end{equation}
+For a contraction $D$ on a tuple of at most $M$ receivers,
+$\|D\ket\chi\|\le\|D\ket\psi\|+O(M l/n)$, by dropping
+the terms in $\overline A$ meeting that tuple.
+
+Apply the spectral filter and repeated squaring argument in
+\texttt{amplify.tex}, through the estimate of $p_k$ and the
+deficit. We specify why all its hypotheses continue to suffice.
+The reference matrices $P',A_V$ are block diagonal, so the filter,
+its compressions and the subsequent products stay in that algebra.
+Its trace is the expectation with $\pi$. All uses of $\chi_R$
+are against block diagonal positive matrices, so the last bound of
+\eqref{eq:overlap} suffices. The reference clipping in the proof
+of \texttt{pptren} in \texttt{pptgroups.tex} uses $\pi$ and
+$\E_U\tr_U(\sigma_U B_U^2)$ for the current tests $B_U$, and
+is block diagonal as well. The two bounds after clipping, with
+$p$ the present cost and $\eta$ the clipping parameter, are
+\[
+  \tr_R(\pi B_U^2)\preceq(p/\eta)\one,\qquad
+  \E_U\tr_U(\sigma_U B_U^2)\preceq(p/\eta)\one.
+\]
+Here $B_U$ in this display denotes the clipped test. The product
+term uses cyclicity with respect to $\pi$ on the reference algebra.
+For the covariance term, the block contraction in the display
+\texttt{sandwichblocks} of that proof sums separately within each
+block with coefficient $w_j/\rank P_j$. Give the square root of
+that coefficient to each of the two factors in the bilinear sum.
+The two square sums in either order are bounded by the displayed
+clipping bounds since
+$\tr_R(\pi(B_U^{\Gamma_R})^2)=\tr_R(\pi B_U^2)$.
+Thus the noncommutative Grothendieck estimate applies to the single
+concatenation of all these arrays with no factor counting blocks.
+
+The filter produces tests on $m_*$-tuples with second moment
+at most $n^{-0.070}$ in $\pi\otimes\sigma_U$ and mean deficit
+on $\chi$ at most $C n^{-0.024}$. Each squaring, clipping with
+parameter $n^{-0.020}$, bounds the next cost by
+$C n^{0.040}p_j^2+C n^{-0.130}p_j$ and the next deficit by
+$2d_j+C n^{-0.008}+O(M^2/n)$. Consequently the last Hermitian
+contractions $B_U$ obey
+\[
+ p_k=\E_U\tr(\pi\otimes\sigma_U)B_U^2
+            \le n^{-0.070-0.025 k},\qquad
+ \E_U\bra\chi(\one-B_U)\ket\chi\le C n^{-0.005}.
+\]
+
+\paragraph{The change at the last step.}
+Test the mixed matrix element between $\psi$ and $\chi$.
+From $(\one-B_U)^2\preceq2(\one-B_U)$ the mean change from
+$\langle\psi|\chi\rangle$ is $O(n^{-0.0025})$. On the other hand,
+\begin{align*}
+ \E_U|\bra\psi B_U\ket\chi|
+      &\le (\E_U\tr\sigma_{RU} B_U^2)^{1/2}\\
+      &\le 2 d_a \sqrt{p_k}
+       =o(n^{-0.0004})
+\end{align*}
+by \eqref{eq:keydom} and $\lambda\preceq4\pi$.
+This contradicts \eqref{eq:overlap}. The amplification pays for the
+dimension of $a$ alone. Bad histories contribute at most twice their
+probability.
+\end{proof}
+
+\subsection{From the receiver bound to trace norm}
+\begin{lemma}[Disjoint groups with small contiguous supports]
+\label{lem:panels}
+Put $m=n^8$ and $N=n m^2$. Suppose $R=aA$ and a state
+$\xi$ on $R Y_1\cdots Y_N$ has the following properties.
+Each consecutive group of the $Y$'s has log rank at most $2g$.
+One has $4g\le n^{1/10}$ and $\log\dim a\le10^{-6}\log^2 n$.
+Each $Y_i$ contains a specified register $C_i$ isomorphic to $C$.
+Suppose a decomposition $\xi=\sum_h p_h\xi^h$ satisfies
+\[
+        \E_h\Def(A:Y_1\cdots Y_N)_{\xi^h}\le u.
+\]
+Then there is an index set $I$ with one position in each of $n$
+successive groups of length $m^2$, such that
+\begin{equation}\label{eq:panelres}
+   \dist_1\left(\frac1n\sum_{i\in I}\xi_{R C_i},\sep(R:C)\right)
+                       \le C_1(n^{-c_1}+\sqrt u).
+\end{equation}
+Here $\dist_1$ uses the trace norm and identifies the outputs $C_i$.
+\end{lemma}
+
+\begin{proof}
+Call each group of $m^2$ outputs a panel. For one panel let $O$ be
+everything outside it, including $R$. Use an additional classical
+register $h$ for the given decomposition. The mutual information
+of the panel with $O h$ is at most $4g$ by its support.
+Divide the panel into $m$ blocks of length $m$. The chain rule gives
+a block $D$ with $I(O h:D\mid F)\le4g/m$, where $F$ is all earlier
+outputs of this panel. Since $I(F:D)\le4g$, there is a position
+$i$ in $D$ with $I(F:Y_i\mid G)\le4g/m$, with $G$ all earlier
+outputs of $D$. In particular
+\begin{equation}\label{eq:panelcmi}
+          I(O h:G Y_i\mid F)\le4g/m,\qquad
+          I(F:Y_i\mid G)\le4g/m .
+\end{equation}
+The choices, made on the joint state including the label, are fixed
+before observing $h$. Denote the $n$ prefixes $F$ by $F_j$, $1\le j\le n$.
+Empty prefixes give one-dimensional registers. We may restrict each
+whole $F,G$ to its marginal support.
+
+At each $h$ take the marginal on $R F_1\cdots F_n$. Replace its
+$A F_1\cdots F_n$ marginal by the product of its two factors,
+and extend back to $a$ with mean trace-norm change at most
+$2\sqrt u$ by Uhlmann's theorem and Jensen's inequality. The
+receiver marginals and their supports are preserved.
+Use Lemma~\ref{lem:keyreceiver} on these replacements.
+Transfer the resulting history measurements to the actual state
+with the same $h$. Mean conditional $P$ changes by $O(\sqrt u)$
+by trace-norm contractivity on the measured blocks and the product
+marginal inequality. Thus on the actual state, writing $z$ for
+the record including $h$ and the index of the selected panel,
+\[
+      \E_z P(\xi^z_{R F_j})\le C(n^{-c}+\sqrt u).
+\]
+
+For clarity, the transfer to trace norm here is the implication
+labelled \texttt{generalpass} in \texttt{generalsteer.tex}
+of \cite{Draft}. For a state on $R B F G C'$ with
+$I(R B:G C'\mid F),I(F:C'\mid G)\le v$, any POVM on $B$
+gives
+\[
+      \E_z\Def(R:C')_z
+             \le \E_z P(\xi^z_{R F})+
+                C\big((1+\log(\dim F\dim G))v\big)^{1/6}.
+\]
+No estimate for $I(R:F\mid B)$ is used in this implication.
+Use $C'=Y_i$, with $B$ all of $O h$ except $R$, and apply
+\eqref{eq:panelcmi}. For each fixed selected panel, sampling
+the history given this selection is a measurement on $B$.
+Indeed the permutation, stopping time and choice of an unused
+index can all be made before any quantum outcome, and the
+remaining measurements touch only other panels. We therefore
+obtain the same average bound for $\Def(R:Y_i)$ up to
+$C((1+4g)4g/m)^{1/6}$. Restrict to $C_i$ after re-embedding
+any compressed groups. Averaging the product of conditional
+marginals proves \eqref{eq:panelres}, since forgetting the
+history at each fixed selected index returns its original
+unconditional marginal.
+\end{proof}

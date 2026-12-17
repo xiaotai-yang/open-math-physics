@@ -1,0 +1,172 @@
+\section{Causal selection and an arbitrary number of scales}
+\label{sec:multi}
+
+For iteration, the product decomposition has to be available before
+a fresh sequence of emissions starts. A history that measures some
+outputs after the chosen one does not have this property. We first
+change the order of selection. The new measurement is allowed to
+act jointly on an entire earlier batch.
+
+\begin{lemma}[Only earlier batches are measured]\label{lem:causal}
+Use $R=aA$, $g$ and the dimension bounds of
+Lemma~\ref{lem:panels}, now with $n^{18}$ consecutive outputs
+$Y_i$. Each consecutive group still has log rank at most $2g$.
+Let $h$ be a classical label with
+$\E_h\Def(A:Y_1\cdots Y_{n^{18}})_h\le u$.
+There is a fixed $i$ and a measurement of some of the outputs
+strictly preceding $i$, allowed to use $h$, with record $x$ such
+that
+\[
+       \E_{h,x}\Def(R:Y_i)_{h,x}
+                 \le C(n^{-c}+\sqrt{u}).
+\]
+Here $Y_i$ can itself consist of an arbitrarily long consecutive
+group of elementary emissions.
+\end{lemma}
+\begin{proof}
+Partition the outputs chronologically into $n$ batches of length
+$n^{17}$. On the state at the start of a batch $V$, conditioned on
+the label and all previous records, put
+\[
+   J(V\to R)=\sup_{\text{POVM on }V}
+                      \sum_z p_z\|\xi_R^z-\xi_R\|_1 .
+\]
+Consider measuring the batches in order, choosing a measurement
+attaining at least half this value each time. The information in
+all the new records about $R$, conditioned on $h$, is at most $4g$
+by data processing from the entire output support. On the other
+hand, Pinsker's inequality and the chain rule bound this information
+below by $\sum_V\E[J(V\to R)^2]/8$. Fix a batch with
+$\E J(V\to R)\le\sqrt{32g/n}$ and perform only the measurements
+strictly before it. Call the resulting classical label $b=(h,x)$.
+The conditional product defect of $A:V$ now has mean at most $2u$.
+Indeed compare with the conditional product of $A$ and all outputs
+at each $h$, apply the earlier measurements, then replace the fixed
+$A$ marginal by the actual conditional one using partial trace.
+The probabilities and the conditional output marginals agree
+exactly in this comparison.
+
+Apply the panel construction of Lemma~\ref{lem:panels} to $V$ with
+label $b$. Up to the point just before \texttt{generalpass}, it
+gives fixed prefixes $F_j$, positions $i_j$ and a hypothetical
+history on other panels with
+\[
+  \frac1n\sum_j\E_{b,z\mid j}P(\xi^{b,z}_{R F_j})
+                                  \le C(n^{-c}+\sqrt u).
+\]
+The selection $j$ is uniform independently of $b$. At fixed $b,j$,
+the hypothetical history is a POVM on $V$ leaving $F_j$ untouched.
+Averaging its conditional centered states and bounding the change
+of the $R$ marginal gives
+\[
+       P(\xi^b_{R F_j})
+          \le \E_{z\mid b,j}P(\xi^{b,z}_{R F_j})+J(V\to R)_b .
+\]
+This follows directly by subtracting
+$\sum_z p_z(\xi_R^z-\xi_R)\otimes\xi_{F_j}^z$ from the
+unconditioned centered state. We can therefore omit this history.
+Use \eqref{eq:panelcmi} and \texttt{generalpass} measuring just
+$b$, with the other panels ignored. Some fixed $j$ achieves the
+mean bound, which proves the claim at $i=i_j$.
+\end{proof}
+
+Let $\tau$ be a state on $a_1\cdots a_t E C$, with $a_1$ the
+closest part to $C$. Use the notation
+\[
+  D_j=E a_1\cdots a_{j-1},\quad R_j=a_j\cdots a_t,\quad
+  \lambda=\tau_{R_1 E},\qquad g=1+\log\dim D_t .
+\]
+Let $W_j$ be the canonical isometry emitting $\bip C$ from $D_j$
+for the marginal $\tau_{D_j C}$, that is,
+\[
+ W_j=\sqrt{\tau_{D_j C}}\left(\tau_{D_j}^{-1/2}\otimes
+                    \sum_i\ket i_C\ket i_{\ov C}\right).
+\]
+In comparing isometries on different memories we extend by the
+identity on spectators. An isometry defined only on the support
+of its memory marginal can be completed arbitrarily.
+
+\begin{theorem}[Nested conditional information bounds]\label{thm:multi}
+Let integers $n_j\ge2$ satisfy $n_{j+1}\ge n_j^2$, $4g\le n_1^{1/10}$,
+and suppose that for each $1\le j\le t$
+\begin{equation}\label{eq:multicond}
+   \log\dim a_j\le 10^{-6}\log^2 n_j,\qquad
+   \delta_j=I(R_j:C\mid D_j)_\tau\le n_j^{-200}.
+\end{equation}
+Let $k_1=1$, $k_{j+1}=k_j n_j^{18}$. For every $j$ there is a
+positive decomposition $\lambda=\sum_h p_h\lambda^h$ such that
+after $k_j$ applications of $W_j$, with joint output $Y$,
+\begin{equation}\label{eq:inductive}
+  \sum_h p_h\Def(R_j:Y)_{W_j^{k_j}\lambda^h(W_j^{k_j})^\dagger}
+                                      \le C n_j^{-c}.
+\end{equation}
+In particular
+$\dist_1(\tau_{R_1 C},\sep(R_1:C))\le C' n_1^{-c}$.
+All constants are absolute, independent of $t$.
+The decomposition at each step may be obtained by measuring a
+purification of $\lambda$.
+\end{theorem}
+
+\begin{proof}
+The growth rule gives $k_j\le n_j^{18}$ and
+$k_{j+1}\le n_j^{36}$. Write $e_j=C(g\delta_j)^{1/3}$.
+The square-root estimate
+\texttt{petzcenter} in \texttt{modularcross.tex} of \cite{Draft}
+and its adjoint give
+\begin{align*}
+  \big\|(W_{j+1}-W_j)\ket{\sqrt{\tau_{D_{j+1}}}}\big\|
+        &\le e_j\quad (j<t),\\
+  \big\|W_j\ket{\sqrt\lambda}-\ket{\sqrt\tau}\big\|
+        &\le e_j .
+\end{align*}
+The first uses $I(a_j:C\mid D_j)\le\delta_j$. The second
+identifies all copy registers in their natural order.
+In particular the memory channel of $W_j$, leaving $R_j$
+alone and discarding $\bip C$, changes $\lambda$ in trace norm
+by at most $2e_j$.
+
+Induct from $t$ downwards. Start step $j$ with the decomposition
+for $j+1$ having error $u_{j+1}$, or the trivial decomposition
+and $u_{t+1}=0$ at $j=t$. Consider $k_{j+1}$ emissions by $W_j$.
+When $j<t$, replacing $W_{j+1}$ by $W_j$ costs at most
+$2 k_{j+1}e_j$ in trace norm including the record. Indeed, replace
+the last isometry first. In each replacement the unconditioned
+$D_{j+1}$ marginal before the differing isometry is precisely
+$\tau_{D_{j+1}}$ by stationarity. The vector estimate is the
+same on any purification with this marginal, including one with
+a coherent copy of the label. Thus $A=R_{j+1}$, taken trivial
+at $t$, has mean defect at most $u_{j+1}+C k_{j+1}e_j$ with
+all these emissions conditioned on the label.
+
+Group the sequence into $n_j^{18}$ outputs of $k_j$ emissions
+each. Every consecutive group has log rank at most $2g$ by the
+two memory indices, even with a mixed starting state.
+Apply Lemma~\ref{lem:causal} with $a=a_j$.
+Keep the chosen group and the label enlarged by the earlier
+measurement results. Just before that group is emitted, the
+conditional states on $R_j D_j$ average to a state $\lambda'$
+with $\|\lambda'-\lambda\|_1\le2 k_{j+1} e_j$: forgetting the
+earlier measurements just traces out the corresponding emissions,
+and the memory channel bound telescopes. The measurement is made
+strictly in the past, so the chosen group is produced by applying
+$W_j^{k_j}$ to precisely this ensemble.
+
+Take a purification of $\lambda'$ including the classical ensemble
+in an orthogonal record. By Uhlmann's theorem there is a purification
+of $\lambda$ on the same enlarged space within trace norm
+$O(\sqrt{k_{j+1}e_j})$. Reading the same record gives the required
+positive decomposition of the exact $\lambda$. The conditional
+defect after the next $k_j$ emissions changes by at most a constant
+times this trace error, by contractivity and the product marginal
+inequality on classical blocks. Since $k_{j+1}e_j=O(n_j^{-30})$,
+the achieved error satisfies, for some $b>0$,
+\[
+            u_j\le C_1(n_j^{-b}+\sqrt{u_{j+1}}).
+\]
+Taking $C_2\ge C_1(1+\sqrt{C_2})$ proves
+$u_j\le C_2 n_j^{-b}$ uniformly in the number of steps.
+Finally the second vector estimate at $j=1$ compares the physical
+$R_1 C$ output with $\tau_{R_1 C}$ to error $2e_1$. Replace the
+conditional output states by the products of their marginals
+and average. This gives the asserted trace bound.
+\end{proof}

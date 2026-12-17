@@ -1,0 +1,176 @@
+\section{Preparation with filters far inside the regions to be restored}
+\label{sec:farfilters}
+
+To use the result at a junction, we will have to deal with earlier
+failed tests. They leave positive filters. The unfiltered state
+will be the common reference $\omega(H)$ of \texttt{universal.tex},
+\texttt{longrange.tex}, \texttt{twosite.tex} in \cite{Draft}.
+Here $H$ includes the inverse temperature. We use a fixed
+precision $L^{-A_*}$ for a large constant $A_*$, increasing the
+grid constants if required. Write $h=K_h\log L$ and
+$s=K_s\log L/\log\log L$ up to rounding, with $s=o(h)$.
+All uses of $\omega$ in this section have the same grid, coloring
+and truncation convention. We retain the properties
+\texttt{trueH}, \texttt{longerJ}, \texttt{longerK},
+\texttt{path} and \texttt{twolog} in those sources.
+
+Use an invertible product $N$ of local filters and set
+\[
+             \tau=\frac{N\omega(H)N^\dagger}
+                         {\tr N\omega(H)N^\dagger}.
+\]
+In the lemmas below an operation on a set acts as identity on
+its complement. We impose no bound on the reciprocal probability
+of this conditioning.
+
+\begin{lemma}[A distant cut with filters on both ends]
+\label{lem:tiltfar}
+Let $A,B,C$ be a full partition with $\dist(A,C)=r\ge C_0 h$.
+Suppose $N=N_A N_C$ with the factors supported on the indicated
+ends. Then
+\[
+             I(A:C\mid B)_\tau\le C_1 L^{C_1}e^{-c_1 r}.
+\]
+The same upper bound applies to any two subsets of the ends
+when all the unused end sites are moved to the conditioner.
+\end{lemma}
+\begin{proof}
+Apply \texttt{twolog} to the four pairs formed by the two
+congruences and the same congruences followed by tracing the
+corresponding end. In the alternating sum the common logarithm
+and all single-operation corrections cancel. The scalar
+normalizations cancel as well. This bounds the conditional
+logarithm in operator norm and hence its expectation. The
+last assertion follows by using the chain rule on both ends.
+\end{proof}
+
+For short gaps we need an estimate with no power of the total
+system size in front of the error at a close approach.
+
+\begin{lemma}[A site at a short logarithmic distance]\label{lem:shortJ}
+Fix $\kappa_0\in(0,1]$ and suppose $x$ is at distance at least
+$\kappa_0\log L$ from the support of a CP operation $\cN$.
+Use the dimension bounds of \texttt{universal.tex}. For every
+one-site unitary $P$ at $x$, the Petz isometry satisfies
+\[
+                 \|P J_\cN(\omega)-J_\cN(\omega)P\|
+                                         \le C L^{-c(\kappa_0)} .
+\]
+A common choice of grid constants works for all these $\kappa_0$,
+allowing the threshold in $L$ to depend on $\kappa_0$.
+\end{lemma}
+\begin{proof}
+Use the proof of Lemma~\ref{lem:localY} with the central rectangle
+of side comparable to $l=\kappa_0\log L/10$, following fine
+boundaries. The following details justify the change of scale.
+For large $L$ we have $s=o(l)$. On removing all interactions across
+the rectangle's boundary, the two products differ only within
+$O(s)$ of that boundary, on both sides of the root. At most
+$C(1+l/s)$ gates in the bounded number of layers survive in the
+ratios. This follows by cancellation, since the generators use
+only data in the truncation balls. Thus the right ratio and
+inverse have norms at most $e^{C l}$. The isolated rectangle has
+the root comparison with errors at most $L^{-A_*}$ by using
+the global construction with all terms outside the rectangle
+set to zero, including the crossing terms. The resulting circuits
+are exactly the isolated ones extended by identities. This
+argument does not require the rectangle to cover a whole coarse box.
+
+In the argument following \eqref{eq:localY}, dropping the right
+error now costs $C(1+L^2)e^{C l} L^{-A_*}$. The polar comparison
+uses a ball of radius $c l$ about $x$. The left ratio is supported
+outside that ball, and the conditioning cost for the second polar
+factor has logarithm $O(l)$. The same real-time estimate with a
+large fixed spatial exponent, followed by \texttt{periodic} in
+\cite{Draft}, gives error $C e^{-c l}$. The constants in the
+ratio bound come from a fixed number of layers and the per-gate
+bound $e^{Cs}$, independently of the grid constants. Choose
+$A_*$ large before choosing the grid. The same estimate holds
+for the block row with no operation. Finally
+$J_\cN(\omega)=Y(L_*)^\dagger Y([K_j L_*]_j)$ with record
+identities understood, giving the claim.
+\end{proof}
+
+\begin{lemma}[Short gaps and distant filters]\label{lem:tiltnear}
+For a full partition $A,B,C$, suppose the filter is $N_A N_C$.
+Suppose both supports are at distance at least $L^{\gamma}$
+from the complements of their respective ends, for some fixed
+$\gamma>0$. Empty filters are allowed. Assume all sites of
+interactions across $A\mid BC$ on the $BC$ side have distance
+at least $\kappa_0\log L$ from $C$, and all but $O(\log^2 L)$
+of them have distance at least $H_1\log L$.
+For $H_1$ sufficiently large and $\kappa_0>0$ arbitrary,
+\[
+                        I(A:C\mid B)_\tau\le C_2 L^{-c_2}.
+\]
+The exponent may depend on $\kappa_0$. The conclusion also holds
+if $N_A$ is deep inside $A$ as above and $N_C$ is empty,
+without any limit on the number of factors in $N_A$.
+\end{lemma}
+
+\begin{proof}
+Let $G=B C$, let $H_G$ contain the interactions internal to $G$,
+and let $\omega_G^0$ be the reference constructed from $H_G$.
+As usual unused spins may be kept with zero interactions.
+Write $\cM_A,\cM_C$ for the two congruences and
+$\mathcal B_\cM(H)=\log\cM(\omega(H))-\log\omega(H)$.
+We claim that up to scalar terms, in operator norm,
+\begin{align}
+ \log\tau
+    &=-H+K_A+\mathcal B_{\cM_C}(H_G)+O(L^{-10}),\label{eq:filterlog}\\
+ \log\nu
+    &=-H_G+\mathcal B_{\cM_C}(H_G)+O(L^{-10}),\qquad
+    \nu=\frac{\cM_C(\omega_G^0)}{\tr\cM_C(\omega_G^0)} ,
+                                                        \label{eq:filterG}
+\end{align}
+where $K_A$ acts only on $A$.
+Indeed, the two corrections add up to the joint correction with
+error $C L^C e^{-c L^\gamma}$ by \texttt{twolog}.
+The correction of $\cM_A$ is localized in $A$ by
+\texttt{longerK}. We may take the localized term Hermitian.
+For the other correction, cut out a union of coarse boxes
+containing its entire support plus its $L^\gamma/4$ neighborhood,
+and contained in its $L^\gamma/2$ neighborhood. This is inside
+$C$. The derivative estimate \texttt{path} permits the removal
+of interactions across this union at a cost
+$C L^C e^{-c' L^\gamma}$ in the logarithmic correction, both
+for $H$ and $H_G$. The remaining correction agrees exactly,
+by factorization of the construction across a disconnected cut.
+This proves the two formulas by \texttt{trueH}, increasing the
+fixed precision if needed. For absent filters omit the corresponding
+comparisons.
+
+Let $\cN=\tr_C$. The isometry $J_\cN(\nu)$ restoring $C$ is
+\[
+       (J_{\cM_C}(\omega_G^0)^\dagger\otimes\one_{\rm rec})
+                                     J_{\cN\circ\cM_C}(\omega_G^0).
+\]
+This follows by composing the two Petz isometries and using
+unitarity of the isometry for an invertible single Kraus matrix.
+Thus on the indicated boundary sites the isometry intertwines
+one-site unitaries up to $C L^{-c(\kappa_0)}$ by
+Lemma~\ref{lem:shortJ}, and up to $L^{-10}$ on the sites
+at distance $H_1\log L$ by \texttt{longerJ} for large $H_1$.
+
+For completeness use this recovery on $\tau_{A B}$, with result
+$\widehat\tau$. In \texttt{linentropy} of \cite{Draft}, data
+processing gives
+\[
+ I(A:C\mid B)_\tau\le
+ S(\tau_G)-S(\widehat\tau_G)+S(\widehat\tau)-S(\tau).
+\]
+Since $D(\widehat\tau_G\Vert\nu)\le D(\tau_G\Vert\nu)$,
+the right side is at most
+\[
+      \tr((\widehat\tau-\tau)(\log\nu-\log\tau))
+                                 -D(\widehat\tau\Vert\tau).
+\]
+By \eqref{eq:filterlog}--\eqref{eq:filterG}, the operator in
+parentheses is just the sum of the crossing interactions,
+plus an operator on $A$ and an error $O(L^{-10})$.
+The $A$ marginal is fixed. Twirling the isometry over the sites
+of each term on the $G$ side, as in \texttt{lincost}, bounds
+the remaining trace by at most
+$C L^2 L^{-10}+C\log^2 L\, L^{-c(\kappa_0)}+O(L^{-10})$.
+This proves the claim.
+\end{proof}

@@ -1,11 +1,11 @@
 # 4 · Are All 2D Gibbs States Short-Range Entangled?
 
-[Home](../README.md) · [Two-page summary (PDF)](summary.pdf) · [Restricted cases (PDF)](thermal-circuits.pdf) · [General interactions (PDF)](noncommuting.pdf) · [Research notes](notes/)
+[Home](../README.md) · [Two-page summary (PDF)](summary.pdf) · [Restricted cases (PDF)](thermal-circuits.pdf) · [General interactions (PDF)](noncommuting.pdf) · [Sublinear gate diameter](thermal-sre/thermal-sre.pdf) · [Research notes](notes/)
 
 At fixed positive temperature, **can every two-dimensional Gibbs state—including those of arbitrary noncommuting local Hamiltonians—be approximated by a classical mixture of shallow local unitary circuits?**
 
 > [!NOTE]
-> **Status — Open in this project.** Shallow circuit preparation for arbitrary noncommuting 2D Hamiltonians remains open. The drafts await independent verification and have no Lean formalization.
+> **Status — Open in this project.** The nearest-neighbor question remains open. A [new argument](thermal-sre/) gives constant layers of gates with sublinear diameter for arbitrary noncommuting Hamiltonians. The drafts await independent verification and have no Lean formalization.
 
 ---
 
@@ -57,6 +57,21 @@ $$
 
 ---
 
+## General interactions with gates of growing diameter
+
+[Corollary 20 of the new draft](thermal-sre/thermal-sre.pdf#page=25) allows an arbitrary unitary on each support. For some fixed $d_*,C,\delta,c>0$ the proposed bound is
+
+$$
+\sup_H \inf_{\sigma\in\mathsf U_{d_*,\,C L^{1-\delta}}}
+\frac12 \left\|\rho_{\beta,L}(H)-\sigma\right\|_1 \le C L^{-c}.
+$$
+
+Here $\mathsf U_{d,w}$ consists of mixtures of outputs of $d$ layers of unitaries on the physical spins, with disjoint supports of diameter at most $w$ per layer. No ancillas or discards appear in the final circuits. The argument applies to the full state and uses estimates from the [noncommuting manuscript](noncommuting/). See the [proof guide](thermal-sre/README.md) for the dependencies and the error budget.
+
+The next geometric question is whether one can reduce the gate radius to $L^{o(1)}$ or even $(\log L)^{O(1)}$ while keeping the layer count constant. The separate question about $D_\varepsilon$ concerns elementary nearest-neighbor gates.
+
+---
+
 ## What the drafts establish in restricted cases
 
 [Theorem 1](thermal-circuits.pdf#page=1) gives exact decompositions with depth independent of system size under the [stated assumptions](thermal-circuits/front.tex#L35-L65) for two classes.
@@ -72,9 +87,9 @@ For commuting Hamiltonians, Gibbs operators factor cleanly into local pieces. Fo
 
 | Attempted approach | Progress in the general draft | Missing step |
 | --- | --- | --- |
-| **Recover a region from a buffer** | [Theorem 46, p. 93](noncommuting/linear.tex) bounds conditional mutual information for a full partition. | The recovery channel acts on the entire buffer starting from a correlated marginal. How do we prepare that marginal and realize recovery using shallow pure branches? |
+| **Recover a region from a buffer** | [Theorem 46, p. 93](noncommuting/linear.tex) bounds conditional mutual information for a full partition. | The [checkerboard construction](thermal-sre/channel.tex) uses correlated marginals at sublinear diameter. Reducing the diameter further requires controlling many more corners. |
 | **Measure a thin grid and reverse** | [Theorem 124, p. 276](noncommuting/conditionalcost.tex) reduces preparation to a joint pure state on $O(L^2/E)$ unmeasured sites, with $E = \log(L/\varepsilon)$. | Preparing that conditional joint state is still open: couplings to the measured grid spins can correlate distant rectangles. |
-| **Convert channels into unitary branches** | [Theorem 125, p. 279](noncommuting/channelconvert.tex) converts a bounded-storage channel preparation into layers of block unitaries. | Assumes a channel preparation exists, and even a logarithmic-diameter block unitary can be costly to synthesize from nearest-neighbor two-site gates. |
+| **Convert channels into unitary branches** | [Theorem 125, p. 279](noncommuting/channelconvert.tex) converts a bounded-storage channel preparation into layers of block unitaries. | The [new channel preparation](thermal-sre/channel.tex) supplies the input at sublinear diameter. Elementary gate synthesis remains open. |
 | **One layer of disjoint thermal filters** | [Theorem 131, p. 290](noncommuting/finefilters.tex) confines the remaining filters to small cells. | Inputs can cross cell boundaries; normalizing a filtered branch is a global operation whose success probability can incur a volume cost, and the input depth bound exceeds polylogarithmic. |
 
 - **An obstruction to a natural shortcut:** [Theorem 133, p. 299](noncommuting/obstruction.tex) constructs full-rank states out of two layers of bounded, invertible local factors where two regions at distance $\Theta(L)$ can still decode a Bell pair. Thus **local invertibility alone cannot rule out long-range entanglement** (though the same draft shows these obstructive states stay a positive trace distance away from the Gibbs family).
@@ -193,6 +208,7 @@ Tracing out even a single spin leaves a classical mixture on the rest, so *every
 | Two-page summary of main results and open questions | [2 pages (PDF)](summary.pdf) | [summary.tex](summary.tex) |
 | Local circuit decompositions of two-dimensional thermal states | [20 pages (PDF)](thermal-circuits.pdf) | [main.tex](thermal-circuits/main.tex) · [all sections](thermal-circuits/) |
 | Local recovery and preparation bounds in two-dimensional Gibbs states | [305 pages (PDF)](noncommuting.pdf) | [main.tex](noncommuting/main.tex) · [all sections](noncommuting/) |
+| Constant layers of sublinear-diameter unitaries for two-dimensional Gibbs states | [26 pages (PDF)](thermal-sre/thermal-sre.pdf) | [main.tex](thermal-sre/main.tex) · [proof guide](thermal-sre/) |
 
 **Building the PDFs:** Run `pdflatex main.tex` from inside each manuscript's directory, repeating until cross-references stabilize.
 
