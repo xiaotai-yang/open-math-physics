@@ -126,11 +126,14 @@ development contains the full auxiliary estimates.
 \hyperref[topic:20]{Signed exchange}\quad
 \hyperref[topic:27]{Tile diagram}\quad
 \hyperref[topic:30]{Exact arithmetic}\quad
-\hyperref[topic:35]{Checking the proofs}\\
+\hyperref[topic:38]{Checking the proofs}\\
 \hyperref[topic:31]{Signed half-planes}\quad
 \hyperref[topic:32]{Four-spin estimate}\quad
 \hyperref[topic:33]{Weak fields}\quad
-\hyperref[topic:34]{Swap tests}}
+\hyperref[topic:34]{Swap tests}\\
+\hyperref[topic:35]{Local current}\quad
+\hyperref[topic:36]{Annular profiles}\quad
+\hyperref[topic:37]{Square completion}}
 
 \source{The four propositions are in \mixfile{Magnets/Targets.lean}.
 \mixfile{CheckMixing.lean} checks all eight inequalities as statements
@@ -349,8 +352,8 @@ $(\rho_i+\rho_j)/2>0$.
 \partitle{Local currents}A joint rotation leaves each exchange term
 invariant. Its commutator with a varying rotation therefore contains
 $f(y)-f(z)$ on bond $yz$. The remaining energy multiplier is a
-hyperbolic tangent divided by its argument. Resolving it into real-time
-averages and using finite-speed propagation yields local bond currents
+hyperbolic tangent divided by its argument. The \hyperref[topic:35]{real-time
+formula} and finite-speed propagation give local bond currents
 with exponentially small truncation error. Their support sizes have
 uniformly bounded eighth moments. This step uses bounded exchange
 strength, with no sign condition.
@@ -371,13 +374,14 @@ resulting inequality is
 
 \partitle{The gain $1/m$}The quantity estimated is the sum of
 $\Re\mu(\partial_h^a X_h^a-(X_h^a)^2)$. Center rotation profiles in
-the ring at the $m$ scales $r,rm,\ldots,rm^{m-1}$. For cyclic $a,b,c$
+the ring at $m$ scales $r,rm,\ldots,rm^{m-1}$, as on
+\hyperref[topic:36]{page~\pageref*{topic:36}}. For cyclic $a,b,c$
 form the averaged second-order tests from
 $X_f^a\circ X_{\bar f}^b-\partial_f^a X_{\bar f}^b$.
 In the square of this average, terms on two scales $s\le t$ cost
 $O(t/n+1/s+s/t)$ after the rotation terms cancel in the cyclic sum.
 These errors average to $O(1/m)$ by geometric summation. Positivity
-of the completed squares gives the displayed inequality. Taking both
+of the \hyperref[topic:37]{completed squares} gives the displayed inequality. Taking both
 signs and $C/m\le\theta$ gives the contraction on page 5.
 
 \source{The profile bounds and square completion are in
@@ -1631,7 +1635,7 @@ Taking $v$ along either axis gives the two marks on page 7. Hence
 the two-pulse trace $A+Bz+Cw+Dzw$ with real coefficients is a
 limit of polynomials nonzero in both upper half-planes. If $AD>BC$,
 at $z=\ii$ the root $w=-(A+\ii B)/(C+\ii D)$ has positive imaginary
-part. The same would hold for nearby approximants, a contradiction.
+part. The root persists for nearby approximants, a contradiction.
 
 \source{\msrc{Lee/Plane}, \msrc{Lee/Cross}, \msrc{Lee/Disk},
 \msrc{Lee/Multiply}, \msrc{Lee/Direction} and \msrc{Lee/Rayleigh}.}
@@ -1783,7 +1787,163 @@ of the Hilbert--Schmidt distance, valid also for imaginary coherences.
 \source{\mdir{Swap}, \msrc{Pressure/Sparse},
 \msrc{Pressure/Variation} and \msrc{Pressure/Pair}.}
 
-\topic{35}{Checking the proofs and their scope}
+\topic{35}{A local current from the exact Gibbs state}
+For $S=\sum_x f(x)\sigma_x^a$, the Ward current on
+\hyperref[topic:05]{page~\pageref*{topic:05}} satisfies
+\[
+ X_{ij}=\ii\tanh\big((E_i-E_j)/2\big) S_{ij}
+ \quad\text{in the energy basis.}
+\]
+This follows by solving $\rho\circ X=\ii[S,\rho]/2$ entry by entry.
+It is enough to apply the even multiplier $m(u)=\tanh(u/2)/u$,
+$m(0)=1/2$, to $\ii[D,S]$. Since each exchange $D_{xy}$ is invariant
+under joint rotations,
+\[
+          [D,S]=\sum_{xy}(f(x)-f(y))[D_{xy},\sigma_x^a].
+\]
+Thus it suffices to localize the multiplier applied to a single bond.
+
+\partitle{One real-time formula}Put $\lambda_j=(2j+1)\pi$.
+For any real $u$,
+\[
+  m(u)=4\sum_{j\ge0}\frac1{\lambda_j^2+u^2}
+     =\int_0^\infty 4\sum_{j\ge0}
+          \frac{\e^{-\lambda_j t}}{\lambda_j}\cos(tu)\,\dd t .
+\]
+Indeed, on $[0,1/2]$ solve $y''=u^2 y$, $y'(0)=-1$, $y(1/2)=0$.
+Then $y(0)=m(u)$. Integrating twice against $\cos(\lambda_j t)$
+gives the Fourier coefficient $4/(\lambda_j^2+u^2)$, including
+the normalization. These coefficients are absolutely summable.
+Evaluate the cosine series at zero and integrate each exponential
+to obtain the formula. Its kernel has mass $1/2$ and an exponential tail.
+
+\partitle{Localization}For a bond operator $A$, multiplication by
+$\cos(tu)$ averages its real-time translates at $\pm t$. Their
+commutators with any norm-one observable supported outside distance
+$r$ are bounded by
+\[
+      2\|A\|\sum_{k\ge r/R}\frac{(C|t|)^k}{k!}
+           \le 2\|A\|\exp(C\e |t|-r/R)
+\]
+for a range bound $R\ge1$. In the commutator equation, conjugate away
+the homogeneous commutator. Each integral then chooses an interaction
+meeting the preceding support, with cost twice its norm. A chain must
+reach the outside, and the sum of one-step costs is bounded by the
+incident norm times a fixed constant.
+
+Average over outside unitaries to localize $A(t)$. Split the kernel
+integral at a small fixed multiple of $r$. The short part uses the
+commutator estimate and the long part the tail. The error is
+$O(\|A\|\e^{-cr})$. Differencing successive truncations now gives
+exponentially summable shells with every fixed support moment finite.
+
+\source{\msrc{Current/Identity}, \msrc{Current/Kernel},
+\msrc{Current/Local}, \msrc{Current/Twirl} and \msrc{Current/Physical}.
+Lean integrates the derivative of the multiplier to obtain its localization.}
+
+\topic{36}{The profiles on the annulus}
+Use lattice sup distance and fix the center $o$. Write $r_x=d(o,x)$,
+$h_x=\min(1,(4-r_x/n)_+)$ and
+$\chi_x=\max(0,\min(1,r_x/n-2,5-r_x/n))$.
+Thus $\chi$ equals one where $h$ varies. For any integer scale $1\le t\le n$,
+take all centers $a$ of distance at most $6n$ from $o$ and put
+\[
+ q_a(x)=(1-d(a,x)/t)_+,\qquad
+ f_{a,t}(x)=\chi_x q_a(x)\exp(-\ii n h_x/t),\qquad
+ w_t=\frac{t}{n\sum_a q_a(0)^2}.
+\]
+In the denominator the sum is over the full lattice, independently
+of $o$. It has size $\Theta(t^2)$ since the tent exceeds $1/2$ on
+a square of comparable side. At any site $O(t^2)$ tents are active.
+Thus the sum of their weights is $O(t/n)$ and each profile has
+Lipschitz constant $O(1/t)$.
+
+\partitle{What averaging reproduces}For fixed $z$ let
+$C_t(z,x)=w_t\sum_a\overline{f_{a,t}(z)} f_{a,t}(x)$. The following
+estimate is the reason for the phase in the profiles. If $x,y$ lie
+within $s\le t$ of $z$, then
+\[
+ \left|C_t(z,y)-C_t(z,x)+\ii(h_y-h_x)\right|
+ \le \frac{C\,d(x,y)}n\left(\frac tn+\frac st\right).
+\]
+To verify it, write $Q_x=(q_a(x))_a$ on the whole lattice, normalized
+to unit Euclidean length. The restriction to $6n$ loses nothing when
+$\chi_x$ is nonzero. With $G(z,x)=Q_z\cdot Q_x$ one has
+\[
+ C_t(z,x)=\frac{t}{n}\chi_z\chi_x G(z,x)
+                   \exp(-\ii n(h_x-h_z)/t).
+\]
+The tent bound gives $\|Q_x-Q_y\|_2\le C d(x,y)/t$.
+Use $G(z,x)=1-\|Q_z-Q_x\|_2^2/2$ to bound the change of $G$ by
+$Cs\,d(x,y)/t^2$. The change of $\chi$ costs $d(x,y)/n$.
+Finally the exponential differs in its increment from the linear
+increment $-\ii n(h_y-h_x)/t$ by at most $Cs\,d(x,y)/t^2$.
+When $h_x\ne h_y$, both $\chi_x$ and $\chi_z$ are within $2s/n$
+of one, so replacing their product by one in that linear term costs
+no more than this order. Multiplication by $t/n$ proves the estimate.
+
+\key{Taking $t=rm^i$, $0\le i<m$, $n=rm^m$, makes $t/n\le 1/m$.
+The ratio of any smaller chosen scale to a larger one is also at most
+$1/m$. Equal scales will be paid for by averaging.}
+
+\source{\msrc{Ward/Radial}, \msrc{Ward/Weight}, \msrc{Ward/Wave},
+\msrc{Ward/Concrete} and \msrc{Ward/Construction}.}
+
+\topic{37}{How the annular square gives a contraction}
+Let $\mu$ be the functional from \hyperref[topic:05]{page~\pageref*{topic:05}}.
+Set $\delta=(\kappa+2\varepsilon_n)\|Q\|$ and $M=M_n\ge1$.
+For a cyclic triple $a,b,c$ define
+\[
+ \begin{aligned}
+ d_a&=\Re\mu(\partial_h^a X_h^a),\quad
+ T_{abc}=d_c-d_a-d_b,\quad L_{abc}=3d_c-d_a-d_b,\\
+ Z_t&=\sum_z w_t\big(X_f^a\circ X_{\bar f}^b-
+                         \partial_f^a X_{\bar f}^b\big),
+             \qquad f=f_{z,t}.
+ \end{aligned}
+\]
+Here and below $d_a$ is a response, unrelated to the distance function.
+The two local estimates used in the square are, for the selected scales,
+\[
+ \begin{aligned}
+ \Im\mu(Z_t\circ X_h^c)&\le T_{abc}+2\delta M^3+C u/m,\\
+ \Re\mu(Z_t\circ Z_s^*)&\le L_{abc}+23\delta M^6+C u/m+
+                                 C u\,{\bf1}_{s=t}.
+ \end{aligned}
+\]
+
+\partitle{Origin of the terms}For each summand $Z(f)$, integration
+by parts twice converts $\mu(Z(f)\circ A)$ to
+\[
+ \mu\big(\partial_{\bar f}^b\partial_f^a A
+                +\tfrac14[X_{\bar f}^b,[X_f^a,A]]\big)
+\]
+up to $2\delta M\|A\|$. This follows by expanding the Jordan products.
+For a localized vector of currents subtract $f$ at its center before
+rotating twice. The constant rotations act by the spin commutation
+rules. The terms linear in the difference involve precisely $C_t$
+from the preceding page. They give $T_{abc}$ for one test and
+$T_{abc}-T_{acb}-T_{cba}=L_{abc}$ for two. The remaining differences
+and local commutators cost $O(t/n+s/t+1/s)$ for $s\le t$ after
+the support moments are summed. The linked local estimates below
+give the constants and truncation errors.
+
+\partitle{Finish the square}Write $\bar Z=m^{-1}\sum_t Z_t$.
+The inequality $\Re\mu(F\circ F^*)\ge-\delta\|F\|^2$ for
+$F=\bar Z+\ii X_h^c$ costs at most $9\delta M^6$ since
+$\|Z_t\|\le 2M^3$. Its mixed term is $2\Im\mu(\bar Z\circ X_h^c)$.
+Only $m$ of the $m^2$ pairs have equal scales. Consequently
+\[
+ -\Re\mu((X_h^c)^2)\le L_{abc}+2T_{abc}+36\delta M^6+C'u/m.
+\]
+Sum cyclically. The sum of $L+2T$ is $-\sum_a d_a$.
+This leaves $108\delta M^6$ plus the scale error. Returning to the
+original currents costs at most $6\delta M^6$, giving the $114$ on page 6.
+
+\source{\msrc{Ward/Pair}, \msrc{Ward/Transport}, \msrc{Ward/Fine},
+\msrc{Ward/Second}, \msrc{Ward/Stack} and \msrc{Ward/Annulus}.}
+
+\topic{38}{Checking the proofs and their scope}
 Start with the
 \href{https://github.com/xiaotai-yang/open-math-physics/tree/main/mixing-times/lean}
 {Lean project}. The model definitions, threshold probabilities and
