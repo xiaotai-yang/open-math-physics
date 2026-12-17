@@ -5,9 +5,28 @@
 This collection tracks **how worst-case Gibbs-sampler mixing time scales with system size** across concrete 2D and 3D quantum spin models—covering thermal phase transitions, random exchange disorder, and bond dilution.
 
 > [!NOTE]
-> **Status & conventions:** All manuscripts in this collection are **analytical drafts awaiting independent review** (there is no Lean formalization here).
+> **Verification.** Lean checks [four two-sided mixing laws](#four-mixing-laws-checked-in-lean). The broader manuscripts are analytical drafts awaiting independent review.
 > - **Mixing time & sampler:** $T = t_{\mathrm{mix}}(1/4)$ denotes the worst-case trace-distance mixing time for $N = L^d$ spins under the continuous-time exact Chen–Kastoryano–Gilyén (CKG) sampler with shifted Metropolis acceptance and all three single-site Pauli proposals at unit rate. All model parameters and disorder laws remain fixed as $L \to \infty$.
 > - **How to read the table:** **Matched** = matching upper and lower bounds (or exact order) drafted; **Poly ($z$ open)** = polynomial bounds drafted, exact critical exponent $z$ open; **Open upper** = lower bound drafted, upper bound open (**Test** links to a conditional sufficient criterion); **Lower conditional** = upper bound drafted, matching lower bound assumes an unproved **Premise**. PDFs without a source link are earlier PDF-only manuscripts.
+
+---
+
+## Four mixing laws checked in Lean
+
+Each theorem proves a lower and an upper bound for the same mixing time. The [eight statement checks](lean/CheckMixing.lean) display the inequalities separately. The links in the last column open the corresponding lower and upper bounds in Lean.
+
+| # | Hypotheses in addition to the sampler conventions above | Order of $T$ | Lean theorem | Checked bounds |
+| --- | --- | --- | --- | --- |
+| 1 | 2D unfrustrated exchange, fixed finite range, bounded couplings, fixed $0<\beta<\infty$ | $\Theta(\log N)$ | [planar_heisenberg](lean/Magnets/Pressure/Theorem.lean) | [Lower](lean/CheckMixing.lean#L16-L21) · [Upper](lean/CheckMixing.lean#L23-L28) |
+| 2 | XXZ and transverse-field Ising, independent nearest-neighbor bonds, $d\ge 2$, $0<p<p_c(\mathbb Z^d)$ | $\exp(\Theta((\log N)^{(d-1)/d}))$ | [subcritical_easy_axis](lean/Magnets/Dilution/Easy.lean) | [Lower](lean/CheckMixing.lean#L33-L45) · [Upper](lean/CheckMixing.lean#L47-L59) |
+| 3 | Both easy-axis models, columnar bonds, $d\ge 2$, $0<p<p_c(\mathbb Z^{d-1})$ | $N^{\Theta(1)}$ | [columnar_easy_axis](lean/Magnets/Dilution/Easy.lean) | [Lower](lean/CheckMixing.lean#L61-L73) · [Upper](lean/CheckMixing.lean#L75-L87) |
+| 4 | 2D [case 1](#four-continuous-exchange-laws) only, $0<p<1/2$, uniform $[-1,1]$ on retained bonds, sufficiently large fixed $\beta$ | $\exp(\Theta(\sqrt{\log N}))$ | [subcritical_heisenberg](lean/Magnets/Wire/Blueprint.lean) | [Lower](lean/CheckMixing.lean#L91-L103) · [Upper](lean/CheckMixing.lean#L105-L117) |
+
+The first row holds for every sample with at least two sites. In rows 2 and 3, fix $\beta J$ sufficiently large and the positive ratio $u/J$ or $h/J$ sufficiently small, depending only on $d$. For each fixed $A>0$ the random bounds in rows 2–4 hold with failure probability at most $N^{-A}$ for all sufficiently large $N$, with constants allowed to depend on $A$. For each law and a common choice of the two dimensionless parameters, the [simultaneous estimate](lean/Magnets/Dilution/Simultaneous.lean) covers both easy-axis Hamiltonians on the same bond sample. It also allows zero perturbation.
+
+The critical random-exchange point $p=1/2$, other exchange laws and the other regimes in the larger table have separate draft arguments. Their status is unchanged here.
+
+[Proof guide](Four-mixing-laws.pdf) · [LaTeX](Four-mixing-laws.tex) · [Definitions](lean/Magnets/Targets.lean) · [Reproduce the checks](lean/README.md) · [Audit](lean/Verification.txt) · [Kernel replay](lean/KernelReplay.txt)
 
 ---
 

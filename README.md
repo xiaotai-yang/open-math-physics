@@ -18,14 +18,16 @@ How quickly do Gibbs samplers reach equilibrium? How do correlations and entangl
 | Collection | Core question | Main results | Proofs & sources |
 | --- | --- | --- | --- |
 | [1 · Equivalences and restrictions](equivalences/README.md) | Which dynamical and spatial properties imply one another, and which survive cutting down to open subcubes? | [43/43 verified · Tables (2 pp.)](equivalences/gibbs-verification-status.pdf) | [Six-page guide](equivalences/gibbs-two-tables.pdf) · [Proofs](equivalences/gibbs-two-tables-proofs.pdf) · [LaTeX](equivalences/source/) · [Lean 4](equivalences/lean/) |
-| [2 · Mixing times by model](mixing-times/README.md) | How does worst-case Gibbs-sampler mixing time scale with system size across 2D and 3D spin models? | [Mixing-time table (1 p.)](mixing-times/Mixing-by-model-table.pdf) | [Model definitions](mixing-times/Mixing-by-model.pdf) · [Proofs & sources](mixing-times/README.md) |
+| [2 · Mixing times by model](mixing-times/README.md) | How does worst-case Gibbs-sampler mixing time scale with system size across 2D and 3D spin models? | [Mixing-time table (1 p.)](mixing-times/Mixing-by-model-table.pdf) | [Model definitions](mixing-times/Mixing-by-model.pdf) · [Proofs & sources](mixing-times/README.md) · [Lean 4](mixing-times/lean/) |
 | [3 · Thermal and dynamical area laws](thermal-area-law/README.md) | How does mutual information and entanglement across a cut scale with inverse temperature, both at equilibrium and under dynamics? | [Summary of results (2 pp.)](thermal-area-law/summary.pdf) | [Square-root draft](thermal-area-law/square-root.pdf) · [Dynamics draft](thermal-area-law/dynamics.pdf) · [All proofs & LaTeX](thermal-area-law/README.md#proof-files) |
 | [4 · Short-range entanglement in 2D](2d-gibbs/README.md) | Can every 2D Gibbs state at fixed positive temperature be approximated by a mixture of shallow local unitary circuits? | [Summary of results (2 pp.)](2d-gibbs/summary.pdf) | [Restricted cases](2d-gibbs/thermal-circuits.pdf) · [General noncommuting draft](2d-gibbs/noncommuting.pdf) · [Overview](2d-gibbs/README.md) |
 
 > [!NOTE]
 > **Community edits can appear without peer review.** Check the cited evidence before relying on a result.
 >
-> **Collection 1 · 43/43 proposed results verified in Lean 4 for qubits.** The [two tables](equivalences/gibbs-verification-status.pdf) contain 31 proved cells and 12 refuted cells. Five additional cells remain [open](#equivalences-in-three-or-more-dimensions). Collections 2–4 are analytical drafts awaiting independent review.
+> **Collection 1 · 43/43 proposed results verified in Lean 4 for qubits.** The [two tables](equivalences/gibbs-verification-status.pdf) contain 31 proved cells and 12 refuted cells. Five additional cells remain [open](#equivalences-in-three-or-more-dimensions).
+>
+> **Collection 2 · Eight bounds verified in Lean 4.** The [four mixing laws](mixing-times/README.md#four-mixing-laws-checked-in-lean) cover unfrustrated planar exchange, two easy-axis dilution laws and a subcritical random-exchange model. The other mixing regimes and Collections 3–4 remain analytical drafts awaiting independent review.
 
 ---
 
@@ -151,13 +153,13 @@ $$
 
 ## Publish research
 
-Anyone with a GitHub account can add or edit **proofs, tables, research notes, and Lean proofs** without waiting for maintainer approval.
+Anyone with a GitHub account can contribute **proofs, tables, research notes, and Lean proofs**. The steps below cover the [eligible files](CONTRIBUTING.md#eligible-files).
 
 1. Edit the research files in a collection, or add a Markdown note in its `notes/` folder.
 2. Open a pull request against `main` and mark it ready for review.
 3. As the author, post a new comment containing only `/merge`.
 
-Proofs, tables, and notes publish automatically after the file checks pass. If the pull request includes Lean code, the entire change waits for the automated Gibbs build and axiom audit. A successful check applies to the formal statements as written. It does not establish that a statement matches the physical claim.
+Proofs, tables, and notes publish automatically after the file checks pass. Eligible Gibbs source edits also require the automated Gibbs build and axiom audit. Changes to the [mixing-time Lean project](mixing-times/lean/) use a regular maintainer pull request. A successful Lean check applies to the formal statements as written. Readers should also compare the hypotheses with the physical claim.
 
 See the [eligible files and checks](CONTRIBUTING.md#publish-research) and [research note template](CONTRIBUTING.md#note-template).
 
