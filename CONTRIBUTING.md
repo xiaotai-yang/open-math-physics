@@ -9,7 +9,8 @@ Anyone with a GitHub account can participate—no invitation or AI subscription 
 | Share a quick calculation, intuition, or question | [GitHub Discussions](https://github.com/xiaotai-yang/open-math-physics/discussions) | No |
 | Report a specific flaw, gap, or scoped task | [Open an Issue](https://github.com/xiaotai-yang/open-math-physics/issues/new/choose) | No |
 | Add or edit a research note, proof, or table | Pull request + `/merge` | **No** |
-| Add or edit Lean proofs | Pull request + `/merge` | **No** after the automatic build and audit pass |
+| Edit eligible Gibbs Lean proofs | Pull request + `/merge` | **No** after the automatic build and audit pass |
+| Edit the [mixing-time Lean project](mixing-times/lean/) | Regular pull request | **Yes** |
 | Change workflows, scripts, verification tools, or site-wide instructions | Regular pull request | **Yes** |
 
 ---
@@ -37,7 +38,7 @@ The four collections are [equivalences](equivalences/), [mixing times](mixing-ti
 
 - **Proofs and tables** can be added or edited in the collections, including their `README.md` tables. Supported formats are `.md`, `.tex`, `.typ`, `.pdf`, `.tsv`, `.csv`, and `.xlsx`. Use letters, digits, underscores, and hyphens for directory and file names. File names may also contain periods. Keep source files and their rendered versions consistent.
 - **Notes** go directly in a collection’s `notes/` folder. Use a lowercase filename such as `critical-dilution-check.md` and the [template below](#note-template). You may also correct existing notes and their index.
-- **Lean proofs** belong in `equivalences/lean/Gibbs.lean` or `equivalences/lean/Gibbs/**/*.lean`. Import each new module directly or indirectly from `Gibbs.lean`. Any Lean edit requires verification of the entire pull request before it can merge.
+- **Lean proofs eligible for automatic publication** belong in `equivalences/lean/Gibbs.lean` or `equivalences/lean/Gibbs/**/*.lean`. Import each new module directly or indirectly from `Gibbs.lean`. Any Lean edit requires verification of the entire pull request before it can merge.
 - **Maintainer review** applies to all other changes, including deletions, renames, executable files, scripts, workflows, the top-level README, contribution rules, and everything else in the Lean project. This keeps the toolchain, dependency pins, audit, and archived verification records separate from community edits.
 
 ### Lean verification
@@ -86,7 +87,7 @@ Self-published changes are unreviewed and can contain errors. Keep mathematical 
 | --- | --- |
 | **Unreviewed** | Default for every self-published change. Anyone may challenge a claim by citing a specific failed step with a calculation or reference; preserve original credit when correcting a note. |
 | **Independently reviewed** | Must link to a public review naming the reviewer, exact claim, git revision, and checks performed. A second answer from an AI model alone does not establish independent review. |
-| **Formally checked** | Must state the exact theorem, assumptions, toolchain, reproducible build/audit command, and any axioms used, and explain how the formal statement matches the physical question. Scope this label strictly to the checked statement. Formal Lean sources live in [equivalences/lean/](equivalences/lean/); mixing-time, area-law, and 2D circuit contributions are analytical drafts and reviews. |
+| **Formally checked** | Must state the exact theorem, assumptions, toolchain, reproducible build/audit command, and any axioms used, and explain how the formal statement matches the physical question. Scope this label strictly to the checked statement. Formal Lean sources live in [equivalences/lean/](equivalences/lean/) and [mixing-times/lean/](mixing-times/lean/). See the [list of checked mixing laws](mixing-times/README.md#four-mixing-laws-checked-in-lean) for the precise scope. |
 
 ### Computations and AI attribution
 
