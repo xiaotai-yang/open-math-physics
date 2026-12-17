@@ -123,7 +123,9 @@ development contains the full auxiliary estimates.
 \hyperref[topic:20]{Signed exchange}\quad
 \hyperref[topic:27]{Tile diagram}\quad
 \hyperref[topic:30]{Exact arithmetic}\quad
-\hyperref[topic:31]{Checking the proofs}}
+\hyperref[topic:33]{Checking the proofs}\\
+\hyperref[topic:31]{Signed half-planes}\quad
+\hyperref[topic:32]{Four-spin estimate}}
 
 \source{The four propositions are in \mixfile{Magnets/Targets.lean}.
 \mixfile{CheckMixing.lean} checks all eight inequalities as statements
@@ -399,13 +401,15 @@ The two-site verification uses
      B_{xy}=\tfrac12\Big(\id+s_xs_y\sum_a\sigma_x^a\sigma_y^a\Big).
 \]
 For $t\ge0$, $\id+t B_{xy}$ preserves the signed half-plane test.
-Indeed its contraction on rank-one factors has nonzero scalar
-$\tr A\tr B+t(\tr A\tr B+
-s_xs_y\sum_a\tr(\sigma^a A)\tr(\sigma^a B))/2$ in the open test
-domain. Composition and limits give the thermal factors by the product
-formula. Applying the test to a two-variable multiaffine trace gives
-the displayed inequality by taking the imaginary part of a fractional
-linear function. In particular $G_{xy}(t)\ge0$.
+To see the link to $D$, the exponential of an individual negative
+bond energy is a positive scalar times $\e^{cB_{xy}}$ with
+$c=\beta a_{xy}/2\ge0$. Multiply the step factors
+$\id+cB_{xy}/m$ in a fixed order and raise to the $m$th power.
+The one-step error is $O(m^{-2})$ at fixed volume, so the limit
+recovers the thermal matrix up to a scalar.
+\hyperref[topic:31]{Page~\pageref*{topic:31}} proves the half-plane
+test, composition rule and sign inequality. In particular
+$G_{xy}(t)\ge0$, since the single insertions vanish by rotation.
 
 \partitle{Cut and restore}Suppose $|G|\le b$ beyond distance $n$
 and $|G|\le\delta^2$ beyond $m$, uniformly over this family and all
@@ -413,8 +417,9 @@ times. Remove the bonds crossing the square of radius $m+R$ about $x$.
 The correlation to an outside spin is then zero by separate rotations.
 Restore all crossing bonds linearly. Duhamel differentiation inserts
 one bond at some cyclic time and subtracts the derivative of the
-normalization. The four-insertion estimate bounds each connected
-response by $22\delta b$ when $y$ is farther than $n+m+2R$.
+normalization. The \hyperref[topic:32]{four-insertion estimate}
+bounds each connected response by $22\delta b$ when $y$ is farther
+than $n+m+2R$.
 
 There are at most $(2(m+2R)+1)^4$ possible pairs to charge. With $J_0$
 a bound on the dimensionless Pauli coefficient, choose $m$ once so
@@ -1579,7 +1584,101 @@ the ferromagnetic sign $-3/4$.
 \source{\mref{Tiny/Rows}{Magnets/Tiny/Rows}, \msrc{Tiny/Gram} and
 \mref{Tiny/Splitting}{Tiny/Splitting.quadratic}, \mref{Tiny/Splitting}{Tiny/Splitting.splitting}.}
 
-\topic{31}{Checking the proofs and their scope}
+\topic{31}{Why the signed Rayleigh inequality holds}
+For $s=\pm1$ put $a(x)=\Im(\bar x_1 x_2)$ and
+$H_s=\{x\in\mathbb C^2:s a(x)>0\}$. All transposes here are bilinear.
+A tensor passes the open test if its contraction with arbitrary vectors
+from the assigned half-planes is nonzero. For a one-site operator use
+$y^t A x$ with $y\in H_s$, $x\in H_{-s}$. This works for $\id$ because
+the line perpendicular to $y$ is spanned by $Ry=(y_2,-y_1)^t\in H_s$.
+
+\partitle{A bond}For equal signs the factor $\id+tB_{ij}$ from
+\hyperref[topic:06]{page~\pageref*{topic:06}} gives, on its four vectors,
+\[
+     (y^t x)(k^t h)+t(y^t h)(k^t x),\quad t\ge0,\qquad
+     y,k\in H_s,\quad x,h\in H_{-s}.
+\]
+Scale $x,h$ so $y^tx=y^th=1$. Since $h-x$ is perpendicular to $y$,
+$s a(h-x)\ge0$. The identity
+\[
+  a(h+t x)=(1+t)(a(h)+t a(x))-t a(h-x)
+\]
+puts $h+t x$ in $H_{-s}$, so $k^t(h+t x)\ne0$. For opposite signs
+the Pauli identity $B_{ij}=\id-\mathrm{Swap}_{ij}$ gives the same
+expression with $(h,k)$ replaced by $(Rk,Rh)$. The replacement also
+puts the vectors in the required half-planes.
+
+\partitle{Joining indices}Write $q_s=(1,\ii s)^t/\sqrt2$. Up to
+a nonzero scalar every element of $H_s$ is $q_s+zq_{-s}$, $|z|<1$.
+On two free indices of opposite signs the contraction is thus
+$a+bz+cw+dzw$ with no zero in the bidisk. Setting $w=z$ gives
+$|d|\le |a|$ by the product of the roots. Joining the indices
+replaces this polynomial by $a+d$ because
+$\id=q_s q_{-s}^t+q_{-s}q_s^t$. Use $a+rd$ with $0\le r<1$
+to keep strict nonvanishing, then let $r$ tend to one after all
+joins. This proves closure under products and traces by approximation.
+
+\partitle{Two pulses}For real $v$, a pulse $P=\id+zs(Rv)v^t$ gives
+$a(Px)=a(x)-s\,\Im z\,|v^tx|^2$, so it passes for $\Im z\ge0$.
+Taking $v$ along either axis gives the two marks on page 7. Hence
+the two-pulse trace $A+Bz+Cw+Dzw$ with real coefficients is a
+limit of polynomials nonzero in both upper half-planes. If $AD>BC$,
+at $z=\ii$ the root $w=-(A+\ii B)/(C+\ii D)$ has positive imaginary
+part. The same would hold for nearby approximants, a contradiction.
+
+\source{\msrc{Lee/Plane}, \msrc{Lee/Cross}, \msrc{Lee/Disk},
+\msrc{Lee/Multiply}, \msrc{Lee/Direction} and \msrc{Lee/Rayleigh}.}
+
+\topic{32}{The four-spin estimate in three lines of bounds}
+Keep the cyclic order $x,y,i,j$ of the spin tests and the two ends
+of a restored bond. All brackets are normalized by the unmarked
+partition function. Let $g_{ab}$ be the two-spin $G$ with the times
+inherited from the slots. Write $H_{12},H_{13},H_{14}$ for the
+four-insertion brackets with plus marks at the indicated positions
+and minus marks at the other two.
+
+\partitle{One quadratic inequality}For any such $H$ call the plus
+slots $r,s$ and the minus slots $t,w$. Write
+$(a,b,c,d)=(g_{rt},g_{rw},g_{st},g_{sw})$.
+Put pulses of real strength $u,v$ in the two minus slots and apply
+the Rayleigh inequality to the plus slots. Rotations about $Z$ kill
+terms with unequal numbers of the two marks. The empty term is one,
+the single terms are $-ua-vb,-uc-vd$, and the double term is $uvH$.
+Thus
+\[
+       uvH\le(ua+vb)(uc+vd),\qquad u,v\in\R.
+\]
+Suppose $g_{xi},g_{xj}\le\delta^2$, $g_{xy},g_{yi},g_{yj}\le b_0$,
+$g_{ij}\le1$ and $0<\delta\le1$, $b_0>0$. All $g$ are nonnegative.
+For $H_{12}$ use $(u,v)=(1,\pm1)$. For the other two take the
+minus slot $y$ first and use $(u,v)=(\delta,\pm b_0)$. Expanding gives
+\[
+\begin{aligned}
+ |H_{12}|&\le4\delta^2 b_0,\\
+ |H_{13}-g_{xy}g_{ij}|&\le(\delta+\delta+\delta^2)b_0,\\
+ |H_{14}-g_{xy}g_{ij}|&\le(\delta+\delta+\delta^2)b_0 .
+\end{aligned}
+\]
+Indeed the last two errors are bounded by
+$\delta ac/b_0+b_0 bd/\delta+bc$.
+
+\partitle{Subtract the disconnected part}In the signed frame, simultaneous
+rotations make the four-spin tensor
+$A\delta_{ab}\delta_{cd}+B\delta_{ac}\delta_{bd}+C\delta_{ad}\delta_{bc}$.
+Half turns require even multiplicities. Axis permutations identify each
+pairing, and a $45^\circ$ turn gives the all-equal entry $A+B+C$.
+The plus and minus vectors have mutual dot product $-1/2$ and zero
+self-products. Hence $4(H_{12},H_{13},H_{14})=(B+C,A+C,A+B)$.
+Contracting the bond gives $H_{12}-3H_{13}-3H_{14}$. Subtracting
+the product of expectations removes $-6g_{xy}g_{ij}$.
+The absolute response is therefore at most
+$4\delta^2 b_0+18\delta b_0\le22\delta b_0$.
+
+\source{\msrc{Four/Polynomial}, \msrc{Four/Test}, \msrc{Four/Reduce}
+and \msrc{Four/Response}. The proof only rotates spin components.
+It never permutes the time-ordered operators.}
+
+\topic{33}{Checking the proofs and their scope}
 Start with the
 \href{https://github.com/xiaotai-yang/open-math-physics/tree/main/mixing-times/lean}
 {Lean project}. The model definitions, threshold probabilities and
