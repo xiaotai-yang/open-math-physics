@@ -3,11 +3,11 @@ import Gibbs
 /-!
 ## Cell-by-cell statement checks
 
-The 43 examples below use the exact propositions in the tables. They are
+The 45 examples below use the exact propositions in the tables. They are
 tests of the theorem interfaces, separate from the audit of proof bodies.
 In Table 1 the planar column checks both scopes. The two other columns
 separate global and local uniformity. A counterexample is existential.
-The five unproved claims are listed only in comments.
+The three unproved claims are listed only in comments.
 -/
 
 namespace Gibbs
@@ -160,9 +160,17 @@ example {F : Family 2} (u : Regular F) :
     (Robust F → ZeroFree F) ∧ (Robust (localize F) → ZeroFree (localize F)) :=
   ⟨fun h => h.planar_zeroFree u, fun h => h.planar_zeroFree u.localize⟩
 
--- 1.11.2  higher dimensions, global    Open  Robust F → ZeroFree F
+-- 1.11.2  higher dimensions, global
+example {d : ℕ} (hd : 3 ≤ d) :
+    ∃ F : Family d, Regular F ∧ Robust F ∧ ¬ZeroFree F := by
+  obtain ⟨F,u,g,_⟩ := robust_not_zeroFree hd
+  exact ⟨F,u,g⟩
 
--- 1.11.3  higher dimensions, local    Open  Robust (localize F) → ZeroFree (localize F)
+-- 1.11.3  higher dimensions, local
+example {d : ℕ} (hd : 3 ≤ d) :
+    ∃ F : Family d, Regular F ∧ Robust (localize F) ∧ ¬ZeroFree (localize F) := by
+  obtain ⟨F,u,_,l⟩ := robust_not_zeroFree hd
+  exact ⟨F,u,l⟩
 
 -- 1.12.1  2D, both scopes
 example : ∃ F : Family 2, Regular F ∧ (ZeroFree F ∧ ¬Robust F) ∧

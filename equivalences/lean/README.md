@@ -1,10 +1,10 @@
 # Finite-temperature Gibbs sampling in Lean
 
-This project formalizes the 43 proposed results in the two tables.
+This project formalizes 45 of the 48 cells in the two tables.
 It covers open lattice cubes, qubits, self-adjoint interaction terms of
 uniformly bounded range and incident norm, and the exact CKG sampler.
 Temperature is included in the interaction. Terms need not commute.
-Five further cells are conjectures. The names below identify exactly which
+Three cells remain open. The names below identify exactly which
 statements have been checked.
 
 ## Reproduce the checks
@@ -31,16 +31,16 @@ use. Reading theorem statements is still essential to identify hypotheses.
 
 ### Additional checks
 
-`CheckTables.lean` contains 43 explicit Lean examples, one per result.
+`CheckTables.lean` contains 45 explicit Lean examples, one per result.
 Search for a table, row and column such as `2.6.1` to inspect its exact
 quantifiers. These examples typecheck using the theorems in the project.
-The five unproved statements appear only as comments. They are never
+The three unproved statements appear only as comments. They are never
 added as assumptions or axioms.
 
 `Replay.lean` uses Lean's own kernel checker on the compiled declarations.
 It starts the receiving environment with the external imports only and
 replays each Gibbs module in dependency order. The toolchain creates
-14 partial helpers named `._unsafe_rec` for implementing recursive
+15 partial helpers named `._unsafe_rec` for implementing recursive
 definitions. Lean's replay algorithm omits those helpers. It rechecks
 the logical definitions and all theorem constants. The script rejects
 any other partial declaration, unsafe declaration, or new project axiom.
@@ -68,17 +68,22 @@ The top-level results are in `Gibbs/Tables/`, especially
 * `Verified.gauge` (in `Gibbs/Loop/Counterexamples.lean`) covers both
   higher-dimensional columns of rows 9 and 12 of Table 1. Each witness
   meets the local hypothesis and fails even the global conclusion.
+* [`Verified.open_three`](Gibbs/Open3.lean) covers both higher-dimensional
+  cells of row 11. A single noncommuting family clusters robustly on every
+  open restriction and admits arbitrarily weak imaginary onsite fields
+  giving exact zeros on the original cubes. [`robust_not_zeroFree`](Gibbs/Open3/Counterexamples.lean)
+  states just the two table failures. The [proof guide](../open-3/LEAN.md)
+  tracks the range, norm, noncommutativity and quantifiers.
 * `Verified.planar_zero_robust` (in `Gibbs/Terminals/Counterexample.lean`)
   covers the planar cell of row 12 in Table 1 on both conventions.
 * `Verified.planar_zero_local` (in `Gibbs/Padding/Counterexample.lean`)
   refutes the planar inheritance of zero-freeness in Table 2, row 6.
   `Padding.zeros` gives arbitrarily weak onsite complex zeros.
 
-The 43 results comprise 31 positive cells and 12 counterexample cells.
-Each equivalence counts once, with both directions required. The five
-open cells are global rapid mixing to MLSI, gap to MLSI in both scopes,
-and robust clustering to weak zero-freeness in both scopes, all in
-dimension at least three.
+The 45 results comprise 31 positive cells and 14 counterexample cells.
+Each equivalence counts once, with both directions required. In dimensions
+at least three, the three open cells ask whether global rapid mixing
+implies global MLSI and whether a gap implies MLSI in each scope.
 
 ## Reading order
 
@@ -128,6 +133,7 @@ The following names are in the `Gibbs` namespace.
 | Sufficient shell criterion for the two-scale proof | `Planar.from_shells`, with the shell estimates as hypotheses |
 | Planar boundary insensitivity passes to all open squares | `Boundary.planar`, `boundary_planar_iff` |
 | In the plane, global MLSI gives boundary insensitivity, gap, robust clustering and zero-freeness on all open squares | `MLSI.planar` |
+| Robust clustering on all cuts with complex zeros for d ≥ 3 | `robust_not_zeroFree`, `Verified.open_three` |
 | All six failures of inheritance for d ≥ 3 | `restriction_counterexamples` |
 
 The last theorem uses the assigned-support convention of Appendix V.

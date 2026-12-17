@@ -1,0 +1,780 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt,footskip=32pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,bm,microtype,enumitem,booktabs,xcolor,fancyhdr,tikz}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182F43}
+\definecolor{sea}{HTML}{016D68}
+\definecolor{rust}{HTML}{984216}
+\hypersetup{colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+ pdftitle={Robust clustering with complex zeros in noncommuting qubit slabs}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}QUANTUM GIBBS STATES \quad / \quad OPEN 3}
+\fancyhead[R]{\small\sffamily\color{ink}Implication table \quad / \quad Row 11}
+\fancyfoot[L]{\small\sffamily\color{ink}Analytical proof \quad / \quad Research draft}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setcounter{tocdepth}{1}
+\setlength{\parskip}{3.3pt plus 1pt minus 1pt}
+\setlength{\parindent}{0pt}
+\setlist{topsep=2pt,itemsep=2pt,parsep=1pt,leftmargin=*}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newcommand{\key}[1]{\par\smallskip\textbf{\color{sea}#1}\enspace}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\arctanh}{\operatorname{arctanh}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nul}{\varnothing}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\loc}[1]{\|#1\|_{\mathrm{loc}}}
+\newcommand{\sg}{\sigma}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\mask}{\mathsf M}
+\newcommand{\layer}{E_{\partial}}
+\newcommand{\hh}{h(\zeta)}
+\newcommand{\pos}[1]{\big[#1\big]_+}
+\newcommand{\calref}[1]{Section~\ref{#1}}
+\numberwithin{equation}{section}
+\begin{document}
+{\sffamily\small\bfseries\color{rust}HIGHER DIMENSIONS \quad / \quad COUNTEREXAMPLE}\par
+\vspace{5pt}
+{\sffamily\bfseries\LARGE\color{ink}Robust clustering with complex zeros\\[4pt]
+in noncommuting qubit slabs\par}
+\vspace{6pt}
+\textbf{Result.} The implication in row 11 fails in both higher-dimensional columns. This proves the counterexample formulation of Conjecture 3. A fixed positive transverse field acts on \emph{every} grid edge, including the edges carrying the complex field. The proof allows arbitrary weak Hermitian interactions on every open cut.
+
+\section{Statement and mechanism}\label{sec:statement}
+Absorb the fixed inverse temperature into the interaction. On an open lattice cube write
+\[
+ H=\sum_U H_U,\qquad \loc{H}=\sup_x\sum_{U\ni x}\|H_U\|,
+ \qquad Z(H)=\Tr e^{-H},\qquad \rho_H=e^{-H}/Z(H).
+\]
+Use the maximum distance, the operator norm and one qubit per site. A cut to an axis-parallel subcube $Q$ keeps precisely the specified terms with $U\subseteq Q$. Write $\cF^\square$ for the resulting family, including the originals. There is no nesting assumption on $\cF$.
+
+\begin{theorem}\label{thm:main}
+For each fixed $d\ge3$ there is a family $\cF$ of uniformly bounded range and incident norm with the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For each finite $R$ there exist $\delta_R,C_R,c_R>0$ such that for $H\in\cF^\square$, any Hermitian $V$ of range at most $R$ and $\loc{V}\le\delta_R$, and arbitrary contractions $A,B$ on disjoint nonempty supports $X,Y$,
+\begin{equation}\label{eq:cluster}
+ \big|\Cov_{\rho_{H+V}}(A,B)\big|
+ \le C_R |X||Y| e^{-c_R\dist(X,Y)} .
+\end{equation}
+Here $\Cov_\rho(A,B)=\Tr(\rho AB)-\Tr(\rho A)\Tr(\rho B)$.
+\item On the original cubes of side $2L+1$ there are complex onsite interactions $W$ with $\loc{W}=O(1/\log L)$, $[H,W]\ne0$ and $Z(H+W)=0$.
+\end{enumerate}
+One can also choose the family so that $W$ is purely imaginary with one common coefficient on a set of vertical edges. Its incident norm is then $\Theta(1/\log L)$. The original Hamiltonians admit no decomposition into mutually commuting terms of uniformly bounded range.
+\end{theorem}
+
+All fields in the construction are bounded uniformly in the sample. Part (i) uses the whole quantum state, including off-diagonal tests on growing sets. Part (ii) uses no exterior bath or imposed boundary condition. The large boundary change used in the proof will be removed by interpolation.
+
+\smallskip
+{\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+\textbf{Real center} & \textbf{Onsite changes at a zero} & \textbf{Proof}\\
+\midrule
+Original fixed couplings & Real on one line, complex on paths & \eqref{eq:W}\\
+Adjusted by $O(1/\log L)$ & Purely imaginary on paths only & \calref{sec:zero}\\
+Fixed generic side coefficient & Complex on paths only & Proposition~\ref{prop:generic}\\
+\bottomrule
+\end{tabular*}\par
+}
+
+\newpage
+\key{Why complex zeros can occur.}
+A path of $m$ vertical edges produces a relative weight of size $(\tanh h)^m$ times a correction. We prove that the correction has a holomorphic logarithm with derivative small compared with $m$ in the variable $\log\tanh h$. Thus a field change of order $1/m$ can reverse the sign of the real part of this weight even with a transverse field on the path. There are order $L^2/m^2$ paths. Taking $L$ exponential in $m$ makes their combined effect much larger than the $O(L)$ cost of reversing a line of boundary pins.
+
+For weak Hermitian perturbations the sign on each isolated path favors the reference orientation. This is what controls defects whose effect can cover an area much larger than their energy. The proof needs two estimates at different scales. A bound of order $e^{-c m}$ on the probability of large defects alone would give no useful clustering at separations of order $L$.
+
+\key{The analytic obstruction.}
+To see where the contradiction comes from, let $z$ denote a rescaled field change, with $\tanh h'=(\tanh h)e^{z/m}$. Divide the partition function by the nonzero contribution with no large defects at the reference side field. For a suitable real side change of size at most $1/m$ the resulting holomorphic $F$ satisfies
+\[
+ \begin{array}{ll}
+ |\log F(0)|\le C L, & \log|F(z)|\le C L\quad (|z|\le 1/2),\\
+ \log|F(\ii\pi)|\ge A_m/2, & \log|F(z)|\le C A_m\quad (|z|\le 5),
+ \end{array}
+ \qquad A_m/L\longrightarrow\infty .
+\]
+A zero-free disk would make $\log F/A_m$ holomorphic and small on the first disk, with bounded real part from above on the second. Quantitative analytic continuation would make it small at $\ii\pi$ too. The difficult estimate is the lower bound there, because the partition sum is complex. We obtain it by a spin flip, a bound on the sum of the absolute errors, and interpolation in the side coefficient.
+
+\key{Guide to the argument.}
+Sections~\ref{sec:model}--\ref{sec:geometry} describe the interaction and its defects on arbitrary cuts. Sections~\ref{sec:mask}--\ref{sec:conditional} give a positive decomposition and prove clustering conditional on the large defects. Sections~\ref{sec:tube}--\ref{sec:comparison} prove the path sign and compare partition sums. Section~\ref{sec:large} finishes (i). Sections~\ref{sec:flip}--\ref{sec:zero} use the same estimates for complex fields to prove (ii). Section~\ref{sec:fixed} gives a variant with a single complex coefficient and fixed real couplings.
+
+\key{Relation to the earlier construction.}
+The thin slab, sparse paths, two completions of a binary character and the separation of large defects come from the earlier draft \emph{Robust clustering without a complex zero-free neighborhood} [S]. Here one lateral face suffices. We use independent site masks for the full density operator, including the conditional quantum estimates. The transverse field on the paths prevents extracting a polynomial by commuting the field through the Gibbs exponential. We use a local comparison of two analytic sums and two applications of the three-circles theorem instead. No result on slab convergence or on the equivalence table is assumed.
+
+\key{Conventions.}
+Constants denoted by $C,c$ may change from line to line. They are independent of the sample, cut and observables. We use $N_r(U)$ for the closed $r$-neighborhood, clipped when appropriate. Distances in the coarse grid and the physical lattice differ by a fixed factor. Sums and gradients of binary variables are in $\F$ unless they appear as ordinary energies or counts.
+
+\bigskip
+{\small\color{ink}
+\textbf{[S]}\enspace Unpublished draft, 14 December 2026,\\
+\emph{Robust clustering without a complex zero-free neighborhood}.\\
+For the definitions see \texttt{open-math-physics/equivalences/}, specifically\\
+\texttt{source/core.tex} and \texttt{lean/Gibbs/Tables/Spatial.lean}.}
+
+
+\newpage
+\section{The interaction and its open cuts}\label{sec:model}
+Fix a sufficiently large $a$ and an integer spacing factor $D_*$ to be chosen. Set
+\[
+ t=e^{-a},\qquad h=\arctanh t,\qquad L=\lceil e^{(a+3)m}\rceil,
+ \qquad \Lambda=\{0,\ldots,2L\}^d .
+\]
+Take integers $m$ tending to infinity. Embed the grid $[0,L]^2\times[0,m]$ with integer coordinates $(x,y,k)$ by multiplying by two and setting any further coordinates to zero. Each grid edge uses its midpoint qubit. All other qubits are idle in $H$. Write $X_e,Z_e$ for Pauli operators and $s_e=(1-Z_e)/2$ for the bit on edge $e$. For a plaquette $p$, $(\dd s)_p$ is the parity of its four bits, with values $0,1$.
+
+\key{One lateral pin.}
+If $p$ contains the $x$ direction, write $e^+_p$ for its edge perpendicular to $x$ at larger $x$. Define diagonal terms of strength $K$ by
+\begin{align}
+ H_p^{(0)}&=K(\dd s)_p-K\id_{\{x\parallel p\}}s_{e^+_p},
+          &&\text{on the four edge qubits of }p, \label{eq:plaquette}\\
+ H_e^{(0)}&=K\big(\id_{\{e\perp x\}}+
+        \id_{\{e\subset\{k=0\}\text{ or }e\subset\{k=m\}\}}\big)s_e,
+          &&\text{on one edge qubit}. \label{eq:onsite}
+\end{align}
+An absent subtraction in \eqref{eq:plaquette} is zero. Each plaquette term genuinely involves all four qubits. Let $H_0$ be their sum together with \eqref{eq:onsite}. On the full grid the only remaining edge penalties are on tangential edges of $x=0$ and of the two horizontal end faces, once per incident pinned face.
+
+\key{Fields.}
+Choose vertical paths $P_j$, $1\le j\le n$, of height $m$ at the points of a square mesh of step $D_*m$, at least $D_*m$ from all four sides. Thus $n\asymp L^2/m^2$. Put $\tr=\bigcup_j P_j$. Our original Hamiltonian is
+\begin{equation}\label{eq:H}
+ H=H_0-h\sum_{e\in\tr} Z_e-\eps\sum_{e\text{ grid edge}} X_e,
+ \qquad \eps>0 .
+\end{equation}
+The onsite terms at the same site are added. In particular the transverse part is present on all paths and does not commute with the plaquette terms. The range is at most two and the incident bound is $O(K+h+\eps)$. The constants $K,\eps$ are fixed before $R$ is specified.
+
+\key{No bounded-range commuting decomposition.}
+Consider successive vertical edges $e_0,\ldots,e_r$ along a straight horizontal row at the same height and $y$ coordinate. Adjacent members are two physical steps apart in $x$. For the original Hamiltonian, even after any change of onsite $Z$ fields,
+\begin{equation}\label{eq:spread}
+ [(\operatorname{ad}_H)^{2r-1} X_{e_0}, X_{e_r}]\ne 0,\qquad
+ \operatorname{ad}_H A=[H,A].
+\end{equation}
+After collecting diagonal terms the only extended Pauli strings in $H$ are plaquette products of four $Z$'s with coefficient $-K/2$. Follow a nonzero sequence of commutators in the Pauli basis. To reach $2r$ steps to the right requires at least $r$ plaquette commutators. A diagonal commutator leaves the set of sites bearing $X$ or $Y$ unchanged, and any newly reached site bears $Z$. A plaquette can act nontrivially only if it meets an $X$ or $Y$. Thus no site ever reached is more than two steps to the right of the furthest $X$ or $Y$ reached so far. Advancing that latter record requires an onsite transverse commutator, which gains at most two steps. Reaching $e_r$ therefore requires at least $r-1$ transverse steps.
+
+At order $2r-1$ every extension must attain equality. The first plaquette must join $e_0$ to $e_1$, the unique choice gaining two steps. Its only new site at that distance is $e_1$. The next commutator must use $X_{e_1}$ to turn the new $Z$ into $Y$, permitting the next rightward plaquette, and so on. There is exactly one sequence reaching $e_r$, with coefficient of modulus $K^r(2\eps)^{r-1}$ and final $Z$ there. This proves \eqref{eq:spread}. For commuting terms of range $R_0$, only terms meeting $e_0$ would enter the conjugation of $X_{e_0}$ by $e^{\ii uH}$. All derivatives would stay within $R_0$ of $e_0$, impossible as $r$ grows.
+
+\key{Geometry of a cut.}
+Intersect the grid vertices with a physical subcube. When nonempty they give a rectangular grid box $Q$. The midpoints of a plaquette attain both coordinate extrema in each of its directions, so precisely the plaquettes of $Q$ survive. Any retained midpoint whose edge has a missing endpoint occurs in onsite terms only. Call these qubits and the unused qubits extra sites.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily]
+\fill[sea!5] (0,0)--(7.5,0)--(9,1)--(1.5,1)--cycle;
+\fill[sea!25] (0,0)--(1.5,1)--(1.5,2.9)--(0,1.9)--cycle;
+\fill[sea!10] (0,1.9)--(7.5,1.9)--(9,2.9)--(1.5,2.9)--cycle;
+\draw[thin,ink!55] (0,0)--(7.5,0)--(9,1)--(1.5,1)--cycle
+ (0,1.9)--(7.5,1.9)--(9,2.9)--(1.5,2.9)--cycle
+ (0,0)--(0,1.9) (7.5,0)--(7.5,1.9) (1.5,1)--(1.5,2.9) (9,1)--(9,2.9);
+\foreach \xx in {1.5,3.0,4.5,6.0}{
+\foreach \yy in {.32,1.02}{
+\draw[sea,line width=1.8pt] (\xx+\yy,.667*\yy)--(\xx+\yy,1.9+.667*\yy);}}
+\fill[rust!65,opacity=.28] (0,.96)--(7.5,.96)--(9,1.96)--(1.5,1.96)--cycle;
+\draw[rust,line width=2.2pt] (0,.96)--(1.5,1.96);
+\draw[rust,<-] (.44,1.25)--(-.42,1.25) node[left] {$\layer$};
+\draw[sea,<-] (4.82,.58)--(5.48,-.42) node[below] {$P_j$};
+\draw[ink,<-] (8.5,1.64)--(9.44,1.36) node[right,align=left] {flipped\\layer};
+\node[ink] at (5.1,3.2) {upper cap};
+\end{tikzpicture}
+
+{\small The two caps are pinned if retained. The left face is pinned anew by each cut.
+The line $\layer$ is used only for the comparison on original cubes.}
+\end{center}
+
+For every edge of $Q$ perpendicular to $x$, exactly one subtraction survives if it lies above the minimum $x$ of $Q$, and none at the minimum. Consequently the pinned subcomplex $\cD$ is the face $x=x_{\min}(Q)$ together with whichever of the two original horizontal end faces are present, called caps. A pin is a finite energy penalty, so the bit can fluctuate. An artificial horizontal end is free. This one-sided choice makes $\cD$ simply connected even when neither cap is present.
+
+The horizontal lengths of $Q$ differ by at most one. The vertical length is at most the larger horizontal length plus one. If both horizontal ends are free, all three lengths differ by at most one, since the cut then lies inside the vertical extent of the grid up to lattice rounding. With two caps the full height is $m$, and every marked grid path present is complete. A marked path can now be on or near the pinned lateral face.
+
+Bounded physical sides are covered by increasing $C_R$ in \eqref{eq:cluster}. For all larger cuts the horizontal lengths are positive whenever $Q$ exists. A single remaining horizontal level is necessarily an original cap, and every edge in that level is pinned. If there are no grid vertices the reference energy has only onsite terms. We include these cases in the estimates below.
+
+\section{Defects and local changes of variables}\label{sec:geometry}
+In the computational basis the data of a grid configuration are
+\[
+ F=(u,v)=(\dd s,s|_{\cD}),\qquad
+ E(F)=K\sum_p u_p+K\sum_{e\subset\cD} n_e v_e ,
+\]
+where $n_e$ counts the incident pinned faces. A defect is a nonzero coordinate of $F$. Assume first that $Q$ has positive lengths.
+
+\begin{lemma}\label{lem:geometry}
+Join defects at maximum distance at most eight in physical units, using plaquette centers and edge midpoints. A possible $F$ is precisely a union of mutually separated admissible connected sets $f$ of defects. Write $p_f=|f|$. Each $f$ admits a fixed representative $b_f$ on edges, with data $f$, supported within $C p_f$ of $f$. There are at most $C^j$ such objects of size $j$ through a cell. Given $F$, its uniform fiber is
+\begin{equation}\label{eq:fiber}
+ s=\sum_{f\subset F} b_f+\dd g,\qquad
+ (\dd g)_{uv}=g_u+g_v ,
+\end{equation}
+where the bits $g$ at unpinned vertices are independent fair bits and $g=0$ on $\cD$. Here and below $f\subset F$ in a component sum means a component of $F$.
+\end{lemma}
+\begin{proof}
+The equations on $F$ are even parity of $u$ on every elementary cube and $u=\dd v$ on pinned plaquettes. They suffice. Indeed one can first solve $\dd s'=u$ on the box. Solve on the first coordinate plane by setting one direction to zero and integrating the other. Set interplane edges to zero and propagate remaining edges by the mixed plaquettes. Cube parity supplies the pure plane equations at every step. The difference $s'|_{\cD}+v$ has zero curl, hence is a gradient on $\cD$ since its loops are generated by face boundaries. Extend the potential arbitrarily and add its gradient to $s'$. Two solutions differ by a gradient on the box, with potential constant on the connected pinned set. Setting that constant to zero gives \eqref{eq:fiber} uniquely.
+
+Each equation involves coordinates within the joining distance. Thus every component satisfies the equations separately, and the only mutual constraint is separation. Walking a spanning tree in a bounded-degree graph gives the stated count and a diameter bound $C p_f$.
+
+For the support assertion take the bounding grid box of the cells of $f$, enlarged by two grid steps and clipped to $Q$. Pin its artificial faces to zero. On inherited pinned faces use the data of $f$, including zero at unlisted edges. The margin ensures consistency. If the free faces of this smaller box contain no opposite pair, the pinned part is connected and simply connected. Indeed it is the sphere or the union of faces left after omitting one, two adjacent, or three mutually incident faces. In the latter cases the union is a disk. Solve there as above and extend by zero. Plaquettes crossing the enclosure see only zero tangential edges of artificial faces.
+
+The only possible opposing free faces are in $y$, or in the vertical direction when there are no caps. In either case meeting both means $\diam Q\le C p_f$ by the length comparison. The solution on all of $Q$ then suffices.
+\end{proof}
+
+For one remaining level use $v=s$ on all edges and $u=\dd v$ directly, with $b_f$ the listed edge bits and no free vertices. With no grid use the empty defect list. The extra sites always use their independent, normalized diagonal onsite laws before quantum insertions.
+
+
+\key{Small and large defects.}
+Only with two caps designate $f$ large when $p_f\ge m$. In all other cases all $f$ are small. Fix a separated background list $\cL$ of large components, and write $b_{\cL}=\sum_{f\in\cL}b_f$ and $|\cL|=\sum_{f\in\cL}p_f$. Small components still have to be separated from the list. In a later boundary estimate we may fix some additional components and forbid those types in the small sum.
+
+\begin{lemma}[Local averaging]\label{lem:local}
+Consider a function of grid edges in a set $S$ of diameter $\le C_0 p$, $p\ge1$, evaluated at $b+\dd g$ and averaged over $g$. The field $b$ is arbitrary. Adding $b_f$ for a small component can affect the average only if
+\begin{equation}\label{eq:min}
+ \dist(S,f)\le C\min(p,p_f).
+\end{equation}
+More generally, an added field with no defects within $Cp$ of $S$ has no effect unless a box around $S$ sees both caps and misses the pinned side. In that event only the relative potential between the caps can matter.
+\end{lemma}
+\begin{proof}
+Take a rectangular enclosure of the used edges with a fixed margin, clipped to $Q$. An added field with zero data there is a gradient with potential constant on each piece of the pinned intersection. When this intersection is connected or empty, subtract a constant and translate the fair vertex bits used by the function. All other bits may be left alone. When disconnected, the intersection consists of the two caps, so only the difference of their constants remains. In that case $m\le C p$. For a small $f$, the bound with $p_f$ always follows from the support of $b_f$. In the exceptional case $p_f<m$ gives the bound with $p$ as well.
+\end{proof}
+
+\section{A positive expansion of the quantum state}\label{sec:mask}
+Write the energy as $D+W_{\rm q}$, with $D$ the entire diagonal energy including the marked fields and
+\[
+ W_{\rm q}=-\eps\sum_{e\text{ retained}}X_e+V .
+\]
+The sum is over retained grid midpoints, including dangling ones. In real applications $V$ is any allowed Hermitian perturbation, including diagonal terms if desired. Take individual terms Hermitian by symmetrizing. For complex comparisons start with $V=0$ and change the path fields of $D$ on the full cube according to
+\begin{equation}\label{eq:complex}
+ \lambda=t e^\zeta,\quad \hh=\arctanh\lambda,\quad |\zeta|\le1,
+ \qquad -h Z_e\ \longmapsto\ -\sg_e\hh Z_e\quad(e\in\tr).
+\end{equation}
+Here $h(0)=h$. The signs $\sg_e$ are $+1$ except for a possible reversal on a single horizontal layer. We also allow $b\sum_{e\in\layer}Z_e$ with $|b|\le3K$, where $\layer$ consists of the vertical edges at $x=0$ between heights $\lfloor m/2\rfloor$ and $\lfloor m/2\rfloor+1$. The layer reversal, when used, is at this height. All diagonal local terms remain bounded by $C K$.
+
+\key{Local masks.}
+For a prescribed small $q>0$ take a random subset $S$ of physical sites with independent inclusion probability $q$. Join sites at distance at most eight. The following construction makes $q$ independent of the perturbation range.
+
+\begin{lemma}\label{lem:mask}
+For sufficiently small fixed $\eps>0$ and then sufficiently small $\delta_R>0$ for each $R$, one has
+\begin{equation}\label{eq:mask}
+ e^{D/2}e^{-D-W_{\rm q}}e^{D/2}=
+ \E_S\prod_{C\text{ component of }S}\mask_C,\qquad
+ \|\mask_C\|\le 2^{|C|}.
+\end{equation}
+Each $\mask_C$ uses only interactions inside $C$, is holomorphic in the indicated complex parameters, and acts on a core $I_C\subseteq C$ such that all terms of $D$ meeting $I_C$ lie within $C$. For real Hermitian data $\mask_C$ is positive definite.
+\end{lemma}
+\begin{proof}
+Expand the left side in time order with insertions $-e^{uD}(W_{\rm q})_Y e^{-uD}$, $-1/2\le u\le 1/2$, later times to the left. The terms of $D$ commute with each other. Only those meeting $Y$ enter the conjugation, so the insertion is within distance two of $Y$ and has norm at most
+\[
+ b_Y=e^{C_K |Y|}\|(W_{\rm q})_Y\|.
+\]
+Use a tile $B_Y$ equal to the coordinate box of $Y$ enlarged by six physical steps, clipped to the physical cube. Treat the transverse and perturbation terms as separate types. For any fixed $u_0$ we may impose
+\begin{equation}\label{eq:primitive}
+ \sup_x\sum_{Y\ni x} b_Y e^{u_0|B_Y|}\le1 .
+\end{equation}
+First use a quarter of the budget for the bounded onsite tiles by choosing $\eps$. Reserve another quarter for an additional onsite field of incident norm at most $\rho>0$ chosen sufficiently small, independently of $R$. Then $|Y|,|B_Y|$ for the other terms have bounds depending only on $d,R$, so the incident norm gives the rest for small enough $\delta_R$.
+
+Group insertions by connected components of the union of their tiles with the specified distance eight. Denote by $A_B$ the sum for connected union exactly $B$. Disjoint separated groups commute and the time orders interleave, giving a product for each collection of separated $B$'s. For a multiset of multiplicities $n_Y$ the norm bound is $\prod_Y b_Y^{n_Y}/n_Y!$ after summing orders. Hence
+\[
+ \|A_B\|\le e^{-u_0|B|}\exp\!\left(\sum_{Y:B_Y\subseteq B} b_Y e^{u_0|B_Y|}\right)
+       \le e^{-(u_0-1)|B|}.
+\]
+The operators $A_B$ are Hermitian for Hermitian data by time reflection and adjunction. All operations converge absolutely in finite volume. A core for $C$ is the set of sites of $C$ whose clipped radius-two neighborhood lies in $C$. The tile margin gives both the support and the locality stated in the lemma.
+
+For a deterministic set $S$ put
+\[
+ M(S)=\sum_{\substack{\text{separated collections of } B\subseteq S}}
+           \prod_B q^{-|B|}A_B .
+\]
+Include the empty product. This factors over components $C$ of $S$ with $\mask_C=M(C)$. Taking expectation cancels all factors $q^{-|B|}$ and gives \eqref{eq:mask}. To prove positivity, put $N(B)=N_8(B)$ and take $u_0$ so large that
+\[
+ \sup_x \sum_{B\ni x} q^{-|B|}\|A_B\|\,2^{|N(B)|}\le\tfrac12 .
+\]
+This is possible by the connected-set count and $|N(B)|\le C_d|B|$. For $x\in S$,
+\[
+ M(S)=M(S\setminus\{x\})+
+ \sum_{B\subseteq S:\ x\in B}q^{-|B|} A_B M(S\setminus N(B)).
+\]
+The norm bound follows by induction from the triangle inequality. For Hermitian data induct on $|S|$ to obtain $M(S)\succeq\frac12 M(S\setminus\{x\})$ for every $x$. Indeed, by successive deletions on smaller sets,
+\[
+ 0\preceq M(S\setminus N(B))\preceq
+       2^{|N(B)|} M(S\setminus\{x\}).
+\]
+It commutes with $A_B$ by separation. Bound the product below by minus $\|A_B\|$ times this positive operator and sum. The induction starts at $M(\nul)=1$.
+\end{proof}
+
+\key{Keeping the measured weights without dephasing.}
+For real data, fix $S$ and the computational bits outside the disjoint $I_C$. In this block write $D=D_{\rm ext}+\sum_C D_C$, where $D_C$ contains all terms meeting $I_C$, evaluated at the exterior bits. No term meets two cores. The corresponding summand of the unnormalized Gibbs operator is, apart from the mask probability and the exterior basis projector,
+\[
+ e^{-D_{\rm ext}}\bigotimes_C M'_C,\qquad M'_C=e^{-D_C/2}\mask_C e^{-D_C/2}.
+\]
+Decompose $M'_C$ into outer products of the vectors $(M'_C)^{1/2}|s_{I_C}\rangle$. Thus a full input string $s$, including the extra bits, has unnormalized weight
+\begin{equation}\label{eq:input}
+ e^{-D(s)}\prod_C \langle s_{I_C}|\mask_C|s_{I_C}\rangle .
+\end{equation}
+The output is the tensor product of the corresponding normalized vectors and the exterior basis states. A vector for $C$ depends only on input bits in $C$. Summing the mask probabilities at fixed input restores the exact diagonal matrix element of $e^{-D-W_{\rm q}}$. Summing the weighted \emph{output states} restores the whole operator. This distinction permits conditioning by the defects of the input while retaining all off-diagonal observables.
+
+
+\section{The scalar sums at fixed defects}\label{sec:sum}
+We give a counting estimate used for both positive weights and analytic logarithms. A label $u$ has a nonempty footprint $S_u$ of cardinality and diameter at most $C p_u$, with integer mass $p_u\ge1$. The graph of possible interactions includes self-adjacency and satisfies
+\begin{equation}\label{eq:graph}
+ u\sim v\quad\Longrightarrow\quad
+ \dist(S_u,S_v)\le C\min(p_u,p_v).
+\end{equation}
+Suppose the weight of every finite set of distinct labels is the product of the weights of its connected components. On each component its modulus is bounded by the product of majorants $w_u$. This factorization is required also for forbidden sets, which have weight zero. The empty set has weight one.
+
+\begin{lemma}[Counting and logarithms]\label{lem:gas}
+Fix $b_0>0$ and a desired small $\theta>0$. Suppose
+\begin{equation}\label{eq:budget}
+ \sup_x\sum_{u:\ x\in S_u} w_u e^{b_2 p_u}\le\theta_2
+\end{equation}
+for sufficiently large $b_2$ and small $\theta_2$ depending only on $b_0,\theta$ and the geometry. Then the following estimates hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Connected sets, weighted by products of majorants, satisfy \eqref{eq:budget} with $b_0,\theta$ in place of $b_2,\theta_2$, using the union footprint and total mass. This holds also with two colors of labels.
+\item The sum over sets is the exponential of an absolutely convergent connected series $\sum_\kappa c_\kappa$. With union footprints and total masses including multiplicities, its terms admit majorants $w_\kappa$ satisfying the same output bound. Every such footprint has diameter $\le C' p_\kappa$. Restricting the allowed labels keeps exactly the corresponding subseries, with unchanged majorants.
+\end{enumerate}
+The assertion holds uniformly for holomorphic weights with common majorants and graph, and the logarithm is real for real weights.
+\end{lemma}
+\begin{proof}
+By summing over sites of $S_u$ and displacements $\le Cp_v$, one gets
+\[
+ \sum_{v\sim u} w_v e^{(b_2-1)p_v}\le C'\theta_2 p_u .
+\]
+The loss of one exponent absorbs a polynomial in $p_v$ by lattice volume growth. Put $z_u=w_u e^{(b_2-2)p_u}$. The iteration
+\[
+ T_u^{(0)}=z_u,\qquad
+ T_u^{(j+1)}=z_u\exp\Big(\sum_{v\sim u}T_v^{(j)}\Big)
+ \le w_u e^{(b_2-1)p_u}
+\]
+bounds rooted trees, with the factorial for unordered children from the exponential. Every connected set of distinct labels is covered by a spanning tree. Root at a label containing the given site. Doubling the labels only doubles the input budget. The diameter bound follows by following a simple path of labels and charging each step to its endpoints.
+
+For the logarithm regard each connected set as a new object with its actual weight. Two objects exclude one another when they overlap or have adjacent members. They still satisfy \eqref{eq:graph} and part (a) supplies the new budget. With object weights $a_P$, the formal log series has terms
+\[
+ \frac{\prod_{i=1}^k a_{P_i}}{k!}
+ \sum_{G\text{ connected on }[k]}
+         \prod_{ij\in G}(-\id_{\{P_i\sim P_j\}})
+\]
+over ordered tuples, repetitions allowed. Exponentiating groups graphs by connected components, giving the sum over mutually compatible objects. To bound the graph coefficient, order the possible edges and classify connected graphs by their increasing-order spanning tree. For each tree the permissible additional edges are exactly those later than all tree edges on their connecting path. The alternating sum over them is zero or a single sign. The absolute coefficient is therefore bounded by the number of spanning trees. After rooting at a member covering a given site, the factorial becomes $1/(k-1)!$. Distributing the remaining indices among subtrees gives the same exponential recursion, including repeated labels. This proves absolute convergence with slack by applying the estimate twice. Scaling activities from zero proves the exponential identity at the desired values. All terms are determined by their constituent labels alone.
+\end{proof}
+
+\key{Explicit weights.}
+Write $\lambda_e=\tanh h_e$ for the signed field on a retained marked grid edge, so $\lambda_e=t$ in the original real problem. Set $\gamma=4t$ and expand
+\begin{equation}\label{eq:mark}
+ 1+\lambda_e(-1)^{s_e}
+   =(1-\gamma)(1+u_e(s)),\qquad
+ u_e(s)=\frac{\gamma+\lambda_e(-1)^{s_e}}{1-\gamma}.
+\end{equation}
+The factor $u_e$ is nonnegative for the real data and $|u_e|\le 10t$ in \eqref{eq:complex} for $a$ large. An edge where the second term is selected will be called marked in the expansion. The other selected factors are the mask components $C$ with weight functions
+\begin{equation}\label{eq:C}
+ v_C(s)=\left(\frac q{1-q}\right)^{|C|}
+          \langle s_{I_C}|\mask_C|s_{I_C}\rangle,\qquad
+ |v_C(s)|\le(4q)^{|C|}.
+\end{equation}
+Use the letter $b$ for the extra boundary parameter only when it is present. First take $b=0$. At a fixed $\cL$ define
+\begin{equation}\label{eq:xi}
+ \Xi_{\cL}=\sum_{\mathcal J} e^{-E(\mathcal J)}
+   \sum_{S\subseteq\Lambda_{\rm cut}}\sum_{Y\subseteq\tr_{\rm grid}}
+       \E_{g,\mathrm{extra}}\!
+       \left[\prod_{C\subset S}v_C(s)\prod_{e\in Y}u_e(s)\right].
+\end{equation}
+Here $\mathcal J$ ranges over separated small components compatible with $\cL$, $S$ ranges over \emph{all} site subsets, $C\subset S$ means mask components, and $Y$ ranges over subsets of the retained marked paths in the grid. Dangling fields are included in the extra onsite laws. The grid input in this formula is $s=b_{\cL}+\sum_{f\in\mathcal J}b_f+\dd g$. Write $E(\cL)=\sum_{f\in\cL}E(f)$, and similarly for $\mathcal J$. Then
+\begin{equation}\label{eq:sum}
+ Z(D+W_{\rm q})=\cN\sum_{\cL} e^{-E(\cL)}\Xi_{\cL}.
+\end{equation}
+The common factor $\cN$ is the fiber size, times the extra onsite partition functions, $(1-q)^{|\Lambda_{\rm cut}|}$ and $\prod_{e\in\tr_{\rm grid}}(1-\gamma)\cosh h_e$. It is nonzero and unchanged by signs in \eqref{eq:complex}. For complex data \eqref{eq:xi} follows by taking diagonal elements of \eqref{eq:mask}, without using square roots of complex matrices.
+
+\key{Grouping before applying Lemma~\ref{lem:gas}.}
+Join selected mask components and selected field edges when their site sets are within eight of each other. This joins all factors using a common free vertex or extra bit. Each resulting group $a'$ has footprint the union of its sites and mass the sum of the $|C|$ plus the number of selected edges. The groups are separated by more than eight. A group weight is the average of its product in \eqref{eq:xi} at the specified defect field. In particular the mask occupancy information is fixed before this average. Different groups use independent bits. The number of possible groups of mass $p$ through a site is at most $C_d^p$. To see this, encode a connected site set, then indicate mask membership and selected edge membership at each site. The mask components are determined by the mask.
+
+Use these groups and the individual small $f$ as labels. Include separation constraints and join a group to every small $f$ within the possible influence distance \eqref{eq:min}. Removing all other small $f$ does not change that group's average, by successive translations in Lemma~\ref{lem:local}. Thus the weight factors over connected components in this deterministic graph. Exclusions with the fixed background simply set individual weights to zero. The majorants are $e^{-K p_f}$ and the products of $(4q)^{|C|}$ and $10t$ in each group. In particular
+\begin{equation}\label{eq:log}
+ \log\Xi_{\cL}=\sum_\kappa c_\kappa(\cL),\qquad
+ \sup_x\sum_{\kappa:\ x\in S_\kappa} w_\kappa e^{10p_\kappa}\le\theta,
+ \qquad |c_\kappa(\cL)|\le w_\kappa .
+\end{equation}
+Choose $a$ large enough, followed by large $K$ and small $q$. Terms with no selected field edge can have any prescribed larger exponent after $a$ is fixed, by the same estimate on that sublist. We give the full order of choices below.
+
+The labels and majorants in \eqref{eq:log} are common to all backgrounds. A coefficient reads $b_{\cL}$ only on its footprint, and the occupied background defect cells only for exclusions within distance eight. If this footprint has distance $>C p_\kappa$ from every background defect, Lemma~\ref{lem:local} makes the coefficient identical to the empty one unless the enclosure can see both caps. In particular there is a fixed $\alpha\in(0,1)$ for which it is identical under this distance condition when $p_\kappa<\alpha m$. This follows for each group in each factor of the logarithm, even with repeated labels. For example one may take $\alpha$ smaller than the reciprocal of the geometric constant bounding enclosure diameter by mass. It uses distance to the actual defects, which can be far from many edges of a representative.
+
+Restricting every mask component, selected edge and small defect footprint to a region gives the corresponding subseries. Indeed a group is retained precisely when all its constituents are retained. The operators $\mask_C$ and the representatives $b_f$ are kept as constructed in the original cut. No new boundary condition is imposed in taking this subseries.
+
+
+\section{Quantum observables at a fixed background}\label{sec:conditional}
+For the Hermitian problem, \eqref{eq:input}--\eqref{eq:sum} give an exact mixture
+\begin{equation}\label{eq:mix}
+ \rho_{H+V}=\sum_{\cL}\pi(\cL)\rho_{\cL},\qquad
+ \pi(\cL)=\frac{e^{-E(\cL)}\Xi_{\cL}}{\sum_{\cL'}e^{-E(\cL')}\Xi_{\cL'}} .
+\end{equation}
+Here $\rho_{\cL}$ averages the normalized output states conditional on the background of the input. In particular $\Xi_{\cL}>0$.
+
+\begin{lemma}\label{lem:conditional}
+Uniformly in $\cL$, $\rho_{\cL}$ satisfies \eqref{eq:cluster}. Also, if $b_{\cL},b_{\cL'}$ agree on $N_s(X)$ and the occupied background defect coordinates there agree, then
+\begin{equation}\label{eq:sens}
+ |\Tr A(\rho_{\cL}-\rho_{\cL'})|\le C |X|e^{-cs}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A selection consists of the small components and the groups of \calref{sec:sum}. Its law has the nonnegative integrated weights in \eqref{eq:xi}. Conditional on the selection, the originally independent vertex and extra bits are reweighted separately within each group by the local product in that equation. Bits not used by the groups retain their independent laws. The small representatives are now fixed. Let $a_X$ be the conditional output mean of $A$. Its modulus is at most one. It is determined by two kinds of data.
+\begin{itemize}
+\item groups within a fixed distance (say eight) of $X$, including their entire local functions and the vectors for the cores meeting $X$,
+\item the input edge shift $b_{\cL}+\sum_{f\in\mathcal J} b_f$ on these groups and on $X$.
+\end{itemize}
+Indeed the vectors are local by \eqref{eq:input}, and an input bit on $X$ outside the cores can share a vertex with a group only at bounded distance. An observable can act jointly on many such pieces. The description specifies their joint reduced state, so there is no expansion in an operator basis. At separation $s=\dist(X,Y)>20$ the conditional mean of $AB$ equals $a_X a_Y$ unless a group reaches within eight of both supports. This follows from the product form of the vectors across cores and independence of the reweighted bit groups.
+
+\key{A tail bound for two selections.}
+Take two independent copies, possibly in different fixed backgrounds. Form the union graph of selected labels with their copy colors, including the same potential adjacencies across colors. For a specified connected component, delete all its colored members. The map is injective with that component specified, and the residual weight times the product of the deleted majorants bounds the original weight. This follows by factorization in each color, since no unexchanged label has a graph edge to a deleted one. Therefore for any fixed $D_0$,
+\begin{equation}\label{eq:tail}
+ \PP\{\exists\text{ union component of mass }p\ge l
+       \text{ within }D_0 p\text{ of }X\}\le C|X|e^{-cl}.
+\end{equation}
+Apply Lemma~\ref{lem:gas}(a) with two colors, summing over sites within $D_0p$ of each point. The resulting polynomial in $p$ is absorbed by the exponential. The same bound holds for one copy.
+
+\key{Exchanging the local data.}
+We detail the windows because a representative may extend beyond its defect set. Fix $D_0$ larger than the constants for union diameters and representative reach, with room for the distance eight. Use \eqref{eq:tail} with $l=\eta_0 s$ and a sufficiently small fixed $\eta_0>0$. In this application the distance multiplier in \eqref{eq:tail} can be increased to $D_0+2/\eta_0$. Outside the exceptional event every component meeting $N_{s/3}(X)$ has diameter $<s/20$ and every representative belonging to it extends by $<s/20$ from its defects. All groups relevant to $X$ are inside $N_{s/10}(X)$ for large $s$. Any component whose representative reaches $N_{s/10}(X)$ must meet $N_{s/3}(X)$, since otherwise its mass is at least $\eta_0s$ and it lies within $D_0p+s/10$ of $X$. The same assertions hold at $Y$ when that window is used.
+
+Exchange colors on all union components meeting $N_{s/3}(X)$. This is an involution on the good event, since the union graph is unchanged. When the backgrounds agree as in \eqref{eq:sens}, the weights on the exchanged components agree in either color. Their footprints, including the fixed exclusion margins, lie inside $N_s(X)$, and other components have no influence on their integrated weights. The two $a_X$ values exchange exactly by the preceding description. The bad event costs at most $C|X|e^{-cs}$ by boundedness. This proves \eqref{eq:sens}.
+
+For covariance use equal backgrounds and exclude the exceptional events at both supports. The swap leaves the two $a_Y$ values unchanged and exchanges the $a_X$ values. Thus the good part of
+\[
+ \tfrac12\E[(a_X-a_X')(a_Y-a_Y')]
+\]
+cancels. The conditional failure of factorization for $AB$ also requires a group of mass at least a constant times $s$, already bounded by \eqref{eq:tail}. Together these errors are at most $C(|X|+|Y|)e^{-cs}$, sufficient for \eqref{eq:cluster}. Bounded distances follow by adjusting constants.
+\end{proof}
+
+This completes the real clustering proof on cuts with fewer than two caps. For two caps it remains to control the law of $\cL$ on distances up to the entire horizontal size.
+
+\section{A single path with a transverse field}\label{sec:tube}
+Use a two-cap box. Consider a complete path $P_j$ in a square tube of horizontal radius $Um$ in grid units, with $U$ fixed and large. Take the full available vertical and extra-coordinate extent, clipped to the sample. The tube misses the pinned side by a positive margin and contains no other path. Include only small defect footprints, mask components and field marks contained in the tube, using $\cL=\nul$. The two sums $Z_{j,+}$ and $Z_{j,-}$ use respectively the unmodified input $s$ in \eqref{eq:xi} and the input shifted by the field $\ell$ equal to one on all vertical edges of the comparison layer, zero elsewhere. Here $\ell$ is the gradient of the step function of height. Only the input of the functions $u_e,v_C$ is shifted, while the component weights $e^{-E(f)}$ remain the same. The step has cap potentials zero and one. Both sums use the \emph{same} operator functions of their inputs. First take positive field sign on all edges. Use either the real problem with arbitrary weak $V$, or \eqref{eq:complex} with $V=0$ and $b=0$.
+
+\begin{lemma}[Two completions]\label{lem:tube}
+For any prescribed small $\eta>0$ one can choose the parameters so that
+\begin{align}
+ Z_{j,\pm}&=(1-\gamma)^{-m}\big(\cA_j\pm \lambda^m\cB_j\big),&
+ r_j&=\lambda^m\exp l_j,\quad
+ l_j=\log\cB_j-\log\cA_j,\quad |l_j|\le\eta m . \label{eq:tube}
+\end{align}
+In the real problem $\lambda=t$ and $\cA_j,\cB_j>0$ even when the perturbation is complex Hermitian in the computational basis. In the complex problem these logarithms are holomorphic for $|\zeta|<1$, real on the real axis. In particular the difference of the logarithms from \eqref{eq:log} in the tube is
+\begin{equation}\label{eq:G}
+ G_j=\log Z_{j,-}-\log Z_{j,+}
+       =\log(1-r_j)-\log(1+r_j).
+\end{equation}
+For the real problem $G_j<0$ for every allowed perturbation. Its magnitude can be exponentially small in $m$.
+\end{lemma}
+\begin{proof}
+Sum all field mark choices first, producing $(1-\gamma)^{-m}\prod_{e\in P_j}(1+\lambda(-1)^{s_e})$. For each selected mask component $C$, average \eqref{eq:C} over its extra bits and Fourier expand the resulting function of its grid bits. Its characters are $(-1)^{Q_C\cdot s}$ for subsets $Q_C$ of grid edges in $C$. Each coefficient is bounded by $(4q)^{|C|}$, with at most $2^{|C|}$ choices. The extra-bit sets are disjoint. The matrix in \eqref{eq:C} can depend on the field, including through transverse insertions on the path. This dependence is retained in the coefficients.
+
+Choose a subset $Y$ of the path from the product, of weight $\lambda^{|Y|}$. Averaging over the free vertex bits requires even degree at every unpinned vertex in the binary sum of $Y$ and the $Q_C$. Away from the path and caps this condition must hold separately for each $Q_C$, since different masks cannot share a vertex. Discard failing characters. There are no other pinned vertices in the tube.
+
+For such a character let $d_i$ be its degree parity at the path vertex of height $i$, $1\le i<m$, and $d_m$ the parity of its \emph{total} boundary on the top cap. Define a subset $y_C$ of path edges by its bits, numbered from bottom to top,
+\[
+ (y_C)_m=d_m,\qquad (y_C)_i=d_i+(y_C)_{i+1}\quad (i=m-1,\ldots,1).
+\]
+Then $Q_C+y_C$ has no internal boundary and even boundary on each cap. The bottom condition follows from even total boundary. Exactly two completions survive,
+\[
+ Y_0=\mathop{\triangle}_{C} y_C,\qquad
+ Y_1=P_j\mathbin{\triangle}Y_0 ,
+\]
+since the empty and full subsets are the kernel of path boundary at the internal vertices. The shift by $\ell$ gives sign $+1$ on the first completion and $-1$ on the second, by pairing the step potential with the boundary.
+
+The resulting two sums use the original mask coefficients, defect weights and exclusions. Their remaining factors are respectively
+\begin{align*}
+ \cA_j:\quad &\lambda^{|Y_0|}
+    \prod_{C,f}(-1)^{(Q_C+y_C)\cdot b_f},\\
+ \cB_j:\quad &\lambda^{-|Y_0|}
+    \prod_{C,f}(-1)^{(Q_C+y_C)\cdot b_f}
+    \prod_f(-1)^{P_j\cdot b_f}.
+\end{align*}
+This gives the identity in \eqref{eq:tube}. We next justify the signs and log estimates even when the individual coefficients have either sign or are complex.
+
+
+\key{Locality of the new weights.}
+The correction $y_C$ stays in the vertical span of the endpoints of $Q_C$. Above that span the recursion has not started, and below it the accumulated parity is zero by even total degree if the span misses the bottom. Thus $|y_C|\le C_0 |C|$ with a geometric $C_0$. If an internal path vertex is charged, the mask reaches the path. If none is charged and $y_C$ is nonempty, then $y_C=P_j$ and $C$ spans both caps, so $m\le C_0|C|$. Even for an off-path mask in this case, adjoining $y_C$ to the footprint gives diameter at most $C_U|C|$ by the tube width. The enlarged footprint has cardinality $O(|C|)$. Per-site counting with this enlargement costs at most a polynomial factor in $|C|$ times a constant depending on $U$, since the original mask lies within $C_U|C|$ of any newly covered site.
+
+Join two mask characters if their corrections overlap, in addition to the ordinary mask exclusions. Then the power of $\lambda$ factors between components and its modulus is at most $\prod_C \exp((a+1)C_0 |C|)$ in either sum. A sign coupling $C$ and $f$ can differ from one only within distance $C_U\min(|C|,p_f)$ of their footprints. Indeed $Q_C+y_C$ is invariant under free gradients, so its character is unchanged by averaging over $g$ and Lemma~\ref{lem:local} applies. The last sign in $\cB_j$ is an individual defect factor.
+
+Consequently Lemma~\ref{lem:gas} applies to both sums, using the same graph and majorants, after choosing $K$ large and $q$ small depending on $a,U$. Each sum has empty contribution one. This gives nonvanishing and real positivity for Hermitian data. In the difference of their logarithms only clusters containing a nonempty correction or a defect with $P_j\cdot b_f=1$ can remain. In the first case the enlarged footprint meets the path, and in the second a defect lies within $C p_f$ of it. More explicitly, for cluster majorants $\widetilde w_\kappa$ in these two sums and a fixed geometric $D_U$ this bounds the difference by
+\[
+ 2\sum_{e\in P_j}\ \sum_{\kappa:\,\dist(e,S_\kappa)\le D_U p_\kappa}
+       \widetilde w_\kappa
+ \ \le\ C_U m \sup_x \sum_{\kappa:\,x\in S_\kappa}
+      \widetilde w_\kappa e^{p_\kappa}\ \le\ \eta m .
+\]
+The middle inequality sums the exponentially discounted displacements. The last uses the free choice of the output budget in Lemma~\ref{lem:gas}. This proves \eqref{eq:tube}. As $|r_j|<1/2$ for large $m$, use the logarithms at one in \eqref{eq:G}. Equality holds for real parameters by positivity and for the holomorphic case by continuation from the real interval.
+\end{proof}
+
+\key{Rotation on the complex scale.}
+Use $z=m\zeta$ and from now on write $G_j(z)$ for \eqref{eq:G} at $\zeta=z/m$ in the complex problem. Set $\eta=10^{-4}$, for example. By Cauchy's estimate $|l'_j|\le4\eta m$ on $|\zeta|\le1/2$. Uniformly for $|z|\le5$ and $m$ large,
+\begin{equation}\label{eq:rotate}
+ r_j(z/m)=r_j(0)\exp(z+\Delta_j(z)),\qquad
+ |\Delta_j(z)|\le4\eta |z|,\qquad
+ e^{-(a+\eta)m}\le r_j(0)\le e^{-(a-\eta)m}.
+\end{equation}
+Here $r_j$ takes $\zeta$ as argument. The log ratio in \eqref{eq:G} has real part of sign opposite to $\Re r_j$ since $|1-r_j|^2-|1+r_j|^2=-4\Re r_j$. Hence
+\begin{equation}\label{eq:signs}
+ \begin{aligned}
+ |G_j(z)|&\le C r_j(0) &&(|z|\le5),\\
+ \Re G_j(z)&<0 &&(|z|\le5,\ |\Im z|\le1),\\
+ \Re G_j(\ii\pi)&\ge r_j(0).
+ \end{aligned}
+\end{equation}
+For the last inequality use $\log(1-r)-\log(1+r)=-2r+O(|r|^3)$ and \eqref{eq:rotate}. Thus the transverse field need not go to zero with $m$.
+
+\section{Comparing the backgrounds}\label{sec:comparison}
+\key{Order of constants.}
+All subsequent estimates use the following choices. They apply uniformly to open cuts in the real problem, and to the full grid for complex fields.
+\begin{enumerate}
+\item Fix the geometric constants, including $\alpha$ after \eqref{eq:log}. Take $a$ sufficiently large for the field factors to meet the budgets of \eqref{eq:log} and \eqref{eq:tail} with small $\theta$. The total number of sites is bounded by $e^{b_*m}$ with $b_*=d(a+5)$.
+\item Take $T$ so large that $8T>b_*+10$. The total over all log labels of mass $p_\kappa\ge Tm$ of $w_\kappa e^{2p_\kappa}$ is at most $e^{-6m}$ for large $m$, by \eqref{eq:log}. Take $U$ so large that any ordinary log footprint of mass $<Tm$ touching a path fits within its radius-$Um$ tube. Allow room for the bounded margins used in averaging. Fix $U_1$ a sufficiently large multiple of $U$ for the enclosures below. Take $D_*>10U_1$. These are geometric choices. The ordinary graph in \eqref{eq:log} is independent of the enlarged graph used only in Lemma~\ref{lem:tube}.
+\item Choose an exponent $b_1$ with $\alpha b_1>b_*+10$ for the no-selected-edge subseries of \eqref{eq:log}. Its terms of mass at least $\alpha m$ have total majorant $\le e^{-6m}$. Choose $K$ sufficiently large and $q$ sufficiently small for all these estimates and Lemma~\ref{lem:tube}. Also impose
+\begin{equation}\label{eq:bigbudget}
+ \sum_{f:\ p_f\ge m} e^{-(K/2-2)p_f}\le e^{-6m}
+\end{equation}
+by the count in Lemma~\ref{lem:geometry} and the site bound. Increasing $K$ for these purposes does not affect the field budgets.
+\item Choose $u_0$ in Lemma~\ref{lem:mask}, then $\eps>0$, then $\delta_R$ for each $R$. The bound $C_K$ in that lemma already allows the complex side field of modulus $3K$.
+\end{enumerate}
+The constants from connected-set counting are fixed by the graphs and requested output bounds before any of the small weights are chosen. In particular there is no need to increase $K$ when $R$ increases.
+
+\key{Differences of logarithms.}
+With two caps put
+\[
+ d_\kappa(\cL)=c_\kappa(\cL)-c_\kappa(\nul),\qquad
+ J(\cL)=\sum_{p_\kappa<Tm}d_\kappa(\cL),\qquad
+ J_{\ge}(\cL)=\sum_{p_\kappa\ge Tm}d_\kappa(\cL).
+\]
+Then $|J_{\ge}|\le2 e^{-6m}$. For use with the side field, also allow a common exclusion of small components having any pin defect on $\layer$, and allow $\cL$ to include any separated list of these excluded components. In that version compare to the empty background with the same common exclusion. The scalar boundary energy will be extracted separately, while $D$ in $\mask_C$ includes the side field.
+
+\begin{lemma}\label{lem:comparison}
+For the two-cap real problem at $b=0$,
+\begin{equation}\label{eq:peierls}
+ J(\cL)\le (K/2)|\cL|.
+\end{equation}
+For the full grid with the complex changes \eqref{eq:complex}, $|z|\le5$, the following bound holds for either choice of common exclusion just described:
+\begin{equation}\label{eq:peierlscomplex}
+ \Re J(\cL)\le (K/2)|\cL|+
+     \sum_{j=1}^n \pos{\Re G^{\rm act}_j(z)} .
+\end{equation}
+Here $G^{\rm act}_j$ is the twisted minus untwisted tube log for the signs actually used. The tube misses the side field and the additional exclusions. Below we show that reversing a layer changes $G_j$ to $-G_j$.
+\end{lemma}
+\begin{proof}
+The empty background is immediate. Suppose $|\cL|>0$. Terms below $\alpha m$ can differ only within $C p_\kappa$ of a background defect. Their total absolute difference is $\le C\theta|\cL|$ by \eqref{eq:log}, with the polynomial for the neighborhood absorbed. Above this cutoff terms with no selected field edge cost $\le 2e^{-6m}$ in total.
+
+Every remaining term of mass below $Tm$ belongs to exactly one path tube, by spacing and diameter. Call a path near if some background defect is within horizontal distance $U_1 m$ of it. There are at most $C|\cL|$ such paths. For each, all remaining terms together cost at most $C m e^{-c m}$ in absolute value by rooting at the $m$ possible selected edges.
+
+For every other path the tube and a substantial enlargement are free of background defects. If the path is within $2Um$ of the pinned side, include that side in the rectangular enclosure by extending horizontally. The potential of $b_{\cL}$ there is constant on the connected pinned intersection. All changes vanish by translating free bits. This case includes paths on a newly pinned side. Otherwise the tube misses that side. On the entire tube, $b_{\cL}$ is a gradient, with cap constants either equal or different. In the former case the log differences vanish. In the latter case they are precisely the differences for the shift $\ell$ in Lemma~\ref{lem:tube}. Indeed the difference from that shift is absorbed by translating free bits in every group, and no background exclusion acts in the tube. The same local matrix functions are used in the two sums. A fixed $U_1$, for example greater than ten times $U$ with the bounded margins incorporated, suffices for all these enclosures.
+
+By the restriction property following \eqref{eq:log}, the sum of \emph{all} log differences contained in this tube is $G^{\rm act}_j$. Passing from the required partial sum to this full sum adds zero for terms below $\alpha m$. All other added terms are from the no-selected-edge tail or the mass $\ge Tm$ tail. The tubes are disjoint, so their combined cost is $O(e^{-6m})$. For real data the full difference is negative by Lemma~\ref{lem:tube}. For complex data bound its real part by the positive part in \eqref{eq:peierlscomplex}. The other errors total $C\theta|\cL|+o(1)|\cL|+O(e^{-6m})$, which fits inside $(K/2)|\cL|$ by the choices above.
+\end{proof}
+
+
+\section{Clustering at distances larger than the height}\label{sec:large}
+Return to the real problem. Equation \eqref{eq:mix} gives the weights of $\cL$ relative to the empty list as
+\begin{equation}\label{eq:largeweight}
+ w(\cL)=e^{-E(\cL)+J(\cL)}
+   \prod_{\kappa:\ p_\kappa\ge Tm}(1+u_\kappa(\cL)),
+ \qquad u_\kappa(\cL)=e^{d_\kappa(\cL)}-1 .
+\end{equation}
+The denominator $\sum_{\cL}w(\cL)\ge1$ since $w(\nul)=1$ and all weights before expansion are positive. Expand the last product into subsets of optional labels. Although these weights can have signs, \eqref{eq:peierls} and $|u_\kappa|\le4 w_\kappa$ give a bound on the \emph{whole} sum of absolute weights multiplied by $e^{2P}$, where $P$ is the sum of the masses of all large defects and selected optional labels. It is at most
+\begin{equation}\label{eq:absolute}
+ \prod_{p_f\ge m}(1+e^{-(K/2-2)p_f})
+ \prod_{p_\kappa\ge Tm}(1+4w_\kappa e^{2p_\kappa})
+ \le\exp(5e^{-6m}).
+\end{equation}
+This global estimate is possible because $\log L=O(m)$ and $K$ was chosen after the volume exponent.
+
+\key{Factorization after selecting the optional terms.}
+Give $f$ a footprint containing its defects, the entire support of $b_f$ and its exclusion neighborhood, further enlarged by $C Tm$ with a sufficiently large constant. Its diameter is $O(p_f)$ since $p_f\ge m$ and $T$ is fixed. A selected optional label gets its log footprint enlarged by the bounded exclusion margin. Join intersecting footprints. The resulting weight factors over connected components. For a short log term, the large objects whose data it can read have pairwise intersecting enlarged footprints by the diameter bound $C Tm$. With no such objects the difference is zero. Thus the short part is additive in the exponent over components. A selected long term reads only the objects joined to its footprint, and incompatibilities require intersection. No bound linear in mass on the \emph{volume} of these enlarged footprints is needed in \eqref{eq:absolute}.
+
+For $a_X(\cL)=\Tr(A\rho_{\cL})$ and $a_Y(\cL)=\Tr(B\rho_{\cL})$, use the two-copy difference formula for their covariance under $\pi$. Expand both weights by \eqref{eq:largeweight} and use the union graph with the same intersections across colors. Let $s=\dist(X,Y)$. Terms of combined mass at least $c_0 s$ cost $O(e^{-2c_0s})$ by \eqref{eq:absolute}. For a sufficiently small fixed $c_0$, every component at smaller total mass has diameter $<s/6$. Exchange the colors on all components meeting $N_{s/3}(X)$. This preserves the signed product weight and the mass threshold exactly. Background data on $N_{s/3}(X)$ exchange and those on $N_{s/3}(Y)$ stay unchanged. By \eqref{eq:sens} the difference product changes sign up to $C(|X|+|Y|)e^{-cs}$. Sum the errors using \eqref{eq:absolute} and the denominator bound. This proves the required estimate for the covariance of the conditional means. The mean of the conditional covariances obeys the same bound by Lemma~\ref{lem:conditional}. The covariance decomposition of \eqref{eq:mix} proves Theorem~\ref{thm:main}(i).
+
+\section{Reversing the favored orientation}\label{sec:flip}
+From now on use full cubes and $V=0$. With $\zeta=z/m$ and $|z|\le5$ let $Z_m(z,b)$ be the full partition function with all path fields $-h(z/m)Z_e$ and added side energy $b\sum_{e\in\layer}Z_e$. In particular $Z_m(0,0)=Z(H)$. Write a superscript $-$ for the alternative in which all marked edges on the comparison layer have reversed sign, and $+$ for the original signs. Define
+\begin{align}
+ \Phi^\pm_m(z)&=\cN(z)\Xi^\pm_{\nul}(z,0),&
+ F_m(z,b)&=\frac{Z_m(z,b)}{\Phi_m^+(z)}, \label{eq:F}\\
+ A_m&=\sum_{j=1}^n r_j(0),&
+ \Gamma_m&=\sum_{j=1}^n \Re G_j(\ii\pi).
+\end{align}
+The empty-background partition functions defining $\Phi_m^\pm$ include all small objects and no large ones. They are nonzero and holomorphic by \eqref{eq:log}. The $G_j$ are for the original signs. By \eqref{eq:rotate}--\eqref{eq:signs},
+\begin{equation}\label{eq:scale}
+ A_m\le\Gamma_m\le C A_m,\qquad
+ \frac{A_m}{L}\ \ge\ c\,\frac{L e^{-(a+\eta)m}}{m^2}
+          \ \ge\ c\,\frac{e^{(3-\eta)m}}{m^2}.
+\end{equation}
+
+\begin{prop}\label{prop:flip}
+Uniformly on $|z|\le5$ and $|b|\le3K$,
+\begin{align}
+ \log |F_m(z,b)|&\le \sum_j\pos{\Re G_j(z)}+C L, \label{eq:upper}\\
+ \log |F_m(\ii\pi,K)|&=\Gamma_m+O(e^{-5m}). \label{eq:lower}
+\end{align}
+For real $|b|\le 1$ one also has $|\log F_m(0,b)|\le C L$.
+\end{prop}
+\begin{proof}
+\key{The side field of bounded complex strength.}
+All edges of $\layer$ carry one pin, so their additional diagonal weight is
+\[
+ \exp\!\left(-b|\layer|+2b\sum_{e\in\layer}v_e\right),
+ \qquad |\layer|=L+1 .
+\]
+Its modulus is at most $e^{3K|\layer|}$ for the allowed $b$. To apply this bound after summing the bulk, fix in $\cL$ all components with a pin defect on $\layer$, regardless of size, as well as the usual large ones. Exclude the former types from all small sums. The displayed scalar is now fixed. The dependence on $b$ inside the quantum operators is retained.
+
+The logarithm for the empty list with this exclusion and with $b$ inside the operators differs from $\log\Xi^+_{\nul}(z,0)$ by $O(L)$. Indeed an omitted label contains a defect on $\layer$, and a mask function that changes must have a site there by Lemma~\ref{lem:mask}. Root the ordinary log estimate at those $L+1$ sites. No path tube sees the change. For every list apply \eqref{eq:peierlscomplex}, including the negligible tail $J_{\ge}$. The remaining sum of $e^{-K|\cL|/2}$ is bounded by
+\[
+ \exp\left(\sum_{p_f\ge m}e^{-Kp_f/2}
+       +\sum_{f:\, f\text{ has a pin defect on }\layer}e^{-Kp_f/2}\right)
+ \le e^{C L}.
+\]
+The first sum uses \eqref{eq:bigbudget} and the second uses the count per pinned edge. This gives \eqref{eq:upper}. Taking absolute values of the entire small-object expansion before forming its logarithm would have cost an exponential in the volume here.
+
+At $z=b=0$ the relative weight of the empty list is one, so $F_m(0,0)\ge1$. For real $b$ the log partition function changes by at most $|b||\layer|$, by integrating its derivative, which is the negative expectation of $\sum_{e\in\layer} Z_e$. This proves the last assertion.
+
+\key{Exact flip and its local form.}
+Let $\mathcal U$ be the product of $X_e$ on \emph{all} vertical edges in the comparison layer. Each plaquette meets zero or two flipped edges. The only affected pins are on $\layer$, and $K s_e+K Z_e=K(1-s_e)$ there. The transverse fields are invariant. Consequently
+\begin{equation}\label{eq:fullflip}
+ Z_m(z,K)=Z_m^-(z,0).
+\end{equation}
+This unitary identity holds also at complex $z$.
+
+In a tube away from the pinned side, conjugation by the same flip changes the positive signs to the reversed signs. More precisely the diagonal energies for the two signs are related by the flip up to terms on $\layer$ lying outside the tube. Every insertion defining a mask contained there uses only diagonal terms in the mask. As the transverse insertions are invariant, the diagonal function for reversed signs at input $s$ equals the original one at $s+\ell$. The selected field factors \eqref{eq:mark} have exactly the same property. The small defect weights themselves are unchanged. Thus the two tube sums exchange, and the active log difference for the reversed signs is $-G_j(z)$. This assertion about logarithms follows from real positivity and holomorphic continuation, or from the individual log terms.
+
+Moreover, at $b=0$,
+\begin{equation}\label{eq:phiflip}
+ \log\Xi^-_{\nul}(z,0)-\log\Xi^+_{\nul}(z,0)
+        =\sum_j G_j(z)+O(e^{-6m}).
+\end{equation}
+Indeed a log term that changes contains a reversed field mark or a mask using a reversed field in its diagonal conjugations. Its footprint meets the corresponding path. For mass below $Tm$ it is in a unique tube. By the subseries property the full differences of tube logs are exactly $G_j$. All added or omitted long terms cost $O(e^{-6m})$ together. The common $\cN$ is unchanged by evenness of $\cosh$.
+
+At $z=\ii\pi$ all the reversed active log differences have negative real part by \eqref{eq:signs}. Now use the usual list of large objects only. From \eqref{eq:peierlscomplex} and \eqref{eq:bigbudget},
+\[
+ \left|\frac{Z^-_m(\ii\pi,0)}{\Phi^-_m(\ii\pi)}-1\right|
+ \le e^{2e^{-6m}}
+       \left[\prod_{p_f\ge m}(1+e^{-Kp_f/2})-1\right]
+ \le C e^{-6m}.
+\]
+This estimate rules out cancellation in the reversed system. Combining it with \eqref{eq:fullflip} and \eqref{eq:phiflip} proves \eqref{eq:lower}.
+\end{proof}
+
+
+\section{Forcing an onsite zero}\label{sec:zero}
+\key{First interpolation, in the side field.}
+The function
+\[
+ f(w)=F_m\left(\ii\pi,\frac{w+w^{-1}}{2m}\right)
+\]
+is holomorphic on the annulus $1\le|w|\le4Km$ and a neighborhood of it. Its inner circle covers the real interval $[-1/m,1/m]$ in $b$, and throughout the annulus $|b|\le3K$. At
+\[
+ w_*=mK+\sqrt{m^2K^2-1}<2Km
+\]
+the boundary parameter is $K$. Let $M(r)=\max_{|w|=r}|f(w)|$. Hadamard's three-circles inequality, applied on the annulus, gives
+\begin{align*}
+ \Gamma_m-O(e^{-5m})
+ &\le \log M(w_*)\\
+ &\le \nu\log M(1)+(1-\nu)(\Gamma_m+C L),
+ &\nu&=\frac{\log(4Km/w_*)}{\log(4Km)}
+           \ge \frac{\log2}{\log(4Km)} .
+\end{align*}
+We used Proposition~\ref{prop:flip} and positivity of every $\Re G_j(\ii\pi)$. Hence some \emph{real} $b_m$ with $|b_m|\le1/m$ satisfies
+\begin{equation}\label{eq:interpolate}
+ \log|F_m(\ii\pi,b_m)|\ge \Gamma_m-C L\log(4Km)\ge A_m/2
+\end{equation}
+for all large $m$, by \eqref{eq:scale}.
+
+\key{Second interpolation, in the complex path field.}
+Suppose $F_m(z,b_m)$ has no zero for $|z|<5$. Choose its holomorphic logarithm $g_m$ real at zero. Proposition~\ref{prop:flip} and \eqref{eq:signs} yield
+\[
+ |g_m(0)|\le C L,\qquad
+ \Re g_m(z)\le C L\ (|z|\le1/2),\qquad
+ \Re g_m(z)\le C A_m\ (|z|<5).
+\]
+Consequently $|g_m|\le C L$ on $|z|\le1/4$ and $|g_m|\le C A_m$ on $|z|\le4$. Indeed, for a holomorphic function $u$ vanishing at zero with $\Re u\le M$ on the disk of radius $r$, Schwarz's lemma applied to $u/(2M-u)$ gives $|u(z)|\le 2M|z|/(r-|z|)$. Use $u=g_m-g_m(0)$.
+
+Apply three circles to $g_m$ itself at radii $1/4,\pi,4$. With $\beta_0=\log(4/\pi)/\log 16>0$,
+\[
+ |g_m(\ii\pi)|\le (C L)^{\beta_0}(C A_m)^{1-\beta_0}=o(A_m),
+\]
+contradicting \eqref{eq:interpolate}. In both uses of three circles the estimate follows by majorizing the log modulus on the annulus by the harmonic function affine in $\log|w|$ with the two boundary maxima.
+
+Thus there is $|z_m|<5$ with $Z_m(z_m,b_m)=0$. From \eqref{eq:H} and \eqref{eq:complex} the perturbation is exactly
+\begin{equation}\label{eq:W}
+ W_m=b_m\sum_{e\in\layer}Z_e
+       -\big(h(z_m/m)-h\big)\sum_{e\in\tr} Z_e .
+\end{equation}
+The supports of the two sums are disjoint. The incident norm is $O(1/m)=O(1/\log L)$. A real path coefficient would give a strictly positive partition function. The commutator with the fixed transverse field contains a nonzero Pauli $Y$ term at every marked edge. This proves Theorem~\ref{thm:main}(ii) for the original family.
+
+\key{A purely imaginary perturbation on the paths alone.}
+In fact $|\Im z_m|>1$ for all large $m$. To see this, for $|b_m|\le1/m$ now put the side field into $W_{\rm q}$ as a weak onsite insertion, leaving $D$ at $b=0$. The mask estimate applies for large $m$ with the same budget as a weak real perturbation, also when $D$ has complex path fields. All tubes are unaffected since these new insertions are outside. Use \eqref{eq:peierlscomplex} with the ordinary large list and the same proof, since only the local mask bound and the unchanged tubes enter. When $|z|\le5$ and $|\Im z|\le1$, every $\Re G_j(z)<0$ by \eqref{eq:signs}. Relative to its own nonzero empty term the partition function is then $1+O(e^{-6m})$, by the last estimate of \calref{sec:flip} with the original signs.
+
+Since $h(z_m/m)=h+\frac{t}{1-t^2}z_m/m+O(m^{-2})$, the modulus of its imaginary part is $\Theta(1/m)$. Add the Hermitian part of \eqref{eq:W} to the onsite terms of each original center. On every cut this costs $O(1/m)$ in incident norm. For each fixed $R$ and all sufficiently large $m$ it uses at most half the radius in (i), leaving the other half for arbitrary test perturbations. The finitely many smaller samples and their cuts are covered by the trivial covariance bound two after increasing $C_R$. The remaining perturbation is
+\[
+ -\ii\,\Im h(z_m/m)\sum_{e\in\tr}Z_e ,
+\]
+which fails to commute with the new center on each site where it acts. Together with \eqref{eq:spread}, this proves the theorem. \hfill$\square$
+
+
+\section{A fixed boundary coefficient suffices}\label{sec:fixed}
+There is a version with all real coupling values fixed and the complex perturbation supported on the paths alone. In this version its single coefficient can have a small real part. This strengthening is independent of the choice to absorb the real part at the end of \calref{sec:zero}.
+
+\begin{prop}\label{prop:generic}
+For sufficiently small fixed $\rho>0$ and Lebesgue-almost every fixed $b\in[-\rho,\rho]$, the family of centers
+\[
+ H_b=H+b\sum_{e\in\layer}Z_e
+\]
+has \eqref{eq:cluster} on every open cut, and for all sufficiently large $m$ it has an onsite zero with a common complex change of the marked path field of magnitude $\Theta(1/m)$. No change on $\layer$ is needed to reach this zero.
+\end{prop}
+\begin{proof}
+Take $\rho<1$ within the reserved budget of \eqref{eq:primitive}. For real clustering include the fixed side term, as restricted, in $W_{\rm q}$. It uses that budget independently of the test perturbation. Thus the proof of (i) applies on all cuts for every such $b$.
+
+To make the choice of $b$ independent of $m$, put $J(w)=\rho(w+w^{-1})/2$, $R_*=4K/\rho$ and let $r_*\in(1,R_*)$ solve $J(r_*)=K$. The annulus and this point are now fixed. By Proposition~\ref{prop:flip}, for a suitable fixed $C$ the function
+\[
+ u_m(w)=\Gamma_m+C L-\log|F_m(\ii\pi,J(w))|
+\]
+is nonnegative and superharmonic on the annulus, with $u_m(r_*)\le C' L$. Its inner boundary mean is $O_\rho(L)$. Indeed, extend $\min(u_m,M)$ from the inner boundary and zero from the outer boundary harmonically to the annulus. This nonnegative function is bounded above by $u_m$ by the minimum principle. Its circle mean at radius $r_*$ equals $\log(R_*/r_*)/\log R_*$ times its inner mean, by radial harmonicity of the averages. Harnack's inequality on the fixed interior circle bounds this circle mean by a fixed multiple of its value at $r_*$. Letting $M$ increase proves the assertion, including possible zeros on the inner circle.
+
+Since $J(e^{\ii\theta})=\rho\cos\theta$, the normalized inner measure pushes forward to $\dd b/(\pi\sqrt{\rho^2-b^2})$. The set on which $\log|F_m(\ii\pi,b)|< A_m/2$ has measure at most $C_\rho L/A_m$ in this law by the mean estimate. This is summable by \eqref{eq:scale}. The measure of the union over $m\ge m_0$ therefore tends to zero as $m_0\to\infty$. Almost every fixed $b$ in the interval satisfies the required lower bound for all sufficiently large $m$.
+
+Now use the second interpolation of \calref{sec:zero} at that fixed real $b$. It gives $Z_m(z_m,b)=0$ with $|z_m|<5$. The same strip exclusion $|\Im z_m|>1$ holds because the side term fits in the reserved onsite budget and misses all full-grid tubes. This proves the asserted size of the common change $h(z_m/m)-h$.
+\end{proof}
+
+\key{How many zeros are forced?}
+For either $b=b_m$ in \eqref{eq:interpolate} or a fixed $b$ as above, the number $N_m$ of zeros of $F_m(z,b)$ in $|z|<9/2$, counted with multiplicity, satisfies
+\[
+ c A_m\le N_m\le C A_m .
+\]
+Indeed write $F=F_m(\,\cdot\,,b)$. The upper bound follows from Jensen's formula at radius $5$, using $\log|F|\le C A_m$ and $|\log F(0)|\le C L$. One may also approach radius $5$ from below. For the lower bound, set $R_1=9/2$ and divide $F$ by the finite product of the factors
+\[
+ B_\xi(z)=\frac{R_1(z-\xi)}{R_1^2-\overline{\xi}z}
+\]
+for all zeros $\xi$ inside this circle, repeating multiplicities. Their moduli are one on the circle, at most one inside, and bounded below by an absolute positive constant on $|z|\le1/2$ because $|\Im\xi|>1$. Choose the constant phase of the product so the quotient is positive at zero. Its holomorphic logarithm $g$, real at zero, satisfies
+\[
+ |g(0)|\le C(L+N_m),\qquad
+ \Re g\le C(L+N_m)\quad(|z|\le1/2),\qquad
+ \Re g\le C A_m\quad(|z|<R_1).
+\]
+The last inequality uses the maximum principle on the quotient. Its logarithm is taken on the open disk, with no assumption on zeros on the circumference. Repeating the Schwarz and three-circles estimates of \calref{sec:zero} gives
+\[
+ A_m/2 \le \log|F(\ii\pi)|\le |g(\ii\pi)|
+ \le C(L+N_m)^{\beta_0} A_m^{1-\beta_0}.
+\]
+This forces the lower bound since $L=o(A_m)$. The changed-field map $z\mapsto h(z/m)$ is injective with nonzero derivative on this disk for large $m$, so multiplicities are preserved.
+
+\medskip
+\textbf{\color{sea}Consequence for the table.}
+Since the original family is contained in its family of cuts, the same construction gives both $\cC(\cF)\not\Rightarrow\cZ(\cF)$ and $\cC(\cF^\square)\not\Rightarrow\cZ(\cF^\square)$.
+The Lean theorem \texttt{Gibbs.Verified.open\_three} checks both failures with the purely imaginary witness. The accompanying \texttt{LEAN.md} maps the three variants to their formal statements and describes the alternative proofs for the fixed side coefficient and the zero count.
+\end{document}

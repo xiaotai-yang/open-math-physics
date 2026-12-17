@@ -83,6 +83,7 @@ import Gibbs.Dilation.Uniform
 import Gibbs.Physical.Zeros
 import Gibbs.Terminals.Counterexample
 import Gibbs.Padding.Counterexample
+import Gibbs.Open3
 
 /-! # Exact Gibbs sampling on finite open cubes
 

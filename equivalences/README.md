@@ -5,7 +5,7 @@
 This collection maps out **which dynamical thermalization properties and static correlation properties of quantum Gibbs states imply one another**, and **which properties survive restricting a system to every open subcube**.
 
 > [!IMPORTANT]
-> **43/43 proposed results verified in Lean 4 for qubits.** Of the 48 cells in the two tables, 31 are proved, 12 are refuted by counterexamples, and five remain open.
+> **45 of 48 cells verified in Lean 4 for qubits.** The two tables contain 31 proofs, 14 refutations and three open cells.
 >
 > In **two dimensions**, six properties of the exact on-site Chen–Kastoryano–Gilyén (CKG) Gibbs sampler are all equivalent, all six pass to every open subsquare, and they imply weak complex zero-freeness:
 >
@@ -13,7 +13,7 @@ This collection maps out **which dynamical thermalization properties and static 
 >
 > The converse from weak zero-freeness to robust clustering fails even when every open subsquare is zero-free. In a separate example, removing one outer layer destroys zero-freeness.
 >
-> In **dimensions $d \ge 3$**, inheritance to open subcubes fails for **all six** properties (Lean-verified), and five implication cells remain open, reducing to three conjectures.
+> In **dimensions $d \ge 3$**, inheritance to open subcubes fails for **all six** properties (Lean-verified). **Robust clustering can hold on every open subcube even when arbitrarily weak imaginary onsite fields give exact zeros on the original cubes.** This [noncommuting counterexample](open-3/) settles both higher-dimensional cells of row 11.
 
 ---
 
@@ -43,8 +43,8 @@ This collection maps out **which dynamical thermalization properties and static 
 ### Legend for table entries
 
 - **`✓ Lean`** — Machine-checked proof in Lean 4 (**31 positive cells**).
-- **`✗ Lean`** — Machine-checked counterexample in Lean 4 (**12 cells**).
-- **`Open 1–3`** — Open conjecture in $d \ge 3$ (**5 cells**, reducing to the three questions on [page 6 of the guide](gibbs-two-tables.pdf#page=6) and summarized on the [homepage](../README.md#equivalences-in-three-or-more-dimensions)).
+- **`✗ Lean`** — Machine-checked counterexample in Lean 4 (**14 cells**).
+- **`Open 1–2`** — Open conjecture in $d \ge 3$ (**3 cells**, reducing to the two questions on [page 6 of the guide](gibbs-two-tables.pdf#page=6) and summarized on the [homepage](../README.md#equivalences-in-three-or-more-dimensions)).
 
 *(Each equivalence `⇔` counts as one cell and requires both directions.)*
 
@@ -64,8 +64,10 @@ This collection maps out **which dynamical thermalization properties and static 
 | 8 | Boundary insensitivity ⇒ robust clustering | ✓ Lean | ✓ Lean | ✓ Lean |
 | 9 | Robust clustering ⇒ boundary insensitivity | ✓ Lean | ✗ Lean | ✗ Lean |
 | 10 | Boundary insensitivity ⇒ zero-freeness | ✓ Lean | ✓ Lean | ✓ Lean |
-| 11 | Robust clustering ⇒ zero-freeness | ✓ Lean | **Open 3** | **Open 3** |
+| 11 | Robust clustering ⇒ zero-freeness | ✓ Lean | ✗ Lean | ✗ Lean |
 | 12 | Zero-freeness ⇒ robust clustering | ✗ Lean | ✗ Lean | ✗ Lean |
+
+**Row 11 (formerly Open 3).** For each $d \ge 3$, a single regular qubit family has robust clustering under weak, finite-range Hermitian perturbations on every open restriction. On the original cubes of side $2L+1$, a purely imaginary onsite field of strength $\Theta(1/\log L)$ produces a partition-function zero. These cubes belong to both families, so neither family admits a uniform zero-free radius. The Hamiltonians have no decomposition into commuting terms of uniformly bounded range. See the [analytical proof](open-3/open3.pdf) and [Lean guide](open-3/LEAN.md).
 
 ## Inheritance under all open restrictions
 
@@ -89,7 +91,7 @@ Does a property holding uniformly on the original cubes $\mathcal{F}$ automatica
 
 - **Interactive PDF:** Download the [full proof PDF](gibbs-two-tables-proofs.pdf) to use its internal hyperlinks—click any table mark on page 1 to jump straight to its proof or conjecture. The last page links to each technical appendix.
 - **Companion spatial tests:** [Separated complex fields](spatial-tests/boundary-zeros.pdf) · [Four real partition functions](spatial-tests/Four-partition-functions.pdf).
-- **[Cell-by-cell Lean checks](lean/CheckTables.lean)** state each of the 43 results with its hypotheses. Open cells appear only in comments. The table below links to the proofs.
+- **[Cell-by-cell Lean checks](lean/CheckTables.lean)** state each of the 45 results with its hypotheses. Open cells appear only in comments. The table below links to the proofs.
 
 | Table cells covered | Lean file |
 | --- | --- |
@@ -98,6 +100,7 @@ Does a property holding uniformly on the original cubes $\mathcal{F}$ automatica
 | Planar implications 5–6 and the six-property equivalence with inheritance | [Planar.lean](lean/Gibbs/Tables/Planar.lean) |
 | Planar implications 9 and 11, plus robust clustering under restrictions | [Robust.lean](lean/Gibbs/Tables/Robust.lean) |
 | Implications 9 and 12 fail for both global and local families in $d \ge 3$ | [Verified.gauge](lean/Gibbs/Loop/Counterexamples.lean#L43-L48) |
+| Implication 11 fails for both global and local families in $d \ge 3$ | [robust_not_zeroFree](lean/Gibbs/Open3/Counterexamples.lean) · [Verified.open_three](lean/Gibbs/Open3.lean) |
 | Implication 12 fails in 2D even with zero-freeness on every open subsquare | [Verified.planar_zero_robust](lean/Gibbs/Terminals/Counterexample.lean#L10-L18) |
 | Inheritance of zero-freeness fails in 2D, row 6 | [Verified.planar_zero_local](lean/Gibbs/Padding/Counterexample.lean#L8-L11) |
 | All six higher-dimensional failures of inheritance | [Verified.failures](lean/Gibbs/Tables/Verified.lean) |
@@ -110,7 +113,6 @@ Does a property holding uniformly on the original cubes $\mathcal{F}$ automatica
 
 - **Open 1 (global gap / rapid mixing $\Rightarrow$ MLSI in $d \ge 3$):** Pinpoint where open restrictions enter the local proof from rapid mixing (row 5) or from the spectral gap, and test whether a new argument or counterexample separates global from local behavior.
 - **Open 2 (local spectral gap $\Rightarrow$ local MLSI in $d \ge 3$):** Test the higher-dimensional spectral-gap hypothesis across the entire restricted family $\mathcal{F}^{\square}$.
-- **Open 3 (robust clustering $\Rightarrow$ zero-freeness in $d \ge 3$):** Distinguish the original weak complex zero-free condition from criteria allowing weaker perturbations, or check whether a higher-dimensional counterexample keeps robust clustering on every open cut.
 
 ---
 

@@ -1,8 +1,9 @@
 # Gibbs sampling and thermalization on open cubes
 
-These are proposed mathematical arguments for independent review. The two PDFs use the same six opening pages. The marks distinguish proofs and counterexamples checked in Lean from open conjectures. Both directions are required for an equivalence. The first page has the two tables. Every mark links to the corresponding argument or conjecture. The last page of the longer edition links to all 27 appendices.
+These are proposed mathematical arguments for independent review. The guide and proof edition share six opening pages. The marks distinguish proofs and counterexamples checked in Lean from open conjectures. Both directions are required for an equivalence. The first page has the two tables. Every mark links to the corresponding argument or conjecture. The last page of the longer edition links to all 27 appendices.
 
 * `tables.tex` builds the six-page guide.
+* `status.tex` builds the two-page verification report.
 * `full.tex` builds the guide plus the technical proofs. Select this file as the main document in an online LaTeX editor.
 * `core.tex` is the shared guide. Edit it once to change both editions.
 * `style.tex` defines the notation, page layout and navigation.
@@ -15,7 +16,7 @@ The reference is the [exact CKG sampler](https://arxiv.org/abs/2311.09207) at fi
 
 Global constants are uniform over the given cubes. The local family also contains all their open-cube restrictions, with crossing terms deleted and the Gibbs state and generator recomputed. Rapid mixing includes the accuracy term for every accuracy. The boundary test concerns a joint marginal. The exterior can include arbitrary interactions with a finite bath. Robust clustering tests arbitrary supports after weak Hermitian changes of each prescribed finite range. Zero-freeness tests weak complex changes of each prescribed finite range.
 
-Lean verifies all 43 proposed entries for qubits. There are 31 positive cells, 12 refuted cells and five further cells that remain open. Conjectures 1 and 2 predict implications. Conjecture 3 predicts failure of both higher-dimensional implications from robust clustering to the original zero-free condition. Its direction is a choice of conjecture. No proof relies on a conjecture or on the thin-slab candidate discussed separately.
+Lean verifies 45 of 48 cells for qubits, comprising 31 proofs and 14 refutations. Three cells remain open, covered by Conjectures 1 and 2. For Table 1, row 11, [`Gibbs.Verified.open_three`](../lean/Gibbs/Open3.lean) gives a noncommuting family in every dimension $d\ge3$. It has robust clustering on all restrictions and admits arbitrarily weak imaginary onsite fields with exact zeros on the original cubes. Both higher-dimensional implications fail. The [companion proof](../open-3/open3.pdf) and [Lean guide](../open-3/LEAN.md) give the construction.
 
 The research manuscripts [B] and [P] are credited on pages 2 and 105. The needed derivations are included in this edition. No copy of a private manuscript, external figure, bibliography database or generated data is needed for a build. The finite checks below cannot establish any claim uniform in system size.
 
@@ -53,7 +54,7 @@ Appendix X shows that qualitative boundary insensitivity gives exponential decay
 | --- | --- |
 | `exchange.tex`, `planar.tex` | Two channels and the planar implication from robust clustering |
 | `complex.tex` | Weak complex zero-freeness from boundary insensitivity |
-| `tools.tex`, `sheet.tex`, `gauge.tex`, `gaugeproof.tex`, `wire.tex` | Shared estimates and the three counterexample constructions |
+| `tools.tex`, `sheet.tex`, `gauge.tex`, `gaugeproof.tex`, `wire.tex` | Shared estimates and the diagonal counterexamples |
 | `inherit.tex` | Conditioning, contraction and the planar change of boundary |
 | `sampler.tex`, `recovery.tex`, `equilibrium.tex` | Exact sampler estimates, recovery and local equilibrium |
 | `planargap.tex` | The planar gap argument |
@@ -61,18 +62,23 @@ Appendix X shows that qualitative boundary insensitivity gives exponential decay
 | `entropy.tex`, `gradient.tex`, `lift.tex`, `transport.tex` | Entropy comparison with an arbitrary idle memory |
 | `foundational.tex` | Trace norm, relative entropy, purification and recovery estimates |
 | `propagation.tex` | Finite propagation with arbitrary boundary interactions and a bath |
+| [`open3.tex`](../open-3/open3.tex) | Separate proof for the noncommuting counterexample in row 11 |
 | `explicit.tex` | A restriction counterexample using assigned supports and a zero total Hamiltonian |
 
 ## Build the PDFs
 
-Use Tectonic in the source directory. The distributed versions were built with Tectonic 0.17.0. The first build may fetch standard TeX packages.
+Build in this directory. The current editions use XeLaTeX and the packages in `style.tex`. Retain the log files for `verify.py`. TeX engines can leave both vertical font metrics unset for some math symbols. The PDF preparation step copies these metrics from the companion Latin Modern font to avoid reader warnings.
 
 ```sh
-tectonic --keep-logs tables.tex
-tectonic --keep-logs full.tex
+latexmk -xelatex -interaction=nonstopmode -halt-on-error tables.tex full.tex status.tex
+python3 -m pip install 'pymupdf>=1.24' openpyxl
+python3 pdf_metrics.py tables.pdf full.pdf status.pdf
+python3 verify.py
 ```
 
-Alternatively use XeLaTeX with the standard packages listed in `style.tex` and rerun until cross-references stabilize. A different engine or font bundle may change line or page breaks. The printed page ranges in `map.tex` refer to the distributed edition.
+Tectonic with `--keep-logs` is also supported. A different engine or font bundle may change line or page breaks. The printed page ranges in `map.tex` refer to the distributed edition.
+
+The published copies in the parent directory are `gibbs-two-tables.pdf`, `gibbs-two-tables-proofs.pdf` and `gibbs-verification-status.pdf`, respectively. To check the distributed copies, spreadsheet formulas and cached results, Markdown table and numbered Lean statement forms together, run `python3 -B verify_status.py`. The [Lean build, audit and kernel replay](../lean/README.md#reproduce-the-checks) check the proofs.
 
 To create a portable single-file edition use Python 3.10 or newer.
 
@@ -83,16 +89,15 @@ python3 flatten.py tables guide.tex
 
 ## Optional checks
 
-The first five scripts require NumPy and SciPy. The last checks PDF content and requires PyMuPDF. Run it after building both PDFs with the log files retained.
+These separate finite checks require NumPy and SciPy. They are independent of the Lean proofs and the PDF checks.
 
 ```sh
-python3 -m pip install numpy scipy pymupdf
+python3 -m pip install numpy scipy
 python3 check_exchange.py
 python3 check_identities.py
 python3 check_examples.py
 python3 check_correction.py
 python3 check_equilibrium.py
-python3 verify.py
 ```
 
 * `check_exchange.py` tests the recursive channel on 25 finite state pairs at five recursion depths, including Choi positivity, its exact image and the loss estimate.

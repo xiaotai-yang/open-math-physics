@@ -17,7 +17,7 @@ How quickly do Gibbs samplers reach equilibrium? How do correlations and entangl
 
 | Collection | Core question | Main results | Proofs & sources |
 | --- | --- | --- | --- |
-| [1 · Equivalences and restrictions](equivalences/README.md) | Which dynamical and spatial properties imply one another, and which survive cutting down to open subcubes? | [43/43 verified · Tables (2 pp.)](equivalences/gibbs-verification-status.pdf) | [Six-page guide](equivalences/gibbs-two-tables.pdf) · [Proofs](equivalences/gibbs-two-tables-proofs.pdf) · [LaTeX](equivalences/source/) · [Lean 4](equivalences/lean/) |
+| [1 · Equivalences and restrictions](equivalences/README.md) | Which dynamical and spatial properties imply one another, and which survive cutting down to open subcubes? | [45/48 verified · Tables (2 pp.)](equivalences/gibbs-verification-status.pdf) | [Six-page guide](equivalences/gibbs-two-tables.pdf) · [Proofs](equivalences/gibbs-two-tables-proofs.pdf) · [LaTeX](equivalences/source/) · [Lean 4](equivalences/lean/) |
 | [2 · Mixing times by model](mixing-times/README.md) | How does worst-case Gibbs-sampler mixing time scale with system size across 2D and 3D spin models? | [Mixing-time table (1 p.)](mixing-times/Mixing-by-model-table.pdf) | [Model definitions](mixing-times/Mixing-by-model.pdf) · [Proofs & sources](mixing-times/README.md) · [Lean 4](mixing-times/lean/) |
 | [3 · Thermal and dynamical area laws](thermal-area-law/README.md) | How does mutual information and entanglement across a cut scale with inverse temperature, both at equilibrium and under dynamics? | [Summary of results (2 pp.)](thermal-area-law/summary.pdf) | [Square-root draft](thermal-area-law/square-root.pdf) · [Dynamics draft](thermal-area-law/dynamics.pdf) · [All proofs & LaTeX](thermal-area-law/README.md#proof-files) |
 | [4 · Short-range entanglement in 2D](2d-gibbs/README.md) | Can every 2D Gibbs state at fixed positive temperature be approximated by a mixture of shallow local unitary circuits? | [Summary of results (2 pp.)](2d-gibbs/summary.pdf) | [Restricted cases](2d-gibbs/thermal-circuits.pdf) · [General noncommuting draft](2d-gibbs/noncommuting.pdf) · [Overview](2d-gibbs/README.md) |
@@ -25,7 +25,7 @@ How quickly do Gibbs samplers reach equilibrium? How do correlations and entangl
 > [!NOTE]
 > **Community edits can appear without peer review.** Check the cited evidence before relying on a result.
 >
-> **Collection 1 · 43/43 proposed results verified in Lean 4 for qubits.** The [two tables](equivalences/gibbs-verification-status.pdf) contain 31 proved cells and 12 refuted cells. Five additional cells remain [open](#equivalences-in-three-or-more-dimensions).
+> **Collection 1 · 45 of 48 cells verified in Lean 4 for qubits.** The [two tables](equivalences/gibbs-verification-status.pdf) contain 31 proved cells and 14 refuted cells. Three cells remain [open](#equivalences-in-three-or-more-dimensions).
 >
 > **Collection 2 · Eight bounds verified in Lean 4.** The [four mixing laws](mixing-times/README.md#four-mixing-laws-checked-in-lean) cover unfrustrated planar exchange, two easy-axis dilution laws and a subcritical random-exchange model. The other mixing regimes and Collections 3–4 remain analytical drafts awaiting independent review.
 
@@ -37,7 +37,7 @@ Pick any question below to work on. A counterexample, a proof for a special case
 
 ### Equivalences in three or more dimensions
 
-In two dimensions, six core dynamical and spatial properties of the exact on-site Chen–Kastoryano–Gilyén (CKG) Gibbs sampler are all Lean-proved equivalent and pass to every open subsquare. In dimensions $d \ge 3$, five cells of the [implication table](equivalences/README.md#implications) remain open and reduce to **three conjectures**.
+In two dimensions, six core dynamical and spatial properties of the exact on-site Chen–Kastoryano–Gilyén (CKG) Gibbs sampler are all Lean-proved equivalent and pass to every open subsquare. In dimensions $d \ge 3$, three cells of the [implication table](equivalences/README.md#implications) remain open and reduce to **two conjectures**.
 
 **Setup:** Let $\mathcal{F}$ be a regular family of finite open cubes in $\mathbb{Z}^d$, and let $\mathcal{F}^{\square}$ be the enlarged family obtained by including every open subcube (removing interactions that cross its boundary and recomputing the Gibbs state and sampler). For each system $S$, let $\lambda_S$ be the CKG spectral gap and let $\alpha_S$ be the modified logarithmic Sobolev inequality (MLSI) constant governing exponential decay of relative entropy.
 
@@ -49,7 +49,7 @@ $$
 \inf_{S\in\mathcal{F}}\alpha_S \gt 0.
 $$
 
-As a universal statement over *all* regular families, this is equivalent to asking whether uniform rapid mixing implies a uniform MLSI; the [idle-qubit padding argument](equivalences/source/core.tex#L188-L201) shows the two questions stand or fall together.
+As a universal statement over *all* regular families, this is equivalent to asking whether uniform rapid mixing implies a uniform MLSI; the [idle-qubit padding argument](equivalences/source/core.tex#L182-L194) shows the two questions stand or fall together.
 
 **2. Local spectral gap ⇒ local MLSI?** Does the implication hold if the spectral gap is assumed uniformly across *every* open subcube?
 
@@ -59,7 +59,7 @@ $$
 \inf_{S\in\mathcal{F}^{\square}}\alpha_S \gt 0.
 $$
 
-**3. Can robust clustering coexist with nearby complex partition-function zeros?** Construct (or rule out) a family that satisfies robust exponential clustering on *every* open subcube in $\mathcal{F}^{\square}$, yet has no uniform complex zero-free neighborhood of the partition function on the original cubes $\mathcal{F}$. Such a family would refute both higher-dimensional implications in row 11 of the implication table.
+**Row 11 is settled.** In every dimension $d \ge 3$, a [noncommuting qubit family](equivalences/open-3/) has robust clustering on every open subcube, yet arbitrarily weak imaginary onsite fields produce partition-function zeros on the original cubes. This [refutes both the global and local implications](equivalences/lean/Gibbs/Open3.lean). In two dimensions, robust clustering still implies zero-freeness.
 
 **Start here:** [Definitions & conjectures, pp. 2 & 6](equivalences/gibbs-two-tables.pdf#page=6) · [Planar equivalence in Lean](equivalences/lean/Gibbs/Tables/Planar.lean) · [Collection 1 overview](equivalences/README.md) · [Submit an equivalence note](equivalences/notes/)
 

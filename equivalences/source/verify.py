@@ -7,9 +7,9 @@ expected = [
     ["loop"]*3, ["loop"]*3, ["mix"]*3, ["gap"]*3,
     ["planar", "conj1", "localrapid"], ["planar", "conj1", "conj2"],
     ["stable"]*3, ["cutproof"]*3, ["pressure","loopmodel","loopmodel"],
-    ["analytic"]*3, ["analytic","conj3","conj3"], ["planarwire","roughmodel","roughmodel"],
+    ["analytic"]*3, ["analytic","slabmodel","slabmodel"], ["planarwire","roughmodel","roughmodel"],
 ] + [["inherit","sheetmodel"] for _ in range(5)] + [["endfields","sheetmodel"]]
-OPEN,NEG="conj",{"loopmodel","roughmodel","sheetmodel","planarwire","endfields"}
+OPEN,NEG="conj",{"loopmodel","roughmodel","sheetmodel","planarwire","endfields","slabmodel"}
 def mark(name,i):
     if name.startswith(OPEN):
         return 'Open '+name[-1]
@@ -52,9 +52,9 @@ def verify(name):
             area=(rect.x0-2,rect.y0-2,rect.x1+2,rect.y1+2)
             t=p.get_textbox(area)
             assert mark(x['nameddest'],k) in t,(k,t,x)
-        assert [mark(x,i)[0] for i,x in enumerate(names)].count("O")==5
+        assert [mark(x,i)[0] for i,x in enumerate(names)].count("O")==3
         symbols=[mark(x,i) for i,x in enumerate(names)]
-        assert [symbols.count(s) for s in ('✓','×','+','−')]==[31,12,0,0]
+        assert [symbols.count(s) for s in ('✓','×','+','−')]==[31,14,0,0]
         n=0
         for page in doc:
             raw=page.get_text()

@@ -1,0 +1,93 @@
+\input{style}
+\hypersetup{pdfauthor={Gibbs sampling research notes},pdftitle={Gibbs sampling and thermalization | Proof and Lean status}}
+\renewcommand{\band}{Verification report \enspace / \enspace 17 December 2026}
+\fancyfoot[L]{\small\sffamily\color{slate}Exact CKG sampler\enspace / \enspace Fixed positive temperature}
+\newcommand{\stat}[2]{\textcolor{#1}{\sffamily\bfseries #2}}
+\newcommand{\proven}{\hyperlink{verified}{\stat{sea}{Proved}}}
+\newcommand{\refuted}{\hyperlink{verified}{\stat{rust}{Refuted}}}
+\newcommand{\slabstatus}{\hyperlink{slab}{\stat{rust}{Refuted}}}
+\newcommand{\unknown}[1]{\hyperlink{questions}{\stat{amber}{Open #1}}}
+\newcommand{\coderef}[1]{{\small\ttfamily\color{navy}#1}}
+\newcommand{\rowref}[1]{\textsf{\textbf{\color{ink}#1}}}
+\begin{document}
+\pdfbookmark[0]{Both tables}{results}\hypertarget{opening}{}
+\tagline{MATHEMATICAL CLAIMS \enspace / \enspace LEAN VERIFICATION}\par
+{\LARGE\bfseries\color{ink}Gibbs sampling and thermalization\par}
+\smallskip
+\panel{\sffamily
+\textbf{45 of 48 cells verified in Lean}\hfill \textbf{3 cells open}\par
+\small Lean checks 31 positive results and 14 refutations across the two tables.}
+{\small
+\proven\ and \refuted\ mean the full cell is checked in Lean.
+Both directions of each \hyperlink{verified}{equivalence} are checked.
+\unknown{1} and \unknown{2} refer to the two questions on \hyperlink{questions}{page 2}.\par}
+\hstage{1\quad Which implications hold?}
+\begingroup
+\sffamily\fontsize{10}{12.3}\selectfont
+\setlength{\tabcolsep}{2.3pt}\renewcommand{\arraystretch}{1.41}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccc@{}}
+\toprule
+\hspace{21pt}\rowref{Claim}&\rowref{2D}&\rowref{$d\ge3$ global}&\rowref{$d\ge3$ local}\\
+\midrule
+\makebox[21pt][l]{\color{slate}\small 1}Boundary insensitivity $\iff$ MLSI & \proven & \proven & \proven\\
+\makebox[21pt][l]{\color{slate}\small 2}MLSI $\iff$ complete MLSI & \proven & \proven & \proven\\
+\makebox[21pt][l]{\color{slate}\small 3}MLSI $\Rightarrow$ rapid mixing & \proven & \proven & \proven\\
+\makebox[21pt][l]{\color{slate}\small 4}Rapid mixing $\Rightarrow$ spectral gap & \proven & \proven & \proven\\
+\makebox[21pt][l]{\color{slate}\small 5}Rapid mixing $\Rightarrow$ MLSI & \proven & \unknown{1} & \proven\\
+\makebox[21pt][l]{\color{slate}\small 6}Spectral gap $\Rightarrow$ MLSI & \proven & \unknown{1} & \unknown{2}\\
+\makebox[21pt][l]{\color{slate}\small 7}MLSI stability under weak perturbations & \proven & \proven & \proven\\
+\makebox[21pt][l]{\color{slate}\small 8}Boundary insensitivity $\Rightarrow$ robust clustering & \proven & \proven & \proven\\
+\makebox[21pt][l]{\color{slate}\small 9}Robust clustering $\Rightarrow$ boundary insensitivity & \proven & \refuted & \refuted\\
+\makebox[21pt][l]{\color{slate}\small 10}Boundary insensitivity $\Rightarrow$ zero-freeness & \proven & \proven & \proven\\
+\makebox[21pt][l]{\color{slate}\small 11}Robust clustering $\Rightarrow$ zero-freeness & \proven & \slabstatus & \slabstatus\\
+\makebox[21pt][l]{\color{slate}\small 12}Zero-freeness $\Rightarrow$ robust clustering & \refuted & \refuted & \refuted\\
+\bottomrule
+\end{tabular*}
+\endgroup
+\hstage{2\quad What passes to all open restrictions?}
+\begingroup
+\sffamily\fontsize{10}{12.3}\selectfont
+\setlength{\tabcolsep}{2.3pt}\renewcommand{\arraystretch}{1.38}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\toprule
+\hspace{21pt}\rowref{Global property $\Rightarrow$ same property locally}&\rowref{2D}&\rowref{$d\ge3$}\\
+\midrule
+\makebox[21pt][l]{\color{slate}\small 1}Spectral gap & \proven & \refuted\\
+\makebox[21pt][l]{\color{slate}\small 2}Rapid mixing & \proven & \refuted\\
+\makebox[21pt][l]{\color{slate}\small 3}MLSI & \proven & \refuted\\
+\makebox[21pt][l]{\color{slate}\small 4}Boundary insensitivity & \proven & \refuted\\
+\makebox[21pt][l]{\color{slate}\small 5}Robust clustering & \proven & \refuted\\
+\makebox[21pt][l]{\color{slate}\small 6}Zero-freeness & \refuted & \refuted\\
+\bottomrule
+\end{tabular*}
+\endgroup\par
+\smallskip
+{\small\textbf{Scope.} Qubits on finite open cubes with uniform bounds on range and incident strength. Terms may be noncommuting. Global means uniform over the given family. Local also includes every open-cube restriction. The 2D column of Table 1 covers both. MLSI is the modified logarithmic Sobolev inequality. Its complete version permits arbitrary finite quantum memory. Zero-freeness uses the original weak complex perturbation condition.\par}
+\panel[pale]{\small\textbf{Planar distinction.} The first five properties in Table 2 and complete MLSI are equivalent on open squares. They all pass to every open subsquare. Weak zero-freeness can fail after removing just one layer.}
+\smallref{Select a status for the evidence and open questions. The companion proof gives precise definitions on page 2.}
+\clearpage
+\pdfbookmark[0]{Evidence and open questions}{evidence}\hypertarget{verified}{}
+\tagline{WHAT HAS BEEN CHECKED}\par
+{\LARGE\bfseries\color{ink}How to read the verification status\par}
+\smallskip
+Find the statements by table, row and column in \coderef{CheckTables.lean}. Names below omit the \coderef{Gibbs} prefix. Bounds are uniform on the indicated family.
+\hstage{The 45 verified cells}
+\key{Table 1, rows 1--4, 7, 8 and 10}\coderef{Verified.both\_seven} proves these seven rows on the original family and all open restrictions, in every dimension. The planar column counts once, giving 21 cells.
+\par\key{Table 1, row 5 locally}\coderef{local\_rapid\_mlsi} uses rapid mixing on small cubes around the test region.
+\par\key{Planar gap and rapid mixing}\coderef{Verified.planar\_four} covers rows 5 and 6 of Table 1 and rows 1 and 2 of Table 2. The full equivalence and inheritance statements are in \coderef{Verified.planar\_full}.
+\par\key{Table 2, rows 3 and 4}\coderef{mlsi\_planar\_iff} and \coderef{Verified.planar} prove inheritance of MLSI and boundary insensitivity on open squares.
+\par\key{Planar robust clustering}\coderef{Verified.planar\_robust} proves Table 1 rows 9 and 11, and Table 2 row 5. See \coderef{Sweep.shell} for the cost estimate.
+\par\key{Table 1, rows 9 and 12 for $d\ge3$}\coderef{Verified.gauge} gives robust clustering with sensitivity to a remote change, and weak zero-freeness without clustering. Both examples allow the full perturbation classes in the hypotheses.
+\par\hypertarget{slab}{}\key{Table 1, row 11 for $d\ge3$}\coderef{Verified.open\_three} gives a noncommuting family with robust clustering on every open cut. Arbitrarily weak imaginary onsite fields give partition zeros on the original cubes, refuting both implications. See \href{https://github.com/xiaotai-yang/open-math-physics/blob/main/equivalences/open-3/LEAN.md}{the Lean guide}.
+\par\key{Table 2, higher dimensions}\coderef{Verified.failures} gives a family in each $d\ge3$ with all six global properties and none locally. Its commuting terms cancel before the cut. Restricting the assigned terms exposes an Ising sheet.
+\par\key{Table 1, planar row 12}\coderef{Verified.planar\_zero\_robust} combines \coderef{Physical.all\_open} and \coderef{Terminals.no\_clusters}.
+\par\key{Table 2, planar row 6}\coderef{Verified.planar\_zero\_local} disproves inheritance of zero-freeness. \coderef{Padding.zeros} proves that the exposed squares have partition zeros at arbitrarily small onsite strength.
+\hstage{The entropy equivalence}
+\coderef{Assembly.gates} constructs the three-register path with uniform bounds, including the reverse direction. \coderef{Idle.complete} transfers the entropy rate to the given family. Together they prove \coderef{Qualitative.complete} with arbitrary finite memory. \coderef{one\_radius} proves the uniform single-scale criterion. See pages 3, 63--75 and 92--100.
+\hypertarget{questions}{}
+\hstage{Three open cells for $d\ge3$ (proof, page 6)}
+\key{1\quad Global gap or global rapid mixing}Does either imply global MLSI? Adding idle qubits makes the two questions equivalent as universal statements.
+\par\key{2\quad Gap on every restriction}Does a uniform gap on all cuts imply a uniform MLSI there?
+\panel[pale]{\small\textbf{Reproducing the check.} Run \coderef{lake build Gibbs}, then \coderef{lake env lean Audit.lean}. Only \coderef{propext}, \coderef{Classical.choice} and \coderef{Quot.sound} occur. See \coderef{Verification.txt} for the 45 statement checks and kernel replay of all 16,629 theorem constants.}
+
+\end{document}
