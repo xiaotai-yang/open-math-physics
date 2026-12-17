@@ -1,0 +1,227 @@
+\section{A sublinear-depth result with local channels}
+\label{sec:channel}
+
+Here a site may have arbitrary finite local storage initialized
+in a product state. A gate acting on one site or on two adjacent
+sites may apply an arbitrary channel to the registers there.
+We retain a single spin of dimension $q$ per site at the end.
+As in the unitary question, shared classical randomness is free.
+
+\begin{theorem}[Local channels with unrestricted storage]
+\label{thm:channel}
+For fixed $q,R,J,\beta$ there exist constants $\delta,c,C>0$
+such that every Hamiltonian in Section~1 admits preparation by
+this model at nearest-neighbor depth $C L^{1-\delta}$, with
+global trace distance at most $C L^{-c}$. More precisely, for
+every even $k$ with $8\le k\le L^{1/4}$ there is a convex
+combination of preparations in three layers of channels of
+diameter at most $C L/k$, with global trace distance at most
+\begin{equation}\label{eq:3layers}
+                C L^{-5}+C k^2 L^{-c_0}
+\end{equation}
+for a fixed $c_0>0$. Within a layer the supports are disjoint.
+The first layer consists of independent state preparations
+given the shared random variable. The last consists of unitaries
+of diameter $O(\log L)$.
+\end{theorem}
+
+The gate convention in the first paragraph is important. The
+proof of the depth statement uses a gate at one site that may
+operate on all the registers collected from one large region.
+In particular this does not give a depth bound for circuits of
+one- and two-spin unitaries.
+
+\begin{proof}
+Start at a retained leaf of Lemma~\ref{lem:leaf}. We give the
+geometry and the checks of the information bounds, with parameters
+independent of the leaf and of $k$.
+
+\paragraph{Deforming the grid.}
+Use continuous lattice coordinates. Move each vertex horizontally
+to its successful center, keeping the horizontal lines straight
+and interpolating displacements bilinearly on each nominal
+rectangle. This gives a homeomorphism with uniformly bounded
+Lipschitz constant and inverse Lipschitz constant, since the
+displacements are $O(L^{3/8})=o(m)$ and their slopes are $o(1)$.
+We make one more change to put all earlier candidates inside
+white regions. At a moved vertex $(x_0,y_0)$ let $f(r)$ be zero
+for $r\le0$ or $r\ge m/50$, equal to $r$ on $[0,m/100]$
+and linear on $[m/100,m/50]$.
+Use the piecewise linear shear
+\[
+ (x,y)\longmapsto\left(x,y+\frac{\epsilon_0}{10}
+             \min\{f(x_0-x),(m/50-|y-y_0|)_+\}\right)
+\]
+with sign $\epsilon_0\in\{-1,1\}$ chosen to put points of the
+old horizontal line immediately to the left of the vertex in
+the white tile. These maps act in disjoint neighborhoods,
+fix the centers, and are bi-Lipschitz with uniform constants
+by the slope bounds. They keep all tile boundaries polygonal
+with a bounded number of segments.
+
+Remove the successful squares from all tiles. Assign shared
+boundary sites consistently. Call the resulting black sets $X_v$
+and white sets $Y_u$. They cover the complement of the squares.
+For either color define $z_v$ on the whole torus by the distance
+to the nearest of the four moved vertices of that tile, capped
+at $m$. We record three facts with uniform constants.
+\begin{enumerate}
+\item For $x$ in one tile outside the holes, the distance to any
+different tile of the same color outside the holes is at least
+$a_0(w+z_v(x))$ for a constant $a_0>0$. Indeed in the original
+grid such a pair is either separated by a side length or occupies
+opposite quadrants at a common vertex. In the latter case the
+maximum-coordinate distance is at least the distance from the
+first point to the vertex. Transfer this bound by the bi-Lipschitz
+map and use that each retained point is outside the radius-$w$
+squares. Boundary rounding costs at most a constant.
+\item The earlier candidates of a list are at horizontal distances
+$d_L\le r=o(m)$ to the left of the successful vertex. They have
+distance at least $c r$ to the boundary of their white tile after
+the shear. For the old horizontal line this follows by applying
+the inverse shear, which moves the point vertically by $r/10$.
+The other incident line is within $o(r)$ horizontally of the
+vertex at that height. The other sides are a distance $\Omega(m)$
+away and the removed square is at distance at least $r-w$.
+Thus all the failed supports are in white tiles at distance
+$\Omega(d_L)$ from their boundaries. At a point of such a
+support the distance to any black tile is also at least
+$c'(w+z_v(x))$ for that black tile's $z_v$. For a tile incident
+to this vertex use $z_v(x)\le r+3w$, and for all other tiles
+use their separation of order $m$.
+\item The nested sets required in Section~\ref{sec:ensemble}
+can be made by taking neighborhoods of the closed, clipped black
+polygons with successive exterior widths
+$j a_1(w+z_v(x))$, $j=1,2,3$, for a sufficiently small fixed
+$a_1>0$. Call the lattice restrictions $Q_v,P_v,U_v$.
+Their clearances follow from the Lipschitz bounds on the
+distances and $z_v$, reducing $a$ by a constant factor.
+For disjointness, two points of two different original black
+tiles have separation bounded below by a fixed multiple of
+the larger of their two values of $w+z$. A common point of
+the enlargements would give the reverse bound with constant
+$O(a_1)$. The second fact likewise leaves every failed support
+at distance $\Omega(d_L)$ from the union of the $U_v$.
+The polygons for the enlargements have a bounded number of
+segments, since distance in the maximum norm to a segment
+is piecewise linear with boundedly many pieces. For $y<m$
+the set $z_v\le y$ lies in four squares of side $2y$.
+At $y=m$ we only need the diameter $O(m)$ of $U_v$.
+An outer strip of radius $r\ge1$ about a bounded number of
+segments in these squares has at most $C r(y+r)$ sites, by
+including the segment ends and allowing unit rounding.
+These observations give both size assumptions of
+Section~\ref{sec:ensemble}, including the count for $P_v$.
+\end{enumerate}
+
+\paragraph{Preparing the black marginal.}
+Apply the proof of Theorem~\ref{thm:corners} to the filtered
+state \eqref{eq:leaftau}. We justify its information inputs.
+The first left cut $I(R:D\mid M)$, the three cuts in
+\eqref{eq:extra}, and the cut for restoring $X_v$ from $R$
+all have an inner end contained in $U_v$ and filters only deep
+inside the exterior end. Their interaction boundaries have
+the short logarithmic clearances of Lemma~\ref{lem:tiltnear}.
+Indeed the bounds by $t(x)$ and $w+z_v(x)$ from the proof of
+Theorem~\ref{thm:corners} hold also at distance $O(1)$ from
+these boundaries up to additive constants. For $I(R:D\mid M)$
+use the clearance to $D$ from all of $R$. Take $H_0$ large
+enough for $H_1$ in Lemma~\ref{lem:tiltnear}. The other
+exceptional sites number $O(\log^2 L)$ as before.
+The exponent for the first left cut is independent of
+$\eta$ and $B_0$, since its clearance is bounded by a fixed
+multiple of $w+z_v(x)$ from below, independently of these choices.
+
+For the remaining left cuts $I(R_j:D\mid H_j M)$,
+all filters are again in $D$ and the gap is at least $c x_j$.
+Use Lemma~\ref{lem:tiltfar} for $B_0$ sufficiently large.
+For a right cut the gap from $F_i$ to $Q$ is at least $c x_{i+1}$.
+The filters can now lie in the conditioning system.
+Use Lemma~\ref{lem:group} with $r=x_{i+1}$ and $\lambda_0<c/10$.
+Give every group at distance at most $c r/3$ from $Q$ to that
+end and all other groups to the $F_i$ end. The enlarged ends
+remain at distance at least $c' r$ because of the bound on the
+group diameters and the separation between groups. All filters
+are now on the ends. Apply Lemma~\ref{lem:tiltfar}, then move the
+extra sites to the conditioner. This gives the required
+$C L^C e^{-c' r}$ bound, decreasing the decay constant if needed.
+We can therefore choose $\alpha$ small, $B_0$ large and $\eta$
+small in this order, exactly as in that proof. The presence of
+a fixed power of $L$ on the long cuts is absorbed by $B_0$.
+We obtain a fully separable approximation on all black sets
+at total trace cost $C k^2 L^{-c_0}$.
+
+\paragraph{Restoring the white tiles.}
+Use the corresponding white distance functions. For each $Y_u$
+take as buffer the sites outside it at distance less than
+\[
+               \min\{H_2\log L,\ a_2(w+z_u(x))\}
+\]
+from $Y_u$. With small $a_2>0$ the tile-plus-buffer regions
+are disjoint by the first geometric fact. The failed supports
+lie deep inside the tiles or deep in the opposite end for these
+partitions by the second fact. As before, across each buffer
+all clearances are at least a fixed multiple of $w$, and all
+but $O(\log^2 L)$ boundary sites have clearance at least
+$H_1\log L$ when $H_2$ is sufficiently large. Hence
+Lemma~\ref{lem:tiltnear} applies, now with filters possibly on
+both ends. Recovery of a white tile from its own buffer has
+trace error at most $C L^{-c_0}$ by \cite{FR}, decreasing $c_0$.
+These channels have disjoint supports. Erasing each white tile
+and applying its channel approximately fixes the original
+state. By telescoping the simultaneous restorations, the total
+error is at most $C k^2 L^{-c_0}$. This reasoning uses the
+original full state in each error term, so there is no assumption
+about conditional information in a selected mixture component.
+
+Start the first layer by preparing the sampled black factors
+independently along with the independent successful squares.
+Their joint state approximates exactly the marginal needed
+before the simultaneous white restorations, by the factorization
+in Lemma~\ref{lem:leaf}. Apply the white channels in the second
+layer and the corrections of that lemma in the third.
+Contractivity, convexity and the leaf comparison give
+\eqref{eq:3layers}.
+
+\paragraph{Nearest-neighbor implementation in the storage model.}
+Every region of these layers is contained in a rectangle of
+diameter $O(m)$ near its nominal tile or junction, and the
+rectangles can be colored with a bounded number of colors
+to be disjoint within a color. The many correction rectangles
+at different candidates are already disjoint. In one rectangle
+use local registers to move the inputs into one site along
+rows and a column, retaining unrelated spins, perform the
+specified channel there and distribute the outputs in reverse.
+An edge on the route can transfer the full accumulated register
+in one step by the gate convention. This costs $O(m)$ layers
+including the disjoint-edge scheduling, and at most $O(m^2)$
+temporary spin registers per site for routing. The channel at the
+central site is allowed as one gate. Finally take $k$ even and
+comparable to $L^\delta$ for $0<\delta<\min(1/4,c_0/4)$.
+This proves the claimed depth and accuracy.
+\end{proof}
+
+\begin{corollary}[Physical spins with gates of sublinear diameter]
+\label{cor:geom}
+Under the same hypotheses there exist constants $d_*,\delta,c,C>0$
+such that $\rho$ is within $C L^{-c}$ in global trace distance of
+a convex combination of outputs from the all-zero physical state by
+$d_*$ layers of disjoint unitaries of diameter at most $C L^{1-\delta}$.
+There are no ancillary spins.
+\end{corollary}
+
+\begin{proof}
+Use the three layers of Theorem~\ref{thm:channel} before routing,
+with the same choice of $k$. Only one spin per site is present
+between successive layers, including at sites that wait in a
+product state for the next layer. Thus the approximant belongs
+to $\mathsf C_{1,s}$ of \cite[Theorem \texttt{thm:channelconvert},
+\texttt{channelconvert.tex}]{Draft} with $s\le C L/k$.
+That theorem for the target Gibbs state gives a convex combination
+as claimed with an additional error $\epsilon=L^{-5}$ and gate
+diameter at most $C'[\log(L/\epsilon)+s]$.
+\end{proof}
+
+The corollary addresses the spatial extent of the gates.
+Generic synthesis of a unitary on a square of side $m$ can cost
+exponential depth in $m^2$. The nearest-neighbor depth on the original spins remains open.

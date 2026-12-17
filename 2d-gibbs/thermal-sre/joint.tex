@@ -1,0 +1,249 @@
+\section{One ensemble for several large regions}
+\label{sec:ensemble}
+
+The loss of the copy registers at the second end of
+Theorem~\ref{thm:bulk} can be repaired by two additional collars.
+This lets us perform the measurements for different regions together.
+We first state a version entirely in terms of information.
+
+\begin{lemma}[Keeping both copies of the exterior]\label{lem:bothpass}
+In Theorem~\ref{thm:bulk} partition $D=J B E C W$, where the
+receiver is the displayed $B$. Put $Q=R M$, $P_0=QJ$. Suppose
+\begin{equation}\label{eq:extra}
+ I(P_0:E C W\mid B)+I(P_0 B:C W\mid E)+I(P_0 B E:W\mid C)\le v
+\end{equation}
+in $\tau$, with $0<v\le1/4$. For $u$ uniform in $[-1,1]$, the
+minimum over POVMs on $\ov Q$ of the mean conditional defect
+between $R$ and $\bip W$ in $\ket{\tau^{1/2+iu}}$ has expectation
+at most
+\begin{equation}\label{eq:bothcost}
+        C_1 n^{-c_1}+C_1 v^{1/4}\sqrt{1+\log(G/v)} .
+\end{equation}
+One may replace the minimum by an infimum.
+\end{lemma}
+
+\begin{proof}
+Write $z=1/2+iu$. Starting with $\ket{\tau_{P_0 B}^z}$ we may
+append $E C W$ and their copies on either $B$ or $\ov B$ by the
+two isometries of \texttt{MLtwo}. The mean vector error in
+each comparison with $\ket{\tau^z}$ is at most $C\sqrt v$.
+A POVM on $\ov Q$ commutes with both isometries. By first using
+the copy isometry, the original postmeasurement state on $R B$
+including its classical record can be compared to the postmeasurement
+state on $R B$ of the shorter vector. Next use the physical isometry
+on that shorter vector. Thus the state on $R C W$, including the
+same classical record, is given to mean trace error $C\sqrt v$
+by acting on the original $R B$ state with the channel $T_u$
+from $B$ to $C W$ of Section~\ref{sec:average}. This statement
+uses the marginal $\Omega=\tau_{B E C W}$, and compares the same
+POVM in all three states for each $u$.
+
+By \eqref{eq:extra}, $I(B:C W\mid E)_\Omega\le v$.
+The proof of Theorem~\ref{thm:rotated}, before choosing its
+rotation, gives a map $S_u$ with
+$\|(\id\otimes S_u)(X)\|_1\le\mathcal P(X)$
+and
+\[
+ \E_u\sup_{\chi:\chi_B=\tau_B}
+       \|(\id\otimes(T_u-S_u))(\chi)\|_1
+    \le C v^{1/4}\sqrt{1+\log(G/v)} .
+\]
+Indeed use the weighted Choi error at each $u$, normalize the
+comparison to trace norm at most one and apply \texttt{signedchannel}
+pointwise, then Jensen. For large errors one may use $S_u=0$.
+Both inputs consisting of the actual recorded state on $R B$
+and the recorded products of its conditional marginals have
+unconditional $B$ marginal $\tau_B$. The latter is sent by $T_u$
+to the recorded products of the corresponding output marginals.
+Testing their difference by $S_u$ costs the average $P$ by
+the block diagonal record, using the same norm bound separately
+on each block. Consequently the mean $\Def(R:C)$ after the
+measurement is bounded by \eqref{eq:bothcost}, using the POVM
+of Theorem~\ref{thm:bulk} and allowing the trivial error two
+on its exceptional set.
+
+Finally apply the same two isometry comparisons, now from
+$\ket{\tau_{P_0 B E C}^z}$, using the last information in
+\eqref{eq:extra}. The copy comparison preserves the physical $C$.
+The physical comparison gives both $W$ and $\ov W$ by a channel
+on $C$. No further test-norm conversion is needed, so trace
+contractivity gives \eqref{eq:bothcost}. All errors in these
+three comparisons are controlled pointwise by the vector and
+Choi errors at $u$, independently of the POVM. In particular
+we can use their integrable upper bounds to select one rotation
+for a finite collection of applications.
+\end{proof}
+
+\begin{theorem}[Simultaneous separation]\label{thm:simul}
+Use a common state $\tau$ and several partitions as in
+Lemma~\ref{lem:bothpass}, indexed by $v$. Assume that $Q_v$
+is contained in $W_{v'}$ for every $v\ne v'$.
+Let $U$ be any subset of $\bigcap_v W_v$.
+Then $\tau$ on $(\bigcup_v R_v) U$ differs from a fully
+separable state across the $R_v$ and $U$, in trace norm,
+by at most a constant times the sum of \eqref{eq:bothcost}
+over $v$. The approximation may preserve every one-party marginal.
+\end{theorem}
+
+\begin{proof}
+Choose a common $u$ by summing the mean bounds. In the corresponding
+purification perform all the POVMs of the lemma. The measured
+systems are disjoint. For a fixed $v$, all the other measurements
+are operations on $\bip W_v$. Their records and all other retained
+parties can be kept as outputs of this operation. The conditional
+product comparison then bounds the mean defect of $R_v$ against
+the other retained parties given all the records, at cost at most
+twice its original bound. Indeed process the product approximation
+at the first outcome, keeping the true conditional state of the
+opposite end. Replacing the first marginal by the actual one after
+reading the additional records costs at most the same error again.
+In each resulting state separate the $R_v$ successively by the
+triangle inequality, with partial trace on the parties already
+separated. Averaging the products gives the assertion since all
+measurements were on copies.
+\end{proof}
+
+\subsection{Conditions on the planar geometry}
+
+Here is a geometric form for the actual physical Gibbs state.
+Use maximum-coordinate distance on the torus. We allow sites
+to be absent by leaving them in independent one-site states and
+intersecting the sets of spins with the retained lattice. In
+distance and size bounds we may use the original lattice regions.
+
+Write $E_0=\log L$, $w=\lceil\kappa E_0\rceil$ with any fixed
+$\kappa>0$. For each party take nested sets
+\[
+            X_v\subset Q_v\subset P_v\subset U_v
+\]
+with the $U_v$ disjoint. Use a 1-Lipschitz function $z_v$ with
+values in $[0,m_v]$, $m_v\le L$ and $m_v/E_0\longrightarrow\infty$
+uniformly. It measures distance from the closest approaches, capped
+at the size of the party. Assume the following regularity with
+fixed constants $a\in(0,1/10)$ and $A_0$.
+\begin{enumerate}
+\item For each successive inclusion $S\subset T$ above and each
+$x\in S$,
+\[
+          \dist(x,T^c)\ge a(w+z_v(x)).
+\]
+\item For $1\le y\le m_v$ there are at most $A_0(1+y)^2$
+sites of $U_v$ with $z_v\le y$. For $S=X_v,P_v$ the outer
+collar satisfies, for $r\ge1$,
+\[
+  \left|\{x\in U_v\setminus S:\dist(x,S)\le r,\ z_v(x)\le y\}\right|
+                                  \le A_0 r (y+r).
+\]
+\end{enumerate}
+We use the following consequence of the display
+\texttt{lincost} in \texttt{linear.tex} of \cite{Draft} for the
+full partition of the lattice,
+\begin{equation}\label{eq:variablecost}
+ I(H:K\mid (H K)^c)_\rho
+    \le C\sum_{x\in\partial H} e^{-c\dist(x,K)} .
+\end{equation}
+Here $H,K$ are regions and $\partial H$ is the inner boundary.
+Indeed each charged site is within bounded distance of a boundary
+site, with bounded multiplicity and bounded total strength per site.
+Short distances are covered by enlarging $C$.
+
+These conditions allow sides of order $L$ when only finitely
+many corners of each region are close to other parties.
+
+\begin{theorem}[Many large parties with close corners]
+\label{thm:corners}
+In this geometry, for $k$ parties, the unrotated thermal
+marginal on the $X_v$ and any subset $U$ outside the $U_v$
+has trace-norm distance at most
+\[
+                   C k L^{-c}
+\]
+from a fully separable state on these $k+1$ parties.
+The constants depend only on the geometric constants, $\kappa$,
+and the fixed Hamiltonian bounds. More generally the proof works
+for any faithful state satisfying the full-partition estimate
+\eqref{eq:variablecost} with uniform constants.
+\end{theorem}
+
+\begin{proof}
+Work with one party and suppress $v$. Choose constants $H_0,B_0$
+large in that order, then $\eta$ small. Set
+\begin{gather*}
+ x_1=w,\qquad x_2=B_0 E_0,\qquad x_{j+1}=4x_j\quad(j\ge2),\\
+ t(x)=\min\{H_0 E_0,\ \eta w+(a/100)(z(x)-2x_2)_+\}.
+\end{gather*}
+We take $\eta<a/100$, so $3t(x)\le (a/10)(w+z(x))$.
+All inequalities defining regions may be used directly on the
+lattice. For $S=X,P$ let $d_S$ denote distance to $S$. Put
+\[
+ R=\{x\notin X:d_X(x)<t(x)\},\qquad M=Q\setminus R,\qquad
+ D=Q^c,\qquad J=P\setminus Q .
+\]
+Use the three exterior rings of $P$ given, successively, by
+\[
+   0<d_P<t,\qquad t\le d_P<2t,\qquad 2t\le d_P<3t .
+\]
+Call these $B,E,C$ and the remaining exterior $W$.
+By the Lipschitz property and the successive clearances, $R\subset Q$
+and $B E C\subset U_v$. Also
+\begin{align*}
+    \dist(x,D)&\ge c_a(w+z(x))\quad(x\in R),\\
+    \dist(x,Q)&\ge c_a(w+z(x))\quad(x\in B).
+\end{align*}
+For the first line compare with a closest point of $X$, using
+$t(x)\le(a/100)(w+z(x))$. For the second use any point of
+$Q$ and $z(x)\le z(y)+\dist(x,y)$.
+
+Apply \eqref{eq:variablecost} to the three cuts in
+\eqref{eq:extra} and to $I(X:(X R)^c\mid R)$. At a point $x$
+on the inner end of each cut the distance to the far end is
+at least $c t(x)$, by the Lipschitz bounds on $d_S$ and $t$.
+For example $d_P(x)<it(x)$ and $d_P(y)\ge(i+1)t(y)$ imply
+$\dist(x,y)\ge t(x)/(1+(i+1)a/100)$.
+There are $O(E_0^2)$ sites in $U_v$ with $t(x)<H_0 E_0$
+by the capped distance condition and $m_v/E_0\to\infty$.
+Bound the other sites by $L^2$. Thus these four informations
+sum to at most $C L^{-c}$ for $H_0$ large. This exponent can
+depend on $\eta$.
+
+Take the left pieces $a_j$ to be the portions of $R$ in the
+successive ranges $z<x_2$ and $x_j\le z<x_{j+1}$, $j\ge2$,
+through the last $x_j\le m_v$. Take the right pieces $b_0$ on
+$B$ at $z<x_2$, and $b_i$ on $B$ at $x_{i+1}\le z<x_{i+2}$
+for $i\ge1$, including the capped value in the last range.
+With $p_j=\lfloor e^{\alpha x_j}\rfloor$, $q_i=p_{i+1}$,
+the estimates \eqref{eq:bulkcmi} follow from
+\eqref{eq:variablecost}. For the first left piece the sum is
+bounded by
+\[
+    C\sum_{l\ge0}(l+2)^2 e^{-c_a'(w+l)}
+                         \le C' e^{-c_a'w},
+\]
+using the site count and summing integer distance bands. For all
+other estimates one can use $C L^2 e^{-c_a' x_j}$ for the
+corresponding threshold. Here $\alpha>0$ can be fixed small
+independently of $H_0,B_0,\eta$. Increase $B_0$ so all size
+comparisons involving $G=1+L^2\log q$ and the growth conditions
+hold. In doing so require also $x_2>4w$.
+
+The collar counts for the first left piece and $b_0$ give at most
+$C(1+\eta w)(x_2+1+\eta w)$ sites each. Later pieces with lower
+threshold $x_j$ have at most $C H_0 E_0(4x_j+H_0 E_0)$ sites.
+Choose $B_0$ still larger for the later bounds in
+\eqref{eq:bulka}. Then choose $\eta$ sufficiently small for the
+first left bound, without changing $\alpha$. The first right size
+is only polynomial in $E_0$, so satisfies \eqref{eq:bulkg}.
+The inclusion of the capped value creates no issue since the
+count at $y=m_v$ covers the whole collar.
+
+Apply Theorem~\ref{thm:simul} to all these $R_v$ and the common
+outside party. The error is at most $C k L^{-c}$ since
+$\log(G/v)$ grows only logarithmically when using the polynomial
+upper bound for $v$. To recover each $X_v$ from $R_v$ use
+the fourth information above and \cite{FR}. The channels have
+disjoint supports. Their errors add by telescoping relative
+to the original state, since each channel preceded by erasure
+of its $X_v$ approximately fixes that state. Restrict to $X_v$
+after recovery. Local channels preserve full separability, giving
+the theorem.
+\end{proof}

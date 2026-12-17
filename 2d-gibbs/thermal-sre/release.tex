@@ -1,0 +1,219 @@
+\section{Testing a small part of a larger release}
+\label{sec:bulk}
+
+We now apply Section~\ref{sec:rates} to a long interface. At one step we emit a whole
+region $D$ and its copy. Only a subset $B$ of the physical $D$
+is a receiver for the test. The extra sites serve two purposes.
+They buffer the distant parts of $B$ from the previous and next
+memories, and provide a copy system that can be measured temporarily.
+The final assertion uses no measurements on $D$ or its copy.
+
+\begin{theorem}[Two profiles with a buffer on each side]
+\label{thm:bulk}
+Let $\tau$ be a faithful state on $R M D$,
+$G=1+\log\dim(R M D)$ and $B\subset D$. Divide
+\[
+ R=a_1\cdots a_t,\qquad R_j=a_j\cdots a_t,\qquad
+ H_j=a_1\cdots a_{j-1},\qquad
+ B=b_0 b_1\cdots b_m,\qquad F_i=b_i\cdots b_m .
+\]
+For integers $p_1=n\ge2$, $p_{j+1}\ge p_j^2$, $q_{i+1}\ge q_i^2$,
+assume
+\begin{align}
+  G&\le p_2^{1/100}\quad(t\ge2),&
+  q_1&\ge (G n)^K,\qquad \log\dim b_0\le n^{1/20},\label{eq:bulkg}\\
+  \log\dim a_j&\le10^{-6}\log^2 p_j,&
+  \log\dim b_i&\le10^{-6}\log^2 q_i\quad (i\ge1),
+                                                       \label{eq:bulka}\\
+  I(R_j:D\mid H_j M)_\tau&\le p_j^{-3000},&
+  I(F_i:R M\mid D\setminus F_i)_\tau&\le q_i^{-3000}\quad(i\ge1).
+                                                       \label{eq:bulkcmi}
+\end{align}
+Here $K$ is a sufficiently large absolute constant. Empty profiles
+after $a_1$ or $b_0$ are allowed, with the conditions on absent
+indices omitted. Use the vector $\ket{\tau^{1/2+iu}}$ in the
+physical and copy spaces.
+
+For every $u\in[-1,1]$ outside a set of length at most $C n^{-100}$
+there is a POVM on $\ov R\ov M$ for which
+\begin{equation}\label{eq:bulksteer}
+             \E_x P(\tau^x_{R B})\le C n^{-c}.
+\end{equation}
+Here $P$ is the centered test from Section~\ref{sec:key} and
+the conditional states are those of the indicated vector.
+For $t\ge2$ one can require of the very same POVM that
+\begin{equation}\label{eq:bulkentropy}
+          \E_x \Def(R_2:\bip D)_x\le C p_2^{-c}.
+\end{equation}
+All constants in the conclusion are absolute. The two conditional
+informations in \eqref{eq:bulkcmi} are on the full partition.
+\end{theorem}
+
+\begin{proof}
+We work at sufficiently large $n$. Put $\lambda=\tau_{R M}$,
+$s=\tau_{M D}$, and write $z=1/2+iu$. Use
+\[
+ V_j=\tau_{H_j M D}^{z}\big(\tau_{H_j M}^{-z}
+                         \otimes\ket{\Omega}_{D\ov D}\big),
+\]
+an isometry on $H_j M$ with output $Y=\bip D$ besides the memory.
+Here the appended vector is unnormalized maximally entangled.
+
+\paragraph{The common rotation.}
+By the integrated estimate \texttt{MLtwo} of \cite{Draft}, outside
+a set of length at most $C\sum_j p_j^{-600}$, one has
+\begin{align}
+ \|V_j\ket{\lambda^z}-\ket{\tau^z}\|&\le p_j^{-1200},
+                                                 \label{eq:fullstep}\\
+ \|(V_{j+1}-V_j)\ket{\tau_{H_{j+1}M}^z}\|
+               &\le p_j^{-1200}\qquad(j<t).       \label{eq:fullchange}
+\end{align}
+The second estimate uses $I(a_j:D\mid H_j M)$ on the marginal
+with $R_{j+1}$ traced out, and the first uses the whole $R_j$.
+The density of that integral is bounded below on $[-1,1]$.
+
+For the second profile use the vector $\ket{s^z}$. For fixed $i$
+put $F=F_i$, $N=D\setminus F$. Then
+$I(F:M\mid N)_s\le q_i^{-3000}$ by \eqref{eq:bulkcmi}.
+Outside a further set of length at most $C\sum_i q_i^{-600}$,
+\begin{equation}\label{eq:pastfuture}
+ I(F:M\ov M\mid\ov D)_{\ket{s^z}}
+        \le I(\bip F:\bip M\mid\ov N)_{\ket{s^z}}
+        \le q_i^{-200}\qquad\text{for all }i .
+\end{equation}
+For the first inequality split off $\ov F$ first. By purity the
+middle quantity is
+$S(\bip F\mid N)+S(\bip M\mid N)$ since $N,\ov N$ have the
+same entropy. Both conditional entropies are small. Indeed the
+physical isometry appending $F\ov F$ on $N$ from
+$\ket{s_{M N}^z}$ produces the marginal on $\bip F N$ of
+$\ket{s_{N F}^z}$ exactly, where the conditional entropy is zero.
+Its error in approximating $\ket{s^z}$ is at most $q_i^{-1200}$
+by the same integrated estimate and choice of exceptional set.
+Interchange $F,M$ for the other entropy. Entropy continuity with
+log dimension at most $2G$ gives \eqref{eq:pastfuture}.
+The exceptional lengths sum to less than $C n^{-100}$.
+
+\paragraph{A temporary measurement within one emission.}
+Apply Corollary~\ref{cor:profile} to \eqref{eq:pastfuture} with
+conditioner $\ov D$ and opposite end $M\ov M$. This gives
+a POVM on $\ov D$ with record $h$ such that
+\begin{equation}\label{eq:temph}
+         \E_h\Def(F_1:M\ov M)_h\le C q_1^{-c_0}
+\end{equation}
+for an absolute $c_0>0$. In the absence of $F_1$ omit this step.
+The logarithmic dimension condition holds by \eqref{eq:bulkg}
+with $K$ large. The vector $\ket{s^z}$ is exactly the result of
+$V_1$ applied to $\ket{s_M^z}$. For any step of a stationary
+sequence using $V_1$, the physical $M$ on the right of
+\eqref{eq:temph} is therefore the outgoing memory. Its $\ov M$
+can be mapped by a channel to the entire past together with any
+other extension of the incoming memory. This follows from
+purification of its fixed input $s_M$. All later steps are a
+channel on the outgoing memory. In particular a single application
+of \eqref{eq:temph} controls both directions in the sequence.
+
+\paragraph{The part of the reference far from $D$.}
+Use $k_1=1$, $k_{j+1}=k_j p_j^{18}$. The induction in
+Theorem~\ref{thm:multi}, through step $j=2$, applies with the
+isometries $V_j$. Indeed after tracing out the output, $V_j$
+fixes the marginal on $H_j M$ exactly. Its stationarity error
+on $\lambda$ is at most $2p_j^{-1200}$ by \eqref{eq:fullstep}.
+The norm bound \eqref{eq:fullchange} applies on every extension
+of the indicated memory marginal. Thus the isometry comparisons
+and re-basing in that proof apply unchanged, and the size condition
+for its panels holds from $j=2$ onward. After obtaining the
+decomposition at $j=2$, change the isometries to $V_1$ starting at
+the last step, at total trace cost at most $2k_2 n^{-1200}$.
+Keep just the first $n^2$ steps. This gives a decomposition
+of $\lambda$ with record $x$ such that, writing $A=R_2$ and
+$Y=Y_1\cdots Y_{n^2}$,
+\begin{equation}\label{eq:Afar}
+                   \E_x\Def(A:Y)_x\le C n^{-c_1}.
+\end{equation}
+If $t=1$, use a trivial label and a trivial $A$.
+
+\paragraph{Choosing a batch before measuring any of its copies.}
+At each $x$ replace the $A Y$ marginal by the product of its
+two factors and extend back to $a_1$ by Uhlmann's theorem.
+The mean trace cost is $O(n^{-c_1/2})$. Crucially, the entire
+$Y$ marginal at each $x$ is unchanged. Temporarily work on
+this replacement. Divide the emissions into $n$ batches of
+$n$ successive steps each. As in Lemma~\ref{lem:causal}, measure
+the preceding batches in order seeking a large signal about $R$.
+The total information these records can learn about $R$ given
+$x$ is now at most $2\log\dim a_1$, since $I(A:Y)_x=0$ and
+$I(a_1:Y\mid A)_x\le2\log\dim a_1$. Thus there is a fixed batch
+$V$ such that, given $b=(x,\text{earlier records})$,
+\begin{equation}\label{eq:lightJ}
+                 \E_b J(V\to R)_b
+                       \le 4\sqrt{\log(\dim a_1)/n}.
+\end{equation}
+The earlier measurements preserve independence of $A$ from $V$
+at every record. No measurement has yet been made on $V$.
+
+\paragraph{A hypothetical history.}
+In each step $l$ of $V$ measure the $\ov D$ of that step as in
+\eqref{eq:temph}. Keep only its physical $B_l$, and add the
+resulting records $h_l$ to $b$. For each $l$ we have
+\[
+  \E_{b,h}\Def\big((F_1)_l:B_{V\setminus\{l\}}\big)_{b,h}
+                                            \le C q_1^{-c_0}.
+\]
+To verify this, return to the actual sequence before replacement.
+Its state on all outputs including $x$ is unchanged by replacement
+when $R$ is forgotten. The step considered has unconditional
+input $s_M$. All records except its own $h_l$, including $x$ and
+the earlier batch results, are obtained on the outside systems
+of \eqref{eq:temph}. The product comparison of
+Lemma~\ref{lem:causal} applies also to the extra records from
+such a channel, at a cost of at most a factor two. This proves
+the displayed estimate. By continuity the mean mutual information
+of $(F_1)_l$ with the other $B$ registers is at most
+$C(G+1)q_1^{-c_0/2}\le1$, increasing $K$ if needed.
+Including $(b_0)_l$ adds at most $2\log\dim b_0$.
+Consequently Lemma~\ref{lem:keyinfo} applies to the $n$ physical
+receivers, with record $(b,h)$, since $A$ is still independent
+of all of them at each record on the replacement. In the case
+$m=0$ the size bound alone suffices.
+
+For every selected $l$ the hypothetical history, including the
+measurements of all $\ov D$, acts off $B_l$. Its selection is
+uniform independently of $b,h$. At fixed $b,l$ it is a measurement
+on $V$ leaving $B_l$ alone. Forget it using \eqref{eq:lightJ},
+as in Lemma~\ref{lem:causal}. We obtain
+\[
+         \frac1n\sum_{l\in V}\E_b P(\xi^b_{R B_l})
+                       \le C n^{-c_2}
+\]
+on the replacement, hence with a possibly smaller exponent on the
+actual sequence by trace contractivity. In particular none of the
+temporary measurements need be performed.
+
+\paragraph{Returning to the specified copy registers.}
+Choose a fixed $l$ attaining this mean bound or better. If
+$t\ge2$, return to the sequence with $V_2$ at each step instead
+of $V_1$. Do this after fixing the position and all measurements
+made earlier, including the rules depending on earlier records.
+As before the trace cost on the recorded states is at most
+$2n^2 n^{-1200}$, so the centered test bound still holds.
+Before the change to $V_1$ the induction gave
+$\E_x\Def(A:Y)_x\le C p_2^{-c}$, with the rate for the second
+scale. Thus in this $V_2$ sequence also
+$\E_b\Def(A:Y_l)_b\le 2C p_2^{-c}$ by the product comparison
+for a measurement on the earlier outputs. Here $V_2$ acts
+trivially on $A$. In the case $t=1$ just use the $V_1$ sequence
+and omit this second bound.
+
+Put $i=\min(2,t)$. Just before step $l$, the earlier outcomes $b$
+give a decomposition of a state within $2n^2 p_i^{-1200}$ of
+$\lambda$ on $R M$ by \eqref{eq:fullstep}. Earlier unmeasured
+outputs have been traced out. As in Theorem~\ref{thm:multi},
+replace this by an ensemble of exactly $\lambda$ with trace cost
+$O(p_i^{-599})$ including the classical record. It is realized
+by a POVM on $\ov R\ov M$ of $\ket{\lambda^z}$. Use $V_i$ and
+\eqref{eq:fullstep} once more. The POVM commutes with this
+isometry and thus yields both required bounds. The return to
+$V_2$ keeps the larger error at scale one out of
+\eqref{eq:bulkentropy}.
+\end{proof}

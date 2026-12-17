@@ -1,0 +1,174 @@
+\section{A pattern of possible junctions with gaps at many scales}
+\label{sec:holes}
+
+We next choose the proposed junctions. A useful feature of the
+placement will be a gap at every scale in each list. It lets us
+put all the earlier filters on the ends of a long-distance test,
+even if the receiver being tested is a small part of a long ring.
+
+Let $k$ be an even integer with $8\le k\le L^{1/4}$ and put
+$m=\lfloor L/k\rfloor$. Use a nominal rectangular checkerboard
+with $k$ intervals on each coordinate circle, of lengths $m$
+or $m+1$, with boundaries at half-integers. At each vertex put
+a horizontal list of candidate centers at the following positive
+displacements, including zero:
+\[
+  d_L\sum_{j=0}^{d-1}3\epsilon_j4^j,\qquad
+  \epsilon_j\in\{0,1\},\qquad
+  d_L=\lceil L^{1/8}\rceil,\qquad d=\lfloor\tfrac14\log_4 L\rfloor .
+\]
+The list length is at least $\tfrac12 L^{1/8}$, its span is
+$O(L^{3/8})$ and spacings are at least $d_L$. Use increasing
+order on each list. Candidate squares have radius
+$w=\lceil\kappa\log L\rceil$ about the centers in maximum norm.
+The constant $\kappa>0$ will be small, depending only on the
+Hamiltonian bounds.
+
+\begin{lemma}[Grouping the proposals]\label{lem:group}
+For a fixed small $\lambda_0>0$ and any $r$ with
+$C_{\lambda_0} w\le r\le 2m$, any subcollection of the
+candidate supports, each within radius $3w$ of its center, can
+be partitioned into groups of diameter at most $\lambda_0 r$,
+with distinct groups at distance at least $c_{\lambda_0} r$.
+\end{lemma}
+\begin{proof}
+Take the largest $0\le j\le d$ with $4^j d_L\le\lambda_0 r/2$,
+using $j=0$ also if no such index exists. Within a list group
+together centers with all digits above the lowest $j$ fixed.
+The span is at most $(4^j-1)d_L$ and the gaps between groups
+are at least $4^j d_L$. If $j<d$ this last quantity exceeds
+$\lambda_0 r/8$. For $j=d$ use the separation of distinct
+lists, at least $m/2$. The same separation applies across lists
+for any $j$. Enlarging each center by $3w$ and dropping absent
+candidates preserves the bounds with the indicated choices.
+\end{proof}
+
+We use the actual decision tree on the thermal copy in
+\texttt{vertices.tex} of \cite{Draft}. We spell out the comparison
+we need, since the choice $w=\kappa\log L$ changes the relative
+lengths there, and conditioning a merely additive approximation
+could give a large error.
+
+\begin{lemma}[A reference for each successful leaf]\label{lem:leaf}
+For sufficiently small fixed $\kappa>0$ the true Gibbs state is
+within trace norm $O(L^{-5})$ of a convex combination of the
+following outputs.
+\begin{enumerate}
+\item Select one successful square in each list. Let $H_*$ be
+the dimensionless Hamiltonian with all interactions across these
+square perimeters removed. Prepare
+\begin{equation}\label{eq:leaftau}
+             \tau\ \propto\ N\omega(H_*)N^\dagger .
+\end{equation}
+Here $N$ is a product of positive invertible filters only at the
+earlier candidates on the same lists. Each is supported within
+radius $3w$ of its center, with norm and inverse norm at most two.
+\item Apply one layer of disjoint unitaries of diameter $O(\log L)$.
+\end{enumerate}
+The state in \eqref{eq:leaftau} factors over the selected squares
+and their common exterior. Each square is an independent party.
+\end{lemma}
+
+\begin{proof}
+Let $S=e^{-H/2}$. At a proposed square $i$, use the comparison
+$S K_i\simeq U_i S_i$ of \texttt{candidate} in \cite{Draft}
+for the root $S_i$ with just that perimeter disconnected.
+Truncate the flow in a belt of width $\lfloor w/4\rfloor$
+at the perimeter. The changed interaction strength is $O(w)$,
+so $\|K_i^{\pm1}\|\le e^{C w}$ with $C$ independent of
+$\kappa$. The relative Hilbert--Schmidt error, measured against
+$\|S\|_2$, is at most $L^{-A}$ for any fixed $A$ and large $L$.
+Indeed the single-ball generator bound is $e^{-c w\log w}$
+per unit strength. The norm costs of the two propagators and the
+ratio of root norms are at most $e^{O(w)}$. This uses only
+$w\to\infty$ and $w\log w/\log L\to\infty$.
+
+Use the row matrices
+\[
+        D_{i,1}=\sqrt\lambda K_i,\qquad
+        D_{i,0}=(\one-\lambda K_i K_i^\dagger)^{1/2},
+                    \qquad \lambda=e^{-b w}.
+\]
+Take $b$ a fixed sufficiently large constant. The successful
+effect is between $e^{-C' w}\one$ and $\one/2$. Thus even
+conditionally, the probability of exhausting a list without
+success is at most $\exp(-\tfrac12 L^{1/8}e^{-C'w})$.
+Take $C'\kappa<1/16$. Stop at the first success on each list.
+The union of misses has weight smaller than $L^{-A}$.
+
+For each leaf $z$ let $D_z$ be the product of the tested row
+matrices. The densities of $S D_z$ on the left, divided by
+$\tr S^2$, sum to the desired state. Use \texttt{moveall} in
+\cite{Draft} to replace these matrices by
+$V_z D_z^\dagger S V_z$. Here $V_z$ is the product of the
+$U_i$ on successes and the localized polar unitaries for
+$S D_{i,0}$ on failures. The latter are supported within a
+sufficiently large fixed multiple of $\log L$ of the corresponding
+candidate by \texttt{polarlocal}, since $D_{i,0}^2\succeq\one/2$.
+These supports are disjoint. The single-factor errors are
+$L^{-A}\|S\|_2$, and the direct sum over all leaves costs at most
+$C L^2 L^{-A}\|S\|_2$. Indeed the unprocessed row matrices
+to the right sum their squares to identity down each subtree,
+and the processed matrices to the left are a complete Kraus family.
+Right unitaries at distinct candidates commute past the later
+row matrices. The direct-sum triangle inequality thus charges
+each tested location once, including skipped tests as identities.
+Cauchy--Schwarz passes to trace norm on the densities. The leaf
+weights agree by cyclicity.
+
+It remains to identify the state after the move but before
+$V_z$. Write $K_+$ for the product of successful $K_i$, and
+$N$ for the product of failed $D_{i,0}$. Disregarding success
+scalars, this state is the normalized right density of $S K_+ N$.
+The comparison \texttt{vertcompare1} gives
+\[
+             S K_+ N=Z_1 e^{-H_*/2}N(\one+E_1),
+             \qquad Z_1\ \text{unitary},\qquad
+                         \|E_1\|\le L^{-A}.
+\]
+For the length change in this comparison use coarse boxes of side
+$h$ to estimate the ratio of the exact and truncated evolutions.
+Each meets at most one proposed perimeter, of strength $O(w)$,
+and a fixed enlargement meets at most a bounded number of filters.
+The local error $e^{-c w\log w}$ absorbs the $e^{C h}$ cost on
+a bounded number of boxes. Outside radius $h/100$ the
+multiple-collar estimate of \texttt{withfail} is unchanged,
+taking $K_h$ large compared with $\kappa$ and $A$.
+In particular it allows conjugation by $N$, since a summand on
+$j$ boxes incurs an extra cost at most $4^{C j}$.
+
+For clarity we verify one more relative comparison. Write
+$S_*=e^{-H_*/2}$ and $L_*=Z S_* T$ in the construction of
+$\omega(H_*)$, where $Z$ is unitary and
+$\|T-\one\|\le L^{-A}$. We have
+\begin{equation}\label{eq:ZN}
+                     \|N Z N^{-1}-\one\|\le L^{-A}
+\end{equation}
+by increasing the grid constants. In the proof of
+\texttt{weightedright} in \texttt{longrange.tex}, conjugate the
+generator of the $Z$ comparison by the fixed $N$. Terms from the
+first stage and the inner part of the second meet a bounded
+number of coarse boxes after the truncated suffix, so this
+changes their norm by a bounded factor. A projected outer tail
+indexed by $j$ coarse boxes meets at most $C j$ boxes after
+that suffix. Its available bound before the conjugations is
+$C\|v_X\| e^{-A' h(j+1)}$ for arbitrarily large fixed $A'$.
+Hence the extra factor $4^{C j}$ is absorbed together with
+$e^{C h j}$ and the count $(C L^2)^j$ exactly as in that proof.
+The sum of the conjugated generator norms can therefore be made
+at most $L^{-A}/2$. Integration yields \eqref{eq:ZN}.
+The bound uses the box count before summation, since a small
+ordinary operator norm for $Z-\one$ alone would not suffice.
+
+It follows that $N L_*=(N Z N^{-1}) N S_* T$ differs from
+$N S_*$ in Hilbert--Schmidt norm by at most
+$C L^{-A}\|N S_*\|_2$. Its normalized left density thus
+approximates the normalized right density of $S_* N$ in trace
+norm to $O(L^{-A})$ since $N=N^\dagger$.
+This proves the asserted identification on every retained leaf.
+The construction on the disconnected Hamiltonian factors across
+each cut, since every truncated real-time evolution of an internal
+term uses only terms in its component. The failed supports avoid
+the successful squares. Choose $A$ sufficiently large and combine
+the preceding errors.
+\end{proof}
