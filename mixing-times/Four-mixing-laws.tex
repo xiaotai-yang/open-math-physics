@@ -123,9 +123,11 @@ development contains the full auxiliary estimates.
 \hyperref[topic:20]{Signed exchange}\quad
 \hyperref[topic:27]{Tile diagram}\quad
 \hyperref[topic:30]{Exact arithmetic}\quad
-\hyperref[topic:33]{Checking the proofs}\\
+\hyperref[topic:35]{Checking the proofs}\\
 \hyperref[topic:31]{Signed half-planes}\quad
-\hyperref[topic:32]{Four-spin estimate}}
+\hyperref[topic:32]{Four-spin estimate}\quad
+\hyperref[topic:33]{Weak fields}\quad
+\hyperref[topic:34]{Swap tests}}
 
 \source{The four propositions are in \mixfile{Magnets/Targets.lean}.
 \mixfile{CheckMixing.lean} checks all eight inequalities as statements
@@ -494,7 +496,8 @@ than $n$, the field estimate gives
   \le \langle G\rangle\langle H\rangle
        \exp(|T|\e^{-an}).
 \]
-To see the mechanism, normalize the trace after each insertion. The
+The \hyperref[topic:33]{calculation on page~\pageref*{topic:33}}
+normalizes the trace after each insertion. The
 two-variable Rayleigh inequality bounds the change of a connected
 pair by a product of connections through the new site. Keep an
 exponentially weighted row sum over unused sites. Removing the new site
@@ -504,8 +507,9 @@ $H$ last and summing logarithms costs only $|T|$ such errors.
 
 \partitle{Testing the marginals}The swap $W_x$ on a fixed patch in
 two copies satisfies $\tr((\sigma\otimes\tau)W_x)=\tr(\sigma_x\tau_x)$.
-Weak $\e^{\pm t W_x}$ lie in the positive span of pulse products on
-two copies. For a sufficiently separated set $I$ of patches this
+For small $t$, \hyperref[topic:34]{page~\pageref*{topic:34}} puts
+$\e^{\pm t W_x}$ in the positive span of pulse products on two copies.
+For a sufficiently separated set $I$ of patches this
 bounds the logarithmic moment of the centered sum by $3|I|t^2$.
 Apply the entropy variational inequality first to $\sigma\otimes\sigma$
 at $t$, then to $\sigma\otimes\rho$ at $-t$ with multiplicity two.
@@ -1678,7 +1682,105 @@ $4\delta^2 b_0+18\delta b_0\le22\delta b_0$.
 and \msrc{Four/Response}. The proof only rotates spin components.
 It never permutes the time-ordered operators.}
 
-\topic{33}{Checking the proofs and their scope}
+\topic{33}{Why weak fields preserve a summable response}
+For the partial product $A$ of the Gibbs matrix and the pulses already
+applied, normalize by its trace and denote the resulting linear
+functional by $m$. On unused sites take marks $P=s(Rv)v^t$ as on
+\hyperref[topic:31]{page~\pageref*{topic:31}}, with $\|P\|\le4$.
+The Rayleigh inequality gives
+\[
+    g(P,Q)=m(P)m(Q)-m(PQ)\ge0,\qquad g(P,P)=m(P)^2 .
+\]
+Only identical marks are compared on the same site. The identity
+$P^2=0$ is useful even though $P$ need not be self-adjoint.
+
+\partitle{One insertion}Insert $\id+tK$ on a new site $k$. With
+$z=1+tm(K)>0$ the new mean is $m'(P)=m(P)-t g(K,P)/z$. Expanding,
+\[
+ z^2g'(P,Q)=z^2g(P,Q)+zt b+t^2 g(K,P)g(K,Q)
+\]
+for a real coefficient $b$ independent of $t$. The unnormalized
+polynomial on the right is nonnegative for every real $t$ by Rayleigh,
+including when the new trace vanishes. Its discriminant is
+$b^2-4g(P,Q)g(K,P)g(K,Q)$, so
+\[
+ \sqrt{g'(P,Q)}\le\sqrt{g(P,Q)}
+      +\frac{|t|}{z}\sqrt{g(K,P)}\sqrt{g(K,Q)}.
+\]
+
+\partitle{Removing a used site pays for the increase}Set $a=\alpha/16$.
+On unused indices maintain a symmetric bound
+$\e^{a d(i,j)}\sqrt{g(P_i,P_j)}\le B_{ij}$ with row sums at most
+$C\ge1$. Initially $B_{ij}=80\e^{-a d(i,j)}$ suffices by
+\hyperref[topic:07]{page~\pageref*{topic:07}} applied to one-site
+tests. The row sums converge uniformly. For $|t|\le\delta$ with
+$\delta C\le1/4$, the diagonal bound gives $z\ge1/2$. By the triangle
+inequality for distances the update $B'_{ij}=B_{ij}+2\delta B_{ik}B_{kj}$
+works. Dropping column $k$ saves at least $B_{ik}/2$ in row $i$.
+
+If $d(i,k)>n$, then
+$\e^{an}|m'(P_i)-m(P_i)|\le2\delta C B_{ik}\le B_{ik}/2$.
+Summing over remote insertions gives a change at most $C\e^{-an}$.
+When adding a pulse at $i$, its log trace increment thus changes by
+at most $2\delta C\e^{-an}$. Insert the sites of $T$ in order,
+comparing each increment with and without the remote set $S$.
+This proves the product estimate on \hyperref[topic:08]{page~\pageref*{topic:08}}.
+
+\source{\msrc{Flow/Measure}, \msrc{Flow/Change}, \msrc{Flow/Seed},
+\msrc{Flow/Update}, \msrc{Flow/Cost}, \msrc{Flow/Spend} and
+\msrc{Flow/Ratio}.}
+
+\topic{34}{From real pulses to complex density matrices}
+The swap test avoids having to generate a basis of arbitrary complex
+fields by real pulses. Use two copies. Let $W$ swap the copies on a
+patch of $m$ qubits. The computational-basis matrix of $W$ is real,
+$W=W^*$ and $W^2=\id$.
+
+\partitle{An explicit positive combination}On one spin, the identity
+and the three marks $s(Rv)v^t$ for $v=(1,0),(0,1),(1,1)$ span the
+real matrices. The first two marks give the off-diagonal matrix
+units up to sign. The third supplies the missing traceless diagonal.
+Expand $W$ in products of this basis over the $2m$ spins. For a product
+$P=P_1\cdots P_k$ of nonidentity factors, $k>0$, and $\eta=\pm1$,
+\[
+  \id+\eta\delta^k P=
+  2^{-k}\sum_{\epsilon\in\{\pm1\}^k}
+       \left(1+\eta\prod_i\epsilon_i\right)
+       \prod_i(\id+\delta\epsilon_i P_i).
+\]
+All weights are nonnegative. If $W=w_0\id+\sum_P w_P P$, then
+$\e^{tW}=\cosh t\,\id+\sinh t\,W$ is in the positive span provided
+\[
+ \cosh t+w_0\sinh t\ge|\sinh t|\sum_P |w_P|\delta^{-k(P)}.
+\]
+This holds near zero for either sign of $t$, uniformly for bounded
+patch sizes. The finitely many site signs only change this finite
+expansion.
+
+\partitle{Many patches}Put $\omega=\rho\otimes\rho$. When introducing
+one new patch at distance greater than $n$ from all earlier ones,
+apply the preceding product estimate on each copy. Positivity of the
+coefficients permits summing the inequalities. The log moment increases
+by at most the single-patch log moment plus $2m\e^{-an}$.
+For one centered swap the log moment is at most $t^2/2$ since
+its second derivative is a variance of a sign, at most one.
+Choose $n$ so $2m\e^{-an}\le t^2$. The disjoint swaps commute, giving
+\[
+ \log\omega\left(\exp\left[t\sum_x(W_x-\omega(W_x)\id)\right]\right)
+       \le 3|I|t^2 .
+\]
+
+\partitle{The entropy comparison}For Hermitian $F$,
+$\sigma(F)-\log\omega(\e^F)\le D(\sigma\|\omega)$ follows from Gibbs
+variation and the Golden--Thompson inequality. Use the two product
+states on \hyperref[topic:08]{page~\pageref*{topic:08}}. Their entropy
+costs add to $2D+2D$, and their centered expectations give the square
+of the Hilbert--Schmidt distance, valid also for imaginary coherences.
+
+\source{\mdir{Swap}, \msrc{Pressure/Sparse},
+\msrc{Pressure/Variation} and \msrc{Pressure/Pair}.}
+
+\topic{35}{Checking the proofs and their scope}
 Start with the
 \href{https://github.com/xiaotai-yang/open-math-physics/tree/main/mixing-times/lean}
 {Lean project}. The model definitions, threshold probabilities and
