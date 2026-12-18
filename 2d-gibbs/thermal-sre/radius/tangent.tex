@@ -1,0 +1,295 @@
+\section{Two orthogonal projections for the quantum conditioning problem}
+\label{sec:tangent}
+
+There is a useful Hilbert space version of the question left in
+Section~\ref{sec:quantcomp}. It supplies an exact representation
+on both sides of a purification, including for the projections
+pulled back from the last time. The observable bounds below do
+not involve a smallest eigenvalue.
+
+\subsection{The residual vector}
+
+Let $\psi$ be a unit vector on $B G T$. Give its complex Hilbert
+space the real inner product $\Re\langle u,v\rangle$. Write
+$\mathcal H_F(\psi)=\{D_F\psi:D_F=D_F^\dagger\}$, with
+identities understood off $F$, and denote orthogonal projections
+onto real subspaces by $P$. The two spaces
+$\mathcal H_G(\psi)$ and $i\mathcal H_B(\psi)$ are orthogonal
+since the operators commute. Define
+\[
+       P_*(\psi)=\one-P_{\mathcal H_G(\psi)}
+                           -P_{i\mathcal H_B(\psi)}.
+\]
+Let $H$ be a Hermitian contraction on $B$, and let
+$v=P_*(\psi)H\psi$.
+
+\begin{lemma}\label{lem:hidden}
+The vector $v$ has exact representations
+\[
+                   v=D_{GT}\psi=i K_{BT}\psi ,
+\]
+with $D,K$ Hermitian. One can take $\|D\|\le2$ and
+$\|K\|\le C(1+\log d)$, $d=\dim(BGT)$.
+In the flag application below the second bound can be taken to
+be $C(1+\dim A/\sqrt t)$ instead.
+\end{lemma}
+
+\begin{proof}
+For a bipartite vector on $Y Z$ and a Hermitian contraction $H_Y$
+write the vector as a matrix $L$ from $Z$ to $Y$ and set
+$M=L^\dagger L$. The projection of $H_Y\psi$ onto
+$\mathcal H_Z(\psi)$ is $L D_0$, where the Hermitian $D_0$
+solves
+\[
+          M D_0+D_0 M=2 L^\dagger H_Y L
+\]
+and is zero on the kernel block. Here multiplication on the right
+represents the transpose on $Z$. This is the real normal equation.
+The integral of $2e^{-sM}(L^\dagger H_Y L)e^{-sM}$ over
+$s\ge0$ gives $\|D_0\|\le1$ by $-M\preceq L^\dagger H_Y L
+\preceq M$. Moreover $H_YL-LD_0=i K_0 L$ for a Hermitian
+$K_0$ on $Y$. Indeed in an eigenbasis of $LL^\dagger$ its entries
+are given by
+\[
+       i(K_0)_{jk}=\frac{p_k-p_j}{p_j+p_k} (H_Y)_{jk},
+\]
+with zero on two zeros. To see the norm bound, realize the multiplier
+as the mean of $\mathrm {sign}(p_k X_k-p_j X_j)$ for independent
+unit exponentials $X_i$ and $j\ne k$, using zero on the diagonal.
+The expectation is the stated ratio by integrating the exponential
+densities. After ordering the indices, the sign multiplier has
+norm $O(1+\log d)$ by triangular truncation, also when the tied
+zero block is removed. For example the strict upper triangular
+part is an average of diagonal unitary conjugations against the
+one-sided Dirichlet kernel, of normalized $L^1$ norm
+$O(1+\log d)$ by the geometric sum formula.
+
+Use this decomposition first with $Y=B$, then with $Y=BT$.
+It gives
+\[
+  v=P_{\mathcal H_{GT}(\psi)}H\psi-P_{\mathcal H_G(\psi)}H\psi
+    =P_{i\mathcal H_{BT}(\psi)}H\psi-P_{i\mathcal H_B(\psi)}H\psi .
+\]
+No spanning assumption at zero eigenvalues was needed.
+This proves both bounds, with the flag improvement checked below.
+\end{proof}
+
+\subsection{Integral for the information}
+
+For a state $\tau$ on $A B_0 T$ and
+$\sigma=\one_A/(\dim A)\otimes\tau_{B_0 T}$, take the test state
+and observable
+\[
+   \mu_t=\frac{\tau\oplus t\sigma}{1+t},\qquad
+     H=\begin{pmatrix}0&\one\\\one&0\end{pmatrix}.
+\]
+Include $A$ and the two-dimensional flag in $B$ together with
+$B_0$. Purify $\mu_t$ using $G$ and write $v(t)$ for the residual
+of Lemma~\ref{lem:hidden}. Then
+\begin{equation}\label{eq:hiddenI}
+      I(A:T\mid B_0)_\tau
+         =\frac14\int_0^\infty(1+t)\|v(t)\|^2\frac{dt}{t}.
+\end{equation}
+In particular the contribution outside
+$e^{-F}\le t\le e^F$ is at most
+$(1+(\dim A)^2)e^{-F}$.
+
+To verify this, before dividing by $1+t$ the cost
+$\tfrac14\|P_{\mathcal H_G}H\psi\|^2$ is the minimum of
+$\tr(\tau\oplus t\sigma)Y^\dagger Y$ over
+$Y+Y^\dagger=H$, by the preceding orthogonal decomposition
+with $Y$ acting on $BT$. Its value is $1-h_t(\tau,\sigma)$
+with the convention
+\[
+ h_t(\tau,\sigma)=\sup_X
+ \{2\Re\tr\tau X-\tr\tau X X^\dagger-t\tr\sigma X^\dagger X\}.
+\]
+Indeed use the two off-diagonal blocks $X$ and
+$\one-X^\dagger$ for $Y$. The projection onto
+$\mathcal H_{GT}$ uses the corresponding two marginals on
+$A B_0$. The difference of the squared projection norms is the
+squared norm in \eqref{eq:hiddenI} by nesting. Now apply
+\texttt{lossquad} and \texttt{losstails} from
+\texttt{joint.tex} of \cite{Draft}, or integrate
+$x\log x=\int_0^\infty(x^2/(x+t)-x/(1+t))\,dt/t$ in
+the spectral formula for $h_t$. Pinching gives
+$\tau\preceq(\dim A)^2\sigma$. In the mixed eigenbases the
+optimizing $X$ has multiplier $p/(p+t q)$ on the overlap
+between eigenvalues $p$ of $\tau$ and $q$ of $\sigma$.
+Its norm is at most $\dim A/(2\sqrt t)$ by the hyperbolic
+secant multiplier applied to $\sqrt\tau\sigma^{-1/2}$ as in
+that source. This also bounds the skew part of $2Y-H$ as
+claimed in Lemma~\ref{lem:hidden}, up to a numerical factor
+and an additive constant, using both marginals. The formulas
+hold with zero eigenvalues by restricting the inverses to
+support, or by continuity of the integrated formula using the
+same tail bounds.
+
+\subsection{Forward and backward vectors}
+
+Use the isometries of Section~\ref{sec:quantcomp}, enlarging $B_j$
+by $A$ and the flag. Start with the purification above, and set
+$G_j=G_0 E_1\cdots E_j$. Let $V_{i:j}$ denote the isometry
+from time $i$ to time $j$ including the unchanged registers.
+Set $\psi_j=V_{0:j}\psi_0$,
+$v_j=P_*(\psi_j)H\psi_j$. These vectors give the integrands
+of \eqref{eq:hiddenI} at the respective times, since all the
+channels commute with replacement of $A$.
+
+The forward projection formula and its norm identity are
+\begin{align}
+ v_j&=P_*(\psi_j)V_{i:j} v_i, &
+ \|v_j-V_{i:j}v_i\|^2&=\|v_i\|^2-\|v_j\|^2 .
+                                                    \label{eq:forwardv}
+\end{align}
+Indeed earlier excluded spaces are carried into the corresponding
+later excluded spaces. With a fixed final time $n$ define
+$w_i=V_{i:n}^\dagger v_n$. Then for $i\le j\le n$,
+\begin{align}
+ w_i&=V_{i:j}^\dagger w_j, &
+ \|w_j-V_{i:j}w_i\|^2&=\|w_j\|^2-\|w_i\|^2,\label{eq:backv}\\
+ P_*(\psi_i)w_i&=w_i, &
+ \Re\langle w_i,v_i\rangle&=\|v_n\|^2.\nonumber
+\end{align}
+These follow by orthogonality and the isometry property.
+In particular if $\|v_0\|>0$, $\|w_i\|\ge\|v_n\|^2/\|v_0\|$.
+Every $w_i$ has the two \emph{exact} Hermitian representations
+of Lemma~\ref{lem:hidden}, with bounds from the final time.
+Use $V_{i:n}^\dagger D_n V_{i:n}$ and
+$V_{i:n}^\dagger K_n V_{i:n}$. They act trivially on the old
+$B_i$ and $G_i$, respectively, since the isometry acts only on
+the continuing register. The past marginals of
+$\proj{w_i}$ are dominated by those of $\proj{v_n}$ on $B_i G_i$,
+because projection onto the isometric range commutes with
+every test on those old registers.
+
+Thus an estimate on the overlap of a vector of the indicated
+form with its backward propagations suffices. For example,
+if $\|w_0\|\le e^{-F}\|v_n\|$ on the central $t$ interval then
+$\|v_n\|\le e^{-F}\|v_0\|$, and the final information is
+at most $2e^{-2F}\log\dim A+(1+(\dim A)^2)e^{-F}$ by
+\eqref{eq:hiddenI}.
+
+\subsection{A sufficient one-step estimate by reweighting both histories}
+
+Here is a quantitative obstruction to the persistence of the
+backward vectors. It uses the same test on all purifications of
+one step. In particular it allows singular output marginals.
+
+Consider an isometry $V:T_0\to D E T$ with
+\eqref{eq:qcomphyp}, and initial histories $B_0,G_0$.
+Let $B=B_0D$, $G=G_0E$, $\psi=V\psi_0$ and let $w$ have
+the exact representations $w=D_{GT}\psi=iK_{BT}\psi$ with
+Hermitian matrices. For invertible positive $U$ on $B_0$ and
+$W$ on $G_0$ put
+\[
+ \omega=\sqrt{U W}\psi,\qquad
+ f=\sqrt{U/W}\,w,\qquad g=\sqrt{W/U}\,w .
+\]
+Products and ratios here are of commuting matrices. Use
+$\lambda_Y(u)=\tr_{Y^c}\proj u$ for a vector marginal.
+
+\begin{lemma}[Comparison on opposite histories]\label{lem:reweight}
+Suppose for some $a\ge1$, $b\ge0$,
+\begin{equation}\label{eq:oppositemarg}
+ \tr(\lambda_B(f)-a^2\lambda_B(\omega))_+\le b^2,
+ \qquad
+ \tr(\lambda_G(g)-a^2\lambda_G(\omega))_+\le b^2 .
+\end{equation}
+Then with $l=1+\log\dim(BGT)$ and
+$e=\|w-V V^\dagger w\|$ one has
+\begin{align}\label{eq:weightedbound}
+ \|w\|^2 \le C\big[&
+     b(\|f\|+\|g\|+b)+
+       \sqrt\eta\, l^2 a^2\|\omega\|^2
+       +\|\sqrt{U/W}(\one-V V^\dagger)w\|
+        \|\sqrt{W/U}(\one-V V^\dagger)w\|\big] .
+\end{align}
+The last product can be replaced by $e^2$ in this bound.
+\end{lemma}
+
+\begin{proof}
+First suppose a vector $x$ equals $J\omega$ for some Hermitian
+matrix $J$ acting on $Y^c$, and
+$\tr(\lambda_Y(x)-a^2\lambda_Y(\omega))_+\le b^2$.
+There exists a Hermitian $J_1$ on $Y^c$ satisfying
+\[
+      \|J_1\|\le C l a,\qquad
+      \|x-J_1\omega\|\le\sqrt2\,b .
+\]
+Indeed purify $a^2\lambda_Y(\omega)+R$ as the direct sum of
+$a\omega$ and a vector of norm at most $b$, with $R$ the
+positive part above. This marginal dominates $\lambda_Y(x)$.
+By matrix factorization there is a contraction on the purifying
+space taking that vector to $x$. To see this write its matrix
+and the target matrix with columns indexed by $Y$; the Gram
+inequality defines a contraction on the range of the first.
+Restricting to the first summand gives a matrix $Z$ of norm at
+most $a$ with $\|(Z-J)\omega\|\le b$.
+In a basis diagonalizing $\lambda_{Y^c}(\omega)$ with decreasing
+eigenvalues, keep the strict lower triangular part of $Z$ and
+reflect it by adjoint. Keep the real part of the diagonal.
+This costs at most $C l$ in norm by triangular truncation.
+In the weighted squared error the reflected entries have at most
+the weight of the original column. This proves the claim.
+
+Apply it to the two exact expressions
+\[
+       f=W^{-1/2}D_{GT}W^{-1/2}\omega,\qquad
+       g=iU^{-1/2}K_{BT}U^{-1/2}\omega.
+\]
+It gives Hermitian $D',K'$ of norm at most $C l a$ with
+$D'\omega$ and $iK'\omega$ within $\sqrt2 b$ of $f,g$
+respectively.
+
+By Stinespring continuity \cite{KSW} there are two isometries
+$\alpha,\beta$ from $T_0$ to common outputs
+$D E T_1 T_2 F$, with $\|\alpha-\beta\|\le C\sqrt\eta$.
+In $\alpha$ retain $E T_1$ of $V$ unchanged and act by an
+isometry on $D$ alone. In $\beta$ retain $D T_2$ of $V$
+unchanged and use the dilation of the recovery from $E$ to
+$E T_1$ on $E$. These are dilations of the two channels
+in \eqref{eq:qcomphyp}. Enlarge the last auxiliary space to
+accommodate the Stinespring alignment. Denote the two output
+isometries following $V$ by $A_1,A_2$, so $\alpha=A_1 V$ and
+$\beta=A_2 V$. They act trivially on the histories.
+
+On the common output $D'$ acts on $G_0 E T_1$ and $K'$ on
+$B_0 D T_2$, so they commute. It follows that
+\[
+   |\Re\langle A_1 f,A_2 g\rangle|
+     \le C b(\|f\|+\|g\|+b)
+                        +C\sqrt\eta\,l^2 a^2\|\omega\|^2 .
+\]
+In detail, replace the vectors by $D'A_1\omega$ and
+$iK'A_2\omega$, then replace $A_2\omega$ by $A_1\omega$.
+The latter change costs at most $C\sqrt\eta\,\|\omega\|$
+before the observables, since $U,W$ act on the histories.
+The remaining real part is zero.
+
+The ratios in the first inner product cancel exactly,
+$\langle A_1 f,A_2 g\rangle=\langle A_1 w,A_2 w\rangle$.
+Writing $w=V V^\dagger w+w^\perp$ and using the norm estimate
+on $\alpha-\beta$ yields
+\[
+ \Re\langle A_1 w,A_2 w\rangle
+   =\|w\|^2-\tfrac12\|(A_1-A_2)w\|^2
+   \ge(1-C\eta)\|w\|^2-4e^2 .
+\]
+For small $\eta$ absorb the term $C\eta\|w\|^2$.
+For the remaining values, \eqref{eq:oppositemarg} gives
+$\|w\|^2\le\|f\|\|g\|\le a^2\|\omega\|^2+b^2$.
+Finally $e^2$ is at most the product in \eqref{eq:weightedbound}
+by Cauchy--Schwarz. This proves both versions.
+\end{proof}
+
+In particular, for the $j$th transition take $w=w_j$ in
+\eqref{eq:backv}. If the first two terms in brackets, with the
+constant of the lemma, total at most $\|w_j\|^2/2$, then
+$\|w_{j-1}\|^2\le(1-c)\|w_j\|^2$ with a numerical $c>0$.
+Each such step therefore contributes a constant factor even
+with arbitrary earlier quantum registers. The condition remains
+to be proved for sufficiently many steps. In applying this criterion
+the two old weights must be chosen together. For example individually
+dominating the unweighted $B$ and $G$ marginals with two unrelated
+likelihood ratios does not give \eqref{eq:oppositemarg}.

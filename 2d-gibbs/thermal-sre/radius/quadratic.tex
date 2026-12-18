@@ -1,0 +1,245 @@
+\section{A rate depending on the local recovery error}
+\label{sec:quadratic}
+
+There is a refinement of Lemma~\ref{lem:qcomp} when the local
+recovery error $\eta$ is small. We use a quadratic form on the
+same purifications. The resulting rate keeps one power of
+$\eta$ even for an arbitrarily long sequence. No lower bound
+on any eigenvalue is required.
+
+\subsection{Two purifications and a quadratic form}
+
+Let $p,q$ be vectors on $B K$ of total squared norm $a$.
+Denote their $B$ marginals by $P,Q$. On a two-dimensional flag
+tensored with $K$, define
+\[
+  \lambda=\begin{pmatrix}L&0\\0&R\end{pmatrix},
+       \qquad Z=\begin{pmatrix}0&W\\W^\dagger&0\end{pmatrix},
+\]
+where $L,R$ are the $K$ marginals and
+$W=\tr_B\ket p\bra q$. Then $-\lambda\preceq Z\preceq\lambda$.
+For any Hermitian $Z$ satisfying this order comparison define
+\[
+   h(\lambda,Z)=\sup_{D=D^\dagger}
+         \big(2\tr ZD-\tr\lambda D^2\big).
+\]
+On the support of $\lambda$ the optimizer solves
+$\lambda D+D\lambda=2Z$. The solution extended by zero is a
+contraction by integrating $2e^{-t\lambda} Z e^{-t\lambda}$
+over $t\ge0$ and using the order comparison. In particular
+\[
+  h=\tr\lambda D^2=\tr ZD,\qquad
+     |\tr ZJ|\le\sqrt{h\tr\lambda J^2}\quad(J=J^\dagger).
+\]
+The last inequality also follows by varying the scalar multiplying
+$J$. This quadratic form is nonincreasing under channels applied
+to both arguments by the Schwarz inequality for unital CP maps.
+
+\begin{lemma}\label{lem:quadbinary}
+For the two vectors above one has
+\[
+  \frac12(a-\|P-Q\|_1)\le h(\lambda,Z)
+                  \le 2(a-\|P-Q\|_1).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $e=(a-\|P-Q\|_1)/2$ be the minimum error mass in the
+binary test on $B$. In Schmidt bases the nonzero eigenvalues
+$l_i,r_j$ of $L,R$ are those of $P,Q$. The entries of $W$
+in these bases are $\sqrt{l_i r_j}$ times overlaps of
+the corresponding vectors $i,j'$ on $B$, up to conjugation.
+Consequently
+\[
+ \tfrac14 h=\sum_{ij}\frac{l_i r_j}{l_i+r_j}
+                            |\langle i|j'\rangle|^2
+     =\min_Y\big(\|\sqrt P(\one-Y)\|_2^2+
+                                     \|Y\sqrt Q\|_2^2\big).
+\]
+The second equality follows by minimizing independently in the
+two bases, omitting terms with two zero eigenvalues. A Helstrom
+projection is an admissible $Y$, giving $h\le4e$.
+
+For the reverse estimate, on the support of $\lambda$ put
+$M_u=\lambda+u Z$ for $0\le u<1$, and solve
+$M_u D_u+D_u M_u=2Z$. Since $M_u\succeq(1-u)\lambda$,
+\[
+  \tr M_u D_u^2
+    =\sup_J\big(2\tr ZJ-\tr M_u J^2\big)
+                      \le h/(1-u)
+\]
+with $J$ Hermitian. Let $S_0=\sqrt\lambda$ and solve
+$\dot S_u=D_u S_u/2$. By uniqueness of the linear equation
+for $S_u S_u^\dagger$ it equals $M_u$. Thus
+$\|\dot S_u\|_2\le\sqrt h/(2\sqrt{1-u})$. The limit $S_1$
+exists, with $S_1 S_1^\dagger=\lambda+Z$ and
+$\|S_1-S_0\|_2^2\le h$.
+
+View $S_1$ as a vector with rows on the flag and $K$, and
+columns on a purifying system. It is equivalent, up to a
+purifying isometry after padding, to
+$\ket0\otimes p+\ket1\otimes q$. The state $S_0$ has
+perfectly distinguishable flag values on its column system
+by block diagonality. Use the same two projections on the
+column system of $S_1$. The total squared norm of its two
+wrong blocks is at most $\|S_1-S_0\|_2^2$, so $e\le h$.
+\end{proof}
+
+\subsection{Combining the trace norm and quadratic estimates}
+
+\begin{theorem}\label{thm:qrate}
+In Lemma~\ref{lem:qcomp} suppose $0<\eta\le1/2$. Write
+$\alpha=a_i-a_j$ and $m=j-i\ge1$. Then
+\begin{equation}\label{eq:qrate}
+  g_j\le C\left(\alpha+\sqrt{\eta\alpha}
+                         +\eta^m\sqrt{g_i}\right).
+\end{equation}
+In particular, putting $l=\log(1/\eta)$, one has
+\begin{equation}\label{eq:qratefinal}
+  g_n\le C\left(
+    e^{-c\min(n,\sqrt{nl})}+
+               \frac{\eta}{n}\left(1+\frac{\log(n+1)}{l}\right)
+                       \right)\qquad(n\ge1).
+\end{equation}
+All constants are numerical.
+\end{theorem}
+
+\begin{proof}
+Take the purifications from time $i$ in Lemma~\ref{lem:qcomp}.
+At time $k\ge i$ form $\lambda_k,Z_k$ as above using $B_k$,
+and use a prime for the trace over $T_k$ in both arguments.
+The complementary channels propagate both unprimed matrices,
+with the flag and all earlier registers left alone. By
+Lemma~\ref{lem:quadbinary}, writing $h=h(\lambda_j,Z_j)$,
+\[
+ h\ge (a_i-b_j)/2\ge g_j/2,\qquad
+ h(\lambda'_j,Z'_j)\le 2\alpha .
+\]
+Let $D$ be the optimizing contraction at $j$ and set
+$J=\mathcal R_j^*(D)$. It is Hermitian, and by Schwarz
+and \eqref{eq:qcomphyp},
+\[
+   \tr\lambda'_j J^2\le\tr\mathcal R_j(\lambda'_j)D^2
+                         \le h+\eta a_i\le h+\eta .
+\]
+Applying \eqref{eq:qcomphyp} to $Z_{j-1}$ gives
+\[
+ h\le \tr Z'_j J +\eta\|Z_{j-1}\|_1
+    \le \sqrt{2\alpha(h+\eta)}+\eta\|Z_{j-1}\|_1 .
+\]
+In this notation $\|Z_k\|_1=2 f_k$ in the proof of
+Lemma~\ref{lem:qcomp}, including the factor from the flag.
+The recursion there yields
+$\|Z_{j-1}\|_1\le\eta^{m-1}\sqrt{2g_i}+2\sqrt{2\alpha}$.
+Absorb $\sqrt{2\alpha h}$ with the scalar quadratic inequality
+to prove \eqref{eq:qrate}.
+
+Consider the times for which $r\le g_k\le2r$, $0<r\le1$.
+Take $m=\lceil C_0(1+\log(1/r)/l)\rceil$ for
+a sufficiently large numerical $C_0$. Every interval of that
+length in this range costs at least $c r^2/(\eta+r)$ in $a$.
+Indeed the last summand of \eqref{eq:qrate}, with its constant,
+costs at most $r/2$, so either $\alpha\ge c r$ or
+$\eta\alpha\ge c r^2$. The total available loss in $a$
+on this range is at most $2r$, since $b$ increases.
+The number of times there is bounded by
+$C(1+\eta/r)(1+\log(1/r)/l)$.
+
+For $g_n>0$ sum on $r=2^k g_n\le1$, $k\ge0$.
+With $F=1+\log(1/g_n)$ this gives
+\[
+       n\le C(F+F^2/l)+C(\eta/g_n)(1+F/l).
+\]
+If the first term is at least $n/2$ we obtain the first
+bound of \eqref{eq:qratefinal}. Otherwise if $g_n\le\eta/n$
+we are done directly, and if $g_n>\eta/n$ we have
+$F\le1+l+\log n$. This proves the second bound.
+\end{proof}
+
+For conditional information one may use the right hand side
+of \eqref{eq:qratefinal}, capped at one, as $r_n$.
+The proof of Corollary~\ref{cor:qcomp} gives
+\[
+       I(A:T_n\mid B_n)
+          \le C(\log\dim A)\,r_n(1+\log(1/r_n)).
+\]
+Use $1/r_n$ as the cutoff in the second integral. The small
+local recovery error now enters even in the second, algebraic
+term. For example, at $n$ of order $e^{D s}$ and
+$\eta=e^{-c_0s}$ the latter term in \eqref{eq:qratefinal}
+is $O(e^{-(D+c_0)s})$. When $s=o(\log L)$ and both exponents
+are fixed this rate still falls short of $L^{-a}$.
+
+\paragraph{The variance that matters.}
+The proof also works under a more selective hypothesis. For
+the indicated two-vector experiment it suffices to bound
+$\tr\lambda'_j(\mathcal R_j^* D)^2$ on the optimal contraction.
+If this is at most $C_1 h$ for all intervals and experiments,
+the same proof gives
+\[
+      h\le\sqrt{2C_1\alpha h}
+            +\eta^m\sqrt{2g_i}+2\eta\sqrt{2\alpha}.
+\]
+To remove the last additive term one can use the same
+hypothesis for the remaining error observables, as in the
+next argument.
+
+\begin{proposition}[A sufficient variance estimate]\label{prop:qvar}
+Take the time-dependent matrices $\lambda_k,Z_k$ just used,
+for each starting time $i$ and input in Lemma~\ref{lem:qcomp}.
+Use the pullback maps
+\[
+   U_k=\id\otimes\Phi_k^*,\qquad
+   V'_k=\id\otimes(\tr_{T_k}\circ\Phi_k)^* ,
+\]
+with all old systems included in the identities. Suppose
+for $0<\eta\le1/2$ and $K\ge1$ the following is possible
+on each interval $i<j$. Begin with the optimizing Hermitian
+contraction $D_j$ for $h(\lambda_j,Z_j)$ and work backwards.
+For $k=j,\ldots,i+1$ choose $J_k=J_k^\dagger$ on the
+systems of $\lambda'_k$ and put $D_{k-1}=U_k D_k-V'_k J_k$.
+Require
+\begin{equation}\label{eq:qvar}
+ \|D_{k-1}\|\le\eta\|D_k\|,\qquad
+ \tr\lambda'_k J_k^2\le K^2\tr\lambda_k D_k^2 .
+\end{equation}
+Then for $F\ge1$, $l=\log(1/\eta)$ and
+$m=\lceil(F+\log 8)/l\rceil$, one has
+\begin{equation}\label{eq:qvarn}
+ n\ge C(1+F)m(1+K)^{2m}
+                       \quad\Longrightarrow\quad g_n\le e^{-F}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $h=h(\lambda_j,Z_j)$. The norm induced by
+$\tr\lambda_k D_k^2$ contracts in the backwards direction
+for either unital pullback by Schwarz, using the appropriate
+marginal for the second map. Thus
+\[
+  (\tr\lambda_k D_k^2)^{1/2}\le(1+K)^{j-k}\sqrt h.
+\]
+Expand
+$\tr Z_k D_k=\tr Z'_k J_k+\tr Z_{k-1}D_{k-1}$.
+Since $h(\lambda'_k,Z'_k)\le 2(a_i-a_j)$ on the entire interval
+and $\|Z_i\|_1\le\tr\lambda_i\le1$, summing yields
+\[
+  h\le\sqrt{2(a_i-a_j)h}\,[(1+K)^{j-i}-1]
+                       +\eta^{j-i}.
+\]
+On any interval of length $m$ where
+$r\le g_k\le2r$ and $r\ge e^{-F}$, we have $h\ge r/2$.
+Thus $a_i-a_j\ge c r(1+K)^{-2m}$, using
+$\eta^m\le r/8$. The total drop of $a$ in the range is
+at most $2r$. Count disjoint intervals of length $m$ and
+sum over $O(1+F)$ dyadic ranges to conclude.
+\end{proof}
+
+With $F=O(E)$, bounded $K$ and $l=\Omega(E/\log E)$,
+the required number of steps is polynomial in $E$. For
+$l=\Omega(\log E)$ it is $\exp[O(E/\log E)]$.
+These are implications for the abstract composition problem.
+The diamond bound gives the first condition in \eqref{eq:qvar}
+by taking $J_k=\mathcal R_k^*D_k$. It gives only an additive
+$\eta\|D_k\|^2$ error for the second, which can dominate its
+right side. The hypotheses are imposed only along the indicated
+sequence of observables.

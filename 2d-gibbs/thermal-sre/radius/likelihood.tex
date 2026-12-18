@@ -1,0 +1,261 @@
+\section{A criterion using loss of relative entropy}
+\label{sec:likelihood}
+
+This section gives a second way to estimate the residual vectors
+of Section~\ref{sec:tangent}. It uses two separate relative
+entropy losses. In particular it avoids a simultaneous choice
+of the two weights in Lemma~\ref{lem:reweight}. The price is that
+the losses involve the continuing system as well as the two
+histories. We first prove a matrix approximation with different
+requirements on a matrix and on its adjoint. This distinction
+allows arbitrarily small eigenvalues.
+
+\subsection{A matrix approximation using one marginal}
+
+Let $\rho$ be a density on $S=S_0 S_1$, and $D=D^\dagger$
+a matrix with $\|D\|\le e^F$ and $\|D\sqrt\rho\|_2=1$.
+Write $M=D\rho D$ and use subscripts $0$ for reduction to $S_0$.
+Assume $M_0\preceq e^{2F}\rho_0$ and put
+\[
+     d=D_{\rm rel}(M\Vert\rho)-D_{\rm rel}(M_0\Vert\rho_0),
+\]
+where $D_{\rm rel}$ is quantum relative entropy. Take $F$ larger
+than a numerical constant.
+
+\begin{lemma}[Approximation from one side]\label{lem:rowapprox}
+For any fixed $0<\gamma<1/10$ there is a matrix
+$T=\sum_i Y_i C_i$ with $Y_i$ acting on $S_0$ only, such that
+\begin{align}
+ \sum_i\|\sqrt{\rho_0}Y_i\|_2\|C_i\|&\le C_\gamma\sqrt F ,
+                                                \label{eq:leftbudget}\\
+ \|(T-D)\sqrt\rho\|_2&\le\gamma+C_\gamma(1+\log F)\sqrt{F d},
+                                                \label{eq:leftaction}\\
+ \|(T^\dagger-D/2)\sqrt\rho\|_2&\le
+                  1/2+\gamma+C_\gamma(1+\log F)\sqrt{F d}. \label{eq:adjaction}
+\end{align}
+Here and below the lower threshold for $F$ can depend on $\gamma$.
+There is no dimension factor. An integral decomposition is equivalent
+to the finite sum in \eqref{eq:leftbudget}.
+\end{lemma}
+
+\begin{proof}
+We can assume $d<\infty$. Thus $M$ is supported on the support of
+$\rho$. Since $D$ is Hermitian we can replace it by its compression
+to this support without changing either action on $\sqrt\rho$.
+All inverses on supports are extended by zero.
+
+\paragraph{The resolvent estimate.}
+Let $X_\ell$ solve
+\[
+       \rho X_\ell+e^{-\ell} X_\ell M=e^{-\ell}M .
+\]
+In the left eigenbasis of $\rho$ and right eigenbasis of $M$
+its entries are those of the change-of-basis matrix multiplied by
+$h(\log(m/r)-\ell)$, where $r,m$ are the corresponding eigenvalues
+and $h(u)=e^u/(1+e^u)$. Use zero for zero $m$. Write $X^0_\ell$
+for the same matrix built on the marginal, extended by identity.
+Then
+\begin{equation}\label{eq:resloss}
+ \int_{\mathbb R}\big[
+  e^\ell\|\sqrt\rho(X_\ell-X^0_\ell)\|_2^2+
+        \|(X_\ell-X^0_\ell)\sqrt M\|_2^2\big]\,d\ell=d .
+\end{equation}
+Indeed this is the loss identity for $h_t$ in
+Section~\ref{sec:tangent}, with the adjoint optimizer,
+first density $M$, second density $\rho$, and $t=e^\ell$.
+It also follows by completing squares and integrating the
+spectral formula there. The same calculations apply at singular
+matrices by restriction to supports in the scalar sums.
+In particular
+\[
+     \int e^\ell\|\sqrt\rho X_\ell\|_2^2\,d\ell=1
+\]
+by integrating $e^\ell r m^2/(m+r e^\ell)^2$ separately.
+The marginal satisfies the identical bound.
+
+Take $P_\ell=(X_{\ell-1}-X_{\ell+1})/2$ and similarly $P^0_\ell$.
+Its multiplier is $f(u)=(h(u+1)-h(u-1))/2$, nonnegative, with
+integral one and exponential tails. In \eqref{eq:resloss} the
+same left side for $P_\ell$ is at most $C d$, by two translations.
+Also $\int e^\ell\|\sqrt{\rho_0}P_\ell^0\|_2^2\,d\ell\le C$.
+\paragraph{An asymmetric multiplier.}
+Choose a smooth function $g$ equal to one for $-B F\le u\le b$,
+zero for $u\notin[-B F-1,b+1]$, with values in $[0,1]$ and
+fixed translated transition profiles. Here $b,B$ are sufficiently
+large fixed numbers depending on $\gamma$. Let
+$D\sqrt\rho=\sqrt M V$ be the polar decomposition, with $V$ a
+partial isometry. In the eigenbases of $M,\rho$ form $C_\ell$
+by multiplying the matrix entries of $V$ by
+\[
+      e^{-\ell/2}\sqrt{m/r}\,
+              g(\log(m/r)-\ell).
+\]
+We use zero on either kernel. The norm is at most $C_b$,
+because the function $u\mapsto e^{u/2}g(u)$ has integrable
+Fourier transform. Indeed it and its first two derivatives
+are integrable, and the Fourier representation only uses
+unitary multipliers on the two supports.
+Set
+\[
+      T_*=\int_{\mathbb R} e^{\ell/2}P_\ell C_\ell\,d\ell .
+\]
+Write $k(x)=\int f(u)g(u+x)\,du$. In the eigenbasis of $\rho$
+we have the exact formula
+\begin{equation}\label{eq:lowertri}
+           (T_*)_{ij}=k(\log(r_i/r_j))D_{ij}.
+\end{equation}
+In fact the multiplier after integration is independent of the
+intermediate eigenvalue $m$ of $M$. The unsmoothed product is
+$\sqrt M V\rho^{-1/2}=D$ on the support. The matrix entries
+are absolutely integrable, by the same scalar formula with
+absolute values before the finite sum.
+
+As $0\le k\le1$, this gives
+$\|(T_*^\dagger-D/2)\sqrt\rho\|_2\le 1/2$.
+In the direct action the terms with $r_i/r_j>e^{b/2}$
+have total squared weight at most $e^{-b/2}$, since
+$\sum_{ij} r_i|D_{ij}|^2=1$ by self-adjointness.
+For $-B F/2\le \log(r_i/r_j)\le b/2$ we have
+$1-k\le C(e^{-b/2}+e^{-B F/2})$. The remaining very low
+ratios can be handled as follows. In the spectral overlap law
+with weights $m|\langle r_i|m\rangle|^2$ let $v=\log(m/r_i)$.
+Then $\E v=D_{\rm rel}(M\Vert\rho)\le 2F+d$, and
+$\E e^{-v}\le1$. Hence $\Pr(v>B F/4)\le 4(2F+d+1)/(B F)$.
+Set these high-ratio entries of $\sqrt M$ to zero in the
+mixed bases. The remaining matrix is $\sqrt\rho C$ with
+$\|C\|$ controlled if we use a smooth cutoff. More precisely
+use the multiplier $h(B F/4-v)$, whose difference from one
+has squared cost $O((2F+d+1)/(BF)+e^{-B F/4})$ by splitting
+at $v=B F/8$. The norm of $C$ is at most $C' e^{BF/8}$
+by the integrable Fourier transform of
+$e^{u/2}/(1+e^u)$. On multiplying by $V$ the cost does not
+increase. In entries with $r_i/r_j<e^{-B F/2}$, the squared
+norm of $\sqrt\rho C V$ is at most
+$e^{-BF/2}\sum_{ij}r_j |(C V)_{ij}|^2\le C''e^{-BF/4}$.
+Consequently $\|(T_*-D)\sqrt\rho\|_2\le\gamma/3+C\sqrt{d/F}$
+by increasing $b,B$ and the threshold for $F$.
+
+\paragraph{Moving to the smaller algebra.}
+Use
+\[
+        T=\int_{-(B+8)F}^{(B+8)F} e^{\ell/2} P_\ell^0 C_\ell\,d\ell .
+\]
+The budget follows by Cauchy--Schwarz and the integrated
+bound on $\sqrt{\rho_0}P_\ell^0$. A finite sum with this budget
+is possible by finite-dimensional convexity, or by a limit
+of Riemann sums and compactness after restriction of the
+$Y_i$ to the support of $\rho_0$ on the left.
+On any interval of length $l$, replacement of $P_\ell$ by
+$P_\ell^0$ costs at most $C_b\sqrt{l d}$ in the adjoint action
+by the first term of \eqref{eq:resloss}. For the direct action
+observe that $e^{\ell/2} C_\ell\sqrt\rho=\sqrt M V_\ell$,
+where $V_\ell$ uses just the multiplier $g(\log(m/r)-\ell)$.
+
+This multiplier has norm at most $C_\gamma(1+\log F)$.
+Use the Fourier estimate from the bounds $O_\gamma(F)$,
+$O_\gamma(1)$ and $O_\gamma(1)$ for the integrals of the
+function's absolute value and those of its first two derivatives.
+At frequency $v$ take the minimum of the resulting bounds
+$C_\gamma\min(F,1/|v|,1/v^2)$. The second term of
+\eqref{eq:resloss} and Cauchy--Schwarz now give a cost
+$C_\gamma(1+\log F)\sqrt{l d}$.
+
+For $\ell<-(B+8)F$ use the uniform norm bounds on $C_\ell$
+and $P_\ell$ (for the latter use the integrable Fourier
+transform of $f$). For $\ell>(B+8)F$ one also has
+\[
+ \|C_\ell\|\le C_\gamma(1+\log F)e^{F-\ell/2},\qquad
+ \|V_\ell\|\le C_\gamma e^{F+B F/2-\ell/2}.
+\]
+Indeed instead of $V$ use $D$ in the mixed bases, and multiply
+its entries by $e^{-\ell/2}g(u)$ and
+$e^{-\ell/2}e^{-u/2}g(u)$, respectively,
+$u=\log(m/r)-\ell$. This uses the support choice for $D$.
+For the latter multiplier the Fourier integral bound costs
+$O_\gamma(e^{B F/2})$ before the scalar.
+Consequently the tails in the direct action have norm at most
+$C_\gamma e^{-2F}$ by the bound on $P_\ell$ and the formula
+using $V_\ell$. For the adjoint action in the positive tail
+use the bound on $C_\ell$ with Cauchy--Schwarz and
+$\int e^\ell\|\sqrt\rho P_\ell\|_2^2\,d\ell\le C$.
+This too costs at most $C_\gamma e^{-2F}$. This proves
+\eqref{eq:leftaction} and \eqref{eq:adjaction}.
+\end{proof}
+
+\subsection{A condition forced by slow reduction of the vectors}
+
+Use the notation of Lemma~\ref{lem:reweight} for a single step.
+Normalize $w$ to be a unit vector, and use
+$w=D_{GT}\psi=iK_{BT}\psi$, with $D,K$ Hermitian and norms at
+most $e^F$. For a subsystem $R$ put
+\[
+   l(R)=D_{\rm rel}(\lambda_R(w)\Vert\lambda_R(\psi)).
+\]
+The two representations give $l(G_0),l(B_0)\le2F$ by
+positive order. The other two relative entropies may be infinite.
+
+\begin{proposition}\label{prop:likestep}
+There is a numerical $c>0$ such that for all sufficiently
+large $F$ at least one of the following holds:
+\begin{align*}
+ \|w-VV^\dagger w\| &\ge c,\\
+ F\sqrt{\eta}&\ge c,\\
+ l(GT)-l(G_0)+l(BT)-l(B_0)&\ge
+                      c/[F(1+\log F)^2].
+\end{align*}
+\end{proposition}
+\begin{proof}
+Use the two common-output isometries $A_1,A_2$ in the proof of
+Lemma~\ref{lem:reweight}. Denote
+$\phi=A_1\psi$, $\chi=A_2\psi$, $u=A_1 w$, $v=A_2 w$.
+The actions leave $GT_1$ and $BT_2$ respectively untouched,
+and on these disjoint registers $u=D\phi$, $v=iK\chi$.
+If the first two alternatives fail, $\|u-v\|\le C\sqrt\eta+2c$.
+For every matrix $Y$ on the old registers, including joint
+matrices, $\|Y(\phi-\chi)\|\le C\sqrt\eta\,\|Y\psi\|$,
+since $A_1 V,A_2 V$ act on the input of this step alone.
+
+Suppose the last alternative also fails. Apply
+Lemma~\ref{lem:rowapprox} on $G T_1$ and $B T_2$ with their
+respective old subsystems $G_0,B_0$, and with $\gamma=10^{-3}$.
+Call the results $P=\sum Y_i C_i$ and $Q=\sum Z_j H_j$,
+respectively. For sufficiently small $c$,
+\[
+ \|P\phi-u\|,\ \|iQ\chi-v\|\le 0.01,\qquad
+ \|P^\dagger\phi-u/2\|,\ \|i Q^\dagger\chi-v/2\|\le0.51 .
+\]
+Therefore $\Re\langle P\phi,iQ\chi\rangle\ge0.9$.
+Because $P,Q$ act on disjoint systems, we also have
+\[
+ \left|\Re\langle P\phi,iQ\chi\rangle+
+            \Re\langle P^\dagger\phi,iQ^\dagger\chi\rangle\right|
+                    \le C_\gamma\sqrt\eta\,F .
+\]
+Indeed in the first inner product replacing $\phi,\chi$
+by $\chi,\phi$, respectively, gives minus the second real
+part by adjunction. In making this replacement use
+\[
+   |\langle P a,Q b\rangle|
+       \le \sum_{ij}\|C_i\|\|H_j\|
+                  \|Z_j^\dagger a\|\,\|Y_i^\dagger b\| .
+\]
+This follows by moving each old factor past the other
+system. For a difference vector the corresponding norm has
+an extra factor $C\sqrt\eta$, so \eqref{eq:leftbudget}
+gives the assertion.
+
+The second real part is at least $-0.6$. In fact its two
+vectors are within $0.51$ of $u/2,v/2$ respectively, and
+$\Re\langle u,v\rangle\ge0.99$ for small $c$.
+Expanding the product gives the bound. This is a contradiction
+on decreasing $c$ for the last time.
+\end{proof}
+
+This criterion has a different limitation from the earlier
+sufficient conditions. If many successive backward vectors
+lose very little norm, it forces a lower bound on the extra
+relative entropy seen on adding the continuing register to the
+histories, unless the approximation in \eqref{eq:qcomphyp}
+is itself too weak. The divergence increments on the two
+histories alone telescope for a common pair of states. The two
+terms with $T$ above do not have this property.

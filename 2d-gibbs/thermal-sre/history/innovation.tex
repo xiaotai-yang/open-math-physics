@@ -1,0 +1,139 @@
+\section{A sum over cuts for the backward vector}
+\label{sec:innovation}
+
+Use a unit forward vector $\psi_j$ and backward vectors
+$w_j=V_{j:n}^\dagger w_n$ as in \eqref{eq:backv}.
+For this section it suffices that $w_n=D_n\psi_n$ with
+$D_n$ Hermitian on $G_nT_n$ and
+$w_n\perp\mathcal H_{G_n}(\psi_n)$ over the reals.
+No bound on $\|D_n\|$ is needed for the first two results.
+Define
+\[
+  Z_j=\tr_{B_j}\ket{w_j}\bra{\psi_j},\qquad
+  S_j=\tfrac12(Z_j+Z_j^\dagger),\qquad
+  z_j=\|Z_j\|_1 .
+\]
+Here $z_j$ concerns the backward vector, independently of
+the notation for binary tests in Section~\ref{sec:binarylift}.
+We have $\tr_{T_j}S_j=0$, since the orthogonality pulls back
+to every earlier history. For $W\succeq0$ on $G_i$, $i\le k$, write
+\begin{align*}
+ P_i(W)&=\tr_{\overline{B_i}}\proj{W^{1/2}\psi_k}, &
+ M_i^k(W)&=\tr_{\overline{B_i}}\proj{W^{1/2}w_k},\\
+ F_i^k(W)&=f(P_i(W),M_i^k(W)), &
+ F_i^k&=F_i^k(\one).
+\end{align*}
+The bar denotes all registers except the indicated ones.
+The first marginal is independent of $k$. Polar decomposition
+gives $F_i^i=z_i$. The distinction between this diagonal
+quantity and $F_i^k$ for $k>i$ is important.
+
+\begin{theorem}\label{thm:cutsum}
+If each step from $i$ to $k$ has testing bound $\kappa<1$
+as in Section~\ref{sec:binarylift}, then for every $W\succeq0$
+on $G_i$ one has
+\begin{equation}\label{eq:cutsum}
+ \sum_{j=i}^k\|W^{1/2} S_j W^{1/2}\|_1^2
+                  \le \frac{4 F_i^k(W)^2}{(1-\kappa)^2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put $r_i=w_i$, $r_j=w_j-V_{j-1:j}w_{j-1}$ for $j>i$ and
+\[
+       N_j=\tr_{\overline{B_i}}\proj{W^{1/2}r_j},\qquad
+       b_j=f(P_i(W),N_j).
+\]
+Then $M_i^k(W)=\sum_{j=i}^k N_j$. Indeed $w_k$ is the sum of
+the propagated $r_j$. Each new $r_j$ is orthogonal to the
+whole image of $V_{j-1:j}$, and this image is invariant under
+$W$ and every operator on $B_i$. All cross terms therefore
+vanish after the indicated partial trace.
+For positive $P,N$ the variational formula in the proof of
+Theorem~\ref{thm:duality}, optimizing a common scalar, gives
+\[
+             f(P,N)^2=\inf_{U>0}(\tr P U)(\tr N U^{-1}).
+\]
+This is superadditive in $N$, so $\sum_j b_j^2\le F_i^k(W)^2$.
+
+Write $s_j=\|W^{1/2} S_j W^{1/2}\|_1$. Propagating
+$W^{1/2} S_{j-1} W^{1/2}$ through the channel retaining
+$E_j T_j$ gives $W^{1/2} S_j W^{1/2}$ less the Hermitian
+part of $W^{1/2}(\tr_{B_j}\ket{r_j}\bra{\psi_j})W^{1/2}$.
+The latter cross operator, even before taking its Hermitian
+part, has trace norm at most $b_j$ by polar decomposition
+and monotonicity of fidelity from $B_j$ to $B_i$.
+The propagated term can have a nonzero marginal on $G_j$.
+To use the testing bound without paying for this marginal,
+one must account for its cancellation. In fact the test
+on the propagated term has gap at most $\kappa s_{j-1}$,
+and its history marginal has trace norm at most $b_j$
+since $\tr_{T_j}S_j=0$. This gives
+\[
+               s_i\le b_i,\qquad s_j\le\kappa s_{j-1}+2b_j .
+\]
+Summing the geometric convolution in $\ell^2$ gives the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:cutsum}
+The same hypotheses give
+\begin{equation}\label{eq:cutlog}
+   \sum_{j=i}^k
+     \frac{z_j^2}{1+\log(\|w_j\|/z_j)}
+           \le \frac{C (F_i^k)^2}{(1-\kappa)^2},
+\end{equation}
+with zero summands for $z_j=0$.
+\end{corollary}
+
+\begin{proof}
+Compression gives $w_j=D_j\psi_j$ with $D_j$ Hermitian
+on $G_j T_j$, so $w_j\in\mathcal H_{G_jT_j}(\psi_j)$.
+Choose a contraction $A$ there such that
+$z_j=\Re\langle w_j,A\psi_j\rangle$. The real projection
+of $A\psi_j$ onto this subspace has the same pairing.
+For $z_j>0$ use Proposition~\ref{prop:hermitianapprox}
+with $\epsilon=z_j/(3\|w_j\|)$ to obtain a Hermitian $H$
+with
+\[
+  2z_j/3\le\Re\langle w_j,H\psi_j\rangle=\tr H S_j,\qquad
+  \|H\|\le C\sqrt{1+\log(\|w_j\|/z_j)}.
+\]
+Use \eqref{eq:cutsum} with $W=\one$.
+\end{proof}
+
+The result also holds with the histories interchanged
+and $w$ replaced by $-i w$ for the vectors in \eqref{eq:backv}.
+Here is a quantitative restriction on slowly changing sequences.
+
+\begin{corollary}\label{cor:largeratio}
+Suppose $\kappa\le1/2$, $\|D_k\|\le e^F$, $F\ge2$, and
+$1/2\le\|w_i\|\le\|w_k\|\le1$. For every $K\ge1$,
+\[
+       \#\{j\in[i,k]:F_j^k\le K z_j\}
+                  \le C K^2 F^2.
+\]
+More precisely, one has
+\[
+       \sum_{j=i}^k (z_j/F_j^k)^2 \le C F^2.
+\]
+\end{corollary}
+\begin{proof}
+The compressed representatives satisfy $\|D_j\|\le e^F$,
+so $z_j\ge\tr D_j S_j/e^F=\|w_j\|^2/e^F\ge e^{-F}/4$.
+Set $a_j=\sum_{l=j}^k z_l^2$. By \eqref{eq:cutlog} on $[j,k]$,
+$a_j\le C F(F_j^k)^2$. Thus
+\[
+    \sum_{j=i}^{k-1}(z_j/F_j^k)^2
+       \le C F\sum_{j=i}^{k-1}(1-a_{j+1}/a_j)
+       \le C F\log(a_i/a_k).
+\]
+Use $a_i\le C F(F_i^k)^2\le C F$, $a_k\ge e^{-2F}/16$ and add the final term.
+\end{proof}
+
+For a fixed starting cut $j$, the two fidelities compare
+the same forward marginal to two different backward marginals.
+They differ by adding the positive contributions from all
+subsequent orthogonal increments. Corollary~\ref{cor:largeratio}
+requires the ratio to be large at most cuts of a long sequence
+with these bounds. The norm of the total increment can be small
+while its contribution relative to $z_j$ is large.
+The estimate alone does not control that ratio from above.

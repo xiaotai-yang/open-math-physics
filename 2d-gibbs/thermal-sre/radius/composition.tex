@@ -1,0 +1,185 @@
+\section{When the conditioning systems are quantum}\label{sec:quantcomp}
+
+We give a weaker composition estimate that allows quantum
+conditioning. The result is dimension free for binary testing
+and costs only a logarithm of the reference dimension for
+conditional information. It is useful to distinguish the two
+estimates because an additive error on each constituent channel
+would not even imply convergence here.
+
+Let $V_j:T_{j-1}\to D_j E_j T_j$ be isometries. The systems
+$D_j$ are retained, $E_j$ discarded, and $T_j$ is the only input
+to the next step. A classical output can be copied into both
+$D_j$ and $E_j$. Write $B_j=B_0 D_1\cdots D_j$ with $B_0$ any
+spectator. Write $\Phi_j$ for the complementary output obtained
+by tracing out $D_j$, so $\Phi_j$ outputs $E_j T_j$.
+Suppose there are channels $\mathcal R_j:E_j\to E_j T_j$ with
+\begin{equation}\label{eq:qcomphyp}
+   \|\Phi_j-\mathcal R_j\tr_{T_j}\Phi_j\|_\diamond\le\eta<1 .
+\end{equation}
+A sufficient condition is $I(R:T_j\mid D_j)\le u$ on every
+purified input with reference $R$, with $2\sqrt u<1$. Indeed
+by purity the same estimate holds with $E_j$ conditioning.
+Recovery \cite{FR} gives trace norm error at most $2\sqrt u$
+for that input. Apply the flag concavity and minimax argument
+of Lemma~\ref{lem:minimax} to the compact convex family of
+recovery channels, giving \eqref{eq:qcomphyp}. This requires
+one fixed isometry per step.
+
+\begin{lemma}[Two nested testing problems]\label{lem:qcomp}
+For a Hermitian $X_0$ on $B_0 T_0$ with $\|X_0\|_1\le1$ let
+$X_j$ evolve under $V_j$ with $E_j$ traced out. Set
+\[
+ a_j=\|X_j\|_1,\qquad b_j=\|\tr_{T_j}X_j\|_1,
+ \qquad g_j=a_j-b_j .
+\]
+Under \eqref{eq:qcomphyp}, for $i<j$,
+\begin{equation}\label{eq:qcompstep}
+ g_j\le\eta^{j-i}\sqrt{2g_i}
+                 +\frac{\sqrt{2(a_i-a_j)}}{1-\eta}.
+\end{equation}
+In particular $g_n\le C\log(n+2)/(n(1-\eta)^3)$ for $n\ge1$.
+\end{lemma}
+\begin{proof}
+The $a_j$ decrease, the $b_j$ increase and $0\le g_j\le1$.
+At time $i$ take the positive and negative parts of $X_i$,
+and purify them to possibly unnormalized vectors $p_i,q_i$ using a
+common auxiliary space $F$. Propagate both vectors by all subsequent
+isometries without taking partial traces. For $k\ge i$ define
+\[
+ Z_k=\tr_{B_k}\ket{p_k}\bra{q_k}
+       \quad\text{on }F E_{i+1}\cdots E_k T_k,
+       \qquad f_k=\|Z_k\|_1 .
+\]
+By Uhlmann's characterization, $f_k$ is the root fidelity of
+the two reductions on $B_k$, and $\|\tr_{T_k}Z_k\|_1$ is the
+root fidelity of the reductions on $B_k T_k$. For positives
+$P,Q$ of total trace $a$, their root fidelity $F$ satisfies
+\[
+  a-\|P-Q\|_1\le 2F\le\sqrt{a^2-\|P-Q\|_1^2}.
+\]
+The first inequality follows from the trace square root inequality,
+the second by comparing purifications. In both applications
+$a=a_i\le1$. Thus
+\[
+ g_j\le a_i-b_j\le2f_j,\qquad
+ 2f_i\le\sqrt{2g_i},\qquad
+ 2\|\tr_{T_k}Z_k\|_1\le\sqrt{2(a_i-a_k)} .
+\]
+But $Z_k=(\id\otimes\Phi_k)(Z_{k-1})$. Apply
+\eqref{eq:qcomphyp} and trace norm contraction to obtain
+$f_k\le\eta f_{k-1}+\|\tr_{T_k}Z_k\|_1$.
+These trace norms are on possibly non-Hermitian matrices, as
+permitted by the diamond norm, or by adjoining a two-dimensional
+flag and using off-diagonal blocks. Iteration proves
+\eqref{eq:qcompstep}.
+
+For $0<r\le1$ consider the contiguous set of times with
+$r\le g_j\le2r$. Every interval within it of length
+$l=\lceil\log(4/\sqrt r)/(1-\eta)\rceil$ loses
+at least $(1-\eta)^2 r^2/8$ in $a_j$.
+The total loss there is at most $2r$ since $b_j$ increases.
+Partition into intervals of length $l$ and a remainder.
+If $g_n>0$, sum the resulting bounds over $r=2^k g_n\le1$,
+$k\ge0$. This gives
+$n\le C(1-\eta)^{-3}g_n^{-1}\log(4/g_n)$.
+For $g_n\ge1/n$ use $\log(4/g_n)\le\log(4n)$, proving the claim
+in all cases.
+\end{proof}
+
+\begin{corollary}\label{cor:qcomp}
+For any input on $A B_0 T_0$ under the same hypotheses,
+\[
+ I(A:T_n\mid B_n)\le
+     \frac{C\log(\dim A)\log^2(n+2)}{n(1-\eta)^3}.
+\]
+\end{corollary}
+\begin{proof}
+Take first $A$ of dimension two. Use the state $P$ on $A B_0 T_0$
+and $Q=\one_A/2\otimes P_{B_0 T_0}$, so $P\preceq4Q$ by
+pinching. Write $P_n,Q_n$ for their evolutions and $P_n',Q_n'$
+for the reductions dropping $T_n$. Then the left side is
+$D(P_n\|Q_n)-D(P_n'\|Q_n')$. Use the integral formula
+\cite{Frenkel}
+\[
+ D(U\|W)=\int_1^\infty
+   \big[t^{-1}\tr(U-tW)_+ + t^{-2}\tr(W-tU)_+\big]\,dt .
+\]
+For each difference of positive-part traces apply
+Lemma~\ref{lem:qcomp} with $A$ included in the spectator and
+$X_0=(P-tQ)/(1+t)$ or $(Q-tP)/(1+t)$. Because traces are
+preserved each difference is bounded by
+$C(1+t)\log(n+2)/(n(1-\eta)^3)$. The first integrand vanishes
+above $4$. For the second, use this estimate up to $n+1$ and
+the bound $t^{-2}$ thereafter. This proves the claim for a qubit.
+Embed a larger $A$ isometrically into $\lceil\log_2\dim A\rceil$
+qubits and apply the chain rule, including earlier qubits in the
+spectator.
+\end{proof}
+
+The polynomial bound still falls short of the exponential or
+stretched exponential decay that would permit a polylogarithmic
+number of these steps at inverse polynomial global error.
+
+\subsection{A sufficient condition for exponential composition}
+
+A stronger hypothesis giving exponential decay uses the order of
+positive maps on just one of the two complementary outputs. The
+success probability may tend to zero. The decomposition in the
+next proof is only for computing information and requires no
+accessible success flag in the circuit.
+
+\begin{lemma}[Comparison with a channel on the emitted output]
+\label{lem:component}
+Use the isometries at the start of Section~\ref{sec:quantcomp}.
+Suppose there is a channel $S_j:T_{j-1}\to E_j T_j$ and
+$0<p_j\le1$ such that $\Phi_j-p_j S_j$ is completely positive.
+Suppose that on every input on $A G T_{j-1}$,
+\begin{equation}\label{eq:emitted}
+ I(A:G E_j T_j)_{S_j}
+       \le I(A:G E_j)_{\tr_{T_j}\Phi_j}+u_j ,
+\end{equation}
+where $G$ is an arbitrary untouched register. For any input on
+$A B_0 T_0$, writing $x_j=I(A:T_j\mid B_j)$, we have
+\[
+                 x_j\le(1-p_j)x_{j-1}+p_j u_j .
+\]
+It suffices for \eqref{eq:emitted} to hold on one input, namely
+the marginal on $A G T_{j-1}$ of the purification at that step
+with $G$ including all previously discarded systems.
+\end{lemma}
+\begin{proof}
+Use that purification. By duality of conditional information
+\[
+ x_{j-1}=I(A:T_{j-1}\mid G),\qquad
+ x_j=I(A:T_j\mid G E_j).
+\]
+Reveal the classical choice in the convex combination
+$\Phi_j=p_j S_j+(1-p_j)W_j$ when bounding $I(A:G E_j T_j)$
+from above. The residual $W_j$ is a channel if $p_j<1$ since
+the two specified maps preserve trace. The choice is independent
+of the reference, and the information for $W_j$ is at most
+$I(A:G T_{j-1})$. Subtract $I(A:G E_j)$ for the actual output
+without revealing any choice in this subtracted term.
+Use \eqref{eq:emitted} and $I(A:G E_j)\ge I(A:G)$.
+\end{proof}
+
+One example with $u_j=0$ is $S_j=\mathcal R_j\tr_{T_j}\Phi_j$
+for any channel $\mathcal R_j$. A different sufficient condition
+is a component $S_j$ independent of its input. By interchanging
+the two outputs in the lemma one may use a component comparison
+on either side, even varying the choice with the step. A diamond
+perturbation $\delta$ of an example in \eqref{eq:emitted} costs at
+most $C\delta\log(\dim A)+C\sqrt{\delta}$ there by conditional
+entropy continuity. Alternatively, an approximation of the actual channel by an
+exact mixture in diamond norm costs the same order of error
+in the recurrence by applying continuity before the mixture estimate.
+
+For instance if $p_j\ge E^{-b}$ and $u_j\le e^{-aE}$ for all
+$j$, then $\lceil(a+1)E^{1+b}\rceil$ steps suffice for
+$x_j\le2e^{-aE}$ whenever $2\log(\dim A)\le e^E$.
+This specifies one way to obtain the required rate. Diamond
+closeness in \eqref{eq:qcomphyp} alone gives no lower bound in
+the positive map order against a prescribed recovery. Even two
+distinct constant pure-output channels may be arbitrarily close
+and admit no positive comparison in that direction.

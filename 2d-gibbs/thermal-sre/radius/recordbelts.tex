@@ -1,0 +1,224 @@
+\section{Conditioning on measurements between vacant squares}
+\label{sec:recordbelts}
+
+We prove exponential decay in the number of mesh spacings
+when all physical spins of the separator are kept. The
+conditioning system may also include the outputs of arbitrary
+operations on the available pieces of the copy, even when
+they cross the direction in which the information is being
+estimated. The argument requires no quantum channel
+composition conjecture. The use of the full physical separator
+will be important.
+
+\subsection{Geometry and the claim}
+
+Start with a rectangular mesh on the torus, with spacings
+in $[u,2u]$ where $u\gg E$, $u=o(L)$. We will use
+$u=\lceil e^{D s}\rceil$. Move its vertices by $o(u)$ and
+interpolate bilinearly, with the conventions of
+Section~\ref{sec:crossed}. In particular the sides of each
+deformed rectangle are polygonal lines with vertices at
+the displaced mesh vertices. Use the maximum-coordinate
+distance in mesh indices when counting layers of tiles.
+Each side of the torus has an even number of mesh intervals.
+Reserve alternate lines of each orientation. A tile in
+this section is one deformed rectangle between consecutive
+reserved lines in both directions. Thus its sides have
+lengths comparable to $u$.
+
+Take vacant squares of radius $w=\lceil A_0 s\rceil$ at all
+vertices of the original mesh after displacement, as in
+Section~\ref{sec:patches}, including vertices on the
+reserved lines. Work with the vector $\Phi_F$ for the
+Hamiltonian with these sites independent, with separated
+filters as in Lemma~\ref{lem:movefilters}. Suppose their
+distances from each other and from every mesh line, divided
+by $E$, tend uniformly to infinity. The displacements
+and filters from the trial lists of Section~\ref{sec:ports}
+with diagonal displacements as in Section~\ref{sec:crossed}
+have this property. Indeed the first success is at
+diagonal distance at least $\exp(Ds/4)$ in each coordinate
+from every preceding candidate on its list, with the
+spacing rounded up. The angles with the incident edges
+are bounded away from zero, and all other edges are at
+distance $\Omega(u)$. Use $D$ sufficiently large for the
+chosen $A_0$.
+
+On each tile take an arbitrary channel on any of its
+\emph{copy} sites outside the following protected sets.
+For each bounding mesh segment, writing $z$ for distance
+to its nearer endpoint, protect the occupied points at
+distance less than $\lambda(w+z)$ from the segment,
+with a small fixed $0<\lambda<1/100$. Protect also all
+vacant sites. Only segments of the reserved lines have
+to be protected. Different tiles use product channels,
+with an arbitrary selection of their outputs to be kept.
+In particular the retained outputs, denoted by $h$, need
+not be classical. All statements allow fixing an independent
+initial choice of these channels, or including such choices
+in the records. Individual measurements on the tapered
+neighborhoods along the nonreserved lines in
+Section~\ref{sec:crossed} obey this restriction with
+sufficiently small aperture. This follows from the fixed
+lower bound on angles at a shared vertex, the removal of
+its square and the $\Omega(u)$ spacing away from shared
+vertices.
+
+\begin{theorem}\label{thm:recordbelt}
+Fix $M>0$ and use the preceding construction, with $A_0$
+sufficiently large and the reference precision chosen last.
+There is an integer $m=O_M(1+E/s)$ with the following property.
+Take two nested rectangles of tiles such that the band
+between them has at least $m$ tile layers on all four sides.
+Use rectangles contained in a box of side $L/2$, with
+coordinates taken before deformation. Either orientation
+of passage across the band is allowed. Let $S$ be the
+initial region and $S'$ the smaller region that remains
+after passage. Thus $S\setminus S'$ consists of the band
+tiles, denoted by $B$. In the outward orientation $S,S'$
+are the complements of the smaller and the larger rectangles,
+respectively. Use the input space $\mathcal K_F(S)$ and
+keep $\bip{S'}$, all the physical $B$ and the specified
+$h$ on $B$. For any input with reference $A$ and arbitrary
+old history $H$,
+\begin{equation}\label{eq:recordbelt}
+ I(A:\bip{S'}\mid H B h)\le
+                  e^{-M E} I(A:\mathcal K_F(S)\mid H).
+\end{equation}
+If the width is at least $l m$ layers, the factor can be
+replaced by $e^{-l M E}$. In particular this is a
+multiplicative estimate uniform in the reference dimension.
+\end{theorem}
+
+\begin{proof}
+Set $x=I(A:\mathcal K_F(S)\mid H)$. We repeatedly use the
+following two rules. Any registers obtained from the
+outside of a subregion of $S$ may be added to the history
+for its input, at charge at most $x$, by \eqref{eq:localcharge}.
+After a bound has been obtained, any subsystem of the
+second end, including outputs of a channel on that end,
+may be moved to the conditioner by the chain rule. The
+first rule also uses nesting of the supports of the single
+fixed vector $\Phi_F$.
+
+\paragraph{A screen around one tile.}
+Take $n=\lceil(M+6)E/s\rceil$. Suppose that the square of
+tiles of index radius $n+2$ about tile $i$ lies in the
+physical band. Retain all physical spins in this square
+and any prescribed tile outputs. For the estimate below
+exclude the output $h_i$ under test from the conditioner.
+Apply Theorem~\ref{thm:filteredbelt} with $a=1$ to the
+$n$ nested boundaries of the squares of radii
+$1,\ldots,n$. Use the mesh vertices on each as the
+exceptional points in \eqref{eq:longwidth}. These
+boundaries have $O(n)$ segments and satisfy the local
+count condition uniformly since $u/E\to\infty$.
+The narrow belts avoid all copy operations. In detail,
+if $y$ is a closest point on one of their segments,
+the endpoints of that segment are among the exceptional
+points. Hence the required width there is bounded by
+$K_0s+\eta z$, with $z$ evaluated at the tested site.
+Allow for fine rounding by increasing $K_0$ in this
+comparison. Take $\eta<\lambda/10$ and then
+$A_0>10K_0/\lambda$. The claimed containment follows.
+The estimates also apply with the independent vacant
+sites assigned to the band as needed. The successive
+belts are disjoint by their maximum width $K_1 E=o(u)$.
+
+Each tile operation lies in its entirety between successive
+belts or beyond the two ends. Indeed it lies in one tile
+and avoids both sides of each protected boundary.
+Emit its required output in that gap, together with the
+physical spins there, and discard the unused systems.
+Such a step cannot increase the remaining conditional
+information. Starting from the outside, the $n$ actual
+belt steps therefore give a factor $e^{-n s}$.
+In particular let $h_{\cal J}$ denote the outputs of any
+subset of other band tiles. Let $R$ be either the whole
+paired end $\bip{S'}$ or a trivial register. Then
+\begin{equation}\label{eq:oneoutput}
+              I(A:h_i\mid H B h_{\cal J} R)\le e^{-n s}x .
+\end{equation}
+To see the endpoint conventions, perform the indicated
+operations outside the outer belt before starting, putting
+their outputs and the physical sites there into the
+history. The paired end is also outside that belt since
+the entire square about $i$ lies in the band. We can
+include $R$ in this initial history by \eqref{eq:localcharge}.
+From the final paired inside generate $h_i$
+and the remaining outputs, transferring all but $h_i$
+to the conditioner. The outside still untouched in $S$
+can be traced out. This proves \eqref{eq:oneoutput} for
+either orientation of the original band.
+
+\paragraph{The full band.}
+Use $m=8n+40$. Choose a rectangular boundary along
+reserved lines in the middle of the band, leaving at
+least $3n+10$ layers of band on both sides, also at the
+corners. For example offset the four sides of the
+inner rectangle outwards by $3n+12$ tile spacings.
+Let the middle tiles be those touching this boundary,
+including all corner contacts. Write $h_m$ for their
+outputs and $h_o$ for the others. On first forgetting
+$h_m$, there is a clean physical belt of width $K_1 E$
+on both sides of the boundary. It meets no operation
+for $h_o$. Here we do not use an exception at any vertex.
+The full-width estimate of Theorem~\ref{thm:filteredbelt}
+with exponent $M+3$ gives
+\[
+        I(A:\bip{S'}\mid H B h_o)\le e^{-(M+3)E}x .
+\]
+Indeed the initial registers on the entry side of that
+belt go into the old history, and we move all the required
+registers on the exit side into the conditioner after
+applying the bound. One can forget the middle outcomes
+before this calculation since the channels are trace
+preserving and act only on copies.
+
+Expand $I(A:\bip{S'}h_m\mid H B h_o)$ in both orders to get
+\begin{align*}
+ I(A:\bip{S'}\mid H B h_o h_m)
+   &= I(A:\bip{S'}\mid H B h_o)+ I(A:h_m\mid H B h_o\bip{S'})
+                            -I(A:h_m\mid H B h_o)\\
+   &\le e^{-(M+3)E}x+ I(A:h_m\mid H B h_o\bip{S'}).
+\end{align*}
+Expand the last term one tile at a time and apply
+\eqref{eq:oneoutput} with $R=\bip{S'}$. For each such
+tile the square in \eqref{eq:oneoutput} lies in the band,
+and all physical spins there are present. Applying that
+inequality at most $L^2$ times proves \eqref{eq:recordbelt}.
+For $l$ successive bands use the same estimate, including
+all previously emitted systems in $H$. The specified tile
+outputs never require access to two bands. This proves
+the last assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:recordfull}
+After the indicated measurements, let $X$ be inside one
+rectangle and $Z$ outside its enlargement by $l m$ tile
+spacings. If the measurements have classical outcomes $h$
+and $\xi_h$ denotes the conditional physical state, then
+\[
+       \E_h I(X:Z\mid (XZ)^c)_{\xi_h}\le
+                              4L^2\log(q)\,e^{-lME}.
+\]
+One may also retain the two paired ends in the input
+calculation before any processing there.
+\end{corollary}
+\begin{proof}
+Use the paired exterior as reference and the inward
+passage in the theorem. Its initial information is at
+most $4L^2\log q$. Generate all further outcomes and
+physical spins on each end separately, restrict to
+$X,Z$ and move the remaining required registers to
+the conditioner. Conditional information with the
+classical outcome included is the indicated mean.
+\end{proof}
+
+In particular one can obtain a rate $\exp(-c s r/u)$
+at site distance $r\ge C u E/s$ across the rectangular
+bands, increasing $C$ for any fixed polynomial prefactor.
+This conclusion uses the subdivision of measurements into
+separate tile operations. It also requires the physical
+band. For a grid marginal, tracing the face parts of that
+band can change the conditional information.

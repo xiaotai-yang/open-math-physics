@@ -1,0 +1,133 @@
+\section{A bound for binary tests}\label{sec:binary}
+
+The pointwise estimate gives a bound for all binary testing
+advantages, including tests with very unequal priors. We record
+the dependence on $u$ because the square root from converting
+information to trace norm can be costly.
+
+\begin{theorem}\label{thm:binary}
+Use the isometries and histories of Section~\ref{sec:quantcomp}.
+Suppose that each step has $\nu\le u<e^{-4}$ in the notation
+of Section~\ref{sec:twovectors}, with $u>0$.
+For any Hermitian $X_0$ on $B_0 T_0$ with $\|X_0\|_1\le1$
+propagate $X_i$ by the channels retaining $D$ and the next
+memory. Write
+\[
+   a_i=\|X_i\|_1,\qquad b_i=\|\tr_{T_i} X_i\|_1,\qquad g_i=a_i-b_i .
+\]
+Then for numerical $c,C>0$,
+\begin{equation}\label{eq:binary}
+        g_n\le C\left(e^{-cn}g_0+\frac{u}{n}
+                                 +\frac{u}{\log(1/u)}\right)
+                  \qquad (n\ge1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $i<j$ and take the positive and negative parts $P,Q$
+of $X_i$, respectively. We may take $a_i>0$.
+Purify these matrices by vectors $p,q$ and keep the
+purifying registers on the $G$ side. Give each side an
+additional two-dimensional label. At $i$ start the projection
+experiment with
+\[
+      \psi_i=\frac{\ket{00}p+\ket{11}q}{\sqrt{a_i}},
+\]
+using the flip of the $B$ label as $H$. The extra labels are
+used only in this experiment. At any subsequent time $k$,
+including $i$, let $P_k,Q_k$ be the propagated matrices on
+$B_k T_k$ without the labels, and put
+$P'_k=\tr_{T_k}P_k$, $Q'_k=\tr_{T_k}Q_k$.
+
+Here are details of the testing comparison. For positive $S,T$
+of total trace $a_i$ set
+\[
+   m(S,T)=\min_Y
+      \big(\|\sqrt S(\one-Y)\|_2^2+\|Y\sqrt T\|_2^2\big)
+     =\sum_{r,l}\frac{s_r t_l}{s_r+t_l}
+                 |\langle r,l\rangle|^2,
+\]
+with $r,l$ in the respective eigenbases and zero for $0/0$.
+The equality follows by minimizing each matrix entry.
+Lemma~\ref{lem:hidden} and its proof give
+\begin{align}
+ a_i\|v_k\|^2
+  &=4m(P'_k,Q'_k)-4m(P_k,Q_k).                    \label{eq:twotests}
+\end{align}
+Indeed, for projection onto $\mathcal H_{G_kT_k}$, minimize
+the squared norm after subtracting a skew operator on $B_k$.
+In the flip blocks the remaining two entries are $2Y$ and
+$2(\one-Y^\dagger)$ in the appropriate order, giving the
+first minimum. Projection onto $\mathcal H_{G_k}$ gives the
+second by including $T_k$ on the opposite side. Use nesting.
+
+If $d=a_i-\|S-T\|_1$, then
+\begin{equation}\label{eq:mcomp}
+                   d/2\le 4m(S,T)\le 2d.
+\end{equation}
+For the upper bound take the optimal projection for the
+binary test, with error $d/2$, in the minimum. We include
+a direct proof of the lower bound.
+
+Take purifications $s,t$ of $S,T$ on a common auxiliary
+system $U$. On a qubit and $U$, tracing out the system of
+$S,T$, let $\lambda$ be the block diagonal part and $Z$
+the off-diagonal part of the marginal of
+$\ket0s+\ket1t$. Thus $\lambda\pm Z\succeq0$.
+For $0\le v<1$ put $M_v=\lambda+v Z$ and solve
+$M_v D_v+D_v M_v=2Z$ on the support of $\lambda$.
+By the variational formula
+\[
+   \tr M_v D_v^2
+      =\max_{K=K^\dagger} (2\tr KZ-\tr M_v K^2)
+      \le\frac{4m(S,T)}{1-v}.
+\]
+Here $M_v\succeq(1-v)\lambda$, and the value at zero is
+$4m(S,T)$ by the same projection calculation as
+\eqref{eq:twotests}, or by evaluating the off-diagonal
+matrix elements in the Schmidt bases of $s,t$.
+Solve $\dot L_v=D_v L_v/2$, $L_0=\sqrt\lambda$.
+Uniqueness for the differential equation of $L_vL_v^\dagger$
+gives $L_vL_v^\dagger=M_v$. Hence the Hilbert--Schmidt
+distance of the limiting purification $L_1$ from $L_0$ is
+at most
+$\int_0^1 \sqrt{m(S,T)/(1-v)}\,dv=2\sqrt{m(S,T)}$.
+The column system of $L_0$ perfectly predicts its row
+label, by block diagonality. Use that test on the column
+system of $L_1$. The two wrong components have total
+squared norm at most $4m(S,T)$. Purifying isometries
+after padding identify $L_1$ with $\ket0s+\ket1t$.
+This gives a test for $S,T$ at the stated error, proving
+\eqref{eq:mcomp}.
+
+By \eqref{eq:twotests} and \eqref{eq:mcomp},
+\[
+  a_i\|v_i\|^2\le 2g_i,\qquad
+  a_i\|v_j\|^2\ge \tfrac12 g_j-\tfrac32(a_i-a_j).
+\]
+In particular apply Corollary~\ref{cor:pointwise} to
+$m=j-i$ steps. Since $b_j\ge b_i$, it gives
+\[
+ g_j\le \left(\tfrac34+C e^{-cm}\right)g_i+
+                    C u\left(\frac1m+\frac1{\log(1/u)}\right).
+\]
+Fix a numerical $m_0$ so that the coefficient is at most
+$\theta=7/8$ for $m\ge m_0$. Iterating with $m=m_0$
+through the first half of the sequence gives
+$g_{\lfloor n/2\rfloor}\le C e^{-c'n}g_0+C u$.
+On the remaining half fit intervals in reverse order
+of lengths $\lfloor \lambda n\,\theta^{r/2}\rfloor$,
+$r=0,1,\ldots$, stopping when the lengths drop below $m_0$.
+Here $\lambda>0$ is a small numerical constant so the sum
+fits. With $k$ intervals the coefficient on the first half
+is at most $\theta^k\le C/n^2$. The contribution of $1/m$
+sums to at most $C\sum_{r\ge0}\theta^{r/2}/n$.
+Use monotonicity of $g$ at leftover steps and increase $C$
+for bounded $n$. This proves \eqref{eq:binary}.
+\end{proof}
+
+For example a sequence of $C\log(1/u)$ steps gives
+$g_n=O(u/\log(1/u))$ for every normalized binary test.
+The same $g_n$ bound in a relative entropy integral may lose a
+factor $\log(1/u)$ from the range of priors. Thus this argument
+does not justify iteration at an improved information threshold.

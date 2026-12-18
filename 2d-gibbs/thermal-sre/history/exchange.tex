@@ -1,0 +1,289 @@
+\section{A comparison using only the two history increments}
+\label{sec:exchange}
+
+We give a necessary condition for a residual to change very
+little over a long sequence. Its two relative entropy increments
+use only the growing histories, so they can be summed. The
+conclusion is a comparison of two families of vectors in a
+common dilation. We do not know if this comparison rules out
+a persistent residual.
+
+\subsection{Two filters from the same spectral window}
+
+Fix a real function $f$ as follows. Put $h(u)=e^u/(1+e^u)$ and
+\[
+   g(u)=h(u-1)-(1+e^{-1})h(u)+e^{-1}h(u+1),\qquad
+   f(u)=c_f e^{-u/2}g(u),
+\]
+where $c_f>0$ makes $\int_{\mathbb R} f(u)^2\,du=1$.
+The function $g$ is nonzero and is $O(e^{2u})$ at $-\infty$
+and $O(e^{-u})$ at $+\infty$, by the two cancellations in the
+coefficients. The same estimates hold for its first two
+derivatives. Thus $f$ and $f_\pm(u)=e^{\pm u/2}f(u)$ have
+integrable Fourier transforms, by two integrations by parts.
+Both $f_\pm$ are fixed linear combinations of translates of $h$.
+For the minus sign use $e^{-u}h(u+j)=e^j(1-h(u+j))$
+and the cancellation of the constant term.
+
+Let $\psi,w$ be unit vectors on $B X$ and write their Schmidt
+decompositions, keeping positive coefficients only, as
+\[
+ \psi=\sum_i\sqrt{p_i}\ket{b_i}\ket{x_i},\qquad
+ w=\sum_j\sqrt{m_j}\ket{c_j}\ket{y_j}.
+\]
+Write $\rho,M$ for the marginals of $\psi,w$, respectively,
+with the register as a subscript. Assume $M_B\preceq e^{2F}\rho_B$
+for $F\ge 2$. Put $a_{ij}=\langle b_i,c_j\rangle$ and
+$v_{ij}=\log(m_j/p_i)$. Define
+\begin{align}
+ Z_l^\pm&=\sum_{ij} f_\pm(v_{ij}-l)a_{ij}
+                             \ket{b_i}\bra{c_j}\quad\text{on }B,
+                                                   \label{eq:Zwindow}\\
+ A_l&=\sum_{ij} f(v_{ij}-l)a_{ij}
+                             \ket{y_j}\bra{x_i}\quad\text{on }X .
+                                                   \label{eq:Awindow}
+\end{align}
+The two $Z$ matrices use only the marginals on $B$.
+The matrix $A_l$ uses the pair of purifications, including
+their relative phase.
+
+\begin{lemma}\label{lem:window}
+With all integrations over the real line,
+\begin{align}
+ e^{l/2} A_l\psi&=Z_l^- w,\qquad
+     A_l^\dagger w=e^{l/2}(Z_l^+)^\dagger\psi ,
+                                                 \label{eq:windowmove}\\
+ \int (Z_l^\pm)^\dagger Z_l^\pm\,dl
+     &=\|f_\pm\|_2^2\Pi_{M_B},\qquad
+      \int (Z_l^-)^\dagger Z_l^+\,dl=\Pi_{M_B}, \label{eq:windowframe}\\
+ \int A_l A_l^\dagger\,dl&=\Pi_{M_X},\qquad
+                  \sup_l\|A_l\|\le C ,            \label{eq:windowA}\\
+ \int e^{l/2}\|(Z_l^+)^\dagger\psi\|\,dl
+                  &\le C\sqrt F .                 \label{eq:windowtail}
+\end{align}
+Here $\Pi$ denotes support projection. For a subsystem $B_0$ of
+$B$, let $Z_l^{\pm,0}$ be defined by \eqref{eq:Zwindow} for
+the two marginals on $B_0$, extended by identity. With
+$d_B=\DD(M_B\Vert\rho_B)-\DD(M_{B_0}\Vert\rho_{B_0})$,
+\begin{equation}\label{eq:windowloss}
+ \int \left[\|(Z_l^--Z_l^{-,0})w\|^2+
+  e^l\|(Z_l^+-Z_l^{+,0})^\dagger\psi\|^2\right]\,dl
+                      \le C d_B .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The vector identities are direct substitutions. In the matrix
+elements of each integral in \eqref{eq:windowframe} and
+\eqref{eq:windowA}, the integral of the product of two translated
+functions depends only on $v_{ij}-v_{ik}=\log(m_j/m_k)$.
+The sum over $i$ then gives $\delta_{jk}$ since the support
+of $M_B$ lies in that of $\rho_B$. On the diagonal use
+$\int f_- f_+=1$. The uniform norm bound follows by writing
+$f$ as its Fourier integral. At a single frequency the matrix
+is a transpose of the overlap matrix multiplied on each
+side by diagonal unitaries.
+
+For \eqref{eq:windowtail}, the function
+$e^l\|(Z_l^+)^\dagger\psi\|^2$ is the average of $f(v-l)^2$
+under the probability weights $m_j|a_{ij}|^2$ at $v=v_{ij}$.
+They satisfy
+\[
+     \E e^{-v}\le1,\qquad
+     \E e^v=\tr M_B\rho_B^{-1}M_B\le e^{2F},
+\]
+where the inverse is on the support. The last inequality
+follows by congruence from the assumed order. The density
+in $l$ therefore has integral one and moments against $e^{-l}$
+and $e^l$ bounded by $C$ and $C e^{2F}$, respectively.
+Apply Cauchy--Schwarz on $[-3F,3F]$ and weighted
+Cauchy--Schwarz on the two tails. This also proves the bound
+for the old matrices, since the order passes to $B_0$.
+
+Finally the multiplier $h(v-l)$ is the adjoint optimizer
+$X_l$ of \eqref{eq:resloss} for the two marginals. The
+squared norms in that identity are exactly the squares
+on $w$ in the direct action and on $\psi$ in the adjoint
+action. Apply that identity to each translate in the finite
+linear combinations defining $f_-$ and $f_+$, using the
+squared triangle inequality. Translation changes the factor
+$e^l$ by at most a fixed constant. This proves
+\eqref{eq:windowloss}.
+\end{proof}
+
+
+\subsection{Comparing exchanges of the two filters}
+
+Use one isometry $V:T_0\to D E T$ with $B=B_0D$, $G=G_0 E$.
+Take $\psi=V\psi_0$ and a unit vector $w$ on $B G T$.
+Write $\rho,M$ for their marginals as before. Assume
+\[
+          M_B\preceq e^{2F}\rho_B,\qquad
+          M_G\preceq e^{2F}\rho_G.
+\]
+Use $A_l,Z_l^\pm$ for the split $B:GT$ and
+$C_r,Y_r^\pm$ for $G:BT$ in Lemma~\ref{lem:window}.
+The superscript $0$ refers to the respective old history.
+Use $d_B,d_G$ for the relative entropy increments in that lemma.
+
+Under \eqref{eq:qcomphyp} the two channels to $E T$ given by
+the isometry and by recovery from $E$ have close dilations
+by Stinespring continuity \cite{KSW}. In detail, there are
+isometries $S_1,S_2$ following $V$, both with output
+$B_0G_0 D E T_1 T_2 F'$ for an auxiliary $F'$, such that
+\[
+       \|(S_1-S_2)V\|\le C\sqrt\eta .
+\]
+Here $S_1$ acts on $D$ alone, leaving $E T_1$ intact, and
+$S_2$ acts on $E$ alone, leaving $D T_2$ intact. Indeed the
+second dilation uses an isometry for the recovery, and the
+aligning isometry on the environment of the first dilation
+acts on $D$. We allow padding of the auxiliary space.
+Both isometries act trivially on the old histories.
+
+\begin{proposition}\label{prop:exchange}
+For these choices, writing $e=\|(\one-VV^\dagger)w\|$, one has
+\begin{align}
+ &\int_{\mathbb R^2}
+ \left\|S_1 A_l^\dagger C_r^\dagger w-
+                  S_2 C_r^\dagger A_l^\dagger w\right\|^2
+                         \,dl\,dr \nonumber\\
+ &\hspace{12mm}\le
+       C\left(e+\sqrt{d_B}+\sqrt{d_G}+ F\sqrt\eta\right).
+                                                       \label{eq:exchange}
+\end{align}
+Neither entropy increment on the right involves the continuing
+system $T$.
+\end{proposition}
+
+\begin{proof}
+Put $\phi=S_1\psi,\chi=S_2\psi,u=S_1 w,v=S_2 w$.
+Then $\|u-v\|\le C\sqrt\eta+2e$.
+On the common output view $A_l$ as acting on $G_0 E T_1$
+and $C_r$ on $B_0 D T_2$. Suppress the superscript $0$ only
+in the abbreviations $Z=Z_l^{+,0}$ and $Y=Y_r^{+,0}$.
+Consider the integral
+\[
+       I=\Re\int e^{(l+r)/2}
+                      \langle Y A_l\phi,Z C_r\chi\rangle\,dl\,dr .
+\]
+The two factors with weights $e^{l/2}, e^{r/2}$,
+respectively, are within $C\sqrt{d_B}$ and $C\sqrt{d_G}$
+in vector-valued $L^2$ of
+\[
+                   Y Z_l^{-,0}u,\qquad Z Y_r^{-,0}v .
+\]
+For example use \eqref{eq:windowmove} before $S_1$ and
+\eqref{eq:windowloss} to replace $Z_l^-$ there. The new
+matrix acts on $B_0$, so it commutes with $S_1$.
+Integration over $r$ costs at most $\|f_+\|_2^2$ in
+squared norm by \eqref{eq:windowframe}. The actual and
+replacement factors all have bounded $L^2$ norm by the
+same identities. Replacing $v$ by $u$ costs at most
+$C\|u-v\|$ in the integral. In the resulting expression the
+two old histories commute, and integration gives the two
+support projections by \eqref{eq:windowframe}. Both fix $u$.
+Consequently
+\[
+              |I-1|\le C(\sqrt{d_B}+\sqrt{d_G}+\sqrt\eta+e).
+\]
+
+Exchange $\phi$ and $\chi$ in this integral. The change is at
+most $C F\sqrt\eta$. To see this, for arbitrary vectors $s,t$,
+move the old factors to opposite sides to get
+\[
+ |\langle Y A_l s,Z C_r t\rangle|
+ \le \|A_l\|\|C_r\|\,\|Z^\dagger s\|\,\|Y^\dagger t\| .
+\]
+For $s=\phi-\chi$ the first vector norm is at most
+$C\sqrt\eta\|Z^\dagger\psi\|$, since $Z$ acts on $B_0$.
+The same statement holds for the other difference with $Y$.
+Apply \eqref{eq:windowtail} on each old history and telescope
+the exchange. The two output sides are disjoint, so after
+the exchange, taking the real part and moving the operators
+by adjunction gives exactly
+\[
+   \Re\int
+     \langle e^{r/2} A_l^\dagger Y^\dagger\phi,
+                   e^{l/2} C_r^\dagger Z^\dagger\chi\rangle\,dl\,dr .
+\]
+The allocation of the two scalar weights here is reversed.
+The factors are within $C\sqrt{d_G}$ and $C\sqrt{d_B}$,
+respectively, in $L^2$ of the two vectors in
+\eqref{eq:exchange}. For the first factor use
+$e^{r/2}Y^\dagger\psi\approx C_r^\dagger w$
+by \eqref{eq:windowloss} and \eqref{eq:windowmove}, then
+integrate the subsequent action of $A_l^\dagger$ using
+\eqref{eq:windowA}. Only $A_l^\dagger$ needs to commute with
+$S_1$ in this calculation. For the second use $S_2$.
+Each target vector has squared integral at most one by two
+applications of \eqref{eq:windowA}. The two original factors
+have the same bound by integration first in $l$, respectively
+$r$, and the probability density in the proof of
+\eqref{eq:windowtail}. Expanding the squared distance proves
+the proposition.
+\end{proof}
+
+
+\subsection{Summation on a sequence}
+
+\begin{corollary}\label{cor:exchangesum}
+Consider a consecutive sequence of $n$ steps, satisfying
+\eqref{eq:qcomphyp}, with a common forward vector $\psi_j$
+and nonzero backward vectors $w_j$ as in \eqref{eq:backv}.
+Normalize the latter separately to unit vectors $b_j$.
+Suppose $\|w_n\|\le 2\|w_0\|$, and at every time the two
+marginals of $b_j$ on $B_j,G_j$ are bounded by $e^{2F}$
+times those of $\psi_j$. Then for some step, using $w=b_j$,
+the left side of \eqref{eq:exchange} is bounded by
+\[
+       C\left(\sqrt{F+\log(2n)}\, n^{-1/4}+ F\sqrt\eta\right).
+\]
+\end{corollary}
+\begin{proof}
+Write $e_j^2=1-\|w_{j-1}\|^2/\|w_j\|^2$.
+Then $\sum e_j^2\le 2\log 2$ by telescoping logarithms.
+The pure states of $b_j$ and $V_j b_{j-1}$ have trace
+distance $e_j$. In particular their marginals on the
+old history have distance at most $e_j$.
+
+We record the continuity estimate used here. If $M,N\preceq
+K\rho$ are states and $\xi=\frac12\|M-N\|_1$, then
+\[
+ |\DD(M\Vert\rho)-\DD(N\Vert\rho)|
+         \le C\xi\big[1+\log(K/\xi)\big]
+\]
+with zero cost at equality. For $0<\xi\le 1/2$ mix each
+with proportion $\xi$ of $\rho$. The change in relative
+entropy is at most $\xi\log K+h_2(\xi)$ by convexity and
+the entropy bound for a binary mixture, with $h_2$ binary
+entropy. On the segment between the two mixtures the
+logarithm of a state differs from $\log\rho$ in operator
+norm by at most $\log(K/\xi)$ by order and operator
+monotonicity. Integrate the derivative along that segment,
+restricting to the support of $\rho$. For larger $\xi$ use
+the bound $\log K$ on each divergence.
+
+Thus for each of the two histories the sum of the increments
+used in Proposition~\ref{prop:exchange} is at most
+\[
+        2F+C\sum_j e_j(1+2F+\log(1/e_j))
+                    \le C\sqrt n\, (F+\log(2n)).
+\]
+Indeed the increments would telescope with the previous
+normalized vector in the old term. Both vectors have the
+required order on that old history by partial trace, and
+the displayed bound follows by Cauchy--Schwarz and concavity.
+Average \eqref{eq:exchange} over the steps and use concavity
+of the square root.
+\end{proof}
+
+The two orders in this corollary hold, for example, if
+$b_j=D_j'\psi_j=iK_j'\psi_j$ with Hermitian representatives
+on $G_j T_j$ and $B_j T_j$ whose norms are at most $e^F$.
+One may move the time origin to a subinterval where the
+norm ratio is bounded. There is no assertion here that a
+small left side in \eqref{eq:exchange} contradicts these
+representations. In particular the two output isometries
+in that expression act on different systems. Their closeness
+on the image of $V$ does not allow them to be canceled on
+the filtered vectors.

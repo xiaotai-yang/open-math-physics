@@ -1,0 +1,164 @@
+\section{Probing a cut on separate regions}\label{sec:capture}
+
+For a grid construction it matters whether a measurement has to join
+the two ends of a long rectangle. Even the full classical transcript
+of a protocol using only local measurements can create correlations
+upon conditioning. We give a way of using such a transcript without
+assuming that it makes the desired ends independent.
+
+\begin{lemma}[Recording or discarding]\label{lem:coin}
+Let $\tau$ be a state on $A B T$ and let $Q\subseteq T$.
+In the record option, apply an instrument on $T\setminus Q$ with
+classical outcome $h$ and forget everything in $T\setminus Q$
+except the record. In the discard option just trace out $T\setminus Q$.
+Put
+\[
+ x=I(A:T\mid B),\qquad y=I(A:Q\mid B),\qquad
+ z=I(A:Q\mid B h),\qquad j=I(A:h\mid B).
+\]
+Suppose $y\le j+K(x-y)+u$ for $K,u\ge0$. Choose the record
+option independently with probability $p=1/(2+K)$. Then
+\begin{equation}\label{eq:coin}
+                    (1-p)y+p z\le(1-p)x+p u .
+\end{equation}
+The same assertion holds on average with an initial classical
+record in $B$, if the hypothesis holds on average.
+\end{lemma}
+\begin{proof}
+Data processing on $T$ and the chain rule give $z+j\le x$.
+Consequently $(1-p)y+p z$ is at most
+$(1-2p-pK)y+p(1+K)x+p u$, proving the claim.
+\end{proof}
+
+\begin{corollary}[A sufficient test inside the cut]\label{cor:probes}
+In Lemma~\ref{lem:coin} let $F\subseteq T\setminus Q$ be
+untouched by the measurement defining $h$. Suppose
+\begin{align}
+  I(A:Q\mid B F)&\le K I(A:T\setminus Q\mid B Q)+u_0 ,
+                                                    \label{eq:screen}\\
+  I(A:F\mid B h)&\le u_1 .                          \label{eq:detect}
+\end{align}
+Then \eqref{eq:coin} holds with $u=u_0+u_1$.
+The instrument can measure any leftover registers including $F$
+after producing $h$, provided only $Q$ is kept quantum and all
+the later outcomes are included with $h$.
+\end{corollary}
+\begin{proof}
+Use
+\[
+ y\le I(A:F\mid B)+I(A:Q\mid B F),\quad
+ I(A:F\mid B)\le j+I(A:F\mid B h),
+\]
+and the chain rule $x-y=I(A:T\setminus Q\mid B Q)$.
+A refinement can only increase $j$.
+\end{proof}
+
+Both information tests are meaningful when $F$ is disconnected.
+For example suppose $F=F_1\cdots F_k$ and there are disjoint
+measurement sets $S_i\subseteq T\setminus(Q F)$ with outcomes $h_i$.
+For $F_{<i}=\prod_{j<i}F_j$, it suffices to have
+\begin{equation}\label{eq:localcapture}
+  I(F_i:A B F_{<i} S_{\ne i}\mid h_i)\le v_i
+\end{equation}
+where $S_{\ne i}$ denotes all the other measurement sets. Indeed
+process those sets to produce the other records, then transfer
+$B,F_{<i}$ and the other records to the conditioner. Summing proves
+\eqref{eq:detect} with $u_1=\sum_i v_i$ by the chain rule. The
+choices in this argument can use initial classical labels. There
+is no joint quantum operation between the $S_i$.
+
+In particular, if $I(A:Q\mid B F)$ is small already, a fair coin
+suffices. Even though the record option can increase the conditional
+information compared to the discard option, a large signal in the
+test system must then be paid for out of the original information.
+After $l$ such steps, with a common bound $u$ and probabilities
+$p_i$, the resulting information is at most
+\[
+                    u+x_{\rm in}\exp(-\textstyle\sum_i p_i).
+\]
+Here $B$ includes previous outcomes, and extra parts of the
+surviving end may be moved into $B$ between steps by the chain rule.
+The bound retains an additive floor $u$. In the setting without
+quantum side information, a separate argument below will remove
+this floor.
+
+\begin{lemma}[Uniform measurements from information tests]\label{lem:pmin}
+Suppose $\mathcal T$ is a compact set of instruments $T$ from
+$M$ to a fixed system $Z$ with a fixed finite classical outcome
+space. For every input density and its purification with reference
+$R$, suppose there is an allowed $T$ with $I(R:Z\mid h)\le u$.
+Then a finite random choice of allowed instruments, with the choice
+also kept, has diamond distance at most $\sqrt{2u}$ from a reset
+instrument with the same effects.
+\end{lemma}
+\begin{proof}
+For each $T$ and list of density matrices $\omega_h$ use the
+linear map
+\[
+ \Delta_{T,\omega}(Y)
+     =\sum_h\proj h\otimes\big[T_h(Y)-(\tr T_h(Y))\omega_h\big].
+\]
+On the purification of any given input, the trace norm of
+$(\id\otimes\Delta_{T,\omega})(\psi)$ is at most $\sqrt{2u}$
+for some $(T,\omega)$. This follows from Pinsker and Jensen with
+$\omega_h$ the conditional marginals. For fixed $(T,\omega)$ this
+norm is concave as a function of the input density by the flag
+argument in Lemma~\ref{lem:minimax}, and continuous. Use minimax
+with a distribution over the pairs, averaging the norms. Continuity
+on the compact product permits a finite approximation uniformly
+in the input. Equivalently use finite nets before minimax. This
+gives the desired conclusion with any arbitrarily small increase
+of the bound, since the norms add with the choice retained in
+orthogonal blocks.
+
+For attainment with a finite family, use the following
+finite-dimensional formulation. The input-normalized diamond
+optimization for a Hermiticity-preserving map $\Delta$ with
+Hermitian Choi matrix $J$ uses a variable $D\succeq\pm J$ and
+cost $\|\tr_{\rm out}D\|$. Indeed for a fixed input $s$ the
+minimum of $\tr[(s^{\mathsf T}\otimes\one)D]$ is
+$\|(\sqrt{s^{\mathsf T}}\otimes\one)J
+  (\sqrt{s^{\mathsf T}}\otimes\one)\|_1$ by congruence and the
+trace-norm formula. At singular $s$ obtain the infimum by mixing
+in a vanishing multiple of identity. Minimax over $s$ gives the
+stated cost. For a finite mixture with the choice retained the
+variables may be dephased by that choice. Thus the cost is the
+norm of a convex combination of positive input matrices
+$\tr_{\rm out}D$. Carath\'eodory's theorem bounds the number of
+terms by $1+(\dim M)^2$. Take a converging subsequence of weights,
+pairs and weighted $D$ matrices, which are bounded by the trace
+of the combined input matrix. Drop zero-weight terms, which can
+only decrease this matrix, and divide the others by the limiting
+weights. This proves attainment.
+\end{proof}
+
+\begin{corollary}[Iteration with a classical transcript]\label{cor:piter}
+Suppose a block of $l$ successive steps with no additional quantum
+conditioner, and initial reference $R$, satisfies the hypotheses
+of Lemma~\ref{lem:coin} at every step, on average over previous
+classical outcomes. The choices can depend on the input density
+for the entire block. Suppose the surviving system is the input
+to the next step and the initial memory has dimension at most $d$.
+Take $p_i\ge p$ and errors at most $u$. Use closed families of
+instruments with a fixed finite outcome bound. Then a random choice
+of a block protocol, including its choice and full transcript in
+the output, obeys \eqref{eq:con} with contraction factor at most
+\[
+         2\sqrt2\,[2u+4(\log d)e^{-lp}]^{1/4}.
+\]
+In particular if this is bounded by some $\theta<1$, $k$ such
+blocks give mean product defect at most $2\theta^k$.
+\end{corollary}
+\begin{proof}
+For every purification the initial information is at most $2\log d$.
+Apply the preceding recursion, Lemma~\ref{lem:pmin}, and
+Theorem~\ref{thm:contract}. A reference at any later block can be
+arbitrary by the diamond estimate. The randomization in the lemma
+preserves any requirement that measurements within a given round
+use disjoint regions separately.
+\end{proof}
+
+Retaining a quantum system at each step in the conditioning register
+would change the last corollary. The estimate on one block would
+then concern $I(R:Z\mid B h)$, which does not imply a product of
+$R$ and $Z$ given $h$. The recorder inequality still holds.

@@ -1,0 +1,556 @@
+\section{Exact separability of entire squares in the common reference}
+\label{sec:squares}
+
+We strengthen Theorem~\ref{thm:sensors} for sets in a square.
+The number of sites in each small party can grow quadratically
+in its distance to the other parties. The main issue is to
+control a block positive witness after normalizing its partial
+trace. The direct estimate in that theorem would lose an
+exponential in the area.
+
+\begin{theorem}[Squares at fixed relative separation]\label{thm:squaresep}
+Take the common reference $\omega$ in Section~\ref{sec:shell}
+at sufficient fixed precision and write $s=\lceil K_s E/\log E\rceil$.
+Suppose each $A_i$ lies in an axis-aligned square of side $s$,
+and let $F_0$ be arbitrary. If the mutual distances of
+$A_1,\ldots,A_k,F_0$ are at least $K s$, then
+$\omega_{A_1\cdots A_k F_0}$ is fully separable across these
+parties. Here $K$ is a sufficiently large constant. For each $i$
+there is a faithful density $\sigma_i$ on $A_i$ such that one may
+require the normalized factors in this decomposition to dominate
+$e^{-C s}\sigma_i$. Thus the actual Gibbs marginal is within
+$e^{-M E}$ in trace distance of a fully separable state,
+at any chosen fixed precision $M$ with suitable grid constants.
+There is no loss for the number of squares in this last bound.
+\end{theorem}
+
+The conclusions concern the original single-copy coordinates.
+The use of the auxiliary copy in the proof is essential. We first
+give an estimate for the isolated vectors used to supply inputs to
+a boundary operation.
+
+\subsection{Product vectors across a choice of nested cuts}
+
+Write $\phi_Q=\ket{L_Q}/\|L_Q\|_2$ on the two copies of a
+rectangle $Q$ of whole fine cells of sides $O(s)$. We keep fixed
+the constants in these side bounds. Let $Q_-\subset Q_+\subset Q$
+be concentric or approximately concentric rectangles with
+a clearance of at least $c s$ between the successive boundaries,
+for fixed $c>0$. We use nested rectangles between $Q_-$ and $Q_+$,
+with cuts through both copies.
+
+\begin{lemma}[An expansion across several cuts]\label{lem:nestedprod}
+There is an expansion
+\begin{equation}\label{eq:nestedprod}
+         \phi_Q=\sum_\alpha a_\alpha\, u_\alpha\otimes v_\alpha,
+ \qquad \sum_\alpha |a_\alpha|\le e^{C s}.
+\end{equation}
+The two unit vectors in each term are on the paired sites
+inside and outside one of these nested rectangles. The rectangle
+may depend on the term. We can also require $u_\alpha$ to be
+in the support of the marginal of $\phi_Q$ on $\bip{Q_-}$,
+tensored with the full space up to its cut.
+\end{lemma}
+
+\begin{proof}
+We give the estimates since a bound on the sum of Schmidt
+coefficients at a single prescribed cut of the truncated
+vector would require a different argument. We use the
+multiple-collar estimate of \texttt{crossnorm.tex} and the
+simultaneous tensor norms of \texttt{thermalpt.tex} in
+\cite{Draft}.
+
+The isolated input cell roots, normalized in Hilbert--Schmidt
+norm, give a product of normalized canonical vectors. Across
+any rectangular cut in $Q$ its sum of Schmidt coefficients
+is bounded by $e^{C s}$. Indeed it is a Gibbs root with the
+intercell terms set to zero. The sum of strengths crossing
+the rectangle is $O(s)$, so \texttt{schmidt} in
+\texttt{steering.tex} applies. The two remaining circuit factors
+on the physical and auxiliary copies are ordered products of
+flows with total integrated anchor strength $O(s)$. To see this,
+the region contains a bounded number of fine cells and the
+interactions being added cross cell edges. Contributions are
+truncated by restricting the real-time evolution at the anchor
+to a ball. Transposes and signs have no effect on the norm
+estimates below. The right factor and inverse have norms at
+most $e^{C s}$, so the final normalization costs at most
+another $e^{C s}$.
+
+Use a grid within $Q$ of boxes of side lengths between $b$ and
+$2b$ for $b=\lceil K_0\log(2+s)\rceil$. Take a list of at least
+$c_1 s/b$ nested rectangular levels between the two given rectangles
+with edges along box lines, so each box lies within a fixed number
+of box steps of at most a constant number of the cuts. For instance
+increase the four sides by one box at a time, using only a fixed
+fraction of the available clearance. For each level $j$, let
+$\pi_j$ be the projective tensor norm of operators across its cut,
+the infimum over tensor expansions of the sum of products of
+the operator norms. It is submultiplicative. Write $m_j(S)$
+for the number of boxes of $S$ within ten box steps of that cut.
+
+For one anchor term of strength $v$ there is an expansion in
+contractions $Y$ supported on sets $S$ of boxes, with scalar
+coefficients $d_Y$, satisfying
+\begin{align}
+   \pi_j(Y)&\le e^{C_2 b^2 m_j(S)} \quad\text{for every }j,
+       &\sum_Y |d_Y| e^{|S|}&\le C_3 v .
+                                                     \label{eq:boxtensor}
+\end{align}
+We justify this version for the generator itself. Split its
+Fourier integral \texttt{gauss} at $|u|=c_2 b$, with $c_2$
+sufficiently small. For the tail use all boxes. Its norm
+is bounded by $C v\exp[-c\exp(c_2 b)]$ because of the
+double exponential kernel. A direct expansion on the whole
+rectangle has dimension cost $e^{O(s^2)}$. Absorb that cost
+in the coefficient by dividing the tail operator by the same
+factor, and choose $K_0$ large.
+
+At shorter times expand the conjugation of the anchor by the
+alternating sum over subsets of $S$, using the given Hamiltonian
+restrictions also on each subset. By inclusion-exclusion the sum
+over $S$ gives the original operator. Only connected $S$ meeting
+the anchor contribute, in the bounded-degree graph joining boxes
+within interaction range. There are at most $C^l$ choices of size
+$l$. For $l$ at most a fixed large constant the ordinary bound
+$2^l v$ suffices. If such a set meets both sides,
+$m_j(S)\ge1$ and the elementary dimension bound suffices as well.
+
+For larger $l$ the collar calculation of \texttt{ptatom} gives
+for each alternating sum $D_S$, at any fixed prescribed $M_1$,
+\[
+    \|D_S\|\le v e^{-M_1 b l},\qquad
+    \pi_j(D_S)\le v\exp[-M_1 b l+C_2 b^2 m_j(S)] .
+\]
+For detail, choose at least $c_3 l-C_4 m_j(S)-C_4$ disjoint
+cores from $S$ away from the anchor and cut, with disjoint
+collars of thickness $\lfloor b/5\rfloor$, allowing zero if
+the bound is negative. Fix inclusion or exclusion of every other
+box. Delete interactions across collar perimeters and across the
+level in the reference evolution. The sum of projective norms of
+the level terms is $O(b m_j(S))$ because their supports are bounded
+and the level is rectangular. In the interaction picture the
+perimeter generator of each collar changes by at most
+$e^{-M_2 b}$ when its core is toggled. This follows from the
+finite-range commutator estimate at large fixed spatial exponent,
+choosing $c_2$ sufficiently small after $M_2$. This change acts
+on only one side. The evolution with the baseline perimeter
+generators included still factors over the cut. The commutator
+series for the remaining terms cancels in the alternating sum
+unless the difference at each selected core occurs at least once.
+With $k$ selected cores the resulting bound is
+\[
+      v\,2^l e^{C b^2 m_j(S)}
+               \big(e^{C b e^{-M_2 b}}-1\big)^k .
+\]
+Without the level restriction the same argument has $m_j=0$.
+This proves the two estimates for large $M_2$ and a sufficiently
+large constant threshold for $l$, increasing $C_2$.
+The inner real-time integral has length at most $|u|$, integrable
+against the kernel. Normalizing each sum by its ordinary upper
+bound and summing the connected sets proves \eqref{eq:boxtensor}.
+
+Now expand all the flows in their ordered series. For a word
+whose total box count with multiplicity is $n$, the sum of
+its $m_j$ counts, summed also over the levels, is $O(n)$.
+Choose a common level for this word at which its count is at
+most $C n b/s$. Its product operator has projective norm
+at that cut at most
+\[
+                \exp(C b^3 n/s)\le e^n
+\]
+for large $s$. Multiplying by the sum of Schmidt coefficients
+of the input gives a product-vector expansion at this level.
+The weight $e^n$ is covered by \eqref{eq:boxtensor} on each
+factor. Summing the ordered series costs at most
+$\exp(C\int\sum v)=e^{C s}$. This proves the first conclusion
+including normalization. Integrals can be replaced by finite
+sums since the balanced convex hull of the unit product vectors
+over this finite list of cuts is compact. Finally project the
+entire identity onto the support on $\bip{Q_-}$. This fixes the
+left side, acts just on the inside of each term on the right,
+and does not increase the coefficient sum after normalization.
+\end{proof}
+
+\subsection{A bound for all normalized block positive witnesses}
+
+Suppose $A$ is in the central square of side $s$. Choose $Q$,
+$Q_-,Q_+$ as above, all of sides at most fixed multiples of $s$.
+Allow room for a further rectangle $P$ of whole cells between $A$
+and $Q_-$, so its boundary factors in \eqref{eq:localcmp} miss
+$A$ and lie in $Q_-$. The outer boundary factors for $Q$ must
+avoid $Q_+$. This is possible by increasing the fixed multiples.
+Let $\sigma_A$ be the marginal on $A$ of the normalized left
+density of $L_P$.
+
+\begin{lemma}\label{lem:insidebound}
+Every normalized vector on the support of the paired $Q_-$
+marginal of $\phi_Q$ has marginal on $A$ between
+$e^{-C s}\sigma_A$ and $e^{C s}\sigma_A$ in positive order.
+This remains true for any extension of a density on this support.
+\end{lemma}
+\begin{proof}
+By the Schmidt decomposition all pure vectors on the support
+are obtainable by a linear functional on the outside of $\bip{Q_-}$
+applied to $\phi_Q$. First factor at $P$ using \eqref{eq:localcmp}.
+The functional commutes past both boundary factors, which act on
+the physical and auxiliary copies respectively. Before applying
+those factors the vector thus has the normalized isolated vector
+on $\bip P$ in product with an arbitrary vector, up to a scalar.
+The right boundary factor and its inverse have norm at most
+$e^{C s}$, and this operator on the copy commutes with every
+test on $A$. The physical boundary unitary misses $A$.
+For a positive test on $A$ the expectation before normalization
+is therefore between $e^{\pm C' s}$ times the unperturbed
+expectation, with the common scalar retained. Use this also for
+the identity test, and divide. Convexity and partial trace
+give the assertion about extensions.
+\end{proof}
+
+Let $M$ be an additional input and let $B$ be an invertible
+operator on $M$ and the paired sites in $Q\setminus Q_+$, with
+$\|B\|,\|B^{-1}\|\le e^{C_0 s}$. Insert $\phi_Q$,
+apply $B$, and trace out everything but physical $A$.
+Call this CP map $\mathcal V:M\to A$. It need not preserve trace.
+It follows already from Lemma~\ref{lem:insidebound} that for
+all input densities $\zeta$,
+\begin{equation}\label{eq:Vfloor}
+         e^{-C_1 s}\sigma_A\preceq\mathcal V(\zeta)
+                              \preceq e^{C_1 s}\sigma_A .
+\end{equation}
+The trace factors are controlled by the two norm bounds on $B$.
+
+\begin{lemma}[Cost of a joint test]\label{lem:Vwitness}
+Let $H$ on $A F$ be block positive, meaning nonnegative on every
+product vector, and normalized by
+$\tr_A[(\sigma_A\otimes\one_F)H]=\one_F$. Then
+\begin{equation}\label{eq:Vwitness}
+                  \|(\mathcal V^*\otimes\id_F)(H)\|\le e^{C_2 s}.
+\end{equation}
+The constants here and in \eqref{eq:Vfloor} do not depend on
+the dimension of $M$ or $F$.
+\end{lemma}
+\begin{proof}
+Test the left side on any unit vector on $M F$. After inserting
+\eqref{eq:nestedprod} and applying $B$, each product term becomes
+$u_i\otimes z_i$ at its own cut, with $\|z_i\|\le e^{C_0s}$.
+The external registers, including $F$, are on the outside.
+We estimate a matrix element between two such terms. Take the
+first cut inside the second, using the adjoint if needed.
+In an orthonormal basis on the paired sites between the two
+cuts write
+\[
+       z_i=\sum_l \ket l\otimes z_{i,l},\qquad
+       u_j=\sum_l u_{j,l}\otimes\ket l .
+\]
+The test is identity between the cuts. The reduced matrix on
+$A$ from $\ket{u_{j,l}}\bra{u_i}$ is denoted $D_l$.
+All the vectors on the inner side belong to the prescribed
+support on $\bip{Q_-}$, even after taking a coefficient. Hence
+\[
+         \|\sigma_A^{-1/2}D_l\sigma_A^{-1/2}\|
+                           \le e^{C s}\|u_{j,l}\|.
+\]
+Indeed write the two vectors as matrices with row index on $A$
+and use Lemma~\ref{lem:insidebound} to bound the norm of each
+after left multiplication by $\sigma_A^{-1/2}$.
+
+The map $D\mapsto\tr_A[(D\otimes\one)H]$ is positive,
+sending $\sigma_A$ to $\one$. Applying it to $D_l$ costs
+at most twice the preceding bound, by splitting real and
+imaginary parts. The remaining matrix element between
+$z_{i,l}$ and $z_j$ costs at most $\|z_{i,l}\|\|z_j\|$
+times that norm. Since
+$\sum_l\|z_{i,l}\|\|u_{j,l}\|\le\|z_i\|\|u_j\|$,
+the whole matrix element costs at most $e^{C' s}$.
+The coefficient sums in \eqref{eq:nestedprod} can therefore
+be paid twice. Nestedness is used here to sum over a single
+intervening tensor factor.
+\end{proof}
+
+\subsection{Using the estimate at a greater separation}
+\begin{proof}[Proof of Theorem~\ref{thm:squaresep}]
+Fix one $A=A_i$ and let $F$ be any set at distance at least
+$K s/5$ from $A$, increasing $K$ so $F$ lies well outside $Q$.
+In \eqref{eq:localcmp} at $Q$, the physical unitary misses
+$A$ and $F$. Only the operator on the copy remains when taking
+this marginal. It serves as $B$ in the preceding construction,
+with $M$ the copies of the exterior sites within $c_*s$ of
+$\partial Q$. Consequently for a scalar $z>0$,
+\[
+       \omega_{A F}=z^{-1}(\mathcal V\otimes\id_F)(\chi_{M F}),
+\]
+where $\chi$ is the marginal of the normalized isolated paired
+vector on $Q^c$. This identity remains valid up to the new
+normalizations after applying any positive filter on $F$.
+
+For every fixed $b>0$ we may require the following by increasing
+$K$, without changing $C_1,C_2$. For any nonzero positive
+filter on $F$ the resulting normalized $\chi_{M F}$ has
+trace-norm distance at most $e^{-b s}$ from a separable state.
+To verify this, leave all the sites of $Q$ in the construction
+with zero Hamiltonian, so the exterior vector is unchanged.
+Enclose the underlying sites of $M$ in a rectangle of side
+$O(s)$. Use the paired conditional information bound
+\eqref{eq:tiltcm} in a larger neighborhood, leaving a shell
+of width $B_0 s$ before the far end, then a further margin
+$B_0 s$ before the filter. The large fixed $B_0$ is at our
+disposal. In the proof of Lemma~\ref{lem:localY} use boxes of
+sides comparable to $B_0 s$ and boundary clearance comparable
+to $B_0 s$, with the boundary cost $e^{C B_0 s}$.
+As in the site estimate in Theorem~\ref{thm:relres}, the polar
+error is $C e^{-c B_0s}$ with $c$ independent of $B_0$.
+The isolated error $e^{-c' s\log s}$ absorbs every such fixed
+multiple of $s$ for sufficiently large $s$. The entropy estimate
+only costs a polynomial in $s$. Thus the conditional information
+of $M$ and $F$ given the indicated copy shell is at most
+$C e^{-c'' B_0 s}$ by restriction of the ends.
+In \texttt{generalsteer} of \cite{Draft} take
+$n=\lfloor e^{c_4 B_0s}\rfloor$ for sufficiently small $c_4>0$.
+The conditioning log dimension is $O_{B_0}(s^2)$ and
+$\log\dim M=O(s^2)$ is independent of $B_0$. Increasing $B_0$
+satisfies both size tests and gives the claimed accuracy.
+The bound is uniform in the filter.
+
+Put $d=e^{-C_1s}$ and
+$\mathcal V_0(\zeta)=\mathcal V(\zeta)-
+          (d/2)(\tr\zeta)\sigma_A$.
+We claim that $(\mathcal V_0\otimes\id)(\chi)$ is separable.
+For any nonzero block positive witness take
+$P_F=\tr_A[(\sigma_A\otimes\one)H]$. This is positive.
+Since $\sigma_A$ is faithful, the witness is supported on
+$A\otimes\supp P_F$ by positivity on product vectors and
+polarization. Use the filter $\sqrt{P_F}$ on $F$ and the witness
+conjugated by $P_F^{-1/2}$ on its support. This reduces the
+test to the normalized case in Lemma~\ref{lem:Vwitness}.
+For the separable approximation to the tilted input its
+expectation after $\mathcal V_0$ is at least $d/2$ by
+\eqref{eq:Vfloor}. The error is at most
+$(e^{C_2 s}+d/2)e^{-b s}$ by \eqref{eq:Vwitness}. Choose
+$b>C_1+C_2+2$. Undoing the tilt proves the claim by duality.
+
+For the simultaneous assertion we use the trace-preserving
+depolarization toward $\sigma_A$, with strength
+$\zeta_0=e^{-2C_1s}/2$. Its inverse on the output is
+\[
+        \mathcal L(Y)=
+           (Y-\zeta_0(\tr Y)\sigma_A)/(1-\zeta_0).
+\]
+The map $\mathcal L\mathcal V$ still gives separable output on
+$\chi$, since the difference between
+$(1-\zeta_0)\mathcal L\mathcal V$ and $\mathcal V_0$
+is a nonnegative functional times $\sigma_A$, by the upper
+bound in \eqref{eq:Vfloor}. Therefore
+$(\mathcal L\otimes\id)\omega_{A F}$ is separable.
+Use these maps in the commuting entry algebras at the end of
+the proof of Theorem~\ref{thm:sensors}, with the same supports
+$D_i,J_i$ there. That argument uses only the exact algebraic
+identity, trace preservation and the one-party separability
+after the inverse maps. It gives joint separability after all
+the maps $\mathcal L_i$. Applying their inverse channels gives
+the asserted floors. Trace distance to the true marginal follows
+by restriction of the common approximation.
+\end{proof}
+
+\subsection{Uniformity in the side length and keeping the distant copies}
+
+\begin{theorem}\label{thm:allr}
+In Theorem~\ref{thm:squaresep} one can use different side lengths
+$r_i\ge s$ on the same reference, with distances
+$K\max(r_i,r_j)$ between squares and $K r_i$ to the extra
+party. The floors become $e^{-C r_i}\sigma_i$.
+Moreover, in the paired vector $\Phi$ one can keep the copies
+of the entire extra party as well. In particular, for a single
+square $A$ of side $r$ and a set $D$ containing $A[K r]$,
+the channel
+\[
+         \mathcal K_D\longrightarrow A
+\]
+given by inclusion on the paired sites and restriction to the
+physical $A$ is exactly entanglement breaking.
+\end{theorem}
+
+\begin{proof}
+We explain the changes needed for one square of side $r$.
+If the other end is empty, its one-party test is automatic
+using the actual marginal as $\sigma_A$. Otherwise $r\le L/K$
+and all the rectangular enlargements below are possible.
+We use three bounds uniform from $s$ up to this scale.
+
+\paragraph{A perimeter estimate for the vector expansion.}
+Use the setup of Lemma~\ref{lem:nestedprod} with the rectangles
+of side $O(r)$ and with clearances at least a sufficiently large
+fixed multiple of $r$. We claim the coefficient sum is at most
+$e^{Cr}$. Choose a rectangular annulus of whole cells of width
+between $C_0s$ and $(C_0+10)s$ between $Q_-$ and $Q_+$, of
+perimeter $O(r)$, where $C_0$ is sufficiently large. Disconnect
+both its boundaries in $Q$. The same cancellation giving
+\eqref{eq:localcmp} now leaves $O(1+r/s)$ gates, so the
+norm and inverse norm costs are $e^{O(r)}$. These boundary
+factors are each on just one side of every cut in a thinner
+concentric annulus of width at least $c_0s$, by the choice of
+$C_0$. Accordingly one only has to expand the isolated vector
+of the annulus. The innermost and outermost isolated vectors
+are unit vectors on opposite sides of every cut.
+
+In the annulus the total integrated strength crossing fine
+edges is $O(r)$ since there are $O(1+r/s)$ cells.
+The Schmidt bound for the cell input costs $e^{Cr}$. The list
+of $c_1s/b$ levels and the bound \eqref{eq:boxtensor} are the
+same as before. For the large-time tail use only the boxes
+meeting the anchor's truncation ball, which has diameter $O(s)$.
+This gives dimension cost $e^{O(s^2)}$ independently of $r$.
+For the remaining terms the collar argument applies to all
+the indicated restrictions of the Hamiltonian. In the word
+estimate the cost per box is still $C b^3/s$. The integrated
+series thus costs $e^{Cr}$. Applying the two boundary
+comparisons and projecting on the support on $\bip{Q_-}$
+proves the claim.
+Consequently Lemmas~\ref{lem:insidebound} and~\ref{lem:Vwitness}
+and \eqref{eq:Vfloor} hold with $r$ throughout the exponents.
+All their boundary comparisons have perimeter $O(r)$.
+
+\paragraph{Steering up to the logarithmic scale.}
+In the last part of the preceding proof the input $M$ can now
+be put inside a rectangle of side $C_1' r$ with $C_1'$ fixed
+independently of the eventual separation. The target trace
+norm error in the tilted input is $e^{-b_1r}$, with $b_1$
+chosen using only the preceding perimeter costs. We can use
+the argument there with width $B_0 r$ for $s\le r\le E$.
+The polar estimates at that width follow from the same
+local proof as in Theorem~\ref{thm:relres}, using the global
+root precision $e^{-M_0 E}$ in the isolated box, with $M_0$
+chosen after $B_0$. All site sums here are over $O_{B_0}(r^2)$
+sites. The two size tests in \texttt{generalsteer} hold with
+$\log n$ a sufficiently small fixed multiple of $B_0 r$,
+since the near end has logarithmic dimension $O(r^2)$
+independently of $B_0$.
+
+\paragraph{Steering beyond the logarithmic scale.}
+For $r>E$ it is important not to replace the polar unitary of
+the unconditioned root by the identity at cost $e^{-M_0 E}$.
+We give the details for this range.
+In the auxiliary calculation with the Hamiltonian set to zero
+in $Q$, let $L$ here denote its reference matrix, and use
+$L_{\rm sys}$ for the torus side length in the bounds below.
+The proof of \texttt{pertresult} and \texttt{trueH} in
+\texttt{longrange.tex} of \cite{Draft} gives
+\begin{equation}\label{eq:conjpolar}
+ \inf_{P'\text{ on }W[l]}
+      \|Y(L)P Y(L)^\dagger-P'\|
+           \le C L_{\rm sys}^C e^{-c l}\|P\|,
+                    \qquad P\text{ on } W .
+\end{equation}
+The same holds in the reverse direction. Indeed in its
+single-space path starting at $Y(0)=\one$, the unitary is a
+product of propagators with generators of bounded integrated
+norm $|\cdot|_\alpha$ on the original lattice, including the
+left comparison unitary. In the ordered commutator expansion,
+a term can reach outside $W[l]$ only when the sum of the
+diameters of its generator supports is at least $l$. Charging
+$e^{\alpha\diam}$ to each support therefore pays $e^{\alpha l}$.
+The sum of the remaining norm bounds is bounded by the exponential
+of twice the integrated norm. In particular one may choose the
+approximation by normalized partial trace at cost at most twice
+the error. This is an estimate on the conjugation of a whole
+algebra, with no factor for the dimension of that algebra.
+It also holds with an arbitrary reference left alone by all
+the evolutions. Complex conjugation preserves the estimate.
+
+Apply a positive invertible filter $N$ on physical $F$ and
+write $\lambda$ for the normalized left density of $N L$.
+By the composition rule,
+\[
+        Y(N L)=Y(L)J_N,\qquad
+        J_{\tr_T}(\lambda)=
+           (J_N^\dagger\otimes\one_{\rm rec})J_{\tr_T\circ N}
+\]
+when $F\subset T$, where the $J$ on the right refer to
+the unfiltered density and $N$ denotes its congruence.
+The matrix $J_N$ is unitary. Use \texttt{longerJ} of
+\cite{Draft}. In the second formula the isometry intertwines
+the algebra on a region $a$ at distance $l$ from $T$ to
+error $C L_{\rm sys}^C e^{-c l}$ for $l\ge C h$, where
+$h$ is the coarse mesh of that source. This follows directly
+from its two localized approximations, or by twirling and
+summing the site bounds. All rates here can be taken independent
+of enlarging the fixed geometric constants, using the
+long-distance bounds of that source.
+
+Take $a$ to contain the support of $M$ enlarged by $d r$,
+and separate it from $T$ by a further $d r$, with $F$ at
+distance at least $d r$ inside $T$. We can use concentric
+rectangles for the complements of $T$, choosing $d$ a
+sufficiently large fixed constant. In the canonical vector
+of $\lambda$, with $B'=(a T)^c$, the entropy argument of
+Lemma~\ref{lem:tiltedCMI} now gives
+\[
+       I(\bip a:\bip T\mid\ov{B'})
+                    \le C L_{\rm sys}^C e^{-c d r}.
+\]
+Here the copy exchange symmetry is exact for the canonical
+vector, and the partial-trace isometry just estimated supplies
+the comparison with the canonical vector on $a B'$.
+For the actual vector of $N L$, only the marginal on $M$
+and physical $F$ is required. It is obtained to trace error
+$C L_{\rm sys}^C e^{-c d r}$ by a channel from $\ov a$ to $M$
+leaving $F$ alone. In fact the copy rotation is
+$\overline{Y(L)J_N}$. In its Heisenberg action on $M$,
+first localize the conjugation by $\overline{Y(L)}$ in
+$\ov a$ using \eqref{eq:conjpolar}. The remaining conjugation
+by $\overline{J_N}$ acts trivially there up to the
+\texttt{longerJ} estimate. The normalized partial-trace
+projection gives a unital CP map on observables, and the
+reference version of the estimate gives the asserted trace
+norm accuracy with physical $F$ present.
+
+For the size test it is preferable to take $\ov a$ as the
+small end only after fixing $d$ and then increase the width
+between $a$ and $T$ to $d' r$, with $d'$ a sufficiently large
+fixed multiple of $d$. The preceding isometry and entropy
+estimates then have $d'$ in place of $d$ for that gap.
+Since $r>E\ge\log L_{\rm sys}$, take $d$ large to absorb
+the system-size factors and reach the desired accuracy for
+the copy rotation. Also take the distances larger than the
+threshold $C h$ of \texttt{longerJ}. Then choose $d'$ large
+enough that $\log n=c_0' d' r$ in \texttt{generalsteer},
+with $c_0'$ sufficiently small and rounding to an integer $n$,
+satisfies the two size tests and gives the target error.
+The logarithmic dimensions are $O(d^2 r^2)$ on the small end
+and $O((d')^2 r^2)$ on the conditioner. Thus the separable
+approximation exists at the required precision after the
+channel to $M$. Singular positive filters follow by limits.
+All constants can be fixed before the final separation $K$.
+In this long-distance argument the coarse threshold refers
+to the already fixed common construction for the short-distance
+range. No further improvement of its global precision is needed.
+
+\paragraph{Combining the tests.}
+Use the witness proof and the commuting algebras as in
+Theorem~\ref{thm:squaresep}, with the individual sizes and
+collar widths proportional to $r_i$. Disjointness holds on
+increasing $K$ since $r_i+r_j\le2\max(r_i,r_j)$.
+To include the copies of $F_0$, first take the entire
+$c_*s$ neighborhood of $F_0$ as the physical extra party,
+using slightly larger original clearances. For any $W=F_0$
+define a linear map on the physical spins with a new output
+$\ov W$ by the column of operators
+\[
+      J=\sum_j (L_*\ket j\bra 0_W L_*^{-1})\otimes\ket j_{\ov W},
+\]
+where the matrix units are on $W$ and are extended by identity.
+It acts only within $W[c_*s]$ by the cone property. The $j,k$
+block of $J\omega J^\dagger$ is precisely
+$L_*\ket j\bra k_W L_*^\dagger/\|L_*\|_2^2$.
+These are the blocks of the vector density with all copies
+except $\ov W$ traced out. Hence a single CP map on the
+extra party followed by restriction gives the stated joint
+marginal. It need not be trace preserving on other inputs.
+The floors on the normalized small factors are unchanged.
+
+Finally $\ket\Phi$ is a full Schmidt rank purification on
+the input space $\mathcal K_D$. Taking $F_0=D^c$ with its
+copies and filtering that reference to a maximally entangled
+input proves separability of the Choi matrix. This is the
+entanglement-breaking criterion.
+\end{proof}

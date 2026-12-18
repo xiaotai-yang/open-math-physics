@@ -1,0 +1,316 @@
+\section{A second use of the conjectured estimate}
+\label{sec:secondmesh}
+
+The power of $\log L$ in Section~\ref{sec:gates} depends
+on constants in the thermal estimates. We now reduce this cost.
+The small cycles will be used only to detect a single tile and
+to control a measurement in that tile. This needs accuracy
+polynomial in $1/\log L$. For the much larger surrounding
+annuli we use Conjecture~\ref{thm:qamp} again.
+
+\begin{theorem}[Conditional on Conjecture~\ref{thm:qamp}]\label{thm:degree}
+With the same inputs as in Theorem~\ref{thm:gates}, for any
+fixed $a_*>0$ one can use a numerical constant number of layers
+and diameter
+\[
+       C(\log L)^3(\log\log L)^{C'}
+\]
+at global trace distance at most $L^{-a_*}$.
+The constants $C,C'$ can depend on the fixed parameters.
+\end{theorem}
+
+\subsection{The smaller cells and the two kinds of correction}
+
+Put
+\[
+ E=\log L,\quad r=\log E,\quad s=\lceil K\log r\rceil,
+ \quad h_0=\lceil K_0s\rceil,\quad
+ B_*=\lceil K_B r\rceil,\quad h=\lceil K_h E\rceil .
+\]
+Use the four nested grids in this order from small to large.
+A cell has side lengths in $[s,2s]$. Start with the isolated
+cell roots and add terms within the $h_0$ boxes, next across
+their boundaries within the $B_*$ boxes, next within the
+$h$ boxes, finally across their boundaries. Use the same
+coloring convention at all lengths as in
+Section~\ref{sec:marks}. The number of rounds is still bounded.
+Let $L_0=U_0^\dagger S V_0$ be the regular matrix with the
+same ball restriction at $s/100$ and full time integrals.
+
+We give the details of the change to Lemma~\ref{lem:marks}.
+Fix $M$ for any needed precision $e^{-M E}$, and $N$ an
+arbitrarily large fixed constant for the moment bound below.
+We will choose $K_B,K_h,K$ sufficiently large. We again
+obtain the conclusion of that lemma with independent
+notation for the costs of individual marks $P$:
+\begin{align}
+ &d_P\ge s,\qquad
+        \|N_P-\one\|\le e^{-1000d_P},\qquad
+ \sup_i\int_{P\ni i} e^{N d_P}\,d\nu(P)\le e^{-N s}.
+                                                   \label{eq:newmarks}
+\end{align}
+The footprints are connected disjoint unions of cells in the
+sense that each footprint is a connected union and distinct
+footprints are disjoint. The diameter of each footprint is
+at most $C d_P$. More precisely it is covered by the union
+of a connected list of enlarged cells and enlarged $B_*$
+boxes with sum of their side lengths at most $C d_P$.
+The enlargement here is a fixed number of cell layers and
+can be built into the footprint. The factorial moment bound
+of Lemma~\ref{lem:marks} holds with the new $\nu$.
+
+To see this, use \texttt{fineatoms}--\texttt{fineprob} in
+\texttt{finefilters.tex} of \cite{Draft} with $s$ for the small
+length and $B_*$ for the intermediate length. We spell out
+the relevant features of this specialization:
+\begin{enumerate}
+\item In the time cutoff for $V_c$ use $c_B B_*$ with $c_B$
+small and fixed. Up to time $c_s s$ use
+\eqref{eq:insertions}, with cost $s$ times the number of
+cells in the connected list. In the remaining time range
+through $c_B B_*$ use \texttt{finemob} at $B_*$ on the
+unrestricted conjugation and the one restricted to the
+small ball, for lists above a fixed cardinality. The cost
+is $B_*$ times the number of boxes. After the $B_*$
+boxes have been formed, conjugation by the remaining
+$V_0$ evolution costs at most $e^{C B_* k}$ for $k$
+boxes by the strength on their perimeters. For earlier
+rounds the operation stays in one such box before that stage,
+and the suffix there costs at most $e^{C B_*^2}$. On that
+box and on bounded lists the time tail
+$\exp[-c\exp(c_s s)]$ beats $e^{-B_*^3}$ on increasing $K$.
+The extra part of $V_0$ beyond the cutoff $c_B B_*$ can
+be included directly in the difference of generators.
+It already has cell scale support with the same tail
+bound or better. Splitting the early rounds at $h_0$ only
+subdivides the work within a $B_*$ box. These observations
+give the occurrence bounds of \texttt{finecount} with any
+fixed exponential weight on the cost. For the two sorts
+of lists the claimed geometric covering follows from
+the bounded enlargement by the $V_0$ suffix.
+\item The comparison of $V_c$ with $V_{\rm ex}$ uses
+$\exp(c_B B_*)\gg h^3$, by the choice of $K_B$, and
+$\exp(c_h h)\gg L^2$, by the choice of $K_h$.
+In detail the conjugations in the last stage obey the
+$e^{C h k}$ bound on $k$ large boxes as in
+Lemma~\ref{lem:marks}. In its rooted-tree estimate use
+the cost $d$ per occurrence instead of $s|P|$.
+The footprint has at most $C(1+B_*/s^2)d$ cells and
+$e^{-s/2}(1+B_*/s^2)=o(1)$. Conjugation by the last-stage
+gates on the footprint costs $e^{C d}$ since this stage
+uses only strengths on the $h$ grid. The rooted count,
+including the bound per anchor, therefore works unchanged.
+The earlier discarded terms remain inside individual $h$
+boxes before this last stage. The argument for the discarded
+times in Lemma~\ref{lem:marks} now uses $c_B B_*$ in place
+of $c_s s$ and gives the requested global precision.
+\item For the positive expansion take $d_P$ to be the sum
+of the occurrence costs in the component. Use the scalar
+ratio bound $\exp(\delta |D'|)$ of \texttt{fineprob},
+with $\delta=e^{-s/4}$, for removal of $D'$ cells in the
+recursion. This follows from the same one-cell induction,
+since $\delta |P|=o(d_P)$ uniformly. Use the identity $H_P=e^{1000d_P}(N_P-\one)$ in the expansion,
+so one takes
+$d\nu(P)=2e^{1000d_P+\delta|P|}dm(P)$. Taking the weight
+in \texttt{finegasbound} at least $2N+1010$ yields
+\eqref{eq:newmarks} since $d_P\ge s$. Connectedness of
+the component gives the covering and the diameter bound.
+\end{enumerate}
+The left unitary $U_h^\dagger U_0$ is handled as before.
+All the choices of the fixed decay rates can precede $K_B$,
+$K_h$ and $K$.
+
+\subsection{Tiles and measured cycles}
+
+Use the geometry constants of Section~\ref{sec:marks} for
+the new $s$, with
+\[
+   w=\lceil A s\rceil,\quad u=\lceil e^{D_0 w}\rceil,\quad
+             p=\lceil r^4 u\rceil .
+\]
+Here and below $p$ denotes a length. The constants can be
+chosen so $u\gg r$ and $p$ is polynomial in $r$.
+Make a grid of tiles with side lengths in $[p,2p]$.
+Subdivide each coordinate interval into mesh intervals
+of lengths in $[u,2u]$, with a common fixed divisibility
+requirement on their counts as in Section~\ref{sec:patches}.
+Perform the disconnection trials of Section~\ref{sec:marks}
+at every mesh vertex whose entire candidate list with
+$10w$ neighborhoods avoids the marks. A vertex without
+success stays undisplaced. Use the same bilinear deformation
+as before, now also on the tiles. The trial probability is
+chosen so every failure factor $F_i$ satisfies
+$\|F_i-\one\|\le e^{-w}$, still with conditional success
+probability at least $e^{-C w}$. Use $D_0/4>C+1$.
+The probability that any one attempted list is exhausted,
+even conditional on the results of previous lists, is at
+most $\exp[-\exp(c w)]$. On taking $K$ large it is at most
+$e^{-M_0 r}$ for any fixed $M_0$ we will use. We do not
+discard the whole lattice when a list is exhausted. As in
+\eqref{eq:cutmarks}, take out the successful left unitaries
+and independent interiors. All earlier failures, also those
+of exhausted lists, stay in the vector.
+
+We use the word tile for its occupied sites after the
+deformation as well. An empty site in a disconnected square
+can be assigned as an independent tensor factor where
+convenient. Declare a tile good if, before deformation,
+\begin{enumerate}
+ \item the sum of $d_P$ over marks meeting its $10p$-neighborhood
+ is strictly less than $r$,
+ \item no attempted list there is exhausted.
+\end{enumerate}
+All other tiles are called bad. Take $K_B>2$, so all marks
+meeting the neighborhood of a good tile have only cell
+occurrences. Their total number of cells is $O(r/s)$.
+We use two stacks of cycles for every good tile, both
+enclosing it at overhangs in $[p/6,p/4]$ in the undeformed
+mesh. Call them the observation stack and the unused stack,
+respectively. Use a bounded coloring as for the additional
+tests of Section~\ref{sec:patches}. Use distinct nonzero
+residue classes of mesh lines for the two types and all
+colors, with the tile lines in class zero. Overlapping outer
+rectangles have different colors. Omit every cycle within
+$c_1 u$ of any mark, as before. By spacing, $\Omega(r^4)$
+cycles remain in each stack. Indeed $O(r/s)$ deleted cycles
+are negligible. Every vertex of these cycles has a successful
+disconnection since its entire list with the required
+neighborhood is clear. All retained cycles used in the
+same stack are nested, and their larger bands are disjoint.
+
+On each observation cycle use a fresh fair coin. On heads
+record all its segment measurements from Theorem~\ref{thm:arc},
+on tails none. The unused cycles have no measurements. The
+geometric estimates used in Section~\ref{sec:gates} now give:
+\begin{enumerate}
+ \item Every individual segment measurement, including its
+ set $T$ on occupied sites, lies wholly in one tile. Indeed
+ the segment is transverse to any tile line which it meets
+ and is split at the corresponding hole. Parallel tile
+ lines are at least $u$ away. The same property holds
+ for the part of its larger band along the segment.
+ \item For every retained cycle all measurements on the
+ other cycles are in a gap or beyond an end, considered
+ individually. The only sharing of choices is the common
+ classical coin on each observation cycle.
+\end{enumerate}
+
+The analysis on one stack in Section~\ref{sec:marks}
+applies with $r$ in place of $E$ and $p$ in place of $b$.
+For clarity, isolate its $O(p)$ patch on $h_0$ boundaries.
+All rounds across $h_0$ lines in this patch still have
+strength $O(h_0)$ per $h_0$ box, including the subdivision
+at $B_*,h$. The size and precision conditions there involve
+$\log p\le 2\log u$ and $s\log s/h_0\to\infty$.
+Retained cycles have exactly the same clearance from the
+failures and from the marks as there. A vertex not on an
+incident segment is at distance at least $c u$ before
+allowing for the small displacement. Thus the nearest
+failure on an incident list is still at distance at least
+$c e^{D_0w/4}$, and the other lists cause no new small
+clearances. Marks strictly inside a cycle are retained in
+the memory comparison. In particular the local probe and
+screen bounds hold for \emph{all} inputs on the paired
+marginal supports of the selected vector, even though
+other patches can be bad.
+
+\begin{lemma}[Two conditional estimates at a good tile]\label{lem:smalltile}
+Assume Conjecture~\ref{thm:qamp}. Take the paired input memory on the outer region of a stack
+of a good tile, with arbitrary spectator $A$ and history $H$.
+Include in the history outputs of any measurements specified
+in its bands and gaps, with the coins of other stacks fixed.
+Keep also the physical spins in any prescribed union of
+other tiles in the bands and gaps. Denote the new outputs
+by $D$. In the observation case let the coins of this
+stack be fresh and include them in $D$. Then, with $T'$
+the paired memory at its inner end,
+\[
+             I(A:T'\mid H D)\le e^{-a r}\log\dim A
+\]
+for any fixed $a>0$ and sufficiently large $E$. For the
+unused stack the same holds when \emph{all} physical spins
+of its bands and gaps are kept. One can include any subset
+of the specified measurements in the gaps in either case,
+with their coins fixed.
+\end{lemma}
+
+\begin{proof}
+For the observation stack repeat \eqref{eq:gcycle}. For
+one cycle let $J$ be the prescribed physical outputs in its
+band. Each probe strip is wholly in $J$ or has its whole
+measurement neighborhood disjoint from $J$, by the tile
+geometry. Use only the latter strips for detection, placing
+the remaining probe spins in the conditioner. On heads
+the actual measurement additionally records outcomes for
+the former strips. These act on copies only, are disjoint
+from the tests on the latter strips, and are a refinement
+of the record on the systems left after splitting off $J$.
+By Corollary~\ref{cor:probes} this preserves the same
+bound. For the unused stack all physical probe spins are
+retained and \eqref{eq:gscreen} applies with the extra
+probe set empty, without any coin. Information through
+a gap is nonincreasing in both cases. Use blocks of
+$\lceil C\log r\rceil$ cycles. Their input log dimensions
+are $O(p^2)$ and the errors before Conjecture~\ref{thm:qamp}
+can be made at most $r^{-6}$ as in Section~\ref{sec:gates}.
+The available $\Omega(r^4/\log r)$ blocks suffice at
+$F=a r$. This proves the lemma.
+\end{proof}
+
+
+\subsection{Counting bad tiles}
+
+\begin{lemma}\label{lem:badtiles}
+For any fixed $M$ we can make the choices so that outside
+a set of probability at most $e^{-M E}$, every patch of side
+at most $E^5$ meets at most $C_M E/r$ bad tiles. Also every
+mark on the lattice has $d_P\le C_M E$. The assertion is
+about the marks and the trial outcomes, before the observation
+measurements.
+\end{lemma}
+\begin{proof}
+Take a collection of $k$ tiles with their $10p$-neighborhoods
+separated by at least $p$. For one mark meeting $j$ of
+the neighborhoods we have
+\[
+            j\le C(1+d_P/p),\qquad j\min(d_P,r)\le C' d_P .
+\]
+Indeed the union
+is connected and the sum of side lengths of the boxes is
+$O(d_P)$. Each box has diameter $O(B_*+s)=o(p)$.
+Choose a point of intersection in each of the $j$ neighborhoods.
+If $j\ge2$, for each of these points a path in the union
+must reach distance $p/4$ from it. The boxes meeting this
+ball have total side length at least $c p$ by projecting the
+path on a coordinate axis. These families are disjoint for
+the $j$ balls. This proves the bounds.
+
+If all $k$ tiles violate the first goodness condition then
+the sum of $d_P$ over marks meeting their neighborhoods
+is at least $c k r$, by charging each incidence
+$\min(d_P,r)$. The factorial moment expansion leading to
+the estimate on $Z$ in Section~\ref{sec:marks} bounds the
+exponential moment with parameter $N$ of this sum by
+$\exp(C k p^2 e^{-Ns})\le e^k$.
+Here we take $N$ large after the geometric constants so
+$p^2 e^{-Ns}=o(1)$, before choosing $K$. Thus the
+probability is at most $e^{-c N k r+k}$. For violation of
+the second condition the number of choices of an exhausted
+list per neighborhood is at most $C p^2$ and the conditional
+bound per list is $e^{-M_0 r}$. First condition on the
+marks. Distinct neighborhoods have disjoint lists and
+the conditional bound can be multiplied in chronological
+order. Summing over which neighborhoods violate which
+condition gives probability at most $e^{-100 k r}$ that
+all $k$ tiles are bad, on increasing the fixed constants.
+
+The tiles have a bounded coloring meeting the stated
+separation within each color. A specified patch has at most
+$C E^{10}$ candidate tiles, including the small deformation.
+Consequently the probability that it contains $k$ bad
+tiles of a single color is at most $e^{-80 k r}$ for large
+$E$. Take $k=\lceil (M+10)E/r\rceil$ and sum over colors
+and $O(L^2)$ enclosing patches. The maximum mark cost
+bound follows from \eqref{eq:newmarks} and a union bound
+on cells. Increase the constant to allow both conclusions.
+\end{proof}

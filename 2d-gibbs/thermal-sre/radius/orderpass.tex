@@ -1,0 +1,141 @@
+\section{Passing a relative separability estimate through a local change}
+\label{sec:orderpass}
+
+We give a signed test that can use the separate measurements of
+Section~\ref{sec:arcs}. The estimate passes through an insertion
+on the \emph{other} side of the measurements. It does not require
+a small conditional information after those measurements.
+
+\begin{lemma}\label{lem:ordersign}
+For a density $W$ on two systems define
+\[
+ b(W)=\inf\big\{\delta\in[0,1]:
+            (1-\delta)W\preceq S\preceq(1+\delta)W,\
+                                S\in\sep\big\}.
+\]
+Then $d_{\rm ord}(W)=2b(W)/(1+b(W))$, and $b(W)\le\delta$
+if and only if every block positive Hermitian $H$ satisfies
+\begin{equation}\label{eq:ordersign}
+ \tr WH\ \ge\ -\delta\|\sqrt W H\sqrt W\|_1 .
+\end{equation}
+Equivalently $\tr W(H+\delta P)\ge0$ for every such $H$ and
+every $P\succeq\pm H$.
+\end{lemma}
+
+\begin{proof}
+Rescale the two endpoints of the order interval for the
+first assertion. The compact convex interval intersects the
+closed separable cone exactly when the maximum of $\tr H S$
+on the interval is nonnegative for each $H$ in the dual cone.
+The maximum is $\tr WH+\delta\|\sqrt W H\sqrt W\|_1$ by
+parametrizing the interval by
+$W+\delta\sqrt W D\sqrt W$, $-\one\preceq D\preceq\one$.
+The dual cone is the cone of block positive tests. Finally
+$\inf_{P\succeq\pm H}\tr WP=\|\sqrt W H\sqrt W\|_1$ by the
+trace norm formula for faithful $W$, and by applying that
+formula to $W+\eta\one$ and taking $\eta\downarrow0$ otherwise.
+Indeed the lower bound follows by congruence even for singular
+$W$, and the infimum for $W$ is at most each perturbed infimum.
+\end{proof}
+
+\begin{proposition}\label{prop:orderpass}
+Take disjoint registers $F=F_1 F_2$, $B,T$, and $D_1,D_2$ in
+a state $\psi$. Assume $b(\psi_{F_1D_1:F_2D_2})\le\delta$.
+For every $P>0$ on the \emph{joint} $F$, let $\tau$ be the
+normalized state after application of $\sqrt P$. Assume
+\begin{enumerate}
+\item $I(F:T\mid B)_\tau\le u$,
+\item a measurement on $D_1D_2$ with separable effects, allowed
+to depend on $P$, gives $I(F:B\mid h)_\tau\le v$.
+\end{enumerate}
+For any weight $\lambda\one\preceq Q\preceq\Lambda\one$
+on $T$ with $\lambda>0$, write $W$ for the normalized state
+on $F$ after applying $\sqrt Q$ to $\psi$. Then
+\begin{equation}\label{eq:orderpass}
+ b(W)\le\delta+(1+\delta)\frac{\Lambda-\lambda}{\lambda}
+                              (2\sqrt u+\sqrt{2v}).
+\end{equation}
+One can replace $2\sqrt u$ by any bound on the trace norm of
+the error in recovering $F T$ from $F B$ by a channel on $B$.
+\end{proposition}
+
+\begin{proof}
+Take a block positive $H$ on $F$ and $P>0$ with $P\succeq\pm H$.
+Put $Z=P^{-1/2}H P^{-1/2}+\delta\one$, so $\|Z\|\le1+\delta$.
+For every separable effect $D$ on $D_1D_2$ we have
+\[
+               \tr[(Z\otimes D)\tau]\ge0 .
+\]
+Indeed before tilting this is the test $H\otimes D$ with
+majorant $P\otimes D$ in Lemma~\ref{lem:ordersign}, divided
+by the positive normalization. Block positivity across the
+enlarged parties follows first for a product effect by local
+congruence and restriction, then by summation.
+
+The recovery theorem supplies a channel $\mathcal R:B\to T$
+with $\|\tau_{FT}-(\id\otimes\mathcal R)\tau_{FB}\|_1
+\le2\sqrt u$. Use the second assumption and Pinsker to obtain
+\[
+ \left\|\tau_{FT}-
+    \sum_h p_h\tau_F^h\otimes\mathcal R(\tau_B^h)\right\|_1
+                                  \le2\sqrt u+\sqrt{2v}.
+\]
+Here the measured outcomes enter only through their average
+on $F B$ before recovery. Each $\tr Z\tau_F^h$ is nonnegative.
+Consequently testing by $Z\otimes(Q-\lambda\one)$ costs
+at most $(1+\delta)(\Lambda-\lambda)(2\sqrt u+\sqrt{2v})$
+on the negative side. The remaining term $\lambda\tr Z\tau_F$
+is nonnegative too. Divide by $\tr Q\tau_T\ge\lambda$
+and undo the normalization by $P$. This is exactly the last
+test of Lemma~\ref{lem:ordersign} for $W$, with the right
+side of \eqref{eq:orderpass} in place of $\delta$. Approximation
+by positive definite majorants finishes the proof.
+\end{proof}
+
+The old tolerance $\delta$ enters \eqref{eq:orderpass} additively.
+If one first bounds the negative expectation without adding
+$\delta\one$ to the test, a bound with a factor
+$\Lambda/\lambda$ on $\delta$ can result. Such a bound would
+be unsuitable for a sequence of changes.
+
+\paragraph{A finite sequence of changes.}
+Suppose there is a sequence of regular matrices $L_0,\ldots,L_k$
+(normalizations immaterial) with nested physical test sets
+$F_{0,i}\supseteq\cdots\supseteq F_{k,i}$ on each side $i=1,2$.
+Assume that at step $j$
+\[
+               L_j=U_j L_{j-1} G_j
+\]
+where $U_j$ is unitary off $F_j=F_{j,1}F_{j,2}$. Take $T$ to
+include the copy support of $G_j^{\mathsf T}$, and take
+$D_1,D_2$ on the paired sites of the two earlier sets, away
+from $F_j$, with their $c_*s$ enlargements still inside the
+corresponding earlier sets. Require these enlargements also
+to miss $F_j$ if using copies. The input comparison for
+$F_j D_1 D_2$ follows by the same two local CP maps $J_W$
+as in Proposition~\ref{prop:stripjoin}, leaving $F_j$ intact.
+If $u_j,v_j$ satisfy the two hypotheses for this choice of
+registers on the vector of $L_{j-1}$, and $W_j$ is the physical
+marginal on $F_j$ of the normalized vector of $L_j$, then
+\begin{equation}\label{eq:orderiteration}
+ b(W_k)\le b(W_0)+
+     2\sum_{j=1}^k(\|G_j\|^2\|G_j^{-1}\|^2-1)
+                                 (2\sqrt{u_j}+\sqrt{2v_j}).
+\end{equation}
+Indeed the weight is $(G_jG_j^\dagger)^{\mathsf T}$ and
+the unitary disappears on restriction. The recovery hypothesis
+can use either a channel or the conditional information bound.
+The second hypothesis permits separate measurements, by
+\eqref{eq:localcapture}. Thus classical conditioning of a
+joint tilt at the two ends presents no extra error term in
+this argument.
+
+For instance changing interactions along a segment of length
+$l\ge s$ on cell boundaries costs $e^{C l}$ in the summand
+by the gate count in Section~\ref{sec:longbelt}. In applying
+this to a long taper one still needs \emph{nested} measurement
+regions with errors that pay for the respective lengths.
+A fresh collar of width $K l$ over the entire remaining seam
+at every change would consume a total width comparable to
+$K$ times the length of the seam. The strips in
+\eqref{eq:taperport} do not supply that width.

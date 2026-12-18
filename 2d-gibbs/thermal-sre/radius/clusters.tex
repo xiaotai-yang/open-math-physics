@@ -1,0 +1,147 @@
+\section{Stability of a product of measurements under small local errors}
+\label{sec:clusters}
+
+A sum of the norm errors of $N$ different local replacements is
+often too large. This section gives an alternative when the
+uncorrected maps have some slack in the cone of separable maps.
+The slack may be exponentially small in the size of a
+\emph{single} output. There is no dimension factor for the input
+or for the internal spaces. No probability distribution on inputs
+is assumed.
+
+Index a tensor product by a finite set $V$. On factor $i$ let
+$W_i:M_i\to H_i$ be an isometry and let $\cN_i:H_i\to A_i$
+be a channel, with $d_i=\dim A_i$. Spaces of dimension one are
+allowed. We write $C_i=\cN_i\circ\operatorname{Ad}_{W_i}$,
+$\operatorname{Ad}_{W_i}(X)=W_i X W_i^\dagger$, and
+$P_i(X)=\tr(X)\one_{A_i}/d_i$. Assume that
+\begin{equation}\label{eq:conemargin}
+   C_i-\zeta_i P_i\text{ has separable positive Choi matrix},
+                \qquad 0<\zeta_i\le1 .
+\end{equation}
+The Choi matrix uses an unnormalized maximally entangled vector,
+so $J(P_i)=\one_{A_i}\otimes\one_{M_i}/d_i$.
+
+After applying all $W_i$ and before applying all $\cN_i$, insert
+a finite ordered product of maps
+\begin{equation}\label{eq:correctionfamily}
+           \mathcal D_l=\id+\sum_{S\ni i(l)}\Delta_{l,S}.
+\end{equation}
+Each $\Delta_{l,S}$ acts on $H_S=\bigotimes_{i\in S}H_i$,
+extended by identity off $S$, and preserves Hermiticity.
+The anchor $i(l)$ is a fixed member of every allowed support
+at step $l$. In particular disjoint supports cannot propose two
+different summands of the same step.
+
+\begin{lemma}[A bound independent of the number of factors]
+\label{lem:poly}
+Set $b_i=4d_i^4/\zeta_i$. Suppose
+\begin{equation}\label{eq:tinyevent}
+        \max_{j\in V}\sum_{l,S:\, j\in S}
+        \|\Delta_{l,S}\|_\diamond\prod_{i\in S}(4b_i)
+                               \le 1/4 .
+\end{equation}
+Then the Choi matrix of the corrected map is fully separable across
+the individual $A_i$ and one joint input register.
+Consequently any positive input, even one correlated with an
+untouched reference, gives an output separable across all $A_i$
+and that reference. This applies also to unnormalized maps.
+\end{lemma}
+
+\begin{proof}
+Use a graph whose vertices are the chosen pairs $(l,S)$ in an
+expansion of the product and whose edges join intersecting supports.
+A nonempty connected choice with distinct $l$ is denoted by
+$\gamma$, and its union of supports by $V_\gamma$.
+The map on this union, including the initial isometries and the
+final channels there, is denoted by $T_\gamma$. In its order of
+composition use the original order of the steps.
+Its diamond norm is at most
+$c_\gamma=\prod_{(l,S)\in\gamma}\|\Delta_{l,S}\|_\diamond$.
+The entire expansion is a sum over collections of $\gamma$ with
+disjoint unions. In each term there is a tensor product of the
+$T_\gamma$ and the untouched $C_i$. This works because disjoint
+operations commute and the anchors prevent a repeated step.
+
+\paragraph{A separable correction on one union.}
+Put $p_\gamma=c_\gamma\prod_{i\in V_\gamma} b_i$.
+Then
+\[
+         T_\gamma^+ = T_\gamma+
+                  p_\gamma\bigotimes_{i\in V_\gamma} C_i
+\]
+has a fully separable positive Choi matrix in the asserted partition.
+To verify this let $D=\prod_{i\in V_\gamma}d_i$. In each output
+space use the Hermitian matrix basis consisting of diagonal units
+and the real and imaginary off-diagonal pairs of units, with
+operator norms one. Their trace-duals have operator norms at most
+one. Expand $J(T_\gamma)$ on the product of these bases.
+Every Hermitian coefficient on the joint input has norm at most
+$c_\gamma$, as is seen by testing it in a unit vector, which
+corresponds to the conjugate pure input and an output contraction.
+For Hermitian contractions $F_1,\ldots,F_m$, the matrix
+$\one+\bigotimes_j F_j$ is fully separable and positive by
+diagonalizing the factors individually. Thus adding
+$D^2 c_\gamma\one$ suffices for the whole expansion.
+By \eqref{eq:conemargin} the Choi matrix of $\bigotimes C_i$
+dominates $(\prod\zeta_i)\one/D$ in this cone, since all other
+terms in its product expansion are separable. This proves the claim.
+
+\paragraph{Summability.}
+For a vertex of the expansion put
+$w(l,S)=\|\Delta_{l,S}\|_\diamond\prod_{i\in S}(2b_i)$.
+For every $j$ one has
+\begin{equation}\label{eq:polyactivity}
+      \sum_{\gamma:\,j\in V_\gamma}2^{|V_\gamma|}p_\gamma
+                                   \le1/4 .
+\end{equation}
+Indeed the summand is bounded by the product of the $w$'s.
+Root a spanning tree of each connected choice at a pair touching
+$j$ and attach each child to a site shared with the parent.
+For an explicit overcount enumerate trees by allowing an ordered
+list of children at each site of the root, independently at each
+site, and allowing repetitions. If the sum at any specified root
+site for height at most $a$ is at most $1/4$, then for height
+$a+1$ it is at most
+$\sum_{l,S:\,j\in S} w(l,S)(1-1/4)^{-|S|}\le1/4$
+by \eqref{eq:tinyevent}. Start with empty height. Every connected
+choice occurs at least once and all the scalar weights are
+nonnegative. This proves \eqref{eq:polyactivity}.
+
+\paragraph{Removing the signs.}
+Replace $T_\gamma$ by $T_\gamma^+-p_\gamma\bigotimes C_i$.
+After fixing the disjoint collection of positive corrections, the
+remaining sites $U$ carry $\bigotimes_{i\in U} C_i$ multiplied by
+\[
+       Z(U)=\sum_{\mathcal F}\prod_{\gamma\in\mathcal F}(-p_\gamma),
+\]
+where the sum is over disjoint collections contained in $U$.
+We show $Z(U)\ge Z(U\setminus\{j\})/2>0$ for $j\in U$.
+Start with $Z(\varnothing)=1$. The recursion is
+\[
+ Z(U)=Z(U\setminus\{j\})-
+       \sum_{\gamma:\,j\in V_\gamma\subset U}
+                  p_\gamma Z(U\setminus V_\gamma),
+\]
+where containment includes equality. By induction the ratio of
+each $Z(U\setminus V_\gamma)$ to $Z(U\setminus\{j\})$ is at most
+$2^{|V_\gamma|-1}$. Apply \eqref{eq:polyactivity}.
+This proves that the regrouped expansion has only nonnegative
+coefficients. Contraction of its Choi matrix with an input and a
+reference amounts to a positive measurement on the input in each
+product term. This gives the last assertion.
+\end{proof}
+
+One may apply inverse depolarizing maps at the output as well.
+For instance take
+$\mathcal L_i=(\id-\zeta_i\mathcal T_i/2)/(1-\zeta_i/2)$,
+where $\mathcal T_i$ depolarizes $A_i$ completely.
+Then $\mathcal L_i C_i$ still satisfies \eqref{eq:conemargin}
+with $\zeta_i/2$. Indeed
+$(\mathcal L_i C_i)=(C_i-\zeta_i P_i/2)/(1-\zeta_i/2)$.
+For a connected correction the bound on its norm gains at most
+$3^{|V_\gamma|}$, by the diamond norms of the $\mathcal L_i$.
+Thus the lemma holds for this transformed output if $b_i$ is
+increased by a factor six in \eqref{eq:tinyevent}.
+Undoing the transformation proves a floor $\zeta_i/(2d_i)$
+on each normalized local density matrix in a separable decomposition.

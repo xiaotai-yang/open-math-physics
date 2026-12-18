@@ -1,0 +1,190 @@
+\section{A regularized test as a prediction problem}
+\label{sec:asymmetric}
+
+Here is an exact two-vector formulation of one possible way to
+close the gap in Proposition~\ref{prop:regstep}. We give the
+formulation with an additive tolerance and a multiplicative
+slack on just one of the two vectors. This placement of the
+slack matters at high thresholds.
+
+Let $P,Q$ be positive matrices on a system $G$, with purifying
+vectors $p,q$ on $G B$ of the corresponding norms. Define
+\[
+ J(P,Q)=\inf_{H\succeq0}\tr\big[PH+Q(\one+H)^{-1}\big].
+\]
+Only the infimum is required at singular inputs.
+\begin{lemma}\label{lem:predict}
+One has
+\begin{align}
+ J(P,Q)&=\max_{\|X_B\|\le1}
+       \left(2\Re\langle q,X_Bp\rangle-\|X_Bp\|^2\right)
+          \nonumber\\
+       &=\tr Q-\min_{\|X_B\|\le1}\|q-X_B p\|^2 .
+                                                   \label{eq:predict}
+\end{align}
+In particular $J(\lambda P,Q)$ permits norm bound $\sqrt\lambda$
+on the predictor in the right side of \eqref{eq:predict}.
+\end{lemma}
+\begin{proof}
+Write $x=X_Bp$. Its marginal on $G$ is dominated by $P$.
+Completing a square gives
+\[
+  2\Re\langle q,x\rangle-\|x\|^2\le
+       \langle q,(\one+H)^{-1}q\rangle+\langle x,Hx\rangle
+       \le \tr[Q(\one+H)^{-1}+P H].
+\]
+For $P>0$ there is a minimizer since the linear term is coercive.
+Set $S=(\one+H)^{-1}$ there. The first order condition for positive
+increments gives $P-SQS\succeq0$, and scaling $H$ gives
+$\tr H(P-SQS)=0$. Thus $x=S q$ gives equality in both estimates
+and has marginal dominated by $P$. Such an $x$ equals $X_B p$
+for a contraction on $B$. Indeed use the map taking the columns
+of $p$ indexed by a basis of $G$ to those of $x$, and extend by
+zero off their span. The Gram inequality gives contractivity.
+For singular $P$ use $P+\epsilon\one$ and take a limit.
+The infimum converges by evaluation at any fixed near-minimizer,
+and the right side is continuous by taking canonical purifications
+and a fixed padded space. Purifying isometries on each side do
+not affect the extremum, since the compression of a contraction
+is contractive and its output can be projected onto the purifying
+space of $q$.
+\end{proof}
+
+Return to an interval $W$ and to the channels $\Phi,\Psi$ in
+Theorem~\ref{thm:duality}. For numbers $\alpha,\delta\ge0$ consider
+the inequality
+\begin{equation}\label{eq:predictbound}
+ J(\Psi P,\Psi Q)\le J((1+\alpha)\Phi P,\Phi Q)
+                     +\delta(\tr P+\tr Q)
+\end{equation}
+on all positive input pairs, including the untouched spectator.
+In the vector representation the two predictors act on $B_j T_j$
+and $B_j$, respectively. In particular the first predictor has
+access to the continuing system. In going to the second one its
+norm allowance increases from $1$ to $\sqrt{1+\alpha}$.
+
+\begin{lemma}\label{lem:predictlift}
+Inequality \eqref{eq:predictbound} is equivalent to the following
+statement. For every $A\succeq0$ and $r>0$ there is a $K\succeq0$
+on $G_j$ such that
+\begin{align}
+  \Psi^* K&\preceq (1+\alpha)\Phi^* A+\delta r\one ,
+               \nonumber\\
+  \Psi^*(K+r)^{-1}&\preceq\Phi^*(A+r)^{-1}+\delta r^{-1}\one .
+                                                   \label{eq:predictlift}
+\end{align}
+\end{lemma}
+\begin{proof}
+Take $r=1$, using $A/r,K/r$ to get the general version.
+Given the lift, test the two inequalities against $P,Q$ and
+take the infimum over $A$. Conversely consider the upward
+closure of
+$(\Psi^*K,\Psi^*(\one+K)^{-1})$. It is convex by operator
+convexity of inversion and closed by compression to the support
+of $\Psi(\one)$ and the resulting bound on $\tr K$ as in
+Theorem~\ref{thm:duality}. A separating pair of positive
+matrices for the desired two upper bounds would violate
+\eqref{eq:predictbound}, by the definition of $J$.
+\end{proof}
+
+\begin{proposition}\label{prop:predictstep}
+In Proposition~\ref{prop:regstep} assume \eqref{eq:predictbound}
+for that interval. There is a numerical constant $c>0$ such that
+\begin{equation}\label{eq:predictstep}
+ \eta+\alpha+\delta e^H+\|w-W b\|^2+
+       \max_t\{E_{ij}(t)+E_{ij}(2t)\}
+                          \ge c(1+H)^{-4}.
+\end{equation}
+The maximum can be taken on the same shifted dyadic grid as there.
+\end{proposition}
+\begin{proof}
+Apply Lemma~\ref{lem:predictlift} with $r=t$. For the resolvent
+with denominator $s=t$ or $s=2t$, write $Y=K+t$ and
+$B=Y^{1/2}W-Y^{-1/2}W(U+t)$. Expansion on $y=R_s x$ gives
+\[
+ \|B y\|^2\le \alpha\langle y,U y\rangle+
+  \delta t\|y\|^2+\delta t^{-1}\|(U+t)y\|^2+
+          \langle (U+t)y,G_t (U+t)y\rangle .
+\]
+The second and third terms total at most $5\delta t\|x\|^2$,
+and the last term is at most $2s^2\langle x,G_s x\rangle$
+by the calculation of Proposition~\ref{prop:regstep}.
+For the resolvent difference use the factor
+$(K+s)^{-1}(K+t)^{1/2}$, of norm at most $1/\sqrt s$.
+This argument works also at $r=s$ since $K\succeq0$.
+The same bounds for $A$ hold without the first three errors.
+Consequently both band approximations in that proof hold
+with $\theta^2$ the left side of \eqref{eq:predictstep}, and
+the pairing gives the assertion. The absence of a term
+$\alpha t$ follows specifically from the second inequality
+in \eqref{eq:predictlift} having coefficient one.
+\end{proof}
+
+\begin{corollary}\label{cor:predictamp}
+There are numerical $c,C>0$ with the following property. Let $F\ge2$.
+Assume recovery on both sides of each step to diamond error
+$\eta\le c F^{-4}$. Suppose \eqref{eq:predictbound} holds on
+every interval of $m$ steps with arbitrary spectator,
+$\alpha\le c F^{-4}$ and $\delta\le e^{-C F}$.
+Then $n\ge C m F^{10}$ suffices for \eqref{eq:qamp}.
+\end{corollary}
+\begin{proof}
+First take a qubit $A$ and the residuals of \eqref{eq:hiddenI}
+at a parameter in $[e^{-10F},e^{10F}]$. Suppose
+$\|v_n\|\ge e^{-20F}$. The squared norms in \eqref{eq:forwardv}
+decrease and the initial norm is at most one. Partition into
+consecutive groups each containing $N=\lceil C_1 F^5\rceil$
+intervals of $m$ steps, ignoring a remainder at the end.
+At least one group loses a fraction at most $\epsilon=c_1 F^{-4}$
+of its initial squared norm. Otherwise the product of the loss
+factors is at most $\exp(-\epsilon\lfloor n/(Nm)\rfloor)$,
+contrary to the lower bound, if $C$ is sufficiently large.
+Write $s_0,f_0$ for the start and finish of this group and
+use the backward vectors from $v_{f_0}$ with
+$h=\|v_{f_0}\|$. Then for every $j$ in the group
+\[
+           h\ge\|w_j\|\ge h^2/\|v_{s_0}\|
+                                 \ge h\sqrt{1-\epsilon}.
+\]
+In particular the unit vector $b_j$ propagated from
+$w_{s_0}/\|w_{s_0}\|$ differs from $w_j/\|w_j\|$ in squared
+norm by at most $2\epsilon$.
+
+Take $D_{f_0}$ from Lemma~\ref{lem:hidden}. With $H=50 F$ use
+the matrices
+\[
+       A_j=\one+2 V_{j:f_0}^\dagger D_{f_0}^2 V_{j:f_0}/h^2
+\]
+throughout this group. They obey the assumptions of
+Lemma~\ref{lem:regsum} on the vectors $a_j=\psi_j,b_j$,
+since $\langle a_j,A_j a_j\rangle=3$ and
+$\|A_j\|\le1+8/h^2\le e^H$. The square of the compression of
+$D_{f_0}/\|w_j\|$ is dominated by $A_j$ by Schwarz since
+$\|w_j\|^2\ge h^2/2$. This compression is Hermitian, acts
+trivially on $B_j$ and sends $\psi_j$ to $w_j/\|w_j\|$.
+
+Use the common shift in Lemma~\ref{lem:regsum} for these
+matrices. On some interval the maximum of the sum of the two
+defects in \eqref{eq:predictstep} is at most $8H/(N\log 2)$.
+This contradicts that inequality after choosing $c,c_1$ small
+and $C_1,C$ large, in this order. Thus $\|v_n\|<e^{-20F}$
+on the central range. The integral and its tails in
+\eqref{eq:hiddenI} give $I(A:T_n\mid B_n)\le 6 e^{-10F}$.
+Embed a larger $A$ into $\lceil\log_2\dim A\rceil$ qubits,
+using the earlier qubits as part of the initial history in
+each term of the chain rule. This proves \eqref{eq:qamp},
+with the one-dimensional case immediate.
+\end{proof}
+
+Ordinary recovery gives a weaker estimate. Indeed let $W p,W q$
+be the propagated vectors and use the adjoint of a recovery on
+$B_j$ to transfer a contraction $X$ on $B_j T_j$ to $Y$ on $B_j$.
+Schwarz and the diamond bound imply
+\[
+ \|Y Wp\|^2\le\|X Wp\|^2+\eta\|p\|^2,\qquad
+ |\langle Wq,(X-Y)Wp\rangle|\le\eta\|p\|\|q\|.
+\]
+Thus \eqref{eq:predictbound} holds with $\alpha=0$ and
+$\delta=2\eta$. Corollary~\ref{cor:predictamp} would require
+a much smaller additive error after grouping steps. We have
+not derived that improvement from \eqref{eq:localcmi}.

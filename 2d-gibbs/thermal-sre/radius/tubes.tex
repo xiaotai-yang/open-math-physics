@@ -1,0 +1,600 @@
+\section{Many closely spaced parallel strips}\label{sec:tubes}
+
+Here the recovery width from Section~\ref{sec:longbelt} is used
+to change the geometry of a conditional information estimate.
+The cost of simultaneously cutting $k$ strips in a single
+step in \texttt{crossing.tex} of \cite{Draft} would have a factor
+$\exp(C k s)$. Instead we will use a long, narrow rectangle
+around one strip. Its two long sides can be reused in successive
+information estimates. The errors from those sides are charged
+as a fraction of the information entering the rectangle.
+
+Use the cell coordinates of \texttt{positive.tex} in \cite{Draft},
+\[
+     \Phi_c=(U\otimes\one)\Phi,\qquad
+     \nu=U\omega U^\dagger,\qquad
+     \mathcal K(T)=\supp(\Phi_c)_{\bip T}.
+\]
+The rotation $U$ consists of boundedly many layers on scale $s$.
+In particular the physical output and auxiliary copy at the
+same site still have well-defined coordinates. An input on
+$\mathcal K(T)$ can be extended by a reference and is embedded
+on $\bip T$ by inclusion. The marginal of any subregion on
+both copies is supported on the corresponding smaller input
+space. A cell channel may have arbitrary finite outputs.
+In particular it may discard a whole cell.
+
+\begin{theorem}[Parallel strips]\label{thm:parallel}
+Fix $A>0$ and a positive integer $k$. One can choose the
+reference at sufficiently high fixed precision and constants
+$W,D_0$ as follows. Select vertical strips of at most $k$
+consecutive fine columns, at pairwise distances at least
+$W s$. There is no bound on their number. Apply arbitrary
+channels independently on their individual fine cells.
+The same choice of constants works for horizontal strips
+with the coordinates interchanged. Put $m=\lceil e^{D_0s}\rceil$
+and assume $L\ge100m$.
+\begin{enumerate}
+\item On the outputs and untouched physical sites, for
+every partition $P,B,Q$ with $\dist(P,Q)\ge 20m$,
+\[
+                       I(P:Q\mid B)\le e^{-A E}.
+\]
+We assign the outputs to their cells. For this assertion
+assume the output log dimension per cell is at most
+$C L^2$ for fixed $C$.
+\item The original state can be restored from the processed
+state to trace norm error $e^{-AE}$ by a bounded number of
+layers of channels of diameter $O(m)$, with arbitrary finite
+internal storage. These assertions hold for $\nu$ with target
+$\nu$, and for $U\rho U^\dagger$ with target $U\rho U^\dagger$.
+\end{enumerate}
+\end{theorem}
+
+The spacing here is of order $s$, although the distance for
+inverse polynomial accuracy is of order $e^{O(s)}$.
+The parallel assumption is important. A two-dimensional
+network of crossings every $W s$ sites does not have the
+individual rectangles we use below.
+
+\subsection{A rectangular information estimate in cell coordinates}
+
+For a state on $A H\mathcal K(T)$ put
+$x=I(A:\mathcal K(T)\mid H)$. Here $H$ denotes a history
+register. It has no specified dimension. If $T'$ is a rectangle
+in $T$, the reference for its paired input can include outputs
+of any channel on the rest. In particular, with a new history
+$H'=H H_1$ obtained this way,
+\begin{equation}\label{eq:localcharge}
+                I(A:\bip{T'}\mid H')\le x .
+\end{equation}
+This is data processing on the second end, followed by the
+chain rule. Only $H_1$ is new. This observation also applies
+if some outputs off $T'$ are discarded.
+
+Here is the full-buffer estimate we need. Suppose $X$ is
+an inner rectangle in a rectangle $T$ of side lengths at
+most $e^{Ds}$, with gap to its boundary at least $K s$.
+Round the regions to cells, increasing $K$ as needed.
+Keep $\bip X$ and all the physical sites in $T\setminus X$,
+denoted by $B$. For prescribed $a,M,D$ we have
+\begin{equation}\label{eq:rectinput}
+       I(A:\bip X\mid H B)\le
+          e^{-as}x.
+\end{equation}
+First consider an unrotated rectangle. This follows by choosing
+a central cut between the two boundaries and using
+Corollary~\ref{cor:longinfo} with a larger rate. Extra physical sites outside the
+cut's buffer can be retained in $H'$ as in \eqref{eq:localcharge}.
+Inside the cut one can discard extra copies and move extra
+physical sites to the conditioner.
+
+For the rotation, purify the input and represent it by a
+linear map on the paired exterior of $T$ applied to $\Phi_c$,
+by the Schmidt decomposition. Remove from $U$ the circuit of
+all gates except those meeting the exterior, as follows.
+Let $U_T$ be the subcircuit keeping just the gates supported
+in $T$ in their original order. The ratio $U_T^\dagger U$
+is supported outside the part of $T$ deeper than $c_*s$,
+by cancellation. Undoing $U_T$ on the input therefore leaves
+every sufficiently inset rectangle in the unrotated paired
+support, even after the exterior linear map. Use the unrotated
+estimate on an inset rectangle with the extra physical sites
+in the history, and with the inner rectangle enlarged by
+$c_*s$ to $X_+$. Restore $U_T$ by writing it as a unitary on
+$T\setminus X$ following one on $X_+$, again by cancellation.
+The first operation in time preserves both terms in
+$I(A:\bip{X_+}\mid H(T\setminus X_+))$. Drop the extra copies,
+move the physical excess to the conditioner, and apply the
+last unitary there. The initial bound on the charged information
+is $x$ since undoing $U_T$ is isometric on the entire input.
+This proves \eqref{eq:rectinput}. We can also process the inner
+end and discard the unused registers. All rectangle uses below
+leave room for these fixed margins.
+
+\subsection{Two sizes of clearance in the positive tests}
+
+Write $p_\lambda(H_0)=\tr(\sqrt\lambda H_0\sqrt\lambda)_+$.
+We need one variation on the estimate \texttt{positive} in
+\cite{Draft}. For sets of fine cells $P,T'$ let $\lambda$ be
+the result of an arbitrary CP operation on $P$ of the reference
+$\nu$, up to a scalar. For $H_0$ supported on the left outputs
+the comparison
+\begin{equation}\label{eq:twoclear}
+               p_{\tr_{T'}\lambda}(H_0)\le 2p_\lambda(H_0)
+\end{equation}
+holds under the following conditions. Take a sufficiently
+large absolute $b_0$ and, for any fixed $D'>0$, a sufficiently
+large $b_1$ depending also on $D'$. Require
+\begin{align*}
+ \dist(P,T')&\ge b_0 s, \qquad |T'|_{\rm cells}\le e^{D's},\\
+ |\{i\subset T':\dist(i,P)< b_1 s\}|&\le E^{p_0}
+\end{align*}
+for any fixed $p_0$. Importantly $b_0$ need not increase
+with $D'$.
+
+Indeed first discard the cells at distance at least $b_1s$.
+Use a seam separating these from $P$ as in \texttt{onepositive}
+of \cite{Draft}, assigning cells by nearer distance. At every
+seam edge both distances are at least $b_1s/2-O(s)$, and the
+number of edges with smaller clearance than the coarse length
+$h$ is at most $C h^2 e^{D's}$. All such edges are near a
+cell being discarded. Thus the product of the per-cell
+bounds is at most $1+e^{-s}$ on increasing $b_1$ and the
+grid constants. In detail the error inside each factor
+$(1+\delta)^2$ is at most
+\[
+ C e^{C s}\big[L^2 e^{-c h}
+            + C h^2 e^{D's} e^{-c b_1s/3}\big].
+\]
+For the remaining cells use the seam for $P$ and \emph{all}
+of $T'$, including the cells discarded already. The same
+estimate holds with the additional summand
+$C e^{Cs} h^2 E^{p_0} e^{-c b_0s/3}$.
+Indeed the short-clearance edges whose nearest cell is in the
+exceptional set lie within $O(h)$ of that set. The others
+use the larger clearance. This time only $E^{p_0}$ factors
+are needed. The estimate \texttt{onepositive} allows any
+subset of $T'$ already traced. This proves \eqref{eq:twoclear}
+since $s\gg\log E$. We have used exactly the seam convention
+and the error weighted by edge in \texttt{positive.tex}.
+
+An arbitrary input on a paired support with reference $A H$
+gives, upon tracing the copies of the interior, a physical
+state obtainable from $\nu$ by a CP map on the exterior and
+an additional collar of width $c_*s$, provided that this collar
+is included in the allowed left support. To check this, represent
+a purification by a linear map on the paired exterior.
+Expand each of its output coefficients in physical matrices
+and copy matrices. Push the copy matrices to the physical
+side by \eqref{eq:push} with $U L_*$ in place of $L_*$,
+using the finite cone. For rectangular linear maps one may
+first embed the new output in extra registers in product
+with the lattice and use matrix units, or take the coefficients
+in a basis of the new output and trace the old exterior.
+In the latter construction a bra on the two copies of the
+exterior can be replaced by a square operator with a fixed
+unit vector as output. Stacking the resulting physical
+operators preserves all off-diagonal entries of the new
+reference. Normalize and trace the unused registers.
+The left operation in \eqref{eq:twoclear} need have no norm
+bound. The same reasoning works with further physical operations
+on that end.
+
+\subsection{One long, narrow rectangle}
+
+\begin{lemma}\label{lem:onetube}
+There is a constant $D_1$ depending only on the local parameters
+and $k$ with the following property. Choose any fixed $a,M>0$.
+Use a rectangle $T$ of height between $e^{D_1s}$ and $2e^{D_1s}$
+and width between $W_0s$ and $2W_0s$, with $W_0$ sufficiently
+large depending also on $a,M$. Use cell boundaries.
+Apply arbitrary channels on individual physical cells of a
+central strip of at most $k$ columns, leaving distance at least
+$W_0s/4$ to either side. Leave all other physical cells
+untouched. Denote all outputs and untouched physical sites by $D$.
+Keep additionally the environment $Y$ of a single strip cell
+in the middle third of the height. Then for every input on
+$A H\mathcal K(T)$, with $A$ a qubit,
+\begin{equation}\label{eq:onetube}
+             I(A:Y\mid H D)
+               \le e^{-as} I(A:\mathcal K(T)\mid H)+ e^{-ME}.
+\end{equation}
+One may choose any channel dilations. Additional environments
+at other cells can be included in their outputs.
+\end{lemma}
+
+\begin{proof}
+Set $x=I(A:\mathcal K(T)\mid H)$. Until the final step use
+only physical cells on $T$, before the channels on them.
+The proof uses the variational comparisons of
+\texttt{joint.tex} and \texttt{crossing.tex} of \cite{Draft}.
+We supply all the modifications, since the fixed sides of the
+rectangle can be much closer than the distance being tested
+along it.
+
+Measure depth $f$ from the nearer horizontal end of the rectangle.
+Partition the active strip cells by the $f$ coordinate of a
+representative point. Use successive intervals of length
+$\ell=K_0s$ from both ends, i.e. one group $H_i$ per interval
+of $f$. Leave a first margin $K_0s$ in which all channels are
+performed at the start. Use all whole intervals up to depth
+one quarter of the height. The number $N$ used is at least
+$e^{D_1s}/(10 K_0s)$ at large $s$. At step $i$ write $Q$ for
+all later strip cells, including the remaining middle, and write
+$B$ for all other available systems apart from $A,H_i,Q$.
+This $B$ includes $H$, the already processed outputs and
+\emph{all} untouched physical sites. Let $K_i$ be the outputs
+on $H_i$. On the state $\tau$ just before the step and the
+state $\tau_1$ after it, put
+\[
+ x_{i-1}=I(A:H_i Q\mid B)_\tau,\quad
+ x_i=I(A:Q\mid B K_i)_{\tau_1},\quad z=x_{i-1}-x_i .
+\]
+The quantities agree at consecutive steps. We have $x_0\le x$
+by \eqref{eq:localcharge} and the chain rule, and $z\ge0$.
+We will prove
+\begin{equation}\label{eq:tubestep}
+      x_i\le e^{C_0 s}\big[z+e^{-a_0s} x+e^{-M_0 E}\big],
+\end{equation}
+where $a_0,M_0$ can be taken as large as required.
+We fix $C_0$ before choosing $a_0,M_0,D_1,W_0,K_0$.
+It is enough to have this uniformity for sufficiently large
+$E$ depending on all the fixed constants.
+
+\paragraph{First restriction.}
+Write $\sigma=(\one_A/2)\otimes\tr_A\tau$ and similarly for
+$\sigma_1$. For $t>0$ let $X,X_1$ maximize the variational
+quantity $h_t$ in Section~\ref{sec:tangent} on the two pairs.
+Use the squared joint norm
+\[
+        \|Z\|_t^2=t\|Z\sqrt\sigma\|_2^2+
+                                \|Z^\dagger\sqrt\tau\|_2^2.
+\]
+Let $u$ be the midpoint of the $f$ interval for $H_i$.
+Take the exterior through $f=u-\ell/4$ together with the two
+side bands of width $W_0 s/8$ in the rectangle. Round out
+to whole cells, allowing $O(s)$ changes in these widths.
+Include all exterior systems in the left support. Denote its
+physical and history outputs by $S_{\rm left}$. Take $X_0$
+to be the maximizer for the restriction to these outputs
+including $A$, extended by identity. Then
+\begin{equation}\label{eq:tubeloss}
+      \int_0^\infty\|X-X_0\|_t^2\,\frac{dt}{t}
+                      \le e^{-a_0s}x+e^{-M_0E}.
+\end{equation}
+Indeed the integral is the information of $A$ with the
+discarded inner rectangle given the remaining systems by
+\texttt{lossquad}. Leave a buffer of width $K s$ around the
+inner rectangle in $T$. Earlier channels and the original
+exterior are beyond this buffer when $W_0,K_0$ are large enough.
+Keep their outputs in the exterior history. Equations
+\eqref{eq:rectinput} and \eqref{eq:localcharge} give
+\eqref{eq:tubeloss} with the stated tolerances, first keeping
+and then dropping the inner copies. This estimate is the
+only use of full-buffer information in the step. In particular
+the charge for the long sides is proportional to the information
+$x$ at entry to the rectangle.
+
+Split $H_i$ into the cells before $u-b_2s$, the cells after
+$u+b_2s$, and the intermediate cells, called $H_l,H_r,J_0$
+respectively. The constant $b_2$ is a sufficiently large
+fixed multiple of $b_0$ and of the finite cone constant,
+independent of $D_1$ and the two information tolerances.
+There are at most $C k(1+b_2)$ cells in $J_0$ since there
+are two fronts. Choose $K_0$ large enough that this middle
+group lies well beyond the boundary of $S_{\rm left}$ on
+the active strip. Write the dilation of the step as
+$V_l V_J V_r=V$, with environments in the output. Set
+\[
+ r_t^2=t\|(X_1 V-V X_0)\sqrt\sigma\|_2^2+
+      \|(X_1^\dagger V-V X_0^\dagger)\sqrt\tau\|_2^2 .
+\]
+With $X$ instead of $X_0$ the integral of this expression
+against $dt/t$ is at most $z$ by \texttt{crossdt}. Indeed
+the relative entropy loss under the step is
+$z-I(A:K_i\mid B)_{\tau_1}$. Hence
+\[
+              \int_0^\infty r_t^2\,\frac{dt}{t}
+               \le 2z+2e^{-a_0s}x+2e^{-M_0E}.
+\]
+
+\paragraph{Two projected matrices.}
+For clarity we describe the two projections giving
+\texttt{crossDF} in this geometry. Let $\mathcal N_l$ be the
+channel on $H_l$, and $\sigma_l=\mathcal N_l(\sigma)$,
+$\tau_l=\mathcal N_l(\tau)$. Put $V'=V_J V_r$ and
+\[
+   D_0=\mathcal N_l(X_0\sigma)\sigma_l^{-1},\qquad
+   F_0^\dagger=\mathcal N_l(X_0^\dagger\tau)\tau_l^{-1}.
+\]
+Inverses can be restricted to output supports. Orthogonal
+projection in the first weighted norm onto matrices of the
+form $Y V_l$ gives
+\[
+ t\|(X_1 V'-V' D_0)\sqrt{\sigma_l}\|_2^2+
+ \|(X_1^\dagger V'-V' F_0^\dagger)\sqrt{\tau_l}\|_2^2
+                    \le r_t^2 .
+\]
+The projection of $V X_0$ uses $Y=V'D_0$ by the normal
+equation after tracing the first environment. The adjoint
+calculation uses $F_0^\dagger$.
+
+The input support of $S_{\rm left}$, the inputs of all earlier
+operations and $H_l$, enlarged by a fixed $c_2s$ and rounded
+to cells, form $S_0$. Here $c_2$ covers both the push to the
+physical side and the algebraic cone of $\nu$. Both $D_0$ and
+$F_0$ have support on the corresponding outputs in $S_0$.
+In fact on a left set $P$ before the cone enlargement, the
+exact factorization
+$\nu=\nu_{P D'}\nu_{D'}^{-1}\nu_{D' R'}$ from
+\texttt{bsidentity} holds, where $D'$ is the added collar
+and $R'$ the rest. Apply the physical representation of the
+input described above. The numerator and denominator after
+each operation on $P$ and left insertion have the same right
+factor $\nu_{D'}^{-1}\nu_{D'R'}$, which cancels in the ratio.
+This proves the support claim. One may take the input on
+the specified support faithful by mixing in the unconditioned
+input with independent faithful reference registers, then
+pass to the limit by continuity. This ensures faithfulness
+on the product of the outputs' individual supports and avoids
+any use of inverse cancellation on a nonproduct support.
+
+In particular these matrices miss $H_r,Q$. Replace the state
+on $J_0$ by the independent cell density in
+\texttt{cellorder}, at cost $e^{C s}$ in both weighted norms.
+Project now onto matrices of the form $Z V'$ in each norm.
+For $D_0$ the projected matrix on the surviving registers is
+$D'=\mathcal N_J(D_0\gamma_{J_0})\mathcal N_J(\gamma_{J_0})^{-1}$
+with identities implicit. The rest of the density cancels on
+the right of this normal equation since $D_0$ misses $H_r$.
+Use the adjoint calculation for $(F')^\dagger$ and change the
+weights back by \texttt{cellorder}. Thus
+\begin{equation}\label{eq:tubeDF}
+   t\|(X_1-D')\sqrt{\sigma_1}\|_2^2+
+       \|(X_1^\dagger-(F')^\dagger)\sqrt{\tau_1}\|_2^2
+                                       \le e^{C s} r_t^2 .
+\end{equation}
+The supports lie in $P_0=S_0\setminus J_0$ and the auxiliary
+output $K_J$ of $J_0$. All costs so far in the factor $e^{Cs}$
+are for the bounded number of middle cells.
+
+\paragraph{Two separating sets.}
+Let $T_0=H_r\cup Q$ in the original coordinates. Away from
+the short middle gaps, its distance to $P_0$ can be made
+at least $10b_1s$ by increasing $W_0,K_0$. More explicitly,
+$\dist(P_0,T_0)\ge 5 b_0s$. Cells in $T_0$ at distance
+below $10b_1s$ from $P_0$ are within $C(b_1+b_2)s$ of the
+two strip fronts. Their number is bounded in $E$ for fixed
+parameters. This follows from the side distance to the
+central strip, the depth difference $\ell/4$ to the first
+restriction, and the $2b_2s-O(c_2s)$ gap from $H_l$.
+Choose $D'>3D_1+3$ for \eqref{eq:twoclear}.
+Define $P_1$ by taking all cells outside $J_0$ at distance
+less than $2b_1s$ from $P_0$ and at least $2 b_0s$ from $T_0$.
+Put $T_1=(P_1 J_0)^c$.
+Then both $(P_1,T_0)$ and $(P_0,T_1)$ satisfy the hypotheses
+of \eqref{eq:twoclear}. For the first, an exceptional cell
+is within $4b_1s$ of $P_0$. For the second, a cell within
+$b_1s$ of $P_0$ outside $P_1 J_0$ is within $2b_0s$ of
+$T_0$, hence is near one of the two fronts and at least
+$b_0s$ from $P_0$. The sizes of $T_0,T_1$ are bounded by
+the area of the tube.
+
+For either pair $(P,T')$ the positive-test bound applies to
+$\sigma_1,\tau_1$ and their weighted direct sum, on tests
+supported on $P$ and $K_J$, with factor $e^{Cs}$.
+Indeed before the $J_0,H_r$ operations the state is obtained
+by a left CP operation. Append $\mathcal N_J(\gamma_{J_0})$
+as a separate left system and apply \eqref{eq:twoclear}.
+The actual $J_0$ can then be discarded at cost $e^{Cs}$
+by \texttt{cellorder}. At the input end the operations on
+$H_r$ and discarding the actual $J_0$ can only increase
+the positive-test functional off them. Since $H_r\subset T'$,
+the marginal after the indicated trace is unchanged by that
+operation. Replacing the independent auxiliary by the actual
+$K_J$ costs at most a further $e^{Cs}$ before and after the
+trace by the same order comparison. This is the argument of
+\texttt{crosspositive}.
+
+\paragraph{Closing the estimate.}
+Apply \texttt{positiveclip} to \eqref{eq:tubeDF} using
+$(P_0,T_1)$, with $\|X_1\|\le 1/\sqrt t$ by
+\texttt{losstails} for a qubit. This gives matrices on
+$P_1,K_J$ of norm $\le\sqrt{2/t}$ satisfying
+\eqref{eq:tubeDF} with a larger constant $C$.
+Use \texttt{jointcompare} with $\mu=\tau_1\oplus t\sigma_1$
+and $(P_1,T_0)$ at cutoff $K_3 E$. The joint cost is at most
+$e^{Cs}r_t^2$ before tracing $T_0$, by trying $X_1$.
+After that trace it is at most
+\[
+    e^{Cs}\big[(1+K_3 E) r_t^2+
+                 C e^{-K_3 E/2}(1+t)/t\big].
+\]
+Extending a minimizer back by identity does not change the
+two costs and it misses $Q$. Thus by the squared triangle
+inequality this bounds the squared joint distance of $X_1$
+to the algebra off $Q$, up to a numerical factor. Integrate
+over $e^{-K_2E}\le t\le e^{K_2E}$, using
+\texttt{lossquad} for $x_i$ and its two tails from
+\texttt{losstails}. Take $K_2$ large for $M_0$, then $K_3$
+large relative to $K_2,M_0$. This proves \eqref{eq:tubestep}.
+Only powers of $E$ and fixed factors depending on these last
+choices are absorbed in $e^{C_0s}$. The coefficient $C_0$
+can therefore be chosen in advance.
+
+Take $D_1>C_0+2$. Rearrangement of \eqref{eq:tubestep} and
+geometric summation give
+\[
+ x_N\le \exp(-N e^{-C_0s}/2)x+
+              2e^{C_0s}(e^{-a_0s}x+e^{-M_0E}).
+\]
+Choose $a_0>a+C_0+2$ and $M_0>M+2$. All needed side widths
+and fixed interval constants may be chosen after these rates,
+then the reference precision. Finally process the middle strip
+cells, retaining the designated environment and moving the
+physical outputs to the conditioner. This can only decrease
+the information by the chain rule and gives \eqref{eq:onetube}.
+\end{proof}
+
+\subsection{Across a rectangular annulus}
+
+Fix $D>D_1+1$. Use two rectangles $T\supset X$ of side lengths
+at most $e^{Ds}$ with gap at least $10 e^{D_1s}$ everywhere.
+All rectangles in this argument are unions of fine cells.
+Process the physical part of $T\setminus X$ as in
+Theorem~\ref{thm:parallel}, with strip spacing $Ws$, and
+call the outputs there $B'$. For arbitrary prescribed $a,M$
+and a qubit $A$, taking $W$ and reference precision large enough,
+\begin{equation}\label{eq:stripstep}
+          I(A:\bip X\mid H B')\le e^{-as}x+e^{-ME},
+        \qquad x=I(A:\mathcal K(T)\mid H).
+\end{equation}
+
+Indeed select a complete band made of cells in this annulus
+of thickness at least $K s$, with both edges at distance
+at least $3 e^{D_1s}$ from the corresponding ends. For instance
+take two concentric rectangular enlargements of $X$ and
+round them to cells. Let $Y$ be all the environments of
+operations in that band. Then
+\[
+ I(A:\bip X\mid H B')\le
+           I(A:Y\mid H B')+I(A:\bip X\mid H B'Y).
+\]
+In the last term the band operations are isometries.
+Use \eqref{eq:rectinput} there at rates $a+2,M+2$.
+The outer region outputs are first put into the history
+using \eqref{eq:localcharge}. The inner rectangle at the
+inner edge of the band is first kept with both copies.
+From it obtain $\bip X$ and the remaining outputs, moving the
+latter into the conditioning system. This yields the required
+bound for the last term.
+
+In the first term expand the environments in any order.
+For one of them, $Y_i$, include earlier environments in
+the other channels' outputs. Inscribe the rectangle of
+Lemma~\ref{lem:onetube} centered up to rounding at $i$.
+It fits in $T\setminus X$, with the required margins, and
+meets just one strip for $W>4W_0+10k$.
+All the conditioned registers outside this rectangle join
+$H$ in the history. The paired input can be taken before
+the channels inside, since they are independent. Its charged
+information is at most $x$ by \eqref{eq:localcharge}.
+Use Lemma~\ref{lem:onetube} with $a'=a+2D+3$ and $M'=M+2$.
+There are at most $e^{2Ds}$ applications, and $s=o(E)$.
+This proves \eqref{eq:stripstep}. The height exponent $D_1$
+was fixed before $a'$ and $W_0$ were chosen.
+
+\subsection{Global reversal and conditional information}
+\begin{proof}[Proof of Theorem~\ref{thm:parallel}]
+First work in $\nu$. Set $D_0=D_1+2$, $D=D_0+2$ and take
+the constants for \eqref{eq:stripstep} with $a=1$ and large
+fixed $M$. Center a sequence of squares at any cell $i$,
+beginning at half side $m/3$ and ending at half side between
+$m/12$ and $m/6$, with successive gaps between
+$11e^{D_1s}$ and $13e^{D_1s}$ after rounding to whole cells.
+There are at least $e^s$ steps at large $s$. Allow arbitrary
+environments of the strip operations already retained.
+Take any qubit $A$ and history $H$ produced by processing
+the exterior of the largest square, possibly discarding
+some systems. Starting with $x\le 2\log 2$, use
+\eqref{eq:stripstep} from outside to inside, appending the
+annular outputs to the history at each step. This is an
+iteration on the paired marginal supports. All previous
+operations are on the exterior of the new square. Consequently
+for any subset $X_i$ of the outputs at $i$, including its
+environment if desired, we have
+\[
+     I(A:X_i\mid H\,\text{all other outputs inside the
+                                     largest square})
+                            \le 3e^{-M E}.
+\]
+The remaining operations inside the last square may be
+done by data processing, followed by the chain rule.
+
+Let $Z$ denote all registers at distance at least $3m$ from
+$i$. In estimating information against $Z$, it suffices to
+work before the operations on entire distant cells, enlarging
+$Z$ to their physical inputs and moving any excess outputs
+to the conditioner at the end. This is useful for arbitrarily
+large output dimensions. Embed these inputs into $O(L^2)$
+qubits, use the chain rule in $Z$, and put the earlier qubits
+and exterior conditioning systems into $H$. Later qubits
+may be discarded. It follows that
+\begin{equation}\label{eq:parallelone}
+        I(X_i:Z\mid \text{remaining registers})\le e^{-M_1 E}
+\end{equation}
+for any prescribed fixed $M_1$ by taking $M$ sufficiently
+large. We may include the environment at $i$ in $X_i$ even
+when planning to discard it.
+
+The proof now follows \texttt{network.tex} of \cite{Draft}.
+For clarity, first enlarge the ends $P,Q$ to whole cells by
+moving excess outputs from the conditioner to the ends.
+Use the band of cells between distances $7m$ and $11m$ from
+the first enlarged end. Insert all strip environments $Y$
+of this band. In
+\[
+       I(P:Q\mid B)\le I(P:Y\mid B)+I(P:Q\mid B Y),
+\]
+the last term has a full physical buffer of width at least
+$3m$ between the two unprocessed ends after removing
+isometries on the band. Use the full-partition estimate of
+\texttt{linear.tex} and \texttt{crossfull} in \cite{Draft},
+then data processing on the ends and the chain rule.
+In the first term insert the environments one at a time
+using \eqref{eq:parallelone}. The whole of $P$ is distant.
+Move the extra conditioned registers on the distant end
+back into the conditioner and discard $Q$. The total error
+is at most $L^2 e^{-M_1 E}$ in this term.
+
+For recovery, group the active cells by boxes of side
+between $m$ and $2m$ and use boundedly many colors with
+disjoint $4m$ enlargements within a color. Restore their
+environments successively on the ideal states retaining
+exactly the earlier environments. By \eqref{eq:parallelone}
+and \cite{FR} each step uses only the systems within $3m$
+and costs at most $C e^{-M_1 E/2}$ in trace norm.
+Compose all maps within a box into one channel. Disjoint
+maps in a color may run simultaneously. Apply local left
+inverses of the dilations at the end. The errors add by
+contractivity. Increasing $M_1$ proves the assertion.
+For $U\rho U^\dagger$ use the trace-norm precision of the
+common reference, with contractivity for recovery and
+entropy continuity under the stated dimension bound for
+the conditional information.
+\end{proof}
+
+\begin{corollary}[Recorded outcomes]\label{cor:parallelunitary}
+Under the strip assumptions of Theorem~\ref{thm:parallel},
+let every cell operation have a single full-row-rank Kraus
+matrix per recorded outcome. Take quantum outputs on subsets
+of the input cells and at most $q^{b_*L^2}$ outcomes per cell,
+where $b_*$ is fixed. For either input state $\xi$, let
+$p_{\bf x},\xi_{\bf x}$ be the probabilities and normalized
+quantum outputs given the joint outcome. There exist
+physical unitaries $W_{\bf x}$ with a bounded number of layers
+and diameter $O(m)$ such that
+\[
+ \Big\|\xi-\sum_{\bf x}p_{\bf x} W_{\bf x}
+       (\xi_{\bf x}\otimes\proj{0}_{\rm removed})
+                           W_{\bf x}^\dagger\Big\|_1\le e^{-AE}.
+\]
+\end{corollary}
+\begin{proof}
+Use \texttt{localrotate} in the proof of \texttt{gridunit}
+in \cite{Draft}. Order the forward measurements by boxes with
+disjoint $22m$ enlargements per color. At each prefix apply
+Theorem~\ref{thm:parallel} to the current cell against the
+registers beyond $20m$, with only the prefix processed.
+Move all recorded outcomes to the conditioner. This bounds
+the mean conditional information in those branches by
+$e^{-M_1 E}$ with $M_1$ arbitrarily large. The isometries
+of \texttt{localrotate}, localized to the nearby systems,
+then cost at most $4e^{-M_1 E/2}$ per cell in mean trace
+norm. They are implemented in reverse order by completing
+them to unitaries with the removed sites initialized to zero.
+The averaging identity at each prefix and contractivity add
+the errors. Composing the unitaries of a box and using the
+coloring gives the stated layers.
+\end{proof}

@@ -1,0 +1,406 @@
+\section{Using different update rates on different parts of the memory}
+\label{sec:rates}
+
+The condition $4g\le n_1^{1/10}$ in the preceding results can
+fail when a small part of the interface is much closer than all the
+rest. We give a way to remove it at that first scale for the test
+norm $\mathcal P$ of \texttt{pptgroups.tex}, using extra hypotheses
+on the second end. Write
+\[
+ \mathcal P(X)=\sup_{H=H^\dagger,\ \|H\|,\|H^\Gamma\|\le1}
+                     |\tr HX|.
+\]
+The estimates below use logarithmic dimensions of the full memory
+only at the more distant scales. The exponents in the hypotheses
+are chosen for bookkeeping.
+
+\subsection{Small information with the other receivers}
+\begin{lemma}\label{lem:keyinfo}
+In Lemma~\ref{lem:keyreceiver} the receiver size condition can
+be replaced by
+\begin{equation}\label{eq:otherinfo}
+   I(F_i:F_{[n]\setminus\{i\}})\le n^{1/10}\qquad(1\le i\le n).
+\end{equation}
+A classical initial record $h$ can also be given, with exact
+product required at each record and the bounds in
+\eqref{eq:otherinfo} required only in mean over $h$.
+\end{lemma}
+\begin{proof}
+Use the same entropy-decreasing measurements, starting with the
+given record. At the end of any number of batches, for a tuple $V$
+of length $m$ drawn uniformly among the unused receivers, the mean
+entropy drop from the start is at most $m n^{1/10}$. Indeed
+condition on the initial label and the permutation, independently
+drawn. The earlier outcomes are obtained by a measurement off $V$,
+so the drop is at most the initial $I(V:F_{V^c})$. By the chain
+rule this is bounded by
+$\sum_{i\in V} I(F_i:F_{[n]\setminus\{i\}})$, since one can put
+earlier tuple members on the opposite side of the mutual information.
+Average over labels and permutations. Before any measurement
+the law of $V$ at every fixed time is uniform. Consequently the sum
+of expected drops of the potential over all batches is at most
+$C M n^{1/10}$, precisely the bound used there. Nothing else in the
+proof charges receiver dimension.
+\end{proof}
+
+The next construction supplies this information condition for a
+sequence of large outputs. We use only finite systems.
+
+\subsection{The two sequences of updates}
+Let $S=E C$ and let $s$ be a faithful state on $S$. For a
+subsystem $D$ of a state $\omega$ on $D H$, write
+$\mathcal R_D^\omega$ for the Petz channel appending $D$ from $H$
+with reference state $\omega$. Its standard isometry appends
+$D\ov D$. Both
+\[
+      \mathcal R_D^\omega\tr_D\quad\text{on }DH,
+       \qquad \tr_D\mathcal R_D^\omega\quad\text{on }H
+\]
+are stationary on their respective marginals. Each equals its
+Petz reverse there. Indeed the reverse of $\tr_D$ is
+$\mathcal R_D^\omega$ and conversely, and the reverse of a
+composition reverses the order.
+
+Divide $C=b_0 b_1\cdots b_m$ and put $F_i=b_i\cdots b_m$
+for $1\le i\le m$. Choose $F_i\subseteq B_i\subseteq C$,
+write $D_i=C\setminus B_i$, and split $E B_i=U_i V_i$
+with $F_i\subseteq V_i$. Suppose $G\ge1+\log\dim(E C)$ and
+integers $q_i$ satisfy
+\[
+     q_{i+1}\ge q_i^2,\qquad
+     G\le q_1^{1/100},\qquad
+     \log\dim b_i\le10^{-6}\log^2 q_i\quad(i\ge1).
+\]
+In this section $q_i$ denotes a repetition parameter, distinct
+from the local spin dimension $q$. The two shielding assumptions are
+\begin{equation}\label{eq:shield}
+ I(D_i:V_i\mid U_i)_s\le q_i^{-3000},\qquad
+ I(F_i:U_i\mid V_i\setminus F_i)_{s_{E B_i}}\le q_i^{-3000}.
+\end{equation}
+The second test is on the marginal in which $D_i$ has been
+discarded.
+
+Before releasing $C$ use updates on $S$ of types
+$P_i=\mathcal R_{F_i}^s\tr_{F_i}$. Keep their isometric
+environments jointly as $P$. At release send the actual $C$ to
+the output. After release use updates on $E$ of types
+$Q_i=\tr_{B_i}\mathcal R_{B_i}^{s_{E B_i}}$, forgetting their
+environments. Let $Z$ be the final $E$. We use the names $P_i$
+and $Q_i$ for channels and $P$ for a register.
+
+\begin{lemma}[Two-sided control at one release]\label{lem:release}
+There are fixed lists of updates before and after release such that
+on a purification of $s$ with outside system $O$ the resulting state
+satisfies
+\begin{equation}\label{eq:profileOZ}
+         I(F_i:O Z\mid P)\le q_i^{-200}\quad (1\le i\le m).
+\end{equation}
+The number of updates of each type in either list is at most
+$q_i^{302}$. There is a POVM on $P$ with record $h$ such that
+\begin{equation}\label{eq:OZresult}
+      \E_h\Def(F_1:O Z)_h\le C q_1^{-c}.
+\end{equation}
+The bound holds for every extension of $s$ and after any channel
+on $O Z$, keeping its records. The same lists and measurement work
+for all of them.
+\end{lemma}
+
+\begin{proof}
+\emph{Choosing the lists.}
+Set $N_i=q_i^{300}$, $N=\sum_i N_i$. Consider $N$ independent
+choices of an update type with probabilities $N_i/N$. For the
+first list start with a purification of $s$. At each step the drop
+of $I(O:S)$ under the channel of type $i$, discarding its
+environment for this calculation, is at least
+$I(O:F_i\mid S\setminus F_i)$ just before the step.
+The total drop is at most $2G$. For a uniform random prefix of
+length $0,\ldots,N-1$, ending with marginal $\eta$ on $O S$,
+\[
+    \E\sum_i N_i I(O:F_i\mid S\setminus F_i)_\eta\le2G .
+\]
+This calculation is on each realized state before averaging over
+choices. The expected count of type $i$ in the prefix is at most $N_i$.
+Hence some fixed prefix has the weighted sum at most $8G$ and
+all counts at most $q_i^{302}$, since $\sum_i q_i^{-2}<1/2$
+for large $q_1$.
+
+Use the same selection for the channels $Q_i$ on an initial
+purification of $s_E$, denoting its untouched reference by $Z^0$.
+Write $\zeta_{Z^0 E}$ for the state after the selected prefix.
+The expected total drop argument gives a fixed prefix for which
+\begin{equation}\label{eq:qdrop}
+ I(Z^0:E)_\zeta-I(Z^0:E)_{(\id\otimes Q_i)\zeta}
+                 \le 8G/N_i
+\end{equation}
+for all $i$, with the same count bounds. The actual list
+\emph{after} release is this second prefix in reverse order.
+This order matters.
+
+\paragraph{The outside before release.}
+Retain a purification with $O P S$ pure at release. The marginal
+of $S$ is $s$. By duality and the choice of the first prefix,
+\[
+       I(F_i:O\mid P)=I(F_i:O\mid S\setminus F_i)\le8G/N_i.
+\]
+The operation on $E$ at and after release does not affect the
+left side.
+
+\paragraph{The outside after release.}
+It remains to bound $I(F_i:Z\mid O P)$. We can replace $O P$
+by the canonical copy $\ov E\ov C$ of $S$, since both purify $s$.
+Denote the channel of the actual second list by $Q$.
+First consider the smaller canonical vector
+$\ket{\sqrt{s_{E B_i}}}$ with $Q$ acting on physical $E$.
+We claim
+\begin{equation}\label{eq:smallpost}
+       I(B_i:Z\mid\ov E\ov B_i)\le 8G/N_i.
+\end{equation}
+In the canonical vector of $s_E$ apply $Q$ to physical $E$ and
+the isometry of $\mathcal R_{B_i}^{s_{E B_i}}$ in conjugate
+coordinates to $\ov E$, producing $\ov E\ov B_i$ and the physical
+$B_i$ as environment. This gives exactly the state in question.
+Before the isometry the joint state on $Z\ov E$ is the transpose
+in both systems of $\zeta$, in the order of reference and
+updated input used in \eqref{eq:qdrop}. Indeed moving the Kraus
+matrices of $Q$ across $\ket{\sqrt{s_E}}$ gives the conjugated
+Kraus family of its Petz reverse, whose order is the one used
+for the prefix. Explicitly a moved matrix is
+$\sqrt{s_E}^{\mathsf T}K^{\mathsf T}
+(\sqrt{s_E}^{\mathsf T})^{-1}$.
+Consequently the left side of \eqref{eq:smallpost} is the loss of
+mutual information with $Z$ on discarding the environment of this
+isometry. Tracing $\ov B_i$ as well can only increase the loss,
+giving \eqref{eq:qdrop}.
+
+We now add back $D_i$. Write $U=U_i$, $V=V_i$, $F=F_i$.
+On the smaller vector one has
+\begin{equation}\label{eq:earlierarm}
+                  I(F:\ov U\mid\ov V)\le q_i^{-400}.
+\end{equation}
+Here are details. Put $V_0=V\setminus F$. The second bound of
+\eqref{eq:shield} implies that in the smaller canonical vector
+$I(\bip F:\bip U\mid\ov V_0)$ is at most $q_i^{-400}$.
+By purity and equality of the physical and copy entropies this
+conditional information is
+$S(\bip F\mid V_0)+S(\bip U\mid V_0)$.
+The marginal of $\bip F V_0$ is within trace norm
+$C(G q_i^{-3000})^{1/3}$ of its value for the canonical
+vector of $s_V$, by \texttt{petzcenter} applied to the isometry
+adding $F$ from $V_0$. Indeed this isometry on
+$\ket{\sqrt{s_{U V_0}}}$ has that marginal exactly.
+In the latter comparison state $S(\bip F\mid V_0)=0$.
+The same argument exchanges $F$ and $U$. Conditional entropy
+continuity proves the bound. Splitting
+$\bip F$ by the chain rule, with $\ov F$ first, gives
+\eqref{eq:earlierarm}.
+
+The first bound in \eqref{eq:shield} gives the full canonical
+vector to vector error $C(G q_i^{-3000})^{1/3}$ by appending
+$D_i\ov D_i$ on $\ov U$ alone. Apply $Q$ on physical $E$ and
+trace physical $D_i$. The only change on the conditioning side
+of the smaller vector is a channel on $\ov U$. By the chain
+rule and data processing, up to the entropy continuity error,
+\begin{align*}
+ I(F:Z\mid\ov E\ov C)_{\rm full}
+    &\le I(F:Z\ov U\mid\ov V)_{\rm smaller}\\
+    &\le I(F:\ov U\mid\ov V)_{\rm smaller}
+               + I(B_i:Z\mid\ov E\ov B_i)_{\rm smaller}.
+\end{align*}
+Together with the first prefix this proves \eqref{eq:profileOZ}
+for sufficiently large $q_1$. All continuity estimates need only
+a fixed multiple of $G$ for the logarithmic dimension.
+
+\paragraph{Measuring.}
+The support of $P$ has log rank at most $2G$, since at the
+time of release $O P S$ is pure and $O$ can be taken minimal.
+Compress $P$ to that support and apply Corollary~\ref{cor:profile}
+with ends $F_1$ and $O Z$. This proves \eqref{eq:OZresult}.
+Any extension is obtained by a channel on $O$. Such a channel
+commutes with the operations in the construction, and product
+defect contracts under channels on the two ends. This proves
+the asserted uniformity.
+\end{proof}
+
+\subsection{A bound with no size cost at the closest scale}
+
+Use the same division of $C$ and let $R=R_1=a_1\cdots a_t$,
+$R_j=a_j\cdots a_t$, $H_j=a_1\cdots a_{j-1}$. Let
+$\tau$ be a faithful state on $R E C$ with $s=\tau_{E C}$.
+Put $G=1+\log\dim(R E C)$.
+
+\begin{theorem}[Unequal scales on the two ends]\label{thm:unequal}
+Use the assumptions of Lemma~\ref{lem:release} including
+\eqref{eq:shield}. Let $p_1=n\ge2$, $p_{j+1}\ge p_j^2$
+be integers and assume
+\begin{align}
+ q_1&\ge(G n)^{K},&
+     \log\dim b_0&\le n^{1/20},\label{eq:initialfar}\\
+ G&\le p_2^{1/100}\quad(t\ge2),&
+     \log\dim a_j&\le10^{-6}\log^2 p_j .\label{eq:leftprofile}
+\end{align}
+Here $K$ is a sufficiently large numerical constant.
+Suppose also
+\begin{align}
+ I(R_j:C\mid H_j E)_\tau &\le p_j^{-3000}
+                                 &&(1\le j\le t),\label{eq:leftcmiprofile}\\
+ I(R:F_i\mid E(C\setminus F_i))_\tau,
+ \quad I(R:B_i\mid E)_{\tau_{R E B_i}}
+                &\le q_i^{-3000} &&(1\le i\le m).
+                                                  \label{eq:rightcmiprofile}
+\end{align}
+Then there exists $\gamma\in\sep(R:C)$ with
+\[
+              \mathcal P(\tau_{R C}-\gamma)\le C_0 n^{-c}.
+\]
+The constants are independent of the dimensions and of both list
+lengths. There is no requirement that $G$ be small relative to $n$.
+\end{theorem}
+
+The two right-side conditions in \eqref{eq:rightcmiprofile} use
+different conditioning systems. One concerns the entire state.
+The other follows the omission of $D_i$, which can be a serious
+additional restriction.
+
+\begin{proof}
+\emph{An isometry for each left scale.}
+Use the fixed lists of Lemma~\ref{lem:release}. For each $j$ set
+$M_j=H_j E C$ and make an isometry $W_j$ on $M_j$ as follows.
+Use the same pre-release list, but now each operation drops
+$F_i$ and restores it from $M_j\setminus F_i$ using the
+marginal of $\tau$. Write $P$ for the whole list of environments,
+including the dropped registers. Release the actual $C$ as an
+output. Use the post-release list on $H_j E$, each operation now
+appending $B_i$ and dropping it, with the reference state
+$\tau_{H_j E B_i}$. Finally append a fresh $C$ from $H_j E$
+using the rotated Petz isometry of the marginal on $M_j$.
+The rotation is chosen below. Keep every environment among the
+outputs of $W_j$, including the environment of the last isometry.
+These outputs have common spaces for the different $j$.
+Tracing them out gives a channel $T_j$ fixing $\tau_{M_j}$
+exactly. A complete output of $W_j$ is denoted by $Y$, and only
+the released $C$ within it will be used for the final test.
+
+We give the error estimates for this construction. First, for
+the single full restoration at the end, there is one rotation
+parameter $u$ giving both
+\begin{align*}
+ \|V_j(u)\ket{\tau_{R E}^{1/2+iu}}
+                     -\ket{\tau^{1/2+iu}}\|&\le p_j^{-1200},\\
+ \|(V_{j+1}(u)-V_j(u))\ket{\tau_{H_{j+1} E}^{1/2+iu}}\|
+                &\le p_j^{-1200}\quad (j<t).
+\end{align*}
+In this display $V_j(u)$ appends $C\ov C$ on $H_j E$ by
+$\tau_{M_j}^{1/2+iu}(\tau_{H_j E}^{-1/2-iu}\otimes
+\ket\Omega_{C\ov C})$. For the first bound the integral of
+the squared error with density $(\pi/2)\operatorname{sech}^2(\pi u)$
+is at most $p_j^{-3000}$ by the physical version of
+\texttt{MLtwo} in \texttt{reflection.tex} of \cite{Draft}.
+For the second bound use the same estimate with $a_j$ in
+place of $R_j$, since the first isometry in that difference
+produces the canonical rotated vector exactly. Sum the failure
+probabilities $2\sum_j p_j^{-600}<1$. This step needs no factor
+$G$ at the smallest $p_j$.
+
+For a pre-release operation the relevant information is
+$I(R_j:F_i\mid M_j\setminus F_i)$. For a post-release operation
+it is $I(R_j:B_i\mid H_j E)$. Each is bounded by
+$\min\{p_j^{-3000},q_i^{-3000}\}$ by the chain rule in
+\eqref{eq:leftcmiprofile} and \eqref{eq:rightcmiprofile}.
+The same bounds hold with $a_j$ in place of $R_j$.
+By \texttt{petzcenter} the error in one restoration on the
+canonical vector, or in changing its isometry between consecutive
+$j$, is therefore at most
+\[
+    C G^{1/3}\max(p_j,q_i)^{-1000}.
+\]
+For the change of isometry one uses the state on the larger
+memory just before the restoration. This gives the bound on
+every extension with this same marginal.
+
+Consequently, with all spectator identities understood,
+\begin{align}
+ \|(\id_{R_j}\otimes T_j)(\tau)-\tau\|_1&\le p_j^{-100},
+                                                        \label{eq:dynstat}\\
+ \|(W_{j+1}-W_j)\ket{\sqrt{\tau_{M_{j+1}}}}\|
+          &\le p_j^{-100}\qquad(j<t).\label{eq:dynswap}
+\end{align}
+Indeed sum the errors with the count bounds $q_i^{302}$.
+For instance $\max(p_j,q_i)^{-1000}\le p_j^{-500}q_i^{-500}$,
+and $G\le q_1^{1/100}$. In \eqref{eq:dynstat} the comparison
+uses $\tau$ during the first list and $\tau_{R E}$ during the
+second, with the physical $C$ traced out upon release. One-step
+vector errors cost at most twice as much in trace norm. In
+\eqref{eq:dynswap} replace the last operation first. Every earlier
+operation still uses the larger memory and has its exact prescribed
+marginal. The squared norm for a difference on that memory is
+independent of which purification we use, including for the last,
+rotated restoration. This proves both estimates for large $n$.
+The same argument through just the pre-release list at $j=1$
+compares the released $R C$ marginal with $\tau_{R C}$ to error
+$n^{-100}$ for input $\tau$.
+
+\paragraph{Steering the distant part of the first end.}
+Set $k_1=1$, $k_{j+1}=k_j p_j^{18}$. Repeat the induction of
+Theorem~\ref{thm:multi} only for $j=t,\ldots,2$ using
+$W_j$ and input $\tau$. The proof there uses the isometries only
+through the stationarity of their memory marginals and the two
+estimates now supplied by \eqref{eq:dynstat}--\eqref{eq:dynswap}.
+All contiguous supports have log rank at most $2G$, and
+$4G\le p_2^{1/10}$ for large $n$. Thus we obtain an initial
+decomposition of $\tau$ giving mean defect $C p_2^{-c}$ between
+$A=R_2$ and $k_2$ complete outputs of $W_2$.
+Change the isometry to $W_1$ at trace cost at most
+$2 k_2 p_1^{-100}$ including the label, again working from the
+last step backwards. Restrict to the first $n$ outputs. For $t=1$
+use a trivial $A$ and no initial decomposition.
+In either case an initial record $x$ gives
+\begin{equation}\label{eq:largeA}
+                   \E_x\Def(A:Y_1\cdots Y_n)_x\le C n^{-c'}.
+\end{equation}
+
+\paragraph{Steering the distant part of each receiver.}
+In each of the $n$ steps measure its $P$ by the rule from
+Lemma~\ref{lem:release} and denote the outcome by $h_l$ in
+step $l$. These measurements are on disjoint output registers.
+They can be performed after the isometries. Retain the receiver
+$C_l$ from each step and let $h=(x,h_1,\ldots,h_n)$.
+By \eqref{eq:largeA} and the product comparison of
+Lemma~\ref{lem:causal},
+\[
+               \E_h\Def(A:C_1\cdots C_n)_h\le C n^{-c'} .
+\]
+For a fixed $l$, before measuring any register the marginal of
+the input $S$ to that step is exactly $s$ by stationarity.
+All earlier outputs, the reference and the initial label are
+extensions allowed on $O$. All later outputs and records can be
+formed by processing $Z$, after ignoring the environments of
+the post-release list. The last restoration also acts only on
+$Z$. This is why the second list in Lemma~\ref{lem:release}
+was treated with its environment discarded. Hence
+\eqref{eq:OZresult}, processing the outside records and using
+the product comparison once more, gives
+\[
+     \E_h\Def((F_1)_l:C_{[n]\setminus\{l\}})_h\le C q_1^{-c''}.
+\]
+There is no simultaneous-conditioning assumption here. For each
+$l$ all the measurements except the one on its own $P$ can be
+treated as channels on the joint outside.
+
+By conditional entropy continuity on $(F_1)_l$, the last
+estimate gives mean mutual information at most one, taking the
+absolute $K$ in \eqref{eq:initialfar} large enough. Indeed the
+cost is at most $C(G+1)q_1^{-c''/2}$. Adding $(b_0)_l$
+increases this by at most $2\log\dim b_0$. This proves
+\eqref{eq:otherinfo} in mean for the actual receiver marginals.
+At each $h$ replace $A:C_1\cdots C_n$ by its product and extend
+back to $a_1$ by Uhlmann's theorem, at mean trace cost
+$C n^{-c'/2}$. This keeps the joint receiver marginal exactly.
+Apply Lemma~\ref{lem:keyinfo}, then transfer the measurements
+back by contractivity. The conditional product approximations
+have mean $\mathcal P$ error $O(n^{-c})$ on a uniform receiver.
+For each selected receiver the other measurements leave its
+original unconditioned pair with $R$ unchanged on averaging.
+The marginal of this pair is within $C n^{-99}$ of $\tau_{R C}$
+by \eqref{eq:dynstat} and the pre-release comparison.
+Averaging the products proves the theorem.
+\end{proof}

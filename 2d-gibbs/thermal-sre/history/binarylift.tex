@@ -1,0 +1,199 @@
+\section{Removing the floor for binary tests}\label{sec:binarylift}
+
+For an interval let $\kappa$ denote the supremum of $g$ at
+its output, for the tests of Theorem~\ref{thm:binary} with
+initial trace norm at most one, in either orientation and with
+arbitrary finite spectator. We start with a fact about
+transferring a test to the history alone. The same test
+will control the error in the mean and the increase in the
+second moment.
+
+\begin{lemma}\label{lem:liftvariance}
+Let $W$ be an interval of the isometries, including unchanged
+spectators. For any Hermitian contraction $D$ on $G T$ at its
+output there is a Hermitian contraction $Y$ on $G$ such that
+\begin{align}
+       \|W^\dagger(D-Y)W\|&\le\kappa,\nonumber\\
+       W^\dagger Y^2 W&\preceq
+                  2W^\dagger D^2 W+2\kappa\one .
+                                                \label{eq:liftvariance}
+\end{align}
+The same assertion holds on the $B$ side.
+\end{lemma}
+\begin{proof}
+First consider the norm assertion alone. Compressing Hermitian
+contractions on $G$ gives a compact convex set. In the
+direction of a Hermitian input matrix $X$ of trace norm one on
+the old $G$ and the initial memory, its support function is
+$\|\Psi X\|_1$, with $\Psi$ the channel retaining $G$.
+Allowing $G T$ gives $\|\Phi X\|_1$ with the notation of
+Section~\ref{sec:dualtests}. Their difference is at most $\kappa$.
+Thus the second set lies within operator norm $\kappa$ of the
+first, by separation. Other spectators on which both tests
+act trivially may be tensored back afterwards.
+
+Now on an additional spectator qubit apply that assertion to
+\[
+       \begin{pmatrix} S&D\\D&-S\end{pmatrix},\qquad
+                         S=(\one-D^2)^{1/2}.
+\]
+This is a Hermitian unitary. Let $K$ be the resulting history
+contraction, and set $Y=(K_{01}+K_{10})/2$. This gives the
+first assertion. Since $K^2\preceq\one$,
+\begin{align*}
+ Y^2&\preceq\tfrac12(K_{01}K_{10}+K_{10}K_{01})
+       \preceq \one-\tfrac12(K_{00}^2+K_{11}^2)\\
+    &\preceq 2\one-K_{00}+K_{11}.
+\end{align*}
+Compress, use both diagonal norm estimates, and apply
+$\one-S\preceq D^2$.
+\end{proof}
+
+\subsection{Updating the positive and negative parts}
+
+We need a quantity that contracts more rapidly than $g$,
+up to a cost for losing trace norm. At each time $i$ let
+$P_i,Q_i$ be the \emph{current} positive and negative parts
+of $X_i$ and put
+\[
+ z_i=2f(\tr_{T_i}P_i,\tr_{T_i}Q_i),\qquad
+                        \alpha_i=a_i-a_{i+1}.
+\]
+Here $f$ is root fidelity. We have $z_i^2\le 2g_i$.
+Indeed choose purifications of the two marginals realizing
+$f$ as overlap and bound the trace norm of their difference
+of projectors by its value before tracing, $\sqrt{a_i^2-z_i^2}$.
+Use $a_i\le1$.
+
+\begin{lemma}\label{lem:fresh}
+If step $i+1$ has testing bound $\kappa$, then
+\begin{align}
+   z_{i+1}&\le\kappa z_i+C\sqrt{\alpha_i},\label{eq:freshz}\\
+   g_{i+1}&\le C\left(\alpha_i+\sqrt{\kappa\alpha_i}
+                                    +\kappa z_i\right).\label{eq:freshg}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $\overline P,\overline Q$ for the propagated $P_i,Q_i$
+before taking fresh positive and negative parts.
+Purify the latter inputs and propagate their vectors.
+Form $\lambda,Z$ from the propagated purifications as in the
+proof of \eqref{eq:mcomp}, with $B_{i+1}$ traced out, keeping
+the flag, $G_{i+1}$ and $T_{i+1}$. Use primes after tracing out
+$T_{i+1}$ as well, and subscript $-$ for the unprimed matrices
+at time $i$. By polar decomposition,
+\[
+ \|Z_-\|_1=z_i,\quad
+ \|Z\|_1=2 f(\tr_{T_{i+1}}\overline P,\tr_{T_{i+1}}\overline Q),
+ \quad \|Z'\|_1=2 f(\overline P,\overline Q)
+                                          \le\sqrt{2\alpha_i}.
+\]
+For the last inequality use the same purification argument
+as for $z_i^2$. The channel taking $Z_-$ to $Z$ acts on the
+memory alone, retaining the new $E$ and the continuing memory.
+Consequently $\|Z\|_1\le\kappa z_i+\sqrt{2\alpha_i}$.
+
+To pass to fresh parts let $\Pi$ be the positive spectral
+projection of $\overline P-\overline Q$. Then
+\[
+   \tr(\one-\Pi)\overline P+\tr\Pi\overline Q=\alpha_i/2,
+   \qquad P_{i+1}=\Pi\overline P\Pi-\Pi\overline Q\Pi .
+\]
+The purification of $\overline P$ changes by at most
+$\sqrt{\alpha_i/2}$ upon projection by $\Pi$. The resulting
+vector is within another $\sqrt{\alpha_i/2}$ of some purification
+of $P_{i+1}$ after padding. Indeed one can purify the displayed
+sum $\Pi\overline P\Pi=P_{i+1}+\Pi\overline Q\Pi$ by an
+orthogonal flag and omit its second component, then align
+purifications by a unitary. The same applies to $\overline Q$
+with $\one-\Pi$. In the overlap formula for the marginal
+fidelity either purification can be changed at cost bounded
+by its vector distance since the other norm is at most one.
+This proves \eqref{eq:freshz}.
+
+For the second estimate use
+\[
+   h=\max_{D=D^\dagger}\{2\tr ZD-\tr\lambda D^2\},
+\]
+and define $h'$ for the primed matrices. By the proof of
+\eqref{eq:mcomp}, $h\ge (a_i-b_{i+1})/2\ge g_{i+1}/2$
+and $h'\le 2\alpha_i$. The optimizer $D$ on the support,
+extended by zero, solves $\lambda D+D\lambda=2Z$.
+It is a contraction by $-\lambda\preceq Z\preceq\lambda$
+and the integral in Lemma~\ref{lem:hidden}.
+Also $\tr ZD=\tr\lambda D^2=h$.
+Apply Lemma~\ref{lem:liftvariance} to this $D$ including the
+flag. Since $\tr\lambda=a_i\le1$,
+\[
+ h\le\tr Z'Y+\kappa z_i
+    \le \sqrt{h'\tr\lambda'Y^2}+\kappa z_i
+    \le 2\sqrt{\alpha_i(h+\kappa)}+\kappa z_i .
+\]
+The middle inequality follows by optimizing over scalar
+multiples of $Y$. Absorb the term containing $\sqrt h$ to
+prove \eqref{eq:freshg}.
+\end{proof}
+
+
+\begin{theorem}\label{thm:binarylift}
+For the tests in Theorem~\ref{thm:binary} the following hold.
+\begin{enumerate}
+\item If each step has testing bound $\kappa\le1/2$, then
+\[
+               g_n\le C(e^{-cn}g_0+\kappa/n).
+\]
+\item If each step has $\nu\le u<e^{-4}$, then
+\begin{equation}\label{eq:binarysharp}
+               g_n\le C(e^{-cn}g_0+u/n).
+\end{equation}
+\end{enumerate}
+Constants are numerical and $n\ge1$.
+\end{theorem}
+\begin{proof}
+For the first claim put $s_i=g_i+\lambda_0 z_i^2$ with a
+sufficiently small numerical $\lambda_0>0$. We have
+$g_i\le s_i\le (1+2\lambda_0) g_i$. By \eqref{eq:freshz},
+$z_{i+1}^2\le z_i^2/2+C\alpha_i$. Since $b_i$ is
+nondecreasing, the loss $l_i=s_i-s_{i+1}$ satisfies
+\[
+    l_i\ge c(\alpha_i+z_i^2),\qquad
+    s_{i+1}\le C(l_i+\sqrt{\kappa l_i}),
+\]
+where the second estimate follows from \eqref{eq:freshg}
+and $\kappa\le1$. In particular for $s_{i+1}>0$,
+\[
+                 l_i\ge c\,s_{i+1}^2/(s_{i+1}+\kappa).
+\]
+As long as $s_{i+1}\ge\kappa$ the decrease is geometric.
+If $s_{\lfloor n/2\rfloor}<\kappa$, on the second half
+$1/s$ increases by at least $c'/\kappa$ per step, by
+separating $s_i>2s_{i+1}$ and $s_i\le2s_{i+1}$.
+Zero values persist. This proves the first claim.
+
+For the second claim take $u$ sufficiently small and put
+$r=\lceil C_0\log(1/u)\rceil$ with a fixed large $C_0$.
+By Theorem~\ref{thm:binary} each interval of $r$ steps has
+$\kappa\le C u/r\le1/2$ in both orientations.
+For $n<2r$ use that theorem directly. For $n\ge2r$ the
+first block gives $g_r\le C u/r$. Apply the first claim
+to the remaining $\lfloor n/r\rfloor-1$ full blocks,
+using monotonicity at any leftover steps. This gives $C u/n$.
+For $u$ bounded below by the numerical threshold just used,
+recovery as in \eqref{eq:qcomphyp} on a two-vector flag
+also suffices, as we now detail. For a Hermitian input take
+the two normalized positive and negative parts with a
+classical qubit label and their respective trace weights
+after normalizing total trace. Conditional information
+$\le u$ gives recovery of the two tagged output states in
+weighted total trace norm $\le2\sqrt u$. Consequently the
+signed test has gap at most $2\sqrt u<1/2$ for $u<e^{-4}$.
+This applies on either side. Use the first claim and
+$2\sqrt u\le C u$ in the indicated range.
+\end{proof}
+
+The gain in \eqref{eq:binarysharp} persists for $n$ much larger
+than $\log(1/u)$. The estimate still gives algebraic decay
+in $n$. Applying it to successive blocks with the testing
+bound of the preceding scale costs another numerical factor
+at each iteration. We have no superpolynomial decay from
+this argument.

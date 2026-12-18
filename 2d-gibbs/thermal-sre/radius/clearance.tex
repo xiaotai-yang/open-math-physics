@@ -1,0 +1,230 @@
+\section{Spatial estimates with a few short clearances}
+\label{sec:clearance}
+
+Use the unrotated reference of Section~\ref{sec:shell}, with
+$h=\lceil K_h E\rceil$ as in \texttt{longrange.tex} of
+\cite{Draft}. For an invertible matrix $K$ on any set $P$
+consider the normalized vectors
+\[
+       \Psi=\frac{\ket{K\sqrt\omega}}{\|K\sqrt\omega\|_2},
+            \qquad \Psi_*=\frac{\ket{K L_*}}{\|K L_*\|_2}.
+\]
+There is no bound on the condition number of $K$. By the polar
+decomposition the vectors differ by a fixed unitary on the copy.
+At any prescribed precision $e^{-M E}$ that unitary is within
+$e^{-ME}$ of identity by taking the grid constants large.
+Indeed use the estimate \texttt{polarlip} of \cite{Draft} on
+the global relative approximation in \texttt{nearZ}, then
+the ordinary estimate on the left unitary. The loss is at most
+$C(1+L^2)$ times the relative error. This comparison is uniform
+in $K$ since the unitary acts on the opposite copy.
+We use $\Psi$ for estimates at distances greater than $h$ and
+pay the comparison only once for the final measured state.
+
+\subsection{Isometries and short clearances}
+
+We record explicitly two consequences of the polar estimates.
+Here $J_{\cN}$ is the Petz isometry of \cite{Draft}, with input
+density $\omega$ unless an argument is indicated. For a matrix
+in a subscript we mean the corresponding congruence.
+\begin{enumerate}
+\item Given $M$ there is $H_0$ such that at a site at distance
+at least $H_0 E$ from the operation, $J_{\cN}$ intertwines
+any one-site unitary to error at most $e^{-ME}$. At a site at
+distance at least $u$, $C_*s\le u\le H_0 E$, it does so to
+error $C e^{-c u}$, for a constant $c>0$ independent of $H_0$.
+Here the precision and grid constants may be increased after
+$H_0$ is chosen. To verify these statements use
+Lemma~\ref{lem:localY} on a square of whole fine cells of side
+comparable to $\min(u,H_0 E)$; for a larger distance use the
+same capped side. The argument of Lemma~\ref{lem:shortJ}
+bounds the two-sided costs of the right boundary ratio by
+$e^{C\min(u,H_0 E)}$. The fixed precision in the isolated
+comparison can absorb these costs and $1+L^2$, and the polar
+strip gives the stated exponential with constants independent
+of the capped side. The same proof applies if the CP operation
+changes or traces some sites in its support, using the block
+row as in \texttt{universal.tex}. Choose $H_0$ to give the
+first bound and $C_*$ for the fine-cell clearances.
+\item For $l\ge C h$ use \texttt{longerJ} without a cap.
+$J_{\cN}$ is within $C L^C e^{-cl}$ of an isometry on the
+$l$-neighborhood of the operation. For two operations at this
+distance one can change the base state by the other operation
+at the same cost by \texttt{twoiso}. These estimates hold for
+all longer distances with the same reference.
+\end{enumerate}
+These uses have the input and output dimension bounds of
+\texttt{universal.tex}. For a selected set of sites we can
+sum the single-site errors, by twirling over those sites one
+by one and taking the polar part. We call an operator trivial
+on a set if it acts there by the identity, with the same site
+labels on the two sides.
+
+Fix a polynomial $P_0(E)$ and an accuracy exponent $m_0>0$.
+Say that a set $S$ has the required clearance from $T$ at
+width $u$ when
+\begin{equation}\label{eq:clear}
+ \dist(S,T)\ge u,\qquad
+    |\{x\in S:\dist(x,T)<H_0 E\}|\le P_0(E),\qquad
+               C_*s\le u\le H_0 E .
+\end{equation}
+Take $M$ larger than $10(m_0+10)$ above and increase it for
+any fixed additional rate needed. In this case $J$ for an
+operation on $T$ can be made trivial on $S$ at cost
+$C P_0(E)e^{-cu}+e^{-(M-3)E}$ and trivial on all but the
+exceptional sites of $S$ at cost $e^{-(M-3)E}$.
+These are separate approximations.
+
+\begin{lemma}[An information bound for a thin part of a cut]
+\label{lem:clear}
+Let $A,B,C$ be a full partition. Let $K=K_A K_C$ act on
+$P_A\subset A$, $P_C\subset C$, respectively. A missing
+operation has empty support. Assume the following.
+\begin{enumerate}
+ \item $A$ has the clearance \eqref{eq:clear} from $C$,
+ and $A B$ has that clearance from $P_C$.
+ \item $P_A$ is at distance at least $H_2 h$ from $B C$,
+ where $H_2$ is sufficiently large for $M$.
+\end{enumerate}
+Then on either vector $\Psi$ or $\Psi_*$,
+\[
+           I(\bip A:\bip C\mid B)
+       = I(\bip A:\bip C\mid\ov B)
+                \le C e^{-c' u}+e^{-m_0 E}.
+\]
+The constants $c'$ can be taken independent of the polynomial
+in \eqref{eq:clear}. The estimate is uniform in the two operations.
+\end{lemma}
+\begin{proof}
+Write $\tau=K\omega K^\dagger/\tr(K\omega K^\dagger)$,
+$J=J_K$ and $J'=J_{\tr_C}(\tau)$.
+The actual vector $\Psi$ is
+$(\one\otimes\overline J)\ket{\sqrt\tau}$.
+The isometry $J'$ acting on the copy, with complex conjugation,
+takes the canonical vector of $\tau_{AB}$ to that of $\tau$,
+with physical $C$ included in the appended registers.
+By the composition law and \texttt{twoiso},
+\begin{align*}
+      J &= J_{K_C}\,J_{K_A}+O(e^{-ME}),\\
+      J'&=(J^\dagger\otimes\one_{\rm rec})\,
+                   J_{\tr_C\circ K_C}\,J_{K_A}+O(e^{-ME}) .
+\end{align*}
+The second $J_{K_A}$ acts on the remaining sites. Indeed first
+apply the distant operation on $C$, then the one in $A$,
+and compare its isometry to the one without the first operation.
+The scalar normalizations do not enter. By \texttt{longerJ}
+replace $J_{K_A}$ in both lines by the same unitary on $A$
+to this accuracy, increasing $H_2$ if necessary. It follows
+that $J'$ can be taken trivial on $A$ at the first cost
+after \eqref{eq:clear}, and trivial on all but the exceptional
+sites of $A$ at the second cost. For the latter assertion,
+choose the unitary approximating $J_{K_A}$ supported deep
+inside $A$, avoiding all these exceptional sites, so it
+cancels with its adjoint. For $J$ itself first commute
+$J_{K_A}$ to the left by the two possible orders in
+\texttt{twoiso}. Its action on $\ov A$ then preserves every
+entropy under consideration.
+
+We give the entropy comparison for $J'$ in detail.
+In the canonical vector of $\tau_{AB}$,
+$S(\bip A\mid B)=0$ by purity and equality of the two
+$B$ entropies. Applying the approximate isometry trivial
+on all $\ov A$ leaves the marginal on $\bip A B$ unchanged.
+For the actual isometry the entropy on this set is compared
+in two parts. First omit the exceptional sites on $\ov A$.
+The remaining entropy changes by at most $e^{-(M-7)E}$
+up to a numerical factor by the more accurate approximation,
+since the remaining log dimension is $O(L^2)$. To add back
+the omitted sites compare their conditional entropy using
+the first approximation, at cost
+\[
+    C(1+P_0(E))\sqrt{C P_0(E)e^{-c u}+C e^{-(M-3)E}} .
+\]
+The $B$ marginal is unchanged. Thus the conditional entropy
+in the canonical vector of $\tau$ is small. By copy exchange
+the same holds with $\ov B$ in the conditioner.
+
+In passing to $\Psi$ the remaining unitary on the copy is
+$J_{K_C}$ up to the preceding harmless changes. Repeat exactly
+the entropy comparison for each of $\bip A B,\bip A\ov B$ and
+$\ov B$, now omitting the exceptional copy sites from $A B$
+in the corresponding entropy. The other marginal $B$ stays
+fixed. The exceptional set for this comparison refers to
+$P_C$. Finally the error for $\Psi_*$ costs at most
+$C(1+L^2)e^{-M E/2}$ in entropies. The sum of the two
+conditional entropies is the required information by purity,
+which also gives the equality between the two expressions.
+Polynomial factors can be absorbed since $s\gg\log E$.
+\end{proof}
+
+
+\subsection{Two scales for the stationary pair}
+
+\begin{lemma}\label{lem:pairclear}
+Take a full partition $Q,D$ and use $\Psi$ with memory $Q$
+and emission $\bip D$. Let $S\subset Q$.
+\begin{enumerate}
+ \item If $P\subset D$, $S$ has clearance \eqref{eq:clear}
+ from $D$, and $Q$ has that clearance from $P$, the error of
+ the pair on $S$ is at most $C e^{-c u}+e^{-m_0 E}$.
+ \item For $r\ge C h$, suppose $\dist(S,D\cup P)\ge r$.
+ Then the error on $S$ is at most $C L^C e^{-c r}$.
+ Here $P$ may meet both $Q$ and $D$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Put $\tau=K\omega K^\dagger/\tr(K\omega K^\dagger)$,
+$J=J_K$ and $\sigma=J\tau J^\dagger$. Thus
+\[
+  \frac{K\sqrt\omega}{\|K\sqrt\omega\|_2}
+         =\sqrt\tau J^\dagger=J^\dagger\sqrt\sigma,
+       \qquad \kappa=\tau_Q,\qquad\lambda=\sigma_Q .
+\]
+For the first assertion replace $J$ by a unitary on $D$
+using \eqref{eq:clear}. At the same accuracy
+$J_{\tr_D}(\tau)=(J^\dagger\otimes\one_{\rm rec})
+J_{\tr_D\circ K}$ is trivial on $S$. By copy exchange in
+the canonical vector, either of its two emissions from $Q$
+can therefore be made trivial on $S$ at this cost. The
+approximating unitary on $D$ acts on emitted registers only.
+The two input densities $\lambda,\kappa$ differ in trace
+norm by at most twice the unitary approximation error, so
+their canonical vectors differ in norm by at most the square
+root of that bound. Comparing vectors on a canonical input
+is exactly the weighted norm in \eqref{eq:altcost}. This
+gives the first assertion with adjusted rates.
+
+For the second assertion, $J$ and $J^\dagger$ are within
+$C L^C e^{-c r}$ of unitaries supported in $P[r/3]$.
+In $\tau$ we have
+\begin{equation}\label{eq:pairfar}
+          I(S:D\mid Q\setminus S)\le C L^C e^{-c r},
+\end{equation}
+and the same estimate holds in $\sigma$. To see this for
+$\tau$, enlarge $D$ to $D'=D\cup P[r/3]$. Apply
+\texttt{twolog} to the operation on $S$ tracing it out
+and either the congruence by $K$ or this congruence followed
+by tracing $D'$. Subtracting the resulting logarithms
+bounds the conditional logarithm for $S,D'$ in operator
+norm, with the scalar normalization cancelling. To see it
+for $\sigma$ use the unitary localized on $D'$ and entropy
+continuity. Move $D'\setminus D$ back to the conditioner
+in both estimates. Constants in $C L^C e^{-cr}$ can change.
+
+For the canonical vectors of $\tau$ and $\sigma$,
+\texttt{petzcenter} of \cite{Draft} applied to
+\eqref{eq:pairfar} approximates the vector by an emission
+on $Q\setminus S$ from its corresponding canonical marginal,
+at norm cost $C L^C e^{-c r}$. Indeed the log dimension
+in that estimate is $O(L^2)$. To obtain $V$ use the canonical
+vector of $\sigma$, emitting on the physical side, followed
+by $J^\dagger$ on the physical sites. To obtain $W$ use
+the canonical vector of $\tau$ and the exchanged vector,
+followed by $J$ on the exchanged physical sites with the
+record bases identified. The latter description follows
+by taking the adjoint of $\sqrt\tau J^\dagger$. Both
+unitaries have the localized approximations away from $S$.
+Since all extra sites needed for them have now been emitted,
+they can be included in the two approximating isometries.
+This proves \eqref{eq:altcost} with the longer-distance rate.
+\end{proof}

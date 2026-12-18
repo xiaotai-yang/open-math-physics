@@ -1,0 +1,153 @@
+\section{A preparation reduction with random strip widths}
+\label{sec:randomwidth}
+
+For the long boundaries the residual of a recovery can be placed
+on a strip of the \emph{copy}, even though the channel regenerates
+an entire face. This permits further attempts inside the face.
+A loss of order $e^{-cs}$ summed over all faces would be too large.
+We give the reduction with a global error parameter and a fixed
+order of sampling.
+
+\begin{theorem}\label{thm:randomwidth}
+Fix $A,D,b>0$ and let $s$ be as in Theorem~\ref{thm:longbelt}
+with sufficiently high precision. Tile the torus by rectangles
+of whole fine cells, with sides in $[m,2m]$, where
+\[
+                 C E\le m\le e^{D s}/2,\qquad  L\ge 10m .
+\]
+There is an approximation within $e^{-A E}$ in global trace
+distance to the thermal state by the following procedure.
+\begin{enumerate}
+\item Independently for each tile $i$, draw a nonnegative integer
+$J_i$ with $\Pr(J_i\ge j)=p^j$, $p=e^{-b s}$.
+Use only draws with $J_i<N$ for every tile, where
+$N=\lceil (A+6) E/(b s)\rceil$. The others, of total probability
+at most $e^{-(A+4)E}$, may output a fixed product state.
+\item Start with the common vector $\Phi$. At the first $J_i$
+concentric annuli inside each tile apply fixed matrices on the
+copies. Each matrix is the positive square root of a weight
+between $(1-e^{-bs})\one$ and $(1+e^{-bs})\one$.
+All these annuli are disjoint. Take the normalized physical
+marginal on the union $G$ of the remaining boundary strips,
+one per tile, of widths at most $C s(1+J_i)$.
+\item From this input, one layer of disjoint channels on the
+tiles gives the output. There is one physical spin per site
+between the input and the final channels.
+\end{enumerate}
+The second step describes the input to the reduction. Its
+preparation by a circuit is a separate requirement. The squared
+norm before normalizing it differs from one by at most
+$e^{-(A+2)E}$ uniformly in the retained draws, even though the
+number of filters can be extensive.
+\end{theorem}
+
+\begin{proof}
+Use the long-boundary theorem with exponent $a=3b$ and
+trace precision $M>A+10$, increased where necessary. Inside
+each tile take $N$ nested choices of $C$ with buffers $B$
+of width $K s$ and inner outputs $X$. Leave the outermost
+buffer in the tile. Leave enough space that the next buffer and
+its inside lie strictly within $X$ of the previous attempt.
+All boundaries can be rounded to fine cell lines at cost $2s$
+per edge per choice. Thus each $X$ fits with the required
+strip width and the last one is nonempty if the constant
+in the lower bound on $m$ is sufficiently large.
+
+Consider one attempt in the absence of filters on its inside
+or its annulus. Arbitrary earlier filters on the copies of its
+exterior are allowed. On the physical system let
+$\mathcal T$ discard $X$, apply the map of
+Theorem~\ref{thm:longbelt} to $B$ and discard the new copy
+of $X$. Extend it by identity on the exterior. By its
+construction and the vector formula with $D_{\rm f}$ in
+Theorem~\ref{thm:pairedcomp}, its action on the physical
+density of this filtered vector equals the physical density
+with the additional positive weight
+\[
+                 H=(D_{\rm f}D_{\rm f}^\dagger)^{\mathsf T}
+                            \quad\hbox{on }\ov B .
+\]
+Precisely, a weight $H$ means applying $\sqrt H$ on the copy
+before tracing it out. All earlier operations on exterior copies
+commute with the calculation, including the final trace over
+$\ov B$. We have $\|H-\one\|\le e^{-3bs}$. Therefore the
+identity operation on this density is the sum of the two terms
+\[
+     (1-p)\mathcal T,\qquad
+     p\ \text{times insertion of }\quad
+          H_{\rm fail}=\one-\frac{1-p}{p}(H-\one)
+                             \quad\hbox{on }\ov B .
+\]
+In particular the failure weight is positive with
+$\|H_{\rm fail}-\one\|\le e^{-2bs}$.
+This is an identity of unnormalized densities. The weights
+associated with each location are fixed before the draws.
+
+For any allowed earlier filtered vector of squared norm
+$v$, the operation $\mathcal T$ without the scalar changes
+its trace by at most $\delta v$, $\delta=e^{-M E}$, by
+\eqref{eq:longtp}. Thus the failure insertion without the scalar
+changes its squared norm by at most $\delta v/p$. There are at
+most $L^2$ attempts in total by disjointness. All vectors obtained
+using solely such failure insertions have squared norm in
+$[(1-\delta/p)^{L^2},(1+\delta/p)^{L^2}]$. This proves the
+stated uniform estimate since $bs=o(E)$.
+
+Test each tile until its first success or exhaustion.
+In a term of the expansion defer the $\mathcal T$ on a success
+until the end. It acts on a different tile from any later
+attempt, so the identity for the next attempt can be applied
+first, with all previous failure weights still present.
+Continue until the expansion is complete. Each retained term
+now consists of the failure filters in the theorem followed by
+one $\mathcal T$ on each tile. Its scalar coefficient is exactly
+the independent draw probability. The inputs of all those
+maps need only $G$, the complement of the successful $X$'s,
+since they first discard those interiors.
+
+All term traces divided by their scalar coefficients are within
+$C L^2\delta/p$ of one, including the exhausted terms.
+Discard the latter at total trace cost at most
+$2L^2 p^N$, and replace them by the stated product branches.
+In all other terms normalize the input and replace the
+near-trace-preserving operations by channels as in
+Theorem~\ref{thm:longbelt}. The total cost in any normalized
+term is $O(L^2\delta/p)$ by the product bound on the norms
+of the CP operations and a telescope. Combine with the
+reference accuracy and the sum of scalar coefficients one.
+The result follows for large $E$.
+\end{proof}
+
+\begin{corollary}\label{cor:widths}
+Suppose the inputs of Theorem~\ref{thm:randomwidth}, padded by
+blanks, have preparations on average to error $\xi$ by the
+channel class $\mathsf C_{k,u}$ of
+\texttt{channelconvert.tex} of \cite{Draft}. Then the original
+Gibbs state admits preparation to trace distance
+$\xi+2e^{-A E}$ by a numerical constant number of layers of
+unitaries on physical spins of diameter $O(E+k(u+m))$.
+\end{corollary}
+\begin{proof}
+Sample the draw and all the preparation randomness in advance.
+Compose the channel circuits with the last layer and use
+contractivity. Apply \texttt{channelconvert} to the original
+thermal target at additional accuracy $e^{-A E}$.
+\end{proof}
+
+To quantify the number of thick strips, choose any graph of bounded
+degree on these tiles. For every fixed $A'>0$ there is $C'$ such
+that, except on draws of probability at most $e^{-A'E}$, every
+connected set $S$ of tiles satisfies
+\[
+                 \sum_{i\in S} J_i
+                     \le C'(E+|S|)/s .
+\]
+Indeed $\E e^{bs J_i/2}=(1-p)/(1-\sqrt p)\le2$ for large $s$.
+There are at most $L^2 C_0^t$ connected sets of size $t$ by
+enumerating walks around a spanning tree. Apply the exponential
+Markov inequality and sum in $t$. In particular connected
+clusters of positive $J_i$ have size $O(E/s)$ with this
+probability bound. The mean width is $O(s)$ at every tile.
+The filtering and the widths are correlated through the same
+draw. Replacing the input by the unfiltered thin strips at every
+location is not justified by these estimates.

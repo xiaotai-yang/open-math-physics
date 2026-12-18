@@ -1,0 +1,218 @@
+\section{Measurements on the actual copy}
+\label{sec:alt}
+
+A change of purification before making a measurement creates a
+problem with unequal accuracies. An error at the smallest separation
+can affect a measurement on a much larger area. We give a version
+of Section~\ref{sec:bulk} on the original vector. It uses two
+successive isometries whose individual memory densities may be
+different.
+
+\subsection{A stationary pair of emissions}
+
+Suppose $\Psi$ is a unit vector on $\bip Q\,Y$, where
+$Q,\ov Q$ have the same dimension. Expand it in a basis of $Y$
+as $\sum_y\ket{C_y}\ket y$, with $C_y$ matrices from the copy
+to the original sites in the chosen bases. Write
+\[
+ \lambda=\sum_y C_y^\dagger C_y,\qquad
+ \kappa=\sum_y C_y C_y^\dagger,\qquad
+ V=\sum_y C_y\lambda^{-1/2}\otimes\ket y,\qquad
+ W=\sum_y C_y^\dagger\kappa^{-1/2}\otimes\ket y.
+\]
+Use the inverses on the supports, extending the two isometries
+arbitrarily when necessary. Acting on the first half of a canonical
+purification of $\lambda$, $V$ gives $\Psi$. Acting on the first
+half for $\kappa$, $W$ gives the copy exchange and complex conjugate
+of $\Psi$ (in the specified basis of $Y$). A cycle is one use of
+$V$ followed by one use of $W$ on the continuing system. Its
+outputs besides $Q$ are $Y,Y'$ in that order. At the successive
+half steps its unconditioned memory densities are exactly
+$\lambda,\kappa,\lambda$.
+
+Say that the pair has error at most $e$ on $S\subseteq Q$ if
+there are isometries $V_0,W_0$, each acting only on $Q\setminus S$
+and emitting the same registers as before, with
+\begin{equation}\label{eq:altcost}
+ \|(V-\one_S\otimes V_0)\sqrt\lambda\|_2+
+ \|(W-\one_S\otimes W_0)\sqrt\kappa\|_2\le e .
+\end{equation}
+Identity factors will be implicit in such comparisons. For $k$
+consecutive cycles starting at $\lambda$, a change to the two
+new isometries costs at most $2ke$ in trace norm, including an
+arbitrary extension of the initial density and all the emissions.
+Replace the last half step first. The input of every comparison
+then has its exact unconditioned density. In particular, if a
+test on $S$ and some other registers left alone during these
+cycles is made at the end, and all the new emissions are traced,
+one can instead test the input at cost $2ke$.
+
+\begin{lemma}[Successive profiles for a stationary pair]
+\label{lem:altprof}
+Write $Q=a_1\cdots a_t M$, $R_j=a_j\cdots a_t$,
+$g=1+\log\dim Q$. Suppose
+\[
+  4g\le n_1^{1/10},\quad n_{j+1}\ge n_j^2,\quad
+  \log\dim a_j\le10^{-6}(\log n_j)^2,
+\]
+and the pair has error at most $n_j^{-100}$ on $R_j$.
+Set $k_1=1$ and $k_{j+1}=k_j n_j^{18}$.
+For every $j$ there is a decomposition of $\lambda$ with
+record $x$ such that, after $k_j$ exact cycles, the mean defect
+of $R_j$ with all emissions given $x$ is at most $C n_j^{-c}$.
+In particular a measurement of $\ov Q$ in $\Psi$ gives this
+bound for $R_1$ against $Y$.
+\end{lemma}
+
+\begin{proof}
+Use downward induction as in Theorem~\ref{thm:multi}.
+Start $k_{j+1}$ cycles with the decomposition constructed at
+$j+1$, or with the trivial label if $j=t$. In the exact
+output, $R_{j+1}$ in the final memory has defect at most
+$u_{j+1}$ against the emissions on average. Group them into
+$n_j^{18}$ successive blocks of $k_j$ cycles. Each consecutive
+group of these blocks has rank at most $(\dim Q)^2$ by its
+input and output indices. Lemma~\ref{lem:causal} gives a block
+and measurements strictly before it such that the final $R_j$
+has defect at most $C(n_j^{-b}+\sqrt{u_{j+1}})$ against this
+block, on average over the enlarged record. Omit the cycles
+strictly after it. By \eqref{eq:altcost} the change in the
+tested state including the records is at most
+$2 k_{j+1} n_j^{-100}$. A change of trace norm $d$ on
+recorded states changes the average defect by at most $6d$,
+by the triangle inequality on joint and marginal blocks.
+The earlier measurements can be made before the block is run.
+The input ensemble so obtained averages \emph{exactly} to
+$\lambda$, by stationarity. This proves the induction since
+$k_{j+1}\le n_j^{36}$ and $n_{j+1}\ge n_j^2$.
+At $j=1$ remove the second half of the cycle by
+\eqref{eq:altcost} and realize the input decomposition by
+a POVM on $\ov Q$ of $\ket{\sqrt\lambda}$. This proves
+the last assertion by the formula for $V$.
+\end{proof}
+
+\subsection{The short scale with a large receiver}
+
+Now write $Q=R M$, $R=a_1\cdots a_t$, and put $Y=\bip D$.
+Let $B=b_0 b_1\cdots b_l$ be a physical subsystem of $D$,
+and $F_i=b_i\cdots b_l$. In applying the pair construction
+to $D$ instead of $Q$ use $\bip Q$ as its emission. We take
+product bases in both constructions.
+
+\begin{theorem}\label{thm:altbulk}
+Let $G=1+\log\dim(Q D)$. Use the numerical size assumptions of
+Theorem~\ref{thm:bulk}, including \eqref{eq:bulkg} and
+\eqref{eq:bulka}. Replace \eqref{eq:bulkcmi} by the following
+requirements on $\Psi$.
+\begin{enumerate}
+ \item For memory $Q$ the pair has error at most $p_j^{-100}$
+ on $R_j$ for all $j$.
+ \item For memory $D$ the pair has error at most $q_i^{-100}$
+ on $F_i$ for $i\ge1$.
+\end{enumerate}
+Then there is a POVM on $\ov Q$ such that in $\Psi$
+\begin{equation}\label{eq:altbulk}
+     \E_h P(\Psi^h_{R B})\le C n^{-c},\qquad
+     \E_h\Def(R_2:\bip D)_{\Psi^h}\le C p_2^{-c}.
+\end{equation}
+Omit the second estimate when $t=1$.
+\end{theorem}
+\begin{proof}
+For $t\ge2$ apply the induction of Lemma~\ref{lem:altprof}
+through $j=2$, with $n_j=p_j$ and the given $k_2=n^{18}$.
+The size bound on $g$ is used only from $j=2$ onwards,
+where it follows from \eqref{eq:bulkg} for large $n$.
+Discard all but the first $n^2$ cycles, using the last
+observation after \eqref{eq:altcost} on $R_2$.
+Given the resulting initial label $x$, $A=R_2$ in the final
+memory has defect at most $C p_2^{-c}$ with all the remaining
+emissions, in mean. When $t=1$, $A$ and $x$ can be trivial.
+
+For a single odd emission $V$ the state with the incoming
+purifying register and the outgoing memory is exactly $\Psi$.
+Apply Lemma~\ref{lem:altprof} with memory $D$ and the parameters
+$q_i$ to get a temporary measurement on $\ov D$ giving
+\[
+            \E_z\Def(F_1:\bip Q)_z\le C q_1^{-c}.
+\]
+Omit this measurement if $l=0$. The output $\bip Q$ in this
+test contains both the incoming purifier and the outgoing
+memory of $V$. All the other emissions of the $Q$ sequence,
+including the even half of this cycle, are obtained by channels
+on these two ends. This uses the exact unconditioned input
+$\lambda$ at every odd step. It holds also with the record
+$x$ kept as part of the past.
+
+Repeat the batch argument of Theorem~\ref{thm:bulk} on the
+$n^2$ cycles, testing $R$ in the final memory. More explicitly,
+replace $A$ and the emissions by their conditional product at
+$x$ and extend to $a_1$ at mean trace cost $C p_2^{-c/2}$.
+This preserves the entire conditional marginal of the emissions.
+The earlier-batch information budget is $2\log\dim a_1$,
+so \eqref{eq:lightJ} holds for one batch of $n$ cycles.
+Use the temporary measurement on the odd copy of $D$ in
+each cycle of that batch. After conditioning on all the
+temporary results and the earlier record, the average
+information of $F_1$ in any odd receiver with the other
+receivers is at most $C(G+1)q_1^{-c'}\le1$, by the preceding
+product estimate and entropy continuity. This estimate only
+involves the marginal left unchanged by replacement. Adding
+$b_0$ costs at most $2\log\dim b_0$. Thus the hypothesis
+of Lemma~\ref{lem:keyinfo} holds, with exact conditional
+independence of $A$ on the replacement. Use this lemma and
+forget the hypothetical history by \eqref{eq:lightJ}, then
+return to the actual sequence. This gives one fixed odd
+receiver with the required first estimate against the final
+$R$ given only $x$ and earlier-batch outcomes. The second
+estimate against its entire $\bip D$ holds with the same
+record by processing the separated end of the original
+product comparison for $A$.
+
+Stop just after that odd emission. For the first estimate
+the omitted half steps cost at most $C n^2 p_1^{-100}$ by
+\eqref{eq:altcost} on $R$. For the second use the same argument
+on $R_2$ at cost $C n^2 p_2^{-100}$. In both cases trace
+out the unused emissions. Before the chosen emission the
+record gives a decomposition of exactly $\lambda$, hence
+a POVM on $\ov Q$ realizes both estimates. No change of
+basis of the measured registers depending on the desired
+accuracy has been made.
+\end{proof}
+
+\begin{corollary}[Both copies beyond a receiver]\label{cor:altfar}
+In Theorem~\ref{thm:altbulk} use $D=J B E' C Z$ and suppose
+in $\Psi$
+\begin{equation}\label{eq:altextra}
+  I(R\ov Q:E' C Z\mid B)+I(B:C Z\mid E')
+            +I(R\ov Q:\bip Z\mid C)\le v,\qquad 0<v\le1/4 .
+\end{equation}
+For the same measurement one has
+\begin{align}
+ \E_h\Def(R:\bip Z)_{\Psi^h}
+    &\le b=C\left[n^{-c}+v^{1/4}\sqrt{1+\log(G/v)}\right],
+                                                      \label{eq:altdef}\\
+ I(R:\bip Z\mid h)
+    &\le C(1+\log\dim a_1)\sqrt b+C G p_2^{-c'} .
+                                                      \label{eq:altMI}
+\end{align}
+Omit the last summand if $t=1$.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:rotated} with first register $R\ov Q$,
+second $B$, buffer $E'$ and output $C Z$. The measurement
+on $\ov Q$ commutes with these channels. The recorded $R B$
+state and its recorded products of conditional marginals have
+the same unconditioned $B$ density. Thus \eqref{eq:rotS}
+applies to both. On their difference the comparison map costs
+at most the average of the first test in \eqref{eq:altbulk},
+by \eqref{eq:rotP} on each block. The channel takes the
+products to products, so \eqref{eq:rotT} gives the stated
+defect bound on $R:C$ after restriction, up to absolute factors.
+For the last information in \eqref{eq:altextra}, use recovery
+\cite{FR} from $C$ before measuring $\ov Q$. It costs at most
+$2\sqrt v$ in trace norm, and a channel on $C$ preserves the
+product comparison. This proves \eqref{eq:altdef}.
+Use the second estimate in \eqref{eq:altbulk} for
+$I(R_2:\bip Z\mid h)$ and \eqref{eq:altdef} for
+$I(a_1:\bip Z\mid R_2 h)$ as in Proposition~\ref{prop:entwall}.
+\end{proof}

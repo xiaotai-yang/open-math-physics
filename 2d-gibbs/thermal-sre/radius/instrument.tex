@@ -1,0 +1,138 @@
+\section{An instrument that contracts correlations}
+\label{sec:instrument}
+The question here is how to concatenate many weak separations without
+adding their errors. A channel is entanglement breaking if it first
+measures the input and then prepares a state depending only on the
+outcome. The distance used below is the diamond norm with no factor
+of $1/2$. For differences of channels, it is the supremal trace norm
+on states with a reference as large as the input.
+
+\begin{lemma}[One channel for all input densities]\label{lem:minimax}
+Let $T:M\to Z$ be a channel. For every full rank density $s$ on $M$,
+let $\psi_s$ be a purification on $M' M$, where $M'$ is a copy of $M$.
+Suppose there is a separable state $\gamma_s$ on $M' Z$ with the
+same $M'$ marginal as $\psi_s$ and
+\[
+    \| (\id\otimes T)(\psi_s)-\gamma_s\|_1\le\eta .
+\]
+Then some entanglement breaking channel $S$ satisfies
+$\|T-S\|_\diamond\le\eta$. If the separable approximants need
+not preserve the marginal, the same conclusion holds with
+$\eta+2\sqrt{\eta}$.
+\end{lemma}
+\begin{proof}
+Use canonical purifications $\ket{\psi_s}=(\one\otimes\sqrt{s})\ket{\Omega}$
+with $\ket{\Omega}=\sum_i\ket{i}\ket{i}$.
+For full rank $s$ the Choi matrix
+$(s^{-\mathsf T/2}\otimes\one)\gamma_s(s^{-\mathsf T/2}\otimes\one)$
+defines an entanglement breaking channel $S_s$. In fact its positive
+product decomposition, with the output factors normalized to trace
+one, gives a POVM on transposing the input factors. Set
+\[
+ f(s,S)=\|(\id\otimes(T-S))(\psi_s)\|_1.
+\]
+This is convex in $S$, continuous in both variables and concave in
+$s$. For the last assertion purify a mixture of inputs by attaching
+a coherent flag to their purifications. Dephasing that flag in the
+output can only decrease the trace norm and leaves the weighted sum
+of the separate norms. The choice of purifying space is immaterial by
+isometric invariance. The minimum over the compact convex set of
+entanglement breaking channels is at most $\eta$ for every $s$, by
+continuity also at singular $s$. The finite-dimensional minimax
+theorem proves the claim.
+
+For the optional change of marginal write a separable approximant
+as $\sum_i p_i\alpha_i\otimes\beta_i$ with
+$u=\sum_i p_i\alpha_i$. Its input marginal has
+$\|u-s^{\mathsf T}\|_1\le\eta$. The ensemble $\{p_i\alpha_i\}$
+can be produced by measuring a purification of $u$ on its reference.
+Choose a purification of $s^{\mathsf T}$ on the same spaces with
+trace norm distance at most $2\sqrt\eta$ by Uhlmann's theorem.
+Measuring in the same way and preparing $\beta_i$ gives the required
+corrected approximant.
+\end{proof}
+
+\begin{theorem}[Conditional contraction]\label{thm:contract}
+Let $\{T_h:M\to Z\}$ be an instrument. Suppose the channel
+$\sum_h\proj h\otimes T_h$ has diamond distance at most $u$ from
+an instrument with blocks
+$S_h(Y)=\tr(E_hY)\omega_h$, where $\{E_h\}$ is a POVM and
+$\omega_h$ are fixed output states. Then for every $\xi_{RM}$,
+\begin{equation}\label{eq:con}
+  \sum_h p_h\sqrt{\Def(R:Z)_{\xi^h}}
+    \le 2\sqrt{2u}\,\sqrt{\Def(R:M)_\xi} .
+\end{equation}
+Here all the probabilities and normalized branches are those of
+the actual instrument. Arbitrary retained systems may be part of $R$.
+For a sequence of such instruments, with the surviving $Z$ serving
+as the next input and $R$ left alone, the factors multiply. The choices
+may depend on previous records.
+\end{theorem}
+\begin{proof}
+For $B$ on $R M$ and $D$ on $M$, write
+$B\wedge D=B_{R M_1}\otimes D_{M_2}-B_{R M_2}\otimes D_{M_1}$,
+ordering the tensor factors by their names.
+Put $s=\xi_M$ and $X=\xi_{RM}-\xi_R\otimes s$. Suppress the
+identity on $R$. The exact cancellation
+\[
+ \tr_{Z_2}(T_h(X)\wedge T_h(s))
+     =p_h^2\big(\xi^h_{RZ}-\xi^h_R\otimes\xi^h_Z\big)
+\]
+follows since $(\xi_R\otimes s)\wedge s=0$.
+Also $S_h(X)\wedge S_h(s)=0$. With $D_h=T_h-S_h$ we have
+\[
+ p_h^2\Def(R:Z)_{\xi^h}\le
+ 2\|D_h(X)\|_1\|T_h(s)\|_1+
+ 2\|S_h(X)\|_1\|D_h(s)\|_1.
+\]
+Take square roots, sum and use Cauchy--Schwarz separately on the two
+terms. The sums of trace norms of the blocks of $D$ are bounded
+by $u$ times the input trace norm. Those of the two instruments
+are bounded by the input norm, by trace-norm contraction on
+Hermitian matrices. This proves \eqref{eq:con}, including zero
+probability blocks by convention. Iteration follows by applying it at
+each history. The square root in \eqref{eq:con} converts the
+two factors of $p_h$ into exactly the probability required in the
+average.
+\end{proof}
+
+\begin{corollary}[Rank-one measurements on the discarded system]
+\label{cor:instrument}
+Let $V:M\to D Z$ be an isometry, $T=\tr_D V(\cdot)V^\dagger$.
+If $\inf_{S\in\EB}\|T-S\|_\diamond\le\eta$, there is a
+rank-one POVM on $D$ giving \eqref{eq:con} with contraction factor
+$4\eta^{1/4}$. For $k$ successive steps with this same upper bound
+and final output $Z_k$, one has
+\[
+   \E_h\Def(R:Z_k)_{\xi^h}
+     \le 2\,(4\eta^{1/4})^k .
+\]
+The factor can instead be bounded by $\sqrt{2}$ for any instrument.
+\end{corollary}
+\begin{proof}
+Choose a closest channel $S\in\EB$ and refine its preparation and
+effects to pure states and rank-one effects. It has a dilation
+$W=\sum_h\ket h\otimes\ket{z_h}\bra{m_h}$ with
+$\|z_h\|=1$ and $\sum_h\proj{m_h}=\one$.
+Enlarge its environmental basis by zero rows as necessary.
+The continuity theorem for Stinespring dilations
+\cite{KSW} supplies an isometry $U$ on the environment of $V$ into
+this enlarged space with
+$\|(U\otimes\one)V-W\|\le\sqrt\eta$.
+Indeed one may pad both dilations into the same sufficiently large
+space and rotate only the first environment. The rows $\bra h U$
+give the advertised POVM, omitting zero rows.
+With the measurement outcome retained, the two resulting channels
+differ in diamond norm by at most $2\sqrt\eta$, by expanding the
+difference of isometric outputs and dephasing. Use
+Theorem~\ref{thm:contract} and $\Def\le2$. The last assertion
+follows from the same wedge bound using
+$\|T_h(X)\wedge T_h(s)\|_1\le2\|T_h(X)\|_1\|T_h(s)\|_1$
+directly, which even gives a factor $\sqrt 2$.
+\end{proof}
+
+The rank-one conclusion concerns measurement on the full dilation
+environment. If part of that environment must remain physical, the
+hypothesis of Theorem~\ref{thm:contract} must be verified for the
+instrument with that restriction. This distinction matters for a
+grid that must retain every physical spin on its rods.
