@@ -1,0 +1,137 @@
+\section{A condition involving a compression and an inverse}
+
+Here is a reduction in which the only additional estimate needed
+involves positive matrices. No two-sided commutation identities
+for rectangular matrices are needed. There is still a gap in
+deriving the additional estimate for general isometries.
+
+Use the interval notation of Theorem~\ref{thm:duality}, and suppose
+also that the channel $\Phi$ itself admits recovery from $\Psi$
+with diamond error at most $\eta$. For instance the hypothesis
+on the last constituent suffices, as all previous discarded
+registers still on this side can be left untouched. Use $W$ for
+the full isometry. Include in its domain an arbitrary register
+$B_i$, left unchanged, on the opposite side from $G_i$.
+
+Let $A$ on $G_j T_j$ satisfy $\one\preceq A\preceq e^H\one$,
+$H\ge 2$. Write
+\[
+    U=W^\dagger A W,\qquad
+    \Delta=W^\dagger A^{-1}W-U^{-1}\succeq0 .
+\]
+For $t>0$ define $R_t=t(U+t)^{-1}$ and
+\[
+     l_t(x)=\|\sqrt\Delta\, U R_t x\|^2+
+                    \|\sqrt\Delta\, U R_t^2 x\|^2 .
+\]
+All matrices may have spectator identities. Put $N=\lceil H/\log 2\rceil$
+and use scales $\mathcal T=\{2^k:0\le k\le N\}$.
+
+\begin{proposition}\label{prop:enerstep}
+Suppose $0\le\eta\le1/2$. Let $a,b$ be unit vectors in the domain
+of $W$, $\psi=W a$, and let $w$ be a unit vector in its target.
+Suppose
+\[
+   w=D\psi,\quad D=D^\dagger\text{ on }G_jT_j,\quad
+   D^2\preceq A,\quad \langle\psi,A\psi\rangle\le 3,\]
+   \[\Re\langle w,X\psi\rangle=0
+        \quad\text{for all Hermitian } X\text{ on }G_j.
+\]
+Then there is an absolute $c_*>0$ such that
+\begin{equation}\label{eq:energystep}
+ \eta+ d\,e^H+\|w-W b\|^2+
+       \max_{t\in\mathcal T}
+        \{l_t(a)+t^{-1}l_t(b)\}\ \ge\ c_* (1+H)^{-4}.
+\end{equation}
+Here $d=\eta^m$. In particular the additive error in
+Theorem~\ref{thm:duality} can be made small enough by taking
+$m=O(H)$.
+\end{proposition}
+
+\begin{proof}
+Let $\theta^2$ denote the left side in \eqref{eq:energystep}.
+We may assume $\theta\le1$. Take the matrix $K$ of
+Theorem~\ref{thm:duality} for the test $A$. On any vector $y$
+in the input space, expansion of the squared norm gives
+\begin{align}
+ &\|K^{1/2}W y-K^{-1/2}W U y\|^2 \nonumber\\
+ &\hspace{6mm}\le
+    2(c-1)\langle y,U y\rangle+
+          c\|\sqrt\Delta\,U y\|^2+d(\|y\|^2+\|U y\|^2).
+                                                    \label{eq:sqeven}
+\end{align}
+Indeed the cross term before the factor of $-2$ is exactly
+$\langle y,U y\rangle$. The same estimate holds with $K$
+replaced by $A$ using $c=1,d=0$. For either $Z=K$ or $Z=A$ put
+$R_t(Z)=t(Z+t)^{-1}$. Then
+\[
+  R_t(Z)W x-W R_t x
+    =-(Z+t)^{-1}\sqrt Z\,
+        (Z^{1/2} W-Z^{-1/2} W U)R_t x.
+\]
+The norm of the first two factors together is at most
+$1/(2\sqrt t)$. For $x=a$, $y=R_t x$ or $R_t^2 x$ the expectation
+of $U$ is at most $3$. For $x=b$ it is at most $t$ by scalar
+calculus. Also $\|U y\|^2\le e^H\langle y,U y\rangle$.
+Consequently for $g_t(Z)=R_t(Z)-R_t(Z)^2$,
+\begin{align}
+ \|(g_t(Z)W-Wg_t(U))a\|&\le C\theta/\sqrt t,\nonumber\\
+ \|(g_t(Z)W-Wg_t(U))b\|&\le C\theta .
+                                                     \label{eq:bandlift}
+\end{align}
+For the square of $R_t$ simply telescope its two factors. We also
+have $\|g_t(U)a\|\le C/\sqrt t$ since $g_t(x)^2\le x/t$.
+
+Write $S(A)=\sum_{t\in\mathcal T}g_t(A)^2$.
+Every eigenvalue of $A$ has a scale within a factor two, so
+$S(A)\succeq c_0\one$ for a numerical $c_0>0$. Put
+$h_t(A)=g_t(A) S(A)^{-1}$ in this proof only, and
+$D_{tu}=h_t(A)D h_u(A)$. Thus
+\[
+   D=\sum_{t,u}g_t(A)D_{tu}g_u(A),\qquad
+          \|D_{tu}\|\le C\min(\sqrt t,\sqrt u).
+\]
+For the norm use $D^2\preceq A$ on either side and
+$\|\sqrt A g_t(A)\|\le C\sqrt t$.
+Apply the adjoint of the recovery from $\Psi$ to every $D_{tu}$
+to get $X_{tu}$ on $G_j$. These have the same norm bounds,
+$X_{tu}^\dagger=X_{ut}$, and
+\[
+        \|W^\dagger(X_{tu}-D_{tu})W\|
+                             \le\eta\|D_{tu}\|.
+\]
+The last fact uses the completely bounded operator norm, dual
+to the diamond norm. In the pairing of each term of $D$ against
+$w,\psi$, replace the left vector $g_t(A)w$ by $Wg_t(U)b$ and
+the right vector $g_u(A)\psi$ by $Wg_u(U)a$.
+By \eqref{eq:bandlift} this costs $C\theta$ in the pairing,
+since the right vector has norm at most $C/\sqrt u$ and
+the left vector has norm at most one. Substitute $X_{tu}$ for
+$D_{tu}$ at cost $C\eta$, and use the same replacements in
+reverse with $K$ in place of $A$. The sum of the resulting
+pairings has zero real part, because
+$\sum_{tu}g_t(K)X_{tu}g_u(K)$ is Hermitian on $G_j$.
+The original real part is one. Hence
+$1\le C(1+H)^2\theta$, as claimed.
+\end{proof}
+
+For example take the backward vectors $w_i$ of
+\eqref{eq:backv} with final time $n$. Let $D_n$ be the Hermitian
+representative giving $w_n=D_n\psi_n$ on $G_n T_n$.
+If $w_i\ne0$ and $\|w_j\|^2\ge\|w_n\|^2/2$, take
+\[
+ a=\psi_i,\quad b=w_i/\|w_i\|,\quad
+ w=w_j/\|w_j\|,\qquad
+ A=\one+V_{j:n}^\dagger D_n^2 V_{j:n}/\|w_j\|^2.
+\]
+The compression of $D_n/\|w_j\|$ supplies $D$ by Schwarz.
+The expectation bound follows from $\|w_n\|^2/\|w_j\|^2\le2$.
+The condition with $G_j$ follows from orthogonality.
+The squared distance between $w$ and $W b$ is
+$2(1-\|w_i\|/\|w_j\|)$. One can also take the final time
+at the end of a shorter interval of the forward sequence.
+In particular if the forward norms drop by little on the
+interval, then \eqref{eq:backv} gives the required lower bound
+on the backward norms. The remaining terms $l_t$ involve
+a genuine inverse on the finer space. A lower cutoff in this
+inverse changes the estimate, even for large $t$.

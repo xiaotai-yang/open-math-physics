@@ -21,6 +21,12 @@ Fix the site dimension, interaction range, local strength bound and positive fin
 
 For an even number $k$ of tiles per side, $8\le k\le L^{1/4}$, the proof bounds the diameter by $O(L/k)$ and the global error by $O(L^{-5}+k^2 L^{-c_0})$. Taking $k$ of order $L^\delta$ for $0<\delta<\min(1/4,c_0/4)$ gives the claim. At clearance $w$, the construction trades a success probability at least $\exp(-Cw)$ against local errors at most $C\exp(-cw)$. A polylogarithmic radius would require stronger control across the many junctions. Nearest-neighbor unitary depth also remains open.
 
+## Work toward smaller radii
+
+The [extended draft](radius/) gives ordinary product estimates for a common mixed ensemble at polylogarithmic separation and conditional information estimates across a full physical band of subpolynomial width. The [companion note](history/) bounds binary tests along a sequence of channels with quantum records. The original Corollary 20 above is unchanged.
+
+The missing step is [equation (*) for an edge of the retained grid](radius/radius.pdf#page=152). It must hold after tracing out face spins. [Conjecture 102](radius/openquestion.tex) would imply this step. The smaller gate radii in [Theorem 103](radius/gates.tex) and [Theorem 104](radius/secondmesh.tex) are conditional on that conjecture.
+
 ## Rebuilding
 
 Run these commands here with a TeX installation including Latin Modern and microtype.

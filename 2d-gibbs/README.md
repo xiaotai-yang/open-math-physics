@@ -70,6 +70,8 @@ Here $\mathsf U_{d,w}$ consists of mixtures of outputs of $d$ layers of unitarie
 
 The next geometric question is whether one can reduce the gate radius to $L^{o(1)}$ or even $(\log L)^{O(1)}$ while keeping the layer count constant. The separate question about $D_\varepsilon$ concerns elementary nearest-neighbor gates.
 
+The [continuation on gate radii](thermal-sre/radius/) gives product estimates for mixed states at polylogarithmic separation and a conditional information bound for a full physical band of subpolynomial width. [The grid step](thermal-sre/radius/radius.pdf#page=152) still requires control after discarding the face spins. The [quantum history note](thermal-sre/history/) records a bound for binary tests and the open conjecture behind the conditional polylogarithmic preparation.
+
 ---
 
 ## What the drafts establish in restricted cases

@@ -1,0 +1,154 @@
+\section{A trace comparison using a rotated recovery}
+\label{sec:average}
+
+The conversion in \texttt{generalpass} charges the logarithmic
+dimension of a buffer multiplied by its conditional information.
+For a very long interface with a few close approaches, even the
+logarithmic dimension can be too large. Here we choose a rotation
+of the recovery. The key is to integrate the singular kernel
+around a variable center. This costs the logarithm of the
+logarithmic dimension.
+
+\begin{theorem}[A rotated transfer channel]\label{thm:rotated}
+Let $\xi$ be a faithful state on $R A E C$, and put
+\[
+  g=1+\log\dim E,\qquad
+  v=I(R:E C\mid A)_\xi+I(A:C\mid E)_{\xi_{A E C}} .
+\]
+For $0<v\le1/4$ set
+$u=\sqrt v\,[1+\log(g/v)]$, and set $u=0$ for $v=0$.
+There is a channel $T:A\to C$ and a Hermiticity-preserving
+linear map $S:A\to C$ such that
+\begin{align}
+ \|\xi_{R C}-(\id\otimes T)(\xi_{R A})\|_1&\le K\sqrt v,
+                                                       \label{eq:rotT}\\
+ \|(\id\otimes(T-S))(\chi)\|_1&\le K\sqrt u
+                   \qquad(\chi_A=\xi_A),\label{eq:rotS}\\
+ \|(\id\otimes S)(X)\|_1&\le\mathcal P(X)
+                      \qquad (X=X^\dagger).\label{eq:rotP}
+\end{align}
+The last two statements allow any reference. In particular, if
+$\mathcal P(\xi_{R A}-\gamma)\le b$ for a separable $\gamma$,
+then
+\begin{equation}\label{eq:rotsep}
+     \dist_1(\xi_{R C},\sep(R:C))\le K'(\sqrt b+\sqrt u).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Use $\Omega=\xi_{A E C}$, $X=\Omega_{A E}$,
+$Y=\Omega_{E C}$, $s=\Omega_E$ and write
+$\delta=I(A:C\mid E)_{\Omega}$. We give the details of the
+modification to \texttt{modularcross.tex}.
+Set
+\[
+ Z(t)=s^{it}\sqrt X s^{-1/2-it}\sqrt Y,\qquad
+ Z_*(t)=Y^{it}\sqrt\Omega Y^{-it},\qquad
+ w(t)=(\pi/2)\operatorname{sech}^2(\pi t).
+\]
+We use its bounds \texttt{Zapprox} and \texttt{imagloss},
+\begin{align}
+ \int_{\mathbb R} w(t)\|Z(t)-Z_*(t)\|_2^2\,\mathrm dt&\le4\delta,
+                                                 \label{eq:Zrot}\\
+ \int_{\mathbb R} w(t)
+       \|(Y^{it}\Omega^{-it}-s^{it}X^{-it})\sqrt\Omega\|_2^2
+                                  \,\mathrm dt &\le\delta .
+                                                 \label{eq:imagrot}
+\end{align}
+The second follows by decreasing the weight there.
+
+Use the matrix function $F(z)$ of that section on
+$\bip A\bip C$. In particular, for real $t$ it is the partial
+trace over $\bip E$ of
+$\ket{Z(t)^\dagger}\bra{Z(t)}$. The estimates
+\texttt{crossmodreal} and \texttt{crossedge} give
+\begin{align*}
+   \|F(t)\|_1&\le1,\qquad \|F'(t)\|_1\le C g,\\
+   \|F(t)-F(t)^\dagger\|_1&\le4\|Z(t)-Z_*(t)\|_2,\qquad
+   \|F(t-i/2)^{\Gamma_{\bip A}}\|_1\le1 .
+\end{align*}
+Here $Z_*(t)$ is Hermitian, with Hilbert--Schmidt norm one.
+For each center $t$ let $B(t)$ be the Hermitian part of
+$\int F(t+x-i/2)\,\mathrm dx/\cosh(\pi x)$.
+Its partial transpose has trace norm at most one.
+The same contour shifted by $t$ gives, with
+$\operatorname{Re}F=(F+F^\dagger)/2$,
+\[
+ \operatorname{Re}F(t)-B(t)
+   =\frac{i}{2}\,\mathrm{PV}\!\int_{\mathbb R}
+           \frac{F(t+x)-F(t+x)^\dagger}{\sinh(\pi x)}\,\mathrm dx .
+\]
+For $0<v\le1/4$ use $h=\sqrt v/g$ and
+$M=1+\log(1/v)$. The part $|x|<h$ has trace norm $O(gh)$
+after subtracting the numerator at $x=0$, and $|x|>M$ costs
+$O(e^{-\pi M})$.
+
+For the intermediate part take the mean over $-1\le t\le1$.
+On $h\le |x|\le1$, integrate in $t$ first. The lower bound
+for $w$ on $[-2,2]$ and \eqref{eq:Zrot} give
+$C\sqrt\delta\log(1/h)$ after the $x$ integral.
+For $1\le |x|\le M$ and each $|t|\le1$ use Cauchy--Schwarz
+with $w(t+x)$. The reciprocal weight divided by $\sinh^2(\pi x)$
+is bounded on this set, giving a bound $C\sqrt{M\delta}$.
+Thus
+\begin{equation}\label{eq:avHilbert}
+       \frac12\int_{-1}^1\|\operatorname{Re}F(t)-B(t)\|_1
+                          \,\mathrm dt\le C u .
+\end{equation}
+
+Now restrict to $\ov A C$, tracing physical $A$ and $\ov C$.
+The restriction of $\operatorname{Re}F(t)$ differs from the same
+marginal of $\ket{Z_*(t)}$ by at most
+$2\|Z(t)-Z_*(t)\|_2$ in trace norm.
+By \eqref{eq:imagrot} the vector $\ket{Z_*(t)}$ is close in
+mean norm to the vectorization of
+\[
+          s^{it}X^{-it}\Omega^{1/2+it}Y^{-it}.
+\]
+Indeed the matrix difference is
+$(Y^{it}\Omega^{-it}-s^{it}X^{-it})\sqrt\Omega
+\Omega^{it}Y^{-it}$. The left unitary acts only on physical
+$A E$ and the right unitary only on the copies of $E C$.
+Both disappear on this restriction. This is the reason for
+using opposite sides of the canonical vector. Denote the
+$\ov A C$ marginal of $\ket{\Omega^{1/2+it}}$ by $\eta_t$.
+The restriction $B_0(t)$ of $B(t)$ satisfies
+\[
+    \frac12\int_{-1}^1\|\eta_t-B_0(t)\|_1\,\mathrm dt\le C u,
+       \qquad \|B_0(t)^{\Gamma_{\ov A}}\|_1\le1 .
+\]
+Partial trace commutes with the restricted transpose in this
+calculation.
+
+For each $t$ apply the rotated isometry
+$\Omega^{1/2+it}(\xi_A^{-1/2-it}\otimes\ket\Omega_{E C,\ov{E C}})$
+on $A$ and keep $C$, writing $T_t$ for the channel. The symbol
+$\ket\Omega_{E C,\ov{E C}}$ in this formula denotes the
+unnormalized entangled vector. Its weighted Choi state at
+$\xi_A$ is $\eta_t$ conjugated by the copy unitary
+$(\xi_A^{-it})^{\mathsf T}$ on $\ov A$. This follows by
+applying the isometry to $\ket{\sqrt{\xi_A}}$.
+Apply the same conjugation to $B_0(t)$.
+By \texttt{MLtwo} on $R:A:E C$, the mean of the left side of
+\eqref{eq:rotT} for $T_t$ is at most $C\sqrt v$.
+Thus some $t$ gives both \eqref{eq:rotT} and Choi trace error
+$O(u)$, by Markov's inequality. For $v=0$ the same conclusions
+follow by using arbitrary positive upper bounds for $v$ and
+compactness.
+
+The conjugated comparison has trace norm at most $1+O(u)$.
+Divide by the larger of one and that trace norm. This keeps
+the error $O(u)$ and gives both norm bounds required in
+\texttt{signedchannel} of \cite{Draft}. That lemma gives
+\eqref{eq:rotS} and \eqref{eq:rotP}. If $u$ is too large,
+take $S=0$ and enlarge $K$.
+
+Finally the marginal of the separable state on $A$ differs from
+$\xi_A$ by at most $b$ in trace norm, since one-party tests are
+allowed. The Uhlmann correction in Lemma~\ref{lem:minimax}
+changes the separable state by at most $2\sqrt b$ and makes
+its $A$ marginal exact. Apply $T$ to this corrected state.
+It remains separable. Insert $S$ on both inputs using
+\eqref{eq:rotS}, then apply \eqref{eq:rotP} to their difference
+and use \eqref{eq:rotT}. This proves \eqref{eq:rotsep}.
+\end{proof}

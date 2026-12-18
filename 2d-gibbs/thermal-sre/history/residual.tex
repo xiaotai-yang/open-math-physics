@@ -1,0 +1,191 @@
+\subsection{A quadratic form and its loss}\label{sec:tangent}
+
+For states $M,\rho$ with $\supp M\subseteq\supp\rho$ define
+\[
+ h_t(M,\rho)=\sup_X\left(2\Re\tr MX-
+                 \tr M X X^\dagger-t\tr\rho X^\dagger X\right)
+                      \qquad(t>0).
+\]
+In bases of eigenvectors of $M$ and $\rho$ with respective
+eigenvalues $m,x$, the optimizer is the change-of-basis matrix
+times $m/(m+tx)$, with value zero for $m=0$. The optimized
+value is the sum of $m^2/(m+tx)$ against squared overlaps.
+With $\DD$ the quantum relative entropy,
+\[
+ \DD(M\Vert\rho)=
+             \int_0^\infty\left(h_t(M,\rho)-\frac1{1+t}\right)
+                                                      \frac{dt}{t}.
+\]
+This follows by integrating the scalar differences with
+$m/(1+t)$ subtracted. Suppose both states are reduced to a
+factor labelled $0$. Let $X_l$ be the \emph{adjoint} optimizer
+at $t=e^l$, so
+\[
+                 e^l\rho X_l+ X_l M=M .
+\]
+Let $X_l^0$ be the same matrix for the two marginals, extended
+by identity. Completing squares in the variational problem
+gives
+\begin{align}
+ &\DD(M\Vert\rho)-\DD(M_0\Vert\rho_0)\nonumber\\
+ &\hspace{12mm}=\int_{\mathbb R}
+      \left(e^l\|\sqrt\rho(X_l-X_l^0)\|_2^2+
+                        \|(X_l-X_l^0)\sqrt M\|_2^2\right)\,dl.
+                                                     \label{eq:resloss}
+\end{align}
+Inverses on supports are extended by zero. There is no problem
+on joint kernels since the corresponding cost is zero. We will
+also use two bounds on $h_t$. We have $1-h_t\le t$ by testing
+the identity. If $M\preceq K\rho$, then
+$h_t\le\tr M\rho^{-1}M/t\le K/t$ by the spectral formula.
+Thus for a difference of two such optimized values before and
+after restriction the tails of the integral outside
+$[e^{-H},e^H]$ total at most $(1+K)e^{-H}$.
+
+\subsection{The residual vector}
+
+Let $\psi$ be a unit vector on $B G T$. Give its complex Hilbert
+space the real inner product $\Re\langle u,v\rangle$. Write
+$\mathcal H_F(\psi)=\{D_F\psi:D_F=D_F^\dagger\}$, with
+identities understood off $F$, and denote orthogonal projections
+onto real subspaces by $P$. The two spaces
+$\mathcal H_G(\psi)$ and $i\mathcal H_B(\psi)$ are orthogonal
+since the operators commute. Define
+\[
+       P_*(\psi)=\one-P_{\mathcal H_G(\psi)}
+                           -P_{i\mathcal H_B(\psi)}.
+\]
+Let $H$ be a Hermitian contraction on $B$, and let
+$v=P_*(\psi)H\psi$.
+
+\begin{lemma}\label{lem:hidden}
+The vector $v$ has exact representations
+\[
+                   v=D_{GT}\psi=i K_{BT}\psi ,
+\]
+with $D,K$ Hermitian and $\|D\|\le2$.
+In the flag application below one may also take
+$\|K\|\le C(1+\dim A/\sqrt t)$.
+\end{lemma}
+
+\begin{proof}
+For a bipartite vector on $Y Z$ and a Hermitian contraction $H_Y$
+write the vector as a matrix $L$ from $Z$ to $Y$ and set
+$M=L^\dagger L$. The projection of $H_Y\psi$ onto
+$\mathcal H_Z(\psi)$ is $L D_0$, where the Hermitian $D_0$
+solves
+\[
+          M D_0+D_0 M=2 L^\dagger H_Y L
+\]
+and is zero on the kernel block. Here multiplication on the right
+represents the transpose on $Z$. This is the real normal equation.
+The integral of $2e^{-sM}(L^\dagger H_Y L)e^{-sM}$ over
+$s\ge0$ gives $\|D_0\|\le1$ by $-M\preceq L^\dagger H_Y L
+\preceq M$. Moreover $H_YL-LD_0=i K_0 L$ for a Hermitian
+$K_0$ on $Y$. Indeed in an eigenbasis of $LL^\dagger$ its entries
+are given by
+\[
+       i(K_0)_{jk}=\frac{p_k-p_j}{p_j+p_k} (H_Y)_{jk},
+\]
+where $p_j$ are the eigenvalues and the entry is zero on
+two zeros. This follows by substituting the singular value
+decomposition of $L$ into the normal equation.
+
+Use this decomposition first with $Y=B$, then with $Y=BT$.
+It gives
+\[
+  v=P_{\mathcal H_{GT}(\psi)}H\psi-P_{\mathcal H_G(\psi)}H\psi
+    =P_{i\mathcal H_{BT}(\psi)}H\psi-P_{i\mathcal H_B(\psi)}H\psi .
+\]
+No spanning assumption at zero eigenvalues was needed.
+The estimate on $K$ for the flag is verified below.
+\end{proof}
+
+\subsection{Integral for the information}
+
+For a state $\tau$ on $A B_0 T$ and
+$\sigma=\one_A/(\dim A)\otimes\tau_{B_0 T}$, take the test state
+and observable
+\[
+   \mu_t=\frac{\tau\oplus t\sigma}{1+t},\qquad
+     H=\begin{pmatrix}0&\one\\\one&0\end{pmatrix}.
+\]
+Include $A$ and the two-dimensional flag in $B$ together with
+$B_0$. Purify $\mu_t$ using $G$ and write $v(t)$ for the residual
+of Lemma~\ref{lem:hidden}. Then
+\begin{equation}\label{eq:hiddenI}
+      I(A:T\mid B_0)_\tau
+         =\frac14\int_0^\infty(1+t)\|v(t)\|^2\frac{dt}{t}.
+\end{equation}
+In particular the contribution outside
+$e^{-F}\le t\le e^F$ is at most
+$(1+(\dim A)^2)e^{-F}$.
+
+To verify this, the preceding orthogonal decomposition gives
+\[
+ \frac{1+t}{4}\|P_{\mathcal H_G}H\psi\|^2
+   =\min_{Y+Y^\dagger=H}\tr[(\tau\oplus t\sigma)Y^\dagger Y]
+   =1-h_t(\tau,\sigma).
+\]
+Here $Y$ acts on $BT$. In the minimum take the two
+off-diagonal blocks $X$ and
+$\one-X^\dagger$ for $Y$. The projection onto
+$\mathcal H_{GT}$ uses the corresponding two marginals on
+$A B_0$. The difference of the squared projection norms is the
+squared norm in \eqref{eq:hiddenI} by nesting. Now use
+the integrated loss \eqref{eq:resloss}, since
+$\DD(\tau\Vert\sigma)-\DD(\tau_{AB_0}\Vert\sigma_{AB_0})
+=I(A:T\mid B_0)_\tau$. Pinching gives
+$\tau\preceq(\dim A)^2\sigma$. In the mixed eigenbases the
+optimizing $X$ has multiplier $p/(p+t q)$ on the overlap
+between eigenvalues $p$ of $\tau$ and $q$ of $\sigma$.
+To bound $X$ in operator norm use the same bases and apply
+the multiplier $\sqrt{p q}/(p+tq)$ to
+$\sqrt\tau\sigma^{-1/2}$, of norm at most $\dim A$.
+The multiplier is the matrix of inner products of the functions
+$\sqrt p\,e^{-p u}$ and $\sqrt q\,e^{-tq u}$ on $u\ge0$,
+extending by zero at the kernels. Its norm as an entrywise
+multiplier is at most $1/(2\sqrt t)$ by the product of their
+maximum $L^2$ norms. Indeed attach the functions to the
+respective basis vectors and compress the matrix tensored
+with the identity. Thus $2Y-H$ has norm at most
+$1+\dim A/\sqrt t$. This skew operator, up to sign,
+realizes the excluded projection onto $i\mathcal H_{BT}$.
+The same bound for the marginal realizes the other excluded
+skew projection. Their difference proves the flag bound.
+
+\subsection{Forward and backward vectors}
+
+Use the isometries of Section~\ref{sec:quantcomp}, enlarging $B_j$
+by $A$ and the flag. Start with the purification above, and set
+$G_j=G_0 E_1\cdots E_j$. Let $V_{i:j}$ denote the isometry
+from time $i$ to time $j$ including the unchanged registers.
+Set $\psi_j=V_{0:j}\psi_0$,
+$v_j=P_*(\psi_j)H\psi_j$. These vectors give the integrands
+of \eqref{eq:hiddenI} at the respective times, since all the
+channels commute with replacement of $A$.
+
+The forward projection formula and its norm identity are
+\begin{align}
+ v_j&=P_*(\psi_j)V_{i:j} v_i, &
+ \|v_j-V_{i:j}v_i\|^2&=\|v_i\|^2-\|v_j\|^2 .
+                                                    \label{eq:forwardv}
+\end{align}
+Indeed earlier excluded spaces are carried into the corresponding
+later excluded spaces. With a fixed final time $n$ define
+$w_i=V_{i:n}^\dagger v_n$. Then for $i\le j\le n$,
+\begin{align}
+ w_i&=V_{i:j}^\dagger w_j, &
+ \|w_j-V_{i:j}w_i\|^2&=\|w_j\|^2-\|w_i\|^2,\label{eq:backv}\\
+ P_*(\psi_i)w_i&=w_i, &
+ \Re\langle w_i,v_i\rangle&=\|v_n\|^2.\nonumber
+\end{align}
+These follow by orthogonality and the isometry property.
+In particular if $\|v_0\|>0$, $\|w_i\|\ge\|v_n\|^2/\|v_0\|$.
+Every $w_i$ has the two \emph{exact} Hermitian representations
+of Lemma~\ref{lem:hidden}, with bounds from the final time.
+Use $V_{i:n}^\dagger D_n V_{i:n}$ and
+$V_{i:n}^\dagger K_n V_{i:n}$. They act trivially on the old
+$B_i$ and $G_i$, respectively, since the isometry acts only on
+the continuing register. Thus all the old marginals on either history admit order bounds
+from the corresponding representation on its complement.

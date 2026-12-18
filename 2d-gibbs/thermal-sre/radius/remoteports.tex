@@ -1,0 +1,149 @@
+\section{A criterion using only distant conditioning}
+\label{sec:remoteports}
+
+The order interval in \eqref{eq:porttest} allows a measurement
+on a strip to be tested by an arbitrary effect on its entire
+exterior. There are two relaxations. The conditioning can be
+restricted to other, widely spaced strips. Even on this smaller
+family the successful suboperator can be chosen separately for
+each test, provided mixtures of the tests are included.
+
+\subsection{The conditional optimization}
+
+Use the column matrix $V$ in Lemma~\ref{lem:portgram}, put
+$G=V^\dagger V$, and index its columns by $a=(i,j)$. Fix the
+actual exterior vectors $w_a$ and a tensor factor $R$ of that
+exterior. For every positive $D$ on $R$ put
+\[
+ M(D)_{ab}=\langle w_b,(D\otimes\one)w_a\rangle,\qquad
+ \mathcal M_R=\{M(D): D\succeq0,\ \tr G M(D)=1\}.
+\]
+This is a convex family of positive matrices. The normalization
+is possible whenever the probability of the conditioning is
+nonzero. Assume the initial vector is nonzero. No restriction
+on the norm of $D$ is needed since one can rescale an effect
+before the normalization. All transposes here use the index
+basis in which $V$ is specified.
+
+\begin{proposition}\label{prop:remotetest}
+The smallest possible worst conditional probability of failure
+over effects on $R$, with success certified by product rows
+as in Lemma~\ref{lem:portgram}, is
+\begin{align}
+ t_R&=\sup_{M\in\mathcal M_R}
+    \min_{S\in\sep,\ S\preceq G}\tr M(G-S)                 \label{eq:rmin}\\
+ &=\sup_{M\in\mathcal M_R}
+   \ \sup_{\substack{H\ {\rm block\ positive}\\H\succeq-M}}
+                                             (-\tr GH).  \label{eq:rdual}
+\end{align}
+One finite measurement attains this worst-case guarantee
+simultaneously for all effects. In \eqref{eq:rmin} one can
+also take the convex hull of any prescribed nonempty family
+of normalized conditioning tests in place of $\mathcal M_R$,
+with the same interpretation for that family.
+\end{proposition}
+
+\begin{proof}
+For any successful suboperator $S$ in \eqref{eq:rmin}
+the two row expansions of $S$ and $G-S$ give a finite
+measurement by the isometry in Lemma~\ref{lem:portgram}.
+Conversely summing the outer products of the successful rows
+of any such measurement gives a feasible $S$. The conditional
+failure is exactly $\tr M(G-S)$.
+The feasible $S$ form a nonempty compact convex set. The
+payoff is affine in each variable, so convex minimax allows
+the exchange of the minimum and supremum. To see this even
+for an unbounded test family, intersect the closed constraints
+$\tr M(G-S)\le t_R$ in the compact set. Every finite
+subcollection has nonempty intersection by finite minimax
+and convexity of the test family. Thus all have a common point.
+
+For fixed $M$, maximizing $\tr MS$ over the same set has
+conic dual
+\[
+      \inf\{\tr GY:Y\succeq0,\ Y-M\ {\rm block\ positive}\}.
+\]
+Indeed $Y$ is the multiplier for $G-S\succeq0$, and the
+dual of the separable cone consists of block positive tests.
+The dual is strictly feasible by taking $Y$ a sufficiently
+large scalar matrix, and the primal is feasible with finite
+value. Strong duality applies even for singular $G$.
+Subtract from $\tr GM=1$ and set $H=Y-M$.
+\end{proof}
+
+The sign test in Lemma~\ref{lem:ordersign} can consequently
+be restricted. For $0\le t\le1$, set $\delta=t/(2-t)$.
+It suffices, and is necessary, to show
+\begin{equation}\label{eq:restrictedmajorant}
+         \tr GH\ \ge\ -\delta\tr G(H+2M)
+\end{equation}
+for the pairs in \eqref{eq:rdual}. Indeed $H+2M\succeq\pm H$
+and \eqref{eq:restrictedmajorant} rearranges to
+$-\tr GH\le t$. Only witnesses with $\tr GH<0$ need testing,
+for which the majorant has $G$-expectation between one and
+two. No full-rank hypothesis on the port density is used.
+
+For comparison, allowing \emph{all} positive $M$ with
+$\tr GM=1$ gives $d_{\rm ord}(G)$ by the same minimax and
+testing on vectors. The restricted optimization can be
+strictly smaller. For example, on two three-dimensional
+spaces put $G=(1-p)\ket{00}\bra{00}+p\ket v\bra v$, with
+$v=(\ket{11}+\ket{22})/\sqrt2$ and $0<p<1$. The only
+product direction in its support is $\ket{00}$, as seen
+from the rank of a diagonal coefficient matrix. Thus
+$d_{\rm ord}(G)=1$. Take orthonormal $w_a$ tensored with a
+fixed unit vector on $R$. Then $\mathcal M_R=\{\one\}$ and
+$t_R=p$. This example concerns the optimization alone.
+
+\subsection{Application to the tile construction}
+
+For every branch up to the strip measurements in
+Theorem~\ref{thm:portgoal}, use its actual vector in
+Proposition~\ref{prop:stripjoin}, after expanding the comparison
+operators. Include the branch's island filters in the exterior
+vectors. For a strip of tile $v$ take $R$ to be the union of
+the measured strip systems of the other tiles at mesh graph
+distance greater than $r$ from $v$, using corner adjacency.
+Here $r\ge0$ is any fixed integer. We may restrict the tests
+further to the convex hull of normalized \emph{product}
+effects on those systems, with identity on unused factors.
+Denote the resulting value of \eqref{eq:rmin} by $t(v,P)$
+for strip $P$. The input to this test is the branch
+\emph{before} any strip measurements. In particular it makes
+no reference to the measurements to be chosen on other strips.
+
+\begin{corollary}\label{cor:remoteportgoal}
+For each fixed $r$ there is a constant $t_*(r)>0$ such that the
+conclusion of Theorem~\ref{thm:portgoal} holds if
+$t(v,P)\le t_*(r)$ for every strip used on every branch above.
+This hypothesis replaces \eqref{eq:porttest}.
+\end{corollary}
+
+\begin{proof}
+Choose the measurements independently by
+Proposition~\ref{prop:remotetest}. The product-row certificate
+gives the same component factorization as before. On a set
+of tiles of pairwise distance greater than $r$, the probability
+of any specified one strip failure per tile is at most
+$t_*^k$ for $k$ such strips, conditional on the earlier branch.
+Indeed, marginalize all untested measurements. The previous
+failure events are product effects on the remote systems
+of the next strip. Summing over the four choices per tile
+and then averaging the independent tile draws, the probability
+all $k$ tiles are marked is bounded by $(p+4t_*)^k$, with
+$p=e^{-s}$ as before.
+
+Among any $l$ tiles one can greedily select at least
+$l/b_r$ with these distances, where $b_r=(2r+1)^2$ bounds
+the number removed at each choice. Thus for a connected
+set of size $l$ the bound is $(p+4t_*)^{l/b_r}$. Choose $t_*$
+so that $C_0(p+4t_*)^{1/b_r}<1/2$ for all large $s$, with
+$C_0$ from the component count in Theorem~\ref{thm:portgoal}.
+The same logarithmic cutoff for component size, and the
+same restoration and circuit argument, now apply.
+\end{proof}
+
+The restricted test still asks for a positive separable
+suboperator. A trace-norm approximation alone has not supplied
+such a suboperator for these strips. The corollary is a
+sufficient condition, not a verification of that condition.

@@ -1,0 +1,422 @@
+\section{Recovery in relative operator order}
+\label{sec:relres}
+
+Here is a local strengthening of recovery for the common reference
+state. A trace-distance estimate by itself gives little control when
+a later step selects a very rare outcome. We build a trace-preserving
+recovery whose error is bounded in order by a small multiple of the
+state itself. The input to the recovery is the actual marginal.
+
+\begin{theorem}[A local channel with relative error]\label{thm:relres}
+Fix $a,A>0$. Write $E=\log(L/\eps)$ and
+$s=\lceil K_s E/\log E\rceil$, and use the faithful common state
+$\omega=L_* L_*^\dagger/\tr L_* L_*^\dagger$ of
+Section~\ref{sec:shell}, choosing its precision constants sufficiently
+large. We can require $\Dt(\omega,\rho)\le e^{-A E}$.
+For $s\le r\le E$ and any set $X$ inside a square of side $r$
+there exists a channel $\cR_X$ restoring the sites of $X$ from
+$X^c$, acting as identity beyond distance $C_a r$ of $X$, such that
+\begin{equation}\label{eq:relres}
+ (1-e^{-a r})\omega
+   \preceq \cR_X(\tr_X\omega)\preceq (1+e^{-a r})\omega .
+\end{equation}
+The grid and state are common to all these choices. We take
+$E$ large and $L\ge C_a' E$. The estimates are for the reference
+$\omega$ in the original site coordinates. We do not claim this
+order comparison for the true Gibbs density.
+\end{theorem}
+
+In particular, after any CP operation off the recovery support,
+including postselection and arbitrary processing of the distant
+output, the same inequality holds for the resulting density.
+The channel and the postselection commute. Their traces agree
+on both sides before the factors $1\pm e^{-a r}$, since the
+channel is trace preserving.
+
+\subsection{Splitting a similarity into two bounded maps}
+For Hermitian $K$ write $\partial_K(B)=[K,B]$. We use the functions
+\[
+ f(x)=\pi^{-1/2}\int_x^\infty e^{-v^2}\,\mathrm dv,\qquad
+ g(x)=e^x f(x).
+\]
+They satisfy $f(x)+f(-x)=1$. The notation $f(\partial_K)$
+means multiplication of matrix blocks between spectral subspaces
+of $K$ by $f$ of the difference of the eigenvalues. In particular
+$e^{\partial_K}(B)=e^K B e^{-K}$.
+
+\begin{lemma}\label{lem:splitfreq}
+For either choice of sign the operator norms of
+$f(\pm\partial_K),g(\pm\partial_K)$ as maps for the operator norm
+are at most $C(1+\log(2+\|K\|))$ and $C$, respectively.
+Suppose $K$ is a finite-range Hamiltonian with fixed bounds,
+$B$ has support in a square of side $O(r)$, and the interactions
+outside a distance $\lambda r$ of that support are changed or
+removed within the same uniform bounds, for a fixed $\lambda>0$.
+Then the change of each of these four filtered operators is
+at most $C_M e^{-M r}\|B\|$ for every fixed $M$. In particular
+they can be localized with this error to that neighborhood.
+\end{lemma}
+\begin{proof}
+Use
+\[
+ f(x)=\tfrac12-\frac1\pi\int_0^\infty e^{-t^2/4}
+                           \frac{\sin(tx)}{t}\,\mathrm dt,\qquad
+ g(x)=\frac1{2\pi}\int_{\mathbb R}
+        \frac{e^{(1-it)^2/4}}{1-it} e^{itx}\,\mathrm dt .
+\]
+The second identity follows by interchanging integrals in the
+Fourier transform of $e^x f(x)$. Conjugation by $e^{itK}$ is
+isometric. For the first integral use
+$\|\sin(t\partial_K)\|\le\min\{1,2|t|\|K\|\}$.
+For the locality statement first compare to evolution cut off
+in the indicated neighborhood. Duhamel's formula and the
+finite-range Lieb--Robinson estimate at exponent $\mu$ bound the
+difference of evolved operators by
+$C_\mu(1+r)^p |t|e^{v_\mu |t|-\mu\lambda r/2}\|B\|$
+for a fixed $p$. One can use a cut at half the distance, so
+only terms meeting that cut enter the estimate. The factor
+$|t|$ cancels the singularity. Both kernels have Gaussian tails,
+so any fixed $\mu$ can be used. This proves the claim by choosing
+$\mu$ sufficiently large.
+\end{proof}
+
+If $D'=e^{\partial_K}D$ and $P,P'$ approximate $D,D'$
+respectively, put
+\begin{align}
+ T&=f(\partial_K)P+g(-\partial_K)P',\nonumber\\
+ T'&=g(\partial_K)P+f(-\partial_K)P'.\label{eq:blend}
+\end{align}
+Then $T'=e^{\partial_K}T$ exactly. On the exact pair the formulas
+give $D,D'$ back. Thus the errors in the two approximations are
+amplified only by $C(1+\log(2+\|K\|))$. One never evolves an
+uncontrolled error through an imaginary time.
+
+\begin{lemma}[Normalization in both norms]\label{lem:bothnorm}
+Suppose $K$ is as above on a region of diameter $O(r)$ and
+$B=B^\dagger$ has $\|B\|\le e^{-b r}$ for some fixed $b>0$.
+Then there is $W$ with $W^\dagger W=\one+B$ and
+\[
+ \|W-\one\|+\|e^{\partial_K} W-\one\|
+                    \le C\log(2+r)e^{-b r}.
+\]
+Suppose further that $B$ can be approximated on the
+$\lambda r$ neighborhood of a set $D$ of diameter $O(r)$
+with error $C_{\lambda,M}e^{-M r}$ for every fixed
+$\lambda,M>0$. Both differences in the display, and the
+corresponding differences for $W^{-1}$, admit the same type
+of local approximation.
+\end{lemma}
+\begin{proof}
+Solve
+\[
+       Y=f(\partial_K)(B-Y^\dagger Y),\qquad W=\one+Y .
+\]
+Since $\|K\|=O(r^2)$, for large $r$ this is a contraction in
+the ball of radius $2\|f(\partial_K)\| e^{-b r}$. The sum of
+$Y$ and its adjoint is $B-Y^\dagger Y$, by the identity for $f$.
+Moreover $e^{\partial_K}Y=g(\partial_K)(B-Y^\dagger Y)$, giving
+the second estimate. Iteration from zero has contraction factor
+at most $e^{-br/2}$. To accuracy $e^{-M r}$ only a fixed number
+of iterations is needed. At each application of a filter allow
+an equal fraction of the available enlargement and use
+Lemma~\ref{lem:splitfreq} with a larger exponent. Products take
+unions of supports, and the accumulated logarithmic factors can
+be absorbed by that exponent. Use the formula with $g$ at the
+last step for the second difference. For the inverses truncate
+the convergent geometric series at a sufficiently large fixed
+order. This proves the locality assertions.
+\end{proof}
+
+\subsection{A square matrix for the recovery}
+\begin{proof}[Proof of Theorem~\ref{thm:relres}]
+We may assume $X$ nonempty. Choose a square-like rectangle $C$
+of whole fine cells with sides $O(r)$, containing $X$ at distance
+greater than $2c_*s$ from its boundary. The constant $c_*$
+covers the boundary supports in \eqref{eq:localcmp}. Write
+$D=C^c$. Suppress global scalars in the roots and densities.
+
+\paragraph{The two comparisons at a cut.}
+We record which precision constants will be used.
+At a rectangle of whole cells of side $l$ between $s$ and $B E$
+for any fixed $B$, removing its crossing terms gives a left
+unitary and a right ratio $G$ with
+$\|G^{\pm1}\|\le e^{C_0 l}$, within $c_*s$ of the cut.
+The constant $C_0$ is independent of $B$ and the grid constants.
+Indeed $O(1+l/s)$ factors of norm and inverse norm at most
+$e^{O(s)}$ remain in the bounded number of layers, as in
+Lemma~\ref{lem:shortJ}. Also a root constructed with any of
+these interactions set to zero satisfies
+\[
+                 L=Z e^{-K} F,\qquad K=\beta H_{\rm cut}/2,
+       \qquad \|Z-\one\|+\|F-\one\|\le e^{-M_0 E}
+\]
+for any prescribed $M_0$, using \texttt{weightedright} of
+\cite{Draft}. Here $Z$ is unitary, and a scalar normalization
+may be absorbed into $K$. The same statement on an isolated part
+follows by setting all other terms to zero. These comparisons
+use the same construction throughout. Below all fixed multiples
+of $r$ are chosen first, then $M_0$ is taken sufficiently large.
+
+Use the local unitary on the left of the cut at $C$ to work
+with a rotated root $L'$ of the form
+\begin{equation}\label{eq:rootres}
+ L'=U L_*=L_0 G,\qquad L_0=L_D\otimes S_C,\qquad
+ S_C=\sqrt{\gamma_C},\quad
+ \gamma_C=e^{-\beta H_C}/\tr e^{-\beta H_C}.
+\end{equation}
+Here we included the inverse of the isolated $Z_C$ in $U$
+\emph{after} the boundary rotation and absorbed $F_C$ in $G$.
+The same scalar is applied to the full root. The support of
+$G$ is contained in $C[c_*s]$ and $\|G^{\pm1}\|\le e^{C_1 r}$.
+The first rotation misses $X$, and the next acts on $C$ alone.
+Thus $\tr_C\circ\mathrm{Ad}_U$ can already be implemented after
+erasing $X$, without any access to its original contents.
+
+Write $\nu=L'L'^\dagger$, $\kappa=\tr_C\nu$ and
+$\Gamma=L_D^\dagger\kappa^{-1/2}$. We have
+\begin{equation}\label{eq:metricC}
+  \kappa=L_D Q L_D^\dagger,\qquad
+  Q=\tr_C[(\one\otimes\gamma_C)G G^\dagger],
+ \qquad \Gamma\Gamma^\dagger=Q^{-1}.
+\end{equation}
+In particular $e^{-2 C_1 r}\one\preceq Q\preceq
+e^{2 C_1 r}\one$. Define the two square matrices
+\[
+ T=\sqrt\nu\,(\kappa^{-1/2}\otimes S_C^{-1}),
+ \qquad T'= L_0^{-1} T L_0 .
+\]
+The map $\zeta\mapsto T(\zeta\otimes\gamma_C)T^\dagger$
+is the Petz channel, as is seen by cancellation of the $S_C$
+factors. It sends $\kappa$ to $\nu$. The matrix $S_C^{-1}$
+alone could have norm exponential in the area. The useful
+formulas, with $Y(M)=M^\dagger(MM^\dagger)^{-1/2}$, are
+\begin{equation}\label{eq:tworec}
+ T=Y(L')^\dagger G^\dagger(\Gamma\otimes\one_C),\qquad
+ T'=G Y(L')(\Gamma^\dagger\otimes\one_C).
+\end{equation}
+These follow by writing $\sqrt\nu$ as $Y(L')^\dagger L'^\dagger$
+or $L'Y(L')$. Both norms are at most $e^{2 C_1 r}$.
+
+\paragraph{Local approximations in both norms.}
+Let $M=[(\one_D\otimes\bra j_C)L']_j$ be the block row.
+Its polar isometry is
+\[
+ Y(M)=(G^\dagger\otimes\one_{\rm rec})
+                            (\Gamma\otimes\ket{S_C}) .
+\]
+The vector has norm one. One therefore obtains $\Gamma$ from
+$Y(M)$ by a local left multiplication costing at most $e^{C_1 r}$
+and a contraction with this vector. In particular no sum of
+errors indexed by a basis of $C$ is needed.
+
+For every fixed $b>0$, both $Y(M)$ and $Y(L')$ have local
+approximants on $C[B_b r]$ with error $e^{-b r}$.
+Here is a detailed justification uniform over $s\le r\le E$.
+The operation for $M$ is supported in $C[c_*s]$, and one can
+equally use the single Kraus matrix $U$ for the other comparison.
+For a site at distance at least $B_b r$ take a square about the
+site of side comparable to $B_b r/4$ avoiding that support.
+In the proof of Lemma~\ref{lem:localY}, the error for dropping
+the small right factor is at most
+\[
+    C(1+L^2)\exp(C_2 B_b r-M_0 E).
+\]
+The boundary ratio has logarithmic condition number at most
+$C_2 B_b r$, and the inner ball has radius at least $c B_b r$
+for $B_b$ large. Thus the same argument with \texttt{periodic}
+of \cite{Draft} costs $C e^{-c' B_b r}$ with $c'>0$
+independent of $B_b$. The estimates for the real-time comparison
+use a fixed spatial exponent, since the logarithmic condition
+number divided by the radius is bounded. Take $B_b$ large and
+then $M_0$ large.
+
+To sum the site estimates, first use \texttt{petzloc} of
+\cite{Draft} at precision $e^{-M_0 E}$ and the identity
+$Y(M)=(Y(L_*)\otimes\one_{\rm rec})J_{\cN}(\omega)$,
+where $\cN=\tr_C\circ\mathrm{Ad}_U$. The factor $Y(L_*)$
+is within $C(1+L^2)e^{-M_0 E}$ of identity by the square
+polar comparison \texttt{polarlip} and the root estimate.
+This localizes the isometry to a neighborhood of width
+$O_{M_0}(E)$. Twirl there on at most $O_{M_0}(E^2)$ sites
+outside $C[B_b r]$ using the preceding site estimates and
+the triangle inequality. The same argument works for $Y(L')$.
+The factor $E^2$ is absorbed since $r\ge s\gg\log E$.
+By \eqref{eq:tworec}, for any prescribed $b$ there are
+approximants $P,P'$ to $T,T'$ supported on $D_0=C[B r]$
+to accuracy $e^{-b r}$, with a larger fixed $B$.
+
+\paragraph{An exact similarity on an isolated box.}
+For the Hamiltonian disconnected at $C$ use
+$K_0=\beta(H_C+H_D)/2$, ignoring scalars. The relation
+$L_0=Z_0 e^{-K_0} F_0$ gives an exact similarity
+\[
+          F_0 T' F_0^{-1}=e^{\partial_{K_0}}(Z_0^\dagger T Z_0).
+\]
+These two matrices differ from $T',T$ respectively by at most
+$C\exp(2C_1 r-M_0 E)$. Thus \eqref{eq:blend} on $P,P'$ with
+$K_0$ gives respective errors at most $C(1+E)e^{-b r}$,
+since $\log(2+\|K_0\|)=O(1+\log L)$. Choose now a larger
+rectangle $P_0$ of whole cells around $D_0$ with a further
+clearance of at least $10(c_*+1)r$ and sides $O_B(r)$.
+Compute \eqref{eq:blend} instead for $K_P$, the restriction of
+$K_0$ to $P_0$. Call the result $T_P,T_P'$.
+By Lemma~\ref{lem:splitfreq} this costs at most $C_M e^{-M r}$
+for any prescribed $M$, increasing the exponent to absorb the
+sizes of $P,P'$. Consequently
+\[
+ T_P'=e^{\partial_{K_P}}T_P,\qquad
+ \|T_P-T\|+\|T_P'-T'\|\le e^{-(b-1)r}.
+\]
+Each of $T_P,T_P'$ admits an approximation on $D_0[\lambda r]$
+to accuracy $C_{\lambda,M}e^{-M r}$ for every fixed $\lambda,M>0$.
+
+Set $B_D=\tr_C[(\one\otimes\gamma_C)T_P^\dagger T_P]-\one$.
+This is Hermitian, is supported on $P_0\setminus C$, and
+\[
+           \|B_D\|\le e^{-(b-2C_1-2)r}
+\]
+by trace preservation for $T$. It inherits the last locality
+property, since normalized contraction with $\gamma_C$ has norm
+one. Apply Lemma~\ref{lem:bothnorm} on $P_0\setminus C$ with
+the corresponding restriction of $K_P$, and put
+\[
+        V=T_P(W^{-1}\otimes\one_C),\qquad V'=e^{\partial_{K_P}}V .
+\]
+Here $K_P$ has no terms crossing $C$. Thus the corrections in
+the two norms are bounded separately. The channel defined by
+$V$ and $\gamma_C$ is exactly trace preserving,
+$\tr_C[(\one\otimes\gamma_C)V^\dagger V]=\one$.
+Both $V,V'$ have the same locality property at $D_0$, and
+\[
+         \|V-T\|+\|V'-T'\|\le e^{-(b-4C_1-4)r}.
+\]
+
+\paragraph{Returning to the full system.}
+In the construction of $L_0$ cut also at the boundary of $P_0$.
+Including the small isolated root corrections gives, up to scalars,
+\[
+ L_0=U_o^\dagger Z_P(e^{-K_P}\otimes L_o)F_P G_o .
+\]
+Here $L_o$ is the isolated exterior, $U_o$ and $G_o$ are
+supported within $c_*s$ of the outer cut, $U_o$ is unitary and
+$\|G_o^{\pm1}\|\le e^{C_B r}$. The unitary $Z_P$ and the
+matrix $F_P$ are identity on $C$ and within $e^{-M_0 E}$
+of identity on the remaining sites of $P_0$, by the construction
+of $L_0$ with $S_C$ exact. Put
+\[
+ \widehat T=U_o^\dagger Z_P V Z_P^\dagger U_o,\qquad
+ \widehat T'=L_0^{-1}\widehat T L_0
+                  =G_o^{-1}F_P^{-1} V' F_P G_o.
+\]
+The change in the physical matrix preserves the channel
+normalization, since it conjugates by a unitary on $D$.
+Crucially, the large outer ratio acts on $V'$ only. For the
+commutator with $G_o$ one can approximate $V'$ on $D_0[r]$
+with an exponent exceeding $2 C_B+b+1$. There the approximant
+commutes exactly with $G_o$. The same applies to $U_o$ and
+$V$. Taking $M_0$ sufficiently large after $B$ has been chosen
+therefore gives
+\[
+    \|\widehat T-T\|+\|\widehat T'-T'\|\le e^{-(b-4C_1-5)r}.
+\]
+Both physical conjugations are inside a fixed multiple of $r$
+of the original square.
+
+Finally the proposed output on $\kappa$ is
+\[
+       L_0\widehat T' (Q\otimes\one_C)\widehat T'^\dagger L_0^\dagger .
+\]
+With $T'$ in place of $\widehat T'$ the middle matrix is exactly
+$G G^\dagger\succeq e^{-2C_1 r}\one$. By \eqref{eq:metricC}
+and \eqref{eq:tworec} the perturbation of that middle matrix
+has norm at most $e^{-(a+2C_1)r}$ if $b>a+12C_1+10$.
+This proves the order inequalities for $\nu$. Implement first
+the erasure giving $\kappa$ as explained after \eqref{eq:rootres},
+then the channel with $\widehat T$, and finally $U^\dagger$.
+Normalize both densities by the same scalar. This proves
+\eqref{eq:relres}.
+\end{proof}
+
+\subsection{An exact decomposition with independent flags}
+\label{sec:flags}
+
+The following observation avoids charging a trace error at each
+location. It also gives a criterion for using the flags. Failure
+at one site means a local change of the state on the auxiliary copy,
+with bounded condition number. No inverse of its probability
+occurs in subsequent norm estimates.
+
+\begin{proposition}[Independent flags]\label{prop:flags}
+Let $\omega=L L^\dagger$ be normalized and faithful. Suppose
+conjugation by $L^{-1}$ enlarges every support by at most $\ell$.
+For each $i$ let $\mathcal T_i$ be a channel on $S_i$, with the
+$S_i[\ell]$ mutually disjoint. Suppose that
+\[
+   (1-\delta_i)\omega\preceq\mathcal T_i\omega
+           \preceq(1+\delta_i)\omega,\qquad
+                0<\delta_i<1/4.
+\]
+Choose $2\delta_i\le p_i<1$. Then there are positive invertible
+matrices $N_i$ supported on $S_i[\ell]$ with
+\[
+ \|\one-N_i^2\|\le\delta_i/p_i,\qquad
+ \tfrac12\one\preceq N_i^2\preceq\tfrac32\one ,
+\]
+such that for a set $F$ of independent Bernoulli events of
+probabilities $p_i$,
+\begin{equation}\label{eq:flags}
+ \omega=\E_F \left(\prod_{i\notin F}\mathcal T_i\right)
+                       (\omega_F),\qquad
+ \omega_F=L\left(\prod_{i\in F}N_i^2\right)L^\dagger .
+\end{equation}
+Every $\omega_F$ has trace one. In fact the marginal of
+$\omega_F$ outside $\bigcup_{i\in F} S_i$ is exactly the
+unmodified marginal. More generally each flag $i$ may be
+forgotten when tracing out $S_i$, even with all other flags fixed.
+\end{proposition}
+
+\begin{proof}
+Write $\mathcal T_i$ with Kraus operators $K_{ij}$ and put
+\[
+ B_i=L^{-1}(\mathcal T_i\omega)L^{-\dagger}-\one
+     =\sum_j (L^{-1}K_{ij} L)(L^{-1}K_{ij} L)^\dagger-\one .
+\]
+Then $B_i$ has support in $S_i[\ell]$ and $\|B_i\|\le\delta_i$.
+Define $N_i^2=\one-(1-p_i)B_i/p_i$. Because the conjugated
+Kraus operators have disjoint supports between locations,
+for every subset $I$,
+\[
+   \left(\prod_{i\in I}\mathcal T_i\right)(\omega)
+        = L\prod_{i\in I}(\one+B_i)L^\dagger.
+\]
+By multilinearity the same formula holds with $\mathcal T_i$
+replaced by $\mathcal F_i=(\id-(1-p_i)\mathcal T_i)/p_i$
+and the corresponding factor replaced by $N_i^2$. In particular
+$\omega_F$ is positive and normalized. The linear maps
+$\mathcal F_i$ preserve trace and act on $S_i$ alone, even
+though we have made no assertion of their complete positivity.
+This proves the marginal claims. Averaging the identities
+$(1-p_i)\mathcal T_i+p_i\mathcal F_i=\id$ gives
+\eqref{eq:flags}.
+\end{proof}
+
+Apply this proposition to Theorem~\ref{thm:relres} with
+$\mathcal T_i=\cR_{X_i}\tr_{X_i}$ and $\ell=c_*s$.
+If the neighborhoods are separated, one may erase every
+successful $X_i$ outright before preparation and perform the
+corresponding recoveries in one layer. In a collection of at most
+$L^2$ lists of $m$ locations each, with $p_i=2e^{-ar}$ and
+$r\ge s$, the probability of any list having no success is at most
+$L^2(2e^{-ar})^m$. Hence a fixed multiple of $E/r$ locations
+per list suffices for error $e^{-A E}$. A list may also stop at
+its first success, by using the two-term identity only on
+locations actually tested.
+
+This conclusion is about the marginal with a square erased.
+The successful square of Lemma~\ref{lem:leaf} has a different
+property. Removing its perimeter interactions disconnects it
+from the Hamiltonian and supplies a new reference on the
+exterior. Tracing a square out of $\omega$ can leave a joint
+interaction between different arcs of its boundary. A proof using
+\eqref{eq:flags} in that construction must still deal with this
+boundary dependence.

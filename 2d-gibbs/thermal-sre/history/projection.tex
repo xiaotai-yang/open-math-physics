@@ -1,0 +1,85 @@
+\section{Bounded approximation of the Hermitian projection}
+\label{sec:hermitianapprox}
+
+An orthogonal projection onto $\mathcal H_X(\psi)$ of
+$A_X\psi$ need not come with a convenient operator norm
+estimate when $A_X$ is an arbitrary matrix on $X$. We give
+an approximation whose norm bound is independent of both the
+dimension and the smallest positive eigenvalue.
+
+\begin{lemma}\label{lem:triangle}
+Let $\rho$ be a density matrix on $X$ and set
+$P_j=\mathbf 1_{(2^{-j-1},2^{-j}]}(\rho)$ for $j\ge0$,
+$P_{>j}=\mathbf 1_{[0,2^{-j-1}]}(\rho)$.
+If $\|A\|\le1$ and $L=\sum_j P_{>j} A P_j$,
+then for every integer $b\ge1$ there is a matrix $L'$ with
+\[
+ \|L'\|\le \sqrt b,\qquad
+ \|(L-L')\sqrt\rho\|_2^2+\|(L-L')^\dagger\sqrt\rho\|_2^2
+                      \le 8\,2^{-b}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $L_j=P_{>j} A P_j$.
+In increasing order of $j$ construct $L'_j$ from $L_j$
+by projecting its range orthogonally away from
+\[
+          \sum_{k\le j-b} P_{>j}\operatorname{ran}(L'_k).
+\]
+That is, multiply $L_j$ on the left by the projection
+onto the orthogonal complement of the displayed space.
+In particular $L'_j=P_{>j} L'_j P_j$.
+For $k\le j-b$ the ranges of $L'_j,L'_k$ are orthogonal.
+Split the sum $L'=\sum_j L'_j$ by residues modulo $b$.
+Each partial sum is contractive on the corresponding
+orthogonal input sum, so Cauchy--Schwarz gives $\|L'\|\le\sqrt b$.
+
+The matrix $F_j=L_j-L'_j$ has norm at most one and rank at most
+$\sum_{k\le j-b}\rank P_k$. The Hilbert--Schmidt squares
+in the claim add over $j$ since the input spaces are orthogonal
+and reduce $\rho$. By the input and range restrictions each
+of these two sums is bounded by
+\[
+ \sum_j 2^{-j}\sum_{k\le j-b}\rank P_k
+     =2^{1-b}\sum_k 2^{-k}\rank P_k\le 2^{2-b}.
+\]
+Zero blocks can be skipped, so the construction is finite.
+\end{proof}
+
+\begin{proposition}\label{prop:hermitianapprox}
+For any unit vector $\psi$ on $X Y$, matrix $A$ on $X$ and
+$0<\epsilon<1/2$, there is a Hermitian $H$ on $X$ with
+\[
+ \|H\|\le C\sqrt{1+\log(1/\epsilon)}\,\|A\|,\qquad
+ \|H\psi-P_{\mathcal H_X(\psi)} A\psi\|\le\epsilon\|A\|.
+\]
+\end{proposition}
+
+\begin{proof}
+Take $\|A\|\le1$ by scaling and put $\rho=\psi_X$,
+where we use the vector name for its state.
+In an eigenbasis of $\rho$ with eigenvalues $p_i$, the exact
+projection is $(B+B^\dagger)\psi$ with
+\[
+                 B_{ik}=\frac{p_k}{p_i+p_k}A_{ik},
+\]
+interpreting zero over zero as zero. Indeed this solves
+$\rho H+H\rho=A\rho+\rho A^\dagger$, the real normal equation.
+We claim that $\|B-L\|\le C$ with $L$ from Lemma~\ref{lem:triangle}.
+On a block of row index $j$ and column index $k$ in the dyadic
+decomposition, $j\le k$, write
+\[
+ P_j B P_k=\int_0^\infty
+          P_j e^{-t\rho} A \rho e^{-t\rho} P_k\,dt .
+\]
+The norm of the integral is at most $2^{j+1-k}$.
+For $j>k$ subtract $P_j A P_k$ and use the other numerator
+$-p_i$ to get a bound $2^{k+1-j}$ on the difference.
+The kernel rows and columns contribute zero to $B-L$.
+For a fixed $j-k$ the blocks have disjoint rows and columns,
+so summing the norm bounds over the differences proves the claim.
+Use $H=B-L+L'$ plus its adjoint with $b$ chosen to make
+$4\cdot 2^{-b/2}\le\epsilon$. The two asserted bounds
+follow from Lemma~\ref{lem:triangle}.
+\end{proof}

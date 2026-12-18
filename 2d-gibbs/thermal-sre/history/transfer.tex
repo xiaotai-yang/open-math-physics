@@ -1,0 +1,148 @@
+\section{A one-sided comparison for asymmetric tests}
+\label{sec:transfer}
+
+Use the history $B$ for a test of two hypotheses, allowing $G$
+to include any registers purifying them. We compare the error with
+and without the final memory. The comparison below is useful for
+unequal priors. It requires an estimate on the $B$ marginal with
+one of its two vector factors in the image of an earlier cut.
+We keep track of which image is needed.
+
+\subsection{A linear transfer of effects}
+On an interval $i:j$ of $m\ge1$ steps write $V=V_{i:j}$,
+$B=B_j$, $G=G_j$, $T=T_j$. Assume each channel retaining the
+new $D$ and $T$ is within diamond error $\eta<1$ of recovery from
+the new $D$, allowing an arbitrary spectator. This is the
+hypothesis in Theorem~\ref{thm:duality}. Put
+\[
+       d=\eta^m,\qquad
+       r=\sum_{\ell=1}^{m-1}\eta^\ell,\qquad
+       \mathcal X_r=\{X=X^\dagger\text{ on }B:
+                         -r\one\preceq X\preceq(1+r)\one\}.
+\]
+The identity extensions of earlier history operators are implicit.
+
+\begin{lemma}\label{lem:lineartransfer}
+For every effect $\Pi$ on $B T$ there exists $X\in\mathcal X_r$
+such that
+\begin{equation}\label{eq:lineartransfer}
+               \|V^\dagger(\Pi-X)V\|\le d .
+\end{equation}
+In fact the transfer can be chosen linear, unital and
+Hermiticity preserving.
+\end{lemma}
+\begin{proof}
+For cut $k$ let $\mathcal A_k$ denote the adjoint of the
+channel to $B_k T_k$ from $B_{k-1}T_{k-1}$. Let $\mathcal L_k$
+be the adjoint of the recovery from $B_k$ at this step, fixing
+$B_{k-1}$. For $Y_j=\Pi$ form, in decreasing order of $k$,
+\[
+        X_k=\mathcal L_k(Y_k),\qquad
+        Y_{k-1}=\mathcal A_k(Y_k-X_k).
+\]
+The adjoint diamond estimate gives $\|Y_{k-1}\|\le\eta\|Y_k\|$
+and $\|X_k\|\le\|Y_k\|$. The choice $X=\sum_{k=i+1}^j X_k$
+satisfies \eqref{eq:lineartransfer} by telescoping, since every
+later step preserves $X_k$ exactly. The first term $X_j$
+is an effect and the other terms have total norm at most $r$.
+For $\Pi=\one$ the only nonzero term is $X_j=\one$.
+\end{proof}
+
+\subsection{A comparison involving a single input vector}
+
+Take $p=Vp_i$, $q=Vq_i$ with $\|p\|=1$ and $\|q\|=h>0$.
+Write $P_B,Q_B$ for the unnormalized marginals and similarly
+on $BT$. For any vector $b$ at the input define
+\[
+       M_b=\tfrac12\tr_{GT}
+                   \big(\ket{Vb}\bra p+\ket p\bra{Vb}\big),\qquad
+       e_r(b)=\tr(Q_B-M_b)_+ + r\,\|Q_B-M_b\|_1 .
+\]
+Here $\tr N_+$ denotes the trace of the positive part.
+Equivalently $e_r(b)=\max_{X\in\mathcal X_r}\tr X(Q_B-M_b)$,
+by the spectral theorem. In particular $M_b$ need not be
+positive, and a positive excess in $M_b$ costs only $r$
+times its trace.
+
+\begin{theorem}\label{prop:asymtransfer}
+With the hypotheses of Lemma~\ref{lem:lineartransfer}, for
+every such $b$ and every $l>0$ put
+\[
+       R_l(b)=e_r(b)+d(h^2+\|b\|)+\frac{\|b\|^2}{4l^2}.
+\]
+Then
+\begin{align}
+ \tr(Q_{BT}-l^2P_{BT})_+ &\le R_l(b),                  \label{eq:positivetransfer}\\
+ \min_{\|Y\|\le l\text{ on }G}\|Yp-q\|^2&\le R_l(b). \label{eq:vectortransfer}
+\end{align}
+No order hypothesis on $P_B,Q_B$ is needed.
+\end{theorem}
+\begin{proof}
+Given an effect $\Pi$ on $BT$, choose $X$ by
+Lemma~\ref{lem:lineartransfer}. We have
+\begin{align*}
+  \tr \Pi Q_{BT}
+    &\le \tr XQ_B+d h^2\\
+    &\le \Re\langle Vb,Xp\rangle +e_r(b)+d h^2\\
+    &\le \|b\|\sqrt{\tr\Pi P_{BT}}+e_r(b)+d(h^2+\|b\|).
+\end{align*}
+The third line uses the compression estimate on both input
+vectors in the pairing and $\Pi^2\preceq\Pi$. Subtract
+$l^2\tr\Pi P_{BT}$ and optimize, using
+$\|b\|x-l^2x^2\le\|b\|^2/(4l^2)$. This proves
+\eqref{eq:positivetransfer}.
+
+Let $N=(Q_{BT}-l^2P_{BT})_+$, and take a purification $z$
+of $N$ using an extra summand of the purifying space $G$.
+The $BT$ marginal of $(l p)\oplus z$ dominates that of $q$.
+By the Gram inequality there is a contraction $[Y_1\ Y_2]$
+on the enlarged purifying space into $G$ sending this vector
+to $q$. Indeed map the columns indexed by a basis of $BT$ to
+the corresponding columns of $q$, and extend by zero. Then
+$Y=lY_1$ has norm at most $l$ and the error vector equals
+$-Y_2z$. This proves \eqref{eq:vectortransfer}.
+\end{proof}
+
+\begin{corollary}\label{cor:amptest}
+Let $K\ge1$, $0<\epsilon<1/2$, $l=K/\epsilon$, and suppose
+$d(1+K/h)\le\epsilon^2/4$. If
+\begin{equation}\label{eq:asymerror}
+ \min_{0\preceq\Pi\preceq\one\text{ on }BT}
+       \tr(\Pi P_{BT}+(\one-\Pi)Q_{BT})
+          \ge \frac{(1-\epsilon)^2 h^2}{1+l^2}
+\end{equation}
+fails, there exists $X\in\mathcal X_r$ with
+\begin{equation}\label{eq:amptest}
+   \langle q,X q\rangle >
+          K h\|V^\dagger X p\|+\tfrac12\epsilon^2 h^2 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Finite-dimensional minimax gives
+\[
+ \min_{\|b\|\le K h} e_r(b)
+    = \max_{X\in\mathcal X_r}
+         \{\langle q,X q\rangle-K h\|V^\dagger X p\|\}.
+\]
+If \eqref{eq:amptest} fails, the minimizing $b$ satisfies
+$R_l(b)\le\epsilon^2 h^2$. Take the corresponding $Y$ in
+\eqref{eq:vectortransfer}. For any effect $\Pi$ on $B T$ use
+commutation with $Y$ to obtain
+\[
+ h\le \epsilon h+l\|\sqrt\Pi p\|+\|\sqrt{\one-\Pi}q\| .
+\]
+Cauchy--Schwarz proves \eqref{eq:asymerror}.
+\end{proof}
+
+For $h$ exponentially small in $F$, the precision requirement
+on $d$ still permits intervals of length $O(F)$ at fixed
+$\eta<1$ and fixed $K,\epsilon$. The left side of
+\eqref{eq:asymerror} is nondecreasing under forward propagation.
+Thus a sufficiently small final error forces
+\eqref{eq:amptest} on every such interval in the sequence.
+The freedom to take an arbitrary vector with the right $B$
+marginal at the output would lose this restriction. For instance
+if $Q_B\preceq P_B$, one can write $q=Dp$ for a contraction
+$D$ on $GT$. Then $D^\dagger q$ has norm at most $h$ and
+substituting this vector for $Vb$ gives $M_b=Q_B$. It need
+not belong to the image of $V$.

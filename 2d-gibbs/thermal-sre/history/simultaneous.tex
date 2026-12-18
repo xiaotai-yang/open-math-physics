@@ -1,0 +1,125 @@
+\section{Positive tests and their inverses}\label{sec:dualtests}
+
+Consider a consecutive interval of $m$ isometries from time $i$ to
+time $j$. Include a spectator $G_i$ on the input and let
+$G_j=G_i E_{i+1}\dots E_j$. Denote by $\Phi$ the channel on
+$G_i T_i$ to $G_j T_j$ (tracing out all the new $D$ systems),
+and put $\Psi=\tr_{T_j}\Phi$. Assume on each step the
+\emph{other} channel, obtained by tracing out $E$, is within
+diamond error $\eta<1$ of its own recovery from $D$.
+This follows from \eqref{eq:localcmi} by the same argument used
+above without exchanging $D$ and $E$ by purity. We may enlarge
+the spectator arbitrarily. Use root fidelity
+$f(\rho,\sigma)=\|\sqrt\rho\sqrt\sigma\|_1$, including for
+unnormalized positive inputs.
+
+\begin{theorem}\label{thm:duality}
+Put $c=(1-\eta)^{-1}$ and $d=\eta^m$. For every pair $P,Q$ of
+positive inputs,
+\begin{equation}\label{eq:inferredf}
+ f(\Psi P,\Psi Q)
+      \le c f(\Phi P,\Phi Q)+d\sqrt{\tr P\,\tr Q}.
+\end{equation}
+For every $H>0$ on $G_j T_j$ there is a \emph{single}
+positive definite $K$ on $G_j$ satisfying both inequalities
+\begin{equation}\label{eq:twobounds}
+        \Psi^*K\preceq c\,\Phi^*H+d\one,\qquad
+        \Psi^*K^{-1}\preceq c\,\Phi^*H^{-1}+d\one.
+\end{equation}
+In the second assertion $d$ in the first and second inequalities
+can also be replaced by $d a$ and $d/a$, respectively, for any
+fixed $a>0$.
+\end{theorem}
+
+\begin{proof}
+Purify $P,Q$ and propagate the two vectors through the interval.
+Write $Z_k$ for their cross operator after tracing $G_k$.
+Its trace norm is the fidelity on $G_k$, by polar decomposition.
+Similarly $\|\tr_{T_k}Z_k\|_1$ is the fidelity on $G_k T_k$.
+The $Z_k$ evolve by the channels with the $D$ systems retained
+and the $E$ systems traced out. Thus
+\[
+ \|Z_k\|_1\le\eta\|Z_{k-1}\|_1+\|\tr_{T_k} Z_k\|_1 .
+\]
+Here the diamond norm acts on the cross operator including the
+purifying spectator. The final term is at most $f(\Phi P,\Phi Q)$
+by monotonicity of fidelity through the rest of the interval.
+Iteration gives \eqref{eq:inferredf}.
+
+For positive $P',Q'$ on the same space one has
+\[
+ 2 f(P',Q')=\inf_{K>0}\tr(P'K+Q'K^{-1}).
+\]
+Indeed the lower bound is the Hilbert--Schmidt inequality on the
+factorization $\sqrt{P'} K^{1/2}K^{-1/2}\sqrt{Q'}$.
+For positive definite $P',Q'$ take
+$K=(P')^{-1/2}(\sqrt{P'}Q'\sqrt{P'})^{1/2}(P')^{-1/2}$.
+For singular matrices add a scalar to both and pass to the limit.
+Consequently for every $P,Q$ we have
+\[
+ \inf_{K>0}\tr[P\Psi^*K+Q\Psi^*K^{-1}]
+ \le\tr[P(c\Phi^*H+d a\one)+Q(c\Phi^*H^{-1}+(d/a)\one)] .
+\]
+The upward closure in pairs of Hermitian matrices of the pairs
+$(\Psi^*K,\Psi^*K^{-1})$ is convex by operator convexity of
+inversion. It is closed. Indeed one can first compress $K$ to the
+support of $\Psi(\one)$, since compression can only reduce the
+inverse in the stated comparison. An upper bound on both entries
+then bounds the traces of $K,K^{-1}$ on that support, by testing
+against $\Psi(\one)$, which is faithful there. Use compactness
+and extend by identity on the kernel. Separation from this closed
+convex set would give positive $P,Q$ contradicting the last
+display, which proves \eqref{eq:twobounds}.
+\end{proof}
+
+There is a useful exact symmetry. Enlarge the spectator by a
+two-dimensional register and use the same notation for channels
+on the larger spaces. Let
+$J=\left(\begin{smallmatrix}0&-\one\\\one&0\end{smallmatrix}\right)$.
+For $A>0$ and $D=D^\dagger$ put
+\[
+     \mathcal L(A,D)=
+       \begin{pmatrix}
+           A^{-1}+D A D & D A\\ A D & A
+       \end{pmatrix}.
+\]
+These matrices are precisely the positive definite fixed points
+of $H\mapsto J H^{-1}J^\dagger$. Indeed use the Schur complement
+of the lower diagonal block and the upper right block in the
+inverse formula. More explicitly, for lower diagonal $A$ and
+upper right $B$, the complement must be $A^{-1}$ and
+$BA^{-1}=A^{-1}B^\dagger$.
+
+\begin{corollary}\label{cor:weighted}
+For every $A>0,D=D^\dagger$ on $G_j T_j$ there are
+$C>0,D'=D'^\dagger$ on $G_j$ such that
+\[
+     \Psi^*\mathcal L(C,D')\preceq
+              c\,\Phi^*\mathcal L(A,D)+d\one .
+\]
+In particular for the isometry $W$ of the interval and any input
+vectors $a,b$, allowing untouched registers,
+\begin{align*}
+ \|C^{-1/2}W a\|^2+
+        \|C^{1/2}(D' W a+W b)\|^2
+ \le{}&c\left(\|A^{-1/2}W a\|^2+
+           \|A^{1/2}(D W a+W b)\|^2\right)\\
+      &+d(\|a\|^2+\|b\|^2).
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+Apply \eqref{eq:twobounds} to $\mathcal L(A,D)$. Both $K$ and
+$\tilde K=J K^{-1}J^\dagger$ satisfy the first inequality,
+because the channels commute with the flag rotations. Take
+their matrix geometric mean $X$, the unique positive definite
+solution of $X K^{-1} X=\tilde K$. This mean is symmetric in
+its two arguments by inversion of the defining equation.
+Inverting and conjugating or applying a simultaneous congruence
+gives the corresponding mean of the transformed arguments, by
+the same equation. Hence $J X^{-1}J^\dagger=X$. Moreover
+$X\preceq(K+\tilde K)/2$, by reducing to $\sqrt Y\preceq
+(\one+Y)/2$ using congruence by $K^{-1/2}$. Thus $X$ gives the
+asserted $C,D'$. Evaluate its quadratic form on the two flag
+components to obtain the vector statement.
+\end{proof}

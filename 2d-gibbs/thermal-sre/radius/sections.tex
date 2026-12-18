@@ -1,0 +1,240 @@
+\section{Restoration through incomplete cross sections}
+\label{sec:sections}
+
+We describe a reduction that uses neither a common pure ensemble on a
+grid nor the channel conjecture. Its remaining input is a preparation
+of a marginal on disjoint blocks of very different sizes. The
+restoration works on the actual marginal before any decomposition.
+Set $E=\log L$ and use $s=\lceil K_s E/\log E\rceil$ and the
+cell state $\nu=U\omega U^\dagger$ of \texttt{positive.tex} in
+\cite{Draft}. We use the common fine grid in that construction,
+whose cell sides are in $[s,2s]$.
+
+\begin{lemma}[Variable number of middle cells]\label{lem:middlecells}
+In the general Lipschitz geometry of \texttt{crossing.tex} in
+\cite{Draft}, take intervals of length $\ell=K E$, the prescribed
+end clearances, and at most $E^p$ processed cells per intermediate
+interval for fixed $p$. Allow a variable bound $k\ge 1$ on the
+number of middle cells in \texttt{crossgeo}, with $ks=o(E)$.
+Then for every fixed $M$ the bound
+\[
+                           I(A:C\mid B)\le e^{-ME}
+\]
+holds with $n\ge\exp(C_1 k s)$ intervals for a sufficiently large
+fixed $C_1$. The same constants work for all the geometries satisfying
+these conditions once $ks/E$ is sufficiently small. All channels
+are on separate cells. In particular, the cells may be erased.
+\end{lemma}
+
+\begin{proof}
+We check the dependence on the number of middle cells in the
+proof of \texttt{thm:crossing}. We use the equation names of
+that proof. Split the left end into single sites by the chain
+rule. At one step put $x_{i-1}=I(a:H Q\mid B)$ before processing
+$H$, $x_i=I(a:Q\mid B K_0)$ after processing with output $K_0$,
+and $z=x_{i-1}-x_i$. Its loss integral through \texttt{crossrt}
+gives $\int r_t^2\,dt/t\le 2z+2e^{-M'E}$, for any fixed $M'$
+by increasing $K$ and the reference precision. The short
+algebraic collar in \texttt{crossproj} has width $C_3s$ independent
+of $k$. The matrices $D_0,F_0$ obtained there miss $H_r,Q$ but
+can act on $J_0$, the set of middle cells.
+
+The comparison \texttt{cellorder} is uniform with factors
+$\exp(\pm Cks)$. Indeed removing all right gates meeting $J_0$
+costs $O(k)$ gates including the cones, each with norm and inverse
+norm at most $e^{Cs}$. Comparing with the partial trace uses this
+same bound a second time. In the projection onto the middle
+outputs, switching to the product cell state and back thus gives
+$\exp(Cks)r_t^2$ in \texttt{crossDF}. The two clearance regions
+$P_0,P_1$ in that proof are constructed off $J_0$. The exceptional
+pairs are still within $O(h)$ of the at most $E^p$ processed cells
+of the interval, with $h=K_h E$. The positive test estimate for
+the two clearances is unchanged before treating $J_0$, since
+\texttt{exception} still holds with a fixed power. Introducing
+the independent register, discarding $J_0$ and comparing with
+the actual output in \texttt{crosspositive} uses only a bounded
+number of further \texttt{cellorder} factors. Both comparisons,
+also for the direct sum with relative weight $t$, thus cost at
+most $\exp(Cks)$.
+
+Clipping and the joint minimization in \texttt{crossclip} and
+\texttt{jointcompare} use fixed powers of those comparisons.
+Consequently the squared joint distance to the algebra off $Q$
+is at most
+\[
+ e^{Cks}\big[(1+K_3 E)r_t^2+C e^{-K_3 E/2}(1+t)/t\big].
+\]
+Integrate on $[e^{-K_2E},e^{K_2E}]$ with $dt/t$, and use the
+same two tails $(1+q^2)e^{-K_2 E}$. Choosing the fixed exponents
+$K_2,K_3,M'$ sufficiently large, and absorbing polynomial
+prefactors using $\log E=o(s)$, gives
+\[
+        x_i\le e^{C_2ks}(x_{i-1}-x_i)+e^{-(M+6)E}.
+\]
+Only finitely many comparisons were multiplied in one step.
+The error in this last display can be used throughout the
+iteration since $ks=o(E)$. The contraction factor is at most
+$1-e^{-C_2ks}/2$, so the sum of the additive errors costs at most
+$2e^{C_2ks}e^{-(M+6)E}$. For $C_1>C_2+1$ the initial
+$2\log q$ is suppressed to the required accuracy even after
+summing over all $L^2$ sites. This proves the assertion.
+\end{proof}
+
+\subsection{Two layers of recovery}
+
+Let $k\ge1$ with $ks=o(E)$. Take a pitch
+$m=\lceil\exp(C_* k s)\rceil$ with $C_*$ sufficiently large.
+One can increase this pitch as long as $m=o(L)$.
+On each coordinate circle take successive intervals of lengths
+$(1+o(1))m$ on fine grid lines and remove a band of width
+$W=(1+o(1))A E$ around each dividing point, also on fine lines.
+Here $A$ can be any fixed positive constant. We refer to the
+products of the remaining intervals as the bodies. The removed
+bands give a grid of corridors with square junctions.
+
+In a straight corridor between two successive junctions, take
+coordinates $(x,y)$ centered at the midpoint of the segment
+with $x$ in the longitudinal direction. Use the following
+positions, with $\ell$ as in Lemma~\ref{lem:middlecells},
+\begin{equation}\label{eq:sectioncenters}
+       x=\pm\big[m/6+(j-1/2)\ell\big],\qquad
+                     1\le j\le\lfloor m/(16\ell)\rfloor .
+\end{equation}
+Let $S$ be any union of fine cells containing all bodies.
+At each of these positions require that among the corridor
+cells meeting the slab of longitudinal half-width $b s$ at
+most $k$ are missing from $S$. Here $b$ is a sufficiently large
+fixed constant. Off these slabs the corridors may be empty.
+
+\begin{proposition}\label{prop:sectionrec}
+For every prescribed $a>0$ the marginal $\nu_S$, padded with
+blanks, can be extended to trace distance $L^{-a}$ from $\rho$
+using two layers of disjoint channels of diameter $O(m)$ followed
+by $U^\dagger$. Only the original spins persist between layers.
+Consequently a preparation of this marginal to error $\xi$ in
+$\mathsf C_{r,u}$ of \texttt{channelconvert.tex} in \cite{Draft}
+implies
+\[
+ d_{\rm tr}(\rho,\mathsf U_{d_*,C[E+r(u+m)]})
+                          \le \xi+2L^{-a}.
+\]
+\end{proposition}
+
+\begin{proof}
+First fill each corridor in its middle portion $|x|\le m/9$,
+using cells selected by their centers. For one such portion
+let $A_0$ be the cells to add, and use all the retained cells
+in the square of radius $m/3$ at the midpoint as $B$, with
+the remaining retained cells as $C$. The desired estimate
+is on the marginal on $A_0 B C$. These squares are disjoint
+over the two orientations since their centers in perpendicular
+corridors differ by $(1/2+o(1))m$ in both coordinates.
+
+Use maximum-coordinate distance from this midpoint minus $m/6$
+as the Lipschitz function. Use exactly the indicated intervals
+starting at zero. The square annulus of levels in these intervals,
+up to fixed $O(s)$ rounding, sees erased cells only in this one
+corridor. Since $W=o(m)$, the levels there are $|x|-m/6$.
+Each interval contains $O(E^2)$ erased cells at most. Classify
+those meeting the middle band $|f-u|\le b_1s$ as $J_0$, where
+$u$ is the midpoint level and $b_1$ is the fixed constant in
+\texttt{crossgeo}. On either side there are at most $k$ such
+cells by \eqref{eq:sectioncenters} with $b>b_1+4$. Thus there
+are at most $2k$ in the middle group. All other erasures with
+levels in the interval belong entirely to one of its two sides
+up to the allowed overhang at the outer endpoints. Assign all
+remaining erasures to the two end groups. The ends $A_0,C$ have
+clearance of order $m$ from the interval range. With
+$C_*>2C_1+2$, Lemma~\ref{lem:middlecells} gives
+$I(A_0:C\mid B)\le e^{-ME}$ at any desired fixed rate by
+the initial constant choices.
+
+Recover $A_0$ from $B$ by \cite{FR}. The resulting error in
+trace norm is at most $2e^{-ME/2}$. For simultaneous application
+take the marginal on $S$ and all middle portions, erase and
+recover one portion at a time. For each estimate the other
+portions can be present, since they are beyond the square of
+radius $m/3$ and can simply be included in $C$ in the preceding
+argument. The maps have disjoint supports, so their product
+starts with the simultaneous erasure and has error at most
+$2L^2e^{-ME/2}$ by telescoping.
+
+All remaining cells can now be assigned to their nearest
+junction along the corridor, with junction cells assigned to
+that junction. Each such set is within maximum distance
+$(1/2-1/9+o(1))m$ of its center. Thus collars of width $m/30$
+are disjoint. Apply full-partition recovery to each set with
+its own collar using \texttt{crossfull} in \cite{Draft}, with
+an arbitrarily large prescribed exponent. The same telescoping
+argument applies on $\nu$. Apply $U^\dagger$ and use the reference
+accuracy to complete the first assertion, taking $M>2a+10$.
+For the second, compose the preparation with these layers, use
+contractivity and apply \texttt{thm:channelconvert} of \cite{Draft}
+to the original Gibbs target at additional error $L^{-a}$.
+\end{proof}
+
+\subsection{A family of retained squares}
+
+Here is an explicit way of meeting the hypothesis with separated
+squares inside the slabs. The comparison between two sizes in this
+construction uses the \emph{smaller} side. This distinction from
+Theorem~\ref{thm:allr} matters.
+
+Fix any large spacing factor $K_0$. At each position of
+\eqref{eq:sectioncenters} use one column of squares. On the
+transverse interval of length $W_i=(1+o(1))AE$ put a central
+interval of length $W_i/(2K_0+1)$. On each of the two remaining
+intervals, of length $\lambda W_i$ with
+$\lambda=K_0/(2K_0+1)$, repeat the rule. Continue through $h$
+levels, where
+\[
+ h=\left\lfloor\frac{\log(W_i/(B_0s))}{\log(1/\lambda)}
+     \right\rfloor,\qquad
+ \theta=\frac{\log 2}{\log(1/\lambda)}<1.
+\]
+Each inserted interval is the transverse projection of a square of
+that side centered longitudinally at the specified position.
+Take $B_0$ a sufficiently large fixed constant in terms of $K_0,b$.
+Round the squares inwards to unions of whole cells and retain them
+and the bodies. The side lengths before rounding are at least
+$10(b+2)s$ for this choice, so their longitudinal projection
+covers every cell column meeting the slab. The inner rounding
+can lose at most two cell rows at each inserted interval.
+Consequently at most
+\[
+ C_b\big[2^h+2^h\lambda^h W_i/s\big]
+        \le C_{b,B_0}(E/s)^\theta
+\]
+cells of the slab in the corridor are erased. Here the factor
+$C_b$ counts the cell columns in the slab. The last inequality
+uses $B_0s\le\lambda^h W_i<B_0s/\lambda$.
+Taking the ceiling of a common upper bound for $k$ gives
+\[
+ k s=O\big(E/(\log E)^{1-\theta}\big),\qquad
+ m=\exp\!\big[O\big(\log L/
+             (\log\log L)^{1-\theta}\big)\big].
+\]
+Thus the restoration cost is subpolynomial.
+
+Each inserted square of nominal side $r$ is at distance at
+least $K_0 r$ from both endpoints of its parent interval.
+For two squares in a column take the smaller one. The larger
+one is outside the interior of this parent interval, including
+when it is an ancestor. This proves distance at least
+$K_0\min(r_1,r_2)$, and likewise at least $K_0r$ to the
+bodies. Different columns are separated even on the larger
+scale by increasing $\ell/E$ after $A,K_0$ are fixed.
+Rounding inwards preserves these bounds up to lattice
+conventions. In particular a further loss of a fixed multiple
+of $s$ for undoing cell coordinates locally can be accommodated
+by increasing $B_0$ and starting with a larger spacing factor.
+
+The open step in this reduction is the initial preparation of
+$\nu_S$. Distinct bodies are separated by $O(E)$ along long
+facing sides, while their diameters are of order $m$. Also the
+smallest squares can approach a large square much more closely
+than its own side. Thus the separated-square theorem alone gives
+neither a product decomposition of the body marginal nor a
+joint preparation with the inserted squares. Proposition~\ref{prop:sectionrec}
+allows entangling channels in that initial preparation provided
+their storage times total radius is subpolynomial.

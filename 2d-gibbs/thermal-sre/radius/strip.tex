@@ -1,0 +1,429 @@
+\section{Erasing a strip of growing width}
+\label{sec:strip}
+
+This section gives a source of fixed-conditioner estimates.
+It extends the harmonic argument of \texttt{tracking.tex},
+\texttt{localtrack.tex} and \texttt{loggrid.tex} in \cite{Draft}.
+Two changes will be important. A cell along the strip keeps its
+internal Hamiltonian, so the set of changed interactions is still
+one-dimensional in a precise counting sense. To erase such a cell
+we compare two right factors on the purifying space. Conjugating an
+arbitrary unitary through the cell Gibbs root would cost an
+exponential in the area.
+
+\begin{theorem}[A rotated strip]\label{thm:strip}
+Tile the torus by the products of two partitions into intervals
+of lengths in $[s,2s]$, $s\ge1$. Let $F$ be any union of cells in
+at most $k$ rows and columns of cells, with $k$ fixed. Write
+$G=F^c$. Use the path from the Hamiltonian with only the internal
+terms of $G$ and of each individual cell in $F$, to the full
+Hamiltonian, linearly restoring all missing terms at once. Let
+$U$ be the unitary on the left of the exact flow
+\texttt{gauss} of \cite{Draft}, and $\xi=U\rho U^\dagger$.
+
+Take a full partition $A,B,C$ and a 1-Lipschitz function $d$ for
+the graph distance with $d|_A\le0$, $d|_C\ge r$. Suppose the
+number of cells of $F$ with centers in any $d$-interval of length
+$u$ inside $[0,r]$ is at most $k'(1+u/s)$, where $k'$ is fixed.
+A center can be any one fixed representative site per cell.
+Erase any collection $J$ of whole cells of $F$ contained in $B$.
+Then
+\begin{equation}\label{eq:strip}
+  I(A:C\mid B\setminus J)_{\xi_{J^c}}
+                 \le C_0 L^{C_0}\exp(-c r e^{-C_0 s}).
+\end{equation}
+Constants depend only on $q,R,\beta J$ (local strength in the
+Hamiltonian notation), $k$ and $k'$. One unitary works for all
+the indicated tests and erasures. In particular the length for
+an inverse-power accuracy is at most $e^{O(s)}\log L$.
+\end{theorem}
+
+The notation $F$ and $G$ is local to this section. We give details
+of the changes to the history argument, including the dependence on
+$s$. No unitaries on a purifying system are needed in the statement.
+
+\subsection{The support and strength of the change}
+
+Write $H$ for the dimensionless Hamiltonian in this proof, and $H_0$
+for the initial Hamiltonian. At time one the exact flow gives
+\begin{equation}\label{eq:striproot}
+       L_0=U e^{-H/2}/\sqrt{Z}=e^{-H_0/2}V/\sqrt{Z}.
+\end{equation}
+The generators have one contribution per changed term, localized
+about its anchor with all exponential moments in radius, as in
+\texttt{adaptive.tex} of \cite{Draft}. The same holds for the
+derivative with respect to one local coupling, summed over the
+original anchors and centered at the varied coupling.
+
+The total anchor strength at each value of $x+y$ modulo $L$ is
+bounded independently of $s$. Indeed in a single row of cells
+the two outer horizontal edges have this property. A diagonal
+meets the row over an interval of horizontal coordinates of
+length at most $2s$. Only a bounded number of vertical cell
+edges can be met, and the diagonal spends bounded length within
+the interaction range of any one edge. The column case exchanges
+coordinates. All changed terms meet such edges within distance
+$O(R)$. This also works for any subset of those rows and columns.
+It follows that the estimate \texttt{lineAraki} holds uniformly.
+In particular conjugating a matrix on a ball $z[p]$ by $V$ or
+its inverse, or by a partial propagator, gives a sum of matrices
+on $z[p+l]$ whose norms times $e^{a l}$ sum to at most
+$C_a e^{C_a p}$ times the initial norm, for every fixed $a>0$.
+We use graph balls, or maximum-coordinate balls at fixed changes
+of constants.
+
+\subsection{Relative variation and the cost of erasing cells}
+
+Recall the following notation from \texttt{tracking.tex}.
+A row $L$ is obtained by applying a CP operation to \eqref{eq:striproot},
+putting the Kraus index on the right. For a Hermitian contraction
+$H_*$ on the output set $M=L^\dagger L$ and take $X=X^\dagger$
+solving $M X+X M=L^\dagger H_*L$, zero on the kernel block.
+With $m_i$ the eigenvalues of $M$, put
+\begin{align*}
+ f_L&=\tr M X^2,\qquad
+ n_M(D)^2=\sum_{i,j}\frac{m_i m_j}{m_i+m_j}|D_{ij}|^2,\\
+ \mathcal A_L(W)&=\sup_{T=T^\dagger,\,\|T\|\le1,\,\supp T\subset W}
+                           n_M([X,T]).
+\end{align*}
+The fraction is zero on two zero eigenvalues. The tests $T$
+are on the original purifying spins and are extended by identity
+on the records. For an additional channel off $H_*$ write $L'$
+for the new row and use a tilde for extension to its record.
+The identities \texttt{tracking} give
+\begin{equation}\label{eq:trackuse}
+    f_{L'}-f_L=\|L'(X'-\widetilde X)\|_2^2\ge0,\qquad
+    \mathcal A_{L'}(W)\le\mathcal A_L(W)+2\sqrt{f_{L'}-f_L}.
+\end{equation}
+Here $f_L$ is the minimum of $\tr LL^\dagger Y^\dagger Y$
+over $Y+Y^\dagger=H_*$.
+
+\begin{lemma}[Removing whole cells]\label{lem:cellcost}
+Let $I$ be a union of cells of $F$ in $z[p]$, with $p\ge s$,
+disjoint from all preceding operations and from $H_*$. For the
+additional trace of $I$, and any fixed $a>0$,
+\begin{equation}\label{eq:cellcost}
+   \sqrt{f_{L'}-f_L}
+          \le C_a e^{C_a p}\sum_{l\ge0}e^{-a l}
+                            \mathcal A_L(z[p+l]).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Turn off all interactions crossing from each of these cells, keeping
+its internal Hamiltonian. The new defining path starts at the same
+$H_0$ and has a right factor $V^0$ which is identity on $I$.
+Thus $B=L D$, $D=V^{-1}V^0$ extended by identity on records,
+factors across $I$ and the remaining systems. We keep the
+normalization in \eqref{eq:striproot} unchanged. The number of
+cells in $I$ is $O(1+p/s)$ and their total perimeter is $O(p)$.
+Both $D$ and $D^{-1}$ have expansions
+\begin{equation}\label{eq:rightparts}
+    D=\sum_{l\ge0} D_l,\qquad \supp D_l\subset z[p+l],\qquad
+              \sum_l e^{a l}\|D_l\|\le C_a e^{C_a p},
+\end{equation}
+with the same convention for records. To check this interpolate
+the crossing couplings. The logarithmic derivative of the ratio
+is an integral of differentiated generators conjugated by partial
+right flows. The derivative and conjugation estimates above give
+total weighted strength $O_a(p)$ on these nested balls, including
+the bounded interaction range. The product of two supported terms
+uses the larger of their two radii. The ordered exponential series
+therefore gives \eqref{eq:rightparts} in both directions.
+
+Here is the comparison for the quadratic cost. For $L_1=L D$,
+the equation for $X$ gives, as in \texttt{tracking.tex},
+\begin{align}
+ \|L_1(X_1-D^{-1}X D)\|_2
+     &\le\|D^{-1}\|\,n_M([D D^\dagger,X]),\label{eq:rightjump}\\
+ \mathcal A_{L_1}(W)
+     &\le \|D^{-1}\|\sup_T n_M([X,D T D^\dagger])
+                         +2\|L_1(X_1-D^{-1}X D)\|_2 ,
+                                                    \label{eq:rightvar}
+\end{align}
+where $T$ runs over the tests for $W$. For example the second
+inequality uses $X_1-D^{-1}X D$ on the left of $T$ and its adjoint
+on the right. In particular, for $W=z[p+j]$, \eqref{eq:rightparts}
+implies
+\[
+     \mathcal A_B(W)\le C_a e^{C_a p}
+           \sum_l e^{-a l}\mathcal A_L(z[p+\max(j,l)]).
+\]
+Indeed $D T D^\dagger$ is expanded on the larger radius, and
+taking Hermitian parts there does not increase the norm bound.
+
+Use the inverse change from $B$ to $L$ and also from
+$B'=L'\widetilde D$ to $L'$. In the disconnected row the erasure
+costs zero since $I$ is in product, so
+$B'(X_{B'}-\widetilde X_B)=0$ and
+$\mathcal A_{B'}\le\mathcal A_B$ by \eqref{eq:trackuse}.
+In the difference $L'(X'-\widetilde X)$ insert the two conjugates
+$\widetilde D X_{B'}\widetilde D^{-1}$ and
+$\widetilde D \widetilde X_B\widetilde D^{-1}$. Their difference
+vanishes when multiplied by $L'$. Bound the two remaining errors
+by \eqref{eq:rightjump} in the inverse direction. For a difference
+extended from before erasure, its squared weighted norm is unchanged
+since the new record traces back to the original weight.
+The expansion of $D^{-1}$ and the preceding variation bound prove
+\eqref{eq:cellcost}, increasing the moment exponent first if needed.
+\end{proof}
+
+\subsection{History estimate with the new geometry}
+
+We spell out why the history argument of \texttt{localtrack.tex}
+applies. Use a precision parameter $T\ge\log L$, $T\ge C s$,
+with $L/T$ sufficiently large. Consider an initial operation
+including the support of $H_*$ and then channels on disjoint
+physical inputs off the test. Suppose $f_j\le1$ at each prefix,
+the initial sum of Kraus squares is at most $e^{C_1T}\one$,
+and the logarithm of the purifying dimension is at most $e^{C_1T}$.
+Set $e_0=1$, $e_i=f_i-f_{i-1}$ for $i\ge1$, and let $D_i(z)$ be
+the distance to all inputs used up to and including step $i$.
+In $z[K_2 T]$ only sites of $F$ may be used by any operation.
+Here $K_2$ can be taken as large as required before fixing $L/T$.
+
+For any fixed $D_3>0$ there are $C,\gamma>0$, independent of the
+precision constants and $s$, such that the next erasure of cells in
+$z[p]$, $p\ge s$, costs
+\begin{equation}\label{eq:growinghistory}
+       e_{j+1}\le C e^{C p}\left(e^{-2D_3 T}+
+                  \sum_{i=0}^j e^{-\gamma D_i(z)} e_i\right).
+\end{equation}
+Only $K_2$ and the lower size thresholds need be increased with
+$C_1,D_3$.
+
+Here are the changes to the proof of \texttt{trackdecay}.
+For $B_0 s\le w\le K_1 T$ and when the prefix avoids $z[B w]$,
+choose two nested rectangles of whole cells by rounding squares
+of radii $12w,28w$ to grid boundaries. Increasing the constant
+$B_0$ makes the rounding at most $w$ on each side. As in
+\texttt{localtrack.tex}, disconnect the three regions, first
+considering the flow that restores the interactions of the initial
+Hamiltonian across these boundaries. It uses only sites of $G$,
+since no $F$ cell root is cut. Its left unitary can be restricted
+to $z[K_2T]$ on $G$ with any required accuracy $e^{-D T}$ by
+the real-time estimates. It then commutes with the test and the
+operations. The row error is at most $e^{C_1T/2-D T}$, so
+\texttt{trackcontinuous} of \cite{Draft} absorbs this restriction
+with an arbitrarily small exponential error.
+
+The ratio on the right between the original flow and the product
+of the three isolated flows is generated by $O(w)$ total anchor
+strength with all exponential moments about the two perimeters.
+In detail it is $(V^0)^{-1} V_\partial V$, with $V_\partial$
+the right flow on $G$ and $V^0$ the split version of $V$.
+For $(V^0)^{-1} V_\partial V^0$ use the conjugation estimate in
+the first subsection. For $(V^0)^{-1}V$ differentiate in the
+deleted couplings as in \eqref{eq:rightparts}. Both norms of the
+ratio and its inverse are at most $e^{C_2 w}$. Restrict the
+generators to distance $w$ from each anchor. The resulting factors
+are on disjoint belts. The two relative errors have approximants
+on $z[l]$, $l\ge Bw$, with errors $e^{-a l}$ for any prescribed
+fixed $a$ at large $w$. This follows by Duhamel with restrictions
+at $l/4$ and, for the first approximation by identity, at $w$,
+increasing the moment exponent to absorb $e^{O(w)}$.
+
+After the two belt replacements the inner square weight on the
+purifying space, before the inner belt factor, is proportional to
+the exact $e^{-H_{\rm in}}$. Indeed the isolated left factor is
+unitary in \eqref{eq:striproot}, including for the cells of $F$.
+The test is exterior to the outer belt. These are the hypotheses
+of the relative contour calculation \texttt{trackcore} in
+\texttt{localtrack.tex}. For clarity, its small-time comparison
+only needs the distance from $z[w]$ to the inner belt to be at
+least a fixed multiple of $w$, and the norm and inverse bound
+$e^{C_2w}$. Use a real-time spatial exponent large compared with
+$2C_2$ and then times $|t|\le c_2 w$ for small enough $c_2$.
+The two conjugations in that contour differ by $O(e^{-2w})$,
+are supported in $z[Bw]$ at all times, and their difference
+vanishes at zero with Lipschitz bound
+$C(1+w^2)e^{2C_2w}$. Thus the contour gives
+$C e^{-c w}\mathcal A_*(z[Bw])$ on the replaced row.
+Restoring the right ratios using \texttt{tracktails} of
+\texttt{tracking.tex} gives the estimate on the actual row
+\[
+ \mathcal A_j(z[w])\le C e^{-c w}\mathcal A_j(z[Bw])
+       +C\sum_{l\ge Bw}e^{-l}\mathcal A_j(z[l])+e^{-D_1 T}
+\]
+for any fixed $D_1$, with all rate constants uniform in $s$.
+Here the constants $K_1,D_1$ are fixed before $K_2$.
+
+Use descending induction on $w$ as in \texttt{trackhistory},
+now stopping at $B_0 s$. More explicitly take small
+$\lambda>0$ with $\lambda B<c/2$, $\lambda<1/2$, and
+$\gamma B<\lambda$. For radii above $K_1T$ use
+$\mathcal A_j\le2$ and $\lambda K_1>D_3+1$. At smaller radii
+drop the suffix beginning with the first operation in $z[Bw]$.
+By \eqref{eq:trackuse} that suffix costs at most twice the square
+root of its total increase, using $e_0=1$ if the initial operation
+is dropped. In each such summand $D_i(z)\le Bw$. For the remaining
+prefix the coefficient of the induction constant is bounded by
+$C e^{-c w+\lambda B w}+C\sum_{l\ge Bw}e^{-(1-\lambda)l}$,
+which is below $1/2$ for $B_0$ sufficiently large. This gives
+\[
+ \mathcal A_j(z[w])\le C e^{\lambda(w+B_0s)}
+         \left(e^{-D_3T}
+             +\sqrt{\sum_{i=0}^j e^{-\gamma D_i(z)} e_i}\right)
+\]
+for all radii, using monotonicity below the stopping radius.
+Equation \eqref{eq:growinghistory} now follows from
+Lemma~\ref{lem:cellcost} with $a>\lambda$, absorbing $B_0s$
+into a constant times $p$.
+
+\subsection{The block argument}
+\begin{proof}[Proof of Theorem~\ref{thm:strip}]
+Take $m=K s$ with $K$ a large fixed integer.
+Let $T=\lfloor r/K_*\rfloor$ for a sufficiently large constant
+$K_*$. We can suppose $T\ge\max\{\log L,10m\}$ and $T$ large.
+Otherwise the trivial $2 L^2\log q$ bound suffices, increasing
+the prefactor of \eqref{eq:strip}. We apply the same variational
+decomposition as \texttt{loggrid.tex} and give the bounds with
+the changing block length.
+
+Expand over single sites $a\in A$ by the chain rule. The discarded
+sites of $A$ in each summand are part of the initial operation,
+and the earlier sites are retained as conditioning registers. Take
+$2N$ consecutive $d$-intervals of length $m$ starting at
+$d_0=2K_2 T$, with $N=\lceil K_3 T/m\rceil$.
+Let $H_i$ consist of the cells of $J$ with representatives in
+interval $i$. Trace initially those of $J$ to the left.
+Take $Q$ to contain $C$ and all the cells of $J$ to the right.
+Thus $Q$ can be chosen to consist of precisely these two sets.
+All initial operations other than traces of $F$ cells are on $A$
+and all uses of $G$ at the right end are on $C$. Choose $K_*$
+large compared to $K_2,K_3$ to give the required end clearances.
+In particular the test and flag introduced below have support at
+$a$ at the left end.
+
+Let $x_u$ be $I(a:Q H_{u+1}\cdots H_{2N}\mid B_u)$ after
+tracing through $H_u$, with all remaining sites except the
+specified ends in $B_u$. Let $z_i=x_{i-1}-x_i\ge0$,
+$x_0\le 2\log q$. The summand sought is at most $x_N$ by
+discarding the remaining cells on the second end. For each
+$0\le u\le N$ use a second continuation, first tracing $Q$, then
+$H_{2N},\ldots,H_{u+1}$ in reverse order. On a state $\tau$
+use the flag weight and test
+\[
+     \mu=\tau\oplus t(\one_a/q\otimes\tr_a\tau),\qquad
+     H_*=\begin{pmatrix}0&\one\\\one&0\end{pmatrix},
+        \quad e^{-K_t T}\le t\le e^{K_t T}.
+\]
+The cost $f$ is at most one. The initial CP operation has sum of
+Kraus squares $(1+t)\one$, the logarithmic dimensions are
+$O(1+L^2)$, and all hypotheses of \eqref{eq:growinghistory}
+hold at each intermediate cell. Integrate the increases of $f$
+against $\mathrm dt/t$. By \texttt{crossdt}, \texttt{lossquad}
+and \texttt{losstails} in \cite{Draft}, the prefix increases in
+block $j$ integrate to at most $z_j$. The initial unit allowance
+integrates to $z_0=2K_t T$. In the second continuation let $r_i$
+denote the integrated increases on $H_i$. As in
+\texttt{logcharge},
+\begin{equation}\label{eq:sumtail}
+   x_u\le (1+q^2)e^{-K_t T}+e^{-c_0 K_3 T}
+                                   +\sum_{i=u+1}^{2N}r_i .
+\end{equation}
+In fact the trace of $Q$ costs at most the middle term. The full
+initial partition with the prefix included on the left has
+distance at least $Nm-O(s)$ to $Q$. The full-partition estimate
+for $\xi$ follows as in \texttt{logend}, by restricting the
+unitary evolution to disjoint neighborhoods of the ends, dropping
+a remaining output unitary on the middle and applying the chain
+rule and \texttt{linear.tex}. The operator error is
+$C L^C e^{-c N m}$ by the bounded strength and exponential moments
+of the unitary generator. Entropy continuity absorbs it with
+this same form of error, then $K_3$ large absorbs the polynomial
+since $T\ge\log L$. The actual left operations are handled by
+data processing. In \eqref{eq:sumtail} all traces in the reverse
+continuation use the usual entropy integral, with a single tail
+bound for the telescoped difference.
+
+For $u<i\le2N$ the required block bound is
+\begin{align}
+ r_i&\le A_m B_i,\qquad \log A_m\le\eta m,\label{eq:ablock}\\
+ B_i&=e^{-D_5 T}+\sum_{j=0}^u e^{-c(i-j-1)m} z_j
+     +\sum_{l=i+1}^{2N}e^{-cm\min(i-u-1,l-i-1)}r_l .
+                                                     \nonumber
+\end{align}
+Here $c>0$ is fixed and $\eta>0$ can be prescribed before
+taking $K$ large. We give the argument for this uniformity.
+The distance to an earlier forward block $j$ is at least
+$(i-j-1)m-O(s)$ and the prefix distance at a reverse block $l$
+is at least $m\min(i-u-1,l-i-1)-O(s)$. This is where the order
+of traces enters. The trace of $Q$ has already been charged.
+Choose $D_5$ smaller than $c_0 K_3$ and $D_3$ large compared
+to $D_5$. If $P_i$ is the cost so far in this block, a single
+cell costs at most $C e^{C s}(B_i+P_i)$ by
+\eqref{eq:growinghistory}. At a center with clearance $4w$
+from earlier operations one can instead remove every remaining
+cell in the block with representative in a ball of radius
+between $\alpha w$ and $2\alpha w$, at cost
+\[
+                  C e^{-c' w}(B_i+P_i).
+\]
+Indeed half the exponential in \eqref{eq:growinghistory}
+pays for the clearance. Use $p=2\alpha w+4s$, choose $\alpha$
+small, then require $w/s$ sufficiently large. Increase the
+absolute precision constants before using $T\ge10m$.
+
+Here is a cell selection rule. Use
+$A_*=\exp(\sqrt{\log K}/2)$ and
+$w_j=m/A_*^j$ for $1\le j\le\lfloor\sqrt{\log K}\rfloor$.
+Thus $w_j\ge s\sqrt K$. In each round restrict to centers at
+distance more than $5w_j$ from the preceding operations. Of
+the eligible centers take a maximal $\alpha w_j$-separated
+set, and color it with boundedly many colors giving separation
+$5w_j$ per color. Choose a color whose $\alpha w_j$ balls
+cover a fixed positive fraction of the eligible centers.
+Use that color, with ball radii chosen uniformly between
+$\alpha w_j$ and $2\alpha w_j$. Within the round the chosen
+groups have the required clearance.
+
+There are $O(K)$ cells initially. For a later round $j$, operations
+outside the block exclude at most $O(1+w_j/s)$ cells by the
+level-count hypothesis. For an earlier round $p<j$, a surviving
+center excluded by one of its balls must be within
+$5w_j+O(s)$ of the ball boundary. Conditional on the centers
+chosen at that earlier round the probability for any fixed site
+is $O(w_j/w_p)$, since there are boundedly many relevant balls
+by packing. This bound also applies to a site which later survives
+and is excluded, without conditioning on its survival. Summing
+over $p$ gives $O(K/A_*)$ such exclusions in expectation.
+Thus each round removes a fixed fraction of the expected
+remaining number up to $O(1+K/A_*)$. Some choice leaves $o(K)$
+single cells, uniformly in $s$ as $K\to\infty$. All the group
+costs multiply $B_i+P_i$ by a total factor at most
+$(1+C e^{-c's\sqrt K})^{O(K)}$. The final single-cell factors
+are at most $(1+C e^{Cs})^{o(K)}$. This proves
+\eqref{eq:ablock}.
+
+To finish take small $d_1>0$ with $4d_1<c_0$ and
+$D_5=3d_1 K_3$. Put
+\[
+       T_u=e^{-d_1 K_3 T}+\sum_{j=0}^u e^{-c(u-j)m}z_j .
+\]
+Choose $0<\alpha_0<\min(c,d_1/2)$, then $\eta<\alpha_0/2$
+and $K$ so that $2A_m\sum_{p\ge1}e^{-\alpha_0 p m}<1/2$.
+Descending induction in \eqref{eq:ablock} gives
+$r_i\le2A_m e^{-\alpha_0(i-u-1)m}T_u$. For the last sum in
+$B_i$ one may even drop the exponential factors and sum the
+inductive bound. Hence
+\[
+ x_u\le C_m\left(e^{-K_t T}+e^{-d_1 K_3T}
+                     +\sum_{j=0}^u e^{-c(u-j)m}z_j\right),
+                       \qquad C_m\le e^{C s}.
+\]
+Take $b=1+c_1/C_m$ for small $c_1>0$ so that
+$C_m(b-1)/(1-b e^{-cm})<1/2$. Multiply by $b^u$, sum over
+$1\le u\le N$ and use
+$\sum_{j=1}^N b^j z_j=b x_0+(b-1)\sum_{j=1}^{N-1}b^j x_j-b^N x_N$.
+Absorption yields
+\[
+ x_N\le e^{C's}\big((1+K_t T)b^{-N}+e^{-K_t T}
+                                      +e^{-d_1K_3 T}\big).
+\]
+Since $N\ge K_3 T/(Ks)$, this gives \eqref{eq:strip} after the
+chain rule sum. The factor $e^{C's}$ is absorbed into $L^{C_0}$
+when $s\le\log L$. For larger $s$ the stated bound follows from
+the trivial estimate. All choices can be made in the order
+$K_t,K_3,D_3$, the local history clearances, $K$, and finally
+$K_*$, increasing size thresholds for fixed constants.
+\end{proof}

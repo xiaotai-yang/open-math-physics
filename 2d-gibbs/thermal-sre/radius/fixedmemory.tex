@@ -1,0 +1,90 @@
+\section{Steering on the specified conditioning system}
+\label{sec:fixedmemory}
+
+There is a useful second formulation. The same memory $E$ occurs
+at all scales. In particular the small pieces dropped in passing to
+a more distant end are traced out. This is a separate assumption
+from \eqref{eq:multicond}. In return we can put the measurement
+on the actual $E$. The proof works with one fixed isometry at all
+scales. This avoids repeated continuity estimates on conditional
+mutual information.
+
+\begin{theorem}[A single stationary memory]\label{thm:stationary}
+Let $R_j=a_j\cdots a_t$ for $1\le j\le t$, let $\lambda$
+be a state on $R_1 E$, and let $V:E\to E Y$ be an isometry.
+Write $T=\tr_Y\circ\mathrm{Ad}_V$ for its memory channel.
+Let $g=1+\log\dim E$ and take integers $n_{j+1}\ge n_j^2$,
+$n_1\ge2$, with $4g\le n_1^{1/10}$ and
+$\log\dim a_j\le10^{-6}\log^2 n_j$. Suppose
+\begin{equation}\label{eq:fixederr}
+    \big\|(\id_{R_j}\otimes T)(\lambda_{R_j E})
+                     -\lambda_{R_j E}\big\|_1\le n_j^{-50}
+                   \qquad(1\le j\le t).
+\end{equation}
+Set $k_1=1$, $k_{j+1}=k_j n_j^{18}$. In the state after $k_j$
+emissions from $\lambda$, there exists a POVM on the final $E$
+with
+\[
+   \E_h\Def(R_j:Y_1\cdots Y_{k_j})_h\le C n_j^{-c}.
+\]
+The numerical constants are independent of the number of scales.
+\end{theorem}
+
+\begin{proof}
+At stage $j$, consider $k_{j+1}$ emissions starting from
+$\lambda$. By downward induction a POVM on the final memory gives
+error $u_{j+1}$ for $R_{j+1}$ against this whole sequence.
+At $t$ use the trivial measurement with $u_{t+1}=0$. Now group
+the sequence into blocks of $k_j$ emissions and read the blocks
+in \emph{reverse chronological order}. Each consecutive group
+has log rank at most $2g$, by the two indices of the memory
+isometry. Lemma~\ref{lem:causal} with $a=a_j$ and $A=R_{j+1}$
+gives one fixed block with error at most
+$C(n_j^{-b}+\sqrt{u_{j+1}})$ for $R_j$. Only the final memory
+and blocks strictly later in physical time have been measured.
+
+The entire procedure determining these records is a POVM on the
+memory at the end of the selected block. It runs the subsequent
+isometries, performs the indicated measurements, and forgets the
+other outputs. At the start of this block the marginal on $R_j E$
+is within $k_{j+1}n_j^{-50}$ of $\lambda_{R_j E}$ in trace norm,
+by telescoping \eqref{eq:fixederr}. Hence the very same POVM after
+just $k_j$ emissions from $\lambda$ gives error
+\[
+    u_j\le C(n_j^{-b}+\sqrt{u_{j+1}}+k_{j+1}n_j^{-50}).
+\]
+Use $k_{j+1}\le n_j^{36}$ and the scalar induction at the end
+of Theorem~\ref{thm:multi}.
+\end{proof}
+
+\begin{corollary}[A profile with a fixed conditioner]\label{cor:profile}
+For a state $\tau$ on $R_1 E C$, keep the size assumptions of
+Theorem~\ref{thm:stationary} and suppose
+\begin{equation}\label{eq:profile}
+                I(R_j:C\mid E)_\tau\le n_j^{-200}
+                         \qquad(1\le j\le t).
+\end{equation}
+Then a POVM on $E$ achieves
+$\E_h\Def(R_1:C)_{\tau^h}\le C n_1^{-c}$.
+\end{corollary}
+\begin{proof}
+Use $\lambda=\tau_{R_1 E}$ and the one Petz isometry for
+$\tau_{E C}$ emitting $Y=\bip C$. For every $j$ the estimate
+\texttt{petzcenter} of \cite{Draft} gives
+\[
+  \big\| V\ket{\sqrt{\tau_{R_j E}}}
+                    -\ket{\sqrt{\tau_{R_j E C}}}\big\|
+               \le C(g n_j^{-200})^{1/3}.
+\]
+Tracing out the copies and $C$ establishes \eqref{eq:fixederr}
+for large $n_1$. At $j=1$, keep the physical $C$ in this same
+comparison. Transfer the POVM from Theorem~\ref{thm:stationary}
+by contractivity on the measured blocks, then increase the constant
+for bounded $n_1$.
+\end{proof}
+
+In \eqref{eq:profile}, replacing $E$ at scale $j$ by
+$E a_1\cdots a_{j-1}$ can change the information in either
+direction. One use for a bound on information across a thin erased
+strip would be to verify the fixed-conditioner hypothesis.
+The result does not assume a rank-one POVM.

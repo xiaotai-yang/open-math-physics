@@ -1,0 +1,498 @@
+\section{A simultaneous mixed-state bound at polylogarithmic distance}
+\label{sec:marks}
+
+An approximation by a single regular vector on the whole
+torus required $s\log s$ of order $\log L$. There is another
+option for the product tests. Make an ensemble with sparse
+corrections on the copy. After seeing these corrections we
+choose the cycles to which we apply the local estimates.
+We need the regular approximation on patches only.
+The resulting ensemble still approximates the physical state
+on the whole torus.
+
+\begin{theorem}\label{thm:marks}
+For any fixed $a_*>0$ there are $D<\infty$ and
+$b=O((\log L)^D)$ such that the following holds for sufficiently
+large $L$. There is a finite ensemble of physical densities $\xi_x$
+satisfying
+\begin{align}
+ \Dt\big(\rho,\E_x \xi_x\big)&\le L^{-a_*},\label{eq:marksavg}\\
+ \E_x\max_{(X,Y)\in\mathcal D_b}
+    \Def(X:Y)_{\xi_x}&\le L^{-a_*} .\label{eq:marksdef}
+\end{align}
+Here $\mathcal D_b$ consists of all pairs with $\diam X\le b$
+and $\dist(X,Y)\ge20b$, together with all the pairs
+$(Z_v,Z\setminus Z_v)$ and $(Y_e,C_e)$ from Section~\ref{sec:grid}
+at width $b$. Distances for these geometric tests can be taken
+in the maximum norm. The individual densities may have high rank.
+\end{theorem}
+
+\subsection{A regular vector with sparse corrections}
+
+Write $E=\log L$. We use a consequence of the positive expansion
+in \texttt{finefilters.tex} of \cite{Draft}. We include the scale
+checks because the fine length here is different and there is
+no compression of the correction operators.
+
+Use a grid with matching coordinate subdivisions at three
+lengths
+\[
+    h=\lceil K_h E\rceil,\qquad
+    h_0=\lceil K_0 s\rceil,\qquad
+    s=\lceil K\log E\rceil .
+\]
+The constant $K_0$ is fixed and sufficiently large. At each
+length, sides are between one and two times the stated length.
+Call the $s$ rectangles cells. Start with the product
+$S$ of isolated Gibbs square roots in the cells, unnormalized.
+Use the flow \texttt{gauss} of \cite{Draft}, adding the terms
+inside the $h_0$ boxes, next across their lines within the $h$
+boxes, then across the $h$ lines. In each stage use boundedly
+many color rounds as in Section~\ref{sec:patches}, coloring also
+the larger boxes. In particular distinct $h$ boxes containing
+anchors in a round have disjoint $h/10$ neighborhoods, and
+similarly for the other two lengths. The numbers of rounds
+are bounded independently of all ratios. Use the same choices
+with coefficients set to zero for omitted interactions.
+
+Write $U_{\rm ex}, V_{\rm ex}$ for the exact left and right
+propagators, so
+\[
+                e^{-\beta H/2}=U_{\rm ex}^\dagger S V_{\rm ex}.
+\]
+For $U_0,V_0$ restrict the Hamiltonian in each real-time
+conjugation to the anchor ball of radius $\lfloor s/100\rfloor$,
+keeping the full Fourier integrals. Define
+\[
+                    L_0=U_0^\dagger S V_0.
+\]
+The exact cone and boundary comparison of
+Section~\ref{sec:shell} apply to $L_0$. The strength added per
+cell is $O(s)$, that per $h_0$ box in the last two stages
+is $O(h_0)$, and that per $h$ box in the final stage is $O(h)$.
+Only the appropriate seams contribute to these bounds.
+
+\begin{lemma}\label{lem:marks}
+For any fixed $M,N>1$ choose $K_h,K$ sufficiently large.
+Up to trace distance $e^{-M E}$ the Gibbs state is a fixed
+unitary conjugate of a mixture of the physical marginals of
+the normalized vectors
+\begin{equation}\label{eq:marked}
+            \ket{L_0 \prod_{P\in\mathcal P}\sqrt{N_P}} .
+\end{equation}
+The unitary uses boundedly many layers of diameter $O(h)$.
+The labels $P$ have pairwise disjoint connected footprints in
+cells, including corner contacts in the adjacency, and
+$\one/2\preceq N_P\preceq 3\one/2$ on the footprint.
+There is a measure $\nu$ on individual labels with
+\begin{equation}\label{eq:marktail}
+ \sup_i\int_{P\ni i}\exp(N s |P|)\,d\nu(P)\le e^{-Ns},
+\end{equation}
+where $|P|$ is the number of cells. The expected sum of any
+nonnegative function over ordered distinct $j$-tuples from
+$\mathcal P$ is at most its integral against $\nu^{\otimes j}$.
+\end{lemma}
+
+\begin{proof}
+For $U_{\rm ex}$ make the ball restriction at $h/100$ instead,
+giving $U_h$. The single-ball real-time estimate and Fourier
+tail give $\|U_h-U_{\rm ex}\|\le C L^2 e^{-c h}$ by unitarity.
+Each round is disjoint on the enlarged $h$ boxes by grouping
+all terms with anchors in a common box. The final unitary
+in the lemma will be $U_h^\dagger U_0$.
+
+For the right propagator let $V_c$ keep the full lattice but
+restrict the outer integration times to $|u|\le c_s s$ with
+a small fixed $c_s>0$. Write $W=V_0^{-1}V_c$. An insertion in
+the ordered expansion of $W$ is
+\[
+       V_0(t,t_f)^{-1}\big(F_c(t)-F_0(t)\big)V_0(t,t_f)
+\]
+using the corresponding generators and the remaining suffix
+of $V_0$. For any sufficiently large fixed $N_1$ we obtain
+insertions of the form $w_\alpha Y_\alpha$ with $w_\alpha\ge0$,
+$\|Y_\alpha\|\le1$, and connected cell footprints $P_\alpha$
+such that
+\begin{equation}\label{eq:insertions}
+ \sup_i\int_{\alpha:\,i\in P_\alpha}
+         w_\alpha e^{N_1 s |P_\alpha|}\,d\alpha
+                 \le e^{-N_1s} .
+\end{equation}
+Time is included in the integration. Indeed for $|u|\le c_s s$
+use the alternating sum \texttt{finemob} from \cite{Draft}
+on cells. For each conjugation difference the summands on
+connected sets of $k$ cells at the anchor have norm bounded
+by the term strength times $e^{-N_2 s k}$, for arbitrarily
+large fixed $N_2$ by decreasing $c_s$. This uses $|v|\le |u|$
+for every inner time. The suffix has boundedly many layers
+with norms and inverse norms at most $e^{Cs}$ per gate. It
+enlarges each set by a bounded number of cell layers, giving
+at most $C k$ cells and costing $e^{Csk}$ in norm. For the
+remaining part of $F_0$ the conjugations already have bounded
+cell support and the absolute kernel tail including the inner
+length is $C\exp[-c\exp(c_s s)]$. The number of sets in the
+first estimate whose enlargement contains a prescribed cell is
+at most $C^k$, with anchor strength $O(ks)$ per set. Normalizing
+the insertions gives \eqref{eq:insertions} with ample slack.
+In the same proof one can fix the anchor and sum over all
+footprints there, with its strength as an extra factor.
+All estimates hold on subintervals with their own terminal
+points.
+
+We recall the comparison to $V_{\rm ex}$ to make explicit the
+global accuracy attained by capping at $c_s s$. Conjugation
+through any subinterval of $V_c$ in the last stage costs at most
+$e^{C h k}$ on $k$ of the $h$ boxes. For $V_0$ this is the seam
+strength bound. For $W$ expand the conjugation in nested
+commutators, with weights $2w_\alpha$ and an extra
+$e^{C s |P_\alpha|}$ if $V_0$ acts last. Each component of
+the overlap graph must meet the initial support or its bounded
+enlargement in cells. The rooted-tree estimate following
+\texttt{finecount} of \cite{Draft} applies directly. In detail,
+if the sum of rooted trees at a fixed cell is bounded by $t$
+through one height, the next bound is
+\[
+  \sup_i\int_{\alpha:\,i\in P_\alpha}
+    2w_\alpha\exp(C s |P_\alpha|+t|P_\alpha|)\,d\alpha .
+\]
+The factorials are those of unordered children in the ordered
+series integrated on the full time cube. Starting at zero,
+\eqref{eq:insertions} bounds this by $e^{-s}$ with $N_1$
+large. For roots meeting the initial support use the estimate
+per anchor. The strength of last-stage anchors within distance
+$r$ of the $k$ boxes is at most $Ckh(1+r)^2$, and the
+diameter of a footprint is at most $Cs|P_\alpha|$.
+An extra exponential weight in \eqref{eq:insertions} thus
+bounds the total root sum by $Ckh$. Summing the components by
+an exponential proves the claim, including the inverse order
+of conjugation.
+
+In the first two stages every discarded conjugation lies
+inside one $h$ box, and conjugating to the end of these stages
+costs at most $e^{C h^2}$ by total strength. Use the preceding
+bound for the last stage. For discarded times in the last stage
+up to $c_h h$, with fixed $c_h>0$ sufficiently small, use
+\texttt{finemob} at scale $h$ for single conjugations on large
+lists. Its bound $e^{-N_3 h k}$ for $k$ boxes beats both the
+suffix cost and the $C^k$ count, with $N_3$ sufficiently large.
+On bounded lists and in the first two stages use
+$\exp[-c\exp(c_s s)]\le e^{-h^3}$ for sufficiently large $K$.
+For $|u|>c_h h$ the kernel tail beats $e^{-C L^2}$ for any
+needed $C$ by increasing $K_h$, so even global conjugation
+suffices. After the $O(L^2)$ sum of strengths, the integral of
+the norm of the discarded generator conjugated through the
+suffix of $V_c$ is at most $e^{-(M+3)E}$. This is exactly the
+ordered comparison about $V_c$, giving
+$\|V_c^{-1}V_{\rm ex}-\one\|\le e^{-(M+2)E}$. All small time
+constants are chosen before the length multipliers. The
+conjugation constant for stage three can be bounded uniformly
+once \eqref{eq:insertions} holds at a fixed sufficiently large
+rate. Thus there is no need to increase the cutoffs in response
+to $K_h$ or $K$.
+
+It remains to use the positive expansion of
+\texttt{finegasbound}--\texttt{fineprob} in \cite{Draft}.
+Here is the specialization. In the word for $WW^\dagger$
+form the connected components of overlapping insertions.
+Their individual measure $dm(P)$ is the product measure of
+the weights with time ordering, restricted to connected
+lists. It includes both intervals, the original and the
+reversed adjoint one. The same tree bound gives
+\[
+  \sup_i\int_{P\ni i}e^{(N+4)d_P}\,dm(P)
+        \le e^{-(N+2)s},\qquad
+      d_P=s\sum_{\alpha\in P}|P_\alpha|\ge s|P|,
+\]
+by using $N_1$ large enough. Here the weight in the tree
+argument is per occurrence, so multiplicities are counted.
+Reversing and taking adjoints preserves the component measure,
+and disjoint components commute. Thus one may use the Hermitian
+part $H_P$ of each word, of norm at most one, and write
+$H_P=e^{d_P}(N_P-\one)$ with $N_P=\one+e^{-d_P}H_P$.
+The scalar sum $Z_D$ over disjoint components in cells $D$
+with activities $-e^{d_P}dm(P)$ is positive and satisfies
+$Z_{D\setminus D'}/Z_D\le e^{|D'|}$ for $D'\subset D$.
+Indeed the one-cell recursion has relative subtraction at most
+$\sup_i\int_{P\ni i}e^{d_P+|P|}dm(P)<1-e^{-1}$ by induction.
+Expanding the differences, each selected disjoint configuration
+has coefficient $Z_{\mathrm{unused}}\prod_P e^{d_P}dm(P)$
+with the unordered-list factorial. This proves positivity.
+Applying $X\mapsto\tr L_0 X L_0^\dagger$ gives the mixture
+weights after normalization. Removing designated marks costs at
+most $2$ per positive factor and the displayed scalar ratio,
+so one can take $d\nu(P)=2 e^{d_P+|P|}dm(P)$. This gives
+\eqref{eq:marktail} and the factorial moments. Finally the
+right relative comparison changes the normalized density by
+$O(e^{-(M+2)E})$ in trace distance by positive order. Together
+with the approximation on the left this proves the lemma.
+\end{proof}
+
+\subsection{A clean substack in each patch}
+
+\begin{proof}[Proof of Theorem~\ref{thm:marks}]
+Use the parameters of Section~\ref{sec:patches},
+\[
+    w=\lceil A s\rceil,\qquad
+    u=\lceil e^{D_0 w}\rceil,\qquad U=\log u,\qquad
+    E^4 u\le b\le 2 E^4 u ,
+\]
+with the new $s=\lceil K\log E\rceil$. Use the same geometric
+stacks, including the additional tests, before selecting any
+vertices. There are $O(L^2)$ stacks. Take $M>a_*+20$.
+The following choices will be used.
+\begin{enumerate}
+\item Use the geometry, short and long estimate constants and
+rank conditions in Section~\ref{sec:patches}. Use patches
+of side $O(b)$ with $\log b\le 2U$, so their log dimensions
+are at most $C e^{4U}$. Increase all fixed prefactor allowances
+accordingly. Take $D_0$ large enough for the disconnections
+below and $A$ sufficiently large after the other rank constants.
+Take $h_0$ of order a sufficiently large fixed multiple of $U$
+by choosing $K_0$. The necessary local precision is checked below.
+\item Choose $N$ large enough that $b^2 e^{-Ns}=o(1)$,
+for instance $N>10(D_0 A+10)$. Use Lemma~\ref{lem:marks}
+and choose $K_h$ and then $K$ sufficiently large for this lemma
+and all the fixed losses in powers of $E$ below. In particular
+$u\gg h$ and $e^{D_0w/4}\gg h$. The bound on $b$ in the theorem
+can use $D=4+D_0 A K$.
+\end{enumerate}
+
+For each stack let $D_{\rm box}$ be a fixed rectangle of side
+$O(b)$ containing its largest rectangle and its $b$-neighborhood,
+enlarged to whole $h_0$ boxes. Let $Z$ count the \emph{entire}
+sizes in cells of marks meeting $D_{\rm box}$.
+By the factorial moment bound, expanding the product of
+$1+(\exp(Ns |P|)-1)$ over these marks,
+\[
+       \E e^{Ns Z}\le
+           \exp\!\left(\int_{P\cap D_{\rm box}\ne\varnothing}
+                           (e^{Ns|P|}-1)\,d\nu(P)\right)
+           \le \exp(C b^2 e^{-Ns})\le2 .
+\]
+Except for probability at most $e^{-(M-3) E}$, every stack
+thus has $Z\le M E/(Ns)$, increasing the size threshold.
+Discard cycles within distance $c_1 u$ of any marked cell,
+using their undeformed positions and a small fixed $c_1>0$.
+Each cell excludes a bounded number of cycles of a given
+stack, by their spacing. Hence $\Omega(E^4)$ cycles remain
+in every stack. Take $\lambda$ in the geometric construction
+small enough that all the bands and segment neighborhoods
+are within $c_1u/2$ of their original cycles. This choice
+is made when fixing the geometry. A connected mark cannot
+straddle one of the retained cycles, since its cells have
+diameter $O(s)$ and adjacent cells touch. In particular it lies
+entirely on one side and avoids the larger band. These facts
+persist after the $o(u)$ displacement of the vertices.
+
+\subsection{Disconnections after the marks have been chosen}
+
+At each mesh vertex needed by any retained segment, use the
+diagonal list of Section~\ref{sec:crossed}. A candidate hole
+is the coordinate square of radius $w$ rounded outwards on
+the cell grid, changing its sides by $O(s)$. We keep its nominal
+center for the mesh. No candidate or fixed $O(s)$ enlargement
+meets a mark. The candidate neighborhoods of radius $3w$
+are mutually disjoint for large $L$. Removing all interactions
+across a proposed perimeter gives the exact comparison
+\[
+         L_0=U_i^\dagger L_{0,i} T_i,\qquad
+               \|T_i^{\pm1}\|\le e^{Cw}.
+\]
+The constant $C$ here can be chosen independent of $A,D_0,K$
+for $A$ large. Indeed $O(1+w/s)$ gates per layer are affected
+in a fixed cone, each with both norms bounded by $e^{Cs}$.
+This comparison uses the finite circuits themselves. In
+particular the ratios for any number of these disjoint changes
+multiply, since the changed gate data and the cones of all
+changes are separated.
+
+For a trial use two operators on the right of the matrix,
+equivalently their transposes on the copy,
+\[
+        K_i=\sqrt p\,T_i^{-1},\qquad
+        F_i=(\one-K_i K_i^\dagger)^{1/2},
+                          \qquad p=e^{-C'w}.
+\]
+Choose $C'>2C+1$. These operators give a trace preserving
+instrument since $K_i K_i^\dagger+F_i F_i^\dagger=\one$.
+Both are invertible and the probability of the first outcome
+is at least $e^{-C'' w}$ on every normalized input.
+Stop each list at the first such outcome. Taking
+$D_0/4>C''+1$ and then $K$ large makes the total probability
+of any exhausted list at most $e^{-M E}$ by the conditional
+bound and a union bound. The upper bound per list is
+$\exp[-\exp((D_0/4-C'')w)]$.
+On retained outcomes, set aside the disjoint left unitaries
+$U_i^\dagger$ of successful trials. The remaining vector is
+proportional to
+\begin{equation}\label{eq:cutmarks}
+       \ket{ L_{0,\rm cut}\,
+           \Big(\prod_{P\in\mathcal P}\sqrt{N_P}\Big)
+           \Big(\prod_{i\ {\rm failed}} F_i\Big)} .
+\end{equation}
+Indeed all other right factors commute with each success
+operator by disjointness, so its inverse ratio cancels.
+The successful interiors factor. Retain them independently,
+and use the convention of Section~\ref{sec:arcs} on the
+exterior. The earlier failures avoid every $T$ and every larger
+band, and are far from the cycle they are closest to, by the
+diagonal estimate. For a nonincident edge we use the $\Omega(u)$
+separation. For an incident edge the distance is at least
+$c e^{D_0 w/4}$, and is also at least a fixed fraction of the
+distance to the successful center. The outward rounding of
+holes preserves the lower bound $z\ge w-O(1)$ on occupied sites
+near a tip. All counts and separation estimates for the remaining
+occupied sites continue to hold since the radii are between $w$
+and $w+O(s)$, with $A$ large. Unused mesh vertices can be left
+undisplaced. Every vertex of a retained cycle has been used.
+
+\subsection{Patches for both information estimates}
+
+We justify the local estimates for the vector
+\eqref{eq:cutmarks}. This step deals with \emph{arbitrary}
+input purifications, including those obtained after processing
+an exterior of much larger dimension.
+
+First consider the regular circuit with the cuts and no other
+filters, isolated on an $O(b)$ rectangle of whole $h_0$ boxes.
+One can pad a rectangle by disconnected sites to a square torus
+of side $O(b)$, completing the grid arbitrarily on that padding.
+Color classes can be extended there with boundedly many
+additional empty rounds. Use pads of width $\Omega(b)$ so
+the periodic metric does not shorten distances used inside.
+On this patch the last two stages are just a bounded subdivision
+of the second stage of \texttt{reversible.tex} and
+\texttt{universal.tex} of \cite{Draft} at coarse length $h_0$.
+All its gates use the same ball convention. In particular,
+no term across an $h_0$ line was added earlier, and the
+seam strength per $h_0$ box through those stages is $O(h_0)$.
+
+Here are details on scales for applying the regular estimates.
+Use parameter $U$ in place of $E$ with $\log(C b)\le 3U$.
+In the first stage the fine error per coarse box after suffix
+conjugation is $e^{-c s\log s}$ by \texttt{smulti} there.
+In the last two stages a term supported on $k$ coarse boxes
+costs at most $e^{C h_0 k}$ through their truncated suffix.
+Thus the medium-distance errors cost at most
+$C b^2 e^{C h_0-c s\log s}$. The multiple-collar estimate
+on the coarse boxes absorbs the conjugation and the counts
+$(C b^2)^k$ with any fixed extra rate by taking $h_0/U$
+large enough. The weighted version \texttt{weightedright}
+of \texttt{longrange.tex} uses the same bounds with an extra
+$e^{C h_0}$ and a fixed small exponential weight in diameter.
+The conditions used here are that $s/h_0$ is sufficiently
+small, $h_0$ is at least the required multiple of $\log(C b)$
+and $s\log s/h_0$ is sufficiently large. The last ratio tends
+to infinity. The first ratio can be fixed as small as needed.
+Consequently the local comparison, longer-distance estimates
+and two-operation estimates in Section~\ref{sec:clearance}
+apply, with any needed fixed precision $e^{-M_0 U}$ for
+the common polar comparison. As in Section~\ref{sec:patches},
+for distances below the long-distance threshold a single-site
+twirl uses an isolated square of side $O(h_0)$ at cost
+$C b^C e^{-c s\log s+C h_0}$ in the preliminary comparison.
+There is no lower bound on a probability in these arguments.
+
+This verifies the order of choices above. For instance, one
+can set $h_0/U$ large for the coarse estimates at fixed
+precisions, then fix the long-distance threshold as a multiple
+of $h_0$. In the proof of \eqref{eq:localpair} the intervening
+twirls work all the way to that threshold for sufficiently
+large $L$. The rate there uses only the fixed geometry and
+interaction bounds. The constants of the rank tests can
+then be chosen as in Section~\ref{sec:patches}, with $B_0$
+large for the dimension prefactor and $A$ large last.
+The first piece still costs $C H_s s(B_0 U+H_s s)$ sites.
+In cycle estimates the number of exceptional sites is at most
+$C E^4(1+U)^2$. Although this need not be polynomial in $U$,
+the proof of Lemma~\ref{lem:clear} charges a fixed power of
+this count times $e^{-cs}$, plus a fixed power of $b$ times
+$e^{-M_0 U/2}$ with adjustable $M_0$. The polynomial in $E$
+is absorbed by taking $K$ large. The argument for a single
+segment uses only polynomial counts in $U$ at its two tips.
+
+For a segment, the support on $\bip T$ in \eqref{eq:cutmarks}
+equals that of the isolated regular vector in a patch enlarged
+by $\Omega(u)$. All filters act off $T$ and are invertible.
+Cutting the patch changes the regular vector by invertibles
+on the paired complement as in Section~\ref{sec:patches}.
+This proves equality of the supports. Use the patch to
+choose the measurement of Theorem~\ref{thm:arc}, with
+$x_2=B_0 U$ and the thickness of Section~\ref{sec:patches}.
+The measurement is valid for the support in the full state
+and arbitrary reference. In particular the long-distance
+tests in the proof of that theorem incur prefactors only in
+the patch size.
+
+For a whole cycle use $D_{\rm box}$ and the paired memory
+on $T_+$ of Section~\ref{sec:crossed}. Every filter is either
+on $A_-$ or outside $T_+$. Exterior filters can be dropped
+when determining this support. Retain the inner ones, which
+commute with the two factors used to isolate the patch
+since they are at least $c b$ from the patch boundary.
+Thus the memory support equals that in the isolated patch
+with just the inner filters. A purification of any input on
+the support can be produced on the patch by an arbitrary
+linear operation on the paired exterior of $T_+$.
+Use \eqref{eq:push} on the regular vector of the patch.
+The inner filters on the copy give a physical $K_A$ by
+conjugation with the regular matrix. The exterior operation
+gives $K_C$ as in \eqref{eq:push}. The two pushes can be
+made separately because the enlarged supports are disjoint.
+In fact the inner marks are at least $c u$ from the strip,
+and the inner failures at least $c e^{D_0 w/4}$ away.
+Both distances are much larger than $h_0$. The exterior
+operation loses only $c_*s$ of clearance, as before.
+Lemma~\ref{lem:clear} now proves \eqref{eq:cyclescreen}
+in this patch with error $C e^{-cs}$, hence for every
+input on the actual memory. A larger reference is allowed
+by isometric equivalence of purifications and data processing.
+This is where keeping the inner filters in the memory
+comparison matters.
+
+\subsection{Returning to the whole lattice}
+
+Use the same independent coins and per-segment measurements
+as in Section~\ref{sec:crossed} on the retained cycles.
+All choices are fixed given the marks and trial records.
+For each stack, conditioning on the other coins, the local
+bounds just proved give \eqref{eq:cyclecoin} with error
+$C e^{-cs}$ after summing over $O(E^4)$ segments per cycle
+and taking $K$ large. The deletion of entire cycles has no
+effect on the argument in the intervening gaps. In particular
+at a shared vertex the two crossing paths still use separate
+measurements. Starting with the full bound $C L^2$ on the
+information, blocks of $\lceil C_1 E\rceil$ cycles give
+diamond errors $C e^{-c's}$ as before. There are
+$\Omega(E^3)$ blocks and the product estimate from
+Theorem~\ref{thm:contract} is at most $e^{-M E}$ for every
+stack. Only the local one-step estimates used a patch.
+The measurements and their records are common to the entire
+lattice.
+
+Return the independent interiors and apply the successful
+left unitaries and $U_h^\dagger U_0$. Their total cone radius
+is $O(h+w)=o(b)$. The separated ends can again be taken up to
+the margins of the stacks, giving the product tests on the
+original physical coordinates by restriction and separate
+channels. Every measurement has acted on copies only. The
+discarded weight and the initial trace error give
+\eqref{eq:marksavg}, using any fixed replacement state on
+discarded outcomes. Summing the large-end bounds over the
+$O(L^2)$ stacks as in Section~\ref{sec:patches} gives
+\eqref{eq:marksdef} with slack. The argument with continuous
+labels can also use finite ensembles. The data to retain are
+the density and the single real coordinate equal to the maximum
+of the specified defects. The graph over the finite-dimensional
+compact state space is compact. Its convex hull is compact
+and every point of that hull is a finite combination.
+Equivalently the measurement choices may be made once per
+discrete geometry since all segment supports used to choose
+them were independent of the continuous filters.
+\end{proof}
+
+The maximum in \eqref{eq:marksdef} tests separated marginals
+before conditioning on any other quantum spins. It does not
+supply a recovery channel for the middle of a rod. In particular
+the proof does not apply Proposition~\ref{prop:grid} to the
+mixed branches.

@@ -1,0 +1,270 @@
+\section{A logarithmic average for a pair of vectors}
+\label{sec:twovectors}
+
+For a sequence, or any consecutive part of it, let $\nu$
+be the supremum of $I(A:T\mid G)$ for states at its output
+with an arbitrary old history on the $G$ side and a qubit $A$.
+Here $G$ includes the old history and the new $E$ registers.
+An arbitrary environment may be retained in a purification
+on the other side. The hypothesis \eqref{eq:localcmi} bounds
+this quantity for one step by the chain rule and duality.
+Taking the other orientation gives the same supremum by purity.
+Allowing a reference of dimension $m$ costs a factor of at most
+$\lceil\log_2 m\rceil$ by expanding into qubits and using the
+earlier ones as part of the history.
+
+Let $\psi,p$ be two unit vectors propagated through such a
+sequence. All their registers are denoted by $B G T$, including
+arbitrary old spectator systems in $B,G$. On $G T$ put
+\[
+ \rho=\tr_B\proj{\psi},\qquad M=\tr_B\proj p,\qquad
+ X=\tr_B\ket{\psi}\bra p.
+\]
+Use a superscript $0$ for the matrices after tracing out $T$.
+Define the following matrices on a qubit and $GT$, with
+$\tau=1/2$:
+\[
+ L=\begin{pmatrix}\rho&0\\0&M\end{pmatrix},\qquad
+ Z=\begin{pmatrix}0&X\\ X^\dagger&0\end{pmatrix},\qquad
+ N=L+\tau Z .
+\]
+Thus $L\pm Z\succeq0$ and $L/2\preceq N\preceq 3L/2$.
+For $s>0$ solve
+\[
+               L J_s+s J_s N= Z,\qquad
+       L^0 J_s^0+s J_s^0 N^0= Z^0
+\]
+on the respective supports, with zero on the kernel blocks.
+Use the second solution also for its extension by identity.
+
+\begin{lemma}\label{lem:pairloss}
+With $\Delta_s=J_s-J_s^0$ and
+$\ell_s=\|\sqrt L\Delta_s\|_2^2+
+               s\|\Delta_s\sqrt N\|_2^2$, one has
+\begin{equation}\label{eq:pairloss}
+        \int_0^\infty \frac{\ell_s}{(1+s)^2}\,ds\le8\nu,\qquad
+       \max(\|J_s\|,\|J_s^0\|)\le C/\sqrt s.
+\end{equation}
+The following estimate uses only the first block row
+$(A,J)$ of $J_s^0$:
+\begin{align}
+ a&=\Re\tr J^\dagger X
+   =\|\sqrt\rho J\|_2^2+\|\sqrt\rho A\|_2^2+
+                      s\|(A,J)\sqrt N\|_2^2\le1,       \label{eq:firstrow}\\
+ |\tr D^\dagger(X-\rho J-s(J M+\tau A X))|
+     &\le\sqrt{\ell_s}\left(\|\sqrt\rho D\|_2^2+
+                                s\|D\sqrt M\|_2^2\right)^{1/2}.
+                                                        \label{eq:transferpair}
+\end{align}
+In \eqref{eq:transferpair} the same $A,J,\ell_s$ may be
+used after any further isometries acting on the continuing
+system, with the resulting $GT$ or $G$ marginal in place of
+the original one.
+\end{lemma}
+
+\begin{proof}
+The state $N/2$ is obtained by initially superposing the two
+input vectors with a qubit label and partially dephasing that
+label. Dephasing completely gives $L/2$. They have the same
+$GT$ marginal. Thus
+\[
+ \DD(N/2\Vert L/2)-\DD(N^0/2\Vert L^0/2)
+     =I(A':T\mid G)_{N/2}-I(A':T\mid G)_{L/2}\le\nu ,
+\]
+where $A'$ denotes the label. In \eqref{eq:resloss} put
+$e^l=1/s$. The adjoint optimizer is
+$s(\one+\tau J_s)/(1+s)$, up to a cost-free joint kernel
+block, by direct substitution. The difference formula gives
+exactly $(\tau^2/2)\int \ell_s\,ds/(1+s)^2$.
+For the norm bound write $Z=\sqrt L K\sqrt N$ with
+$\|K\|\le\sqrt 2$ by the two order bounds. In the two
+eigenbases the solution acts on $K$ by the multiplier
+$\sqrt{xy}/(x+s y)$. Use the integral factorization in
+the proof of \eqref{eq:hiddenI}. The marginal proof is identical.
+
+For \eqref{eq:firstrow} pair the first marginal row equation
+with that row of $J_s^0$. The result is unchanged on extending
+its matrices. Since $X=\sqrt\rho K'\sqrt M$ for a contraction
+$K'$, Hilbert--Schmidt Cauchy--Schwarz gives $a\le\sqrt a$.
+For \eqref{eq:transferpair} pair the difference equation for
+$\Delta_s$ with the matrix having $D$ in entry $01$ and
+zero elsewhere. Use Cauchy--Schwarz in the two squared norms
+defining $\ell_s$.
+
+Finally the quadratic maximum
+\[
+ \sup_Y \big(2\Re\tr Y^\dagger Z-
+                  \|\sqrt L Y\|_2^2-s\|Y\sqrt N\|_2^2\big)
+\]
+decreases under further processing of $GT$, by the Schwarz
+inequality on the adjoint channel. The value achieved by
+$J_s^0$ is unchanged as the old $G$ is untouched. The gap
+is $\ell_s$ by completing the square. This proves the last
+assertion.
+\end{proof}
+
+\subsection{A consequence for a slowly changing vector}
+
+We record how we use recovery on a short list of propagated
+vectors. Suppose an interval has $\nu\le u\le1$ and take
+at most four unit vectors $z_r$ in its image, with arbitrary
+spectators as before. For a Hermitian $D$ on $GT$ there
+is a Hermitian $D'$ on $G$ such that
+\begin{align}
+ \|D'\|&\le\|D\|,\qquad
+ \|D' z_r\|\le \|D z_r\|+C\sqrt u\,\|D\|,\nonumber\\
+ |\langle z_r,(D-D') z_l\rangle|
+           &\le C\sqrt u\,\|D\| .                       \label{eq:list}
+\end{align}
+Indeed use the normalized sum of the vectors tagged by an
+orthonormal reference, and apply recovery \cite{FR} to the
+reference and $GT$, at information cost at most $2u$.
+The input tag can be added before the interval. The resulting
+two states have purifications at vector distance at most
+$C\sqrt u$ by Uhlmann's theorem. Take $D'$ to be the adjoint
+recovery applied to $D$. The first line follows by Schwarz
+and comparison of the norms of $D$ on the individual tag
+components of the purifications. For the second line compare
+the matrix entries on the tag. We may normalize any nonzero
+input vector to the estimate and scale the conclusion back.
+
+\begin{proposition}\label{prop:twopieces}
+Consider two successive intervals $i:j$ and $j:k$ with
+$\nu\le u$ on each, where $0<u<e^{-4}$.
+Use any common forward unit vector $\psi_l$.
+Let $D_k$ be Hermitian on $G_k T_k$ with norm at most one,
+$D_l=V_{l:k}^\dagger D_k V_{l:k}$,
+$w_l=D_l\psi_l$ and $h_l=\|w_l\|$.
+Suppose $w_k\perp\mathcal H_{G_k}(\psi_k)$ in the real inner
+product. If $h_k>0$, set $e^2=1-h_i^2/h_k^2$.
+Then
+\begin{equation}\label{eq:twopieces}
+ h_i\le C e(h_k+\sqrt u)+C\sqrt{u/\log(1/u)} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Take $e\le1/2$ as the other case is immediate. Put
+$p_l=V_{i:l}w_i/h_i$ for $l=j,k$ and
+$b_l=w_l/h_l$. Then $\|p_l-b_l\|\le\sqrt 2 e$ by
+\eqref{eq:backv}, which only uses the adjoint relation.
+Moreover each $b_l$ is orthogonal to
+$\mathcal H_{G_l}(\psi_l)$ by nesting.
+Use \eqref{eq:list} on the second interval with
+$p_k,\psi_k$. For the resulting $D'$,
+\[
+ h_i=\Re\langle p_k,D_k\psi_k\rangle
+ \le C e(h_k+\sqrt u)+C\sqrt u .
+\]
+Thus we may suppose $e$ is smaller than a sufficiently small
+numerical constant, and then $h_k\le C\sqrt u$.
+
+Apply Lemma~\ref{lem:pairloss} on the first interval to
+$\psi=\psi_j,p=p_j$. Choose $s\in[u^{1/2},u^{1/4}]$ with
+\begin{equation}\label{eq:scalechoice}
+                  s\ell_s\le C u/\log(1/u)
+\end{equation}
+by averaging over logarithmic scale. We first show that the
+quantity $a$ in \eqref{eq:firstrow} satisfies
+\begin{equation}\label{eq:smalla}
+                \sqrt a\le C(e+u^{1/10}).
+\end{equation}
+Indeed $a=\Re\langle p,J^\dagger\psi\rangle$
+and $\|J^\dagger\psi\|\le\sqrt a$. Project $J^\dagger\psi$
+onto $\mathcal H_{G_j T_j}(\psi)$.
+This preserves its real pairing with $b_j$. By
+Proposition~\ref{prop:hermitianapprox} with $\epsilon=u$
+there is a Hermitian $H$ on $G_j T_j$ with
+\[
+ \|H\|\le C\sqrt{\log(1/u)/s},\qquad
+ \|H\psi\|\le\sqrt a+C u/\sqrt s
+\]
+whose action on $\psi$ approximates that projection to
+$C u/\sqrt s$. Thus
+\[
+    a\le\Re\langle p,H\psi\rangle+C e\sqrt a+C u/\sqrt s.
+\]
+Apply \eqref{eq:list} to $H$ and the two vectors on the first
+interval. The transferred $H'$ on $G_j$ has zero real
+pairing with $b_j$ on $\psi$. Consequently
+\[
+   a\le C e\sqrt a+C\sqrt{u\log(1/u)/s}.
+\]
+The range of $s$ yields \eqref{eq:smalla}.
+
+Write $Y=s(JM+\tau A X)$ on $G_j T_j$, and use tildes for
+the resulting matrices at $G_k$ after the second interval
+and discarding the last memory. In particular
+$\widetilde Y=s(J\widetilde M+\tau A\widetilde X)$
+since $J,A$ act on the old history.
+Use \eqref{eq:list} again at the second interval, now with
+the vectors
+\[
+               \psi_k,\quad p_k,\quad J p_k,\quad A\psi_k ,
+\]
+normalizing where necessary. They all lie in the image since
+$J,A$ act on $G_j$. The resulting new $D'$ satisfies
+\begin{align}
+ \|D'\psi_k\|&\le h_k+C\sqrt u,\nonumber\\
+ |\tr D_j Y-\tr D'\widetilde Y|
+                  &\le C\sqrt{s u}.                    \label{eq:ymove}
+\end{align}
+For the latter identity use the matrix entries between $p_k$
+and $Jp_k,A\psi_k$, respectively, and their norm bounds in
+\eqref{eq:pairloss}. The compression of $D_k$ is $D_j$.
+
+In \eqref{eq:transferpair} first use $D_j$ at time $j$, then
+$D'$ on $G_k$. In each use the error is at most
+$C\sqrt{s\ell_s}$ since both actions on the forward vector
+have norm $O(\sqrt u)$ and $s\ge u$. The terms with $\rho J$
+cost at most $\sqrt a(h_j+h_k+C\sqrt u)$ in total, by
+Cauchy--Schwarz and the unchanged norm of $J^\dagger\psi$.
+Finally $\Re\tr D_j X=h_i$ and
+$|\Re\tr D'\widetilde X|\le C e(h_k+\sqrt u)$ by
+orthogonality at $k$. Combine these estimates with
+\eqref{eq:ymove}, \eqref{eq:scalechoice} and \eqref{eq:smalla}
+to obtain \eqref{eq:twopieces}.
+\end{proof}
+
+In particular, if the backward vector has exactly constant norm
+on the two intervals then its squared norm is at most
+$C u/\log(1/u)$. With variable norm the extra term in
+\eqref{eq:twopieces} matters. We give a uniform consequence
+for a sequence.
+
+\begin{corollary}\label{cor:pointwise}
+Let $H$ be a Hermitian contraction on the initial $B$ history
+and $\psi_l$ a forward unit vector. Write $v_0=P_*(\psi_0)H\psi_0$.
+If all $n$ steps have
+$\nu\le u<e^{-4}$ then
+\[
+          \|P_*(\psi_n)H\psi_n\|^2
+          \le C\left(e^{-cn}\|v_0\|^2+\frac{u}{n}
+                         +\frac{u}{\log(1/u)}\right).
+\]
+\end{corollary}
+\begin{proof}
+Set $y_l=\|v_l\|^2$ in \eqref{eq:forwardv}. For $k=i+2$
+take $D_k$ representing $v_k/2$ by Lemma~\ref{lem:hidden}.
+Then $4h_k^2=y_k$ and $h_i\ge y_k/(2\sqrt{y_i})$
+if $y_i>0$, by \eqref{eq:backv}.
+Unless $y_k\le C_0 u/\log(1/u)$,
+\eqref{eq:twopieces} gives
+\[
+          y_i-y_k\ge c\,\frac{y_k^2}{y_k+u}.
+\]
+Indeed this holds immediately for $y_i\ge2y_k$.
+Otherwise $h_i\ge h_k/\sqrt2$ and one may absorb the last
+term in \eqref{eq:twopieces} for $C_0$ large, then use
+$e^2\le1-y_k/y_i$. For $y_k\ge u$ the resulting decrease
+is geometric. Once $y_i\le u$, the increase in $1/y$
+at each two-step move is at least $c'/u$ until the threshold
+is reached, separating the cases $y_i\le2y_k$ and $y_i>2y_k$.
+Use the first half of the sequence for geometric decrease
+and the second half for the reciprocal bound, with monotonicity
+at any unused steps.
+\end{proof}
+
+This is a pointwise statement for the projections. The integral
+in \eqref{eq:hiddenI} has a variable weight, and the bound here
+does not prove Conjecture~\ref{thm:qamp}.

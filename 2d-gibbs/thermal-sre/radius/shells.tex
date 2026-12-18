@@ -1,0 +1,392 @@
+\section{Uniform instruments on thin square shells}
+\label{sec:shell}
+We give a consequence of the general noncommuting estimates in
+\cite{Draft}. For a whole stack of nested shells, the precision
+of the final split is exponential in the \emph{sum} of their widths.
+A measurement at one shell may include physical spins that we intend
+to omit. It may also leave prescribed physical spins in place. The
+latter option will be useful for the pure-state grid criterion.
+
+\subsection{The common reference vector}
+Write $E=\log(L/\eps)$, and assume $E$ large, $q\ge2$ and
+$L\ge C E$. We use the regular, uncompressed two-scale matrix
+of \texttt{universal.tex} in \cite{Draft},
+\[
+     L_* = U^\dagger S_{\rm cells} T,\qquad
+     \ket\Phi=\ket{L_*}/\|L_*\|_2.
+\]
+Vectorization sends $\ket i\bra j$ to $\ket i\ket j$.
+The fine cell scale is $s=\lceil K_s E/\log E\rceil$.
+The reference can be chosen with
+$\|\ket\Phi-\ket{\sqrt\rho}\|\le e^{-M E}$ for any prescribed
+fixed $M$. The choice is common to the whole lattice. We describe
+the local estimates we use so the dependence on scale is explicit.
+
+\begin{enumerate}
+\item $L_*$ is invertible. Conjugation by $L_*$ or its inverse enlarges
+supports by at most $c_*s$, since the factors are boundedly many
+layers of invertible gates of diameter $O(s)$. The cells have sides
+in $[s,2s]$.
+\item If $Q$ is an axis-aligned rectangle of whole cells, of sides
+between $d s$ and $D s$ for fixed $0<d<D$, there is a comparison
+\begin{equation}\label{eq:localcmp}
+ L_*= U_{\partial}^\dagger (L_Q\otimes L_{Q^c})T_{\partial},
+ \qquad
+ \max\{\|T_{\partial}\|,\|T_{\partial}^{-1}\|\}\le e^{C_D s}.
+\end{equation}
+The first factor is unitary. Both boundary factors are within
+$c_*s$ of the perimeter, increasing $c_*$ if needed. Indeed set
+the bounded crossing terms to zero in the same rounds, grid and
+coloring. Every retained generator uses only Hamiltonian data in
+its fine ball. The input cell roots agree. The two ratios cancel
+outside a bounded enlargement of the changed gates. At most
+$O_D(1)$ gates of norm and inverse norm $e^{O(s)}$ survive on the
+right. This works across a fine boundary, including one inside a
+coarse box. The construction of the disconnected circuit factors
+because each truncated real-time evolution of an internal term does.
+\item With $K_Q=\beta H_Q$ for the isolated Hamiltonian,
+\begin{equation}\label{eq:localsmall}
+       L_Q=Z_Q e^{-K_Q/2}(\one+F_Q),\qquad
+       \|Z_Q-\one\|+\|F_Q\|\le e^{-a_D s\log s},
+\end{equation}
+where $Z_Q$ is unitary. This follows from the finite-range truncation
+bound in \texttt{universal.tex} before its equation labelled
+\texttt{nearZ}. In each of the boundedly many rounds there are
+$O_D(s)$ total strengths of changed interactions on $Q$,
+each with truncation error bounded by its strength times
+$C e^{-c s\log s}$. Variation of constants and pulling a right
+error through all later right factors cost at most $e^{O_D(s)}$.
+The left factors are unitary. The use of a local box in this
+argument avoids a factor depending on the total area of the torus.
+\end{enumerate}
+
+Here and below a sufficiently large constant multiplying $s$ is
+chosen once. All polynomial factors in $E$ can be absorbed by a
+decrease in a positive exponential rate in $s$.
+
+\subsection{Locality for arbitrary changes on both copies}
+
+A useful feature of the chosen vector is that every linear operator
+$N$ on $\bip F$ can be moved to a single copy at the cost of a
+bounded enlargement. Expand $N=\sum_j P_j\otimes Q_j$ and put
+\begin{equation}\label{eq:push}
+      N\ket{L_*}=\ket{K L_*},\qquad
+      K=\sum_j P_j L_* Q_j^{\mathsf T}L_*^{-1}.
+\end{equation}
+Thus $K$ is supported on $F[c_*s]$, where brackets denote a
+neighborhood. The norm of $K$ may be very large. The following
+local argument never compares it with the probability of the
+operation.
+
+\begin{lemma}[A local polar isometry]\label{lem:localY}
+Write $Y(M)=M^\dagger(M M^\dagger)^{-1/2}$ for a full row rank
+matrix. Let $M$ be the block row $[K_j L_*]_j$, where all $K_j$
+operate outside a ball of radius $b_0s$ about $z$, with $b_0$
+a sufficiently large constant. Suppose the logarithm of the
+row dimension is $O(L^2)$. For every on-site unitary $P_z$,
+\begin{equation}\label{eq:localY}
+       \|Y(M)P_z-P_zY(M)\|\le C e^{-c s}.
+\end{equation}
+The two occurrences of $P_z$ refer to the corresponding tensor
+factors of the domain and codomain.
+\end{lemma}
+\begin{proof}
+We detail the scale change in the local polar estimate of
+\texttt{universal.tex}. Take $Q$ about $z$ with sides fixed large
+multiples of $s$, following fine cells, leaving $z$ at least $s$
+from the boundary factors of \eqref{eq:localcmp}, and avoiding all
+the $K_j$. Reorder the columns to get
+\[
+ M=U_\partial^\dagger Z_Q(e^{-K_Q/2}\otimes B)
+         (\one+F_Q) T_\partial,\qquad
+          B=[K_j L_{Q^c}]_j.
+\]
+The right factor acts identically on the block index. The
+rectangular polar perturbation estimate labelled \texttt{polarlip}
+in that source lets us drop $F_Q$ at a cost
+$C(1+L^2)e^{-a_D s\log s+2 C_D s}$. Choose $K_s$ large
+enough that this is at most $e^{-s}$, as $\log L\le E$.
+Here the coefficient in the truncation exponent can be taken
+independent of the fixed $D$ after increasing the size threshold,
+by the round estimate above. The left unitary acts away from $z$
+up to \eqref{eq:localsmall}.
+
+To see the remaining polar estimate, write
+$B=(BB^\dagger)^{1/2}Z$ with $ZZ^\dagger=\one$, put
+$\sigma=e^{-K_Q}\otimes BB^\dagger$,
+$T_0=(\one\otimes Z)T_\partial$, $G=T_0T_0^\dagger$.
+Then $G$ acts outside the ball of radius $s$ about $z$ and
+$e^{-2 C_Ds}\one\preceq G\preceq e^{2 C_Ds}\one$.
+If $\sqrt\sigma\sqrt G=\sqrt{\sqrt\sigma G\sqrt\sigma}\,V$,
+then $Y(\sqrt\sigma T_0)=T_0^\dagger G^{-1/2}V^\dagger$.
+The first factor is an isometry trivial at $z$.
+For $|t|\le c' s$ the evolution
+$\sigma^{it}P_z\sigma^{-it}$ is that of the isolated finite-range
+Hamiltonian on $Q$. At a sufficiently large fixed spatial exponent
+and sufficiently small $c'$ its local approximation in the ball
+has error at most $e^{-(2 C_D+2)s}$. Thus the jump for conjugation
+by $\sqrt G$ in the polar strip estimate labelled
+\texttt{periodic} in \texttt{interface.tex} is $O(e^{-2s})$
+on this interval. Its small-time bound uses only
+$\|[K_Q,P_z]\|=O(1)$. The logarithmic condition term is $O_D(s)$.
+That estimate yields $\|[V,P_z]\|\le C e^{-c s}$, with no
+condition number for $B$. This proves \eqref{eq:localY}.
+\end{proof}
+
+\begin{lemma}[Conditional information for a paired exterior]
+\label{lem:tiltedCMI}
+Let $A,B,C$ partition the torus with $|AB|\le E^p$ for fixed $p$,
+$\dist(A,C)\ge b_0s$, and $F\subset C$ at distance at least
+$(b_0+c_*+2)s$ from $AB$. In the normalized vector
+$\Psi\propto N\ket\Phi$ for arbitrary $N$ on $\bip F$
+with nonzero output,
+\begin{equation}\label{eq:tiltcm}
+            I(\bip A:\bip C\mid\ov B)_\Psi\le C_p e^{-c s}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:push}. First take $K$ invertible, write
+$M=K L_*/\|K L_*\|_2$ and $\lambda=M M^\dagger$.
+Twirling the intertwining estimates of Lemma~\ref{lem:localY}
+over $AB$ and taking the polar part shows that $Y(M)$ is within
+$C|AB|e^{-cs}$ of a unitary on $C$. In detail each twirl costs
+the corresponding commutator bound by averaging, and all singular
+values of the twirled factor are within that sum of one. Hence
+$\ket M=(\one\otimes\overline{Y(M)})\ket{\sqrt\lambda}$
+differs to this accuracy from $\ket{\sqrt\lambda}$ up to a
+unitary on $\ov C$. Here an overline on a matrix means entrywise
+complex conjugation.
+
+Next use the block row $M'=[\bra j_C M]_j$. Its row density
+is $\lambda_{AB}$, and its vectorization is the same vector as
+$\ket M$ after moving $C$ to the column side. Lemma~\ref{lem:localY}
+and twirling on $A$ show that the map
+$\overline{Y(M')}$ is within $C|A|e^{-cs}$ of identity on
+$\ov A$ tensored with an isometry
+$\ov B\to\ov B\bip C$.
+Thus $S(\bip A\mid B)_{\ket M}$ is within $C_p e^{-c's}$ of
+$S(\bip A\mid B)_{\ket{\sqrt{\lambda_{AB}}}}=0$ by conditional
+entropy continuity. The equality follows from purity and equality
+of the entropies of $B$ and $\ov B$ in a canonical vector.
+In $\ket{\sqrt\lambda}$ the two conditional entropies
+$S(\bip A\mid B)$ and $S(\bip A\mid\ov B)$ agree by copy
+exchange and complex conjugation. The first comparison therefore
+bounds both in $\ket M$. Their sum is the desired conditional
+mutual information by purity. Invertible $K$ on the same support
+are dense, and the normalized output is continuous at every
+nonzero vector. This gives the general case.
+\end{proof}
+
+\subsection{A shell with an arbitrary set of retained physical spins}
+Fix a square or rectangle $A$ of whole fine cells with sides at most
+$D E$ for fixed $D$. Take three successive shells $B_0,B_1,B_2$ of
+whole cells, each of width between $b s$ and $(b+4)s$ on each side.
+Set $B=B_0B_1$, $G=B B_2$, $Z=(AG)^c$. The constant $b$ is sufficiently
+large. For the moment reserve a subset $P\subseteq G$ of physical
+spins. Require only that $P\cap B_1$ contain one square-like box of
+whole cells of sides at least $b' s$ a distance at least $b' s$
+from $B_1^c$, with $b'$ sufficiently large before choosing $b$.
+Use the same geometry with $P=G$ if every physical spin is required.
+
+Write $\mathcal K_F=\supp\Phi_{\bip F}$ for the support of a
+paired marginal. For $F'\subset F$, the inclusion
+$\mathcal K_F\hookrightarrow
+\cH_{\widehat{F\setminus F'}}\otimes\mathcal K_{F'}$
+is an isometry. This follows by taking the expectation of the
+projection onto the complement of $\mathcal K_{F'}$.
+\begin{theorem}[A uniform instrument on a physical shell]
+\label{thm:shell}
+There exists a finite rank-one POVM on
+$\ov G\,(G\setminus P)$ with the following property.
+Start with an arbitrary state on $\mathcal K_{AG}$ and any
+reference. Use the inclusion into $\bip G\otimes\mathcal K_A$,
+measure, and disregard $P$. The induced instrument from
+$\mathcal K_{AG}$ to $\mathcal K_A$ is within $C e^{-cs}$
+in diamond norm, retaining the classical record, of one with
+blocks $Y\mapsto\tr(E_hY)\omega_h$. The $E_h$ can be the
+actual effects and the $\omega_h$ are fixed states.
+This estimate uses the general trace steering theorem in
+\texttt{generalsteer.tex} of \cite{Draft}. No success probability
+lower bound is needed.
+\end{theorem}
+
+\begin{proof}
+We give details about uniformity, dimension and rank-one refinement.
+
+\paragraph{One input.}
+Every input density on $\mathcal K_{AG}$ has a purification on
+$\bip Z$ obtained by applying a single operator $N$ there to
+$\ket\Phi$. This follows by the Schmidt decomposition and division
+by the nonzero Schmidt coefficients. Write $\Psi$ for the normalized
+vector. First use Lemma~\ref{lem:tiltedCMI} on
+$A,B_0,C=(AB_0)^c$ and $F=Z$. We obtain
+\[
+     I(\bip A:\bip C\mid\ov{B_0})_\Psi\le C e^{-cs}.
+\]
+
+\paragraph{Small subspaces.}
+For $D'=A$ and $D'=AB$ there is a projection on $\widehat{D'}$
+of logarithmic rank at most
+\begin{equation}\label{eq:smalld}
+       l=C_D(1+E/s)^2 s=o(s^2)
+\end{equation}
+missing at most $e^{-c s}$ of the weight of $\Psi$. The extra shell $B_2$ gives a margin for the second projection.
+For each fine cell
+$i$ in $AB$, surround it by a box $Q$ of whole cells of sides $O(s)$
+so that the factors in \eqref{eq:localcmp} avoid $i$ and $\bip Z$.
+The isolated canonical vector of $Q$ has a projection on $\bip i$
+of rank $e^{C_1s}$ missing weight $e^{-M_1s}$, for any prescribed
+$M_1$, by the Schmidt estimate labelled \texttt{schmidt} in
+\texttt{steering.tex} of \cite{Draft}. Specifically the sum of
+Schmidt coefficients is $e^{O(s)}$ and the squared tail after rank
+$k$ is bounded by the squared sum divided by $k$. The same conclusion
+holds for the normalized $L_Q$ by \eqref{eq:localsmall}. Move $N$
+through the boundary factors in \eqref{eq:localcmp}. The
+exterior vector is arbitrary, but the loss in the normalized
+projection estimate is at most $\|T_\partial\|^2
+\|T_\partial^{-1}\|^2\le e^{O(s)}$. Choosing $M_1$ large gives
+the desired bound on this cell. Multiply the disjoint projections
+and sum the errors. This proves \eqref{eq:smalld}. By purity the
+opposite end $\bip{(AB)^c}$ also has a projection of this rank
+and accuracy, which may depend on $N$.
+
+\paragraph{First measurement.}
+Apply the general trace steering theorem to
+$a=\bip A$, $e=\ov{B_0}$ and $c=\bip C$. In the notation of that
+theorem take $n=\lceil e^{\alpha s}\rceil$ for a sufficiently
+small fixed $\alpha>0$. The error term $n^{24}\sqrt{I(a:c\mid e)}$
+is exponentially small, $4(1+\log\dim e)\le n^{1/10}$ and
+$l\le c_0(\log n)^2$ for all sufficiently large $E$.
+Thus a measurement on $\ov{B_0}$, with square roots of its effects
+as Kraus operators, leaves mean product defect at most $C e^{-cs}$
+on $a$ and $z=\bip{(AB)^c}$, by restriction from $c$.
+No rank condition has yet been imposed.
+
+\paragraph{Retained entropy and refinement.}
+Choose a box $W$ inside the reserved square in $P\cap B_1$
+with sides between two fixed positive multiples of $s$, leaving
+the physical support of $U_\partial$ for $W$ inside $P$ and both
+boundary factors away from $B_0$ and $Z$. On each nonzero first
+outcome $j$ one has
+\begin{equation}\label{eq:reserve}
+          \|\Psi^j_{P\cap B}\|\le e^{-c' s^2}.
+\end{equation}
+Indeed both $N$ and the first Kraus operator commute with the
+boundary factors for $W$. Prior to these factors the normalized
+vector is a tensor product of normalized $\ket{L_W}$ with an
+exterior vector. Its largest squared Schmidt coefficient across
+physical $P\cap B$ versus the rest is bounded by that for the physical
+part of $W$, hence by $e^{-c''s^2}$ by the isolated min-entropy
+estimate in \cite{Draft} and the multiplicative comparison
+\eqref{eq:localsmall}. In the latter comparison a near-identity
+relative factor changes the normalized operator norm by at most
+its squared condition number. $U_\partial$ is on $P$, and
+$T_\partial^{\mathsf T}$ on the other side can cost at most
+$e^{O(s)}$ after normalization. This proves \eqref{eq:reserve}.
+
+On the measured registers of the first two shells $\ov B(B\setminus P)$,
+including the output of the first Kraus operator, measure in a
+Haar basis conditional on $j$. This gives a rank-one POVM on these registers.
+For completeness, with $D_0$ the measured dimension, a uniform
+unit vector $v$, and $X_v$ the unnormalized $az$ state from
+$\sqrt{D_0}\bra v$ in the normalized branch, the second moment
+of the uniform vector gives
+\[
+   \E_v X_v=\Psi^j_{az},\quad
+   \E_v\|X_v-\Psi^j_{az}\|_2^2
+       \le \tr[(\Psi^j_{P\cap B})^2].
+\]
+Indeed the moment on the two measured copies is
+$(\one+\mathrm{Swap})/[D_0(D_0+1)]$ before rescaling. Compress
+to the product of the two projections on $a,z$ above. Its rank
+is at most $e^{2l}$, so \eqref{eq:reserve} bounds the mean trace
+norm fluctuation there by $e^{l-c's^2/2}$. Outside the compression
+the gentle projection bound and Cauchy--Schwarz cost $C e^{-cs}$
+on average, since averaging both measurements returns the original
+$az$ marginal. Renormalizing costs at most a factor two in this
+estimate by taking traces of the difference. Fixed bases attain
+the resulting mean bound, and the triangle inequality on the
+joint state and both marginals proves
+\begin{equation}\label{eq:splitone}
+              \E_h\Def(a:z)_{\Psi^h}\le C e^{-cs}.
+\end{equation}
+
+\paragraph{One rule for all inputs.}
+Use fixed registers $P_1,P_2$ inside $P\cap B$ with dimensions at least
+$e^l$, possible by \eqref{eq:smalld}. After projecting each
+conditional marginal onto its chosen small space and normalizing,
+the mean trace cost is $C e^{-cs}$, adjusting rates. Purify the
+two projected states on $aP_1$ and $zP_2$, appending blanks on
+the rest of $P\cap B$. By \eqref{eq:splitone} and Uhlmann's theorem
+there are unitaries $U_h$ on $P\cap B$ and unit vectors $\varphi_h$
+on $aP_1$ such that the test
+\[
+     Q_h=U_h(\proj{\varphi_h}_{aP_1}\otimes\one_{(P\cap B)\setminus P_1})
+                         U_h^\dagger
+\]
+has mean failure $C e^{-cs}$. Zero projection weight can be assigned
+an arbitrary normalized state in the small space, since the branch
+weight is then charged to the projection loss.
+
+The failure probability for a POVM with these tests is linear in
+the input density on the specified support. The rules form a compact
+convex set when represented by their completeness and failure
+operators. Indeed each rank-one effect is its trace times a pure
+projection, the total of the traces is fixed, and the pair of
+operators lies in a scaled convex hull of a compact set, intersected
+with the completeness constraint. Finite ensembles suffice by
+Carath\'eodory's theorem. The finite-dimensional minimax theorem
+gives one rule with the same bound for all inputs.
+
+Finally measure $\ov{B_2}(B_2\setminus P)$ in any rank-one
+basis, including this new record in $h$. This leaves the averaged
+test failure unchanged because it is disjoint from the tests.
+Undo $U_h$ for the analysis. In each branch, replacing $aP_1$ by
+$\proj{\varphi_h}$ and leaving the other marginal unchanged
+costs at most $4\sqrt{p_{\rm fail|h}}$ in trace norm, by projection
+and partial trace. After discarding $P$ this is precisely the ideal
+instrument with the actual effects and fixed states
+$\tr_{P_1}\proj{\varphi_h}$. This comparison holds with arbitrary
+references by purifying the input. Average, apply Cauchy--Schwarz
+and decrease the exponential rate. Any output component outside
+$\mathcal K_A$ may be returned to a fixed state in it by a channel
+which fixes the actual output. This proves the diamond estimate.
+\end{proof}
+
+\begin{corollary}[Accumulation across nested shells]
+\label{cor:stack}
+Consider $k$ concentric successive instances of the preceding
+construction, each of width $O(s)$, the outer edge of each inner
+one being the inner edge of its neighbor. The largest rectangle has
+sides at most $D E$, with $D$ fixed. There is a product of rank-one
+POVMs, one per shell on its allowed registers, such that for any
+input on the outermost support with arbitrary reference $R$, the
+mean defect between the final innermost pair and $R$ is at most
+$2 e^{-c k s}$. This holds for every substack of consecutive shells
+with the same choices, using the corresponding support and length.
+\end{corollary}
+\begin{proof}
+At each step the actual memory is supported in the next input
+space. The measurements are disjoint and can be analyzed from
+outside to inside. Use Theorems~\ref{thm:contract}
+and~\ref{thm:shell}, absorbing their constants at large $s$.
+\end{proof}
+
+In particular one can use $\Theta(\log E)$ separate measurements
+to obtain a separation with error $e^{-\Omega(E)}$. All these
+claims concern the same nearby vector. A claim for an average
+on the true canonical vector also follows by trace continuity
+of measured blocks. Uniformity after arbitrary postselection
+is asserted only for the chosen reference.
+
+\paragraph{A useful continuity convention.}
+Suppose two ensembles of subnormalized blocks $X_h,Y_h$ on the
+same two systems have $\sum_h\|X_h-Y_h\|_1\le\delta$, and every
+$Y_h$ is proportional to a product. Then
+$\sum_h\tr X_h\,\Def(X_h/\tr X_h)\le6\delta$, omitting zero
+blocks. Indeed adjusting the traces costs at most $\delta$ again,
+and the product of marginals changes by at most twice the trace norm
+change of normalized states. In particular, additional measurements
+acting separately on the two ends, even with classical feedforward,
+cost only a numerical factor on average. A measurement acting jointly
+on both ends need not preserve this estimate.

@@ -1,0 +1,112 @@
+\section{Stopping a sequence of conditional tests}
+\label{sec:stopped}
+
+The factor $\Lambda/\lambda$ in Proposition~\ref{prop:orderpass}
+can be traded for the number of available tests under a stronger
+information hypothesis. The comparison below uses equal priors
+\emph{at each prefix}, including prefixes where the original
+priors have become very unequal.
+
+\begin{lemma}\label{lem:stopflag}
+Consider two experiments, called $0,1$, each producing a
+classical transcript in $N$ stages and a state on an untouched
+system $F$. At a prefix $h$, let $p_i(h)$ and $\rho_i^h$ be
+its probability and the conditional state on $F$ in experiment
+$i$. Require that averaging the children returns the parent
+state in each experiment. Suppose $p_1(h)\le K p_0(h)$
+for every prefix and some $K\ge1$. Let $Z$ be a Hermitian
+contraction on $F$ satisfying
+$\tr Z\rho_0^h\ge0$ at every nonzero prefix of experiment $0$.
+
+For each nonterminal prefix $h$ of positive probability in
+experiment $1$, form the equal-prior mixture of the two
+conditional experiments there. Retain the binary flag $C$
+and the next outcome $Y$. Suppose that at stage $j$,
+\[
+                   I(F:C\mid Y)\le \epsilon_j
+\]
+in every such mixture. For numbers $r_j\ge1$ with
+$\prod_{j=1}^N r_j>K$ one has
+\begin{equation}\label{eq:stopbound}
+      \tr Z\rho_1^\varnothing
+       \ge -2\sum_{j=1}^N \sqrt{(1+r_j)\epsilon_j}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix one prefix and abbreviate the two child laws by $q_i(y)$,
+their conditional states by $\rho_i(y)$. Put
+$e(y)=(-\tr Z\rho_1(y))_+$. The difference of the two states
+in trace norm is at least $e(y)$. Applying Pinsker's inequality
+in each child of the equal-prior mixture gives
+\[
+ \epsilon_j\ \ge\
+ \frac14\sum_y\frac{q_0(y)q_1(y)}{q_0(y)+q_1(y)}
+                      \|\rho_1(y)-\rho_0(y)\|_1^2 .
+\]
+Terms with zero numerator are zero. In fact the two differences
+from the conditional mean are the difference of the states
+times the opposite conditional weight, up to sign.
+For the children with $q_1(y)\le r_j q_0(y)$ we obtain
+\[
+ \sum_{y:\,q_1(y)\le r_j q_0(y)}q_1(y)e(y)
+ \le 2\sqrt{(1+r_j)\epsilon_j}
+\]
+by Cauchy--Schwarz.
+
+In experiment $1$ stop at the first such child. The rule
+stops by stage $N$ almost surely, since otherwise multiplying
+the successive ratios would give $p_1(h)/p_0(h)>K$.
+The negative part of the conditional expectation of $Z$
+is a submartingale by convexity. Its initial value is
+therefore at most its expectation at the bounded stopping
+time. At stage $j$ the last display bounds the contribution
+to this expectation after averaging over all prefixes still
+in play, whose probabilities sum to at most one. This gives
+\eqref{eq:stopbound}.
+\end{proof}
+
+\begin{corollary}\label{cor:stoporder}
+In the setting of Proposition~\ref{prop:orderpass} fix a
+positive definite tilt $P$ on $F$. Use experiment $0$ for
+the state tilted by $P$, and experiment $1$ for the same state
+further tilted by $Q$ on $T$, normalizing both.
+Assume that for each $P$ there is a common adaptive measurement
+on $D_1D_2$ with $N$ stages, with every prefix effect separable
+across $D_1:D_2$. Suppose the information hypothesis of
+Lemma~\ref{lem:stopflag} holds for the two experiments with
+this measurement and uniform $\epsilon_j$. Then, for
+$\prod_j r_j>\Lambda/\lambda$,
+\[
+ b(W)\le\delta+
+        2(1+\delta)\sum_{j=1}^N\sqrt{(1+r_j)\epsilon_j},
+\]
+where $W$ is the state on $F$ after the $Q$ tilt alone.
+\end{corollary}
+
+\begin{proof}
+For a block positive $H$ with $P\succeq\pm H$ apply the
+lemma to
+\[
+              Z=(P^{-1/2}H P^{-1/2}+\delta\one)/(1+\delta).
+\]
+Each prefix in experiment $0$ gives nonnegative expectation
+by the separable-effect argument of
+Proposition~\ref{prop:orderpass}. For a common prefix effect
+the unnormalized probability changes by a factor in
+$[\lambda,\Lambda]$, since $Q$ acts on a disjoint register.
+So does the overall normalization. Hence $K=\Lambda/\lambda$
+is valid even for joint $P$ with arbitrarily poor condition
+number. Undo the tilt $P$ in \eqref{eq:stopbound} and apply
+Lemma~\ref{lem:ordersign}, taking a limit for singular majorants.
+\end{proof}
+
+For example if $\Lambda/\lambda\le e^{C l}$ and each
+$\epsilon_j\le e^{-a s}$, one can take $r_j=e^{a s/2}$
+and $N=1+\lfloor 2C l/(a s)\rfloor$. The increment is at
+most $4\sqrt2\,N e^{-a s/4}$. This requires a new conditional
+estimate even after the most unlikely previous outcomes.
+Using a fresh region of width proportional to $s$ on every
+round would still use width of order $l$ at large $l/s$.
+We have not proved the required sequence of tests for the
+tapered strips in \eqref{eq:taperport}.

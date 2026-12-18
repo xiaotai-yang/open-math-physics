@@ -1,0 +1,126 @@
+\section{A pure-state criterion on a grid}
+\label{sec:grid}
+The criterion below uses a decomposition of the retained marginal.
+It does not require a product of POVMs over the individual faces.
+It also avoids a second steering step on the vertices.
+
+Fix a width $b$ with $L\ge200b$. Alternate intervals of length
+$2b$ with gaps of lengths in $[8b,9b]$ on each coordinate circle.
+Such a division exists by distributing the excess above
+$10b\lfloor L/(10b)\rfloor$. Keep the grid $G$ where at least
+one coordinate belongs to a selected interval. Its complementary
+rectangles are the faces. Denote by $Z_v$ the $2b$ by $2b$ vertex
+squares with the length-$b$ ends of the four incident rods attached,
+and by $Y_e$ the remaining middle of each rod. Write $B_e$ for
+the two length-$b$ ends of that rod. Thus
+$G=\bigsqcup_v Z_v\sqcup\bigsqcup_e Y_e$,
+$B_e\subset Z=\bigcup_v Z_v$ and the sets $Y_e B_e$ are disjoint.
+Put $C_e=G\setminus(Y_e B_e)$.
+
+\begin{proposition}[One ensemble and two ordinary product tests]
+\label{prop:grid}
+Suppose a pure ensemble $p_x,\ket{\psi_x}$ on $G$ has average at
+trace distance at most $\zeta$ from $\rho_G$. Define
+\[
+  d_v=\E_x\Def(Z_v:Z\setminus Z_v)_{\psi_x},\qquad
+  t_e=\E_x\Def(Y_e:C_e)_{\psi_x}.
+\]
+There is a circuit of three layers of channels on sets of diameter
+$O(b)$, from a product input and shared randomness, with global
+trace distance at most
+\begin{equation}\label{eq:grider}
+ \zeta+\tfrac12\sum_v d_v+2\sum_e\sqrt{t_e}
+              + C L^2 e^{-c b}
+\end{equation}
+from $\rho$. Only the last term uses the Gibbs assumption, through
+the full-partition recovery estimate in \cite{Draft}.
+\end{proposition}
+\begin{proof}
+For each $x$ prepare independent one-vertex marginals
+$(\psi_x)_{Z_v}$. Separating one vertex at a time by the triangle
+inequality, tracing out the vertices already separated, gives
+the second term of \eqref{eq:grider} as a bound on the mean distance
+to $(\psi_x)_Z$.
+
+For a pure state $\psi$ on $D B C$ with $t=\Def(D:C)_\psi$,
+there is a channel $B\to D B$ that restores it from its $BC$
+marginal with trace distance at most $2\sqrt t$. Indeed purify
+the two marginals by $\ket\alpha_{D B_1},\ket\beta_{B_2 C}$.
+After enlarging the purifying spaces, Uhlmann's theorem gives an
+isometry $W:B\to B_1 B_2$ with
+$\Dt(W\psi W^\dagger,\alpha\otimes\beta)\le\sqrt t$.
+Apply $W$ to $B$, replace $B_1$ by $\alpha$ on $D B_1$, then use
+a channel left inverse of $W$ on $B_1 B_2$. Comparison with the
+product purification before and after the replacement gives the
+stated bound. No conditional entropy continuity with a large
+dimension factor is needed.
+
+Use this construction for each edge with $D=Y_e,B=B_e,C=C_e$.
+The channels that discard $Y_e$ and then recover it have disjoint
+supports. Telescoping against the original $\psi_x$, then averaging
+and using Jensen's inequality, gives the third term. Implementing
+the product on the original state begins by tracing all $Y_e$,
+so its input is exactly the vertex marginal in the first comparison.
+
+After averaging, restore the faces by channels on each face and
+an outside collar of width $\lfloor b/2\rfloor$. These supports
+are disjoint. The full-partition conditional information estimate
+of \texttt{linear.tex} in \cite{Draft}, followed by recovery
+\cite{FR}, gives the last term by the same telescoping argument,
+absorbing polynomial factors in $b$ into the exponent. Finally
+add the original marginal error by contractivity. Each branch uses
+one physical output spin per site between layers.
+\end{proof}
+
+The measurement problem here can use a purification larger than the
+collection of faces. In particular a rank-one POVM on all of
+$\ov\Lambda$ and all the physical face spins in $\ket\Phi$
+always gives an ensemble with $\zeta\le e^{-ME}$. The labels have
+their actual joint distribution. They are sampled before the circuit,
+so none of these POVMs need to be implemented by the circuit.
+
+\begin{corollary}[Either family of tests separately]\label{cor:either}
+Take $b$ a sufficiently large fixed multiple of $E$ with
+$L\ge200b$. There is such an ensemble satisfying all the vertex
+bounds $d_v\le C e^{-c b}$. There is also one satisfying all the
+edge bounds $t_e\le C e^{-c b}$. These are two choices of ensemble.
+Each is obtained using disjoint measurements of thickness $O(s)$
+and completing the unused registers separately. For either choice
+one can also require the corresponding cuts at intermediate
+concentric rectangles, with the error in Corollary~\ref{cor:stack}
+for every consecutive substack.
+\end{corollary}
+\begin{proof}
+Work in maximum-coordinate distance for the rectangular geometry.
+For a vertex enclose $Z_v$ in the axis-aligned square of radius
+$2b+O(s)$ at its center, rounding outward to fine boundaries.
+Place a stack of width between $b/4$ and $b/2$ just outside this
+square. It stays separated from every other $Z_u$ and the stacks
+at distinct vertices are disjoint. For an edge use a rectangle
+enclosing $Y_e$ with overhang $O(s)$, then a stack of width
+between $b/4$ and $b/3$. It avoids $C_e$. Indeed $Y_e$ is at
+distance at least $b$ from $C_e$, and two distinct middles are
+at distance at least $b$ from each other. Rounding errors are
+$o(b)$. Each stack contains $\Theta(b/s)$ shells. Take $P$
+to be exactly the physical grid within each shell. In the vertex
+case its reserve is in an outgoing rod, and in the edge case in
+one of the two length-$b$ ends.
+
+Use Corollary~\ref{cor:stack} and complete the other non-grid and
+mirror registers in individual bases. For a fixed stack all the
+other measurements within that construction act on one end or the
+other. Applying the continuity convention after the corollary
+and restricting to the specified grid sets proves the bounds.
+The same reasoning applies to any substack with its own inside
+and outside. Constants in the exponential bounds can be fixed
+before the constant ratio $b/E$ is increased, by then taking the
+large-$E$ threshold correspondingly larger.
+\end{proof}
+
+The unresolved requirement in Proposition~\ref{prop:grid} is a
+\emph{common} ensemble. A vertex shell can pass through an edge
+test, and a joint measurement spanning two ends of an already
+separated pair can correlate them. The separate statements above
+therefore do not imply \eqref{eq:grider} with small error for one
+preparation. Even if the simultaneous bounds hold, turning the
+diameter bound into nearest-neighbor depth is a further step.
