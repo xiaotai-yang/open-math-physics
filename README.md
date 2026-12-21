@@ -1,87 +1,80 @@
 # Open Mathematical Physics for Quantum Thermalization
 
-We study **quantum Gibbs states at finite positive temperature** for local lattice Hamiltonians $H$, including those with noncommuting terms. At inverse temperature $\beta$ the state is
+How quickly do local quantum systems reach equilibrium? How much information crosses a cut, and how deep a circuit is needed to prepare a thermal state?
+
+We study the Gibbs state of a local lattice Hamiltonian $H$ at inverse temperature $\beta \gt 0$, including systems with noncommuting interactions.
 
 $$
-\rho_\beta=\frac{e^{-\beta H}}{Z_\beta},
-\qquad Z_\beta=\mathrm{Tr}(e^{-\beta H}).
+\rho_\beta = \frac{e^{-\beta H}}{\operatorname{Tr}(e^{-\beta H})}.
 $$
 
-How quickly do Gibbs samplers reach equilibrium? How do correlations and entanglement grow across boundaries and in time? Can shallow local circuits prepare every two-dimensional thermal state?
-
-[Collections](#collections) · [Open questions](#open-questions) · [Publish research](#publish-research) · [How to contribute](#contribute-a-check)
-
----
+[Collections](#collections) · [Thermal area laws](#thermal-area-laws-and-separability) · [Open questions](#open-questions) · [Publish research](#publish-research) · [Contribute a check](#contribute-a-check)
 
 ## Collections
 
-| Collection | Core question | Main results | Proofs & sources |
-| --- | --- | --- | --- |
-| [1 · Equivalences and restrictions](equivalences/README.md) | Which dynamical and spatial properties imply one another, and which survive cutting down to open subcubes? | [45/48 verified · Tables (2 pp.)](equivalences/gibbs-verification-status.pdf) | [Six-page guide](equivalences/gibbs-two-tables.pdf) · [Proofs](equivalences/gibbs-two-tables-proofs.pdf) · [LaTeX](equivalences/source/) · [Lean 4](equivalences/lean/) |
-| [2 · Mixing times by model](mixing-times/README.md) | How does worst-case Gibbs-sampler mixing time scale with system size across 2D and 3D spin models? | [Mixing-time table (1 p.)](mixing-times/Mixing-by-model-table.pdf) | [Model definitions](mixing-times/Mixing-by-model.pdf) · [Proofs & sources](mixing-times/README.md) · [Lean 4](mixing-times/lean/) |
-| [3 · Thermal and dynamical area laws](thermal-area-law/README.md) | How does mutual information and entanglement across a cut scale with inverse temperature, both at equilibrium and under dynamics? | [Summary of results (2 pp.)](thermal-area-law/summary.pdf) | [Square-root draft](thermal-area-law/square-root.pdf) · [Dynamics draft](thermal-area-law/dynamics.pdf) · [All proofs & LaTeX](thermal-area-law/README.md#proof-files) |
-| [4 · Short-range entanglement in 2D](2d-gibbs/README.md) | Can every 2D Gibbs state at fixed positive temperature be approximated by a mixture of shallow local unitary circuits? | [Summary of results (2 pp.)](2d-gibbs/summary.pdf) | [Restricted cases](2d-gibbs/thermal-circuits.pdf) · [General noncommuting draft](2d-gibbs/noncommuting.pdf) · [Overview](2d-gibbs/README.md) |
+| Research area | Current results | Where to start |
+| --- | --- | --- |
+| **1 · [Equivalences and restrictions](equivalences/)** | Lean checks **45 of 48** qubit table entries. There are 31 proofs, 14 refutations and [three open cells](#equivalences-in-three-or-more-dimensions). | [Two tables](equivalences/gibbs-verification-status.pdf) · [Six-page guide](equivalences/gibbs-two-tables.pdf) · [Lean statements](equivalences/lean/CheckTables.lean) |
+| **2 · [Mixing times by model](mixing-times/)** | Lean checks **four two-sided mixing laws**, including logarithmic mixing for unfrustrated planar Heisenberg exchange. | [Model table](mixing-times/Mixing-by-model-table.pdf) · [Eight bounds](mixing-times/lean/CheckMixing.lean) · [Planar proof guide](mixing-times/planar-gibbs/proof-guide.pdf) |
+| **3 · [Thermal and dynamical area laws](thermal-area-law/)** | Lean checks the information bounds, their near-matching examples and a separable approximation that preserves both marginals. | [Joint paper](thermal-area-law/joint/join-area-laws-revised-lean.pdf) · [Separability guide](thermal-area-law/thermal-separability/output/pdf/proof-guide.pdf) · [Lean proof map](thermal-area-law/joint/lean/) |
+| **4 · [Short-range entanglement in 2D](2d-gibbs/)** | The proposed nearest-neighbor depth is $O(\log L/\log\log L)$ at fixed temperature and error, **conditional on two inputs**. | [Circuit paper](2d-gibbs/thermal-sre/nearest-neighbor/output/pdf/nearest-neighbor-gibbs.pdf) · [Two assumptions](2d-gibbs/thermal-sre/nearest-neighbor/input.tex) · [Classical sampling](2d-gibbs/planar-sampling/) |
 
 > [!NOTE]
-> **Community edits can appear without peer review.** Check the cited evidence before relying on a result.
->
-> **Collection 1 · 45 of 48 cells verified in Lean 4 for qubits.** The [two tables](equivalences/gibbs-verification-status.pdf) contain 31 proved cells and 14 refuted cells. Three cells remain [open](#equivalences-in-three-or-more-dimensions).
->
-> **Collection 2 · Eight bounds verified in Lean 4.** The [four mixing laws](mixing-times/README.md#four-mixing-laws-checked-in-lean) cover unfrustrated planar exchange, two easy-axis dilution laws and a subcritical random-exchange model. The other mixing regimes and the proposed circuit bounds await independent review. The [area-law proof map](thermal-area-law/joint/lean/) lists the separate Lean results in Collection 3.
+> **How to read the evidence.** Lean checks the stated propositions under their formal hypotheses. Independent review is still needed to compare those hypotheses with the physical claims. Community contributions can appear before peer review. Numerical tests check finite examples.
 
----
+## Thermal area laws and separability
 
-## Thermal states and sampling · December 2026
+How much information do regions $A$ and $C$ share given a buffer $B$? What remains after the buffer is discarded? The [joint manuscript](thermal-area-law/joint/) answers the first question with a conditional mutual information bound and the second with a separable approximation that preserves both marginals.
 
-| Question | Start here | What the evidence covers |
-| --- | --- | --- |
-| How much information crosses a cut? | [Area laws and the global Markov property](thermal-area-law/joint/) · [Separability](thermal-area-law/thermal-separability/) | Lean checks the numbered statements listed in the proof maps. The [combined verification log](thermal-area-law/joint/lean/verification-revised.txt) includes the fixed-marginal separation bound. |
-| How much entanglement survives a buffer? | [Formation, negativity and distillation](thermal-area-law/distant-entanglement/) | Analytical drafts distinguish general bounds, geometric restrictions and examples. |
-| How deep must a preparation circuit be? | [Nearest-neighbor draft](2d-gibbs/thermal-sre/nearest-neighbor/) · [Temperature study](2d-gibbs/thermal-sre/temperature/) | The proposed $O(\log L/\log\log L)$ depth at fixed error and temperature depends on two thermal inputs. Both require independent review. |
-| What follows from a sampler gap? | [Gap and entropy decay](equivalences/ckg-gap-mlsi/) · [Planar mixing](mixing-times/planar-gibbs/) · [Classical sampling](2d-gibbs/planar-sampling/) | The fixed-dimensional gap-to-MLSI problem and both whole-string classical sampling questions remain open. |
+For a finite rectangular spin lattice, let $b=\beta J$, where $J$ bounds the sum of interaction norms at each site. Write $\sigma=\rho_\beta$, let $r$ be the graph distance between $A$ and $C$, and count nearest-neighbor edges crossing each boundary. Constants depend only on spatial dimension, local dimension and interaction range.
 
-OpenAI Codex assisted with derivations, manuscript preparation, code and verification. The formal checks concern the specific Lean propositions. The other arguments are drafts for independent review.
+**Across a cut.** At equilibrium, [Theorems 1 and 2](thermal-area-law/joint/join-area-laws-revised-lean.pdf#page=3) give
+
+$$
+\begin{gathered}
+ I(A:A^c)_\sigma \le K_1 |\partial A| \min\lbrace b,\sqrt b\rbrace,\\
+ I(A:C\mid B)_\sigma \le K_2 |\partial A|\sqrt{1+b}
+ \left(\frac{b}{1+b}\right)^{\lceil c r\rceil}.
+\end{gathered}
+$$
+
+The second inequality assumes that $A,B,C$ partition the full lattice. For an arbitrary state $\rho$, both right-hand sides acquire the additional term $D(\rho\Vert\sigma)$. [Theorem 3](thermal-area-law/joint/lean/JointAreaLaws/Manuscript.lean) gives examples approaching the two information bounds up to logarithmic factors.
+
+**After discarding the buffer.** For disjoint nonempty $A,C$, put $a=\min\lbrace |\partial A|,|\partial C|\rbrace$. [Theorem 4](thermal-area-law/joint/lean/RevisedDraft.lean) gives a separable state $\gamma_{AC}$ with $\gamma_A=\sigma_A$ and $\gamma_C=\sigma_C$ satisfying the full trace-norm bound
+
+$$
+\lVert\sigma_{AC}-\gamma_{AC}\rVert_1
+\le \min\left\lbrace 2,\ K\sqrt a\left(\frac{b}{1+b}\right)^{c' r}\right\rbrace.
+$$
+
+The [separability proof guide](thermal-area-law/thermal-separability/) explains how the boundary conventions relate. The [combined kernel replay](thermal-area-law/joint/lean/verification-revised.txt) checked 22,762 declarations across 1,136 modules. See the [reproduction instructions](thermal-area-law/joint/lean/README.md#later-tex-revision) and the [separate dynamics draft](thermal-area-law/dynamics.pdf).
 
 ## Open questions
 
-Pick any question below to work on. A counterexample, a proof for a special case, a tighter bound, or a precise gap in a draft proof are all valuable contributions.
+[Sampler gap and entropy](#equivalences-in-three-or-more-dimensions) · [Mixing times](#mixing-times-by-model) · [Distant entanglement](#entanglement-across-a-thermal-buffer) · [Circuit depth](#are-2d-gibbs-states-short-range-entangled) · [Classical sampling](#classical-sampling-from-2d-gibbs-states)
 
 ### Equivalences in three or more dimensions
 
-In two dimensions, six core dynamical and spatial properties of the exact on-site Chen–Kastoryano–Gilyén (CKG) Gibbs sampler are all Lean-proved equivalent and pass to every open subsquare. In dimensions $d \ge 3$, three cells of the [implication table](equivalences/README.md#implications) remain open and reduce to **two conjectures**.
+For qubits in two dimensions, [six properties](equivalences/lean/Gibbs/Tables/Planar.lean) of the exact on-site Chen–Kastoryano–Gilyén (CKG) sampler are equivalent and pass to every open subsquare. In dimensions $d\ge 3$, the three open cells in [rows 5 and 6](equivalences/README.md#implications) reduce to two questions.
 
-**Setup:** Let $\mathcal{F}$ be a regular family of finite open cubes in $\mathbb{Z}^d$, and let $\mathcal{F}^{\square}$ be the enlarged family obtained by including every open subcube (removing interactions that cross its boundary and recomputing the Gibbs state and sampler). For each system $S$, let $\lambda_S$ be the CKG spectral gap and let $\alpha_S$ be the modified logarithmic Sobolev inequality (MLSI) constant governing exponential decay of relative entropy.
+Let $\mathcal F$ be a regular family of finite open cubes in $\mathbb Z^d$. Let $\mathcal F^\square$ also include all open subcubes, with boundary-crossing interactions removed and the Gibbs state and sampler recomputed. Write $\lambda_S$ for the CKG spectral gap and $\alpha_S$ for the modified logarithmic Sobolev inequality (MLSI) constant governing relative-entropy decay.
 
-**1. Global spectral gap ⇒ global MLSI?** Does a uniform spectral gap on the original cubes force uniform relative-entropy decay on those cubes?
+1. **Global gap to global MLSI.** If $\inf_{S\in\mathcal F}\lambda_S \gt 0$, must $\inf_{S\in\mathcal F}\alpha_S \gt 0$?
+2. **Local gap to local MLSI.** Does the same implication hold with $\mathcal F^\square$ in both infima?
 
-$$
-\inf_{S\in\mathcal{F}}\lambda_S \gt 0
-\quad\Longrightarrow\quad
-\inf_{S\in\mathcal{F}}\alpha_S \gt 0.
-$$
+The [idle-qubit padding argument](equivalences/source/core.tex#L182-L194) shows that the first question is equivalent to asking whether rapid mixing always implies a uniform MLSI on these families. The [gap and entropy decay drafts](equivalences/ckg-gap-mlsi/) describe a [bounded-degree graph family](equivalences/ckg-gap-mlsi/output/transverse-network.pdf) with a uniform spectral gap and a vanishing MLSI constant. Its geometry leaves the fixed-dimensional lattice question open.
 
-As a universal statement over *all* regular families, this is equivalent to asking whether uniform rapid mixing implies a uniform MLSI; the [idle-qubit padding argument](equivalences/source/core.tex#L182-L194) shows the two questions stand or fall together.
+**Row 11 is settled.** In every dimension $d\ge 3$, a [noncommuting qubit family](equivalences/open-3/) has robust clustering on every open subcube, yet arbitrarily weak imaginary onsite fields produce partition-function zeros on the original cubes. [Lean checks both refutations](equivalences/lean/Gibbs/Open3.lean). In two dimensions, robust clustering still implies weak zero-freeness.
 
-**2. Local spectral gap ⇒ local MLSI?** Does the implication hold if the spectral gap is assumed uniformly across *every* open subcube?
-
-$$
-\inf_{S\in\mathcal{F}^{\square}}\lambda_S \gt 0
-\quad\Longrightarrow\quad
-\inf_{S\in\mathcal{F}^{\square}}\alpha_S \gt 0.
-$$
-
-**Row 11 is settled.** In every dimension $d \ge 3$, a [noncommuting qubit family](equivalences/open-3/) has robust clustering on every open subcube, yet arbitrarily weak imaginary onsite fields produce partition-function zeros on the original cubes. This [refutes both the global and local implications](equivalences/lean/Gibbs/Open3.lean). In two dimensions, robust clustering still implies zero-freeness.
-
-**Start here:** [Definitions & conjectures, pp. 2 & 6](equivalences/gibbs-two-tables.pdf#page=6) · [Planar equivalence in Lean](equivalences/lean/Gibbs/Tables/Planar.lean) · [Collection 1 overview](equivalences/README.md) · [Submit an equivalence note](equivalences/notes/)
-
----
+[Definitions and proofs](equivalences/gibbs-two-tables-proofs.pdf) · [CKG reading guide](equivalences/ckg-gap-mlsi/output/reader.pdf) · [Submit an equivalence note](equivalences/notes/)
 
 ### Mixing times by model
 
-Let $T_N = t_{\mathrm{mix}}(1/4)$ be the worst-case trace-distance mixing time for $N = L^d$ spins under the exact CKG sampler ([sampler conventions](mixing-times/Mixing-by-model.pdf#page=2)). Three sets of questions remain open across concrete 2D and 3D lattice models:
+Let $T_N = t_{\mathrm{mix}}(1/4)$ be the worst-case trace-distance mixing time for $N = L^d$ spins under the exact CKG sampler ([sampler conventions](mixing-times/Mixing-by-model.pdf#page=2)). The [four verified laws](mixing-times/README.md#four-mixing-laws-checked-in-lean) include $T_N=\Theta(\log N)$ for unfrustrated planar Heisenberg exchange. The [planar paper](mixing-times/planar-gibbs/) gives an alternate analytical argument for review.
 
 #### Critical dynamics in 2D
-The [Shastry–Sutherland model](mixing-times/README.md#1-periodic-2d-models-with-thermal-transitions) here has strong diagonal dimers, $0 \lt J' \ll J$, and a field tuned to $h=J+J'$. For this model and the tuned four-spin chiral-tile model, the drafts establish polynomial mixing bounds at each model’s thermal critical point $\beta_c$. **Does the dynamical critical exponent $z$ exist, and what is its value for each model?**
+
+The [Shastry–Sutherland model](mixing-times/README.md#1-periodic-2d-models-with-thermal-transitions) here has strong diagonal dimers, $0 \lt J' \ll J$, and a field tuned to $h=J+J'$. For this model and the tuned four-spin chiral-tile model, the drafts propose polynomial mixing bounds at each model’s thermal critical point $\beta_c$. **Does the dynamical critical exponent $z$ exist, and what is its value for each model?**
 
 $$
 \begin{gathered}
@@ -90,9 +83,10 @@ z = \lim_{L\to\infty}\frac{\log T_{L^2}(\beta_c)}{\log L}.
 \end{gathered}
 $$
 
-Here $z$ measures growth with linear side length $L$. See the [lower bound](mixing-times/proofs/Critical-mixing/Static-critical-point.pdf) and [upper bound](mixing-times/proofs/Critical-mixing/Critical-mixing-by-squares.pdf).
+The exponent $z$ measures growth with linear side length $L$. See the [lower bound](mixing-times/proofs/Critical-mixing/Static-critical-point.pdf) and [upper bound](mixing-times/proofs/Critical-mixing/Critical-mixing-by-squares.pdf).
 
 #### Random Heisenberg exchange in 2D
+
 On the open $L\times L$ square, consider random exchange at a fixed, sufficiently low positive temperature.
 
 $$
@@ -107,14 +101,15 @@ $$
 
 | Exchange law on the open square | Proposed upper bound $B_N$ | Notes |
 | --- | --- | --- |
-| All nearest-neighbor bonds present, uniform $J_{xy} \in [-1,1]$ | $N^C$ | Implied by row 3 at $p=1$ |
-| All nearest-neighbor bonds present, fair $\pm 1$ signs | $\exp\left(C\sqrt{\log N}\right)$ | Discrete law; even a polynomial bound is open |
+| All nearest-neighbor bonds present, uniform $J_{xy} \in [-1,1]$ | $N^C$ | The stronger continuous-law target below implies this at $p=1$ |
+| All nearest-neighbor bonds present, fair $\pm 1$ signs | $\exp\left(C\sqrt{\log N}\right)$ | Even a polynomial bound is open |
 | [Four continuous bond-diluted laws](mixing-times/README.md#four-continuous-exchange-laws) above the covered interval, $p \gt p_c(G)+\delta_\beta(G)$ | $\exp\left(C\sqrt{\log N}\right)$ | Covers nearest-neighbor $[-1,1]$, face-diagonal $[-1,1]$ or $[0,1]$, and range-2 $[0,1]$ |
 
 Here $p$ is the [probability of retaining an allowed bond](mixing-times/README.md#what-p-means). See the [precise target inequalities](mixing-times/proofs/Source/sixopen.tex) and the [comparison between the two continuous-law targets](mixing-times/notes/compare-heisenberg-bounds.md).
 
 #### Isotropic Heisenberg exchange in 3D
-For random diluted 3D Heisenberg models, the upper bounds are drafted unconditionally, while the matching lower bounds currently assume an unproved [local chiral-order premise](mixing-times/dilution/source/live/premises.tex). **Can one prove that premise, or obtain the lower bounds below (with probability tending to one) without it?**
+
+For random diluted 3D Heisenberg models, the drafts give unconditional upper bounds. The matching lower bounds assume an unproved [local chiral-order premise](mixing-times/dilution/source/live/premises.tex). **Can one prove that premise, or obtain the lower bounds below (with probability tending to one) without it?**
 
 $$
 T_N \ge
@@ -124,57 +119,58 @@ N^c & \text{range-two columnar dilution}.
 \end{cases}
 $$
 
-**Start here:** [Full model table & assumptions](mixing-times/README.md#parameters-and-open-questions) · [Submit a mixing-time note](mixing-times/notes/)
+[Full model table and assumptions](mixing-times/README.md#parameters-and-open-questions) · [Submit a mixing-time note](mixing-times/notes/)
 
----
+### Entanglement across a thermal buffer
+
+Can the entanglement of formation $E_F$ and logarithmic negativity $E_N$ each satisfy the following bound for arbitrary connected interfaces in two or more dimensions, with $b\ge 1$?
+
+$$
+\max\lbrace E_F(A:C),E_N(A:C)\rbrace\le K a\sqrt b e^{-c r/b}.
+$$
+
+The [buffer studies](thermal-area-law/distant-entanglement/) give proposed bounds for chains, strips and several restricted geometries. The [parallel bridges supplement](thermal-area-law/distant-entanglement/output/pdf/formation-bridges.pdf) allows arbitrarily many chains between two slabs but requires the chains to be separate inside the buffer. The [local replacement estimate](thermal-area-law/distant-entanglement/output/pdf/formation-local.pdf) identifies a sufficient condition for formation. Establishing it in the general geometry remains open.
+
+A second question concerns [distillation](thermal-area-law/thermal-distillation/). Can local operations and classical communication achieve a matching lower bound up to logarithmic factors at every prescribed distance? The [collected drafts](thermal-area-law/distant-entanglement/output/pdf/thermal-entanglement.pdf) explain why examples for operations preserving positive partial transpose do not settle that question.
+
+[Manuscripts](thermal-area-law/distant-entanglement/README.md#manuscripts) · [Finite checks](thermal-area-law/distant-entanglement/checks/) · [Submit an area-law note](thermal-area-law/notes/)
 
 ### Are 2D Gibbs states short-range entangled?
 
-Fix a positive inverse temperature $\beta$, local site dimension $q$, interaction range $R$, and local interaction strength $J$ on an $L \times L$ square torus—with **no gap, symmetry, commutation, or clustering assumption**. **Can every 2D Gibbs state, including those of general noncommuting Hamiltonians, be approximated by a classical mixture of shallow local unitary circuits?**
+Fix the temperature, local dimension, interaction range and strength bound on an $L\times L$ square torus. Can every Gibbs state of such a Hamiltonian be approximated by a classical mixture of shallow unitary circuits, including for noncommuting interactions?
 
-Formally, let $D_\varepsilon(\rho)$ be the minimum depth of nearest-neighbor unitary circuits acting on the original spins from a product state (with unrestricted shared classical randomness, no ancillas, and no postselection) whose average output lies within global trace distance $\varepsilon$ of $\rho$. The [precise question](2d-gibbs/README.md#the-precise-question) asks whether there exist constants $K, k$ independent of $L$ and $H$ such that
+In the [circuit model](2d-gibbs/README.md#circuit-model-and-depth), each circuit starts from a product state and uses disjoint layers of one-site and nearest-neighbor two-site gates on the original spins. Shared classical randomness is unrestricted. Ancillas, postselection and final discards are excluded. Let $D_\varepsilon$ be the least maximum depth across branches for which the average output is within global trace distance $\varepsilon$ of the target. The question asks for constants $K,k$ independent of $L$ and $H$ such that
 
 $$
 \sup_H D_\varepsilon\bigl(\rho_{\beta,L}(H)\bigr)
 \le K\left[\log\left(\frac{L}{\varepsilon}\right)\right]^k.
 $$
 
-The [December 21 argument](2d-gibbs/thermal-sre/nearest-neighbor/) proposes a sublinear bound conditional on [two inputs](2d-gibbs/thermal-sre/nearest-neighbor/input.tex). The unconditional question remains open.
+- **Restricted cases.** The [earlier circuit draft](2d-gibbs/thermal-circuits.pdf) gives exact decompositions of size-independent depth for almost-commuting Hamiltonians and weak noncommuting perturbations of commuting Hamiltonians.
+- **Larger gates.** The [three-layer draft](2d-gibbs/thermal-sre/punctures/) allows arbitrary block unitaries of polylogarithmic diameter. Compiling each block into nearest-neighbor gates introduces a separate depth cost.
+- **Nearest-neighbor gates.** [Theorem 1](2d-gibbs/thermal-sre/nearest-neighbor/statement.tex#L40-L57) proposes $O(\log L/\log\log L)$ depth at fixed temperature and fixed error. It assumes a [finite positive decomposition](2d-gibbs/thermal-sre/nearest-neighbor/input.tex#L16) and a [weighted expansion of local changes](2d-gibbs/thermal-sre/nearest-neighbor/input.tex#L80). Both need independent verification. The precision range includes inverse-polynomial error and excludes $\varepsilon=e^{-cL^2}$.
 
-**What is known here.** Our [circuit draft](2d-gibbs/thermal-circuits.pdf#page=1) gives exact decompositions with depth independent of system size in two cases.
+The [temperature study](2d-gibbs/thermal-sre/temperature/) separates the cost of increasing accuracy from the initial temperature-dependent cost. The [negativity estimate](2d-gibbs/README.md#negativity-at-a-distance) controls distant regions. A global circuit construction also has to coordinate preparations across all regions in one ensemble.
 
-- Almost-commuting Hamiltonians
-- Weak noncommuting perturbations of commuting Hamiltonians
+[Earlier proof attempts](2d-gibbs/README.md#where-the-attempted-proofs-stopped) · [Lower-bound draft](2d-gibbs/thermal-sre/logarithmic-depth/output/pdf/lower.pdf) · [Submit a 2D Gibbs note](2d-gibbs/notes/)
 
-For general noncommuting Hamiltonians, [Theorem 108](2d-gibbs/noncommuting/thermalpt.tex) bounds [logarithmic negativity](2d-gibbs/README.md#what-logarithmic-negativity-measures) between any two regions $A, C$ at distance $r$, with no restriction on their shape:
+### Classical sampling from 2D Gibbs states
 
-$$
-\begin{gathered}
-E_N(A:C)=\ln\lVert\rho_{AC}^{\Gamma_C}\rVert_1,\\
-E_N(A:C)\le K e^{-c\sqrt r}
-\quad\text{for }r\ge K\log^2(2L).
-\end{gathered}
-$$
+Suppose a uniform quantum algorithm prepares the Gibbs state in time polynomial in the number of sites and $1/\varepsilon$. Can a classical algorithm sample the **entire outcome string** of a product measurement chosen in advance, to total variation error $\varepsilon$ in polynomial time?
 
-**Why the circuit question stays open.** Vanishing negativity between distant regions does not automatically produce a global shallow-circuit ensemble. In one attempted approach, measuring a thin spatial grid decouples the remaining regions into rectangles, leaving a correlated joint state on the unmeasured registers—**can that conditional state be prepared cheaply on average over the measurement outcomes?**
-
-**Start here:** [Where the proofs stopped](2d-gibbs/README.md#where-the-attempted-proofs-stopped) · [Negativity and its limits](2d-gibbs/README.md#negativity-at-a-distance) · [Submit a 2D Gibbs note](2d-gibbs/notes/)
-
----
+The [planar sampling note](2d-gibbs/planar-sampling/output/pdf/planar-sampling.pdf) also asks this question for qubits with a uniform positive CKG gap. Both versions remain open. The circuit bounds above allow arbitrary classical mixing probabilities, so they give no algorithm for drawing the circuit label.
 
 ## Publish research
 
-Anyone with a GitHub account can contribute **proofs, tables, research notes, and Lean proofs**. The steps below cover the [eligible files](CONTRIBUTING.md#eligible-files).
-
-1. Edit the research files in a collection, or add a Markdown note in its `notes/` folder.
+1. Choose a collection and cite the theorem, equation or table cell you address. Include the assumptions, evidence, remaining gaps and any AI assistance. The [note template](CONTRIBUTING.md#note-template) gives a short format.
 2. Open a pull request against `main` and mark it ready for review.
-3. As the author, post a new comment containing only `/merge`.
+3. For [eligible research files](CONTRIBUTING.md#eligible-files), the pull request author can post a new comment containing only `/merge`. Eligible Gibbs Lean edits also require the automated build and axiom audit to pass.
 
-Proofs, tables, and notes publish automatically after the file checks pass. Eligible Gibbs source edits also require the automated Gibbs build and axiom audit. Changes to the [mixing-time Lean project](mixing-times/lean/) use a regular maintainer pull request. A successful Lean check applies to the formal statements as written. Readers should also compare the hypotheses with the physical claim.
-
-See the [eligible files and checks](CONTRIBUTING.md#publish-research) and [research note template](CONTRIBUTING.md#note-template).
+Changes to the [mixing-time Lean project](mixing-times/lean/), the [area-law](thermal-area-law/joint/lean/) and [separability](thermal-area-law/thermal-separability/lean/) Lean projects, scripts and the repository homepage go through maintainer review. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full policy.
 
 ## Contribute a check
 
-- [Open a discussion](https://github.com/xiaotai-yang/open-math-physics/discussions) to share a quick calculation or idea.
-- [Open an issue](https://github.com/xiaotai-yang/open-math-physics/issues/new/choose) to report a gap. Cite the table cell, model, theorem, or equation.
+- [Open a discussion](https://github.com/xiaotai-yang/open-math-physics/discussions) to share a calculation or a proposed approach.
+- [Open an issue](https://github.com/xiaotai-yang/open-math-physics/issues/new/choose) to report a gap. Give the exact step, the assumptions it uses and a reproducible example if available.
+
+OpenAI Codex assisted with derivations, manuscript preparation, programming and verification.
