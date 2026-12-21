@@ -11,7 +11,7 @@ This collection investigates **how much mutual information and entanglement can 
 
 - [Area laws and the global Markov property](joint/) gives the information bounds, their hypotheses and Lean entry points.
 - [Thermal separability](thermal-separability/) gives a trace-norm approximation preserving both marginals. See also the [short analytical proof](boundary/) and [earlier separation examples](thermal-separation/).
-- [Entanglement across a thermal buffer](distant-entanglement/) collects 26 studies and an additional formation estimate. The earlier [formation](thermal-formation/output/pdf/formation.pdf), [prefactor](thermal-prefactor/output/pdf/prefactor.pdf) and [distillation](thermal-distillation/) notes supply intermediate arguments.
+- [Entanglement across a thermal buffer](distant-entanglement/) collects 26 studies and two formation supplements. The earlier [formation](thermal-formation/output/pdf/formation.pdf), [prefactor](thermal-prefactor/output/pdf/prefactor.pdf) and [distillation](thermal-distillation/) notes supply intermediate arguments.
 
 ---
 

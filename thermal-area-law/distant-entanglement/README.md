@@ -2,6 +2,12 @@
 
 Research drafts for independent review. The [reading copy](output/pdf/thermal-entanglement.pdf) has a five-page guide, a linked contents page and individual chapter bookmarks. The [manuscripts](tex/) and [checks](checks/) accompany the volume. The additional [formation estimate](output/pdf/formation-local.pdf) ([source](tex/formation-local.tex)) gives a finite-dimensional criterion. Its thermal application at a connected interface remains open.
 
+### Parallel thermal bridges
+
+The [supplement](output/pdf/formation-bridges.pdf) ([source](tex/formation-bridges.tex)) treats two full slabs joined by separate nearest-neighbor chains in the intervening layers. The proposed formation bound allows arbitrarily many chains under the stated distance and coupling assumptions. The unrestricted connected-interface problem remains open.
+
+From this directory, run pdfLaTeX three times on `tex/formation-bridges.tex` and run `python3 -B checks/formation_bridges.py` with NumPy and SciPy. The [finite checks](checks/formation_bridges.txt) test the change of variables, port contractions and coupled inputs. This supplement and the local replacement note are separate from the combined volume.
+
 ## Scope of the results
 
 Let $a=\min(|\partial A|,|\partial C|)$, $b=\beta J\ge1$, $r=\operatorname{dist}(A,C)$, with fixed site dimension, range, spatial dimension and incident strength bound $J$. Logs and rates are in nats.
