@@ -1,0 +1,204 @@
+\section{Controls on a square}\label{sec:controls}
+We use two features of the time and space estimates.
+The number of discrete records needed in one
+decoding is at most $E D^{O(1)}$. This fits in
+a small part of the array. The local thermal data
+need not be copied into those records. Their
+continuous entries can be used as angles at
+the sites where they are needed.
+
+\begin{lemma}[Distributing sparse addresses]\label{lem:scatter}
+A coherent control list of at most $E D^{O(1)}$
+records, each of $D^{O(1)}$ bits, can be used
+to write bits at the indicated positions of
+a square array of side $O(E)$ and then erased
+reversibly. The depth is $O(E)$ and the space
+is $O(E^2)$, including the blank space and
+the target. Repeated addresses can use the
+first, last, maximum or sum modulo two of
+the indicated values. The list can be computed
+in $D^{O(1)}$ parallel Boolean and sorting
+rounds as in Lemma 2 of~\cite{near}, with
+discrete tables of $E D^{O(1)}$ entries.
+\end{lemma}
+\begin{proof}
+Put the decoder in a square of side
+$b=\lceil E^{3/4}\rceil$ up to constant
+factors. With the stated bounds its history
+uses $E D^{O(1)}$ spins, less than $b^2$
+for sufficiently large $E$. Every fixed
+interstage permutation in that square costs
+$O(b)$ depth by the row, column and row
+routing of~\cite{near}. The computation
+therefore costs $bD^{O(1)}=o(E)$.
+
+Partition the larger area into tiles of side
+comparable to $b$. Pad to a power of two in
+each direction. Distribute a copy of the
+\emph{whole} discrete address list to each
+tile. At each doubling from a square of $k$
+by $k$ tiles make three copies in the local
+spare area by bit additions. Send them to
+the other three quadrants by a fixed permutation
+of the square of side $O(k b)$. The per-tile
+space requirement remains $E D^{O(1)}$
+for the copies and original. The sum of the
+depths over the doublings is $O(E)$.
+
+In each tile keep the local addresses and sort
+by position and original index. Use a segmented
+prefix to implement the specified convention
+for repeats. Fill the target bits a page at
+a time. A page enumerates $b^2/D^p$ local
+positions, for a sufficiently large fixed $p$.
+Combine those positions with the list and
+use sorting and a prefix to return one bit
+to each of them. Copy it into place and erase
+the page computation. The sorting histories,
+including all keys and exchange bits, fit in
+$O(b^2)$ sites. There are $D^{O(1)}$ pages,
+each using depth $bD^{O(1)}$. All tiles operate
+simultaneously. Return the copied lists by
+reversing the distribution. Every step uses
+reversible operations on basis bits, so the
+identity holds coherently.
+\end{proof}
+
+\begin{lemma}[Row and column instructions]\label{lem:wave}
+There is a depth-$O(E)$ implementation for
+$O(E)$ ordered instructions on a square
+of side $O(E)$ if the following conditions hold.
+\begin{enumerate}
+\item In an instruction, a fixed number of bits
+can be assigned to each row and each column,
+and a fixed number globally. At each site the
+operation, with bounded neighborhood and a
+fixed number of local layers, is specified by
+the row, column and global bits, its position
+and the scheduled instruction time. The menu
+of actions at a given position and scheduled
+time has bounded size.
+\item All nonconstant row and column bits,
+relative to a default for the instruction,
+can be specified by $E D^{O(1)}$ address records
+over all times, or by that many intervals in
+the control arrays. Global bits need
+$O(E)$ records. The decoding is as in
+Lemma~\ref{lem:scatter}.
+\end{enumerate}
+The registers used, including those for producing
+and returning the control streams, fit in
+a square of side $O(E)$.
+\end{lemma}
+\begin{proof}
+At a data site $(i,j)$ let the horizontal
+record of logical time $t$ arrive from the
+left and the vertical one from the top,
+both at time
+\begin{equation}\label{eq:delay}
+                           c_0 t+i+j .
+\end{equation}
+The coordinates start at zero. At the input
+ends start the horizontal record at time
+$c_0t+i$ and the vertical record at time
+$c_0t+j$. Arrays to the left and above the
+data store the resulting queues. Moving them
+one site per unit of time realizes~\eqref{eq:delay}.
+Use additional arrays to collect them to the
+right and below. There are only a fixed
+number of tracks. Alternating buffers and
+swaps suffice for movement. At the crossing
+of two tracks the registers remain separate.
+Use local copies of a global bit, generated
+by filling an entire control column or row
+of the corresponding input array.
+
+The sparse records are placed by
+Lemma~\ref{lem:scatter}. Intervals are specified
+by their two end changes using a separate
+bit if necessary. Parallel line prefixes
+in depth $O(E)$ fill the requested arrays.
+The time offsets in~\eqref{eq:delay} can
+also be arranged by fixed permutations.
+A constant-factor enlargement of the data
+grid provides the needed registers adjacent
+to the data.
+
+In one time unit keep the two tracks still
+for a fixed number of elementary layers.
+Use the specified local gate and a fixed
+coloring for any routing or local temporary
+copies that would otherwise overlap. Use
+$c_0$ greater than the largest change in
+$i+j$ between centers of operations sharing
+any data or scratch. Operations of different
+instructions sharing a register now have
+their intended order. Within a parallel
+instruction split any successive noncommuting
+local layers into different logical times.
+Different arrival times at disjoint gates
+do not change the operator. Reverse the
+control motions, preparation of line prefixes
+and address computations without the data
+operations. This proves the claimed coherent
+action and costs.
+\end{proof}
+
+For example, a gate at a single address has
+one marked row and column. A product of
+arbitrary tensor Weyl matrices on an $r$ by
+$r$ rectangle can be specified using $O(r)$
+instructions and $O(r^2)$ records by addressing
+one row in each instruction. For a scalar
+factor indexed by a pair of integers in
+$[0,C E]$, place its table on a square of
+side $O(E)$, one entry per site. Apply its
+phase at the selected row and column using
+a single sign bit to choose between the two
+phases whose average is the factor, as in
+Section 2 of~\cite{near}. The sign bit is
+included in the control records. A table
+of length $O(E)$ uses one row. No entry
+of such an angle table is a Boolean input
+to the decoder.
+
+\subsection{Variable choices of local gates}
+At a given logical time, the action at a site
+can use only a bounded number of controls.
+We explain how to choose among a larger set
+with a charge depending on the choice made.
+Index the possible menus by pairs $(T,a)$,
+where $T\ge1$ and the number of $a$ at $T$
+is at most $C(1+T)^p$. A menu means a fixed
+choice of local tables, including all locations.
+Retain also a bounded set of unrestricted
+types for ordinary instructions. For each
+special menu choose a modulus $M_T$ a power
+of two of order $C'(1+T)^{p+2}$, with
+$C'$ sufficiently large. There are disjoint
+residue classes, one for each such menu,
+including separate classes of bounded modulus
+for the ordinary types. Indeed the sum of
+the reciprocals of the requested moduli
+is below one. Assign residues in increasing
+order of modulus. The residues already used
+occupy the corresponding fraction of each
+larger modulus, so a free one remains.
+
+Emit an instruction at its next available
+residue and pad with idle times. This takes
+at most $M_T$ steps when that menu is needed.
+The sites use the fixed table for the logical
+time in~\eqref{eq:delay}. There is no query
+to a remote clock. To compute these times
+in parallel, suppose as below that the largest
+$M_T$ is $D^{O(1)}$. A single waiting rule
+maps the current residue modulo the largest
+modulus to a new residue and an integer time
+increment. Store the whole map in $D^{O(1)}$
+bits. Compose these maps with addition of
+increments by a parallel prefix. This is an
+allowed computation in Lemma~\ref{lem:scatter}.
+In the applications the total elapsed time,
+including padding, is $O(E)$ for every
+retained term.

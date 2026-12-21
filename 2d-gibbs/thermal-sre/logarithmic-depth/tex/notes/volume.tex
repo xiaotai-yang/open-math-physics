@@ -1,0 +1,190 @@
+\section{A change of many constraints at once}
+\label{sec:volume}
+This section is independent of the thermal series.
+It treats a possible way to reduce the cost of
+the repeated short tests. A global inverse block
+for many disjoint changes usually loses its scale
+exponentially in their number. We instead allow
+a different sublist of checks depending on
+which local blocks passed.
+
+Let $q_i$ be operators on a tensor product, and
+$P_J$ the orthogonal projection onto the common
+kernel for indices $i\in J$. Take disjoint
+patches with invertible matrices $R_a$,
+$R=\prod_a R_a$, and
+\[
+       q_i'=R q_i R^{-1},\qquad
+     \Pi=\operatorname{proj}\bigcap_i\ker q_i',\qquad
+     \sum_i (q_i')^\dagg q_i'\succeq\Delta(\one-\Pi).
+\]
+Write $N_i$ for the patches meeting the support
+of $q_i$, and assume
+\[
+    \max_i |N_i|\le d,\qquad
+    \max_a|\{i:a\in N_i\}|\le h,\qquad
+    \|q_i'\|\le C_q .
+\]
+Suppose there are local isometries $V_a$ with
+a specified clean output component
+\[
+      \langle0|V_a=S_a=R_a^{-1}/b_a,\qquad
+      (\one-\eta\one)\preceq S_a^\dagg S_a
+                          \preceq\one ,\qquad d\eta\le1/2 .
+\]
+The rest of each output consists of the data
+and work with a nonzero work word. In particular
+$\eta=O(\delta)$ is possible for gates
+$\|R_a-\one\|\le\delta$ if the inverse blocks
+have scales $1+O(\delta)$. Put $V=\bigotimes_a V_a$,
+including identity outside the patches.
+
+Let $\sigma$ specify the successful patches,
+with orthogonal work projection $Q_\sigma$
+onto exactly that pattern of zero and nonzero
+words. Define
+\[
+         J_\sigma=\{i:N_i\subseteq\sigma\},\qquad
+         \mathbb P=\sum_\sigma Q_\sigma\otimes P_{J_\sigma}.
+\]
+The chosen projection tests all the old constraints
+whose incident patches were successful.
+
+\begin{theorem}[Simultaneous inverse blocks]\label{thm:many}
+Uniformly in the number of patches,
+\begin{equation}\label{eq:estimate}
+    \mathbb P V\Pi=V\Pi,\qquad
+    \|(\one-\Pi)V^\dagg\mathbb P\|^2
+                  \le \frac{2 C_q^2 d h\eta}{\Delta}.
+\end{equation}
+More generally, suppose $A_J$ is a contraction
+fixing $P_J$ on both sides, with
+$\|A_J-P_J\|\le\gamma$ for all the needed sublists.
+For a positive integer $m$ let
+\[
+              B=V^\dagg
+                 \left(\sum_\sigma Q_\sigma\otimes
+                                 A_{J_\sigma}^{\,m}\right)V .
+\]
+It is a contraction fixing $\Pi$ on both sides
+and satisfies
+\begin{equation}\label{eq:estimate2}
+         \|B-\Pi\|\le\gamma^m+
+                       \frac{2 C_q^2 d h\eta}{\Delta}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $S_N,V_N$ for products on a set $N$ of
+patches and $V_{\bar N}$ on the others. When
+all patches of $N_i$ succeeded, the selected
+part there is $S_{N_i}$. Since
+$q_i S_{N_i}= S_{N_i}q_i'$, a vector in the
+new common kernel obeys the old $i$ check in
+this component. This proves the first assertion.
+The statements involving $A_J$ follow on the
+common subspace for the same reason and also
+hold for the adjoints.
+
+We prove the angle estimate. For $N=N_i$
+consider the difference on those patches and
+the other data of the support of $q_i$,
+\begin{align}
+  Z_i&=q_i' V_N^\dagg-S_N^{-1}q_i\langle0_N| \nonumber\\
+     &=q_i'\big(V_N^\dagg-S_N^{-1}\langle0_N|\big).
+                                                       \label{eq:Zi}
+\end{align}
+Here $\langle0_N|$ acts just on the work.
+The difference vanishes on $\operatorname{ran}V_N$.
+There is an exact norm computation. On writing
+$D_N=V_N^\dagg-S_N^{-1}\langle0_N|$,
+\[
+          D_ND_N^\dagg=S_N^{-1}S_N^{-\dagg}-\one,
+          \qquad
+          \|D_N\|^2\le(1-\eta)^{-|N|}-1\le2d\eta .
+\]
+For the last step use $(1-\eta)^d\ge1-d\eta$.
+If $N$ is empty the difference is zero.
+
+For $y\in\operatorname{ran}\mathbb P$ the
+second term of~\eqref{eq:Zi} kills $y$.
+Indeed whenever the indicated zero word is
+present the $i$ check is included. Write
+$K_a=V_a V_a^\dagg$ and $K_N=\prod_{a\in N}K_a$.
+The far factors $V_{\bar N}^\dagg$ commute with
+the local operations and see only their image
+components. It follows that
+\[
+   \|q_i' V^\dagg y\|^2
+       \le 2 C_q^2 d\eta\,
+             \|(\one-K_{N_i}) K_{\overline{N_i}}\,y\|^2 .
+\]
+All the $K_a$ commute. On their joint sectors
+the sum of the displayed local projections is
+at most $h$ times identity. To see this,
+let $F$ be the patches outside their image.
+A nonzero summand requires $\varnothing\ne F
+\subseteq N_i$. Fixing one member of $F$
+allows at most $h$ choices of $i$. If $F$
+is empty every summand vanishes. Thus the gap
+bound gives
+\[
+     \Delta\|(\one-\Pi)V^\dagg y\|^2
+      \le\sum_i\|q_i' V^\dagg y\|^2
+      \le2 C_q^2 d h\eta\,\|y\|^2 .
+\]
+This proves~\eqref{eq:estimate}.
+
+Finally $V^\dagg\mathbb P V$ fixes $\Pi$,
+and its norm on the complement is the square
+of the angle norm in~\eqref{eq:estimate}.
+Replacing each sublist projector in the
+orthogonal direct sum by $A_J^m$ costs at
+most $\gamma^m$, because
+$A_J^m-P_J=(A_J-P_J)^m$. Compression by the
+isometry does not increase the error.
+\end{proof}
+
+\key{Size of the improvement.}
+For the successive weak gates in the present
+problem the patch diameter is $O(r)$, the
+previous row radius is at most $O(R_b+r)$,
+and one can take $d\le C_b$, $h\le C_b(1+r)^2$.
+The gap has a fixed lower bound for every
+sublist. For short shear products
+$\eta\le C e^{-c r\log(2+r)}$.
+Thus the extra contraction error in one such
+layer is still $e^{-c' r\log(2+r)}$ for large
+fixed starting length, even on an arbitrarily
+large square. This avoids the estimate obtained
+by asking that \emph{every} inverse block succeed
+simultaneously in the original word.
+
+\key{Cost that remains.}
+The isometries and the old test must be implemented
+coherently, with the correct omission of checks
+and eventual return of the work. If all of the
+inverse operations are implemented at scales
+up to $s_*$ by a nested sequence, the duration
+of a single contraction need not be bounded.
+For example, at a layer with extra term of order
+$e^{-c r\log r}$, taking more powers of the
+previous contraction in~\eqref{eq:estimate2}
+can reduce the first term but leaves the second
+bound unchanged. Even an implementation costing
+$O(r)$ per such layer would lead by direct
+separate accounting to the sum of $1/\log r$
+over geometric scales. That sum is unbounded.
+A nested construction can also require simultaneous
+work at many levels. This is a limitation of that
+accounting, with no inference of a circuit lower
+bound from it.
+
+\key{Scope of the results.}
+Theorem~\ref{thm:select} removes the selection
+overhead on the remaining thermal words.
+Theorem~\ref{thm:many} is an estimate for the
+subspaces tested in the short part.
+The near-logarithmic preparation in~\cite{near}
+uses the explicit short sweeps there, whose
+cost is polynomial in $\log E$.
+Neither result here eliminates that whole cost.

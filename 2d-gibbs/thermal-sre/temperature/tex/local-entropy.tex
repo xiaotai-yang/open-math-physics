@@ -1,0 +1,631 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Local relative entropy at an end of the overlap}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Local entropy at the opening}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Local relative entropy at an end\\[4pt]of the overlap\par}
+\medskip
+\noindent
+To reduce the cubic exponent, the first comparison
+needs a less expensive way to reconcile two
+overlaps. We show that a change concentrated
+on a small part of a Gibbs marginal costs
+little relative entropy, independently of the
+rest of the boundary. We derive a test for
+the conditional free energy using this fact.
+There is one additional observable in that
+test. Controlling its variation would improve
+the preparation bound. We do not assume that
+the logarithm of a thermal marginal has a
+local expansion in operator norm.
+
+\section{A bound on a fixed marginal fiber}
+Let $\sigma=e^{-K}/\tr e^{-K}$ be a finite
+Gibbs density. Write its reduction on $S F$
+as $\omega$ and set
+\[
+         \theta=\frac{\one_S}{d_S}\otimes\omega_F,\qquad
+                  a=|S|,\quad d_S=q^a .
+\]
+On the sites meeting the neighborhoods used
+below, assume fixed site dimension and
+range, and incident norm sum at most
+$b=\beta J$, with $\Delta=1+b$. We use
+$t(X,Y)=\frac12\|X-Y\|_1$ and write
+$D$ for relative entropy. The Hamiltonian
+may be noncommuting. We first give the
+ordinary version in which the local bounds
+hold on the entire system.
+
+\begin{theorem}\label{thm:local}
+For any density $X$ on $S F$ satisfying
+$X_F=\omega_F$, let $\delta=t(X,\omega)$.
+For $0<\delta\le1$,
+\begin{equation}\label{eq:local}
+             D(X\Vert\omega)\le
+                   C\Delta\,\delta
+                 \big(a+\log(2/\delta)\big).
+\end{equation}
+The dimension of $F$ and the size of
+the traced-out system do not enter.
+At $\delta=0$ the right side is read as
+zero.
+\end{theorem}
+
+This differs from bounding $D(X\Vert\omega)$
+by an inverse smallest eigenvalue of the entire
+marginal. The premise fixes the reduced
+density off $S$ but places no restriction on
+the correlations of $S$ with the rest. We
+will need this distinction for a long strip.
+
+\subsection{The two reference matrices}
+For $0<r\le1$ we use the Petz quantity
+$Q_r(\alpha,\gamma)=\tr\alpha^{1+r}\gamma^{-r}$.
+It is nonincreasing under a partial trace
+by data processing for the Petz divergence
+of order $1+r$. We include the argument
+needed here. For faithful densities set
+$\mathcal D=L_\gamma R_{\alpha^{-1}}$
+on Hilbert--Schmidt space, where $L,R$
+are left and right multiplication.
+For the reduced densities $\alpha',\gamma'$
+use the isometry
+\[
+          V Y=(Y(\alpha')^{-1/2}\otimes\one)
+                                                 \alpha^{1/2}.
+\]
+Then $V\sqrt{\alpha'}=\sqrt\alpha$
+and $V^\dagg\mathcal D V=L_{\gamma'}
+R_{(\alpha')^{-1}}$ by partial trace.
+The function $x^{-r}$ is operator convex
+for this range by the positive resolvent
+integral, including the inverse at $r=1$.
+Apply compression to $x^{-r}$ and test
+against $\sqrt{\alpha'}$. The expectation
+for the original pair is precisely $Q_r$.
+This proves the required monotonicity.
+Joint convexity for mixtures with common
+weights follows by first adding a classical
+flag and then tracing it out.
+
+\begin{lemma}\label{lem:moment}
+For $r=c/\Delta$ with a sufficiently small
+fixed $c>0$,
+\[
+                   \log Q_r(\theta,\omega)\le C a .
+\]
+\end{lemma}
+\begin{proof}
+Take a unitary $U$ supported on $S$. If
+every term touches at most $k$ sites,
+iterated commutators give
+\[
+     \|\operatorname{ad}_K^j U\|
+          \le (2 b)^j\prod_{\nu=0}^{j-1}(a+k\nu).
+\]
+Indeed in each word one more commutator
+requires an interaction meeting its
+current support, which has at most
+$a+k\nu$ sites. Thus for $2k b |t|\le1/2$,
+\[
+      \|e^{tK}U e^{-tK}\|
+           \le (1-2 k b|t|)^{-a/k}\le e^{C a}
+\]
+by the binomial series. The case $S$
+empty is immediate. Consequently
+\[
+ \tr (U\sigma U^\dagg)^{1+r}\sigma^{-r}
+      =\|\sigma^{-r/2} U\sigma^{r/2}
+                                     \sigma^{1/2}\|_2^2
+                    \le e^{C' a}.
+\]
+Take the partial trace and twirl on $S$
+using the product shift and clock basis.
+The two monotonicities above give the
+result.
+\end{proof}
+
+\subsection{Jordan parts and weighted logarithms}
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Write $X-\omega=\delta(Y_+-Y_-)$ for
+the two normalized Jordan parts. Each
+of $X,\omega$ is bounded in order by
+$d_S^2\theta$ by pinching in a basis of
+$S$ and using the common $F$ marginal.
+It follows that
+\begin{equation}\label{eq:jordan}
+       \tr Y_\pm^2\theta^{-1}
+         \le \frac{\tr(X-\omega)^2\theta^{-1}}
+                        {\delta^2}
+         \le 4d_S^2/\delta^2 .
+\end{equation}
+Here the squares of the positive and
+negative parts sum to the square, and
+$(X-\omega)^2\preceq2X^2+2\omega^2$.
+For instance
+$\tr X^2\theta^{-1}\le d_S^2\tr X$
+by interchanging the two Gram matrices.
+No inequality claiming that a positive
+part is order bounded by $X$ has been used.
+Jensen's scalar inequality on the two
+eigenbases gives
+\[
+    D(Y_\pm\Vert\theta)\le
+           \log\tr Y_\pm^2\theta^{-1}
+                 \le C(a+\log(2/\delta)).
+\]
+For any density $Y$, the variational
+principle and Golden--Thompson give
+\begin{align*}
+ r\tr Y(\log\theta-\log\omega)
+   &\le D(Y\Vert\theta)
+         +\log\tr\exp((1+r)\log\theta-r\log\omega)\\
+   &\le D(Y\Vert\theta)+\log Q_r(\theta,\omega).
+\end{align*}
+The same expectation without the factor
+$r$ is bounded below by $-D(Y\Vert\theta)$
+by positivity of $D(Y\Vert\omega)$.
+With Lemma~\ref{lem:moment} these estimates
+on the two Jordan parts imply
+\[
+    |\tr(X-\omega)(\log\theta-\log\omega)|
+             \le C\Delta\,\delta(a+\log(2/\delta)).
+\]
+The term with $\log\theta$ vanishes.
+Since the $F$ marginal is unchanged,
+$S(\omega)-S(X)$ is a conditional entropy
+difference bounded in absolute value
+by $2\delta\log d_S+
+(1+\delta)\HH(\delta/(1+\delta))$.
+This follows by adding the respective
+opposite Jordan parts to the two states,
+dividing by $1+\delta$ and using the
+entropy cost of mixing. This proves
+\eqref{eq:local}.
+\end{proof}
+
+\section{Remote terms and finite moments}
+For the first disk the actual Gibbs state
+may contain arbitrary terms outside an
+ordinary neighborhood of the changed sites.
+We need not take a nonzero complex time of
+that full Hamiltonian. The following statement
+will suffice. All constants are uniform in the
+remote terms subject to the displayed bounds.
+
+\begin{proposition}\label{prop:remote}
+Assume $\|\log\omega\|\le M$, with $M\ge2$.
+Take $0<\xi\le1/4$ and a sufficiently large
+integer
+\[
+              j=\lceil C(a+\log(M/\xi))\rceil .
+\]
+It suffices for the ordinary hypotheses in
+Theorem~\ref{thm:local} to hold on the
+$2jR_0$ neighborhood of $S$, with arbitrary
+terms completely outside it, to obtain
+\begin{align}
+ D(X\Vert\omega)
+    &\le C\Delta\,\delta(a+\log(M/\xi))
+            +C\delta\log(2/\delta)+\xi ,\nonumber\\
+ |\tr (X-\omega)\log\omega|
+    &\le C\Delta\,\delta(a+\log(M/\xi))+\xi .
+                                                  \label{eq:remote}
+\end{align}
+Here again $X_F=\omega_F$.
+Moreover for some positive $E$ of trace at
+most $e^{-c j}$,
+\begin{equation}\label{eq:order}
+   \theta\preceq e^{C'\Delta j}\omega+E .
+\end{equation}
+We may increase the fixed constant in $j$.
+\end{proposition}
+\begin{proof}
+For $U$ supported on $S$, take a smooth
+compactly supported function $f$ on
+$[-2,2]$ equal to one on $[-1,1]$.
+Apply the filter
+\[
+              U_0=f(\operatorname{ad}_K/L)U,
+                              \qquad L=C_1\Delta j.
+\]
+Using the Fourier integral of
+$(1-f(x))x^{-j}$ applied to
+$L^{-j}\operatorname{ad}_K^j U$,
+one gets
+$\|U_0-U\|\le C(j+1)^2(C_2\Delta j/L)^j$.
+Indeed the Fourier $L^1$ norm is bounded by
+a constant times the sum of the $L^1$ norms
+of this function and its second derivative,
+by splitting the Fourier variable at one.
+These norms are $O((1+j)^2)$ for $j\ge2$.
+Real-time conjugation is isometric and all
+commutators through order $j$ use only
+the ordinary neighborhood. Increase $C_1$
+to get $e^{-c j}$ with a fixed rate and
+enough slack for constants.
+
+The same Fourier estimate for
+$e^{Lx/2}f(x)$ gives
+$\|\sigma^{-1/2}U_0\sigma^{1/2}\|
+\le e^{C_3 L}$. Hence
+$U_0\sigma U_0^\dagg\preceq e^{2C_3 L}\sigma$.
+Replace each twirling unitary by its
+filtered version and trace down to $S F$.
+The positive average is at most
+$e^{C_4\Delta j}\omega$ and within
+$e^{-c' j}$ of $\theta$ in trace norm.
+The positive part of its difference from
+$\theta$ in the direction of $\theta$
+gives~\eqref{eq:order}.
+
+Write $D_0=C_4\Delta j$ and put
+\[
+  R=\log(e^{D_0}\omega+E)-\log(e^{D_0}\omega).
+\]
+We have $R\succeq0$ and $\|R\|\le M+1$.
+Also $\tr e^{D_0}\omega R\le\tr E$ by the
+nonnegativity of relative entropy after
+normalizing the two arguments and using
+$\log(1+x)\le x$. Therefore
+\[
+        \tr\theta R^2
+                \le (M+1)(M+2)e^{-c' j}.
+\]
+Since $\log\theta-\log\omega\preceq
+D_0\one+R$ and
+$\log\theta-\log\omega\succeq-2\log d_S$
+by pinching, the Jordan parts can again be
+used. For either normalized part,
+Cauchy--Schwarz and~\eqref{eq:jordan} give
+\[
+       \delta\,\tr Y_\pm R\le
+                       2 d_S\sqrt{\tr\theta R^2}.
+\]
+Choosing $C$ in $j$ large gives the required
+additive error. Conditional entropy continuity
+as before proves~\eqref{eq:remote}.
+\end{proof}
+
+The reference in~\eqref{eq:remote} is the actual
+marginal before the modification. When applying it
+one must keep the reference and the unchanged
+part of the trial consistent.
+
+\section{A sufficient boundary estimate for smaller vacancies}
+We record a precise remaining test. Let the
+full partition be $U,J,T,W$ and write
+\[
+       K=K_A+K_C,\qquad
+       K_C=K_{JT}+K_{TW},\qquad A=UJ,\ C=JTW .
+\]
+The first part has support $A$.
+Terms in $K_C$ meeting $J$ have no
+support on $W$. Use the actual minus
+Gibbs state $\sigma$ of the first
+pressure comparison. Define a channel
+on $T$ by
+\[
+     R(X)=\sigma_{TW}^{1/2}
+        (\sigma_T^{-1/2}X\sigma_T^{-1/2}\otimes\one_W)
+                                               \sigma_{TW}^{1/2}
+\]
+and the Hermitian observable
+\begin{equation}\label{eq:observable}
+      L_T=\log\sigma_T-
+                    R^*(\log\sigma_{TW}+K_{TW}).
+\end{equation}
+Here $R^*$ is the trace adjoint. The
+definition is invariant up to a scalar
+under energy shifts.
+
+\begin{lemma}\label{lem:boundary}
+Suppose $D$ is any extension of the
+desired overlap marginal to $JT$. Then
+there exists a density $Y$ on $JTW$
+with $Y_J=D_J$ satisfying
+\begin{align}
+ S(Y)-\tr K_C Y
+   \ge {}& S(\sigma_C)-\tr K_C\sigma_C
+                  +I(J:W\mid T)_\sigma \nonumber\\
+       &+S(D)-S(\sigma_{JT})
+              -\tr K_{JT}(D-\sigma_{JT})\nonumber\\
+       &+\tr (D_T-\sigma_T)L_T
+                -\tr K_{JT}\big((Y_{JT})-D\big).
+                                              \label{eq:boundary}
+\end{align}
+In particular the last two terms combine
+into a single test of $D-\sigma_{JT}$:
+\begin{equation}\label{eq:response}
+     \mathcal L=\one_J\otimes L_T+ K_{JT}
+             -(\operatorname{id}_J\otimes R)^*(K_{JT}).
+\end{equation}
+In this expression an additional constant
+$-\tr K_{JT}[(\operatorname{id}_J\otimes R)
+(\sigma_{JT})-\sigma_C]$ must also be
+included. Operators are extended by identities
+inside the traces.
+\end{lemma}
+\begin{proof}
+Set $Y=(\operatorname{id}_J\otimes R)(D)$.
+It has the required overlap exactly.
+Apply relative entropy monotonicity to
+the reference $\one_J/d_J\otimes\sigma_T$,
+which is mapped to
+$\one_J/d_J\otimes\sigma_{TW}$. This gives
+\[
+        S(Y)\ge S(D)-\tr Y_{TW}\log\sigma_{TW}
+                                +\tr D_T\log\sigma_T .
+\]
+Subtract the energy and use
+$S(\sigma_{JT})+S(\sigma_{TW})-S(\sigma_T)
+=S(\sigma_C)+I(J:W\mid T)_\sigma$.
+Separating the initial value of the linear
+term proves~\eqref{eq:response}.
+\end{proof}
+
+In this calculation the reference contribution
+of the $K_{JT}$ test is small if the whole
+strip $T$ has thickness at least a large
+multiple of $\Delta\log m$, with $m$ the
+disk side. This follows from the global
+Markov estimate on $U J:T:W$ and the
+unrotated estimate of~\cite{K}. By data
+processing on the left end it applies also
+to $J:T:W$ after dropping $U$. The polynomial
+norm of $K_{JT}$ is then harmless. The same
+argument does not justify its use on $D$.
+
+\subsection{Quantitative form of the missing input}
+For a Hermitian observable $O$ and reference
+$\omega$ on $S F$ use
+\begin{equation}\label{eq:test}
+    \Gamma(O,\omega,S)
+       =\inf_{D_F=D_F^\dagg}
+        \sup_{\substack{Y\ \mathrm{density}\\
+                \tr Y^2\theta^{-1}\le 9d_S^2/\delta_0^2}}
+          |\tr Y(O-\one_S\otimes D_F)|,
+       \qquad\theta=\one_S/d_S\otimes\omega_F .
+\end{equation}
+The resolution $\delta_0$ is a chosen
+small inverse power of the temperature
+parameter $d$ below. The infimum allows
+a scalar and any term supported away
+from $S$. For $X_F=\omega_F$ and
+$t(X,\omega)\le\delta_0$ the bound
+\[
+       |\tr(X-\omega)O|\le
+                  2\delta_0\,\Gamma(O,\omega,S)
+\]
+follows by replacing $Y_\pm$ in the Jordan
+proof by the densities
+$(\delta/\delta_0)Y_\pm+
+(1-\delta/\delta_0)\theta$.
+Indeed the two-norm of each times
+$\theta^{-1/2}$ is at most
+$2d_S/\delta_0+1$. This is at most $3d_S/\delta_0$.
+
+The preceding estimates already control
+the initial logarithm in~\eqref{eq:observable}.
+More precisely for $O=\one_J\otimes\log\sigma_T$
+and $\omega=\sigma_{JT}$, take the $F$-only
+matrix to be $\log\theta_T$ on $T$ with
+identities on $J$. Here $\theta_T$ means
+the marginal of the reference from
+\eqref{eq:test}. It is constant on the
+changed $T$ sites. For each $Y$ in
+\eqref{eq:test}, monotonicity of the
+order-two Petz quantity bounds
+$\tr Y_T^2\theta_T^{-1}$ by the same
+right side as for $Y$. The argument with
+the positive logarithm difference in
+Proposition~\ref{prop:remote}, on $T$ alone,
+therefore gives
+\[
+       \Gamma(\one_J\otimes\log\sigma_T,
+               \sigma_{JT},S)
+        \le C\Delta(a+\log(M/\delta_0)),
+\]
+provided the local hypotheses hold
+through $C(a+\log(M/\delta_0))$ commutators.
+The bare energy on $JT$ has cost at most
+$C\Delta |S|$ after removing the terms off $S$.
+
+\begin{proposition}[Sufficient improvement]\label{prop:reduction}
+Use the first disk geometry of~\cite{FO}
+with $d=B\Delta$ and change the vacancy
+radius to
+\[
+             w=\lceil C_w\Delta(\log d)^2\rceil .
+\]
+Keep $O(d^{60})$ marked positions, and
+$u=\lceil s^{30}\exp(D\Delta w)\rceil$,
+$s=\lceil e^d\rceil$. At the first
+overlap use a complete inner strip $T$
+of width $d^{12}$, and use the available
+parts with angular distance at least
+$Z_0=C_0 d^{12}$ from a sector end as
+the additional $T_g$ in the trial.
+Let $S$ contain the cap portions of
+$J T$ of angular distance less than
+$2Z_0$ and all the missing pieces of $T$.
+Let $\omega=\sigma_{JT}$ as above.
+An increase by a fixed factor of the
+cap sizes allows for the chart constants.
+A sufficient further estimate for improving
+the cube in both bounds of~\cite{CB} to
+$O(\Delta^2\log^2(2+\Delta))$ in the exponent
+is the following, with $c_1,c_2$ fixed
+independently of the chosen power $p_1$:
+\begin{equation}\label{eq:need}
+     \Gamma\left((\operatorname{id}_J\otimes R)^*
+          \big(K_{JT}+K_{TW}+\one_J\otimes
+                                      \log\sigma_{TW}\big),
+                         \sigma_{JT}, S\right)
+            \le c_1 (d+\log(1/\delta_0))^{c_2},
+                   \qquad \delta_0=d^{-p_1}.
+\end{equation}
+It suffices to prove it at one sufficiently
+large fixed $p_1$ with polynomial slack.
+This is an additional hypothesis.
+\end{proposition}
+\begin{proof}
+We give the dependencies on $p_1$.
+The cap size $a$ is polynomial in $d$
+with a fixed exponent since $Z_0=O(d^{12})$
+and there are polynomially many ends.
+Keep the tapered aperture in the entropy
+trial of~\cite{FO}. Use a far cutoff
+$Z_0$ sufficiently large that $T_g$ is in
+the retained extension and the far
+measurement gaps are at least $c d^{12}$.
+This is possible since the width there is
+the smaller of $C_H s$ and a small
+fixed fraction of $w+z$ at angular distance
+$z$ from the end. Missing pieces are
+contained in the caps by construction.
+The high-accuracy calculations for the
+far part and the sweep in~\cite{FO} still
+apply with this adjustment. The near
+purification requirement is now any fixed
+inverse power of $d$, since
+$w/\Delta\gtrsim\log^2 d$ and
+$w/(\Delta\log d)\ge c C_w\log d$
+for the last sweep. The near-site
+log dimensions and $\log M$ are fixed
+polynomials in $d$, where $M$ can be
+a polynomial in the whole disk length
+bounding all log norms. The remote field
+and failed-candidate terms are far enough
+from the caps for Proposition~\ref{prop:remote}
+by the $s^6$ margins in~\cite{FO}.
+
+The entropy accounting in~\cite{BE},
+Theorem 3, before the extension of the
+inside supplies the outside trial and
+its extra marginal on $J T_g$. The
+mismatch can be made $d^{-p'}$ there
+and arbitrarily small inverse powers
+of the disk length on $F=(J T)\setminus S$.
+Indeed the sole continuity costs in
+that part of the transfer are the two
+log dimensions of the near and far parts,
+and the information sum is additive.
+Take the field cap for the bounded-penalty
+step sufficiently large as before.
+Complete the missing $T$ sites by Uhlmann
+extension. This gives $D$ with
+$D_J$ the desired overlap and error
+$O(d^{-p'/2})$ globally, retaining the
+far estimate. For use of~\eqref{eq:test}
+one can also change $D$ to have
+\emph{exact} $F$ marginal $\omega_F$
+by a second Uhlmann extension, paying
+a square root of the far error in
+trace distance. Use the changed matrix
+only for estimating expectations, with a
+polynomial-in-length norm bound on all
+observables. Use the unchanged $D$
+for the actual channel in Lemma~\ref{lem:boundary}.
+
+Take $p_1$ sufficiently large for
+\eqref{eq:need} times $2\delta_0$ to be
+small and then $p'$ sufficiently large
+for that $\delta_0$. Both entropy
+differences involving $JT$ or $J$ are
+bounded by continuity on the small cap
+and the high-accuracy far error.
+The same holds for the term
+$\tr K_{JT}(D-\sigma_{JT})$.
+The single initial logarithm was controlled
+above. With~\eqref{eq:need}, Lemma~\ref{lem:boundary}
+therefore gives the required inside trial
+at a small constant free-entropy cost.
+This use of the lemma keeps the overlap
+marginal exactly. Apply the consistent
+entropy estimate in the original geometry
+of the first disk. Its cost is small by
+the same clearance and site counts.
+This supplies its pressure inequality
+without the larger unfiltered recovery
+region in~\cite{BE}, Lemma 2.
+
+All the other scales of~\cite{CB} can
+stay fixed powers of the first disk side.
+The two kinds of ordinary radial lines
+at the ends still have the clearance
+of~\cite{PB}, since $w\ll d^8$ and
+the taper is unchanged. Finally
+$\log u=O(d+\Delta^2\log^2 d)$, proving
+the conditional improvement.
+\end{proof}
+
+\key{Remaining issue.}
+The relative entropy of the changed marginal
+is small by Theorem~\ref{thm:local} or
+Proposition~\ref{prop:remote}, including
+after a channel by data processing.
+This alone does not give~\eqref{eq:need}.
+The channel can change the old $T$ sites
+and their correlations with $J$. Only at
+the actual reference input does the
+Markov bound immediately control the
+corresponding energy error. Equating those
+two statements would lose the required
+uniformity.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{FO} Companion manuscript, \emph{A polynomial number
+of positions on the first disk} (2026).
+\bibitem{CB} Companion manuscript, \emph{Two stages of
+openings and a cubic temperature exponent} (2026).
+\bibitem{K} Companion manuscript, \emph{Global Markov
+estimates for a thermal square root} (2026).
+\bibitem{BE} Companion manuscript, \emph{Completing a strip
+with short endpoint gaps} (2026).
+\bibitem{PB} Companion manuscript, \emph{Entropy comparison
+through many strips with large interior terms} (2026).
+\end{thebibliography}
+\end{document}

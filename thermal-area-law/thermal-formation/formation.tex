@@ -1,0 +1,119 @@
+% Optional figure: run python3 collar.py before compiling this file.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.91in,bottom=.88in,left=.96in,right=.96in,headheight=22pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,graphicx,fancyhdr}
+\usepackage[hypertexnames=false,pdfauthor={},pdftitle={Entanglement of formation across a thermal buffer}]{hyperref}
+\definecolor{ink}{HTML}{183347}
+\definecolor{teal}{HTML}{00685F}
+\definecolor{blue}{HTML}{2C5485}
+\definecolor{muted}{HTML}{536674}
+\definecolor{ice}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}Quantum Gibbs states}
+\fancyhead[R]{\small\sffamily\color{muted}Entanglement of formation}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!38}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\small\sffamily\color{muted}Research note \enspace / \enspace Conditional on the thermal estimates in [1]}
+\fancyfoot[R]{\small\bfseries\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.0pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\heading}[1]{\par\medskip{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\step}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sep}{\mathrm{SEP}}
+\newcommand{\EF}{E_{\mathrm F}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\proofmark}{\hfill$\square$}
+\begin{document}\fontsize{10.8}{13.2}\selectfont
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+{\fontsize{21}{25}\selectfont\sffamily\bfseries\color{ink}Entanglement of formation\\[2pt]across a thermal buffer\par}
+\smallskip
+A separable mixture can preserve long-range order. How much pure-state entanglement is needed to reproduce the \emph{exact} state of the two ends? For a bipartite state $\omega_{XY}$ this average cost is
+\[
+ \EF(X:Y)_\omega=\inf_{\omega=\sum_i p_i\psi_i}\sum_i p_i S(\Tr_Y\psi_i),
+ \qquad \psi_i=\ket{v_i}\bra{v_i}.
+\]
+
+\heading{A consequence of three thermal estimates}
+Let $\rho=e^{-\beta H}/Z$ on a finite rectangular box in $\mathbb Z^D$, with local dimension at most $d$, finite interaction range $R$ and $\sup_x\sum_{Z\ni x}\norm{h_Z}\le J$. For disjoint nonempty regions $A,C$, set $r=\dist(A,C)$, $a=\min\{|\partial A|,|\partial C|\}$ and $b=\beta J$. Count crossing edges inside the box. Use natural logs and define $m(b)=\min\{b,\sqrt b\}$.
+
+\step{Conditional corollary.}Assume Theorem 4, Lemma 6 and Corollary 1 of [1], together with the high-temperature cutoff in its Appendix E. Then the following holds for $K,c>0$ depending only on $D,d,R$.
+\begin{center}
+\setlength{\fboxsep}{10pt}
+\colorbox{ice}{\makebox[\dimexpr\linewidth-2\fboxsep\relax]{$\displaystyle
+ \EF(A:C)_\rho\ \le\ K a\,m(b)\,
+ \min\left\{1,\ \sqrt a\,\left(\frac{b}{1+b}\right)^{cr}\right\} .
+$}}
+\end{center}
+At $b\ge1$ the decay length is $O(b)$. The exponential improves on the area bound once $r\gtrsim b\log(2a)$. Entanglement cost and relative entropy of entanglement inherit the bound since both are at most $\EF$. Removing the extra $\sqrt a$ remains open here.
+
+\heading{Converting trace distance into an entropy bound}
+For a state $\omega_{XY}$ let $\delta=\min_{\gamma\in\sep(X:Y)}\norm{\omega-\gamma}_1$ and $S_{1/2}(\sigma)=2\log\Tr\sqrt{\sigma}$. There is a $t\in[0,\min\{1,\delta\}]$ such that, writing $h_2$ for binary entropy,
+\begin{equation}\label{eq:lemma}
+ \EF(X:Y)_\omega\le h_2(t)+t\log(1/t)+t S_{1/2}(\omega_X).
+\end{equation}
+Terms at $t=0$ are defined by continuity. To prove this, take a pure ensemble $\{p_i,\psi_i\}$ of $\omega$ and set $\sigma_i=\Tr_Y\psi_i$, $t_i=1-\lambda_{\max}(\sigma_i)$. By the geometric entanglement identity [2], we can choose this ensemble with
+\[
+ t=\sum_i p_i t_i=1-\max_{\gamma\in\sep}\norm{\sqrt\omega\sqrt\gamma}_1^2
+ \le 1-(1-\delta/2)^2\le\delta .
+\]
+Indeed, the largest squared product overlap of $\psi_i$ is $\lambda_{\max}(\sigma_i)$. The first inequality is the fidelity bound in terms of trace distance.
+
+For a top unit eigenvector $u_i$ of $\sigma_i$, set $Q_i=\sigma_i-(1-t_i)\ket{u_i}\bra{u_i}$. This positive remainder has trace $t_i$. Then $Q=\sum_i p_iQ_i\le\omega_X$. Concavity gives
+\[
+ \EF\le\sum_i p_i S(\sigma_i)
+ =\sum_i p_i\big[h_2(t_i)+t_iS(Q_i/t_i)\big]
+ \le h_2(t)+t S(Q/t).
+\]
+Omit zero weights. Since $\Tr\sqrt Q\le\Tr\sqrt{\omega_X}$, using $S\le S_{1/2}$ on $Q/t$ gives \eqref{eq:lemma}.\proofmark
+
+\medskip\step{Limitation for logarithmic negativity.}Mix $\ket{00}\bra{00}$ with weight $1-1/n$ and a maximally entangled state of rank $n$ on orthogonal local subspaces with weight $1/n$. Then $\delta\le 2/n$ and $S_{1/2}(\omega_X)\le 2\log 2$, yet $\log\norm{\omega^{T_Y}}_1=\log(2-1/n)$. This example makes no Gibbs assumption.
+
+\newpage
+\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{9pt}\setlength{\belowdisplayskip}{9pt}
+{\fontsize{17.28}{22}\selectfont\sffamily\bfseries\color{ink}Recovering one end with its copy\par}
+\smallskip
+Take $b\ge1$ and label the ends so $|\partial A|=a$. Let $\tau$ be the pure state of $\ket{\sqrt\rho}=\sum_{ij}(\sqrt\rho)_{ij}\ket{i}\ket{\bar j}$ and put $X=A\bar A$. Discarding local systems cannot increase $\EF$. Corollary 1 of [1] gives the area bound
+\begin{equation}\label{eq:cap}
+ \EF(A:C)_\rho\le \EF(X:C)_\tau\le S(\tau_X)
+ \le S_{1/2}(\tau_X)\lesssim a\sqrt b.
+\end{equation}
+The constants in $\lesssim$ depend only on $D,d,R$. Rates $c$ may decrease. Equation \eqref{eq:cap} covers $r<4$ after adjusting the constants. We now use the same idea as the geometry argument in [1, Sec.~7.2].
+
+\step{A collar or a small end.}Set $L=\{x:1\le\dist(x,A)\le\lfloor r/2\rfloor\}$ and $F=\Lambda\setminus(A\cup L)$, so $C\subset F$. Either $|\partial L|\lesssim a^2$ or $\min\{|A|,|C|\}\le a^2$. To see this, let $s$ be the longest side and $w$ the number of lines parallel to it.
+If $w\le a$, every distance level outside $A$ lies in the union of at most $a$ spheres centered at its inner boundary sites. Each sphere meets each line at most twice. The outermost level thus has at most $2a^2$ sites, and the inner cut has $a$ edges.
+
+If $w>a$ and $s>a$, some line and some perpendicular slice are monochromatic for membership in $A$, since at most $a$ of each can contain a crossing edge. All monochromatic lines and slices share a color by intersection. The other color lies in at most $a$ lines and $a$ slices.
+
+If $s\le a$, choose two independent uniform sites and move from one to the other by replacing coordinates one at a time. Write $\partial_j A$ for the boundary edges in direction $j$. A change of color in direction $j$ requires hitting a mixed line, of probability at most $s|\partial_j A|/|\Lambda|$. Thus $2|A||A^c|/|\Lambda|\le sa$, which also implies the small-end claim.
+
+\IfFileExists{tmp/pdfs/collar.pdf}{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/collar.pdf}\par}{\[
+ \underbrace{A}_{\text{removed}}\quad
+ \underbrace{L}_{\text{recover }A\bar A}\quad F\setminus C\quad
+ \underbrace{C}_{\text{retained}}
+\]}
+\step{Bounded collar boundary.}Apply Lemma 6 of [1] with retained region $F$, buffer $L$ and emitted end $A$. Trace out the original purifying registers, $F\setminus C$ and the output collar. The isometry on $L$ induces a channel $\mathcal R:L\to X$ satisfying
+\[
+ \norm{\tau_{XC}-(\mathcal R\otimes\id_C)(\rho_{LC})}_1
+ \lesssim a^{1/4}e^{-c r/b}.
+\]
+Both $A:F$ and $L:C$ have distance at least $r/2$. The input $\rho_{LC}$ comes from the physical marginal $\rho_{LF}$ of the smaller purification. Theorem 4 of [1] on $L:C$ gives a separable approximation with error $O(a e^{-cr/b})$. The local channel preserves separability, so $\delta$ for $\tau_{XC}$ is at most $K a e^{-cr/b}$. Now \eqref{eq:lemma}, \eqref{eq:cap} and $h_2(t)+t\log(1/t)\lesssim\sqrt t$ give $\EF(A:C)_\rho\lesssim a^2\sqrt b\,e^{-c' r/b}$.
+
+\step{Small end.}Apply \eqref{eq:lemma} directly to $\rho_{AC}$, taking the smaller volume as the first party. Its R\'enyi entropy is at most $a^2\log d$, and Theorem 4 gives $\delta\lesssim\sqrt a\,e^{-c r/b}$. Thus in either case $\EF\lesssim a^{5/2}\sqrt b\,e^{-c' r/b}$. Take the minimum with \eqref{eq:cap} and use $\min(1,x)\le x^{1/3}$ to obtain the stated boundary power.
+
+\step{Temperature dependence.}For $b\ge1$ use $\log(1+1/b)\le1/b$. For $b\le b_0$ full separability gives zero. On $[b_0,1]$ use the $b=1$ result with incident bound $1/\beta$, then absorb $1/b_0$ and $\log(1+1/b_0)$ into the constants.\proofmark
+
+{\footnotesize\color{muted}
+[1] \emph{Optimal Scaling of Thermal Area Laws and Global Markov Property for Quantum Gibbs States}, integrated research draft, pp.~4, 19, 21--22 and Appendix E. The thermal inputs await independent review.\par
+[2] A. Streltsov, H. Kampermann and D. Bru\ss, \href{https://arxiv.org/abs/1006.3077}{\emph{Linking a distance measure of entanglement to its convex roof}}, Theorem 1.\par}
+\end{document}

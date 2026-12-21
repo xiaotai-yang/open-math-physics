@@ -1,0 +1,191 @@
+\section{Two information scales on the actual measured copy}
+\label{app:measurement}
+
+We assemble the measurement in Lemma~\ref{lem:arc}.
+Throughout, the only eventual POVM is on the specified
+copy of the memory. The other measurements in the proof
+define its input ensemble. We use the exact stationary
+emissions in Appendix~\ref{app:pair}. The receiver estimate
+of Appendix~\ref{app:receivers} is the reason two scales
+suffice for this step.
+
+\subsection{A choice using only the past}
+
+Suppose $R$ is any reference, the outputs are arranged
+chronologically in $n$ batches $V_1,\ldots,V_n$, and $x$
+is an optional initial classical record. Put
+$k=I(R:V_1\cdots V_n\mid x)$. For each batch in turn, given
+the previous outcomes and $x$, consider measuring it by a
+POVM attaining at least half the current $J(V_i\to R)$ of
+Appendix~\ref{app:receivers}. Pinsker gives at least
+$J(V_i\to R)^2/8$ information in mean at this step.
+All these outcomes together have information at most $k$
+given $x$ by data processing. Thus there is a fixed batch
+$V$ where, given $b=(x,\text{earlier outcomes})$, one has
+\[
+            \Expect_b J(V\to R)_b\le\sqrt{8k/n}.
+\]
+Perform only the earlier measurements. For any $n$ disjoint
+receivers $F_1,\ldots,F_n$ within this batch, the conditional
+information $I(R:F_1\cdots F_n\mid b)$ is at most $k$,
+by processing the complete list and the chain rule.
+The conditional version of Lemma~\ref{lem:receiverapp} gives
+\begin{equation}\label{eq:quietbatch}
+            \frac1n\sum_i\Expect_b P(\tau^b_{R F_i})
+                                          \le C\sqrt{k/n}.
+\end{equation}
+No measurement of the chosen batch is needed.
+
+\begin{lemma}[Chronological selection]\label{lem:earlier}
+Suppose the joint state of $R$ and $n^{18}$ chronological
+outputs $Y_i$ has the property that every consecutive group
+of outputs has log rank at most $2g$, with $4g\le n^{1/10}$.
+Then a fixed position $i$ and a measurement on outputs
+strictly before it give
+\[
+       \Expect_b\Def(R:Y_i)_{\tau^b}\le C n^{-1/3}.
+\]
+\end{lemma}
+\begin{proof}
+Divide into $n$ batches of $n^{17}$ outputs. Here $k\le4g$
+by the rank bound for the whole list. Choose the preceding
+record $b$ and a batch as in~\eqref{eq:quietbatch}. Put
+$m'=n^8$ and divide this batch into $n$ panels of length
+$(m')^2$. For a single panel the mutual information of the
+panel with $R b$ is at most $4g$. The chain rule on $m'$
+blocks of length $m'$ gives a block $D$ with
+$I(R b:D\mid F)\le4g/m'$ where $F$ is the prefix of the
+panel before the block. Similarly $I(F:D)\le4g$ gives a
+position $i$ within $D$ with $I(F:Y_i\mid G)\le4g/m'$,
+where $G$ is the prefix of $D$ before $i$. In particular
+\[
+          I(R b:G Y_i\mid F)\le4g/m',\qquad
+                      I(F:Y_i\mid G)\le4g/m'.
+\]
+These choices are fixed before observing $b$.
+The prefixes can be restricted to their supports, including
+when they are empty. Since $b$ arose earlier, the original
+rank bounds still hold after averaging over $b$.
+
+Apply~\eqref{eq:quietbatch} to the $n$ resulting first
+prefixes $F_j$. Use Lemma~\ref{lem:rotapp} at each panel with
+reference $R b$, reading just $b$, and with its $A,E,C$
+equal to $F,G,Y_i$. The extra cost is at most
+$C(8g/m')^{1/4}\sqrt{1+\log((1+2g)m'/(8g))}$, using
+$g\ge1$ without loss for large $n$. This and $C\sqrt{g/n}$
+are $O(n^{-1/3})$. Some fixed position thus has the desired
+mean defect using only earlier batches.
+\end{proof}
+
+\subsection{A protected part of the reference}
+
+Let $\Psi$ and the stationary pair have memory $Q$ and emitted
+system $\pair D$ as in Appendix~\ref{app:pair}. Use
+$G=1+\log\dim(QD)$. Suppose $R=aA\subset Q$ and $B\subset D$
+is any physical receiver. Take integers $p,f$ with
+\begin{equation}\label{eq:profilesizeapp}
+  p\ge2,\qquad p\le f^{1/10},\qquad 4G\le f^{1/10},
+  \qquad e_R\le p^{-100},\qquad e_A\le f^{-100},
+\end{equation}
+where the two errors refer to~\eqref{eq:pairerror}.
+We may increase $f$ subject to its stated error condition.
+Use a trivial label for the protected part if $A$ is empty.
+We will prove that one finite POVM on $\ov Q$ in $\Psi$ gives
+\begin{align}
+  \Expect_h P(\Psi^h_{R B})
+      &\le C\sqrt{(1+\log\dim a)/p}+C p^{-90},
+                                                    \label{eq:bothapp}\\
+  I(A:\pair D\mid h)&\le C G f^{-1/6}.             \label{eq:protected}
+\end{align}
+The size of the near part $a$ appears only through its
+log dimension divided by a repetition count.
+
+Start with the stationary input $\lambda$. Run $f^{18}$
+groups of $p^2$ exact cycles each. A consecutive group
+of any length has rank at most $(\dim Q)^2$ on its emitted
+systems. Indeed its isometry, with the input and output
+memory indices fixed, gives a single output vector per
+pair of indices. The span of these vectors supports that
+marginal regardless of the incoming extension and subsequent
+operations. Apply Lemma~\ref{lem:earlier} with $n=f$ to
+the $f^{18}$ groups, testing $A$ in the final memory.
+It gives a fixed group and a record $x$ strictly before it.
+Omitting all later cycles costs at most
+$2 f^{18}p^2 f^{-100}$ in trace norm on the tested state
+with that record, by the last-first replacement in
+Appendix~\ref{app:pair}. For subnormalized classical blocks,
+the mean product defect, or the mean centered score, changes
+by at most six times the trace norm change. This follows by
+first matching the traces and then the two marginals in
+each block. The surviving mean defect is at most $C f^{-1/3}$.
+
+Just before the selected group the conditioned memory states
+average to $\lambda$ exactly. Start $p^2$ cycles with that
+ensemble, keeping $x$. With $Y$ their joint emission list
+and $A$ in the final memory, continuity on $A$ yields
+\begin{equation}\label{eq:Aprotected}
+             I(A:Y\mid x)\le C G f^{-1/6}.
+\end{equation}
+Indeed compare with the recorded products of conditional
+marginals. Thus for the whole $R$ the information budget
+$k=I(R:Y\mid x)$ is at most
+$2\log\dim a+C G f^{-1/6}\le 2\log\dim a+C$.
+This is the step which removes the total patch dimension
+from the estimate at the shorter clearance.
+
+Split the $p^2$ cycles into $p$ batches of $p$ cycles.
+In a chosen batch take the physical $B$ of each odd emission
+$V$ as one receiver. Use~\eqref{eq:quietbatch} with $n=p$,
+giving a fixed odd emission and the prior record $h$ of $x$
+and earlier-batch results. The score on $R,B$ given $h$ is
+at most $C\sqrt{(1+\log\dim a)/p}$. For the same fixed
+position the information of $A$ with its entire emitted pair
+given $h$ is bounded by~\eqref{eq:Aprotected}: process the
+earlier outputs to their records and use the chain rule.
+At this point $R,A$ are both in the final memory.
+
+Stop just after this odd emission. The change in the first
+test costs $O(p^2 p^{-100})$ using~\eqref{eq:pairerror}
+on $R$. For the second test, repeat the comparison on $A$
+alone at trace cost $O(p^2 f^{-100})$, which costs at most
+$C G p f^{-50}$ in conditional information. These are two
+comparisons of the same specified marginal. The input
+ensemble for the selected odd emission still averages to
+$\lambda$, since $h$ only reads the past. Realize a
+decomposition $\lambda=\sum_h p_h\lambda^h$ by the effects
+$(p_h\lambda^{-1/2}\lambda^h\lambda^{-1/2})^{\mathsf T}$
+on the other half of its canonical purification, completed
+on the null space. They commute with the odd emission.
+By its definition this gives one measurement on $\ov Q$
+in $\Psi$ and proves~\eqref{eq:bothapp}--\eqref{eq:protected}.
+
+\subsection{Returning to the exterior of the arc}
+
+Use $Q=Q_0$, $R=R_0$ and $B=B_1$ in Lemma~\ref{lem:arc},
+with $A$ the part of $R$ at the longer clearance. Suppose
+the sum of the three information tests there is at most $v$.
+Apply Lemma~\ref{lem:rotapp} with reference $R\ov Q$, reading
+the just-constructed POVM on $\ov Q$, and with its $A,E,C$
+given by $B_1,B_2,B_3 Z$. The first two information tests
+and~\eqref{eq:bothapp} bound the recorded defect of $R:B_3$.
+By the last test use recovery~\cite{FR} from $B_3$ to
+$B_3\pair Z$ with trace error at most $C\sqrt v$ before
+measuring $\ov Q$. Such a channel preserves a product
+comparison. Restricting to $\pair Z$ gives
+\begin{align}
+   \Expect_h\Def(R:\pair Z)_{\Psi^h}
+   &\le d'=C\left[\sqrt{(1+\log\dim a)/p}+p^{-90}
+                    +v^{1/4}\sqrt{1+\log(G/v)}\right].
+                                                  \label{eq:farapp}
+\end{align}
+For $I(R:\pair Z\mid h)$ use~\eqref{eq:protected} on $A$.
+For $I(a:\pair Z\mid Ah)$ compare with the recorded products
+at trace cost $d'$, using conditional entropy continuity on $a$.
+Thus
+\begin{equation}\label{eq:steerfinal}
+       I(R:\pair Z\mid h)_\Psi
+             \le C(1+\log\dim a)\sqrt{d'}+C G f^{-1/6}.
+\end{equation}
+The exterior of $T$ is part of $\pair Z$. This supplies the
+measurement bound in Section~\ref{sec:detection} before
+the limit at singular inputs and the minimax step.

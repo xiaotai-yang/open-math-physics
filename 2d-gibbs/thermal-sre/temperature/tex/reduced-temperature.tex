@@ -1,0 +1,1230 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Reducing the temperature prefactors for two-dimensional Gibbs states}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Improved temperature prefactors}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Reducing the temperature prefactors for\\[4pt]two-dimensional Gibbs states\par}
+\medskip
+\noindent
+We propose a reduction by one exponential in each
+of two preparation costs for general finite-range
+Hamiltonians. The geometric radius in the first
+construction is now exponential in a polynomial
+of the inverse temperature. Arbitrary synthesis
+on those regions adds one more exponential.
+The argument uses global Markov on a physical
+Gibbs state, an entropy comparison with a completed
+strip, and propagation through many gaps between
+long boundary terms. This is a research draft
+for independent review. Its dependencies on the
+earlier project are stated explicitly.
+
+\section{Result}
+Let $H$ be a finite-range spin Hamiltonian on the
+$L$ by $L$ square torus with fixed site dimension
+$q$ and fixed interaction range. A bound on the
+sum of the norms of terms incident on any one
+site is denoted by $J$. Write
+\[
+       b=\beta J,\qquad \Delta=1+b,\qquad
+       E=\log(2L/\eps),\quad 0<\eps<1/2.
+\]
+Each branch starts in a pure product state on the
+original sites. Average the pure circuit outputs
+with arbitrary classical probabilities. The cost
+is a maximum over the branches, and the final
+error is global trace distance. Gates can depend
+on the data and the classical label. No efficient
+classical algorithm to find these labels is asserted.
+
+\begin{theorem}[Within the project construction]\label{thm:main}
+With the analytical inputs below, for arbitrary
+interactions in this class the normalized Gibbs
+state has error at most $\eps$ within the bounds
+\begin{align}
+ \text{gate diameter in a bounded number of layers}
+           &\le \exp(C\Delta^4)\,E,                     \label{eq:geo}\\
+ \text{nearest-neighbor unitary depth}
+           &\le \exp\!\big(\exp(C\Delta^4)\big)\,E
+                         \qquad (E\le\sqrt L).          \label{eq:nn}
+\end{align}
+The layer count in~\eqref{eq:geo} is numerical.
+The second estimate uses only one-site and
+nearest-neighbor two-site unitaries. No commutation
+condition, clustering condition or spectral gap
+for $H$ is imposed.
+\end{theorem}
+
+The comparison draft T~\cite{T} had bounds
+$\exp(\exp(C\Delta))E$ and
+$\exp(\exp(\exp(C\Delta)))E$ under the respective
+precision assumptions. In that proof $s=e^{B\Delta}$
+was needed for operator comparisons and a vacancy
+had radius proportional to $s$. Here we keep $s$
+but use openings of radius $O(\Delta^3)$, with
+a list cost $\exp(O(\Delta^4))$. The arithmetic
+does not give $\exp(O(\Delta))E$. Even at constant
+error a subexponential uniform temperature
+prefactor is excluded by the qubit example~\cite{Q}.
+
+\subsection{Inputs and scope}
+We use the following results, which are in the
+research archive. The indicated uses of previous
+drafts are hypotheses on those arguments. In
+particular this paper is not an independent
+verification of their circuit schedules.
+\begin{itemize}
+\item The orientation change of O~\cite{O}, Section 2,
+and the ordinary comparison of C~\cite{C} and T,
+Section 3.1. On the full lattice an exact starting
+amplitude of the form $V_s^\dagg S U_s$ is obtained
+from a regular $L=U_s^\dagg S\widehat V_s$ by
+left factors differing from identity by
+$e^{-c s\log s}$ in a bounded number of layers.
+The initial density is its left Gram after
+normalization. The starting gates use radii
+$O(s)$ and have the cut and local data properties
+recalled below.
+\item The detector argument of W~\cite{W}, Appendices
+C--F, and the entropy relaxation of Nishikawa and
+Kuwahara~\cite{NK}. The new calculations in
+K~\cite{K}, B~\cite{B}, R~\cite{R} and S~\cite{S}
+specify the uses of these inputs. We need only
+the single-vector detector in each pressure test.
+The new argument does not use the contraction
+on every input of a measured support or the
+multiplication of successive measured defects
+from W. The local polar estimate for an ordinary
+reference is used in B, Lemma 2.
+\item The exact positive expansion and the two-copy
+comparison in G~\cite{G}, Section 6, and the
+physical conversion of O, Sections 3--6.
+We change which family of exceptional components
+has the larger separation. The changes in the
+support and entropy estimates of O are given
+in Sections 5--6 below.
+\item The final geometric argument in C and T,
+Section 6.1. For~\eqref{eq:nn} only, we also
+use the circuit scheduling results of U~\cite{U}
+specified in Section 1 of~\cite{L}, with the
+temperature costs in T, Section 6. No separate
+assumption on the depth of a unitary ensemble
+of the starting density is made.
+\end{itemize}
+All intermediate pressure and order errors in
+the present argument are local and will be
+converted into \emph{exact} ensembles of weak
+invertible operations. None of them is summed
+over the $L$ by $L$ lattice at fixed accuracy.
+
+\section{Geometry and two families of thermal amplitudes}
+\subsection{Lengths}
+Choose the following lengths, allowing fixed
+constant factors and rounding.
+\begin{align}
+  s&=\lceil e^{B\Delta}\rceil,\qquad
+  w=\lceil C_w\Delta(\log s)^2\rceil,\qquad
+  u=\lceil s^{30}e^{D\Delta w}\rceil,\nonumber\\
+  B_0&=\lceil e^{C_0\Delta}\rceil,\qquad
+  m=\lceil B_0 s^{30}u\rceil,\qquad
+  R_d=m/B_0,\qquad r=R_d/2 .                          \label{eq:sizes}
+\end{align}
+$B_0$ pays for the entropy estimate of a pocket,
+as in T. In R use a fixed exponent allowance
+$d_0=40$ for the number of marks and use, for
+example, $a=20$ for the disk comparison. Fix
+$C_w,D$ for those estimates, then choose $B$
+sufficiently large. In particular
+\[
+   \log m=O(\Delta^4),\qquad
+   \log m\le s^{1/20},\qquad B_0\le s^{1/10}.
+\]
+All fixed powers of $m$ that occur below have
+logarithm $o(s)$, uniformly with the inequalities
+made strong by increasing $B$. Take the large
+lattice case first. The smaller sizes are handled
+in Section 7.
+
+Use a rectangular mesh with pitches from $m$ to
+$2m$ up to rounding to the ordinary base cells.
+A disk $D_v$ is a coordinate square of radius
+$R_d$ centered at each mesh junction. Its
+inner ring has radius $r$. Assign to each junction
+a distinct adjacent plaquette by taking the
+same relative corner, and reserve a square
+of radius $m/50$ inside this plaquette as its
+pocket. Another interior square remains free.
+These are the assignments of O at the new scale.
+
+\subsection{Widths in the strip along a mesh edge}
+On each side of the inner square mark positions
+spaced between $2u$ and $4u$, allowing a fixed
+factor at the corners. Include the planned
+crossings described next, subdividing between
+them. They are separated by much more than $u$.
+There are $O(s^{30})$ marks per disk. Use R's
+trial lists, with angular and radial displacement
+at successive candidates of order $s^6$. The total
+displacement of any mark is $o(u)$. For a retained
+assignment use the deformed ring through the
+selected vacancies. The replacement in R discards
+the center, allowing fields on the separate arcs.
+Any additional physical registers of the fields
+use sites of the discarded part in the indicated
+sectors. All untouched, omitted sites can be
+retained with zero Hamiltonian and independent
+normalized inputs. The ideal lines through the
+marks run radially in the ring chart for a
+distance at least $c u$, with the selected
+angular displacement held constant near the
+success. They then return to their planned
+positions within $O(u)$. At every earlier trial
+of that list the line remains at distance
+at least $c s^6$. For the intermediate lines
+used just as angular boundaries in S, the
+same displacement rule is available at
+\emph{every} mark.
+
+A corridor $X_e$ extends along a mesh edge
+between the two new inner boundaries. For a
+horizontal edge use longitudinal position $l$
+from a junction and transverse coordinate $y$.
+Its two long sides are near $y=\pm r/10$.
+Use the coordinates exchanged at a vertical
+edge. Near each inner square follow radial
+curves through the two designated marks as
+above, with the same transverse intercepts
+at the undeformed square. The corridor meets
+the ring on the central part of one side.
+One explicit choice before the small displacements
+is to multiply the transverse intercept by $l/r$
+for $|l-r|\le r/20$, interpolate to the
+undistorted intercept by $l=5r/4$ and then
+keep it constant. The chart and its inverse
+have uniformly bounded slopes, and the radial
+position of every selected crossing differs
+from $r$ by $o(u)$. The analogous curves
+for the different sides of a disk have disjoint
+enlargements even at their corners, since
+$|y|\le r/4$ there and the retained region
+has radial position at least $r-o(r)$.
+There is no connection through the discarded
+center.
+
+At each long side reserve two concentric
+bands for the physical transfer in S,
+Proposition 7. Use half-widths $s^8 u$ and
+$3s^8u$ for the inner and outer band in the
+intercept coordinate. Their end margins
+have room for any fixed number of intermediate
+lines separated by $100\lceil s^4\rceil$
+marks plus the enlarged end operations.
+These bands are small compared with $r$.
+Use further interior lines for the corridor
+pressure argument in Section 4. They can
+be placed in fixed subintervals of the
+transverse span, with at most $C\log m$
+levels. Even after allowing a large fixed
+number of auxiliary lines at each level,
+the separation available is of order
+$r/(C'\log m)\gg s^8u$. All required crossings
+are marked before the assignment. Away from
+the inner region round actual cutting lines
+to ordinary whole cells. A monotone stepped
+approximation gives the length-in-a-box
+bounds in S, and a bounded number of
+monotone pieces suffices here.
+
+\subsection{Which matrix is cut}
+Begin with the ordinary regular amplitude $L$ on
+the original lattice, in the orientation specified
+in Section 1. At a cut of whole initial cells it
+satisfies the exact identity
+\begin{equation}\label{eq:cut}
+        U_\partial L=(L_{\rm out}\otimes L_{\rm in})G .
+\end{equation}
+The initial roots are unchanged by the cut.
+The ratios of the two left and of the two right
+products use only the gates changed by the cut
+and their bounded cones. In particular $U_\partial$
+is unitary. The norms and inverse norms of $G$
+are at most $e^{C\Delta m}$ on a line of length
+$O(m)$.
+
+For a disk replacement use a different regular
+amplitude \emph{only deep inside} $D_v$. It is
+essential that no large arbitrary field cross
+a restored seam. Inside a square of radius
+$3r/2$, rounded to base cells, use large
+initial cells consisting of angular sectors.
+Include as sector boundaries the actual
+corridor sides and the edges of their two
+transfer bands, continuing these lines to
+the ordinary outer mesh of this square.
+One can include a fixed number of additional
+sector divisions to keep different sides
+in separate enlarged regions. Use a marked
+gap for each division. The angular regions
+are divided only along these prescribed lines,
+so each field is contained in a single cell.
+So are all failure terms. Use exact restricted
+Gibbs roots in these cells. Empty sites have
+the independent factors just mentioned.
+The circle of small openings between cuts
+supplies intervening comparison lines for
+estimates. Those lines need not be initial
+cell boundaries.
+
+Outside this square use the original ordinary
+base mesh. Restore its interactions, the
+outer boundary of the sector cells and the
+actual cuts according to Section 2.2 of S.
+The original order and all the original slots
+are used for ordinary terms outside the
+modified part. An ordinary anchor inside uses
+its restricted ball, and each actual seam
+has one enlarged gate per inner end. There
+are no extra ordinary cell restorations parallel
+to the long fields in the region covered by
+those end gates. At the rounded boundary
+of the large cells the ordinary boxes have
+only a bounded number of extra line segments
+and $O(\Delta s)$ restored strength per box.
+One can retain the original right orientation
+gates exactly near the outside of $D_v$ and
+in all unmodified neighborhoods, and use the
+ordinary restricted right gates in the changed
+part. Use a fixed mask for this rule that
+also applies in restrictions. In S, Eq.~(5),
+either choice differs from the exact propagator
+with the same negligible weighted error.
+
+More explicitly, changes in which terms are
+initially internal, and changes to the extra
+end data, are confined to radius $3r/2+O(s)$.
+Repeated cancellation along the bounded-depth
+ordinary gates cannot reach the disk boundary,
+which has radius $2r$. Thus \emph{both} ratios
+in~\eqref{eq:cut} at that boundary are exactly
+the original ones. Along an actual corridor
+the same cancellation uses ordinary cones
+except at the designated end gates. The latter
+can reach only $O(s^4)$ intervals in either
+angular direction and have radial extent $O(s)$.
+They miss the next cut and all its enlarged
+data. In the absence of an actual tested corridor,
+the corresponding sector boundaries and slots
+can simply be kept. Local restrictions used
+for a pressure proof with an additional arbitrary
+field do not require a mesh through that field.
+They use the exact root and the intervening
+cuts of S, Proposition 4 and Lemma 5.
+
+\section{Replacing a disk in relative order}
+\subsection{Positive tests}
+For any interface of~\eqref{eq:cut} with inside
+amplitude $M$ define its outside matrix on
+the exterior part of the input strip by
+\begin{equation}\label{eq:weight}
+     Q(M,G)=
+       \frac{\tr_{\rm in}[(\one\otimes M^\dagg M)
+                                G G^\dagg]}{\tr M^\dagg M}.
+\end{equation}
+All such matrices have spectrum between
+$e^{-C\Delta m}$ and $e^{C\Delta m}$. For a
+target $Q$ and a closed convex cone $\mathcal C$
+of positive matrices, it suffices to verify
+\begin{equation}\label{eq:binary}
+ \tr S'(Z_+-Z_-)\ge0\quad(S'\in\mathcal C)
+       \quad\Longrightarrow\quad
+     \tr Q Z_+\ge e^{-\delta}\tr Q Z_-
+                    \qquad(Z_+,Z_-\succeq0).
+\end{equation}
+Then some $S'\in\mathcal C$ satisfies
+$(1-\delta)Q\preceq S'\preceq(1+\delta)Q$.
+Indeed the dual norm of
+$X\mapsto\|Q^{-1/2}X Q^{-1/2}\|$ is
+$Y\mapsto\|\sqrt Q Y\sqrt Q\|_1$.
+Use the positive and negative parts of the
+latter matrix for the decomposition of the
+dual test after undoing the congruence.
+A separating functional between the cone and
+the closed relative ball of radius $\delta$
+would contradict~\eqref{eq:binary}. This is
+the binary test of G, Section 9, in ratio form.
+
+For nonzero $Z_\pm$ write $z_\pm=\tr Z_\pm$ and
+\[
+   N_\pm=\tr_{\rm out}
+        [((Z_\pm/z_\pm)\otimes\one)G G^\dagg].
+\]
+Their support is on the inner strip at the
+interface. The numerator for a single test
+is $z_\pm\tr M^\dagg M N_\pm$.
+The case $z_-=0$ is immediate and the case
+$z_+=0<z_-$ is impossible if the cone contains
+a positive definite operator. For disk weights
+as in~\eqref{eq:weight} the nontrivial range
+has $|\log(z_+/z_-)|\le C\Delta m$. This follows
+by applying the spectral bounds to any allowed
+replacement for the lower bound on the ratio
+and to the target for the upper cutoff. For a
+separable cone use the identity for the lower
+bound. Thus after rescaling both tests we
+may take the two log scalar terms polynomial
+in $m$.
+
+\subsection{The annular comparison}
+Use $Q=Q_v$ at an original disk, with
+$M=L_{D_v}$ and $G=G_v$. Let $\mathcal C_v$
+be generated by all~\eqref{eq:weight} using
+the replacements of R, with the regular
+amplitude of Section 2.3 and the same $G_v$.
+Assignments are finite and the field norm
+balls compact. All matrices have the uniform
+positive lower bound, so the cone is closed
+and each point has a finite positive
+representation.
+
+Suppose the left side of~\eqref{eq:binary} holds.
+For the original untested disk Hamiltonian
+$K$, put $B_\pm=B(K,N_\pm)$ as in S,
+Proposition 4. By that proposition we may use
+common versions of $B_\pm$ for all the
+replacements, with support restricted, for
+example, to radii larger than $7r/4$, at
+error $O(m^{-p})$. There is a fixed fractional
+annulus between the change of data and that
+terminal region containing the requisite
+ordinary intermediate lines. During interpolation
+all inserted arbitrary terms are entirely
+inside those lines. The external matrices $N_\pm$
+do not depend on the replacements.
+
+By S, Eq.~(10), the hypothesis now gives,
+for every allowed assignment and all separate
+fields,
+\[
+  \mathcal P(K'_A-\textstyle\sum P_i-B_+)+\log z_+
+    \ \ge\
+  \mathcal P(K'_A-\textstyle\sum P_i-B_-)
+                    +\log z_- -O(m^{-p}) .
+\]
+Here $K'_A$ consists of the kept terms of R for
+the assignment. The scalar contribution of padded
+independent spins cancels. Subtract $B_\pm+
+(\log z_\pm)\one$ from the original $K$.
+The resulting two Hamiltonians are legitimate
+inputs of R, with total norms at most $m^4$
+for sufficiently large $B$. Their ordinary
+interactions at the ring are identical, and
+the tests with separate fields are precisely
+the preceding inequalities. Theorem 1 of R
+therefore gives
+\[
+       \mathcal P(K-B_+)+\log z_+
+          \ge\mathcal P(K-B_-)+\log z_- -O(s^{-20}).
+\]
+Use S, Eq.~(10), once more for the original
+disk. Normalizing by its common squared norm
+gives~\eqref{eq:binary}. Thus a finite positive
+sum $S_v$ of replacement weights satisfies
+\begin{equation}\label{eq:disk}
+           (1-s^{-15})Q_v\preceq S_v
+                                 \preceq(1+s^{-15})Q_v .
+\end{equation}
+The weakened exponent absorbs all constants.
+The positive sum is independent of any
+particular exterior input. Only the proof of
+the implication used a state selected by the
+two tests.
+
+\section{The two exterior strips of a corridor}
+Fix the replacements at two adjacent good disks
+and include their temporary sites. In the
+corresponding regular matrix isolate $X_e$.
+The left and right ratios in~\eqref{eq:cut}
+factor between its two long sides, by the
+widths and end cones of Section 2. Define
+$Q_e=Q(L_{X_e},G_e)$.
+
+\begin{proposition}\label{prop:sep}
+There is a positive matrix $S_e$ separable
+between the two exterior strips, with
+\[
+              (1-m^{-100})Q_e\preceq S_e
+                                    \preceq(1+m^{-100})Q_e .
+\]
+The exponent can be replaced by any fixed
+positive constant. The estimate is uniform
+over all the fields retained in the disk
+comparison.
+\end{proposition}
+
+\begin{proof}
+Use~\eqref{eq:binary} with the separable cone.
+The hypothesis implies
+\begin{equation}\label{eq:prod}
+             \tr (z_+N_+-z_-N_-) (P_1\otimes P_2)\ge0
+                                  \qquad(P_1,P_2\succeq0)
+\end{equation}
+on the inner copies of the two terminal strips.
+Indeed $G_e$ is a tensor product on the two
+sides and maps each such positive input, after
+contraction, to a positive product on the exterior.
+Write $K$ for the untested Hamiltonian of
+the isolated corridor. As in the disk proof
+put $B_\pm=B(K,N_\pm)$, localized to terminal
+regions by S, Proposition 4. This time the
+intervening lines run along the length of the
+corridor and end at the marked gaps. At the
+two terminals themselves $B_\pm$ can act jointly.
+We need to compare
+$K^\pm=K-B_\pm-(\log z_\pm)\one$.
+
+\paragraph{Placing the constraints.}
+Use a transverse coordinate from 0 to 1 between
+the two long sides, with the curves of Section 2.
+Use $d$ equal to the smaller of the distances in
+this coordinate to 0 or 1. The terminal correction
+can be confined to $d<1/20$ with the required
+precision. Use the two bands near $d=1/4$ as
+overlaps. For example put $v=(d-1/4)/h_0$ with
+$h_0=1/200$. On each side take the intervals
+in the table of R, Section 3, with $v$ now
+in place of $v/H$. Use the same intervals
+$[-10,-8]$ and $[12,20]$ for the inward sweep
+of the two edges. All endpoints of a band or
+measurement margin are lines through marked
+positions. Their prescribed interior widths
+can be changed by $O(u/r)$ for this purpose.
+Choose the intermediate lines of S between
+each consecutive pair, allowing a fixed
+number of additional lines for each use
+of a local detector. At $C'\log m$ steps there
+are still far more than $100 k$ marks in
+each such interval. All field supports meeting
+an ordinary cut stay in one of its two sectors.
+In particular none of the long terms crosses
+a chosen line.
+
+Let $U$ be the two outer regions before $J$,
+and $V$ the middle after $J$. Write
+$K^\pm=K_A^\pm+K_C$ as in R with $A=UJ$.
+The comparison for all separate fields on the
+two $B_i F_i$ holds to negligible error.
+To see this, omit the joint terminal correction
+from $K_A^\pm$ and include the negative of
+the two fields. This gives an untested
+Hamiltonian $K'$ which is a sum on independent
+arms. All modifications are well inside the
+two outer margins, including the terms removed
+to separate the middle. Equation~\eqref{eq:prod}
+applied to the corresponding product Gibbs
+operator gives
+\[
+       z_+\tr e^{-K'} N_+\ge z_-\tr e^{-K'} N_- .
+\]
+Pad with isolated sites for any change of
+registers. By S, Proposition 4, the correction
+for $K'$ is $B_\pm$ up to negligible operator
+error, giving the desired pressure comparison.
+The bounded-field version of B, Section 3.1,
+allows one to use a sufficiently high fixed
+power of $m$ for the new field bound. It is
+chosen after the fixed bound on the original
+arc fields. In the interpolation a new field
+may join many intervals on its own arm.
+All the intermediate lines for this particular
+terminal estimate are outside that region.
+
+\paragraph{Information for the trial.}
+On the actual minus state the proof of
+R, Section 4, now uses S, Lemma 5, at each
+full partition, at a single accuracy $m^{-p}$.
+For clarity, across a collection of parallel
+belts use a line in the middle of each.
+Together they separate the two specified ends.
+If the middle is the inside being tested, the
+outer parts are one end even when connected
+by a joint terminal operator. This applies to
+the two overlaps together and to any individual
+annulus around one of the memory bands. The
+proof of S cuts these separated lines at once,
+with a bounded number of enlarged ends,
+and uses the exact roots on the two sides.
+There is no extra Hamiltonian connecting the
+inside across such a collection.
+
+Measure $h_i$ on the copies in $|v|\le3$ on
+its own side and test the physical $J_i$.
+The larger area $|v|\le6$ protects the
+purification estimate, and $6<|v|\le10$
+gives the conditional information for the
+copies $D_i$. For the physical $T_i$ use
+$C'\log m$ equal steps, with the selected
+records on inward copies and the physical
+history on the outside, just as in R.
+Every sweep belt is complete, so the
+recurrence is $x'\le x/2+O(m^{-p})$ from the
+start. There is no end-box charge. The initial
+information is polynomial in $m$, and $C'$
+can be chosen for any final fixed inverse
+power. The chain rule with the original
+canonical vector controls the earlier records,
+and the resulting $I(U:y\mid J)$ is negligible
+since $y$ uses only copies of $V$. This gives
+the separate marginals, the privacy of $J_i$
+from the entire purifying system, and the
+information sum of B, Section 3, all to
+arbitrary fixed inverse powers of $m$.
+
+\paragraph{Entropy comparison.}
+Use the maximizers of B, Theorem 3, through
+the step where $X$ on $A$ has been formed.
+The two conclusions used here are
+\[
+ \begin{split}
+     S(X)-\tr K_A^+ X&\ge
+               S(\sigma_A)-\tr K_A^-\sigma_A-O(m^{-p}),\\
+            \|X_J-\sigma_J\|_1&\le O(m^{-p}),
+ \end{split}
+\]
+where $\sigma$ is the minus Gibbs state.
+The whole overlap can now be tested at the
+same precision. Thus we can simply use
+$Y=\sigma_C$. The matching repair in the
+last paragraph of the proof of B, Theorem 1,
+costs only a fixed polynomial times the
+square root of this error. For the consistent
+pair use S, Corollary 6. The $B_0$ of that
+corollary is just the contact of $K_A^+$
+with $J$, which has enough intervening lines
+before the middle. It comprises ordinary local
+crossings. The untested operator $K_C$ can
+have long arc terms, all contained between
+the prescribed gap lines. This gives
+\[
+           \mathcal P(K^+)\ge\mathcal P(K^-)-O(m^{-p'})
+\]
+with $p'$ as large as needed by choosing
+$p$ first with sufficient slack. Finally
+use S, Eq.~(10), for the original $L_{X_e}$,
+and the relative distance criterion. This
+proves the proposition. The overlap comparison
+here uses neither a claim that the arc terms
+are finite range nor a Markov estimate for a
+state with a conditioning interval traced out.
+\end{proof}
+
+\section{Exact positive expansions}
+We now turn the two relative estimates into an
+identity for the initial density. The order in
+which the spatial separations are chosen matters
+when $s^{-15}$ is much larger than $m^{-1}$.
+All quantities in this section refer to fixed
+lengths, before the logarithmic corrections.
+
+\subsection{The input to each expansion}
+The physical transfer of S, Proposition 7, uses
+a normalized inside amplitude $M$. Denote the
+physical and copy operators there by $T,D$.
+Thus $T(L_o\otimes M)\sqrt Q=(L_o\otimes M)G D$,
+where $L_o$ is the outside amplitude and identities
+are understood. Up to the final left boundary
+unitary, use the exact input
+\[
+       \Sigma=\sqrt Q\,D^{-1}D^{-\dagg}\sqrt Q
+\]
+on the copy strips of the cut. Applying the
+isolated amplitudes and $T$ gives exactly the
+desired positive matrix because the $D$ factors
+cancel. If $\|D^\dagg D-\one\|\le\epsilon_*$,
+then $(1-2\epsilon_*)Q\otimes\one
+\preceq\Sigma\preceq(1+2\epsilon_*)Q\otimes\one$.
+The same identity on disjoint cuts uses the
+product of the corresponding $\Sigma$ matrices.
+The needed outside restrictions only enter
+through the finite bands of S. This also
+applies in the presence of outside copy
+operators which miss these bands and cones.
+
+Perform this calculation first on the original
+disks. They have ordinary boundaries, and S
+applies with no enlarged end gates, using bands
+of width, for example, $s^3$. The initial
+relative discrepancy
+\[
+       (S_v^{-1/2}\otimes\one)\Sigma_v
+                 (S_v^{-1/2}\otimes\one)-\one
+\]
+has norm at most $C s^{-15}$ by~\eqref{eq:disk}
+and the stronger copy accuracy in S.
+We use the following positive expansion of
+G, Section 6.2. On disjoint registers of a
+square graph with perturbations of norm
+$\le c_1/l^2$, the tensor product of identity
+plus the perturbations has an exact positive
+expansion. For each summand, except on
+groups of diameter $C l(1+\log(1/\zeta))$
+separated by more than $4l+4$, the resulting
+positive factors differ from identity by at
+most $\zeta$. This applies to the junction
+lattice just as to the edge registers. The
+proof uses degree $O(l^2)$ in either case.
+Its smallness condition pays only for the
+separation, even when the requested $\zeta$
+is extremely small.
+
+Undo the congruences. On good registers there
+is a representation $F S' F^\dagg$ with
+$S'=S_v\otimes\one$ and $\|F-\one\|\le C\zeta$.
+Indeed for a new factor $Y$ take
+$F=(S')^{-1/2}(\sqrt{S'}Y\sqrt{S'})^{1/2}
+(S')^{-1/2}$ and use operator monotonicity of
+the square root. The formula has no condition
+number cost. Move the resulting $F$ to an
+output change by conjugating through the
+isolated original amplitudes and $T$, retaining
+the near-identity change for later use. For
+the original disks the cost is $e^{C\Delta m^2}$
+locally. The ordinary cell roots in the cone
+have that total log cost, and the remaining
+bound follows by~\eqref{eq:cut} or the copy
+identity in S solved for $T^{-1}$. Disjointness
+is imposed on the initial copy strips, and
+simultaneous conjugations by the same matrix
+preserve commutation.
+
+\subsection{The temporary state}
+At a good disk expand $S_v$ according to its
+fixed positive representation. To realize one
+summand, put the new disk with its assigned fields
+into the temporary sites and rejoin the outside
+with the original regular boundary factors. After
+undoing the physical boundary rotation there,
+tracing the temporary disk gives precisely the
+specified external weight in~\eqref{eq:weight}.
+This follows by multiplying the cut identity
+on the two sides and performing the partial trace.
+The copy identity in $S_v\otimes\one$ independently
+supplies the fresh original disk for its later
+$T_v$. At exceptional disks keep the original
+isolated interior, the actual positive input on
+its strips and its physical $T_v$. The pending
+trace of a temporary disk and the provision of
+fresh spins will be realized together on the
+original lattice as in Section 6.
+
+Test the corridors with two good ends in this
+temporary state. They have disjoint transfer
+bands, and all arbitrary arc terms split at
+their sides. In the positive expansion use
+$S_e\otimes\one$ by Proposition~\ref{prop:sep},
+so the discrepancy is at most $C m^{-100}$.
+Repeat the same exact calculation. On a good
+corridor the remaining copy input can now be
+expanded into positive products of the exterior
+plaquette strips with identity on the inside.
+The inside density is proportional to
+$L_{X_e}L_{X_e}^\dagg$. The exterior strips
+belong to different plaquettes unless those
+plaquettes have already been merged.
+On an exceptional corridor keep the whole
+input and transfer internal to the associated
+joint group.
+
+We spell out the cost of moving the second
+good factors. The amplitude on either side uses
+exact roots on some large angular sectors.
+A change through these roots may now involve
+a whole sector and a log condition number larger
+than $C\Delta m^2$. Nevertheless the sum of
+the log costs in any one disk is bounded by
+a fixed polynomial in $m$. Indeed the first
+fields have norms at most $m^P$ and count at
+most $s^{40}$ in R, and the remaining terms
+have summed norms at most $C\Delta m^2$ plus
+the failed additions. The fixed number of
+layers outside the roots has polynomial log
+cost by S, Section 2. The inverse physical
+transfer also has polynomial log cost there.
+The cone of one correction can grow through
+one initial sector layer and fixed gate cones,
+so remains in a bounded number of neighboring
+mesh squares. It cannot reach an unbounded
+set of plaquettes through a sequence of initial
+root factors, which are disjoint. The original
+and modified cones at the disk interfaces and
+the corridor bands thus have the required local
+support. Any outside factors at an exceptional
+disk are off the tested corridors and their
+enlarged cones. As in O, Section 4, the
+conjugation uses the unfiltered amplitudes
+before the exceptional sources are resolved.
+
+\subsection{Choosing the larger separation second}
+Use graph units of the coarse mesh here.
+Choose a fixed integer $h\ge 10$ so the second
+conjugation costs above are all at most
+$\exp(m^{h-1})$. This exponent depends on the
+bound on the disk fields. It does not depend
+on the norm bound on any test field introduced
+only in the proof of Proposition~\ref{prop:sep}.
+Put $P_*=h+12$. Let $r_0$ be a sufficiently
+large constant depending on $P_*$ and consider
+\[
+\begin{array}{c|c|c|c}
+\text{expansion}&\text{separation parameter}
+       &\text{remaining tolerance}&\text{group diameter}\\ \hline
+\text{disks}& l_1=100(r_0+1) &e^{-m^4}
+                           & D_1=O(l_1m^4)\\
+\text{corridors}& l_2=\lceil m^7\rceil &e^{-m^h}
+                           & D_2=O(m^{h+7}) .
+\end{array}
+\]
+The hypotheses of the positive expansion hold
+since $C s^{-15}\ll c_1/l_1^2$ and
+$C m^{-100}\ll c_1/l_2^2$. Both sets of good
+output corrections are now smaller than every
+fixed inverse power of $m$. The first expansion
+does not have to work at separation $m^7$.
+
+Enlarge each exceptional junction group by the
+incident plaquettes and all untested edges.
+Here each untested edge has an exceptional
+junction. In the plaquette lattice this enlarges
+the group by a bounded number of steps. Also
+include the inside of every exceptional tested
+edge with its two incident plaquettes. Merge
+the first groups within distance $5r_0+10$
+of each second group into that second group.
+A first group cannot be assigned to two second
+groups, since $D_1+O(r_0)=o(l_2)$. Distinct
+first groups were already separated by more
+than $4l_1$ up to fixed rounding, and distinct
+second groups by more than $4l_2$. It follows
+by considering the two types of constituent
+sets that the remaining joint plaquette groups
+are separated by more than $4r_0+4$ and have
+diameter $O(D_2+D_1+r_0)$. A group may be
+disconnected. Enclose its sites within this
+diameter without assigning holes of the
+enclosing box to the group. The number of
+vertices in one group is at most $m^{2P_*}$.
+All other plaquettes are individual sources.
+This reverses the relative ordering of the
+two separations in O. It is possible because the
+corridor comparison, after the pressure step,
+has the stronger accuracy.
+
+\section{The full initial ensemble}
+We check the changes needed in the physical
+implementation of O. Choose a large fixed
+accuracy exponent $A_*>20P_*+100$ for the
+errors after the two-copy step. This does
+not change either of the tolerances required
+in Section 5.
+
+\subsection{High entropy on three types of region}
+The maximum normalized squared singular value
+of an isolated ordinary cell root on $v$ sites
+is at most $\exp[-e^{-C\Delta}v]$ by
+Proposition 6 of~\cite{P}. In a full fresh
+disk, a good corridor and a pocket, there
+are ordinary cells of total area at least
+$c m^2/B_0^2$, $c m^2/B_0$ and $c m^2$,
+respectively. For a corridor count just the
+middle portion entirely outside the two
+incident disks. The large sector roots are
+independent initial factors and their normalized
+squared singular value costs at most one
+regardless of the fields. For a region of
+area $v$ the right products have log condition
+number at most $C\Delta(v/s+m)$ by counting
+the ordinary cell seams and actual additional
+lines. Multiplication by an invertible can
+increase the normalized squared ratio by at
+most the square of its condition number.
+Taking $B$ large after $C_0$ gives maximum
+eigenvalue at most
+\[
+             \exp[-e^{-C'\Delta}m^2]
+\]
+on each required normalized density. At a
+pocket the constant in this exponent can be
+taken independent of $B_0$. As in O use also
+the entire pocket subspace
+$\{\operatorname{vec}(L_{R_v}D')\}$ for
+$D'$ on the inner copy strip of its boundary.
+Conjugate $D'$ through the right product to
+the initial cells. It affects only an
+$O(s)$ thick strip, leaving $c m^2$ ordinary
+sites. This proves the same entropy estimate
+for every unit vector of that subspace,
+whose log dimension is at most $C s m$.
+
+The active inner portions of the transfer
+bands have at most $C m s^8 u$ sites including
+their enlarged end gates. The disk bands are
+smaller. By~\eqref{eq:sizes},
+\[
+          m s^8 u \le C m^2/(B_0 s^{22})
+                     \ll e^{-C'\Delta}m^2 .
+\]
+This leaves room for the pure-state refinement
+of O, Section 5.1, on each independent corridor
+and fresh disk. Its use requires the \emph{forward}
+norm of $T$, at most $\exp(C\Delta m)$ by
+S, Proposition 7. In particular the error of
+the small marginal on each pure vector, of
+order $\exp(-e^{-C''\Delta}m^2)$, still gives
+an error smaller than every inverse power of
+$m$ on that column Gram. The inverse cost
+of $T$ enters only the separate expansion of
+Section 5. Thus the polar isometry of the
+column applied to an individual selected
+inside vector is preceded by a positive gate
+within $m^{-A_*}$ of identity after taking
+sufficiently high fixed precision in S.
+This holds on the whole exterior input space.
+The isometry extends to a unitary given the
+blank inside sites. It uses no external
+ancillas.
+
+\subsection{Temporary disks and blank sites}
+We recall the exact channel argument in O,
+Section 5.2. Expand the right boundary ratio
+of each assigned pocket into tensors across
+its cut. Before the deferred left boundary
+unitary all possible paired inputs on a pocket
+are in the indicated subspace. Use its inverse
+isometry to encode it on a register $J_v$ of
+log dimension at most $C s m$ in that pocket.
+This works jointly for all the disjoint pockets,
+including if other registers of a plaquette
+are part of a joint source. One can resolve
+all remaining environments into pure states
+on these registers and the other available
+sites first.
+
+Let $\Phi_v$ embed this subspace and trace
+the pocket copies. The pending physical
+channel on a good disk and its assigned pocket is
+\[
+                    X\longmapsto \Phi_v(\tr_{D_v}X)
+\]
+on $J_v D_v$, with output on the pocket
+and blanks on the old disk. The log input
+dimension is at most $C s m+C m^2/B_0^2$.
+Choose $C_0$ in $B_0$ for this to be below
+one sixteenth of the pocket entropy exponent.
+The output norm on every density is bounded
+by the pocket estimate. By the Choi refinement
+in O, the channel is exactly a positive sum
+of operators whose Grams after scalar rescaling
+differ from identity by
+$\exp(-e^{-C''\Delta}m^2)$. Briefly, the
+normalized Choi density has the same upper
+norm bound by positivity on its blocks and
+Cauchy--Schwarz. Refine it into pure states
+with reduced reference arbitrarily close,
+at this exponential accuracy with a smaller
+rate, to normalized identity. Converting
+to matrices multiplies the reference error
+by the input dimension. The choice of that
+dimension absorbs the loss. All the isometries
+in the resulting polar decompositions extend
+on the original pocket and disk sites, with
+the specified blanks. The Kraus decomposition
+also applies when the old disk is correlated
+with the remaining lattice. Thus the temporary
+site convention incurs no discard in any
+final pure branch.
+
+\subsection{Returning the joint sources}
+Absorb internal edges and their full physical
+transfers into their respective joint sources,
+and use the separate inputs on all remaining
+good corridors. Each remaining corridor
+column after polar decomposition has its positive
+part on a pair of disjoint ports and a later
+unitary on the corresponding corridor with
+those ports. After scalar normalization its
+Gram lies between $(1-\eta)\one$ and identity,
+where one can take $\eta\le m^{-30}$.
+The ports on each plaquette are disjoint by
+the band geometry. The number meeting a single
+plaquette is bounded. The spaces include all
+previously assigned degrees of freedom, with
+unneeded interior registers temporarily included
+as fixed words.
+
+For each exceptional group first replace its
+joint vector by a product over its constituent
+plaquettes, leaving the port spaces unchanged.
+After the weak links, G, Lemma 6, restores
+the true source on a disjoint $r_0$ neighborhood
+by a unitary and a weak invertible, up to a
+positive scalar. The error from identity of
+the latter is at most
+\[
+                 C m^{2P_*}(8\eta)^{r_0}\le m^{-A_*}
+\]
+by fixing $r_0$ sufficiently large. This follows from the two-copy estimate since a path from the joint
+source to an open boundary port must use
+$r_0$ active links, each with probability
+at most $\eta$ in either copy, and there
+are at most $4^{r_0}$ choices per starting
+vertex. Off this event swapping the reachable
+parts exchanges the two sources while leaving
+the open inputs unchanged. The resulting Gram
+comparison is on arbitrary open inputs and
+its polar extension is an exact identity of
+maps up to scalar. No product restriction is
+required on an outside input. The disjoint
+neighborhoods exist by Section 5.
+
+Finish with the good corridor isometries,
+the small corrections on good factors and
+the corresponding boundary unitaries. Rotate
+at the temporary disk boundaries in the
+direction for their traces. Use the channel
+resolution just given, restore the deferred
+pocket boundaries, and fill the fresh disks
+with their original column resolutions.
+Apply the pending good disk corrections and
+the original disk boundary unitaries. The
+orientation changes of Section 1 give the
+initial density used for the increasing
+thermal comparisons. The expression is
+exact as a positive sum of unnormalized
+rays. The selection probabilities at the end
+include their squared norms.
+
+Apart from the joint-group maps, all steps
+have diameter $O(m)$ up to fixed ordinary
+cell enlargements, and bounded overlap at
+their own coarse lattice. They use a bounded
+number of layers, coloring commuting families
+where needed. The group maps on disjoint
+patches have diameter at most $R=m^{P_*}$.
+They need act only on the sites in the group
+and its prescribed neighborhood. When
+multi-site gates are charged by diameter,
+their supports can be disjoint even if
+enclosing boxes overlap. For elementary
+synthesis one may serialize intersecting
+enclosing boxes by a polynomial number of
+colors in $R$, using swaps within those
+boxes returned at the end. Every initial
+row now meets at most $C R^2$ new gates
+per layer and has at most $C R^2$ neighboring
+rows. Thus after the first disjoint links
+the total increase in the commutator row
+bound of T, Section 6.1, is $O(R^4 m^{-A_*})$.
+The first links themselves have just the
+bounded port degree and norm cost $O(\eta)$.
+The ordinary orientation error $e^{-c s\log s}$
+fits every one of these required powers.
+
+\section{Propagation to the final precision}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Put $Z=2+R+s$. The data of Section 6
+have exactly the form required in T,
+Sections 5.4 and 6, with the first
+link bound $\eta$ and the later bound
+$m^{-A_*}$ used with the radius $R$ just
+specified. For every fixed $d$ and $c>0$
+needed in that argument,
+\begin{equation}\label{eq:reserve}
+                     Z^d e^{-c s\log s}\ll1 ,
+                   \qquad \log Z=O(\Delta^4).
+\end{equation}
+To see why the new radius can be substituted
+there, the common similarity of the component
+projections has commutator row sum at most
+$C\eta+C R^4m^{-A_*}$ through the initial
+steps, including any subset of a current
+layer. The bound is unchanged by the unitaries.
+The later thermal ratios in C have norm errors
+$e^{-c t\log t}$ at length $t=s,Ms,\ldots$,
+where $M$ is the fixed length ratio of
+that schedule. Their total contribution is
+at most
+\[
+                C\sum_t(1+R+t)^4 e^{-c t\log t}.
+\]
+This is small by~\eqref{eq:reserve}. The
+idempotent square estimate in C gives the
+uniform gap for every subset of constraints.
+The parent interaction has exponential moment
+at inverse length $c/(1+R)$ bounded by a
+polynomial in $Z$, by the same incidence count
+in T. The clustering, insertion and purification
+proof of C therefore uses boxes of side
+$\poly(Z)E$ and a bounded number of layers.
+A single block suffices if they do not fit.
+This gives~\eqref{eq:geo} since every fixed
+polynomial in $Z$ is at most $e^{C'\Delta^4}$.
+
+For elementary depth, T, Sections 6.2--6.4,
+counts each fixed initial operation or completion
+on $\poly(Z)$ spins as one operation before
+synthesis, including its controlled version
+with one enable flag. Its proof gives
+$\poly(Z) E$ such local depth and polynomial
+area overhead in $Z$ under the circuit inputs
+listed in Section 1. The initial subset sweep
+uses just the above gap and a polynomial
+overlap degree, and every larger-scale
+recurrence absorbs the extra polynomial
+radius charge by~\eqref{eq:reserve}.
+All initial exponents used in those arguments
+are fixed before choosing $B$. In particular,
+the in-place work bound uses a marker spacing
+$O(1+R)$, with an initial encounter cost
+$C\eta+C R^2m^{-A_*}$ at a marker and the
+same decreasing thermal tail. The elementary
+implementation can pay for the enclosing
+boxes of group unitaries as described above,
+still at polynomial cost in $Z$ before
+arbitrary synthesis.
+
+For $E$ below a sufficiently large fixed power
+of $Z$ the polynomial correction of T, Section
+6.4, suffices with polynomial depth in $Z$
+before synthesis. If $L$ is too small for
+these constructions, either $L\le Z^{C_1}$
+already or $L<Z^{C_2}E$. In the latter case
+$E\le\sqrt L$ gives $L<Z^{2C_2}$. Exact synthesis
+of any spectral ensemble on the whole lattice
+then costs at most $\exp(\poly(Z))$. Otherwise
+synthesize the fixed operations in the schedule
+by two-level elimination and swaps, at depth
+cost at most $\exp(\poly(Z))$ per such operation.
+This factor is applied only at the end.
+Thus the depth is at most
+$\exp(\poly(Z))E\le \exp(\exp(C'\Delta^4))E$.
+This proves~\eqref{eq:nn} with the stated
+accuracy restriction.
+\end{proof}
+
+\subsection{Order of choices}
+Fix the physical bounds, $C_0$ for the pocket
+estimate, the geometry constants, the disk
+target $s^{-20}$, the allowance $s^{40}$ on
+marks and the bound $m^4$ on the original
+terminal Hamiltonians. They determine fixed
+sufficient error powers in R, including $P$
+for its field cap, and the coefficients of
+$w$ and $\log u$. The powers $h,P_*,A_*$,
+the constant $r_0$ and the two separations
+are then determined. The corridor accuracy,
+including its test-only field cap, and the
+column accuracy can be taken after this
+choice. The number of subintervals in the
+corridor uses a fixed multiple of $\log m$,
+admissible under~\eqref{eq:sizes}. Choose $B$
+last for the ordinary propagation rates, the
+volume and entropy estimates, and the finite
+powers in~\eqref{eq:reserve}. In particular the
+real-time estimates at the enlarged end gates
+use only the strength of the local crossing
+terms in the exponential. The logarithm of
+the number of angular intervals used there
+is $O(\log s)$, already paid in R.
+
+\subsection{Limits of the result}
+The fourth power arises from the physical
+clearance $\Delta\log s$ in the information
+estimates, $O(\log s)$ full steps at an
+endpoint, and the factor $\Delta$ for
+restoring its perimeter. The ordinary comparison
+still has $s=\exp(O(\Delta))$. The additional
+exponential for elementary gates arises
+independently from the arbitrary joint vectors,
+isometries and their extensions on a polynomial
+number of sites in $m$. Neither gate synthesis
+of linear cost in $m$ nor a matching
+single-exponential dependence on $b$ has
+been derived. The elementary conclusion uses
+the earlier scheduling hypotheses even at
+fixed temperature. It does not cover every
+exponentially small accuracy on a small lattice.
+
+\begin{thebibliography}{20}\small\raggedright
+\bibitem{T} Companion draft T, \emph{An explicit temperature
+prefactor for the logarithmic-depth construction} (2026).
+\bibitem{Q} Companion draft Q, \emph{An exponential obstruction
+on the nearest-neighbor qubit square} (2026).
+\bibitem{O} Project draft O, \emph{A larger allowance for
+the cost of separation} (2026).
+\bibitem{C} Companion draft C, \emph{Uniform temperature scales
+in geometric thermal comparison} (2026).
+\bibitem{W} Project draft W, \emph{A puncture argument for
+polylogarithmic gate diameter in two-dimensional Gibbs states}
+(2026). This is the earlier full manuscript.
+\bibitem{NK} H. Nishikawa and T. Kuwahara,
+\href{https://arxiv.org/abs/2612.29166}{Quantum Thermal States Are
+Globally Markov at Any Temperature}, Theorem S4 and
+Proposition S23 (2026).
+\bibitem{K} Companion draft K, \emph{Global Markov estimates for
+a thermal square root} (2026).
+\bibitem{B} Companion draft B, \emph{Completing a strip with short
+endpoint gaps} (2026).
+\bibitem{R} Companion draft R, \emph{Opening a disk with
+polynomial-size vacancies} (2026).
+\bibitem{S} Companion draft S, \emph{Thermal comparison across
+separated boundary terms} (2026).
+\bibitem{G} Project draft G, \emph{Reducing the square problem
+to a single corridor} (2026).
+\bibitem{U} Project draft U, \emph{Logarithmic elementary depth
+for two-dimensional Gibbs states} (2026).
+\bibitem{L} Companion draft L, \emph{Temperature accounting
+for the logarithmic-depth argument} (2026).
+\bibitem{P} Companion draft P, \emph{Isolating one spin
+in every large square of a general quantum Gibbs state} (2026).
+\end{thebibliography}
+\end{document}

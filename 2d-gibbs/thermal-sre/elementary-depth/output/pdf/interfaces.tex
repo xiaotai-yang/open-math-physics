@@ -1,0 +1,826 @@
+\section{Weak interactions across a grid of growing blocks}\label{app:interfaces}
+We give another application of the scale comparison, with
+a threshold independent of the size of the strongly interacting
+blocks. Every bond across their boundaries can be present.
+This argument does not use the separability tests of the
+corridor note.
+
+\begin{theorem}[A uniform threshold on the grid]\label{thm:weakgrid}
+Fix $q,R,\theta$. Partition the two coordinate circles
+into intervals of lengths between $w$ and $2w$ and take
+their Cartesian products as blocks. Write $K=\sum_X k_X$
+with the usual fixed bounds. There are constants
+$\lambda_*>0$ and $C<\infty$ depending only on the
+fixed data such that, if
+\begin{equation}\label{eq:gridweak}
+        \sup_x\sum_{\substack{X\ni x\\
+                         X\text{ meets more than one block}}}
+                              \|k_X\|\ \le\lambda_* ,
+\end{equation}
+then
+\[
+             D_\eps(\rho)\ \le\
+                 C e^{Cw}[\log(2L/\eps)]^C .
+\]
+Inside a block only the original range and strength
+hypotheses are needed.
+\end{theorem}
+
+Thus $w=O(\log\log(2L/\eps))$ gives the weak bound even
+with a nonzero interaction on every edge and arbitrary
+strongly interacting two-dimensional blocks. At fixed or
+inverse-polynomial precision $w=o(\log L)$ gives
+$L^{o(1)}$ elementary depth. A fixed but arbitrarily
+large $w$ is also covered using the same threshold
+in~\eqref{eq:gridweak}.
+
+\key{Outline.}
+A real-time expansion across the grid pays only for
+the weak terms on the grid. In a box of radius $r$
+at the base length $b\asymp w$, the cost of real time
+$v$ is at most $\exp(C\lambda_* r|v|)$ for $r=O(b)$.
+An expansion of a propagating commutator pays this cost
+a bounded number of times. The factorial from propagation
+pays for the entire expansion if $\lambda_*$ is small.
+We use this estimate also to move each base update to
+the other side of the thermal amplitude. The localized
+correction is then small in a norm that permits positive
+separation across the blocks. At the implementation step
+we retain a description of every local factor by short
+unitary words. Finally an enlarged work register can
+be returned at a cost exponential in its perimeter.
+
+\subsection{Parameters and the aligned hierarchy}
+Use $P=2+e^w+\log(2L/\eps)$, sufficiently large.
+Small $P$ is covered by direct synthesis. If $w$ is
+below a sufficiently large fixed $b_*$, coalesce
+intervals to lengths between $b_*$ and $4b_*$, allowing
+a smaller whole circle if necessary. This only removes
+terms from the list in~\eqref{eq:gridweak}. Hence we
+use base length $b=\max(w,b_*)$, lengths between $b$
+and $4b$, and $b\le 2\log P$ for sufficiently large
+$P$. We can assume $L\ge10D$ for
+$D=\lceil A\log P\rceil$ with $A$ a large fixed constant,
+since the tree estimate otherwise gives $\poly(P)$ cost.
+
+Use the hierarchy of Appendix~\ref{app:fixed} with
+$P$ in the role of $E$, $a_0=b$ and $h=\lceil K_h P\rceil$.
+If $b\ge D^{1/4}$ append $D$ and $h$ directly, with
+$A$ large enough that $D\ge 40 b$. In this case
+$D\le b^4$. Otherwise square the lengths as before
+until reaching $D^{1/4}$. All ratios between successive
+lengths before $h$ exceed a sufficiently large geometric
+constant by increasing $A,b_*$. If necessary take
+a larger constant in place of 40. At each next scale
+group consecutive existing intervals up to the desired
+size and distribute a final short remainder. This gives
+nested meshes with lengths within fixed factors of their
+targets. At a size comparable with the full circle use
+one interval if necessary. The cone proof uses only
+these fixed factors and the lower ratio bound. The
+proof of Lemma~\ref{lem:scalechange} uses the upper
+bound $l\le r^4$ before the last step, still valid.
+For the fine-scale factor at the last step only
+$r\le2\log P$ is needed for the block scales.
+$L\le e^P$ suffices in all global error estimates.
+
+We use the reserve construction, with whole square
+regions of side $k=\lceil k_*\log P\rceil$ left out.
+Their centers are at spacings of order $P^s$ with one
+region for a smaller torus, as in Appendix~\ref{app:test}.
+We give the order of the constants and handle a lack
+of space for such a square at the end. In the unfilled
+argument any omissions of sites or terms are allowed.
+The comparison is made on the remaining system, keeping
+the original grid and empty cells as coordinates.
+
+Let $S=\bigotimes_C e^{-K_C/2}$ be the root for the
+isolated base cells with the omissions. Use the rapid
+gauge and the order of Appendix~\ref{app:fixed} and
+denote the base comparisons by $U,V$ with all individual
+data restricted at $b/100$. The amplitude of interest
+is
+\[
+                        A_{\rm base}=V^\dagger S U .
+\]
+It has the required density $G_0 S^2 G_0^\dagger$
+on taking $A_{\rm base} A_{\rm base}^\dagger$.
+The order of the two sides matters for the positive
+expansion. We first prepare for a change of that order.
+
+\subsection{An expansion relative to the physical blocks}
+Use the projective norm $\pi$ of Section~\ref{sec:strip}
+over the base cells. We describe expansions into tensor
+products of unitaries, whose cost is the sum, or integral,
+of absolute coefficients. Such a cost bounds $\pi$.
+Every local bounded-support operator has such an expansion
+of cost at most $C\|O\|$ by its expansion on a fixed
+basis of product unitaries. Products and adjoints are
+allowed with multiplicative costs. A cell may have
+$O(b^2)$ sites.
+
+For a fixed $C_0$ consider a Hamiltonian $J$ restricted
+to a box of radius $r\le C_0 b$ with additional omissions
+or coefficients scaled by numbers in $[0,1]$.
+The inside-cell evolution is a product of unitaries.
+In the interaction picture the crossing terms have
+total expansion cost at most $C_{C_0}\lambda_*(1+r)$,
+by~\eqref{eq:gridweak} and counting the constant-width
+neighborhoods of the included grid lines. Thus
+\begin{equation}\label{eq:gridtime}
+           \pi(e^{ivJ})\le\exp(C_{C_0}\lambda_* (1+r)|v|)
+\end{equation}
+with the indicated unitary expansions. The bound holds
+for either time direction and any subinterval.
+
+\begin{lemma}[Smallness along the grid]\label{lem:gridatom}
+For sufficiently small $\lambda_*$, a single varying
+term $P_x$ anchored at $x$ in either generator of the
+rapid gauge has an expansion in successive radius
+increments up to its designated restriction, whenever
+the latter fits in a box of radius $C_0 b$. Each
+increment at radius $r$ is supported at distance at
+most $r+O(R)$ from $x$ and has a cell-product unitary
+expansion of cost at most
+\begin{equation}\label{eq:gridshell}
+                C\|P_x\| e^{-c r\log(2+r)}.
+\end{equation}
+The first fixed radii are included by enlarging $C$.
+In particular both the restricted gate and the
+exact comparison on any patch of diameter $C_0 b$
+have expansion costs $e^{C b}$, also for their
+inverses and adjoints. Here an exact comparison
+starts at the isolated cells and restores any subset
+of the missing grid terms, once each.
+\end{lemma}
+\begin{proof}
+The Duhamel comparison of two successive balls
+adds the boundary terms of total strength $O(1+r)$.
+Use the rotated commutator proof of
+Lemma~\ref{lem:shell}, keeping the factor from
+\eqref{eq:gridtime} on each real-time evolution.
+The absolute times in the nested commutator
+telescoping sum to $O(|v|)$, including the
+outer conjugations. Thus, for $j=\lfloor c_1 r\rfloor$
+the cost of the difference at time $v$ is bounded by
+\[
+        C\|P_x\|(1+r)|v|\,
+       \exp(C_{C_0}\lambda_*(1+r)|v|)
+                      \frac{(C|v|)^j}{j!}.
+\]
+All intervening real-time Hamiltonians with some
+terms removed still satisfy~\eqref{eq:gridtime}.
+For outer kernel variable $|u|\le 3\log(2+r)$
+use $|v|\le |u|$ and choose $\lambda_*$ small enough
+that the factorial keeps a fixed positive coefficient
+of $r\log(2+r)$ in the decay. Above that window
+one can use~\eqref{eq:gridtime} directly on the two
+conjugations separately. The kernel factor
+$C\exp(-c e^{|u|})$ dominates even the continued
+growth $\exp(C_{C_0}\lambda_* (1+r)|u|)$, giving
+a tail $C\exp(-c' r^3)$ for large $r$.
+This proves~\eqref{eq:gridshell}. On a whole patch
+of the indicated size the integrated strength is
+$O(b)$ by the number of seams. The ordered
+exponential expansion gives $e^{C b}$ for a
+propagator, also taking the other order and sign
+to obtain an inverse.
+\end{proof}
+
+\subsection{One change of orientation per base update}
+Write $U_i,V_i$ for the base gates of one box in
+one round, so a step replaces the current amplitude
+$A_-$ by $A_+=V_i^\dagger A_- U_i$. If several
+boxes in this round are simultaneous, they commute
+on both sides and we can process them in any order.
+They are separated by more than the data radius of
+the individual generators. Adding them in sequence
+as Hamiltonian updates does not change their base
+gates, even though it can change the untruncated
+path on a patch. Use this sequential order only
+to describe the comparisons. For the larger scales
+keep the original schedule.
+
+\begin{lemma}[Oriented step]\label{lem:oriented}
+There are operators $P_i,B_i$ on a fixed multiple
+of a $b$ box satisfying
+\begin{equation}\label{eq:oriented}
+        A_+=P_i A_- B_i,\qquad
+   \pi(P_i-U_i^\dagger)+\pi(V_i^{-1}B_i-\one)
+                         \le e^{-c b\log b}.
+\end{equation}
+Both differences have cell-product unitary expansions
+of the indicated small cost. The lists of the $P_i$
+and of the $B_i$ occur in boundedly many layers with
+bounded overlap in the base mesh, after choosing
+the order within simultaneous rounds.
+\end{lemma}
+\begin{proof}
+This is the whole-cell trace construction of the
+companion corridor note~\cite{corridor} applied
+one step at a time. We give the details including
+the norm used here. First take a patch of diameter
+$C_0 b$ with whole cells and enough margin around
+the step for a fixed number of base cones. This
+constant is geometric and fixed before choosing
+$\lambda_*$. Use subscripts $+,-$ for its
+two prefixes. On the patch let $H_\pm$ be the
+two current Hamiltonians and $U_\pm,V_\pm$
+the two base products, with the patch restriction
+understood. Then
+\[
+      A_\pm=V_\pm^\dagger S U_\pm
+          = F_\pm^\dagger e^{-H_\pm/2} Z_\pm^\dagger .
+\]
+The errors $Z_\pm-\one,F_\pm-\one$ admit expansions
+of cost $e^{-c b\log b}$. Indeed take
+$Z_\pm=U_\pm^\dagger U_{\pm,{\rm ex}}$ and
+$F_\pm=V_{\pm,{\rm ex}}^{-1}V_\pm$ as in the
+exact flow~\eqref{eq:flow}. The generator changes
+cost $e^{-c b\log b}$ per unit strength by the
+sum of~\eqref{eq:gridshell} outside the restriction.
+Both integrated propagators and their inverses
+cost $e^{Cb}$ on the patch. The Duhamel formula
+has a small expansion even with these costs.
+The same statements hold for inverse and adjoint
+errors. Throughout this proof a fixed number of
+factors $e^{Cb}$ may be absorbed by lowering $c$.
+
+On the patch the exact update satisfies
+$U_* e^{-H_+/2}=e^{-H_-/2} V_*$. Thus
+$U_*-U_i$ and $V_*-V_i$ have small expansion cost
+by the same estimates, including their inverse
+comparisons. In particular on this patch
+\[
+     P_p A_-=A_+ C_p,\qquad
+     P_p=F_+^\dagger U_*^\dagger F_-^{-\dagger},
+            \qquad C_p= Z_+ V_*^{-1} Z_-^\dagger .
+\]
+Consequently $P_p-U_i^\dagger,C_p-V_i^{-1}$
+have small cost. In the middle coordinates this
+linear equation reads
+\[
+   X S=S Y,\qquad
+   X=V_+^{-\dagger} P_p V_-^\dagger,\qquad
+   Y=U_+ C_p U_-^\dagger .
+\]
+Replacing $P_p,C_p$ by $U_i^\dagger,V_i^{-1}$
+gives operators with support in a fixed number
+of base cones by exact cancellation. The errors
+still have small expansions. Keep a union $J$
+of cells containing both supports, inside the
+patch with a sufficient margin for the reverse
+change of coordinates. Let $\mathbb E_J$ be
+the normalized trace on all other cells, restoring
+identity. Then
+\[
+                       (\mathbb E_J X) S=S(\mathbb E_J Y)
+\]
+exactly since $\mathbb E_J$ commutes with conjugation
+by the cell product $S$. Each cell-product unitary
+goes to another such product on the retained cells
+times a scalar of modulus at most one. Thus the
+errors after the trace still have small cost.
+Undo the coordinate change to obtain $P_i,C_i$
+within small expansion cost of $U_i^\dagger,V_i^{-1}$.
+The surviving gates and their data are identical
+with the global ones by the margin. The middle
+equation persists on the lattice, so $P_i A_-=A_+ C_i$
+there. Writing $C_i=(\one+J_i')V_i^{-1}$
+gives the required $B_i=C_i^{-1}$ by the
+convergent geometric series for $(\one+J_i')^{-1}$.
+This proves~\eqref{eq:oriented}.
+
+For the layer count, the new gate for a box uses
+a fixed larger multiple of that box. Within each
+original simultaneous tuple order these boxes by
+an additional bounded coloring at the enlarged scale.
+For the original products this is a subdivision of
+disjoint gates. Their cone bound, used above to fix
+$C_0$, is unchanged. For the new products the
+directed path proof of Lemma~\ref{lem:uniformcone}
+uses both the old base color and this last color
+in one parent box. There are still only boundedly
+many colors. A path inside a ball smaller than
+half the next mesh meets at most four parent
+boxes. On changing parent the through-parent tuple
+increases. Within the parent the base and extra
+color pair increases at each overlap. The number
+of later stages hit by a path is bounded by the
+same separated-line argument. Take the minimum
+ratio of mesh lengths large enough after fixing
+the enlargement and these colors. If an original
+cone bound is needed before this choice it can
+be taken at the original smaller ratio threshold,
+independent of any larger choice. Ordering by
+directed path length proves the claim.
+\end{proof}
+
+\subsection{Positive expansion and description of the factors}
+In chronological index order write
+\[
+            A_{\rm base}=\mathcal P S \mathcal V,\qquad
+       \mathcal P=P_n\cdots P_1,\qquad
+       \mathcal V=B_1\cdots B_n .
+\]
+We will use a numerical replacement only in $\mathcal V$.
+It is important that the replacements have a positive
+description on all cells even though the global number
+of cells need not be polynomial in $P$.
+
+\begin{lemma}\label{lem:gridpositive}
+There is a product $\widetilde{\mathcal V}$ of
+replacements on the same gates with
+\[
+               \|\mathcal V^{-1}\widetilde{\mathcal V}
+                              -\one\|\le e^{-P^2}
+\]
+such that $\widetilde{\mathcal V}\widetilde{\mathcal V}^\dagger$
+is a finite positive sum of tensor products on
+the cells. Each cell factor is a product on
+disjoint supports of at most $C b$ matrices
+$\one+t\,\operatorname{Re} U'$, $|t|\le1/2$,
+where $U'$ is a word of polynomial size in $P$
+of bounded-support unitaries and ordinary
+real-time evolutions on the cell with polynomial
+norms and times. The error exponent 2 can be
+increased to any prescribed fixed number.
+\end{lemma}
+\begin{proof}
+\emph{Finiteness and accuracy.}
+Use $B_i=V_i(\one+J_i)$ with the small expansion
+of $J_i$ from Lemma~\ref{lem:oriented}.
+Keep the successive anchored radii in $V_i$
+as separate labels. We describe a finite choice
+of the product words used by each label, at
+any required error $e^{-P^d}$. Constants in the
+polynomial resources may depend on $d$.
+
+In the estimates leading to~\eqref{eq:gridshell}
+cut all outer time integrals at $P^{d+3}$. The
+unintegrated projective cost grows at most as
+$\exp(C b|u|)$ times the commutator factors,
+so the discarded cost is negligible. In the
+remaining integrals replace every interaction
+picture expansion across cells by its first
+polynomially many orders. The exponential series
+tail at argument $\poly(P)$ permits error smaller
+than $e^{-P^{d'}}$ for any fixed desired $d'$.
+The number of commutator steps before the
+interaction picture is $O(b)$, and each elementary
+local term expanded in products has bounded
+support. All terms of the resulting product
+expansions are words of polynomial length with
+the indicated factors. Supporting regions are
+kept as the original ones. The outer ordered
+series in a patch and the geometric series for
+$J_i$ likewise require polynomially many orders
+by their bounds $e^{C b}$ and $e^{-c b\log b}$
+respectively. These operations have bounded
+nesting. One can allocate inner precisions first
+with larger fixed exponents to pay the accumulated
+polynomial factors and even $\exp(\poly(P))$
+in intermediate absolute sums. The traces on
+discarded cells in the preceding lemma enter
+only as scalar coefficients of modulus at most one.
+
+For precision about the small costs, use the
+Duhamel difference expansions in
+Lemma~\ref{lem:oriented} to obtain the small
+differences themselves. For example compare
+$X$ to its version with $U_i^\dagger$ before
+taking $\mathbb E_J$. Do not subtract two
+independent large absolute sums and then count
+both. The small expansion for a restricted minus
+unrestricted real-time conjugation comes from
+the commutator integral of Lemma~\ref{lem:gridatom}.
+For the conditional expectation use that it
+fixes the comparison term. Telescoping back
+through the inverse change of coordinates then
+still has one small insertion per difference.
+For this algebraic expansion all exact inverses
+of the regular comparisons and all their
+propagators have the integral representations
+just estimated.
+
+For $V_i$ truncate its ordered series by allowing
+at most $P^{d'}$ occurrences of \emph{each label}
+in that gate, taking $d'$ sufficiently large.
+This restriction is imposed separately in each
+gate and then by exact adjunction in the reflected
+list. The omitted tails are bounded by the same
+exponential series since an omitted word has
+at least $P^{d'}$ terms and the absolute generator
+mass of the gate is $O(b)$. At this stage keep
+the simultaneous ordered time integrals, or
+discretize every summand on a common sufficiently
+fine time partition. There is no cost for the
+number of possible classical choices. To see
+that the latter option is valid, at fixed finite
+volume the truncated expressions have bounded
+piecewise continuous integrands on compact
+domains. Use product Riemann sums on each
+ordered domain, with time ties symmetrized by
+assigning the corresponding factorial weights.
+Equivalently use the ordered series of piecewise
+constant generators before imposing the per-label
+bounds. This preserves the factorization on
+disjoint label sets. The bounds on absolute
+weights persist with arbitrary slack. A finite
+positive quadrature for the real-time integrals
+of each sign can first be obtained by matching
+finitely many matrix entries and the total mass,
+or by ordinary approximation of the integral.
+No precision cost in this paragraph is paid in
+word length by the number of quadrature choices.
+
+Thus each base gate can be replaced to error
+$e^{-P^d}$ with spare room in the absolute cost
+bounds. Through cancellation in the exact suffix,
+the right relative error of one replacement is
+at most $e^{Cb-P^d}$ with a change of constants.
+Indeed only boundedly many gates and inverses
+of norms $e^{Cb}$ remain in the enlarged cone.
+Inserting replacements from the input of the
+ordered list on the left through to its right
+gives a product of the right ratios with the
+still exact suffix. There are at most $C L^2$
+gates. Choose $d$ sufficiently large, proving
+the required global error even with $L\le e^P$.
+
+\emph{One-dimensional size in the positive expansion.}
+Let $\mathcal G$ be the sites within a fixed distance
+of the grid lines, wide enough to include all
+anchors. This is only for counting. For an anchored
+term with support in a ball of radius $r$ about its
+anchor on $\mathcal G$, use as its footprint the
+sites of $\mathcal G$ in the ball of radius $3r+C$
+there. For $J_i$ take radius $C_0' b$ from a
+grid anchor of the gate, omitting empty gates.
+Increase constants for rounding. Each footprint
+$I$ has size at most $C(1+r)$ since at most a
+bounded number of grid lines meet its ball.
+Disjoint footprints imply disjoint physical supports,
+since in case of intersection the center of the
+smaller ball is inside the larger footprint.
+The number of coarse cells used by one label
+is bounded by a constant.
+
+For a label $l$ let $a_l$ be the absolute mass of
+its product expansion integrated over its round
+and its reflected adjoint. Include a pulse $J_i$
+by using its absolute expansion mass twice.
+For every prescribed fixed $d_1$ we can arrange
+\[
+             \sup_{z\in\mathcal G}\sum_{l:\,z\in I_l}
+                      e^{d_1|I_l|}a_l\le\delta
+\]
+for any required small fixed $\delta>0$.
+For the radius increments, anchors within distance
+$O(r+1)$ have total weight at most $C(1+r)\lambda_*$
+by the grid count. Use~\eqref{eq:gridshell} and take
+$\lambda_*$ sufficiently small after $d_1$ is fixed.
+For the $J_i$ the contribution is at most
+$C\exp(C d_1 b-c b\log b)$, so increase $b_*$
+last. All constants here are independent of $w$.
+
+Expand the reflected product
+$\widetilde{\mathcal V}\widetilde{\mathcal V}^\dagger$
+by connected components of the distinct labels,
+joining intersecting footprints. In the two halves
+a pulse occurs at most once per half, and the ordered
+series bounds for it use $(1+x)^2\le e^{2x}$
+for its individual weight $x$. The per-label
+truncation preserves multiplication over disjoint
+components, since it restricts the interleavings
+only through the individual multiplicities. Reflection
+gives a Hermitian activity for each component,
+with absolute product mass at most
+$\prod_{l\in\gamma}(e^{a_l}-1)$.
+The positive regrouping of Lemma~\ref{lem:strippositive}
+applies with the footprint sites as the exclusion
+indices. In the last step the tensor factors are
+the coarse cells, whose number touched by a component
+is bounded by $C|\bigcup_{l\in\gamma}I_l|$.
+Indeed each label has a grid anchor and the whole
+support is within a bounded number of coarse
+cells of the cell of that anchor. Increase the
+exponential weight for the positive regrouping
+by this constant. Split a product of cell unitaries
+into Hermitian and anti-Hermitian parts on each
+cell, retaining real parts of the product.
+The anti-Hermitian part after division by $i$
+is the real part of a unitary with its phase
+changed. Taking the sign radii $1/2$ in the
+product-ball argument gives precisely the
+stated factors.
+
+An individual cell meets only $O(b)$ different
+disjoint components. Each such component has a
+footprint site on the grid within distance $C b$.
+Here and below this count includes the grid
+positions near corners. For the word size inside
+a single cell even an arbitrarily long component
+can use only polynomially many relevant labels.
+Their anchors must lie within $C b$ of the cell
+and their radii are at most $C b$. Each has
+polynomial multiplicity and polynomial-size
+approximating words as proved above. The remaining
+factors of a global product word are on other
+cells. All choices are finite and classical.
+This proves the lemma.
+\end{proof}
+
+\subsection{Unitary blocks in the new orientation}
+\begin{lemma}\label{lem:interfaceaccess}
+The $P_i$ and $U_i$ in Lemma~\ref{lem:oriented}
+have polynomial-scale blocks to error $e^{-P^d}$
+for any fixed $d$, using $\poly(P)$ elementary
+gates and $O(b^2+\log P)$ work sites. The unitary
+$U_i$ can also be implemented directly. The
+interpolation $\one+t(P_i U_i-\one)$ and its
+inverse have the same block bounds.
+\end{lemma}
+\begin{proof}
+For the actual block implementation use the
+matrix formula of the oriented step, independently
+of the word expansion in the positive sum.
+The restricted and exact comparison propagators
+on a single patch and their inverses and adjoints
+have polynomial-scale blocks by the real-time
+integral in Section~\ref{sec:square}. The total
+strength $O(b)$ costs $e^{O(b)}=\poly(P)$.
+The patch has $O(b^2)$ sites. Only a polynomial
+number of nonempty rounds occur there. The
+unitaries on either side have the direct implementation
+of Lemma~\ref{lem:real}. Ordinary block products
+now give all the matrices in the formula for $P_i$.
+In particular there is no inversion of $S$.
+
+To implement the conditional expectation of a
+block, use two sets of work sites of the size of
+the traced registers prepared in maximally entangled
+pairs. Apply the block to the retained data and
+one member of each pair, undo the preparation and
+select the original blank states on both sets.
+The resulting block is exactly the normalized
+partial trace on the discarded sites. The original
+discarded data sites can remain spectators.
+This uses the stated number of work sites, with a
+polynomial counter as in Lemma~\ref{lem:blocks}.
+The oriented step has bounded nesting. Inverse
+interpolation follows by that lemma since the
+exact gate $P_i U_i$ is within $e^{-c b\log b}$
+of identity. All estimates refer to the selected
+blocks of unitaries and include any numerical
+errors with the necessary precision slack.
+\end{proof}
+
+\subsection{Returning a work square at perimeter cost}\label{sec:workbox}
+We detail the more spacious implementation rule.
+It is also useful when a computation on an
+unfilled lattice has a bounded number of layers
+of patch unitaries but its temporary register
+is larger than the one in Appendix~\ref{app:test}.
+
+\begin{lemma}[A square of work sites]\label{lem:workbox}
+In Lemmas~\ref{lem:prework}--\ref{lem:phasecone}
+and their final telescope, one can use
+$O(\log^2 P)$ work sites per reserve on a square
+of side $O(\log P)$, under the same gap, locality,
+and polynomial block assumptions with $P$ in
+place of $E$. The unfilled preparation bounds
+must hold uniformly in these deletions. Keep
+the reserve interiors isolated before the final
+restoration.
+\end{lemma}
+\begin{proof}
+Take each reserve to be a whole square of side
+$k=\lceil k_*\log P\rceil$. If $L<C k$ for
+a sufficiently large fixed constant, the tree
+estimate already gives $\poly(P)$ size. Take
+the spacing much larger than the patch and
+restoration radii as in Appendix~\ref{app:test}.
+On a smaller torus with only one reserve the
+same argument needs only room for that square.
+
+After the unfilled computation use its returned
+work sites to prepare an independent pure branch
+of the \emph{isolated Gibbs state} on each reserve.
+These states have ideal ensemble preparations
+to any prescribed $e^{-P^d}$ vector error by
+Theorem~\ref{thm:tree} at cost $e^{O(k)}\poly(P)$.
+The construction of the tree theorem gives those
+approximations with no outside work sites. For
+the ideal patch circuit take the extension of
+each actual preparation by a small output
+rotation to the exact branch vector. This changes
+its operator norm by at most a constant times the
+vector error after a phase is chosen. The ideal
+unfilled preparation now includes that final
+layer, acting on the original blank square.
+
+In the last round restore only the interactions
+crossing the reserve boundaries. The added norm
+per square is at most $C\theta(1+k)$ since the
+width of the boundary is fixed. The real-time
+Hamiltonian data include the isolated interiors.
+The calculation of Lemma~\ref{lem:teststate} is
+unchanged with this schedule. Indeed one can
+keep the isolated interior Hamiltonians throughout
+the earlier comparisons since they have no
+coupling to the data. The last right filters
+$B_j$ cost $e^{O(k)}=\poly(P)$ in norm, inverse
+and absolute unitary expansion weight, precisely
+as required. Their physical supports fit in the
+same $O(h)$ neighborhoods. In the probability law
+use the ideal independent reserve ensemble weights
+in place of the uniform word law, with the same
+final squared norm factors.
+
+For the window estimate use one additional
+projection fixing the entire isolated vector on
+each reserve, at a location on that square.
+Before any restoration these are independent
+terms and the gap on every window is unchanged
+up to taking the minimum with one. Their support
+radii are $O(k)\le O(h)$. The single-filter
+comparison and clustering proof therefore apply
+with the same form of bounds.
+
+In the proof of Lemma~\ref{lem:phasecone} include
+the entire reserve in the initial-word projection,
+now fixing it to the zero word. In the forward
+circuit first run the data gates borrowing this
+square and then run its local isolated preparation.
+This implements the needed ideal cone unitary
+on the specified blank subspace, also when
+truncated to the indicated forward cone, since
+the reserve preparation is its own final gate.
+The norm bound on the conjugate of the projection
+continues to hold on the entire Hilbert space.
+No work site need be initially clean during these
+final phase calls. The earlier routing and the
+unitary error telescope are otherwise unchanged.
+\end{proof}
+
+\subsection{Finishing the grid proof}
+\begin{proof}[Proof of Theorem~\ref{thm:weakgrid}]
+Apply Lemma~\ref{lem:gridpositive}. The right update
+$\mathcal V\mapsto\widetilde{\mathcal V}$ changes
+$\mathcal V\mathcal V^\dagger$ within relative order
+$1\pm C e^{-P^2}$. The comparison persists after
+congruence by $S$, the physical product $\mathcal P$,
+all the scale changes of Appendix~\ref{app:fixed}
+and the final reserve restorations. Thus it suffices
+to use the actual finite positive sum of the lemma,
+with the exact classical weights coming from that
+sum after all those congruences.
+
+For one summand at the input of $\mathcal P$ the
+density is a product on the cells, each factor
+proportional to $S_C Y_C S_C$ with $Y_C$ as in
+Lemma~\ref{lem:gridpositive}. Let $T_C=\sqrt{Y_C}$.
+We have norm and inverse bounds $e^{C b}=\poly(P)$,
+since there are only $O(b)$ disjoint factors of spectra
+in $[1/2,3/2]$. Each factor has a constant-scale
+block by its unitary word, available to every fixed
+precision $e^{-P^d}$ by Lemma~\ref{lem:real}.
+The product block has polynomial scale, and
+Lemma~\ref{lem:blocks} gives $T_C$ and its inverse.
+
+Each isolated thermal density $S_C^2$ has a tree
+ensemble with ideal branches individually preparable
+to these precisions at size $\poly(P)$ since the
+longest side is at most $4b$. Omissions allow the
+same bisections. Apply the block of $T_C$ to each
+such vector using amplitude amplification about
+the prepared input. This is the vector version of
+Lemma~\ref{lem:blocks} with inverse-polynomial
+success amplitude. Take the exact law after multiplying
+by the squared norms. Thus the normalized images
+form the ensemble of $T_C S_C^2 T_C$. The polar
+unitary of $S_C T_C$ from Lemma~\ref{lem:polar}
+gives $S_C Y_C S_C$ after this step. The number
+of spin sites and the norm of the local Hamiltonian
+are polynomial in $P$, as are the required time
+and block scales. These preparations work on
+each cell independently with returned registers.
+When using an approximate vector preparation to
+define the initial layer, choose an ideal unitary
+extension close in operator norm as in
+Lemma~\ref{lem:workbox}. There is one implementation
+detail if the preparation itself borrows work,
+which we justify next.
+
+In the spectral calculation the initial rank-one
+projection on the cell vector has a polynomial-scale
+block by running its preparation from zero and
+selecting that vector by a blank test in the
+reverse direction. More explicitly for a unitary
+implementation $W$ with selected vector $v$
+including the blank register, the projection
+$W|0\rangle\langle0|W^\dagger$ compressed on
+blank work is the outer product of the selected
+data column. Its error relative to the ideal
+\emph{projection in operator norm} is controlled
+by the vector error. For the initial unitary
+preparation in the forward cone argument one
+also needs a data unitary implemented on
+\emph{all} inputs with blank work. Here is
+an explicit way to provide it. For a desired
+unit vector $v$ and the data zero vector $u$,
+adjust the phase of $v$ so that $\langle u,v\rangle$
+is real nonpositive. Then $\|u-v\|\ge\sqrt2$.
+The reflection
+\[
+         \one-\frac{2(u-v)(u-v)^\dagger}{\|u-v\|^2}
+\]
+maps $u$ to $v$. The column $u-v$ has a
+constant-scale block from the preparation and
+the trivial input, using only a constant number
+of extra logarithmic registers. The reflection
+therefore has a constant-scale block to the
+same accuracy up to a fixed factor, and isometry
+amplification implements it on arbitrary data
+with returned work. This argument also handles
+the trivial one-dimensional case or one can
+use a scalar phase. This supplies both types
+of access, without assuming that an arbitrary
+state preparation has a clean work register on
+other input words.
+
+Use one initial projection constraint per nonempty
+cell, then the gates of $\mathcal P$ in their
+layer order. Each such layer consists of the
+unitaries $U_i^\dagger$ followed by the small
+linear interpolations to $P_i U_i$, by
+Lemma~\ref{lem:oriented}. The ideal unitaries
+can be inserted directly between continuation
+paths. The transformed idempotents $q_i$ from
+the initial projections have norm at most
+$1+C e^{-c b\log b}$, support radius $C b$,
+and differ from the transforms under the
+unitary gates alone by $C e^{-c b\log b}$ in
+norm, by cancellation through the bounded base
+cones. This holds also through each interpolation.
+It follows that
+\[
+                \sup_i\sum_{j\ne i}
+                    \|[q_i,q_j^\dagger]\|\le C e^{-c b\log b}.
+\]
+The same row bound stays below $1/2$ after
+the increasing scales. In a layer at length $l$
+with previous length $r$, each constraint meets
+boundedly many gates and changes by
+$O(e^{-c r\log r})$ from
+Lemma~\ref{lem:scalechange}. The sum of the row
+increases is at most
+$\sum C(1+l)^2 e^{-c r\log r}$ with $l\le r^4$
+or $l=O(e^{r/A})$ at the last step. The norm
+bounds follow from the same summability without
+the factor $(1+l)^2$.
+For commuting idempotents, the terms
+$H_i=q_i^\dagger q_i$ satisfy $H_i^2\succeq H_i$
+and
+\[
+     H_i H_j=(q_i q_j)^\dagger q_i q_j
+                         + q_i^\dagger[q_i,q_j^\dagger]q_j.
+\]
+Cauchy--Schwarz proves the single-term statement
+using $q_i^2=q_i$ and bounds the pair errors by
+the row sum in the coefficient of $\sum_i H_i$.
+Thus the gap is at least $1/2$ on all subsets,
+with the joint kernel specified by the similarity.
+
+The continuing spectral implementation of
+Appendix~\ref{app:fixed} applies with the initial
+data blocks just constructed and the orientation
+blocks of Lemma~\ref{lem:interfaceaccess}. Each
+constraint and derivative has polynomial norm
+and polynomial-scale blocks. The base weak gates
+have bounded inverses on a fixed complex neighborhood
+of their interpolation. Unitary steps can be kept
+as separate ideal layers. There are boundedly many
+such steps. Treat the entire increasing hierarchy
+in one continuation as in the proof of
+Theorem~\ref{thm:fixed}. The number of ideal patch
+layers remains bounded, and the simulation uses
+$O(b^2+\log P)$ blank sites. This coefficient
+does not depend on the shape or number of deleted
+regions. Choose $k_*$ in Lemma~\ref{lem:workbox}
+large enough for these sites and then $s$
+sufficiently large for the final windows and
+cluster comparison.
+
+By Lemma~\ref{lem:workbox} this returns every
+work site with only polynomial depth in $P$.
+Take the ideal classical weights including the
+last filter norms as in~\eqref{eq:weightsfull}.
+The right order error in the base comparison
+and the remaining global comparison and unitary
+errors sum to less than $\eps$, since $P\ge
+\log(2L/\eps)$ and the constants can absorb
+all small sizes. The cost is $\poly(P)$, giving
+the claimed bound.
+\end{proof}

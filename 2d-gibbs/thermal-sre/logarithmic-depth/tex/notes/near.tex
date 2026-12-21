@@ -1,0 +1,305 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={A near-logarithmic upper bound for 2D Gibbs states in the large-lattice regime}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Near-logarithmic elementary depth}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\dagg}{\dagger}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\av}{\mathbb E}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sgnset}{\{+,-\}}
+\newcommand{\pair}[1]{#1\overline{#1}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Err}{\mathcal{E}_{b}}
+\newcommand{\Var}{\mathcal{P}}
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cHaar}{\mathrm{Haar}}
+\newcommand{\cPst}{\mathrm{PS}}
+\newcommand{\vv}[1]{|#1\rangle}
+\newcommand{\bd}{\partial}
+\newcommand{\Poly}{\operatorname{poly}}
+\newcommand{\sk}{\smallskip}
+\newcommand{\tfracd}{\tfrac12}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vect}{\operatorname{vec}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\suppx}{\operatorname{supp}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Adv}{\operatorname{Ad}}
+\newcommand{\phase}{\operatorname{phase}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\plog}{\operatorname{polylog}}
+\newcommand{\Scale}{\operatorname{scale}}
+\newcommand{\Size}{\operatorname{size}}
+\newcommand{\wid}{\operatorname{wid}}
+\newcommand{\gray}{\mathcal{R}}
+\newcommand{\cAph}{\mathcal{A}}
+\newcommand{\ct}{\mathcal{T}}
+\newcommand{\net}{\mathsf{net}}
+\newcommand{\clk}{\mathsf{cl}}
+\newcommand{\idn}{\mathsf{I}}
+\newcommand{\wtg}{\mathfrak{w}}
+\newcommand{\cPcal}{\mathcal{P}}
+\newcommand{\proj}{\mathsf{P}}
+\newcommand{\eexp}{\operatorname{exp}}
+\newcommand{\kerx}{\operatorname{ker}}
+\newcommand{\rank}{\operatorname{rank}}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}RESEARCH DRAFT \quad / \quad 19 DECEMBER 2026 \quad / \quad FOR REVIEW}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Near-logarithmic elementary depth\\[4pt]for two-dimensional Gibbs states\par}
+\medskip
+\noindent
+We propose an upper bound
+$O(E(1+\log E)^C)$, $E=\log(2L/\eps)$,
+when $L$ is at least a sufficiently large constant times $E$.
+It uses arbitrary classical mixtures and single-spin and
+nearest-neighbor two-spin unitaries on the given lattice.
+No commutation, gap or clustering assumption is made about
+the physical Hamiltonian. The proof uses the branch construction
+in earlier research drafts and requires independent review.
+
+\medskip
+\noindent
+The new argument isolates short gates with \emph{exact}
+inverse representations. A convergent series restores the
+remaining gates and also corrects each local ground-space
+projector. The number of elementary steps for this series
+is controlled by a single cutoff shared by all occurrences
+of the projector. We include a circuit construction for
+selecting the terms coherently. Without selection and
+normalization estimates a bound on the lengths of the
+terms would be insufficient.
+
+\section{Statement and inputs}\label{sec:inputs}
+Consider a square $L\times L$ torus, with spins of fixed
+dimension $q\ge 2$. Use $K=\beta H=\sum_X k_X$,
+$k_X=k_X^\dagg$, with fixed bounds
+\[
+        \diam X\le R_0,\qquad
+        \sup_v\sum_{X\ni v}\|k_X\|\le\theta .
+\]
+Use arbitrary gate parameters, including nonuniform choices
+depending on $K$, and $0<\eps<1/2$. Put
+$E=\log(2L/\eps)$ and $D=1+\log(2+E)$.
+Throughout, a factor of $\plog E$ means $O(D^c)$
+for some fixed $c$. Constants can depend on the physical
+bounds and on fixed choices in the geometric construction.
+
+\begin{theorem}[Proposed upper bound]\label{thm:main}
+Given the earlier branch and locality results specified below,
+there are constants $C_*,C,c$ such that for $L\ge C_* E$
+one can choose probabilities $p_z$ and unitary circuits $U_z$
+of depth at most $C E D^c$ with
+\[
+  \frac12\left\|\frac{e^{-K}}{\tr e^{-K}}
+         -\sum_z p_z U_z |0\rangle\langle0| U_z^\dagg
+                                 \right\|_1\le\eps .
+\]
+The input word is a product on the original spins.
+Only the elementary unitaries above are used in each layer.
+There is no quantum register outside the torus, no physical
+postselection and no output register to discard.
+\end{theorem}
+
+This covers, in particular, fixed error, inverse-polynomial
+error and $\log(1/\eps)=o(L)$ along increasing sequences.
+The bounded values of $E$ may be handled by increasing $C$
+because $L\le e^E$. The condition on $L/E$ is used to
+supply local work space. Without that condition we have
+the previous proposed bound $E^{O(1)}$ of~\cite{prior}.
+Even in the regime of the theorem the factor $D^c$ has
+not been eliminated.
+
+\subsection{Earlier inputs to this proof}
+We specify the inherited steps in order to distinguish
+the new circuit estimates from the preparation of the
+fixed-scale ensemble. References to sections here concern
+the accompanying drafts, including their dependencies.
+
+\begin{enumerate}
+\item Use the exact positive ensemble at the base
+of Sections 7--8 of~\cite{prior}, from Section 6
+of~\cite{open}. Start with product vectors per plaquette,
+prepared by fixed local unitaries. The first nonunitary
+links on disjoint ports have at most four incidences
+per plaquette and can be taken within $C e^{-c b}$
+of identity by polar decomposition and scalar
+rescaling. The other fixed layers are unitary or
+have deviations at most $C m^{-100}$ with
+$m=\lceil e^{\alpha b}\rceil$, $\alpha$ fixed.
+The fixed cone radius $R_b$ is at most $C m^{13}$,
+with at most $C m^{26}$ encounters per layer.
+Here $b$ is a sufficiently large \emph{fixed} length.
+All branch scalars can be retained in the classical
+weights. A branch is normalized at the end.
+\item Use the geometric schedule of Section 8
+of~\cite{prior} with the last length $\lceil K_h E\rceil$.
+Starting from the base ensemble, act on the vectors
+by the successive left ratios of the physical thermal
+comparisons in that section. By the top comparison
+there and Appendix D of~\cite{depth}, the ensemble
+with its ideal final norm weights approximates the
+Gibbs density with trace distance at most $\eps/4$
+on increasing $K_h$. There are boundedly many layers
+of gates $D_i$ per length $r$ with first length $b$.
+Successive lengths have a sufficiently large fixed
+lower ratio and a fixed upper ratio. The supports have
+diameter $O(r)$ and a ball of radius $r$ meets only
+a bounded number per layer. We use the description
+of each ratio in Section~\ref{sec:ratios}, as in
+Appendix F of~\cite{depth} and Section 2 of~\cite{words}.
+\item For clarity we state the locality input of
+Sections 2--3 of~\cite{work}. In addition to the
+fixed layers it permits an arbitrary list with the
+preceding geometry and deviations
+\begin{equation}\label{eq:small}
+             \|D_i-\one\|\le C e^{-c r\log(2+r)} .
+\end{equation}
+A final fixed number of layers at any one such
+scale may be added. For a subset of the list
+in its original order, write $G$ for the product
+including the fixed inputs, and $\psi$ for its
+normalized action on the input word. Denote by
+$P_i^0$ the product-component projections used
+in~\cite{prior}. Define
+\begin{equation}\label{eq:parent}
+     q_i=G(\one-P_i^0)G^{-1},\qquad H_\Lambda=
+                 \sum_{i\in\Lambda} q_i^\dagg q_i .
+\end{equation}
+The sublist retains the entire support of every
+term. There is a uniform gap above the kernel for
+every sublist, including the full list where the
+kernel is a line. The interactions, decomposed
+by successive differences, have a uniform exponential
+moment in diameter. For the fixed layers one uses
+subsets of the current weak layer after the
+preceding layers. These assertions use the small
+commutator row estimate of~\cite{prior}, also
+valid for bounded changes of constants
+in~\eqref{eq:small} at sufficiently large $b$.
+The same estimates hold on a smooth insertion
+path when the deviations satisfy the same bounds.
+\item The two-phase reduction of~\cite{work} uses
+boxes of side $O(E)$. It suffices to implement
+phases of the kernel of~\eqref{eq:parent} for
+squares of indices of side $O(E)$, with error
+$e^{-aE}$ for arbitrarily large fixed $a$, and
+to have a local unitary taking the old state to
+overlap at least $1/2$ with the updated state.
+The work word of this unitary can be included
+in the projector. Corollary 3 of~\cite{work}
+allows $O(E^2)$ clean working spins, returned
+with the same exponential accuracy, on a
+sufficiently large adjacent patch. We recall the
+use of these facts in Section~\ref{sec:finish}.
+Only support diameter $O(E)$, independent of
+the implementation depth, is required for the
+parallel boxes. Thus a depth $E\plog E$ for
+each box is allowed with this same total depth.
+\end{enumerate}
+
+\subsection{Road map}
+For a matrix $X$, a block of scale $B>0$ means
+a unitary whose matrix element between specified
+zero work words equals $X/B$. This definition
+is also used for different specified components of
+an enlarged Hilbert space. A block on its own
+does not prepare a normalized vector.
+
+We first prove a selection estimate for the actual
+thermal ratios. It supplies expansions of $D_i-\one$
+with small coefficients even after charging for
+selecting the terms by a coherent computation.
+The estimates are also valid with an exponentially
+weighted count of the computation. For lengths
+through $s=\Theta(\log E/\log\log E)$, we then
+modify the gates to have exact, short blocks for
+both directions. The change can be restored by
+very small terms. Above this length the whole
+deviation is very small. Finally we use one
+geometric series for the projector of the changed
+subspace and one total truncation of that series
+and the short-block tests.
+
+\input{compiler}
+\input{atoms}
+\input{ratios}
+\input{inverses}
+\input{projector}
+\input{nearfinish}
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{prior} Project draft, \emph{An entropy comparison for polylogarithmic depth in two dimensions}, Sections 7--8.
+\bibitem{open} Project draft, \emph{A larger allowance for the cost of separation}, Section 6.
+\bibitem{depth} Project draft, \emph{Nearest-neighbor circuits for Gibbs states in two dimensions}, Sections 3 and 8, Appendices D and F.
+\bibitem{words} Accompanying note, \emph{Elementary depth in the expansion of thermal corrections}.
+\bibitem{work} Accompanying note, \emph{Physical work registers and local tests in the two-dimensional Gibbs problem}.
+\bibitem{shen} Z. Shen, Y. Wu, P. Yao, X. Yuan and Y. Zhang,
+\href{https://arxiv.org/abs/2610.01839}{Toward an optimal quantum algorithm for geometrically local Hamiltonian simulation}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,314 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Adding mixed product inputs to a circuit resolution}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Mixed inputs for a local resolution}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\qp}{\mathcal{S}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ker}{\operatorname{ker}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Adding mixed product inputs\\[4pt]to a circuit resolution\par}
+\medskip
+\noindent
+A density can have both a local invertible square factor
+and a positive resolution using quite different local
+circuits on pure product states. We show that one can
+replace the latter inputs by full-rank product densities,
+retaining an exact positive resolution at the cost of
+a few extra layers of very small invertible changes.
+The factor of the density need not be weak. In the
+geometric application these new inputs supply the
+initial variation of the registers in~\cite{RL}.
+
+\section{Statement}
+
+Take fixed spin dimension $q$ and write $m$ for a
+large parameter. Suppose that on a finite square
+lattice
+\begin{equation}\label{eq:res}
+      \Omega=V V^\dagg
+             =\sum_z c_z\,G_z P_z G_z^\dagg,
+         \qquad P_z=\bigotimes_i P_{z,i},\qquad c_z\ge0,
+\end{equation}
+where $P_{z,i}$ are densities. Assume $V,G_z$ are
+invertible circuits of a fixed bounded number of
+layers of disjoint gates. Each gate has diameter
+at most $m^a$, and its norm and inverse norm
+are at most $\exp(m^a)$ for some fixed $a$.
+Scalar changes of the whole branch may be
+absorbed in $c_z$. All these estimates are uniform
+in the labels and in the volume.
+
+\begin{theorem}\label{thm:main}
+For a sufficiently large fixed $A$, put
+$\epsilon=\exp(-m^A)$ and
+\[
+         \sigma_{z,i}=(1-\epsilon)P_{z,i}
+                                   +\epsilon\one/q .
+\]
+There is an exact resolution
+\begin{equation}\label{eq:new}
+        \Omega=\sum_{z,l}w_{z,l}\,
+         H_{z,l}G_z\left(\bigotimes_i\sigma_{z,i}\right)
+                       G_z^\dagg H_{z,l}^\dagg ,
+                           \qquad w_{z,l}\ge0 .
+\end{equation}
+For any fixed sufficiently large $a_1$ one can
+take each $H_{z,l}$ to have boundedly many layers
+of gates of diameter $\poly(m)$, within
+$\exp(-m^{a_1})$ of identity. Choose $a_1$ then
+$A$. The diameter powers depend only on the
+original geometry and number of layers.
+In particular the input spectral cost
+$\log\|\sigma_{z,i}^{-1}\|$ is at most $m^A+\log q$.
+\end{theorem}
+
+The extra matrices need not have efficient elementary
+unitary implementations. This lemma concerns the
+size of supports, the number of layers and exact
+positivity.
+
+\section{A product cone for a list of linear maps}
+
+Consider a product of local Hermiticity-preserving
+linear maps $\prod_j(\mathrm{id}+E_j)$, in any
+fixed order, applied to identity. Each support has
+at most $r$ sites of fixed dimension $Q$. The
+degree of the graph joining intersecting supports
+is at most $d$, with $d\ge2$. Assume a bound
+$\delta$ on the induced operator norm of each
+$E_j$, including arbitrary spectator registers.
+
+\begin{lemma}\label{lem:maps}
+For fixed $0<c_0<1$, there is a constant
+$C=C(Q,c_0)$ such that $\delta\le d^{-1}e^{-Cr}$
+suffices for the resulting matrix to be a
+positive sum of tensor products of
+$\one+X_i$, with $X_i$ Hermitian and
+$\|X_i\|\le c_0$.
+\end{lemma}
+\begin{proof}
+Expand the product in subsets of its list.
+A connected component $S$ of a subset contributes
+the product of its maps in the inherited order
+applied to identity, a Hermitian matrix $Y_S$
+on the union of its supports with
+$\|Y_S\|\le\delta^{|S|}$. Distinct components
+act on disjoint sets, so the whole sum is
+over collections of nonadjacent connected sets
+with weights $\prod_S Y_S$. This is the same
+scalar calculation as in~\cite{Y}, Lemma 2,
+with no adjoint list needed.
+
+For detail take $\lambda=c/d$ with small absolute
+$c$. In each $Y_S$ insert
+$\lambda^{|S|}(\one+\lambda^{-|S|}Y_S)-
+\lambda^{|S|}\one$. For any allowed vertex set
+$F$ the sum $Z(F)$ over compatible collections
+of the negative activities $-\lambda^{|S|}$
+is positive. Indeed, induction on $|F|$ gives
+$Z(F)\ge (1-1/(2d))Z(F\setminus\{i\})$
+for $i\in F$. Isolate the component containing
+$i$. Its removal with its neighbors costs at
+most $(1-1/(2d))^{-(d+1)|S|}\le e^{3|S|}$
+in the comparison to the smaller denominator.
+There are at most $(4d)^{k-1}$ connected sets
+of size $k$ containing $i$ by rooted ordered
+tree enumeration. Take $c$ small enough for
+$\sum_{k\ge1}(4d)^{k-1}e^{3k}\lambda^k\le1/(2d)$.
+The empty sum has partition value one.
+Consequently the coefficient for any collection
+of retained positive factors is nonnegative.
+
+If $u$ is the number of sites of such a
+factor, $u\le r|S|$. Expand its perturbation
+$\lambda^{-|S|}Y_S$ in products of a fixed
+Hermitian basis of one-site contractions.
+The coefficient sum is at most
+$C_Q^u(\delta/\lambda)^{|S|}$ by boundedness
+of the dual basis in trace norm. Choose $C$
+large enough for this to be at most $c_0^u$.
+For any product $\bigotimes_j B_j$ of Hermitian
+contractions, independent fair signs $s_j$
+reweighted by $1\pm\prod_j s_j$ give
+\[
+       \av\big[(1\pm\textstyle\prod_j s_j)
+                  \bigotimes_j(\one+c_0s_j B_j)\big]
+                        =\one\pm c_0^u\bigotimes_j B_j .
+\]
+Mixing these identities with the unused identity
+weight gives the stated cone, and disjoint
+components can be treated independently.
+\end{proof}
+
+\section{Correction before resolving the Kraus matrices}
+
+Use $\mathcal A_D(X)=D X D^\dagg$ and the local
+depolarization $\mathcal D_\epsilon(X)=(1-\epsilon)X+
+\epsilon(\tr X)\one/q$. Write $\mathcal D$ for its
+tensor product. Its inverse is Hermiticity preserving,
+and the inverse deviation from identity is bounded
+by $C_q\epsilon$ on each spin with spectators.
+It need not be positive. Let $\mathcal E$ be the
+tensor product of the unital maps
+\[
+ \mathcal E_t(X)=
+    \frac{X+(t^2/q^2)\sum_{j=1}^{q^2-1}U_j X U_j^\dagg}
+             {1+(t^2/q^2)(q^2-1)},
+                 \qquad t=\exp(-m^B).
+\]
+Here $\one,U_1,\ldots,U_{q^2-1}$ are the tensor
+shift and clock basis on one spin. We use an
+intermediate fixed $B$ to be chosen.
+
+Put $R_z=V^{-1}G_z$ and consider the maps
+\begin{equation}\label{eq:M}
+       \mathcal M_z=\mathcal E\,\mathcal A_{R_z}
+                          \mathcal D^{-1}\mathcal A_{R_z^{-1}}.
+\end{equation}
+We will prove these have a positive Kraus
+decomposition with each Kraus matrix a scalar
+times a product of one-site matrices near identity.
+First, regardless of this assertion,
+\begin{equation}\label{eq:cancel}
+       \sum_z c_z\,\mathcal M_z\mathcal A_{R_z}
+                         (\mathcal D(P_z))=\one
+\end{equation}
+by cancellation,~\eqref{eq:res} and unitality.
+Thus a product Kraus matrix $C$ in
+\eqref{eq:M} will give $H=VCV^{-1}$ in
+\eqref{eq:new}, with its scalar absorbed into
+the weight.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Conjugate each one-site inverse depolarization
+separately through $\mathcal A_{R_z}$.
+All factors outside its forward cone cancel.
+Each transported factor has the form
+$\mathrm{id}+L$ on at most $m^{a'}$ spins,
+and each support meets at most $m^{a'}$ others
+for an enlarged fixed exponent $a'$.
+Its deviation has norm at most
+$\epsilon\exp(m^{a'})$ including spectators,
+by multiplying the norms of the two congruences
+in that cone. Neither $a'$ nor the support
+power depends on $A,B$.
+
+Use normalized Choi matrices with vectors
+$|D\rangle=(D\otimes\one)|\Phi_q\rangle$,
+where $|\Phi_q\rangle=q^{-1/2}\sum_j |jj\rangle$.
+Let $\tau$ be the Choi matrix of $\mathcal E_t$.
+In the specified unitary basis its ratio of
+largest to smallest eigenvalue is $q^2/t^2$.
+Precomposition by a linear map on a set of spins
+is a linear map on their input copies in the
+Choi matrix. Explicitly an elementary term
+$X\mapsto D X F^\dagg$ acts by
+$Y\mapsto(\one\otimes D^{\mathsf T})Y
+(\one\otimes F^{\mathsf T})^\dagg$ there.
+This identity extends linearly, and Hermiticity
+preservation gives Hermiticity preservation on
+the Choi side. The induced norm cost of passing
+$L$ to the input copies, even with spectators,
+increases by at most $q^{4r}$ on $r$ spins.
+Indeed use its matrix-unit coefficients, each
+bounded by the original norm, with one left
+and one right matrix unit per coefficient.
+
+Undo the congruence by $\sqrt{\tau}^{\otimes n}$
+in the Choi matrix of~\eqref{eq:M}, where $n$
+is the number of spins. This gives a list of
+linear maps on doubled sites applied to identity,
+using the reversed precomposition order as
+appropriate. Conjugating a map on $r$ sites
+costs only $(q^2/t^2)^r$. Thus every deviation
+in that list is at most
+\[
+         \exp[-m^A+m^{a'}+4m^{a'}\log q
+                              +m^{a'}\log(q^2/t^2)] .
+\]
+Choose $A>a'+B+3$. Lemma~\ref{lem:maps} applies
+for any fixed sufficiently small $c_0$, with
+$Q=q^2$. Restore the congruence separately on
+each spin. By~\cite{Y}, Lemma 1, each factor
+$\sqrt\tau(\one+X_i)\sqrt\tau$ obtained in
+this way has a Kraus resolution by matrices
+proportional to $\one+t\sum_j z_j U_j$ with
+$\sum_j|z_j|^2\le1$. This one-site fact follows
+by undoing the diagonal scaling by $1,t,\ldots,t$
+in the unitary basis. The central matrix then
+equals, up to scale, the average of
+$(1,z)(1,z)^\dagg$ for uniform $z$ on the
+complex unit ball. It is interior to the
+generated cone since a nonnegative quadratic
+test integrating to zero there vanishes
+identically. The neighborhood radius before
+restoring the diagonal scaling is independent
+of $t$. This proves the Kraus assertion.
+
+Finally group the product $C$ by squares of
+side a sufficiently large polynomial in $m$
+containing the support scale of $V$. The
+conjugate by $V$ of a group uses just its
+bounded enlargement by cancellation. Its
+change from identity is at most
+$t\exp(m^{a''})$ with fixed $a''$ by the
+number of spins and the log norm costs in
+that cone. The conjugated groups commute.
+A bounded coloring of their enlargements
+suffices. Choose $B>\max(a_1,a'')+2$
+before choosing $A$. Formula~\eqref{eq:cancel}
+now proves~\eqref{eq:new}, with nonnegative
+weights throughout the final resolution.
+\end{proof}
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{Y} Companion manuscript,
+\emph{Exact correction of local errors in a thermal ensemble}
+(2026), Lemmas 1 and 2.
+\bibitem{RL} Companion manuscript,
+\emph{A local change of circuits with retained classical labels}
+(2026).
+\end{thebibliography}
+\end{document}

@@ -5,11 +5,17 @@
 This collection investigates **how much mutual information and entanglement can cross a spatial cut in a quantum lattice system at low temperature**—first at thermal equilibrium, and then under three kinds of real-time dynamics.
 
 > [!NOTE]
-> **Status:** All results in this collection are **analytical drafts awaiting independent verification** (there is no Lean formalization here).
+> **Verification scope.** The [joint manuscript](joint/) and [thermal separability paper](thermal-separability/) include Lean proofs for the statements listed in their proof maps. The earlier area-law and dynamics manuscripts below and the new buffer studies require independent mathematical review.
+
+## Recent work
+
+- [Area laws and the global Markov property](joint/) gives the information bounds, their hypotheses and Lean entry points.
+- [Thermal separability](thermal-separability/) gives a trace-norm approximation preserving both marginals. See also the [short analytical proof](boundary/) and [earlier separation examples](thermal-separation/).
+- [Entanglement across a thermal buffer](distant-entanglement/) collects 26 studies and two formation supplements. The earlier [formation](thermal-formation/output/pdf/formation.pdf), [prefactor](thermal-prefactor/output/pdf/prefactor.pdf) and [distillation](thermal-distillation/) notes supply intermediate arguments.
 
 ---
 
-## The claim
+## The earlier square-root draft
 
 Consider a finite rectangular box $\Lambda\subset\mathbb Z^D$ with local dimension at most $d$. For the Hamiltonian $H=\sum_X h_X$, assume interaction range $R\ge 1$ and local strength $\sup_x\sum_{X\ni x}\lVert h_X\rVert\le J$. Let $b=\beta J$.
 

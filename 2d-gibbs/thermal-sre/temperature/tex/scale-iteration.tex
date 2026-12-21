@@ -1,0 +1,704 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Iterating the physical circuit at increasing lengths}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Three layers at the factorial scale}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\qp}{\mathcal{S}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ker}{\operatorname{ker}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Iterating the physical circuit\\[4pt]at increasing lengths\par}
+\medskip
+\noindent
+Retaining a small density of mixed positions lets us use
+the local comparison repeatedly, without a growing
+ancillary dimension or an increasing layer count. At
+the final scale the weak changes can be omitted. The
+width estimate improves the coefficient of the logarithm
+and also saves a factor of its logarithm. It uses the
+initial positive resolution and ordinary thermal
+comparisons from the earlier drafts. It does not
+require a synthesis estimate for the block unitaries.
+
+\section{Result and dependencies}
+
+On the square torus of side $L$ fix the spin dimension
+$q$ and the interaction range. Let $H=\sum_Z h_Z$ be
+Hermitian with $\sup_i\sum_{Z\ni i}\|h_Z\|\le J$.
+Set
+\[
+        b=\beta J,\qquad \Delta=1+b,\qquad
+        E=\log(2L/\eps),\qquad 0<\eps<1/2 .
+\]
+We measure global trace distance to $e^{-\beta H}/\tr e^{-\beta H}$
+after a classical average of pure circuit outputs. Each
+circuit starts on a product of the original spins.
+A layer has disjoint unitary gates and its width is
+their maximum support diameter.
+
+\begin{theorem}[Three layers]\label{thm:width}
+Subject to the project inputs in this section, for
+general noncommuting interactions at every accuracy
+one can use three layers of width
+\begin{equation}\label{eq:bound}
+    \boxed{\displaystyle
+         w_\eps\le C\min\left\{L,\  \exp(C\Delta^3)+\frac{E}{\log(2+E)}\right\}.}
+\end{equation}
+The constants are independent of temperature, size
+and accuracy. They may depend on the fixed microscopic
+bounds. The classical labels and the unitaries are
+nonuniform.
+\end{theorem}
+
+The estimate strengthens the additive diameter bound
+of~\cite{AW}. Unlike the proof using enlarged sites
+and thermal recovery at the end, the present proof
+uses actual physical subspaces in every iteration.
+It requires the mixed-site version of the initial
+resolution, and a bound on the number of sites in
+the operator expansion of the thermal factors.
+We state the earlier inputs precisely. Their proof
+status is that of the earlier research drafts.
+
+\key{Thermal comparison.}
+We use~\cite{C}, Theorem 1, at the choice of $s$
+in~\cite{CB}. There is an amplitude $V_0$ for the
+initial density, including its isolated cell roots.
+It has boundedly many invertible layers of diameter
+$O(s)$, with polynomial log norms and log inverse
+norms in $s,\Delta$. The physical comparison
+is left multiplication by products of invertibles
+at geometric lengths $r=s,Ms,\ldots$ with fixed
+$M>1$. At each length there are boundedly many
+layers, at most $C(1+d/r)^2$ centers in a square
+of side $d$, radius at most $C r$ and
+\begin{equation}\label{eq:rapid}
+             \|D-\one\|+\|D^{-1}-\one\|
+                                     \le e^{-c r\log r}.
+\end{equation}
+The full product gives the exact thermal density
+after normalization. We use the rapid right
+comparison expressions on the local patches
+in~\cite{C}, Sections 2--3. In particular each
+ratio is a product of ordered propagators,
+their inverses or adjoints with total integrated
+restored strength $O(b r)$ in an $O(r)$ chart,
+as recalled in~\cite{AW}, Lemma 3. The operator
+expansion below uses no elementary scheduling
+assumption.
+
+\key{The starting resolution with mixed sites.}
+We use~\cite{CB,I,Z}, with the direct joint
+source convention of~\cite{DI}, Section 4.2.
+Take the option $B_0=s^6$ of~\cite{CB} and write
+$m$ for the plaquette pitch parameter. It obeys
+\[
+         s\le m,\qquad \log m=O(\Delta^3),
+         \qquad m^d e^{-c s\log s}\ll1
+                         \quad\text{for each required fixed }d .
+\]
+The initial positive sum for $V_0V_0^\dagg$
+uses products of one-site pure or maximally
+mixed inputs acted on by a bounded number of
+unitary and weak layers of diameter at most
+$m^{a_0}$. Each weak deviation can be taken
+at most $m^{-a}$ for a prescribed large fixed
+$a$ after the diameter powers have been fixed.
+There is at least one independent maximally
+mixed input per mesh square of side comparable
+to $m$, uniformly in the branch.
+
+Here is how the last condition is used in
+translating those inputs. The mixed-site
+construction of~\cite{Z} supplies at least
+$c m^2/s^3$ independent uniform positions in
+each plaquette before the grouped returns.
+The old disk, fresh disk and incident good
+corridors use at most $C m^2/s^6$ positions.
+The assignments are local with bounded
+multiplicity. Keep at least one of the unused
+positions mixed at the input instead of
+expanding it in pure letters. The other source
+preparations omit this position. The later
+grouped rotations, weak changes and orientation
+gates can of course meet it. At this step use
+the exact center returns, whose unitaries
+are permitted at the initial diameters.
+There is no need for a gate approximation
+depending on a sampled letter of the unused
+position. The direct joint source can be
+prepared on the rest by one arbitrary unitary
+per component. As in~\cite{AW}, the late
+column Gram exponent can be chosen after
+the fixed geometry. These are the specific
+features of the earlier inputs needed below.
+
+\section{A useful invariant}
+
+For $x\ge m$ let $V_x$ denote $V_0$ with all
+physical comparison factors of lengths at most
+$x$ applied. To avoid ambiguity about the first
+step also use the starting pair $(x,V)=(m,V_0)$
+before applying \emph{any} such factors. We
+will maintain the following property of
+$\Omega=V V^\dagg$ up to an immaterial scalar.
+\begin{enumerate}
+\item There is an exact positive sum
+$\sum_z c_z G_z P_z G_z^\dagg$ with product
+densities $P_z$. At least one site per tile
+of a tiling with sides in $[x,2x]$ is maximally
+mixed and independent of the other inputs.
+Fixed constant changes in these sides at the
+starting mesh are allowed. The other sites
+may be pure.
+\item Except at the start, $G_z$ has a bounded
+number of layers of radius at most $C x$.
+A layer contains disjoint unitaries or weak
+invertibles within $e^{-\nu_0 x\log x}$
+of identity, with $\nu_0>0$ fixed. Initially
+use the bounds $m^{a_0},m^{-a}$ above.
+\end{enumerate}
+The constants in this invariant will be
+reset at each step. In particular the
+number of layers does not count the
+number of previous iterations.
+
+The amplitude $V$ itself has a separate
+description. Its diameter sum is $O(x)$
+and its local log norm costs on any
+cone of fixed-multiple radius are at most
+$\poly(x)$. These follow by geometric
+summation and the initial log norm bounds.
+The number and size of the factors met in
+such a cone are polynomial in $x$.
+We use~\cite{MR}, Theorem 1, also for this
+description. Its proof holds under these
+cone bounds because each conjugated one-site
+inverse noise map uses a polynomial number
+of gates in a polynomial neighborhood
+with polynomial total log cost. The same
+bounds hold for a grouped product conjugated
+by $V$, and the grouped outputs still
+commute. Bounded coloring is used on the
+enlarged groups. No step of that proof
+uses an additional factor depending on
+the number of layers once these cone
+bounds are imposed.
+
+\begin{proposition}[A scale step]\label{prop:step}
+There are fixed powers $p,a$ and uniform
+constants in the invariant such that for
+every sufficiently large $x$ and every
+\begin{equation}\label{eq:interval}
+                       x^p\le X\le x^{p^2},
+\end{equation}
+one can pass from the invariant at $(x,V)$
+to the invariant at $(X,V_X)$.
+Assume the lattice has side at least a
+sufficiently large fixed multiple of $X$.
+\end{proposition}
+
+The proof will use~\cite{PL}, Theorem 1,
+which acts on the original physical spins.
+First we verify its support condition with
+precision that is uniform at the new length.
+
+\section{Sparse approximations for whole local products}
+
+Take $V$ and $G_z$ from the invariant.
+Use~\cite{MR} to add full-rank input noise
+of size $\exp(-x^A)$ with a fixed $A$.
+It leaves every maximally mixed site unchanged.
+The further invertible layers have polynomial
+radius and norm changes at most $\exp(-x^2)$.
+The exponents here are fixed independently
+of $p,a$, since the old weak factors cost
+at most a fixed constant in norm. The
+polynomial bounds on the old radii in this
+step include the exceptional initial power
+$a_0$. They also cover any fixed numerical
+multipliers by increasing the lower threshold
+of $m$.
+
+Put the additional thermal factors through
+length $X$ at the output, starting with the
+first length not yet included. Move all old
+unitaries to the far left. Denote by $G$ the
+remaining ordered product, a circuit of weak
+changes on the input side of that unitary
+frame. A new thermal factor is conjugated by
+a frame of radius at most $x^{a_1}$ with
+$a_1$ fixed before $p$. A conjugation may
+therefore enlarge the support of an operator
+on $n_1$ specified sites to at most
+$C x^{2a_1} n_1$ sites. This cardinality
+bound will be used only after expanding a
+thermal term into local contributions.
+
+\begin{lemma}\label{lem:sparse}
+Choose $p$ sufficiently large and then $a$
+sufficiently large. For any local restriction
+$G_1$ of $G$ in a chart of side $C X$ as
+in~\cite{PL}, a matrix $F_1$ exists with
+\begin{equation}\label{eq:dict}
+      \|G_1^\dagg G_1-F_1\|\le e^{-c_2 X\log X},
+       \qquad F_1\in\operatorname{span}
+        \{W:\ |\supp W|\le \lfloor X^{4/3}\rfloor\},
+\end{equation}
+where $W$ ranges over tensor Weyl words
+and $c_2>0$ is fixed.
+\end{lemma}
+\begin{proof}
+We give extra details on the accumulation of
+support. Approximating every thermal factor
+separately at the final precision and adding
+all its possible sites could give an area cost.
+
+Set $r_0=X^{1/8}$. At $r<r_0$, including all
+old factors, keep identity and one change of
+grade one for each gate in the product. Its
+norm is at most $X^{-100}$ with slack, and
+it is supported on at most $C X^{1/4}$ sites.
+Indeed all fixed powers of $x$ in geometry
+can be made smaller than $X^{1/8}$ by the
+choice of $p$. For the old weak terms use
+$e^{-\nu_0 x\log x}\le X^{-110}$, valid
+uniformly in~\eqref{eq:interval} after
+increasing the initial threshold. For the
+first step instead take $a>110p^2$ and
+use the reserve bound for the original
+thermal lengths. The same inequalities apply
+to adjoints.
+
+For $r\ge r_0$ shift the cutoff argument of
+\cite{AW}, Lemma 3, to the chart parameter $X$.
+For clarity a single thermal factor before
+its fixed frame conjugation has, up to error
+$e^{-X^2}$, an expansion with nonnegative
+integer grade $k$ for its terms and the bounds
+\begin{equation}\label{eq:term}
+ \sum_{\text{terms}}\!e^k\,\|\text{term}\|
+                         \le e^{C_3\Delta r},\qquad
+      |\supp(\text{term})|\le C k X^{1/8}.
+\end{equation}
+For integrals interpret the sum using their
+absolute norm integrals. The zero grade
+is scalar. To verify the estimate, cut
+the real times at $C_T\log X$ in the rapid
+kernel of~\cite{C}, taking $C_T$ large enough
+that the double exponential tail covers
+$e^{-X^2}$ after the $e^{O(\Delta r)}$ norm
+loss. On these intervals a bounded-range
+product formula of fixed even order at least
+$256$ with step at most $X^{-1/32}$ gives
+at most $C X^{1/16}$ deterministic steps.
+The interaction-picture residual is a sum
+of bounded-range terms with total integrated
+norm at most
+\[
+     C X^2(\log X)\Delta
+                 (C\Delta X^{-1/32})^{256}\le1 .
+\]
+As in~\cite{AW}, subtract the Taylor terms
+whose sum vanishes by the order condition
+in the local formula for the residual
+generator. This uses $\Delta=O(\log X)$.
+For a conjugated local insertion give grade
+$1+j$ to its ordered term with $j$ residual
+commutators. Its support lies in $j+1$ balls
+of radius $C X^{1/16}$. The deterministic
+conjugations are unitary and the weighted
+absolute cost is at most $e\exp(2e)$ times
+the original insertion norm. The ordered
+restoration series with integrated strength
+$O(\Delta r)$ proves~\eqref{eq:term}.
+None of this requires a circuit to read
+the series.
+
+After conjugating a whole term into the
+old unitary frame its support is at most
+$C k X^{1/4}$ by increasing $p$ for the
+bound on $x^{2a_1}$. Its operator norm is
+unchanged. At each large gate split off
+identity. Group all terms up through grade
+$K_r=\lceil C_4 r\log r\rceil$ together
+with the subtraction of identity as a
+\emph{single} change, assigning grade $K_r$.
+Since $\Delta\le C\log r$ for these lengths,
+the remaining absolute tail is at most
+$e^{-K_r/2}$ for large fixed $C_4$.
+By~\eqref{eq:rapid}, the grouped change
+therefore has operator norm at most
+$e^{-c_3 r\log r}$. It belongs to the span
+of words on at most $C K_r X^{1/4}$ sites.
+No absolute sum over its Weyl coefficients
+is taken at this step. Higher terms can
+be grouped individually by their integer
+grade with the corresponding support bound
+for the span.
+
+Use a weight $e^{\lambda k}$ with small fixed
+$\lambda>0$, decreasing it for the grouped
+change. The sum of weighted norms of the
+nonidentity pieces at one large gate is
+at most $e^{-c_4 r\log r}$. At a small gate
+it is at most $e^\lambda X^{-100}$. The
+number of gates of either kind in the chart
+is at most $X^4$ by the geometric counts,
+increasing the thresholds with slack.
+Hence the weighted sum on the whole product,
+including the adjoint side, is bounded by
+two. Effects of the $e^{-X^2}$ cutoffs
+add by telescoping with bounded products.
+Retain total grade through $\lceil X\log X\rceil$.
+Its error is $O(e^{-\lambda X\log X})$ and
+the word span has support size at most
+$C X^{5/4}\log X<\lfloor X^{4/3}\rfloor$.
+This proves~\eqref{eq:dict}.
+\end{proof}
+
+\section{Restoring the invariant}
+
+\begin{proof}[Proof of Proposition~\ref{prop:step}]
+Tile by squares of sides $X$ to $2X$, changing
+the sides by rounding. Each new tile contains
+at least $c(X/x)^2$ complete old tiles, by
+discarding a boundary strip of thickness $O(x)$.
+It therefore contains at least that many
+independent maximally mixed inputs. The
+new full-rank noise has preserved them.
+Consequently the input after~\cite{MR} obeys
+both bounds in~\cite{PL}, Eq.~(2). Explicitly,
+\[
+         x^A+\log q\le X^{1/12},\qquad
+                     c(X/x)^2\log q\ge X^{19/10}
+\]
+for sufficiently large $p> \max(12 A, 20)$
+with strict slack. No lower density of
+maximally mixed positions independent of $x$
+is needed.
+
+Check the other hypotheses of~\cite{PL}.
+All old weak factors after conjugation and
+the added corrections from~\cite{MR} have
+polynomial radii in $x$. At the new lengths
+below $x^{a_1}$, the conjugated supports
+can be colored with polynomially many
+colors in $x$ by the local count. The
+conjugation of one disjoint layer preserves
+commutation within it. All the summed radii
+in this part have a fixed polynomial bound
+in $x$, including the number of geometric
+lengths. Enlarge $p$ so that this is at most
+$X^{1/8}$. Above $x^{a_1}$ the number of
+colors per length remains bounded by a fixed
+constant. Summing through any $u$ gives at
+most $C\max(X^{1/8},u)$. Counts within
+any fixed-multiple $X$ chart are below
+$X^4$. The large gates of length $r\ge X^{1/8}$
+have deviations at most $e^{-c r\log X/8}$.
+The smaller ones have the stronger-than-needed
+bound of Lemma~\ref{lem:sparse}. All these
+statements hold for the restrictions used
+in the local changes. Equation~\eqref{eq:dict}
+is exactly the remaining test-list hypothesis.
+
+Apply~\cite{PL}, Theorem 1, keeping its
+last product of tile densities \emph{before}
+the last choice of pure vectors. In that
+proof each final tile has a normalized input
+$\omega_B$ with
+\begin{equation}\label{eq:residual}
+                   \|\omega_B\|\le
+                       \exp(-c_5 X^{19/10}).
+\end{equation}
+Indeed its exponent is divided by a fixed
+factor per removal color. The number of
+colors depends only on the fixed enlargement
+constant. All output unitaries and residual
+invertibles are on the physical tiles and
+their fixed enlargements. No purification
+register needs to be kept. The estimate
+on the residual invertibles has a uniform
+positive rate $c_6$ at $X\log X$.
+
+To supply an input for the next step,
+diagonalize $\omega_B$. A probability vector
+all of whose entries are at most $1/q$ is a
+mixture of uniform laws on $q$ distinct
+positions. To see this, every extreme
+point of the simplex with that upper bound
+has at most one strictly interior coordinate
+by varying two such coordinates oppositely.
+The total one forces none. By~\eqref{eq:residual}
+the bound holds. Each uniform law is the
+image of one maximally mixed spin and
+otherwise pure letters under an arbitrary
+unitary on $B$. Use such a unitary at the
+beginning of the new list, with the choice
+in the classical label. This is enough
+regardless of how many mixed positions
+were consumed in the proof of~\cite{PL}.
+
+Restore the old unitary frame on the left.
+It can be grouped into at most three layers
+with total radius $O(X)$ by the exact
+grouping argument of~\cite{FW}, Lemma 2,
+since its original total radius is a fixed
+polynomial in $x$ smaller than $X$. This
+argument for grouped unitaries is recalled
+in Section 5 below. The remaining layer
+count and radius constants come only from
+the fixed geometry of~\cite{PL}. Thus they
+can be taken uniform for the next step.
+The multiplying constants in old cone
+bounds can be absorbed into fixed powers
+of $x$ before choosing $p$. For clarity,
+take the bound on the small part to be
+$X^{1/8}$ with coefficient one. The rest
+of the cone bound uses just the original
+thermal geometric ratio. These two bounds
+determine the enlargement and the number
+of colors in~\cite{PL}, independent of
+earlier layer counts. One may now fix the
+radius and layer allowances of the invariant
+and choose the old cone powers with slack
+for them.
+
+Take $\nu_0\le c_6/2$. The old exponential
+in the scale step was used only as an inverse
+power of the new size. This use holds for
+the chosen $\nu_0$ by increasing the starting
+threshold, without reducing the rate
+again at each step. Take $a$ for the first
+step after the fixed power $p$ is known.
+All earlier constants can be increased
+for this finite list of accuracy powers.
+This completes the induction, with exact
+positive sums throughout.
+\end{proof}
+
+\section{The last scale and the three layers}
+
+\begin{proof}[Proof of Theorem~\ref{thm:width}]
+Take the target integer length
+\[
+     X_*=\left\lceil\max\left\{
+             m^p,\ C_7 E/\log(2+E)\right\}\right\rceil
+\]
+with integer $m,p$ and $C_7$ sufficiently large.
+Use a whole-lattice spectral ensemble if
+$L<C_8 X_*$ for the fixed chart constant.
+Otherwise take $x_j=m^{p^j}$, $j=0,1,\ldots$,
+and let $j$ be the last index with
+$x_j^p\le X_*$. All successive steps from
+$m$ to $x_j$ are allowed, and so is the last
+one from $x_j$ to $X_*$ since
+$x_j^p\le X_*<x_j^{p^2}$. There is no
+error sum over this ladder. It is a sequence
+of alternative exact resolutions of prefixes
+of a single comparison. The comparison lengths
+themselves need not coincide with its endpoints.
+
+The omitted thermal suffix multiplies the
+last density by a congruence whose matrix
+is within
+$\exp(C L^2 e^{-c X_*\log X_*})-1$ of
+identity, by~\eqref{eq:rapid}. Its trace
+distance cost after normalization is at
+most $\eps/3$ for the chosen constant.
+In the final positive resolution expand
+the remaining mixed inputs into pure words.
+In each normalized branch replace every
+weak factor by identity. A product with
+boundedly many layers on the physical spins
+has at most $C L^2$ nonempty gates, and
+unitaries have norm one. Hence the change
+on the unnormalized unit input is at most
+$\exp(C L^2 e^{-\nu_0 X_*\log X_*})-1$.
+Normalization costs at most twice this
+bound. Keep the probabilities of the
+original normalized branches. Increasing
+$C_7$ makes the resulting error at most
+$\eps/3$.
+
+The surviving unitaries have total layer
+diameter at most $C_9 X_*$. We recall the
+exact grouping. With grid pitch at least
+$100 C_9 X_*$, tile the torus by squares
+split along their positive diagonals and
+take the number of periods divisible by
+three. If this does not fit, again a
+whole-system gate suffices. Color vertices
+by the sum of the grid indices modulo three.
+The six-triangle stars of one color partition
+the sites. Keep all gates on individual
+triangles as an initial tile layer.
+Assign each other gate to a vertex of
+barycentric weight at least $1/3$ at a
+point of the support. Restore the gates
+in their original positions one color at
+a time. A single left ratio is that gate
+conjugated through the later retained
+suffix, lying within $2 C_9 X_*$ of the
+chosen point. This is inside its assigned
+star since the weight has Lipschitz
+constant at most twice the reciprocal
+pitch. Multiply the ratios at one star
+into a single unitary. Absorb the initial
+tile layer into the first color. This
+proves~\eqref{eq:bound} since $m^p$ is
+at most $\exp(C\Delta^3)$.
+\end{proof}
+
+\section{Fixed-temperature comparison with the lower bound}
+
+\begin{corollary}[If the earlier witness holds]\label{cor:sharp}
+Assume the patch witness of~\cite{Low},
+Proposition 2, in addition to the inputs of
+Theorem~\ref{thm:width}. At the fixed inverse
+temperature of that example, the worst-case
+width for three unitary layers obeys
+\[
+       \sup_H w_\eps(H)
+           =\Theta\!\left(\min\{L,E/\log(2+E)\}\right)
+\]
+for all sufficiently large $L$ and
+$0<\eps\le1/8$. The constants in this
+comparison may depend on the fixed temperature.
+The Hamiltonians can vary with the size and
+precision. The lower bound also applies to
+the sum of layer diameters in an arbitrary
+number of layers.
+\end{corollary}
+\begin{proof}
+The upper estimate follows by fixing $\Delta$.
+The earlier witness uses an open patch of
+side $C r$ with two regions at distance
+$r+1$. A Hermitian contraction on the two
+regions has expectation at most zero for
+every separable state and at least
+$\exp(-C r\log r)$ in the patch Gibbs
+state. The lower proof uses only disjoint
+backward cones of the two regions when
+twice the sum of the layer diameters is
+at most $r$. A product input gives product
+marginals in each branch, hence separability
+after averaging. It applies to arbitrary
+unitaries on disjoint supports.
+
+For $E\le 3\log(2L)$ use $r$ a sufficiently
+small constant times $\log L/\log\log L$,
+rounded down to an even integer.
+Pack at least $c(L/r)^2$ independent patches
+with separating gaps at least $2r$. The
+measurement of the witnesses is independent
+within every branch because all the cones
+on different regions and patches are disjoint.
+In the Gibbs state the patches are independent
+as well. At half the signal the two error
+probabilities for the empirical mean are
+bounded by $\exp(-c'(L/r)^2 e^{-2C r\log r})$
+by the bounded-variable tail estimate.
+This gives trace distance tending to one,
+also against mixtures of branches.
+
+If $E>3\log(2L)$, take one patch with
+$r$ the largest even integer below a small
+multiple of $\min(L,E/\log(2+E))$. It fits
+with enough margin on the torus, and
+$C r\log r\le E/3$ for the chosen multiple.
+The trace distance is at least
+$\tfrac12 e^{-E/3}>\eps$ for large $L$ by
+the definition of $E$. This proves the
+two ranges. This is a worst-case geometric
+comparison, with no assertion that every
+interaction has this cost.
+\end{proof}
+
+\key{Remaining temperature cost.}
+The nearest-neighbor qubit obstruction of
+\cite{Q} requires a width or total radius
+of order $L$ for $L\asymp e^{b/35000}$
+at fixed small error. It rules out replacing
+the additive exponential in~\eqref{eq:bound}
+by a subexponential in $b$ uniformly in the
+interaction and the side. The local extensions
+of~\cite{PL} are arbitrary matrices on the
+chosen tiles. Applying this iteration all
+the way to $X_*$ gives no corresponding
+elementary compilation result. For elementary
+depth it is useful instead to stop at a
+temperature-dependent length.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{C} Companion manuscript, \emph{Uniform temperature
+scales in geometric thermal comparison} (2026).
+\bibitem{CB} Companion manuscript, \emph{Improved bounds from
+two stages of openings} (2026).
+\bibitem{I} Companion manuscript, \emph{Reducing the temperature
+prefactors for two-dimensional Gibbs states} (2026).
+\bibitem{Z} Companion manuscript, \emph{An efficient physical
+replacement for erasing temporary disks} (2026).
+\bibitem{DI} Companion manuscript, \emph{Two finite circuit
+estimates for a single-exponential depth bound} (2026).
+\bibitem{AW} Companion manuscript, \emph{An additive temperature
+cost in the three-layer diameter}, especially Lemma 3 (2026).
+\bibitem{MR} Companion manuscript, \emph{Adding mixed product
+inputs to a circuit resolution} (2026).
+\bibitem{ST} Companion manuscript, \emph{Moving a change
+of a Gram matrix to a small set of inputs} (2026).
+\bibitem{RL} Companion manuscript, \emph{A local change
+of circuits with retained classical labels} (2026).
+\bibitem{PL} Companion manuscript, \emph{Keeping the local
+comparison on the physical spins} (2026).
+\bibitem{FW} Companion manuscript, \emph{Fixed gate width at
+logarithmic depth}, Lemma 2 (2026).
+\bibitem{Low} Earlier project manuscript on the lower bound
+for elementary depth, one-patch proposition
+(19 December 2026).
+\bibitem{Q} Companion manuscript, \emph{An exponential
+obstruction on the nearest-neighbor qubit square} (2026).
+\end{thebibliography}
+\end{document}

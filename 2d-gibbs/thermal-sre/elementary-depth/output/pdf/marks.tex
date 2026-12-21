@@ -1,0 +1,478 @@
+\section{Sparse corrections with circuit descriptions}\label{sec:marks}
+
+We need the correction in a form that keeps the number of elementary
+gates polynomial. The norm estimates behind the marked expansion
+are from Appendix A of the preceding draft~\cite{width}. We prove
+the version needed here directly. The additional requirement is
+to express a small term as an integral of \emph{unitaries} with a
+small absolute coefficient sum. A small operator norm by itself
+would not give such a circuit description.
+
+\subsection{Finite differences at separated boxes}
+Use a mesh of side lengths between $s$ and $2s$, with bounded-degree
+adjacency including corners. For an observable $P$ supported on
+a bounded number of sites near its anchor, choose a bounded connected
+initial set of boxes containing them. Write $P(D)$ for its real-time
+evolution with all terms outside the union of a set $D$ of boxes
+omitted, retaining only terms entirely inside. Use zero unless all
+initial boxes are present. Define
+\[
+        P[D]=\sum_{J\subseteq D}(-1)^{|D|-|J|}P(J).
+\]
+The full evolution is the sum over $D$ of these differences.
+Only connected sets containing the initial boxes contribute, by
+cancellation on any separate component. A difference of two such
+evolutions uses the same convention, including for one evolution
+with an additional restriction to a ball.
+
+\begin{lemma}[Unitary expansion on boxes]\label{lem:lcumob}
+For any fixed $A>0$, $s$ sufficiently large and $|v|\le c_A s$,
+the contribution of a connected set of $k$ boxes under evolution
+for time $v$ has a representation as an integral of unitary
+words with absolute mass at most
+\[
+                            \|P\| e^{-A s(1+k)}
+\]
+when $k$ exceeds a fixed constant. For the difference made by
+restricting to a ball of radius $c_0s$ around the anchor,
+$c_0>0$ fixed, the same holds for all $k$, with $c_A$ allowed to
+depend on $c_0$. Every word is supported on these boxes. For
+$k,s\le\poly(E)$ each word is a product of $\poly(E)$ bounded
+local unitaries and real-time propagators of restricted local
+Hamiltonians for polynomial times. These words admit elementary
+circuits to accuracy $e^{-E^d}$ for every fixed $d$.
+\end{lemma}
+\begin{proof}
+A local contraction is a mean of two unitaries by a singular
+value decomposition and the scalar formula
+$x=(e^{i\arccos x}+e^{-i\arccos x})/2$. For a comparison at a
+distance $r\ge c s$, the commutator argument of
+Lemma~\ref{lem:shell} applies directly with actual unitaries
+as factors and local contractions written as such means.
+No projective cost is charged. After $j=\lfloor c' s\rfloor$
+steps the absolute weight is at most
+\[
+               \poly(s)\|P\|(C|v|)^j/j!
+\]
+for a boundary of polynomial size in $s$. This includes one
+Duhamel integral at the boundary. The bound can be made
+$\|P\|e^{-A's}$ for any fixed $A'$ by decreasing $c_A$.
+For a bounded list of boxes in the difference this proves
+the assertion by separate treatment of the finitely many
+subsets. Arbitrary fixed omissions of Hamiltonian terms do
+not affect the estimate.
+
+For larger $k$, select at least $c k$ boxes whose $s/5$
+enlargements are mutually separated by more than $R$ and
+avoid the initial boxes. This is a greedy packing after
+excluding a fixed number of boxes. Call these selected boxes
+cores and fix the choices at all the other boxes for the moment.
+For each core choice remove the interactions crossing the
+perimeters of the enlarged boxes. The resulting reference
+evolution of $P$ is independent of all core choices. Restore
+the perimeters in the interaction picture. The generator
+attached to a perimeter depends only on the binary choice
+at its own core. Its two values differ by an integral of unitaries
+of mass $\le e^{-A's}$ by the preceding commutator expansion,
+since every changed core term is at distance at least $s/5-O(R)$
+from that perimeter, which has strength $O(s)$. The same holds
+when the ball restriction is present.
+
+For precision about the number of operations in each word,
+let $J$ be a subset of the selected cores, and $\mathcal U_J$
+the interaction-picture conjugation for that choice. Its
+generator is a common one plus $\sum_{i\in J}\mathcal D_i(t)$,
+where $\mathcal D_i$ is a commutator of the preceding difference.
+Left and right multiplication in the commutator cost together
+at most $2e^{-A's}$. Take the alternating difference over all
+$p$ cores. Apply variation of constants to the difference in
+one binary variable, then take the other differences by the
+discrete product rule. Since the insertions $\mathcal D_i$
+do not depend on any other variable, each final term has exactly
+one insertion per core. More explicitly, the difference in a
+new variable can hit any of the intervening propagators.
+In that propagator insert the new generator difference once,
+using the new choice on one side and the old choice on the
+other. This gives one time simplex for every ordering of the
+$p$ insertions. All intervening propagators are actual binary
+choices and hence unitary conjugations. Either convention for
+ordering the conjugations gives the same estimate, using the
+corresponding order of the propagators. In particular these
+propagators between two times are products of the original and
+the perimeter-deleted evolutions or their inverses at endpoints.
+One obtains mass at most
+\[
+               \|P\|(2|v| e^{-A's})^p .
+\]
+Indeed the $p!$ orderings cancel the simplex factorial. The
+reference propagation of $P$ is a unitary conjugation independent
+of the core choices. Summing over the remaining choices and
+over both evolutions if necessary costs at most $2^{k+1}$.
+Taking $A'$ large gives the claim. Each term has at most
+$O(k(1+s))$ local commutator factors and propagator calls up
+to a fixed multiple. Use Lemma~\ref{lem:real} for the resulting
+real-time circuits.
+\end{proof}
+
+\subsection{The comparison in a large volume}
+Put $W_*=V_0^{-1} V_c$. This is generated on the right by
+\[
+  V_0(t,t_f)^{-1}\big(F_c(t)-F_0(t)\big)V_0(t,t_f)
+\]
+with $t_f$ the end of the schedule, as in Section~\ref{sec:strip}.
+Here $F_c,F_0$ refer to the two truncations for the square lattice.
+We claim that, for any prescribed fixed $N>0$, this generator has
+an integral representation by unitary insertions with positive
+weights $d\mu(\alpha)$ including the time of insertion. Absorb phases
+in the unitaries. Each insertion has a connected footprint
+$P_\alpha$ in fine boxes and a cost $d_\alpha$ with
+\begin{align}
+ d_\alpha&\ge b,\qquad |P_\alpha|\le C d_\alpha,\qquad
+              \diam P_\alpha\le C d_\alpha,\nonumber\\
+ \sup_i\int_{\alpha:\,i\in P_\alpha} e^{N d_\alpha}
+                                  d\mu(\alpha)&\le e^{-N b}.
+                                                        \label{eq:atoms}
+\end{align}
+Diameter is measured in site units. The constants in the geometric
+bounds do not depend on $N$. For a fixed anchor the same mass bound
+holds with the original term norm as a factor, without restricting
+to insertions meeting $i$.
+
+\key{Short real times.}
+For $|u|\le c_b b$ use Lemma~\ref{lem:lcumob} at scale $b$ with
+a sufficiently large fixed rate, then $c_b$ sufficiently small.
+A list of $k$ boxes costs $d_\alpha=b k$. Enlarge by a fixed
+number of layers for the regular suffix, canceling all gates
+outside the cone. By the resource observation in Section~\ref{sec:square}
+the suffix and its inverse on this support have unitary integral
+representations of combined mass at most $C e^{C b k}$. This
+is absorbed by the rate of the lemma.
+
+\key{Longer real times.}
+For $c_b b<|u|\le10\log E$, use the intermediate mesh with
+$d_\alpha=h_0 k$ for a list of $k$ intermediate boxes.
+In the first stage every conjugation stays inside one such box.
+Its remaining first-stage suffix costs at most $e^{C h_0^2}$
+by volume. Later suffixes cost at most $e^{C h_0}$ on that box
+since only interactions along intermediate or larger seams are
+added. These costs are absorbed by the kernel tail
+$C\exp[-c\exp(c_b b)]$, which beats $e^{-C' h_0^2}$ for any
+fixed $C'$ since $b$ grows as $\sqrt{\log E}$.
+In stages two and three use Lemma~\ref{lem:lcumob} at scale $h_0$
+for large lists for each of the full and ball-restricted conjugations
+separately. Choose the rate before taking $K_0$ large enough that
+$10\log E\le c_A h_0$. A list of $k$ boxes costs $e^{C h_0 k}$
+for the remaining suffixes, using the boundary strength, and
+this is paid by the chosen rate. Bounded lists use the kernel
+tail directly for both terms. If there is only one intermediate
+box, the first-stage argument suffices.
+
+For longer-time lists the fine footprint including the cone
+contains at most $C(h_0/b)^2 k\le C h_0 k$ fine boxes, by choosing
+$B$ after $K_0$. A footprint at either scale is connected after
+enlargement, with diameter bounded by $C d_\alpha$. The number of
+lists of size $k$ through a specified box or a fixed neighbor
+is at most $C_0^k$, by a spanning tree traversal. The summed
+anchor strength in a list is $O(k h_0^2)$, which suffices also
+for the short-time count. Taking the rates with slack proves
+\eqref{eq:atoms}. These bounds work on any subinterval with its
+own terminal time. The part with either extra unitary-integral
+frequency from the two suffixes above $E^6$ in modulus satisfies
+the same estimate with an additional factor $C e^{-c E^3}$ by
+the tail bound in Section~\ref{sec:square}.
+
+We claim that the truncation of the outer time also obeys
+\begin{equation}\label{eq:globalex}
+               \|V_c^{-1}V_{\rm ex}-\one\|\le e^{-30E}.
+\end{equation}
+We include the volume check to exclude an exponential dependence
+on the total number of seams. Conjugation on any subinterval of
+the final stage by $V_c$ or its inverse costs at most $e^{C h k}$
+on an operator on $k$ coarse boxes. The regular product $V_0$
+has this cost by the final-stage boundary strength $O(h)$ per
+coarse box. For the extra ordered exponential generated by
+the insertions, use the commutator expansion, doubling their
+weights. If the regular product acts last, allow also a cost
+$e^{C d_\alpha}$ per insertion to pay for any new supports.
+For a short-time footprint this follows from the fine-box bound.
+For a longer-time footprint use only the final-stage gates
+on coarse seams, which have total strength $O(h_0)$ per
+intermediate box including a fixed enlargement.
+If it acts first, enlarge the original boxes by the fixed
+cone before counting.
+
+Here and below the following rooted tree count applies to
+integrals with continuous labels. Sort an unordered list with
+the factor $1/j!$ by its times to recover the ordered integral.
+In the commutator expansion every connected component of the
+overlap graph must meet the starting support. A rooted tree
+of occurrences meeting a specified box has total weight bounded
+inductively by
+\[
+        \sup_i\int_{i\in P_\alpha}
+            2 e^{C d_\alpha} \exp(t|P_\alpha|)\, d\mu(\alpha)
+\]
+when $t$ bounds the previous height. Children can meet their
+parent at any box of its footprint. The factorial for unordered
+children follows from partitioning the distinct occurrence
+indices into subtrees and canceling the multinomial coefficients.
+This overcounts all connected lists by their possible spanning
+trees. The bound stays below one by~\eqref{eq:atoms}. At actual
+roots count by anchor using the fixed-anchor bound with spare
+weight $e^{d_\alpha}$. The anchor of a footprint with cost in
+$[j,j+1)$ meeting the initial union is within $C(j+1)$ of it.
+The total strength of final-stage anchors in this neighborhood
+is bounded by $C k h(1+j)^2$ since they lie on the coarse seams. Summing
+over $j$ costs $C k h$. Unordered root collections then cost
+its exponential, giving the claimed conjugation bound. The
+constants in it do not depend on $K_h$ once $h\gg a$.
+
+Compare the omitted generators using the suffix for $V_c$.
+Before the final stage each such term is contained in one
+coarse box. Conjugation inside that box costs at most $e^{C h^2}$
+by volume, then the preceding estimate applies. This argument
+also covers the single-box case. In the final stage up to
+outer time $c_h h$, apply Lemma~\ref{lem:lcumob} with $s=h$ to
+the full real-time conjugation for large lists, taking a rate
+that beats the preceding $e^{C h k}$ and the list count by
+$e^{-C' h}$ for a prescribed fixed $C'$. Fix the corresponding
+$c_h$ small. On bounded lists and in the earlier stage the
+tail beyond $10\log E$ costs $C e^{-c E^{10}}$, including
+the inner integration length. Beyond $c_h h$ the kernel beats
+even the crude $e^{C L^2}$ conjugation bound if $c_h K_h>3$,
+since $L\le e^E$. Summing the anchor strengths costs $O(L^2)$.
+Increase $K_h$ if needed and integrate the resulting small right
+generator to obtain~\eqref{eq:globalex}.
+
+\subsection{Keeping track of a whole group of corrections}
+In the expansion of $W_* W_*^\dagger$ use the reflected adjoint
+schedule and its original together. For an occurrence $\alpha$ denote
+by $P_\alpha^+$ the enlargement of $P_\alpha$ by
+$\lceil b^5\rceil$ \emph{fine boxes} in box graph distance. Join
+occurrences whose enlarged sets meet. This ensures later that no
+ordinary group of Proposition~\ref{prop:regular} can be met by two different retained
+corrections. Indeed the diameters in site distance are $O(b^3)$,
+and a further conjugation cone costs only $O(b)$.
+
+Use $\gamma$ to denote a connected nonempty list of occurrences,
+$P_\gamma$ and $P_\gamma^+$ the unions of the corresponding sets,
+and
+\[
+          d_\gamma=\sum_{\alpha\in\gamma}d_\alpha.
+\]
+Crucially, this cost counts the original lists, with repetitions,
+and excludes the enlargement. Denote the product measure of the
+list, including its unordered-list factorial and the choice of the
+two intervals, by $dm(\gamma)$. Put $U_\gamma$ equal to the
+unitary word in the required order. Reflection and adjunction of
+a whole component preserve the measure and its supports. As in
+Lemma~\ref{lem:strippositive}, the expansion is a sum over unordered
+collections of components with disjoint enlarged sets, of products
+of
+\[
+                         H_\gamma=\tfrac12(U_\gamma+U_\gamma^\dagger)
+\]
+against their measures, with $1/j!$ for $j$ components.
+Ordering the time variables inside each connected component
+suffices since disjoint words commute. All series are absolutely
+convergent at each finite volume.
+
+For arbitrarily large fixed $N_1$ and $N$ sufficiently large in
+\eqref{eq:atoms}, we have
+\begin{equation}\label{eq:group}
+ \sup_i\int_{i\in P_\gamma^+} e^{N_1 d_\gamma}\,dm(\gamma)
+                    \le e^{-N_1 b}.
+\end{equation}
+Indeed $|P_\alpha^+|\le C b^{10}|P_\alpha|$ and
+the per-box weighted mass with the enlarged incidence test
+costs at most an additional $C b^{10}$ by a union bound.
+Use the preceding rooted tree count now with induction bound
+$t=e^{-2N_1 b}$. The children cost
+$\exp(t|P_\alpha^+|)\le\exp(d_\alpha)$ for large $b$.
+Equation~\eqref{eq:atoms} with the spare rate then closes the
+induction. For lists with any large extra frequency as specified
+after~\eqref{eq:atoms} one obtains an additional $e^{-c' E^3}$
+in~\eqref{eq:group}. For instance increase the measure of
+every such occurrence by $e^{c' E^3}$ before the count.
+
+Fix a constant $D_0$ large compared to the link conditioning cost
+per unit of $d_\gamma$, as specified below, and take
+$N_1>D_0+20$. Write
+\[
+                N_\gamma=\one+e^{-D_0 d_\gamma} H_\gamma .
+\]
+There is a positive expansion over the same disjoint collections
+with operator factors $N_\gamma$ instead of $H_\gamma$. To see it,
+for a set $D$ of fine boxes define $Z_D$ as the sum over collections
+with enlarged sets contained in $D$, of scalar products of
+$-e^{D_0 d_\gamma}dm(\gamma)$ with the usual factorial. Separating
+the term at a specified box $i$ gives
+\[
+ Z_D=Z_{D\setminus\{i\}}-
+   \int_{i\in P_\gamma^+\subseteq D}
+        e^{D_0 d_\gamma}Z_{D\setminus P_\gamma^+}\,dm(\gamma).
+\]
+Induction yields $Z_D>0$ and
+$Z_{D\setminus D'}/Z_D\le e^{t_0|D'|}$ for $t_0=e^{-b}$.
+Indeed the relative subtraction is at most
+$\int_{i\in P_\gamma^+}e^{D_0 d_\gamma+t_0 |P_\gamma^+|}\,dm(\gamma)$,
+which is below $1-e^{-t_0}$ by~\eqref{eq:group}. Expand the
+differences $H_\gamma=e^{D_0d_\gamma}(N_\gamma-\one)$.
+The new coefficient is $Z$ on the unused boxes times the product
+of $e^{D_0d_\gamma}dm(\gamma)$ for the retained components and
+the unordered-list factorial.
+
+Normalize this expansion under the positive functional
+$X\mapsto\tr(S V_0 X V_0^\dagger S)$. The expected sum of any
+nonnegative function $f$ of one retained component is at most
+\begin{equation}\label{eq:prob}
+        2\int f(\gamma)
+           e^{D_0 d_\gamma+t_0 |P_\gamma^+|}\,dm(\gamma).
+\end{equation}
+Indeed removing a designated factor costs at most two by
+$0\preceq N_\gamma\preceq2\one$ and disjointness.
+The scalar ratio has the stated bound. The remaining sum with
+the exclusion against the designated component dropped is
+the original normalization. In particular the probability that
+some retained component has $d_\gamma>C_0 E$ or an extra
+frequency exceeding $E^6$ is below $e^{-20E}$ for $C_0$ fixed
+sufficiently large. Here a sum over possible boxes costs
+at most $L^2\le e^{2E}$. Exclude this event and renormalize.
+This estimate uses the actual weight \emph{after} $S$.
+
+\subsection{The source circuit on a retained component}
+Fix the retained list and let $N=\prod_\gamma N_\gamma$.
+Protect any edge on which a right ratio $F_i$ meets the
+support of any $N_\gamma$. This uses at most $C d_\gamma$ edges
+per component, by~\eqref{eq:atoms} and the geometry. Apply
+Proposition~\ref{prop:regular} with this choice. The summands for
+$V_0 N V_0^\dagger$ have the form
+\[
+                       C_z V_d N V_d^\dagger C_z^\dagger .
+\]
+The matrix $V_d$ is a product on disjoint nodes and $C_z$ a product
+on disjoint port pairs. The latter includes all protected links,
+with their original uniformly bounded condition numbers.
+
+Group all nodes touched by one $N_\gamma$, including any
+otherwise unused spins it meets. Join also the protected edges
+of that component and all ordinary groups incident on the resulting
+set. Different components cannot reach the same ordinary group because
+the $b^5$-box enlargement in the exclusion is much larger than
+the $O(b^3)$ site diameter of an ordinary group and an additional
+$O(b)$ cone. In this count the ordinary groups are those on
+deleting the protected edges. Thus the full groups, including
+the protected edges now put back, have $\poly(E)$ sites and
+diameter $\poly(E)$. Here we used $d_\gamma\le C_0E$ and the
+connectivity of the enlarged footprints. Each full group contains
+at most one retained correction. The size and diameter polynomials
+do not depend on the requested internal precision exponent.
+
+Consider a group with a correction. On the nodes actually touched,
+take $V$ equal to the corresponding part of $V_d$ in
+Lemma~\ref{lem:balance}, extending by identity on unused sites.
+Each such node contains $O(\log E)$ sites. The logarithms of
+the norm and inverse norm of $V$ are polynomial in $E$ by the
+total generator strength on these sites. The unitary $U_\gamma$
+is available to every required precision by
+Lemma~\ref{lem:lcumob}, the retained cost and the frequency cutoff.
+Indeed these bounds give a polynomial number of real-time
+operations and unitary-integral factors on polynomial-size
+patches and with polynomial times. Tensoring the remaining node
+factors back after the lemma is exact.
+
+The perturbation has $\eta=e^{-D_0d_\gamma}$. This is smaller
+than any fixed inverse power of $\log E$ since $d_\gamma\ge b$.
+It therefore meets the hypothesis $\eta H_*^2\le1/2$ of
+Lemma~\ref{lem:balance}. The operators $D$ there are supported
+on at most $C d_\gamma$ nodes, each with boundedly many ports,
+so at most $C' d_\gamma$ link factors of $C_z$ meet them.
+Their uniform condition bound depends on the earlier geometric
+choices and the physical parameters only. Choose $D_0$ large
+enough that $\eta K_*^{C'd_\gamma}\le1/4$ for that bound $K_*$,
+before choosing $N_1,N,K_0,B$. Corollary~\ref{cor:balance}
+then replaces the matrix of the group by a positive mixture of
+left Grams of matrices
+\begin{equation}\label{eq:marktransfer}
+                         M_i=A\,C_z V_d ,
+\end{equation}
+restricted to the group, up to relative error $e^{-E^d}$ with
+any fixed $d$. The new $A$ has norm distance at most $1/4$
+from identity. Without a correction take simply $A=\one$.
+All comparison errors here are relative positive order and
+therefore survive arbitrary subsequent congruences.
+
+To prepare the normalized image of a computational word under
+$C_z V_d$, first prepare the normalized images by the individual
+node matrices. Each costs $\poly(E)$ by direct synthesis. Apply
+Proposition~\ref{prop:gridgap} to every connected component,
+including all intact protected links. Each unsplit edge still
+has the required number of links. If a group has an $A$ factor,
+apply its normalized linear combination on the now known
+unit vector by Theorem~\ref{thm:phase}. Its norm on every unit
+input is at least $3/4$, and the approximating list has bounded
+total absolute weight before normalization. Thus this is one
+use of the addition theorem with bounded normalized weight.
+The vector normalization is uniformly Lipschitz here.
+We obtain every normalized column of~\eqref{eq:marktransfer}
+to vector error $e^{-E^d}$ by a circuit of size $\poly(E)$
+on its own spins, increasing the fixed internal precision as
+needed. One can first use arbitrary connectivity on the group
+and then route the two-site gates by swaps and reversed swaps.
+In particular all zero-word phases involve just the group,
+with no condition on any spectators.
+
+\subsection{Precision after the thermal filters}
+\begin{proof}[Proof of Theorem~\ref{thm:source}]
+Equation~\eqref{eq:globalex} gives the approximation of the
+rotated thermal state by the normalized left Gram matrix of
+$S V_c$ at cost $O(e^{-30E})$, since the right error has singular
+values in $[1-e^{-30E},1+e^{-30E}]$. The positive expansion and
+exclusion then cost at most $e^{-20E}$. At fixed retained
+components and splitting choices, include the positive
+mixtures of~\eqref{eq:marktransfer}. Take their relative error
+below $e^{-20E}$ per group. Write $M_i$ for the resulting
+matrix on group $i$, including identity on unused sites. Its dimension and
+condition number are each bounded by $\exp(\poly(E))$ with fixed
+polynomial degrees independent of the requested circuit precision.
+The site count proves the dimension bound. For the condition
+number use the $e^{Cb}$ bounds per ordinary gate, the uniform
+bounds on split factors and the estimate on $A$.
+
+Resolve $M_iM_i^\dagger/\tr M_iM_i^\dagger$ into its normalized
+columns with probabilities proportional to their squared norms.
+This state $\sigma_i$ has smallest eigenvalue at least
+$(\dim\mathcal H_i\,\kappa(M_i)^2)^{-1}$. Approximate the
+columns by the physical circuits just proved, retaining their
+ideal probabilities, to get $\widetilde\sigma_i$. Since pure
+trace distance is at most the vector error up to phase, taking
+$d$ sufficiently large gives
+\[
+       (1-e^{-20E})\sigma_i\preceq\widetilde\sigma_i
+                      \preceq(1+e^{-20E})\sigma_i .
+\]
+This comparison is for the average on a group. No analogous order
+bound is claimed between rank-one projectors. Tensor over the at
+most $L^2$ groups and apply the congruence by $S$. Positive order
+is preserved. The relative error remains $O(e^{-18E})$, also
+after adding the positive summands with their original unnormalized
+scalar weights. Normalizing once changes trace distance by at most
+a constant times that error. The final pure probabilities therefore
+include the actual squared norms after $S$, exactly as in
+\eqref{eq:filtered}.
+
+Disjoint groups can perform their routed gates with polynomial
+depth. For example assign a representative site to each group
+and color their neighborhoods of the common polynomial radius
+by at most $\poly(E)$ colors, since the representatives are distinct.
+The exact routed product acts on the group alone. The left unitary
+is supplied by Lemma~\ref{lem:globalU} with error $\eps/4$.
+If the positive expansion uses continuous labels, the closed
+convex hull of filtered outputs of depth-bounded circuits at
+fixed volume is compact since there are finitely many gate layouts,
+each with compact gate parameters, and $S$ is invertible.
+Integration is equivalently a limit of finite mixtures in this
+hull, or the error estimates can be kept with arbitrary slack
+when selecting finite approximations. Carath\'eodory gives a
+finite ensemble. This proves~\eqref{eq:filtered}.
+\end{proof}

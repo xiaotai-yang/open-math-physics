@@ -1,0 +1,249 @@
+\input{ckgdefs}
+\newcommand{\running}{Entropy loss for diagonal samplers}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\braket}[1]{\langle #1\rangle}
+\newcommand{\Del}{\Delta}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\startnote{A CLASSICAL IMPROVEMENT \quad / \quad ALL FIXED DIMENSIONS}
+{Entropy loss in a finite region of influence}
+{For a diagonal finite-range binary system on an open cube the
+ordinary CKG modified log-Sobolev coefficient is at least
+$c/(1+T)^{d+1}$, where $T$ is the classical mixing time at fixed
+accuracy. We estimate the entropy lost up to time $t$ by the initial
+square-root Dirichlet form times $C t(1+t)^d$, for $t\ge1$.
+The calculation includes the information lost by forgetting the
+random update times. It uses neither monotonicity of the interaction
+nor a mixing assumption on conditioned systems.}
+
+\section{Setting and statement}
+
+Let $\mu$ be a strictly positive binary Gibbs law on a finite cube
+of $\ZZ^d$ with uniformly bounded range and incident interaction
+strength. Use only the following features. There is a dependence
+graph of degree $\Delta$ and edge length at most $R$ in the maximum
+metric. Each site has a single-site Markov kernel $Q_i$ depending
+on the neighbors, reversible conditionally on all other spins.
+Every entry of the two-by-two kernel is at least $\eps>0$ and
+the kernel is positive semidefinite in conditional $L^2$.
+The operator $Q_i$ on the full $L^2(\mu)$ has spectrum in $[0,1]$.
+Set
+\[
+    L=b\sum_i(Q_i-1),\quad P_t=e^{tL},\qquad
+    \cE_i(f)=b\braket{f,(1-Q_i)f}_\mu,\qquad
+    \cE(f)=\sum_i\cE_i(f)
+\]
+with a fixed positive rate $b$. Heat-bath resampling fits with
+$b=1$. For the exact CKG chain on diagonal states take $b=4$
+and use flip probability $a(u)/4$, where $u$ is the energy increase
+and $a$ the flip rate of [T, Lemma 2]. Indeed $0<a(u)\le2$
+and $u$ is bounded. Thus both output probabilities are bounded
+below and the sum of the two opposite flip probabilities is at most
+one. We use the same symbol for a reversible transition on functions
+and on densities relative to its equilibrium.
+
+\begin{theorem}\label{main}
+For every probability density $v$ with respect to $\mu$ and $t\ge1$,
+\begin{equation}\label{loss}
+   \boxed{\qquad
+     \Ent_\mu(v)-\Ent_\mu(P_t v)
+                    \le C\,t(1+t)^d\cE(\sqrt v).
+        \qquad}
+\end{equation}
+Let $T$ be the maximum of one and the mixing time in full $\ell^1$
+distance at accuracy $1/4$. Then
+\[
+     \Ent_\mu(f^2)\le C T^{d+1}\cE(f),\qquad \mu f^2=1.
+\]
+In particular for diagonal Hamiltonians the full quantum CKG
+coefficient obeys $\alpha\ge c/T^{d+1}$ with the mixing time of
+the diagonal chain. The constants can depend on $b,\eps,\Del,R,d$.
+\end{theorem}
+
+\section{A finite schedule}
+
+A word is a chronological list $i_1,\ldots,i_m$ of updates.
+The state transition applies the kernels in that order. It acts
+by $Q_{i_1}\cdots Q_{i_m}$ on observables and by the reversed
+product on densities. A distribution on words is independent
+of the input spins. Write $Q$ for its observable kernel and
+$Q^*$ for the adjoint at $\mu$.
+
+\begin{lemma}\label{word}
+Suppose a random word acts only in a fixed nonempty set $A$,
+visiting every site there with joint probability at least
+$\kappa^{|A|}$, $0<\kappa\le1$. With $m_i$ the random visit count,
+\[
+ \Ent_\mu(v)-\Ent_\mu(Q^*v)
+        \le C_{\kappa,\eps}\,|A|\sum_{i\in A}
+                          \EE[m_i]\,\cE_i(\sqrt v)/b .
+\]
+\end{lemma}
+\begin{proof}
+Start a reference pair $(X,Y)$ with law $\mu$ followed by $Q$.
+The entropy loss equals the expectation of the conditional entropy
+of $v(X)$ given $Y$, by the chain rule. Given $Y$ the exterior spins
+are fixed. The distribution on $A$ has every atom at least
+$(\kappa\eps)^{|A|}$. Indeed the reverse word law uses the same
+probabilities because each word preserves $\mu$. At every last
+visit of a site in the reverse word, the prescribed value has
+conditional probability at least $\eps$, and the other outputs
+can be arbitrary.
+
+On a finite probability space of minimum atom $p$ the entropy of
+a nonnegative function $h$ is at most
+$C(1+\log(1/p))\Var(\sqrt h)$, by homogeneity and the elementary
+ratio estimate in [T, Section 6]. Therefore the loss is at most
+$C_{\kappa,\eps}|A|$ times
+\[
+      \EE\Var(\sqrt{v(X)}\mid Y)=
+                   \|f\|_{2,\mu}^2-\|Q^* f\|_{2,\mu}^2,
+                    \qquad f=\sqrt v .
+\]
+Here the conditional variance uses the actual mixed kernel.
+
+For a fixed word put $f_0=f$, $f_j=Q_{i_j}f_{j-1}$. Positivity
+and contractivity give
+\[
+       \sum_j\|(1-Q_{i_j})^{1/2} f_{j-1}\|_2^2
+              \le\|f\|_2^2-\|f_m\|_2^2=:D .
+\]
+Telescope against the initial $f$ and use Cauchy--Schwarz:
+\[
+  0\le \|f\|_2^2-\braket{f,f_m}_\mu
+    \le\left(\sum_i m_i\cE_i(f)/b\right)^{1/2} D^{1/2}.
+\]
+Also $D\le 2(\|f\|_2^2-\braket{f,f_m}_\mu)$. Consequently
+$\|f\|_2^2-\braket{f,f_m}_\mu\le 2\sum_i m_i\cE_i(f)/b$.
+Average this last inequality, then bound the mixed squared norm
+deficit by twice the mixed overlap deficit.
+\end{proof}
+
+\begin{lemma}[Reordering]\label{order}
+For distinct nonadjacent sites $i,j$, applying $Q_j$ before
+$Q_i$ cannot increase the entropy lost at $i$.
+\end{lemma}
+\begin{proof}
+Condition on all other spins. The two-site reference is a
+product and the two channels act separately. Write the two-site
+relative entropy as the sum of the marginal costs and the mutual
+information. The loss at $i$ is the cost lost on that marginal
+plus $I(X_i:X_j)-I(X'_i:X_j)$, with $X'_i$ the updated spin.
+The latter equals $I(X_i:X_j\mid X'_i)$ since $X'_i$ is generated
+from $X_i$. Applying the channel at $j$ cannot increase this
+conditional information. The outside distribution is unchanged,
+so one may average the claim over it.
+\end{proof}
+
+\section{Localizing both entropy losses}
+
+Generate independent rate-$b$ clocks over $[0,t]$.
+Partition the cube into disjoint tiles of side $\lceil t\rceil$
+clipped at the boundary. Write $Z_B$ for all clock times on tile
+$B$, $Z$ for their joint list and $Y$ for the final configuration
+from initial law $v\mu$. The randomness in each mark's transition
+is not part of $Z$. By the chain rule, writing $Q_z$ for a word,
+\begin{align}
+ \Ent_\mu(v)-\Ent_\mu(P_t v)
+     &=\EE_Z\big[\Ent_\mu(v)-\Ent_\mu(Q_Z^*v)\big]+I(Z:Y),
+                                                        \label{split}\\
+ I(Z:Y)&\le\sum_B I(Z_B:Y\mid Z_{\ne B}).               \label{info}
+\end{align}
+The second inequality follows from the chain rule and independence
+of the tile-clock variables, by adjoining the remaining clocks
+to the receiver. The receiver is finite and conditional laws
+can equivalently be used for the continuous times.
+
+Fix a tile $B$ and all clocks off it. Form a sublist of the
+outside marks by including every mark at a site adjacent to $B$
+at any time, and recursively every earlier outside mark at the
+same or a neighboring site of an included mark. Take $A_B$ to
+be $B$ together with the set of all sites in this sublist.
+This enlarged list is fixed independently of $Z_B$.
+Use the full list on $B$ and the selected outside marks as a
+chronological prefix, leaving all other outside marks in their
+original relative order as a suffix. The rearrangement is possible
+by commuting distinct nonadjacent updates. No unselected mark can
+precede a selected one with which it conflicts. The suffix is
+independent of $Z_B$ conditionally on the outside clocks.
+
+In the first term of \eqref{split} assign each loss to the tile
+where its update occurs. Moving the chosen prefix forward by
+successive adjacent interchanges can only increase the losses
+at its selected updates by Lemma~\ref{order}. All losses are
+nonnegative. Thus the losses assigned to $B$ are bounded by the
+total loss of this prefix. For each realization use
+Lemma~\ref{word} on the sites actually visited in the prefix,
+with $\kappa=1$, and enlarge the prefactor to $|A_B|$. A zero
+length prefix costs zero.
+
+In \eqref{info} drop the common suffix by data processing.
+For each fixed outside history let $\nu_z$ be the prefix output
+law given $Z_B=z$ and $\bar\nu$ its average. The information
+in the prefix output is
+\[
+     \EE_z\DD(\nu_z\Vert\mu)-\DD(\bar\nu\Vert\mu)
+                 \le \Ent_\mu(v)-\DD(\bar\nu\Vert\mu).
+\]
+Here the first term is bounded by the initial entropy since
+each word preserves $\mu$. This time use Lemma~\ref{word}
+on the \emph{mixed} prefix and the fixed set $A_B$. All its
+outside sites are visited, and the probability of visiting
+every site of $B$ is
+$(1-e^{-bt})^{|B|}\ge(1-e^{-b})^{|A_B|}$, as required.
+
+Let $N_i$ count all marks on site $i$. The two estimates together
+give
+\begin{equation}\label{coefficient}
+    \Ent_\mu(v)-\Ent_\mu(P_t v)
+       \le C\sum_i \cE_i(\sqrt v)
+             \sum_B\EE\left[|A_B|\,N_i\,\one_{\{i\in A_B\}}\right].
+\end{equation}
+
+\section{Counting the tiles}
+
+If the greatest distance $R_B$ from $B$ reached by $A_B$
+is at least $s$, a path of at least $\lceil s/R\rceil$ ordered
+outside marks reaches $B$ in reverse chronological order starting
+from the neighborhood of $B$. A union bound over site sequences
+and Poisson factorial moments give
+\[
+       \Pr(R_B\ge s)\le C |B|\sum_{k\ge\lceil s/R\rceil}
+                             \frac{((1+\Del)bt)^k}{k!}.
+\]
+Indeed for a specified sequence the expected number of such
+ordered choices is $(bt)^k/k!$, including repeated sites.
+For $s\ge C_0 t$ with $C_0$ large this is at most $Ce^{-cs}$.
+Since $|A_B|\le C(1+t+R_B)^d$,
+$\EE|A_B|^4\le C(1+t)^{4d}$. Also $\EE N_i^4\le C t^4$
+for $t\ge1$. H\"older bounds a tile's contribution to the last
+sum in \eqref{coefficient} by
+$C(1+t)^d t\sqrt{\Pr(R_B\ge\dist(i,B))}$.
+There are $O((1+k)^d)$ tiles at distance at most $k\lceil t\rceil$
+from $i$, so the tail just proved gives a total at most
+$C(1+t)^d t$. This proves \eqref{loss}.
+
+As in [M], the trace contraction coefficient at time $T$ is at
+most $1/4$, hence so is the relative entropy coefficient.
+Apply \eqref{loss} to $v=f^2$, using
+$\cE(|f|)\le\cE(f)$. The classical MLSI follows since
+$(a-b)(\log a-\log b)\ge4(\sqrt a-\sqrt b)^2$.
+Finally the $Z$ seed dephasing estimate [T, Section 6]
+gives the same order of lower bound for full quantum CKG.
+\hfill$\square$
+
+\paragraph{Scope.}
+The time $T$ concerns the original process. At a uniform gap the
+bound does not by itself make $T$ small. It supplies the
+inverse polylogarithmic conclusion if $T$ is polylogarithmic,
+with a smaller exponent here than for general interactions.
+
+\paragraph{References.}
+[T] is \path{tuning.tex}. [M] is \path{mixing.tex}, which also
+identifies the relative entropy contraction estimate from
+Hirche and Tomamichel. The present argument uses only
+classical Markov kernels until the final dephasing comparison.
+This is an analytical draft.
+\end{document}

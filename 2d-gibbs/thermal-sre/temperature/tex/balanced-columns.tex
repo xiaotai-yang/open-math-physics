@@ -1,0 +1,489 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Product ensembles with bounded local likelihood ratios}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Product ensembles}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\qp}{\mathcal{S}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ker}{\operatorname{ker}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Product ensembles with bounded\\[4pt]local likelihood ratios\par}
+\medskip
+\noindent
+An eigenvalue bound on the whole source is unnecessary
+for choosing the strength of the product filter in a
+finite preparation. One can select an exact resolution
+of identity by product projectors for which changing
+$k$ letters increases any chosen column probability by
+at most $n^{O(k)}$. This holds simultaneously for a
+polynomial list of sources. We use the estimate to
+replace a filter of strength comparable to the log
+condition number by one of strength $O(\log n)$ per
+site. We give a separate reduction for the open
+input of a physical transfer. The required blocks
+of matrix logarithms remain an open part of the
+uniform temperature bound.
+
+\section{A product frame}
+
+Let each site have dimension $q\ge2$, fixed, and
+let $n$ be the number of sites. Write $y=\bigotimes_i y_i$
+for a unit product vector. Let
+$\mathcal A$ be a list of $M\ge1$ nonzero positive
+semidefinite matrices, with no lower bound on their
+eigenvalues. Put
+\[
+   p_A(y)=\langle y|A|y\rangle,\qquad
+   p_{A,S}(y)=\tr\!\left[A\left(
+      \frac{\one_S}{q^{|S|}}\otimes
+           |y_{S^c}\rangle\langle y_{S^c}|\right)\right].
+\]
+Let $\mu$ be the product of normalized Haar measures
+on the one-site unit vectors.
+
+\begin{theorem}[Uniform control of changes of letters]\label{thm:bal}
+For $0<\delta\le1/2$ set
+$R=(C_q n M/\delta)^2$ with a sufficiently large
+constant $C_q$. There is a finite list of product
+vectors with probabilities $\pi_y$ such that
+\begin{align}
+        \sum_y \pi_y |y\rangle\langle y|
+                     &=q^{-n}\one ,                    \label{eq:frame}\\
+        p_{A,S}(y)&\le R^{|S|} p_A(y)
+            \qquad(A\in\mathcal A,\ S\subseteq[n]).    \label{eq:bal}
+\end{align}
+Every vector in the list satisfies all the inequalities.
+There is also a continuous resolution supported on
+the same good set, with density between $1-\delta$
+and $1+\delta$ on it relative to $\mu$, and zero
+elsewhere. In particular, for an arbitrary unit
+vector $v$ on $S$, possibly entangled,
+\begin{equation}\label{eq:change}
+ \langle v\otimes y_{S^c}|A|v\otimes y_{S^c}\rangle
+                       \le (qR)^{|S|} p_A(y).
+\end{equation}
+\end{theorem}
+
+We prove this by controlling the lost integral
+against \emph{every} real test of the product
+projectors. Probability alone would not justify
+an exact resolution after discarding some outcomes.
+
+\begin{lemma}\label{lem:mom}
+For a nonzero positive matrix $D$ on $k$ sites,
+\[
+    \int\left(\frac{\tr D/q^k}{\langle x|D|x\rangle}
+               \right)^{1/2}d\mu_k(x)\le c_q^k.
+\]
+For every Hermitian $V$ on the same sites and
+$f(x)=\langle x|V|x\rangle$,
+\[
+                     \|f\|_\infty\le c_q'{}^k\|f\|_1 .
+\]
+The latter inequality is for absolute first moment.
+\end{lemma}
+\begin{proof}
+On one site diagonalize $D$ and normalize the
+eigenvalues by their sum. Convexity of
+$r\mapsto r^{-1/2}$ reduces the first estimate to
+one eigenvector. Its squared amplitude on a Haar
+vector has density $(q-1)(1-u)^{q-2}$ on $[0,1]$,
+as follows by normalizing independent complex
+Gaussians. The required moment is finite. On
+several sites condition on all but the first
+site. Apply this estimate at the first and
+continue with its normalized partial trace.
+One may first add $\epsilon\one$ to $D$ and
+pass to the limit by Fatou's lemma. The zero
+set has measure zero.
+
+For the second bound the one-site Haar moment
+identity gives, at every unit vector $z$,
+\[
+     f(z)=\int f(x)
+       q\big((q+1)|\langle z,x\rangle|^2-1\big)\,d\mu_1(x).
+\]
+Indeed the second tensor moment of the projector
+is $(\one+\mathrm{Swap})/[q(q+1)]$, by unitary
+invariance and symmetry. Tensor the one-site
+identity over $k$ sites, by linearity on tensor
+products of matrices. Each scalar kernel is
+bounded by $q^2$, proving the claim with $c_q'=q^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bal}]
+Call the closed set on which~\eqref{eq:bal}
+holds $\mathcal G$. Fix $A,S$, $|S|=k\ge1$,
+and condition on $y_{S^c}$. If $p_{A,S}=0$,
+the violation event is empty. Otherwise the
+first inequality of Lemma~\ref{lem:mom} on the
+remaining sites bounds its conditional probability
+by $(c_q/\sqrt R)^k$. For any Hermitian $V$
+on all sites, apply the second inequality to
+the same conditional variables. Thus
+\[
+  \int_{\mathcal G^c}|f|\,d\mu\ \le\
+          M\big[(1+c_q c_q'/\sqrt R)^n-1\big]
+                           \int |f|\,d\mu
+                  \ \le\ \frac{\delta}2\int |f|\,d\mu .
+\]
+We used a union bound and chose $C_q$ large
+enough for the last inequality. The estimate
+is independent of $V$, including entangled
+and indefinite tests.
+
+On the restrictions of these real functions to
+$\mathcal G$ define $\Lambda(f)=\int_{\mathcal G^c} f\,d\mu$.
+The bound shows this is well defined on
+$L^1$ equivalence classes and that
+$|\Lambda(f)|\le\delta\int_{\mathcal G}|f|\,d\mu$.
+Extend it by the real Hahn--Banach theorem
+and represent it by a density $a$ with
+$\|a\|_\infty\le\delta$ there. Hence
+\[
+             \int f\,d\mu=\int_{\mathcal G}(1+a) f\,d\mu
+\]
+for all tests, proving the continuous assertion.
+Testing identity also gives mass one. Compactness
+and finite-dimensional convexity give a finite
+resolution by elements of $\mathcal G$.
+For $S=[n]$ the inequalities imply strict
+positivity of $p_A(y)$ for all retained vectors.
+For general $S$, the expectation on the left of
+\eqref{eq:change} is at most the trace of the
+positive compression to $S$. This is $q^{|S|}p_{A,S}$.
+\end{proof}
+
+The proof can be used also for a continuous
+family comparable in positive order to a finite
+list. For example, for a Hamiltonian $K$ of norm
+$W$, a grid on $0\le s\le1$ of spacing at most
+$1/(1+W)$ gives~\eqref{eq:bal} simultaneously for
+all $e^{-sK}$ after enlarging $R$ by $e^2$.
+Indeed commuting with its own exponential gives
+the two order comparisons with the nearest grid
+point, each within factor $e$. No commutation
+between different terms of $K$ is involved.
+
+\section{Biasing only to logarithmic strength}
+
+Put
+\[
+ P_i=|y_i\rangle\langle y_i|,\qquad
+ D(t)=\bigotimes_{i=1}^n\big(P_i+e^{-t}(\one-P_i)\big).
+\]
+For any retained $y$ and any source in the list,
+write $p=p_A(y)$. Expanding in a product basis
+beginning with the letters of $y$ gives
+\begin{equation}\label{eq:bound}
+   1\le\frac{\tr D(t) A D(t)}p
+         \le \sum_{S\subseteq[n]} e^{-2t|S|}(qR)^{|S|}
+         =(1+q R e^{-2t})^n .
+\end{equation}
+Here one sums the entire sector with changed
+letters in $S$ by its trace. It is bounded by
+the trace of the compression leaving those sites
+free. The empty sector is exactly $p$.
+Thus the fixed choice
+\begin{equation}\label{eq:bias}
+                  T=\tfrac12\log(8nqR)
+\end{equation}
+ensures $D(T) A D(T)/p$ has norm at most $e^{1/8}$.
+This statement is uniform even if $p$ itself
+is exponentially small.
+
+\begin{corollary}[A finite state input]\label{cor:state}
+Let $A>0$, $e^{-W}\one\preceq A\preceq e^W\one$,
+and use a frame of Theorem~\ref{thm:bal} with
+$\delta=1/2$, $M=1$. Define
+\[
+ D_j=\prod_{i\le j}\big(P_i+e^{-T}(\one-P_i)\big),
+       \quad A_j=D_j A D_j,\qquad j=0,\ldots,n.
+\]
+For each retained $y$, blocks of $\log A_j$ suffice to
+prepare $A^{1/2}y/\sqrt p$ to error $e^{-N}$ at
+polynomial cost in $n,W,N$ and the block parameters.
+A block has its usual meaning of a designated matrix
+element of a circuit on clean work. One can use a
+fixed depth of nesting of such procedures, reusing
+the registers for consecutive factors. Each new
+one-site bias has condition number polynomial in $n$,
+independent of $W,N$.
+\end{corollary}
+
+\begin{proof}
+Write $A^{1/2}D_j=V_j A_j^{1/2}$ for the square
+polar, so $V_0=\one$. Let $D_j=D_{j-1} F_j$. Then
+\[
+          V_j=V_{j-1}\operatorname{pol}
+                        (F_j A_{j-1}^{1/2})^\dagg .
+\]
+By~\cite{PS}, Theorem 1, this step has the stated
+cost from $\log A_{j-1}$ since the singular values
+of $F_j$ lie in $[e^{-T},1]$. Use the supplied
+logarithms separately. There is no need to generate
+the next logarithm by recursively evaluating
+the preceding circuit. The log norms are bounded
+by $W+2nT$. At the end we have exactly
+\begin{equation}\label{eq:vector}
+         A^{1/2} y/\sqrt p
+                 =V_n\big(A_n/p\big)^{1/2} y .
+\end{equation}
+Here $\log p$ is a scalar known off line. On
+the spectrum of $\log(A_n/p)$ the function
+$e^{x/2}$ is bounded by $e^{1/16}$ from
+\eqref{eq:bound}. Approximate its bounded
+extension as detailed in Section 3. This
+gives the last square root at polynomial
+block scale. The vector in~\eqref{eq:vector}
+has norm one, so ordinary two-reflection
+amplification after scale padding gives
+the normalized vector with returned work
+to the same exponential accuracy, with
+polynomial slack as in~\cite{DI}. The
+matrix errors in the unitary factors add
+by telescoping.
+\end{proof}
+
+The probabilities for these vectors are
+$q^n\pi_y p_A(y)/\tr A$, by~\eqref{eq:frame}.
+They therefore resolve $A/\tr A$ exactly before
+numerical implementation. For a singular density
+one can use $(1-\epsilon)A+\epsilon\one/q^n$
+with $\epsilon$ chosen for the target trace
+error. This affects $W$ but not the choice
+of $T$.
+
+\section{A one-site trace with an open input}
+
+The resolution of identity above concerns prescribed
+state vectors. An isometry on an unknown incoming
+port requires an operator bound. We describe a
+different sufficient family of logarithms for that
+problem. It uses normalized ordinary marginals and
+their fractional powers in place of the direct-sum
+channels in~\cite{BL}. The powers still act on the
+entire retained region.
+
+\key{Bounded exponential.}
+If $\log Y$ has a Hermitian block at polynomial
+scale and $0<Y\preceq c\one$ for fixed $c$, then
+$Y^{1/2}$ has a polynomial-scale block at exponential
+accuracy with polynomial cost. For detail, use
+$f(x)=e^{x/2}/(1+e^{x/2})$. This function is
+uniformly bounded in $|\Im x|\le1$. On a scaled
+interval $[-b,b]$ containing the block spectrum,
+$b\ge2$, its Chebyshev coefficients are bounded
+by $C e^{-c'j/b}$ by the Laurent estimate on
+a Bernstein ellipse with parameter $1+c''/b$.
+Thus a polynomial of degree $O(b(N+\log b))$
+suffices with any fixed slack in the error
+exponent. The involution and two-reflection
+construction in~\cite{BL}, Section 2, implements
+the Chebyshev polynomials at unit scale.
+The coefficient sum is polynomial. On the
+actual spectrum of $\log Y$ the operator
+$\one-f(\log Y)$ has gap at least
+$1/(1+\sqrt c)$. Its inverse has a
+polynomial-scale block, by expanding the
+geometric series for the inverse of its
+normalized square after a failed-return
+test as in that same section. Multiplying
+by $f(\log Y)$ gives the claim. The gap
+persists under sufficiently accurate
+Hermitian approximations. This construction
+avoids growth of the exponential polynomial
+on the unused part of the block interval.
+
+\begin{proposition}[A relative path for an isometry]\label{prop:trace}
+Let $B>0$ on $R i$, where $i$ is one spin of
+dimension $q$. Let $C=\tr_i B/q$, $\Lambda=C\otimes\one_i$,
+and assume $e^{-W}\one\preceq B\preceq e^W\one$.
+Use the following path of full positive matrices
+\[
+              B(u)=\Lambda^{-u/2}B\Lambda^{-u/2},
+                         \qquad 0\le u\le1 .
+\]
+Let $r=\lceil 2+W\rceil$. Blocks of $\log C$ and
+$\log B(j/r)$ for $0\le j\le r$ suffice to implement
+\[
+        (B^{1/2}\otimes\one_{i'})
+                (\one_R\otimes|\Phi_q\rangle)C^{-1/2},
+            \qquad
+         |\Phi_q\rangle=q^{-1/2}\sum_l |l l\rangle ,
+\]
+with polynomial costs as in Corollary~\ref{cor:state},
+on every input including a reference. Every incremental
+factor in the polar calculation has condition number
+at most $e$. No lower bound on $B(1)$ beyond faithfulness
+and the log norm bound is required.
+\end{proposition}
+\begin{proof}
+Positive block Cauchy--Schwarz gives
+$B\preceq q(\tr_i B)\otimes\one_i=q^2\Lambda$.
+Indeed on a vector with components $v_a$ the
+quadratic form is at most
+$(\sum_a\langle v_a,B_{aa}v_a\rangle^{1/2})^2$,
+which is bounded by $q\sum_a\langle v_a,(\tr_i B)v_a\rangle$.
+Thus $\|B(1)\|\le q^2$.
+
+Write $B^{1/2}\Lambda^{-u/2}=V(u)B(u)^{1/2}$.
+Each step multiplies on the right by
+$F=\exp[-(\log\Lambda)/(2r)]$. Its spectrum is
+in $[e^{-1/2},e^{1/2}]$. This factor has a short
+block using $\log C$, for example by the bounded
+exponential construction above. The recurrence
+\[
+      V(u+1/r)=V(u)\operatorname{pol}
+                      (F B(u)^{1/2})^\dagg
+\]
+starts at identity. Apply~\cite{PS}, Theorem 1,
+as in Corollary~\ref{cor:state}. All input log
+norms are at most $2W$. The last product
+$V(1)B(1)^{1/2}$ is $B^{1/2}\Lambda^{-1/2}$,
+with a polynomial-scale block by the preceding
+upper bound. On the appended Bell pair this
+is precisely the displayed column, whose Gram
+is identity. Convert the block to an isometry
+on the entire indicated input by the polar
+amplification in~\cite{DI}.
+\end{proof}
+
+Use this proposition on $B=XX^\dagg$ and on
+each successive normalized partial trace over
+one inside spin. In reverse order the inverse
+square roots cancel the preceding square roots.
+Applying $\operatorname{pol}(X^\dagg)$ last
+gives the rectangular isometry for $X$ in
+\cite{BL}. Its square polar is supplied by
+\cite{BL}, Proposition 3, with the stated field
+assumptions for a corridor. The relative path
+demands extra logarithms, and a single upper
+bound on the ratio at its end is insufficient
+to infer them.
+
+\section{Why the path is a genuine additional input}
+
+Even with an exact normalized partial trace, using
+only the two endpoints in Proposition~\ref{prop:trace}
+can lose a sign. Let $0<t<1/4$, take both $R$
+and $i$ to be qubits, and define on $R$
+\[
+ C=\begin{pmatrix}t^{-2}&0\\0&t^2\end{pmatrix},
+ \qquad v_\pm=(1,\pm t)^{\mathsf T},\qquad
+                  D_\pm=v_\pm v_\pm^\dagg+t^4\one.
+\]
+Make $B_\pm$ block diagonal on the added spin
+with two blocks $D_\pm$ and $2C-D_\pm$. Each
+is positive definite since
+\[
+       C^{-1/2}D_\pm C^{-1/2}
+          = w_\pm w_\pm^\dagg+\mathrm{diag}(t^6,t^2),
+                  \qquad w_\pm=(t,\pm1)^{\mathsf T}
+\]
+has norm at most $1+2t^2<2$. In both cases
+$\tr_i B_\pm/2=C$ exactly.
+
+All log norms are $O(\log(1/t))$. At $u=0$
+and at $u=1$ the difference of the two
+logarithms has norm $O(t\log(1/t))$.
+Indeed in each two-level block at either
+endpoint the eigenvalue gap is bounded below,
+the smallest eigenvalue is at least $t^6$,
+and the off-diagonal entry has magnitude $t$.
+Taking a logarithm multiplies that entry by
+the divided difference at the two eigenvalues.
+The diagonal entries do not depend on the sign.
+
+In contrast the upper right entries of
+$D_\pm^{1/2}C^{-1/2}$ tend to $\pm1$.
+This follows by the divided difference of the
+square root. On $|1\rangle_R$ the isometry
+of Proposition~\ref{prop:trace} tends to
+\[
+            \frac{\pm |0\rangle_R |00\rangle_{ii'}
+                          + |1\rangle_R |11\rangle_{ii'}}{\sqrt2}.
+\]
+For the second block the upper right entry
+after right multiplication by $C^{-1/2}$
+is $O(t)$, and the norm of its second column
+tends to one. The analogous norm for the
+first block also tends to one. These facts
+give the stated two limits, which are orthogonal.
+At $u=1/2$ the first blocks of the relative
+matrices have both diagonal entries of order
+$t$ and off-diagonal entries $\pm t$. The
+intermediate logarithm can distinguish the sign.
+
+This is an instability of reconstructing a
+matrix primitive from approximate endpoint
+logs alone. It is not a lower bound on the
+circuit complexity for specified nonuniform
+local interactions.
+
+\key{What has changed.}
+For state preparation the sufficient biases
+of~\cite{BL} can be restricted to a prefix
+of sites at one logarithmic strength, for a
+choice of ensemble valid in every label.
+For the physical column one can use a path
+through normalized marginals. Both statements
+are reductions of the matrix inputs needed
+for the uniform bound. They do not construct
+the required log blocks, the corridor fields,
+or the small-system work space on the original
+spins. The separate additive temperature cost
+in~\cite{PC} is therefore still present.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{BL} Companion manuscript, \emph{Recovering columns
+from full-rank matrix logarithms} (2026).
+\bibitem{PS} Companion manuscript, \emph{A polar calculation
+with logarithmic spectral cost} (2026).
+\bibitem{DI} Companion manuscript, \emph{Two finite circuit
+estimates for a single-exponential depth bound} (2026).
+\bibitem{PC} Companion manuscript, \emph{A single exponential
+in the logarithmic depth coefficient} (2026).
+\end{thebibliography}
+\end{document}

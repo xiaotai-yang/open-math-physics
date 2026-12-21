@@ -1,0 +1,700 @@
+\draftsec{The physical scale step}{app:iteration}
+
+We prove Proposition~\ref{pr:scale}. The issue is the coexistence of
+two conditions. A local comparison uses a small variation of every
+input density. The next comparison must be able to vary these densities
+again, even where the new square overlaps the preceding one. We keep
+the variation through a finite list of test moments. This avoids
+retaining a new purification register at every round.
+
+\subsection{One step and its size parameters}
+Use $y$ for the old length and $X$ for the new one. Initially $y=m$
+and we have the starting matrices in Input~\ref{in:seed}, before
+any thermal ratios are applied. At later steps we have the claim
+of Proposition~\ref{pr:scale} at $y$ with one extra provision.
+There is a presentation of the input as a product with at least
+one independent maximally mixed spin per tile of sides $[y,2y]$,
+before the initial unitaries. Remaining inputs can be pure.
+The weak gates at $y$ have size $e^{-c_0 y\log y}$.
+We take
+\begin{equation}\label{eq:ladder}
+                       y^p\le X\le y^{p^2}
+\end{equation}
+for a sufficiently large fixed integer $p$ in this appendix.
+This $p$ is independent of the exponent in the precision range.
+The lattice is taken large enough for the fixed enlargements
+of the $X$-squares. At the end we specify how to reach any target
+length and keep the constants uniform.
+
+The relevant density has two descriptions. Write $V$ for the
+initial amplitude multiplied by all thermal factors already included,
+and write $G_z$ for the circuits in the old resolution.
+Both have polynomially many gates, polynomial radii and polynomial
+log norm costs in every local cone, in units of $y$. For $V$
+this follows from geometric summation. Its number of layers can
+grow logarithmically, but the sum of diameters and all local
+counts stay polynomial in $y$.
+
+\subsection{Restoring a small amount of mixing}
+\begin{lemma}\label{lem:reserve}
+In the old resolution one can replace each one-site input $P$
+by $(1-\delta)P+\delta\one/q$ with $\delta=e^{-y^A}$, adding
+only boundedly many layers of weak changes of size $e^{-y^2}$
+and polynomial radius in $y$. The resolution remains exact.
+The power $A$ is fixed by the preceding cone bounds, independently
+of $p$ in~\eqref{eq:ladder}.
+\end{lemma}
+\begin{proof}
+Let $\mathcal D$ be the product depolarization with this $\delta$.
+Use a tensor product $\mathcal E$ of the unital channels
+\[
+ \mathcal E_t(S)=\frac{S+(t^2/q^2)
+                       \sum_{j=1}^{q^2-1} U_j S U_j^\dagger}
+                         {1+(q^2-1)t^2/q^2},\qquad t=e^{-y^{b_1}},
+\]
+where $\one,U_1,\ldots,U_{q^2-1}$ is the one-site Weyl basis.
+The exponent $b_1$ is a fixed power chosen
+before $A$. With $R_z=V^{-1}G_z$ put
+\[
+       \mathcal M_z=\mathcal E\,\Cmap{R_z}\mathcal D^{-1}
+                                             \Cmap{R_z^{-1}} .
+\]
+By cancellation and unitality,
+$\sum_z c_z\mathcal M_z\Cmap{R_z}(\mathcal D(P_z))=\one$.
+We show that $\mathcal M_z$ has Kraus operators proportional
+to products of one-site matrices within $C_qt$ of identity.
+
+Transport each one-site inverse noise map separately through
+$\Cmap{R_z}$. A transported map is $\id+\mathcal L$ on at
+most $y^a$ sites, with at most $y^a$ intersecting supports,
+and $\op{\mathcal L}\le\delta e^{y^a}$ after increasing
+the fixed power $a$. The norm is the induced operator norm
+with arbitrary spectators. This estimate follows from
+cancellation outside a cone and the inverse depolarization
+formula on one site. Pass to normalized Choi matrices with
+vectors $(D\otimes\one)q^{-1/2}\sum_j|jj\rangle$ for one
+site. Precomposition acts on the input copies. For an elementary
+map $S\mapsto A S B^\dagger$ it acts by $A^{\mathsf T}$
+on the left and the adjoint of $B^{\mathsf T}$ on the right.
+The norm loss for an arbitrary map on $r$ sites is at most
+$q^{4r}$ by matrix units. Let $\tau$ be the Choi matrix
+of $\mathcal E_t$. Its eigenvalue ratio is $q^2/t^2$.
+Undo the congruence by the product of $\sqrt\tau$
+on the Choi matrix of $\mathcal M_z$. One obtains a list of
+Hermiticity-preserving maps applied to identity on doubled
+sites, each differing from identity by at most
+\[
+          \zeta=\exp[-y^A+y^a+4y^a\log q
+                                    +y^a\log(q^2/t^2)] .
+\]
+This estimate uses the local supports of the maps separately.
+
+Here is the positivity argument for that list. Let the overlap
+graph have degree at most $d\ge2$ and use $r$ for the maximum
+support size. Expand the list in subsets of deviations. Each
+connected component $S$ of a subset gives a Hermitian matrix
+$Y_S$ of norm at most $\zeta^{|S|}$ on at most $r|S|$ sites,
+by applying its inherited sublist to identity. Distinct components
+have disjoint supports. Insert
+$Y_S=\lambda^{|S|}(\one+\lambda^{-|S|}Y_S)-\lambda^{|S|}\one$
+with $\lambda=c/d$. The scalar coefficient for any collection
+of retained factors is nonnegative. Indeed on an allowed
+vertex set $F$ let $Z(F)$ sum the products of activities
+$-\lambda^{|S|}$ over pairwise nonadjacent connected sets,
+including the empty collection. Induction gives
+$Z(F)\ge(1-1/(2d))Z(F\setminus\{i\})>0$. Separate the
+component containing $i$. There are at most $(4d)^{k-1}$
+connected sets of size $k$ containing it by an ordered tree
+count. Removing that component and all its neighbors costs
+at most $e^{3k}$ in the ratio by induction. Choose $c$ so
+$\sum_{k\ge1}(4d)^{k-1}e^{3k}\lambda^k\le1/(2d)$.
+The desired coefficient is a product of positive activities
+times $Z$ on the remaining allowed vertices.
+
+For $A>a+b_1+3$ and any fixed small $\eta>0$, each retained
+factor is a positive combination of products of one-site
+$\one+X_i$ with $X_i$ Hermitian of norm at most $\eta$.
+Indeed expand its perturbation on $n$ sites in a fixed
+Hermitian product basis of contractions. The coefficient
+sum is at most $C_q^n(\zeta/\lambda)^{|S|}\le\eta^n$.
+For one basis product $\bigotimes B_i$ average
+$\bigotimes_i(\one+\eta s_iB_i)$ over fair signs with
+weights $1\pm\prod_i s_i$. This realizes
+$\one\pm\eta^n\bigotimes_i B_i$.
+
+Restore the congruence on each site. Each
+$\sqrt\tau(\one+X_i)\sqrt\tau$ with $\op{X_i}\le\eta$
+is a positive sum of Choi matrices of
+$\one+t\sum_j z_j U_j$ with $\sum_j|z_j|^2\le1$, up to scalars.
+To verify it remove the diagonal scaling by $1,t,\ldots,t$
+in the Weyl basis. The central matrix is proportional to
+the mean of $(1,z)(1,z)^\dagger$ over the complex unit ball
+in $q^2-1$ dimensions. It is interior to that cone, since a
+nonnegative Hermitian quadratic test vanishing in the mean
+vanishes identically. The available radius before restoring
+the scaling is independent of $t$.
+
+The required Kraus operators have now been obtained. A product
+$C$ from this representation gives $VCV^{-1}$ on the physical
+output. Group it by squares of side a fixed polynomial in $y$
+covering the cone radius. The conjugated groups commute and
+are supported in fixed enlargements. Their deviations are
+at most $t e^{y^{a'}}$ for a fixed power $a'$ independent of
+$b_1,A$ by the local log costs. Choose $b_1>\max(2,a')+2$ and
+then $A$. A bounded coloring finishes the proof.
+\end{proof}
+
+\subsection{A small product on the next square}
+After Lemma~\ref{lem:reserve} put all remaining thermal ratios
+through length $X$ at the output. Move the existing unitaries to
+the left to obtain a weak product $G$ in each branch. A thermal
+gate of radius $Cr$ is conjugated by a frame of radius at most
+$y^{a_1}$ for a fixed $a_1$. If $r\ge y^{a_1}$ its enlarged
+supports have bounded overlap per layer. For shorter lengths
+the counts and summed layer radii are polynomial in $y$,
+using commutation of the conjugates within a single disjoint
+layer. Set $r_*=X^{1/8}$. Choose $p$ large enough that the
+total radius of all the old and very short operations is
+at most $r_*$. Geometric summation then gives total radius
+$C\max(r_*,v)$ through any $v$. In any square of side $C X$
+there are fewer than $X^4$ gates for large $X$. Gates below
+$r_*$ have deviations $\le X^{-100}$, by~\eqref{eq:ladder}
+and the old exponential bound. At the first step take the
+adjustable power $a$ in Input~\ref{in:seed} larger than
+$110p^2$ with slack. The reserve on $s\log s$ covers the
+first thermal changes. At $r\ge r_*$ use $e^{-c r\log X}$
+from~\eqref{eq:fast}.
+
+We need an approximation valid for every local sublist $G_1$
+in one such square. Use tensor Weyl words and put
+$v_*=\lfloor X^{4/3}\rfloor$. There exists $F_1$ with
+\begin{equation}\label{eq:dictionary}
+ \op{G_1^\dagger G_1-F_1}\le e^{-c X\log X},\qquad
+ F_1\in\operatorname{span}\{W:\ |\supp W|\le v_*\}.
+\end{equation}
+To see this, choose $T=X^2$ in Input~\ref{in:series} for
+the larger gates. Each word of degree $d$ is on at most
+$d\poly(\log X)$ sites before the fixed frame since
+$\Delta=O(\log X)$. After conjugation it is on at most
+$C d X^{1/4}$ sites, by taking $p$ larger for $y^{2a_1}$.
+For a small gate take just its deviation, at degree one
+on at most $C X^{1/4}$ sites. Use adjoints as well. The
+sum of absolute norm bounds with weight $e^{\lambda d}$
+in the product is at most two, for small fixed $\lambda$,
+since the individual weighted nonidentity costs are at
+most $C X^{-100}$ for small gates and $e^{-c r\log r}$
+for the rest. The initial gate cutoff error is negligible
+by the polynomial local count. Keeping total degree through
+$\lceil X\log X\rceil$ has error $e^{-c X\log X}$ and
+support per term at most $C X^{5/4}\log X\le v_*$.
+This proves~\eqref{eq:dictionary}. Its word list has
+size at most $e^{C v_*\log X}$ and each Weyl coefficient
+has modulus at most three by normalized trace.
+
+Tile by squares or rectangles with sides in $[X,2X]$.
+Each contains at least $c(X/y)^2$ independent maximally
+mixed input sites. Lemma~\ref{lem:reserve} leaves such
+sites unchanged. Take $p>\max(12A,20)$ with strict slack.
+The resulting one-site densities $\tau_i$ satisfy
+\begin{equation}\label{eq:room}
+           \tau_i\succeq e^{-X^{1/12}}\one,\qquad
+        \op{\bigotimes_{i\in B}\tau_i}\le e^{-X^{19/10}}
+                          \quad\text{for each tile }B .
+\end{equation}
+The first inequality permits input perturbations. The second
+leaves room for many nearly orthogonal vectors on the same spins.
+
+\subsection{Moving a change of the local Gram matrix}
+
+Let $D$ be one tile and $I$ a union of boundedly many tiles
+containing its $X$-neighborhood. Remove the gates centered
+in $D$, writing $G_-$ for the shorter list. Keep the forward
+cones from $I$ through the original list, allowing the omitted
+positions as identities on their old supports. The other gates
+can be moved to the input side, acting trivially on $I$.
+Thus we can work just on a fixed enlargement with an arbitrary
+input on the remaining sites $O$ and any external reference.
+Write $F=G^\dagger G$, $F_-=G_-^\dagger G_-$ for the local
+matrices. Both are within $X^{-90}$ of identity by the local
+counts.
+
+Let $z_i$ range over a cyclic group of size $q^2$ with uniform law.
+For an operator-valued function define
+\[
+  \op{A}_{\rm f}=\sum_\chi 2^{|\supp\chi|}\op{\widehat A(\chi)},
+       \qquad A(z)=\sum_\chi\chi(z)\widehat A(\chi).
+\]
+These are characters of the product group. This norm dominates
+the supremum and is submultiplicative. Use $\op{\cdot}_{\rm f,1}$
+if the coefficient norm is trace norm. Let
+$\xi_i(z_i)$ be densities with
+$\op{\xi_i(z_i)-\tau_i}_{\rm f,1}\le X^{-20}$ and put
+$\xi(z)=\bigotimes_{i\in I}\xi_i(z_i)$. The partial expectation
+$\mathcal E_i(A)=\tr_i[\xi_i(z_i)A]$ has cost at most
+$1+X^{-20}$ in the Fourier norm. It leaves the label visible.
+
+\begin{lemma}[Transport]\label{lem:transport}
+There is a finite sum of Hermitian matrices on $I$,
+\[
+      \Omega(z)=\xi(z)+\sum_\alpha V_\alpha(z)\otimes
+                                   \xi_{I\setminus S_\alpha}(z),
+           \qquad \supp V_\alpha\subseteq S_\alpha ,
+\]
+with possibly empty $S_\alpha$, satisfying
+\begin{align}
+        \sum_\alpha e^{X^{1/8}|S_\alpha|}\op{V_\alpha}_{\rm f}
+                                      &\le X^{-10},       \label{eq:weight}\\
+     \op{\tr_I[\Omega(z)F]-\tr_I[\xi(z)F_-]}
+                                      &\le e^{-c X\log X} .\label{eq:gram}
+\end{align}
+\end{lemma}
+\begin{proof}
+Remove every gate meeting $i$ and its adjoint from $F$ to
+obtain $F_{\bar i}$, which acts trivially there. Write
+$D_i=F F_{\bar i}^{-1}$ and $M_i=\mathcal E_i(D_i)$. Define
+the update at $i$ by
+\begin{equation}\label{eq:move}
+  A\ \longmapsto\ \mathcal E_i(AD_i)M_i^{-1}
+       =\mathcal E_i(A)+
+        \mathcal E_i\!\big[(A-\mathcal E_i(A))(D_i-\one)\big]M_i^{-1}.
+\end{equation}
+This preserves $\tr_I[\xi(z)AF]$. Taking expectation at
+$i$ before or after the replacement gives $\mathcal E_i(AD_i)F_{\bar i}$ with the other
+input factors still to be applied. This fixes the order of
+the noncommuting matrices.
+
+Start with $A=F_- F^{-1}$. Replace the deleted gates one
+at a time to write this as at most $X^4$ factors of identity
+plus a deviation, using a doubled appearance for a gate in a
+Gram if needed. For each deviation retain first the small
+lengths, then add the larger lengths in increasing order
+in their original positions and telescope. The small part
+has norm at most $X^{-70}$ and support within $C r_*$
+of its center in $D$. Each larger part at $v\ge r_*$
+has norm at most $e^{-c v\log X}$ and radius $Cv$.
+Indeed in a ratio the common prefix outside the successive
+cone cancels. Products and inverses on the enlarged square
+have norm at most two. Adding a length changes them by at
+most $C X^4 e^{-c v\log X}$.
+
+Use the same length differences on the entire second term
+of~\eqref{eq:move} as a linear map in the Fourier norm.
+The same bounds hold, with a possible decrease in the rate.
+Here $M_i$ differs from identity by at most $X^{-85}$ in
+that norm. Compare its successive inverses by the inverse
+identity and bound each by a geometric series. The site $i$
+is erased, and all newly exposed data sites are within
+$C v$ of $i$, using $v=r_*$ for a small term. The first
+term in~\eqref{eq:move} just deletes $i$.
+
+Expand the starting product. The empty choice gives $\xi$.
+For each other term choose a site of its current declared
+support $S$ of smallest distance to $D$, breaking ties
+deterministically. Apply~\eqref{eq:move}. Count each
+nonidentity starting term and each subsequent use of the
+second summand as an event. Give a history cost
+\[
+                  w=\#\{\text{small events}\}
+                                 +\sum_{\text{large events}}v .
+\]
+Weight its norm by $X^{\lambda w}$ for small fixed $\lambda>0$.
+Following only ordinary deletions visits at most $C X^2$
+positions and costs at most $(1+X^{-20})^{C X^2}\le2$.
+At each possible next position the sum of weighted event
+costs as linear maps is at most $X^{-65}$. Thus the sum
+of the weighted norms of all nonempty terminal histories is
+at most $X^{-40}$, by an initial factor
+$(1+X^{-65})^{X^4}-1$ and a geometric series with ratio
+at most $C X^2 X^{-65}$.
+
+Set aside as error a history reaching $w\ge a X$, for a
+small fixed $a>0$. Otherwise stop with a retained correction
+as soon as
+\begin{equation}\label{eq:stop}
+                        2X^{1/8}|S|\le\lambda w\log X .
+\end{equation}
+We verify that a retained history cannot leave $I$.
+Suppose an addition first reached a site at distance greater
+than $X$. All earlier events have radius at most
+$C\max(r_*,a X)<X/8$ for small $a$. The offending center
+must therefore be at distance at least $7X/8$, and so
+must the minimum distance just before that event.
+
+For each integer radius $r$ between $X/4$ and $3X/4$ use
+the first instant at which the minimum distance is at least
+$r$. Write $S_r,w_r$ for the support and incurred cost
+at that instant. Every site there was supplied by an event
+centered at distance $l<r$ with $r\le l+C v$.
+Exclude all such intervals of the large events along this
+history. This removes at most $(C+1)aX$ radii, leaving at
+least $X/4$. On the remaining radii charge each site to one
+small event that supplied it. Each event supplies at most
+$C r_*^2$ sites at each of at most $C r_*$ radii.
+Number events chronologically, with any fixed order for the
+initial events. Whenever event $e$ is charged, $w_r\ge e$.
+This gives
+\[
+         \sum_{r\ {\rm remaining}}\frac{|S_r|}{w_r}
+             \le C r_*^3\sum_{e\le aX}1/e
+             \le C' X^{3/8}\log X.
+\]
+Failure of~\eqref{eq:stop} at every such instant would
+give a lower bound $c\lambda X^{7/8}\log X$, a contradiction.
+Only first crossings were counted, so a subsequent return to
+smaller radii causes no difficulty.
+
+For a retained history with last operator $A_\alpha$ set
+$V_\alpha$ equal to the Hermitian part of
+$\xi_{S_\alpha}A_\alpha$. This takes the Hermitian part
+of the resulting term on $O$ by cyclicity on the traced
+registers. The target is Hermitian. The density factors
+cost at most two in Fourier norm. The stopping rule gives
+\eqref{eq:weight}, and the discarded histories cost at most
+$2X^{-40}X^{-\lambda a X}$ by the norm bound on $F$ and
+contractivity of partial expectation. This proves~\eqref{eq:gram}
+with a fixed smaller rate.
+\end{proof}
+
+\subsection{Exact positive weights}
+Take a traceless Hermitian simplex $(H_z)_{z\in\mathbb Z/q^2\mathbb Z}$
+of affinely independent one-site matrices of norm at most one
+and mean zero. At a stage of the construction take one-site
+centers $\tau_i\succeq 2e^{-K}\one$ and choose
+\[
+     \xi_i(z)=\tau_i+s H_z,\qquad s=e^{-K}X^{-30},
+                            \qquad K\le X^{1/10}.
+\]
+These matrices are densities and form a basis. Their coordinate
+functionals $l_{i,z}$ satisfy
+$|l_{i,z}(M)|\le C_q s^{-1}\op M$ by subtracting
+$(\tr M)\tau_i$ and using the fixed simplex on traceless matrices.
+Write $l_{S,z_S}$ for their tensor product. Expanding on matrix
+units gives the bound $(C'_q/s)^{|S|}\op M$.
+
+\begin{lemma}\label{lem:law}
+For~\eqref{eq:weight} there is a positive combination of product
+probability laws on the labels, every one-site probability at least
+$1/(2q^2)$, whose weights $f_z$ satisfy
+\[
+                 \sum_z f_z\Omega(z)=\bigotimes_{i\in I}\tau_i .
+\]
+\end{lemma}
+\begin{proof}
+Let $\mathcal D f=\av_z f(z)\xi(z)$ under the uniform product law.
+For a correction on $S=S_\alpha$ let
+\[
+ (B_\alpha f)(y)=\sum_{z_S} f(z_S,y_{I\setminus S})\,
+                  l_{S,y_S}\big(V_\alpha(z_S,y_{I\setminus S})\big).
+\]
+The sum is unnormalized. Expansion in the site bases gives
+$\av_z f(z)\Omega(z)=\mathcal D(\one+\sum_\alpha B_\alpha)f$.
+Expanding $f,V_\alpha$ in characters, the weights outside $S$
+multiply submultiplicatively. Summing the $q^{2|S|}$ inner
+choices and taking the weighted Fourier norm over $y_S$
+costs at most another constant to the power $|S|$.
+Hence $\op{B_\alpha}_{\rm f\to f}\le
+(C''_q/s)^{|S|}\op{V_\alpha}_{\rm f}$.
+By~\eqref{eq:weight} their sum is at most $X^{-10}$.
+The function $f=(\one+\sum_\alpha B_\alpha)^{-1}1$
+is real and satisfies $\op{f-1}_{\rm f}\le 2X^{-10}$.
+
+Let $\mathcal P$ independently keep each label with probability
+$1/2$ and replace it by a uniform label otherwise.
+On a character its eigenvalue is $2^{-|\supp\chi|}$.
+Thus $\op{\mathcal P^{-1}f-1}_\infty\le 2X^{-10}$.
+Writing $f=\mathcal P(\mathcal P^{-1}f)$ gives the claimed
+combination with $f_z=f(z)/(q^2)^{|I|}$. The resulting
+identity is exact, irrespective of the error in~\eqref{eq:gram}.
+\end{proof}
+
+\subsection{A simultaneous list of vectors}
+
+\begin{lemma}\label{lem:list}
+Let $\sigma_j$ be positive matrices of trace at most two and norm
+at most $e^{-H}$. Suppose the number of indices and the size of
+a test list of contractions $W$, including identity, are each at
+most $e^{H/100}$, with $H$ sufficiently large. There is a finite
+law on lists of vectors $v_j$ with
+$\op{v_j}^2=\tr\sigma_j$ and $\av v_j v_j^\dagger=\sigma_j$
+such that every list in its support satisfies
+\begin{equation}\label{eq:nearorth}
+    |\langle v_i,Wv_j\rangle-\one_{\{i=j\}}\tr(W\sigma_j)|
+                                               \le e^{-H/8}
+\end{equation}
+for all pairs and tests.
+\end{lemma}
+\begin{proof}
+In separate eigenbases take independent signs times the square
+roots of the eigenvalues. The expected squared modulus of each
+off-diagonal form is at most $2e^{-H}$ by taking the two second
+moments. For a centered diagonal form it is at most $4e^{-H}$
+by pairing the signs in the two possible orders. The probability
+of any failure is at most $4e^{3H/100-3H/4}$ by the union bound.
+
+To preserve the second moments exactly, take any centered real
+linear test on the tuple of individual $v_jv_j^\dagger$.
+Its value $f$ is a polynomial of degree at most two on the sign
+cube and $\op f_4\le3\op f_2$. In fact for a multilinear
+polynomial with coefficients $a_S$ one has
+$\op f_4^2\le\sum_S3^{|S|}a_S^2$. Write $f=g+s h'$ in its
+last sign and use Cauchy--Schwarz on
+$\av(g^4+6g^2h'^2+h'^4)$ to obtain the induction.
+Interpolation gives $\op f_2\le9\op f_1$. For a nonzero test
+each sign part has integral $\op f_1/2$. By Cauchy--Schwarz the
+integral of $|f|$ on the failed lists is smaller. No such test
+can separate the desired moments from the convex hull of the good
+tuples. The cube is finite, which proves the assertion.
+\end{proof}
+
+\subsection{Keeping the comparison on the original spins}
+
+There is a bounded coloring of the core tiles for which the full
+enlargements of one color are disjoint. We remove the gates of
+each color successively. The actual input at any step is a product
+of densities $\omega_B$ on the $X$-tiles. They need not factor
+within a tile. We keep an ideal list of one-site densities $\tau_i$
+and a linear Hermiticity-preserving map $\mathcal L_B$ on each
+tile's matrix space sending $\tau_B=\bigotimes_{i\in B}\tau_i$
+to $\omega_B$. These maps are used for the proof only.
+
+Initially use $\mathcal L_B=\id$, $K=X^{1/12}+O(1)$ and
+$H_0=X^{19/10}$. After $j$ colors require
+$\op{\omega_B}\le e^{-H_j}$, with $H_j$ reduced by a fixed
+factor per color. Increase $K$ at most $C_q\log X$ per color,
+so $K\le X^{1/10}$ and $\tau_i\succeq 2e^{-K}\one$.
+The following local requirements apply on any union $I$ of at
+most a fixed $N_0$ tiles in one comparison. For
+$\mathcal L_I=\bigotimes_{B\subset I}\mathcal L_B$,
+$\omega_I=\bigotimes_{B\subset I}\omega_B$,
+$\op{\xi_i-\tau_i}\le e^{-K}X^{-30}$ with $\xi_i$ densities,
+and $Y=V\otimes\xi_{I\setminus S}$ for a matrix $V$ on $S$,
+require
+\begin{align}
+ (1-X^{-12})\omega_I&\preceq\mathcal L_I(\xi)
+                              \preceq(1+X^{-12})\omega_I,\nonumber\\
+ \op{\omega_I^{-1/2}\mathcal L_I(Y)\omega_I^{-1/2}}
+                   &\le 2e^{K|S|}\op V,\nonumber\\
+     |\tr W(\mathcal L_I(Y)-Y)|
+                   &\le e^{-X^{29/20}}e^{K|S|}\op V
+                    \qquad (|\supp W|\le v_*).            \label{eq:invariant}
+\end{align}
+In the middle line require support in $\supp\omega_I$ and take
+the inverses there. In the last use Weyl words. The identity
+maps satisfy the bounds initially by~\eqref{eq:room}, with the
+one-site relative costs multiplied over $O(X^2)$ sites.
+
+Use the $\xi_i(z)$ and $\Omega(z)$ in Lemmas~\ref{lem:transport}
+and~\ref{lem:law}. Define $\Xi_z=\mathcal L_I(\Omega(z))$.
+By~\eqref{eq:invariant} and~\eqref{eq:weight},
+\[
+ (1-3X^{-10})\omega_I\preceq\Xi_z\preceq(1+3X^{-10})\omega_I,
+                \qquad \sum_z f_z\Xi_z=\omega_I .
+\]
+In particular $\tr\Xi_z\le2$ and $\op{\Xi_z}\le2e^{-H_j}$.
+The tests of~\eqref{eq:dictionary} on the interior change by at
+most $2e^{-X^{29/20}}$ from $\Omega(z)$ to $\Xi_z$.
+Since $v_*\log X=o(X^{29/20})$, summing the word bounds and
+using the bounded traces on the remainder proves
+\begin{equation}\label{eq:physicalgram}
+       \op{\tr_I[\Xi_z F]-\tr_I[\xi(z)F_-]}\le e^{-cX\log X}.
+\end{equation}
+For this last use $\Omega(z)$ is positive with bounded trace
+by the one-site lower bound and~\eqref{eq:weight}.
+The approximate test identity was only used to compare Grams.
+
+\term{A short list of labels.}
+Fix a product law $\prod_i p_i$ in Lemma~\ref{lem:law}.
+Draw preferred labels $a_i$ independently with these probabilities.
+On a tile draw independent bits $b_i$ of mean $\theta=X^{-30}$
+conditioned on at most $k=\lfloor X^{3/2}\rfloor$ ones in that
+tile. Keep $z_i=a_i$ at $b_i=0$ and redraw from $p_i$ at $b_i=1$.
+After averaging over $a$ and the redraws, $z$ has exactly the
+desired product law even for any fixed bits. For fixed preferred
+labels there are at most $e^{C k\log X}$ possible strings
+$l=(b,z)$ on one tile. Their normalized weights are denoted by
+$w_{B,l}$. The unconditioned probability $p_B^*$ of at most $k$
+ones is at least $1-e^{-c k\log X}$ by the binomial estimate.
+
+Set $H_{j+1}=H_j/(10^5 N_0)$ and $r=\lceil2e^{H_{j+1}}\rceil$.
+For each allowed $l$ and $1\le d\le r$ choose a single good
+list of unit vectors $u_{B,l,d}$ by Lemma~\ref{lem:list} on
+the repeated densities $\xi_B(z)$, with exponent $H_0/2$
+and the test words of~\eqref{eq:dictionary} on the tile.
+The ideal centers change only by one-site relative order
+$O(X^{-30})$ in each of boundedly many rounds, as verified
+below. Thus the original product upper bound in~\eqref{eq:room}
+still permits this exponent. Define
+\begin{equation}\label{eq:omega}
+      \omega'_B=\sum_l w_{B,l}\,\frac1r
+                    \sum_{d=1}^r |u_{B,l,d}\rangle\langle u_{B,l,d}|.
+\end{equation}
+The identity test and list size give a column Gram within
+$e^{-c H_0}$ of identity. Hence
+$\op{\omega'_B}\le(1+e^{-cH_0})/r\le e^{-H_{j+1}}$.
+
+\term{The next map.}
+For the new center and coordinates use
+\begin{align*}
+ \tau_i'&=(1-\theta)\xi_i(a_i)+\theta\sum_z p_i(z)\xi_i(z),\\
+ t_{i,0,a_i}(M)&=(1-\theta)\tr M,\\
+ t_{i,1,z}(M)&=l_{i,z}(M)-(1-\theta)\tr M\,\one_{\{z=a_i\}} .
+\end{align*}
+The coordinates at $\tau'_i$ are $1-\theta,\theta p_i(z)$.
+For arbitrary $M$,
+$\sum_{b,z}t_{i,b,z}(M)\xi_i(z)=M$.
+Define the next linear map on the tile by
+\[
+ \mathcal L'_B(Y)=\frac1{p_B^*}
+         \sum_{\text{allowed }l}
+             \left(\bigotimes_{i\in B} t_{i,b_i,z_i}\right)(Y)
+              \frac1r\sum_d |u_{B,l,d}\rangle\langle u_{B,l,d}|.
+\]
+It sends the product of the unconditioned centers $\tau'_i$
+to~\eqref{eq:omega} exactly.
+
+We verify~\eqref{eq:invariant} for the next step. Since
+$p_i(z)\ge 1/(2q^2)$, a coordinate divided by its value at the
+center is bounded by $C_q e^K X^{60}\op M$. Take
+$K'=K+C'_q\log X$ large enough for this bound to be
+$e^{K'}\op M/(10q^2)$. For a nearby density the ratio
+differs from one by at most $X^{-30}$.
+On $S$ use the tensor functional by expanding $V$ in at most
+$q^{2|S|}$ matrix units. On its complement the remaining ratios
+cost at most $(1+X^{-30})^{C X^2}$. This proves the order
+and norm bounds using positivity of the individual summands.
+For complex ratios, if $\omega=\sum A_l$ with $A_l\succeq0$,
+the relative sum with coefficients $c_l$ is a compression of
+a diagonal matrix with entries $c_l$ on the support and has
+norm at most $\max_l |c_l|$.
+
+For the test bound first replace each expectation at
+$u_{B,l,d}$ by the corresponding one on $\xi_B(z)$ using
+\eqref{eq:nearorth}. Then remove all bit restrictions and
+their normalizations. The sum of the absolute error bounds
+on a bounded union is at most
+\[
+    C(e^{-H_0/16}+e^{-c k\log X}) e^{K'|S|}\op V .
+\]
+Indeed the absolute coefficient ratios just proved hold
+also before conditioning. The unrestricted test equals
+the original one by the coordinate identity.
+This proves~\eqref{eq:invariant} since $k=\lfloor X^{3/2}\rfloor$.
+For tiles last changed in different rounds use their respective
+maps, the largest $K'$ and the same bounded union estimate.
+On untouched tiles use the identity directly. This also
+verifies the claimed lower and upper bounds on ideal centers
+by their one-site order comparison.
+
+\subsection{One physical operation for all incoming columns}
+
+For fixed preferred labels let $\lambda$ range over the joint
+choices of $(l_B,d_B)$ on $I$, with $u_\lambda=\bigotimes_B u_{B,l_B,d_B}$
+and weight $\prod_B(w_{B,l_B}/r)$. Write $z(\lambda)$ for
+the corresponding letter string. The joint list has length
+at most $e^{H_j/1000}$ for large $X$. Apply
+Lemma~\ref{lem:list} to the whole interior with exponent $H_j/2$
+on the family $\Xi_{z(\lambda)}$, including repeated indices.
+This gives a law on lists $v_\lambda$ with exact individual
+covariances and the simultaneous bounds~\eqref{eq:nearorth}.
+
+For one selected list let $U,V$ be the column matrices of
+$u_\lambda,v_\lambda$, respectively, and form
+\[
+              L=G_-(U\otimes\one_O),\qquad
+              M=G(V\otimes\one_O).
+\]
+The column index merely parametrizes a subspace. It is never an
+extra physical register. We claim
+\begin{equation}\label{eq:joint}
+   \op{L^\dagger L-M^\dagger M}\le e^{-c'X\log X},
+             \qquad \tfrac12\one\preceq L^\dagger L,M^\dagger M
+                                                  \preceq2\one .
+\end{equation}
+For a test word $W$ on the interior, the matrix $V^\dagger W V$
+differs from the diagonal of its target expectations in norm by
+at most the list size times $e^{-H_j/16}$. For $U$ the same
+conclusion follows from tensoring the single-tile estimates.
+The identity tests imply $\op U,\op V\le2$.
+For each word of~\eqref{eq:dictionary} tensor these estimates
+by its unitary on $O$ and sum, using $v_*\log X=o(H_j)$.
+For the remainder in~\eqref{eq:dictionary} use the norms of the
+\emph{whole} column matrices and the bounded traces on the
+diagonal targets. There is no list-size factor on the remainder.
+Now apply~\eqref{eq:physicalgram} to the diagonal matrices.
+This proves~\eqref{eq:joint}, including the spectral bounds
+since the pre-change diagonal is close to identity.
+
+Write $L=U_L A$, $M=U_M D'$ for the rectangular polar
+decompositions. Extend the isometry taking $U_L$ to $U_M$
+to a unitary $W_*$ on $IO$. Put
+\[
+    B_*=\one+U_M(D' A^{-1}-\one)U_M^\dagger .
+\]
+Then $M=B_*W_*L$ exactly. The positive parts differ by at most
+a constant times the Gram difference, as follows by solving
+$D'(D'-A)+(D'-A)A=(D')^2-A^2$ by integration between
+$e^{-tD'}$ and $e^{-tA}$. Thus $B_*$ is a weak change of
+size $e^{-c''X\log X}$. This is one identity on the entire input
+space and hence holds with an arbitrary reference.
+
+Apply it to~\eqref{eq:omega} and any open input. First average
+over the law of lists $V$, using the exact covariance of each
+column. Average next over the preferred labels and then over the
+positive combination of product laws. Lemma~\ref{lem:law} gives
+$\omega_I$ back exactly. We have therefore reproduced the old
+action as a positive sum of actions of $B_*W_*G_-$ on the new
+tile products. No approximation to the average state has been
+made.
+
+\subsection{Restoring the input for the next length}
+
+\begin{proof}[Proof of Proposition~\ref{pr:scale}]
+Remove all cores by a bounded coloring with disjoint fixed
+enlargements. In each comparison the unchanged far factors
+can be put at the input side by commuting disjoint supports,
+using the common padded forward cone. The open-input identity
+above is therefore applicable. The number of colors is fixed,
+so the bounds on $K$ and $H_j$ remain valid. After the last
+removal the remaining inputs are independent tile densities
+of norm at most $\exp(-c X^{19/10})$. Apply the recorded
+local operations in reverse order of removal and restore
+the original unitary frame.
+
+Each tile density supplies a fresh maximally mixed input.
+In its eigenbasis a probability vector with all entries at
+most $1/q$ is a mixture of uniform laws on $q$ entries.
+Indeed at an extreme point two strictly interior entries
+could be varied oppositely, and exactly one interior entry
+is impossible by the total sum. Each uniform law is obtained
+from one maximally mixed spin and otherwise pure letters
+by a tile unitary. This gives the provision required for
+the next length. The old frame can be collected into three
+layers by the exact grouping in Corollary~\ref{cor:width},
+independently of the preceding number of steps.
+
+All new constants can be fixed uniformly. First bound the
+small contribution to the cone radius by $X^{1/8}$ with
+coefficient one. The remaining radius bound depends only
+on the original geometric ratio. These determine the
+enlargements and the number of colors in the local construction.
+Reserve these layer and radius bounds for the next step,
+allowing the three unitary layers above. Their fixed multiples
+fit in polynomial bounds in $y$ for the reserve lemma.
+Choose $p$ sufficiently large for those powers and then
+the starting accuracy $a$ in~\eqref{eq:start}.
+The positive rate of the new weak changes is fixed at this
+point. At the next step its only use is
+$e^{-c y\log y}\le X^{-100}$ in~\eqref{eq:ladder}, valid
+uniformly for sufficiently large $m$. The same rate can therefore be used at
+every iteration.
+
+For any final integer length $x\ge m^p$ take the sequence
+$y_j=m^{p^j}$, choosing $m,p$ integral. Let $j$ be the last
+index with $y_j^p\le x$. The successive steps through $y_j$
+and then to $x$ all satisfy~\eqref{eq:ladder}.
+Every step gives an exact resolution of a prefix of one
+thermal product. The classical weights may be normalized
+after applying the whole prefix. Resolve any remaining
+maximally mixed letters into pure words at the final
+length. This proves the proposition with $p_0=p$.
+\end{proof}

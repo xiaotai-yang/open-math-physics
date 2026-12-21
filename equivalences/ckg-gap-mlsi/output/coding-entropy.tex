@@ -1,0 +1,272 @@
+\input{ckgdefs}
+\newcommand{\running}{Finitary sampling and entropy across shells}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\KL}{\mathsf D}
+\begin{document}
+\startnote{AN ENTROPY TEST \quad / \quad DIAGONAL HAMILTONIANS}
+{From a locally determined sample\\ to uniform entropy decay}
+{Suppose a finite-range classical Gibbs law is sampled from
+independent randomness, and the output at a site can be certified
+from the random inputs within distance $m$, except with
+probability $p(m)$. The sampler may depend on the volume and
+need not have an inverse. A pressure estimate on thin shells
+gives a sufficient polynomial rate for uniform complete MLSI.
+In three dimensions, given a uniform original gap, even an
+arbitrarily slow uniform convergence $p(m)\to0$ suffices.
+We also give an approximate version with a local likelihood
+comparison.}
+
+\section{Statements}
+
+Use binary Gibbs laws $\mu$ on finite cubes of $\ZZ^d$, $d\ge2$,
+with fixed range $R$ and incident bound. Throughout this note,
+a coding uses independent random variables $Y_v$ indexed by
+sites, of arbitrary alphabets, with joint law $\pi$, and a
+measurable function $X=F(Y)$ of law $\mu$. One variable may
+contain an unlimited local list of numbers. No assumption
+on the spatial variation of $F$ is made.
+
+At scale $m\ge1$ suppose for each site $x$ we have
+$Z_x\in\{-1,1\}$ and $B_x\in\{0,1\}$, both functions of
+the inputs on $x[m]$, with
+\begin{equation}\label{certificate}
+                 \pi B_x\le p(m),\qquad
+                 \one_{\{X_x\ne Z_x\}}\le B_x
+                 \quad\text{almost surely}.
+\end{equation}
+The coding itself can be chosen afresh at each scale. The
+second condition is stronger than an error probability bound.
+For instance, an algorithm can report that the required input
+window went beyond radius $m$ using just the known numbers.
+On that event its guess may be arbitrary.
+
+\begin{theorem}\label{main}
+Either of the following conditions gives uniform complete
+MLSI for the full exact Gaussian CKG sampler of the diagonal
+Hamiltonians, in the normalization of [E].
+\begin{enumerate}
+\item One has $p(m)=o(m^{-d(d-1)})$
+uniformly for all large $m$.
+\item The original CKG gaps have a common positive lower
+bound, $d\ge3$, and
+\[
+                          p(m)=o(m^{-d(d-3)}).
+\]
+\end{enumerate}
+In particular the second condition in dimension three needs only
+$p(m)\to0$. No assumption on any open restriction is needed.
+\end{theorem}
+
+This gives a test for proposed counterexamples at an original
+gap. For example, a counterexample in three dimensions with a
+classical law cannot admit a uniformly finitary coding of the
+above kind. The condition concerns finite samples, uniformly
+over their sites. A coding of one infinite-volume limit with
+no corresponding control at the boundary of finite systems is
+insufficient.
+
+We actually allow a different output law $\bar\mu$ for $X$
+at each scale, subject to a local two-sided likelihood estimate
+specified below. In \eqref{certificate} the assertion then
+refers to this output, with $\mu$ retained as the physical
+reference in all entropy comparisons.
+
+\section{One layer}
+
+Let $S$ be a set of sites and suppose every ball of radius
+$2m$ meets $S$ in at most $b$ sites, where $b\ge1$. Take a
+function $H$ of the spins on $S$, changing by at most $C_0$
+per flip, with $\mu e^H=1$. Suppose $\bar\mu e^H\le e^\delta$
+for $\delta\ge0$. Write $U=S[m]$.
+
+\begin{lemma}\label{layer}
+For any probability law $\gamma$ on the inputs, absolutely
+continuous with respect to $\pi$,
+\begin{equation}\label{goal}
+             \gamma H(X_S)
+      \le C b\KL(\gamma_U\Vert\pi_U)
+                   + C |S| p(m)+\delta .
+\end{equation}
+Here $\gamma_U$ denotes the input marginal, and constants may
+depend on $C_0$.
+\end{lemma}
+\begin{proof}
+Put $M=\sum_{x\in S}B_x$. Then $|H(X_S)-H(Z_S)|\le C_0M$.
+The variables in $M$ can be colored with at most $b$ colors
+so that within each color their input windows are disjoint.
+H\"older applied across colors and independence within them
+give
+\[
+ \log\pi\exp(uM/b)\le |S|p(m)(e^u-1)/b\qquad(u\ge0).
+\]
+The variable $G=H(Z_S)+C_0M$ is a function only of $Y_U$.
+It lies between $H(X_S)$ and $H(X_S)+2C_0M$ even though
+the exact output may require all variables. Consequently
+\[
+  \log\pi e^{G/(2b)}
+       \le \frac{1}{2b}\log\pi e^{H(X_S)}
+                    +\frac12\log\pi e^{2C_0M/b}
+       \le \frac{\delta+C |S|p(m)}{2b}.
+\]
+This uses Cauchy--Schwarz and concavity of the power $1/b$.
+Apply the entropy variational principle for $G/(2b)$ on $U$.
+\end{proof}
+
+\section{Adding the layer estimates}
+
+Fix an aspect bound $a_0$ and a target $I$ of diameter at
+most $a_0r$. Let $\nu$ have the original conditional Gibbs law
+in $I[r]$ given its exterior. We also allow this assumption
+with a fixed additive decrease in the radius. Put
+\[
+          D(q)=\KL(\nu_{I[q]}\Vert\mu_{I[q]}).
+\]
+For $r/4\le q\le 3r/4$ and $r$ large, the log likelihood
+on $I[q]$ is a function $H_q$ of the inner shell
+\[
+                S_q=I[q]\setminus I[q-R-1].
+\]
+Indeed both laws have the same conditional in the smaller
+region given that shell. Equivalently $H_q$ is the marginal
+log likelihood on $S_q$. Its single-flip oscillations are
+uniformly bounded, since single-site probabilities of the two
+laws given any other spins in the shell are bounded below
+by the uniform energy estimate. Thus
+\[
+        \mu e^{H_q}=1,\qquad
+        \nu H_q=D(q),\qquad D(q)\le C |S_q|\le C_{a_0}r^{d-1}.
+\]
+Also each $2m$ ball meets $S_q$ in at most $C_{a_0}m^{d-1}$
+sites for $1\le m\le r$. To justify both counts, enlarge
+$I$ in maximum distance by $q-R-1$. Along a coordinate
+line a union of the resulting intervals has at most a bounded
+number of components since the uncut intervals have length
+comparable to $r$ in a span $O_{a_0}(r)$. Clipping does
+not increase the number. Add the remaining $R+1$ in each
+coordinate successively. For that step the same interval
+count works on parallel lines, and only a bounded number of
+points per line is added. Count lines in the desired ball,
+or on the whole set. Equivalently do the additions before
+clipping to the lattice cube.
+
+In the approximate version require, for the local region
+$I[\lfloor3r/4\rfloor]$,
+\begin{equation}\label{approx}
+             e^{-\delta}\le
+              \frac{\bar\mu_{I[\lfloor3r/4\rfloor]}}
+                   {\mu_{I[\lfloor3r/4\rfloor]}}
+                                  \le e^\delta ,
+\end{equation}
+pointwise. It suffices to have this comparison on each tested
+region, with the coding allowed to depend on that region.
+For the exact version take $\delta=0$.
+
+\begin{proposition}\label{prop}
+For $r/4\le l<L\le3r/4$ with $L-l\ge 10(m+R+1)$,
+\begin{equation}\label{iteration}
+ \boxed{\qquad
+          D(l)\le C_{a_0}\frac{m^d}{L-l}(D(L)+\delta)
+                         + C_{a_0} r^{d-1}p(m)+\delta .
+        \qquad}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Change the input law by the density
+$\nu_{I[L]}(X_{I[L]})/\bar\mu_{I[L]}(X_{I[L]})$ to obtain
+$\gamma$. It realizes all the desired marginals inside $I[L]$,
+and its entropy cost is exactly the divergence to $\bar\mu_{I[L]}$,
+at most $D(L)+\delta$. Apply Lemma~\ref{layer} to
+$H_q$, for radii $q$ spaced by $2m+R+2$ between $l$ and
+$L$. The approximate upper bound on $\bar\mu e^{H_q}$
+follows by marginalization. Each term on the left is
+$D(q)\ge D(l)$. The input regions $S_q[m]$ are disjoint.
+The sum of their marginal costs is at most the full one
+by the product structure of $\pi$. Divide by the number of
+layers, which is at least $c(L-l)/m$.
+\end{proof}
+
+\section{Proof of the theorem}
+
+Write $v=0$ in the first case and $v=2$ in the second.
+The condition on the coding is $p(m)=o(m^{-d(d-1-v)})$.
+For \eqref{approx} allow $\delta=o(r^v)$ uniformly over
+the scales used below. We show
+\begin{equation}\label{small}
+                 D(\lceil r/4\rceil)=o(r^v).
+\end{equation}
+Set $l_0=\lceil r/4\rceil$ and use successive increments
+$w_j=\lfloor r/2^{j+3}\rfloor$,
+$l_{j+1}=l_j+w_j$, for $0\le j<n=\lfloor(\log_2 r)/2\rfloor$.
+Use $m_j=\lfloor\kappa w_j^{1/d}\rfloor$. Choose the fixed
+$\kappa>0$ small enough that the coefficient in
+\eqref{iteration} is at most $q=2^{-4(d+1)}$. For large $r$
+the widths satisfy the requirement there and the smallest
+$m_j$ tends to infinity. Iterating,
+\[
+       D(l_0)\le C q^n r^{d-1}
+                  + C\sum_{j<n} q^j(r^{d-1}p(m_j)+\delta).
+\]
+The first term tends to zero. Uniformly over these $j$,
+$r^{d-1}p(m_j)\le o(1) r^v\,2^{j(d-1-v)}$. This proves
+\eqref{small} since the weighted geometric series converges.
+
+For $v=0$ apply Pinsker. For $v=2$ the original CKG gap
+gives a common heat-bath gap by [T]. The classical capped
+entropy estimate in [B], reproduced in [P, Section 2],
+gives
+\[
+               \|\nu_I-\mu_I\|_1^2\le C D(l_0)/r^2 .
+\]
+For its use replace $\nu$ by the law with the same $I[l_0]$
+marginal and the reference conditionals elsewhere. Its density
+is supported on $S_{l_0}$ in the sense of dependence, so
+one may use a buffer of radius $\lfloor r/6\rfloor$.
+The capped estimate uses a bounded-color sweep in any fixed
+dimension. The three-dimensional constraints on later sections
+of [P] do not enter.
+
+In both cases the discrepancy tends to zero uniformly.
+An arbitrary quantum exterior including a bath is allowed
+by the usual classical collar reduction as in [D, Section 3].
+Applying [E] proves Theorem~\ref{main}.\hfill$\square$
+
+\section{What an ordinary prediction bound misses}
+
+An error indicator certified locally is used twice. First it
+can be controlled under the product input by a bounded number
+of independent colors on the shell. Second it permits replacing
+$H(X_S)$ by an upper bound measurable in $S[m]$, so only the
+entropy of the inputs in that neighborhood is charged. Small
+mean error under $\pi$ alone does not imply the latter property.
+For instance, predictions can all fail on a single common
+rare event. An arbitrary exterior reweighting can give that
+event a large likelihood.
+
+There is a variant with signed approximation errors. It suffices
+for each physical shell likelihood $H=H_q$ to have an input
+function $G$ on $S_q[m]$ with
+\[
+     H(X_{S_q})\le G\quad \pi\text{-almost surely},\qquad
+     \log \pi e^{G/K}\le (C |S_q|p(m)+\delta)/K ,
+                    \qquad 1\le K\le C m^{d-1}.
+\]
+Indeed these are the only properties needed in the last line
+of Lemma~\ref{layer}. The majorant may depend on the test.
+This variant concerns a local upper bound for the score, and
+does not require a prediction for each spin.
+
+\paragraph{Inputs.}
+[B] is \path{quadratic.tex} in the December 14 notebook
+\path{given-the-result-we-have-for/work/}. [P], [T] and [D]
+are the companion notes \path{periodic.tex}, \path{tuning.tex}
+and \path{decoding.tex}, respectively. [E] is the proof edition
+of the comparison tables,
+\path{open-math-physics/equivalences/gibbs-two-tables-proofs.tex},
+in particular the one-radius theorem. For background on
+finitary sampling see Y. Spinka,
+\href{https://arxiv.org/abs/1803.10578}{\emph{Finitary codings
+of Markov random fields}}. This analytical draft has not been
+independently verified.
+\end{document}

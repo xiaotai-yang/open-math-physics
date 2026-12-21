@@ -1,0 +1,388 @@
+\input{ckgdefs}
+\newcommand{\running}{Local comparisons and entropy decay}
+\newcommand{\al}{\alpha}
+\newcommand{\Gam}{\Gamma}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calE}{\mathcal E}
+\begin{document}
+\startnote{THE GAP QUESTION \quad / \quad FINITE-SIZE TESTS}
+{When an inverse polylogarithmic MLSI bound\\ already implies a constant}
+{For the exact onsite Gaussian CKG sampler, a uniform inverse
+polylogarithmic bound on all open restrictions implies constant complete
+MLSI. The same holds for families whose local Hamiltonians recur on
+sufficiently small samples, even with a controlled error in the sum of
+squared local discrepancies. We derive the error estimate using a
+modular average of the sampler and a sector bound on its doubled
+evolution. Conversely, failure of a constant produces patches on which
+every accurate completion has small MLSI. We state explicitly the
+remaining problem for a gap only on the original cubes.}
+
+\section{What the two possible conclusions would mean}
+
+Use open qubit cubes in fixed dimension $d\ge2$ with maximum distance.
+The dimensionless Hamiltonian $D=\beta H=\sum_X D_X$ has range at
+most $R\ge1$ and $\sup_x\sum_{X\ni x}\|D_X\|\le J$. Use all three
+single-site Pauli proposals at unit rate, Gaussian width one and shifted
+Metropolis acceptance for $D$. Write $\rho_D=e^{-D}/\tr e^{-D}$.
+The ordinary MLSI coefficient $\al(D)$ is the best exponent in
+$\DD(\Phi_t\eta\Vert\rho_D)\le e^{-\al(D)t}\DD(\eta\Vert\rho_D)$,
+where $\Phi_t$ is the state semigroup. Complete MLSI allows an idle
+quantum memory and uses $\rho_D$ tensored with the input memory
+marginal. All logarithms are natural. Constants below can depend on
+$d,R,J$ and the prescribed aspect ratio.
+
+For a family $\FF$, write $\FF^\square$ for the family including
+every open subcube, with crossing terms deleted. Let $L$ denote
+side length and $N=L^d$ the site count.
+
+\begin{theorem}[Dichotomy on restrictions]\label{local}
+If $\FF^\square$ has arbitrarily large cubes, exactly one of the
+following holds.
+\begin{enumerate}
+\item The complete MLSI coefficients on $\FF^\square$ have a positive
+common lower bound.
+\item For every sufficiently large integer $L$ there is a member of
+$\FF^\square$ of side exactly $L$ with
+\[
+                    \al\le C\,\frac{\log L}{L}.
+\]
+\end{enumerate}
+In particular on this class the universal implications from a
+uniform gap to constant MLSI and to inverse polylogarithmic MLSI are
+equivalent. The dichotomy itself needs no gap.
+\end{theorem}
+
+We use the following established input from the repository, [E,
+Appendices M--S and Y]. There are $a_*,\eps_*>0$ and $r_*$ fixed by
+the local bounds. For an integer $r\ge r_*$ consider all sets $I$
+of diameter at most $a_*r$ and all Hermitian changes off
+$F=I[r]$, including a finite bath. If the change of every such marginal
+on $I$ is at most $\eps_*$ in trace norm, the complete MLSI coefficient
+is at least $c(r)>0$. This is the one-radius criterion. Its use is
+uniform at a fixed $r$. We never use a bound on the dependence of
+$c(r)$ on $r$.
+
+\paragraph{Terminology.}
+Call a patch at scale $r$ bad if two thermal states with the prescribed
+interactions near $I$ have marginals on $I$ at trace norm distance
+$>\eps_*$. One can take one of the two states to be the original Gibbs
+state when the one-radius criterion fails. One may shrink $\eps_*$
+by a fixed factor without changing the criterion. If uniform complete
+MLSI fails, at every fixed $r\ge r_*$ there are bad patches on samples
+of arbitrarily large side. Indeed take a sequence with coefficients
+tending to zero and use the criterion. Bounded sides can be excluded
+by applying the criterion once at a radius larger than their diameter.
+
+\section{A local comparison with a second sample}
+
+A comparison cube $\Lambda$ with Hamiltonian $D$ is allowed to have
+different interactions outside the patch. Identify $I$ and its
+$r$-neighborhood with the corresponding subsets of $\Lambda$, using
+a lattice isometry and respecting clipping. The original sample and
+its bath can be represented on these spins and a spectator, padding
+unused spins independently. It suffices to identify the portion
+through the collar used below.
+
+More precisely put $F=I[r]$. Suppose a state $\Gam$ on $\Lambda$
+and a spectator is Gibbs for
+\[
+                 D+W+V,
+\]
+where $V$ acts on $F^c$ and the spectator with no norm or range
+restriction. The difference $W=\sum_X W_X$ has fixed range and
+bounded incident norm. It suffices to include in $W$ differences
+meeting $F$ when the two lattices match on $F[R]$. If only $F$
+matches, work with $I[\lfloor 3r/4\rfloor]$ in place of $F$,
+moving the remaining terms into $V$. Define
+\[
+        b_y=\sum_{X\ni y}\|W_X\|,\qquad
+        s^2=\sum_{y\in\Lambda} b_y^2 .
+\]
+We assume $s\le1$ for the displayed bound. The application to two
+thermal states allows separate spectators and separate exterior terms.
+
+\begin{theorem}[Comparison]\label{patch}
+For $\diam I\le ar$, $r$ sufficiently large, and
+$0<t\le c_0r$,
+\begin{equation}\label{main}
+ \boxed{\quad
+  \|\Gam_I-(\rho_D)_I\|_1
+    \le C\left(\sqrt t\,s+e^{-cr}
+              +r^{(d-1)/2}e^{-\al(D)t/2}\right).
+       \quad}
+\end{equation}
+Here and below a polynomial times an exponential in $r$ is
+absorbed by decreasing its exponent. The normalization of the
+auxiliary generator in the proof has total rotation mass one.
+\end{theorem}
+
+Thus for a bad patch, if a comparison sample can represent both
+states with errors at most $s$, we obtain
+\begin{equation}\label{obstruction}
+           \al(D)\le C\log(2+r)\left(r^{-1}+s^2\right).
+\end{equation}
+Indeed take $t=c_1/(r^{-1}+s^2)$, choosing $c_1$ small relative to
+$\eps_*$, and use the triangle inequality. This tests the coefficient
+on \emph{any} such completion, independently of its total size.
+
+\begin{proof}[Proof of Theorem \ref{local} given Theorem \ref{patch}]
+For each large $L$ take $r=\lfloor L/(a_*+4)\rfloor$ and a bad
+patch on a sample of side at least $L$. An open subcube of side $L$
+can contain $I[r]$ since its coordinate spans fit. In each coordinate
+choose an interval in the original cube containing the required
+projection. After cutting, the two states are still exterior changes
+of this reference at radius $\lfloor 3r/4\rfloor$ because all lost
+terms are farther away. The discarded spins are allowed as a bath.
+Thus $s=0$ in \eqref{obstruction}, with a fixed change of aspect
+ratio. The resulting ordinary coefficients go to zero. Complete MLSI
+implies ordinary MLSI by taking a one-dimensional memory, so the two
+cases are disjoint.
+\end{proof}
+
+\begin{corollary}[Recurrence on the original family]\label{recur}
+Suppose for some $p\ge0$ every original sample has
+$\al(D)\ge A(\log(2+N))^{-p}$, $A>0$. Suppose at a sequence of
+integer radii $r\to\infty$ every patch with aspect $a_*$ admits a
+comparison sample from that family of at most $M(r)$ sites with
+squared discrepancy at most $s(r)^2$ as above. If
+\[
+   (\log(2+M(r)))^p\log(2+r)\big(r^{-1}+s(r)^2\big)\longrightarrow0 ,
+\]
+there is a uniform complete MLSI on the original family.
+\end{corollary}
+\begin{proof}
+Equation \eqref{obstruction} rules out every bad patch at a
+sufficiently large common radius. Use the one-radius criterion.
+\end{proof}
+
+\paragraph{Examples.}
+This applies to all open cubes cut from a single fixed periodic
+interaction, with all side lengths and origins allowed. A matching
+cube of side $O(r)$ suffices. For one fixed origin and all side
+lengths one can also preserve the residues modulo the period when
+placing each face, taking the original cube itself for side $O(r)$.
+The same reasoning works for fixed finite-width face rules
+with compatible periods and corner rules. When $M(r)$ is polynomial
+in $r$, even $s(r)=(\log(2+r))^{-(p+2)/2}$ suffices. In dimension
+$d$, a uniform incident error of order
+$r^{-d/2}(\log(2+r))^{-(p+2)/2}$ on the patch is an example.
+This comparison uses the sum of squares of the local errors.
+Their absolute sum may grow with $r$.
+
+\section{A sector estimate for approximate stationarity}
+
+We give details since direct differentiation in the norm of a state
+can introduce a volume factor. Let $\LL=\sum_x\LL_x$ be the
+observable CKG generator for $D$ and put $\rho=\rho_D$.
+Set $\mathcal M A=\rho^{1/4}A\rho^{1/4}$,
+$K_x=-\mathcal M\LL_x\mathcal M^{-1}$,
+$\calU_v A=\rho^{\ii v} A\rho^{-\ii v}$. A subscript $q$ denotes
+the average of $\calU_v(\cdot)\calU_{-v}$ with density $q$.
+Use the probability densities
+\[
+        g(v)=2\sech(2\pi v),\qquad h(v)=\sech(\pi v),
+        \qquad p=g*h.
+\]
+All averages act on the physical spins, leaving spectators untouched.
+For a subset $J_0$ of centers write
+\[
+     \calA=\sum_{x\in J_0}\LL_{p,x},\quad
+     Z(A\sqrt\rho)=-(\calA A)\sqrt\rho,\quad
+     H=\tfrac12(Z+Z^\dagger)
+\]
+on matrix Hilbert space, extending the superoperators by identities
+on the two spectator legs.
+
+\begin{lemma}[Finite-time estimate]\label{speed}
+For any unit matrix amplitude $Y$ and $\eta=YY^\dagger$,
+\begin{equation}\label{speedbound}
+       \|e^{t\calA_*}\eta-\eta\|_1
+          \le C\sqrt{t\langle Y,HY\rangle},\qquad
+       H=\sum_{x\in J_0} K_{h,x}.
+\end{equation}
+The constant can be taken to be $4$.
+\end{lemma}
+\begin{proof}
+We recall the sector calculation of [P, Lemma 1] and the
+doubled evolution of [S, Section 4]. With $\mathcal B=\ad_{\log\rho}$,
+$Z$ is the sum of $e^{-\mathcal B/4}K_{p,x}e^{\mathcal B/4}$.
+For a matrix entry in the eigenbasis of $\mathcal B$ with
+eigenvalue difference $z$, averaging with $g$ and changing
+coordinates multiplies it by $2/(1+e^{z/2})=1-\tanh(z/4)$.
+The constant term gives $H$ after the second average. The skew
+part divided by $\ii$ is the average of the $K_x$ with real
+weight $2\,{\rm pv}\,(\operatorname{csch}(2\pi\,\cdot)*h)$,
+by Fourier transform. The weight is bounded in absolute value by $h$. Indeed
+\[
+ |h(u-v)-h(u+v)|\le 2\sinh(\pi v)h(u)\qquad (v>0)
+\]
+by the addition formula for $\cosh$. Integrate against
+$2/\sinh(2\pi v)$ on the positive half-line, using
+$2\int_0^\infty\sech(\pi v)\,\dd v=1$. Since $K_x\ge0$ we get
+$-H\le (Z-Z^\dagger)/(2\ii)\le H$. Factoring through
+$H^{1/2}$ then bounds the middle operator of $Z^\dagger$ by
+$\sqrt 2$ in norm, so
+\[
+        |\langle A,Z^\dagger B\rangle|
+            \le \sqrt{2}\langle A,HA\rangle^{1/2}
+                     \langle B,HB\rangle^{1/2}.
+\]
+
+For the lift, write a rotated seed as
+$\LL' A=\sum_j V_j^\dagger A V_j-B^\dagger A-A B$, with the
+usual integral convention. The CKG reflection identities [E,
+Appendix I] give a measure-preserving label involution
+$j\mapsto\bar j$ and
+\[
+ V_j\sqrt\rho=\sqrt\rho V_{\bar j}^\dagger,\quad
+ B\sqrt\rho=\sqrt\rho B^\dagger,\quad
+ B+B^\dagger=\sum_j V_j^\dagger V_j.
+\]
+The corresponding summand of $Z$ is
+$Y\mapsto B^\dagger Y+YB^\dagger-\sum_j V_j^\dagger Y V_{\bar j}^\dagger$.
+For $d_jY=V_jY-YV_{\bar j}^\dagger$, summing and averaging gives
+$\sum d_j^\dagger d_j=Z+Z^\dagger$.
+Thus a trace-preserving evolution on doubled states has gain
+$\sum d_j(\cdot)d_j^\dagger$ and drift
+$-Z^\dagger(\cdot)-(\cdot)Z$. In its row marginal the mixed
+terms from the gain cancel those from the drift, and the right
+multiplication terms cancel by $B+B^\dagger=\sum V_j^\dagger V_j$.
+This gives exactly $\calA_*$ on that marginal.
+
+Start the lift at $|Y\rangle\langle Y|$. By the positive
+Dyson series the output dominates $|Y_t\rangle\langle Y_t|$ for
+$Y_t=e^{-tZ^\dagger}Y$. Set $u=1-\Re\langle Y,Y_t\rangle$.
+The sector inequality and integration give
+\[
+ u\le \sqrt{2}\sqrt{t\langle Y,HY\rangle}
+      \left(\int_0^t\langle Y_s,HY_s\rangle\,\dd s\right)^{1/2}
+    =\sqrt{2}\sqrt{t\langle Y,HY\rangle}
+                       \sqrt{(1-\|Y_t\|_2^2)/2}.
+\]
+The last square root is at most $\sqrt u$ since
+$\|Y-Y_t\|_2^2\ge0$. Thus $u\le 2t\langle Y,HY\rangle$. The overlap of the output with the
+initial pure state is at least $|\langle Y,Y_t\rangle|^2\ge1-2u$.
+The pure-state trace distance inequality and partial trace now
+give \eqref{speedbound}.
+\end{proof}
+
+\section{Proof of the local comparison}
+
+Use $J_0=I[\lfloor r/3\rfloor]$. For $Y=\sqrt\Gam$,
+\begin{equation}\label{rowbound}
+ \left\langle Y,\sum_{x\in J_0}K_{h,x}Y\right\rangle
+                          \le C(s^2+e^{-cr}).
+\end{equation}
+Here are details of this uniform estimate. For a Pauli $P$ at $x$
+the unrotated parent form is the integral of
+$\|J_{u,v}Y-YJ^\dagger_{-1-u,v}\|_2^2$ against
+$\sech(2\pi v)\,\dd u\,\dd v$, where $J_{u,v}$ is the real
+rotation by $v$ of
+\[
+       \min(1,e^{-u-1/2})^{1/2}
+        (2\pi)^{-1/4} e^{-(u-\ad_D)^2/4}P.
+\]
+This is the row identity in [E, Appendix I]. Reversing the sign
+of the rotation has no effect on the even average. For $K_{h,x}$
+there is one additional real rotation. At the Hamiltonian of
+$\Gam$ the row vanishes on $Y$, including the spectator.
+Compare the two rows by subtracting the jumps and their reflected
+partners on this same amplitude.
+
+For either side, the unaccepted Gaussian Fourier transform and
+Hilbert-space Plancherel bound the squared error after integration
+in $u$ by a constant times the mean squared difference of the
+two real evolutions of $P$ on the unit amplitude (or the adjoint
+amplitude). The time is a sum of the two rotations and a Gaussian
+variable, and has an exponential tail. For ordinary interactions
+the finite-range commutator estimate and Duhamel's formula bound
+the operator difference caused by $W$ at time $v$ by
+\[
+               C e^{\eta|v|}\sum_y e^{-c_\eta\dist(x,y)} b_y
+\]
+for any sufficiently small fixed $\eta>0$. To see the freedom
+in $\eta$, interpolate the usual exponential propagation bound
+with the trivial bound on a commutator, then integrate in time.
+The exterior change costs at most $C e^{\eta|v|-c_\eta r}$ for
+$x\in J_0$. One deletes the ordinary terms crossing the boundary
+of $F$ before comparison. There are only polynomially many,
+and the possibly large exterior Hamiltonian commutes with the
+isolated inside evolution. The polynomial factor is absorbed
+in the smaller exponent. These arguments also cover clipped
+boxes. Choose $\eta$ below half the time tail exponent and sum
+squares over $J_0$ using the finite $\ell^1$ norm of the exponential
+kernel. This proves \eqref{rowbound}.
+
+Apply Lemma \ref{speed} and reduce to $I$. The same reduced
+expectation, to error $C e^{-cr}$ for $t\le c_0 r$, is obtained
+by evolving the state
+\[
+              \eta_0=\Gam_F\otimes\rho_{D|_{F^c}}
+\]
+under the full $\LL_p$. Indeed the averaged generator has
+exponentially localized terms, and the dissipative propagation
+bound of [E, Appendix I] permits dropping centers outside $J_0$ and
+truncating the remaining evolution inside $F$. Averaging preserves
+locality by first bounding rotation times by a small multiple of
+the available radius and then using the exponential tail of $p$.
+The truncated evolutions see identical input marginals. The initial
+entropy obeys
+\[
+              \DD(\eta_0\Vert\rho_D)\le C r^{d-1}.
+\]
+In fact separate $F$ by deleting the ordinary crossing terms, whose
+total norm is $O(r^{d-1})$. On each coordinate line the thickened
+set is a union of a bounded number of intervals by the aspect
+bound, and there are $O(r^{d-1})$ lines. For the changed Gibbs
+state the same deletion and removal of $W$ on and across the cut
+cost $O(r^{d-1}+r^{d/2}s)$ in norm, by Cauchy--Schwarz on the
+sites of $F$. The arbitrary exterior remains on the other side.
+Relative entropy between Gibbs states is at most twice the norm
+of the Hamiltonian difference. Trace down to $F$ and restore the
+ordinary crossings in the reference at the same order of cost.
+Here $d\ge2$ and $s\le1$ suffice.
+
+Each rotated full generator has the same MLSI coefficient as the
+original by unitary conjugation preserving $\rho_D$. Entropy
+production is linear in the generator, so the probability average
+has coefficient at least $\al(D)$. Apply it to $\eta_0$ and use
+Pinsker's inequality. The triangle inequality proves \eqref{main}
+for $d\ge2$, which includes the higher-dimensional question.
+\hfill$\square$
+
+\section{Consequences for a global gap}
+
+Here is a precise obstruction to separating the two conjectures.
+Fix the local bounds, $d\ge3$, and $g_0>0$. Suppose every cube with
+original KMS gap at least $g_0$ has
+$\al\ge A(\log(2+N))^{-p}$ with fixed $A>0$, $p>0$.
+If the same gap threshold does not imply a positive uniform
+coefficient, then at each sufficiently large $r$ there is a bad
+patch on an originally gapped sample such that \emph{every} completion
+with gap at least $g_0$ and $s^2\le r^{-1}$ satisfies
+\[
+          \log(2+N)\ \ge\ c\left(\frac{r}{\log(2+r)}\right)^{1/p}.
+\]
+This follows immediately from \eqref{obstruction}. It gives a
+specific target for a proof via small completions. A gap on the
+original sample alone does not give a gap after discarding its
+exterior. Nothing here establishes that such small gapped
+completions always exist.
+
+\paragraph{Relation to earlier upper bounds.}
+The unreviewed draft [LS, Theorem 2] gives a stronger upper bound
+of order $r^{-2}$ times logarithms for an exact persistent signal.
+It can be applied separately to each exact completion, taking a
+signal of at least half the size by the triangle inequality. The
+proof here gives the dichotomy without relying on that result
+and allows the squared discrepancy in \eqref{main}.
+
+\paragraph{Inputs.}
+[E] is \path{open-math-physics/equivalences/gibbs-two-tables-proofs.tex}.
+[P], [S] and [LS] are \path{propagation.tex},
+\path{local-smoothing.tex} and \path{long-smoothing.tex}
+in \path{research/open1-quantum/}. The proofs here are analytical
+and have not been formalized.
+\end{document}

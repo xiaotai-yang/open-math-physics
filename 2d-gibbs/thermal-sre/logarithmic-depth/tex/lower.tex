@@ -1,0 +1,780 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs,tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={A circuit depth obstruction for two-dimensional Gibbs states}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}A lower bound at fixed temperature}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dagg}{\dagger}
+\newcommand{\Rea}{\operatorname{Re}}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\TrB}{\operatorname{Tr}_B}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\me}[3]{\langle #1|#2|#3\rangle}
+\newcommand{\cLcap}{\mathsf L}
+\newcommand{\cRcap}{\mathsf R}
+\newcommand{\se}{\operatorname{SEP}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}RESEARCH DRAFT \quad / \quad 19 DECEMBER 2026 \quad / \quad FOR INDEPENDENT REVIEW}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}A circuit depth obstruction for\\[4pt]two-dimensional Gibbs states\par}
+\medskip
+\noindent
+We give a proposed lower bound at a single fixed positive
+temperature. It applies to the worst case over bounded,
+finite-range Hamiltonians, allowing arbitrary shared classical
+randomness in the preparation. A weak signal between two
+separated regions suffices because many independent copies
+can be put in a square. The signal arises from transitions
+to high excited states. We choose an observable for which
+the Euclidean two-point functions entering the unwanted
+populations nearly cancel. The coherence between the
+regions survives, as can be seen at nonzero imaginary
+frequencies. No projection is imposed on the Gibbs state.
+
+\section{Statement}\label{sec:lower}
+On the periodic square of side $L$, let $D_\varepsilon(\rho)$
+denote the minimum maximum depth in a classical mixture
+of nearest-neighbor unitary circuits, each starting from
+a product word, to trace distance at most $\varepsilon$
+from $\rho$. Gates are on one site or two nearest neighbors.
+We use trace distance $\tfrac12\|\cdot\|_1$.
+The inverse temperature and the interaction bounds in
+the following statement are independent of $L$.
+
+\begin{theorem}\label{thm:lower}
+There are qubit Hamiltonians $H_L$ of interaction diameter
+at most two and incident norm sum at most four, and a
+constant inverse temperature $\beta_*$, such that for
+every fixed $0<\varepsilon<1$ and all sufficiently large $L$,
+\[
+       D_\varepsilon\!\left(e^{-\beta_* H_L}/
+                                    \tr e^{-\beta_* H_L}\right)
+            \ \ge\ c\,\frac{\log L}{\log\log L}.
+\]
+More precisely for a sufficiently small $c>0$ the infimum
+of trace distance at depth at most $c\log L/\log\log L$
+tends to one. One may take $\beta_*=5000$ with the
+normalization below. Replacing $H_L$ by $H_L/4$ gives
+incident strength one and inverse temperature $4\beta_*$.
+\end{theorem}
+
+The construction is inhomogeneous. It uses an exponentially
+small coupling in a finite patch, as permitted by an upper
+bound on local strength. The theorem concerns the full
+class of interactions in the question. It gives no
+obstruction for every individual Hamiltonian. It rules
+out a size-independent worst-case bound if the argument
+is correct. It remains consistent with an
+$O(\log(L/\varepsilon))$ upper bound. No upper bound
+from the other manuscripts of this project is used here.
+
+\begin{proposition}[One patch]\label{prop:patch}
+For every sufficiently large even integer $r$ there
+is a planar patch in a square of side $C r$ with
+a Hamiltonian as in Theorem~\ref{thm:lower} and two
+regions $\cLcap,\cRcap$ at distance $r+1$. There
+is a Hermitian contraction $W$ on their union with
+\begin{equation}\label{eq:witness}
+   \sup_{\sigma\in\se(\cLcap:\cRcap)}\tr W\sigma\le0,
+   \qquad \tr W\rho_{\beta_*}\ge \exp[-C r\log r].
+\end{equation}
+In fact their reduced matrix has negative partial
+transpose.
+\end{proposition}
+
+For comparison, the supplied draft~\cite{thermal}
+bounds trace-norm distance to separability by a
+quantity exponentially small in separation with a
+boundary prefactor. Its Theorem 10 in two dimensions
+uses $r\le b\log b$ at thermal strength $b=\beta J$.
+Its construction at arbitrarily large separation and
+fixed $b$ uses three dimensions. Here the lower bound
+for one patch is much smaller than its upper bound.
+The fixed-temperature quantifier and the use of
+the full signal in many disjoint patches matter.
+The weak-end chains of that draft motivate using
+a one-particle spectrum for the observable. We
+give the spin calculation below. The planar tree
+uses the growth-history idea of Bouch~\cite{bouch}.
+The occupation constraints will also prevent unwanted
+transitions from other parts of the spectrum.
+
+\subsection{From the patch to circuit depth}
+\begin{proof}[Proof of Theorem~\ref{thm:lower} from Proposition~\ref{prop:patch}]
+Place $M\ge c_1(L/r)^2$ disjoint copies, with
+inactive margins of width at least $r$ between
+them including across the periodic boundaries.
+Give all unused sites zero Hamiltonian. Take
+$r$ to be the largest even integer below
+$a_0\log L/\log\log L$ with $a_0$ a sufficiently
+small fixed positive number. The Gibbs state is
+a tensor product over the patches and unused sites.
+
+Measure $W$ in each patch, taking its eigenvalue
+as the outcome. Let $p=\exp(-C r\log r)$ and
+accept if the empirical average exceeds $p/2$.
+For the true state the rejection probability is at
+most $\exp(-M p^2/8)$ by Hoeffding's inequality for
+variables in $[-1,1]$. For any single circuit of depth
+$d<r/2$ all $2M$ observed regions have mutually
+disjoint backwards cones. Their joint marginal
+therefore factors over the individual regions.
+This follows by conjugating arbitrary products
+of observables back to the product input.
+Hence the outcomes are independent with means at
+most zero, and the acceptance probability is at most
+$\exp(-M p^2/8)$. The same upper bound holds
+after averaging over any classical law of the
+circuits, by linearity of the acceptance probability.
+Independence after that average is not needed.
+
+Thus the trace distance is at least
+$1-2\exp(-M p^2/8)$, which tends to one since
+$a_0$ can be taken so that $Ca_0<1$. The measurements
+are mathematical tests of the output states.
+They need not be executable by the preparation
+circuits.
+\end{proof}
+
+\section{Endpoint regions}\label{sec:ends}
+Fix $r$ even. Take the smallest positive $j$ such that,
+writing $s=2^j-1$ and $N=s^2$,
+\begin{equation}\label{eq:N}
+           N\ge r\log r .
+\end{equation}
+In particular $N\le 9r\log r$ for large $r$,
+$N/r\to\infty$, and $r\log N\le 2N$ eventually.
+One endpoint region contains a flag qubit $f$,
+an $s$ by $s$ square of $N$ qubits, and an auxiliary
+path of $r+1$ qubits. These are physical spins
+of the Hamiltonian. The term \emph{auxiliary} only
+indicates the role of this path.
+
+\begin{figure}[htbp]
+\centering
+\input{layout}
+\caption{One patch. The only couplings between the
+middle chain and the two end regions involve their
+flags and adjacent spins. The test acts on the two
+colored regions and is identity on the chain. Sizes
+and the number of sites are schematic.}
+\end{figure}
+
+Place the two flags at $(0,0),(r+1,0)$ and a
+bridge of $r$ qubits at $(x,0)$ for $1\le x\le r$.
+The path qubits at each flag run downwards with the
+same horizontal coordinate, starting one site below
+the flag. The left square has coordinates
+$1-s\le x\le0$, $1\le y\le s$, with its root at
+$(0,1)$. The right end is the reflected arrangement
+at $x\ge r+1$. All stated interactions are of
+bounded range in this placement.
+
+\subsection{A planar tree with many legal orders}
+Use a nearest-neighbor spanning tree on the square
+oriented away from the given root. Write $m_v$
+for the number of descendants of $v$ including itself.
+\begin{lemma}\label{lem:tree}
+We can choose the tree so that
+$\sum_v\log m_v\le 80N$.
+\end{lemma}
+\begin{proof}
+In a square of side $2^j-1$ retain the central
+row and column as a cross. Use recursively constructed
+trees on the four remaining squares. Attach each
+by one edge to the cross. This gives a tree of
+diameter $D_j\le2D_{j-1}+2^{j+1}$ with $D_1=0$,
+so $D_j\le j 2^{j+1}$. Allow any root. Orient
+the three or four off-root subsquares from their
+attachment points. In a subsquare containing the
+chosen root, orient from the chosen root. Only
+vertices of the cross and the path from that
+root to its attachment can have their descendant
+counts increased over the subsquare counts.
+There are at most $(j+2)2^j$ such vertices.
+Thus the maximum log sum satisfies
+$F_j\le4F_{j-1}+ (j+2)2^j\,2j\log2$. Summing
+and using $\sum_{j\ge1}(j+2)j/2^j=10$ gives the
+claimed constant, since $4^j\le4N$.
+\end{proof}
+
+An ideal is an occupied set containing all
+ancestors of each of its vertices. The number
+of orders growing the full tree by successive
+addition of available vertices is $N!/\prod_v m_v$.
+Indeed recursively interleave the orders of
+the subtrees after their parent is inserted.
+The same formula holds for a forest by interleaving
+its trees. Starting with the full tree and deleting
+a descendant-closed subset of $k$ vertices, the
+number of legal orders is at least $k! e^{-80N}$
+by reversing the orders for that forest.
+
+\subsection{The flag and the tree Hamiltonian}
+Use $n_v=|1\rangle\langle1|_v$ for the
+occupation projector, $X_v$ for the bit flip, and
+let the parent of the root be $f$. Define
+\begin{equation}\label{eq:treeH}
+ H_{\rm grow}= n_f+\sum_{v}n_v+
+       \frac18\sum_v n_{\mathrm{parent}(v)} X_v
+                        \prod_{w\ {\rm child\ of}\ v}(\one-n_w).
+\end{equation}
+Both sums are over tree sites. A flip in this
+formula is reversible and requires an occupied
+parent and empty children. The norm of its
+unscaled term is one. Since each such term
+is bounded below by minus its parent projector
+and there are at most four children per parent,
+$H_{\rm grow}\succeq0$ on the whole Hilbert space.
+
+With flag one the tree ideals form an invariant
+subspace. On it subtract the flag energy one.
+The resulting matrix $D$ has diagonal the number
+of occupied vertices and off-diagonal entries
+$1/8$ between ideals differing at one allowed
+site. It is nonnegative and irreducible by the
+legal orders. Let $\Phi$ be its normalized positive
+top eigenvector and $\Lambda$ its eigenvalue.
+
+\begin{lemma}\label{lem:seed}
+For $a=\langle\varnothing|\Phi\rangle$ one has
+\[
+                 N\le\Lambda\le 9N/8,\qquad
+                            a\ge e^{-200N}.
+\]
+\end{lemma}
+\begin{proof}
+Use the full ideal for the lower spectral bound
+and the maximum row sum for the upper one.
+Let $S$ be an ideal with largest component
+of $\Phi$, of magnitude at least $2^{-N/2}$.
+Put $k=N-|S|$. In the matrix power $D^{N+k}$
+keep only the walks from the empty ideal to the
+full ideal, then down to $S$. Lemma~\ref{lem:tree}
+gives at least $N! k! e^{-160N}$ such walks.
+Every contribution is positive and has weight
+$8^{-N-k}$. Thus
+\[
+       a\ge 2^{-N/2}e^{-160N}
+                         \frac{N! k!}{(9N)^{N+k}} .
+\]
+Use $N!\ge(N/e)^N$ and
+$k!/(9N)^k\ge e^{-9N}$, the latter by the
+exponential series. This proves the bound.
+\end{proof}
+
+\subsection{A local transition with a unique return state}
+Let $s^+=\ket{1}\bra{0}$ and $s^-=(s^+)^\dagg$.
+For an open path of $k$ sites define the spin Hamiltonian
+\[
+       H_{\rm path}(k)=2\sum_i n_i+
+                 \tau\sum_{i=1}^{k-1}
+                  (s_i^+s_{i+1}^-+s_i^-s_{i+1}^+),
+                                     \qquad \tau=1/4 .
+\]
+It is positive, for example by bounding each hopping
+term below by $-\tau(n_i+n_{i+1})$.
+Use
+\[
+   H_e=H_{\rm grow}+H_{\rm path}(r+1),\qquad
+   B_e=(s_f^+s_1^++s_f^-s_1^-)(\one-n_{\rm root}),
+\]
+where site $1$ is the path site adjacent to the flag.
+In particular $B_e$ is a Hermitian contraction.
+The following space is invariant under both operators.
+It is spanned by
+\begin{enumerate}
+\item the vector $\ket{\ell}$ with all spins empty,
+\item the vectors with flag one, an ideal on the tree,
+and exactly one occupied path site.
+\end{enumerate}
+Indeed the flips and hopping preserve this space.
+Lowering the flag by $B_e$ requires the root to be
+empty, hence the whole ideal empty, and the sole
+particle to be at the first path site. In this space
+$B_e$ just exchanges $\ket{\ell}$ with a single
+vector $\ket{p}$ of type 2 whose tree is empty and
+whose path particle is at site 1. These facts are
+important for excluding extra single-excitation
+populations.
+
+\subsection{A choice of the excited test vector}
+The one-particle path matrix is tridiagonal with
+diagonal 2 and off-diagonal $\tau$. Let $h_{\rm aux}$
+be that matrix on the path of $r+1$ sites and $e_i$
+its site vectors. With flag one and tree vector
+$\Phi$ the endpoint energies are those of
+\[
+       D_*=(1+\Lambda)\one+h_{\rm aux}.
+\]
+Write $E_j$ for the energies in its real orthonormal
+eigenbasis $v_j$, $b_j=v_j(1)$. For large $r$
+all $E_j$ belong to $[N,2N]$. Define the unit vector
+\[
+    d=\frac{D_*^r e_{r+1}}{\|D_*^r e_{r+1}\|},
+       \quad d_j=\langle v_j,d\rangle,\qquad
+    \ket{u}=\ket{1}_f\otimes\Phi\otimes d .
+\]
+This choice changes only the observable. It gives
+the cancellation identity
+\begin{equation}\label{eq:rational}
+   F(z)=\sum_j\frac{d_j b_j}{E_j+z}
+          =c_r\,\frac{z^r}{\prod_{j=1}^{r+1}(E_j+z)},
+           \qquad c_r=\frac{\tau^r}{\|D_*^r e_{r+1}\|}.
+\end{equation}
+Indeed in $D_*^r(D_*+z)^{-1}$ polynomial division
+leaves a polynomial of degree at most $r-1$,
+whose $(r+1,1)$ entry vanishes by range, and
+$(-z)^r(D_*+z)^{-1}$. The cofactor of the latter
+resolvent between the path ends is $(-\tau)^r$.
+In particular
+\begin{equation}\label{eq:cr}
+                   e^{-10N}\le (8N)^{-r}\le c_r\le1
+\end{equation}
+for all sufficiently large $r$ by~\eqref{eq:N}.
+
+For $t\ge0$ put $f(t)=\sum_j d_j b_j e^{-E_j t}$.
+Then
+\[
+      \me{u}{e^{-t H_e}B_e}{\ell}=a f(t),
+     \qquad |f(t)|\le e^{-Nt},\qquad
+     \int_0^\infty e^{-zt} f(t)\,dt=F(z)
+                        \quad (\Rea z>-N).
+\]
+In particular all moments up to order $r-1$ of
+$f$ vanish. Weighting $f$ by a low real frequency
+will have very different consequences from testing
+it at an imaginary frequency of order $N$.
+
+\section{The middle chain and its two response functions}
+Use $H_B=H_{\rm path}(r)$ on the bridge.
+Write $h$ for its one-particle matrix, $q_j$
+for its real normalized sine modes and $\omega_j$
+for the corresponding energies in $[3/2,5/2]$.
+Use $Z_B=\tr e^{-\beta H_B}$. For $0\le t\le\beta$
+put
+\[
+   C_{ik}(t)=Z_B^{-1}\tr
+     \left(e^{-(\beta-t)H_B} X_i e^{-t H_B} X_k\right).
+\]
+The real symmetric, reflection-invariant chain gives
+$C_{1r}(t)=C_{r1}(t)=C_{1r}(\beta-t)$.
+The last equality uses cyclicity. Extend this function
+periodically. It is continuous and even.
+
+\begin{lemma}\label{lem:bridge}
+The endpoint autocorrelation is
+\[
+      C_{11}(t)=\sum_j q_j(1)^2
+         \frac{e^{-\omega_j t}+e^{-\omega_j(\beta-t)}}
+                    {1+e^{-\beta\omega_j}} .
+\]
+For $\nu=2\pi k/\beta$, $k\in\mathbb Z$, the Fourier
+coefficient without the factor $1/\beta$ is
+\begin{align}
+  \widehat C(\nu)
+       &=\int_0^\beta e^{-\ii\nu t} C_{1r}(t)\,dt
+        = 2P_\beta\, \Rea[(h+\ii\nu)^{-1}]_{1r},
+                      \label{eq:fourier}\\
+       &\hspace{18mm}P_\beta=\prod_{j=1}^r
+                                      \tanh(\beta\omega_j/2).
+                                      \nonumber
+\end{align}
+In particular $\widehat C(\nu)$ is real. Both expressions
+include all parity sectors.
+\end{lemma}
+\begin{proof}
+Define $Z_i=\one-2n_i$ and
+$c_i=(\prod_{k<i} Z_k)s_i^-$. The Jordan--Wigner strings~\cite{jw} give
+the canonical anticommutation relations, and
+$c_i^\dagg c_{i+1}=s_i^+s_{i+1}^-$.
+The normal modes $a_j=\sum_i q_j(i)c_i$
+give $H_B=\sum_j\omega_j a_j^\dagg a_j$.
+The occupation bits are independent in the thermal
+trace. With $\Pi=\prod_i Z_i$ one has
+\[
+       X_1=c_1+c_1^\dagg,\qquad
+       X_r=(c_r^\dagg-c_r)\Pi,\qquad
+                       \langle\Pi\rangle=P_\beta .
+\]
+The second identity uses $(s^+-s^-)Z=X$.
+Under $e^{tH_B}(\cdot)e^{-tH_B}$ the annihilation
+mode gets factor $e^{-\omega_j t}$ and its adjoint
+gets $e^{\omega_j t}$. The usual occupation
+probabilities give the stated diagonal function.
+For the cross term,
+\[
+ \langle a_j a_j^\dagg\Pi\rangle
+            =\frac{P_\beta}{1-e^{-\beta\omega_j}},
+ \qquad
+ \langle a_j^\dagg a_j\Pi\rangle
+             =\frac{-e^{-\beta\omega_j}P_\beta}
+                       {1-e^{-\beta\omega_j}}.
+\]
+All other terms with different occupations on
+the two sides of a diagonal matrix element vanish.
+Thus
+\[
+    C_{1r}(t)=P_\beta\sum_j q_j(1)q_j(r)
+         \frac{e^{-\omega_j t}+e^{-\omega_j(\beta-t)}}
+                    {1-e^{-\beta\omega_j}} .
+\]
+Integration gives~\eqref{eq:fourier}. In particular
+the endpoint string cannot be dropped.
+\end{proof}
+
+\subsection{Quantitative distinction between the two integrals}
+Define the real numbers
+\begin{align}
+     A_r &=\int_{0\le t,s,\ t+s\le\beta}
+                 f(t) f(s) C_{11}(t+s)\,dt\,ds ,
+                                                 \label{eq:localint}\\
+     B_r &=\int_{[0,\beta]^2}
+               f(t)f(s) C_{1r}(|t-s|)\,dt\,ds . \label{eq:crossint}
+\end{align}
+Fix $\beta\ge1$ independent of $r$ throughout.
+In the following estimates the constants $C_\beta$
+may depend on it. Define
+$\sigma_r=(-1)^{r-1+r/2}$.
+
+\begin{lemma}\label{lem:comparison}
+For all sufficiently large even $r$,
+\[
+                   \sigma_r B_r-|A_r|\ge e^{-30N}
+\]
+provided $\beta\ge100$.
+\end{lemma}
+\begin{proof}
+First extend the exponentials in Lemma~\ref{lem:bridge}
+in the expression for $A_r$ from the triangle to the
+positive quadrant. Since $|f(t)|\le e^{-Nt}$ the error
+is bounded by
+$C\int_\beta^\infty t e^{-(N-3)t}\,dt
+\le C_\beta e^{-\beta N}$.
+The resulting integrals are combinations of $F(\omega_j)^2$
+and $e^{-\beta\omega_j}F(-\omega_j)^2$. Therefore
+\begin{equation}\label{eq:single}
+       |A_r|\le
+     2 c_r^2\,\frac{3^{2r}}{(N-3)^{2r+2}}
+                                +C_\beta e^{-\beta N}.
+\end{equation}
+
+By~\eqref{eq:fourier},
+$|\widehat C(\nu)|\le C/(1+\nu^2)$.
+Thus Fourier inversion in~\eqref{eq:crossint}
+is absolutely convergent. Replace
+$\int_0^\beta f(t)e^{-\ii\nu t}\,dt$ by $F(\ii\nu)$
+at error at most $e^{-\beta N}/N$ uniformly,
+to get
+\begin{equation}\label{eq:fourierB}
+ B_r=\frac1\beta\sum_{\nu\in(2\pi/\beta)\mathbb Z}
+           \widehat C(\nu)\,|F(\ii\nu)|^2+O_\beta(e^{-\beta N}).
+\end{equation}
+The cofactor of the endpoint entry of the tridiagonal
+resolvent gives
+\[
+             [(h+\ii\nu)^{-1}]_{1r}
+                     =\frac{(-\tau)^{r-1}}{\prod_j(\omega_j+\ii\nu)}.
+\]
+For $\nu\ge10r$ the denominator's phase is within
+$\sum_j\arctan(\omega_j/\nu)\le1/4$ of $r\pi/2$.
+Since $r$ is even the real part has the fixed sign
+$\sigma_r$ after including the numerator, and
+magnitude at least half the modulus. Negative frequencies
+are conjugates. All terms with $|\nu|\ge10r$ therefore
+contribute with the same sign.
+
+Choose just one allowed frequency in $[N,2N]$.
+It is in this sign range for large enough $r$.
+Using $P_\beta\ge\tanh(3/4)^r$,
+$|\omega_j+\ii\nu|\le3N$ and
+$|E_j+\ii\nu|\le\sqrt8 N$,
+we obtain, with a fixed numerical $C_0>1$,
+\begin{equation}\label{eq:peak}
+        \frac1\beta \sigma_r\widehat C(\nu)|F(\ii\nu)|^2
+          \ge b_r:=\frac{c_r^2}{\beta C_0^r N^{r+2}} .
+\end{equation}
+For $0<|\nu|<10r$ use
+$|\widehat C(\nu)|\le 2\tau^{r-1}|\nu|^{-r}$
+and $|F(\ii\nu)|\le c_r |\nu|^r/N^{r+1}$.
+The zero frequency vanishes. Thus the total
+absolute contribution of all possibly adverse
+frequencies is at most
+\[
+                  C_\beta \frac{c_r^2 C_1^r r^{r+1}}{N^{2r+2}} .
+\]
+Divided by $b_r$, this tends to zero because
+$N/r\to\infty$. The first term of~\eqref{eq:single}
+divided by $b_r$ also tends to zero, bounded by
+$C_\beta(C_2/N)^r$ for large $r$. In both
+comparisons $c_r^2$ cancels. Finally $b_r\ge
+e^{-25N}$ eventually, by~\eqref{eq:cr},
+$r\log N\le2N$ and $r=o(N)$. All remaining
+$O_\beta(e^{-\beta N})$ errors are negligible at
+the stated fixed temperatures. This proves
+the lemma.
+\end{proof}
+
+\section{The Gibbs operator and the witness}
+Use the two copies of $H_e$ on $\cLcap$ and
+$\cRcap$ and put
+\begin{align}
+ H_0&=H_{\cLcap}+H_B+H_{\cRcap},\nonumber\\
+ V&= B_{\cLcap} X_1+ B_{\cRcap} X_r,\qquad
+                  H=H_0+g V,\qquad g=e^{-1000N}.       \label{eq:H}
+\end{align}
+Here $X_1,X_r$ act on the bridge.
+Equation~\eqref{eq:treeH} and the path terms
+have interaction diameter at most two. In a
+new coupling the flag is one lattice step from
+the root, the path endpoint, and the bridge
+endpoint. Its support therefore also has
+diameter two. An occupation term in a tree
+costs one, and each tree spin is in at most
+five flip terms of norm $1/8$ and at most
+one extra coupling of norm $g$. A path or
+bridge spin has an onsite term of norm two,
+at most two links of norm $1/4$, and at most
+one new coupling. The same bound of four on
+incident strength holds at the flags. Also
+$H_0\succeq0$ and $\|V\|\le2$ on the full
+space.
+
+Put $\beta=\beta_*$, and define the unnormalized
+two-end matrix
+\[
+                M(g)=\frac{\TrB e^{-\beta H}}{Z_B}.
+\]
+Only the bridge has been traced out. Define
+\[
+  m_{20}=\me{uu}{M(g)}{\ell\ell},
+        \qquad m_{10}=\me{u\ell}{M(g)}{u\ell}.
+\]
+By reflection $m_{10}$ also equals
+$\me{\ell u}{M(g)}{\ell u}$.
+
+\begin{lemma}\label{lem:expansion}
+With the integrals~\eqref{eq:localint}--\eqref{eq:crossint}
+one has
+\begin{align*}
+  |m_{20}-g^2 a^2 B_r|&\le R_3,\\
+  m_{10}&\le e^{-\beta N}+g^2 a^2 |A_r|
+                          +2^{r}\beta^2 g^2 e^{-\beta N}+R_3,
+       \qquad R_3=2^r e^{2\beta g}(2\beta g)^3 .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Expand $e^{-\beta(H_0+g V)}$ in the number of
+insertions of $-gV$ using time-ordered integrals.
+All unperturbed semigroups are contractions.
+Consequently the norm at order $k$ before tracing
+is bounded by $(2\beta g)^k/k!$. The partial
+trace costs at most $2^r$ and $Z_B\ge1$,
+which gives the tail bound. The targeted matrix
+elements can be evaluated inside the invariant
+spaces of both ends. The interaction preserves
+their tensor product with the full bridge,
+so no omitted end states enter those matrix
+elements. They will enter the normalization.
+
+For $m_{20}$ the constant and linear terms vanish.
+At order two each flag must be raised once.
+Use time from the bra as the integration coordinate.
+If the left operation is at $t$ and the right
+operation at $s$, the end factors are $a f(t)$
+and $a f(s)$. The bridge trace by cyclicity is
+$C_{1r}(|t-s|)$ after division by $Z_B$.
+The two possible time orders are the two halves
+of the square, giving exactly $g^2 a^2 B_r$.
+
+For $m_{10}$ the zeroth order term is
+$\sum_j d_j^2 e^{-\beta E_j}\le e^{-\beta N}$,
+and the first order vanishes. If both insertions
+are at the right, the left stays excited and
+contributes this same small factor. The rest
+costs at most $2^r \beta^2$ in the second
+coefficient. If both insertions are at the
+left, let $t,s$ be the durations in the excited
+sector from the bra and from the ket, respectively.
+Between the two insertions the only possible
+left state is $\ket\ell$, by the unique return
+property. The two factors again give $a^2 f(t)f(s)$.
+The bridge trace gives $C_{11}(t+s)$ since the
+other interval has length $\beta-t-s$.
+The domain is the triangle of~\eqref{eq:localint}
+with unit Jacobian. This proves the two estimates.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:patch}]
+By Lemmas~\ref{lem:seed}, \ref{lem:comparison}
+and~\ref{lem:expansion},
+\[
+  \sigma_r\Rea m_{20}-m_{10}
+      \ge e^{-2430N} -
+           (1+2^r\beta^2g^2)e^{-\beta N}-2R_3
+      \ge \tfrac12 e^{-2430N}
+\]
+for all sufficiently large even $r$. The choices
+of constants were made so that even a cubic
+remainder suffices. Define on the two ends
+\begin{align*}
+ W={}&\sigma_r\big(\ket{\ell\ell}\bra{uu}
+                            +\ket{uu}\bra{\ell\ell}\big)
+                    -\ket{u\ell}\bra{u\ell}
+                    -\ket{\ell u}\bra{\ell u}.
+\end{align*}
+This is a contraction by its four-dimensional
+matrix and zero extension. Its partial transpose
+on the right is the negative of the outer product
+of $\ket{u\ell}-\sigma_r\ket{\ell u}$ with itself
+in these real coordinates. Thus $\tr W\sigma\le0$
+for every separable $\sigma$, even if the state
+has support outside the displayed levels. A positive
+expectation certifies a negative partial transpose.
+
+The unnormalized numerator $\tr W M(g)$ is at
+least $e^{-2430N}$. On all sectors,
+\[
+      \tr M(g)\le 2^{2N+3r+4} e^{2\beta g}\le e^{3N}
+\]
+eventually, by $H_0\succeq0$ and $Z_B\ge1$.
+Consequently the normalized signal is at least
+$e^{-2500N}\ge e^{-22500r\log r}$. This proves
+\eqref{eq:witness}.
+\end{proof}
+
+\subsection{Error dependence and scope}
+Already a single patch with the two ends separated
+by $r+1$ requires depth at least $r/2$ at accuracy
+below $\tfrac12 e^{-22500r\log r}$ by trace-norm
+duality. It fits on a torus of side $C r$ with
+enough empty margin. Thus the dependence on
+accuracy alone has a lower bound of order
+$\log(1/\varepsilon)/\log\log(1/\varepsilon)$
+in the corresponding size regime. One should
+allow the available system size in making this
+statement.
+
+The example uses growing end regions and
+couplings that can depend on the size of the
+patch. It has a fixed alphabet of spins, range
+and temperature. The high-energy vectors and
+the test need no efficient implementation.
+There is no assertion about a single
+translation-invariant Hamiltonian with all
+nonzero coefficients bounded below.
+The estimate for the cross term pays $N^{-r}$
+from a large-frequency resolvent and the choice
+$N$ of order $r\log r$ is sufficient. This
+argument does not prove a logarithmic lower
+bound without the iterated-logarithm denominator.
+
+\appendix
+\section{Checks independent of the large-distance estimate}
+\label{sec:check}
+Two checks accompany this argument. Neither is used
+in the asymptotic proof.
+
+\subsection{A finite polynomial certificate}
+For $r=2$ one can use a square with $N=9$ in the
+same construction. We give an exact check that this
+patch already has a positive witness at the stated
+inverse temperature. Put $u=\Lambda+3\in[12,105/8]$,
+$w_1=7/4$, $w_2=9/4$, and
+\[
+ d(z)=z(z^2-1/8),\qquad
+             F_0(z)=F(z)/c_r=z^2/d(u+z).
+\]
+Use subscripts $\infty$ for the integrals with
+$\beta\to\infty$ in the coefficient formulas
+\eqref{eq:localint}--\eqref{eq:crossint}, keeping
+$H_0$ fixed. Direct integration gives
+\begin{align*}
+ A_\infty/c_r^2&=(F_0(w_1)^2+F_0(w_2)^2)/2,\\
+ B_\infty/c_r^2
+ &=\sum_{\xi=0,\pm1/\sqrt8} b_\xi
+   \frac{(u+\xi)^4}{d(2u+\xi)}
+           \left(\frac{1}{u+\xi+w_2}
+                          -\frac{1}{u+\xi+w_1}\right),\\
+ b_0&=-8,\qquad b_{\pm1/\sqrt8}=4 .
+\end{align*}
+Indeed the residues of $F_0$ are $b_\xi(u+\xi)^2$.
+The integral of $e^{-w|t-s|} f(t)f(s)$ over the
+positive quadrant is twice the sum, over the poles
+$-E_j$, of the residue of $F$ times $F(E_j)/(E_j+w)$.
+This follows by writing $t=s+v$ on the first triangle.
+
+The program \texttt{checks/certificate.py} clears the
+five positive denominators in
+$(B_\infty-A_\infty)/c_r^2-10^{-6}$, and substitutes
+$u=12+9x/8$. Conjugate square roots cancel.
+All 28 Bernstein coefficients of the resulting
+degree-27 numerator are positive. Explicitly a
+polynomial $\sum_j a_j x^j$ at degree $n$ has coefficients
+$\sum_{j\le k}a_j\binom{k}{j}/\binom{n}{j}$ in
+the nonnegative basis $\binom{n}{k}x^k(1-x)^{n-k}$.
+The check uses rational arithmetic. Thus the
+difference of the limiting coefficients is greater
+than $10^{-6}c_r^2$ throughout the allowed interval.
+
+For the finite-temperature change of these integrals
+one can use $100(1+\beta)e^{-3\beta/2}$ for the
+sum of absolute errors when $\beta\ge1$. In fact
+each occupation or parity coefficient in the
+two response formulas changes by $O(e^{-3\beta/2})$,
+with constant at most 10, the reflected exponential
+is bounded by $e^{-3\beta/2} e^{(5/2)(t+s)}$,
+and the discarded tails have $t+s\ge\beta$.
+Use $|f(t)f(s)|\le e^{-9(t+s)}$ and sum the
+two modes. At $\beta_*$ the bound is below
+$10^{-6}(8N)^{-4}/2$. Since $c_r\ge(8N)^{-r}$
+also in this instance, the comparison and final
+remainder estimates hold, giving signal at least
+$e^{-2500N}$. The small example is separate
+from the choice of $N$ in~\eqref{eq:N}.
+
+\subsection{Numerical checks}
+The other script, \texttt{checks/lower.py}, constructs
+the physical spin matrices for bridges of lengths
+$2,4,6,8$. It checks the two thermal functions,
+the Fourier and cofactor formulas, the normalization
+of the rational filter, and the planar tree count.
+For $r=2$ with one tree vertex it verifies the
+invariant space on full endpoint matrices before
+comparing finite differences of the exponential
+on the invariant block with both second-order
+coefficients. These last tests use moderate
+temperatures to avoid loss of precision and check
+identities only. With the fermion parity factor
+omitted the maximum response discrepancy in the
+tested cases exceeds $0.10$.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{thermal} Supplied research draft,
+\emph{Trace-norm separation of distant regions in quantum Gibbs states},
+18 December 2026, Sections 5--6.
+\bibitem{bouch} G. Bouch, \href{https://arxiv.org/abs/1011.1875}{Complex-time singularity and locality estimates for quantum lattice systems}.
+\bibitem{jw} P. Jordan and E. Wigner,
+\emph{\"Uber das Paulische \"Aquivalenzverbot}, Z. Phys. 47, 631--651 (1928).
+\end{thebibliography}
+\end{document}

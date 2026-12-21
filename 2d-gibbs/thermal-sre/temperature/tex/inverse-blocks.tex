@@ -1,0 +1,489 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Inverse blocks with a scale independent of target accuracy}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Compiling thermal comparisons}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}An invertible approximation with exact\\[4pt]blocks in both directions\par}
+\medskip
+\noindent
+We approximate a finite nonunitary thermal comparison
+by an invertible circuit product. Both that product
+and its \emph{exact inverse} have finite unitary
+blocks. We need polynomial circuit size in the
+logarithm of the requested accuracy, and a logarithm
+of the block scale controlled independently of this accuracy. Multiplying the norms of
+all factors of a high-order product formula would
+give an unsuitable scale. We instead encode adjacent
+forward and backward sweeps as identity plus a small
+difference.
+
+\section{Statement}
+An exact block of $X$ at scale $\alpha$ is a unitary
+with zero-work matrix element $X/\alpha$. Temporary
+work registers are allowed in the block, and are
+counted. The zero-work condition will subsequently
+be used inside unitary operations. A block with a
+large scale alone does not implement the normalized
+output of that matrix.
+
+Write $M\ge2$ for a size parameter. A polynomial
+number of sites, terms and controlled operations
+is allowed in $M$. Local spin dimension and the
+number of sites in an elementary Hamiltonian
+term are bounded. Use dimensionless local
+Hamiltonians with summed norms bounded by $M^a$
+for a fixed power $a$, and use a fixed polynomial
+upper bound also on the total number of restoration
+intervals. The following two types of propagator
+will suffice.
+\begin{enumerate}
+\item An exponential of a sum of local terms,
+with a complex scalar of polynomial magnitude.
+\item The right propagator of a sum over anchors
+of
+\begin{equation}\label{eq:generator}
+   -\ii\int_{\mathbb R}\mu(u+\ii j/2)
+       \int_0^u e^{\ii v K(x)} p e^{-\ii v K(x)}\,dv\,du ,
+\end{equation}
+where $j=0,1$, $\mu(z)=c_\mu e^{-\cosh z}$,
+$K(x)$ is affine on each restoration interval,
+and $p$ is local. The Hamiltonian can be different
+at different anchors. The same polynomial bounds
+apply to their norms and slopes and to the sum of
+the anchor norms.
+\end{enumerate}
+
+\begin{theorem}\label{thm:blocks}
+For either type and $N\ge2$, with exact propagator $G$,
+one can choose an invertible $\widetilde G$ such that
+\begin{equation}\label{eq:target}
+ \|\widetilde G-G\|+\|\widetilde G^{-1}-G^{-1}\|\le e^{-N}.
+\end{equation}
+There are \emph{exact} blocks of $\widetilde G$
+and $\widetilde G^{-1}$ with the following costs.
+\[
+ \begin{array}{ll}
+ \text{size and number of work spins} & \poly(M,N),\\
+ \text{log scale for either direction} &
+               M^{C} .
+ \end{array}
+\]
+The scale exponent $C$ is independent of $N$. The theorem holds as well for
+a polynomial number in $M$ of such products,
+their inverses and their adjoints, increasing
+the fixed power. We assume arbitrary exact
+elementary angles and no classical efficiency
+condition.
+\end{theorem}
+
+We use the cancellation idea of Murota, Dai and
+Koczor~\cite{MDK} and the analytic grid of the
+earlier project manuscript~\cite{D}. We give the
+nonunitary estimates and the scale calculation.
+No assertion on a nonunitary product formula
+is attributed to the cited real-time result.
+
+\section{Finite generators}
+We reduce to a polynomial sum
+\begin{equation}\label{eq:sum}
+            A(x)=\sum_\nu a_\nu(x) B_\nu .
+\end{equation}
+The matrices $B_\nu$ are Hermitian contractions,
+each the conjugate of an elementary Hermitian
+contraction by a specified finite polynomial-size
+unitary circuit. They are fixed on an interval.
+The scalar coefficients are polynomials of
+degree $\poly(M,N)$, with
+\begin{equation}\label{eq:sumreal}
+       \sum_\nu\sup_{0\le x\le1}|a_\nu(x)|
+                                     \le\poly(M,N),
+   \quad
+       \sup_{0\le x\le1}\sum_\nu |a_\nu(x)|
+                      \le M^C.
+\end{equation}
+We will use the second, smaller bound for the
+sum of log scales. For a constant generator the
+reduction is immediate.
+
+For~\eqref{eq:generator}, first choose an
+accuracy exponent $N'$ a sufficiently large
+multiple of $N+M^{C_0}$ for a fixed power
+controlling the total generator norm. All
+uniform generator errors below can be made
+$e^{-N'}$. Work separately on each affine
+interval rescaled to $[0,1]$. Cut the outer
+integral at $T=C\log(M+N')$ with a sufficiently
+large coefficient. After changing integration
+order the real-time parameter is in $[-T,T]$,
+with complex measure of bounded total variation
+up to the summed anchor norms. One may use the
+same assertion for different anchors. Integrate
+against a discrete measure matching moments
+to degree $d=\poly(M,N')$, keeping the same
+variation bound up to a numerical factor.
+Indeed do this separately for the four positive
+parts of the real and imaginary measures, using
+convexity of the moment curve. On real $x$
+the exponential series in $v$ and the bound on
+$\|K(x)\|$ give a tail bounded by the tail of
+$\sum_k(2T\|K(x)\|)^k/k!$. This gives the
+required accuracy for a polynomial degree.
+
+Use the de la Vall\'ee Poussin mean on the
+Chebyshev angle, $x=(1+\cos\theta)/2$.
+At fixed $v$ the conjugation is entire in $x$,
+using the negative-time exponential for the
+inverse. Its norm on a fixed complex disk
+strictly containing the interval is bounded
+by $\exp(\poly(M,N'))$. Taylor approximation
+on a smaller disk gives error $e^{-2N'}$ for
+degree $l$ polynomial in $M,N'$. We reproduce
+that entire polynomial with absolute weight
+bounded independently of $l$.
+
+Indeed set $F_l(\theta)=l^{-1}|\sum_{j=0}^{l-1}
+e^{\ii j\theta}|^2$. For $8l$ equally spaced
+angles $\theta_j$ on the circle, use the weights
+\[
+        \frac{2F_{2l}(\theta-\theta_j)
+                         -F_l(\theta-\theta_j)}{8l}.
+\]
+At every real argument their absolute sum is
+at most three by positivity and the discrete
+mean of each kernel. The Fourier coefficients
+of $F_l$ are $(1-|k|/l)_+$, so the combined
+kernel has multiplier one through $|k|\le l$
+and no frequency beyond $2l$. The discrete
+convolution therefore reproduces all polynomials
+of degree at most $l$ in $x$, with no aliasing.
+Pair angles $\theta_j$ and $-\theta_j$ to
+get even trigonometric polynomials, hence real
+polynomials in $x$. This gives both bounds
+in~\eqref{eq:sumreal}, with the second one
+independent of the number of nodes.
+
+At each real node use an actual unitary
+circuit approximating $e^{\ii v K(x)}$, and
+use its exact inverse on the other side of
+the local term. Polynomial size at this
+precision follows from the real-time product
+formula~\cite{MDK} or the constant
+anti-Hermitian case of Section 3 below.
+The angle and node choices can be nonuniform.
+This gives~\eqref{eq:sum} and~\eqref{eq:sumreal}
+with $O(e^{-N'})$ error after increasing the
+intermediate exponents. In controlling the
+resulting propagator error we may compare
+directly with the original generator of norm
+$\poly(M)$ throughout. Duhamel therefore costs
+at most $\exp(\poly(M))$, independently of
+$N$, in either direction.
+
+The polynomial coefficients in~\eqref{eq:sum}
+have summed absolute suprema polynomial in
+$M,N$ on a complex neighborhood of the real
+interval of inverse-polynomial thickness.
+For example, expand an interval polynomial in
+Chebyshev polynomials. Its coefficients cost
+at most twice the real supremum, by the cosine
+integral, and at distance $l^{-4}$ from the
+interval a Chebyshev polynomial of degree at
+most $l$ has bounded norm. This last fact
+follows from the representation by
+$(z\pm\sqrt{z^2-1})^j$, since each base has
+modulus at most $1+C/l^2$ there. Subdivide
+into $L_0=\poly(M,N)$ equal short intervals
+as necessary, rescaling each to $[0,1]$ with
+the duration absorbed into the coefficients.
+On each rescaled interval arrange
+\begin{equation}\label{eq:analytic}
+       \sum_\nu\sup_{|z-1|\le2}|a_\nu(z)|\le1 .
+\end{equation}
+This implies the same type of bound for the
+sum of derivative suprema on the real interval
+by Cauchy. Also the sum, over all these
+intervals, of the rescaled real maxima
+$\sup_x\sum_\nu|a_\nu(x)|$ is bounded by the
+second quantity in~\eqref{eq:sumreal}.
+Fixed polynomial counts of original restoration
+intervals are absorbed in the power of $M$.
+
+\section{A finite product close in both directions}
+On one short interval write $U'=UA$, $U(0)=\one$
+and $V=U(1)$. The symmetric step $P(x,d)$
+multiplies
+$\exp[d a_\nu(x+d/2)B_\nu/2]$ in forward and
+reverse order. Let $d=(1-x)(1-e^{-h})$, and
+\[
+   L_h F(x)=P(x,d)F(x+d),\qquad
+   \mathcal D_h F=\frac{L_h F-F}{h(1-x)}
+                           =\sum_{j\ge0}h^j D_j F .
+\]
+The singularities are removable, $D_0=\partial_x+A$,
+and $L_{-h}=L_h^{-1}$. Solve the formal fixed-point
+equation by $F(1,h)=\one$ and
+\[
+ D_0 F_0=0,\qquad D_0 F_j=-\sum_{i=1}^j D_i F_{j-i},
+            \qquad F_0(1)=\one,\quad F_j(1)=0\ (j>0).
+\]
+Uniqueness and the inverse identity make $F$
+even in $h$. Also $F_0(0)=V$.
+
+For clarity we give the accuracy estimates.
+With $\|\cdot\|_r$ the supremum on $|x-1|\le r$,
+\[
+          \|D_i F\|_r\le
+          \left(\frac{C}{r'-r}\right)^{i+1}\|F\|_{r'}
+                         \quad(1\le r<r'\le2).
+\]
+Use $|h|=c(r'-r)$, $|x-1|=r$ in Cauchy's
+formula with~\eqref{eq:analytic}. The step
+norm is at most $e^{|d|}$. Inverting $D_0$
+with zero terminal value costs at most $2e^2$
+on each disk, by the straight segment integral.
+For $k=2p$, $p\ge2$, take $r_j=2-j/k$.
+Induction gives
+$\|F_j\|_{r_j}\le e^2(C_1 k^2)^j$ for $j<k$.
+Indeed $2e^2\sum_{i\ge1}(C k)^{i+1}
+(C_1 k^2)^{-i}\le1$ for large enough $C_1$.
+Hence $F_{<k}=\sum_{j<k}h^j F_j$ is bounded
+on the radius $1+1/k$ disk for
+$|h|\le h_0=c_0/k^2$. The residual on the
+unit disk has norm at most $Ck$ there, by
+the same step estimate. Its first $k$ coefficients
+vanish, giving $Ck(|h|/h_0)^k$ at smaller $h$.
+
+Let $Q(h)$ use the steps on
+$x_j=1-e^{-jh}$ for $h>0$. Its norm and inverse
+norm, and those of every partial product, are
+at most $e$ since the step sizes sum to one.
+Telescoping the fixed-point residual, with
+$\sum_j h(1-x_j)\le2$, gives
+\[
+             \|Q(h)-F_{<k}(0,h)\|
+                              \le C k(h/h_0)^k .
+\]
+This is where a bounded product suffices in
+place of unitarity. For
+$B(h)=F_{<k}(0,h)V^{-1}$ one has $B(0)=\one$
+and $\|B(h)-\one\|\le1/2$ on
+$|h|\le h_1=c_1 h_0$ for small enough $c_1$.
+
+For $h_j=h\sin(\pi j/(2p))$, the cancellation
+identity is
+\[
+             \prod_{j=1}^{2p-1}
+                     B(h_j)^{(-1)^{j+1}}=\one+O(h^{2p}).
+\]
+One verification adds $j=0$ and replaces the
+squared sine by $(1-\cos(\phi+\pi j/p))/2$
+in the even series. At $\phi=(2l+1)\pi/(2p)$
+for $0\le l<2p$, reflection in reverse cyclic
+order pairs equal arguments with opposite
+exponents. There are no fixed indices. Cyclic
+rotation does not change the identity product.
+The coefficient of $h^{2r}$ is trigonometric
+of degree at most $r$, so it vanishes identically
+for $0<r<p$. At $\phi=0$ the added factor is
+identity. This gives the formula also for the
+noncommuting matrices here. The product norm
+is at most $2^{2p}$ on the disk of radius $h_1$,
+so taking $h\le h_1/32$ yields error $e^{-c p}$.
+The residual estimate allows replacing each
+$B(h_j)$ by $Q(h_j)V^{-1}$, using the inverse
+identity for negative powers and taking $c_1$
+smaller for the product of bounded factors.
+The intervening exact evolutions cancel.
+
+Terminate each grid when $1-x_j\le e^{-C_2p}$,
+taking one final symmetric step to time one.
+This changes a sweep and its inverse by at
+most $C e^{-C_2p}$. Choosing $C_2$ large
+absorbs the possible exponential in $p$ in a
+direct product estimate. Denote the resulting
+finite sweeps by $Q_j$. We have obtained
+\begin{equation}\label{eq:prod}
+  \widehat V=Q_1 Q_2^{-1} Q_3 Q_4^{-1}
+                    \cdots Q_{2p-2}^{-1}Q_{2p-1},
+      \qquad \|\widehat V-V\|\le C e^{-c p}.
+\end{equation}
+Since $\|V^{-1}\|\le e$, the inverse error
+has the same bound with a different constant.
+For an inverse-polynomial $h$ the total
+number of factors is polynomial since
+$\min_j h_j\ge h/p$. In the anti-Hermitian
+constant case with a sum of local terms,
+all elementary exponentials are unitary and
+this already gives the real-time approximation
+used in Section 2.
+
+\section{Scale control by pairing two sweeps}
+The estimate~\eqref{eq:prod} by itself is
+insufficient. Encoding every elementary
+exponential at its own norm bound in every
+sweep would charge order $p$ in log scale
+on a short interval. We need a smaller
+cost for each pair.
+
+\begin{lemma}\label{lem:diff}
+Two finite symmetric sweeps $Q,Q'$ over $[0,1]$
+for the same sum~\eqref{eq:sum} satisfying
+\eqref{eq:analytic}, with maximum step sizes
+at most $h$, have an exact block for
+$Q-Q'$ at scale $C h$. Its size and workspace
+are polynomial in the two list lengths and
+the elementary description sizes.
+\end{lemma}
+\begin{proof}
+Every $\exp(c B_\nu)$ has an exact block
+at scale $e^{|c|}$. Its difference from
+identity has one at scale $|c|e^{|c|}$.
+The difference for $c,c'$ has a block at
+scale $|c-c'|e^{|c|+|c'|}$. In each case
+one needs only the stated conjugating unitary
+and a bounded-dimensional block for a small
+elementary matrix. Use a unitary completion
+at the stated scale on an extra flag,
+with an ordinary two-level synthesis on
+the bounded number of sites. Zero terms
+may be omitted.
+
+Refine the two partitions to their union.
+In a coarse interval of length $d$ first
+split each exponential into its proportional
+pieces by the refined step lengths. Keep the
+same sample time. Their fixed-generator
+product is unchanged. Reorder by adjacent
+transpositions to the sequence of symmetric
+products on the refined grid. Each reversed
+pair need be interchanged only once.
+Swapping factors $A_1,A_2$ has difference
+$[A_1-\one,A_2-\one]$, admitting a block
+of scale at most $2|c_1 c_2|e^{|c_1|+|c_2|}$.
+In any one telescope the remaining prefix
+and suffix together cost a bounded scale,
+since the absolute coefficient sum is
+bounded. The sum of these pair costs over
+that coarse interval is $O(d^2)$.
+Changing the sample times from the old
+midpoint to the refined midpoints costs
+another $O(d^2)$ in scale by the difference
+bound, since $\sum_\nu\sup|a_\nu'|\le C$
+on the rescaled real interval. During these
+changes the total absolute coefficient sum
+stays bounded by a numerical constant.
+Thus the difference from the common refinement
+has scale at most $C\sum d^2\le C h$ on
+either grid.
+
+All telescopes here are finite identities.
+A sum uses an index in amplitudes proportional
+to square roots of the individual absolute
+scales, controlled block uses with phases, and
+the inverse index preparation. Products can
+use disjoint work registers with all their
+zero matrix elements selected. These operations
+have polynomial cost for polynomial lists
+and elementary descriptions. This proves the
+lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:blocks}]
+In~\eqref{eq:prod} write an adjacent pair as
+\[
+     Q_j Q_{j+1}^{-1}
+            =\one+(Q_j-Q_{j+1})Q_{j+1}^{-1}.
+\]
+It has an exact block at scale $1+C h$
+by Lemma~\ref{lem:diff} since a single inverse
+sweep has elementary scale product at most
+$e$. The inverse pair has the same bound with
+the grids interchanged. The unpaired sweep
+and its inverse have log scales bounded by
+$\sup_{x\in[0,1]}\sum_\nu |a_\nu(x)|$
+on that rescaled interval. Choose
+\[
+            h=c/(p^2(1+L_0))
+\]
+with $c$ small enough for the preceding accuracy
+estimate. The paired log-scale cost summed
+over $L_0$ intervals is at most $C L_0 p h$
+and the other cost is bounded by~\eqref{eq:sumreal}.
+The final short step in each finite grid has
+length $\le h$ by enlarging $p$ as necessary.
+
+Choose $p$ polynomial in $N,M$ so that $e^{-c p}$
+absorbs the number of intervals and the
+propagation of the errors through all the
+other intervals, in both directions. For
+example $p$ can be a sufficiently large
+multiple of $N+M^{C_3}+\log(2+L_0)$ since
+the original propagators have norm and
+inverse norm at most $e^{M^{C_3}}$ on any
+subinterval. For perturbed products use
+the telescope or the product bound after
+pulling each additive perturbation through
+the exact suffix. Increasing $C_3$ absorbs
+all fixed polynomial factors of $M$. This gives~\eqref{eq:target}.
+The displayed scale calculation uses no
+factor of $p$ from the unpaired sweeps.
+The exact inverse is obtained by reversing
+the \emph{same} finite product and using its
+exact inverse factors. This last property
+is useful when conjugating a small correction
+by the approximating circuit. A separately
+approximated inverse would leave an additional
+error on every patch.
+\end{proof}
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{MDK} K. Murota, J. W. Dai and B. Koczor,
+\href{https://arxiv.org/abs/2611.37887}{Product formulae
+with exponentially improved overhead} (2026).
+\bibitem{D} Project manuscript, \emph{Nearest-neighbor
+circuits for Gibbs states in two dimensions}, Section 3 (2026).
+\bibitem{C} Companion manuscript, \emph{Uniform temperature
+scales in geometric thermal comparison}, Section 2 (2026).
+\end{thebibliography}
+\end{document}

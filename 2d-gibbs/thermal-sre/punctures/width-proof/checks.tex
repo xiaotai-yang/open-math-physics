@@ -1,0 +1,155 @@
+\section{Parameter order and review points}\label{sec:checks}
+
+\paragraph{Choice of constants.}
+The large exponent in the final width is a consequence of the
+following choices, all made before the large-$L$ limit.
+\begin{enumerate}
+\item Fix the interaction bounds, aperture and angle conventions,
+the powers in~\eqref{eq:scales} and the exceptional-count
+allowance $p_*=2$.
+Use a fixed rate for the clean belt, for example $a_1=1$.
+Choose the short width coefficient $b_0$ for the local derivative,
+polar bounds, fixed cone losses and the time window $|t|\le10s$. The choice is
+independent of the patch diameter exponent. Fix the corresponding
+$H_s$ for the error $v\le e^{-160s}$ in the arc tests.
+\item Choose $D_0$ for the vacancy probability, using
+$\kappa(G_i)^2\le e^{D_0w}$ in Section~\ref{sec:vacancy}. With $d=3D_0 A_0+10$ the long width $b_1s$
+can be bounded by a fixed multiple of $U$ independent of $A_0$,
+as shown in Section~\ref{sec:integral}. Fix $H_1$ accordingly and $\alpha$ sufficiently
+small for the two stationary errors in Section~\ref{sec:detection}.
+Choose $A_0$ large for the cone margins, $\alpha A_0>80$,
+$H_s s\le\lambda w/40$, $A_0>2$ and $D_0 A_0>2$.
+Choose $B_0$ for the second stationary test using
+$\log G\le 5U$. The first dimension count is polynomial in
+$U$ for every such choice. Take $\eta$ small enough for
+\eqref{eq:widthj} to fit inside~\eqref{eq:arcwidth}.
+\item For this fixed $d$ choose the local root precision
+and mark weight $N$. Then take $K_0$ large for $N K_0>2d+3$,
+the intermediate-box expansion and the root precision.
+Finally take $K_h$ large for the global approximation.
+The comparison at short times uses a spatial box multiple
+fixed independently of $d$. The global time cutoff $10s$
+fits the intermediate-box expansion by the choice of $K_0$.
+Neither $K_0$ nor $K_h$ enters the diameter exponent.
+With these fixed choices $s\log s/h_0\to\infty$ and
+$n U/r_*=O(1/s)$.
+\end{enumerate}
+
+\paragraph{Inputs from the earlier drafts.}
+The following list gives the provenance of the estimates at
+revision \source{b49f4f6} of the public collection.
+\abrief{The full version provides the derivations and the
+precise specialization to these scales.}
+{The appendices derive them for this application. Standard finite
+dimensional results used include monotonicity, entropy continuity,
+Uhlmann's theorem, recovery, and King's minimum output entropy
+theorem for depolarizing channels.}
+\begingroup\small
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item The global sparse expansion and its factorial moments use
+\file{marks} of~\cite{R}, with the restricted root construction
+and ordered error estimates in \file{finefilters} and
+\file{universal} of~\cite{N}.
+\item Local polar, logarithm and weighted error estimates use
+\file{universal}, \file{twosite} and \file{longrange} of~\cite{N},
+and the localizations in \file{shells}, \file{sensors} and
+\file{patches} of~\cite{R}. The proof of the relative comparison
+in Section~\ref{sec:comparison} is needed even for a single arbitrary
+interior outcome.
+\item The two normalized estimates in Section~\ref{sec:transport}
+use the multiple-collar and grouped-gate arguments of
+\file{interface} of~\cite{N} and \file{longbelt} of~\cite{R}.
+The column comparison after arbitrary filtering is the new part
+of the use of that method.
+\item The stationary measurements use \file{alternating},
+\file{clearance} and \file{arcs} of~\cite{R}. The receiver
+bound in this version follows from the forging method
+of~\cite{JWX}. This removes the need for a hierarchy of
+increasing repetition counts along each arc.
+\item Full-partition recovery uses the same local isometries
+on a second mesh, giving the needed special case of
+\file{linear} of~\cite{N}. The conversion of \file{channelconvert}
+there is adapted to a three-colored triangulation, keeping
+the last tile maps in the third layer.
+\end{itemize}
+\endgroup
+
+\paragraph{Points for independent review.}
+In~\eqref{eq:plusminus} the unitary matching the two logarithms
+is fixed at the disconnected endpoint and stays fixed throughout
+the variation. At~\eqref{eq:corecost} the old record law is
+retained even though the conditional vector changes. Check
+\eqref{eq:connector} at that fixed label, before introducing
+the plaquette measurements.
+
+\abrief{}{\clearpage}
+\paragraph{Where the global error is paid.}
+Here $E=\log(L/\eps)$, $s=\lceil\log E\rceil$ and
+$A_*=20$. Constants in the bounds can differ across rows.
+We use the entries as bounds on trace norm, or on trace
+distance with an immaterial factor two. The second column
+already counts the possible positions on the torus.
+
+\medskip
+\begingroup\small
+\renewcommand{\arraystretch}{1.16}
+\noindent\begin{tabular*}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.40\textwidth}@{\extracolsep{\fill}}l@{}}
+\toprule
+\textbf{Source} & \textbf{Bound after summation}\\
+\midrule
+Initial mixture and mark exclusions &
+$C e^{-A_*E}$ by~\eqref{eq:tail} and finite approximation\\[3pt]
+Too many exhausted lists &
+$L^2\exp(-34s\lceil E\rceil)$ by~\eqref{eq:exhaustion}\\[3pt]
+Core changes at fixed record law &
+$C L^2\exp(C r_*-c E s^4)$ by~\eqref{eq:corecost}\\[3pt]
+Joint plaquette marginal &
+$C L^2\exp(-c s E)$ by~\eqref{eq:stack}\\[3pt]
+Reconstructing all corridors &
+$C L^3\exp(-c E s^2)$ by~\eqref{eq:connector} and recovery\\[3pt]
+Final disks and unitary conversion &
+$C L^C\exp(-c m)$\\
+\bottomrule
+\end{tabular*}
+\endgroup
+
+\medskip
+\noindent
+The parameter $s$ diverges, $r_*\asymp E s^3$ and $m/E$ diverges.
+It follows from $L\le e^E$ that the sum is at most
+$C e^{-20E}+o(e^{-20E})$. The extra power in
+$D=2+D_0 A_0$ covers the direct whole-system preparation
+when $L\le s m$.
+
+\paragraph{Why local errors are absent from this sum.}
+An error of order $e^{-cs}$ at one detector is too large
+to sum over the lattice. It is charged only over the pieces
+of a single contour, then enters the uniform comparison
+with a reset instrument. The block estimate multiplies the
+square roots of product defects. For the corridor bands,
+the local error enters as a coefficient of the incoming
+information in~\eqref{eq:belt}. These two uses account for
+the different exponents in the middle rows. Both are needed
+before one may sum errors over all locations.
+
+\paragraph{How the width depends on the trial cost.}
+The largest length is determined by three counts. Writing
+$E=\log(L/\eps)$ and $s=\lceil\log E\rceil$, the local
+disconnection has worst-case inverse probability at most
+$2e^{D_0w}$ with $w=\lceil A_0s\rceil$. Using $O(s e^{D_0w})$
+trials of spacing $O(w)$ gives a list of span $O(s^2 e^{D_0w})$.
+Equation~\eqref{eq:exhaustion} lets the mesh pitch be
+$u\asymp s^3e^{D_0w}$ even with all the trials on a single
+diagonal. At the next scale the incoming information is
+$O(m^2)$ on a region of side $O(m)$, so a block of $O_d(s)$
+contours suffices in~\eqref{eq:stack}. Finally $m/u\asymp E s^4$
+separate contours supply a negative exponent larger by a factor
+of order $s$ than the logarithmic price of the core change.
+This gives the more detailed all-size diameter bound
+\[
+           C\,E^{\,1+D_0 A_0}(1+\log E)^8 .
+\]
+The eighth power includes the direct preparation when $L\le s m$.
+The coefficients $D_0,A_0$ are existence constants, with no
+claim that the numerical exponent is small.

@@ -1,0 +1,500 @@
+ThermalSeparability.Interaction.matrix {D d : ℕ} {Λ : JointAreaLaws.Box D d} (H : Interaction Λ) (β : ℝ) :
+  (H.thermal β).mat = (NormedSpace.exp (-(↑β • H.energy))).trace⁻¹ • NormedSpace.exp (-(↑β • H.energy))
+'ThermalSeparability.Interaction.matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.distance_minimum {A B : Type} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
+  (ρ : Gibbs.State (A × B)) : IsLeast ((fun X => CkgGap.trNorm (ρ.mat - X)) '' fixedComparisons ρ) (sepDistance ρ)
+'ThermalSeparability.distance_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.distance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.separation (D d R : ℕ) (hR : 1 ≤ R) :
+  ∃ K c,
+    0 < K ∧
+      0 < c ∧
+        ∀ (Λ : JointAreaLaws.Box D d) (H : Interaction Λ) (β J : ℝ),
+          H.finiteRange R →
+            H.strength J →
+              0 ≤ β * J →
+                ∀ (A C : Λ.Region) (r : ℕ) (dis : Disjoint A C),
+                  Λ.Gap A C r →
+                    sepDistance (joint Λ (H.thermal β) dis) ≤
+                      min 2 (K * √↑(area Λ A C) * (β * J / (1 + β * J)) ^ (c * ↑r))
+'ThermalSeparability.separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.canonical (D d R : ℕ) (hR : 1 ≤ R) :
+  ∃ K c,
+    0 < K ∧
+      0 < c ∧
+        ∀ (Λ : JointAreaLaws.Box D d) (H : Interaction Λ) (β J : ℝ),
+          H.finiteRange R →
+            H.strength J →
+              1 ≤ β * J →
+                ∀ (A G : Λ.Region) (r : ℕ) (dis : Disjoint A G),
+                  Λ.Gap A G r →
+                    have ρ := ends Λ (H.thermal β) dis;
+                    kms ρ ≤ min 2 (K * √↑(area Λ A G) * Real.exp (-c * ↑r / (β * J))) ∧
+                      ∀ (M : Gibbs.Op (Λ.Basis A)), ‖M‖ ≤ 1 → 0 ≤ kmsLoss ρ M ∧ kmsLoss ρ M ≤ kms ρ
+'ThermalSeparability.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Interaction.fully_separable {D d k : ℕ} {Λ : JointAreaLaws.Box D d} {β J : ℝ} (H : Interaction Λ)
+  (hs : H.strength J) (hb : 0 ≤ β * J) (hk : 1 ≤ k) (h : H.supportSize k) (ht : 4 * ↑k * (4 * ↑d) ^ k * (β * J) ≤ 1) :
+  FullySeparable Λ (H.thermal β)
+'ThermalSeparability.Interaction.fully_separable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.exact_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.sufficient_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+def ThermalSeparability.SeparationLaw : Prop :=
+∀ (D d R : ℕ),
+  1 ≤ R →
+    ∃ K c,
+      0 < K ∧
+        0 < c ∧
+          ∀ b ≥ 0,
+            ∀ (Λ : JointAreaLaws.Box D d) (H : Λ.Local R b) (A C : Λ.Region) (r : ℕ) (dis : Disjoint A C),
+              Λ.Gap A C r → Approx (joint Λ H.σ dis) (min 2 (K * √↑(area Λ A C) * ratio b c r))
+def ThermalSeparability.LowTemperatureLaw : Prop :=
+∀ (D d R : ℕ),
+  1 ≤ R →
+    ∃ K c,
+      0 < K ∧
+        0 < c ∧
+          ∀ b ≥ 1,
+            ∀ (Λ : JointAreaLaws.Box D d) (H : Λ.Local R b) (A C : Λ.Region) (r : ℕ) (dis : Disjoint A C),
+              Λ.Gap A C r → Approx (joint Λ H.σ dis) (K * √↑(area Λ A C) * Real.exp (-c * ↑r / b))
+def ThermalSeparability.CanonicalLaw : Prop :=
+∀ (D d R : ℕ),
+  1 ≤ R →
+    ∃ K c,
+      0 < K ∧
+        0 < c ∧
+          ∀ b ≥ 1,
+            ∀ (Λ : JointAreaLaws.Box D d) (H : Λ.Local R b) (A G : Λ.Region) (r : ℕ) (dis : Disjoint A G),
+              Λ.Gap A G r → kms (ends Λ H.σ dis) ≤ min 2 (K * √↑(area Λ A G) * Real.exp (-c * ↑r / b))
+def ThermalSeparability.InformationIncreaseLaw : Prop :=
+∃ K,
+  0 < K ∧
+    ∀ (U E F V : Type) [inst : Fintype U] [inst_1 : Fintype E] [inst_2 : Fintype F] [inst_3 : Fintype V]
+      [inst_4 : DecidableEq U] [inst_5 : DecidableEq E] [inst_6 : DecidableEq F] [inst_7 : DecidableEq V]
+      (ρ : Gibbs.State ((U × E) × F × V)),
+      PPTApprox (JointAreaLaws.left (ρ.relabel (groupPairs U E F V))) (K * increase ρ ^ (1 / 3))
+def ThermalSeparability.StripInformationLaw : Prop :=
+∀ (D d R : ℕ),
+  1 ≤ R →
+    ∃ K,
+      0 < K ∧
+        ∀ b ≥ 1,
+          ∀ (Λ : JointAreaLaws.Box D d) (H : Λ.Local R b) (A C : Λ.Region) (l p : ℕ) (P : Strip Λ A C l p),
+            1 ≤ l → A = {x | P.level x = 0} → C = {x | l < P.level x} → Λ.cmi H.σ A C ≤ K * b * ↑p / (1 + ↑l)
+def ThermalSeparability.Approx : {α β : Type} →
+  [inst : Fintype α] →
+    [inst_1 : Fintype β] → [inst_2 : DecidableEq α] → [inst_3 : DecidableEq β] → Gibbs.State (α × β) → ℝ → Prop :=
+fun {α β} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] ρ ε =>
+  ∃ γ,
+    Separable γ.mat ∧
+      (JointAreaLaws.left γ).mat = (JointAreaLaws.left ρ).mat ∧
+        (JointAreaLaws.right γ).mat = (JointAreaLaws.right ρ).mat ∧ CkgGap.trNorm (ρ.mat - γ.mat) ≤ ε
+def ThermalSeparability.Separable : {α β : Type} →
+  [Fintype α] → [Fintype β] → [DecidableEq α] → [DecidableEq β] → Gibbs.Op (α × β) → Prop :=
+fun {α β} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β] X =>
+  X ∈ (convexHull ℝ) {Y | ∃ σ τ, Y = (σ.prod τ).mat}
+def ThermalSeparability.fixedComparisons : {A B : Type} →
+  [inst : Fintype A] →
+    [inst_1 : Fintype B] →
+      [inst_2 : DecidableEq A] → [inst_3 : DecidableEq B] → Gibbs.State (A × B) → Set (Gibbs.Op (A × B)) :=
+fun {A B} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B] ρ =>
+  {X |
+    Separable X ∧ CkgGap.matPtrace2 X = (JointAreaLaws.left ρ).mat ∧ CkgGap.matPtrace1 X = (JointAreaLaws.right ρ).mat}
+def ThermalSeparability.sepDistance : {A B : Type} →
+  [inst : Fintype A] →
+    [inst_1 : Fintype B] → [inst_2 : DecidableEq A] → [inst_3 : DecidableEq B] → Gibbs.State (A × B) → ℝ :=
+fun {A B} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B] ρ =>
+  sInf ((fun X => CkgGap.trNorm (ρ.mat - X)) '' fixedComparisons ρ)
+def ThermalSeparability.pptDistance : {A B : Type} →
+  [inst : Fintype A] →
+    [inst_1 : Fintype B] → [inst_2 : DecidableEq A] → [inst_3 : DecidableEq B] → Gibbs.State (A × B) → ℝ :=
+fun {A B} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B] ρ =>
+  sInf ((fun X => pptNorm (ρ.mat - X)) '' {X | Separable X})
+def ThermalSeparability.area : {D d : ℕ} → (Λ : JointAreaLaws.Box D d) → Λ.Region → Λ.Region → ℕ :=
+fun {D d} Λ A C => min (Finset.card (ThermalSeparability.inner Λ A)) (Finset.card (ThermalSeparability.inner Λ C))
+def ThermalSeparability.ratio : ℝ → ℝ → ℕ → ℝ :=
+fun b c r => (b / (1 + b)) ^ (c * ↑r)
+ThermalSeparability.thermal_separation : SeparationLaw
+'ThermalSeparability.thermal_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.canonical_comparison : CanonicalLaw
+'ThermalSeparability.canonical_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.scalar_boundary (D d R : ℕ) (hr : 1 ≤ R) :
+  ∃ K c,
+    0 < K ∧
+      0 < c ∧
+        ∀ b ≥ 1,
+          ∀ (Λ : JointAreaLaws.Box D d) (H : Λ.Local R b) (A G : Λ.Region) (r : ℕ) (dis : Disjoint A G),
+            Λ.Gap A G r →
+              ∀ (M : Gibbs.Op (Λ.Basis A)),
+                ‖M‖ ≤ 1 →
+                  0 ≤ kmsLoss (ends Λ H.σ dis) M ∧
+                    kmsLoss (ends Λ H.σ dis) M ≤ min 2 (K * √↑(area Λ A G) * Real.exp (-c * ↑r / b))
+'ThermalSeparability.scalar_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.low_temperature : LowTemperatureLaw
+'ThermalSeparability.low_temperature' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.information_distance {U E V F : Type} [Fintype U] [Fintype V] [Fintype E] [Fintype F]
+  [DecidableEq U] [DecidableEq V] [DecidableEq E] [DecidableEq F] (ρ : Gibbs.State ((U × E) × F × V)) :
+  pptDistance (JointAreaLaws.left (ρ.relabel (groupPairs U E F V))) ≤ (1 + Real.exp 1 + 2 * √160) * increase ρ ^ (1 / 3)
+'ThermalSeparability.information_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.ppt_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.ppt_distance_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.information_increase : InformationIncreaseLaw
+'ThermalSeparability.information_increase' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.strip_information : StripInformationLaw
+'ThermalSeparability.strip_information' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.strip_any (D d R : ℕ) (hR : 1 ≤ R) :
+  ∃ K,
+    0 < K ∧
+      ∀ b ≥ 1,
+        ∀ (Λ : JointAreaLaws.Box D d) (H : Λ.Local R b) (A C : Λ.Region) (l p : ℕ) (_P : Strip Λ A C l p),
+          1 ≤ l → Λ.cmi H.σ A C ≤ K * b * ↑p / (1 + ↑l)
+'ThermalSeparability.strip_any' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.geometry {D d r T : ℕ} {Λ : JointAreaLaws.Box D d} {A C : Λ.Region} (hT : D ≤ T)
+  (dis : Disjoint A C) (gap : Λ.Gap A C r) :
+  Nonempty (Strip Λ A C (r - 1) (width D T (area Λ A C))) ∨
+    min (Finset.card A) (Finset.card C) ≤ area Λ A C ^ 2 ∧ T * area Λ A C ^ 2 < r
+'ThermalSeparability.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Locality.physical_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Locality.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Analysis.cost_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.conditional_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.rotated_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.time_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.kms_time_zero {A B G : Type} [Fintype A] [Fintype B] [Fintype G] [DecidableEq A] [DecidableEq B]
+  [DecidableEq G] {ρ : Gibbs.State ((A × B) × G)} (hp : ρ.Faithful) :
+  kms ρ ≤ zeroConstant * (conditional ρ * smallerInfo ρ) ^ (1 / 4)
+'ThermalSeparability.kms_time_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.lattice_inputs (D d R : ℕ) (hr : 1 ≤ R) :
+  ∃ K c,
+    0 < K ∧
+      0 < c ∧
+        ∀ b ≥ 1,
+          ∀ (Λ : JointAreaLaws.Box D d) (H : Λ.Local R b) (A C : Λ.Region) (r : ℕ),
+            Disjoint A C → Λ.Gap A C r → Inputs Λ H A C r K c
+'ThermalSeparability.lattice_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.volume_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.universal_comparison (D d R : ℕ) (hr : 1 ≤ R) :
+  ∃ K c,
+    0 < K ∧
+      0 < c ∧
+        ∀ b ≥ 1,
+          ∀ (Λ : JointAreaLaws.Box D d) (H : Λ.Local R b) (A C : Λ.Region) (r : ℕ) (dis : Disjoint A C),
+            Λ.Gap A C r → kms (ends Λ H.σ dis) ≤ min 2 (K * √(size Λ A C b) * Real.exp (-c * ↑r / b))
+'ThermalSeparability.universal_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.direct_regimes (D d R : ℕ) (hr : 1 ≤ R) :
+  ∃ K c L,
+    0 < K ∧
+      0 < c ∧
+        0 < L ∧
+          ∀ b ≥ 1,
+            ∀ (Λ : JointAreaLaws.Box D d) (H : Λ.Local R b) (A C : Λ.Region) (r : ℕ) (dis : Disjoint A C),
+              Λ.Gap A C r →
+                min (Finset.card A) (Finset.card C) ≤ area Λ A C ^ 2 ∨ L * Real.log (2 + b) ≤ ↑r / b →
+                  kms (ends Λ H.σ dis) ≤ min 2 (K * √↑(area Λ A C) * Real.exp (-c * ↑r / b))
+'ThermalSeparability.direct_regimes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.scalar_comparison {A B G : Type} [Fintype A] [Fintype B] [Fintype G] [DecidableEq A] [DecidableEq B]
+  [DecidableEq G] {ρ : Gibbs.State ((A × B) × G)} (hp : ρ.Faithful) (M : Gibbs.Op A) (hm : ‖M‖ ≤ 1) :
+  0 ≤ kmsLoss ρ M ∧ kmsLoss ρ M ≤ kms ρ
+'ThermalSeparability.scalar_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.scalar_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Analysis.forecast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Predict.forecast_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.channel_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.via_info' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Receivers.finite_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Receivers.alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Receivers.monogamy {R W : Type} [Fintype R] [Fintype W] [DecidableEq R] [DecidableEq W] {d n : ℕ}
+  {f : Receivers.Panel R W} (hf : Receivers.Family R d n f) (ρ : Gibbs.State (R × W)) :
+  f ρ.mat ≤ 80 * JointAreaLaws.mutualInfo ρ
+'ThermalSeparability.Receivers.monogamy' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Receivers.indexed {R Y : Type} [Fintype R] [Fintype Y] [DecidableEq R] [DecidableEq Y] {n : ℕ}
+  (ρ : Gibbs.State (R × (Fin (n + 1) → Y))) (M : Fin (n + 1) → Gibbs.Op (R × Y)) (h : Fin (n + 1) → ℝ)
+  (hm : ∀ (i : Fin (n + 1)), Admissible (M i)) (hh : ∀ (i : Fin (n + 1)), productBound (M i) (h i)) :
+  ∑ i, max 0 (((Receivers.receiver ρ i).mean (M i)).re - h i) ^ 2 ≤ 80 * JointAreaLaws.mutualInfo ρ
+'ThermalSeparability.Receivers.indexed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Receivers.pairs {X Y : Type} [Fintype X] [Fintype Y] [DecidableEq X] [DecidableEq Y] {n : ℕ}
+  (ρ : Gibbs.State ((Fin (n + 1) → X) × (Fin (n + 1) → Y))) :
+  PPTApprox (Receivers.average fun i => Receivers.partL (Receivers.receiver ρ i) (Receivers.slot X i))
+    √(80 * JointAreaLaws.mutualInfo ρ / (↑n + 1))
+'ThermalSeparability.Receivers.pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Receivers.indexed_channels {R E X Y : Type} [Fintype R] [Fintype E] [Fintype X] [Fintype Y]
+  [DecidableEq R] [DecidableEq E] [DecidableEq X] [DecidableEq Y] {n : ℕ} (ρ : Gibbs.State (R × (Fin (n + 1) → Y)))
+  {V : Fin (n + 1) → Matrix (X × E) R ℂ} (hv : ∀ (i : Fin (n + 1)), (V i).conjTranspose * V i = 1) :
+  PPTApprox (Receivers.average fun i => Receivers.applyChannel ⋯ (Receivers.receiver ρ i))
+    √(80 * JointAreaLaws.mutualInfo ρ / (↑n + 1))
+'ThermalSeparability.Receivers.indexed_channels' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Repetition.pressure {U V A B : Type} [Fintype U] [Fintype V] [Fintype A] [Fintype B] [DecidableEq U]
+  [DecidableEq V] [DecidableEq A] [DecidableEq B] {M : Gibbs.Op (U × V)} {σ : Gibbs.State (U × V)} {n : ℕ}
+  {T : Gibbs.Op (A × B)} {h t z : ℝ} (hm : Admissible M) (hh : productBound M h) (ht : 0 < t)
+  (hg : Repetition.Weak σ M t z) (hT : Repetition.Copies σ.mat n T) (α : Gibbs.State A) (β : Gibbs.State B) :
+  ((α.prod β).mean T).re ≤ Real.exp (↑n * Repetition.rate h t z)
+'ThermalSeparability.Repetition.pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Transfer.local_pressure {U E V F : Type} [Fintype U] [Fintype E] [Fintype V] [Fintype F]
+  [DecidableEq U] [DecidableEq E] [DecidableEq V] [DecidableEq F] {ρ : Gibbs.State ((U × E) × V × F)} (h : ρ.Faithful)
+  {σ : Gibbs.State (U × V)} (hs : σ.Faithful) {C a : ℝ}
+  (ht :
+    ∀ (n : ℕ) (z : ℂ),
+      z.re = 1 / 2 → (Matrix.trace ((Transfer.score σ (Transfer.localColumn ρ z))^[n] 1)).re ≤ Real.exp (C + ↑n * a)) :
+  ((JointAreaLaws.left (regroup ρ)).mean (σ.eval Real.log)).re ≤ Transfer.delta ρ + a
+'ThermalSeparability.Transfer.local_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.compact_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.minimax' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.repair {A B : Type} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
+  {ρ : Gibbs.State (A × B)} {ε : ℝ} (h : PPTApprox ρ ε) (he : 0 < ε) : FixedPPT ρ (ε + 8 * √(2 * ε))
+'ThermalSeparability.repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Powers.fee_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Powers.minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Powers.Best.fitted {A : Type} [Fintype A] [DecidableEq A] {X : Gibbs.Op A} {F : Powers.Word A}
+  {S : Powers.Plan A} {t : ℝ} {Z : Gibbs.Op A} [Nonempty A] (h : Powers.Best S X t F Z) (hn : Powers.Nonneg S t)
+  (hk : Powers.Nested S) (ht : 0 < t) : Powers.Fitted (Powers.soft ⋯ (2 * t)) t F
+'ThermalSeparability.Powers.Best.fitted' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Powers.integrate {A : Type} [Fintype A] [DecidableEq A] {X : Gibbs.Op A} {F : Powers.Word A}
+  {S : Powers.Plan A} {a b K : ℝ} {U : Powers.Flow A} {Z : Gibbs.Op A} [Nonempty A] (g : Powers.Segment S a b)
+  (h : Matrix.PosDef X) (hk : Powers.SpeedLimit S U.H a b K) (hK : 0 ≤ K) (k : Powers.Represents S (U.run X a) F Z) :
+  ∃ G W, Powers.Best S (U.run X b) b G W ∧ Powers.total G b W ≤ Powers.total F a Z + K * (b - a)
+'ThermalSeparability.Powers.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Powers.two_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Powers.charge.price' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Strip.Along.thermal {D d l p R : ℕ} {Λ : JointAreaLaws.Box D d} {A C : Λ.Region} {b : ℝ}
+  {P : Strip Λ A C l p} {V : Type} [Fintype V] [DecidableEq V] {j : Gibbs.Op Λ.Config →⋆ₐ[ℂ] Gibbs.Op V}
+  {q : ℕ → Powers.Cut V} {I : List ℕ} (h : P.Along j q) (hk : Strip.Spaced R I) (hl : ∀ i ∈ I, i + R ≤ l)
+  (H : Λ.Local R b) (hb : 0 ≤ b) : Powers.Budget (List.map q I) (j (H.σ.eval Real.log)) (Strip.toll D d R p I.length b)
+'ThermalSeparability.Strip.Along.thermal' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Powers.spread {A : Type} [Fintype A] [DecidableEq A] {X : Gibbs.Op A} [Nonempty A]
+  {F : Powers.Word A} {I J : List (Powers.Cut A)} {Z : Gibbs.Op A} {w K : ℝ} (P : Powers.Site A) {ρ : Gibbs.State P.L}
+  (hr : ρ.Faithful) (h : Powers.Growing (I ++ J)) (hx : Matrix.PosDef X)
+  (he : ∀ D ∈ I, Powers.entropyCondition (P.inc (ρ.eval Real.log)) D)
+  (hk : Powers.Budget (I ++ J) (P.inc (ρ.eval Real.log)) K) (hK : 0 ≤ K) (hw : 0 < w) (hb : w ≤ 1 / 2)
+  (hl : ↑I.length * w = 1 / 2) (k : Powers.Represents (Powers.waiting w (I ++ J)) X F Z) :
+  ∃ G W,
+    Powers.Represents (Powers.moved w I ++ Powers.waiting w J) (Powers.push (P.inc (ρ.eval Real.sqrt)) X) G W ∧
+      Powers.levy G (1 / 2) + Real.log (Matrix.trace W).re / 2 ≤ Powers.levy F 0 + Real.log ‖Z‖ / 2 + 8 * K * w ^ 2
+'ThermalSeparability.Powers.spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Typical.eventually_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Typical.Reading.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Typical.compare {A B : Type} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B]
+  {ρ : Gibbs.State A} {b ε s k w K : ℝ} {W V : Matrix A B ℂ} {P : Powers.Site A} {I T : List (Powers.Cut A)}
+  [Nonempty A] {σ : Gibbs.State P.L} (hp : σ.Faithful) (h : Powers.Growing (I ++ T))
+  (he : ∀ D ∈ I, Powers.entropyCondition (P.inc (σ.eval Real.log)) D)
+  (hk : Powers.Budget (I ++ T) (P.inc (σ.eval Real.log)) K) (hK : 0 ≤ K) (hw : 0 < w) (hb : w ≤ 1 / 2)
+  (hl : ↑I.length * w = 1 / 2) (hv : gram V = ρ.mat) (hn : CkgGap.matHsNorm V = 1)
+  (hi : Typical.Stored W (Powers.waiting w (I ++ T)) s) (hd : gram W ≤ ↑(Real.exp b) • 1)
+  (hr : Typical.Reading ρ ε (Powers.moved w I ++ Powers.waiting w T) k) (hε : 0 ≤ ε)
+  (ha : CkgGap.matHsNorm (V - P.inc (σ.eval Real.sqrt) * W) + ↑(I ++ T).length * ε ≤ 1 / 2) :
+  k ≤ s + b / 2 + 8 * K * w ^ 2 + Real.log 2
+'ThermalSeparability.Typical.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Powers.Site.entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Typical.output_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Typical.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Typical.entropy_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Strip.recursive_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Rotation.combined_hs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Rotation.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Rotation.reset_balanced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Rotation.initial_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Analysis.glue {f g : ℂ → ℂ} {δ E u m M : ℝ} (d : Differentiable ℂ f) (d' : Differentiable ℂ g)
+  (h : 0 < δ) (hu : 0 < u) (hm : 0 ≤ M) (he : f 0 = g 0) (h₀ : (f 0).re ≤ m)
+  (hf : ∀ (w : ℂ), w.re ∈ Set.Icc (-u) 0 → |w.im| ≤ u → ‖f w‖ ≤ M)
+  (hg : ∀ (w : ℂ), w.re ∈ Set.Icc 0 u → |w.im| ≤ u → ‖g w‖ ≤ M)
+  (hj : ∀ (t : ℝ), |t| ≤ u → ‖f (Analysis.axis t) - g (Analysis.axis t)‖ ≤ E * |t|) :
+  ∫ (t : ℝ) in -u..u, Analysis.cauchy δ t * (m - (f (Analysis.axis t)).re) ≤ 4 * (m - (f 0).re) + 8 * M * δ / u + E * u
+'ThermalSeparability.Analysis.glue' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Columns.short_bound {I X : Type} [Fintype I] [Fintype X] [DecidableEq I] [DecidableEq X]
+  {ρ : Gibbs.State X} {V W : ℂ → I → Gibbs.Op X} {P Q : Powers.Site X} {δ u T E : ℝ} {L : ℝ → Gibbs.Op X}
+  (hp : ρ.Faithful) (g : Columns.Balanced V) (h : Columns.Balanced W) (fv : Columns.SupportedField Q V)
+  (cov : Columns.Covariant ρ Q V) (f : Columns.SupportedField P W) (pq : P.Before Q) (k : Columns.FlowOn ρ P Q L u E)
+  (hu : 0 < u) (hu' : u ≤ 1 / 2) (hd : 0 < δ) (ht : u ≤ T) :
+  ∫ (t : ℝ) in -T..T, Analysis.smooth δ t * Columns.average ρ V W t ≤
+    4 * Columns.average ρ V W 0 + 64 * δ / u + 6 * E * u
+'ThermalSeparability.Columns.short_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Columns.short_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Analysis.edge_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Analysis.variance_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Columns.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Columns.path_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Columns.integrated {I X : Type} [Fintype I] [Fintype X] [DecidableEq I] [DecidableEq X]
+  {ρ : Gibbs.State X} {V W : ℂ → I → Gibbs.Op X} {δ T E : ℝ} {L : ℝ → Gibbs.Op X} {P Q : Powers.Site X} {γ η h u E' : ℝ}
+  {R : ℝ → Gibbs.Op X} {Z : Powers.Site X} (hp : ρ.Faithful) (g : Columns.Balanced V) (a : Columns.Balanced W)
+  (fv : Columns.SupportedField Z V) (cov : Columns.Covariant ρ Z V) (f : Columns.SupportedField P W) (pz : P.Before Z)
+  (r : Columns.FlowOn ρ P Z R u E') (pq : P.Before Q) (l : Columns.FlowOn ρ P Q L T E) (p : Columns.Precision δ T E γ η)
+  (hu : 0 < u) (hu' : u ≤ 1 / 2) (hh : δ ≤ h) (hh' : h ≤ 1 / 2) :
+  ∫ (v : ℝ) in -(h / 2)..h / 2, Columns.distance ρ Q W v ≤
+    4096 * ((1 + Analysis.varCost) * η / δ + 6 * (4 * Columns.average ρ V W 0 + 64 * δ / u + 6 * E' * u))
+'ThermalSeparability.Columns.integrated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Rotation.drive_entropy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Rotation.drive_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Rotation.canonical_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Rotation.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Canonical.medium' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.vector_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.memory_recovery {A B G : Type} [Fintype A] [Fintype B] [Fintype G] [DecidableEq A] [DecidableEq B]
+  [DecidableEq G] (ρ : Gibbs.State ((A × B) × G)) :
+  ∃ V, ∃ (hv : V.conjTranspose * V = 1), dist₁ (wide ρ) (via (JointAreaLaws.left ρ) ⋯) ≤ 2 * √(kms ρ)
+'ThermalSeparability.memory_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Recovery.converse {A B G J : Type} [Fintype A] [Fintype B] [Fintype G] [Fintype J] [DecidableEq A]
+  [DecidableEq B] [DecidableEq G] (ρ : Gibbs.State ((A × B) × G)) {V : J → Matrix ((B × G) × G) B ℂ}
+  (hV : ∑ j, (V j).conjTranspose * V j = 1) : kms ρ ≤ CkgGap.trNorm (Recovery.full ρ - Recovery.recover ρ V)
+'ThermalSeparability.Recovery.converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Recovery.full_recovery {A B G : Type} [Fintype A] [Fintype B] [Fintype G] [DecidableEq A]
+  [DecidableEq B] [DecidableEq G] (ρ : Gibbs.State ((A × B) × G)) :
+  ∃ V,
+    V.conjTranspose * V = 1 ∧
+      CkgGap.matHsNorm (retain (ρ.eval Real.sqrt) - Recovery.initial ρ * V.transpose) ^ 2 ≤ kms ρ ∧
+        CkgGap.trNorm (Recovery.full ρ - Recovery.pure (Recovery.initial ρ * V.transpose)) ≤ 2 * √(kms ρ)
+'ThermalSeparability.Recovery.full_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.strip_recovery (D d R : ℕ) (hR : 1 ≤ R) (L : ℝ) (hL : 0 < L) :
+  ∃ K c,
+    0 < K ∧
+      0 < c ∧
+        ∀ b ≥ 1,
+          ∀ (Λ : JointAreaLaws.Box D d) (H : Λ.Local R b) (A G : Λ.Region) (l p : ℕ) (a : Strip Λ A G l p),
+            ↑l / b ≤ L * Real.log (2 + b) →
+              Finset.Nonempty A →
+                Finset.Nonempty G →
+                  ∀ (dis : Disjoint A G), Recovery.Recovers (ends Λ H.σ dis) (K * (1 + ↑p) * Real.exp (-c * ↑l / b))
+'ThermalSeparability.strip_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.spatial_recovery (D d R : ℕ) (hR : 1 ≤ R) :
+  ∃ K c,
+    0 < K ∧
+      0 < c ∧
+        ∀ b ≥ 1,
+          ∀ (Λ : JointAreaLaws.Box D d) (H : Λ.Local R b) (A G : Λ.Region) (r : ℕ) (dis : Disjoint A G),
+            Λ.Gap A G r → Recovery.Recovers (ends Λ H.σ dis) (K * √↑(area Λ A G) * Real.exp (-c * ↑r / b))
+'ThermalSeparability.spatial_recovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Recovery.Emitters.center_test {A B U V E F : Type} [Fintype A] [Fintype B] [Fintype U] [Fintype V]
+  [Fintype E] [Fintype F] [DecidableEq A] [DecidableEq B] [DecidableEq U] [DecidableEq V] [DecidableEq E]
+  [DecidableEq F] (P : Recovery.Emitters A B U V) (ρ : Gibbs.State ((A × E) × B × F)) (τ : Gibbs.State (U × V))
+  {H ε : ℝ} (n : ℕ) (hn : 0 < n) (hh : JointAreaLaws.mutualInfo ρ - JointAreaLaws.mutualInfo (Recovery.middle ρ) ≤ H)
+  (hm : dist₁ ρ ((P.withCenter E F).next ρ) ≤ ε) (ho : dist₁ τ ((P.withCenter E F).out ρ) ≤ ε) :
+  PPTApprox τ (↑n * ε + infoConstant * (H / ↑n) ^ (1 / 3))
+'ThermalSeparability.Recovery.Emitters.center_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Analysis.strip_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Analysis.blurred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.SignedTests.to_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Columns.Tests.signed_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Signals.local_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Signals.Device.projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Columns.scaled_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Signals.Device.ppt {A B C X : Type} [Fintype A] [Fintype B] [Fintype C] [Fintype X] [DecidableEq A]
+  [DecidableEq B] [DecidableEq C] [DecidableEq X] {ρ : Gibbs.State X} {j : Gibbs.Op A →⋆ₐ[ℂ] Gibbs.Op X}
+  {k : Gibbs.Op C →⋆ₐ[ℂ] Gibbs.Op X} {q H : ℝ} {τ : Gibbs.State ((A × A) × C)}
+  (L : Signals.Device ρ j (Signals.allowance q H)) (R : Signals.Device ρ k (Signals.allowance q H)) {D E F : Type}
+  [Fintype D] [Fintype E] [Fintype F] [DecidableEq D] [DecidableEq E] [DecidableEq F] [Nonempty D] [Nonempty E]
+  [Nonempty F] {e : (B × E) × D × F ≃ X} [Nonempty B] (l : Columns.LeftLocal e L.twice)
+  (r : Columns.RightLocal e R.near)
+  (hi : JointAreaLaws.mutualInfo (ρ.relabel e) - JointAreaLaws.mutualInfo (Recovery.middle (ρ.relabel e)) ≤ H)
+  (hq : 0 < q) (hs : q ≤ 1) (hH : 1 ≤ H) (h : L.separate R) (comm : L.commuting k) (hτ : Signals.Reference ρ j k τ) :
+  PPTApprox τ (Signals.pptConstant * H * q)
+'ThermalSeparability.Signals.Device.ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Signals.Device.signed {A C X : Type} [Fintype A] [Fintype C] [Fintype X] [DecidableEq A]
+  [DecidableEq C] [DecidableEq X] {ρ : Gibbs.State X} {j : Gibbs.Op A →⋆ₐ[ℂ] Gibbs.Op X}
+  {k : Gibbs.Op C →⋆ₐ[ℂ] Gibbs.Op X} {q H T : ℝ} {τ : Gibbs.State ((A × A) × C)}
+  (L : Signals.Device ρ j (Signals.allowance q H)) (R : Signals.Device ρ k (Signals.allowance q H)) [Nonempty A]
+  [Nonempty C] (hp : ρ.Faithful) (hq : 0 < q) (hs : q ≤ 1) (hH : 1 ≤ H) (ht : 1 ≤ T) (he : Real.exp (-T) ≤ q)
+  (h : L.separate R) (comm : L.commuting k) (hτ : Signals.Reference ρ j k τ)
+  (hu : ∀ (t : ℝ), |t| ≤ T + 1 → Columns.Exchange ρ L.twice (Columns.forward ρ t R.actual) (H * q ^ 4))
+  (hm : Columns.ShortRotations ρ L.twice R.near q H) : SignedTests τ (29 * H * q)
+'ThermalSeparability.Signals.Device.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Signals.center_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Signals.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Signals.short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Signals.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Signals.both {D d R l p : ℕ} {Λ : JointAreaLaws.Box D d} {A C : Λ.Region} {b q B K T : ℝ} {m : ℕ}
+  (P : Strip Λ A C l p) {H : Λ.Local R b} (w : Signals.Zone H m p q B T K) (hl : 4 * m ≤ l) (ha : Finset.Nonempty A)
+  (hc : Finset.Nonempty C) {τ : Gibbs.State ((Λ.Basis A × Λ.Basis A) × Λ.Basis C)}
+  (href : Signals.Reference H.σ (Λ.alg A) (Λ.alg C) τ) :
+  PPTApprox τ (Signals.pptConstant * B * q) ∧ SignedTests τ (29 * B * q)
+'ThermalSeparability.Signals.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.strip_marginals (D d R : ℕ) (hR : 1 ≤ R) :
+  ∃ M c,
+    0 < M ∧
+      0 < c ∧
+        ∀ b ≥ 1,
+          ∀ (Λ : JointAreaLaws.Box D d) (H : Λ.Local R b) (A C : Λ.Region) (l p : ℕ) (a : Strip Λ A C l p),
+            Finset.Nonempty A →
+              Finset.Nonempty C →
+                ∀ (dis : Disjoint A C),
+                  have τ := mirrored H.σ dis;
+                  have e := M * (1 + ↑p) * Real.exp (-c * ↑l / b);
+                  PPTApprox τ e ∧ Comparison τ.mat e
+'ThermalSeparability.strip_marginals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Signed.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.signed_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.conversion {A X C G : Type} [Fintype A] [Fintype X] [Fintype C] [Fintype G] [DecidableEq A]
+  [DecidableEq X] [DecidableEq C] [DecidableEq G] {ρ : Gibbs.State (A × C × G)} {δ ε : ℝ} (he : 0 < ε)
+  (hp : FixedPPT ρ δ) (V : Matrix X (C × G) ℂ) (hv : V.conjTranspose * V = Matrix.transpose (JointAreaLaws.right ρ).mat)
+  (hd : Comparison (physical V) ε) : Approx (pairLeft ρ) (δ + 2 * (2 * √(4 * ε) + ε))
+'ThermalSeparability.conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Bridge.external_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Bridge.purifies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Bridge.other_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Bridge.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Bridge.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Bridge.zone' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.strip_separation (D d R : ℕ) (hR : 1 ≤ R) :
+  ∃ M c,
+    0 < M ∧
+      0 < c ∧
+        ∀ b ≥ 1,
+          ∀ (Λ : JointAreaLaws.Box D d) (H : Λ.Local R b) (A C : Λ.Region) (l p : ℕ) (a : Strip Λ A C l p),
+            Finset.Nonempty A →
+              Finset.Nonempty C →
+                ∀ (dis : Disjoint A C), Approx (joint Λ H.σ dis) (M * (1 + ↑p) * Real.exp (-c * ↑l / b))
+'ThermalSeparability.strip_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Recovery.wide_ppt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Small.dominate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Small.normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Small.convert_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Small.rectangular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Small.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Analysis.small_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Small.estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Small.local_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Small.locality' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Small.small_reference {D d : ℕ} {Λ : JointAreaLaws.Box D d} {A G C : Λ.Region} {L T ξ : ℝ}
+  {ρ : Gibbs.State Λ.Config} (g : C ⊆ G) (hp : ρ.Faithful) (h : Disjoint A G) (loc : Small.LocalMotion ρ C G T ξ)
+  (ht : 1 ≤ T) (hL : 0 ≤ L) (hg : Analysis.guard T L ≤ 1) {X : Type} [Fintype X] [DecidableEq X]
+  (hd : ↑(Fintype.card X) ^ 2 ≤ Real.exp L) (hk : ↑(Fintype.card X) ^ 2 * ξ ≤ Real.exp (-2 * T))
+  (ν : Gibbs.State (X × Λ.Basis C × Λ.Basis (G \ C) × Λ.Basis G))
+  (hs : (JointAreaLaws.right ν).mat = (JointAreaLaws.right (Bridge.memory ρ h g)).mat) :
+  CkgGap.trNorm (ptRight (pairLeft ν).mat) ≤ 1 + Analysis.surcharge T L
+'ThermalSeparability.Small.small_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Small.remote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Small.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.small_separation (D d R : ℕ) (hR : 1 ≤ R) :
+  ∃ N M c,
+    D ≤ N ∧
+      0 < M ∧
+        0 < c ∧
+          ∀ b ≥ 1,
+            ∀ (Λ : JointAreaLaws.Box D d) (H : Λ.Local R b) (A C : Λ.Region) (r : ℕ) (dis : Disjoint A C),
+              Λ.Gap A C r →
+                N * min (Finset.card A) (Finset.card C) ≤ r →
+                  Approx (joint Λ H.σ dis) (M * ↑(min (Finset.card A) (Finset.card C)) * Real.exp (-c * ↑r / b))
+'ThermalSeparability.small_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Hot.induction_bound {D d r k : ℕ} {Λ : JointAreaLaws.Box D d} {b w : ℝ} (H : Λ.Local r b)
+  (hsize : Hot.Few H k) (hk : 1 ≤ k) (hd : 4 * ↑d ≤ w) (hb : 0 ≤ b) (hsmall : 4 * ↑k * w ^ k * b ≤ 1) (S : Λ.Region)
+  (F : Hot.Test Λ) : Hot.Valid S F → Hot.Invariant H S w F
+'ThermalSeparability.Hot.induction_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.high_temperature {D d r k : ℕ} {Λ : JointAreaLaws.Box D d} {b : ℝ} (H : Λ.Local r b) (hb : 0 ≤ b)
+  (hk : 1 ≤ k) (hsize : Hot.Few H k) (hsmall : 4 * ↑k * (4 * ↑d) ^ k * b ≤ 1) : FullySeparable Λ H.σ
+'ThermalSeparability.high_temperature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.high_temperature_palette' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.high_temperature_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.draft_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.FullySeparable.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.hot_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.cap_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.all_temperatures (low : LowTemperatureLaw) : SeparationLaw
+'ThermalSeparability.all_temperatures' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.of_polynomial {m : ℕ → ℕ} (hm : ∀ (i : ℕ), 1 ≤ m i) (poly : PolynomialLaw m) : SeparationLaw
+'ThermalSeparability.of_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.separation_polynomial : PolynomialLaw fun D => 2 * D + 1
+'ThermalSeparability.separation_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Bell.probability (b : ℝ) :
+  ((Bell.energy b).gibbs.mean Bell.P).re = Real.exp (2 * b) / (Real.exp (2 * b) + 3)
+'ThermalSeparability.Bell.probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Bell.bond_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Bell.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ThermalSeparability.Bell.entangled {b : ℝ} (h : Real.log 3 < 2 * b) : ¬Separable (Bell.energy b).gibbs.mat
+'ThermalSeparability.Bell.entangled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThermalSeparability.Bell.at_one' depends on axioms: [propext, Classical.choice, Quot.sound]

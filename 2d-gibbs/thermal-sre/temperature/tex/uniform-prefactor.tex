@@ -1,0 +1,1538 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={An explicit temperature prefactor for the logarithmic-depth construction}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Tracking the general upper bound}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}An explicit temperature prefactor for the\\[4pt]logarithmic-depth construction\par}
+\medskip
+\noindent
+This note tracks the constants through the proposed general
+construction of the 2D Gibbs project. The resulting coefficient
+for elementary gates is triply exponential in $1+\beta J$.
+The result depends on the earlier analytical manuscripts
+identified below. It does not assume an efficient ensemble
+at the starting length, which is the additional hypothesis
+in the sharper reduction~\cite{L}. This is a calculation
+within the proposed proof, still requiring independent review.
+
+\section{Bounds and dependencies}
+On the square torus of side $L$ use fixed dimension $q$,
+interaction range $R_0$ and incident norm sum at most $J$.
+Write $K=\beta H$, $b=\beta J$, $\Delta=1+b$ and
+$E=\log(2L/\eps)$ for $0<\eps<1/2$. All errors are
+global trace distances. Define for clarity
+\[
+    T_1(x)=e^x,\qquad T_2(x)=\exp(e^x),\qquad
+                        T_3(x)=\exp(\exp(e^x)).
+\]
+
+\begin{theorem}[Accounting within the project construction]\label{thm:main}
+Using the project inputs below, there are $C,\zeta>0$
+depending only on $q,R_0$ such that for all noncommuting
+finite-range interactions in this class,
+\begin{align}
+ \text{diameter in a bounded number of unitary layers}
+           &\ \le T_2(C\Delta) E,                    \label{eq:geo}\\
+ \text{nearest-neighbor unitary depth}
+           &\ \le T_3(C\Delta) E
+                        \quad(E\le L^\zeta).          \label{eq:elem}
+\end{align}
+The first estimate has no accuracy restriction. Both are
+for convex combinations of pure outputs from product
+states on the original spins. The depth and diameter
+are maximum costs over classical labels. The second
+estimate includes fixed and inverse-polynomial error
+for large $L$.
+\end{theorem}
+
+\key{Status.}
+The estimates are conditional on the component arguments
+of the previous drafts. No separate assertion of a
+published or formally verified theorem is intended.
+The point of making the dependence explicit is that an
+unquantified fixed-temperature result alone gives no
+bound of the displayed form. In particular the
+$\exp(C\Delta) E$ goal is open. The estimate
+$e^b\poly(\Delta) E$ for point spacing from~\cite{P,H}
+is not used as a bound on circuit depth.
+
+\subsection{Which parts of the previous work enter}
+We use these names in the text. The source archive
+includes the cited earlier manuscripts.
+\begin{itemize}
+ \item W~\cite{W} supplies the polar, comparison and
+ column identities, the information test on an actual
+ paired support, the two-accuracy arc measurement and
+ the multiplication of defects. Use especially
+ Sections 3--5 and Appendices A--F and H--J.
+ \item D~\cite{D}, G~\cite{G} and O~\cite{O} supply
+ the local change of orientation, the two-copy
+ replacement of an exceptional source, the positive
+ separated-region expansion and the unitary conversion
+ retaining the original spins. We use the operator-norm
+ version of the orientation argument in O, Section 2.
+ \item V~\cite{V} supplies the two-field comparison
+ proof on a corridor, including the geometry,
+ the two measurements and the constrained variational
+ transfer. Below we give the temperature estimates for
+ its hybrid comparison and spell out the Markov
+ estimate with unrestricted end terms.
+ \item For~\eqref{eq:elem} we use the selection, collection,
+ parallel projection and reversible compression
+ results of U~\cite{U}, specified in Section 1
+ of~\cite{L}. We use the explicit changes to
+ the initial test below. These scheduling results
+ enter neither the geometric estimate nor the
+ temperature lower bound.
+\end{itemize}
+We use the displayed estimates and the actual constructions
+of these inputs, with the choices and uniformity checks
+below. We do not infer any temperature-uniform version
+merely from the conclusions for fixed $\beta$. In
+particular the first comparison scale is chosen before
+the system size or error is tested. The two primary
+issues for review are the uniformity of the conditioned
+comparisons in W and V, and the implementation of
+simultaneous coherent alternatives in U.
+
+\subsection{Where the three exponentials occur}
+The initial cell side is $s=\lceil e^{B\Delta}\rceil$.
+A right comparison along a boundary of length $s$
+can cost $e^{C\Delta s}$ in condition number.
+The geometric comparison error $e^{-c s\log s}$
+can absorb this loss. Lists of successful openings
+then cost $e^{C\Delta s}$ in distance. This makes
+the initial preparation radius doubly exponential.
+The older construction allows arbitrary gates on
+the resulting patches. Synthesis by elimination
+on a polynomial number of spins in that radius
+adds the third exponential. We defer this synthesis
+until the end. Requiring a whole synthesis-time
+interval to fit as an extra spatial radius would
+give a worse estimate.
+
+\section{The scale choices}
+Use constants $A,B$ in this order, both sufficiently
+large. Define
+\begin{align}
+   s&=\lceil e^{B\Delta}\rceil,\qquad
+   z=s e^{-A\Delta},\qquad n=\lceil e^z\rceil, \nonumber\\
+   r_*&=\lceil s^3 n\rceil,\qquad N=\lceil s^5 n\rceil,
+                            \qquad w=W_0 s,\nonumber\\
+   u&=\lceil s^4 e^{D_0\Delta s}\rceil,\qquad
+             m=\lceil e^{D_0\Delta s+2z}\rceil .       \label{eq:scales}
+\end{align}
+Here $W_0$ is a sufficiently large numerical
+aperture chosen for cone and clearance fractions,
+and $D_0$ pays the vacancy cost including $W_0$.
+The constants in these two choices are independent
+of $A,B,\Delta$. All patch diameters used for
+thermal comparisons are at most $m^{C_1}$ for a
+fixed $C_1$. Larger powers in subsequent purely
+finite-dimensional algebra do not require
+changing this count. We suppress integral rounding
+unless it matters to an inequality.
+
+The quantity $z$ governs local accuracies and
+numbers of intersections, while $s$ governs physical
+lengths. In particular the choice $n=e^s$ from
+the fixed-temperature proof is changed. The
+time window for the short part of the column
+argument must fit a small temperature-dependent
+fraction of the initial cell side. One can take
+$B$ so large that
+\[
+ z\ge s^{9/10},\qquad
+ e^{C_2\Delta}\le s^{1/100},\qquad
+          s^p e^{C_2\Delta}\le e^{z/100}
+\]
+for each of the finitely many required constants
+$C_2,p$ chosen before $B$. Fixed smaller fractions
+of the exponents are allowed.
+
+Use a disk radius $m/B_0$ in O with $B_0=e^{C_3\Delta}$
+and a pocket of radius $m/50$. At a crossing use
+a square of radius $w$ rounded to whole base cells.
+Its two-sided comparison has squared condition
+number at most $e^{D_0\Delta s}$, from the
+$O(\Delta s)$ restored strength per affected cell
+and the bounded number of such cells. Take a list
+of $\lceil C_4(\log m)e^{D_0\Delta s}\rceil$
+trials separated along a diagonal by a fixed
+multiple of $w$. Conditional success probability is
+at least $e^{-D_0\Delta s}/2$ at each trial.
+The list spans $O(\Delta s^2 e^{D_0\Delta s})=o(u)$,
+and exhaustion has probability at most $m^{-C_4/2}$,
+including under every exterior test used in O.
+This pays for the union of all the lists in a disk.
+
+Use O's first rings and V's additional lines, including
+the auxiliary lines for the pressure estimate.
+Indeed $N u\ll m/B_0$, $m/(B_0 n)\gg u$,
+and $r_*/n\ge s^3/2$ up to rounding.
+These leave room for widths up to $e^{C_2\Delta}s$
+and for polynomially many extra lines in $s$
+at the indicated transverse positions, since
+their number is much smaller than $n$.
+Every short transition zone has length at most
+$e^{C_2\Delta}s$, and each such zone contains at most
+a polynomial in $s$ of sites. The total number
+of short sites, patches, arcs or marked intersections
+in any one test can be bounded by $e^{C_5 z}$,
+where $C_5$ is numerical. For example $m/u\le
+C e^{2z}$ and $N\le C s^5 e^z$. A fixed product
+or sum of these counts and the polynomial line
+counts has this form. All remaining sites have
+total count at most $m^{C_1}$ after adjusting
+$C_1$. The two error budgets are therefore
+\begin{equation}\label{eq:budgets}
+ \begin{array}{c|c|c}
+        &\text{count}&\text{sufficient local error}\\ \hline
+   \text{short portions}&e^{C_5 z}&e^{-C_6 z}\\
+   \text{long portions}&m^{C_1}&m^{-C_7}.
+ \end{array}
+\end{equation}
+$C_6,C_7$ are fixed sufficiently large for the
+particular uses. A first-ring measurement has support
+on just one side of every later occupied belt,
+as in O and V. The displacement and taper
+estimates used for this fact require exactly the
+three preceding spacing inequalities.
+
+\section{Root comparisons on the prescribed patches}
+Use the nested schedule in~\cite{C}, with a
+sufficiently large fixed ratio of lengths.
+The base groups are the same as the regular
+comparison in O, using the larger-mesh color
+prefixes. Operations on separated boxes in a
+common round may be ordered as in D. In each
+computation restricted to a region, retain the
+same order and all empty slots. No dependence
+on the number of coarser levels enters the
+initial cones by Lemma 5 of~\cite{C}.
+
+\subsection{Accuracy including a boundary conjugation}
+On a restriction within a patch of side $m^{C_1}$
+the regular matrix $L$ of O has the form
+\begin{equation}\label{eq:approx}
+               L=Z e^{-K_{\rm patch}/2} E_0
+\end{equation}
+with $Z$ unitary. For each fixed $P_0$ needed
+here,
+\[
+       \|Z-\one\|+\|E_0-\one\|\le m^{-P_0}.
+\]
+This remains true for the required conjugations
+of the errors by a fixed number of the boundary
+products of W, when the local line count is
+$O(1+l/s)$ in a box of side $l$.
+The same bounds are needed for inverses
+and adjoints. We explain both the large-patch
+and the single-square uses of this assertion.
+
+For the unmodified orientation $U_s^\dagg S V_s$
+compare the restricted and exact propagators
+by the successive lengths of~\cite{C}.
+The right relative errors and their inverses
+are products of deviations supported on
+$O(r)$ patches at length $r$ with norm
+$e^{-c r\log r}$, including for a subinterval
+ending at a specified restoration time.
+For the left unitary error use the same calculation
+on the first generator, using the right ratio
+$U_s^{-1} U_{\rm exact}$. The kernel has
+the same time decay. These estimates hold
+on restrictions, since deleted interactions
+can use their original slots with coefficient zero.
+There is no need to pay with the full volume
+of the original torus. There are at most
+$C(1+m^{C_1}/r)^2$ relevant boxes per length.
+Above a fixed multiple of the patch diameter
+every anchor ball already covers the entire
+interacting component. Each allowed extra
+boundary conjugation costs $e^{C\Delta r}$
+per deviation by counting the intersected cells
+and canceling disjoint gates. For a single
+square only the length of its perimeter within
+a box enters. All boundaries used at once
+in this weighted estimate have the stated
+line count, including the fixed number of
+offsets of a tapered line. We do not
+conjugate by the union of a full stack.
+If many disjoint cuts are considered, one
+can apply the estimate on individual local
+squares at their clearances.
+
+Summing the norm changes including conjugations
+therefore costs at most
+\[
+      C m^{C'}\sum_{r=s,Ms,\ldots}
+                   e^{-c r\log r+C'\Delta r}
+                     \le e^{-c' s\log s}\le m^{-P_0}
+\]
+after increasing $B$. Products use the bound
+$\exp(\sum_i\delta_i)-1$ for identity plus
+deviations $\delta_i$. The oriented modification
+in O is also covered. In the one-step identity
+of D, Appendix I, use ordinary operator norm
+in place of the product expansion. The isolated
+comparison has side $C s$, so the norm cost
+per propagator or inverse is $e^{C\Delta s}$.
+Fixed-ball comparison through time $\sqrt s$
+and the remaining kernel tail give
+$e^{-c s\log s}$ before that cost. The
+whole-cell partial trace has norm one and
+commutes with conjugation by the product of
+cell roots. No factor of $e^{C\Delta s^2}$
+is needed. After a fixed number of remaining
+conjugations each changed gate still has error
+$e^{-c' s\log s}$, also for the step in the
+opposite orientation. This gives the asserted
+bounds for $L$ and later allows moving to
+$V_s^\dagg S^2 V_s$.
+
+\subsection{Derivative at an individual seam term}
+We need the improved derivative estimate in
+W, Appendix J, for the orientation used by O.
+For a seam term $p$ of norm at most $\Delta$
+vary its coefficient with the other terms
+fixed. The regular matrix has a derivative
+\[
+                       L'=A L+L F,\qquad
+       A^\dagg=-A,\qquad \|A\|+\|F\|\le C\Delta
+\]
+with support within $C s$ of the term.
+Here and below a derivative is with respect
+to the coefficient of the full dimensionless
+term. To check the bound, isolate a square
+of whole cells of side a large fixed multiple
+of $s$ around the term. Both ratios at its
+boundary are independent of the variation
+by the unchanged data cones. On the square
+the first two derivatives of the regular
+and exact propagators and of the orientation
+formulas cost at most $e^{C\Delta s}$.
+Indeed one real-time differentiation costs
+the time times the varied norm, the thermal
+kernels have finite moments of every fixed
+order, and the integrated crossing strength
+is $O(\Delta s)$. Products and inverses of
+the fixed local gate lists and the partial
+traces of D preserve that bound. The cell
+roots are unchanged. For arbitrary local
+prefixes the exact comparisons at the same
+coefficients obey the same estimates.
+Consequently the errors in~\eqref{eq:approx}
+on this square have first derivatives
+$e^{-c s\log s}$ up to decreasing $c$.
+Use a one-sided difference with step
+$e^{-c' s\log s}$ in a direction staying in
+the coefficient interval, using the second
+derivative bound and choosing $c'<c$ first.
+
+Differentiate~\eqref{eq:approx} on the square,
+using the exact square-root flow for $p$.
+Its two generators have norms $O(\Delta)$.
+The $Z$ term adds an anti-Hermitian derivative
+and the $E_0$ term adds a negligible right
+error. Reconnecting the boundary conjugates
+the left generator by a unitary. For the
+right one first restrict the exact generator
+to an inner ball missing the boundary.
+That part commutes with the boundary product,
+while the remainder and the derivative errors
+are absorbed by the cost $e^{C\Delta s}$.
+This proves the estimate. At simultaneous
+variations sum these derivatives. Thus no
+factor $e^{C\Delta s}$ remains in front of
+the short-clearance errors.
+
+\subsection{Polar and information estimates}
+We use the local estimate of W, Appendices I--J,
+at distances
+\begin{equation}\label{eq:polar}
+               C_*s\le r\le C'\Delta^2 s,
+                 \qquad\text{error}\le C e^{-c r/\Delta}
+\end{equation}
+from an exterior operation, including a completely
+positive operation on the actual range.
+The uniformity check there applies with
+$\log E_{\rm W}$ replaced by $s/\Delta$,
+where $E_{\rm W}$ is the auxiliary large parameter
+of W. For detail, a boundary product of a
+square of radius $r$ has log condition number
+$O(\Delta r)$. For the short-time comparison
+of the two edge values on the modular strip
+use spatial rate $C\Delta$ up to time
+$r e^{-C'\Delta}$. This time is much larger
+than $\log(2+\Delta r)$ by the choice of $B$.
+In the boundary formula put the small right
+error \emph{outside} the perimeter product
+using its already weighted estimate from
+Section 3.1. The comparison to the clean
+edge values costs $O(m^{-P_0})$ after that
+first conjugation. This is sufficient even
+at the largest $r$ in~\eqref{eq:polar} because
+$r/\Delta\le C'\Delta s$.
+The closing estimate of W has a polynomial
+factor in $\Delta,r$ times
+$\exp[-c r e^{-C'\Delta}]$ multiplying
+the weighted maximum, with spatial weight
+$c/\Delta$. This coefficient is less than
+$1/2$. These are the threshold requirements
+in the improved polar proof. The same
+calculation for the logarithmic and polar
+derivatives uses the local norm bound above
+and exponential real-time tails, cutting
+ordinary real times at $c r/\Delta$.
+
+For a physical information belt use the
+short margin $C_*'s$ near a crossing and the
+long cap $C''\Delta^2 s$. Take the comparison
+time in the four-logarithm argument of W
+to be $C z$ with a sufficiently large fixed
+coefficient. It fits the short clearance by
+$z=s e^{-A\Delta}$. The total error in
+the common local variations in W, Appendix I,
+is bounded by a polynomial in $s$ times
+\[
+       e^{C_5 z-c C_*' s/\Delta}
+                       +m^{C_1} e^{-c C''\Delta s}.
+\]
+Take the long coefficient after $D_0$ and
+increase $A$ for the short one. The logarithm
+of the crude modular norm bound $P_0$ in
+W's metric comparison is $O(\log m)$ from
+the finite patch volume and the common
+variations. The metric argument pays for
+its logarithm and the sine kernel at zero
+by polynomial factors in $s$. Using the
+four-logarithm comparison with error
+$e^{-C_6 z}$ therefore gives an information
+contraction by at most $1/4$. The shared
+history can be quantum and the earlier
+operations can have kernels. This is the
+conditional support result of W. A Gibbs Markov
+bound alone would not suffice after a measurement.
+
+\section{Crossings, columns and pressure}
+\subsection{Arc measurements and contraction}
+For the two-accuracy detector in W use the short
+clearance $C s$ and the long clearance
+$C'\Delta^2 s$, with the latter chosen for
+each prescribed power of $m$. In the geometric
+aperture near an endpoint the log dimension of
+the short part is at most a polynomial in $s$.
+For the rest of the patch the log dimension
+$G$ is at most $m^{C_1}$. In W's stationary
+tests take the short and long repetition
+parameters $p,f$ with logarithms $C_p z$
+and $C_f\log m$ respectively. Then
+$p,4G\le f^{1/10}$, the two stationarity
+errors can be made at most $p^{-100},f^{-100}$,
+and $G f^{-1/6}$ is as small a fixed power
+of $m$ as needed. The three-ring entropy
+error $v$ is at most $e^{-C_v z}$ with any
+required fixed $C_v$. Indeed the twirl losses
+are controlled by~\eqref{eq:polar} with
+only polynomial log dimension at short sites
+and the full $G$ paid at the longer ones.
+With $g$ one plus the short log dimension,
+the final detector bound in W is at most
+\[
+  Cg\left[\sqrt{g/p}+p^{-90}
+             +v^{1/4}\sqrt{1+\log(G/v)}\right]^{1/2}
+                                      +C G f^{-1/6}.
+\]
+It pays the entire short count in~\eqref{eq:budgets} with slack.
+The integer repetition counts enter a measurement
+existence argument. They incur no circuit layers.
+
+For clarity the cost of making a product on
+both sides of a stack is as follows. The
+coin recursion with no quantum history gives
+$x'\le5x/8+e^{-c z}$ from the conditional
+information test and the detector. Begin at
+$x\le C m^2$. A block of $C\log m$ levels
+gives a defect $e^{-c' z}$, also in the
+instrument comparison of W by the dimension-free
+minimax step. Multiplication of the mean square
+root of the defect in W gives on $N'$ levels
+\begin{equation}\label{eq:stack}
+             C\exp[-c z\lfloor N'/(C\log m)\rfloor].
+\end{equation}
+Thus $N=s^5 n$ levels cover the core
+reweighting error $e^{C\Delta r_*}$, to
+final error at most $m^{-210}$, since
+\[
+          \frac{z N}{(\log m)\Delta r_*}
+                    \ \ge\ c\,s^2 e^{-A\Delta}/\Delta^2 .
+\]
+For the auxiliary trial in V use
+$C(\log m)^2/z$ levels up to rounding to
+obtain any fixed negative power of $m$.
+This is polynomial in $s$, well below the
+available $n$. With quantum history use only
+the direct contraction or the one-step asymmetric
+coin inequality, as in V. Then $C\log m$
+steps suffice for $e^{-c z}$ in each relevant
+mean conditional information. No multiplication
+of trace defects is invoked with quantum history.
+
+\subsection{Both ways of passing a physical column}
+The physical return in O uses the column estimate
+of Section 4 of W in addition to the information
+estimate. The original times $10s$ in that proof
+need adjustment because large spatial rates in the
+successive conjugations can require time less
+than $s e^{-C\Delta}$. We give the changes
+explicitly.
+
+Use two time cutoffs $T_0=C_8 z$ and
+$T_1=C_9\Delta s$. In the boundary product
+estimate of W, Appendix A.3, at box size $l\ge s$
+each fixed succession of ordinary boundary
+conjugations costs $\exp(C\Delta l k)$ on
+a connected list of $k$ boxes. For an evolution
+of duration at most $l e^{-C_{10}\Delta}$,
+the alternating restriction estimate on
+lists larger than a constant multiple of their
+initial sizes has rate $C_{11}\Delta l$ per
+box, for any fixed required $C_{11}$.
+This is the collar proof with the spatial
+exponent increased to $C_{12}\Delta$, whose
+time coefficient is at most $e^{C_{13}\Delta}$.
+The change of constants for another conjugation
+requires only a fixed multiple of that exponent,
+since the number of new boxes per active box
+is bounded. In the bounded number of transport
+operations choose these rates backwards as in W.
+The resulting insertion bound for a changed
+gate at distance $r_i$ is
+\begin{equation}\label{eq:ins}
+                      \exp(C_{14}\Delta l-c\Delta r_i).
+\end{equation}
+To see the second exponent use the ordinary
+single-gate propagation estimate with spatial
+exponent $\Delta$ in the estimate on each
+retained list. Take its geometric mean with
+the large-list estimate where necessary.
+For the time cutoffs just given the time
+exponent is absorbed by $C_{14}\Delta l$.
+The prefactors polynomial in $l,s,\Delta$
+are absorbed there as well. These arguments
+apply to both signs of time and to the fixed
+number of additional boundary conjugations
+in W.
+
+On $|t|\le T_0$ choose $l=C_{15}s$.
+This is allowed on taking $A$ large after
+$C_{10},C_8$. At $|t|\le T_1$ take instead
+$l=\lceil e^{C_{16}\Delta}s\rceil$ large
+enough for the time condition, which includes
+a fixed number of real-time legs. Use a short
+column clearance $C_{17}s$ and a long clearance
+$C_{18}e^{C_{16}\Delta}s$, with fixed fractions
+reserved at all the offsets. The short coefficient
+is chosen for~\eqref{eq:ins} before fixing $W_0$.
+The long coefficient is large for the long
+estimate, after $D_0$. The geometric taper
+permits both since $B$ is chosen last.
+For the polar estimates inside these long
+clearances one need only use the smaller
+radii~\eqref{eq:polar}. Their short and
+long counts stay as in~\eqref{eq:budgets}.
+
+It follows that on the short time interval
+the relative comparisons of $G,G_o,Q$ in
+W have error at most $e^{-C_6 z}$, and
+one can obtain $m^{-C_7}$ in the absence
+of short portions. In detail, the error for
+$G$ or $G_o$ is summed from~\eqref{eq:ins}.
+For $Q$ the positive partial trace preserves
+relative order, and changing from that order
+to the square-root ratio costs
+$C[1+\log(1+\log\kappa(Q))]=O(\log m)$ as
+proved there. The additional conjugation by
+$\sqrt Q$ is bounded by that by $G$ using
+the same positive partial trace. Initial
+matching in Section 3 of W uses the weighted
+errors of Section 3.1 above with arbitrary powers
+of $m$, and transport of the two logarithms
+uses the derivative estimate of Section 3.2.
+The large singular-value ratios of earlier
+measurements are absent from these costs.
+
+On $T_0<|t|\le T_1$ the nonexceptional
+insertions remain small by~\eqref{eq:ins}.
+Each exceptional factor costs at most
+$\exp(C\Delta l)$ with the second choice of $l$,
+and there are at most $e^{C_5 z}$ such factors
+up to polynomials in $s$. The resulting bound is
+$\exp(s^C e^{C_5 z})$. The rapid kernel contributes
+$\exp(-c e^{C_8 z})$, so choose $C_8>C_5+2$.
+On the last tail the kernel starting at $T_1$
+covers even $\exp(m^{C_1'})$ by choosing $C_9$
+large. The factors involving the earlier
+interior operation are controlled by its
+normalized column or the positive partial trace
+before taking these tails, as in W. For the
+evolved polar unitaries in the short interval,
+the twirled marginal comparison costs
+$\poly(s)e^{C\Delta T_0-c r_i}$ per local
+term. This fits the same two clearances.
+Combining the two transported integrals in W
+therefore gives the column and copy estimates
+of O with errors $e^{-c z}$ at the corridors
+and $m^{-200}$ at the disk boundaries.
+
+\subsection{The global Markov input with arbitrary end terms}
+We spell out the role of the supplied revised
+area-law manuscript~\cite{area}. In a full
+partition $U,J,V$ write the dimensionless
+Hamiltonian as $K_A+K_C$ on $UJ$ and $JV$.
+All terms meeting $J$ are ordinary local terms
+of incident strength at most $C\Delta$.
+Within $U$ and $V$ allow arbitrary Hermitian
+terms. For densities $X$ on $UJ$ and $Y$ on
+$JV$ with $X_J=Y_J=Z$, the needed inequality is
+\begin{align}
+ \log\tr e^{-K_A-K_C}\ge{}&
+ S(X)+S(Y)-S(Z)-\tr K_A X-\tr K_C Y-\eta .
+                                                        \label{eq:markov}
+\end{align}
+There need not be a common extension of the two
+given densities. Theorem 2 for a single state
+does not immediately imply this form.
+
+Apply the interpolation of Section 3 of~\cite{area}
+to
+\[
+  F(z')=\tr\big[Z^{z'-1} X^{1-z'}\sigma^{z'} Y^{1-z'}\big],
+      \qquad \sigma=e^{-K_A-K_C}/\tr e^{-K_A-K_C}.
+\]
+Begin with faithful marginals. The two partial
+traces use just $X_J=Y_J$. They give $F(0)=1$
+and $F'(0)$ equal to the excess of the right
+side of~\eqref{eq:markov} at $\eta=0$ over the
+left side. The same Cauchy--Schwarz argument
+as equations (27)--(30) of~\cite{area} gives
+\[
+ |F(\ii t)|\le \nu(\sigma^{\ii t}),\qquad
+ |F(1+\ii t)|\le1,\quad
+ \nu(Q)=\inf_{Q=\sum L_i R_i}
+                       \sum\|L_i\|\|R_i\|,
+\]
+where $L_i,R_i$ act on $UJ,JV$ in that order.
+For example the two contractions in the
+partial trace estimate use $Z^{-1/2}\tr_U(X^{1-\ii t}L_i)$
+and $\tr_V(R_iY^{1-\ii t})Z^{-1/2}$,
+each bounded in Hilbert--Schmidt norm by its
+operator norm input. Taking the strip Poisson
+bound at zero gives
+\begin{equation}\label{eq:poisson}
+  \eta=\int_{\mathbb R}\frac{\pi\log\nu(e^{-\ii t(K_A+K_C)})}
+                                    {4\sinh^2(\pi t/2)}\,dt .
+\end{equation}
+One may first take a rectangle as in Lemma 2 of
+\cite{area}, using boundedness at fixed finite
+dimension on its horizontal sides, then send its
+height to infinity. At the origin the logarithm
+of the norm is $O(t^2)$ because the first-order
+product $e^{-\ii t K_A}e^{-\ii t K_C}$ has
+ordered norm one. The derivative of the Poisson
+bound is thus integrable. Mixing both marginals
+with a common fraction of the corresponding
+normalized identity densities proves the result
+without a faithfulness assumption. This is
+also the consistent-marginal entropy relaxation
+of~\cite{NK}.
+
+For a variable-width belt use the real-time
+transport bound of~\cite{NK}, Theorem S4,
+equations (S.12)--(S.13). With $V$ the source
+of weight one and zero weight initially on $J$,
+the weights $w_i$ in $J$ obey
+\[
+  w_i'(t)=C\sum_{S\subset JV:\ i\in S}
+                 \|k_S\|\sum_{j\in S}w_j(t).
+\]
+Here $k_S$ are the interactions. The log ordered
+norm is bounded by the integral from zero to
+$|t|$ of
+\[
+       C\sum_{S:\,S\cap U\ne\varnothing}
+                   \|k_S\|\sum_{j\in S\cap J}\min(1,w_j).
+\]
+Terms entirely inside either end do not enter.
+For arbitrary end matrices alternate exact end
+unitaries with the ordinary evolution in a product
+formula. Split each end unitary into one- and
+two-site operations entirely in that end for this
+norm estimate. The weight dynamics and cost both
+stop during those intervals. The ordinary time
+is unchanged, and the finite-dimensional norm
+is continuous in the product-formula limit.
+No interaction directly joins $U$ and $V$.
+
+For $j$ a distance $r_j$ through the local
+strip from $V$ the series for $w_j(t)$ starts
+at order $\lceil r_j/R_0\rceil$ and is bounded
+by the tail of $\sum_n(C\Delta t)^n/n!$.
+In particular $w_j(t)\le C\Delta t\,
+e^{C'\Delta t-c r_j}$. Use this up to a small
+multiple of $r_j/\Delta$ and the cap one later.
+The contribution of a crossing to~\eqref{eq:poisson}
+is bounded by $C\Delta^C e^{-c' r_j/\Delta}$
+times its strength for the distances here.
+The factor $t$ at small time gives the required
+quadratic zero after integration. At a short
+margin $r_j\ge c s$, and at a long margin
+$r_j\ge C''\Delta^2 s$ with adjustable coefficient.
+Summing by~\eqref{eq:budgets} gives $\eta\le e^{-c z}$.
+This is the use of global Markov in the gluing
+argument. It applies even with the two
+uncontrolled end Hamiltonians.
+
+\subsection{The inward side of the two-field comparison}
+We specify another uniformity issue in V, Section 6.
+Its inward Hamiltonian contains two unrestricted
+fields and correction operators in long regions
+between planned lines. At the joining seam the
+generator comparison must be small even after
+conjugation by the entire joining product.
+That product has bounded depth on the cell mesh
+and strength $O(\Delta s)$ per cell.
+A single bounded number of large boxes of side
+$k_0s$ can still cost $\exp(C\Delta k_0s)$.
+The factor $k_0$ below grows with $\Delta$.
+Merely absorbing this cost into $e^{-c s\log s}$
+would not justify the choice of $s$ in~\eqref{eq:scales}.
+
+Use the preparations of the auxiliary slabs and
+the two kinds of cores in V with
+$k_0=\lceil e^{C_{19}\Delta}\rceil$ and
+$l=k_0 s$. Take all long apertures for the
+transport large enough for these constants as
+well. In the twirls making correction operators
+trivial near a seam, use at most the radii
+in~\eqref{eq:polar} at every tested site.
+Near a first-ring crossing the available
+ordinary margin is a large fixed multiple of
+$s$, sufficient for all short comparisons.
+Farther away the margins are a large multiple
+of $l$. The count near any one crossing grows
+at most polynomially in $s$. The spacing bounds
+in Section 2 allow these choices.
+
+We need the weighted-locality assertion there
+with error $m^{-P_0}$ per unit of anchor
+strength for prescribed fixed $P_0$.
+Separate the times into three parts.
+\begin{enumerate}
+\item For $|u'|\le\sqrt s$ in the rapid
+integral, take \emph{fine} cores along the
+joining support, of length $C s$ with fixed
+enlargements. The ordinary margin at a crossing
+contains these enlargements by increasing $W_0$
+for the numerical geometry. Even near arbitrary
+fields, evolution of an anchor or perimeter
+term can be compared across such a margin using
+only the clean Hamiltonian in the margin.
+Duhamel on its last boundary gives error
+$e^{-c s\log s}$ by the finite-range factorial
+bound. For a core-to-perimeter commutator
+evolve the small perimeter term backwards
+inside the clean part. Thus no norm of an
+end field is charged.
+
+Expand in normalized partial traces and their
+complements on the enlarged fine cores as in
+V. For $k$ active cores the remaining
+conjugation cost is at most $e^{C\Delta s k}$.
+For a bounded number use the single-anchor
+difference above. For larger $k$ retain a
+fixed positive fraction with disjoint collars
+away from the anchor. Disconnect the collars
+and restore their boundary terms in the
+interaction picture. Each chosen change is
+bounded by $e^{-c s\log s}$ after paying for
+the polynomial number of perimeter terms on
+one such collar. The alternating sum kills
+every word missing one of these changes, as
+in Section 2.1 of~\cite{P}. Hence the norm
+of the active term is at most
+$2^{O(k)}e^{-c' k s\log s}$ times the anchor
+norm. This holds for either real-time
+evolution in the comparison, even with
+the ball restriction. Summing at most
+$(m^{C_1})^k$ choices still gives the stated
+error. This finer calculation removes the
+cost of $k_0$ at short times.
+
+\item For $\sqrt s<|u'|\le C_9\Delta s$
+use V's larger cores of size $l$. The ordinary
+core estimate uses spatial exponent $\gamma=C_{20}\Delta$,
+with time coefficient at most $e^{C_{21}\Delta}$.
+Choose $C_{20}$ for a sufficiently large required
+multiple of $\Delta l$ and $C_{19}$ last for
+this velocity. A special core has $k_0$ nested
+clean boundaries as constructed there. The
+iterated Duhamel estimate, allowing arbitrary
+terms between those boundaries, is at most
+\[
+ e^{v|t|}\frac{(v |t|)^{k_0}}{k_0!}
+       \left(l^C e^{-c\gamma s}
+                           +m^{C_1} e^{-c\gamma l}\right)^{k_0}
+\]
+up to polynomial prefactors, where $v\le e^{C_{21}\Delta}$
+and $|t|\le C_9\Delta s$. Only one intersection
+per boundary uses the shorter spatial rate,
+as in V. In particular the time exponent appears
+once since the time intervals add. These choices
+give $e^{-C_{22}\Delta l}$ with any needed
+$C_{22}$ fixed before $C_{20},C_{19}$.
+The alternating sum over a positive fraction
+of large cores pays for all large lists as
+above. For the remaining bounded lists the
+loss $\exp(C\Delta k_0s)$ and their count
+are now absorbed by the rapid tail
+$\exp(-c e^{\sqrt s})$, since $k_0\le s^{1/100}$.
+No bound on the logarithm or norm of a field
+enters the estimates on the disjoint margins.
+
+\item Above $C_9\Delta s$ use the ordinary
+norm of the real-time conjugations, and pay
+the entire joining condition cost bounded by
+$\exp(m^{C_1'})$. Increase $C_9$ beforehand
+as in the column calculation.
+\end{enumerate}
+
+For the local hybrid square of side
+$r\le C'\Delta^2 s$ in V, the perimeter must
+also be handled with care. Restore its inward
+perimeter in color rounds of $s$-boxes, so
+that its restricted comparison and all suffixes
+are bounded depth circuits. At short times
+the extra suffix conjugation then costs
+$e^{C\Delta s}$ per active fine box, with
+a fixed support enlargement, instead of
+paying for the whole perimeter. More explicitly,
+use all the fine cores meeting either the
+joining product or this new perimeter.
+They lie along boundedly many curves and have
+the same packing fraction and ordinary collars.
+Apply the first part above to the resulting
+fixed sequence of conjugations. At the two
+later time windows the extra perimeter can
+instead be paid in its entirety, at
+$\exp(C\Delta r)$, by the large time tails.
+For an error at the inward cut the restricted
+suffix conjugated by the original joining
+product has that same perimeter bound by
+cancellation. For large active lists retain
+the earlier large-list estimate for the
+joining product before this last cost.
+The latter cost need only be absorbed after
+multiplication by the kernel tail above $\sqrt s$.
+
+The ordinary left error at that cut can be
+commuted with the inward Hamiltonian as in V.
+On a true evolution use
+$[H',\tau_t^{H'}p]=\tau_t^{H'}[H',p]$
+where $[H',p]$ is ordinary and local. Compare
+the restricted commutator by the additional
+boundary terms of its ball. The difference
+between the inward Hamiltonian and $H'$ is
+only the ordinary restoring perimeter. Hence
+the total extra factors in this estimate are
+polynomial in $s,\Delta,r$.
+
+Inside the isolated comparison square, use
+the fine-box calculation of Section 3.1 on
+every regular piece and the small joining
+comparison, with the additional perimeter
+conjugations included. Equivalently one may
+use the short-time fine-core argument just
+given on the whole polynomial-size square
+and the ordinary kernel tail at longer times.
+In either case an error is transported through
+the actual finite cone products before it is
+summed. This avoids using
+$\exp(C\Delta r^2/s)$ or $\exp(C\Delta r)$
+against just one $e^{-c s\log s}$ error for
+a square of variable side.
+
+After removing the resulting errors at cost
+$m^{-P_0}$ with $P_0$ as large as required,
+the local polar problem is an isolated root
+times an arbitrary exterior matrix and a
+perimeter insertion of condition $e^{C\Delta r}$.
+The left error is controlled in the logarithm
+by its commutator with the inward Hamiltonian
+and the bounded log change from the joining
+product. The right error uses operator order
+for the logarithm and the polar Lipschitz
+bound $C\log(2d_{\rm row})$ of W for the
+isometry. Here $\log(2d_{\rm row})\le m^{C_1'}$
+since the actual registers are a bounded number
+of copies of the finite physical patch. The
+arbitrary strengths of the fields do not enter.
+
+For the remaining exact single-square polar
+calculation one can use the improved rate
+in~\eqref{eq:polar} even with the exterior
+matrix arbitrary. In Appendix B of W, after
+compressing the exterior to its polar range,
+the positive boundary factor $T$ misses
+every central site exactly. For a central
+site test $P_x$ the two edge expressions
+for $F(t\pm\ii/2)$ in that appendix therefore
+have zero jump at $t=0$, and the jump is
+bounded by $e^{C\Delta r}|t|$ there using
+the commutator with the isolated Hamiltonian.
+For $|t|\le c r e^{-C'\Delta}$ it is also
+bounded by $e^{-c r}$ by the short-time
+argument in Appendix I. In the periodic
+integral for the endpoint use the minimum
+of the two bounds against $C/|t|$. This
+costs at most a polynomial in $\Delta,r$
+times $e^{-c r}$. Thus the weighted-maximum
+argument for the common boundary values in
+Appendix I applies with no derivative of an
+exterior logarithm. It gives the rate
+$e^{-c' r/\Delta}$. This is enough for
+both counts~\eqref{eq:budgets} in the local logarithmic
+derivative of the hybrid. Integrating that
+derivative gives the two-field comparison
+of V with error $e^{-c z}$.
+
+\section{The fixed geometric preparation}
+For completeness we trace how these estimates feed
+the earlier positive construction. The quantities used
+in this section are geometric sizes and matrix norms.
+There is no assumption of an efficient classical
+search for the decompositions.
+
+\subsection{Disk and corridor weights}
+At each proposed coarse disk test the exterior
+copy weight on an arbitrary exterior vector.
+Use O, Section 3, to replace that weight by
+a positive sum with a removed central square,
+the selected vacancies and the recorded arc
+operations. The list exhaustion is $m^{-210}$
+after summing over the disk. The minimax
+comparison of a common core state costs
+\eqref{eq:stack} times $\exp(C\Delta r_*)$.
+Our choice of $N$ covers this to the same
+accuracy. Importantly the coefficients used
+for the resulting approximation in positive
+order are independent of the tested vector.
+The input relative error for the disk
+expansion can therefore be taken $m^{-170}$,
+including the $m^{-200}$ column comparison.
+
+At the later corridor use the direct comparison of
+the outer Gram from V. For the two positive terminal
+effects whose difference is nonnegative on products,
+write $w_\pm$ for the tested weights. V uses
+an auxiliary record $y$ on one side and quantum
+history on the other. By the first part of Section 4
+the expectation of its conditional information is
+$e^{-c z}$ or smaller. At each $y$ the extra copy
+record gives a mean defect on the full purification
+of the left overlap at most $m^{-10}$, by increasing
+the number of levels as specified after~\eqref{eq:stack}.
+The constrained entropy transfer of V uses the two
+field inequality of Section 4.4 and~\eqref{eq:markov}.
+The cost for mismatched marginals is bounded by
+a constant times the defect times
+$1+\log\dim\mathcal H_J$ plus the defect times
+the norm of the interactions touching $J$ and
+the square root of the defect. Here the first
+two multipliers are at most $C\Delta m^2$,
+independently of the earlier filters.
+Thus averaging the pressure inequality with the
+minus probabilities, using Jensen on $w_+/w_-$,
+gives
+\[
+                         w_+\ge \exp(-e^{-c' z}) w_- .
+\]
+As in V the auxiliary instruments need only be
+chosen for the tested pair. The finite-dimensional
+duality argument in G converts this to a relative
+order comparison to a separable matrix with
+error $C e^{-c' z}$. The column estimate at
+this interface has the same type of error.
+The accuracy needed in these steps is independent
+of the probability of a particular first record.
+
+\subsection{Separation of exceptional groups}
+Both uses of the positive expansion of G,
+Section 6.2, are exact identities. The first
+separation radius is $r_1=\lceil m^7\rceil$ on
+the coarse junction grid, and the desired
+remaining norm error is $\delta=e^{-m^4}$.
+The input smallness requirement $c/r_1^2$
+holds by $m^{-170}$. The resulting groups have
+diameter at most $C r_1(1+\log(1/\delta))=O(m^{11})$
+in junction units. Choose
+\[
+      r_0=\left\lceil C_{23}\frac{\log m}{z}\right\rceil,
+                    \qquad r_2=\lceil 20(r_0+1)\rceil .
+\]
+For the second expansion use radius $r_2$ on the
+plaquette grid with the same $\delta$. The
+requirement $c/r_2^2$ holds by $C e^{-c'z}$
+since $r_2=O(\Delta e^{A\Delta})$ and
+$z\ge s^{9/10}$. Its groups have diameter
+$O(r_2 m^4)=o(m^7)$. Thus the merging and
+separation rule in O applies without a boundedness
+assumption on $r_0$ independent of temperature.
+The merged groups have area at most $C m^{24}$
+in plaquette units. Near-identity factors at
+precision $\delta$ can be moved through the
+local unfiltered amplitudes and their physical
+restorations at cost at most $\exp(C\Delta m^2)$,
+leaving error at most $e^{-m^4/2}$.
+This step uses disjoint registers and local cones,
+without an inverse of a recorded measurement.
+
+For the two-copy replacement of a joint
+exceptional source the relative defect is at
+most
+\[
+                  C m^{24}\big(C' e^{-c' z}\big)^{r_0}
+                                                    \le m^{-110}
+\]
+on choosing $C_{23}$ large. This follows from
+the path count in G with the small link Gram
+and the prescribed distance between sources.
+Their disjoint patch unitaries can cover many
+plaquettes, at a diameter bounded by $C m^{13}$
+in the original lattice. Their input
+conditions and blank registers are precisely
+the ones in O, Sections 5--6.
+
+\subsection{Entropy and restoration on the original spins}
+Use Proposition 6 of~\cite{P} on the isolated
+base cells. In particular their largest normalized
+eigenvalues are at most
+$\exp[-e^{-C\Delta}|{\rm cell}|]$.
+One could also use the noisier entropy estimate
+in the older construction. On an area $v$ of
+whole cells and perimeter $O(m)$ the regular
+product contributes log condition number at most
+$C\Delta(v/s+m)$. For a corridor $v\ge c m^2/B_0$,
+and for a disk $v\ge c m^2/B_0^2$. The
+arbitrary first records in a corridor affect
+only a fixed enlargement of two disk portions
+of total area $O(m^2/B_0^2)$. As in O, put
+their conjugates before the last right
+propagator in the order of the norm calculation.
+The normalized operator norm squared on the
+affected cells is bounded by one, independent
+of their probability. The untouched cells give
+the entropy gain. Thus all these normalized
+densities have norm at most $\exp(-e^{-C'\Delta}m^2)$
+on increasing $B$ in the choice of $s$.
+The same bound holds on a pocket for every
+unit input of its specified paired support,
+with a constant independent of $B_0$, because
+only a strip of size $O(s m)$ is altered there.
+
+The log dimensions of the active belts are at
+most $e^{C\Delta}s m$. The logarithmic costs
+of their physical columns and inverses are
+bounded by $e^{C'\Delta}s m$ by counting cell
+roots and boundary gates in those belts.
+These are negligible compared with
+$e^{-C''\Delta}m^2$ at the chosen scales.
+In O's Haar refinement the small marginal
+therefore has error $\exp(-e^{-C'''\Delta}m^2)$
+even after the column cost. To absorb the old disk
+into its pocket the incoming log dimension is
+at most $C s m+C m^2/B_0^2$.
+Choose $C_3$ in $B_0=e^{C_3\Delta}$ for the
+pocket rate, before $B$. This input log dimension
+is below one sixteenth of the available exponent.
+The Choi-state refinement of O then gives a
+positive resolution of the entire discard-and-fill
+channel by near isometries. The unitary extensions
+on their promised input subspaces and the small
+positive polar parts use just the original spins.
+No synthesis cost has yet been paid.
+
+\subsection{Summary of the initial data}
+Under the cited inputs we have obtained an
+\emph{exact} positive resolution at the initial
+scale as follows, for $L$ sufficiently large
+compared to the displayed radii.
+\begin{enumerate}
+\item Prepare a product of plaquette vectors
+and the required fixed blank inputs. The
+initial disjoint link layer has a bounded
+number of ports per plaquette and deviations
+$C e^{-c z}$ after polar decomposition and
+scalar rescaling. Its unitary parts can be
+absorbed into the next unitary layer.
+\item The remaining bounded number of layers
+are unitaries or invertibles with deviations
+at most $C m^{-100}$. The orientation
+corrections from Section 3 are within this
+bound since $m\le e^{C\Delta s}$.
+The full support radius, including all prescribed
+extensions, is at most
+\[
+                         R=C m^{13}.
+\]
+Each row meets at most $C m^{26}$ new gates
+and has at most $C m^{26}$ neighboring rows
+per such layer, up to fixed constants.
+\end{enumerate}
+These are the initial data of U, Section 2,
+with a modified first-link rate and explicit
+scale choices. They are \emph{not} the additional
+unitary-ensemble hypothesis of~\cite{L}.
+All estimates on preassigned branch coefficients
+precede the final normalization of each pure ray.
+
+\section{Circuit size and the two uniform bounds}
+Put $Z=2+R+s$. Fixed powers of $Z$ are bounded
+by $T_2(C\Delta)$, since
+$\log Z=O(\Delta s)$ and $\log s=B\Delta$.
+In particular for any finite list of required
+powers $p$ and fixed $c>0$ the choice of $B$
+can ensure
+\begin{equation}\label{eq:reserve}
+                   Z^p e^{-c s\log s}\ll1 .
+\end{equation}
+The powers needed below are determined by the
+fixed geometric dimension, local alphabet, and
+the algorithmic exponents in the earlier circuit
+inputs. They do not grow with $B$. As usual a
+larger constant in the argument of $T_2$ or $T_3$
+can be used at each estimate.
+
+\subsection{Geometric part}
+We recall the role of the first links. Use the
+component projection on each initial plaquette,
+including its assigned input degrees of freedom.
+For the common similarity of these projections
+the row sum of commutators with adjoints at the
+first links is at most $C e^{-c z}$, since only
+a fixed number of neighboring ports meet one
+component. Every unitary layer preserves that
+row sum. Each subsequent fixed weak layer
+increases it by at most $C m^{52-100}$ by the
+support and encounter counts. This applies
+also to an arbitrary subset of the current
+weak layer after the preceding layers.
+No claim of a gap for the physical Hamiltonian
+is made. The idempotent square estimate of
+Section 4 of~\cite{C} gives a gap of at least
+$1/2$ for every subset of constraints.
+
+At increasing scales use Theorem 1 of~\cite{C}.
+All the levels can be taken together in their
+inherited order, with arbitrary selected subsets.
+At scale $r$ the additional commutator row
+cost is at most
+$C(1+R+r)^4 e^{-c r\log r}$, as in the proof
+of Lemma 6 there. The sum is small by
+\eqref{eq:reserve}. The parent in the physical
+frame has an exponential interaction moment
+with spatial weight $c/(1+R)$ and norm bounded
+by a polynomial in $Z$. Indeed the fixed part
+of that sum costs at most $C(1+R)^4$ by radius,
+incidence and the bounded row norms. In the
+later differences use the same counts as in
+Lemma 6, including the two powers of
+support and the encountered-gate factor.
+The gap-to-clustering proof by the Gaussian
+frequency integral works with inverse spatial
+rate at most $\poly(Z)$, by reducing its time
+cutoff by the polynomial velocity factor.
+The spatial width needed for error $e^{-C E}$
+is consequently at most $\poly(Z) E$.
+A single insertion has bounded relative norm
+and support radius $C(R+s+E)$ after the
+precision cutoff of~\cite{C}. During the initial
+part this is used only for a disjoint weak
+layer, so no intervening large costs occur.
+
+Apply the insertion and purification argument
+of Section 5 of~\cite{C} to each of the bounded
+number of fixed weak layers and then to the
+one ordered list of growing gates. Use boxes
+of side $\poly(Z) E$, enlarged by a fixed
+factor and colored at that scale. The number
+of colors is numerical. The initial unitary
+layers have radius at most $R$ and can simply
+be applied. If these boxes would not fit, a
+single arbitrary block on the full system has
+the required diameter. This proves~\eqref{eq:geo}.
+There is no restriction on the size of $E$ in
+this argument.
+
+\subsection{Keeping spatial cost separate from arbitrary synthesis}
+For the elementary bound count first a local
+operation of the fixed part, its controlled
+use or the completion of a bounded row matrix
+to a block, as a single operation on the
+corresponding $\poly(Z)$ spins within a patch
+of side $\poly(Z)$. One can pad all unused
+levels to identities. The following resource
+claims in this intermediate counting are
+polynomial in $Z$ both in depth overhead and
+in additional area per logical site.
+Each use will eventually be replaced by
+at most $\exp(\poly(Z))$ nearest-neighbor
+layers by ordinary two-level elimination,
+including swaps. The calculation does not
+treat an arbitrary matrix on a growing number
+of $E$-dependent registers as one gate.
+
+In particular, if a fixed operation is needed
+under a mask, first compute the enable bit by
+the specified local logic, use the controlled
+fixed operation with this one bit, and uncompute
+the logic. Gates with different possible
+fixed positions can be serialized within a
+bounded neighborhood at a polynomial price
+in $Z$. Their number per site is polynomial
+in $Z$. A fixed-size completion for a row
+requires just its original support and a flag.
+Only those sites enter the arbitrary matrix
+synthesis for a controlled operation.
+
+\subsection{Large sizes}
+Assume first that $E\ge Z^{K_1}$ and
+$L\ge Z^{K_2} E$, with sufficiently large
+fixed powers. Use Sections 2--4 of~\cite{L},
+which use the specified circuit inputs of U,
+with the following changes to the initial
+constraints. The atom cost~(1) there is
+independent of $R$. Its first ball has radius
+$O(\Delta^{12})$, smaller than $s/100$.
+Every later ratio still has a mandatory
+shell beyond $c s$, and~\eqref{eq:reserve}
+covers all polynomial factors of $Z$ at
+the initial length $t_0\asymp s\log s$.
+The powers used for the menus and the spatial
+description of a thermal term are independent
+of this initial test. There is no need to
+assume $R$ polynomial in $s$ in those
+calculations.
+
+At the fixed part, for any active subset
+of constraint rows use the sweep of U,
+Section 11. We recall its polynomial cost
+to avoid an untracked constant. For each row
+$q_i$ of norm at most two use a block at
+scale four and take $A_i=\one-q_i^\dagg q_i/16$.
+Use the projected return of that block and
+its inverse with a success flag to implement
+the contraction. Within one sweep color the
+supports with at most $\poly(Z)$ colors.
+For $v_i=A_i v_{i-1}$ let
+$\ell_i^2=\|v_{i-1}\|^2-\|v_i\|^2$.
+The gap and the overlap degree $d\le\poly(Z)$
+give, on the kernel complement,
+\[
+       \|v_{\rm final}\|^2/32
+                \le(1+d)^2\sum_i\ell_i^2.
+\]
+Indeed $\|q_i v_{i-1}\|/4$ and
+$\|v_i-v_{i-1}\|$ are at most $\ell_i$.
+To estimate $\|q_i v_{\rm final}\|/4$
+each later meeting contributes at most
+its own $\ell_j$ and disjoint contractions
+can only decrease it. Sum the squares using
+both incidence counts. Thus a polynomial
+number of sweeps in $Z$ achieves complementary
+norm at most $e^{-c t_0}/2$, including arbitrary
+masks, since $t_0\le\poly(Z)$. The working
+flags may use polynomially many registers
+in $Z$ per position, selecting the entire
+sweep return at its end.
+
+At a larger length $t$ the parallel test
+of U, Section 12, has an additive loss at
+most $\poly(Z)(1+t)^C e^{-c t}$ in the
+recurrence with the squared preceding
+complementary norm. The incidence counts
+now use radius $C(R+t)$, and the row
+norms and gap are bounded uniformly.
+This loss is absorbed by~\eqref{eq:reserve}
+just as in~\cite{L}. Hence the short
+contraction for $T_*\asymp\log E$ costs
+$\poly(Z) T_*$ in the intermediate counting.
+When the first length exceeds that threshold,
+use the initial sweep alone to accuracy
+$e^{-c' T_*}/2$. It costs $\poly(Z)$ per
+call and fits the same bound. Dedicated
+status and return tracks have polynomial
+multiplicity in $Z$, and the pauses for
+the fixed tests cost at most $\poly(Z)$
+per bottom call. The number of recursive
+colors stays constant. In particular we
+apply no time-dependent synthesis factor
+inside the contraction recurrence.
+
+The local phases of U, Section 17, now have
+cost $\poly(Z) E$ and area $\poly(Z) E^2$
+in the same counting. The exponent in the
+degree charge can be fixed independent of
+$Z$ by Section 2 of~\cite{L}. Increasing
+$K_1$ pays for local counts bounded there
+by $E^3$. For an initial weak layer or a
+short-list update the preliminary overlap
+unitary uses only individual insertions and
+their local phases at inverse-polynomial
+precision in $E$ as in Section 4.4 of~\cite{L}.
+For the initial weak updates the two local
+parents are already supplied by bounded
+row blocks. An individual change is
+$O(e^{-c z})$ or $O(m^{-100})$ and has
+overlap at least $1/2$. The same holds
+for growing short insertions by the suffix
+estimate. The polynomial bounds at this
+lower precision are polynomials in $Z$ and
+$\log(2+E)$, hence at most $\poly(Z) E$
+for the depth. In the long update the
+identity suffices for overlap, as there.
+All simultaneous uses are separated by the
+polynomial working radii of the subroutines.
+
+For the in-place work argument retain a sparse
+array of markers at spacing $C(1+R)$.
+In the initial unitary frame a component
+meeting one of these positions has the
+specified input word. At the first disjoint
+link layer the error cost per marker in the
+exponential moment argument of U, Section 18,
+is $C\lambda e^{-c z}$, where
+$\lambda=c/(1+t_{\max})$ and $t_{\max}=O(E)$.
+There are boundedly many encounters at
+that first layer. The remaining initial weak
+layers contribute $C\lambda m^{26-100}$,
+and the growing layers contribute at most
+\[
+              C\lambda(1+R)^2
+                  \sum_{t\ge t_0}e^{-c't}
+\]
+as in Section 4.4 of~\cite{L}. In particular
+the first-link estimate is not multiplied
+by $R^2$. To see the reason, move a
+discrepancy first through the rest of its
+own layer before later unitaries. At the
+first links only the ports on a bounded
+number of neighboring plaquettes occur.
+Afterward all nonunitary changes have
+the much smaller bounds just given.
+Thus a square of side $\poly(Z) E$ still
+suffices for all work and the required
+exponential accuracy. The compression circuit
+there begins by reversing only the unitary
+part on the marker cones. It is used in
+each initial layer in the corresponding
+prefix frame. These are conditions on the
+initial branches of this construction,
+separate from the result for canonical
+columns in~\cite{workspace}.
+
+The box update, phase angles, and the verification
+of simultaneous uses are as in U, Section 19,
+with inverse spatial rate at most $\poly(Z)$
+as proved above. The resource cost before
+synthesis is $\poly(Z) E$. Replacing the
+fixed operations in each layer by their elementary
+circuits therefore gives depth
+$\exp(\poly(Z))E$.
+
+\subsection{Smaller logarithmic budgets and smaller lattices}
+If $E<Z^{K_1}$ first choose a larger fixed power
+$K_3$ and take $L\ge Z^{K_3}$. We only need
+polynomial resource costs in $Z$ before
+synthesis. The proof of~\cite{E} applies
+directly to this case, using the same fixed
+component rows in place of the one-site rows.
+We explain the changes. At a step of the fixed
+part the remaining suffix in that layer is
+disjoint, and one adds a gate within $1/4$
+of identity. At later steps the thermal
+ratio blocks of Lemma 2 of~\cite{E} have
+product of scales bounded on a row since
+\eqref{eq:reserve} controls the encounters
+in a cone of radius $C(R+r)$. The local
+phase test for a subset of these rows uses
+the polynomial moment and the constant gap.
+Thus all working patches and the sequential
+cost per insertion are polynomial in $Z$,
+including the direct blocks for initial
+rows. For work apply the preceding marker
+estimate on a larger polynomial square, with
+$t_{\max}=O(s+E)$ for the original physical
+ratios. The number of colors is polynomial
+in $Z$ by the spatial density. This gives
+depth $\exp(\poly(Z))$ after synthesis
+without imposing any threshold on $\log E$
+relative to $s$.
+
+Finally take $\zeta=1/2$ or any smaller fixed
+positive value. If $L<Z^{K_2} E$ and
+$E\le L^\zeta$, then $L\le Z^{2K_2}$.
+If $E<Z^{K_1}$ and $L< Z^{K_3}$ we also
+have $L\le Z^{O(1)}$. The cases too small
+for the fixed geometry obey such a bound
+as well. Direct synthesis of a spectral
+ensemble on the whole lattice costs at
+most $\exp(C L^2)$, covered by
+$\exp(\poly(Z))$. This covers the complementary
+regimes. Since $\exp(\poly(Z))\le T_3(C\Delta)$,
+we obtain~\eqref{eq:elem}.
+
+\section{Order of choices and scope of the calculation}
+We collect the dependencies to make the last
+threshold in~\eqref{eq:reserve} unambiguous.
+First fix numerical geometric constants and
+the underlying strength units. The short
+single-square, polar and information estimates
+use fixed multiples of $s$ and a rate $c/\Delta$.
+For the short column estimate fix the fine
+box multiple and the real-time spatial
+multipliers in units of $\Delta$.
+Choose the numerical short margin and the
+vacancy radius coefficient $W_0$ sufficiently
+large for the resulting losses. Then fix $D_0$
+and the required powers of $m$ in the finite
+comparisons. Choose the long polar clearances
+as multiples of $\Delta^2s$.
+The pressure propagation and the long column
+comparisons use the still larger margins
+$e^{C\Delta}s$, with the spatial rates fixed
+before the time fractions and the corresponding
+numbers of auxiliary lines. The short site
+count changes only by a polynomial in $s$.
+Fix the short-window exponent $A$ for all the
+needed small time fractions and the constants
+of the short accuracy estimates. The disk
+ratio $B_0$ uses the independent entropy rate
+on a pocket. Every constant here is numerical
+apart from its indicated temperature factor.
+
+Only finitely many polynomial powers occur in
+the circuit resource estimates. Their degrees
+are specified by the earlier constructions on
+a fixed alphabet and by the extra highest
+degree of the Taylor, scheduling, work and
+phase operations. They do not depend on
+the dimension of a synthesized initial
+gate, which is paid separately at the end.
+Increase $B$ last for all the displayed
+inequalities. In particular the powers
+$d$ required in $Z^d$ affect only this
+last choice and a final constant $C$.
+
+\key{What could reduce the bound.}
+The first unresolved cost for a singly
+exponential estimate is the opening of
+large regions. The separated point
+construction~\cite{P,H} removes one or two
+sites per rectangle at much smaller spacing.
+It does not provide the clear crossings
+of whole strips used in Sections 4--5.
+A second cost is synthesizing arbitrary
+isometries in large regions. Improving just
+the real-time decay estimates or the
+entropy prefactor of global Markov would
+not remove these two costs. The qubit
+obstruction~\cite{Q} rules out even
+$\exp(o(b))E^p$ uniformly at any fixed
+power $p$. This leaves a gap between
+one necessary and three sufficient
+exponentials within the proposed argument.
+
+\begin{thebibliography}{20}\small\raggedright
+\bibitem{W} W. Project manuscript,
+\emph{A puncture argument for polylogarithmic gate diameter
+in two-dimensional Gibbs states}, full version (18 December 2026).
+\bibitem{D} D. Project manuscript,
+\emph{Nearest-neighbor circuits for Gibbs states in two dimensions}
+(18 December 2026).
+\bibitem{G} G. Project manuscript,
+\emph{Reducing the square problem to a single corridor}
+(18 December 2026).
+\bibitem{O} O. Project manuscript,
+\emph{A larger allowance for the cost of separation}
+(18 December 2026).
+\bibitem{V} V. Project manuscript,
+\emph{An entropy comparison for polylogarithmic depth in two dimensions}
+(18 December 2026).
+\bibitem{U} U. Project manuscript,
+\emph{Logarithmic elementary depth for two-dimensional Gibbs states}
+(19 December 2026).
+\bibitem{area} Supplied draft, \emph{Optimal Scaling of Thermal Area
+Laws and Global Markov Property for Quantum Gibbs States},
+22-page revision, Sections 3--4.
+\bibitem{NK} H. Nishikawa and T. Kuwahara,
+\href{https://arxiv.org/abs/2612.29166}{Quantum Thermal States Are
+Globally Markov at Any Temperature}, Theorem S4 and
+Proposition S23 (2026).
+\bibitem{C} Companion draft, \emph{Uniform temperature scales
+in geometric thermal comparison} (2026).
+\bibitem{E} Companion draft, \emph{Elementary gates for the
+temperature-dependent correction} (2026).
+\bibitem{L} Companion draft, \emph{Temperature accounting for
+the logarithmic-depth argument} (2026).
+\bibitem{Q} Companion draft, \emph{An exponential obstruction
+on the nearest-neighbor qubit square} (2026).
+\bibitem{P} Companion draft, \emph{Isolating one spin in every
+large square of a general quantum Gibbs state} (2026).
+\bibitem{H} Companion draft, \emph{A decomposition into Gibbs states
+with isolated points} (2026).
+\bibitem{workspace} Companion draft, \emph{Local work space
+in a thermal ensemble} (2026).
+\end{thebibliography}
+\end{document}

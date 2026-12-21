@@ -1,0 +1,400 @@
+\input{ckgdefs}
+\newcommand{\running}{Independent labels and local decoding}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\startnote{EXCLUDING A COUNTEREXAMPLE MECHANISM \quad / \quad CLASSICAL ENCODINGS}
+{Independent labels, constrained updates\\ and the boundary test}
+{A local bijection from spins to independent labels can have a
+nonlocal inverse. We show that exact local determination of the
+inverse with high probability on one fixed block scale suffices for
+exponential insensitivity to boundary changes. The conditional
+probability of a long connected set of undetermined blocks is
+estimated by modifying its interior, with an energy cost only at
+a narrow cut. As an application, if a uniformly gapped monotone
+kinetically constrained product chain has legal moves that are
+local on the physical spins, then this construction already gives
+constant complete MLSI for their CKG sampler. No spatial decay of
+the inverse was assumed in that application.}
+
+\section{Labels and the result}
+
+Let $\Lambda$ be a finite cube in fixed dimension $d$. Use one
+binary physical spin $x_i$ per site, or a fixed finite alphabet.
+Let $G:x\mapsto y$ be a bijection of the full physical
+configurations onto the full configurations of labels, also
+with a fixed finite alphabet. The coordinate $G_i$ depends only
+on $x_{i[R]}$, with a fixed radius $R$ in maximum distance.
+The inverse $F$ need not have this property. Give the labels
+the product law $\pi=\bigotimes_i\pi_i$, with all atom
+probabilities bounded below by $\delta>0$. The physical law is
+\[
+       \mu(x)=\pi(G(x)),\qquad
+       D(x)=-\sum_i\log\pi_i(G_i(x)).
+\]
+This is a bounded finite-range Gibbs law. All estimates are
+uniform in the choice of $G,\pi_i$ within the given hypotheses.
+The geometry can be clipped at a physical boundary at every step.
+
+Tile the cube by a regular grid of side $m\ge 2R+2$, clipping
+on the last intervals. Distances of tiles are maximum distance
+between their integer indices, including distance zero. Denote
+by $A^{+q}$ the set of tiles at distance at most $q$ from a tile
+set $A$, and also identify tile sets with the corresponding
+physical regions. Fix an integer $k\ge1$.
+A tile $i$ is \emph{good} at $y$ if the values of the labels
+on $\{i\}^{+k}$ determine the physical spins of the tile:
+\[
+       F(y')_i=F(y)_i\quad\text{for every }y'
+                       \text{ agreeing there with }y .
+\]
+The subscripts here indicate the entire tile. This is a local
+event in label coordinates, including when its test by enumeration
+would be expensive. Otherwise call the tile bad.
+
+\begin{theorem}[One scale]\label{static}
+There is an $\eps_*(d,k)>0$ with the following property.
+If on a single fixed scale $m$ all tiles obey
+\begin{equation}\label{good}
+                 \pi(i\text{ bad})\le\eps_* ,
+\end{equation}
+then for disjoint sets $I,E$ of spins at distance $r$, and
+every assignment $b$ on $E$,
+\begin{equation}\label{claim}
+       \|\mu(X_I\in\cdot\mid X_E=b)-\mu_I\|_{\mathrm{TV}}
+                      \le C |I| e^{-cr}.
+\end{equation}
+For a test set $I$ of diameter $\le ar$ the bound can be
+replaced by $C_a e^{-c' r}$. For qubits it gives uniform
+complete MLSI for the specified exact Gaussian CKG sampler
+using the one-radius theorem of [E].
+\end{theorem}
+
+The smallness of $\eps_*$ depends only on the tile graph and
+the fixed enlargement $k$. The decay rate can depend on $m$,
+$R$ and $\delta$. In particular no inequality of the form
+$\eps_*<\exp(-C m^{d-1})$ is required. An approximation of
+$F(y)_i$ with small probability of error, without the
+determination property over \emph{all} completions, is a
+different hypothesis.
+
+\section{Bad components under a fixed physical boundary}
+
+Fix $b$ on $E$ and denote by $\nu$ the product law on $y$
+conditioned on $F(y)_E=b$. Let $\cB(y)$ be the bad tiles.
+Use a graph joining distinct tiles at distance at most
+$D_0=10(k+2)$, and put $q=3(k+2)$. Its degree is bounded
+by $D_1=(2D_0+1)^d$. Write $B_l(z)$ for a tile ball of
+integer radius $l$, without using graph edges. We first prove
+\begin{equation}\label{tail}
+ \nu\big(z\text{ is in a bad component reaching outside }B_s(z)\big)
+                                     \le C e^{-c s}
+\end{equation}
+when the distance of the tile $z$ from all tiles meeting $E$
+is at least $2s$. This also holds without any condition.
+We can assume $s$ exceeds an arbitrarily large fixed constant.
+
+\subsection{Cost for a specified part of a component}
+
+Let $l$ be between $\lceil s/2\rceil$ and $s$. For a fixed
+connected set $A\subset B_l(z)$ containing $z$, consider
+the event $\cA$ that $A$ is exactly the component of $z$
+in $\cB(y)\cap B_l(z)$ in the graph just specified. Write
+\[
+ n=|A|,\quad U=A^{+k},\quad W=A^{+q},\quad
+ H=\{i\in A:\dist(i,z)>l-2D_0\},\quad
+                              M=H^{+2D_0}.
+\]
+In particular $W$ and its neighbors do not touch $E$ for
+large $s$. We claim
+\begin{equation}\label{Peierls}
+             \nu(\cA)\le \exp(C_m |H|)
+                     \,\pi(\text{every tile of }A\text{ is bad}),
+ \qquad C_m=C m^d .
+\end{equation}
+
+Take a label string $y$ in the event and arbitrary new labels
+$u$ on $U$. Replace $y_U$ by $u$, denoting the full new string
+by $\hat y$. Form the physical configuration
+\[
+          x'_W=F(\hat y)_W,\qquad
+          x'_{W^c}=F(y)_{W^c},\qquad y'=G(x').
+\]
+The physical pins are preserved. We have $y'_U=u$, since
+each dependency of $G$ touches at most neighboring tiles and
+$U$ is inside $W$ by more than one tile. Moreover
+\begin{equation}\label{seam}
+                  y'=y\quad\hbox{off } U\cup M .
+\end{equation}
+Indeed a coordinate of $G$ which does not cross the splice
+has value $\hat y$ or $y$. For a coordinate in tile $i$
+crossing the splice, the tile distance from $A$ is between
+$q$ and $q+1$, and each tile it reads has distance between
+$q-1$ and $q+2$ from $A$. If such a read tile is in $B_l(z)$,
+it must be good, since a bad tile there within $D_0$ of $A$
+is in $A$. Also $q-1>2k$, so the determining labels of the
+read tile are unchanged. Hence its spins in the two physical
+strings agree. If a read tile is outside $B_l(z)$, a closest
+tile of $A$ to $i$ belongs to $H$ by the distance bounds.
+Then $i\in M$. This proves \eqref{seam}.
+
+For completeness the weighted count uses pairs $(y,u)$
+with weights $\pi(y)\pi_U(u)$. Given the output $y'$,
+the value $u$ is known. To recover $y$ we need only $y_U$ and
+the remaining positions of $M$. Summing over $y_U$ imposes
+that every tile in $A$ was bad, an event determined by $y_U$
+alone. More explicitly the weight ratio is bounded by
+\[
+         \frac{\pi(y)\pi_U(u)}{\pi(y')}
+            \le \pi_U(y_U)\,
+                \delta^{-\#\{\text{label sites in }M\setminus U\}} .
+\]
+The number of possibilities for the extra labels is bounded
+by the alphabet size to the same exponent, and this exponent
+is at most $C m^d |H|$. Sum over $y'$ with the original
+physical pins, cancel their probability and obtain
+\eqref{Peierls}. The cost is paid only near the end of the
+part of the component being modified.
+
+\subsection{Choosing a cut}
+
+On the event in \eqref{tail} put $A_l$ equal to the component
+in the preceding argument at radius $l$. These components
+are increasing with $l$. A path to outside $B_s(z)$ shows that
+$|A_l|\ge l/D_0$ for all the radii in question, while
+$|A_s|\le(2s+1)^d$. Also
+$|H_l|\le |A_l|-|A_{l-2D_0}|$. There must be a choice of $l$
+with
+\[
+                         C_m |H_l|\le |A_l|.
+\]
+If necessary enlarge $C_m$ to be at least two. Otherwise,
+along the progression of spacing $2D_0$ the sizes would
+grow by a factor at least $(1-1/C_m)^{-1}>1$ each step,
+contradicting the polynomial bound for large $s$.
+This is where fixed-dimensional geometry enters.
+
+At least $n/(4k+1)^d$ tiles of any fixed $A$ of size $n$
+have disjoint determining neighborhoods, by a greedy choice.
+Hence the product probability in \eqref{Peierls} is at most
+$\eps_*^{n/(4k+1)^d}$. There are at most $D_1^{2n}$ choices
+for a connected $A$ of size $n$ through $z$, by a walk around
+a spanning tree. Choose $\eps_*$ so that
+$e D_1^2\eps_*^{1/(4k+1)^d}<1/2$. Summing over $l$ and
+$n\ge s/(2D_0)$ proves \eqref{tail}.
+
+\section{Reading a set using a random region}
+
+For a physical set $K$ let $K_0$ be the tiles meeting it.
+The following deterministic procedure applied to $Y\sim\pi$
+reads only labels on a random set of tiles. Start with $V=K_0$.
+Inspect all tiles within distance two of $V$ by reading
+their determining neighborhoods. Add all bad tiles found
+to $V$, and repeat until $V$ stops changing. This examines
+only labels within $V^{+(2+k)}$. The rule for each next
+query depends only on previous answers, with a fixed order
+for simultaneous choices.
+
+At termination all tiles in $V^{+2}\setminus V$ are good.
+We claim that the queried labels determine $F(Y)_V$.
+For two completions $y,\tilde y$ agreeing on the queried
+labels, their physical spins agree on the good tiles of this
+collar. Paste the spins of $F(\tilde y)$ inside $V$ to those
+of $F(y)$ outside. At any label coordinate in $V$ the new
+value of $G$ is $\tilde y_i=y_i$ by collar agreement. At
+a coordinate just outside $V$ it is also $\tilde y_i=y_i$,
+since all exterior read sites there are in the collar.
+Every more distant coordinate is unchanged. Injectivity of
+$G$ proves the claim. An empty exterior causes no problem,
+as then all labels are known.
+
+First run the procedure for $E$ under the conditioning
+$F(Y)_E=b$. Given its transcript, the unread variables are
+independent with their original laws. This follows from
+adaptivity and the determination of $F(Y)_E$. Let $l$ be
+the minimum tile distance from $I_0$ to $E_0$.
+With conditional probability at least $1-C|I|e^{-cl}$,
+no queried tile is within distance $l/3$ of $I_0$.
+Indeed otherwise a chain of bad tiles with steps of length
+at most two reaches such a neighborhood from within two
+tiles of $E_0$, allowing an additional $2+k$ tiles at the
+near end. Some bad tile $z$ within distance $l/3+2+k$
+of $I_0$ therefore has a component extending outside
+$B_{\lfloor l/8\rfloor}(z)$, while the distance of $z$
+to $E_0$ is at least $l/2$ for large $l$. Use \eqref{tail}
+and sum over at most $C|I|(1+l)^d$ choices. Polynomial
+factors can be absorbed in the decay rate.
+
+Couple to a fresh product sample of labels by
+using its entries for the unread region of the conditional
+sample. Under the product law, the procedure for $I$ stays
+inside distance $l/3$ of $I_0$ except with probability
+$C|I|e^{-cl}$ by the same path bound, starting a bad chain
+within two tiles of $I_0$. On the joint success event the
+two label strings give the same transcript for $I$, hence
+the same physical spins on $I$. This proves \eqref{claim}
+since $l\ge r/m-1$.
+
+For a diagonal Hamiltonian with an arbitrary noncommuting
+change off $I[r]$, possibly with a bath, condition on the
+unchanged classical spins in the outer collar of $I[r]$
+of width $2R+2$. All terms meeting the interior depend on
+those collar spins and the classical interior only. The
+remaining trace gives a positive weight on the collar.
+The interior law is a mixture of ordinary pinned laws.
+Thus \eqref{claim} with an adjusted constant gives the
+claimed response. The one-radius theorem of [E] gives
+the entropy conclusion. This proves Theorem~\ref{static}.
+\hfill$\square$
+
+\section{Product chains with kinetic constraints}
+
+Here an auxiliary dynamics can be much slower than the
+physical dynamics from a bad starting configuration.
+Only its equilibrium spectral gap will be used.
+
+Fix a distinguished facilitating value $0$ of each label.
+Suppose $c_i(y)\in\{0,1\}$ depends only on labels in a fixed
+neighborhood of $i$, excluding $i$. Assume it is increasing
+under the replacement of any other label by $0$.
+Consider the reversible generator
+\[
+       L=\sum_i c_i(P_i-1),\qquad P_i f=\pi_i(f)
+\]
+where $P_i$ refreshes label $i$ independently. Assume
+a common lower bound $g_0>0$ on its gap, using zero gap
+for a reducible chain. The locality requirement on the
+physical representation of a legal transition is
+\begin{equation}\label{legal}
+   c_i(y)=1,\quad y'_{i^c}=y_{i^c}
+       \quad\Longrightarrow\quad
+   F(y')=F(y)\text{ off }i[R_1]
+\end{equation}
+for a fixed $R_1$. There is no such requirement on an
+illegal transition.
+
+\begin{theorem}\label{kcm}
+Under these assumptions Theorem~\ref{static} applies.
+In particular, using a uniformly gapped facilitated product
+chain by this local change of variables to prove a CKG gap
+cannot give a separation in the stated lattice setting.
+\end{theorem}
+
+The hypotheses include monotone bootstrap constraints,
+with arbitrary fixed ranges and inhomogeneous allowed
+neighborhoods. This statement does not cover a comparison by
+nonlocal physical moves, constraints depending on a nonlocal
+decoding, or a representation with many physical configurations
+per label string.
+
+\begin{lemma}[A legal clock]\label{persist}
+In equilibrium the probability that no legal update clock at
+$i$ rings by time $t$ is at most $e^{-c t}$ with a common
+$c>0$. A legal clock counts even if its refresh keeps the
+current value.
+\end{lemma}
+\begin{proof}
+By testing a function of $y_i$ only, $\pi c_i\ge g_0$.
+The positive operator for killing on the first legal clock
+has form
+\[
+   \cE_{\mathrm{kill}}(f)
+        =\sum_{j\ne i}\pi[c_j\Var_j(f)]+\pi[c_i f^2].
+\]
+This dominates both $g_0\Var_\pi f$ and $\pi[c_i f^2]$.
+Writing $m=\pi f$, we have
+\[
+       g_0 m^2\le 2\pi[c_i f^2]+2\Var_\pi f .
+\]
+Consequently the bottom eigenvalue is bounded below by
+$c>0$. By the clock construction the survival probability
+is the matrix element of the killed semigroup between two
+constant unit functions. This gives the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{kcm}]
+Increase the minimum tile scale by a fixed factor so that
+$m$ is much larger than both ranges and the constraint
+radius $R_2$. For a specified tile $B$ take the physical
+annulus $U$ at distances between $m$ and $4m$ from $B$,
+and the whole intervening slab $S$ at distances between
+$2m$ and $3m$, all clipped to the physical sites. If the
+cube is contained within distance $3m$ of $B$, one can
+simply read the full label string in the allowed tile
+neighborhood below.
+
+Start the product chain in stationarity. Run a second
+calculation updating only in $U$, with the same marks and
+initial labels there. To make this calculation independent
+of all exterior values, disable updates whose constraints
+might read off $U$. With $t=c_0m$ for sufficiently small
+fixed $c_0$, the marks at every site of $S$ have the same
+legality in the two calculations up to $t$, except with
+probability $C m^d e^{-c m}$. In fact any difference
+requires a time-ordered path from the outermost or innermost
+constraint strip to $S$. For a specified site the path
+bound is $\sum_{j\ge c_1m}(C_1 t)^j/j!$ with constants
+depending only on the ranges and dimension. Lemma~\ref{persist}
+and a union bound show that except with probability
+$C m^d e^{-c m}$ every site of $S$ has a legal update in
+the second calculation.
+
+Thus for label strings in $U$ of product probability at
+least $1-Cm^d e^{-c m}$, some finite sequence of legal
+transitions there, legal independently of every completion,
+sets all labels of $S$ to zero. To see this last point,
+follow the legal marks in the second calculation replacing
+each outcome by zero. The resulting string always differs
+from the calculated string only by extra zero replacements,
+so every listed move is still legal. This uses exactly
+the monotonicity in the statement. The probability estimate
+is preserved on passing from successful marked histories
+to their initial strings. One can also find a clearing
+sequence by finite search.
+
+Fix such a string. For two arbitrary completions agreeing
+through distance $4m$ from $B$, use the same clearing
+sequence in $U$. The changes of physical spins do not touch
+$B$ by \eqref{legal}. In the two cleared strings all labels
+up to distance $3m$ agree, including the zero slab.
+By irreducibility there is some legal path between the
+cleared strings on the full cube. Project this path to the
+sites at distance greater than $3m$ from $B$, keeping the
+slab zero and the interior fixed. More precisely, omit
+transitions not in this outer set, and perform the others
+in their original order. They cannot read the interior
+across the slab. Any changed argument of their constraints
+in the slab has been replaced by zero, so every retained
+transition remains legal. These moves also miss $B$ on the
+physical side. Finally reverse the clearing sequence in
+the second string, which is legal since the constraint
+does not use the refreshed site. We have connected the two
+original completions without changing any physical spin of
+$B$.
+
+This proves exact determination at that tile from its
+$k$-neighborhood, for instance with $k=6$, on the event
+above. Taking one sufficiently large fixed $m$ gives
+\eqref{good}. The result follows from Theorem~\ref{static}.
+\end{proof}
+
+\paragraph{Relation to prior work.}
+Finitary determination is motivated by the distinction
+between a factor of independent randomness and a finitary
+factor. See J. van den Berg and J. E. Steif,
+\href{https://ir.cwi.nl/pub/4614}{\emph{On the existence and
+non-existence of finitary codings for a class of random
+fields}}, and Y. Spinka,
+\href{https://arxiv.org/abs/1803.10578}{\emph{Finitary codings
+of Markov random fields}}. Here the geometry and all maps
+may vary with the finite sample. The estimate with arbitrary
+pinned sets uses the local forward bijection $G$ and the
+weighted splice count in Section 2. [E] is the repository's
+proof edition \path{open-math-physics/equivalences/gibbs-two-tables-proofs.tex}.
+The transfer to complete MLSI assumes its one-radius theorem.
+This note is an analytical draft.
+\end{document}

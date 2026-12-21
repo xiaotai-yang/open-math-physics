@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Open questions](../README.md#mixing-times-by-model) · [Linked table (PDF)](Mixing-by-model-table.pdf) · [Table & model definitions (PDF)](Mixing-by-model.pdf) · [Community notes](notes/) · [Edit proofs and tables](../CONTRIBUTING.md#publish-research)
 
+[Planar Gibbs equivalence and Heisenberg mixing](planar-gibbs/) connects the six planar criteria with the unfrustrated exchange result. The alternate analytical proof is available for review.
+
 This collection tracks **how worst-case Gibbs-sampler mixing time scales with system size** across concrete 2D and 3D quantum spin models—covering thermal phase transitions, random exchange disorder, and bond dilution.
 
 > [!NOTE]

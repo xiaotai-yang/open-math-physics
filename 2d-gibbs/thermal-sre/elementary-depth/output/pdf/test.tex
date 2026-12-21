@@ -1,0 +1,642 @@
+\section{A finite-window condition for the general square}\label{app:test}
+
+Here is a second approach to the general square. It uses the right
+Gram of the root comparison, so the last thermal filters in
+Theorem~\ref{thm:source} will not be applied. Its extra hypothesis
+is a lower bound on positive eigenvalues of explicit sums of
+local matrices, for a suitable classical choice of input ensemble.
+The test is on polynomial-size windows in $E$, with
+$E=\log(L/\eps)$, and can require very large powers. We do
+\emph{not} know that it always holds. We include the implementation
+because the use of extra spins in the intermediate spectral
+evolutions creates a separate obstacle at this precision.
+
+\subsection{The test}
+Choose constants independent of $L$ as specified below. Use a fine
+cell size $a=\lceil A\log E\rceil$, a coarse size $h=\lceil K_h E\rceil$
+and a spacing $S_*=\lceil E^s\rceil$. For $L<10a$ the tree argument
+already gives polynomial cost and no test is needed. Choose
+reserve sets $D_j$ of $k=\lceil k_*\log E\rceil$ spins each in
+squares of radius $O(\sqrt k)$ centered at a mesh of spacing
+between $S_*$ and $2S_*$. If $L<4S_*$ use one set. For large $E$
+there is always room in the case under consideration. Write
+$\Lambda'$ for the other spins. Delete from $K$ all terms meeting
+the reserve sets to give $K'$.
+
+Use a nested tiling in coarse boxes and fine cells, with each
+length between the designated value and twice that value.
+When $L<4h$ take one coarse box. Omitted sites are simply unused
+locations in this geometry. Let $K_{\rm in}$ keep only the terms of
+$K'$ within individual fine cells. Restore $K'$ in the following
+schedule of boundedly many rounds. First add the missing terms
+internal to coarse boxes, then add the terms crossing their
+boundaries. Use the pair of colors of the coarse box and fine cell
+of the anchor. At each mesh the one-fifth enlargements of equally
+colored boxes are disjoint. All coefficients in a round increase
+linearly from zero to one. Use the rapid-decay gauge
+of~\eqref{eq:flow}.
+
+Let $V_f(t)$ be the right propagator from the start through
+time $t$, restricting every individual real-time evolution to
+distance $\lfloor a/100\rfloor$ from its anchor. If the anchor
+is in a crossing support, its entire term lies in this ball for
+large $E$. Define
+\[
+                  G_f(t)=V_f(t)^\dagger .
+\]
+The measured spins in the following description are only a way
+to specify classical data. Choose a finite ensemble of product
+vectors on $\Lambda'$,
+\[
+       u^z=\bigotimes_i u_i^z,\qquad
+       \sum_z p_z |u^z\rangle\langle u^z|=
+                     e^{-K_{\rm in}}/\tr(e^{-K_{\rm in}}).
+\]
+Here $i$ runs over the nonempty fine cells, and $u_i^z$ need
+not be product within a cell. Require preparations for each
+individual vector of size $\poly(E)$ to vector accuracy $e^{-E^2}$
+on its own sites, allowing arbitrary connectivity within a cell.
+Theorem~\ref{thm:tree} supplies such choices by itself. A favorable
+choice for the spectral requirement is the extra issue.
+
+For a set $I$ of cell indices write
+\begin{align}
+ Q_i^z(G)&=G(\one-|u_i^z\rangle\langle u_i^z|)G^{-1},\nonumber\\
+ H_I^z(G)&=\sum_{i\in I} Q_i^z(G)^\dagger Q_i^z(G) .
+                                                   \label{eq:testparent}
+\end{align}
+Only the cell index of a constraint is restricted to $I$.
+Keep the full support of its operator. Assign to each cell
+one fixed lattice location in the cell. Take $I$ from the
+cell locations in a translated square of side $r$, with periodic
+positions allowed. If $L<2r$ use only the entire lattice for that
+value of $r$. Denote the smallest positive eigenvalue by
+$\Delta_+$, with $+\infty$ for the zero operator.
+
+\begin{theorem}[Sufficient spectral condition]\label{thm:certificate}
+Fix the physical parameters, an input size exponent $p_{\rm in}$
+and a gap exponent $p>0$. There are fixed
+$K_h,A,k_*,d_0,d_1,s$ such that the following suffices for
+$D_\eps(\rho)\le\poly(E)$ at all sufficiently large $E$.
+There is an ensemble as above with cell preparation sizes
+at most $E^{p_{\rm in}}$, for which at both window lengths
+$r=\lceil E^{d_0}\rceil$ and $r=\lceil E^{d_1}\rceil$,
+\begin{equation}\label{eq:gtest}
+                \Delta_+(H_I^z(G_f(t)))\ge E^{-p}
+\end{equation}
+for every window, every $t$ in the schedule and every label of
+positive weight. Constants in the resulting depth bound depend
+only on these fixed data. The condition is sufficient even if
+some labels are omitted from the tests, provided their \emph{final}
+total probability in~\eqref{eq:weightsfull} is at most $\eps/4$.
+\end{theorem}
+
+One can choose the constant $A$ and the coarse constant $K_h$
+independently of the gap and input exponents. For this choice
+the logarithmic cell size is fixed before specifying a sufficiently
+large exponent for the tree preparations. In~\eqref{eq:gtest}
+each operator $Q_i$ acts on $O(\log^2 E)$ spins by exact circuit
+cones. This is an analytic condition, with no polynomial-time
+test or classical search guarantee. A strict margin permits
+a finite time grid because on each round the derivative norm is
+polynomial on the stated windows, and common similarity fixes
+the dimension of the kernel, including for a proper subset $I$.
+
+\subsection{Why a larger comparison can be implemented}
+The full untruncated right propagator would have no finite cones.
+Instead let $V_h$ use the exact first stage, and in the second
+stage restrict the real-time data of each anchor to a ball of
+radius $h/100$, always rounding down. At each round this is
+a product over disjoint enlarged coarse boxes. Put $G_h=V_h^\dagger$
+at the end. Although an individual coarse matrix may have a
+very large condition number, its difference from the fine
+comparison in suitable coordinates is small.
+
+\begin{lemma}\label{lem:bridge2d}
+Choose $K_h$ sufficiently large, then $A$ sufficiently large.
+On $\Lambda'$ one has
+\[
+                         G_h=R\,G_f(t_f),
+\]
+where $t_f$ is the last time. The circuit $R$ consists of
+boundedly many layers of disjoint gates on sets of diameter $O(h)$.
+Every gate $D$ of $R$ satisfies
+\[
+                 \|D-\one\|\le C e^{-c a\log a}.
+\]
+It and its inverse have polynomial-scale blocks at operator
+precision $e^{-E^2}$, using $\poly(E)$ elementary gates and
+$O(\log E)$ returned work spins. The same conclusions for the
+blocks and inverses hold for the interpolation
+$\one+t(D-\one)$, $0\le t\le1$.
+\end{lemma}
+
+\begin{proof}
+Compare the right-ordered circuits by replacing coarse gates by
+fine ones, or equivalently inserting each coarse gate in place
+of its fine counterpart from earlier rounds to later ones.
+Each right ratio is the replacement conjugated by the remaining
+fine suffix. Gates in a single coarse color have disjoint cones
+after that additional $O(a)$ enlargement for large $E$. The
+ratios are therefore separate gates in boundedly many layers.
+Take adjoints to obtain the claimed order for $G_h$.
+As in the proof of Lemma~\ref{lem:thinR}, a replacement ratio
+has generator
+\begin{equation}\label{eq:2dratio}
+            M(t)^{-1}(F_{\rm large}(t)-F_{\rm fine}(t))M(t).
+\end{equation}
+Here $M$ includes the remaining fine suffix and the remaining
+part of the gate being compared in the fine construction.
+It is a fixed number of layers of gates on $O(a)$-diameter
+regions with bounded local overlap in the fine mesh. Each gate
+and inverse has norm at most $e^{C a}$ by the strength along
+fine cell boundaries. Only the gates in the appropriate cone
+of the enlarged coarse box need be retained. Thus the entire
+calculation for one ratio uses a patch of $O(E^2)$ sites.
+
+We justify polynomial block access without expanding all fine
+gate choices coherently. For fixed real $t$ consider one
+real-time evolution $U(v)=e^{-ivJ}$ in $F_{\rm large}$ and a
+single interaction $P$ at its anchor. Work on the patch, with
+$J$ restricted as required. Take $|v|\le T=10\log E$. We give
+the details of a comparison by a unitary circuit $B(v)$ whose
+instantaneous generator is local even when differentiated.
+All supports in the following argument are in site coordinates.
+
+Partition into auxiliary boxes of pitch $\ell=\lfloor c_0a\rfloor$
+and color them with disjoint $5\ell$ enlargements in each color.
+Use a bounded number of colors independent of $c_0$. Assign
+terms of $J$ to boxes. Let $J_j$ denote the partial Hamiltonian
+through color $j$ and $P_B$ the sum newly added in box $B$.
+For a box of that color set $D_B=B[5\ell]$ and
+\[
+      W_B(v)=e^{iv (J_{j-1})_{D_B}}\,
+                       e^{-iv((J_{j-1})_{D_B}+P_B)} ,
+\]
+where the subscript retains terms supported in the indicated set.
+Set $B_0(v)=\one$, $B_j(v)=B_{j-1}(v)\prod_B W_B(v)$ and use
+$B(v)$ for the final circuit. For
+$K_j(v)=i B_j'(v) B_j(v)^\dagger$ the new summand for box $B$ is
+the conjugate by $B_{j-1}$ of
+$e^{iv(J_{j-1})_{D_B}}P_B e^{-iv(J_{j-1})_{D_B}}$.
+If $B_{j-1}=e^{-iv J_{j-1}}$ and the restriction is removed,
+this equals $P_B$.
+
+Consequently $K_j-J_j$ has an explicit expansion in differences
+of these new summands from $P_B$, from every color through $j$.
+Each difference is supported in a fixed multiple of $\ell$ around
+its own box, by the finite circuit cones. Each has norm at most
+$e^{-N a}$ for any required fixed $N$, choosing $A$ sufficiently
+large for the designated $N,c_0$. For $|v|\le\sqrt a$ the bound
+is $e^{-c a\log a}$. Indeed for the real-time restriction use
+finite-range propagation with rate chosen first and then
+$T/\ell$ small. For the shorter times use the factorial estimate
+of Lemma~\ref{lem:lcumob} for a single boundary change, without
+the box expansion. The remaining replacement of $B_{j-1}$
+uses the sum of the previous differences integrated over time
+by unitarity. Induct over the bounded number of colors. The
+polynomial number of sites and polynomial lengths of the time
+intervals are absorbed in the rates, with slack in the first
+choice of $N$.
+Choose $c_0>0$ sufficiently small that the cone of $P$ under
+$B(v)$ has radius below $a/300$. Comparing with the exact and
+then the fine-restricted conjugations shows that
+$B^\dagger P B-\tau_v^{J_{\rm fine}}(P)$ has these same small
+bounds and support in the radius-$a/100$ ball, with the usual
+rounding adjustment.
+
+Writing $U=B Z$ gives $iZ'= B^\dagger(J-K_{\rm last})B Z$.
+The summands in the generator are still localized to a bounded
+number of fine boxes, each with the preceding small norm.
+Conjugating them through $M$ costs at most $e^{C'a}$ by its
+exact cones, which is paid by the choice of $N$. Each conjugated
+summand has a polynomial-scale block. In fact the two terms
+before subtraction are ordinary unitary conjugations of
+bounded local sums. Only a bounded number of the fine gates
+of $M,M^{-1}$ survive around that support and their blocks
+have scales $e^{O(a)}=\poly(E)$ by Section~\ref{sec:square}.
+With $t$ fixed the $v$-dependence of these summands is through
+ordinary exponentials with polynomial generators. Apply
+Lemma~\ref{lem:smallprop} to implement $M^{-1}Z M$ and its
+inverse at polynomial scale. Both are near identity by the
+small generator bounds. Thus
+\[
+           M^{-1}(U^\dagger P U-\tau_v^{J_{\rm fine}}(P))M
+\]
+has polynomial-scale blocks and the same small norm bounds,
+with a reduction in the rates. Indeed insert $U=BZ$ and
+conjugate the middle comparison by only those gates of $M$
+reached by its support. For negative $v$ the reversed evolution
+gives the same bounds.
+
+The contribution of $\sqrt a<|u|\le T$ to~\eqref{eq:2dratio}
+has the additional rapid kernel weight
+$C\exp(-c\exp(\sqrt a))$. For $|u|>T$ the weight
+$C\exp(-c E^{10})$ beats the entire conjugation cost
+$e^{O(E^2)}$ on the patch. Thus the generator in~\eqref{eq:2dratio}
+has norm $C e^{-c a\log a}$. For the blocks, quadrature as in
+Lemma~\ref{lem:thinR} needs polynomial degree, even paying
+$e^{O(E^2)}$ in its error estimate. At the selected real arguments
+use the polynomial-scale implementation just proved. The exact
+generator is analytic in the flow time on an inverse-polynomial
+neighborhood with norm at most $\exp(\poly(E))$, by the exponential
+moment and finite product argument of Lemma~\ref{lem:thinR}.
+A final use of Lemma~\ref{lem:smallprop} proves the assertion
+on the ratio. The cutoff $T$ leaves room, for example, for
+accuracy $e^{-E^3}$ in all inner calls. For the linear
+interpolation use the inverse construction of
+Lemma~\ref{lem:blocks} and the norm bound just proved.
+\end{proof}
+
+\subsection{The global target and its label law}
+Now add the terms meeting all $D_j$ in one last unit interval
+after $K'$. Truncate their real-time data to radius $h/100$
+around each anchor, and denote by $B_j$ the adjoint of the
+resulting right factor at $D_j$. The spacing $S_*$ will be much
+larger than $h$. These gates are disjoint and
+\begin{equation}\label{eq:smallbj}
+       \max(\|B_j\|,\|B_j^{-1}\|)\le e^{C\theta k}.
+\end{equation}
+By the integral of Section~\ref{sec:square} they admit linear
+combinations of polynomially many physical unitary circuits
+on the same neighborhoods to precision $e^{-E^2}$
+with total absolute weight $e^{O(k)}$. There is no work register
+inside these unitary summands.
+
+\begin{lemma}\label{lem:teststate}
+Up to trace distance $e^{-20E}$, the target is the normalized
+mixture with vectors and weights
+\begin{equation}\label{eq:weightsfull}
+  v_{zx}=\left(\prod_j B_j\right)
+             \big((G_h u^z)\otimes |x\rangle\big),\qquad
+  \pi_{zx}=\frac{p_z\|v_{zx}\|^2}{\sum_{z',x'}p_{z'}\|v_{z'x'}\|^2},
+  \qquad \widehat v_{zx}=\frac{v_{zx}}{\|v_{zx}\|}.
+\end{equation}
+Here $x$ ranges over computational words on the reserved spins.
+\end{lemma}
+\begin{proof}
+The full right Gram of~\eqref{eq:flow} is the Gibbs operator.
+The corresponding right Gram for the above restriction uses
+the right factor $V_h\prod_j B_j^\dagger$ and gives exactly
+the law displayed. For the error, the restricted factor differs
+from the exact one only in the final two stages, and we compare
+by right multiplication. At the coarse scale every restricted
+suffix in those stages has bounded depth and costs $e^{Chl}$
+to conjugate an operator on $l$ coarse boxes. Indeed the total
+restored strength is $O(h)$ in each such box and its fixed
+enlargement, by the coarse seam bound and $k=o(h)$ with
+at most a bounded number of reserve sets there. For $|u|\le c_h h$
+apply Lemma~\ref{lem:lcumob} to the difference made by the ball
+restriction, with $s=h$. Take the exponential rate larger than
+this conjugation cost and the connected list count before
+choosing $c_h$. The sum per anchor is bounded by $C e^{-c h}$
+times its strength. If the torus is a single box of side below
+$4h$, the second stage is empty and the last stage uses the
+ordinary single-ball bound, paying $e^{Ck}$ for the suffix.
+For $|u|>c_h h$ the doubly exponential kernel beats even the
+global norm cost $e^{CL^2}$ by increasing $K_h$. Summing the
+anchor strengths and integrating gives a right error $\one+D$
+with $\|D\|\le e^{-25E}$ for $K_h$ sufficiently large. The
+right Grams are therefore related by the congruence $\one+D$.
+Expanding the difference in trace norm and normalizing costs
+at most $C\|D\|$. This proves the claim.
+\end{proof}
+
+\subsection{Two applications of a finite-size test}
+We give a simple estimate for the size of the test windows.
+Let $H=\sum_i H_i$ be a positive sum of constraints, each
+$0\preceq H_i\preceq J_*\one$ supported within distance $l$
+of its index location. The locations are distinct lattice sites.
+Suppose every square of side $r>4l$, with $2r\le L$, gives
+$H_I^2\succeq g H_I$. Summing over translations and dividing
+by $r^2$ gives
+\begin{equation}\label{eq:testknabe}
+                     H^2\succeq
+          \left(g-C J_*(1+l)^3/r\right) H .
+\end{equation}
+Indeed single squares are counted with weight one, while an
+anticommutator of two different constraints has weight in $[0,1]$,
+at least $1-C l/r$ when their supports overlap. For disjoint
+supports the anticommutator is positive. For an overlapping pair
+it is at least $-J_*(H_i+H_j)$, by positivity of $(H_i+H_j)^2$.
+There are at most $C(1+l)^2$ possible overlapping neighbors.
+This proves~\eqref{eq:testknabe}. When the full system is tested,
+no counting argument is needed.
+
+\begin{lemma}\label{lem:globalgaps}
+Subject to~\eqref{eq:gtest}, the global parent in
+\eqref{eq:testparent} has gap at least inverse polynomial in $E$
+along the entire fine path and then along a path appending the
+layers of $R$ from Lemma~\ref{lem:bridge2d}, one at a time with
+their linear interpolations. Moreover, append the reserve sites
+in any computational word and apply any subset of the $B_j$ at
+the end. The resulting state is the unique ground state of a
+parent with inverse-polynomial gap, interaction radius $O(h)$
+and term norms bounded by a polynomial in $E$, uniformly in the
+subset.
+\end{lemma}
+\begin{proof}
+For a fixed label the fine path has uniformly bounded cone
+in units of fine cells. The norms of the $Q_i$ are at most
+$e^{C a}=\poly(E)$ by the gate strength estimate. In the
+additional interpolations the cones have radius $O(h)$,
+and each $Q_i$ changes by at most $\poly(E)e^{-c a\log a}$
+in operator norm from the endpoint of the fine path. Indeed
+only a bounded number of weak large gates and their inverses
+are encountered at one cone. These estimates also hold for
+the change in each $H_i=Q_i^\dagger Q_i$ with an adjusted
+polynomial. On any fixed polynomial-size window the change
+in the sum is smaller than every fixed inverse power for
+large $E$. The joint kernel dimension for any index set
+is the dimension of the corresponding untransformed joint
+kernel by common similarity. Hence the positive gap of that
+window is at least $E^{-p}/2$ by eigenvalue perturbation.
+Use~\eqref{eq:testknabe} with $r=\lceil E^{d_0}\rceil$,
+choosing $d_0$ sufficiently large relative to the norm and gap
+exponents. This proves the first part.
+
+Add single-site constraints fixing the reserve word, using
+each site's own location. The other index locations can be
+chosen at nonreserved sites of their cells. At the endpoint
+all these added constraints act on independent systems,
+and the new window gap is at least $\min(1,E^{-p}/2)$.
+For a window of side $\lceil E^{d_1}\rceil$ and
+$S_*$ sufficiently larger, at most one $B_j$ meets the
+union of its constraint supports. This holds also when the
+window is replaced by the whole of a smaller torus.
+Conjugate the $Q_i$ and the single-site zero tests in that
+window by the same matrix $B$ (that $B_j$ if present and
+selected, identity otherwise). For any family $Q_i$ with
+kernel $D$ and gap $g$ for its sum of squares,
+\[
+ \sum_i\|B Q_i B^{-1}v\|^2
+     \ge\frac{g}{\|B^{-1}\|^2}\dist(B^{-1}v,D)^2
+     \ge \frac{g}{\kappa(B)^2}\dist(v,BD)^2.
+\]
+The window thus has an inverse-polynomial gap and polynomial
+norm bound per term by~\eqref{eq:smallbj}, with exponents
+that can now depend on $k_*$. Choose $d_1$ large enough for
+\eqref{eq:testknabe} with these exponents. This proves the
+second assertion, since common similarity fixes the full kernel
+to the required line.
+\end{proof}
+
+\subsection{The unitary path before filling the reserve sets}
+\begin{lemma}\label{lem:prework}
+For each tested $z$ there is a unitary $U_z$ on $\Lambda'$
+mapping the all-zero input to within $e^{-50E}$ in vector norm
+up to phase of $G_h u^z/\|G_h u^z\|$. It is a product of a
+bounded number of layers of disjoint gates on patches of
+diameter $\poly(E)$. Each gate has an implementation with
+polynomially many elementary gates to operator error $e^{-60E}$
+on the subspace of $O(\log E)$ blank work spins, including
+the returned work. The polynomial degrees and work coefficient
+can be chosen independently of $k_*,d_1,s$.
+\end{lemma}
+\begin{proof}
+Apply the spectral continuation integral of
+Lemma~\ref{lem:compileweak} to the first part of
+Lemma~\ref{lem:globalgaps}. All local terms of the parent and
+their first derivatives have polynomial norms and
+polynomial-scale blocks. For the fine gates differentiate
+their propagators at the current time and use the bounded
+number of gates surviving in $Q_i$ and the local integral for
+the generator. In the large layers the matrices are linear
+interpolants, whose inverses and derivatives have polynomial-scale
+blocks by Lemmas~\ref{lem:blocks} and~\ref{lem:bridge2d}.
+For the product input constraints use the preparations in the
+hypothesis and a phase on the cell zero word. Approximate
+preparations are sufficient because an error $\xi$ on the
+vector gives error at most $2\xi$ in its projector. All
+these local integral and inverse formulas have polynomial
+analytic bounds on complex disks of inverse-polynomial radius
+on each round. For the fine propagators this follows from
+the integrated strength $O(a)$ on the small complex disks
+as in Lemma~\ref{lem:thinR}. For the larger gates the
+linear interpolation has bounded inverse even on a fixed
+complex neighborhood.
+
+The global derivative norm is at most $L^2\poly(E)$.
+Take $\chi=\poly(E)$ large enough to make the integrated
+spectral error below $e^{-80E}$, using $L\le e^E$ and the
+inverse-polynomial gap. Cut the real-time integral at
+$T=\poly(E)$ with the same error bound, using the Gaussian
+tail. The generator is a sum of integrals of conjugates of
+local derivatives. At all $|v|\le T$ each such conjugation
+can be restricted to a ball of polynomial radius to error
+$e^{-90E}$. For details, if each interaction has radius $l$
+and norm bound $J_*$ as in~\eqref{eq:testknabe}, the ordered
+commutator bound for propagation over distance $d$ has a
+polynomial prefactor for polynomial supports and time, times
+\[
+              \exp\!\left(C J_*(1+l)^2 |v|-c d/(1+l)\right).
+\]
+This follows by counting the $O((1+l)^2)$ possible next
+indices in each interaction path and weighting each step
+by a constant exponential. A boundary Duhamel comparison
+adds at most a polynomial or a lattice-volume factor, either
+of which can be absorbed by increasing the polynomial radius.
+
+After this restriction the flow generator is itself a sum of
+terms of polynomial norm and range with polynomially many
+terms incident on each site. Use the coloring and ratio
+argument of Lemma~\ref{lem:globalU} with a further polynomial
+radius. The preceding bound at duration one gives the
+additional estimate, and a constant number of colors suffices
+on boxes of the new radius. This gives the unitary $U_z$ in
+the statement, including the product-state preparation layer.
+Allocate per-term errors $e^{-80E}$ or smaller, which suffice
+after summation. For the first layer the ideal unitaries may
+be taken within $O(e^{-E^2})$ of the given preparation circuits
+by a two-dimensional output rotation.
+
+For implementing a single patch, the generator now uses
+only polynomial-size restricted Hamiltonians. All norms,
+times and local analytic bounds are polynomial. Apply moment
+quadrature, Lemma~\ref{lem:real} and the implementation
+of the spectral evolution in Lemma~\ref{lem:cutprepare}.
+The access to the local data just checked uses bounded
+nesting of Lemma~\ref{lem:blocks}. Hence $O(\log E)$
+temporary sites suffice, and $e^{-E^2}$ errors at the inputs
+of the routines more than suffice for the requested precision.
+Since all locality and norm estimates up to this point use
+only the unfilled system, the work coefficient and the patch
+diameter bounds are independent of the later choices.
+\end{proof}
+
+\subsection{Releasing the borrowed spins}
+Fix $k_*$ sufficiently large to supply all the work used in
+Lemma~\ref{lem:prework}. Then choose $d_1$ in
+Lemma~\ref{lem:globalgaps}, and finally $s$ sufficiently
+large for the clearances below. We record the two details of
+the release, namely working with an input which no longer has
+any blank sites, and controlling a full product of changes at
+the correct probabilities.
+
+\begin{lemma}\label{lem:conditionedcluster}
+Write $\psi$ for the normalized unfilled state of
+Lemma~\ref{lem:prework} before its circuit approximation,
+tensored with a specified computational word on the reserves.
+For any subset $P$ let $\psi_P$ be the normalization of
+$\prod_{i\in P}B_i\psi$. Fix $j\notin P$. On a patch about $D_j$
+large enough to contain the forward cone under $U_z$ of the
+backward cone of the physical support of $B_j$, the two reduced
+densities of $\psi$ and $\psi_P$ have trace distance below
+$e^{-60E}$.
+\end{lemma}
+\begin{proof}
+The patch has polynomial radius independent of $s$.
+For each intermediate subset, Lemma~\ref{lem:globalgaps}
+gives a unique ground state, gap $\Delta\ge1/\poly(E)$,
+term norm at most $\poly(E)$ and range $O(h)$. Exponential
+clustering for gapped ground states~\cite{LR} gives covariance
+at most $e^{-80E}$ times the two operator norms between the
+patch and the support of any $B_i$, $i\ne j$, taking $s$
+large enough. In detail, the finite-range propagation estimate
+used above has spatial rate $c/(1+h)$ and time exponent
+$\poly(E)$. In the usual Gaussian frequency proof one may
+take the real-time cutoff $T$ a sufficiently large multiple of
+$E/\Delta$ and the Gaussian $e^{-\Delta t^2/(2T)}$.
+Positive and negative frequencies at distance at least $\Delta$
+are separated to error $O(e^{-\Delta T/2})$ by convolution of
+the frequency step function with the corresponding Gaussian.
+The spectral errors in their ground-state matrix elements cost
+at most this factor times the two norms by Cauchy--Schwarz.
+In the commutator integral the tail beyond $T$ has this same
+decay. The factor $1/t$ at zero is harmless by retaining the
+linear-time prefactor of the propagation estimate for disjoint
+supports. The remaining cost is at most a polynomial times
+$\exp(\poly(E) T-cS_* /(1+h))$. The support cardinalities
+and all indicated polynomial exponents can be fixed independently
+of $s$.
+
+The change in the expectation of a patch contraction $O$ on
+adding one more $B_i$ equals the covariance of $O$ and
+$B_i^\dagger B_i$ divided by the latter's expectation.
+Thus~\eqref{eq:smallbj} costs only a polynomial factor. Telescope
+over at most $L^2$ additions to prove the assertion by duality.
+\end{proof}
+
+\begin{lemma}\label{lem:phasecone}
+For a fixed $\psi$ and $j$ as above there is a unitary circuit
+$W_j$ supported in a polynomial-radius patch about $D_j$,
+using no spins outside the patch and no initial blank registers,
+such that
+\[
+             \inf_{|\alpha|=1}\|W_j\psi-\alpha\psi_{\{j\}}\|
+                                      \le e^{-35E}.
+\]
+It uses only $\poly(E)$ elementary gates.
+\end{lemma}
+\begin{proof}
+First work with the ideal vector $\psi_0$ given by $U_z$ on
+the data and the specified word on the reserves. Write
+$B_j\simeq\sum_l c_l V_l$ by~\eqref{eq:smallbj} and
+Section~\ref{sec:square}. Every $V_l$ is an elementary circuit
+inside a common region $P_j$ of radius $O(h)$, including the
+reserve $D_j$. Its gates can be routed entirely within that
+region, enlarged by a constant factor if necessary. Take
+$J$ to be the union of the backward cone of $P_j$ under $U_z$
+and $D_j$, with identity on the reserves implicit in $U_z$.
+On conjugating back by $U_z$, all $V_l$ act only on $J$.
+On the input product word in $J$ the normalized sum has
+coefficient mass at most $\poly(E)$ by~\eqref{eq:smallbj}.
+Use the phase proof of Theorem~\ref{thm:phase} on this
+input region with the other spins as spectators. We describe
+how its phases are implemented in the physical frame.
+
+Denote by $\Pi_J$ the projector fixing the entire initial word
+on $J$, tensored with identity elsewhere. For any of the
+$V_l$ or any partial word in its gate path from identity,
+the phase about the corresponding vector on $J$ becomes
+the phase of the projection
+\[
+                        V\, U_z\Pi_J U_z^\dagger V^\dagger .
+\]
+Here $V$ is the indicated physical word. For the intermediate
+vector lemma take the path from $V_l$ to identity and on to
+$V_{l'}$ by splitting individual physical gates into three
+roots. Conjugating this path by $U_z$ does not change the
+distance of a step from identity in operator norm. Thus the
+overlap bound still holds, and all recursively constructed
+phases are compositions and conjugations of just the displayed
+phases. A starting summand can be created by applying its
+own $V_l$. The number of physical calls is polynomial.
+Although the full-space projections have large rank,
+they act in the input frame as the rank-one phases of the
+theorem tensored with identity on the same spectators.
+
+The middle projection uses only the forward cone of $J$.
+Implement its truncated circuit of gates of $U_z$ with
+$D_j$ as the reusable work register, shifting its known
+word to zero and back. Call the ideal restricted unitary $U'$
+and the actual physical implementation $\widetilde U$.
+They agree to $e^{-55E}$ on the range of $\Pi_J$ because
+this range fixes the work word, and the implementations
+of Lemma~\ref{lem:prework} work on arbitrary data. Therefore
+\[
+     \|\widetilde U\Pi_J\widetilde U^\dagger-
+                      U'\Pi_J U'^\dagger\|
+                 \le2\|(\widetilde U-U')\Pi_J\|\le2e^{-55E}.
+\]
+This is a bound on the entire space. In particular it remains
+valid when the actual reserve spins at a phase call are entangled
+with the other data. Implement the phase on $\Pi_J$ itself by
+the zero-word construction and permutations of single-site letters.
+This proves the claimed circuit bound on $\psi_0$, with
+polynomial losses in the errors. Finally $\|\psi-\psi_0\|$
+up to phase is below $e^{-50E}$. The normalized image changes
+by at most twice this error times $\kappa(B_j)$, proving the
+claim. Make the spacing larger than the support of these
+constructions, including any swap routes.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:certificate}]
+At fixed $z,x$ use Lemma~\ref{lem:prework} to prepare the
+unfilled state, borrowing work sequentially within each reserve
+neighborhood. More explicitly assign a patch gate to the nearest
+reserve. The gate and a route to its assigned sites lie within
+$O(S_*)$ of that reserve. A fixed coloring of these enlarged
+neighborhoods suffices, with polynomially many gates in one
+neighborhood executed in sequence at each original layer.
+All swaps are reversed. If only one reserve is used the whole
+system has polynomial size. The ideal patch gates preserve
+the work word. Thus errors telescope on the blank subspace
+even with repeated use. Fill the reserved sites with the chosen
+computational word. Up to $e^{-40E}$ in vector distance this
+prepares $\psi$.
+
+Use all the $W_j$ from Lemma~\ref{lem:phasecone} on disjoint
+patches. For any previous subset $P$ the overlap in modulus
+between $W_j\psi_P$ and $\psi_{P\cup\{j\}}$ is
+\[
+       \frac{|\langle\psi_P,W_j^\dagger B_j\psi_P\rangle|}
+        {\langle\psi_P,B_j^\dagger B_j\psi_P\rangle^{1/2}} .
+\]
+Both expectations are local to the patch in
+Lemma~\ref{lem:conditionedcluster}. That lemma also applies to
+any constant enlargement needed for the swap routes. The ratio
+therefore differs from its value at the empty subset by at most
+$\poly(E)e^{-60E}$, by~\eqref{eq:smallbj}. The resulting vector
+error up to phase is at most $e^{-25E}$. In arbitrary order
+telescope the \emph{unitary} errors against the exactly normalized
+intermediate vectors $\psi_P$. This costs at most $L^2e^{-25E}$.
+In particular we never multiply an initial approximation error by
+the condition number of the whole product of nonunitary filters.
+
+The final vector is within this error plus the initial circuit
+error of $\widehat v_{zx}$ up to phase. Average with the
+probabilities~\eqref{eq:weightsfull}, renormalizing after any
+allowed exclusions. The omitted probability bounds the
+corresponding trace distance. Lemma~\ref{lem:teststate} proves
+the assertion with room in the error budget. All chosen
+neighborhoods have polynomial diameter and there is only
+polynomial overhead for routing inside them. The unitaries
+therefore meet the gate and depth conventions of the question.
+\end{proof}
+
+The spectral assumption concerns a specially chosen ensemble.
+The example in Section~\ref{sec:example} explains why a basis
+independent argument concerning every branch would be too strong.
+The criterion leaves open whether a suitable resolution exists
+for the general Gibbs family.

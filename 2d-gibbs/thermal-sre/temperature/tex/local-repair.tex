@@ -1,0 +1,643 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Exact correction of local errors in a thermal ensemble}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Exact identities at unbounded volume}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Exact correction of local errors\\[4pt]in a thermal ensemble\par}
+\medskip
+\noindent
+A finite accuracy on each local gate typically leaves a
+global error growing with the size of the lattice.
+We show that a sufficiently precise approximation to
+an ensemble of an invertible circuit density can instead
+be repaired exactly by additional weak gates. Each new
+gate and its inverse have short unitary block descriptions
+for the starting density of the Gibbs construction. The
+measurement used in the argument is only a positive
+matrix decomposition. There is no physical measurement,
+and the repaired ensemble need not follow the original
+individual rays.
+
+\section{Statement}
+We use fixed spin dimension $q$ on a finite square or
+square torus. Let $M\ge2$ be a patch parameter,
+independent of the side of the full lattice. A local
+list will mean a product of matrices, in specified
+order, on supports of diameter at most $M^a$.
+There are at most $M^a$ factors incident on a site.
+Here $a$ is fixed. We may increase fixed powers
+of $M$ at specified steps. A fixed number of layers
+of disjoint gates is a special case. All systems
+in the identities are finite.
+
+For an invertible circuit $G$ write $\Omega=G G^\dagg$,
+with scalars absorbed in the classical weights. Assume
+$G$ has a bounded number of layers of disjoint local
+gates with both log norms bounded above by $M^a$,
+including log inverse norms. For each sufficiently
+large fixed $p$, assume each such gate has an invertible
+approximant, with both forward and inverse errors
+at most $e^{-M^p}$. The approximant and its
+\emph{exact inverse} have unitary blocks of log scale
+at most $M^a$, increasing $a$ once independently of
+$p$, with size and work polynomial in $M$ for each
+fixed $p$. We also allow subregions inside the
+ordinary boundary of the square, with the same
+gate bounds. A unitary block at scale $\alpha$
+has zero-work matrix element $X/\alpha$ for the
+matrix $X$ it describes.
+
+\begin{theorem}[Local correction]\label{thm:repair}
+Suppose
+\begin{equation}\label{eq:rays}
+       \Omega=\sum_z c_z|v_z\rangle\langle v_z|,
+         \qquad c_z\ge0,\qquad
+                       |\widetilde v_z\rangle=D_z|v_z\rangle ,
+\end{equation}
+where $D_z$ is a local list, possibly different for
+each label, of matrices within $e^{-M^p}$ of
+identity in operator norm. The number of elements
+of each list can depend on the whole lattice.
+For a prescribed large fixed $b_0$, take $p$
+sufficiently large depending only on $a,b_0$ and
+the fixed circuit and lattice bounds. For all
+sufficiently large $M$ there is an exact positive
+resolution of $\Omega$ by rays
+\[
+                   H_\ell|\widetilde v_z\rangle .
+\]
+Each $H_\ell$ is a bounded number of layers of
+invertible gates of diameter $\poly(M)$,
+each with norm and inverse norm distance from
+identity at most $e^{-M^{b_0}}$. Each gate admits
+an exact block at scale at most $1+e^{-M^{b_0}}$,
+as does its exact inverse. Their differences from
+identity admit exact blocks at scale $e^{-M^{b_0}}$.
+Block size and workspace are polynomial in $M$.
+The constants and precision threshold do not
+depend on the volume, the probabilities, or
+the choice of labels.
+\end{theorem}
+The $D_z$ need not themselves have any short
+descriptions. A common scalar in $v_z$ or
+$\widetilde v_z$ can be retained separately.
+The hypothesis is a local multiplicative statement,
+stronger than agreement of the reduced states on
+small squares.
+
+\subsection{Application to thermal comparisons}
+For the initial density of the project use
+$G=V_s^\dagg S_{\rm cells}$, where $S_{\rm cells}$
+is the product of isolated cell roots and $V_s$
+is the restricted right comparison of~\cite{C}.
+This is the actual starting Gram since the
+optional last unitary on the input cancels.
+Its fixed-level products have the stated support
+and incidence bounds at $M\ge s$. A group of
+crossing terms on one box uses the time-ordered
+form of the rapid generator with restricted
+Hamiltonians of polynomial size and strength
+in $s$. There are polynomially many nonempty
+intervals at a box, even if empty slots are kept
+in a much larger global schedule. Indeed every
+nonzero varied anchor belongs to a finite
+neighborhood, the other coefficients being
+fixed during a local interval. An idle time gap
+can be ignored with the new values used in
+the next interval. The construction of
+\cite{J}, Theorem 1, gives precisely the stated
+block hypothesis for these gates and the cell
+roots. Its log scale has a polynomial bound
+independent of the power chosen for the
+accuracy. This independence will be used to
+choose $p$ last.
+
+\section{Two positive decompositions}
+\subsection{A product neighborhood on the inputs of maps}
+Use normalized Choi vectors $|A\rangle$ of matrices,
+with $\langle A|B\rangle=\tr A^\dagg B/q$ on
+one site. Thus for the map $X\mapsto A X A^\dagg$
+the Choi matrix is $|A\rangle\langle A|$. Choose
+a Hilbert--Schmidt orthonormal basis
+$\one,P_1,\ldots,P_l$ of one-site unitary matrices,
+$l=q^2-1$, for this convention, for example the
+shift and clock basis. For $0<t<1/2$ put
+\begin{equation}\label{eq:noise}
+ \mathcal E_t(X)=
+    \frac{X+t^2\sum_{j=1}^l P_j X P_j^\dagg/(l+1)}
+                       {1+t^2 l/(l+1)} .
+\end{equation}
+It is unital and completely positive. Write
+$\tau=J(\mathcal E_t)$ for its normalized Choi
+matrix, which is diagonal in the indicated basis.
+The ratio of the largest to smallest eigenvalue
+is $(l+1)/t^2$.
+
+\begin{lemma}\label{lem:small}
+There is a constant $c_q>0$ independent of $t$
+such that every
+$\sqrt\tau(\one+X)\sqrt\tau$ with $X$ Hermitian
+and $\|X\|\le c_q$ is the Choi matrix of a
+positive sum of operations
+\[
+                       Z\longmapsto C Z C^\dagg,\qquad
+             C=\one+t\sum_{j=1}^l z_j P_j,\quad
+                              \sum_j|z_j|^2\le1 .
+\]
+\end{lemma}
+\begin{proof}
+In these coordinates remove the positive scalar
+and the congruence by $\operatorname{diag}(1,t,\dots,t)$.
+The central matrix is now
+$\operatorname{diag}(1,1/(l+1),\ldots,1/(l+1))$,
+which is the mean of $(1,z)(1,z)^\dagg$
+for $z$ uniform on the complex unit ball in
+$l$ dimensions, viewed as a column. It is
+interior to their generated convex cone.
+Indeed any real supporting functional vanishing
+there gives a nonnegative Hermitian quadratic
+polynomial in $z$ with zero integral on that ball.
+It vanishes identically, forcing all coefficients
+to be zero. The cone is closed since the
+generating set is compact with first diagonal
+entry one. The perturbation after undoing the
+congruence has norm at most $\|X\|$. This proves
+the assertion with a fixed radius and finite sums
+by convexity.
+\end{proof}
+
+\subsection{Local products arbitrarily close to the identity}
+Here each site has a fixed dimension $Q$, later $q^2$.
+Let
+\[
+          W=\prod_{j\in I}(\one+B_j)
+\]
+in an arbitrary order. Each support has at most
+$r$ sites. The graph joining factors whose supports
+intersect has maximum degree at most $d$, where we
+take $d\ge2$. For a fixed $0<c_0<1$ we want a
+positive decomposition of $WW^\dagg$ into tensor
+products of $\one+X_i$ with $\|X_i\|\le c_0$,
+$X_i$ Hermitian on one site.
+
+\begin{lemma}\label{lem:expansion}
+Such a decomposition exists if
+\begin{equation}\label{eq:threshold}
+                  \sup_j\|B_j\|\le d^{-1}e^{-C r}
+\end{equation}
+for a constant $C$ depending only on $Q,c_0$.
+\end{lemma}
+\begin{proof}
+We include the argument because the changes may
+overlap and the order need not commute. Expand
+both products and group by the union of the
+indices used on the left and right. The contribution
+of a nonempty connected set $P$ of indices is
+\[
+      Y_P=\sum_{A,B\subset P:\ A\cup B=P}
+                 B_A B_B^\dagg,\qquad
+           B_A=\prod_{j\in A} B_j
+                     \quad\text{in the inherited order}.
+\]
+This is Hermitian by interchange of $A,B$, and
+its norm is at most $(3\delta)^{|P|}$ for
+$\delta=\sup_j\|B_j\|\le1$. Different components
+of a chosen union have disjoint support, so
+the full expansion is the sum of products of
+$Y_P$ over collections of pairwise disjoint
+nonadjacent components. Include the empty
+collection.
+
+Use the positive expansion of~\cite{G}, Section 6.2.
+We give its scalar bound here. Put
+$\lambda=c_1/d$ with $c_1$ a small numerical
+constant. On any allowed index subset $F$
+let $Z_F$ denote the sum over compatible
+collections of activities $-\lambda^{|P|}$.
+Then $Z_F>0$ and, for $i\in F$,
+\[
+              Z_F\ge(1-1/(2d))Z_{F\setminus i}.
+\]
+Separate the component containing $i$ if one
+is present, and proceed by induction on $|F|$.
+There are at most $(4d)^{j-1}$ connected sets
+of size $j$ containing $i$ by a rooted plane
+tree count. Removing such a set and its neighbors
+costs at most $(1-1/(2d))^{-(d+1)j}\le e^{3j}$
+in the ratio by the induction hypothesis. Use
+$\sum_{j\ge1}(4d)^{j-1} e^{3j}\lambda^j
+\le1/(2d)$. Now expand each $Y_P$ as
+\[
+       \lambda^{|P|}(\one+\lambda^{-|P|}Y_P)
+                               -\lambda^{|P|}\one .
+\]
+The scalar coefficient for a chosen retained
+collection is its product of the $\lambda^{|P|}$
+times the positive $Z$ on the remaining allowed
+indices.
+
+For one retained component put $n_P$ equal
+to the number of its sites, at most $r|P|$.
+The expansion of Hermitian matrices in product
+involutions from~\cite{F}, Eq.~(2), has coefficient
+sum at most $(2Q^2)^{n_P}$ times the operator norm.
+By~\eqref{eq:threshold} choose $C$ so that the
+sum for $\lambda^{-|P|}Y_P$ is at most
+$c_0^{n_P}$. For a product $\bigotimes_j P_j$
+of these involutions take uniform independent
+signs reweighted by $1\pm\prod_j s_j$ and
+average $\bigotimes_j(\one+c_0 s_j P_j)$.
+This gives $\one\pm c_0^{n_P}\bigotimes_j P_j$.
+A convex combination of such expressions and
+identity realizes the retained factor.
+Different retained components act on disjoint
+sites, completing the proof.
+\end{proof}
+
+\section{Proof of local correction}
+For $B$ invertible put
+$\mathcal A_B(X)=B X B^\dagg$. We use also
+the notation $\mathcal E=\bigotimes_i\mathcal E_t$.
+The composition of completely positive maps
+$\mathcal A_L\mathcal E\mathcal A_R$ has normalized
+Choi matrix
+\[
+     (L\otimes R^{\mathsf T})
+                      \tau^{\otimes n}
+     (L\otimes R^{\mathsf T})^\dagg
+\]
+on $n$ sites, grouped by physical site and input
+copy. This follows by applying the two matrices
+to the Kraus vectors. It is important that the
+right matrix in the first factor is transposed.
+
+\begin{proof}[Proof of Theorem~\ref{thm:repair}]
+Use an invertible approximation $\widetilde G$
+as in the statement, gate by gate with target
+$e^{-M^p}$. Define on the input space
+\[
+             A=\widetilde G^{-1}G,\qquad
+             D'_z=\widetilde G^{-1} D_z\widetilde G.
+\]
+All of $A,A^{-1},D'_z,(D'_z)^{-1}$ are products
+of local changes of norm distance from identity
+at most $e^{-M^p+M^{a'}}$, with both support
+sizes and incidence counts bounded by $M^{a'}$
+for a fixed $a'$ independent of $p$.
+Here and throughout we increase $a'$ for
+fixed numerical factors. To see this for
+$D'_z$, conjugate each change separately.
+Only the gates in its bounded-layer cone are
+needed. The number of such gates is polynomial
+in $M$ and each costs at most $e^{M^a}$ in
+norm in either direction, after a fixed
+increase of $a$. A site of an enlarged support
+was within a polynomial radius of the original
+change, so its incidence count is polynomial
+as well. For $A$ replace gates one at a time,
+writing the product discrepancy as the product
+of individual ratios transported by the common
+prefix or suffix. Each conjugation again sees
+only a bounded-layer cone of the original or
+approximating circuit. Inversion reverses
+the list. This reasoning does not bound
+a ratio by the condition number of the
+complete lattice.
+
+For each $z$ consider the map
+\begin{equation}\label{eq:repair}
+              \mathcal M_z=
+          \mathcal A_A\ \mathcal E\
+                       \mathcal A_{A^{-1}(D'_z)^{-1}} .
+\end{equation}
+There is a simple identity before any choice
+of Kraus vectors:
+\begin{equation}\label{eq:global}
+ \sum_z c_z\,\mathcal M_z
+   \left(\mathcal A_{\widetilde G^{-1}}
+            (|\widetilde v_z\rangle\langle\widetilde v_z|)\right)
+                                      = A A^\dagg .
+\end{equation}
+In fact $A^{-1}(D'_z)^{-1}\widetilde G^{-1}
+|\widetilde v_z\rangle=G^{-1}|v_z\rangle$.
+The resulting sum of inputs to $\mathcal E$
+is exactly identity by~\eqref{eq:rays}. Hence
+\eqref{eq:global} follows by unitality. The
+individual maps $\mathcal M_z$ need not preserve
+trace. Their classical weights will be normalized
+only after applying their individual matrices.
+
+For $T=\tau^{\otimes n}$, conjugate the Choi
+matrix of~\eqref{eq:repair} on both sides by
+$T^{-1/2}$. The result is $WW^\dagg$ with
+\[
+       W=T^{-1/2}
+               \big(A\otimes (A^{-1}(D'_z)^{-1})^{\mathsf T}\big)
+                                                             T^{1/2}.
+\]
+This conjugation is applied \emph{separately}
+to each factor of the preceding local lists.
+If $t=e^{-M^b}$, it costs at most
+$(\sqrt{l+1}/t)^{M^{a'}}$ per factor.
+Consequently the new factors differ from
+identity by at most
+\[
+                 \exp[-M^p+M^{a'}+C M^{a'+b}] .
+\]
+Their overlap degree is still polynomial.
+Choose $p>a'+b+3$ and apply
+Lemma~\ref{lem:expansion} to the doubled
+sites with $c_0<\min(c_q,1)$. Undo the
+congruence by $\sqrt T$ and use
+Lemma~\ref{lem:small} on each site. We obtain
+a positive Kraus representation of $\mathcal M_z$
+in which every Kraus matrix after a scalar is a
+tensor product $C=\bigotimes_i C_i$ with
+\[
+          \|C_i-\one\|\le\sqrt l\, t,\qquad
+          \|C_i^{-1}-\one\|\le 2\sqrt l\,t .
+\]
+There is no factor involving the number of
+sites or the prior probability of $z$ in this
+inequality.
+
+Apply $\mathcal A_{\widetilde G}$ to~\eqref{eq:global}.
+This is an exact positive resolution of $\Omega$
+with the required form, using
+\begin{equation}\label{eq:H}
+                        H=\widetilde G C\widetilde G^{-1}.
+\end{equation}
+A useful distinction is that $\widetilde G$
+and its inverse occur in a similarity only.
+They do not have to prepare a normalized
+state from a postselected amplitude.
+
+For the circuit claim, tile the lattice into
+squares of side a large fixed multiple of
+the gate radius of $\widetilde G$, using the
+whole system when smaller. Group~\eqref{eq:H}
+by those squares. The factors
+$\widetilde G C_X\widetilde G^{-1}$
+for $C_X=\bigotimes_{i\in X}C_i$ commute and
+their enlarged supports can be colored in a
+bounded number of layers. The factors outside
+the cone of $X$ cancel exactly. Blocks for
+either of the two changes $C_X^{\pm1}-\one$
+have scale at most $C_q |X|t$ by telescoping
+over the individual factors, since the product
+of their norms is at most $e^{C_q|X|t}$.
+The matrices on individual sites have exact
+bounded-size completions. For the similarity,
+compose the blocks of just the gates in the
+cone and their exact inverses. This multiplies
+the change scale by at most $e^{M^{a''}}$ for
+a fixed power $a''$ independent of $p$.
+Take $b>\max(a'',b_0)+2$ before fixing $p$.
+We obtain blocks of the two changes at scale
+$e^{-M^{b_0}}$, and adding the identity gives
+the stated near-unit scales. All products
+and sums have polynomial size after controls
+and routing, and the fixed approximant
+in~\eqref{eq:H} is used with its own inverse.
+This proves all the assertions.
+\end{proof}
+
+\section{Consequences for the elementary cost}
+\subsection{Finite accuracy at the original gates}
+Consider a fixed number of layers of disjoint
+invertible gates from known product inputs
+as in the initial ensemble of~\cite{I}. All
+log norms and log inverse norms are bounded
+by a fixed polynomial in $M$, and all diameters
+are polynomial in $M$. A sufficient hypothesis
+for~\eqref{eq:rays} is approximation of
+\emph{each gate} to operator error $e^{-M^{p'}}$
+for a sufficiently large fixed $p'$. The
+approximating gate may be any invertible
+on the same region. Indeed the output ratio
+is a product of individual changes transported
+through the bounded number of later layers.
+Only a polynomial number of gates occur in
+each affected cone. The log cost of transporting
+one discrepancy is polynomial in $M$ with
+power independent of $p'$. The resulting
+radius and incidence bounds for the changes
+are polynomial in $M$. Choose $p'$ after
+those powers and the repair threshold.
+Scalars of the ideal operations may be
+kept separately. The hypothesis pertains
+to the total map of a gate on that region,
+including any chosen unitary extension.
+
+In particular an entire layer of sufficiently
+tiny corrections of otherwise arbitrary circuit
+complexity can be \emph{deleted} in the approximating
+rays. Theorem~\ref{thm:repair} then supplies
+a different exact positive resolution with
+efficient weak correction blocks. It is enough
+to bound the forward cones of that layer,
+rather than the support sizes of every earlier
+operation. For example this applies to the
+tolerance corrections in the positive expansions
+of~\cite{I}, Section 5, with the following
+parameter adjustment.
+\begin{enumerate}
+\item The corrections to the good disk factors
+are already after the original disk restoration.
+Their support and their remaining cones are
+$O(m)$, with inverse costs at most
+$\exp(\poly(m))$. The corrections to the
+good corridor factors are after the corridor
+isometries and the large joint-source operations.
+The remaining pocket, disk and other ordinary
+layers have diameter $O(m)$, bounded overlap,
+and the same kind of norm bound.
+\item The powers in the two log costs just
+described are independent of the prescribed
+tolerances $\zeta_1,\zeta_2$. Changing those
+tolerances changes the diameter of the earlier
+exceptional groups. It does not change the
+isolated sector Hamiltonians, the physical
+column norm estimates or the original disk
+and pocket dimensions. Thus the deletion
+criterion on both output lists can be imposed
+by taking $\zeta_i=e^{-m^{h_i}}$ with large
+fixed $h_i$.
+\item Increase the second separation of~\cite{I}
+to $m^{h_1+3}$ and request corridor relative
+error at most $m^{-3h_1-20}$ in Proposition 2
+there. The diameter of a first group remains
+smaller than the second separation. The new
+joint groups still have polynomial diameter
+in $m$, and one can enlarge the fixed two-copy
+radius and the later precision powers. The
+first discrepancy still needs only the fixed
+separation inequality there. The power for the
+first test fields is unchanged.
+\end{enumerate}
+For this particular use take the parameter
+$M=m$ in Theorem~\ref{thm:repair}. Count the
+local cones of the two deleted layers and their
+later gates only. The conclusion replaces
+their arbitrary output corrections in the
+ensemble, even on an unbounded lattice. It
+does not make the other fixed gates efficient.
+
+\subsection{An input criterion with one prescribed precision}
+Here is one useful target for further work.
+Let $\Delta=1+\beta J$, $E=\log(2L/\eps)$ and
+$m=\exp(O(\Delta^4))$ be the mesh from~\cite{I}.
+Use~\eqref{eq:rays} for $G=V_s^\dagg S_{\rm cells}$
+with $M=m$. Require only the following additional
+hypothesis, in addition to the scheduling inputs
+of Section 1 of~\cite{L}:
+\begin{quote}
+For large lattices there are approximate rays
+$\widetilde v_z$ obtained by unitary circuits
+of depth polynomial in $m$, satisfying the
+local error hypothesis of Theorem~\ref{thm:repair}
+for one sufficiently high fixed power. All sizes
+of the local errors and their incidences use fixed
+powers specified before the requested precision.
+\end{quote}
+This does not require a uniform approximation
+in trace distance to the full lattice. In
+particular no power of $\eps$ or $L$ enters
+the required accuracy of a local change.
+
+\begin{corollary}\label{cor:large}
+Under this input, the elementary bound of
+$\exp(O(\Delta^4))E$ follows in the regime
+$L\ge m^C E$ for sufficiently large fixed $C$.
+For the remaining sizes with $E\le\sqrt L$,
+it suffices in addition to have an ensemble for
+the actual finite Gibbs state on each of those
+sizes at trace error $\exp[-C'(1+b)L^2]$ and
+depth polynomial in $m$. Here $b=\beta J$ and
+$C'$ is a sufficiently large numerical constant
+depending on the fixed local dimension.
+\end{corollary}
+\begin{proof}
+Use the repair theorem to start with the stated
+unitary circuits followed by a bounded number
+of layers of extremely weak gates with short
+blocks and short inverse blocks. In the
+notation of~\cite{T}, Section 6, the new fixed
+radius, initial depth and block costs are
+polynomial in $m$. At a subset of a fixed
+weak layer, the rows $q_i$ are obtained by
+conjugation of the product constraints by
+the actual circuit and the preceding weak
+gates. The ordinary unitary gates and their
+inverses have exact scale one. Every row
+cone meets only polynomially many weak
+gates, each having both scale bounds
+$1+e^{-m^{b_0}}$, so the product of all
+row block scales is bounded by two.
+Its norm deviation from the row with just
+the unitaries is bounded by a polynomial
+in $m$ times $e^{-m^{b_0}}$. The same local
+counts give a vanishing commutator row sum.
+There is no hidden requirement to synthesize
+a generic unitary completion on a row. The
+available blocks of the whole row, with their
+ordinary inverse circuits, give the contraction
+test directly by selecting the return flags
+as in~\cite{T}, Section 6.3.
+
+The later comparison charges
+$m^{O(1)}e^{-c s\log s}$ still vanish since
+$\log m=O(\Delta^4)$ and $s=e^{B\Delta}$.
+The marker spacing and area overhead for
+temporary work are polynomial in $m$ as
+before. In the large-$E$ schedule every
+fixed computation, including a controlled
+use with one enable bit, is now elementary
+at polynomial cost in $m$. The repeated
+linear schedule of~\cite{T} consequently
+costs $\poly(m)E$ without the final
+arbitrary synthesis multiplier. In the
+smaller-$E$ polynomial part of the proof
+use those same row blocks and polynomial
+inverse and product costs. The assumption
+$L\ge m^C E$ allows both spatial schedules.
+For the complementary sizes,
+$L<m^C E$ and $E\le\sqrt L$ imply $L<m^{2C}$.
+Apply Corollary 3 of~\cite{F} to the additional
+finite-system input. It gives even an exact
+ensemble at polynomial cost in $m$.
+\end{proof}
+
+\key{Status of the criterion.}
+The polynomial-depth hypothesis on the approximate
+rays has not been obtained for the general case.
+The previous construction uses unspecified joint
+vectors and isometries on exponentially large
+regions. The local correction theorem removes
+the need to implement very small arbitrary
+changes and avoids infinite accuracy requirements
+on the other local data. It does not furnish
+the first efficient approximation to those
+joint vectors and isometries. The bound of
+Corollary~\ref{cor:large} must therefore be
+distinguished from the current bound in~\cite{I}.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{C} Companion manuscript, \emph{Uniform temperature
+scales in geometric thermal comparison} (2026).
+\bibitem{J} Companion manuscript, \emph{An invertible approximation
+with exact blocks in both directions} (2026).
+\bibitem{G} Project manuscript, \emph{Reducing the square problem
+to a single corridor}, Section 6.2 (2026).
+\bibitem{F} Companion manuscript, \emph{Exact ensemble repair
+on the original spins} (2026).
+\bibitem{I} Companion manuscript, \emph{Reducing the temperature
+prefactors for two-dimensional Gibbs states} (2026).
+\bibitem{L} Companion manuscript, \emph{Temperature accounting
+for the logarithmic-depth argument}, Section 1 (2026).
+\bibitem{T} Companion manuscript, \emph{An explicit temperature
+prefactor for the logarithmic-depth construction},
+Section 6 (2026).
+\end{thebibliography}
+\end{document}

@@ -4,7 +4,15 @@
 
 **Unreviewed analytical draft.** This argument uses estimates in the earlier [noncommuting manuscript](../noncommuting/). Neither the inputs nor this deduction have been independently verified or checked in Lean. OpenAI Codex assisted in developing and writing the argument.
 
-## Claim
+**December 18, 2026 continuation.** The [new draft](punctures/) proposes three layers of gate diameter $C[\log(L/\varepsilon)]^D$ at global trace error $\varepsilon$ on the original spins. It uses a punctured grid and an estimate uniform in the earlier measurement outcomes. The [qubit calculation](punctures/quantum-history-obstruction.pdf) refutes the general quantum-history conjecture. The three-layer proof bypasses that conjecture. These new arguments are unreviewed.
+
+## From gate diameter to nearest-neighbor depth
+
+The [punctured-grid argument](punctures/) studies three layers of arbitrary block unitaries. [Elementary depth](elementary-depth/) and [logarithmic depth](logarithmic-depth/) address the cost of realizing circuits on the original spins. The [temperature study](temperature/) separates the fixed-temperature and uniform estimates.
+
+The [December 21 draft](nearest-neighbor/) proposes a conditional bound of $O(\log L/\log\log L)$ at fixed temperature and fixed global error. It requires a finite thermal decomposition and a weighted expansion of local changes. The [earlier lower-bound draft](logarithmic-depth/output/pdf/lower.pdf) treats a worst-case family. Both arguments await independent review.
+
+## Claim of the original draft
 
 Fix the site dimension, interaction range, local strength bound and positive finite inverse temperature on the square torus. The Hamiltonian can vary with the side length $L$. No commutation, spectral gap, correlation decay or mixing assumption is imposed.
 
@@ -25,7 +33,7 @@ For an even number $k$ of tiles per side, $8\le k\le L^{1/4}$, the proof bounds 
 
 The [extended draft](radius/) gives ordinary product estimates for a common mixed ensemble at polylogarithmic separation and conditional information estimates across a full physical band of subpolynomial width. The [companion note](history/) bounds binary tests along a sequence of channels with quantum records. The original Corollary 20 above is unchanged.
 
-The missing step is [equation (*) for an edge of the retained grid](radius/radius.pdf#page=152). It must hold after tracing out face spins. [Conjecture 102](radius/openquestion.tex) would imply this step. The smaller gate radii in [Theorem 103](radius/gates.tex) and [Theorem 104](radius/secondmesh.tex) are conditional on that conjecture.
+The missing step in that earlier route is [equation (*) for an edge of the retained grid](radius/radius.pdf#page=152). It must hold after tracing out face spins. [Conjecture 102](radius/openquestion.tex) would imply this step. The smaller gate radii in [Theorem 103](radius/gates.tex) and [Theorem 104](radius/secondmesh.tex) are conditional on that conjecture.
 
 ## Rebuilding
 

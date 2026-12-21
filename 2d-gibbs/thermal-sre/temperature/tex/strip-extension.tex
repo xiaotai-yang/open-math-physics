@@ -1,0 +1,546 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Completing a strip with short endpoint gaps}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Entropy and matching at two precisions}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Completing a strip with short endpoint gaps\par}
+\medskip
+\noindent
+A cut with long sides and a few narrow ends can have
+a small total Markov error. A separate difficulty is the
+cost of matching two trial marginals. Correcting them by
+a common positive majorant on the entire cut can multiply
+the error at an endpoint by the length of a side. Here
+we keep additional physical spins behind the long parts
+of the cut. Completing this extra strip before recovery
+gives an entropy comparison with separate short and long
+costs. The argument is finite dimensional and works with
+noncommuting interactions.
+
+\section{A completion bound}
+Write $d_A$ for the dimension of a system $A$,
+$t(X,Y)=\|X-Y\|_1/2$ for trace distance, and
+$\mathcal P(H)=\log\tr e^{-H}$. Use natural logarithms.
+Split a finite system into $U,J,V$. Write $A=UJ$ and
+$C=JV$. Hamiltonians $K_A,K_C$ have the indicated
+supports and can both meet $J$. In particular, terms
+supported inside $J$ can be assigned to either operator.
+For a state $\sigma$ on $UJV$ write $\sigma_B$ for its
+marginal on $B$.
+
+Suppose the following form of the Markov entropy
+inequality holds for \emph{consistent} pairs $X_A,Y_C$:
+\begin{align}
+ \mathcal P(K_A+K_C)
+ &\ge S(X)+S(Y)-S(X_J) \nonumber\\[-2pt]
+ &\hspace{10mm}-\tr K_A X-\tr K_C Y-\eta
+             \qquad (X_J=Y_J).                     \label{eq:match}
+\end{align}
+This is the variational bound of Nishikawa and
+Kuwahara~\cite{NK}, Proposition S23. In the local
+application below $\eta$ can be estimated using the actual
+crossing distances, including short clearances. We do
+not assume that every such pair has a joint extension.
+
+Let $T\subset V$ be an extra strip and $M=JT$.
+Write $T=T_g T_b$, where $T_b$ consists of missing
+pieces at the ends. Use $S_0\subset M$ for a somewhat
+larger set including $T_b$, and $F=M\setminus S_0$.
+These letters do not impose a particular geometry.
+For $S_0$ define $\mathbb E_{S_0}$ to be normalized
+partial trace over $S_0$ followed by reinserting identities.
+Let $\tau$ be a faithful density on $C$ such that
+\begin{equation}\label{eq:tau}
+  \|\log\tau+K_C+c\one\|\le\gamma,\qquad
+   \|\log\tau_M-\mathbb E_{S_0}\log\tau_M\|\le a,\qquad
+                 \|\log\tau_M\|\le G .
+\end{equation}
+Here $c$ is scalar. The channel
+\[
+      \mathcal R(D)=\tau^{1/2}
+         (\tau_M^{-1/2}D\tau_M^{-1/2}\otimes\one_{C\setminus M})
+                     \tau^{1/2}
+\]
+is trace preserving and sends $\tau_M$ to $\tau$. Assume
+\begin{equation}\label{eq:isom}
+       \sup_{D\text{ a density on }M}
+                 t\big((\mathcal R D)_J,D_J\big)\le\kappa .
+\end{equation}
+We explain below why the large clearance required in
+this estimate is on the completed strip. The width of
+$J$ at a narrow end may be much smaller.
+
+\begin{theorem}[Completion]\label{thm:completion}
+Let $\sigma$ be any state on $UJV$. Suppose $X_A$ has
+an extension on $A T_g$ whose marginal $D$ on $J T_g$
+satisfies
+\begin{equation}\label{eq:extra}
+       t(D,\sigma_{J T_g})\le d,\qquad
+                        t(D_F,\sigma_F)\le e,\qquad 0\le e\le d\le1 .
+\end{equation}
+It suffices to have a density $D$ with $D_J=X_J$
+and these two estimates. Define
+\[
+  g=1+\log d_J+\|W_A\|+\|W_C\|,\qquad
+       K_A=H_U+W_A,\qquad K_C=H_V+W_C,
+\]
+where $H_U,H_V$ miss $J$. Under~\eqref{eq:match}--\eqref{eq:isom},
+\begin{align}
+   \mathcal P(K_A+K_C)
+    &\ge S(X)-\tr K_A X
+       + S(\sigma_C)-S(\sigma_J)-\tr K_C\sigma_C
+                                                   \nonumber\\
+    &\quad -\eta-2\gamma-C_0(g\kappa+\sqrt\kappa)
+            -C_0\big[(1+\log d_{S_0}+a)d^{1/4}
+               +(1+\log d_M+G)\sqrt e\big] .        \label{eq:completed}
+\end{align}
+Here and below $C_0$ can be a numerical constant.
+No norm of the Hamiltonian in $U$ enters the additional
+cost. No operation on $T_b$ has to be included among the
+constraints that define $X$.
+\end{theorem}
+
+\begin{proof}
+By Uhlmann's theorem, extend $D$ to a density $D'$ on
+$M$ with
+\[
+        t(D',\sigma_M)\le\min(1,\sqrt{2d}) .
+\]
+In fact one can purify $\sigma_M$, then purify $D$
+on the same enlarged space using $T_b$ and the purifying
+system. The trace distance bound follows from the
+fidelity bound $1-d$. Tracing the purifying system
+leaves $D'$ and does not change the specified marginal
+$D$. In particular its error on $F$ is still at most $e$.
+We will use $D'$ only in a trial state on $C$.
+
+Set $Y=\mathcal R D'$. Relative entropy decreases under
+the channel and also under the original partial trace.
+Consequently
+\begin{align}
+ S(Y)-\tr K_C Y
+     &\ge c-D_{\rm rel}(D'\Vert\tau_M)-\gamma,\nonumber\\
+ S(\sigma_C)-\tr K_C\sigma_C
+     &\le c-D_{\rm rel}(\sigma_M\Vert\tau_M)+\gamma.   \label{eq:opposite}
+\end{align}
+Here $D_{\rm rel}$ denotes quantum relative entropy.
+The two inequalities point in opposite directions.
+In particular we need no comparison of the Gibbs
+pressures before and after tracing through a narrow end.
+Writing $S(M)=S(F)+S(S_0\mid F)$ gives
+\begin{equation}\label{eq:split}
+ |S(D')-S(\sigma_M)|
+   \le C_0(1+\log d_{S_0}) d^{1/4}
+                 +C_0(1+\log d_M)\sqrt e .
+\end{equation}
+We used conditional entropy continuity with the
+dimension of the first register. One proof for an
+error $t$ adds the two positive parts of the difference
+to the respective smaller states to make a common
+majorant of trace $1+t$. After normalization, bounding
+the entropy of mixing by the binary entropy gives
+$2t\log d_{S_0}+2(1+t)\HH(t/(1+t))$.
+This also proves the unconditional case. The log term
+obeys
+\[
+  \left|\tr(D'-\sigma_M)\log\tau_M\right|
+                           \le 2a\sqrt{2d}+2G e
+\]
+by taking the difference from $\mathbb E_{S_0}$
+and testing the average on $F$. This proves the
+required comparison in~\eqref{eq:opposite}. The
+same entropy argument on $J$, with near part
+$S_0\cap J$, bounds the difference of $S(X_J)$
+and $S(\sigma_J)$ by the right side of~\eqref{eq:split}.
+
+Finally $t(Y_J,X_J)\le\kappa$ by~\eqref{eq:isom}.
+To use~\eqref{eq:match}, set $r=t(Y_J,X_J)$ and
+$N=X_J+(Y_J-X_J)_+=Y_J+(X_J-Y_J)_+$.
+Add $(N-X_J)$ tensored with the Gibbs state of $H_U$
+to $X$, and $(N-Y_J)$ tensored with the Gibbs state
+of $H_V$ to $Y$. Divide both by $1+r$. On the
+first side the free entropy of $X$ is at most
+$\mathcal P(H_U)+\log d_J+\|W_A\|$ by subadditivity,
+whereas the normalized added part has value at
+least $\mathcal P(H_U)-\|W_A\|$ if $r>0$.
+Use concavity and the same argument on the other
+side. The overlap entropy increases by at most
+$r\log d_J+\HH(r/(1+r))$. Thus this final repair
+costs at most $C_0(g\kappa+\sqrt\kappa)$, as in
+the earlier comparison~\cite{V}. Combining the
+estimates proves~\eqref{eq:completed}.
+\end{proof}
+
+\section{The reference used only on the inner side}
+Suppose $K_C$ consists of ordinary local terms with
+incident norm at most $b$ and range bounded independently
+of size. It may have deletions. Embed its support in
+a square of side $m$ with fixed site dimension $q$,
+padding with independent spins. Put $\Delta=1+b$,
+$s=\lceil e^{B\Delta}\rceil$. We use
+\begin{equation}\label{eq:margin}
+ s^2\le m,\qquad \log m\le s^{1/3},\qquad
+      \dist(J,C\setminus M)\ge C_*s .
+\end{equation}
+In applications $m$ has logarithm polynomial in $\Delta$
+and $C_*$ is a sufficiently large numerical multiple.
+The margin in~\eqref{eq:margin} is permitted to go
+straight through $T_b$. In particular no tapering is
+needed for the recovery itself.
+
+\begin{lemma}\label{lem:reference}
+Using the local comparison and polar estimates
+of~\cite{W,T} for ordinary interactions, for each
+fixed $p$ one can arrange
+\begin{equation}\label{eq:refpars}
+   \gamma+\kappa\le m^{-p},\qquad
+    G\le C\Delta m^2,\qquad
+    a\le C\Delta s^2 |S_0|.
+\end{equation}
+These bounds use no measurement and no external
+field in the construction of $\tau$.
+\end{lemma}
+\begin{proof}
+Take $\tau=L L^\dagg/\tr L L^\dagg$, with the
+regular approximation of cell side $s$ on $C$.
+For clarity, the needed estimates are the following.
+The amplitude is a product of a bounded depth left
+unitary, the product of isolated cell Gibbs roots,
+and a bounded depth right invertible. The gates
+have diameters $O(s)$, with log norms and log
+inverse norms bounded above by $C\Delta s$ on
+the right. There are a bounded number per cell
+in a bounded neighborhood. Relative to the full
+root, $L=Z e^{-K_C/2}(\one+E_0)$, with $Z$ unitary
+and errors in operator norm $m^{-p-10}$, by
+Section 3.1 of~\cite{T}. The accuracy there
+comes from $m^{O(1)}e^{-c s\log s}$ after the
+needed boundary conjugations. Order comparison
+for the right error and the bound
+$2\|Z-\one\|\|K_C\|$ on the left give the first
+estimate of~\eqref{eq:tau}, with $c=\mathcal P(K_C)$.
+This also bounds $G$ by order and partial trace.
+
+For the operation that traces out $C\setminus M$,
+the isometry of the recovery is the polar isometry
+in Appendix B.3 of~\cite{W}, with the input polar
+unitary removed. More explicitly, for Kraus matrices
+$K_j$ of that trace, it is
+\[
+      \sum_j\sqrt\tau K_j^\dagg\tau_M^{-1/2}
+                            \otimes |j\rangle .
+\]
+The two polar estimates there, with the ordinary
+temperature constants in Section 3.3 of~\cite{T},
+bound its distance from an isometry acting identically
+on $J$ by $C m^{O(1)}e^{-c s/\Delta}$.
+Indeed apply the individual site estimate at
+a fixed fraction of the clearance to each site
+of $J$, average the intertwining relation over site
+unitaries and take the polar isometry on the remaining
+factors. The last operation costs at most twice
+the error. This proves~\eqref{eq:isom} with room
+for every fixed power under~\eqref{eq:margin}.
+All idle spins can be assigned to cells throughout.
+The only input from the polar argument is the
+single-square estimate with an ordinary isolated
+Hamiltonian and the distant partial trace.
+
+For a unitary $P$ supported on $S_0$,
+\[
+        \|L^{-1} P L\|,\ \|L^{-1}P^\dagg L\|
+                              \le e^{C\Delta s^2 |S_0|}.
+\]
+Commute $P$ through the left circuit, then count
+the isolated cells in its support and the gates
+in its right cone. At most $C|S_0|$ cells occur,
+each of norm cost at most $e^{C\Delta s^2}$.
+This proves the order comparison of $P\tau P^\dagg$
+with $\tau$ in both directions, with twice the
+exponent. Apply partial trace to $M$, use operator
+monotonicity of the logarithm and then average
+over $P$. This proves the bound on $a$. The
+use of a regular reference avoids a condition
+number estimate on the full Gibbs state.
+\end{proof}
+
+\subsection{Choice of the errors}
+In particular suppose the number of sites in $S_0$
+is at most a fixed polynomial in $s$, $g$ is at most
+a fixed polynomial in $m$, and $\eta\le s^{-d_0}$.
+Then the last line in~\eqref{eq:completed} is
+$O(s^{-d_0})$ if $d\le s^{-d_1}$ and $e\le m^{-d_2}$
+with sufficiently large fixed $d_1,d_2,p$.
+The exponent $d_1$ need not pay for $\log m/\log s$.
+This explains why changing an endpoint distance
+can matter even if one has a separate global
+Markov inequality for the original cut.
+
+\section{Several separate fields}
+We give the version of the constrained transfer
+that produces the extra marginal $D$ in
+Theorem~\ref{thm:completion}. Keep the notation
+$A=UJ$, $C=JV$. Use two operators $K_A^\pm$
+and the same $K_C$, imposing~\eqref{eq:match}
+with the plus sign. Take $\sigma$ to be the
+Gibbs density of $K_A^-+K_C$.
+
+Let the disjoint registers $B_i\subset A$ contain
+a partition $J_i\subset B_i$ of $J$.
+For each $i$ adjoin a register $F_i$ to $A$,
+with $T_{g,i}\subset F_i$ forming a partition
+of $T_g$. Use $\mathcal F=\prod_i F_i$ in system
+notation. In particular these extra spins can
+include physical parts of $V$ in the trial state.
+Assume
+\begin{equation}\label{eq:dual}
+ \mathcal P(K_A^+-\textstyle\sum_i P_i)
+       \ \ge\ \mathcal P(K_A^--\textstyle\sum_i P_i)-\eta_0
+\end{equation}
+on $A\mathcal F$ for all separate Hermitians $P_i$
+on $B_i F_i$. The Hamiltonians on $A$ have identity
+extensions.
+
+Use a state $\omega$ of $A\mathcal F y h$, with
+$y,h=(h_i)_i$ classical and
+$\omega_{A T_g}=\sigma_{A T_g}$. For each $y,h$ choose
+a purification $\psi_i^{y h}$ of $\omega^{y h}_{B_iF_i}$
+with purifying register $N_i$. For $R_i=J_i T_{g,i}$
+and $R_i^f=R_i\cap F$ let
+\[
+  d_i(R)=\av_{y,h}
+  \big\|\psi^{y h}_{i,R N_i}
+         -\psi^{y h}_{i,R}\otimes\psi^{y h}_{i,N_i}\big\|_1 ,
+                   \qquad R=R_i,\ R_i^f .
+\]
+These numbers are invariant under isometries of $N_i$.
+Set $d=\min(1,\sum_i d_i(R_i))$,
+$e=\min(1,\sum_i d_i(R_i^f))$. As usual write
+$\mathcal F_{-i},h_{-i}$ for all entries but $i$.
+Define the information cost
+\begin{align}
+  \mathcal I={}& I(U:y\mid J)_\omega \nonumber\\
+     &+\sum_i I\big((A\setminus B_i)\mathcal F_{-i} h_{-i}
+                               :F_i h_i\mid B_i y\big)_\omega .
+                                                      \label{eq:icost}
+\end{align}
+
+\begin{theorem}[Transfer]\label{thm:transfer}
+Under these hypotheses and~\eqref{eq:tau}--\eqref{eq:isom},
+\begin{align}
+ \mathcal P(K_A^++K_C)
+    &\ge \mathcal P(K_A^-+K_C)-\eta_0-\mathcal I
+          -\eta-2\gamma-C_0(g\kappa+\sqrt\kappa)\nonumber\\
+    &\qquad - C_0\big[(1+\log d_{S_0}+a)d^{1/4}
+                           +(1+\log d_M+G)\sqrt e\big]. \label{eq:main}
+\end{align}
+The signs can have arbitrarily different external
+terms on $U$. The estimates on the classical labels
+are only in mean under the minus state.
+\end{theorem}
+
+\begin{proof}
+For each $y,h$, maximize $S-\tr K_A^+$ on $A\mathcal F$
+with the separate marginals $\omega^{yh}_{B_i F_i}$
+fixed. Call the optimizer $\xi^{yh}$, keeping the
+same probabilities of $y,h$ as in $\omega$. Then
+\begin{equation}\label{eq:optimizer}
+ S(A\mathcal F\mid y h)_\xi-\tr K_A^+\xi_A
+  \ge S(A\mathcal F\mid y h)_\omega
+                        -\tr K_A^-\sigma_A-\eta_0.
+\end{equation}
+For each outcome the maximum at fixed marginals is
+the infimum of the pressure with fields less the
+pairing with those marginals. Indeed the function
+of the constraints is concave and upper semicontinuous
+by compactness. Separation of its hypograph gives
+the formula, with the underlying unconstrained
+maximum given by the Gibbs variational principle.
+Take the infimum in~\eqref{eq:dual} and use
+$\omega^{yh}$ as a minus trial. This argument also
+covers singular marginals.
+
+Put $X=\xi_A$, $D=\xi_{J T_g}$. Every extension
+of a fixed marginal is obtained by a channel on
+its purification. Therefore at each outcome the
+joint marginal on the $R_i$ is close to the product
+of its separate marginals, in trace norm at most
+the sum of the individual defects. To see this,
+detach the first $R_i$ by applying such a channel
+and tracing the unused registers. Then detach the
+second in the remaining marginal and continue.
+Both $\xi$ and $\omega$ have the same product
+comparison. The identical calculation for $R_i^f$
+gives
+\[
+  \av_{y,h} t(\xi^{yh}_{J T_g},\omega^{yh}_{J T_g})\le d,
+      \qquad
+  \av_{y,h} t(\xi^{yh}_{F},\omega^{yh}_{F})\le e .
+\]
+This proves~\eqref{eq:extra} and also the same
+bounds after retaining just $y$ as a record.
+
+For clarity we give the accounting of the two
+records. Strong subadditivity and the constraints give
+\begin{align*}
+ S(\mathcal F\mid A y h)_\xi
+       &\le\sum_i S(F_i\mid B_i y h)_\omega,\\
+ I(A:h\mid y)_\xi
+       &\ge\sum_i I(B_i:h_i\mid y h_{<i})_\omega.
+\end{align*}
+Here use any one fixed order of the indices.
+The difference of the first right side and
+$S(\mathcal F\mid A y h)_\omega$ is the sum of
+$I(F_i:(A\setminus B_i)\mathcal F_{<i}\mid B_i y h)_\omega$.
+The difference of $I(A:h\mid y)_\omega$ and the
+second right side is the sum of
+$I(h_i:A\setminus B_i\mid B_i y h_{<i})_\omega$.
+Together these differences cost at most the sum
+in~\eqref{eq:icost}. For each $i$, in the $i$th
+term of that sum first bring $h_{<i}$ into the
+conditioner by the chain rule. Next expose $h_i$
+and then bring $h_{>i}$ into the conditioner.
+Dropping unused registers on the reference side
+gives the two stated costs.
+Applying this to~\eqref{eq:optimizer} gives the
+desired comparison of $S(A\mid y)-\tr K_A$
+up to $\eta_0$ and the sum in~\eqref{eq:icost}.
+
+To forget $y$ use $I(A:y)_\xi\ge I(J:y)_\xi$.
+The latter differs from $I(J:y)_\omega$ by at most
+\[
+ C_0\big[(1+\log d_{S_0})\sqrt d+(1+\log d_M)\sqrt e\big].
+\]
+For both the entropy and the conditional entropy
+given $y$, split $J$ into its intersection with $F$
+and its near part, as in~\eqref{eq:split}, and use
+concavity of the square root. In the trial state
+$I(A:y)_\omega-I(J:y)_\omega=I(U:y\mid J)_\omega$.
+This gives a lower bound on $S(X)-\tr K_A^+X$ by
+$S(\sigma_A)-\tr K_A^-\sigma_A$ with exactly the
+announced errors. Apply Theorem~\ref{thm:completion}
+and use $S(\sigma_A)+S(\sigma_C)-S(\sigma_J)
+\ge S(\sigma)$. This proves~\eqref{eq:main}.
+\end{proof}
+
+\subsection{Bounded fields suffice}
+There is a useful quantitative variation when only
+fields with a norm bound are available. Suppose
+\eqref{eq:dual} holds for $\|P_i\|\le H$ with $H>0$.
+In the preceding proof maximize instead
+\[
+    S(\xi^{yh})-\tr K_A^+\xi^{yh}
+       -H\sum_i\|\xi^{yh}_{B_i F_i}
+                               -\omega^{yh}_{B_i F_i}\|_1 .
+\]
+Finite-dimensional minimax gives this penalized value
+as the same dual infimum with bounded fields, using
+duality of trace and operator norms. It is at least
+the minus trial value less $\eta_0$. The sum of norm
+discrepancies in the maximizer is at most
+\[
+   \theta=\frac{\log d_{A\mathcal F}+
+                      \|K_A^+\|+\|K_A^-\|+\eta_0}{H}.
+\]
+This holds separately for every outcome. By Uhlmann
+and trace distance, each use of the extension of a
+single marginal in the detachment argument can be
+replaced by the exact marginal at cost $C\sqrt\theta$,
+including the change of the detached local factor.
+The two conditional entropy inequalities for $F_i,h_i$
+use continuity on $F_i$ and on $B_i$ respectively.
+For $n$ fields and $\theta\le1$ this increases their
+total cost by at most $C n(1+\log d_{A\mathcal F})\sqrt\theta$.
+In particular there is no count of the possible
+values of $h_i$. Use $d+C n\sqrt\theta$ and
+$e+C n\sqrt\theta$, capped at one, in~\eqref{eq:main}.
+For polynomial volumes and Hamiltonian norms in $m$,
+a sufficiently large fixed power of $m$ as field
+norm makes all additional errors arbitrarily small
+inverse powers of $m$.
+
+\section{Role in the preparation problem}
+Consider a square ring with separated arcs. Its
+total length can be of order $m$, while a polynomial
+in $s$ bounds the number of ends. The overlap $J$
+can narrow at a vacancy. On its inner side retain
+a strip of width $C_*s$ along every long arc,
+omitting its pieces near the ends. These retained
+pieces are $T_g$, and they are constrained together
+with the corresponding parts of $J$. The omitted
+part of the strip is $T_b$. For example, caps of
+length $O(s^2)$ at each end cost polynomially many
+sites in $s$. In the comparison $K_C$ includes all
+the interior interactions and those up to the
+outer edge of $J$, with vacancies implemented by
+omitting terms. All earlier changes to the
+Hamiltonian can be on the $U$ side.
+
+The proof uses a large complete strip only for
+the unfiltered inner reference. The error of
+matching marginals on the original overlap includes
+the endpoint errors. The final step which pays
+for the whole boundary has a different error,
+the one for recovery through the complete strip.
+The argument would fail if one knew only low
+trace error on the original overlap and had no
+extended marginal $D$. It also requires the
+information and privacy estimates of
+Section 3, and the separate-field pressure
+comparison. Those are distinct inputs to this
+local estimate.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{NK} H. Nishikawa and T. Kuwahara,
+\href{https://arxiv.org/abs/2612.29166}{Quantum Thermal States Are
+Globally Markov at Any Temperature}, Theorem S4
+and Proposition S23 (2026).
+\bibitem{V} Project draft, \emph{An entropy comparison for
+polylogarithmic depth in two dimensions}, Section 2 (2026).
+\bibitem{W} Project draft, \emph{A puncture argument for polylogarithmic
+gate diameter in two-dimensional Gibbs states}, Appendix B (2026).
+\bibitem{T} Companion draft, \emph{An explicit temperature prefactor
+for the logarithmic-depth construction}, Section 3 (2026).
+\end{thebibliography}
+\end{document}

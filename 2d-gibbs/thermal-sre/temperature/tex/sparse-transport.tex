@@ -1,0 +1,463 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Moving a change of a Gram matrix to a small set of inputs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Transport to few input sites}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\qp}{\mathcal{S}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ker}{\operatorname{ker}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Moving a change of a Gram matrix\\[4pt]to a small set of inputs\par}
+\medskip
+\noindent
+We compare the boundary Gram matrices of two circuits of weak
+invertible gates. Their difference can be reproduced by changing
+the input density on a sum of small sets, with a strong penalty
+for the number of changed sites. The proof eliminates one
+interior site at a time and stops a term as soon as this
+penalty can be paid. A radial count is important in two
+dimensions. It controls long thin paths even when the
+available amount of mixing on each input site is tiny.
+
+\section{A finite calculation}
+
+Use spins of fixed dimension $q$ on a square lattice. Work
+on a square of side at most $C X$, with $X$ a sufficiently
+large integer and $C$ fixed. Distances are in the maximum
+metric. The core $D$ is a square of side at most $2X$.
+The interior $I$ contains the $X$-neighborhood of $D$.
+All other sites in the calculation are the open input $O$.
+No restriction is imposed on the entanglement of $O$
+with a reference.
+
+Write $F=G^\dagg G$ and $F_-=G_-^\dagg G_-$.
+The list $G_-$ is obtained by omitting some gates of
+$G$ with centers in $D$. A gate with length $u$
+has support within distance $C u$ of its center.
+Assume the following bounds, also after taking sublists.
+\begin{enumerate}
+\item There are at most $X^4$ gates. Each is $\one+Z$.
+All gates of length below $r_0=X^{1/8}$ are called small.
+They obey $\|Z\|\le X^{-100}$.
+A gate of length $r_0\le u\le X$ obeys
+$\|Z\|\le e^{-\nu u\log X}$ for a fixed $\nu>0$.
+\item The sum of maximum layer radii for the list
+restricted to small gates and lengths at most $u$ is at
+most $C\max(r_0,u)$. Here a layer has disjoint supports.
+A bounded number of layers per geometric length
+suffices. The lists can be read in either order,
+including adjoints and inverses.
+\end{enumerate}
+Fixed factors in the count, the radii and the
+power estimates are harmless with slack. In particular
+$\|F-\one\|+\|F_--\one\|\le X^{-90}$.
+
+Each interior spin has a local label $z_i$ in a fixed
+finite cyclic group of size $d_0$. We use
+$z=(z_i)_{i\in I}$, with uniform measure for Fourier
+coefficients. For an operator-valued function write
+\begin{equation}\label{eq:four}
+       \|Y\|_{\rm f}=\sum_\chi 2^{|\supp\chi|}
+                            \|\widehat Y(\chi)\|,
+          \qquad Y(z)=\sum_\chi \chi(z)\widehat Y(\chi).
+\end{equation}
+The support of a character is the set of its
+nontrivial coordinates. This norm is submultiplicative
+by convolution, dominates the supremum norm and
+is preserved by adjoint. It is used for operators
+on any chosen set of data sites. For a varying one-site
+matrix one can also use the trace norm in the sum,
+denoted by $\|\cdot\|_{\rm f,1}$.
+
+Let $\tau_i(z_i)$ be one-site densities with a
+common center at each site, in the sense that
+\begin{equation}\label{eq:tau}
+        \|\tau_i(z_i)-\overline\tau_i\|_{\rm f,1}
+                                     \le X^{-20}
+\end{equation}
+for a density $\overline\tau_i$. Write
+$\tau(z)=\bigotimes_{i\in I}\tau_i(z_i)$.
+Use partial expectations, acting on the data
+and leaving the labels visible,
+\[
+   E_i^z(Y)=\tr_i[\tau_i(z_i)Y],\qquad
+          E_I^z(Y)=\tr_I[\tau(z)Y].
+\]
+Reinsert an identity on an erased site if the ambient
+space requires it. On the norm~\eqref{eq:four} the
+cost of $E_i^z$ is at most $1+X^{-20}$. This follows
+by expansion of the density and the bound
+$\|\tr_i[a_i Y]\|\le\|a_i\|_1\|Y\|$.
+
+\begin{theorem}[Sparse input correction]\label{thm:transport}
+Under the preceding assumptions there is a Hermitian
+matrix on the interior of the form
+\begin{equation}\label{eq:omega}
+  \Omega(z)=\tau(z)+
+      \sum_{\alpha} V_{\alpha}(z)
+                    \otimes\tau_{I\setminus S_\alpha}(z),
+\end{equation}
+where $V_\alpha$ acts on $S_\alpha\subseteq I$,
+possibly empty. The following estimates hold with
+a constant $c>0$ independent of $X$:
+\begin{align}
+  \sum_\alpha e^{X^{1/8}|S_\alpha|}
+                     \|V_\alpha\|_{\rm f}
+       &\le X^{-10},                                      \label{eq:small}\\
+ \left\|\tr_I[\Omega(z)F]-E_I^z(F_-)\right\|
+       &\le e^{-c X\log X}.                                \label{eq:gram}
+\end{align}
+All sums can be finite. When there are only small
+gates, the right side of~\eqref{eq:gram} can be
+replaced by zero.
+\end{theorem}
+
+Positivity of $\Omega$ is not assumed in the lemma.
+For use below, if $\tau_i(z_i)\succeq
+e^{-X^{1/8}/2}\one$, then~\eqref{eq:small}
+immediately gives $(1-X^{-10})\tau(z)\preceq
+\Omega(z)\preceq(1+X^{-10})\tau(z)$.
+A more flexible version with local output registers
+is given in the companion manuscript on retained labels.
+
+\section{Moving a single operator}
+
+In $F$ remove from $G$ every gate meeting
+site $i$ and remove the corresponding adjoints.
+Write the result as $F_{\bar i}$ and set
+\[
+      D_i=F F_{\bar i}^{-1},\qquad M_i=E_i^z(D_i).
+\]
+The first matrix is close to identity, and the
+second is invertible. $D_i$ need not be Hermitian.
+$F_{\bar i}$ is identity on $i$. For an operator
+$Y$ on the full square,
+\begin{align}
+ E_I^z(YF) &= E_I^z\big(\mathcal T_i^z(Y)F\big),\nonumber\\
+ \mathcal T_i^z(Y)
+    &= E_i^z(YD_i) M_i^{-1} \nonumber\\
+    &= E_i^z(Y)+E_i^z\big[(Y-E_i^z Y)(D_i-\one)\big]M_i^{-1}.
+                                                       \label{eq:move}
+\end{align}
+Indeed conditioning the first expression on $i$
+gives $E_i^z(YD_i)F_{\bar i}$. In the second,
+$\mathcal T_i^z(Y)$ acts outside $i$, and
+$M_i$ occurs immediately before $F_{\bar i}$.
+This proves equality without changing the order
+of the noncommuting matrices. It also explains
+why the identity contribution of $D_i$ disappears
+from the second term in~\eqref{eq:move}.
+
+Here are the support and cost bounds which will
+be used in that formula. A support will mean
+a declared set of data sites. Dependence of
+coefficients on the labels is measured separately.
+\begin{lemma}\label{lem:radius}
+The second term of~\eqref{eq:move} is a sum
+of linear maps, one small part of norm at most
+$X^{-70}$ on~\eqref{eq:four} and parts indexed
+by the distinct lengths $u\ge r_0$, each of norm
+at most $e^{-c_0u\log X}$.
+If $Y$ has support $S$ containing $i$, the new
+support is contained in
+\[
+               (S\setminus\{i\})\ \cup\
+                 \big(\mathrm{Ball}(i,C_1 u)\setminus\{i\}\big),
+\]
+using $u=r_0$ for the small part.
+The first term of~\eqref{eq:move} simply deletes $i$.
+
+The ratio $F_- F^{-1}$ can be written as a
+product of at most $X^4$ identity plus deviation
+factors. Each deviation has the same small and
+length-indexed bounds and supports, allowing
+the center itself and using a center in $D$.
+\end{lemma}
+\begin{proof}
+For $D_i$ retain only the small gates, and
+then include the larger lengths in increasing
+order, always restoring their original places.
+Take successive differences. In a ratio of two
+products differing only in some factors, one
+can replace the differing factors one at a time.
+Each ratio for one replacement is conjugated by
+the current common prefix. All gates missing
+the successive support cancel. For a product
+$G^\dagg G$, the doubled appearance of a gate
+can be treated by two such changes. In the
+truncation at $u$ all conjugations remain in
+a ball of radius $C_1 u$ about $i$, since
+every differing original gate meets $i$.
+The same argument centers the ratios for a
+deletion at the center of the deleted gate,
+with the truncated ratio equal to identity
+before that gate is present.
+
+Products and inverses have norms at most two
+by the total count and smallness. In the
+small-only calculation the ratios differ
+from identity by at most $C X^{4-100}$.
+Adding a length $u$ changes each restricted
+product or inverse by at most
+$C X^4 e^{-\nu u\log X}$ by a telescope.
+This proves the decomposition for the ratios.
+For the second term of~\eqref{eq:move} form
+the entire linear map at each cutoff and
+take its successive differences. All the
+$M_i$ in the truncated expressions have
+$\|M_i-\one\|_{\rm f}\le X^{-85}$. Use the
+inverse identity for consecutive values,
+with the two inverses bounded by two in
+the same norm by a geometric series.
+The factors $Y-E_i^z Y$ and $E_i^z$ have
+bounded costs and do not depend on $u$.
+The resulting differences satisfy the stated
+bounds after decreasing the rate. All factors
+other than the input are on the indicated ball,
+and $i$ is erased in the final expression.
+\end{proof}
+
+\section{Accounting for the expansion}
+
+Begin with
+\[
+            E_I^z(F_-)= E_I^z\big((F_-F^{-1})F\big)
+\]
+and expand the product of the last assertion
+of Lemma~\ref{lem:radius}. Keep identity alone
+as the unperturbed term. Each selected nonidentity
+factor is an event centered in $D$. Subsequently
+replace a term by~\eqref{eq:move} at a site in
+its support of smallest distance to $D$, with
+a fixed tie rule. The first term there is an
+ordinary deletion. A choice from the second
+term is another event, centered at the deleted
+site. Use the union of the declared supports
+in the lemma, removing the site being processed
+at each move. This prescription does not
+inspect the values of the labels.
+
+For a history write
+\begin{equation}\label{eq:cost}
+           h=N_s+\sum_{\text{large events}} u ,
+\end{equation}
+with $N_s$ the number of small events, including
+the initial ones. Give a history the weight
+$X^{\lambda h}$ times its Fourier norm, where
+$\lambda>0$ is a sufficiently small fixed
+constant, at most $\min(1,c_0/4)$.
+The following bound holds uniformly for the
+finite stopping rules below:
+\begin{equation}\label{eq:sum}
+     \sum_{\text{nonempty terminal histories }\alpha}
+                   X^{\lambda h_\alpha}\|Y_\alpha\|_{\rm f}
+                              \le X^{-40}.
+\end{equation}
+Here a history ending before all sites are
+deleted still has a matrix $Y_\alpha$, and
+a history ending with empty support has a scalar.
+
+To prove this, let $N_{\rm site}$ be the site count
+of the entire square, at most $C^2 X^2$. At any
+node, following only ordinary deletions takes
+at most $N_{\rm site}$ steps since each reduces
+the size of the support by one. Such a run
+costs at most $(1+X^{-20})^{N_{\rm site}}\le2$.
+Starting at any node, there is at most one
+terminal history before a further event, with
+relative cost at most two, and there are at
+most $N_{\rm site}$ possible sites of the
+next event along this run. At each site the
+sum of the weighted norms of its event
+choices as linear maps is at most
+\[
+             X^{-70+\lambda}
+                +X^4 \max_{u\ge r_0} e^{-(c_0-\lambda)u\log X}
+                         \le X^{-65}.
+\]
+Thus the contributions with successive events
+sum by a geometric bound with ratio at most
+$2 N_{\rm site}X^{-65}$. Initially the weighted
+nonempty cost is at most $(1+X^{-65})^{X^4}-1$.
+Multiplication gives~\eqref{eq:sum}.
+This argument permits a support of area $O(u^2)$
+at an event of length $u$. It does not charge
+$2^{O(u^2)}$ possible orders of deletion.
+
+\section{Why the correction becomes sparse}
+
+Fix a small constant $a>0$. In the presence
+of large gates set a history aside as an
+error as soon as $h\ge a X$. For all other
+histories stop with a retained correction when
+the current support $S$ satisfies
+\begin{equation}\label{eq:stop}
+                  2 X^{1/8}|S|
+                        \le \lambda h\log X .
+\end{equation}
+In particular any empty support qualifies.
+The empty initial choice is handled separately.
+If there are no large gates, do not use the
+error rule. In this case all histories still
+terminate since $|S|\le C^2 X^2$ and every
+new event increases $h$ by at least one.
+A bounded number of deletions separates
+any two such events.
+
+\begin{lemma}[Radial count]\label{lem:radial}
+For sufficiently small fixed $a$ and large $X$,
+every retained history and its predecessors
+have support inside $I$. One can run all the
+required moves without a conditional expectation
+on an open site.
+\end{lemma}
+\begin{proof}
+Consider a history before its error rule, if any.
+Suppose a declared support first includes a site
+at distance greater than $X$ from $D$. At the
+initial choice the greatest possible distance
+is at most $C_1\max(r_0,aX)< X/8$, on taking
+$a$ small. Thus the offending addition is made
+by an event centered at distance at least $7X/8$
+from $D$. Just before it, the minimum distance
+of the support is at least $7X/8$ by the rule
+for the site being processed. The same conclusions
+hold in the small-only case without any bound
+on $h$.
+
+Use integer radii $r$ between $X/4$ and $3X/4$.
+At the first instant when all active sites have
+distance at least $r$ let $S_r$ be the current
+support and $h_r$ the cost already incurred.
+The support is nonempty and did not satisfy
+\eqref{eq:stop}, since the history reached the
+offending step. The instant can be the same
+for several $r$. Before this instant every event
+was centered at distance less than $r$ from $D$.
+A site present at this instant was supplied
+by some event at a center distance $l<r$
+and therefore requires
+\[
+                        l < r\le l+C_1 u ,
+\]
+with $u=r_0$ for a small event. This argument
+uses first crossings of the minimum distance.
+It allows later returns to smaller radii.
+
+Exclude all radii in such intervals for the
+large events anywhere along this history up
+to the offending step. This costs at most
+$(C_1+1)\sum_{\rm large}u\le(C_1+1)aX$
+radii and costs none in the small-only case.
+At least $X/4$ radii remain. Let $e$ number the
+events in their order including initial choices
+in any fixed order. For each remaining $r$,
+charge each site of $S_r$ to one small event
+that supplied it. There are at most $C_2 r_0^2$
+such sites per event, and at most $C_2 r_0$
+possible radii. Moreover $h_r\ge e$ whenever
+event $e$ was used at $r$. Consequently
+\[
+     \sum_{r\ {\rm remaining}}\frac{|S_r|}{h_r}
+                 \le C_3 r_0^3\sum_{e=1}^{N_e}\frac1e
+                 \le C_4 X^{3/8}\log X .
+\]
+Here $N_e$ is at most $aX$ in the case with
+the error rule. In the small-only case it is
+polynomial in $X$ by the deterministic bound
+following~\eqref{eq:stop} and the count of
+initial choices. On the other hand failure
+of~\eqref{eq:stop} at every first crossing
+would give a lower bound
+$c\lambda X^{7/8}\log X$. This contradiction
+proves the lemma. In implementing a move,
+a branch which reaches the error threshold
+can be set aside immediately. Its value
+requires only the expectation on the chosen
+input site, which was inside $I$ before the move.
+\end{proof}
+
+\section{Concluding the transport bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transport}]
+For each retained term set
+\[
+      V_\alpha(z)=\tfrac12\big(
+                  \tau_{S_\alpha}(z)Y_\alpha(z)
+                    +Y_\alpha(z)^\dagg\tau_{S_\alpha}(z)
+                                \big).
+\]
+These are matrices on the indicated sites
+by Lemma~\ref{lem:radial}. For an empty set
+take the real part of the scalar. By cyclicity
+on the traced indices and Hermiticity of $F$,
+this replaces the term $E_I^z(Y_\alpha F)$
+by its Hermitian part. The target and the
+unperturbed term are Hermitian. By~\eqref{eq:tau}
+multiplication by all the densities in the
+formula costs at most
+$(1+X^{-20})^{N_{\rm site}}\le2$.
+Then~\eqref{eq:stop} and~\eqref{eq:sum} give
+\eqref{eq:small}. The error histories have
+total Fourier norm at most
+$X^{-40}\exp(-\lambda a X\log X)$.
+Taking their expectation against $F$ costs
+at most two in ordinary operator norm at
+each label, since partial expectation against
+a density is a unital completely positive
+map. This proves~\eqref{eq:gram}. In the
+small-only case there is no discarded history.
+\end{proof}
+
+The proof uses a power $1/8$ for convenience.
+Two different penalties occur. One small event
+can expose $O(X^{1/4})$ sites, but on the first
+crossings it can account for at most $O(X^{1/8})$
+radii. The separate cost for the sites left over
+is allowed to be exponential in $X^{1/8}$ per
+site. In particular the assertion does not
+require an expansion with weights exponentially
+small in the area of a large gate.
+
+\end{document}

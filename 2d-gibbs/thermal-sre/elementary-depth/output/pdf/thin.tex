@@ -1,0 +1,194 @@
+\section{Computation within a finite strip}\label{app:thin}
+
+In this and the next appendix set
+\[
+               E=\log(2 l w/\eps),\qquad P_0=2+E+e^w.
+\]
+We work on a strip of polynomially many sites in $P_0$, possibly
+just a piece of a longer strip. Distances in the estimates are along
+the length. We may omit sites and terms while keeping the original
+metric and local bounds, and route gates on the full connected
+patch. All constants may depend on the fixed polynomial bounds.
+The precision convention of Appendix~\ref{app:prefix} is used.
+
+\subsection{Joining many fine seams inside one interval}
+Partition an interval into cells of lengths between $a$ and $2a$,
+where $a=\lceil A\log P_0\rceil$, $A$ sufficiently large. For an
+interval shorter than $10a$ one can use a single cell and omit
+the comparison. This partition may be periodic on a circle.
+For the gradual addition of all crossing terms at once use
+the rapid-decay gauge in~\eqref{eq:flow}. Use $V$ for the full
+right factor, $V_0$ for the right factor restricting each anchor
+to longitudinal distance $a/100$ from its seam. Its factors are
+on disjoint strips. Each has norm and inverse norm at most
+$e^{C w}=\poly(P_0)$. We will use the factorization
+\begin{equation}\label{eq:thinjoin}
+                  V=V_0 R,\qquad R=V_0^{-1}V .
+\end{equation}
+
+\begin{lemma}\label{lem:thinR}
+For any fixed $D,d>0$, taking $A$ sufficiently large gives
+$\|R-\one\|+\|R^{-1}-\one\|\le P_0^{-D}$. Both $R$ and $R^{-1}$
+have polynomial-scale blocks to precision $e^{-P_0^d}$,
+using polynomially many elementary gates and $O(\log P_0)$ work sites.
+Each individual factor of $V_0$ and its inverse has the same
+implementation bounds.
+\end{lemma}
+
+\begin{proof}
+Use the exact suffix $M(t)=V_0(t,1)=\prod_i M_i(t)$ with one
+factor per seam. Each individual $M_i(t)$ and inverse has the
+claimed implementation by Lemma~\ref{lem:smallprop} or directly
+by the unitary integral in Section~\ref{sec:square}. Indeed
+the total generator norm on one seam is $O(w)$ and use of the
+rapidly decreasing kernels on a polynomial-size region gives
+the required analytic bounds. The generator for the ratio path
+ending at $R$ is
+\[
+           Z(t)=M(t)^{-1}\big(F(t)-F_0(t)\big)M(t).
+\]
+A direct use of the norm of the entire $M$ here could be exponential
+in the number of seams.
+
+Fix the real flow parameter $t$ and write $K=K(t)$, suppressing
+$t$ in $M$. For $|v|\le T=C_T\log P_0$ we first show how to
+implement
+\begin{equation}\label{eq:thinconjugate}
+             M^{-1} e^{ivK} P e^{-ivK} M
+\end{equation}
+at polynomial scale for a crossing term $P$ on seam $i$.
+Cut the Hamiltonian at the outer boundaries of the disjoint
+$a/4$ neighborhoods of the seams. Denote the result by $H_0$
+and the removed boundary terms by $B_j$, grouped by neighborhood.
+The interaction-picture unitary
+$U(v)=e^{ivH_0}e^{-ivK}$ has generator
+$-i\sum_j e^{ivH_0}B_j e^{-ivH_0}$ on the left. Each summand
+misses all $M_k$ with $k\ne j$. Thus in the equation for
+$M^{-1}U(v)M$ one only conjugates the $j$th summand by $M_j$,
+which gives polynomial-scale blocks for the generator.
+
+This generator differs from the anti-Hermitian one by at most
+$P_0^{-D'}$ for any fixed desired $D'$ once $A$ is large enough.
+Indeed for the summand at $j$ restrict the evolution also at
+distance $a/8$ from its seam, isolating $M_j$ from $B_j$.
+The restricted summand commutes with $M_j$. The cost of the
+change before conjugation is at most
+$\poly(P_0)e^{C|v|-c a}$ by real-time propagation.
+After conjugating, multiply the error by at most $1+e^{Cw}$.
+The polynomial count of seams can be absorbed by the choice of $A$.
+All statements allow integer rounding of the distances. The same
+estimates hold in the equation for the inverse, with right ordering.
+After time rescaling to $[0,1]$ use Lemma~\ref{lem:smallprop} for
+these conjugated propagators. The analytic condition holds since
+the $M_j$ are fixed at this $t$ and all $v$-dependent matrices
+are ordinary real-time exponentials with polynomial-norm generators.
+Duhamel comparison also shows the propagators differ from $U(v)$
+and $U(v)^\dagger$, respectively, by at most $O(T P_0^{-D'})$.
+
+In~\eqref{eq:thinconjugate} insert
+$U(v)^\dagger(e^{ivH_0}P e^{-ivH_0})U(v)$. The middle factor
+meets only $M_i$. It has a polynomial-scale block after
+conjugation, giving the same conclusion for the whole expression.
+Moreover the difference of~\eqref{eq:thinconjugate} from the
+same expression with evolution restricted to the original
+$a/100$ band is arbitrarily small in inverse powers of $P_0$,
+by the propagation estimate and the preceding comparisons.
+Explicitly, put $X=e^{ivH_0}P e^{-ivH_0}$. The unconjugated
+$U^\dagger XU$ is within $\poly(P_0)e^{C|v|-c'a}$ of $X$,
+and $U$ nearly commutes with $M_i$ in the relative sense just
+proved, also using the single-factor version of the argument.
+Thus replacing the two conjugated outer factors by the physical
+$U^\dagger,U$ and commuting $M_i^{\pm1}$ through these outer
+factors costs only polynomial multiples of the preceding small
+bounds. The same real-time comparison connects $X$ to the original
+band restriction. This proves the small difference in operator
+norm, while the circuit for the difference need only have
+polynomial scale.
+
+The norm of $M^{\pm1}$ before the comparison can be bounded
+by $\exp(C n)$ on $n$ spins. For a size bound $n\le P_0^p$,
+taking $C_T>p+2$ suffices to suppress the kernel tail in the
+operator norm estimate on $Z$. Thus $\sup_t\|Z(t)\|$ is
+arbitrarily small in inverse powers by choosing $A$ large,
+which proves the norm claims for $R$ by integration.
+For constructing the block to a specified error $e^{-P_0^d}$
+one can take $C_T>p+d+3$ before choosing $A$.
+The implementation uses a fixed finite list of required exponents. We specify this dependence more precisely
+at the end of the proof.
+
+Use moment quadrature on the truncated real-time integrals for
+$Z$. At each fixed $t$ even the crude $\exp(C n)$ bound before
+conjugation of the quadrature error requires only polynomial
+degree in the exponential series. At the selected real parameters
+use~\eqref{eq:thinconjugate} and its restricted version, with
+their polynomial-scale implementations. Thus $Z(t)$ has a
+polynomial-scale block. The analytic hypothesis of
+Lemma~\ref{lem:smallprop} in the flow variable follows directly
+for the exact $Z$. For example on a complex neighborhood of
+width $c/\poly(P_0)$ the absolute integrands for $F,F_0$ can
+gain at most $e^{|v|}$ by choosing the width from a bound on
+$\|\dot K\|$. The same bound with a harmless constant applies
+throughout the restricted evolutions. It is integrable against
+the outer kernel, giving polynomial generator norms there.
+The corresponding analytic $M,M^{-1}$ then have at most
+$\exp(\poly(P_0))$ norms. Apply Lemma~\ref{lem:smallprop} once
+more for $Z$ to obtain the blocks of $R,R^{-1}$.
+
+To fix the quantifiers, the assertion on circuit precision is
+for any \emph{prescribed} fixed exponent $d$, taking $A$ after
+$d,D,p$. Internal block errors in a bounded nesting of constructions
+are multiplied by at most fixed polynomials, absorbable in the
+precision $e^{-P_0^{d+1}}$ for large $P_0$. The only discarded
+tail paying the entire $\exp(Cn)$ conjugation cost can use
+$C_T>p+d+4$ from the start. The restricted suffix gates and their
+inverses themselves admit every precision by their direct
+integrals. No subsequent choice of an error in the proof requires
+taking $d$ to depend on $A$.
+\end{proof}
+
+\subsection{The finite preparation}
+\begin{proposition}\label{prop:finite}
+On $\poly(P_0)$ sites partition the length into disjoint
+intervals, with product Gibbs state $\gamma$ for their separate
+Hamiltonians. The intervals can include a single periodic component.
+Allow a last product $T$ of disjoint invertible gates at the interval
+seams, each supported within a small fixed fraction of the two adjacent
+interval lengths of that seam. Suppose these gates and their inverses
+have polynomial-scale blocks in the resource convention above.
+Then $T\gamma T^\dagger$ after normalization has a pure ensemble
+prepared to global trace error $e^{-P_0^d}$, with $\poly(P_0)$
+gates and $O(\log P_0)$ temporary work spins, for any fixed $d$.
+\end{proposition}
+\begin{proof}
+Within each interval use~\eqref{eq:thinjoin}. The right Gram
+in~\eqref{eq:flow} uses the product of the fine-cell Gibbs states
+$\gamma_{\rm fine}$ and gives
+\[
+       T\gamma T^\dagger \ \propto\ G\gamma_{\rm fine}G^\dagger,
+       \qquad G=T\left(\bigotimes R^\dagger\right)
+                          \left(\bigotimes V_0^\dagger\right).
+\]
+The factors of each $V_0^\dagger$ are disjoint two-cell gates,
+the $R^\dagger$ act one per interval and the $T$ gates act across
+neighboring intervals only. Hence both counts in
+Lemma~\ref{lem:cutprepare} are bounded by constants in the
+longitudinal order of fine cells. A cut inside an interval can
+meet its one $R$ gate and at most two of its outer seam gates.
+All gates have the required blocks by Lemma~\ref{lem:thinR}.
+For a short unsplit interval use identity factors.
+
+The fine cells have length $O(\log P_0)$, width $w\le\log P_0$,
+and tree cost $O(\log P_0)$ by longest-side bisection. Missing
+interactions and sites can only reduce the assigned weights.
+Use the ideal branch vectors of Theorem~\ref{thm:tree} as the
+product ensemble. The proof of that theorem supplies arbitrary
+exponential-precision approximations for every individual vector,
+using polynomially many gates. For omitted sites one can prune
+the tree and use the ambient system for routing. Use classical
+probabilities multiplied by $\|G u\|^2$ for the ideal vectors $u$,
+then normalized. Lemma~\ref{lem:cutprepare} prepares each normalized
+image by a polynomial-size circuit. In that lemma the ideal
+vector and projector approximations incur only polynomial
+losses via the gap and unitary calls, independently of the
+norm of $G u$. This proves the assertion.
+\end{proof}

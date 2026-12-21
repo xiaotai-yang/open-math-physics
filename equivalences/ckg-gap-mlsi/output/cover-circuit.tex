@@ -1,0 +1,545 @@
+\input{ckgdefs}
+\newcommand{\running}{Periodic covers and a static circuit test}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\err}{\epsilon_{\rm rem}}
+\newcommand{\vac}{\mathrm{vac}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Qh}{\widehat Q}
+\begin{document}
+\startnote{PERIODIC LATTICES \quad / \quad ONE FINITE SAMPLE}
+{A static circuit test for a periodic interaction}
+{A single preparation on a torus can replace the path
+in the reflection-positive theorem. We need only a gap
+of order at least a large constant times $\log m/m$
+at the endpoint, and a circuit producing the canonical
+purification to sufficiently high inverse-polynomial
+accuracy with propagation below a small fraction of
+the side $m$. The proof compares entropies on covers
+by changing the circuit at one set of seams at a time.
+A positive local test compares the number of failures
+directly with a physical marginal discrepancy. This
+version does not use an equilibrium theorem for
+arbitrary low-energy amplitudes.}
+
+\section{Statement}
+
+Use the exact Gaussian CKG convention, the real
+translation-invariant qubit interaction with onsite
+terms and bonds $-\sum_a B_a\otimes\overline{B_a}$
+from [RP, Section 1], and its periodic cubes in
+any fixed dimension $d$. Write $\Lambda_m$ for a
+torus, $D_m$ for its dimensionless Hamiltonian,
+$\rho_m=e^{-D_m}/Z_m$ and $\psi_m=\sqrt{\rho_m}$
+in vector notation. The bonds and onsite terms are
+Hermitian and real in one fixed basis, with each
+$B_a$ Hermitian. There is no bound on commutators
+other than those implied by the norm bounds.
+
+A circuit on doubled sites with auxiliary registers
+starts from a product vector $\Omega$ over sites.
+It has unitary gates on disjoint supports in
+each layer. Its propagation bound is the sum
+over layers of their respective maximum gate
+diameters, in periodic maximum distance. We
+allow arbitrary gates on these supports. A
+preparation channel can be implemented this way
+using extra registers at the sites and retaining
+all discarded systems. Only the marginal on
+the doubled data is tested.
+
+\begin{theorem}\label{main}
+There exist $m_*,C,P$ depending on the fixed
+local bounds and $d$, such that the following
+single-size condition suffices for constant
+complete MLSI on all periodic cubes of the
+interaction. On one even side $m\ge m_*$ assume
+\begin{enumerate}
+\item the original KMS gap satisfies
+$g(D_m)\ge C\log m/m$,
+\item a circuit $W_m$ of propagation at most
+$m/10^6$ has output on doubled data at trace
+norm distance at most $m^{-P}$ from
+$|\psi_m\rangle\langle\psi_m|$.
+\end{enumerate}
+The resulting complete rate may depend on $m$.
+\end{theorem}
+
+No spectral path is assumed in this test.
+The second condition is additional information.
+An algorithm for the preparation is unnecessary.
+Conversely, if this fixed periodic family has
+uniform ordinary MLSI, then it has both properties
+on all sufficiently large even sides for each
+fixed required precision. For this last assertion,
+the one-radius arguments of [E] apply on tori in
+the true periodic geometry. In detail, the
+entropy rate and localization give exponential
+boundary insensitivity on every patch of diameter
+at most a fixed multiple of its buffer, by replacing
+the input in the buffer with relative entropy
+$O((1+r)^d)$ and evolving for time $c r$.
+Use the approximate grid preparation [E, Appendix M]
+at scale between $\sqrt m$ and $2\sqrt m$. All
+windows in that proof have Euclidean lifts.
+The grid can be made periodic with rounded spacings,
+as also detailed below. The error on the entire
+output is at most a polynomial in $m$ times the
+patch error, by telescoping one gate estimate per
+box. This gives the required inverse powers and
+the propagation is $O(\sqrt m)$.
+
+For the rounding, partition each coordinate cycle into consecutive
+intervals of lengths $s$ or $s+1$ with
+$s\asymp\sqrt m$. A fixed coloring of the interval
+indices suffices for the enlarged boxes of each
+color to be disjoint, by bounded overlap. Take
+the intervals smaller by a fixed factor than
+the core diameter in [E]. All sites assigned to
+a core have a margin a fixed fraction of $s$
+inside it. Choose the erosion step smaller than
+that margin divided by twice the fixed number
+of colors. The patch estimate of [E] then uses
+this new fixed aspect. The induction over colors
+and support growth in that proof uses only the
+margin and disjointness just specified. This
+gives the stated periodic construction.
+
+\section{Lifting the circuit and comparing the entropy}
+
+We prove the needed pressure lower bound first.
+This argument uses reflection positivity for
+an upper bound on each intermediate rectangle. All larger sizes
+below are bounded by a fixed polynomial in $m$.
+We write $\err$ for an error that can be made less
+than any needed fixed inverse power of $m$ by
+taking the precision exponent $P$ and the gap
+constant $C$ sufficiently large. The number and
+orders of polynomial losses and fixed roots used
+below are fixed before this choice.
+
+The output vector on side $m$ is within vector
+norm $\err$ of $\psi_m\otimes\varphi_m$ for
+some unit vector on the auxiliary system.
+Indeed project onto $\psi_m$ on the doubled data
+and normalize. Allow rectangular tori whose
+lengths are multiples of $m$. Lift the circuit
+to each such cover by lifting every gate in
+its small periodic chart and duplicating the
+gate on each of its sheets. Every layer remains
+disjoint because the supports were disjoint in
+the base and fit in their single charts.
+Use the periodic lift of the input product and
+denote the output vector by $Y_{\bf l}^*$.
+Every ball of radius $m/10$ has the same output
+marginal as its base image, because its backward
+cone lies in an injective chart. This holds also
+for local conjugation of operators in both
+directions, with the full enlarged sites.
+Here a starred marginal is the trial circuit
+marginal and need not be the thermal state.
+
+\begin{lemma}\label{size}
+For $L=km$ within the allowed polynomial bound,
+the physical trial state $\tau_L$ obtained from
+$Y_L^*$ satisfies
+\begin{align}
+  |\tr\tau_L D_L-k^d\tr\rho_m D_m|&\le\err,\nonumber\\
+  |S(\tau_L)-k^d S(\rho_m)|&\le\err .
+                                                        \label{entropy}
+\end{align}
+In particular $\log Z_L\ge k^d\log Z_m-\err$.
+\end{lemma}
+\begin{proof}
+The energy follows immediately from the local
+marginals. For entropy, start with independent
+copies of side $m$. In one new direction at a
+time, join $k$ rectangular tori of length $m$
+in that direction into one of length $km$, using
+the lifted circuit for the new geometry.
+Identify the registers before and after joining
+by ordering the old copies consecutively.
+The only gates changed are those across the old
+periodic seams, and hence the marginal on the
+whole physical complement of their $m/10^4$
+strips is unchanged. This follows by pulling
+back a test on that whole complement through
+the unchanged cones. Rounding strip widths by
+one site is harmless for large $m$.
+
+Call the union of those physical strips $A$.
+Let $AB$ be their union with full buffers of
+width $m/10^4$. Before gluing, the trial
+doubled marginal used in
+\[
+ -S(A\mid A'B')\le S(A\mid \text{all other physical sites})
+                                            \le S(A\mid B)
+\]
+has both endpoints equal up to $\err$. In the
+first step this follows from the accuracy on
+the whole base and the window estimate
+[E, Appendix J] applied with the two copies
+interchanged, as in [SR, Section 3]. At later
+steps it follows inductively from the agreement
+with the thermal vectors on the previous rectangles
+proved below. Across the new
+seams the trial marginal on the full enlarged
+$AB$ is exactly the old one up to permuting
+the half-strips. Indeed, for each seam near
+a left end assign the preceding right end
+the copy label of that left end. This takes
+the new gate pattern to the old pattern in
+all the backward cones of $AB$. They are
+separated from the opposite halves by a
+macroscopic interval of unchanged wires.
+The identification is valid jointly on all
+seams, including over the full transverse sizes.
+The product inputs agree there. This permutation
+preserves $A,B$ and their copies separately.
+Thus the two endpoint entropies have unchanged
+values. The middle one agrees to error $\err$
+before and after the join. This proves entropy
+addition in the gluing step whenever the stated
+agreement on the previous rectangle holds.
+
+At each partial cover the transfer
+bound of [RP, Section 3] gives an upper pressure
+equal to the multiplicity times $\log Z_m$.
+This uses only the axes enlarged so far.
+The energy comparison and the entropy step
+give a matching lower bound and hence
+$\DD(\tau_{\bf l}\Vert\rho_{\bf l})\le\err$.
+The physical trial state is therefore trace
+close to the true Gibbs state on the whole
+rectangle. For a doubled comparison on the next
+entire strip, physical trace closeness alone
+would be insufficient.
+
+To prove the required stronger claim, let
+$\sigma_{\bf l}$ be the auxiliary marginal of
+the trial output. Consider the enlarged state
+\[
+     \omega_{\bf l}=
+       |\sqrt{\rho_{\bf l}}\rangle\langle\sqrt{\rho_{\bf l}}|
+                                           \otimes\sigma_{\bf l}.
+\]
+On every ball of radius $m/100$ its marginal
+agrees with that of $Y_{\bf l}^*$ up to $\err$.
+Indeed the physical marginals agree also on
+the ball of radius $m/20$. The trial physical
+marginal there comes from the base torus,
+where it is close to the thermal one. Hence
+the true doubled data on the smaller ball are
+close to the corresponding base doubled data
+by [E, Appendix J] and square-root continuity
+on the larger ball. The trial auxiliary
+marginal agrees with its base counterpart, and
+the joint trial marginal is close to the product
+of these two marginals since this is so on the
+entire base. This proves the assertion.
+
+Pull $\omega_{\bf l}$ back by the lifted circuit.
+The expectation of every onsite failure of
+$\Omega$ is negligible by the just-proved
+claim, since its image has radius at most
+$m/10^6$ and the trial output has zero failure.
+The commuting union bound over polynomially many
+sites implies
+$\|\omega_{\bf l}-|Y_{\bf l}^*\rangle\langle
+Y_{\bf l}^*|\|_1\le\err$ after conjugating
+forward again. Projection onto the canonical
+thermal data vector thus gives a pure auxiliary
+vector with
+\[
+   \|Y_{\bf l}^*-\sqrt{\rho_{\bf l}}
+                                  \otimes\varphi_{\bf l}\|\le\err .
+\]
+This closes the induction over the $d$ joins.
+All entropy continuity estimates use physical
+dimensions only. The finite chain of roots and
+polynomial factors is absorbed in the starting
+precision, proving \eqref{entropy} and the
+pressure bound.
+\end{proof}
+
+\section{A physical test on the larger cube}
+
+Fix a large geometric constant $C_0$ as in [RP,
+Section 4] and take
+\[
+        r=m^{10d+12},\qquad C_0r\le L\le2C_0r,
+                                    \quad L\in m\ZZ .
+\]
+All powers in this choice are fixed. Work on side $L$
+and allow a change of the Hamiltonian off $I[r]$
+with any finite bath. Write $\nu$ for the resulting
+Gibbs state. For $\diam I\le a_0r$, use
+\[
+ X=W_L^\dagger(\sqrt\nu\otimes\varphi_L),\quad
+ p_i=\one-|\Omega_i\rangle\langle\Omega_i|,\quad
+ n(S)=\sum_{i\in S}\langle X,p_iX\rangle .
+\]
+For the unmodified reference these counts on the
+whole torus are negligible by Lemma~\ref{size}
+and its proof. The circuit acts trivially on both
+bath legs. Let $b=\lfloor m/10^4\rfloor$.
+All its conjugations have propagation at most
+$b/50$ for large $m$.
+
+\begin{lemma}\label{positive}
+For every $i\in I[r/2]$ there is a Hermitian test
+$B_i$ on physical sites in $i[m/10]$, of norm at most
+two, such that
+\begin{equation}\label{prob}
+       \langle X,p_i X\rangle\le2\tr\nu B_i+\err,
+                    \qquad \|B_i\psi_m\|_2\le\err .
+\end{equation}
+Use the local chart for evaluating $B_i$ on the
+smaller torus. For any subset $S\subseteq I[r/2]$
+and arbitrary physical state $\xi$ on $\Lambda_L$,
+\begin{equation}\label{cost}
+                \sum_{i\in S}\tr\xi B_i
+                    \le (m/2)^d\DD(\xi\Vert\rho_L)+\err .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The positive contraction
+$Q_i=W_L p_i W_L^\dagger$ is supported on $i[b]$.
+Compress the auxiliary vector $\varphi_L$ to get a
+positive test on doubled data there. Its expectation
+on $\psi_m$ is negligible, by the trial comparison
+on the base chart, and its expectation on
+$\sqrt\nu$ is the failure probability at $i$.
+Set $U=i[3b]$. In both expectations one can replace
+the canonical vector on the whole system by the
+canonical vector of its physical marginal on $U$,
+at cost $\err$, by the window [E, Appendix J].
+For any positive contraction $Q$ and two unit
+vectors $Y,Z$,
+\[
+                \|Q^{1/2}Y\|^2\le
+                    2\|Q^{1/2}Z\|^2+2\|Y-Z\|^2 .
+\]
+Since $\|\sqrt{\nu_U}-\sqrt{(\rho_m)_U}\|_2^2
+\le\|\nu_U-(\rho_m)_U\|_1$,
+\[
+            \langle X,p_i X\rangle\le
+                          2\|\nu_U-(\rho_m)_U\|_1+\err .
+\]
+Keeping the probability as a squared norm matters.
+No conditioning and no estimate for noncanonical
+low-energy vectors is needed here.
+
+Choose a norm-one Hermitian physical test $O_i$ on
+$U$ attaining this trace discrepancy with positive
+sign. Evolve $O_i-\tr\rho_m O_i$ by the averaged
+observable generator of [Vd, Section 3] on the
+base torus for time $u=c_1 m$ and truncate to
+$i[m/10]$ in normalized trace. For $c_1>0$
+sufficiently small the error is exponentially
+small by dissipative propagation. The same
+calculation on the open chart gives agreement of
+its expectation on $\nu$ with that of the initial
+test up to $\err$, by stationarity under the
+changed rules. The time can be a small multiple
+of $m$ independent of the gap constant. The
+variance estimate gives
+$\|B_i\psi_m\|_2\le 2e^{-c g(D_m)u}+\err$,
+negligible by taking $C$ large in the hypothesis.
+This proves \eqref{prob}.
+
+Use the chessboard comparison [RP, Section 3]
+with Lemma~\ref{size} for the base pressure lower
+bound. The only support condition there is that
+each test fit inside the individual cell of side
+$m/2$ when its center is near the center of that
+cell. Radius $m/10$ suffices. Each mirrored pattern
+on the smaller torus has $2^d$ images with negligible
+norm on the thermal vector. Golden--Thompson and the
+variational principle give \eqref{cost} after
+summing the $(m/2)^d$ colors exactly as in [RP].
+\end{proof}
+
+\section{Resetting a separating shell}
+
+We specify the scaling of the estimates from [SR].
+For a region in a ball $A=i[5b]$ around a center
+in $I[2r/3]$,
+\begin{equation}\label{linear}
+  \|(|X\rangle\langle X|)_A
+              -|\Omega_A\rangle\langle\Omega_A|\|_1
+                          \le C n(i[20b])+\err .
+\end{equation}
+To check this, lift any Hermitian contraction on $A$
+through $W_L$ and compress the auxiliary vector to
+a doubled data test. Filter by real-time conjugation
+with $K_L$ as in [SR, Section 2], now using the
+probability density of a centered Gaussian of standard
+deviation $c_2 m/\sqrt{\log m}$. Restrict times
+to $|v|\le c_3 b$ where $c_3$ is small enough for
+exponential locality through a buffer of width $b$.
+Take $c_2$ small enough for the time tails to be
+negligible. On the base torus, the frequency
+multiplier off the thermal vector has modulus
+\[
+                 \le \exp[-c_2^2 m^2 g(D_m)^2/(2\log m)]
+                 \le m^{-c_2^2 C^2/2}.
+\]
+Choose $C$ large after $c_2$. On the changed
+canonical vector the filter leaves the expectation
+unchanged up to $\err$, by restricting the generator
+to centers $i[12b]$ whose total energy is negligible.
+The filter can be localized within $i[15b]$,
+with the same evaluation on the base chart by
+real-time locality. These claims are the estimates
+in [SR] with the indicated time cutoff.
+
+Conjugate back to the product representation after
+adjoining the auxiliary identity. The centered,
+localized output has negligible norm on the local
+vacuum, by evaluating the same test and circuit on
+the base, where the circuit output agrees with a
+product of $\psi_m$ and the auxiliary vector to
+error $\err$. The compressed auxiliary marginal
+used in the original test agrees on its chart
+by the proof of Lemma~\ref{size}. The scalar being
+subtracted is the input vacuum expectation.
+Compressing on both sides to the event of at least
+one failure in $i[20b]$ therefore has negligible
+cost. This proves \eqref{linear}.
+
+Take $v\in[r/10,r/2]$ and
+$S_v=\{j:|\dist(j,I)-v|\le 60b\}$.
+There is a physical state $\xi$ satisfying
+\begin{equation}\label{swap}
+ \xi_{I[v-60b]}=\nu_{I[v-60b]},\qquad
+        \DD(\xi\Vert\rho_L)\le C m^{2d} n(S_v)+\err .
+\end{equation}
+Here one can perform the operation of [SR, Section 3]
+exactly on the given circuits. For clarity, start
+independent changed and unmodified systems with
+their respective copies of $\varphi_L$. In product
+coordinates reset all enlarged sites at distance
+within $20b$ of $v$ to their local product references.
+Exchange the two doubled enlarged interiors $I[v]$
+and return by the two circuits.
+
+Each reset in data coordinates acts only within
+radius $b$ of its site. Before and after a reset
+the state on a physical ball of radius $3b$ with
+its copy is within $C n(i[20b])+\err$ of its
+thermal reference, by \eqref{linear} on the backward
+cone and trace contractivity of earlier resets in
+the product coordinates. The energy change is at
+most $C b^d n(i[20b])+\err$. For the entropy
+change use the same bounds as in Lemma~\ref{size}
+on $i[b]$ inside $i[3b]$. Conditional entropy
+continuity costs $C(b^d+\log m)n(i[20b])+\err$,
+independently of all auxiliary and bath dimensions.
+Summing over the resets costs at most the right
+side of \eqref{swap} by the $O(b^d)$ overlap.
+
+The dressed exchange is exactly a bare exchange
+followed by a unitary on the strips within $4b$
+of the seam. As in [SR], this follows by conjugating
+any one-site operator off those strips, since the
+entire intermediate cone lies on one side.
+Before and after exchange the union of the strips
+with buffers of width $b$ agrees with the reference
+in doubled marginal to precision $\err$, since
+the larger shell in the product frame has been
+reset exactly. All physical energies off the seam
+cancel and the physical complement undergoes only
+a permutation. The entropy comparison on the entire
+seam gives a negligible cost by the thermal window.
+Take the second physical marginal and use the Gibbs
+variational identity and data processing. The first
+equality in \eqref{swap} is exact by support.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $r/8\le s\le r/3$ take $a=\lfloor\sqrt r\rfloor$
+and choose $s+a/3\le v\le s+2a/3$ with
+$n(S_v)\le C b\,n(I[s+a])/a$. Use
+\eqref{prob}--\eqref{cost} on $S=I[s]$ and
+\eqref{swap}, so all tests have unchanged
+expectations from the first system. This gives
+\[
+              n(I[s])\le
+                  C \frac{m^{3d+1}}{\sqrt r}\, n(I[s+a])+\err .
+\]
+The coefficient is below $1/2$ for large $m$.
+Iterate $c\sqrt r$ times to obtain negligible
+failure count on $I[r/8]$, and project onto
+the local product vacuum. Forward propagation
+proves agreement with the thermal marginal on
+$I$ to error $\err$. The number of steps,
+the volume and the error multipliers are all
+polynomial in $m$; the iteration only uses a
+fixed number of root losses before and after
+its linear recurrence.
+
+This proves the arbitrary-bath test on the
+comparison torus of side $L$. Transfer to all
+larger tori by folding cycles, grouping a bounded
+number of pieces of the tested region, and placing
+their full collars on $\Lambda_L$ as in [RP,
+Section 4]. The one-radius theorem of [E] gives
+the result there and the remaining bounded sides
+have a trivial common radius.
+\end{proof}
+
+
+\section{A preparation by a localized unitary suffices}
+
+Suppose instead that a unitary $U$ on the enlarged
+doubled torus takes its product input to the desired
+output, with the locality property of [F, equation
+labeled \texttt{W}] in the true periodic metric.
+Take a second independent copy of the enlarged
+product input. With $S_i$ the swap of the two
+enlarged sites at $i$ and $S=\prod_i S_i$,
+\[
+        U\otimes U^\dagger
+            =\left[\prod_i (U\otimes\one)S_i
+                                (U^\dagger\otimes\one)\right] S .
+\]
+The conjugated swaps commute. Each can be approximated
+on radius $l=\lceil\log^q m\rceil$ to arbitrary
+inverse-power precision, using a large fixed $q$
+and polar unitarization. This use of locality
+with the second copy follows by the one-site
+commutator and twirling argument in [LC, Section 4].
+Color the balls into $O((1+l)^d)$ disjoint
+layers by bounded overlap. Order the exact gates
+in that order before replacing them, so telescoping
+the errors costs only $m^d$. The resulting propagation
+is $O((1+l)^{d+1})$, within the test for large $m$.
+The second output can be treated as an auxiliary
+system. In particular a uniformly gapped path
+on side $m$ gives the static hypothesis by [SF].
+The path need not agree between different sizes
+or have any spatial symmetry. The reflection
+assumption is placed only on the endpoint.
+
+\paragraph{Logical scope.}
+The proof uses one approximate preparation on
+one size. The constants of a successful test can
+depend on that size. The theorem does not guarantee
+such a circuit from the endpoint gap. The argument
+also does not imply this conclusion for arbitrary
+interactions without the pressure comparison on
+covers.
+
+\paragraph{Inputs.}
+[E] is the earlier proof edition
+\path{gibbs-two-tables-proofs.tex}. [RP], [SR],
+[Vd], [F], [LC] and [SF] are respectively
+\path{reflection-path.tex}, \path{shell-reset.tex},
+\path{vacuum-density.tex}, \path{fixed-fields.tex},
+\path{local-count.tex} and \path{size-flow.tex}.
+This is a proposed proof for independent review.
+\end{document}

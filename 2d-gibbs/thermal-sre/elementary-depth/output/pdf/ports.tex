@@ -1,0 +1,231 @@
+\section{Circuits on a subdivided grid of quantum registers}\label{sec:ports}
+
+We develop an ingredient for the square-lattice reduction. The
+vertices of a coarse grid have degree at most four. Subdivide each
+edge into a chain of $m$ links with $m-1$ intermediate vertices.
+At each vertex there is a normalized vector. Distinct incident
+links use disjoint tensor factors of that vertex, called ports.
+Each link acts by an invertible matrix on its pair of ports.
+The product of the matrices is applied to the product of the
+vectors, then normalized once. We allow a link that is a tensor
+product to be split, acting separately at its endpoints. We need a
+cost bound which tolerates large port dimensions.
+
+\subsection{Transmission through one chain}
+\begin{lemma}\label{lem:chain}
+Suppose the link matrices $C_i$ on one chain have condition numbers
+at most $K_*$ and are scaled so
+$\lambda\one\preceq C_i^\dagger C_i\preceq\one$ for a fixed
+$0<\lambda<1$. The two terminal ports are $A,D$. Write
+\[
+        T=\left(\bigotimes_{i=1}^m C_i\right)P,\qquad W=T^\dagger T ,
+\]
+where $P$ appends the intermediate vectors to the terminal input,
+and all unused factors are left alone. Then
+$\lambda^m\one\preceq W\preceq\one$. For any unit vectors $u,v$ on
+$A,D$, set
+\[
+ X=\langle v|W|v\rangle_D,\qquad
+ Y=\langle u|W|u\rangle_A / \langle u v|W|u v\rangle .
+\]
+For $m$ large enough depending only on $\lambda$,
+\[
+ \left\|(X\otimes Y)^{-1/2}W(X\otimes Y)^{-1/2}-\one\right\|
+                   \le C_\lambda e^{-c_\lambda m}.
+\]
+All constants are independent of the dimensions. If any link splits,
+$W=X\otimes Y$ exactly.
+\end{lemma}
+\begin{proof}
+For given positive link weights $G_i=C_i^\dagger C_i$, $W$ is the
+compression by $P$ of their tensor product. This is multilinear
+and positive in each argument when the others are positive.
+In the first $r=\lfloor m/2\rfloor$ links expand
+$G_i=\lambda\one+(G_i-\lambda\one)$, stopping at the first
+$\lambda\one$. The remainder $W_{\rm rest}$ satisfies
+\[
+    0\preceq W_{\rm rest}\preceq (1-\lambda)^r W,
+\]
+since $G_i-\lambda\one\preceq(1-\lambda)G_i$. All the other terms
+are positive products $A_j\otimes D_j$ by separation at the
+identity link. They share the same final $m-r$ links and
+intermediate vectors.
+
+To compare $D_j$, contract from left to right. At a vertex,
+contracting the incoming matrix against the fixed vector, with
+any unused systems traced, is a positive linear map, allowing
+an implicit transpose according to the index convention. At a
+link with weight $G$, the resulting map on a positive incoming
+matrix $H$ is a partial trace against $G$, and its output obeys
+\[
+                \lambda\,\tr(H)\one\preceq\mathcal L(H)
+                           \preceq\tr(H)\one .
+\]
+For example $\mathcal L(H)=\tr_{\rm left}[(H\otimes\one)G]$
+has these properties. A transpose at either side preserves them.
+
+After normalizing the two inputs to the first shared link to
+trace one, the two output matrices have ratios between $\lambda$
+and $\lambda^{-1}$ in positive order. Zero terms can be omitted.
+At a later link, if $aB\preceq H\preceq bB$ put $t=\tr H/\tr B$.
+Applying the lower estimate to $H-aB$ and $bB-H$ shows that the
+new ratios are between $a+\lambda(t-a)$ and $b-\lambda(b-t)$.
+Intermediate positive maps preserve each comparison. The
+difference between the upper and lower ratios therefore contracts
+by $1-\lambda$ per additional link. Comparing each $D_j$ to a
+fixed nonzero one and rescaling by the value on $v$ gives
+\[
+       (1-\delta)Y_0\preceq D_j/\langle v|D_j|v\rangle
+                 \preceq(1+\delta)Y_0,\qquad
+       \delta\le C_\lambda(1-\lambda)^{m-r-1},
+\]
+where $\langle v|Y_0|v\rangle=1$. Multiplying by the $A_j$
+and summing compares $W-W_{\rm rest}$ to the product of
+its $v$-compression with $Y_0$. The remainder bound applies
+also after compression, giving the same comparison for $W$ and
+$X\otimes Y_0$ with relative error $O(\delta+(1-\lambda)^r)$.
+Taking the $u$-compression gives this bound for $Y$ relative
+to $Y_0$. This proves the estimate. A product link splits the
+whole expression immediately, yielding the last claim.
+\end{proof}
+
+\subsection{A weak layer above a product input}
+\begin{lemma}\label{lem:weakgap}
+On a graph of maximum degree four, let invertible $B_e$ act on
+disjoint pairs of ports as above, with $\|B_e-\one\|\le\delta$
+for a small enough numerical $\delta>0$. For a normalized product
+$\phi=\bigotimes_i\phi_i$ put
+\[
+ B(t)=\prod_e(\one+t(B_e-\one)),\quad
+ Q_i(t)=B(t)(\one-|\phi_i\rangle\langle\phi_i|)B(t)^{-1},\quad
+ H(t)=\sum_i H_i(t),\qquad H_i=Q_i^\dagger Q_i.
+\]
+For real $0\le t\le1$ the ground space is the line through
+$B(t)\phi$, the ground energy is zero and the gap is at least $1/2$.
+\end{lemma}
+\begin{proof}
+Common similarity gives the joint kernel, also for any subset of
+constraints. All but the incident factors cancel in $Q_i$, so
+$\|H_i(t)-H_i(0)\|\le C\delta$. For a pair, the kernel dimension
+of $H_i+H_j$ is unchanged by the common similarity. At zero
+the two projections commute, hence their sum has no spectrum
+in $(0,1)$. By the eigenvalue perturbation inequality
+\[
+    (H_i+H_j)^2\succeq(1-C'\delta)(H_i+H_j).
+\]
+The same applies to one term and $H_i^2\preceq(1+C\delta)H_i$.
+It follows that the anticommutator is bounded below by
+$-C''\delta(H_i+H_j)$. Terms whose supports are disjoint have
+a positive anticommutator, and each support overlaps only a
+bounded number of others. Summation gives $H^2\succeq H/2$.
+\end{proof}
+
+\subsection{Implementation on logarithmic-size nodes}
+
+We use the elementary circuit model on a set of at most
+$\poly(E)$ sites. Each node now has at most $C\log E$ spins,
+including all its ports. Gates on a bounded number of nodes
+admit exact elementary synthesis at cost $\poly(E)$ before
+routing. We use nonuniform choices, so computing a polar
+decomposition or the angles in a spectral expansion on these
+nodes carries no classical cost in the depth bound.
+
+\begin{lemma}\label{lem:compileweak}
+Under these size bounds, $B(1)\phi/\|B(1)\phi\|$ in
+Lemma~\ref{lem:weakgap} can be prepared on the original spins
+up to phase to vector error $e^{-E^d}$ with $\poly(E)$
+elementary gates, for every fixed $d$.
+\end{lemma}
+\begin{proof}
+The terms of $H(t)$ and $\dot H(t)$ are supported on bounded
+numbers of nodes by the degree bound. On complex $t$ at a
+fixed sufficiently small distance from the real interval, their
+local expressions remain analytic and bounded. For an adjoint
+continue by conjugating the power series coefficients and
+transposing. The denominators are invertible by the small norm
+hypothesis. Thus the total matrices have polynomial norm there.
+
+Use the smooth real odd function
+\[
+     f_\chi(x)=\frac{1-e^{-\chi^2 x^2}}x
+         =\int_0^\infty\operatorname{erfc}\!\left(\frac{u}{2\chi}\right)
+                                                \sin(ux)\,du
+\]
+with value zero at zero, by integration by parts.
+Choose $\chi$ polynomially large. In the parallel phase convention
+the normalized ground vector satisfies $\dot\psi=-H^+\dot H\psi$,
+where $H^+$ is inverse off its kernel and zero on the kernel.
+By the gap, the anti-Hermitian generator
+$-f_\chi(\operatorname{ad}_{H})\dot H$ agrees on $\psi$ with its
+derivative up to $2\|\dot H\|e^{-\chi^2/4}$.
+Integration against the resulting unitary evolution gives the
+same integrated vector error. This is spectral continuation in
+the sense of~\cite{HW}.
+
+Truncate the $u$ integral at a sufficiently large polynomial time
+and match moments of its positive weight as in Lemma~\ref{lem:real}.
+The result has polynomially many terms, each an imaginary multiple
+of a conjugation of $\dot H(t)$ by a real-time evolution of $H(t)$.
+On complex disks about real $t$ of inverse-polynomial radius these
+terms have polynomial summed norms by the derivative bound on
+$H(t)$ and the polynomial time cutoff. Subdivide and apply the
+analytic product formula in Lemma~\ref{lem:real}, using
+the same formula for exponentials of $H(t)$ and $\dot H(t)$
+at the selected real parameters. Indeed these are sums over
+polynomially many terms of bounded norm, each on $O(\log E)$
+spins, so the final gate exponentials have exact polynomial
+synthesis. By taking the filter, quadrature and unitary
+approximations sufficiently accurate, the total vector error
+is at most $e^{-E^d}$.
+\end{proof}
+
+\begin{proposition}\label{prop:gridgap}
+For every fixed $\lambda>0$ there is $m_0(\lambda)$ such that
+the following holds for fixed $m\ge m_0(\lambda)$. Suppose
+each link can be rescaled to
+$\lambda\one\preceq C_i^\dagger C_i\preceq\one$ and every
+node has $O(\log E)$ spins. Then the normalized output of the
+grid of filters on any product of node vectors can be prepared
+on the original spins using $\poly(E)$ elementary gates to
+precision $e^{-E^d}$, for any fixed $d$, provided the total
+site count is $\poly(E)$. If some links are products, it suffices
+to impose the total size bound separately on the connected
+components after splitting. The circuits in that case prepare
+one component at a time.
+\end{proposition}
+\begin{proof}
+Absorb the separated ends of a split link in their respective
+node vectors. A resulting partial chain with one free end attached
+to a grid vertex is treated as a one-port map, with the chain
+vectors included in its output. An isolated chain can be prepared
+by direct synthesis.
+
+For each complete edge use Lemma~\ref{lem:chain}, put
+$D_e=X_e^{1/2}\otimes Y_e^{1/2}$ and write
+\[
+       T_e=J_e B_e D_e,\qquad
+       B_e=(D_e^{-1}W_eD_e^{-1})^{1/2},\qquad
+       J_e=T_e D_e^{-1}B_e^{-1}.
+\]
+Here $J_e$ is an isometry and $\|B_e-\one\|\le C_\lambda
+e^{-c_\lambda m}$. For a partial chain use the ordinary polar
+decomposition with $D_e=W_e^{1/2}$ and $B_e=\one$. Take $m$
+large enough for Lemma~\ref{lem:weakgap}. All factors of $D_e$
+and their inverses are bounded by constants. Absorb their product
+at each original grid vertex into that vertex's normalized vector.
+The residual $B_e$ act on disjoint ports. Their normalized action
+can now be implemented by Lemma~\ref{lem:compileweak}. Finally
+apply the isometries $J_e$ on disjoint sets, placing the intermediate
+vectors at their assigned output sites. Normalizing the initial
+node vectors after the local absorptions changes only an overall
+scalar.
+
+The input vectors at individual vertices with absorbed factors
+can be synthesized directly. Each $J_e$ extends to a unitary on
+its two ports and the intermediate sites initialized to zero, since
+its input has exactly the dimension of that subspace. There
+are at most $m$ links, hence only $O(\log E)$ spins, on one
+such chain. The same bound applies to a partial chain or an
+isolated piece. All these local syntheses are exact with polynomial
+cost. No extra work sites are needed.
+\end{proof}

@@ -1,0 +1,548 @@
+\input{ckgdefs}
+\newcommand{\running}{Local transitions to lower energy}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\sph}{\mathsf p}
+\newcommand{\ramp}{\vartheta}
+\newcommand{\env}{\mathsf L}
+\newcommand{\proj}{\mathsf P}
+\newcommand{\col}{\mathrm{col}}
+\newcommand{\vac}{\mathrm{vac}}
+\begin{document}
+\startnote{THE GAP QUESTION \quad / \quad GENERAL NONCOMMUTING INTERACTIONS}
+{A local energy descent test for the CKG parent}
+{We study whether local operations can lower the energy
+of a doubled-space excitation. A positive answer with
+inverse polylogarithmic efficiency suffices for inverse
+polylogarithmic MLSI. Conversely, a violation at a uniform
+gap requires an almost orthogonal positive amplitude that
+has extremely small downward transition strengths, even
+after optimizing the local operations separately at each
+site. A related test only uses parent eigenvalues and
+projections on narrow energy intervals. The proof combines
+the second equilibrium equation with a relative modular
+commutator bound. We use the original system only, without
+a local gap or any commutation condition. The required
+downward transitions have not been proved for a general
+gapped CKG parent.}
+
+\section{Statement}
+
+Use $N$ qubits on an open cube in any fixed dimension
+$d$. The dimensionless interaction $D$ has bounded range
+and incident norm, at arbitrary strength. Write
+\[
+ \rho=e^{-D}/\tr e^{-D},\quad
+ \psi=\sqrt\rho,\quad \cM X=\rho^{1/4}X\rho^{1/4},\quad
+       K=-\cM\LL\cM^{-1},\quad
+                  \cE(Y)=\langle Y,KY\rangle .
+\]
+The generator is exact Gaussian CKG with unit width for $D$,
+shifted Metropolis acceptance and all three onsite Pauli seeds
+at rate one. Assume a common positive KMS gap $g\ge g_0$.
+We identify matrix Hilbert space with its vectorization on
+doubled sites. A ball $x[R]$ of radius $R$ uses the maximum
+metric, clipped to the sample, with both spins at every site.
+An operator on this doubled space need not be multiplication
+by an observable.
+
+Write $P_\lambda$ for the spectral projections of $K$.
+Choose a fixed smooth $\ramp:\RR\to[0,1]$ with
+$\ramp(u)=0$ for $u\le1$ and $\ramp(u)=1$ for $u\ge2$,
+as specified in Section~\ref{filter}. For a local
+operator $O$ and $0<\eta\le1$, define
+\begin{equation}\label{lower}
+  \cC_\eta(O)=
+    \sum_{\lambda,\mu}
+        \ramp((\mu-\lambda)/\eta)\,P_\lambda O P_\mu .
+\end{equation}
+We apply it componentwise to columns $O=(O_a)_a$.
+Use $\|O\|_{\col}^2=\|\sum_a O_a^\dagger O_a\|$,
+so a column of norm at most one describes a local
+quantum operation, allowing trace loss. A column acting
+on vectors has squared output norm equal to the sum over
+its components. Define
+\begin{align}
+  D_{R,\eta}(Y)&=\sum_x
+   \sup_{\substack{\|O\|_{\col}\le1\\
+                    \supp O\subseteq x[R]}}
+              \|\cC_\eta(O)Y\|^2,\nonumber\\
+  \kappa_{R,\eta}
+     &=\inf_{0\ne Y\perp\psi}
+                      \frac{D_{R,\eta}(Y)}{\cE(Y)} .   \label{test}
+\end{align}
+The supremum allows all finite column lengths. Entries
+must be supported on the given ball. In particular a
+single contraction is allowed. The test involves no
+trajectory, relative entropy or ancillary system
+outside the doubled sites of $K$.
+
+\begin{theorem}\label{main}
+Let $\ell=\log(2+N)$, $1\le R\le N$ and $N^{-1}\le\eta\le1$.
+For a fixed polynomial $\sph$ depending only on the local
+data and $g_0$,
+\begin{equation}\label{result}
+  \boxed{\qquad
+        \alpha\ \ge\ c\,\beta_2\
+           \ge \frac{\kappa_{R,\eta}}{\sph(\ell,R,\eta^{-1})}.
+                   \qquad}
+\end{equation}
+Here $\alpha$ is the ordinary entropy exponent and
+$\beta_2$ is the quadratic coefficient of [Q].
+More precisely there is a positive Hilbert--Schmidt
+unit $Y$ independent of $R,\eta$, with $t\asymp\beta_2$,
+satisfying
+\begin{equation}\label{witness}
+       \langle\psi,Y\rangle\le e^{-g/(2t)},\qquad
+       D_{R,\eta}(Y)\le t\,\sph(\ell,R,\eta^{-1})\cE(Y).
+\end{equation}
+\end{theorem}
+
+In particular, if the ordinary coefficient goes to zero
+faster than every inverse power of $\ell$, the same
+witness has superpolynomially small
+$D_{R,\eta}(Y)/\cE(Y)$ in $\ell$ for each polylogarithmic
+radius and inverse polylogarithmic resolution. This is
+a relative statement about the sum over the entire
+lattice. The energy of this witness can itself grow.
+A lower bound in \eqref{test} by any inverse
+polylogarithm at \emph{one} such pair of scales suffices
+for the relaxed implication. We do not know that this
+sufficient condition is necessary.
+
+\paragraph{Relation to descent methods.}
+The idea of using local jumps which decrease a
+frustration-free energy is motivated by the
+\href{https://github.com/openai/math/blob/main/preprints/Uniform-Stability-of-the-Spherical-Laughlin-Gap-October-5-2026/uniform-stability-spherical-laughlin-gap.pdf}
+{OpenAI manuscript on stability of the spherical Laughlin gap},
+Sections 7--8. The estimates here concern a different
+operator and a different inequality. In particular
+we will derive a necessary bound on the amount of
+energy that can be removed from a specific amplitude.
+There is no particle-number argument. The time
+integral in Section~\ref{filter} also handles
+coherent superpositions of different input energies.
+
+\section{The reference amplitude and two modular flows}
+
+Set
+\[
+  t=\min_{a\ne\rho}
+           \frac{\cE(\sqrt a)+g}{\DD(a\Vert\rho)},\qquad
+  Y=\sqrt a,\qquad H=\log a-\log\rho
+\]
+at a minimizer over states. By [D2, Theorem 1],
+$a>0$, $t\asymp\beta_2$,
+$\langle\psi,Y\rangle\le e^{-g/(2t)}$, and with
+$J_H Z=(HZ+ZH)/2$,
+\begin{equation}\label{dual}
+      K_a=K-tJ_H+g\,\id\ge0,\qquad K_a Y=0 .
+\end{equation}
+In particular
+\begin{equation}\label{lowerE}
+        \cE(Y)\ge g(1-e^{-g/t})\ge c g_0
+\end{equation}
+since $t\le2g/\log 2$.
+We use the two self-adjoint operators
+\[
+ \cD_1=L_{\log a}-R_{\log\rho},\qquad
+ \cD_2=R_{\log a}-L_{\log\rho},\qquad
+                 \cD_1+\cD_2=2J_H .
+\]
+The notation $L,R$ means left and right multiplication.
+By [R, rotation lemma] and taking adjoints for the
+second flow,
+\begin{equation}\label{rotate}
+              \cE(e^{\ii v\cD_i}Y)\le C e^{2\pi |v|}\cE(Y)
+                                  \quad(i=1,2).
+\end{equation}
+For the adjoint relation,
+$(e^{-\ii v\cD_1}Y)^\dagger=e^{\ii v\cD_2}Y$.
+There is no assumption that the two flows commute.
+In particular one must not replace them by the
+flow of their sum in \eqref{rotate}.
+
+Here are two local analyticity facts from the proof of
+[D2, Theorem 2]. We have
+\begin{equation}\label{logs}
+       \|\log\rho\|\le CN,\qquad \|\log a\|\le C N\ell .
+\end{equation}
+For each onsite Pauli $P$ and each fixed $m_0>0$ there is
+one approximant $P'$ such that
+\begin{equation}\label{letter}
+ \|P'-P\|\le N^{-m_0},\quad
+   \max_{\pm,\ b\in\{a,\rho\}}
+             \|b^{\pm1/4}P' b^{\mp1/4}\|\le C_{m_0}(2+N)^{C_{m_0}} .
+\end{equation}
+At $N=1$ one can increase constants, or replace
+$N^{-m_0}$ by $(2+N)^{-m_0}$ throughout.
+Specifically truncate the balanced Gaussian representation
+of $P$ to $|r|\le C_{m_0}\ell$ in [D2, equation labeled
+\texttt{approx}]. For $a$ use the Sylvester bound there
+and \eqref{logs}, and for $\rho$ complete the square in
+the Gaussian after the two displacements.
+
+\section{A relative logarithmic commutator}
+
+We give the estimate in a form also applicable to
+other proposals for energy descent. Our column
+operators may take values in an extra label space.
+Operators on the output, including $\cD_i$ and $K$,
+are tensored with identity on the labels.
+
+\begin{lemma}\label{deriv}
+Suppose $A=(A_x)_x$ is a stack of one column per site,
+each of norm at most $C_0$. Each $A_x$ has an approximant
+supported on $x[l]$ with column-norm error
+$\le C_0(2+N)^{-20}$. Assume
+\begin{equation}\label{dom}
+         \|A Z\|^2\le C_0^2
+              \big(\cE(Z)+(2+N)^{-8}\|Z\|^2\big)
+                               \quad\text{for all }Z .
+\end{equation}
+Then
+\begin{equation}\label{comm}
+      \|[A,J_H]Y\|\le C C_0 (1+l)^d\ell\sqrt{\cE(Y)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Normalize $C_0=1$, with zero trivial.
+Write $k=\min\{N,(1+2\lceil l\rceil)^d\}$.
+Implement each local approximant on a fresh copy
+of its ball by swapping the ball into the copy,
+applying the column there and swapping back, leaving
+the output label alone. Compress the copy against a
+unit vector before and after. This is exactly the given
+local column. Each elementary swap has an expansion
+in a fixed number of Pauli products. Replace its physical
+letters by the approximants \eqref{letter} to precision
+$(2+N)^{-24}$. For the second spin of a doubled site
+use transposes of the approximants, as required by
+right multiplication. Since each swap has norm one
+and only $O(k)$ of them are used, the accumulated
+operator error of this product is $O(k(2+N)^{-24})$
+by telescoping. This calculation is independent of
+the number of output labels. Under conjugation by
+$e^{\pm\cD_i/4}$ each approximate swap has norm at
+most $(2+N)^C$ by \eqref{letter}, and the middle
+column on the fresh copy is unchanged. Thus the new
+stack $\widetilde A$ satisfies
+\begin{equation}\label{approx}
+ \|A-\widetilde A\|\le C(2+N)^{-17},\qquad
+ \|e^{\pm\cD_i/4}\widetilde A e^{\mp\cD_i/4}\|
+                          \le e^{C k\ell}.
+\end{equation}
+Here ordinary operator norms include all output labels.
+The extra $\sqrt N$ from stacking sites is absorbed.
+The approximants need not themselves remain spatially supported.
+
+Apply the two-constants estimate on the rectangles
+$|\Re z|\le1$, $0\le\pm\Im z\le1/4$ to
+\[
+             F_i(z)=e^{-\ii z\cD_i}
+                     \widetilde A e^{\ii z\cD_i}Y .
+\]
+On the real interval its norm is at most
+$C\sqrt{\cE(Y)}$ by \eqref{approx}, \eqref{lowerE},
+\eqref{dom} and \eqref{rotate}. On the full rectangles
+it is at most $e^{C k\ell}$ by \eqref{approx} and
+three lines. The harmonic measure of the other
+three sides is at most $C|\Im z|$ near zero, as
+in [Q, proof of the regularized production bound].
+Test against unit vectors. By \eqref{lowerE} the
+norm on the circle of radius $c/(k\ell)$ about zero
+is at most $C\sqrt{\cE(Y)}$. Cauchy's formula bounds
+$\|[\widetilde A,\cD_i]Y\|$ by
+$C k\ell\sqrt{\cE(Y)}$. The error returning to $A$
+is bounded by $C N\ell (2+N)^{-17}$ by \eqref{logs}.
+Average the two estimates, using
+$(\cD_1+\cD_2)/2=J_H$. This proves \eqref{comm}.
+\end{proof}
+
+For a stack as in Lemma~\ref{deriv}, the key consequence is
+\begin{align}
+ \Re\langle AY,[K,A]Y\rangle
+      &=\langle AY,K_a AY\rangle+
+                          t\Re\langle AY,[J_H,A]Y\rangle \nonumber\\
+      &\ge -C t C_0^2(1+l)^d\ell\,\cE(Y).             \label{loss}
+\end{align}
+This follows from \eqref{dual}, \eqref{dom} and
+\eqref{comm}. The left side is the instantaneous
+derivative of the expectation of $K$ under the doubled
+Lindblad generator with jumps from $A$ and zero
+Hamiltonian term, starting at $|Y\rangle\langle Y|$.
+We only use this derivative. In particular any such
+collection of jumps with an operator inequality
+\[
+    \sum_j A_j^\dagger K A_j
+       -\tfrac12\big\{\textstyle\sum_j A_j^\dagger A_j,K\big\}
+                                                  \le -b K
+\]
+implies $t\ge c b/(C_0^2(1+l)^d\ell)$.
+This is a separate sufficient criterion which does
+not require the particular downward filter.
+
+\section{Filtering transitions}\label{filter}
+
+We supply a family of jumps for which locality, form
+domination and the direction of energy change hold
+automatically. What remains to prove in any application
+is a lower bound on their strength.
+
+Choose $\ramp$ in \eqref{lower} by integrating a
+normalized positive bump proportional to
+$e^{-1/((u-1)(2-u))}$ on $1<u<2$, extended by zero
+outside, starting the integral at $-\infty$.
+The derivatives satisfy
+$\|\ramp^{(j)}\|_\infty\le C^{j+1}(j!)^2$:
+inside the interval use Cauchy on a circle of radius
+a small constant times the distance $d_0$ to an
+endpoint. The modulus of the bump there is at most
+$C e^{-c/d_0}$. Optimize $d_0^{-j}e^{-c/d_0}$,
+then pass to the endpoints. Take $M=C_1(2+N)$
+large enough that $\|K\|\le M$. Also all partial
+sums $K_J=\sum_{x\in J}K_x$ of the positive parent
+terms satisfy $0\le K_J\le K$. Use the real variable
+$b$ for output energy minus input energy. For $s\ge0$
+let
+\[
+ f_s(b)=e^{s b}\ramp(-b/\eta)
+                    (1-\ramp(-b/M)),\qquad
+               A_x(s)=f_s(\ad_K)O_x .
+\]
+The last factor is one for all realized differences.
+The column notation means applying the filter to
+each entry. We have
+\begin{equation}\label{dA}
+   A_x(0)=\cC_\eta(O_x),\quad
+     \frac{\dd}{\dd s}A_x(s)=[K,A_x(s)],\quad
+                       \lim_{s\to\infty} A_x(s)=0 .
+\end{equation}
+
+\begin{lemma}\label{filterest}
+Let $A(s)$ be the stack over arbitrary local columns
+$O_x$ in \eqref{test}. For
+\begin{equation}\label{radius}
+      l=\lceil C_2(R+\eta^{-1}\ell^2)\rceil
+\end{equation}
+the hypotheses of Lemma~\ref{deriv} hold with
+\begin{equation}\label{C}
+       C_0=C_3 e^{-\eta s/2}
+                   \ell(1+l)^{d/2}\eta^{-1/2} .
+\end{equation}
+Balls larger than the lattice can always be replaced
+by the entire lattice.
+\end{lemma}
+
+\begin{proof}
+Use the Fourier convention
+$f_s(b)=\int k_s(v)e^{\ii v b}\dd v$.
+There are numerical constants, independent of $s$,
+such that
+\begin{equation}\label{Fourier}
+ \begin{split}
+ |k_s(v)|&\le C e^{-\eta s/2}
+              \min\{M,1/|v|\},\\
+ |k_s(v)|&\le C M e^{-\eta s/2}
+                                   e^{-c\sqrt{\eta |v|}} .
+ \end{split}
+\end{equation}
+The first line uses the support width and total
+variation, since on the support $b\le-\eta$ the
+exponential factor has variation at most $e^{-s\eta}$.
+The second uses the derivative bound
+\[
+   \|f_s^{(j)}\|_1\le C M e^{-s\eta/2}
+                                      (C/\eta)^j (j!)^2 .
+\]
+Use the product rule and
+$s^p e^{-s\eta/2}\le (2/\eta)^p p!$, integrate
+by parts and optimize the derivative order.
+Consequently for suitable fixed constants,
+\[
+ \int |k_s(v)|\dd v\le C e^{-\eta s/2}\ell,\qquad
+ \int_{|v|\ge C_4\eta^{-1}\ell^2}|k_s(v)|\dd v
+                \le e^{-\eta s/2}(2+N)^{-30},
+\]
+using $\eta\ge1/N$. This proves the column norm
+bound by integrating the unitarily conjugated column.
+
+For the spatial estimates use the exponential localization
+of the original $K_x$ as doubled observables, from the
+rotated Gaussian rows [E, Appendix I] or [M, Section 3].
+In particular for $J=x[\lfloor l/2\rfloor]$, the two
+Hamiltonian evolutions of $O_x$ generated by $K$ and
+by $K_J$ differ in column norm by at most
+$C(1+R)^C e^{C|v|-c l}$, when $l\ge 4R$.
+Each has an approximant on $x[l]$ to the same accuracy.
+These are the ordinary Hamiltonian Lieb--Robinson
+bounds: truncate local terms in successive balls, use
+the summable exponential commutators to the omitted
+centers in Duhamel's formula, and obtain the supported
+approximant by averaging the exterior unitaries.
+The bounds hold for a column by placing its label
+space at $x$ as a spectator, with the same interactions
+and norms, and using an off-diagonal block. Thus the
+constants do not count the label dimension. Choose
+$C_2$ large after $C_4$ in the time cutoff.
+By \eqref{Fourier} each column can be approximated by
+a supported column, and separately by
+$f_s(\ad_{K_J})O_x$, to accuracy
+$C e^{-\eta s/2}(2+N)^{-25}$ in column norm.
+The latter filter uses the full-Hamiltonian parent
+terms at the selected centers.
+
+The last filter annihilates the entire spectral subspace
+$K_J\le\eta$, since a nonnegative output energy cannot
+be below an input energy in this interval by more
+than $\eta$. Its column norm has the same bound
+$C e^{-\eta s/2}\ell$. It follows for every $Z$ that
+\[
+ \|A_x(s)Z\|^2
+  \le C e^{-\eta s}
+     \big(\ell^2\eta^{-1}\langle Z,K_J Z\rangle
+                       +(2+N)^{-50}\|Z\|^2\big) .
+\]
+Summing over $x$ counts each center at most
+$C(1+l)^d$ times. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply \eqref{loss} to $A(s)$. By \eqref{dA} the left
+side is $\frac12(\dd/\dd s)\|A(s)Y\|^2$.
+Integrate from zero to infinity and use \eqref{C}.
+For every choice of the columns we obtain
+\[
+       \sum_x\|\cC_\eta(O_x)Y\|^2
+          \le C t\,\ell^3 (1+l)^{2d}\eta^{-2}\cE(Y).
+\]
+Each column can be chosen independently, giving
+\eqref{witness}. Subtract $\psi\langle\psi,Y\rangle$
+from $Y$. Its energy is unchanged and all the
+downward maps annihilate $\psi$. The centered vector
+is nonzero by \eqref{lowerE}. This proves \eqref{result}
+using $t\asymp\beta_2$ and $\alpha\ge\pi\beta_2$.
+\end{proof}
+
+A single filtered lowering operator generally does not
+have a nonpositive energy derivative on a superposition.
+In \eqref{dA} the derivative of its norm square is
+integrated with the same $s$ in both occurrences of
+the operator. This avoids an unjustified passage from
+an eigenstate estimate to arbitrary superpositions.
+
+\section{A test using narrow energy intervals}
+
+Here is a version involving only ordinary transition
+matrices between spectral subspaces, with no smooth
+filter in the test. Fix any choice of local columns
+$O_x$ of norm at most one on $x[R]$. Use
+$N^{-1}\le\eta\le\min\{1,g_0/8\}$ and write
+$P_I$ for spectral projection of $K$ onto $I$.
+For $u\ge g-\eta$ let $I_u=[u-\eta,u+\eta]$ and
+$P_{<u}=P_{[0,u-3\eta]}$. Define
+\begin{equation}\label{mc}
+ b_*=\inf_{\substack{u\ge g-\eta,\ Z=P_{I_u}Z\\ Z\ne0}}
+               \frac{\sum_x\|P_{<u}O_x Z\|^2}{\cE(Z)} .
+\end{equation}
+Here $P_{<u}$ has a safety margin $3\eta$ below $u$.
+For each interval the quotient can be minimized by a
+generalized eigenvalue computation. Only a finite list of
+pairs of projections occurs.
+
+\begin{corollary}\label{bands}
+The bound $\alpha\ge b_*/\sph(\ell,R,\eta^{-1})$
+holds for some fixed polynomial. For balls of at most
+$k$ sites, one can put the supremum over the local
+columns inside the sum in \eqref{mc} at a further
+cost of $C^k$ in the denominator. In particular
+for a fixed radius this is a constant factor.
+\end{corollary}
+
+\begin{proof}
+Take a real smooth bump $f$ supported in $[-1,1]$
+with $\int|f|^2=1$ and
+$|\widehat f(v)|\le C e^{-c\sqrt{|v|}}$ in the
+unitary Fourier convention, constructed as for
+\eqref{Fourier}. Use the centered witness $Y_c$ from
+the last proof and put $Z_u=f((K-u)/\eta)Y_c$.
+Then
+\[
+   \int\cE(Z_u)\frac{\dd u}{\eta}=\cE(Y),\qquad
+           P_{<u}O_x Z_u=P_{<u}\cC_\eta(O_x) Z_u .
+\]
+The latter is because every retained difference is at
+least $2\eta$ in the downward direction. Plancherel gives
+\[
+ \int\sum_x\|\cC_\eta(O_x) Z_u\|^2\frac{\dd u}{\eta}
+    =\int|\widehat f(v)|^2
+             \sum_x\|\cC_\eta(O_x)e^{\ii vK/\eta}Y_c\|^2\dd v .
+\]
+For $|v|\le C_5\ell^2$ conjugate the output back by
+$e^{-\ii vK/\eta}$. This conjugates each $O_x$ by
+the same unitary, since the filter is a multiplier
+in the energy difference. The conjugated columns can
+be replaced by contractions on balls of radius
+$R'=C_6(R+\ell^2/\eta)$, to error $(2+N)^{-20}$
+by the propagation estimate of Lemma~\ref{filterest}
+and tracial localization. For larger radii use the
+whole sample. Apply \eqref{witness} at the larger
+radius since the downward maps kill the thermal line.
+The column error after filtering costs an additional
+factor $C\ell$ by \eqref{Fourier}. The same norm bound
+handles the time tail using large $C_5$.
+All absolute errors, say $O((2+N)^{-8})$, are absorbed
+by $C t\,\cE(Y)$ since $t\ge g/\|\log\rho\|\ge c/N$
+and \eqref{lowerE} holds.
+Thus the left side is bounded by
+$t\,\sph(\ell,R,\eta^{-1})\cE(Y)$. Use \eqref{mc}
+and integrate. This argument does not require a gap
+between adjacent narrow intervals.
+
+For the last assertion, the local doubled dimension is
+$D_x\le 4^k$. Expand each column on its local matrix
+units. The sum of the squared Euclidean norms of the
+coefficient vectors is at most $D_x$ by the column
+contraction. Cauchy--Schwarz bounds the squared
+output on any vector, after spectral projection, by
+$D_x$ times the sum for the $D_x^2$ matrix units.
+Apply the previous integral bound to these fixed choices,
+padding by zero when necessary. This costs at most
+$4^{3k}$. The optimization can now be taken separately
+for each vector and interval, since it was bounded
+before the integration.
+\end{proof}
+
+\paragraph{How to interpret a failure of the transition test.}
+Suppose the gap stays positive but there is no inverse
+polylogarithmic entropy rate. Then for any fixed radius
+and any fixed inverse polylogarithmic resolution,
+there have to be narrow spectral intervals with very
+little local transition strength to lower energies,
+after passage to a subsequence. The quotient in
+\eqref{mc} is an infimum over superpositions of the
+eigenvectors in one interval. It cannot in general be
+replaced by checking just one chosen basis. Nor does a
+small quotient alone prove a small MLSI coefficient.
+
+\paragraph{Inputs and status.}
+[D2], [R], [Q], [M] are \path{dual-state.tex},
+\path{rare-tests.tex}, \path{quadratic-test.tex}
+and \path{mixing.tex} in this notebook.
+[E] denotes \path{open-math-physics/equivalences/gibbs-two-tables-proofs.tex}.
+The use of the gap is on the original Hamiltonian,
+including in the two companion results about the
+witness. The restricted sums in Lemma~\ref{filterest}
+are positive without a gap. This is a research draft,
+without independent proof verification.
+\end{document}

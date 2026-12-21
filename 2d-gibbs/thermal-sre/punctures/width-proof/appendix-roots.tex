@@ -1,0 +1,513 @@
+\section{Real-time estimates and the sparse expansion}\label{app:roots}
+
+These appendices give derivations of the inputs used in the text.
+They specialize arguments of the project drafts~\cite{N,R} to the
+scales here. We include the proofs to make the dependence on system
+size, conditioning and order of approximation explicit. Throughout,
+$\|\cdot\|$ is the operator norm, $\|\cdot\|_p$ is the Schatten norm,
+and operators on subsets are tensored by identity when necessary.
+
+\subsection{Generating and cutting a square root}
+Write $H(t)$ in dimensionless units in this appendix. Start with the
+isolated cell Hamiltonians and add the remaining interactions in the
+three stages of Section~\ref{sec:flow}. Give each interaction a fixed
+anchor in its support. Color the rectangles at each scale so the
+enlargements by one tenth the scale of distinct rectangles with the
+same color are disjoint. There is a numerical bound on the number of
+colors by degree. Use the tuple of three colors of the anchor and one
+time interval of length one per color tuple in each stage. Increase
+all coefficients of that class linearly. Retain the same slots
+when some terms are absent.
+
+Let $\mu(v)=c\exp(-\cosh v)$ be a probability density,
+$\mu_j(v)=\mu(v+ij/2)$ for $j=0,1$, and
+$\varphi(x)=\int \mu(v)e^{ivx}\dd v$.
+The two generator functions are
+\[
+ a(x)=\frac{1-\varphi(x)}x,\qquad
+ b(x)=\frac{1-e^{x/2}\varphi(x)}x,\qquad
+ (a,b)_j(x)=-i\int\mu_j(v)\int_0^v e^{iux}\dd u\dd v .
+\]
+The integrals give continuous values at zero. The shifted
+formula is valid by contour translation since
+$|\mu(v+iy)|=c\exp[-(\cos y)\cosh v]$. With
+$S(t)=e^{-H(t)/2}$, $A=a(\ad_{H(t)})\dot H(t)$,
+$F=b(\ad_{H(t)})\dot H(t)$, one has
+\begin{equation}\label{eq:abflow}
+ \dot S=-A S+S F,\quad S(t)=U(t)^\dagger S(0)V(t),\quad
+ \dot U=U A,\quad\dot V=V F,\quad U(0)=V(0)=\one.
+\end{equation}
+Indeed $a$ is real and odd so $A^\dagger=-A$, and the
+divided difference in the energy basis is precisely
+$(1-e^{x/2})/x=-e^{x/2}a(x)+b(x)$.
+The contribution of an interaction $v_Z$ to either generator has
+norm at most $C\|v_Z\|$, also on restricting the dynamics to
+any neighborhood containing $Z$. This follows by taking absolute
+values in the two time integrals.
+
+For $U_0,V_0$ use the restriction to the anchor ball of radius
+$\lfloor s/100\rfloor$ for each term. The terms being added cross
+a cell line, so the total strength assigned to a cell is $O(s)$,
+including at a corner. Thus the restricted propagator on a color
+round is a product of disjoint gates with both norm bounds
+$e^{Cs}$, also on partial intervals. The fixed cell roots are
+invertible and give one more disjoint layer.
+The cones and cut comparison of Section~\ref{sec:patch} follow.
+A cut through cell boundaries leaves the initial matrix fixed.
+If $\mathsf U,\mathsf V$ are the restricted products and
+$\mathsf U',\mathsf V'$ the ones with the cut made, the two
+ratios in~\eqref{eq:cut} are $\mathsf U'^\dagger\mathsf U$
+and $\mathsf V'^{-1}\mathsf V$. Gates with unchanged data cancel
+except where a changed gate has reached them in reversing the
+product. A single generator variation uses
+\[
+  \|\partial_\lambda(e^{iuH}P e^{-iuH})\|
+   \le \|\partial_\lambda P\|
+             +2|u|\,\|P\|\|\partial_\lambda H\|.
+\]
+The restricted Hamiltonian derivative on one ball has norm
+$O(s^2)$. The kernels have finite second moments. Differentiating
+the bounded-depth products by variation of constants then
+gives~\eqref{eq:variation}, including the cellwise norm bound.
+The cone constants are independent of the scale ratios.
+
+\subsection{A common bound for large sets of boxes}\label{app:mobius}
+
+Use the finite-range propagation inequality~\cite{LR} in the
+following form. If an observable $O$ on $S$ evolves for total
+absolute time $T$ and a cut is at distance at least $r$ from
+$S$, the difference from the evolution with that cut is at most
+\begin{equation}\label{eq:LRapp}
+ C |S|\,\|O\|\min\{2,\ T\,\exp(C e^{C_R\gamma} T-c\gamma r)\},
+                     \qquad \gamma\ge1,\quad r\ge C_R .
+\end{equation}
+One may increase $C_R$. Signs and time-dependent omissions of
+interactions are allowed. In the iterated commutator inequality
+the first interaction meets $S$, the next one meets the previous
+interaction, and so on. Their total norm weights are at most
+$C|S|$ for the first label and $C$ for each succeeding label by
+bounded range and local strength. An interaction reaching the cut
+requires at least $r/R-O(1)$ steps for $R>0$. Weight each step by
+$e^{2\gamma(R+1)}$ and use the simplex integrals $T^j/j!$.
+The boundary term in Duhamel's formula can be included as the
+last label. This gives~\eqref{eq:LRapp}, also for changing terms
+all at distance at least $r$. A fixed number of conjugations
+can be viewed as one piecewise evolution. In particular for
+$r\ge c_0 s$, $T\le\sqrt s$, taking $\gamma=c'_R\log s$ with
+$c'_R$ small gives $C |S|\|O\|e^{-c's\log s}$.
+
+Here is a proof of the multiple-collar estimate also needed in
+Section~\ref{sec:integral}. Related real-time volume estimates
+appear in~\cite{Volume}. Tile by boxes of side lengths between
+$l$ and $2l$. Give an observable supported in a fixed number
+of nearby boxes a connected initial list containing its support,
+also of bounded size. For a list $D$, let $O(D)$ be its evolution
+retaining only terms contained in the union of $D$. Set $O(D)=0$
+unless every initial box is retained. Put
+\[
+             O[D]=\sum_{J\subseteq D}(-1)^{|D|-|J|}O(J).
+\]
+The unrestricted output is the sum of $O[D]$. Nonzero terms
+require a connected $D$ containing the initial list, because
+a disjoint component cannot affect the evolution, even after
+further omissions. Include corner neighbors in the graph,
+taking $l>2R$. There are at most $C^k$ possible such lists
+of $k$ boxes by a depth-first walk on a spanning tree.
+Use the same notation for a difference of two evolutions.
+
+\begin{lemma}\label{lem:mobius}
+For every fixed $A_2$, for $l$ large and $T\le c_{A_2}l$,
+\[
+           \|O[D]\|\le\|O\|e^{-A_2 l(1+|D|)}
+\]
+for lists beyond a fixed numerical size depending only on the
+initial box count. For the difference made by additionally
+restricting the dynamics to a region containing the
+$c_0 l$-neighborhood of the initial support, the estimate holds
+for every list, with $c_{A_2}$ also allowed to depend on the
+fixed $c_0>0$. The conclusion applies to piecewise evolutions
+under the same total time condition.
+\end{lemma}
+\begin{proof}
+For a bounded list in the difference, use~\eqref{eq:LRapp}
+with a large fixed $\gamma$ and then $c_{A_2}$ small.
+For larger $k=|D|$ select at least $c k$ boxes whose
+$l/5$-enlargements miss the initial list and are pairwise
+separated by more than $R$. This follows by greedy packing
+after excluding boundedly many boxes. Call the selected boxes
+cores in this proof. Fix all choices about the other boxes in
+the alternating sum.
+
+For each choice at the cores, remove also the interactions
+crossing the perimeters of the enlarged boxes. This gives a
+reference evolution that factors over the enlarged boxes and
+their joint exterior. Its conjugation of $O$ is independent
+of the core choices. In the interaction picture the generator
+restoring each perimeter depends only on the choice at its
+own core. On that perimeter the two values differ by at most
+$e^{-A' l}$ for any prescribed $A'$, by~\eqref{eq:LRapp}
+on each boundary interaction. The changing terms inside the
+enlargement are at least $l/5-O(R)$ away, and the summed
+perimeter strength is $O(l)$. This argument works also with
+an additional fixed restriction.
+
+Take the perimeter values with all cores omitted as a second
+common evolution and use its interaction picture. The remaining
+generators are just the included differences, conjugated by a
+common unitary. In the ordered commutator expansion of the
+conjugation of the common observable, summing with alternating
+signs kills every word missing any selected label. For $b$
+selected cores the sum of the remaining norm bounds is at most
+\[
+             \|O\|\big(\exp(2T e^{-A'l})-1\big)^b .
+\]
+Indeed the multinomial count cancels the simplex factorial
+except for a factorial for each label. The other choices and
+a possible second evolution cost at most $2^{k+1}$.
+Choose $A'$ large for the packing fraction, then $\gamma$,
+then the time fraction. This proves the claim.
+\end{proof}
+
+\subsection{Comparing boundary products gate by gate}\label{app:relative}
+
+We give a relative bound in which the precision depends on
+the distance of the \emph{individual} gates to a changed
+Hamiltonian. This lets the shorter time window in
+Section~\ref{sec:integral} be a fixed multiple of $s$ even
+for very large $d$.
+
+Let $G_o=g_1\cdots g_N$ be any of the boundary products,
+with each gate supported in $O(s)$ of a chosen site, and
+$\|g_i^{\pm1}\|\le e^{Cs}$. Use boxes of side comparable
+to $l\ge s$ in the range of the local gate count. A suffix
+of the product or its inverse conjugates an operator on $k$
+such boxes at cost $e^{C l k}$ in norm and enlarges its
+support by a fixed number of box layers. Indeed each layer
+has $O(1+l/s)$ gates per box. We will allow a fixed number
+of additional such boundary conjugations at the end.
+
+Let $\Xi,\Xi_c$ be two real-time automorphisms from piecewise
+local evolutions with total absolute times at most $T$ each.
+They use the same time intervals and differ only on interactions
+at distance at least $r_i$ from the support of $g_i$, where
+$r_i=0$ is allowed. Put $B_i=\Xi_c(g_i)$,
+$A_i=\Xi(g_i)$ and $B_{>i}=B_{i+1}\cdots B_N$.
+We have the exact product identity
+\begin{equation}\label{eq:relativeproduct}
+ \Xi_c(G_o)^{-1}\Xi(G_o)=
+       \prod_{i=1}^N\left(\one+
+           B_{>i}^{-1}B_i^{-1}(A_i-B_i)B_{>i}\right)
+\end{equation}
+in increasing order.
+
+\begin{lemma}\label{lem:gatebound}
+There are fixed $C_1,c_1,\tau_0>0$, independent of the patch
+exponent, such that for $T\le\tau_0 l$ every insertion in
+\eqref{eq:relativeproduct} has norm at most
+\[
+                      \exp(C_1 l-c_1r_i).
+\]
+This includes the allowed extra conjugations. The same estimate
+holds on interchanging the automorphisms, and thus for controlling
+the inverse ratio.
+\end{lemma}
+\begin{proof}
+We detail how to transport a local error through an evolved
+suffix without using its global norm. Say a summand on a connected
+list of $k$ boxes has cost $\exp(B l k)$ times its norm at
+rate $B$. For each required output rate $B\ge0$, any of the
+following operations admits a fixed input rate $B'$ so the
+sum of output costs is bounded by the input cost for $l$
+large. Contributions can be decomposed anew at each operation.
+\begin{enumerate}
+\item Conjugation by an ordinary boundary product or a suffix
+uses the preceding gate count and a fixed box enlargement.
+Multiplication on one side by $g_i^{\pm1}$ is also allowed
+when the list already contains its initial boxes.
+\item A real-time conjugation of either sign with
+$T\le \tau_B l$ for a sufficiently small fixed $\tau_B$ has
+the same property. Use the alternating sum of
+Appendix~\ref{app:mobius} with initial list now of size $k$.
+For a resulting list of $m>C_2 k$ boxes there are at least
+$c m$ disjoint collars available after discarding $O(k)$
+boxes. The proof of Lemma~\ref{lem:mobius} gives
+$e^{-A l m}$ times the initial norm at any fixed $A$ after
+reducing $\tau_B$. For $m\le C_2 k$ the bound $2^m$ suffices.
+All lists contain the original connected one and number at
+most $C^m$ for fixed $m$. Summing with the weights gives
+the claimed input rate $B'$.
+\end{enumerate}
+All rates are chosen backwards over a fixed number of operations,
+then $\tau_0$ is chosen. For the summand in~\eqref{eq:relativeproduct}
+write $g_{>i}=g_{i+1}\cdots g_N$. Transport the difference by
+\[
+   \Xi_c\!\left(g_{>i}^{-1}g_i^{-1}
+                   \Xi_c^{-1}(A_i-B_i)g_{>i}\right).
+\]
+All lists for the inner difference can be required to contain
+the initial boxes of $g_i$. Thus only a fixed input rate
+is needed for $A_i-B_i$, even including the extra conjugations.
+
+On any retained subset of boxes,~\eqref{eq:LRapp} bounds the
+difference by $\|g_i\| e^{C l-c r_i}$ with a fixed spatial
+exponent. This includes trivial short distances by enlarging
+$C$. Hence each alternating sum on $m$ boxes costs at most
+$2^m\|g_i\| e^{C l-c r_i}$ before weighting. On all lists
+larger than a fixed size use also the separate estimates
+$2\|g_i\|e^{-A l m}$ of Lemma~\ref{lem:mobius}. Taking their
+geometric mean with the first bound and choosing $A$ sufficiently
+large pays for the required input rate and the $C^m$ count.
+The bounded lists only change the constant in $C l$.
+This proves the stated estimate.
+\end{proof}
+
+In particular, if $r_i\ge b_0 s$ except for fixed fractional
+losses and $r_i\ge b_1s$ away from $O_d(E^{p_*}s^C)$ gates,
+we can use $l=C_2s$ at $T\le20s$ and $l=C_2(1+d)s$ at
+$T\le(6d+20)s$ with $C_2$ fixed independently of $d$.
+For the shorter time choose $b_0$ large for the exceptional
+sum, and $b_1=C_3(1+d)$ for the rest. For the longer time
+choose the same $b_1$ with $C_3$ sufficiently large. The
+exceptional factors cost at most $1+\exp(C_d s)$ each.
+This last product needs only the number of exceptional
+\emph{gates}, which is $O_d(E^{p_*})$ in the application
+because a neighborhood of one point of radius $C_d s$ meets
+$O_d(1)$ cells. Consequently the longer time bound is
+$\exp(C_d E^{p_*}s)$. No norm of the entire perimeter
+is charged in either comparison.
+
+\subsection{Accuracy on an isolated patch}\label{app:weighted}
+
+On a patch of side at most $e^{ds}$, for any fixed $M_0>0$,
+there are paths from identity to $Z_D,E_D$ of~\eqref{eq:weighted}
+with generators $F$ satisfying
+\begin{equation}\label{eq:weightgenerator}
+                \|F\|\le e^{-M_0s}
+\end{equation}
+on intervals of bounded length. The same is true after
+conjugation by the stated boundary products, including for
+inverses and adjoints. Here $D$ can be any restriction to
+cells in the patch. We verify this directly.
+
+Suppress the restriction index and write $U_{\rm ex},V_{\rm ex}$
+for the exact propagators of~\eqref{eq:abflow}. Thus
+$Z=U_0^\dagger U_{\rm ex}$ and $E=V_{\rm ex}^{-1}V_0$.
+For $V_0^{-1}V_{\rm ex}$ use a path with right generator
+\begin{equation}\label{eq:insert}
+  V_0(t,t_f)^{-1}\,[F_{\rm ex}(t)-F_0(t)]\,V_0(t,t_f),
+\end{equation}
+where $V_0(t,t_f)$ is the restricted suffix and $t_f$ the
+end of the schedule. This follows by differentiating
+$V_0(0,t_f)^{-1} V_{\rm ex}(0,t)V_0(t,t_f)$.
+Use the reversed negative generator for the inverse, the
+reversed adjoint for the adjoint, and the same construction
+on the unitary side. Conjugate the generators themselves
+for any fixed boundary products.
+
+For a single anchor the error before suffix conjugation is
+at most $C\|v_Z\| e^{-c s\log s}$ by~\eqref{eq:LRapp} up to
+time $\sqrt s$ and the tail of the kernel above this time.
+In the first stage the support stays inside one $h_0$ box
+since the current Hamiltonian still has those cuts. The
+first-stage suffix costs at most $\exp(C h_0^2)$ by a crude
+volume bound, but we use the sharper
+$\exp(C h_0^2/s)$ from counting the $O(s)$ strength per cell.
+All other suffixes and boundary products cost $\exp(C h_0)$
+on such a box, by the $h_0$ seams and the local count at
+\eqref{eq:cut}. All products have bounded depth on the cells.
+Since $h_0/s$ is fixed as $s\to\infty$, the resulting error
+remains $C\|v_Z\|\exp(-c's\log s)$, including all the stated conjugations.
+
+For the last two stages use Lemma~\ref{lem:mobius} on the
+$h_0$ boxes up to time $c_{A_2}h_0$. A list of $k$ boxes costs
+$e^{C h_0 k}$ for all suffix and boundary conjugations. The
+constants in this cost are independent of $h_0/s$
+for the stated boundary density bound. On large lists apply
+the separate-conjugation estimate with $A_2$ sufficiently
+large, also to the ball-restricted term. On bounded lists
+use the single-anchor bound on the difference for each
+retained subset, which still holds at the time cutoff by
+the same proof. On the remaining tail of the time integral
+we can use even the bound $e^{C e^{2ds}}$ for the conjugations
+and their inverses. Choose $K_0$ so that
+$c_{A_2}K_0> 2d+2$, increasing it for $M_0$ if needed.
+The kernel mass with the inner length is at most
+$C\exp[-c\exp(c_{A_2}h_0)]$. The $C^k$ count and the sum of
+all anchor strengths $O(e^{2ds})$ now give~\eqref{eq:weightgenerator}.
+Integrating in operator norm proves~\eqref{eq:weighted}, also
+with every indicated conjugation. This proof works on the
+whole torus when its side is at most $e^{ds}$, a case we use
+at the end with a different choice of $s$.
+
+\subsection{The comparison on the full torus}\label{app:marks}
+
+Return to $s=\lceil\log E\rceil$, $E=\log(L/\eps)$, and use
+$h=\lceil K_h E\rceil$. The left unitary $U_h$ obtained by
+restricting to balls of radius $\lfloor h/100\rfloor$ has
+$\|U_h-U_{\rm ex}\|\le C L^2 e^{-c h}$ by~\eqref{eq:LRapp},
+kernel tails and unitarity. By grouping generators with
+anchors in the same $h$ box this is a bounded number of
+disjoint layers of diameter $O(h)$. We handle the right
+propagator by a positive expansion.
+
+Let $V_c$ use the unrestricted Hamiltonian in each real-time
+evolution but retain only $|v|\le 10s$ in the outer integral.
+Define $W=V_0^{-1}V_c$. Its insertion formula is~\eqref{eq:insert}
+with $F_c$ in place of $F_{\rm ex}$. For a fixed large $N_1$
+its ordered expansion has insertions $w_\alpha Y_\alpha$ with
+$w_\alpha\ge0$, $\|Y_\alpha\|\le1$, on connected footprints
+$P_\alpha$ counted in \emph{intermediate boxes of scale $h_0$}.
+Taking $K_0=h_0/s$ large enough up to rounding, we have
+\begin{equation}\label{eq:sparseinsert}
+  \sup_i\int_{P_\alpha\ni i} w_\alpha
+                e^{N_1 h_0 |P_\alpha|}\dd\alpha\le e^{-N_1 h_0}.
+\end{equation}
+Here $i$ is one intermediate box. The label includes the time
+in the propagator schedule and the anchor. We verify the estimate
+because the cutoff $10s$ is independent of all local constants.
+
+In the first stage the conjugations stay inside one intermediate
+box. The single-anchor difference has norm at most
+$C\|v_Z\|e^{-c s\log s}$ by~\eqref{eq:LRapp} and the kernel
+tail above $\sqrt s$. This bound uses integration in absolute
+value. The suffix costs $e^{C h_0^2/s+C h_0}$ and adds only
+a bounded number of intermediate boxes. Thus any fixed
+exponential rate in $h_0$ is possible at large $s$ for fixed
+$K_0$. In the last two stages use the connected expansion of
+Lemma~\ref{lem:mobius} at scale $h_0$, for the two conjugations
+separately on large lists. A list of $k$ boxes costs at most
+$e^{C h_0 k}$ for the suffix, enlarging the list to at most
+$Ck$ boxes. Choose the real-time decay rate $A_2$ large
+compared to $N_1$ and these costs. Then take $K_0$ large enough
+that $c_{A_2}h_0\ge 10s$. For the bounded lists the same
+single-anchor bound as in the first stage applies to each
+alternating summand of the difference with the same omissions.
+The omitted $|v|>10s$ part of $F_0$ has bounded support and
+kernel mass $C\exp[-c\exp(10s)]$ including the inner length.
+The lists whose fixed enlargement reaches one box number
+at most $C^k$ and the strength in a list is $O(k h_0^2)$.
+These bounds prove~\eqref{eq:sparseinsert} by taking the
+norm weight of each contribution. For a fixed interaction the
+same proof bounds its weighted integral by
+$e^{-N_1h_0}\|v_Z\|$. The argument works with any subinterval
+and its own terminal time. The use of the intermediate mesh
+allows $K_0$ to be chosen after the diameter exponent has
+already been fixed.
+
+We first check that
+\begin{equation}\label{eq:torustail}
+                \|V_c^{-1} V_{\rm ex}-\one\|
+                              \le e^{-(A_*+2)E}.
+\end{equation}
+For this estimate, conjugation by $V_c$ on any subinterval of
+the last stage, in either direction, costs at most $e^{C hk}$
+on an operator on $k$ of the $h$ boxes. Here are the counting
+details. Conjugation by $V_0$ on this interval costs $e^{C hk}$
+because only terms on the largest seams are added. For the
+contribution of $W$ expand in ordered commutators with weights
+$2w_\alpha$. Allow an additional factor $e^{C h_0 |P_\alpha|}$
+per occurrence if the regular conjugation comes last. Every
+connected component of intersecting footprints must meet the
+initial support, possibly enlarged by a fixed number of cell
+layers. Otherwise its first commutator vanishes.
+
+To sum these components, sort the times of an unordered list.
+Integration on the full cube with factor $1/j!$ for $j$ labels
+is the ordered series. Ties have measure zero. A connected
+component rooted at an occurrence covering a given box can
+be overcounted by trees of overlaps. Orient edges away from
+the root, allowing a child to be attached at any box of its
+parent. If $t$ bounds the sum at the preceding height, the
+next bound is
+\[
+ \sup_i\int_{P_\alpha\ni i}
+    2w_\alpha\exp(C h_0 |P_\alpha|+t|P_\alpha|)\dd\alpha .
+\]
+The exponential accounts for unordered children, since the
+multinomial choices of labels cancel the factorials of their
+subtrees. Starting at zero this bound stays below $e^{-s}$
+by~\eqref{eq:sparseinsert}. At the actual roots one can
+count by anchor. The last-stage strength within distance
+$r$ of the $k$ boxes is at most $Ckh(1+r)^2$ by the seam
+count. An occurrence of size $j$ has anchor within $C h_0 j$
+of the support if its footprint meets it. The per-interaction
+estimate above with spare weight $e^{h_0 j}$ thus bounds the
+sum over actual roots by $C k h$. Summing unordered components
+costs its exponential, proving the conjugation bound.
+The constants are uniform in $K_h$ for $h$ sufficiently large
+relative to $h_0$.
+
+Now compare about $V_c$ by~\eqref{eq:insert}. The discarded
+generators in the first two stages are supported inside a
+single $h$ box. Transport through those two stages costs at
+most $e^{C h^2}$ by integrable total strength in that box,
+then use the last-stage estimate. For discarded times in the
+last stage up to $c_h h$, use Lemma~\ref{lem:mobius} on the
+$h$ boxes for large lists. Its rate can beat $e^{C h k}$
+and the list count by taking $c_h$ small, with spare decay
+$e^{-C' h}$ for any fixed required $C'$. For bounded lists
+and the first two stages use the tail
+$C\exp[-c\exp(10s)]\le e^{-h^3}$ since $s\ge\log E$.
+For $|v|>c_h h$ the kernel tail beats $e^{-C L^2}$ for
+any fixed $C$ on taking $K_h c_h>3$, so global conjugation
+is affordable. The sum of strengths is $O(L^2)$. Choosing
+$K_h$ for $A_*$ and integrating the small right generator
+proves~\eqref{eq:torustail}. The final increase in $K_h$ has
+no effect on the intermediate cutoff $10s$.
+
+\paragraph{Positive coefficients and factorial moments.}
+In the ordered word for $W W^\dagger$ combine occurrences
+into connected components by overlapping footprints, on the
+original interval and the reversed adjoint interval taken
+together. Write $dm(P)$ for the product of the integrated
+weights on one nonempty connected list, including the
+unordered-list factorial, with its times sorted to give the
+operator word. Write $P$ also for the union of its footprints
+and $d_P=h_0\sum_{\alpha\in P}|P_\alpha|\ge h_0|P|$, counting
+occurrences with multiplicity. The preceding rooted tree sum,
+now using both intervals and additional weight per occurrence,
+gives for any prescribed fixed $N$ and $N_1$ sufficiently large
+\begin{equation}\label{eq:component}
+    \sup_i\int_{P\ni i} e^{(N+4)d_P}\dd m(P)\le e^{-(N+2)h_0}.
+\end{equation}
+Dropping ordering after the sort, an unordered set of $j$
+disjoint components has product measure with factor $1/j!$.
+This follows by partitioning occurrence labels into lists
+and canceling the multinomial coefficients as above.
+All series converge absolutely in each finite system.
+Words on disjoint components commute. Reflection of the
+time intervals and adjunction on one component preserve its
+measure and footprint. Hence one may replace each word by
+its Hermitian part $H_P$ of norm at most one.
+
+Put $N_P=\one+e^{-d_P}H_P$. Write $H_P=e^{d_P}(N_P-\one)$
+in the expansion. For a set $D$ of intermediate boxes let $Z_D$ be the scalar
+sum over all disjoint components in $D$ with negative
+activities $-e^{d_P}\dd m(P)$, including the empty term one.
+Then $Z_D>0$ and $Z_{D\setminus D'}/Z_D\le e^{|D'|}$. Indeed
+separate the term covering one chosen box $i$ to get
+\[
+ Z_D=Z_{D\setminus\{i\}}-
+        \int_{i\in P\subset D} e^{d_P} Z_{D\setminus P}\dd m(P).
+\]
+Induction and~\eqref{eq:component} bound the relative
+subtraction by $\int_{P\ni i}e^{d_P+|P|}\dd m(P)<1-e^{-1}$.
+After expanding the differences, a prescribed collection of
+positive factors has coefficient
+$Z_{\rm unused}\prod_P e^{d_P}\dd m(P)$ with its unordered
+factorial. All coefficients are therefore positive.
+
+Apply $X\mapsto\tr L_0 X L_0^\dagger$ and normalize. In a
+sum over designated ordered distinct components, deleting
+them costs at most two per factor from
+$\one/2\preceq N_P\preceq3\one/2$, and $e^{|P|}$ per
+component from the scalar ratio. Forget the disjointness
+restriction on the designated labels for an upper bound.
+The remaining sum is the original normalization. Thus one
+can take $\dd\nu(P)=2e^{d_P+|P|}\dd m(P)$, proving exactly
+the factorial moment and tail claims at~\eqref{eq:marked}.
+Finally~\eqref{eq:torustail} controls the normalized physical
+density by positive order, since the small relative error
+is on the far right. The comparison on the left uses
+$U_h^\dagger U_0$ and the earlier unitary bound.
+This completes the global expansion.

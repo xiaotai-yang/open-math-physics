@@ -1,0 +1,752 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={An elementary depth bound for the expansion of thermal corrections}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Depth of the correction terms}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\dagg}{\dagger}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\av}{\mathbb E}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sgnset}{\{+,-\}}
+\newcommand{\pair}[1]{#1\overline{#1}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Err}{\mathcal{E}_{b}}
+\newcommand{\Var}{\mathcal{P}}
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cHaar}{\mathrm{Haar}}
+\newcommand{\cPst}{\mathrm{PS}}
+\newcommand{\vv}[1]{|#1\rangle}
+\newcommand{\bd}{\partial}
+\newcommand{\Poly}{\operatorname{poly}}
+\newcommand{\sk}{\smallskip}
+\newcommand{\tfracd}{\tfrac12}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vect}{\operatorname{vec}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\suppx}{\operatorname{supp}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Adv}{\operatorname{Ad}}
+\newcommand{\phase}{\operatorname{phase}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}RESEARCH DRAFT \quad / \quad 19 DECEMBER 2026 \quad / \quad FOR REVIEW}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Elementary depth in the expansion of\\[4pt]thermal corrections\par}
+\medskip
+\noindent
+For arbitrary bounded finite-range quantum interactions on
+the square lattice, we give an absolute coefficient estimate
+that charges exponential weight for the nearest-neighbor depth
+of a term. We then apply it to changes of resolution in the
+comparison of thermal square roots. The result concerns
+unitary terms with complex coefficients. It is a step towards
+a physical preparation bound. We state the distinction
+explicitly since it is important when using a classical mixture.
+
+\section{An exact expansion norm}
+Use site dimension $q$, interaction range $R$ and a fixed
+local bound $\theta$ for the dimensionless Hamiltonian
+$K=\beta H$. Set $E=\log(2L/\eps)$.
+On a finite patch with the original nearest-neighbor geometry,
+for $\lambda>0$ put
+\begin{equation}\label{eq:norm}
+    N_\lambda(B)=\inf_{B=\sum_i c_i U_i}
+        \sum_i |c_i| e^{\lambda\,\operatorname{depth}(U_i)} .
+\end{equation}
+The infimum uses exact finite expressions. Each $U_i$ is
+an elementary unitary circuit on the original spins with no
+auxiliary registers. Depth zero includes identity. Changes
+of fixed local dimension and routing within a bounded
+region affect the constants. When an interaction uses sites
+separated by bounded gaps, include the intervening sites
+for swaps and reverse the swaps, even on an occupied
+spectator. It suffices to use a fixed enlargement of every
+stated patch. The support statement about a matrix concerns
+the operator itself.
+
+This is a norm. Its unit ball is the convex hull over
+depths $j$ of the compact sets of $e^{-\lambda j}$ times
+circuits of depth at most $j$ with arbitrary scalar phase,
+including zero. The union is compact in finite dimension
+since the radii tend to zero. The ball absorbs every
+matrix by the tensor Weyl basis. Thus finite convex
+representations suffice also after integrating or taking
+convergent series of bounded cost. The norm is
+submultiplicative by concatenation, invariant under adjoint
+and dominates operator norm. If an expansion has cost $B_*$
+then omitting depths above $D$ gives operator error at most
+$B_* e^{-\lambda D}$.
+
+\begin{theorem}[Thermal localization with a depth charge]\label{thm:word}
+Let $P$ have bounded support near one anchor. Let $K$ be
+any restriction of the interactions, with arbitrary omissions,
+and let $\tau_t(P)=e^{\ii tK}P e^{-\ii tK}$.
+Use $\tau_t^{[r]}$ for a restriction to the radius-$r$
+ball. For $j=0,1$, use the kernels
+$\mu_j(u)=c_0\exp(-\cosh(u+\ii j/2))$, with $\mu_0$
+of integral one. For every fixed $\lambda>0$,
+\begin{align}
+ &\int_{\mathbb R}|\mu_j(u)|\,
+       \left|\int_0^{u} N_\lambda(\tau_t(P))\,dt\right|\,du
+                                          \le C_\lambda\|P\|,\label{eq:mass}\\
+ &\int_{\mathbb R}|\mu_j(u)|\,
+       \left|\int_0^{u} N_\lambda(\tau_t(P)-\tau_t^{[r]}(P))\,dt\right|\,du
+         \le C_\lambda\|P\|\exp(-c r\log(2+r)).
+                                                   \label{eq:tail}
+\end{align}
+The constants are uniform in volume. The estimates also
+apply with a further fixed restriction throughout.
+\end{theorem}
+
+\subsection{Real time on a patch}
+The following observation is related to the correction
+of a product formula in~\cite{shen}. Here we only
+construct a weighted expansion, so products of Weyl
+operators at a single time step can be combined exactly.
+
+\begin{lemma}\label{lem:real}
+On $n$ sites, for a piecewise sequence of real-time
+evolutions with the given bounds and total absolute
+time $T$, split each piece into intervals of duration
+at most $h\le 1$. If there are $m$ intervals then
+the resulting unitary has an exact expansion into
+circuits of depth at most $C m$ with sum of absolute
+coefficients at most $\exp(C n T h^2)$. One may
+interleave $p$ bounded-support contractions, at a
+further cost $e^{C p}$ in mass and $C p$ in depth,
+when they occur between the intervals.
+\end{lemma}
+\begin{proof}
+On a single interval write the Hamiltonian as a sum
+of a bounded number of layers of pairwise disjoint
+terms, using coloring and combining identical supports.
+Use a symmetric second-order product formula $C(s)$
+for $U(s)=e^{-\ii sK}$ with those layers. Each
+$C(s)$ is an exact bounded-depth circuit by local
+synthesis. For $B(s)=C(s)^\dagg U(s)$ one has
+\[
+ B'(s)=F(s)B(s),\qquad F=-C^\dagg C'-\ii C^\dagg K C .
+\]
+For every real $s$ this generator is a sum of local
+matrices on fixed neighborhoods, obtained by
+conjugating individual terms by boundedly many
+layers of constant-range unitaries. Its first two
+Taylor coefficients vanish: $C(0)=\one$,
+$C'(0)=-\ii K$, $C''(0)=-K^2$ by symmetry and
+the first derivative. The second derivative of
+each local contribution to $F$ has norm at most
+a constant times its original term norm, by
+differentiating within the fixed cone. Subtract
+the constant and linear parts of each individual
+contribution. Their sums are zero. Taylor's
+bound on the remaining terms and a local expansion
+in Weyl products give total absolute coefficient
+at most $C n s^2$.
+
+In the ordered series of $B$ every word of Weyl
+products is a scalar phase times a single tensor
+product of site Weyl operators. This costs at most
+one layer regardless of the length of the word.
+The series on a duration $h'$ has total mass
+at most $\exp(Cn|h'|^3)$. Put back $C(h')$,
+and use $\sum |h'|^3\le T h^2$. The insertion
+claim follows by local Weyl expansion and direct
+synthesis. There is no requirement to select
+a word coherently in this lemma.
+\end{proof}
+
+\subsection{Weight at a single shell}
+Take a restriction of radius $s$ with $s$ larger
+than a fixed constant. A product of $O(s+1)$
+real-time pieces on this patch with total time at
+most $C|t|$ and $O(s+1)$ interleaved local
+contractions has
+\begin{equation}\label{eq:short}
+           N_\lambda(\text{product})
+                      \le e^{C_\lambda(s+1+|t|^3)} .
+\end{equation}
+Indeed $n\le C(s+1)^2$. Use
+$h=(s+1)^{-2/3}$, giving log mass and depth
+at most $C(s+1+|t|(s+1)^{2/3})$, and apply
+Young's inequality.
+
+\begin{proof}[Proof of Theorem~\ref{thm:word}]
+We include the ordered commutator estimate to account for
+the \emph{sum} of real-time durations, as in the shell
+lemma of~\cite{depth}. The change from radius $s$ to
+$s+1$ is a Duhamel integral of commutators between a
+boundary term $Q$ and the evolution of $P$ with the
+smaller Hamiltonian $D$, followed by another real-time
+conjugation. Only terms meeting the new layer and
+coupled to the inner region matter, of summed
+strength at most $C(1+s)^2$. They start at distance
+$s-O(1)$ from $P$.
+
+For an interaction on $X$ let $J_X$ be the sum of
+terms of $D$ meeting $X$. Write
+$G_X(v)=[P_X,e^{-\ii vD} Q e^{\ii vD}]$,
+initially with $P_X=P$. Then
+\[
+ G_X'=-\ii[D-J_X,G_X]
+             -\ii[P_X,[J_X,e^{-\ii vD}Q e^{\ii vD}]] .
+\]
+Iterate variation of constants $k=\lfloor c_1s\rfloor$
+times with small fixed $c_1>0$. In the second term
+the next interaction is a single term of $J_X$
+meeting $X$; extract its norm and use the normalized
+operator for the next commutator. The summed norm
+cost per step is bounded. The homogeneous initial
+terms before the last step vanish by distance.
+In any final word the $D-J_X$ time intervals
+telescope, with total absolute length bounded by
+$|t|$ on each of the left and right sides. The last
+unexpanded commutator, the return from the reversed
+picture, and the outer Duhamel conjugation add only
+a fixed multiple of $|t|$. There are $O(k+1)$
+local factors and real-time pieces. Use~\eqref{eq:short}
+on each word, keeping all time simplex factors. We get
+\begin{align*}
+ N_\lambda(\tau_t^{[s+1]}(P)-\tau_t^{[s]}(P))
+  \le C(1+s)^2\|P\| |t| \exp(C_\lambda(s+1+|t|^3))
+                        \frac{(C |t|)^k}{k!}.
+\end{align*}
+This holds through the last nonempty shell also on
+a torus. For $|u|\le \sqrt s$ use the factorial
+to bound the last factor by $e^{-c s\log s}$ for
+large $s$, and integrate $|u|^2e^{C_\lambda |u|^3}$
+against $|\mu_j|$. The integral is finite. For the
+complement discard the factorial bound and use the
+sum of the estimates for the two individual evolutions
+in~\eqref{eq:short}. The resulting tail is at most
+$C e^{C_\lambda s-c e^{\sqrt s}}\|P\|$. Sum over $s$
+for~\eqref{eq:tail}. A fixed initial ball has
+bounded cost in the integral by the same calculation,
+giving~\eqref{eq:mass}.
+\end{proof}
+
+\section{The growing layers of the general problem}
+Use the geometric schedule of Section 8 of~\cite{entropy}
+with fixed first length $b$, successive ratios bounded
+above and below by fixed constants with sufficiently
+large lower bound, and last length $h=\lceil K_h E\rceil$.
+Use no work sites. We recall exactly the data of this
+construction that are needed. The rectangular meshes
+are nested. Each term has an anchor. Terms not internal
+to a base cell are restored at the first scale where
+they are internal, or in a final stage for the last
+seams. Within a stage the order is lexicographic by
+the color tuple of the boxes from large to small.
+Boxes in one color at any length are disjoint after
+enlargement by a fifth of that length. At one round
+increase all indicated coefficients linearly.
+
+Write $V^{[j]}$ for the right comparison with exact
+real-time data up through stage $j$ and with radius
+$a_j/100$ data afterwards, $a_0=b$. Set $G_j=V^{[j]\dagg}$.
+In each time interval the comparison is generated by
+$V'=V F$ using the kernel $\mu_1$ of
+Theorem~\ref{thm:word}, with each generator term
+\[
+        -\ii\int_{\mathbb R}\mu_1(u)
+                           \int_0^u \tau_t(P)\,dt\,du .
+\]
+Here $P$ is one restored interaction and $\tau_t$
+uses the current restricted Hamiltonian. As in
+Appendix F of~\cite{depth}, each later restricted
+suffix at scale $r$ has boundedly many layers and
+cones of radius $O(r)$ when grouped by $r$-boxes.
+In brief, a path of overlapping groups in one stage
+within a small fraction of the next length meets
+at most four parent boxes. The through-parent color
+tuple increases when it switches parent, and the
+base color increases within a parent. This bounds
+its length and precludes a first exit. Among stages
+after the next, an overlap path through three would
+need to reach two distinct lines of the same orientation
+from the next mesh. The lower ratio bound excludes
+this. A box has $O(r)$ total anchor strength since
+only interactions crossing its sides can still
+be restored when the scale $r$ is passed.
+
+\begin{theorem}[Exponential depth weight of the correction]\label{thm:rat}
+Each $G_j G_{j-1}^{-1}$ is a bounded number of
+layers of gates on $O(r)$-diameter patches, with
+$r=a_{j-1}$. For any fixed $\lambda>0$ these gates
+$D$ have exact expansions with
+\begin{equation}\label{eq:wordgate}
+                N_\lambda(D-\one)\le e^{-c r\log r}
+\end{equation}
+for all sufficiently large $b$. The expansion circuits
+can use the same patch up to a fixed enlargement.
+The bound also holds for the inverse up to a factor
+two. The number of patches of a layer meeting any
+ball of radius $r$ is bounded uniformly.
+\end{theorem}
+\begin{proof}
+The earlier exact stages cancel. Replace the
+remaining restricted propagators one group at a
+time, in the order of the new, larger boxes,
+starting with the earliest group. At stage $j$
+the new evolution is exact in one such box.
+The old evolution at that stage stays in the
+same box, since the interactions across its
+boundary are still absent. At all later stages
+the new data have the larger ball restriction.
+The right ratio of a single replacement is the
+ratio of the two group propagators conjugated
+by the remaining old suffix. Cancellation
+retains only the suffix gates reachable from
+the changed group. The bounds on path length
+just recalled apply also to the group enlargements
+by these $O(r)$ cones, upon choosing the ratio
+lower bound large enough. Thus the geometry is
+as in Lemma 44 of~\cite{depth}; the first changed
+stage uses a bounded coloring of the enlarged
+boxes. Taking adjoints gives the claimed layers.
+
+Use Theorem~\ref{thm:word} on the patch, whose
+diameter is $O(r)$ because the upper ratio is
+fixed. The generator difference at the changed
+anchors costs at most $C e^{-c r\log r}$ per unit
+strength in $N_\lambda$. Each restricted and
+unrestricted generator costs at most $C_\lambda$
+per unit strength. The summed strength in the
+changed group through the time intervals is
+$O(r)$, since each term is restored once and
+there are boundedly many $r$-boxes in the larger
+one. The same bound holds for all retained old
+suffix gates, which still involve only seams
+of the $r$-mesh. Empty rounds do not affect
+these estimates.
+
+The ordered series in the submultiplicative norm
+now costs $e^{C_\lambda r}$ for a whole group,
+its inverse or the retained suffix and its inverse.
+Using a single generator difference in Duhamel's
+formula and multiplying these estimates gives
+\eqref{eq:wordgate} with a reduced $c$. The inverse
+claim also follows by a geometric series. All
+these statements are uniform in the number
+of earlier exact stages.
+\end{proof}
+
+\subsection{What precision this buys}
+As one consequence, retaining only words of depth
+$\le c_* E$ in the deviations in~\eqref{eq:wordgate}
+changes each gate by at most
+$e^{-\lambda c_* E-c r\log r}$. For comparison,
+the sum over all levels of the radii is $O(E)$.
+The error from making these individual truncations
+can be estimated before normalizing the pure
+branches. For clarity, replace gates one at a time
+from earliest to latest on the state. A left
+relative error for the whole product is the local
+left relative error conjugated through the still
+unchanged suffix on its output side. Since the
+successive lengths grow geometrically the cone
+meets boundedly many gates per subsequent level.
+Their product of condition numbers is bounded
+by $\prod_j(1+C e^{-c a_{j-1}\log a_{j-1}})$,
+up to fixed powers. The truncated difference is
+itself an operator on the original patch.
+There are at most $C L^2(1+\log E)$ gates in
+the hierarchy, so $c_*$ large makes the total
+relative error less than $e^{-10 E}$. This also
+bounds the norm change on any normalized pure
+output up to a constant factor.
+
+These word expansions alone are not circuit
+implementations. In particular a normalized state
+formed by a coherent sum of words does not
+generally equal the mixture formed by sampling
+their absolute coefficients. This is true even
+for a single spin, as one sees from the sum of
+identity and a bit flip on a zero input. The
+following observations address separate aspects
+of that distinction.
+
+\section{One logarithmic time budget for a whole word}\label{sec:whole}
+The per-gate cutoff used above would allow the
+sum of the separate depth budgets on an overlapping
+chain of $O(\log E)$ gates. That extra factor can be
+removed at the level of the full coherent expansion.
+
+\begin{theorem}\label{thm:whole}
+Let $\mathcal P$ be the ordered product of all the
+increasing-scale ratio gates in Theorem~\ref{thm:rat}.
+For any fixed $a>0$ there is an expansion
+\[
+        \mathcal P'=\sum_\eta c_\eta W_\eta,\qquad
+        \max_\eta\operatorname{depth}(W_\eta)\le C_a E,
+        \qquad
+        \|(\mathcal P'-\mathcal P)\mathcal P^{-1}\|
+                                                \le e^{-a E}.
+\]
+The $W_\eta$ are elementary unitary circuits with
+no ancillas. Moreover the expansion is obtained
+by keeping or rejecting selections from the local
+expansions, with no change in the individual complex
+coefficients of the retained selections.
+\end{theorem}
+\begin{proof}
+Use $\lambda=2$ in Theorem~\ref{thm:rat}.
+Include identity with coefficient one at each gate.
+Let $t_0=\lceil p\log(2+E)\rceil$ with $p$
+a large fixed constant. Group terms of depth
+at most $t_0$ in gate $D_i$ into $A_i$, and
+write its remaining terms $B_{i,t}$, counting
+their coefficients as part of the operators.
+Let $d_{i,t}$ be their depths. Then
+\[
+           \sum_t e^{d_{i,t}}\|B_{i,t}\|
+                        \le e^{-t_0}\delta_i,\quad
+       \|A_i-D_i\|\le e^{-2t_0}\delta_i,\quad
+                  \delta_i=e^{-c r_i\log r_i}.
+\]
+Here $r_i$ is the scale of the gate, and a whole
+patch is used as its declared support even for a
+small word. Color the disjoint gates in a layer
+further if needed for the fixed routing margins.
+
+Put a mesh of boxes of side comparable to $E$
+on the torus, or one box if $L<2 E$.
+Assign each gate to the box of its anchor.
+A box receives at most $C E^2(1+\log(2+E))$
+gates. In one selection choose either $A_i$ or
+one $B_{i,t}$ at each gate. In a box call the
+selection bad if the sum of its $B$-depths exceeds
+$K E$. Discard every selection with a bad box.
+
+Here is a relative error estimate that performs
+the summation on unconstrained boxes before any
+norm is taken. By inclusion-exclusion fix a
+nonempty collection of boxes required to be bad.
+For fixed choices on the required boxes, all
+other gates sum to their exact $D_i$ in the
+ordered product. If $X_i$ is the chosen value
+in a required box, use the relative factor
+$X_i D_i^{-1}$ conjugated by the exact suffix
+of gates later than $i$. The product of these
+factors in their inherited matrix order is
+exactly the modified product times
+$\mathcal P^{-1}$ on the right. This identity
+also holds for singular choices, by cancellation.
+Conjugating a matrix on gate $i$ by its exact
+suffix multiplies its norm by at most a uniform
+constant. This was the cone count above. Thus
+the cost is at most $1+C e^{-2t_0}\delta_i$ on
+an $A_i$ choice and $C\|B_{i,t}\|$ on a $B_{i,t}$
+choice. For the former use the identity part
+before estimating the norm.
+
+For one required box the sum of these costs
+on its bad selections is bounded by
+\[
+     e^{-K E}
+       \prod_{i\ {\rm in\ box}}(1+C e^{-t_0}\delta_i)
+                              \le 2 e^{-K E}
+\]
+for large $E$, by weighting each $B$ choice
+by its exponential depth. Products of these
+bounds apply to a list of required boxes.
+Sum the inclusion-exclusion terms in norm to
+get $(1+2e^{-K E})^{C L^2}-1$. Choose $K$ for
+the desired exponent and adjust for bounded $E$.
+A direct triangle estimate on choices in every
+box would have paid for the entire volume.
+
+In a retained selection expand all the $A_i$
+back into their words. Put an ordering constraint
+between two gate words if their declared patches
+overlap, in the direction of the original order.
+Execute disjoint words as soon as their predecessors
+have finished. The depth is at most the largest
+sum of durations on a directed path. Such a path
+has $O(1+\log(2+E))$ gates and travels distance
+$O(\sum_j a_j)=O(E)$, since there are boundedly
+many layers per scale. Thus its anchors touch
+only boundedly many boxes. In each the $B$-depth
+is already at most $K E$. The remaining depth on
+the path is at most $C(1+\log(2+E))t_0=O(E)$.
+This proves the assertion.
+\end{proof}
+
+This gives an application to the general
+noncommuting problem. Use the earlier comparison
+theorem to the last mesh with no work sites and
+the exact fixed-scale ensemble proposed in~\cite{base}.
+For each prepared base vector $\psi$, take
+$\mathcal P'\psi$ normalized with the classical
+probabilities assigned by the ideal final norms.
+The trace error above contributes at most $C e^{-a E}$
+by the relative comparison, even if the ideal
+vector norm before normalization was very small.
+Thus a common complex linear combination of
+depth-$O(E)$ circuits suffices on each label.
+This is still a \emph{coherent} combination.
+The total absolute mass can scale with the
+volume and the ratio estimate gives no classical
+sampling rule that preserves interference.
+
+\section{What can be made exact on finite patches}
+We record an upgrade with a different dependence
+on the volume. It is useful when an individually
+prepared input is later used in an expression
+where trace-norm accuracy could be amplified.
+
+\begin{lemma}\label{lem:full}
+On $n$ sites of dimension $q$, let $\sigma,\rho$
+be normalized and $\lambda_{\min}(\sigma)\ge\zeta>0$.
+If
+\begin{equation}\label{eq:tol}
+           \|\sigma-\rho\|_1\le
+                         \frac{\zeta^2}{64 q^{2n}},
+\end{equation}
+then $\rho$ is a positive sum of matrices of the form
+\[
+        (\one+t U)\sigma(\one+t U)^\dagg,\quad
+        0\le t\le1/4 ,
+\]
+where $U$ is a product of one-site unitaries,
+up to a phase.
+\end{lemma}
+\begin{proof}
+Use the finite Weyl products, with phases
+$1,-1,\ii,-\ii$. Put $d=q^n$ and take
+$t_0=\zeta/(4d)$. In the affine space of
+trace-one Hermitian matrices consider the convex
+hull of the normalized outputs with $t=t_0$,
+together with $\sigma$. We show it contains
+the ball in~\eqref{eq:tol}.
+
+Take a separating test, subtract its expectation
+on $\sigma$ times identity and rescale so the
+resulting $H$ is Hermitian of norm one with
+$\tr H\sigma=0$. There is a Weyl product
+with phase $U$ such that
+\[
+                        \Rea\tr HU\sigma\ge\zeta/(2d).
+\]
+Indeed a unit eigenvector $v$ of $H$ of eigenvalue
+of absolute value one yields
+$|\langle v|\sigma H|v\rangle|\ge\zeta$.
+Expand its rank-one projector in Weyl products:
+each coefficient has absolute value at most $1/d$
+and the sum at most $d$. Cyclicity and the four
+phases give the stated inequality.
+The unnormalized pairing at $t_0$ is therefore
+at least $t_0\zeta/d-t_0^2$, since the quadratic
+term has absolute value at most $t_0^2$.
+The normalizing trace is at most $(1+t_0)^2$.
+Thus the extremal pairing exceeds the radius
+in~\eqref{eq:tol}, excluding a separating test.
+\end{proof}
+
+\begin{corollary}\label{cor:exact}
+If a family of full rank densities on connected
+$n$-site regions has inverse minimum eigenvalue
+at most $\exp(\poly(n))$ and admits approximations
+by unitary ensembles on the original spins with
+gate count $\poly(n,\log(2/\epsilon))$ per branch
+at any trace distance $\epsilon$, then it has
+\emph{exact} such ensembles with gate count
+$\poly(n)$.
+\end{corollary}
+\begin{proof}
+Choose $\epsilon$ small enough for~\eqref{eq:tol}
+with the approximating ensemble as $\sigma$ and
+half the known lower eigenvalue bound for $\zeta$.
+This needs only $\log(2/\epsilon)=\poly(n)$.
+For each term in the lemma resolve $\sigma$
+as prescribed. For a unit input $v$ the normalized
+new vector is a sum of $v$ and $Uv$ with absolute
+coefficient sum at most $(1+t)/(1-t)\le5/3$.
+Section 2 of~\cite{depth} prepares this known
+two-vector combination with polynomial cost
+without a separate index register. Reweight
+by the squared norms.
+\end{proof}
+
+In particular for $n=L^2$ the Gibbs minimum
+eigenvalue is at least $q^{-n}e^{-2\theta n}$.
+Thus the earlier proposed weak theorem would
+give an exact polynomial-size representation
+for every finite square. This is a volume bound,
+not a logarithmic-depth implementation.
+An accuracy-independent constant in the circuit
+depth for the approximations would be a much
+stronger statement than this argument provides.
+
+\section{A limitation of the depth norm}
+It is useful to test whether~\eqref{eq:wordgate}
+alone could complete the proof by a universal
+change of coefficients. The following answer
+is negative even with a faithful product input.
+This is an obstruction to an inference about
+the full class, with no claim that the matrices
+below arise from the thermal comparison.
+
+\begin{proposition}\label{prop:barrier}
+There are faithful product densities $\sigma_r$
+on $r\times r$ qubit arrays with the same fixed
+one-site density, invertible matrices $D_r$ with
+$N_\lambda(D_r-\one)\le e^{-r\log r}$ for
+every fixed $\lambda$ and sufficiently large $r$,
+and tolerances $\epsilon_r=e^{-O(r\log r)}$
+with $\log(1/\epsilon_r)=\Theta(r\log r)$ such that
+\[
+                \frac{D_r\sigma_r D_r^\dagg}
+                            {\tr D_r\sigma_r D_r^\dagg}
+\]
+cannot be prepared to trace distance $\epsilon_r$
+by any mixture of circuits of depth at most $r^3$.
+\end{proposition}
+\begin{proof}
+Use $n=\lceil r\log r\rceil$ active sites.
+On those sites use the diagonal product with
+one-probability $p=e^{-40}$ and write $p_0=(1-p)^n$.
+The other sites have the same density.
+Let $S$ be the strings on the active sites
+with at least $n/2$ ones and $m=|S|\ge 2^{n-1}$.
+Write $\Pi$ for the projection onto those strings.
+For signs $s_x$ to be fixed, take
+\[
+             v=m^{-1/2}\sum_{x\in S}s_x|x\rangle,
+       \qquad D_r=\one+\frac{e^{-2n}}{\sqrt m}
+                                   |v\rangle\langle0| ,
+\]
+with $|0\rangle$ here the empty word on all
+active sites. Unmentioned sites carry identity.
+The correction is square-zero. Each matrix unit
+$|x\rangle\langle0|$ is a bit flip product
+times the zero-word projection. The latter
+is a positive average of products of Pauli
+$Z$ operators. Thus the correction uses only
+one-site unitary words with total coefficient
+mass $e^{-2n}$, as claimed.
+
+Put $a=p_0 e^{-4n}/m$. The numerator of the
+state has trace $1+a$. The expectation on
+$|v\rangle\langle v|$ in the numerator is at
+least $a$, and on $\Pi$ is at most
+$a+2^n p^{n/2}$. In particular the Hermitian
+test $H=|v\rangle\langle v|-\Pi/2$ on the active
+sites has expectation at least $a/3$ after
+normalization, for large $n$.
+
+We show that signs can be chosen for which the
+same test has expectation below $a/10$ on
+every depth-$r^3$ circuit output. For one
+fixed output let $\omega$ be its reduced
+density on the active sites. If $\tr\Pi\omega=0$
+the assertion is immediate. Otherwise put
+$\tau=\Pi\omega\Pi/\tr\Pi\omega$. With independent
+uniform signs the probability of
+$\langle v|\tau|v\rangle>1/2$ is at most
+$4m e^{-c m}$. In fact some unit eigenvector
+of $\tau$ must have squared overlap greater than
+$1/2$, and the real and imaginary parts of the
+overlap each obey the elementary subgaussian
+bound for independent signs. Take a net of
+the entire pure circuit family at vector
+accuracy $a/100$. Its log cardinality is polynomial
+in $r$. There are only polynomially many gates,
+the logarithm of the number of possible layouts
+is polynomial, and one can use a net per gate
+at accuracy $a$ divided by a large constant
+times the total number of gates. The union
+bound shows that some signs work simultaneously
+for all net members in the sense that the test
+expectation is nonpositive. Approximation to
+the net in the original state norm gives the
+stated bound everywhere. No division by a
+small projection probability enters this last
+approximation. Linearity extends the result
+to mixtures. Use $\epsilon_r=a/20$ and
+$\|H\|\le1$ to conclude.
+\end{proof}
+
+Thus it matters how the coefficients in a thermal
+expansion are generated. An arbitrary linear
+combination with short words, even with the
+weight in Theorem~\ref{thm:rat}, can encode an
+infeasible coherent direction in a very small
+part of a faithful density. This example leaves
+open a circuit construction that uses more of
+the specific real-time integral or Gibbs structure.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{shen} Z. Shen, Y. Wu, P. Yao, X. Yuan and Y. Zhang,
+\href{https://arxiv.org/abs/2610.01839}{Toward an optimal quantum algorithm for geometrically local Hamiltonian simulation}.
+\bibitem{depth} Project draft,
+\emph{Nearest-neighbor circuits for Gibbs states in two dimensions},
+especially Sections 2--5 and Appendix F.
+\bibitem{entropy} Project draft, \emph{An entropy comparison for polylogarithmic depth in two dimensions}, Section 8.
+\bibitem{base} Accompanying note,
+\emph{Exact preparation at the fixed scale of the general two-dimensional Gibbs problem}.
+\end{thebibliography}
+\end{document}

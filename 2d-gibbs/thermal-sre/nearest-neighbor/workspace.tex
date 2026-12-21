@@ -1,0 +1,224 @@
+\section{Workspace on the physical lattice}\label{app:work}
+
+We give the reversible constructions behind the space estimates.
+A permutation up to phases suffices for compressing a specified
+computational subspace. Whenever it is undone, use its exact inverse,
+including those phases.
+
+\subsection{Producing blank sites}
+
+\begin{lemma}\label{lem:compress}
+For fixed $q$ there are $\alpha,\kappa>0$ such that an in-place
+circuit of depth $O(N)$ on an $N\times N$ square makes
+$\lfloor\kappa N^2\rfloor$ prescribed letters zero on every
+basis word of weight at most $\alpha N^2$. This also holds on
+their entire linear span.
+\end{lemma}
+\begin{proof}
+We first construct a polynomial-size permutation on $m$ letters
+with arbitrary internal routing and no other registers. A
+bounded-fan-in Boolean formula of logarithmic depth on the
+control letters can control a specified special unitary on one
+target at polynomial cost. For conjunction write the desired
+special unitary as a commutator and control its two factors on
+the child predicates. Every element of $SU(q)$ is such a
+commutator. Diagonalize it and use the commutator of a cyclic
+shift and a diagonal unitary with the prescribed successive
+ratios. Adjust the determinants by scalar phases. Negation
+uses an unconditional gate and a controlled inverse. The
+recursion multiplies the cost by a constant per depth.
+A permutation can be made special unitary by an overall
+phase. For exact multiple controls including the scalar phase,
+a word phase of angle $\theta$ is the controlled special unitary
+$\exp(\ii\theta(|0\rangle\langle0|-\one/q))$ on one letter
+and a phase of angle $\theta/q$ on the shorter control word.
+This terminates with polynomial cost. These facts also justify
+the multiple controls and two-level elimination used earlier.
+
+A strict majority predicate has a polynomial-size logarithmic-depth
+formula. Group binary summands by threes and replace each triple by
+the bitwise sum without carry and its shifted carry. This leaves
+two summands after logarithmically many constant-depth stages.
+Their bit length is logarithmic, so a ripple addition and comparison
+also have logarithmic depth. Unfold at the output. For the first
+letter $a$ subtract $a$ from every other letter modulo $q$.
+On a sufficiently light input the majority of the resulting
+suffix is $-a$. Add that majority to $a$ if it exists, by a
+controlled shift for each possible value. The first letter
+is now blank on the promised inputs.
+
+Use this one clean letter to reverse a base-$q$ integer interval
+$[l,r]$ of the suffix. Compute membership into the letter, reflect
+$v\mapsto l+r-v$ modulo the word size on membership, then undo
+the predicate. Membership is invariant under reflection.
+Comparison uses a balanced first-difference formula. Reflection
+uses digit complements and addition of a constant. Visit digits
+from most to least significant, controlling the carry by comparison
+of the unchanged lower digits with a fixed threshold. This gives
+a polynomial-size permutation on the promised inputs and a unitary
+everywhere. Three reversals exchange adjacent intervals.
+
+Group suffix words in contiguous intervals by their histograms.
+Inductively, on adding one leading digit to a histogram partition
+there are $q$ copies of the preceding intervals. Each belongs
+to a known new histogram. The number of intervals at any step
+is at most $q(m+1)^q$, so adjacent exchanges suffice with polynomial
+cost. Put first the histograms in which one symbol occupies all
+but at most $\alpha_0 m$ places, with $\alpha_0$ small. Their
+total size is at most
+\[
+            q\sum_{j\le\alpha_0 m}
+                    \binom{m-1}{j}(q-1)^j\le q^{(m-1)/2}
+\]
+for large $m$. The first $\lfloor m/3\rfloor$ digits are therefore
+blank on the promised inputs.
+
+To obtain linear mesh depth let $s^C$ bound the depth of one code
+on an $s$-square, including internal routing. Take a fixed integer
+$J>C+2$, $s=\lfloor N^{1/J}\rfloor$, and a subsquare of side
+$s^J\ge N/2$ for large $N$. Use $J$ successive levels with
+$s^2$ children per square. At each level apply the code to the
+corresponding retained letters of the children, separately for
+each coordinate, retaining the positions guaranteed zero. A
+nonzero retained letter at the top requires at least
+$(\alpha_0 s^2)^J$ nonzero input letters. A fixed positive
+fraction, at least $4^{-J}$ on the subsquare, is retained.
+At each level the disjoint codes can be arranged in disjoint
+small squares by a fixed permutation at depth $O(N)$. Thus
+$J s^C+O(JN)=O(N)$. Decrease $\alpha,\kappa$ for rounding.
+\end{proof}
+
+\begin{lemma}\label{lem:exactwork}
+Let a product word be specified on a square of side $N$ in the
+input of an invertible circuit of total layer diameter at most
+$D$. Other inputs can be arbitrary. For $N\ge C(1+D)$ there
+is a common subspace with a fixed fraction of blank letters
+after an in-place circuit of depth $\exp(C(1+D)^2)+O(N)$,
+containing all outputs even after operators touching at most
+$c N^2$ sites in the square and arbitrary exterior sites.
+\end{lemma}
+\begin{proof}
+Divide the square into rectangles of sides between $s$ and $2s$
+where $s=C_0(1+D)$ up to rounding. Gates crossing the rectangle
+cut in a layer of diameter $t$ touch at most $C s t$ internal
+sites. Expanding them in matrix units there gives at most
+$q^{C s D}$ terms on the rectangle through the full product,
+with arbitrary outside factors. The input on the rectangle
+is fixed. After also allowing an operator on at most $\alpha_0 n$
+of its $n$ sites, the common local span has dimension bounded by
+\[
+                    q^{C s D}\sum_{j\le\alpha_0 n}
+                          \binom{n}{j}(q^2-1)^j \le q^{n/2}
+\]
+for small fixed $\alpha_0$ and large $C_0$. Map that subspace
+into a prescribed half-blank sector by a unitary on the rectangle.
+Do this on the disjoint rectangles in parallel. Rectangles hit in
+more than the allowed fraction have total area at most
+$c N^2/\alpha_0$. Gather the designated positions and apply
+Lemma~\ref{lem:compress}, decreasing $c$ as needed. This argument
+holds on the whole span of the error spaces, since the local
+span calculation already allows an arbitrary exterior.
+\end{proof}
+
+\subsection{Switching between occupied regions}
+
+\begin{lemma}\label{lem:guard}
+The two-region calculation of Section~\ref{sec:finite} can impose
+the joint blank selection before each alternating call on a fixed
+finite list of unit vectors, up to total error $C j e^{-c L^2}$
+in the final selected component for $j$ pairs. A phase on the
+last blank word can be realized to the same accuracy on the
+requested list. Each transfer or phase uses depth $O(L)$ plus
+a bounded number of compressions and their inverses.
+\end{lemma}
+\begin{proof}
+We first explain the needed operations on occupied temporary
+registers. Addition to a target conditional on $k$ Boolean
+predicates on a line is possible using $k-2$ arbitrary temporary
+letters in depth $O(k)$. Add the product of the first two
+predicates to the first temporary, then add each preceding
+temporary times the next predicate to the following temporary.
+Add the last temporary times the last predicate to the target.
+Undo the temporary changes. Repeat with the first addition
+omitted and the opposite sign at the target. The net change
+is exactly the product of all predicates, and the temporary
+letters are restored. This uses arithmetic modulo $q$.
+
+For a two-dimensional zero-word test arrange the controls in
+rows and choose one actual control per row in the first column.
+Add the zero indicator of that column to a dirty letter $d$ by
+the line calculation. A second reversible operation adds
+$d\,g$ to the target. To obtain it, on each row in parallel
+add the zero indicator of the other controls to its first
+letter. Add $d$ to the target if all those modified first
+letters are one, and reverse the row operations. Thus $g$
+on a blank first column is just the indicator that all
+remaining letters were zero. Taking the commutator of the
+two operations cancels the original value of $d$ and gives
+the required full indicator. Interleaving the dirty letters
+locally on each line and a bounded number of fixed permutations
+gives $O(L)$ depth. Choose $\kappa$ sufficiently small for
+the necessary occupied registers to be available.
+
+A single letter can be added to each of a vector of occupied
+letters in the same depth. Propagate it on a bounded-degree
+tree of depth $O(L)$ by additions from parents to children.
+The map on all other registers has the form of an invertible
+linear transformation plus the root value at each site.
+Apply the inverse linear transformation first. For prescribed
+multipliers use dirty intermediate positions, add their
+weighted values after this broadcast, undo the broadcast and
+subtract the corresponding original values. The same commutator
+with a zero indicator gives vector additions conditional on a
+nonzero word. All helper letters are restored exactly.
+
+In compressed coordinates let $x$ denote the incoming work
+word and $y$ the outgoing one, each of length $m_0$. Choose
+two independent uniform fixed words $r,s$ and apply
+\[
+          y\gets y+r\,\one_{\{x\ne0\}},\qquad
+          x\gets x+s\,\one_{\{y\ne0\}} .
+\]
+Leave the last third of the incoming positions untouched
+as a guard in the next calculation. On a joint blank the
+permutation is identity. On any other pair the probability
+that the guard ends blank is at most
+$q^{-m_0}+q^{-\lfloor m_0/3\rfloor}$. Indeed the first
+step leaves $y$ nonzero except with probability at most
+$q^{-m_0}$, and the second then adds a uniform word.
+This bound applies to arbitrary coherent inputs, since
+the pullback of the guard projection is diagonal.
+On selecting the incoming word after the next calculation
+the mean norm error from omitting the nonblank sector is
+bounded by the square root of that probability. The next
+calculation preserves the guard. This estimate holds even
+if other work on the rejected sector was changed.
+
+For a succession of calls compare the final selected operation
+backwards. At the last transfer the input is the actual output
+of the preceding calls, independent of the new random words.
+The accepted ideal term carries the preceding word projection,
+so the same argument applies at the preceding transfer.
+Sum the mean norm errors by contractivity and choose one
+realization for the prescribed finite list. The resulting
+expression has the joint selections used in~\eqref{eq:pairerr}.
+
+Finally a zero-word phase $z$ and the opposite phase $\bar z$
+on one other specified word can be realized by a commutator
+of a cyclic shift of the first letter, controlled on the
+remaining zeros, and a diagonal phase with the prescribed
+successive ratios. A conditional vector addition moves the
+second distinguished word to an arbitrary word beginning
+with one. Among these words choose one with total squared
+projection on the prescribed vectors bounded by their
+number times $q^{1-m_0}$. This proves the phase estimate.
+If $V$ is the preceding physical unitary and $Z_f$ the
+last return projection, closeness of $Z_f Vv$ to $Pv$
+on the requested vectors and on the target vector implies
+closeness of $V^\dagger Z_f Vv$ to $Pv$. Indeed
+$\op{Z_f V\psi_{\rm s}-\psi_{\rm s}}\le\delta$ implies
+$\op{(\one-Z_f)V\psi_{\rm s}}\le\sqrt{2\delta}$, hence
+$\op{V\psi_{\rm s}-\psi_{\rm s}}\le\delta+\sqrt{2\delta}$.
+Any resulting square-root loss is absorbed by increasing
+the requested input accuracy.
+\end{proof}

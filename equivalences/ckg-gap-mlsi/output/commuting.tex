@@ -1,0 +1,707 @@
+\input{ckgdefs}
+\newcommand{\running}{Entropy propagation for commuting interactions}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\Om}{\mathcal M}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\err}{\mathsf{err}}
+\newcommand{\Th}{\vartheta}
+\newcommand{\Tw}{\mathcal T}
+\newcommand{\adlog}{\operatorname{ad}_{\log a}}
+\begin{document}
+\startnote{COMMUTING QUANTUM INTERACTIONS \quad / \quad THE ORIGINAL SAMPLER}
+{Entropy propagation and a diffusive mixing obstruction\\ for the Gaussian CKG evolution}
+{We extend the entropy propagation argument for binary laws to
+bounded commuting quantum interactions. Neither the input state
+nor a change of the exterior Hamiltonian has to commute with the
+original terms. A signal of order one transmitted across distance
+$r$ implies a mixing time at least $c r^2/\log(2+r)$ without a
+gap hypothesis. In three dimensions a uniform gap raises this
+to $c r^2$, and on a specific input this order is sharp. We work
+with the unaveraged physical evolution. A bounded-frequency
+argument removes the modular average from a local current estimate.}
+
+\section{Setting and result}
+
+Take an open qubit cube $\Lambda\subset\ZZ^d$, with
+$D=\beta H=\sum_X D_X$ of fixed range $R\ge1$ and incident bound
+$J$. Assume $[D_X,D_Y]=0$ for all terms. Use the maximum metric,
+$\rho=e^{-D}/\tr e^{-D}$, and the exact onsite Gaussian CKG
+sampler $\Phi_t=e^{t\LL_*}$ in [E], with unit-width Gaussian,
+shifted Metropolis acceptance and each Pauli at rate one.
+Write $g$ for the KMS gap, $\alpha$ for the ordinary entropy
+exponent, and $T$ for the maximum of one and the time to full
+trace norm accuracy $1/4$ from every state.
+
+\begin{theorem}\label{main}
+Let $r$ be large, $\diam I\le a_0r$, and $\nu$ a Gibbs state
+after any Hermitian change off $I[r]$, possibly involving a
+finite bath. Suppose $\|(\nu-\rho)_I\|_1\ge\delta>0$.
+Then
+\[
+                      T\ge c\,r^2/\log(2+r).
+\]
+If $g\ge g_0>0$ and $d\ge3$, then
+\[
+ \DD(\nu_{I[\lfloor r/3\rfloor]}\Vert
+                    \rho_{I[\lfloor r/3\rfloor]})\ge c r^2,
+ \qquad
+ \min(T,\alpha^{-1})\ge
+       \frac{c r^2}{(1+(d-3)\log(2+r))^2}.
+\]
+In $d=3$ at a uniform gap there is an input on the original
+sample whose mixing time to a fixed small trace norm tolerance
+is both at least $c r^2$ and at most $C r^2$.
+Constants may depend on $a_0,\delta$, the microscopic bounds,
+and $g_0$ when imposed.
+\end{theorem}
+
+The quadratic cost and the production conclusion for this
+interaction class are also consequences of the earlier draft
+\path{research/open1-quantum/quadratic.tex}. The dynamical
+argument below is aimed at the trace mixing time. No gap of
+a changed or restricted system is used.
+
+\section{A physical current estimate}
+
+We first work on at most $r^P$ sites, for a fixed $P$, with
+a reference $\omega$ which is the marginal of $\rho$ on a
+region $U$. Use only centers $x$ whose entire neighborhoods
+of radius $4R$ lie in $U$, clipped at physical faces. We also
+allow $U=\Lambda$ when the size bound holds. For a positive
+density matrix $a$ define
+\[
+     D_S=\DD(a_S\Vert\omega_S),\quad
+     H_S=\log a_S-\log\omega_S,\quad
+     I_x=-\tr a\LL_x H_U,\quad L_x(S)=-\tr a\LL_x H_S .
+\]
+Here $a$ is normalized to trace one, $\LL_x$ uses all three
+seeds at $x$, and tests are extended by identity. Set
+$T_x=x[4R]$, $\Delta_x(S)=D_{S\cup T_x}-D_{S\setminus T_x}$.
+A site is partial for $S$ if $T_x$ meets both $S$ and its
+complement.
+
+\paragraph{Strict locality.}
+For any region $A$ the terms meeting $A$ commute with all
+remaining terms and act on $A[R]$. In particular
+\[
+      \rho_A=e^{-D_A}M_{\partial A}
+\]
+where $D_A$ contains only internal terms and $M$ is positive,
+acts on the inner boundary of thickness $R$ and commutes with
+$D_A$. This follows by taking the partial trace of the
+commuting product. For any subset $B$ of bounded size one
+also has
+\begin{equation}\label{minor}
+       \rho\ge c_B\,\one_B\otimes\rho_{B^c}.
+\end{equation}
+Delete the terms meeting $B$, compare in operator order by
+commutation and take a marginal of the same comparison.
+The bound depends only on $|B|,J$ and descends under partial
+trace. The opposite inequality up to the dimension of $B$
+holds for any state.
+
+The seed rotations and drift only use the terms meeting $x$.
+The jump matrices and drift are supported in $x[R]$.
+Modular rotation or displacement of a jump by $\omega$ is
+the same as by $\rho$, or by the local Hamiltonian in the
+terms meeting $x$. In fact all other terms commute with the
+rotated seed and the drift. Partial trace of their exponential
+retains this commutation. Thus each term is KMS symmetric
+also with reference $\omega$, and $I_x\ge0$.
+
+For $S$ missing $T_x$, $L_x(S)=0$. When $S$ contains $T_x$,
+\begin{equation}\label{exact}
+                            L_x(S)\le I_x.
+\end{equation}
+Indeed $\LL_x(\log\omega-\log\omega_S)=0$ by the same local
+factorization. The conditional entropy of $U\setminus S$
+given $S$ increases under a channel on $S$ by data processing.
+Differentiating gives \eqref{exact} with coefficient one.
+
+Let $\Tw_B$ denote normalized trace depolarization on $B$.
+For the rest of this section assume
+\begin{equation}\label{reg}
+      a\ge r^{-P'}\Tw_{T_x}a,\qquad
+                  \|\log a\|\le r^{P'}
+\end{equation}
+for some fixed $P'$ and all centers used.
+\begin{lemma}\label{partial}
+At a partial site, for every fixed $\eps>0$,
+\begin{equation}\label{ineq}
+  |L_x(S)|\le C_\eps\left(
+             r^\eps I_x+\sqrt{I_x\Delta_x(S)}\right).
+\end{equation}
+The large coefficient occurs only at partial sites.
+\end{lemma}
+
+\subsection{Removing the modular average}
+
+We state precisely the paired strip estimate used from [MC,
+Section 6, linear field]. Conjugate the seed generator by
+$\cU_v(A)=\omega^{\ii v} A\omega^{-\ii v}$, denoting its
+rotates by $\LL_{x,v}$ and their jumps by $V_j(v)$, including
+integration over frequencies. Write $I_{x,v}$ for the
+corresponding production and put
+\[
+  p(v)=\Re\!\left[\frac{\kappa}{2}
+                 \sech^2(\kappa(v-\ii/4))\right],\qquad
+  \kappa=\pi/2,\quad
+  \Om_a(B)=\int_0^1 \tr B^\dagger a^s B a^{1-s}\,\dd s .
+\]
+For every Hermitian $F$, with $p_u(v)=p(v-u)$,
+\begin{equation}\label{paired}
+ \left|\int p_u(v)\tr a\LL_{x,v} F\,\dd v\right|^2
+  \le C\int p_u I_{x,v}\,\dd v
+          \int p_u(v)\sum_j\Om_a([F,V_j(v)])\,\dd v .
+\end{equation}
+Only this general strip inequality of the earlier draft is
+needed here, with no local approximations. To see its specialization,
+start with the generator rotated by $u$. In the pairing formula
+of [MC] use the field
+\[
+    Z_v(z)=\int_0^{z/2} a^q [F,V(v+\ii z/2)]a^{-q}\,\dd q .
+\]
+It has derivative $[F,V(v)]/2$ at zero and the required reflection
+by the thermal jump identity. At matrix log-ratio $s$ the multiplier
+at the two edges is $(e^{(j-\ii t)s/2}-1)/s$, $j=0,1$.
+Its squared integral against
+$\pi/[2(\cosh(\pi t)-(-1)^j)]$ costs at most
+$C/(1+|s|)$ on the first edge and
+$C(1+e^s)/(1+|s|)^2$ on the second. With the column eigenvalue
+this is bounded by the logarithmic mean. The adjoint commutator
+on the second edge has the same mean norm. This gives
+\eqref{paired}, with the shift in $v$ obtained by changing
+the base rotation.
+
+Here the modular frequencies have bounded count and magnitude,
+independently of the ambient dimension of matrix space.
+We detail two consequences to avoid an assumption of uniformly
+separated energy levels.
+\begin{enumerate}
+\item $I_{x,v}\le C(1+|v|)^C I_x$.
+For a seed let $\nu$ run over its distinct local Bohr frequencies.
+Its gain has coefficient Gram matrix of the functions
+$\sqrt{\gamma(u)}\phi(u-\nu)$ in $L^2(\dd u)$, with
+$\gamma(u)=\min(1,e^{-u-1/2})$ and
+$\phi(u)=(2\pi)^{-1/4}e^{-u^2/4}$.
+Rotation multiplies the individual functions by
+$e^{-\ii v\nu}$. The rotated Gram matrix is bounded in positive
+order by $C(1+|v|)^C$ times the original one.
+The same norm comparison holds if acceptance is removed.
+
+Here is a verification. For any ordered list of distinct nodes
+in the fixed compact frequency interval, take as basis the
+successive divided differences of the Hilbert-valued function
+$F(\nu)=\sqrt\gamma\,\phi(\cdot-\nu)$ at the first $j$ nodes,
+$j=1,\ldots,m$. These extend continuously to all nondecreasing
+lists by the simplex formula for divided differences.
+Their Gram matrix is uniformly positive: at a repeated list
+they span the distinct translates and their derivatives through
+the appropriate multiplicities, by triangular Hermite interpolation.
+These vectors are independent, since after removing the
+common Gaussian and $\sqrt\gamma$ they are polynomials times
+distinct real exponentials. Compactness and bounded $m$ give
+uniformity. Apply the same change of basis to
+$e^{-\ii v\nu}F(\nu)$, with or without the acceptance.
+Its divided differences have norms at most $C(1+|v|)^C$
+by the derivative bounds. This proves the comparison on every
+coefficient vector, also for Hilbert-valued coefficients.
+
+Consequently $C(1+|v|)^C\LL_x-\LL_{x,v}$ has completely
+positive gain. It has Lindblad form by the inherited drift
+equation, and fixes $\omega$ by linearity. Its production
+is nonnegative, proving the assertion.
+\item If $l(v)=\tr a\LL_{x,v}F$, then
+\[
+              |l(0)|\le C\sup_{0\le u\le1}
+                         \left|\int p_u(v)l(v)\dd v\right|.
+\]
+This function is a sum of a bounded number of exponentials
+with frequencies in a fixed compact interval, including for
+the drift. Convolution multiplies them by
+$\widehat p(z)=\cosh(z/4)(\pi z/(2\kappa))/\sinh(\pi z/(2\kappa))$,
+strictly positive with the value at zero understood by
+continuity. The same divided-difference argument, now for
+$\widehat p(z)e^{\ii uz}$ on $0\le u\le1$, bounds the
+functional taking each of these exponentials to $1$.
+Its values on their successive divided differences are
+bounded. This proves the evaluation estimate using the
+$L^2[0,1]$ norm and then the supremum.
+\end{enumerate}
+
+\subsection{Bounding the logarithmic mean}
+
+Set $B=S\setminus T_x$, $F=H_S-H_B$. Then $L_x(S)=-\tr a\LL_x F$.
+We have $F\le C\one$ by \eqref{minor} and the upper order
+bound for $a_S$ in terms of $\one_{S\setminus B}\otimes a_B$.
+In the other direction \eqref{reg} gives
+$\|F\|\le C\log r$. Moreover
+\begin{equation}\label{bkm}
+          \Om_a(F)\le C(D_S-D_B)\le C\Delta_x(S).
+\end{equation}
+In fact the Gibbs variational principle and data processing
+give $\tr e^{\log a-F}\le1$ by first reducing the variational
+state to $S$ and then to $B$. More explicitly
+$\tr e^{\log a_S-F}=\tr e^{\log\omega_S+H_B}\le1$.
+The Bessis--Moussa--Villani theorem [St] makes
+$\tr e^{\log a+zF}$ the moment generating function of a
+probability measure on the spectral interval of $F$.
+Its first two moments are $D_S-D_B$ and $\Om_a(F)$.
+Use $y^2\le C'(e^{-y}-1+y)$ for $y\le C$ to obtain
+\eqref{bkm}.
+
+We include the multiplication argument from [MC, Section 4].
+In what follows $P$ denotes a jump at a real rotation or its
+adjoint, divided by an integrable norm envelope. More precisely
+one can divide by a positive function of the frequency label
+in $L^2(\dd u)$ and bounded below by a constant times
+$e^{-c|u|}$, so $\|P\|$ and
+$\|\Th(P)\|$ are bounded, where
+$\Th(P)=\omega^{-1/2}P\sqrt\omega$. All jumps and their
+adjoints have this property by bounded local frequencies.
+For $Z=P\sqrt a-\sqrt a\,\Th(P)$ retain the bound
+\begin{equation}\label{rows}
+     \sum_j n_j^2\big(\|Z(P_j)\|_2^2+\|Z(P_j^\dagger)\|_2^2\big)
+               \le C(1+|v|)^C I_x ,
+\end{equation}
+where $n_j$ are the envelopes. Indeed for each frequency
+the row of $P_\nu$ is $P_\nu\sqrt a-e^{\nu/2}\sqrt a P_\nu$.
+For the adjoints reflect the Gaussian variable and drop
+acceptance. The Gram comparison above bounds all these rows
+by the original accepted ones integrated at zero rotation.
+Those are bounded by the parent energy by the same
+bounded-frequency argument averaged over $|v|\le1$ with the
+parent weight, and the latter is at most $I_x/\pi$ by [E].
+
+Write
+\[
+ R_s(F)=\min_{F=X+Y}\{e^s\|\sqrt a X\|_2^2+\|Y\sqrt a\|_2^2\}.
+\]
+For $s\ge0$ one has
+\[
+        \Om_a(F)\asymp
+        \int_0^\infty (R_s(F)+R_s(F^\dagger))
+                                      \frac{\dd s}{(1+s)^2}.
+\]
+Indeed the minimizing coefficient at eigenvalues $u,v$ is
+$e^s u v/(e^s u+v)$; integrate by splitting where the two
+weights are equal. The minimizing $X,Y$ have norms at most a
+polynomial in $\log r$. For $X$, apply the multiplier
+$(1+\exp(s+\adlog))^{-1}$ to $F$. The Fourier formula
+$(1+e^x)^{-1}=\tfrac12-\int_0^\infty \sin(tx)/\sinh(\pi t)\dd t$
+and subtraction of the scalar value at $s$ give a bound
+$C\|F\|(1+\log(2+\|\log a\|))$.
+
+Right multiplication gives $R_s(FP)\le C R_s(F)+
+\operatorname{polylog}(r)\|Z(P)\|_2^2$ by moving $P$
+through $\sqrt a$ in the second term. Left multiplication
+gives $R_s(PF)\le C R_s(F)+
+e^s\operatorname{polylog}(r)\|Z(P^\dagger)\|_2^2$ using
+the adjoint in the first term. Use this last bound only to
+$s_0=\eps\log r$. Above $s_0$ use
+$P^\dagger aP\le r^{C'}a$ by \eqref{reg} and locality,
+and take the optimizing decomposition of $F$ at $s+C'\log r$.
+This gives $R_s(PF)\le C R_{s+C'\log r}(F)$.
+Translation of the integration weight on $s\ge s_0$ costs at
+most $(1+C'/\eps)^2$. Apply the same arguments to adjoints.
+Equations \eqref{bkm} and \eqref{rows} imply
+\[
+     \sum_j\Om_a([F,V_j(v)])\le
+       C_\eps(1+|v|)^C(\Delta_x(S)+r^{2\eps} I_x).
+\]
+Use \eqref{paired} and the evaluation estimate to prove
+Lemma~\ref{partial}.\hfill$\square$
+
+\section{A propagation lemma at polynomial accuracy}
+
+Use the notation $A[l]$ for closed neighborhoods in the original
+cube. Let $|A|\le r^{P_0}$ for fixed $P_0$, and
+$r^{1/5}\le w\le r$, $0<t\le r^2$. The initial state $\sigma$
+on the full sample is assumed to be of the form
+\begin{equation}\label{likelihood}
+                \sigma=\sqrt\rho F\sqrt\rho,\qquad F\ge0,
+\end{equation}
+with $F$ supported on a region $B$ off $A[w]$, of polynomial
+size and contained in $A[C r^2]$ for a fixed $C$. We require
+neither a uniform bound on the likelihood nor faithfulness of
+$\sigma$. The letter $\err$ denotes an error bounded by $r^{-k}$
+for any prescribed fixed $k>0$; exponents of preliminary errors
+can be chosen larger. Define
+\[
+        D_0=\DD(\sigma\Vert\rho),\qquad
+        H=\min(w^{3/4},w^2/t).
+\]
+
+\begin{theorem}\label{dyn}
+There are constants $c,C>0$ such that
+\begin{align}
+ \DD(\sigma_A\Vert\rho_A)
+          &\le \DD((\Phi_t\sigma)_{A[w/2]}\Vert\rho_{A[w/2]})
+                                     +C e^{-cH}D_0+\err,\label{ret}\\
+ \|(\Phi_t\sigma)_A-\sigma_A\|_1
+          &\le C\sqrt{t |A|D_0}\,e^{-cH}+\err .             \label{tv}
+\end{align}
+All constants are independent of the original volume. Rounding
+the radii or losing a fixed number of sites in the buffer
+only affects these constants.
+\end{theorem}
+
+\begin{proof}
+First record two exact identities. When $B[2R]\subset S$,
+\[
+     \sigma_S=\sqrt{\rho_S}F\sqrt{\rho_S},\qquad
+        \DD(\sigma\Vert\rho)=\DD(\sigma_S\Vert\rho_S).
+\]
+To verify them let $D_1$ be the sum of all terms meeting $B$.
+Set $M=e^{-(D-D_1)}/\tr e^{-D}$, commuting with both
+$D_1$ and $F$. Then $\rho=e^{-D_1}M$ and
+$\sigma=(e^{-D_1/2}F e^{-D_1/2})M$. Partial trace outside
+$S$ replaces $M$ by $M_S$ which preserves the commutations.
+The log difference is supported on $B[R]$ and is identical
+before and after the partial trace, proving the assertion
+first for invertible $F$, then in general.
+
+Take $U=A[C_1 r^2]$ with $C_1$ large, so $U$ contains
+$B[2R]$. It has polynomial size. Evolve $\sigma_U$ with
+only the centers $J$ in $A[\lfloor C_1 r^2/2\rfloor]$,
+using $\omega=\rho_U$. This is an ordinary trace-preserving
+evolution on $U$. At $A[w/2]$ the error against the full
+evolution is exponentially small in $r^2$ by the finite-range
+dissipative propagation bound, for the whole stated time
+interval. This comparison is on the same initial marginal.
+It also holds for relative entropies there up to $\err$ by
+continuity and the bound $\|\log\rho_S\|\le C|S|$, which
+follows from deleting all terms meeting $S$.
+
+At every time apply to the state on $U$ the product over
+$T_x$, $x\in J$, of the maps
+$(1-\zeta)\id+\zeta\Tw_{T_x}$, then mix in $\zeta\omega$.
+Take $\zeta=r^{-P_1}$ sufficiently small. The product twirls
+commute and $\omega$ obeys \eqref{minor}. The new trajectory
+$a$ satisfies \eqref{reg} for a fixed large $P'$. The change
+in every marginal divergence is $\err$. Also
+\[
+          \|\dot a-\sum_{x\in J}\LL_{x,*}a\|_1\le
+                           \operatorname{poly}(r)\zeta .
+\]
+Indeed each term has bounded norm and the product map differs
+from the identity by $O(|J|\zeta)$ in trace norm on Hermitian
+inputs. The log norms of all the marginals are
+$O(|U|+\log(1/\zeta))$ by the mixture and the reference eigenvalue
+bound. Thus derivatives of all $D_S$ have the formulas from
+Section 2 up to a uniform $\err$. All exponents needed here
+can be fixed before the constants depending on $P'$ are used.
+
+Use the random sets of [H, Lemma 3] with coordinate
+$d_x=\dist(x,A)$ and balls $T_x$, and write
+\[
+  F_s=D_U-\EE_s D_{S_s},\qquad
+  F^\theta=\int_{\RR}\theta e^{-\theta s}F_s\,\dd s,\qquad
+  J^\theta=\sum_{x\in J} e^{-\theta d_x}I_x .
+\]
+Quantum data processing is enough for the mask lemma:
+it only uses monotonicity of $D_S$ and telescoping over the
+membership of random parts. In particular
+\[
+   \sum_{x\in J}e^{c|s-d_x|}
+      \big(\EE_s\one_{\{x\ {\rm partial}\}}\sqrt{\Delta_x(S_s)}\big)^2
+                                                   \le C\partial_s F_s .
+\]
+The same partition proof gives
+$\Pr_s(x\ {\rm partial})\le Ce^{-c|s-d_x|}$ by the union
+bound on the finitely many sites in $T_x$.
+The errors in the derivative of $F_s$ vanish when $S_s=U$,
+so their integrated error is still $\err$. For $s<0$ use
+$\Pr(S_s\ne U)\le C |U| e^{cs}$ and take $\theta<c/2$.
+
+As in [H, Section 4], \eqref{exact} gives the contribution
+$-c J^\theta$ from sites for which the entire $T_x$ is missing.
+Indeed at $s\ge d_x$ this event has uniformly positive probability
+by requiring the sites of $T_x$ to be isolated in the random partition
+and omitted. The extra term
+$C_\eps r^\eps I_x$ in Lemma~\ref{partial} on crossing
+outcomes costs at most $C_\eps\theta r^\eps J^\theta$,
+since the crossing probability is localized in $s$. The
+square-root term gives $C_\eps\theta\sqrt{J^\theta F^\theta}$
+by the preceding mask estimate, Cauchy--Schwarz and integration
+by parts. Thus for $\eps=1/40$ and $0<\theta\le c_* r^{-\eps}$
+with $c_*$ small,
+\[
+           \dot F^\theta+c' J^\theta
+                           \le C\theta^2 F^\theta+\err .
+\]
+Initially the unregularized divergence is completely retained
+on every set containing $B[2R]$. By the exponential tails of
+the masks and the polynomial size, the split at
+$w-C_2\log(2+r)$ in [H] gives
+$F^\theta(0)\le C e^{-3\theta w/4}D_0+\err$.
+One must also account for amplification of $\err$ when using
+this inequality. Choose
+\[
+     \theta=\min\{c_3 w^{-1/4},\,c_3 w/t,\,
+                                   M\log(2+r)/w\}.
+\]
+With this convention the coefficient of the logarithmic
+cutoff is independent of $c_3$. First fix $M$ by $M/8$ larger
+than the desired error exponent plus the degree bounding
+$D_0$. Choose preliminary error exponents to absorb the fixed
+factor $(2+r)^{2M}$ and all polynomial losses, then choose
+$c_3$ small using the established constants. Whichever term
+gives the minimum, $C\theta^2t\le\theta w/8$. If the cutoff
+binds we gain at least $(2+r)^{-M/8}$ after bringing the
+weight to $A[w/2]$. Otherwise \eqref{budget} holds with
+$c=c_3/8$. This proves
+\begin{equation}\label{budget}
+ \int_0^t\sum_{x\in J\cap A[w/2]} I_x(a_u)\,\dd u
+                           \le C e^{-cH}D_0+\err .
+\end{equation}
+The condition on $\theta$ holds for large enough $r$ since
+$w\ge r^{1/5}$. Also $D_0\le C |U|$ by the exact marginal
+identity and the bound on the reference logarithm.
+
+
+For \eqref{ret} take the complementary coordinate $-d_x$
+and average the marginal divergence over thresholds
+$[-3w/8,-w/4]$ and masks, writing the result as $G$.
+Let $J_{\rm in}=\sum_{J\cap A[w/2]} I_x$ and
+$J_{\rm tot}=\sum_J I_x$. The inclusion and crossing estimates,
+as in [H, Section 5], give
+\[
+        -\dot G\le (1+C r^{1/40}/w)J_{\rm in}
+          +C w^{-1}\sqrt{D_U J_{\rm in}}
+          + e^{-c w}(J_{\rm tot}+\sqrt{D_U J_{\rm tot}})
+          +\err .
+\]
+Specifically the square-root coefficient follows by using
+Cauchy--Schwarz on the threshold average with weights
+$e^{\pm c|s+d_x|}$ and summing the mask derivative.
+Here $\int_0^t J_{\rm tot}\le D_0+\err$ and $D_U\le D_0+\err$.
+Integrate for $t\le w^2$, sandwiching the random subsets
+between $A$ and $A[w/2]$ except on an exponentially small
+event. This proves \eqref{ret} by \eqref{budget}. For larger
+$t$ the claim follows by increasing $C$.
+For \eqref{tv} a contraction on $A$ sees only centers within
+$R$ of it. At each such center the current is at most
+$C\sqrt{I_x}$ by \eqref{paired} and the finite-frequency
+comparison, since the commutator norm of a contraction with
+the jump column is bounded. Integrate using Cauchy--Schwarz
+and \eqref{budget}, then remove the regularization and the
+spatial truncation.
+\end{proof}
+
+\section{Preparing the input and trimming it}
+
+For $A=I[v]$, $r/4\le v\le 7r/8$, let $D_A$ be the sum
+of the internal interaction terms. A thermal input $\nu$
+as in Theorem~\ref{main} satisfies
+\[
+   \nu_A=e^{-D_A}M_1,\quad
+   \rho_A=e^{-D_A}M_0,\qquad [D_A,M_j]=0 ,
+\]
+where the $M_j$ act on the boundary of $A$ and include the
+normalization. This follows by commuting the internal terms
+through the others, including the exterior change. Deleting
+the ordinary crossing terms in each comparison changes the
+Gibbs matrices in positive order by factors at most
+$\exp(Cr^{d-1})$, using the shell count of [H, Section 6].
+Indeed those terms commute even with the changed exterior
+because of the unused margin. The isolated interior is the
+same. Thus
+\begin{equation}\label{cap}
+     F_A=\rho_A^{-1/2}\nu_A\rho_A^{-1/2}
+                      \le \exp(C r^{d-1})\one
+\end{equation}
+is supported on the inner boundary of thickness $R$.
+More generally, if the input has the form \eqref{likelihood}
+with its likelihood outside $A$, its marginal has the same
+factorization with a possibly different $M_1$. Only the
+support and commutation are claimed in this more general case.
+
+For any state $\xi$ on $A$ use the channel
+\[
+ \mathcal P_A(\xi)=
+     \sqrt\rho\,(\rho_A^{-1/2}\xi\rho_A^{-1/2}\otimes\one)\sqrt\rho .
+\]
+This is completely positive, trace preserving, and maps $\rho_A$
+to $\rho$. The state $\sigma_v=\mathcal P_A(\nu_A)$
+therefore has divergence at most that of $\nu_A$ and obeys
+the same cap relative to $\rho$. It agrees with $\nu$ on
+$A$ away from the $2R$ boundary, allowing an extra fixed margin
+for rounding. In fact for a contraction $O$ there,
+\[
+         \tr\sigma_v O=\tr\rho F_A O
+                     =\tr\rho_A F_A O=\tr\nu_A O.
+\]
+For the first equality move the factors of $\rho$ involving
+the support of $F_A$ past $O$ and the other factors past
+$F_A$. For the last one use $[D_A,F_A]=0$ and move the
+boundary factors of $\rho_A$ past $O$. The same agreement
+holds for an input of the more general kind just described.
+
+\begin{lemma}[Two elementary truncations]\label{trim}
+For states $a,\omega$ with $\omega>0$, $b\ge4$, and
+$D=\DD(a\Vert\omega)$, one can replace $a$ by a state
+$a'\le e^b\omega$ at trace norm cost at most
+$C\sqrt{(D+1)/b}$. Also, if already $a\le e^b\omega$,
+\begin{equation}\label{caphell}
+     \DD(a\Vert\omega)\le C b
+             (1-(\tr\sqrt a\sqrt\omega)^2)+C e^{-b/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $c=e^{b/2}$, $D_+=(a-c\omega)_+$.
+Binary data processing at its support gives
+$\tr D_+\le 2(D+\log2)/b$. Indeed the first probability on
+this support is at least $c$ times the second.
+Write $\sqrt a=\sqrt{c\omega+D_+}\,U$ for a contraction $U$
+by $a\le c\omega+D_+$. Replacing the first square root by
+$\sqrt{c\omega}$ changes this amplitude by at most
+$\sqrt{\tr D_+}$ in Hilbert--Schmidt norm and its new square
+in the row sense is at most $c\omega$. When this error is at
+most $1/2$, normalize the amplitude to unit length, costing at
+most twice the error in vector norm. The cap becomes at most
+$4c\le e^b$. For larger errors use $\omega$ and increase $C$.
+
+For \eqref{caphell}, take the two eigenbases and form joint
+distributions with weights given by the respective eigenvalues
+times the squared overlaps. This preserves the relative entropy
+and affinity. The second moment of the likelihood under the
+second law is $\tr a\omega^{-1}a\le e^b$. The part of
+$x\log x-x+1$ above $x=e^{2b}$ contributes at most
+$C b e^{-b}$ by that moment. Elsewhere bound it by
+$C b(\sqrt x-1)^2$.
+\end{proof}
+
+As the cap is preserved by the stationary semigroup, the parent
+inequality $\cI(a)\ge\pi\cE(\sqrt a)$ and the gap give for a
+capped state on the full sample
+\begin{equation}\label{prod}
+       \DD(\Phi_t a\Vert\rho)
+                    \le b e^{-c g t/b}+C e^{-b/2}.
+\end{equation}
+This follows by integrating the differential inequality from
+\eqref{caphell}, using $\DD(a\Vert\rho)\le b$.
+
+\section{Proof of Theorem \ref{main}}
+
+First take $v=\lfloor 3r/4\rfloor$ in \eqref{cap}. Apply
+\eqref{tv} with $A=I$, $w=\lfloor r/2\rfloor$ and
+$t=c_1 r^2/\log(2+r)$. The error is smaller than $\delta/2$
+for sufficiently small $c_1$. The evolved state is still
+separated from equilibrium by $\delta/2$. As the trace
+contraction coefficient is at most $1/4$ at time $T$,
+this proves the first bound.
+
+\paragraph{A fresh proof of the cost at a uniform gap.}
+Start from $\sigma_{v_0}$ with $v_0=\lfloor r/3\rfloor$ and
+write $D_*=\DD(\nu_{I[v_0]}\Vert\rho_{I[v_0]})$.
+Suppose $D_*<c_*r^2$, for a small constant to be fixed.
+We reduce the initial discrepancy on $I$ to a contradiction.
+
+Take $b_j=c_2 r^2 2^{-j}$, $j=0,1,\ldots$, through the
+last $j$ with $b_j\ge r^{1/2}$. For constants independent
+of $r$ set
+\[
+        t_j=C_3(j+L)b_j/g_0,\qquad
+        w_j=\lceil C_4(j+L)\sqrt{b_j}\rceil,
+        \qquad v_{j+1}=v_j-2w_j .
+\]
+Here $L$ will be a large fixed integer. Choose $C_3,C_4$
+large enough for the estimates below, with $C_4$ after $C_3$.
+After $L$ is fixed choose $c_2$ small enough that
+$t_j\le r^2$ throughout and $\sum_j 2 w_j\le r/8$.
+We use \eqref{ret} with any fixed sufficiently large
+preliminary error exponent. Its constants are independent of
+$c_2,L$ since the sets fit a fixed polynomial size bound and
+$w_j\ge r^{1/5}$.
+
+At step $j$ the state $\xi_j$ on the full system has a
+likelihood on the boundary of $I[v_j]$; $\xi_0=\sigma_{v_0}$.
+Let $B$ be this boundary and $S=B[2R]$. Apply Lemma~\ref{trim}
+to $(\xi_j)_S$ relative to $\rho_S$ with cap $b_j$ and lift
+the replacement by $\mathcal P_S$. By the exact identities
+in Theorem~\ref{dyn} the old marginal lifts back to $\xi_j$,
+so the new state $a_j$ is within
+\[
+             C\sqrt{(\DD(\xi_j\Vert\rho)+1)/b_j}
+\]
+in trace norm. Its likelihood is on $S$ and at most $e^{b_j}$.
+Use \eqref{ret} with $A=I[v_{j+1}]$, width $w_j$ and time
+$t_j$, then \eqref{prod}. Lift the \emph{initial} marginal
+$(a_j)_A$ by $\mathcal P_A$ to define $\xi_{j+1}$. Its
+likelihood has the required boundary support and the marginal
+on $I$ is unchanged by this last lift. The result is
+\[
+     \DD(\xi_{j+1}\Vert\rho)
+          \le C b_j e^{-c g_0 t_j/b_j}
+           +C b_j e^{-c\min(w_j^{3/4},w_j^2/t_j)}
+           +C e^{-b_j/2}+\err
+          \le C b_j\, 2^{-6(j+L)}+r^{-5}.
+\]
+For the last inequality $w_j^{3/4}$ exceeds any fixed multiple
+of $j+L$ for large $r$. All widths have slack for the $O(R)$
+changes of support.
+
+The first trimming costs at most $C\sqrt{(D_*+1)/b_0}$.
+All later ones together cost at most $C2^{-3L}+o(1)$, since
+$\sum b_j^{-1/2}=O(r^{-1/4})$. The final entropy tends to
+zero by the last displayed bound. Choose $L$ large, $c_2$
+as specified and then $c_*$ sufficiently small relative to
+$c_2$ and $\delta$. The trace distance on $I$ to equilibrium
+would be less than $\delta$ by Pinsker and the triangle
+inequality. This proves the cost lower bound.
+
+\paragraph{Time and rate.}
+Write $D_v=\DD(\nu_{I[v]}\Vert\rho_{I[v]})$ for this paragraph.
+For $t=T$ or $t=(\log4)/\alpha$ the full relative entropy
+contracts by a factor at most $1/4$, using [HT, Lemma 4.1] in
+the first case. If $t>r^2$ its required lower bound already
+holds. Otherwise with
+$w=\lceil C_5(\sqrt t+r^{1/5})\rceil$, \eqref{ret}
+applied to $\sigma_v$ gives
+\[
+       D_{v-2w}\le \tfrac12 D_v+\err
+\]
+for all steps fitting between $3r/4$ and $r/3$.
+Here one uses the agreement on the smaller set, and takes
+$C_5$ large. Thus at most $C+(d-3)\log_2 r$ steps fit, by
+\eqref{cap} and the cost bound. This proves the lower bounds.
+
+In dimension three, apply \eqref{ret} just once to
+$\sigma_{\lfloor3r/4\rfloor}$, with $A=I[\lfloor r/3\rfloor]$,
+$w=\lfloor r/4\rfloor$, $t=c_6 r^2$. Choosing $c_6$ small
+shows that at least $c r^2$ of entropy remains on the original
+sample. The likelihood cap $e^{C r^2}$ persists. To see that
+the norm distance is bounded below by a fixed constant, mix
+the state with $\rho$ in equal weights. Its divergence is at
+least half the old divergence minus $\log 2$, by the entropy
+of mixing bound. The log difference from $\log\rho$ of the
+mixture is bounded in operator norm by $C r^2+\log2$ by
+operator monotonicity. Pair it against the difference of states
+to upper bound the mixture's divergence. This proves the trace
+lower bound. Conversely if $\xi\le e^b\rho$, then
+$\|\rho^{-1/4}\xi\rho^{-1/4}\|_2\le e^b$ by positive order.
+KMS spectral contraction followed by Schatten H\"older gives
+the trace upper bound at a sufficiently large multiple of $r^2$.
+\hfill$\square$
+
+\paragraph{Scope and sources.}
+The bounded number of Bohr frequencies per seed, the exact
+locality of the log references and the uniform order comparison
+\eqref{minor} are used in the proof. General noncommuting
+interactions need other estimates. No family with both the
+assumed gap and a boundary signal is established here.
+
+[H] is the companion \path{heat.tex}. [MC] is
+\path{research/open1-quantum/marginal-current.tex}.
+[E] is \path{open-math-physics/equivalences/gibbs-two-tables-proofs.tex}.
+[HT] is C. Hirche and M. Tomamichel,
+\href{https://arxiv.org/abs/2306.12343}{\emph{Quantum R\'enyi
+and $f$-divergences from integral representations}}.
+[St] is H. Stahl,
+\href{https://arxiv.org/abs/1107.4875}{\emph{Proof of the BMV
+conjecture}}. This is a draft for independent review.
+\end{document}

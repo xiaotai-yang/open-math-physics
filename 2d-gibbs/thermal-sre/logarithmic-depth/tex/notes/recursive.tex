@@ -1,0 +1,397 @@
+\section{A recursive contraction with shared workspace}
+\label{sec:test}
+Let the short part run through the largest
+dyadic $t=t_j$ no larger than $A\log E$,
+or a neighboring dyadic length, with $A$
+sufficiently large. We denote its last length
+by $t_*=\Theta(\log E)$. To handle a box
+phase we use an arbitrary selected sublist
+of the forward gates
+\[
+                  R_{t,Q}=K_{t,Q}^{-1}.
+\]
+The forward gates act in their original order.
+The fixed branch precedes them. For the
+parent use the idempotents
+$q_i=G(\one-P_i^0)G^{-1}$ of~\cite{work}
+and all constraints whose indices belong
+to the prescribed square $\Lambda$, keeping
+their complete supports. Here $G$ is the
+selected product with the fixed preparations.
+Indices can be removed from $\Lambda$.
+
+\subsection{Uniform estimates}
+Every forward gate and its inverse have norm
+distance $O(e^{-c t})$ from identity. The
+product of their condition losses in one
+forward cone is bounded. In detail the radius
+through level $t$ is at most $C(R_b+t)$ and
+the number of new gates encountered in a
+layer by one row is at most $C(1+R_b)^2$.
+The change in that row in operator norm is
+at most $C(1+R_b)^2 e^{-c t}$, with the
+preceding bounds on its norm. Consequently
+the total additional commutator row bound
+for a common sublist is at most
+\begin{equation}\label{eq:gapcost}
+         C(1+R_b)^2\sum_{t\ge t_0}
+                         (1+R_b+t)^2 e^{-c t}.
+\end{equation}
+The sum is over dyadic levels. Since
+$R_b\le e^{C b}$ and $t_0=\Theta(b\log b)$,
+this is arbitrarily small for sufficiently
+large fixed $b$. The idempotent square estimate
+of~\cite{prior} gives a fixed positive gap
+$\Delta$ above the kernel for every subset
+and sublist. The same calculation works for
+the interpolation $(\one+v X_{t,Q})^{-1}$,
+$0\le v\le1$. Decomposing the parent terms
+by successive differences gives the uniform
+exponential interaction moment in diameter
+as in Section 3 of~\cite{work}, since polynomial
+powers of $R_b+t$ at the increasing lengths
+are harmless and the coefficients decay
+as $e^{-c t}$. These statements apply also
+when the list continues beyond $t_*$.
+
+\begin{theorem}[A fast short test]\label{thm:test}
+For a square of indices of side $O(E)$,
+let $P$ be the projection on the kernel
+of the short sublist, including any specified
+subset of the short changes. There is an
+exact block at scale one of a contraction
+$A_*$ with
+\[
+         A_*P=P A_*=P,\qquad
+                  \|A_*-P\|\le e^{-c t_*} .
+\]
+Its depth is $O(t_*[1+\log t_*])$ with
+$O(E^2)$ clean working spins in an $O(E)$
+square. The same statement holds at a
+shorter last length with that length in
+place of $t_*$. If $O(E/t_*)$ calls are
+used at the last length, interleaved with
+unitary words, their joint product can be
+selected with the same area and only
+$O(t_*)$ additional depth per call.
+\end{theorem}
+
+\subsection{The contraction calculation}
+The fixed branch has a constant-depth sweep
+of exact local contractions by the proof of
+Lemma 7 of~\cite{near} with all lengths fixed.
+Arbitrary matrices on a fixed number of spins
+are allowed at constant cost by direct synthesis.
+The sweep has contraction separated from one
+on the kernel complement for any sublist.
+Repeat a fixed number of times, depending on
+$b$, to get any desired fixed accuracy.
+The construction may take Boolean inputs
+selecting the active indices. The same number
+of slots is used for every choice.
+
+Consider one disjoint layer of forward changes
+$R_a$ at length $t$. We use Theorem 4
+of~\cite{linear}. The isometry $V_a$
+is a block unitary on blank work with success
+component
+\[
+                    S_a=R_a^{-1}/b_a,\qquad
+                            b_a=1+O(e^{-c t}).
+\]
+It is obtained by one controlled choice between
+identity and the block of $X_{t,Q}$ in
+Proposition~\ref{prop:layers}, at relative
+weights $1$ and its block scale. All controls
+for this operation are included in the work
+word. Thus $S_a^\dagg S_a\succeq
+(1-C e^{-c t})\one$. The map $V=\bigotimes_a V_a$
+on the given data is an isometry. Color with
+a sufficiently large constant for disjoint
+work areas in the layer, keeping this same
+order in the construction of the inverse gates.
+
+For every old constraint $i$ include in $N_i$
+all meeting patches of this layer. One can
+add neighbors to $N_i$. For a pattern $\sigma$
+of successful inverse blocks retain an old
+check exactly when it was active and all
+of $N_i$ were successful. Let $I_\sigma$
+be this set, and let $Q_\sigma$ be the
+corresponding projection on the work words.
+If $B_I$ denotes the old contraction for
+sublist $I$, the new contraction is
+\begin{equation}\label{eq:lift}
+             V^\dagg
+       \left(\sum_\sigma Q_\sigma\otimes B_{I_\sigma}^{\,m}\right)V .
+\end{equation}
+The theorem in~\cite{linear} applies with
+$d=\max |N_i|\le C_b$, and
+$h=\max_a|\{i:a\in N_i\}|\le C_b t^2$ for
+a fixed enlargement of the patches. It uses
+the gap for the new sublist and the identity
+$\mathbf 1_{N_i\ {\rm successful}}V$ with
+the old constraints transported by $S_{N_i}$.
+More explicitly, with $\Pi$ the new kernel
+and $\mathbb P=\sum Q_\sigma\otimes P_{I_\sigma}$
+the old conditional kernel, the estimate is
+\[
+          \mathbb P V\Pi=V\Pi,\qquad
+          \|(\one-\Pi)V^\dagg\mathbb P\|^2
+                     \le C d h e^{-c t}/\Delta .
+\]
+The proof of that estimate still holds with
+the extra neighbors, since inverses at
+nonmeeting patches commute with the indicated
+constraint. It is essential that $h$ is
+a local count. There is no factor $E^2$
+from enforcing simultaneous success at
+all patches.
+
+In applying~\eqref{eq:lift} for a level,
+repeat the preceding level's test twice,
+then use $m=1$ for the rest of the bounded
+number of colors. Equivalently start with
+the square of the preceding test and lift
+it once per color. Empty layers can be
+retained. A uniform upper bound on the
+off-kernel norm therefore satisfies
+\begin{equation}\label{eq:recur}
+                   \gamma_t\le
+                       \gamma_{t/2}^{\,2}+C_b t^2 e^{-c t}.
+\end{equation}
+The new map fixes the prescribed kernel
+on both sides. Here the incidence constants
+can be taken at most $e^{C b}$ using
+the fixed geometrical row bound. In the
+first layer start from a sufficiently
+small fixed contraction. By induction
+$\gamma_t\le \tfrac12 e^{-c' t}$ for
+a sufficiently small fixed $c'>0$. Indeed
+the square pays $e^{-c't}/4$ and the
+remaining term is below $e^{-c't}/4$
+after increasing $b$. The test can be
+defined for every sublist, including the
+empty one for which the desired block
+is identity.
+
+\subsection{Storing the success pattern}
+We give details of the physical layout of
+\eqref{eq:lift}. A full independent area
+for each level would exceed the stated space.
+Use one square of side $O(E)$ in logical
+coordinates, with fixed-density work tracks
+implemented by a constant-factor spatial
+enlargement. Its boundary is outside all
+required cones. In addition to the data,
+separate the following registers:
+\begin{enumerate}
+\item A shared area of working sites for
+all the local inverse block computations.
+\item Reversible communication tracks for
+success values, masks of enabled tiles, and
+gathering and copying bits at distance $O(t)$.
+\item Protected bits for the recursion, with
+a bounded number per tile of side $t$ per level.
+The bound can depend on $b$.
+\end{enumerate}
+Use a nested dyadic tile grid in this local
+chart, with tiles of side $t$. A bounded
+padding at the edges is harmless. This
+mask grid can be distinct from the boxes
+used for~\eqref{eq:K}. Every tile sees only
+boundedly many boxes at that level, with
+the prescribed enlargements. Store its
+protected bits at fixed positions in that
+tile. A constant density of separate sites
+suffices across \emph{all} levels. Indeed
+the number of requests within a tile of side
+$t$ from descendants and itself is at most
+$C_b t^2\sum_{u\le t}u^{-2}$ for dyadic $u$.
+Assign the positions starting at the bottom
+tiles and using any free positions when
+moving upwards. The communication tracks
+can reach them with $O_b(t)$ depth per level.
+
+At each layer keep a bit per tile saying
+whether the inherited mask has left that tile
+enabled. The active indices there are the
+fixed input sublist restricted by this bit.
+The initial sublist can be arbitrary. For
+the recursion, masks are removed on whole
+tiles, and passed on by copying each parent
+value to its child tiles. Choose $N_i$ from
+a sufficiently large neighborhood of the
+tile of $i$, the same for every $i$ of that
+tile. An inverse block outside all such
+neighborhoods of enabled tiles may be skipped.
+It does not change any active constraint.
+It is harmless to run extra blocks when a
+tile was enabled but had no initial indices.
+All such decisions depend only on the
+earlier masks. The test for an unused inverse
+block is set to success.
+
+On each executed $V_a$ compute a protected
+bit for nonzero work by a reversible
+conjunction and its inverse on separate
+tracks. At failure keep the complete nonzero
+work word \emph{in place}. On success the
+same work is already blank. Copy and combine
+the protected bits to remove all the
+indicated tiles from the mask. This effects
+the control for the inner test in
+\eqref{eq:lift}. In particular one does
+not erase the distinction between a
+nonzero word and a zero word by averaging
+the result of a measurement.
+
+Here is the clearance rule ensuring that
+the shared area can be reused. Each block
+of length $t$ touches data and shared work
+within radius $C_0t$ of its center, including
+routing. Take a failed block to disable all
+tiles at distance at most $C_2 t$ from
+that center, including any tile intersecting
+this neighborhood. At a later stage inside
+the recursion execute an inverse block only
+if it can affect a still-enabled old check.
+For this last decision it suffices to use
+a distance $C_3 u$ to an enabled tile at the
+current length $u\le t$, using the bound on
+the row radius $C(R_b+u)\le C_3 u$ here.
+Choose $C_2>2 C_0+C_3+10$, allowing for
+the fixed base operations as well. Thus
+any executed descendant block and its
+shared work avoid the entire area of the
+failed block. This argument includes later
+colors at the same length. A skipped block
+acts trivially for the active sublist, even
+if some tile in its larger omission neighborhood
+is still enabled. In~\eqref{eq:lift} take
+the layer to contain just the executed
+blocks, and intersect the larger $N_i$
+with this set. The large mask neighborhood
+and the smaller test for whether to execute
+a block have different roles. Both take
+$O_b(t)$ depth by fixed-radius tile communication
+and bounded coloring. The tracks for moving
+mask bits are separate from the parked work.
+
+On the passing matrix element of the inner
+computation, all shared registers used inside
+it are again zero. In each success sector
+of $V$ its output work is therefore exactly
+as it was before the inner computation.
+This holds also in its failure sectors since
+those words were preserved. Reverse the mask
+computations and the calculation of the
+protected success bits, then apply the
+block unitaries for $V^\dagg$. Taking their
+zero work components gives the compression
+in~\eqref{eq:lift}. This is an equality of
+linear maps on arbitrary data, including
+coherent inputs with a reference. The
+next subsection specifies how to take
+these matrix elements throughout a long
+sequence without allocating fresh storage
+for every computation.
+
+\subsection{Combining return tests without resetting}
+Use the following invariant for a subroutine
+in the recursion. On a blank input of its
+own allocated work, with any inherited
+controls fixed, the component with all
+designated \emph{output bits} zero has
+all its used work zero, and has the stated
+block as its action on the data. This is
+a statement about a component. The entire
+circuit remains unitary. It never resets
+a register unconditionally. On excluded
+areas the parked work is unchanged.
+The output bits are a bounded list per
+tile at the scale of the subroutine.
+
+At a fixed base tile the computation has
+constant length and one can use separate
+work for its constituent blocks. Mark any
+failure of their return by reversible OR,
+retaining the original registers. On the
+component with zero output bits they are
+already zero. When necessary assign separate
+bits to the bounded number of fixed layers
+and propagate them to their designated
+tiles. Uncomputed scratch for Boolean
+functions uses only additional fixed work.
+
+For a subroutine comprising two calls on
+the smaller tiles, after each call take
+the OR of its output bits in each parent
+tile into a fresh protected bit of that
+tile. There are four children, with bounded
+lists per child. Do not change the protected
+bit during the rest of that subroutine.
+The child output bits and all its temporary
+storage can now be used again, since in
+the component in which all these protected
+parent bits are zero the earlier outputs
+were zero already. A nonzero parent bit
+survives to the boundary of this subroutine,
+so no other component can enter its passing
+matrix element. This argument proves product
+composition even if the reused registers
+are dirty on rejected histories. The same
+rule applies after every inner call before
+running the return part of a lift. Keep
+the bit separate from the success patterns
+of the isometries, which have to be reversed.
+
+After applying the inverse block unitary
+on return from each lift, record into further
+protected bits any failure of its work to
+return to zero. Use the prescribed earlier
+mask to skip precisely the unused blocks.
+In particular this OR does not inspect
+the parked work of an ancestor. Each check
+and combination is computable in depth
+$O_b(t)$ by a local tree on the tile or
+a fixed enlargement, with clean scratch
+then reversed. At the boundary of a whole
+level take the OR of its bounded list of
+protected return bits per tile into its
+designated output bit. The protected bits
+need not be erased on rejected components.
+On the accepted component they are all
+zero and the preceding conditional
+uncomputations were exact. This proves the
+invariant by induction. The only protected
+storage needed during a recursive call is
+that of the currently open nodes, with the
+two uses at a parent having different saved
+bits. Stored bits for earlier sibling calls
+at lower levels are reusable by the invariant.
+
+At the top, if calls are repeated, use a
+counter of $O(\log E)$ bits per $t_*$-tile.
+After a call increment that counter when
+the tile output is nonzero. Choose a modulus
+larger than the total number of calls.
+Selecting all counters zero at the end
+therefore imposes every preceding return
+condition. The counters have room since
+$t_*=\Theta(\log E)$, and their updates
+take $O(t_*)$ depth. They are not touched
+by interleaved data words.
+
+The depth for one invocation satisfies
+\[
+          T(t)\le 2T(t/2)+C_b t .
+\]
+Each color wraps the previous calculation
+only once, and only the smaller-level
+calculation is called twice. The use of
+inverse blocks, mask tracks and the return
+tests adds $O_b(t)$ per color. The fixed
+base cost is absorbed into the constant.
+Hence $T(t)\le C_b t(1+\log(t/t_0))$.
+This proves Theorem~\ref{thm:test}.

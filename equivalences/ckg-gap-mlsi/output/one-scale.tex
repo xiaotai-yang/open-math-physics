@@ -1,0 +1,579 @@
+\input{ckgdefs}
+\newcommand{\running}{One scale for local preparation}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\err}{\epsilon_{\rm rem}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\vac}{\mathrm{vac}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\tv}{\mathsf t}
+\newcommand{\wh}{\widehat}
+\begin{document}
+\startnote{STABLE GAP \quad / \quad GENERAL NONCOMMUTING INTERACTIONS}
+{A one-scale preparation test for the stable-gap problem}
+{We separate a dynamical question about stability from
+a spatial question about a purification. Assume a
+uniform CKG gap on the given samples. To obtain an
+exact uniformly local preparation of the canonical
+Gibbs vector with auxiliary registers, it suffices
+that, at one large fixed scale, each ball admit its
+own approximate preparation with small constant trace
+error and propagation a small fraction of the radius.
+The preparations need not agree between balls.
+We combine them by resetting an interior in local
+coordinates, then improve the error using the original
+gap. Consequently, under a stable CKG gap the proposed
+uniform complete MLSI is equivalent to this one-scale
+test. We give an alternative in terms of recovery maps.
+We have not proved the test from stability alone.}
+
+\section{Definitions and results}
+
+Consider a family on open qubit cubes in any fixed
+dimension $d$. Use a finite-range dimensionless
+Hamiltonian $D=\beta H$ with bounded incident norm
+and no commutation condition. Use the exact CKG
+sampler with unit Gaussian width, shifted Metropolis
+acceptance and the three onsite Paulis at rate one.
+Assume the original KMS gaps obey $g(D)\ge g_0>0$.
+Use maximum distance and clip balls at the edge.
+Write $\rho=e^{-D}/\tr e^{-D}$ and
+$\Psi=|\sqrt\rho\rangle\langle\sqrt\rho|$ on
+the doubled lattice. A site of this lattice consists
+of a physical qubit and its purifying copy.
+All norms on differences of states below are full
+trace norms.
+
+By a \emph{stable CKG gap} we mean that for each
+fixed finite range $R$ there are $\eps_R,g_R>0$
+uniform on the family such that
+\begin{equation}\label{stable}
+   g(D+V)\ge g_R\quad\text{whenever}\quad
+       \diam Z\le R,\qquad
+       \sup_i\sum_{Z\ni i}\|V_Z\|\le\eps_R .
+\end{equation}
+Here $V=\sum_Z V_Z$ has Hermitian terms and the
+sampler is recomputed at the perturbed Hamiltonian.
+There is no requirement that a perturbation of
+the doubled parent unrelated to any Gibbs sampler
+preserve the gap. The two notions of stability
+have different quantifiers.
+
+A unitary $U$ on enlarged doubled sites has
+propagation at most $s$ if conjugation in both
+directions takes the algebra of every $A$ into
+that of $A[s]$. The sum over circuit layers of the
+maximum gate diameter in each is a sufficient
+bound. A preparation starts with a product of unit
+vectors over the enlarged sites and discards the
+auxiliary registers at the end. Conditional gates
+with a shared random variable available at every
+site for free are not among these preparations.
+A Stinespring dilation localized at a gate is allowed.
+
+\begin{theorem}\label{equiv}
+There are $M<\infty$, $\epsilon_*>0$ and $s_*$,
+depending only on the fixed local bounds,
+dimension and $g_0$, with the following property.
+For a family with the stated original gap the
+following are equivalent.
+\begin{enumerate}
+\item There is one common integer $s\ge s_*$ such
+that, for every sample and every ball $J=i[Ms]$,
+some preparation of propagation $\le s$ has doubled
+data marginal on $J$ within $\epsilon_*$ of $\Psi_J$.
+The preparation can depend on $J$.
+\item There is a uniformly local exact preparation
+of the form
+\begin{equation}\label{exact}
+     W\Omega=\sqrt\rho\otimes\varphi,\qquad
+     \dist(W^{\pm1}O W^{\mp1},\cB(A[l]))
+                 \le C(1+|A|)^C e^{-c l^\nu}\|O\|
+                       \quad(\supp O\subseteq A)
+\end{equation}
+with a bounded number of extra qubits per site.
+Here $\Omega$ is a product and $\varphi$ can be
+any auxiliary vector.
+\end{enumerate}
+For the first condition it is equivalent to use
+unitary circuits with the above sum of gate diameters
+at most $s$.
+\end{theorem}
+
+\begin{corollary}\label{stablecor}
+On a family with stable CKG gap, both conditions of
+Theorem~\ref{equiv} are equivalent to uniform ordinary
+MLSI and to uniform complete MLSI. In the implication
+from the one-scale test it is enough to assume
+\eqref{stable} at one fixed range depending on the
+successful scale and the initial bounds.
+\end{corollary}
+
+Indeed the first implication uses \eqref{exact}
+and [F, Theorem 1]. Conversely original uniform
+MLSI gives \eqref{exact} and \eqref{stable}
+by [E, Appendices M--O, W and Y]. This is a
+characterization. In particular a counterexample
+at a stable gap would require, at \emph{every}
+sufficiently large scale $s$, a sample and a ball
+on which the first condition fails with the same
+fixed $\epsilon_*$.
+
+\section{Two uses of the original gap}
+
+We record the ingredients allowing a correction of
+local errors. A pair of sets has joint error
+$\|\rho_{AB}-\rho_A\otimes\rho_B\|_1$ or the
+corresponding doubled quantity. We allow a polynomial
+in a scale $l$ as the size of a small end. Constants
+may depend on fixed aspects. No estimate on the
+volume of the far end is required.
+
+\paragraph{Physical amplification.}
+By [T, Theorem 2], writing $\tv$ for half the
+physical joint error, for any set $I$ and $l\ge1$,
+\begin{equation}\label{boost}
+  \tv(I:I[l]^c)^2
+       \big(1-\tv(I[l/8]:I[3l/4]^c)\big)
+                           \le C(1+|I|)^C e^{-cl}.
+\end{equation}
+Fixed rounding changes are immaterial. To recall
+the argument, take two independent copies and
+interchange the two outside $I[l/2]$ for a second
+reference. Both have the same gap. Evolving a test
+on the separated ends for time a small multiple
+of $l$ by the modularly averaged sampler on the
+inner charts gives one observable for the two states.
+Its variance in both is exponentially small by the
+gap and locality. A threshold between the two means
+gives \eqref{boost}. The evolved joint test need
+not separate as a tensor product. No gap on an
+arbitrary exterior change is used.
+
+\paragraph{From physical to doubled ends.}
+If the physical joint errors on the enlarged
+$ I[l/4]$ and $I[3l/4]^c$ are exponentially small
+then the doubled joint error on $I$ and $I[l]^c$
+is exponentially small too. Apply the purification
+window [E, Appendix J] to the union of the enlarged
+ends, with retained inner ends $I\cup I[l]^c$.
+The crossing norms use only the small side and
+its collars since the complement is there.
+The canonical vector of the joint marginal is
+close to that of the product by square-root
+continuity. Trace down and replace both marginals
+by the true ones. Combining with \eqref{boost},
+it suffices to have physical joint errors below
+a fixed small constant at a fixed fraction of
+$l$ and with a fixed increase of the aspect.
+All the polynomial factors are in $l$.
+
+For future use, a convenient precise sufficient
+condition for doubled separation by $l$, with
+$\diam I\le A l$, is physical joint error at most
+$1/2$ for every $D$ with diameter $\le(A+4)l$
+against $D[l/16]^c$. Apply \eqref{boost} to
+$D_0=I[l/4]$ with distance $l/3$ and use
+monotonicity to bound its bracket away from zero.
+Its two ends contain $I[l/4]$ and $I[3l/4]^c$.
+This argument works for disconnected sets.
+
+\paragraph{A local purity test.}
+If $\|\Psi_{IC}-\Psi_I\otimes\Psi_C\|_1\le e$
+with $C=J^c$, $I\subset J$, there is an effect
+$A_J$ on doubled $J$, with $\Psi(A_J)\le e$.
+For any extension $\eta$ to an arbitrary register
+$G$, putting $a=\tr\eta A_J$ and
+$\pi=\Psi_I\otimes\eta_G$, one has
+\begin{align}
+      \|\eta_{IG}-\pi\|_1&\le4\sqrt a,\nonumber\\
+      \tr\pi B&\le2a\quad(0\le B\le\one
+               \text{ on } IG,\quad \tr\eta B=0).
+                                                        \label{purity}
+\end{align}
+This is [E, Appendix N, equation labeled
+\texttt{pulocal}]. It follows by a polar isometry
+on $J\setminus I$ mapping the target vector to
+the canonical vector of its $IC$ marginal, then
+testing the canonical purification of $\Psi_I$
+on $I$ and its new copy. The second inequality
+keeps probabilities to first order in the failure
+of the test.
+
+\section{From separate preparations to one circuit}
+
+We first obtain a channel for filling one patch.
+The following sufficient local condition can also
+replace the separate circuit test.
+
+\begin{lemma}\label{patch}
+Fix $m_c=4^d$, an integer $l\gg1$ and
+$z=100^d l$. Use a patch $W_0$ a clipped box of
+radius $3z/2$, containing its core $C$ of radius
+$z$. Set $A=W_0^c$ and partition $W_0\setminus C$
+into $B,D_1,E$ with $\dist(B,D_1)>l$.
+Under the first condition of Theorem~\ref{equiv},
+take $l=1024s$, and take $M$ large enough depending
+only on $d$. There is a channel $\cR:BE\to BC$,
+on doubled sites, with
+\begin{equation}\label{patchclaim}
+        \|(\id_A\otimes\cR)\Psi_{ABE}
+                        -\Psi_{ABC}\|_1
+                    \le C\sqrt{\epsilon_*}+C e^{-cs}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $U$ be the preparation for a ball containing
+$W_0[4z]$ in its tested region. Write $\xi$ for
+the full output with auxiliaries $G$.
+For any subregion of $W_0[2z]$ tested jointly with
+a region at distance $>2s$ in that window, $\xi$
+gives product marginals, by the disjoint backward
+cones. Thus the physical joint error of the true
+state on such pairs is at most $3\epsilon_*$.
+When one end is a set $J\subset W_0[z]$ and the
+other is the whole exterior of $J[16s]$, one
+can still get the bound $3\epsilon_*+C e^{-cs}$.
+In fact compare the first end with the separating
+strip $J[16s]\setminus J[4s]$ and then apply
+the full-buffer recovery of [E, Appendix J]
+to produce the exterior from the strip. The
+recovered product uses the same channel for
+the second marginal. A factor two on the negligible
+error suffices. All uses of a strip around $J$
+lie inside the initial test ball. With the small
+constant chosen accordingly, Section~2 therefore
+gives exponentially small \emph{doubled} joint
+error on $W_0$ and the exterior of $W_0[l/2]$.
+In this local application only sets $J$ inside
+$W_0[z]$ are needed in the sufficient condition
+with distance $(l/2)/16=32s$.
+
+Use \eqref{purity} on this pair with inner
+end $W_0$, and apply its first inequality to
+$\xi$. Hence
+$\|\Psi_{W_0}\otimes\xi_G-\xi_{W_0G}\|_1
+ \le C\sqrt{\epsilon_*}+C e^{-cs}$.
+For the construction one can keep the better
+probability bound from the second inequality
+of \eqref{purity}. Start from the true data
+$\Psi$ together with $\xi_G$. Undo $U$, reset
+the product coordinates on $C[2s]$ to their
+pure local vacua and reapply $U$. The probability
+of any failure on $C[2s]$ before the reset is
+at most $2(\epsilon_*+C e^{-cs})$ by testing
+the conjugate of this event in the second inequality
+of \eqref{purity}. Its support is in $W_0G$,
+and the event has probability zero on $\xi$.
+A deterministic reset costs at most four times
+the square root of the failure probability in
+trace norm, by projecting to the pure component
+and comparing its exterior marginal. Thus this
+operation preserves $\Psi$ up to the desired
+error even on the whole system.
+
+The enlarged reset conjugated by $U$ acts only
+on $C[3s]$. Its outputs on $BC$ do not require
+inputs on $C$ or $D_1$. Indeed, in the observable
+direction pull a test on $BC$ back through $U$,
+getting support $(BC)[s]$. The reset removes
+$C[2s]$ and conjugation back enlarges the support
+by at most $s$, giving a subset of $BE$.
+Here $(BC)[s]$ denotes the neighborhood of the
+union. Extra input registers have the prescribed
+state $\xi_G$, independent of the data input.
+Since $A$ is untouched, this defines a channel
+$\cR$ with the stated property on joint extensions.
+\end{proof}
+
+
+\subsection{A common approximate preparation}
+
+Place the patches as in [E, Appendix M]. In each
+coordinate assign labels by intervals of width $z$,
+with centers at the interval midpoints. Keep labels
+meeting the sample, including when their center
+is slightly outside it. Use their $z$ cores and
+$3z/2$ patch radii. Lemma~\ref{patch} still uses
+only a ball about a sample site by increasing
+$M$ by a fixed factor. Color labels modulo four
+in each coordinate. For a color, all patches are
+disjoint.
+
+Start with no certified region. Given a certified
+region $X$ let $X^-$ consist of sites whose full
+$l$-ball is in $X$. In each new patch take the
+retained ring sites in $X^-$ as $B$, those outside
+$X$ as $D_1$, and the remaining ones as $E$.
+Then $\dist(B,D_1)>l$ and the new certified region
+may include $X^-$ and all new cores by
+\eqref{patchclaim}. Each assigned site initially
+has margin at least $z/2-O(1)$ in its core,
+larger than $m_c l$. Thus all sites are eventually
+certified.
+
+As in the grid error estimate of [E], any
+joint test of diameter at most $M' z$ changes
+by at most a fixed multiple depending on
+$M',d$ of the error in \eqref{patchclaim}.
+Pull it back one gate at a time. A touching
+patch adds that error and changes the support
+to the outside part together with a subset of
+the previously certified portion of the patch.
+There are only $O_{M',d}(1)$ such gates in
+$m_c$ layers. At the start one tests a scalar.
+Realize each channel by a unitary on the patch
+with fresh product registers, retaining all
+outputs. A bounded number of qubits per site
+per layer suffices, since the logarithm of
+the dimension of the environment is bounded by
+a constant times the number of sites in the patch.
+There is no further need for the individual
+preparation registers.
+
+We have obtained one circuit $U$ of propagation
+at most $c_0 z$ with a fixed $c_0$ depending only
+on $d$. Its output $\xi=U|\Omega\rangle
+\langle\Omega|U^\dagger$ has doubled data
+error
+\begin{equation}\label{grid}
+          C_{M',d}(\sqrt{\epsilon_*}+ e^{-cs})
+\end{equation}
+on all sets of diameter at most $M'z$. We may
+fix $M'$ to be any sufficiently large constant
+before selecting $\epsilon_*,s_*$.
+The argument also proves that a direct assumption
+of the recovery tests \eqref{patchclaim} at this
+one grid, with sufficiently small constant error,
+suffices for \eqref{grid}.
+
+\section{Improving the common circuit with the original gap}
+
+Let $U$ at scale $z$ have propagation at most
+$c_0z$ and put
+\begin{equation}\label{tau}
+       \xi=U|\Omega\rangle\langle\Omega|U^\dagger,\qquad
+       \tau=U^\dagger(\Psi\otimes\xi_G)U,\qquad
+       \delta=\max_{\diam D\le 2z}
+                      \sqrt{\tr\tau(\one-R_D)} .
+\end{equation}
+Here $R_D$ is the product-vacuum projection on
+$D$, and $G$ is the joint auxiliary system of
+this common circuit. At the initial scale we
+can make $\delta$ any sufficiently small fixed
+constant. To see this, repeat the argument in
+Lemma~\ref{patch} on the image of $D$, now with
+$U$ and error \eqref{grid}. Its image is within
+$D[c_0z]$. Use gap amplification with buffers
+a sufficiently large constant multiple of $c_0 z$
+so the smaller comparison still has disjoint
+backward cones, and use the physical recovery
+strip inside the diameter $M'z$. This gives
+exponentially small doubled joint error at the
+required buffer, and then \eqref{purity} bounds
+the failure by twice \eqref{grid} plus this error.
+All these constants determine a finite $M'$.
+
+\subsection{The improvement of joint errors}
+
+Here is the step that permits using the correction
+argument without any hypothesis about exterior
+changes. Fix a large scale ratio $L$ depending
+only on $d,c_0$ and take $c_0$ at least
+$10(4^d+1)$. For \emph{any} fixed aspect $a$,
+any set of diameter $\le a z$ has failure
+probability $\le C_{a,d}\delta^2$ in $\tau$,
+by a commuting union bound over balls of diameter
+$\le2z$. For a set $I$ of diameter at most
+$a z$, and an arbitrary exterior set at distance
+$>3c_0 z$ from $I$, the joint error in $\Psi$
+is at most $C_{a,d,c_0}\delta$. Indeed project
+the input $\tau$ on the product vacuum in
+$I[c_0z]$ and normalize. The resulting state
+has product marginals on the disjoint backward
+cones and trace error $O(\delta)$ on the \emph{whole}
+system by the projection estimate. The true output
+data of $\tau$ are exactly $\Psi$.
+
+Take $L$ sufficiently large and use the preceding
+bound with all fixed aspects needed for the
+following step. Section~2 now implies exponential
+doubled joint error
+\begin{equation}\label{exponential}
+     \|\Psi_{IC}-\Psi_I\otimes\Psi_C\|_1
+                   \le C e^{-cz}
+\end{equation}
+whenever $\diam I\le (20c_0+100)Lz$ and
+$\dist(I,C)\ge Lz/4$. For instance $L>1024c_0$
+suffices for the buffer fractions. This implication
+requires only that $\delta$ be below a fixed
+constant after $L$ has been chosen. In particular
+the error on the right has no term of order
+$\delta$. The use of the original gap to improve
+the estimate precedes every correction, including
+when the diameter of interest exceeds that of
+the sample.
+
+\subsection{The correction}
+
+We give the details needed to identify the inputs
+of [E, Appendix N]. At the next scale $z'=Lz$
+use cores $X_j$ of radius $2z'$ and patches $W_j$
+of radius $3z'$ around centers of grid cells of
+side $2z'$ covering the sample. For a set $E$
+of diameter $O(z')$ off $W_j$,
+\begin{equation}\label{pair}
+     \tr\tau(\one-R_{X_j})(\one-R_E)
+                        \le C\delta^4+C e^{-cz}.
+\end{equation}
+The images under $U$ have separation
+$z'-2c_0 z-O(1)$ or more. The auxiliary marginal
+$\xi_G$ factors exactly there, from the disjoint
+backward cones. The data marginal obeys
+\eqref{exponential}. Multiply the two failure
+probabilities. Only the cores and bounded
+enlargements specified below are used.
+
+Order the gates. Let $T_j$ be the union of earlier
+cores, and write $q_D^j=R_{D\cap T_j}(\one-
+R_{D\cap X_j})$. These projections add over $j$
+to $\one-R_D$. On each $W_j$ form
+\[
+   B_j=q_{W_j}^j\tau_{W_j}R_{W_j}-
+                       R_{W_j}\tau_{W_j}q_{W_j}^j,\qquad
+   V_j=(\one+B_j/2)(\one-B_j/2)^{-1}.
+\]
+These skew generators have norms at most $C\delta$,
+and the gates are unitary. Color the sets into
+$4^d$ disjoint layers as above and take their product
+$V$. Set $U'=UV$ and $\sigma'=V^\dagger\tau V$.
+The propagation is at most $c_0 z'$ by the choice
+of $c_0,L$.
+
+The cancellation in [E, Appendix N, equation
+labeled \texttt{column}] uses precisely the
+small failure estimate and \eqref{pair}.
+For a set $D$ of diameter at most
+$(5c_0+20)z'$ and a contraction
+$Y=R_D Y(\one-R_D)$ it gives
+\begin{equation}\label{column}
+     \sigma'(\one-R_D)\le C\delta,\qquad
+     |\sigma'(Y)|\le C\delta^2+C e^{-cz}.
+\end{equation}
+To recall the cancellation, only a bounded number
+of gates can influence $D$. Expand
+$V_j Y V_j^\dagger$ to first order in $B_j$
+and replace the expectation on each linear term
+by the vacuum expectation $\omega$. This costs
+$O(\delta^2)$ by the input failure bound on the
+enlarged region. The surviving correction is
+$-\sum_j\omega(YB_j)$.
+For a touching gate, insert the vacuum on
+$D\setminus W_j$ in the gate calculation and
+the vacuum on $W_j\setminus D$ in the test
+$\tau(Yq_D^j)$. Inserting on both sides of a
+test that commutes with this projection costs
+only its failure probability. The two compressed
+tests differ by a term with both a failure on
+$D\setminus W_j$ and one on $X_j$ on the same
+side, bounded in expectation by the square root
+of \eqref{pair}. Thus the correction removes
+$\sum_j\tau(Yq_D^j)=\tau(Y)$ to the required
+precision. The bound for $\sigma'(\one-R_D)$
+uses only the norms of the gates minus identity.
+
+For a new test $p=\one-R_{D_1}$ with
+$\diam D_1\le2z'$, take $I=D_1[c_0 z']$ and
+$J=I[z']$. Use \eqref{purity} with
+$e=C e^{-cz}$ from \eqref{exponential}.
+The effect $D_0=(U')^\dagger A_J U'$ is
+supported in $D=J[c_0 z']$ and has expectation
+at most $e$ in $\sigma'$, since the output has
+data exactly $\Psi$. Put $f=\omega(D_0)$.
+From positivity and $D_0\le\one$, the off-diagonal
+block $R_D D_0(\one-R_D)$ has norm at most $\sqrt f$.
+By \eqref{column}, dropping the positive excitation
+block,
+\[
+     e\ge (1-C\delta) f-C(\delta^2+e^{-cz})\sqrt f,
+       \qquad f\le C(\delta^4+e^{-c'z}).
+\]
+The new output $\xi'=U'|\Omega\rangle\langle\Omega|
+(U')^\dagger$ gives zero probability to $U'p(U')^\dagger$.
+By \eqref{purity} its probability on
+$\Psi\otimes\xi'_G$ is at most $2f$.
+Thus the next error defined by \eqref{tau} satisfies
+\begin{equation}\label{rec}
+                      \delta'\le C(\delta^2+e^{-cz}).
+\end{equation}
+
+\subsection{Limit and converse}
+
+Choose the initial threshold for $\delta$ sufficiently
+small and $s_*$ sufficiently large. The standard
+quadratic iteration of \eqref{rec} gives
+$\delta_n\le C_1 e^{-2^n}$ at $z_n=L^n z$.
+Each gate is within $C\delta_n$ of the identity.
+The product converges in norm on each finite
+sample, as each level has at most a constant
+times the volume many gates. Eventually the
+whole sample is a test region. The exact limit
+on the product input has pure data marginal
+$\Psi$ by \eqref{tau}, so it factors as required
+in \eqref{exact}. For either direction of a local
+conjugation, the norm error after level $n$ on
+a test supported in $A$ is at most
+$C |A|\sum_{j\ge n}\delta_j$ times its norm.
+Indeed a gate of that scale need meet only
+the $O(z_{j+1})$ enlargement of each original
+site in the support, by propagation of the finite
+prefix, or by telescoping on the unchanged
+test in the reverse direction. Only a bounded
+number of gates per site and level do so.
+Truncation at $c_0 z_n\le l$ gives \eqref{exact}
+with exponent $\log 2/\log L$. This proves
+the first-to-second implication.
+
+Conversely, for any fixed $M$ use the doubled
+circuit construction of [CC, Section 5] with $W$
+and a second independent copy. For a ball $i[Ms]$
+it suffices to approximate the conjugated swaps
+within a fixed enlargement of this ball.
+In detail the exact gates commute and their
+tails at distance $l$ are $C e^{-c l^\nu}$.
+In conjugating a test on the ball, the gates
+farther than $l$ cost at most
+$C(1+Ms+l)^C e^{-c' l^\nu}$ by summing their
+commutators with the original test. The remaining
+polynomial number of gates can be approximated
+and unitarized at radius $l$. Coloring costs
+$C(1+l)^d$ layers. Taking $l=\lceil\log^q s\rceil$
+for large fixed $q$ gives error below $\epsilon_*$
+and propagation-sum bound below $s$ for large
+common $s$. This proves Theorem~\ref{equiv}.
+\hfill$\square$
+
+\paragraph{Recovery formulation.}
+The same proof equivalently uses a uniform small
+constant error in \eqref{patchclaim} at a single
+common large grid scale, for the specific patch
+and retained regions in the color sweep. This
+alternative follows from Lemma~\ref{patch} and
+in the other direction starts at \eqref{grid}.
+It does not require a gap on any conditional state.
+
+\paragraph{Dependencies.}
+[E] denotes the proof edition
+\path{gibbs-two-tables-proofs.tex}. [T], [F] and
+[CC] denote \path{two-gaps.tex}, \path{fixed-fields.tex}
+and \path{cover-circuit.tex}. The correction gates
+and their cancellation are from [E]. The initial
+local construction and the use of gap amplification
+at each scale are the new steps. This is an
+analytical draft for independent review.
+\end{document}

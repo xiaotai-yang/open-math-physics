@@ -1,0 +1,1030 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.96in,right=0.96in,top=0.94in,bottom=0.91in,headheight=23pt,headsep=12pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,fancyhdr,tikz,booktabs}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\usepackage[hypertexnames=false,bookmarksnumbered=true,pdfauthor={},pdftitle={Thermal separability with a boundary prefactor}]{hyperref}
+\definecolor{teal}{HTML}{00675E}
+\definecolor{navy}{HTML}{172E49}
+\definecolor{rulegray}{HTML}{BCCDCB}
+\definecolor{ice}{HTML}{E1F1EB}
+\definecolor{bluewash}{HTML}{DBE6F2}
+\definecolor{ochre}{HTML}{854416}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}Quantum Gibbs states}
+\fancyhead[R]{\sffamily\small\color{navy}Thermal separability with a boundary prefactor}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\enspace #1}{}}
+\fancyfoot[C]{\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height 0.4pt\hfill}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt plus 1pt}
+\setlength{\emergencystretch}{2.5em}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.7ex plus -.8ex minus -.3ex}{1.35ex}{\Large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-2.3ex plus -.6ex minus -.3ex}{.9ex}{\large\bfseries\color{teal}}}
+\makeatother
+\newtheoremstyle{claim}{6pt}{5pt}{\normalfont}{}{\bfseries\color{navy}}{.}{.45em}{}
+\theoremstyle{claim}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\step}[1]{\par\smallskip\noindent{\bfseries\color{teal}#1}\enspace}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\sep}{\mathrm{SEP}}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\dd}{\mathsf d}
+\newcommand{\I}{\mathbf1}
+\newcommand{\T}{\mathsf T}
+\newcommand{\e}{\mathrm e}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\op}[1]{\lVert#1\rVert}
+\newcommand{\Sref}{\textup{[S]}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\End}{\unskip\nobreak\hfill$\square$}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\pptdist}{\mathsf d_{\ppt}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\hs}[2]{\langle #1,#2\rangle}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[0]{Thermal separability}{overview}
+\noindent{\sffamily\small\bfseries\color{teal}RESEARCH DRAFT\qquad REVISED PROOF\qquad DECEMBER 2026}\par
+\vspace{10pt}
+\noindent{\fontsize{20.5}{25}\selectfont\bfseries\color{navy}Thermal separability with a boundary prefactor\par}
+\medskip
+\noindent A Gibbs state can retain classical correlations across a long buffer. How accurately can a mixture of product states reproduce the joint state at the ends? We prove a trace-norm bound with both marginals fixed. At low temperature the decay length is linear in inverse temperature, and the prefactor depends on the smaller boundary alone.
+
+\section{Main results}
+Let $\Lambda$ be a finite rectangular box in $\mathbb Z^D$ with graph distance and site dimensions at most $d$. Denote by $\partial A$ the sites of $A$ with a nearest neighbor in $\Lambda\setminus A$. Each Hermitian term $h_Z$ acts on $Z$ and is extended by the identity elsewhere. Assume $\operatorname{diam}(Z)\le R$ for nonzero terms, where $R\ge1$. Put
+\[
+ H=\sum_Z h_Z,\qquad \sup_x\sum_{Z\ni x}\op{h_Z}\le J,\qquad
+ \rho=\frac{\e^{-\beta H}}{\Tr\e^{-\beta H}},\qquad b=\beta J\ge0 .
+\]
+Here $\beta,J\ge0$. For disjoint nonempty $A,C$ write $r=\dist(A,C)$ and $a=\min\{|\partial A|,|\partial C|\}$. The set $\sep(A:C)$ is the convex hull of product density matrices.
+
+\begin{theorem}[Separation with prescribed marginals]\label{thm:main}
+There are $K,c>0$ depending only on $D,d,R$ such that
+\begin{equation}\label{main}
+ \boxed{\displaystyle\quad
+ \dd(A:C)_\rho:=
+ \min_{\substack{\gamma\in\sep(A:C)\\ \gamma_A=\rho_A,\ \gamma_C=\rho_C}}
+ \op{\rho_{AC}-\gamma}_1
+ \ \le\ \min\left\{2,\ K\sqrt a\left(\frac b{1+b}\right)^{cr}\right\}.\quad}
+\end{equation}
+The norm is the unhalved trace norm. If every term acts on at most $k\ge1$ sites, the entire Gibbs state is fully separable whenever $4k(4d)^k b\le1$.
+\end{theorem}
+\noindent The minimum exists. The product of the marginals is feasible, and the marginal constraints cut out a closed subset of the compact convex hull of product states.
+
+For $b\ge1$ we prove the bound $K\sqrt a\,\e^{-c_*r/b}$. In particular
+\[
+   r\ \ge\ \frac b{c_*}\log\frac{K\sqrt a}{\varepsilon}
+\]
+suffices for error $\varepsilon$. The examples of \Sref, Theorems 2 and 10, require order $b$ at fixed boundary and order $b\log a$ along families with growing boundary. The power $1/2$ on $a$ is a normalization. For $m\ge1/2$, use
+\begin{equation}\label{cap}
+ \min(2,x)\le 2^{1-\theta}x^\theta,\qquad \theta=1/(2m),\qquad x\ge0
+\end{equation}
+to convert any estimate $Ka^m\e^{-cr/b}$ to the stated form. If $0<m<1/2$, use $a^m\le\sqrt a$. All logarithms are natural. Constants $K,c$ may change at each occurrence and depend only on $D,d,R$ in the spatial estimates.
+\newpage
+\subsection{Recovery with the mirror retained}
+For a partition $\Lambda=ABG$ with $A,G$ nonempty, set $N=AB$, $Y=G\bar G$. A bar denotes a copy in the product basis. With $\ket M=\sum_{ij} M_{ij}|i\rangle|\bar j\rangle$, let $\tau$ and $\tau^0$ be the pure states of $\ket{\sqrt\rho}$ and $\ket{\sqrt{\rho_N}}$, respectively.
+\begin{theorem}[Canonical comparison]\label{thm:kms}
+Let $b\ge1$, $\ell=\dist(A,G)$ and $a=\min\{|\partial A|,|\partial G|\}$. Then
+\begin{equation}\label{kms}
+ \mathcal K(A,G):=\op{\tau_{A\bar N}-\tau^0_{A\bar N}}_1
+         \le\min\{2,K\sqrt a\,\e^{-c\ell/b}\}.
+\end{equation}
+For every contraction $M$ on $A$ we also have
+\[
+ 0\le\Tr\sqrt{\rho_N}M^*\sqrt{\rho_N}M-\Tr\sqrt\rho M^*\sqrt\rho M\le\mathcal K(A,G).
+\]
+\end{theorem}
+\noindent The comparison keeps the \emph{entire} mirror $\bar N$. By Uhlmann's theorem, an error $\mathcal K\le\eta$ gives an isometry $B\to BY$ taking the smaller purification to the larger with vector error at most $\sqrt\eta$. Conversely every channel $\cR:B\to BY$ satisfies
+\begin{equation}\label{uhl}
+ \mathcal K(A,G)\le\op{(\id_{A\bar N}\otimes\cR)(\tau^0)-\tau}_1.
+\end{equation}
+Indeed tracing out $BY$ leaves $A\bar N$ unchanged. Exchanging the physical and mirror copies and conjugating gives the same comparison on $\bar A N$.
+
+\subsection{Why two gaps enter the proof}
+Choose a cut $P:G$ inside the buffer and put $X=P\bar P$, $Y=G\bar G$. The first gap separates $A$ from $G$. The second separates $P$ from $C$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \fill[bluewash] (0,0) rectangle (1.55,.68);
+ \fill[ice] (10.45,0) rectangle (12,.68);
+ \draw[navy] (0,0) rectangle (12,.68);
+ \foreach \x in {1.55,6,10.45} \draw[navy] (\x,0)--(\x,.68);
+ \node at (.775,.34) {$A$}; \node at (11.225,.34) {$C$};
+ \node[teal] at (3.775,.34) {first gap}; \node[teal] at (8.225,.34) {second gap};
+ \draw[decorate,decoration={brace,amplitude=4pt},navy] (0,.8)--(5.96,.8) node[midway,above=4pt] {$P$};
+ \draw[decorate,decoration={brace,amplitude=4pt},navy] (6.04,.8)--(12,.8) node[midway,above=4pt] {$G$};
+\end{tikzpicture}
+\end{center}
+\noindent The first gap gives a separable approximation $\zeta_{AY}$ for tests bounded before and after partial transpose (PPT tests). The second makes these tests sufficient to control ordinary trace distance on $AC$. The final comparison state is the actual marginal $\zeta_{AC}$.
+
+Two estimates make this possible. Lemma~\ref{lem:ppt} charges the \emph{increase} in mutual information when a pair is emitted. Theorem~\ref{thm:kms} lets us emit the pair again with almost the same state. The key spatial bound is $I(A:G\mid B)\le Kbp/(1+\ell)$ for $\ell$ intervening levels of size at most $p$. At $\ell\gtrsim b$ it removes the temperature factor.
+
+\medskip
+\noindent{\sffamily\small\bfseries\color{teal}READING THE PROOF}\par
+\noindent If the recovery and information estimates are taken as inputs, the proof of Theorem~\ref{thm:main} runs from the geometric split in Section~\ref{red} directly to Sections~\ref{conclude}--\ref{hot}. The other sections prove those inputs.
+
+\smallskip
+{\small\renewcommand{\arraystretch}{1.15}
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}ll@{}}
+\toprule
+\textbf{Question} & \textbf{Main step} & \textbf{Section}\\
+\midrule
+Which regions need attention? & Strip or small end & \ref{red}\\
+What does retaining the mirror cost? & Time-zero estimate \eqref{unrot} & \ref{joint}\\
+How much information does a pair use? & Increment bound \eqref{inc} & \ref{info}\\
+How does the temperature factor disappear? & Strip recursion \eqref{recursion} & \ref{entropy}\\
+How is the old end protected? & Two cuts and one rotation & \ref{recovery}\\
+How do PPT tests control trace distance? & Signed comparison \eqref{signed} & \ref{conclude}\\
+What if the strip is too wide? & A small reference \eqref{tiny} & \ref{small}\\
+Where does the error vanish? & Single-site deletion \eqref{hotinv} & \ref{hot}\\
+\bottomrule
+\end{tabular*}\par}
+
+\newpage
+\section{Geometry and the cases of the proof}\label{red}
+Throughout Sections~\ref{red}--\ref{small} take $b\ge1$ and put $s=r/b$. We may take $s$ larger than any fixed constant. For bounded $s$ both inequalities follow from the cap of two and $a\ge1$.
+
+\begin{lemma}[Strip or small end]\label{geometry}
+Fix a sufficiently large $K_0=K_0(D,d,R)$ and write $n=\min\{|A|,|C|\}$. At least one of the following holds.
+\begin{enumerate}
+\item An integer-valued function, changing by at most one on each edge, separates the ends by an interval of length $r$. Each of the $r-1$ intervening levels has at most $p\le[2+(2K_0+1)^D]a^{2D+1}$ sites.
+\item $n\le a^2$ and $r>K_0a^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $S$ be the end of boundary $a$. Use the ordinary distance from $S$ throughout. Each positive level $j$ lies in a union of $a$ spheres of radius $j$, centered at $\partial S$. Indeed, a closest point of $S$ is an inner boundary site. If $r\le K_0 a^2$ this gives at most $a(2r+1)^D$ sites per intervening level.
+
+Otherwise some axis has $L>a$ sites since $r\le D(L_{\max}-1)$ and $K_0\ge D$. A sphere meets each fiber parallel to that axis in at most two points. Once the transverse coordinates are fixed, the distance equation fixes the absolute displacement along the axis. Thus if there are at most $a$ fibers we have at most $2a^2$ sites per level.
+
+If there are more than $a$ fibers, one misses $\partial S$. Also some perpendicular slice misses $\partial S$. Color the sites by membership in $S$. Every fiber or slice missing $\partial S$ is monochromatic by connectivity. All these fibers and slices have the same color since a fiber intersects every slice. The other color is confined to at most $a$ fibers and at most $a$ slices. It therefore occupies at most $a^2$ sites and contains one of the ends.
+\end{proof}
+
+More generally, a \emph{strip} of length $\ell$ and width $p$ has a 1-Lipschitz nonnegative integer level function, zero on the first end and greater than $\ell$ on the other, with at most $p$ sites on each level $1,\ldots,\ell$. A prefix contains all sites through a specified level. Either orientation is allowed. The inner boundary of a prefix cut at level $i\in[1,\ell]$ lies on level $i$, while the opposite boundary lies on level $i+1$.
+
+\step{Real time.}
+Here is the locality estimate in the form used below. Split the box into $S,B,W$ with $\dist(S,W)=m>R$. Let $U_L(t)=\e^{-it\beta H_L}$, where $H_L$ retains only terms contained in $L$. Scalar phases do not affect conjugation. For any operator column $J_0$ supported on $S$,
+\begin{equation}\label{LR}
+ \op{\rho^{it}J_0\rho^{-it}-U_{SB}(t)J_0 U_{SB}(t)^*}
+ \le K|\partial S|\,b|t|\,\e^{-cm}\op{J_0},
+ \qquad b|t|\le c_0m .
+\end{equation}
+The operator norm treats all labels as one spectator output space. The adjoint estimate applies to rows.
+
+To see why the boundary is that of $S$, approximate $U_\Lambda$ by
+$U_{SB}U_B^*U_{BW}$. The last two factors commute with $J_0$. Put $D_0=\beta(H_{BW}-H_B)$, $E_0=\beta(H_{SB}-H_B)$. By differentiating the product, its error is at most the time integral of
+\[
+ \op{U_{SB}^*D_0 U_{SB}-U_B^*D_0 U_B}.
+\]
+A second Duhamel expansion bounds this by the integral of $\op{[E_0,U_B(v)^*D_0U_B(v)]}$. Only terms crossing out of $S$ and into $W$ contribute. The first sum costs $Kb|\partial S|$. For each of its terms, sum the usual Lieb--Robinson bound over the second family. Their supports are at distance at least $m-2R$, and the sum of the exponentially weighted norms is at most $Kb\e^{-cm}$ by polynomial growth of balls. This gives $K|\partial S|b^2\exp(Kb|v|-cm)$ for the commutator. Integration proves the product approximation with the coefficient in \eqref{LR}, after reducing $c_0,c$. Taking the adjoint at time $-t$ gives the same estimate for the motion of operators on $W$ by a common unitary on $BW$, still paying $|\partial S|$.
+
+\section{Comparing purifications on a complex strip}\label{joint}
+The next calculation applies to any faithful state, meaning a positive definite density matrix. Write $S$ for von Neumann entropy and $I(A:G\mid B)=S(AB)+S(BG)-S(B)-S(ABG)$. We use $\|\cdot\|$ for operator norm, $\|\cdot\|_p$ for Schatten norms and $\hs{X}{Y}_2=\Tr X^*Y$. All smaller operators carry identity factors on omitted registers.
+\subsection{The two boundary estimates}
+On $0\le\Re z\le1/2$ the left and right Poisson densities at the real point $x$ are
+\[
+ p_x(t)=\frac{\sin(2\pi x)}{\cosh(2\pi t)-\cos(2\pi x)},\qquad p_{1/2-x}(t).
+\]
+Dividing by $x$ and letting $x\downarrow0$ gives $\pi/\sinh^2(\pi t)$ and $\pi/\cosh^2(\pi t)$. In particular, if a bounded analytic function satisfies $f(0)=1$, $|f|\le1$ on both edges and is differentiable at zero, then
+\begin{equation}\label{poisson}
+ \pi\int_{\R}\left(\frac{1-\Re f(it)}{\sinh^2(\pi t)}
+       +\frac{1-\Re f(1/2+it)}{\cosh^2(\pi t)}\right)dt
+ \le -\Re f'(0).
+\end{equation}
+This is Fatou's lemma for the Poisson formula applied to $1-\Re f$. For the finite spectral sums here one can also integrate $(f(z)-f(0)-zf'(0))/\sin^2(\pi z)$ on rectangles of increasing height. The singularity is removable. With real slope at zero the two vertical integrals give equality in \eqref{poisson}.
+
+\step{Nested rotations.}
+For any faithful state and nested sets $P_j=AB_j\subseteq Q$ write $\sigma_j=\rho_{P_j}$, $\phi_j=\rho_{B_j}$, $\sigma_Q=\rho_Q$, $\phi_Q=\rho_{Q\setminus A}$. Let $\theta_j\ge0$ sum to one, and use the order of increasing prefixes. Set
+\[
+ U(z)=\prod_j^{\longrightarrow}\sigma_j^{\theta_j z},\qquad
+ F(z)=\prod_j^{\longrightarrow}\phi_j^{\theta_j z},\qquad
+ T(z)=F(z)^{-1}U(z),\qquad
+ f(z)=\Tr\sigma_Q^{1-z}\phi_Q^z T(z).
+\]
+On $0\le\Re z\le1/2$ we have $|f(z)|\le1$. Here is a useful induction using only Hilbert--Schmidt norms. For every outer prefix $Q$ containing the list, set
+\[
+ B_Q(z)=\phi_Q^z T(z)\sigma_Q^{-z}.
+\]
+We prove $\op{B_Q(z)\sqrt{\sigma_Q}}_2\le1$. The left edge is unitary. On the right edge the squared norm is $\Tr\phi_Q T(z)T(z)^*$, which is unchanged if $Q$ is reduced to the last prefix $P_k$. Indeed $T$ acts on $P_k$ and $\phi_Q$ reduces to $\phi_k$. Now the last powers cancel against the outer ones. If the last weight is $u<1$, the result is exactly the preceding expression on $P_k$, with earlier weights renormalized and $z$ replaced by $(1-u)z$. The induction hypothesis applies at this interior point. If $u=1$ the result is the identity. Three-lines completes the induction, and $f(z)=\Tr\sigma_Q B_Q(z)$ gives the scalar bound.
+
+Direct differentiation gives $f(0)=1$ and
+$-f'(0)=d_*:=\sum_j\theta_j I(A:Q\setminus P_j\mid B_j)$.
+
+We now use \eqref{poisson}. If $\|x\|,\|y\|\le1$ then $\|x-y\|^2\le2(1-\Re\langle x,y\rangle)$. Apply this on the two edges to $\sqrt{\sigma_Q}$ and $B_Q(z)\sqrt{\sigma_Q}$. The left edge gives
+\begin{equation}\label{left}
+ \int_\R\op{[T(-iv)-\phi_Q^{iv}\sigma_Q^{-iv}]\sqrt{\sigma_Q}}_2^2
+                    \frac{dv}{\sinh^2(\pi v)}\le Kd_* .
+\end{equation}
+For singleton weight at $P$, the other edge after adjunction gives
+\begin{equation}\label{right}
+ \int_\R\op{[V_P(u)-V_Q(u)]\sqrt{\phi_Q}}_2^2
+                    \frac{du}{\cosh^2(\pi u)}\le Kd_*,
+ \qquad V_{P,a}(u)=\sigma_P^{1/2+iu}|a\rangle_A\,\phi_P^{-1/2-iu}.
+\end{equation}
+Here $V_P$ is an isometric column since $\sum_a V_{P,a}^*V_{P,a}=\I$ by partial trace. Sum squared norms over $a$. Equivalently the difference is that of $\sigma_P^{z}\phi_P^{-z}\phi_Q^{z}$ and $\sigma_Q^{z}$ for $z=1/2+iu$.
+
+
+\subsection{Returning to time zero}
+For an arbitrary faithful tripartite state, set
+$\delta=I(A:G\mid B)$ and $H_*=\min\{I(A:BG),I(G:AB)\}$. Then
+\begin{equation}\label{unrot}
+       \mathcal K(A,G)\le K(\delta H_*)^{1/4}.
+\end{equation}
+Indeed define $\tau(u),\tau^0(u)$ by replacing $1/2$ by $1/2+iu$ in the purifications. Use \eqref{right} with erased end $G$, $P=BG$, $Q=\Lambda$. The full isometry $V_Q(u)$ sends the smaller vector to the larger one. The other isometry acts only on $B$. Tracing out the new outputs and $B$ gives
+\[
+ \int_{-1}^1\op{\tau(u)_{A\bar N}-\tau^0(u)_{A\bar N}}_1^2\,du\le K\delta.
+\]
+For a bipartition $S:S^c$ take the singleton prefix $S$ itself in \eqref{left}. On $|u|\le h\le1$, this gives
+\[
+ \mathbb E\op{[\rho^{iu}-\rho_S^{iu}\rho_{S^c}^{iu}]\sqrt\rho}_2^2
+       \le Kh I(S:S^c).
+\]
+If the minimum is at $A$, use this on the physical side of each purification, with $S=A$ in $\rho$ and $\rho_N$. After tracing, the only rotation left is the same $\rho_A^{iu}$ on each side. If the minimum is at $G$, act on the mirror of the full purification with $S=G$. The surviving rotation $(\rho_N^{iu})^\T$ agrees exactly with the one in $\tau^0(u)$. The same error holds on the mirror since for unitaries $U$,
+$\op{(\rho^{iu}-U)\sqrt\rho}_2=\op{\sqrt\rho(\rho^{iu}-U)}_2$.
+The triangle inequality and Cauchy--Schwarz bound $\mathcal K$ by $K(\sqrt{\delta/h}+\sqrt{hH_*})$. Use $h=\sqrt{\delta/H_*}\le1$ if $\delta>0$, since $\delta\le H_*$ by the chain rule. If $\delta=0$ send $h$ to zero. \End
+
+\subsection{Gibbs states at large distances}
+Let $b\ge1$, $\ell=\dist(A,G)$, $s=\ell/b$, $a=\min(|\partial A|,|\partial G|)$ and $n=\min(|A|,|G|)$. We will use
+\begin{equation}\label{smallcmi}
+ \delta\le K\min(n,a\sqrt b)\e^{-cs},\qquad H_*\le K\min(n,a\sqrt b).
+\end{equation}
+The area terms are the equilibrium cases of the two area laws in [A]. Each inner boundary site meets between one and $2D$ crossing edges. For the volume term in $H_*$ use $I(S:S^c)\le2\log\dim S$. We include the short argument giving exponential decay with this volume prefactor.
+
+Orient the partition as $X,B,Z$ with $|X|=n$. For $\ell>R$ use the ordered norm
+\[
+ \pi_o(V)=\inf_{V=\sum_j L_j R_j}\sum_j\|L_j\|\,\|R_j\|,
+ \qquad L_j\text{ on }XB,\quad R_j\text{ on }BZ .
+\]
+The strip formula of \Sref, Appendix A, and the real-time estimate of [A] give
+\[
+ \delta\le\int_\R\frac{\pi\log\pi_o(\rho^{it})}{\sinh^2(\pi t)}\,dt,\qquad
+ \log\pi_o(\rho^{it})\le K|\partial X|
+             \sum_{jR\ge\ell}\frac{(K b|t|)^j}{j!}.
+\]
+For the first inequality the scalar test is
+$\Tr\rho_B^{z-1}\rho_{XB}^{1-z}\rho^z\rho_{BZ}^{1-z}$.
+It equals one at zero and has derivative $\delta$, since $\log\rho$ splits into terms on $XB$ or $BZ$. The left-edge modulus is bounded by the ordered norm by tracing out $X,Z$ separately and using Cauchy--Schwarz. The right-edge modulus at $1/2+it$ is at most one by the same inequality. Apply the strip Poisson bound to the log modulus and differentiate at zero.
+
+For $|t|\le c_0s$ the series starts at order two or higher and is bounded by $K(bt)^2\e^{-c\ell}$. At later times use $\pi_o(\rho^{it})\le(\dim X)^2$ by expanding in matrix units on $X$. Integration gives $Kn\e^{-cs}$ when $s\ge1$, since $b\le\ell$ there. For bounded $s$ or $\ell\le R$, use $\delta\le H_*$.
+
+Combining \eqref{unrot} and \eqref{smallcmi} gives $K\min(\sqrt n,\sqrt a\,b^{1/4})\e^{-cs}$. If $n\le a^2$ apply \eqref{cap}. If $s\ge L_0\log(2+b)$ for sufficiently large $L_0$, absorb $b^{1/4}$ into the exponential. These two cases prove \eqref{kms} directly. In the remaining range we can use the strip of Lemma~\ref{geometry}.
+
+\section{The information used by a pair}\label{info}
+For Hermitian $Z$ write $\op Z_{\ppt}=\sup_M\Tr MZ$, where $M=M^*$ and $\op M,\op{M^\Gamma}\le1$. Here $\Gamma$ transposes either party in a fixed basis. Equivalently $(\I\pm M)/2$ form a two-outcome measurement with positive partial transpose. Write $\pptdist$ for distance to $\sep$ in this norm, initially without fixing the marginals.
+
+\begin{lemma}[Information increase]\label{lem:ppt}
+For any extension $\zeta_{UEFV}$ of $\omega_{UV}$,
+\begin{equation}\label{inc}
+ \pptdist(\omega)\le K\Delta^{1/3},\qquad
+ \Delta=I(UE:FV)_\zeta-I(E:F)_\zeta .
+\end{equation}
+One can take $K=1+\e+2\sqrt{160}$. The information already shared by $E,F$ can be arbitrarily large.
+\end{lemma}
+
+The proof compares two scores for a weak test repeated $N$ times. First we bound the score on separable inputs, even with correlations between rounds. Then we construct a local operation that plays the test repeatedly and pays $\Delta$ per round. The ingredient for the first bound is a way to predict many transposed marginals with a common rotation.
+
+\subsection{One rotation for many receivers}
+Let $\xi$ be a faithful state on $UBV$, $Y=\xi_{UB}$, $Z_0=\xi_{BV}$, $\phi=\xi_B$ and $\delta=I(U:V\mid B)_\xi$. The common parameter will let us use one channel for a whole list of receivers. Write
+\[
+ Q(z)=Z_0^z\phi^{-z}Y^z,\qquad
+ g(z)=\Tr\xi^{1-z}Q(z),\qquad
+ f(z)=\Tr\xi^{1-z} Z_0^z M\phi^{-z}Y^z ,
+\]
+where $M=M^*$ is a PPT contraction on $UV$. Then $g(0)=1$, $g'(0)=-\delta$ and $f(0)$ is the true score. On both edges $g$ is an inner product of unit vectors, as in Section~\ref{joint}. Denote their distance by $e(z)$, so $e(z)^2=2(1-\Re g(z))$.
+
+\step{Left edge.}
+At $z=it$ the distance is $\op{(\xi^z-Q(z))\sqrt\xi}_2$. In $f(z)$ replace $\xi^{-z}$ after $\xi$ by $Q(z)^*$. This costs at most $e(z)$ by Cauchy--Schwarz and $\op M\le1$. The new value is real since it is the expectation of a unitary conjugate of $M$.
+
+\step{Right edge.}
+Write $z=1/2+it$, $M=\sum_j P_j\otimes T_j$. Then $e(z)=\op{\xi^z-Q(z)}_2$ and
+\[
+ f(z)=\hs{\xi^z}{\widehat M(Q(z))}_2,\qquad
+ \widehat M(D)=\sum_j P_j D T_j .
+\]
+On row $U$ and column $V$, this map acts as $M^{\Gamma_V}$ and hence is contractive in Hilbert--Schmidt norm. Replacing $\xi^z$ by $Q(z)$ therefore costs at most $e(z)$. The new value is
+\[
+ m(t)=\Tr M Y L_t,\qquad L_t=\phi^{-\bar z} Z_0\phi^{-z}.
+\]
+Since $L_t\ge0$ and $\Tr_VL_t=\I_B$, its full transpose is the unnormalized Choi matrix of a channel $\mathcal F_t:B\to\bar V$. In particular
+\[
+ m(t)=\Tr M^{\Gamma_V}(\id_U\otimes\mathcal F_t)(Y)
+\]
+is real. For a list of output registers, keeping only one gives the channel for that marginal, by linearity in $Z_0$ at fixed $\phi$.
+
+\step{A quadratic correction.}
+Fix a real number $h$ and $q\ge0$. Define
+\[
+ P(z)=4(g(z)-1)+2qz(f(z)-h)+\tfrac12q^2(z^2-3z).
+\]
+This function vanishes at zero. On either edge let $x=\Re z$ and $m$ be the real replacement for $f(z)$ just described. Completing the square,
+\[
+ -2e(z)^2+2q|z|e(z)\le q^2|z|^2/2,\qquad
+ \Re P(z)\le 2qx(m-h)+\tfrac12q^2(2x^2-3x).
+\]
+In particular $\Re P(it)\le0$. The negative quadratic dependence on $\Im z$ also bounds $\Re P$ above throughout the strip, since $f,g$ are bounded there.
+
+Set $q=(f(0)-h)_+$. If $16\delta\le q^2$, then
+\begin{equation}\label{forge}
+ P'(0)=q^2/2-4\delta\ge q^2/4,\qquad
+ \Re P(1/2+it)\le q(m(t)-h)-q^2/2\le (m(t)-h)_+^2/2 .
+\end{equation}
+These estimates add. For any finite list of such tests, three-lines applied to $\exp(\sum_i P_i)$ and differentiation at zero give
+\begin{equation}\label{forecast}
+  \tfrac14\sum_i q_i^2\le\sup_{t\in\R}\sum_i(m_i(t)-h_i)_+^2 .
+\end{equation}
+The same $t$ occurs throughout the sum.
+
+\subsection{A sum of squared advantages}
+Let $R$ be a fixed reference and $Y_1,\ldots,Y_N$ receivers in a joint state $\nu$. They may have different dimensions. For each $i$ choose a PPT contraction $M_i$ on $RY_i$, let $h_i$ be its largest product-state score, and set
+\[
+ q_i=(\Tr M_i\nu_{RY_i}-h_i)_+,\qquad Q=\sum_i q_i^2.
+\]
+We claim the dimension-free inequality
+\begin{equation}\label{charges}
+                  Q\le 80 I(R:Y_1\cdots Y_N)_\nu .
+\end{equation}
+A preliminary bound depending only on $\dim R$ suffices to start the proof. Then one application of \eqref{forge} improves the bound by a constant factor whenever $Q$ is too large.
+
+\step{A finite preliminary bound.}
+Measure the receivers one at a time, adapting to the outcomes already observed. In a conditional state $\lambda_{RY_i}$ with reference marginal $\alpha$ and receiver marginal $\gamma$, denote the conditional advantage by $q$. Expand $M_i$ in matrix units of $R$. The real and imaginary parts of each of its $(\dim R)^2$ blocks are Hermitian contractions. Since the product $\alpha\otimes\gamma$ scores at most $h_i$, one such contraction $Z$ satisfies
+\[
+ q\le 2(\dim R)^2
+ \op{\Tr_{Y_i}[(\I\otimes Z)\lambda]-\Tr(Z\gamma)\alpha}_2 .
+\]
+Use the two-outcome measurement $(\I\pm Z)/2$. If $p_\pm,\alpha_\pm$ are its probabilities and conditional reference states, the matrix in the norm is $\pm2p_\pm(\alpha_\pm-\alpha)$. Consequently the expected increase in reference purity is
+\[
+ \sum_\pm p_\pm\Tr\alpha_\pm^2-\Tr\alpha^2
+ =\sum_\pm p_\pm\op{\alpha_\pm-\alpha}_2^2
+ \ge q^2/[4(\dim R)^4] .
+\]
+Zero-probability outcomes can be omitted. Averaging over the past gives at least the same bound with $q_i^2$ by convexity, since earlier measurements leave the unconditioned pair unchanged. Purity is at most one. Thus $Q\le4(\dim R)^4$ uniformly in the number of receivers.
+
+\step{Enlarging the list.}
+Fix $R$ and a budget $H>0$. Let $B_H$ be the supremum of $Q$ over faithful input states with $I(R:Y_1\cdots Y_N)<H$ and any finite list of receivers and tests. The preliminary bound shows that $B_H$ is finite. The same supremum bounds the score of every state with information strictly below $H$, by continuity and faithful approximation.
+
+Choose a subset $S$ maximizing $I(R:Y_S)-\tfrac1{16}\sum_{i\in S}q_i^2$. Compare with the empty set and with each $S\cup\{i\}$ to get
+\[
+ \sum_{i\in S}q_i^2\le16H,\qquad
+ 16 I(R:Y_i\mid Y_S)\le q_i^2\quad(i\notin S).
+\]
+For each $t$ apply the one channel $\mathcal F_t$ on $Y_S$ targeting a copy of \emph{all} remaining receivers, while keeping the originals. The information with $R$ stays below $H$ by data processing. Each copy is tested with $M_i^\Gamma$, which has the original product-state maximum. The originals keep their scores. Taking the supremum over $t$ and using \eqref{forecast},
+\[
+ B_H\ge \tfrac54\sum_{i\notin S}q_i^2\ge\tfrac54(Q-16H).
+\]
+Taking the supremum over the original states and tests gives $B_H\le80H$. Decrease $H$ to the actual information to prove \eqref{charges}.
+
+\step{Indexed pairs.}
+For channels $\mathcal D_i:R\to X$ and receivers of a common dimension, pull a common PPT test back by each $\mathcal D_i$. The resulting tests remain admissible and their product-state maxima cannot increase. Cauchy--Schwarz and minimax give
+\begin{equation}\label{receivers}
+ \pptdist\left(\frac1N\sum_i(\mathcal D_i\otimes\id)\nu_{RY_i}\right)
+ \le \sqrt{80 I(R:Y_1\cdots Y_N)_\nu/N}.
+\end{equation}
+For a list of pairs take $R=X_1\cdots X_N$ and let $\mathcal D_i$ retain $X_i$. For a single repeated reference take every $\mathcal D_i=\id$.
+
+\subsection{Repeating a weak test}
+
+Fix a PPT contraction $M$ on $UV$, its product maximum $h$, and $G=\e^{t_0 M}$ with $0<t_0\le1$. For the two laboratories $U^N:V^N$ we claim
+\begin{equation}\label{test}
+ \log\max_{\sigma\in\sep}\Tr\sigma G^{\otimes N}
+ \le Nt_0(h+K_1\sqrt{t_0}),\qquad K_1=\e+2\sqrt{160}.
+\end{equation}
+By linearity start with a product of the two laboratories. Each laboratory may have arbitrary correlations among its registers. Test a pair with success effect $\e^{-t_0}G$ and condition on success. This effect is at least $\e^{-2t_0}\I$. After $j$ successes of joint probability $p$, the normalized state $\nu$ of the remaining registers satisfies $p\nu\le\alpha'\otimes\gamma'$ for the original remaining marginals, by summing over all outcomes. Thus
+\[
+ I(U^{N-j}:V^{N-j})_\nu\le D(\nu\Vert\alpha'\otimes\gamma')
+ \le\log(1/p)\le2jt_0 .
+\]
+Use \eqref{charges} with the remaining $U$ registers as reference, lifting each $M$ to the matching register. Some untested pair has $M$ score at most $h+\sqrt{160Nt_0/(N-j)}$. Test that pair next. This order leaves the all-success effect unchanged. The scalar estimate $\e^u\le1+u+\e t_0^2$ for $|u|\le t_0$ bounds the log conditional $G$ score by $t_0[h+\sqrt{160Nt_0/(N-j)}]+\e t_0^2$. Summing and using $\sum_{k=1}^N k^{-1/2}\le2\sqrt N$ proves \eqref{test}.
+
+\subsection{One analytic map reuses both memories}
+Write $\xi=\zeta_{UEFV}$, $\mu=\xi_{EF}$ and $\omega=\xi_{UV}$. First suppose $\xi$ faithful. We will use \eqref{test} on the outputs of a local operation. The main point is to charge the initial correlations in the memories only once.
+
+Group the output $UV$ first and the memory $EF$ last. As usual all factors are lifted by the identity on omitted systems. Define
+\[
+ L(z)=(\xi_{UE}^z\mu_E^{-z})\otimes(\xi_{FV}^z\mu_F^{-z}),\qquad
+ \Psi_z(B)=\mu^{z-1}\Tr_{UV}\!\left[\xi^{1-z}(G^z\otimes B)L(z)\right].
+\]
+For $n\ge1$ set $f_n(z)=\Tr\mu\,\Psi_z^n(\I)$. These functions are bounded on the closed half-strip for fixed $n$. Since $\Psi_0$ is the identity,
+\begin{equation}\label{reuse}
+ f_n(0)=1,\qquad f_n'(0)=n\big(\Tr\omega\log G-\Delta\big).
+\end{equation}
+Indeed each differentiated iterate gives the same term. The log-density terms have sum $-S(EF)+S(UEFV)-S(UE)-S(FV)+S(E)+S(F)$.
+
+\step{Left edge.}
+Here $\Psi_{it}$ contracts $B\mapsto\op{\sqrt\mu B}_2$. The map $Z\mapsto\mu^{-1/2}\Tr_{UV}(\sqrt\xi Z)$ is a Hilbert--Schmidt contraction since its adjoint $D\mapsto\sqrt\xi(\I\otimes\mu^{-1/2}D)$ is isometric. Hence
+\[
+ \op{\sqrt\mu\,\Psi_{it}(B)}_2
+ \le \op{\xi^{1/2-it}(G^{it}\otimes B)L(it)}_2
+ =\op{\sqrt\mu B}_2 .
+\]
+In particular $|f_n(it)|\le1$.
+
+\step{Right edge.}
+At $z=1/2+it$ define two isometries with columns indexed by the output basis $j$,
+\[
+ J_j=\xi^z|j\rangle_{UV}\mu^{-z},\qquad V_j=L(z)|j\rangle_{UV}.
+\]
+Both normalizations follow by partial trace. The second isometry factors across the two laboratories. Since $1-z=\bar z$ we have exactly
+\[
+ \Psi_z(B)=J^*(G^z\otimes B)V ,
+\]
+where the identity on the column labels is implicit. After $n$ iterations this is the cross term between the successive applications of $J$ and of $V$, with $(G^z)^{\otimes n}$ between them. Equivalently, if $\Phi(B)=V^*(G\otimes B)V$, the inequality $JJ^*\le\I$ gives
+\[
+ \Psi_z(B)^*\Psi_z(B)\le\Phi(B^*B),\qquad
+ |f_n(z)|^2\le\Tr\mu\,\Phi^n(\I)\le\Tr\Phi^n(\I).
+\]
+Dividing the last trace by $d_0=\dim(EF)$ gives the score of $G^{\otimes n}$ from maximally mixed memories, with the same local isometry at every round. The output is a product across laboratories, though the rounds can be correlated. Thus \eqref{test} bounds the squared modulus by $d_0\exp[nt_0(h+K_1\sqrt{t_0})]$.
+
+Three-lines on a strip of width $1/2$, followed by differentiation at zero, now gives
+\[
+ n\big(\Tr\omega\log G-\Delta\big)\le\log d_0+nt_0(h+K_1\sqrt{t_0}).
+\]
+Divide by $n$ and let $n\to\infty$. Since $\log G=t_0 M$, we obtain
+\[
+                 \Tr M\omega-h\le\Delta/t_0+K_1\sqrt{t_0}.
+\]
+Taking $t_0=\Delta^{2/3}$ for $0<\Delta\le1$, a limit at zero and the cap above one gives \eqref{inc} with $K=1+K_1$. Finally, convex minimax gives one separable state valid for every test. Approximation by faithful states and compactness remove the rank restriction. \End
+
+\subsection{Restoring the marginals}
+Testing just one side shows that PPT error $\delta$ implies trace error at most $\delta$ on each marginal. To change a marginal $\lambda$ to $\sigma$, set $W=\lambda+(\sigma-\lambda)_+$ and $V=\sqrt\sigma W^{-1/2}$ on its support. The filter $V$ is contractive and $V\lambda V^*\le\sigma$. Prepare the normalized residual $\sigma-V\lambda V^*$ on failure. This local channel costs $O(\sqrt\delta)$ in joint trace norm, since
+$\op{(V-\I)\sqrt\lambda}_2\le\op{\sqrt\sigma-\sqrt W}_2\le\sqrt{\Tr(W-\sigma)}$
+and the failure probability is at most twice the vector error. Repair the two sides successively.
+
+\section{Conditional information on a strip}\label{entropy}
+For now take $A$ to be the entire level zero. For $i\ge1$ let $B_i$ consist of levels $1,\ldots,i$, let $P_i=AB_i$ and put $G_i=P_i^c$. If each intermediate level through $\ell\ge1$ has at most $p$ sites, then
+\begin{equation}\label{budget}
+ d_\ell:=I(A:G_\ell\mid B_\ell)_\rho\le Kbp/(1+\ell).
+\end{equation}
+At $\ell$ of order $b$, the right side has no temperature factor. It will be used to select two cuts for recovery and to bound the increase in \eqref{inc}. We distribute a real power of the Gibbs state across many cuts, adapting the method of [A].
+
+\subsection{Spreading the thermal power}
+Fix $\ell_0=\lfloor \ell/2\rfloor$. Between $\ell_0$ and $\ell$ choose $3h$ cuts separated by $4R$, with $h\asymp \ell$ and $h\ge2$. Put $w=1/(2h)$. Let $I$ be the first $h$ cuts and $J'$ the remaining $2h$. Our aim is
+\begin{equation}\label{recursion}
+ d_\ell\le \tfrac12(d_{\ell_0}-d_\ell)+Kbp/\ell .
+\end{equation}
+The factor $1/2$ is the total power that moves. The later cuts carry total power one and will measure the information still present at the output.
+
+Allow a spectator $R_0$ on the rows $\Lambda R_0$ of a rectangular matrix. For nested row supports $D_j$ in increasing order and exponents $u_j$ write
+\[
+ N_t(X)=\inf_{\sigma_j}\op{M^{-1}X}_{1/t},\qquad
+ M=\prod_j^{\longrightarrow}\sigma_j^{u_j},\qquad 0\le t\le1/2 .
+\]
+The infimum is over faithful densities on the indicated supports. Use the operator norm at $t=0$. Initially place weight $w$ on each $P_iR_0$. As $t$ increases, transfer each weight of $I$ at unit speed to $P_i$, starting at the smallest prefix. During a transfer the two parts appear consecutively, on $P_i$ then $P_iR_0$. Thus the supports remain nested. We claim
+\begin{equation}\label{move}
+ \log N_{1/2}(\sqrt\rho\,W)\le\log N_0(W)+Kbp/h .
+\end{equation}
+
+\step{A compact optimization.}
+Assume first that $W$ has full row rank. Write $g_u(C)=\log\op C_{1/u}$ for $C>0$, with $g_0(C)=\log\op C$. Equivalently, minimize
+\[
+ \Phi=\tfrac12g_{2t}(ZZ^*)+\sum_j g_{u_j}(C_j),\qquad
+ M=\prod_j^{\longrightarrow}C_j,\qquad Z=M^{-1}\rho^tW.
+\]
+For $u>0$, $C=\e^{g_u(C)}\sigma^u$ with $\sigma=C^{1/u}/\Tr C^{1/u}$. At zero weight the minimizing factor will be the identity.
+
+Rescaling individual factors leaves $\Phi$ unchanged, so impose $\op{C_j}=1$. Each term in the sum is then nonnegative. A sublevel bounds $\op Z$ since $g_u(C)\ge\log\op C$. The constraint $MZ=\rho^tW$ is closed and forces every limiting factor to be invertible by full row rank. Thus the minimum exists, even jointly over a closed transfer interval after subtracting any fixed linear function of $t$. Continuity at $u=0$ follows from
+$0\le g_u(C)-\log\op C\le u\log\dim C$.
+
+\step{What the optimizer measures.}
+For $u>0$ put $\pi_u(C)=C^{1/u}/\Tr C^{1/u}$. The differential is
+\[
+ \mathrm dg_u(C)=\Re\Tr\pi_u(C)C^{-1}\,\mathrm dC+S(\pi_u(C))\,\mathrm du .
+\]
+One way to check this at repeated eigenvalues is to write $g_u(C)$ as the maximum of $\Tr\pi\log C+uS(\pi)$ over states $\pi$. Evaluating the old maximum at the new optimizer bounds the increment from $(u,C)$ to $(v,D)$ by
+\[
+ \Re\Tr\pi_v(D)(D-C)C^{-1}+(v-u)S(\pi_v(D)).
+\]
+Indeed, expanding in the two eigenbases reduces the log inequality to $\log d-\log c\le d/c-1$. Interchanging the two points gives the matching lower differential.
+
+Set $\psi=\pi_{2t}(ZZ^*)$ for $t>0$. A variation $\dot Z=LZ$ contributes $\Re\Tr\psi L$. At any minimum,
+\begin{equation}\label{station}
+ C_j=\e^{g_{u_j}(C_j)}\psi_{D_j}^{u_j}.
+\end{equation}
+Work from the largest support inward. Vary $C_j$ in a Hermitian direction $H$, using homogeneity to ignore normalization. The residual contributes $-\Re\Tr\psi_{D_j} C_j^{-1}H$. Indeed, later factors conjugate $C_j^{-1}H$ and disappear one at a time since they commute with their respective marginals. If $u_j>0$, take $H=\pi_{u_j}(C_j)-\psi_{D_j}$. The derivative is $\Tr H C_j^{-1}H$, so $H=0$. If $u_j=0$, move the normalized contraction toward $\I$. Its own cost cannot increase, while the residual derivative is $-\Tr\psi_{D_j}(C_j^{-1}-\I)$, strictly negative unless $C_j=\I$. This also justifies allowing zero weights at the endpoints.
+
+\step{Only the quadratic error survives.}
+
+Put $K_\rho=-\log\rho$. The input contributes $-\Re\Tr\psi M^{-1}K_\rho M$.
+For each term, outer factors containing its support drop by \eqref{station}, and inner disjoint factors commute through it. At most the two powers at one cut remain. Their densities $\sigma$ on $P$ and $\omega$ on $PR_0$ are consistent by \eqref{station}, and the exponents are $fw,gw$ with $f+g=1$, $f,g\ge0$. Write $A_\alpha(z)L=\alpha^{-z}L\alpha^z$. For contractions $L$ on $P$ and $T$ outside $PR_0$, we claim
+\begin{equation}\label{twopower}
+ \left|\Tr\psi\big[A_\omega(gz)A_\sigma(fz)L\big]T\right|\le1
+ \qquad (|\Re z|\le1/2).
+\end{equation}
+For $\Re z\ge0$, allow the two arguments $u,v$ to have independent imaginary parts. By three-lines it suffices to check the three vertices of the triangle $\Re u,\Re v\ge0$, $\Re u+\Re v\le1/2$. Indeed, interpolate first along the sloping edge, then from the origin to that edge. Each restriction to a complex line is a finite sum of bounded exponentials on its strip.
+
+By Cauchy--Schwarz it suffices to bound $\Tr\psi XX^*$ for the operator in brackets. Imaginary conjugation preserves operator norm. On the support of a marginal $\alpha$ it also preserves $\Tr\alpha XX^*$. The only other identity needed is
+\[
+ \Tr\alpha\,[A_\alpha(1/2+iy)X][A_\alpha(1/2+iy)X]^*
+ =\Tr\alpha X^*X.
+\]
+At either nonzero vertex use this identity on the support carrying the real half-power. The imaginary conjugation on the other support drops out or just changes the input contraction. This proves the claim on the triangle. Adjunction treats negative real parts.
+
+Each crossing interaction is a sum of products $L\otimes T$ as above, with total absolute coefficient at most a constant times its norm by a matrix-unit expansion on its bounded support. For a Hermitian interaction the pairing at $-x$ is the conjugate of that at $x$. Thus the real linear term vanishes. Cauchy's estimate in \eqref{twopower} bounds the real error at $w\le1/4$ by $Kw^2$ times the term norm. Summing over the $3h$ cuts costs $Kbp/h$.
+
+\step{Entropy cancels the leading energy.}
+Differentiating in $t$ at fixed $Z$ contributes $S(\psi)$. Differentiating in a weight $u_j$ contributes $S(\psi_{D_j})$ by \eqref{station}. Thus testing the minimum with a fixed optimizer bounds its upper derivative, apart from the quadratic error, by
+\[
+ S(\psi)+S(\psi_{P_i})-S(\psi_{P_iR_0})-\Tr K_\rho\psi_\Lambda
+ =-D(\psi_\Lambda\Vert\rho)-I(R_0:P_i^c\mid P_i)_\psi\le0 .
+\]
+To integrate, start strictly inside a transfer interval and minimize $\Phi-\lambda t$ jointly over the remaining times and the factors, with $\lambda>Kbp/h$. Any minimum before the right endpoint would have a negative right derivative with the factors fixed, a contradiction. Let $\lambda$ decrease to the bound and move the starting time down to the left endpoint, testing there with any fixed tuple. Equation~\eqref{station} deletes the factor whose weight vanishes at the end. Inserting an identity starts the next transfer at the same cost. Summing the interval lengths proves \eqref{move}.
+
+There is no need for a rank assumption on the input. Given $W\ne0$ and any initial product $M$, take $c=\op{M^{-1}W}$ and factor $W=(cM)D$ with $\op D=1$. The square input $cM$ has full rank and costs at most $\log c$. Right multiplication by $D$ can only decrease the output norm. Taking the infimum over the initial product proves \eqref{move} for $W$.
+
+\subsection{Reading off the entropy difference}
+
+Take $m$ independent copies, so the cost in \eqref{move} is multiplied by $m$, and put $R_0=\bar A^m$. Let $E_S$ project onto eigenvalues of $\rho_S^{\otimes m}$ between $\e^{-m(S_\rho(S)+\delta)}$ and $\e^{-m(S_\rho(S)-\delta)}$. Use the input
+\[
+ W=E_{P_{\ell_0}}E_{B_{\ell_0}}\prod_{i\in I\cup J'}^{\longrightarrow}E_{B_i}
+\]
+with the input $A^m$ index moved to the row side. Before this rearrangement, right multiplication of $\sqrt{\rho^{\otimes m}}$ by $W$ changes it by $o(1)$ in Hilbert--Schmidt norm, by telescoping and typicality. The rearrangement commutes with left multiplication on physical rows.
+
+Write $S_i=S_\rho(P_i)$, $s_i=S_\rho(B_i)$. For the rearranged first factor $V$, the column Gram matrix is $V^*V=\Tr_{A^m} E_{P_{\ell_0}}$ on the indicated block. Using $E_{P_{\ell_0}}\le\e^{m(S_{\ell_0}+\delta)}\rho_{P_{\ell_0}}^{\otimes m}$ and the second projection bounds the input operator norm by $\e^{m(S_{\ell_0}-s_{\ell_0}+2\delta)/2}$. The partial product through $E_{B_i}$ maps $B_i^m$ to $(P_i\bar A)^m$, tensored with an identity farther out. Its range there has rank at most $\e^{m(s_i+\delta)}$ and later factors only multiply on the right. If $F$ projects onto such a range in dimension $n$, the factor $C=F+n^{-1}(\I-F)$ is invertible and fixes $W$. It costs at most $w\log(\Tr F+1)$ since $C^{1/w}\le C$. Use these factors in the input optimization. Thus the initial log cost per copy is at most
+$(S_{\ell_0}-s_{\ell_0})/2+\sum_i w s_i+O(\delta)$.
+
+At output the limiting log cost per copy is at least $\sum_j u_j S_\tau(D_j)$.
+Indeed for any factorization $X=M_1\cdots M_k Z$, $M_j=\sigma_j^{u_j}$, set $T_0=\I$.
+Let $F_j$ project onto the range of $T_{j-1}M_j$ on the eigenspace of $\sigma_j$ above $\e^{-m(S_\tau(D_j)-\delta)}$, and set $T_j=(\I-F_j)T_{j-1}M_j$.
+Nesting makes this a projection on $D_j^m$ with rank at most $\e^{m(S_\tau(D_j)-\delta)}$. Every such projection has vanishing mass on $\tau^{\otimes m}$ by typicality with tolerance $\delta/2$.
+Hence $\op{T_k Z}_2\ge1-o(1)$ by telescoping on the output, whereas
+$\op{T_k}\le\exp[-m\sum_j u_j(S_\tau(D_j)-\delta)]$ by construction. This gives the lower bound after $m\to\infty$, $\delta\downarrow0$.
+
+Now $S_i-s_i=d_i+S_\rho(\Lambda)-S_\rho(A^c)$, and by purity
+$S_\tau(P_j\bar A)-s_j=I(A\bar A:G_j\mid B_j)_\tau\ge d_j$.
+Subtract the input cost in \eqref{move} to obtain
+\[
+ \sum_{j\in J'}w d_j\le
+       \sum_{i\in I}w(d_{\ell_0}-d_i)+Kbp/h.
+\]
+
+The chain rule makes $d_i$ decreasing. Since $w|I|=1/2$ and $w|J'|=1$, this proves \eqref{recursion}. Rearranging gives
+\[
+ d_\ell\le\tfrac13 d_{\lfloor \ell/2\rfloor}+Kbp/\ell .
+\]
+For bounded $\ell$ the product of the two marginals in the Gibbs variational principle gives $d_\ell\le I(A:A^c)\le Kbp$. The recursion closes by induction because $1/3<1/2$. This proves \eqref{budget}. Shrinking either end and adding the removed sites to the conditioning region can only decrease the conditional information, by the chain rule. Hence \eqref{budget} holds for the specified ends as well. \End
+\section{Exponential recovery on a strip}\label{recovery}
+Consider any partition $A,B,G$ with a strip of $\ell$ intervening levels of size at most $p$, oriented from $A$ to $G$. Set $s=\ell/b$, $N=AB$ and $Y=G\bar G$. The ends may each occupy only a subset of their side. We prove, in the range $s_0\le s\le L_0\log(2+b)$, that there is a channel $\cR:B\to BY$ with
+\begin{equation}\label{recover}
+ \op{(\id_{A\bar N}\otimes\cR)(\tau^0)-\tau}_1\le K(1+p)\e^{-cs}.
+\end{equation}
+For a middle prefix $P$ the budget needed below is $I(A:P^c\mid P\setminus A)\le Kp$.
+Apply \eqref{budget} through the last level of $P$, a fixed fraction of $\ell$ from $A$. The same argument applies to either orientation.
+
+\step{Cost of the rotations.}
+For $U$ from Section~\ref{joint} and intermediate cuts spaced by $4R$,
+\begin{equation}\label{rotate}
+ D(U(it)\rho U(it)^*\Vert\rho)\le Kbp\,t^2\sum_j\theta_j^2 .
+\end{equation}
+Act with the largest prefix first. It preserves its marginal, so at each subsequent cut the prefix together with its crossing interactions still has the original marginal. Only crossing terms change in expectation and their summed linear variation vanishes by Gibbs stationarity. Their second derivatives in the rotation angle are bounded by $K$ times the term norms by the single-power case of \eqref{twopower} and Cauchy's estimate at any imaginary argument. Sum over the cuts and use conservation of entropy.
+
+\subsection{Two cuts with different roles}
+Take $\kappa>0$ small compared with $1/L_0$ and the locality constant, then take $s_0$ large. All the parameters below are independent of the dimensions of the two end registers. For $q=\e^{\kappa s}$ we have $q^{16}\le b$ since $s\le L_0\log(2+b)$ and $b$ is large in this range. Divide the levels between $\ell/3$ and $\ell/2$ into $\lceil q\rceil$ bands. The conditional informations with the actual end $A$ decrease by a total at most $Kp$. For some two bounding prefixes $P\subset Q$,
+\begin{equation}\label{twocut}
+ \dist(P,Q^c)\ge c \ell/q,\qquad
+ I(A:Q\setminus P\mid P\setminus A)\le Kp/q .
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[x=.99cm,y=.85cm,font=\small,>=Stealth]
+ \fill[ice] (0,0) rectangle (1.4,.8);
+ \fill[ice] (11.4,0) rectangle (12.8,.8);
+ \fill[bluewash] (5.6,0) rectangle (6.9,.8);
+ \draw[navy] (0,0) rectangle (12.8,.8);
+ \foreach \x in {1.4,5.6,6.9,11.4} \draw[navy] (\x,0)--(\x,.8);
+ \foreach \x in {3.2,3.38,3.56,3.74,3.92} \draw[teal] (\x,0)--(\x,.8);
+
+ \node at (.7,.4) {$A$}; \node at (12.1,.4) {$G$};
+ \node at (6.25,.4) {$Q\setminus P$};
+ \node[above,teal] at (3.56,.84) {rotation cuts};
+ \draw[<->] (5.6,1.15)--node[above] {$\asymp \ell/q$}(6.9,1.15);
+ \draw[<->] (6.96,1.15)--node[above] {$\asymp \ell$}(11.4,1.15);
+ \foreach \x/\lab in {5.6/P,6.9/Q,11.4/N} \node[below] at (\x,-.02) {$\lab$};
+\end{tikzpicture}
+\end{center}
+\noindent The short interval $Q\setminus P$ costs little information. The remaining distance to $G$ permits real times of order $\ell/b$. The drawing shows full end segments for clarity.
+
+For a prefix $i=P,Q$ define the reset
+\[
+ W_{i,ab'}(z)=\sigma_i^z
+ \left[\sqrt{\sigma_i}\left(|a\rangle\langle b'|_A\otimes\phi_i^{-1/2}\right)\right]\sigma_i^{-z}.
+\]
+At $z=iv$ this moves the old $A$ to label $b'$ and inserts a new one with label $a$, using the same angle for both operations. In fact $W_i(iv)=V_i(v)Z_i(v)$, where $V_i$ is the column in \eqref{right} and
+$Z_{i,b'}(v)=\phi_i^{iv}\langle b'|_A\sigma_i^{-iv}$. We suppress the labels when no confusion can arise. The two edges of the strip have particularly simple forms.
+\begin{equation}\label{gauss}
+ \sum W_i(iv)^*W_i(iv)=\I,\qquad
+ W_{i,ab'}(-1/2+iv)=W_{i,b'a}(iv)^*.
+\end{equation}
+The first is isometry. The second follows by cancelling the two marginal half-powers. Thus on one edge we have a column of norm one and on the other a row of norm one.
+
+For columns set $\hs{X}{Y}_\rho=\sum_i\Tr(\rho X_i^*Y_i)$ and $\|X\|_{\rho}^2=\hs{X}{X}_\rho$. For $h(v)=\exp(-v^2)$ we have
+\begin{equation}\label{twoclose}
+ \int h(v)\|W_P(iv)-W_Q(iv)\|_\rho^2\,dv\le Kp/q .
+\end{equation}
+First replace $Z_P$ by $Z_Q$ using \eqref{left}. After tracing out $b'$, $Z_Q$ sends $\sigma_Q$ to $\phi_Q$, so \eqref{right} now permits replacing $V_P$ by $V_Q$. The weight $h$ is bounded by a constant times either kernel. Apply \eqref{twocut}.
+
+\subsection{A short comparison in real time}
+Write $T_z X=\rho^{-z}X\rho^z$, and set
+\[
+ d(v,t)=1-\Re\hs{W_Q(iv)}{T_{it}W_P(i(v+t))}_\rho .
+\]
+Both columns in this pairing are isometries, so $2d$ is the squared distance. We need to know that $d$ stays small on average for a short interval of times. We give a proof on two rectangles.
+
+\step{A scalar estimate.}
+Suppose $f_\pm$ are analytic up to the boundaries of $0\le\pm\Re z\le u$, $|\Im z|\le u$, bounded by $M$, with common value $f_0$ at zero and
+$|f_-(it)-f_+(it)|\le E|t|$ when $|t|\le u$. If $\Re f_-(it)\le m$, then for $0<\delta\le u$,
+\begin{equation}\label{halfdisc}
+ \int_{-u}^u\frac{\delta}{\delta^2+t^2}(m-\Re f_-(it))\,dt
+ \le K(m-\Re f_0+M\delta/u+Eu).
+\end{equation}
+Indeed, integrate $(f_-(z)-f_0)(1/z-1/(z-\delta))$ around the left rectangle. Use $(f_+(z)-f_0)(1/z-1/(z+\delta))$ on the right. All poles are outside or removable. The three outer edges on each side cost $O(M\delta/u)$ in total. Replace $f_+$ by $f_-$ on the central line at cost $O(Eu)$, since the kernel is at most $2/|t|$. The difference of the two kernels there is $2\delta/(\delta^2+t^2)$. Take real parts and use that the kernel has bounded mass.
+
+\step{The two scalar functions.}
+Define $C(z,v)=T_z W_P(iv+z)$, $X(v)=W_Q(iv)$, using the analytic extension in both variables. With the usual Hilbert--Schmidt inner product, let
+\[
+\begin{aligned}
+ f_-(z)&=\int_\R h(v)\hs{X(v)\sqrt\rho}{C(z,v)\sqrt\rho}\,dv,\\
+ f_+(z)&=\int_\R h(v+i/2)
+     \hs{\sqrt\rho\, X(v+i/2)}{\sqrt\rho\, C(z,v+i/2)}\,dv .
+\end{aligned}
+\]
+Both are bounded by a numerical constant on the corresponding half-strips of width $1/2$. Indeed \eqref{gauss} gives norm one on the two vertical lines for each vector inside the integrals. Use three-lines between them. All contour shifts here are justified by finite spectral expansion and Gaussian decay.
+
+At $z=it$, replace $T_{it}$ by conjugation by $U_Q(-t)$. For $|t|\le u=c_0/q$ this costs at most $Kpb\e^{-c\ell/q}|t|$ in either integral by \eqref{LR}. Use the column bound in the first and the row bound in the second. After replacement both operators live on $Q$ and the two integrals coincide. To see this, pass to $\sigma_Q$ in the first one and shift the $v$ contour up by $i/2$. The analytic extension of $X(v)^*$ then gives $X(v-i/2)^*$, and
+\[
+ \sigma_Q X(v-i/2)^*=X(v+i/2)^*\sigma_Q .
+\]
+This is the required jump bound, including equality at zero.
+
+Take $\delta=q^{-2}$ and $m=\int h$. Then $m-\Re f_-(it)=\int h(v)d(v,t)\,dv$. At $t=0$ use \eqref{twoclose}. Since $q^{16}\le b$, \eqref{halfdisc} gives
+\begin{equation}\label{tail}
+ \int_\R h(v)\int_{-u}^u\frac{\delta\,d(v,t)}{\delta^2+t^2}\,dt\,dv
+ \le K(1+p)/q .
+\end{equation}
+
+\subsection{Passing through the canonical isometry}
+Use the Gaussian $k(t)=\delta^{-1}\exp[-(t/\delta)^2]$ and take $T=c_0s$ with $c_0$ small enough for \eqref{LR} between $P$ and $G$. Write $m_k=\int_{-T}^T k$, bounded above and below by positive numbers. For fixed $v$, put
+\[
+ X_*=\int_{-T}^T k(t) C(it,v)\,dt,\qquad
+ d_k(v)=m_k-\Re\hs{W_Q(iv)}{X_*}_\rho .
+\]
+Here $d_k(v)=\int_{-T}^T k(t)d(v,t)\,dt\ge0$. Since $k(t)\le\delta/(\delta^2+t^2)$, \eqref{tail} and the tail integral outside $[-u,u]$ show
+$\int h(v)d_k(v)\,dv\le K(1+p)/q$. In particular
+$\|X_*-m_k W_Q(iv)\|_\rho^2\le2m_k d_k(v)$.
+
+Set $T'_{it}X=\e^{it\beta H_N}X\e^{-it\beta H_N}$, using the restricted Hamiltonian. Define
+\[
+ Y(z)=\int_{-T}^T k(t+iz)\,T'_{it} W_P(i(v+t)-z)\,dt .
+\]
+Here $Y(z)$ acts on $N$. For $S=N,\Lambda$ write $\mathcal A_S(z)=\rho_S^z Y(z)\rho_S^{1/2-z}$ with identity extensions understood. On $0\le\Re z\le1/2$, $|\Im z|\le T/2$ we have
+\[
+ \|\mathcal A_\Lambda(z)-X_*\sqrt\rho\|_2\le\eta,\qquad \eta=K(1+p)q^{-30}.
+\]
+Indeed replace $T'_{it}$ by $T_{it}$. The error in the weighted integrand before multiplication by $k$ is bounded on both vertical lines by \eqref{gauss} and \eqref{LR}, hence throughout by three-lines. The kernel costs at most $K\exp(1/(4\delta^2))$, absorbed by the spatial exponential. After replacement the integral is that of $k(r)C(ir,v)\sqrt\rho$ on $[-T+iz,T+iz]$. Moving this segment back to $[-T,T]$ costs only the two end pieces, where $|\Re r|\ge T/2$. On the whole intervening strip the vector multiplying $k$ has norm at most one, as above.
+
+On each vertical edge $\|\mathcal A_N(z)\|_2=\|\mathcal A_\Lambda(z)\|_2$ by partial trace, while at the midpoint
+\[
+ \|\mathcal A_N(1/4)\|_2\ge\|\mathcal A_\Lambda(1/4)\|_2
+\]
+by the scalar KMS inequality applied entrywise. For clarity, if $J$ denotes extension by $\I_G$, three-lines gives the following contraction in Hilbert--Schmidt norm for $0\le\Re z\le1/2$.
+\begin{equation}\label{compress}
+ B\longmapsto \rho^z J(\rho_N^{-z}B\rho_N^{z-1/2})\rho^{1/2-z}.
+\end{equation}
+Indeed it is an isometry on the two edges by partial trace. At $z=1/4$ it sends $\mathcal A_N(1/4)$ to $\mathcal A_\Lambda(1/4)$. Thus the midpoint norm is at least $\|X_*\|_\rho-\eta$, and the edge norms up to height $T/2$ are at most $\|X_*\|_\rho+\eta$. At all heights the crude bound $K\exp(1/(4\delta^2))$ holds by \eqref{gauss}.
+
+Multiply $\mathcal A_N(z)$ by $\exp[-\e^{-T/4}\cos(z-1/4)]$. Choose $\kappa$ so small that $\e^{-T/4}\le q^{-40}$. This suppresses the crude bound at larger heights and changes the values near zero by $O(\eta)$. The midpoint is the Poisson mean with density $1/\cosh(2\pi t)$ on each edge. The boundary variance is the mean squared norm minus the squared norm of the mean. It is $O(\eta)$ by the preceding estimates. Since the density is bounded below on the central interval,
+\[
+ \int_{-1}^1 \|\mathcal A_N(it)-\mathcal A_N(1/2+it)\|_2^2\,dt\le K\eta .
+\]
+When $\eta>1$ the final estimate already follows by the cap of two, so we use the variance bound only for $\eta\le1$.
+
+\step{Comparing the two isometries.}
+Write $\mathcal J_z$ for the map in \eqref{compress}. At $z=1/2$ it is the canonical isometry $\mathcal V$, acting separately on each label. In vector form it appends $G\bar G$ to the physical register $N$ by the column with entries $\sqrt\rho\,|g\rangle_G\rho_N^{-1/2}$. For $|t|\le1$ put
+\[
+ z_0=-it,\qquad z_1=1/2-it,\qquad W=W_P(i(v+t)),\qquad
+ B_t=\rho_N^{-it}W\rho_N^{1/2+it}.
+\]
+On this \emph{same} input the two maps give
+\[
+ \mathcal J_{z_0}(B_t)=T_{it}(W\sqrt\rho),\qquad
+ \mathcal J_{z_1}(B_t)=T_{it}\big(\mathcal V(W\sqrt{\rho_N})\big).
+\]
+Put $D_t=\|X_*-m_k T_{it}W\|_\rho$. Comparison with $W_Q(iv)$ gives $D_t^2\le K[d_k(v)+d(v,t)]$. Also $\mathcal J_{z_j}(\mathcal A_N(z_j))=\mathcal A_\Lambda(z_j)$ lies within $\eta$ of $X_*\sqrt\rho$ for each $j$. The first isometry therefore gives
+$\|m_k B_t-\mathcal A_N(z_0)\|_2\le D_t+\eta$.
+Passing to the second isometry costs at most $\|\mathcal A_N(z_0)-\mathcal A_N(z_1)\|_2$ more on the input. By the triangle inequality and the lower bound on $m_k$,
+\begin{equation}\label{pass}
+ \|W\sqrt\rho-\mathcal V(W\sqrt{\rho_N})\|_2^2
+ \le K\big[d_k(v)+d(v,t)+\eta^2+\|\mathcal A_N(z_0)-\mathcal A_N(z_1)\|_2^2\big].
+\end{equation}
+
+\subsection{Leaving the original end untouched}
+Let $h_0=q^{-1/2}$. Average \eqref{pass} over $|v|\le h_0$ and $|t|\le\delta/2$. The weight $h$ is bounded below on this interval of $v$ and the kernel in \eqref{tail} is at least $1/(2\delta)$. Hence the mean squared cost is at most $K(1+p)/(qh_0)+K\eta/\delta$. The distribution of $v+t$ dominates a constant times the uniform measure on $[-h_0/2,h_0/2]$. Thus the same estimate holds up to a constant with a single angle $v$ uniform on that interval.
+
+To leave the original $A$ untouched, take $m\asymp \ell$ spaced prefixes ending between $\ell/8$ and $\ell/4$ with uniform weights in $U,F$.
+Put $h=h_0/2$. In $Z_P(v)$ replace $\phi_P^{iv}\sigma_P^{-iv}$ by $F(-iv)^{-1}U(-iv)$.
+By \eqref{left} with outer system $N$, for the singleton and the uniform list, the mean squared cost on each input is at most $Kph$. Indeed both information terms are bounded by \eqref{budget} and $1/\sinh^2(\pi v)\ge c/h^2$ on this interval.
+Move $U(-iv)$ to the mirror using
+$\op{U\sqrt\lambda-\sqrt\lambda U}_2^2\le D(U\lambda U^*\Vert\lambda)$ for unitaries, \eqref{rotate} and data processing to $\rho_N$.
+The squared cost is at most $Kbp h^2/m$. The identical mirror rotations commute through $V$ and cancel.
+
+The remaining isometry $Q_0=V_P(v)F(-iv)^{-1}$ acts on $B$ and appends a fresh $A$ with its label, leaving the old $A$ untouched. Choose $v$ with squared error at most $K(1+p)q^{-1/2}$. Retain just the old $A$ and $\bar N$. The isometries applied to all other indices do not change these marginals. Thus $\mathcal K(A,G)\le K(1+p)\e^{-cs}$ and Uhlmann gives \eqref{recover} with adjusted constants. \End
+
+\subsection{Finishing the canonical comparison}
+Return to the true distance $r$ between $A$ and $G$. Section~\ref{joint} already treats $n\le a^2$ and $r/b\ge L_0\log(2+b)$. Otherwise Lemma~\ref{geometry} gives a strip of length $\ell=r-1$ and width $p\le Ka^{2D+1}$. If $\ell/b<s_0$ then $r/b<s_0+1$ and the cap suffices. In the remaining range \eqref{uhl} and \eqref{recover} give
+\[
+ \mathcal K(A,G)\le K(1+p)\e^{-c(r-1)/b}
+ \le K'a^{2D+1}\e^{-cr/b}.
+\]
+Applying \eqref{cap} proves \eqref{kms}. For the scalar comparison, the map in \eqref{compress} at $z=1/4$ gives the lower bound by comparing $\|\rho^{1/4}M\rho^{1/4}\|_2^2$ with its marginal version. The upper bound follows by testing $\tau^0_{A\bar N}-\tau_{A\bar N}$ against $M^*\otimes M^\T$. This proves Theorem~\ref{thm:kms}.
+
+In particular, if either end has boundary at most $Kp$, \eqref{kms} and Uhlmann give the recovery error in \eqref{recover} at all distances, after reducing the decay constant. This is the form needed for the local operations in the next section.
+\newpage
+\section{From recovery to the trace norm}\label{conclude}
+Cut the strip near its midpoint into $P:G$, with $A\subseteq P$, $C\subseteq G$. Put $X=P\bar P$, $Y=G\bar G$. We need two statements about the same pure state $\tau$.
+\begin{enumerate}
+\item $\tau_{AY}$ has a separable approximation in PPT norm with both marginals fixed.
+\item $\tau_{XC}$ has a Hermitian approximation $D$ satisfying
+\begin{equation}\label{signed}
+ \op{\tau_{XC}-D}_1\le\epsilon,\qquad \op D_1,\ \op{D^{\Gamma_C}}_1\le1 .
+\end{equation}
+\end{enumerate}
+Here and below $\epsilon$ denotes a bound $K(1+p)\e^{-cr/b}$, with constants allowed to change. We prove both statements using one experiment on two separated regions $S,W$. Its three retained registers have target state $\tau_{S\bar S W}$. Use $(S,W)=(G,A)$ for the first statement and $(S,W)=(P,C)$ for the second. Each intervening strip has length comparable to $r$.
+
+\subsection{One experiment at the two ends}
+Orient the strip from $S$ to $W$ and divide it into four consecutive regions $S^+,E,F,W^+$ at its quarter points, with $S\subseteq S^+$ and $W\subseteq W^+$. Write $T=c_0r/b\ge1$, $u=\e^{-T}$, $B=K(1+p)$. We choose $c_0$ sufficiently small and $K$ sufficiently large. Errors at the level of the individual operations will be at most $Bu^4$.
+
+\step{A stationary reset and a local reset.}
+For $N=S^c$, define
+\[
+ R^S_{ab}=\sqrt\rho\,(|a\rangle\langle b|_S\otimes\rho_N^{-1/2}).
+\]
+The column moves the old $S$ to label $b$ and inserts a fresh $S$ with mirror label $a$. Direct multiplication gives
+\[
+ \sum_{ab}(R^S_{ab})^*R^S_{ab}=\I,\qquad
+ \sum_b R^S_{ab}\rho(R^S_{a'b})^*=\sqrt\rho\,(|a\rangle\langle a'|_S\otimes\I_N)\sqrt\rho.
+\]
+Thus forgetting both labels restores $\rho$, while forgetting only $b$ leaves $\tau_{\Lambda\bar S}$. Use $\|J\|_\rho=\|J\sqrt\rho\|_2$ for a column, summing squared norms over its labels.
+
+There is an isometric column $R^{S\prime}$ supported on $S^+$ with
+$\|R^S-R^{S\prime}\|_\rho\le Bu^4$. It still moves out the old $S$ exactly. Indeed use Theorem~\ref{thm:kms} with reference $(S^+)^c$ and appended end $S$. The boundary of the reference has size $O(p)$. Uhlmann gives the local insertion isometry on $S^+\setminus S$ with vector error at most the square root of \eqref{kms}. This is precisely the stated column error, since after moving out the old $S$ the input has marginal $\rho_N$. The same construction applies to $W$.
+
+\step{The retained registers.}
+Let $L,L'$ denote two successive resets at $S$, exact and local respectively. Let $R,R'$ denote one reset at $W$. The local columns commute. Apply $L',R'$ to $\rho$ and call the joint state of all labels $\omega$. Keep the mirror from the first left reset, the old $S$ from the second and the old $W$ on the right. The resulting state is within $KBu^4$ of $\tau_{S\bar S W}$ in trace norm. To see this, replace only the first left reset by its exact version. This creates $\tau_{\Lambda\bar S}$, after which the two local resets read $S,W$ exactly on their old labels. The vector error in this replacement bounds the trace error by twice as much.
+
+Forgetting all labels changes the initial memory $\rho$ by at most $KBu^4$ in trace norm. Replace the operations in reverse chronological order in the exact experiment. At each replacement the preceding exact resets preserve the input marginal $\rho$, and the following operations are isometries.
+
+\subsection{Discarding each pair}
+Iterate the local experiment, discarding each pair of label registers before the next round. Let $I_j$ be the mutual information of the two memories $S^+E$ and $FW^+$ after round $j$. The local isometries preserve this information before discarding. Hence \eqref{inc} for the pair emitted in round $j$, with the remaining memories as auxiliaries, has $\Delta_j=I_{j-1}-I_j$. The center $EF$ is untouched. Consequently
+\[
+ \begin{aligned}
+ \sum_{j=1}^k\Delta_j
+ &\le I(S^+E:FW^+)_\rho-I(E:F)_\rho\\
+ &\le I(S^+:FW^+\mid E)_\rho+I(W^+:S^+E\mid F)_\rho\le Kp .
+ \end{aligned}
+\]
+The second inequality drops $I(S^+:W^+\mid EF)\ge0$ and the last uses \eqref{budget}. Some round has $\Delta_j\le Kp/k$. By contractivity its labels are within $KkBu^4$ of $\omega$. Taking $k=\lceil u^{-3}\rceil$ gives
+\[
+ \pptdist(\omega)\le KkBu^4+K(p/k)^{1/3}\le KBu.
+\]
+Restrict to the retained registers, take $(S,W)=(G,A)$ and repair the marginals as in Section~\ref{info}. This proves the first statement.
+
+\subsection{A scalar test for the second gap}
+Now $(S,W)=(P,C)$. It suffices to prove for each Hermitian contraction $M$ on the labels that
+\begin{equation}\label{onetest}
+ \Tr M\omega\le\op{M^\Gamma}+KBu ,
+\end{equation}
+where $\Gamma$ transposes the right labels. Indeed the same bound holds on the retained registers by extending tests by the identity, and on $\tau_{XC}$ by trace closeness. The support function of the convex set $\{D=D^*:\op{D^\Gamma}_1\le1\}$ is $\op{M^\Gamma}$. Convex separation gives a single such $D$ within $KBu$ in trace norm. Its trace norm is at most $1+KBu$. Dividing by this upper bound costs at most another $KBu$ and proves \eqref{signed}.
+
+\step{Crossing the columns.}
+Following [MC, GW], put $R_i(z)=\rho^zR_i\rho^{-z}$ and
+\[
+ F(z)_{ji;lk}=\Tr L'_j R_i(z)\rho (L'_l)^*R_k(-\bar z)^*,
+ \qquad f(z)=\Tr M F(z).
+\]
+This is analytic and bounded on $0\le\Re z\le1/2$ by finite spectral expansion. At $it$ the matrix $F$ is the cross term between the two unit arrays
+$L'_j R_i(it)\sqrt\rho$ and $R_i(it)L'_j\sqrt\rho$, with the environment traced out. Thus $|f(it)|\le1$. On the other edge cyclicity gives
+\[
+ F(1/2+it)^\Gamma_{ji;lk}
+ =\Tr\big[(R_i^\# L'_j\sqrt\rho)(L'_l R_k^\#\sqrt\rho)^*\big],
+ \qquad R_i^\#=\sqrt\rho\, R_i(it)^*\rho^{-1/2}.
+\]
+The reversed column is isometric by stationarity of $R$. This proves $|f(1/2+it)|\le\op{M^\Gamma}$.
+
+For $|t|\le T+1$, replace $R(it)$ by the motion of $R'$ under the Hamiltonian inside $(S^+)^c$. The resulting column commutes with $L'$ and the error in $\|\cdot\|_\rho$ is at most $KBu^4$ by \eqref{LR}. In the order where $L'$ acts first, temporarily replace it by $L$ so the right column sees the correct input marginal. This costs at most $KBu^4$ by stationarity and isometry. Thus the two arrays differ by at most $KBu^4$. If $\omega_t$ is the label state of the first array, then
+\[
+ |f(it)-\Tr M\omega_t|\le KBu^4,\qquad |\Im f(it)|\le KBu^4 .
+\]
+
+\step{Short times.}
+For $0<h\le1$,
+\begin{equation}\label{short}
+ \EE_{|t|\le h}\op{\omega_t-\omega}_1\le K(Bu^4+\sqrt{hp}+h\sqrt p).
+\end{equation}
+Use Section~\ref{joint} with erased end $S^+$, full outer system and uniform weights on $\asymp r$ prefixes spaced by $4R$ inside the middle of the gap. Each prefix misses $W^+$ and extends a distance comparable to $r$ beyond $S^+$. For $U_t=U(it)$, $V_t=\rho_{(S^+)^c}^{it} F_{\rm buf}(it)^{-1}$, where $F_{\rm buf}$ is the product of buffer powers there, we get
+\[
+ \EE_{|t|\le h}\op{(\rho^{it}-V_tU_t)\sqrt\rho}_2^2\le Khp,\qquad
+ \op{[U_t,\sqrt\rho]}_2^2\le Kpt^2.
+\]
+The first estimate is \eqref{left} at $v=-t$ and \eqref{budget}. The second follows from \eqref{rotate} since the squared Hellinger distance is bounded by relative entropy.
+
+In $L'_j\rho^{it}R_i\rho^{-it}\sqrt\rho$, drop the input phase by moving it to the mirror. Replace $\rho^{it}$ by $V_tU_t$ using stationarity of $R$, then replace $R$ by $R'$. Commute $V_t$ past $L'$ to the output and $U_t$ past $R'$ to the input. The output unitary disappears under partial trace. Moving the input unitary to the mirror costs the displayed commutator. Cauchy--Schwarz now gives \eqref{short}.
+
+\step{A removable singularity.}
+For a bounded analytic function $g$ extending across the two edges, integrate $(g(z)-g(0))/\sin(\pi z)$ around the strip and let the height tend to infinity. The quotient extends at zero. Taking real parts of the two vertical integrals after canceling the common factor $i$ gives
+\begin{equation}\label{edgeidentity}
+ \Re g(0)=\int_\R\frac{\Re g(1/2+it)}{\cosh(\pi t)}\,dt
+ -\int_\R\frac{\Im g(it)-\Im g(0)}{\sinh(\pi t)}\,dt .
+\end{equation}
+The first weight has integral one. Apply this identity to $g(z)=\EE_{|v|\le h}f(z+iv)$. Translating the averaging interval by $t$ leaves just two end pieces, so
+$|\Im g(it)-\Im g(0)|\le KBu^4|t|/h$ for $|t|\le T$. Outside, use the bound two. Hence
+\[
+ \Re g(0)\le\op{M^\Gamma}+K(Bu^4/h+\e^{-T}).
+\]
+Taking $h=u^2$ and using \eqref{short} proves \eqref{onetest}.
+
+\subsection{Which map produces the comparison state?}
+We use a signed map to estimate the error. Partial trace will produce the separable state.
+
+For our cut $P:G$ we now have $\zeta\in\sep(A:Y)$ with the exact marginals of $\tau_{AY}$ and $\op{\zeta-\tau_{AY}}_{\ppt}\le\epsilon$.
+In Schmidt coordinates for the pure state $\tau$ on $X:Y$, $\eta=\tau_{XC}$ is the weighted Choi matrix of the true restriction $Y\to C$. Compress $D$ from \eqref{signed} to the reference support, put $s_0=\eta_X$ and define
+\[
+ W=s_0+\big|\Tr_C|D|-s_0\big|+\big|\Tr_C|D^{\Gamma_C}|-s_0\big| .
+\]
+This dominates both partial traces of absolute values. For $J=D,D^{\Gamma_C}$, the positive operator $|J|-J$ has trace at most $\epsilon$ since $\Tr D\ge1-\epsilon$. Also $\Tr_C J=\Tr_C D$ is within $\epsilon$ of $s_0$ in trace norm. Thus $\Tr(W-s_0)\le4\epsilon$.
+
+The unweighted Choi matrix $W^{-1/2}D W^{-1/2}$, with multipliers on $X$, defines a Hermiticity-preserving map $\mathcal S$ on the conjugate support in $Y$. Splitting $D$ into positive and negative parts gives two completely positive maps whose sum is trace nonincreasing. The same holds after output transpose by using $D^{\Gamma_C}$. For a Hermitian contraction $H$ put $F=(\id\otimes\mathcal S^*)H$. The first decomposition gives $\op F\le1$. The second gives
+\[
+  \op{F^{\Gamma_A}}=\op{(\id\otimes(\T\circ\mathcal S)^*)(H^\T)}\le1 .
+\]
+Thus $\op{(\id\otimes\mathcal S)(Z)}_1\le\op Z_{\ppt}$ for Hermitian $Z$.
+
+On the purification defined by $W^\T$ this map gives $D$. Replacing that vector by the one for $s_0^\T=\tau_Y$ costs at most $\sqrt{\Tr(W-s_0)}$ in vector norm. Hence on this purification, and by processing the reference on every extension of $\tau_Y$, the signed map agrees with true restriction to trace error $O(\sqrt\epsilon)$. Apply this to $\zeta$ and $\tau_{AY}$ and use the PPT estimate on their difference. The \emph{true restriction} of $\zeta$ is separable with the required marginals and has trace error at most $K(1+p)\e^{-cr/b}$ after reducing $c$.
+
+\section{When one end has small volume}\label{small}
+Suppose $|A|=n\le a^2$ and $r>K_0a^2$, interchanging the ends if necessary. Let $P=AB$ be the neighborhood of $A$ of radius $\lfloor r/2\rfloor$, $G=P^c$, $X=P\bar P$, $Y=G\bar G$. Both gaps $A:G$ and $P:C$ have length at least $r/4$. The cut may be wide. We will use the dimension of $A$ to transfer \emph{one test at a time}.
+
+\step{A single emitting memory.}
+By Theorem~\ref{thm:kms} and Uhlmann, an isometry on $B$ appending $Y$ recovers $\tau$ from $\tau^0$ to trace error $\xi\le Kn\e^{-cs}$. On input $\rho_{AB}$ the $AB$ and $AY$ marginals are therefore within $\xi$ of $\rho_{AB}$ and $\tau_{AY}$. Iterate $k$ times on $B$, keeping all the outputs. Contractivity bounds each pair error by $k\xi$. Since $I(A:Y^k)\le2n\log d$, \eqref{receivers} gives
+\[
+ \pptdist(\tau_{AY})\le k\xi+\sqrt{160 n\log d/k}.
+\]
+Choose $k=\lceil\e^{\lambda s}\rceil$ with $\lambda>0$ sufficiently small, and repair the marginals. This gives $\zeta\in\sep(A:Y)$ with the exact marginals of $\tau_{AY}$ and PPT error at most $Kn\e^{-cs}$ after changing constants.
+
+\subsection{A test on the original reference}
+Put $T=c_0s\ge1$ with $c_0$ sufficiently small, $L=2n\log d$ and $\gamma=4(L+2)\e^{-T/2}$. If $\gamma>1$, the cap of two already gives $\dd(A:C)_\rho\le Kn\e^{-cs}$. Hence assume $\gamma\le1$.
+
+Fix a Hermitian contraction $M$ on $AC$ and set $N=M\otimes\I_{Y\setminus C}$, $\sigma=\tau_Y$. We claim
+\begin{equation}\label{tiny}
+ \Tr Z N^{\Gamma_A}\le\Tr Z+\epsilon,\qquad
+ Z\ge0,\quad Z_Y\le\sigma,\qquad \epsilon=Kn\e^{-cs}.
+\end{equation}
+Allowing a smaller marginal is important for the dual argument below. It also lets us use precisely $\dim A$ rows.
+
+Let $V$ be the coefficient matrix of $\ket{\sqrt\rho}$ in the split $X:Y$, so $V^*V=\sigma^\T$. Write $\mathcal P(H)$ for the same reshaping of a matrix $H$. It preserves the Hilbert--Schmidt norm. Every $Z$ in \eqref{tiny} is obtained from the vector with coefficient matrix $DV$ by discarding $E$, for a contraction $D:X\to A\otimes E$. Indeed, reshape any purification of $Z$ into a matrix $J$ with columns indexed by $Y$. Then $J^*J=Z_Y^\T\le V^*V$, so $Vx\mapsto Jx$ is contractive on the range of $V$. Extend by zero.
+
+Write $D_i$ for the $i$th row block of $D$ and $M_{ij}$ for the blocks of $M$ in the same basis of $A$. Use the Hilbert--Schmidt inner product, linear in the second argument. On $0\le\Re z\le1/2$ define
+\[
+ f(z)=\sum_{ij}\hs{D_iV}{D_j\mathcal P\big(\rho^z M_{ji}\rho^{1/2-z}\big)} .
+\]
+Here $M_{ji}$ acts on the physical $C$. At $z=0$ this is $\Tr ZN^{\Gamma_A}$. Each summand has modulus at most one by Cauchy--Schwarz and three-lines, since on the edges the weighted block is a contraction times $\sqrt\rho$ in one order or the other. Thus $|f|\le(\dim A)^2\le\e^L$.
+
+\step{The two edges.}
+For $|t|\le T$ the rotated blocks $\rho^{it}M_{ji}\rho^{-it}$ are simultaneously within $\eta|t|$ of $j_t(M_{ji})$ for one unital $*$-homomorphism $j_t$ into the operators on $G$. We can take
+\[
+ \eta\le K|\partial P|\,b\,\e^{-cr},\qquad \e^L\eta\le\e^{-2T}.
+\]
+For the first bound apply the product form of \eqref{LR} at time $-t$ with source $P$. In the adjoint product the factor supported off $C$ cancels against each block, leaving a unitary on $G$. This places the boundary cost on $P$. For the second use $|\partial P|\le n(2r+1)^D$, $b\le r$ and $r>K_0n$, with $K_0$ large enough to absorb the volume polynomial and $\e^L$.
+
+At $it$ the localized block acts on the physical $G$. The resulting scalar is the expectation in $Z$ of $(\id\otimes j_t)(M^{\Gamma_A})$, which is real. At $1/2+it$ the block multiplies $\sqrt\rho$ on the right. It therefore acts by transpose on $\bar G$, and the localized test is the \emph{full} transpose of $(\id\otimes j_t)(M)$ there. Its norm is at most one. Summing the block errors gives
+\[
+ |\Im f(it)|\le\e^{-2T}|t|,\qquad
+ |f(1/2+it)|\le\Tr Z+\e^{-T},\qquad |t|\le T.
+\]
+
+Apply \eqref{edgeidentity} to $g(z)=\exp(-\gamma\cos z)f(z)$. The multiplier is real on the imaginary axis, has modulus at most one on the strip, and makes $|g|\le\e^{-T}$ above height $T$ in either direction, since $\Re\cos z\ge\e^{|\Im z|}/4$. Thus
+\[
+ \e^{-\gamma}f(0)\le\Tr Z+K\e^{-T}.
+\]
+Since $\Tr Z\le1$ and $\gamma\le Kn\e^{-T/2}$, this proves \eqref{tiny} in the required regime.
+
+\subsection{Duality with slack}
+For $H=\pm N^{\Gamma_A}-\I$ we have $\Tr HZ\le\epsilon$ by applying \eqref{tiny} to $M$ and $-M$. For each sign we obtain
+\[
+ W_\pm\ge0,\qquad H\le\I_A\otimes W_\pm,\qquad
+ \Tr\sigma W_\pm\le2\epsilon .
+\]
+Here is a short proof valid for singular $\sigma$. Take the compact convex hull of $(\nu_Y,\Tr H\nu)$ and $(\mu,0)$ over density matrices $\nu$ on $AY$ and $\mu$ on $Y$. A point with first coordinate $\sigma$ has second coordinate $\Tr HZ$ for some $Z$ as in \eqref{tiny}. Separate $(\sigma,2\epsilon)$ strictly from the hull. The coefficient of the last coordinate is positive because $(\sigma,0)$ belongs to the hull. Normalize it to one. The separating inequality on the hull now reads $y\le\Tr W_\pm X$ for points $(X,y)$, absorbing the constant into $W_\pm$ since $\Tr X=1$. The two types of generators give exactly the claimed inequalities.
+
+Put $W=\I+W_++W_-$, $P_0=W^{-1/2}$ on $Y$. Then $P_0 N P_0$ is a PPT contraction since $\pm N^{\Gamma_A}\le\I_A\otimes W$. On every extension of $\sigma$ the filter changes expectations of contractions by at most $2\sqrt{\Tr\sigma(W-\I)}$, by purification and $(\I-P_0)^2\le W-\I$. Apply this to $\tau_{AY}$ and $\zeta$, test their difference with $P_0NP_0$ and take the supremum over $M$. Restriction of $\zeta$ to $AC$ has the required marginals and trace error at most $Kn\e^{-cs}$ after reducing $c$. \End
+
+\subsection{The low-temperature bound}
+On a strip $p\le Ka^{2D+1}$. In the second case $n\le a^2$. We can always use the product of the two marginals for an error at most two. Thus both cases give, by \eqref{cap} with $\theta=1/(4D+2)$,
+\begin{equation}\label{low}
+ \dd(A:C)_\rho\le\min\{2,Ka^{2D+1}\e^{-cr/b}\}
+ \le\min\{2,K'\sqrt a\,\e^{-c_*r/b}\}\qquad(b\ge1).
+\end{equation}
+
+\section{The high-temperature endpoint}\label{hot}
+The following deletion proof works on an arbitrary finite set of sites. It requires a bound $k\ge1$ on the support size of each term and the incident norm bound, with no geometric hypothesis.
+
+\begin{theorem}[Full separability]\label{thm:hot}
+The Gibbs state is a finite convex combination of products of single-site pure states if
+\begin{equation}\label{hotcut}
+                     4k(4d)^k b\le1 .
+\end{equation}
+The local vectors can all be chosen proportional to $e_i+ze_j$ with $z\in\{1,-1,\mathrm i,-\mathrm i\}$, allowing $i=j$. In particular the cutoff $[2\e k(4d)^k]^{-1}$ also suffices.
+\end{theorem}
+\begin{proof}
+Write $w=4d$, $K_S=-\beta\sum_{Z\subseteq S} h_Z$ and $E_S=\e^{K_S}$. Scalar terms can be deleted. On site $x$ let $P_{ijz}=(e_i+ze_j)(e_i+ze_j)^*$, where $z$ ranges over the four fourth roots of unity. Call a complex-linear functional $F$ a witness on $S$ if it is real on Hermitian operators there and nonnegative on products of the $P_{ijz}$ on $S$. Identity factors are allowed, since $\I$ is a positive combination of the diagonal choices. Operators on $S$ act by the identity elsewhere.
+
+We prove the following two assertions together by induction on $|S|$. For every such witness and every $A$ supported on $D\subseteq S$,
+\begin{equation}\label{hotinv}
+ F(E_S)\ge0,\qquad |F(AE_S)|\le w^{|D|}\op A\, F(E_S).
+\end{equation}
+The empty case is scalar. Fix $x\in S$, put $S'=S\setminus\{x\}$ and $Z'=F(E_{S'})\ge0$.
+
+\step{Eliminating a site in a test.}
+For $B$ supported on $U\subseteq S$ with $x\in U$, the previous induction level gives
+\begin{equation}\label{slicehot}
+                 |F(BE_{S'})|\le \tfrac12 w^{|U|}\op B\,Z' .
+\end{equation}
+Indeed write $B=\sum_{ij}|i\rangle\langle j|_x\otimes B_{ij}$, where $B_{ij}$ is supported on $U\setminus\{x\}$ and $\op{B_{ij}}\le\op B$. At site $x$ of dimension $d_x$, polarization gives
+\[
+ |i\rangle\langle j|=\tfrac14\sum_z zP_{ijz},\qquad
+ \tfrac14\sum_{ijz}P_{ijz}=2d_x\I .
+\]
+For each $P=P_{ijz}$ the functional $T\mapsto F(P_x T)$ is a witness on $S'$. Apply \eqref{hotinv} to $B_{ij}$ and sum. The coefficient is $2d_x w^{|U|-1}\le w^{|U|}/2$.
+
+\step{Restoring the interactions at $x$.}
+On operators let $\mathcal L(B)=K_S B-BK_{S'}$. Left and right multiplication commute, giving
+\[
+ E_S=\left(\I+\sum_{m\ge1}\frac{\mathcal L^m(\I)}{m!}\right) E_{S'} .
+\]
+The first iterate is a sum of terms meeting $x$ of total norm at most $b$. At step $m\ge1$ keep the expansion in individual terms and assign each a support containing $x$ of size at most $mk$. On a term supported on $U$, contributions disjoint from $U$ cancel. The total norm increases by a factor at most $2|U|b\le2mkb$, and at most $k$ sites are added. It follows that the sum of norms at order $m$ is bounded by $b(2kb)^{m-1}(m-1)!$. In particular the sum weighted by $w^{mk}/m!$ satisfies
+\begin{equation}\label{hotseries}
+ B_* \le b w^k\sum_{m\ge1}\frac{(2kbw^k)^{m-1}}{m}
+ \le 2b w^k\le\tfrac12 .
+\end{equation}
+
+Apply \eqref{slicehot} to the nonconstant terms. It gives $|F(E_S)-Z'|\le B_*Z'/2$, so $F(E_S)\ge 3Z'/4$. For nonempty $D$ choose $x\in D$ at the outset. Applying \eqref{slicehot} also to the constant term with $A$ inserted gives
+\[
+ |F(AE_S)|\le \tfrac12(1+B_*)w^{|D|}\op A\,Z'
+             \le w^{|D|}\op A\,F(E_S).
+\]
+For $D=\varnothing$ the assertion is scalar. This closes the induction.
+
+Normalize the nonzero products of $P_{ijz}$. This is a finite set, so its convex hull is compact. If the Gibbs state were outside, a separating real functional on Hermitian matrices would score it below the minimum on these products. Extend the functional complex-linearly and subtract that minimum times the trace. The resulting witness contradicts \eqref{hotinv} at $S=\Lambda$.
+\end{proof}
+
+\newpage
+\subsection{Completing the temperature dependence}
+Take $k=(2R+1)^D$ and $b_0=[4k(4d)^k]^{-1}$. Below $b_0$ restriction gives zero error with the correct marginals. For $b_0\le b\le1$ increase the incident bound to $1/\beta$ and use \eqref{low} at $b=1$. For $b\ge1$ use $\log(1+1/b)\le1/b$. Thus $c=c_*/\max\{1,\log(1+1/b_0)\}$ works in \eqref{main}, including at $b=0$ since $r>0$. This proves Theorem~\ref{thm:main}. \End
+
+\step{Why zero error cannot persist to $b=1$.}
+On two adjacent qubits take $H=J(\I-2|\Phi\rangle\langle\Phi|)$, $\Phi=(|00\rangle+|11\rangle)/\sqrt2$. The Gibbs weight on $\Phi$ is $\e^{2b}/(\e^{2b}+3)>1/2$ for $2b>\log 3$. A product state has overlap $\tfrac12\Tr(\alpha\gamma^\T)\le\tfrac12$, and this bound persists under mixtures.
+
+\section*{Formal verification}
+\addcontentsline{toc}{section}{Formal verification}
+The Lean~4 project \texttt{ThermalSeparability} constructs the spectral basis from the Hamiltonian. The main theorems quantify $K,c$ before the box, interactions, $\beta$ and $J$.
+
+\smallskip
+{\small\renewcommand{\arraystretch}{1.26}
+\noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+\textbf{Result} & \textbf{Lean declaration}\\
+\midrule
+Theorem~\ref{thm:main} and attainment in \eqref{main} & \texttt{separation}, \texttt{distance\_minimum}\\
+Theorem~\ref{thm:kms}, including its scalar bound & \texttt{canonical}\\
+Lemma~\ref{geometry} & \texttt{geometry}\\
+Lemma~\ref{lem:ppt}, including singular states & \texttt{information\_distance}\\
+Indexed receivers \eqref{receivers} & \texttt{Receivers.indexed\_channels}\\
+Theorem~\ref{thm:hot} and the original cutoff & \texttt{Interaction.fully\_separable}, \texttt{draft\_cutoff}\\
+Strip information \eqref{budget} and recovery \eqref{recover} & \texttt{strip\_any}, \texttt{strip\_recovery}\\
+The two comparisons in Section~\ref{conclude} & \texttt{strip\_marginals}\\
+Trace distance in the two geometric cases & \texttt{strip\_separation}, \texttt{small\_separation}\\
+The low-temperature estimate \eqref{low} & \texttt{low\_temperature}\\
+\bottomrule
+\end{tabular*}\par}
+\smallskip
+\noindent The formal proof uses equal weights for the nested rotations, sufficient for all applications here. It builds on \texttt{JointAreaLaws} and \texttt{Gibbs}. Run \texttt{Verify.lean} to check axiom dependencies and \texttt{Audit.lean} for the individual statements.
+
+\section*{Sources}
+
+\addcontentsline{toc}{section}{Sources}
+{\small
+\smallskip\noindent\textbf{[A]} \emph{Optimal Scaling of Thermal Area Laws and Global Markov Property for Quantum Gibbs States}, research manuscript. We use Theorems 1--2 at equilibrium, the real-time locality proposition and the real-power method. The separation argument here uses only these earlier results.
+
+\smallskip\noindent\textbf{[S]} \emph{Trace-norm separation of distant regions in quantum Gibbs states}, research draft, 18 December 2026, Lemmas 8--9 and Appendix A. The prediction argument draws on F.~Granha Jeronimo, P.~Wu and H.~Xu, \href{https://arxiv.org/abs/2612.22902}{\emph{A quantum de Finetti theorem for full LOCC}}, Section 6.
+
+\smallskip\noindent\textbf{[BT]} The local factors of $L(z)$ come from the recovery method of M.~Berta and M.~Tomamichel, \href{https://doi.org/10.1007/s00220-023-04920-5}{\emph{Entanglement monogamy via multivariate trace inequalities}}, Proposition 6 and Theorem 9. See also D.~Sutter, M.~Berta and M.~Tomamichel, \href{https://doi.org/10.1007/s00220-016-2778-5}{\emph{Multivariate trace inequalities}}.
+
+\smallskip\noindent\textbf{[MC]} \emph{Local recovery and preparation bounds in two-dimensional Gibbs states}, Section 73, Theorem 120 and Lemma 121, pp.~267--270. The original application is a conditional trace estimate after measurement.
+
+\smallskip\noindent\textbf{[GW]} \emph{A puncture argument for polylogarithmic gate diameter in two-dimensional Gibbs states}, 18 December 2026, Appendices D--F, pp.~41--48. The rotated contour and receiver labels there are used to choose a receiver after an earlier measurement record.
+}
+\end{document}

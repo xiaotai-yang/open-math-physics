@@ -1,0 +1,943 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Physical work registers and local ground space tests}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Work registers and local tests}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\dagg}{\dagger}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\av}{\mathbb E}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sgnset}{\{+,-\}}
+\newcommand{\pair}[1]{#1\overline{#1}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Err}{\mathcal{E}_{b}}
+\newcommand{\Var}{\mathcal{P}}
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cHaar}{\mathrm{Haar}}
+\newcommand{\cPst}{\mathrm{PS}}
+\newcommand{\vv}[1]{|#1\rangle}
+\newcommand{\bd}{\partial}
+\newcommand{\Poly}{\operatorname{poly}}
+\newcommand{\sk}{\smallskip}
+\newcommand{\tfracd}{\tfrac12}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vect}{\operatorname{vec}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\suppx}{\operatorname{supp}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Adv}{\operatorname{Ad}}
+\newcommand{\phase}{\operatorname{phase}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}RESEARCH DRAFT \quad / \quad 19 DECEMBER 2026 \quad / \quad FOR REVIEW}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Physical work registers and local tests\\[4pt]in the two-dimensional Gibbs problem\par}
+\medskip
+\noindent
+We address two costs in compiling a convex decomposition
+by local unitaries. First, we show how to borrow a positive
+density of working spins from a sufficiently large exterior
+patch of an intermediate pure state in the earlier proposed
+construction. The borrowed spins can be restored even if
+the patch has correlations with all the data. Second, we
+give a reduction to local ground-space tests at exponentially
+small error. These are reductions for arbitrary bounded
+noncommuting interactions. They do not establish that the
+required tests have linear-depth implementations.
+
+\section{Setting and scope}
+Write $E=\log(2L/\eps)$ and use the square torus, local
+dimensions, bounded range and fixed temperature of~\cite{prior}.
+A circuit uses single-site and nearest-neighbor two-site
+unitaries on the physical spins with arbitrary gate parameters.
+We use the pure branch structure from Sections 7 and 8
+of~\cite{prior}, including the uniform parent gap and
+exponential interaction estimate there. The earlier works
+are research drafts. We state the hypotheses used in
+each argument. The procedure here does not require the
+new exact fixed-scale result of the accompanying note.
+
+We call a letter nonzero if it is not the chosen vacuum
+letter in the computational basis. Consider a square of
+$q$-dimensional registers, on the sites or on a regular
+sublattice of fixed spacing. For fixed constants $C_0,A>0$
+consider the following condition on their joint state
+with any unobserved systems. For every subset $S$ satisfying
+\begin{equation}\label{eq:thin}
+        |S\cap B(x,r)|\le C_0(1+r)\log(2+r)
+                       \quad(x\ {\rm arbitrary},\ r\ge0)
+\end{equation}
+in sublattice units, assume
+\begin{equation}\label{eq:prob}
+    \pr(\text{all letters in } S \text{ are nonzero})
+                                    \le e^{-A|S|}.
+\end{equation}
+Here the probability is the expectation of the product
+of the indicated commuting projectors, with no actual
+measurement. Balls use maximum-coordinate distance.
+
+\begin{theorem}[Work from sparse excitations]\label{thm:space}
+For sufficiently large fixed $C_0,A$ and a square of side
+$N$ satisfying this condition, there is a reversible
+circuit on the square alone with depth $O(N)$ after
+which a fixed fraction of all the registers are jointly
+zero with probability at least $1-C e^{-cN}$.
+The constant $c$ can be made arbitrarily large by
+increasing $A$ at fixed $C_0$. The positions of
+these output registers are fixed by the circuit.
+\end{theorem}
+A projection onto the joint zero sector therefore
+changes a purification by at most $C'e^{-cN/2}$
+after normalization. Any unitary designed for
+those blank inputs can be run with that vector
+error twice, after which the compression is reversed
+if the working spins are returned. This uses unitarity
+on the bad sector and needs no independence of the
+spins or of their reference.
+
+\subsection{A finite reversible code}
+We first construct a permutation on $m=h^2$ letters
+for integer $h$ large. It sends all words with
+strictly fewer than $h$ nonzero letters to words
+with at most $C h\log h$ specified positions
+possibly nonzero. Its elementary gate count is
+polynomial in $h$, using the $m$ letters only.
+Here we allow arbitrary connectivity, with polynomial
+routing overhead when the registers are put in a
+square.
+
+To obtain temporary registers first, choose a large
+fixed even integer $K$ and a fixed permutation on
+$K$ letters taking all inputs of weight below
+$t=\lfloor K^{4/5}\rfloor$ to words with the first
+$K/2$ letters zero. Such a permutation exists by
+counting: the log of the number of those inputs
+is $O(K^{4/5}\log K)$ for fixed $q$. Take $K$
+large enough for $\log_K t>0.7$ and
+$\log_K(K/2)>0.9$. This one permutation costs
+a constant by exact unitary synthesis.
+
+Use a subblock of length $K^j\le m<K^{j+1}$.
+At level one apply the permutation to every group
+of $K$. For each of the $K/2$ designated coordinates
+separately, apply it to corresponding coordinates
+from $K$ child groups at the next level. Continue
+through $j$ levels. The $(K/2)^j$ designated final
+coordinates are all zero on inputs of total weight
+less than $t^j$, by induction on the count of bad
+children. This includes weight below $h$ for large
+$m$. The number of temporary zeros exceeds
+$m^{0.85}$ for sufficiently large $m$.
+
+Here are details allowing their use to finish the
+permutation without a separate workspace. Denote the
+preliminary permutation by $P$. Any one output symbol
+of $P$ or $P^{-1}$ can be computed into a clean target
+from its input, preserving the input, using $O(\log m)$
+clean letters and polynomially many operations.
+The depth of the dependency tree is at most $j$,
+with branching at most $K$. Compute the at most
+$K$ children into a local tuple by recursive calls,
+copy the requested value from the fixed table by
+modular addition, and uncompute the children in
+reverse. The recursion costs at most $(2K)^{O(j)}$
+and keeps $O(Kj)$ letters. The same computation
+works with leaves that are fixed constants or are
+themselves given by reversible read routines.
+
+On the promised inputs, $P$ has just produced a
+word of the form $(0,y)$ including all the
+temporary zeros in the first part. Read the
+original word with $P^{-1}$ on this virtual
+input, using literal zeros in place of the first
+part. In clean storage compute the list of its
+nonzero positions and values, padded to length
+$h$. For example use a counter, scan the positions,
+and add the encoded pair to the entry at the
+current count if nonzero, incrementing conditionally.
+Compute and erase each read symbol by the preceding
+routine. One may retain the count along with the
+list. A counter of $O(\log m)$ letters avoids
+overflow. Use modular additions and conditional
+permutations everywhere, so the operations are
+unitary on all words. Next read the original
+letters directly from the list by scanning it.
+Compute the individual coordinates of $P$ of
+this original word using these reads. Subtract
+them from $y$ one at a time, uncomputing the
+read registers. The list is sufficient for
+this last computation and no coordinate already
+erased is needed. The list, counters and temporary
+work fit within the preliminary zeros. On the
+other input words the same circuit is still a
+permutation, with no requirement on the result.
+This proves the code claim.
+
+\subsection{Concatenating at increasing side lengths}
+\begin{proof}[Proof of Theorem~\ref{thm:space}]
+Fix $h_0$ large enough for the code and take
+$h_j=\lceil h_0(j+1)^2\rceil$ and $s_j=\prod_{i\le j} h_i$,
+starting at $s_0=1$. Take the largest $s_j\le N$.
+If $\lfloor N/s_j\rfloor\ge h_0$, use an additional
+last factor $\lfloor N/s_j\rfloor$ in place of
+$h_{j+1}$. Otherwise keep the square of side $s_j$.
+The resulting side $s_J$ is at least $N/(2h_0)$.
+Small $N$ can be covered by increasing the constants.
+
+In a square of side $s_j$, take $h_j^2$ child
+squares. On each corresponding retained coordinate
+of the children separately use the code of the
+preceding subsection with $h=h_j$. Retain only
+its designated zero coordinates. At level zero
+the single coordinate of each site is retained.
+The total fraction retained is bounded below,
+since apart from a possible last factor it is
+bounded by the product from below of
+$1-C\log(h_j)/h_j$, with the subtracted terms
+summable and individually below $1/2$.
+A square is called bad if at least one of its
+retained coordinates is nonzero. It can be bad
+only if at least $h_j$ of its child squares
+were bad. This necessary condition holds even
+if the code gives uncontrolled results on
+individual unpromised words.
+
+The circuits just specified have depth $O(N)$.
+Within each level-$j$ square first permute the
+wires so that the instances of the code use
+separate contiguous squares of side $h_j$.
+There is room for these squares by the number
+of coordinates retained per child. A specified
+permutation of the $s_j$ by $s_j$ square is
+routable in depth $O(s_j)$: decompose the
+bipartite multigraph of source and target rows
+into $s_j$ matchings by repeated perfect matching,
+then use row, column and row routing with the
+intermediate column given by the matching.
+Adjacent compare-exchange routing on a line
+takes linear depth with the swaps specified in
+advance. Run all codes in parallel and rearrange
+the outputs. The depth per level is at most
+$C s_j+\poly(h_j)$, whose sum is $O(N)$ since
+the side lengths grow at least geometrically
+and the factors grow polynomially in $j$.
+Fixed sublattice spacing changes these costs
+by a constant by reversible swaps.
+
+Failure implies a tree obtained by keeping
+exactly $h_j$ bad children at each retained
+bad level-$j$ square. There are $s_J$ distinct
+leaves, all initially nonzero, and the log
+number of these trees is at most
+\[
+     \sum_{j=1}^J \frac{s_J}{s_j}
+                      \log\binom{h_j^2}{h_j}
+                 \le C s_J\sum_{j=1}^J
+                      \frac{\log(2 h_j)}{s_{j-1}}
+                 \le C' s_J .
+\]
+For a specified tree let $S$ be its leaves.
+For $s_{j-1}\le r\le s_j$, a ball meets
+boundedly many level-$j$ squares. In each it
+can meet at most $h_j$ retained children
+and at most $C(r/s_{j-1})^2$ child squares
+geometrically. A retained child has $s_{j-1}$
+leaves. Consequently
+\[
+      |S\cap B(x,r)|\le C
+        \min\{h_j,(r/s_{j-1})^2\}s_{j-1}
+                    \le C\sqrt{h_j}\,r
+                    \le C_0 r\log(2+r).
+\]
+The last step uses $s_{j-1}\ge h_0^{j-1}$
+and the chosen growth of $h_j$. The other radii
+are immediate. Apply~\eqref{eq:prob} and sum
+over the trees. Since the circuit is a
+permutation, this probability calculation on
+computational words applies to any input state
+with its original coherences.
+\end{proof}
+
+\section{Why the regularized Gibbs branches supply these registers}
+Here we use only estimates stated in the earlier
+general argument. We give their form to specify
+the dependence of constants. Take the fixed
+scale $b$ large with $m=\lceil e^{\alpha b}\rceil$
+as in~\cite{open}. Fix the ideal classical label
+and any intermediate subset in the construction
+of Section 8 of~\cite{prior}. In the fixed part
+add one layer at a time, including any subset
+of disjoint gates within it. Once this part is
+complete, the increasing-scale gates can be chosen
+in any subset, with the original order among
+the selected ones. Use the geometric sequence
+of lengths of that section. Write $G$ for the
+resulting ordered product, with all preparations
+included, and
+\[
+                     \psi=G|0\rangle/\|G|0\rangle\| .
+\]
+We can take fixed unitary extensions of the
+isometries, regardless of the currently selected
+subset. The following are the branch estimates
+used from the earlier construction.
+\begin{enumerate}
+\item There is a product input per plaquette,
+including any assigned blanks. The first positive
+links act on disjoint ports with at most four
+incident links per plaquette and have deviation
+$C e^{-c b}$ from identity after positive
+rescaling. Every later fixed layer is unitary
+or has deviation $\le C m^{-100}$ per gate,
+using boundedly many layers. The largest fixed
+cone radius is $R_b\le C m^{13}$ in original
+lattice units, increasing the constant for
+the initial plaquette preparations. One such
+cone meets at most $C m^{26}$ gates per layer.
+These are the estimates in Section 6 of~\cite{open}.
+\item Past this part there are boundedly many
+layers per length $a_j$, with a bounded number
+of gates meeting a ball of radius $a_j$, of
+diameter $\le C a_j$ and deviation from identity
+\[
+             \delta_j=\exp(-c a_{j-1}\log a_{j-1}).
+\]
+The ratios are between two fixed constants
+greater than one. The first length $a_0=b$.
+Constants can depend on the fixed geometric ratios.
+\end{enumerate}
+Here and below take the bounded aspect ratios
+of the two-dimensional coarse grids as fixed.
+
+\begin{proposition}\label{prop:borrow}
+For any fixed $A,C_0$, by the choice of $b$ and
+a fixed spacing $D_b$, in the state obtained by
+undoing the fixed unitary layers of $G$, including
+the product preparations, a square of sites with
+spacing $D_b$ satisfies~\eqref{eq:prob} for
+sets~\eqref{eq:thin}. The same assertion holds
+on a padded local inverse cone if only that
+square is to be read.
+\end{proposition}
+\begin{proof}
+Denote the product of the fixed unitaries alone
+by $U$. Put $P_i=\one-|0\rangle\langle0|$ at a
+selected site and, at the input, use
+$F=\prod_{i\in S}\exp(\lambda P_i)$ with
+$\lambda>A+1$ fixed. Choose spacing $D_b$ much
+larger than the fixed cones, sufficiently large
+also for the estimates below.
+
+Push $F$ through the ordered list, conjugating
+its bare factors by just the unitaries passed so
+far. At a weak gate $K$ and current bare operator
+$F'$, write
+\[
+      F' K=\big(F' K F'^{-1}K^{-1}\big) K F'.
+\]
+The factor in parentheses differs from identity
+by at most $C e^{\lambda k}\|K-\one\|$ if $k$
+of the bare marked supports meet the gate.
+Indeed the other factors cancel exactly.
+It suffices to consider $k\ge1$. Each error
+factor passes through the remaining gates by
+conjugation. Its norm bound changes by at most
+a fixed multiplier: the fixed portion uses
+at most $C m^{26}$ encounters per later layer
+with the $m^{-100}$ changes. For an error at
+the first links, before any large unitaries,
+only boundedly many additional links meet
+the touched plaquette and ports. The subsequent
+scale $a_j$ uses at most $C(1+R_b)^2$ encounters
+in its exact cone. The resulting product of
+condition numbers is bounded uniformly, since
+$\log(1+R_b)=O(b)$ and $\sum_j\delta_j$
+decays faster than $e^{-C b}$ for every fixed
+$C$. For an error first arising at a growing
+scale, the cone radius before each subsequent
+level is at most $C(R_b+a_j)$, with the same
+count. The conjugations here use the original
+suffixes. Other error factors need not be used
+to enlarge the cone.
+
+In the fixed layers each gate can meet at most
+one selected support by spacing. The first links
+cost $C e^\lambda e^{-cb}$ per mark and the later
+ones cost $C e^\lambda m^{26-100}$. At the growing
+scales use~\eqref{eq:thin} to bound
+\[
+       k\le C_1\left(1+
+              \frac{a_j}{D_b}\log(2+a_j/D_b)\right).
+\]
+Indeed the bare supports have stopped growing
+after the fixed unitaries. Choose the spacing
+also large relative to $\lambda,C_1$ and the
+fixed upper ratio so $e^{\lambda k}\delta_j$
+is bounded by $C_\lambda\sqrt{\delta_j}$.
+Summing over encountered gates, the log norm
+cost per mark can be made smaller than one
+by taking $b$ large. All estimates are independent
+of the number of marked sites.
+Since $F$ fixes the input word, the ordered
+identity and submultiplicativity give
+\[
+             \|U F U^\dagg\psi\|\le \exp(|S|).
+\]
+The projector on all selected nonzero letters
+costs $e^{-\lambda |S|}$ against this norm.
+Squaring proves~\eqref{eq:prob}. Restrict the
+unitary inverse to the cone of the measured
+letters to obtain the local version. When
+the square occupies less than a fixed fraction
+of a circle, its ordinary chart and torus ball
+counts agree up to constants, using at most a
+fixed number of translated copies for the count.
+\end{proof}
+
+\begin{corollary}\label{cor:borrow}
+Fix $c_1,c_2,c_3>0$. On an intermediate
+ideal branch as above, a circuit on a patch
+of radius $c_1 E$ using at most $c_2 E^2$ clean
+work spins and returning them can be run with
+only the physical spins and additional state
+error $e^{-c_3 E}$, provided that a sufficiently
+large square of side $C E$ is available next
+to it. This costs $O(E)$ depth for compression,
+transport and return, in addition to the
+original computation in its prescribed layout.
+The work can be used as one batch for several
+sequential operations before its return.
+\end{corollary}
+\begin{proof}
+Use Proposition~\ref{prop:borrow} and
+Theorem~\ref{thm:space} at a sufficiently large
+constant multiple of $E$. Take the padded
+square disjoint from the data in the ideal
+operation. After a fixed permutation, run
+the desired layout, then reverse the permutation
+and the preparation of the working registers.
+This is a statement on the specified ideal input,
+including the joint state with all other sites.
+Conditioning for the norm estimate is only
+on an event of probability $1-e^{-\Omega(E)}$,
+with a sufficiently large coefficient in the
+exponent. By the projection estimate after
+Theorem~\ref{thm:space} it entails the claimed
+error. The approximation of the desired layout
+must be valid on the data with its reference
+on the clean subspace, or have the corresponding
+state guarantee on the ideal uncompressed input.
+For the latter, projecting the work word first
+changes this input only by the same norm error.
+\end{proof}
+
+This use of a neighboring area requires $L$
+sufficiently large compared with $E$.
+It does not supply a workspace of arbitrarily
+large fixed density when the whole torus
+is already used by the target gate.
+
+\section{Reducing a box update to two local phases}
+The next argument makes explicit the precision
+required of a verification procedure. We keep
+the assumption $L\ge C_* E$, with $C_*$
+a sufficiently large fixed constant for the
+patches and their work areas. The reduction is
+for all noncommuting interactions in the proposed
+branch description, with no gap hypothesis on
+the physical Hamiltonian $K$.
+
+Use the geometric branch sequence of~\cite{prior}.
+The parent of a state at a fixed subset is
+\[
+       H=\sum_i h_i,\qquad h_i=q_i^\dagg q_i,\qquad
+     q_i=G(\one-P_i^0)G^{-1}.
+\]
+Here $P_i^0$ prescribes the appropriate product
+component before the similarity. The base
+constraints may be grouped at a fixed length.
+Write $\psi$ for the normalized branch.
+We recall the properties of this list used here.
+\begin{enumerate}
+\item The kernel is the line through $\psi$.
+The positive gap is bounded below by a constant,
+also for any sublist with the original supports
+and for simultaneous partial insertion by linear
+interpolation of the weak gates. For detail the
+commutator row bound of Section 8 of~\cite{prior}
+uses just the maximum deviations for each weak
+gate. The same bound works anywhere along the
+linear interpolation. Unitary layers at the fixed
+scale are performed separately.
+\item The radius of every complete term is $O(E)$
+about its index. The telescoping differences
+over levels give an interaction representation
+$H=\sum_\nu h'_\nu$, with support $X_\nu$,
+satisfying
+\begin{equation}\label{eq:moment}
+      \sup_x\sum_{\nu:\,x\in X_\nu}
+          |X_\nu|\,\|h'_\nu\|e^{\mu\diam X_\nu}
+                                                  \le C .
+\end{equation}
+Indeed the level-$j$ changes cost $C_b\delta_j$
+per index and have radius $C(R_b+a_j)$.
+The constants are uniform in the chosen subset
+and the estimate holds for every sublist.
+No change in interaction form is made when
+taking the kernel of the sublist.
+\item Inserting one gate into the ordered product
+of an arbitrary subset at the increasing scales
+requires conjugating it by the selected later
+suffix. The resulting operator and its inverse
+have bounded norms, with support in a ball of
+radius $C E$ around its anchor. Only selected gates
+within this radius can affect it. At a fixed
+layer of disjoint gates these claims hold directly.
+The estimates follow by the cone and condition
+counts of Section 8 of~\cite{prior}.
+\end{enumerate}
+
+\subsection{Locality of a change in the vector}
+The exponential moment and the uniform gap give
+uniform exponential clustering~\cite{NS}, with a
+polynomial volume prefactor allowed. We also use
+the corresponding real-time propagation estimate
+for~\eqref{eq:moment}. In a commutator between
+separated contractions on sets $S,T$, sum the
+ordered paths of overlapping interactions with
+one $|X_\nu|$ for each transition to a new site.
+The exponential weight pays for the separation,
+giving a bound $C |S| e^{-\mu \dist(S,T)}
+(e^{v|t|}-1)$ for fixed constants after a possible
+decrease of $\mu$. The gap version follows by
+the usual Gaussian convolution of a frequency
+step~\cite{NS} with a time cutoff proportional
+to the separation.
+
+Fix a box of side between $E$ and $2E$, with
+rounding understood. Insert the gates assigned
+to this box, keeping the chosen gates in their
+inherited order. In the fixed part a box update
+is for one weak layer. At the larger scales use
+all of them as a single list, as in~\cite{prior}.
+Write $\psi_0,\psi_1$ for the two normalized
+states before and after this update. For any
+given $a>0$ there is a unitary $W$ supported
+in a radius-$C_a E$ enlargement with
+\begin{equation}\label{eq:exist}
+                      \|W\psi_0-\psi_1\|\le e^{-a E}.
+\end{equation}
+Indeed insert one gate at a time. The change
+of any unit-norm expectation on the \emph{whole}
+distant complement is the covariance with
+$B^\dagg B$ divided by its expectation, where
+$B$ is the conjugated gate from item 3.
+Take the enlargement large enough for clustering
+to pay for the polynomial volume count and the
+number of insertions. By trace-norm duality
+and the purification overlap theorem the unitary
+exists. This statement makes no assertion about
+the elementary cost of $W$.
+
+\subsection{Local ground-space phases}
+For $j=0,1$ take the sublist $H_{j,\Lambda}$
+of the corresponding parent at indices in
+a larger square $\Lambda$, and let $\Pi_j$
+be the projector onto its kernel. All its terms
+keep their full supports. The next estimate is
+on vectors and can be applied even if the kernel
+of a sublist is highly degenerate.
+
+\begin{lemma}\label{lem:phase}
+For every $a>0$, a sufficiently large further
+enlargement by $C'_a E$ gives
+\[
+      \|(\Pi_j-|\psi_j\rangle\langle\psi_j|)X\psi_j\|
+                                                 \le e^{-a E}
+\]
+for any contraction $X$ on the smaller patch.
+\end{lemma}
+\begin{proof}
+Use the function $\exp(-\gamma x^2)$ of either
+parent with $\gamma=c_1 E$. It differs from
+the respective kernel projector by at most
+$\exp(-\gamma\Delta^2)$ by the common gap
+$\Delta$. In its real-time Fourier representation
+truncate at $|t|\le c_2 E$. The Gaussian tail
+can have any fixed exponential rate by taking
+$c_2$ large after $c_1$. Both ground energies
+are zero, so on $X\psi_j$ each propagator
+equals the evolved $X$ on $\psi_j$.
+Every omitted term is supported far from $X$
+by item 2 on choosing the additional margin larger
+than the full radius. The Duhamel comparison
+and~\eqref{eq:moment} make the difference between
+these two evolutions exponentially small after
+paying the count of omitted terms. Increase
+$C'_a$ last. This proves the claim.
+\end{proof}
+
+Suppose there is a circuit for a unitary $V$
+supported in the smaller patch with
+$|\langle\psi_1|V\psi_0\rangle|\ge1/2$.
+Write $v=V\psi_0$ and $c=|\langle\psi_1|v\rangle|$.
+Choose $z$ on the unit circle with
+$\Rea z=1-1/(2c^2)$, put
+$\gamma=1+(z-1)c^2$, and $w=1-1/\gamma$.
+Since $\Rea\gamma=1/2$ we have $|w|=1$.
+For $R_P(t)=\one+(t-1)P$ the identity
+\[
+           R_{|v\rangle\langle v|}(w)
+             R_{|\psi_1\rangle\langle\psi_1|}(z)\,v
+                        =(z-1)\langle\psi_1|v\rangle\,\psi_1
+\]
+is exact. By Lemma~\ref{lem:phase} and~\eqref{eq:exist}
+the same calculation, to vector error $C e^{-aE}$,
+is realized by
+\begin{equation}\label{eq:two}
+               V R_{\Pi_0}(w) V^\dagg
+                          R_{\Pi_1}(z) V\psi_0 .
+\end{equation}
+For the first phase tested on $v$, use $X=VW^\dagg$
+in the lemma for $j=1$. For the other phase, after
+$V^\dagg$ its two input components are $\psi_0$
+and $V^\dagg\psi_1$, up to bounded coefficients
+and small error. Use $X=V^\dagg W$ for the second
+component. In particular the circuit need not
+realize $W$.
+
+\subsection{Cost of obtaining a nonzero overlap}
+We record how to obtain the half-overlap assumption
+using the lower-precision machinery of~\cite{depth}.
+It suffices that a circuit approximates an ideal
+local $V$ to, say, $1/100$ in operator norm on
+clean work inputs, while the ideal overlap is
+at least $9/10$. In~\eqref{eq:two} one must then
+use the actual implemented unitary, including
+its work, when calculating $c$ and the phases.
+The following convention makes this exact.
+Append the work word to both target vectors and
+include its zero tests in both $\Pi_j$. The two
+kernels are then tensored with the work word.
+Apply Lemma~\ref{lem:phase} to the zero-to-zero
+matrix element of $X$ on that word. This
+extends the lemma to the new projections and any
+$X$ on the patch and work. The ideal $W$ can
+act trivially on the work. Thus no amplification
+of a fixed $1/100$ error into the final state
+error is required.
+
+For the overlap, interpolate only the gates
+of the selected box from identity to their
+given values. The exact parent along this
+path has derivative a sum of $O_b(E^2)$ terms
+of bounded norm, since the changed constraints
+are confined by the forward cones to the box
+enlarged by $O(E)$. Within each level the
+norm estimates for the idempotent changes
+also bound their first two derivatives, with
+a fixed multiplicative constant for the
+differentiated factors. For example, in the
+support of one row the number of such factors
+per level is bounded by $C(1+R_b)^2$. The
+inverse rule and product differentiation give
+sums bounded by constants times $\delta_j$,
+including the effects of earlier derivatives.
+These estimates give the same telescoping
+bounds over levels for the derivative terms.
+
+Use the Gaussian spectral continuation of
+Appendix D of~\cite{depth} with inverse-polynomial
+error in $E$ at any prescribed fixed power.
+The error on the ground vector can be made
+smaller than $1/1000$: the norm of the global
+derivative is $O_b(E^2)$, the gap is constant,
+and the filter width and the real-time cutoff
+are $\poly(\log E)$. No factor of $L^2$ is
+needed for the derivative. One may replace
+the parent and its derivative in this generator
+by their truncations through the first level
+of length at least
+\[
+                 r_* = A_0\frac{\log E}{\log\log E} .
+\]
+Indeed the omitted sum of row differences per
+anchor is at most $E^{-p}$ for arbitrarily large
+fixed $p$ by increasing $A_0$. Only the derivative
+anchors in the $O(E)$ enlargement are needed.
+For the commutator propagation on such a term,
+Duhamel bounds the cost of changing the stationary
+parent by the sum of the omitted norms in a
+further $O(E)$ ball times the time, plus an
+exponential error outside. To check the latter,
+use that even the largest row has radius at
+most $C E$ and increase that ball by another
+sufficiently large multiple of $E$ for the
+volume prefactor. On the near set there are
+$O(E^2)$ anchors. This proves the stated
+truncation at the required precision. The last
+retained length is $O(r_*)$.
+
+For implementation one now uses the local
+propagation and coloring argument of Lemma 35
+and Appendix D of~\cite{depth} on patches of
+side $\poly(\log E)$, since the truncated
+ranges, times, row strengths and logarithms of
+the required inverse errors are polynomial in
+$\log E$. For clarity, each local real-time
+conjugation can first be restricted to such
+a neighborhood with error $E^{-p}$ by the
+finite-range commutator series. The resulting
+evolution generator has polynomial-in-$\log E$
+strength and incidence and range at most
+$\poly(\log E)$. Add its terms by patch colors
+with a second enlarged radius of this same
+form and a sufficiently large exponent. A
+product of a bounded number of patch layers
+then approximates the ideal unitary to smaller
+than $1/100$ after adding the $O_b(E^2)$
+individual errors.
+
+We specify the cost of access to the truncated
+terms. Up to length $O(r_*)$, the unscaled
+block normalizations of a ratio or its inverse
+can be taken $e^{C r}$ at length $r$.
+Indeed they use $O(r)$ total restored strength
+on a patch of side $O(r)$, and the damped-integral
+representation of the whole restricted product
+in Section 8 of~\cite{depth} gives that scale
+for each direction. Its implementations,
+inversions of linear interpolants and real-time
+simulations use polynomial cost in the scales
+and $\log E$ by the analytic block calculus of
+Appendices A and D there. The interpolants
+have inverse norm bounded by two. The products
+within one idempotent encounter boundedly many
+gates per level, and
+$\prod_r e^{C r}=e^{O_b(r_*)}=E^{o(1)}$.
+They use direct implementations of the ratios
+rather than recursive calls to earlier projectors.
+The convergence on small complex time disks
+needed in the continuation follows from linear
+interpolation and the inverse rule, with fixed
+radii at sufficiently large $b$. Hence the
+polynomial calls on a small patch cost $E^{o(1)}$
+gates, and in particular less than linear depth
+in $E$. The work counters and index registers
+use $O_b(\log E)$ sites per small patch by the
+same block constructions. Increase the patch
+side by a polynomial in $\log E$ as needed to
+keep the aggregate work $O_b(E^2)$ when run in
+parallel. All integers and angles can be chosen
+nonuniformly. This step uses the earlier analytic
+implementation results and requires their
+verification.
+
+\section{The remaining local implementation problem}
+\label{sec:criterion}
+Consider the following sufficient condition for
+the family of parents above. For a square of indices
+of side $O(E)$, with its complete terms, one can
+apply the phase of the joint kernel with state error
+$e^{-a E}$ for an arbitrarily large fixed $a$, in
+depth $O_a(E)$ using $O_a(E^2)$ clean work spins
+in an $O_a(E)$ square, returned to their input word.
+It suffices to have a guarantee on the states
+tested in~\eqref{eq:two}. In particular for the
+stronger operator norm version, one can also
+condition on the fixed work word of the coarse
+bridge by computing this word test into fresh work
+and distributing a coherent copy of its bit. The
+depth is $O(E)$ using a nearest-neighbor tree to
+compute and reverse the conjunction and distribute
+the control. Use the controlled product of elementary
+gates and then undo the copies. The lattice can
+be enlarged by a constant factor for these registers.
+The fresh work for these operations is separate
+from the word in the projector.
+
+\begin{theorem}[Conditional reduction]\label{thm:reduce}
+Given the branch and implementation inputs specified
+above, the local phase condition suffices for the
+general elementary depth bound $C E$ whenever
+$L\ge C_* E$ for a sufficiently large fixed $C_*$.
+\end{theorem}
+\begin{proof}
+Take the boxes and order described above. Color
+the boxes so their complete data, work and
+compression neighborhoods are disjoint with a
+further margin $D E$ for a large constant $D$.
+At the start of a color, compute the local unitaries
+of~\eqref{eq:two} for all boxes of that color using
+only the preceding colors in the ideal input.
+Apply Corollary~\ref{cor:borrow} once to the
+entire operation of each box, including the coarse
+bridge and both phases and their controlled tests.
+On the specified input the work is returned in
+norm since~\eqref{eq:two} targets the outgoing
+vector with that same word. All constants are
+fixed by choosing exponential rates first, then the
+radii, then the spacing and finally $C_*$.
+
+We justify applying these unitaries in parallel.
+This also addresses the fact that the coarse bridge
+and the phase angles were chosen at the start of a
+color. For each box one can factor its abstract
+update, to vector error $e^{-a E}$ up to phase,
+into the one-insertion unitaries used in the proof
+of~\eqref{eq:exist}, on a common enlarged patch.
+Denote the product of these particular unitaries
+by $W$ for this paragraph. If any earlier boxes
+of the same color have already been included,
+this same product $W$ still realizes the update
+up to a small vector error. In fact at each single
+insertion the normalized overlap with its unitary
+$U_i$ is
+\[
+       \frac{\langle U_i^\dagg B_i\rangle}
+                       {\sqrt{\langle B_i^\dagg B_i\rangle}},
+\]
+where $B_i$ is the conjugated inserted gate.
+Remote insertions in this color do not change
+$B_i$. They change the two expectations by
+at most $C L^p e^{-c D E}$ by single-insertion
+clustering and summation, for fixed $C,p,c>0$.
+The denominator is uniformly bounded below.
+Telescope over the insertions as in Lemma 13
+of~\cite{prior}. No such $U_i$ is required in
+the actual circuit.
+
+Next let $\widetilde W$ be the actual physical
+unitary, including the work operations, for the
+same box. On the ideal input at the start of
+this color, $\widetilde W$ agrees up to phase
+with $W$ to the stated error. The expectation
+of $W^\dagg\widetilde W$ changes by at most
+$C L^p e^{-c D E}$ under the remote modifications,
+by the same clustering bound for operators on the
+whole enlarged patch. Hence the agreement persists,
+with the square root loss for vector distance.
+This uses only unitarity and locality of the
+physical implementation. One need not inspect
+a dirty work register after earlier boxes.
+Choose the rates for the polynomial number of
+boxes and the square roots. Telescope on ideal
+intermediate inputs. The number of colors and
+the number of batches of lists are bounded.
+The final trace distance follows by convexity
+and the ideal norm weights with the top comparison
+as in~\cite{prior}.
+\end{proof}
+
+The implementation condition asks for a test
+of an auxiliary known subspace. It requires no
+algorithm to solve a ground-state problem for
+an arbitrary Hamiltonian. A gap alone gives a
+real-time filter of duration $O(E)$ for this
+test. One still needs to implement the filter
+with exponentially small error and linear
+elementary depth, including all its controls.
+A simulation with multiplicative overhead in
+$E$ does not justify the claimed target.
+
+\input{flags}
+
+\section*{Use in the near-logarithmic construction}
+The companion draft on near-logarithmic elementary
+depth uses the compression and two-phase arguments
+here. It gives a proposed implementation with an
+extra factor polynomial in $\log E$. In that
+implementation one can afford to assign an
+ordinary reversible counter to a group of nearby
+sites, operating on the group sequentially at
+a cost polynomial in $\log E$. A zero final count
+then selects just the passing branch of the
+computation. That implementation does not rely
+on the random choice of flags in
+Lemma~\ref{lem:flags}.
+
+The flag lemma has a different possible use if
+a sweep must cost only constant depth. Even for
+tests of fixed range, a direct counter at every
+single location would require growing storage.
+The mean contraction in the lemma permits a fixed
+alphabet for each location. It does not by itself
+shorten a test whose defining matrices use all
+spatial scales. The issue for the full logarithmic
+target is both the cost of the tests and the cost
+of coherently applying the remaining corrections.
+The estimate on available work space also requires
+the physical patch described in
+Corollary~\ref{cor:borrow}.
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{prior} Project draft, \emph{An entropy comparison for polylogarithmic depth in two dimensions}, Section 8.
+\bibitem{open} Project draft, \emph{A larger allowance for the cost of separation}, Section 6.
+\bibitem{depth} Project draft, \emph{Nearest-neighbor circuits for Gibbs states in two dimensions}, Sections 3 and 8, Appendices A, D and F.
+\bibitem{NS} B. Nachtergaele and R. Sims,
+\href{https://arxiv.org/abs/math-ph/0506030}{Lieb--Robinson bounds and the exponential clustering theorem}, Comm. Math. Phys. 265, 119--130 (2006).
+\end{thebibliography}
+\end{document}

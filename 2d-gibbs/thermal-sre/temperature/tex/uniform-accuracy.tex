@@ -1,0 +1,637 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={A larger range of precision with uniform temperature costs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Uniform range of precision}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}A larger range of precision with\\[4pt]uniform temperature costs\par}
+\medskip
+\noindent
+We track the temperature in the small-lattice
+part of the earlier logarithmic schedule. The
+earlier schedule already treats accuracies close
+to exponential in the area at fixed temperature.
+Here the coefficient of the logarithm is kept
+uniform in temperature up to any fixed power
+of the side strictly below two. The precision
+limit in the shorter temperature manuscript
+was unnecessarily restrictive for this purpose.
+
+\section{Claim and dependencies}
+Use the square torus, fixed spin dimension and
+finite range of~\cite{I}, with an incident sum
+of interaction norms bounded by $J$. Write
+\[
+    b=\beta J,\quad \Delta=1+b,\quad
+          E=\log(2L/\eps),\qquad 0<\eps<1/2 .
+\]
+As before the target is a classical mixture of
+pure outputs of one-site and nearest-neighbor
+two-site unitary circuits on the physical spins,
+each starting in a product. The error is global
+trace distance. We use the temperature construction
+in I~\cite{I} and T~\cite{T}, and the ordered
+circuit schedule U~\cite{U} including its
+alternating use of two regions. Here U is the
+19 December logarithmic-depth project manuscript.
+These are hypotheses on the earlier project
+arguments. We do not assert independent
+verification of the schedule.
+
+\begin{theorem}\label{thm:extend}
+Under these inputs, for each fixed $0<\eta<2$
+and all $E\le L^{2-\eta}$, the elementary depth
+is at most
+\begin{equation}\label{eq:cost}
+                 \exp\!\big(\exp(C_\eta\Delta^4)\big)\,E.
+\end{equation}
+More explicitly, with $m=\exp(O(\Delta^4))$
+the mesh parameter in I, there are fixed
+$A,p$ such that for $L\ge m^A$ the same
+cost with an absolute coefficient in the
+exponent suffices if
+\begin{equation}\label{eq:explicit}
+             E\le\frac{L^2}{m^A(1+\log(2+L))^p}.
+\end{equation}
+The constant depends only on the fixed local
+bounds and construction choices.
+\end{theorem}
+
+With the additional finite block hypotheses
+of~\cite{DI} the large-size part of the estimate
+becomes $m^{O(1)}E$, and the implication for
+$E\le L^{2-\eta}$ holds with
+$\exp(C_\eta\Delta^4)E$ provided the finite
+state hypothesis there covers the larger
+fixed polynomial threshold in $m$ below.
+The hypotheses of~\cite{DI} are \emph{not}
+needed for~\eqref{eq:cost}. Neither statement
+covers all accuracies when $E$ is comparable
+to $L^2$.
+
+\subsection{Which constants can enter space bounds}
+Use $P=m^c$ with varying fixed exponents
+as an upper bound for the polynomial costs
+below. For example, $P^{-1}$ in a lower bound
+denotes a reciprocal of one of these fixed
+powers. No power in these estimates depends on
+the instance. The initial comparison length
+$s=\lceil e^{B\Delta}\rceil$ can be chosen
+so that
+\begin{equation}\label{eq:slack}
+            P e^{-c_0 s\log s}\ll1
+\end{equation}
+for any required fixed list of powers and
+fixed rates $c_0>0$. This follows from
+$\log m\le s^{1/20}$ in I. We first count
+the initial fixed operations on up to $P$
+sites at one logical time each, allowing
+polynomial routing and control. The arbitrary
+unitary completion of a block on these sites
+can be performed in place with $\exp(P)$
+elementary gates, enlarging the fixed power.
+Only its time can incur this last exponential.
+In particular it does not require $\exp(P)$
+work sites, nor does it propagate further
+than its specified support at the end of
+the logical operation. A control bit may
+be included before this synthesis.
+These are the conventions of T, Section 6.2.
+
+We use the following parts of U beyond the
+large-lattice argument of T.
+\begin{enumerate}
+\item The final exact comparison on the torus
+and the global series for the remaining changes
+in Section 20, with the specified menu and
+record counts from Sections 3--10.
+\item The compression, occupied-register
+computations and guarded transfers of
+Sections 18 and 21--22, including the bounds
+on a fixed list of vectors.
+\item The overlapping kernel projections and
+alternating phase proof of Section 23, the
+word implementation of Section 24 and
+the normalizations of Section 25.
+\end{enumerate}
+We check that the space fractions and the
+support and time estimates used there have
+only polynomial losses in $m$. This matters
+because an exponentially small available
+fraction would give a different threshold
+in~\eqref{eq:explicit}.
+
+\section{The nontrivial range}
+By T, Section 6.3, with I's improved mesh,
+large lattices $L\ge P E$ have the stated
+time bound when $E$ exceeds a fixed power of
+$m$. For smaller $E$ and $L$ above another
+fixed power of $m$, use the polynomial
+schedule before synthesis of T, Section 6.4.
+The argument in that part of T does not
+need $E\le\sqrt L$ when $L$ is above its
+separate threshold. We are left with
+\begin{equation}\label{eq:range}
+              m^{c_1}\le L\le m^{c_2} E,\qquad
+      E\le L^2,\qquad d=1+\log(2+L),
+\end{equation}
+where $c_1$ can be made sufficiently large
+after $c_2$. Here
+$1+\log(2+E)\asymp d$ with numerical constants.
+We will use
+\[
+               E\,m^{c_3} d^{p_0}\ll L^2
+\]
+for a finite list of fixed $c_3,p_0$,
+by~\eqref{eq:explicit}. In particular
+$L\le P E$ throughout this part of the proof.
+We will choose the exponent $A$ in
+\eqref{eq:explicit} after this list. For
+large enough $c_1$ every additional inequality
+$P d^{c'}\ll L^\alpha$ with $\alpha>0$
+in the fixed list holds as well.
+
+Use the comparison of~\cite{C} up through its
+single final box, so the last step restores
+the last seams exactly before the rapid time
+cutoff. Take the dyadic short threshold $t_*$
+between $A_0\log(2+E)$ and
+$2A_0\log(2+E)$ with $A_0$ a large fixed
+constant. If $t_*$ is below the starting
+degree $t_0\asymp s\log s$, take no growing
+short layer. In this case the short test
+consists of the fixed part alone. Its sweep
+can attain complementary norm at most
+$e^{-c t_*}/2$ in $\poly(m)$ time before
+synthesis, since $t_0\le P$. Use $g$ for
+the normalized vector after the fixed
+part and all short forward layers of
+the inverse collection of U. The desired
+branch is the normalization of $Xg$ in
+U, Section 20, to the accuracy of the
+global real-time cutoff.
+
+\subsection{The global word}
+The expansion of~\cite{L}, Sections 2--3,
+pays a coefficient $\exp[-c r\log(2+r)-c'd_\omega]$
+for a ratio change at radius $r$ and degree
+$d_\omega$. These exponents are independent
+of $b$. There are at most $P E^2 d$
+old positions on the torus, and the last
+time cutoff can use $\exp(-E^3)$ per
+generator occurrence before propagator
+errors. Indeed $L\le P E$, $E$ exceeds
+a sufficiently large fixed power of $m$,
+and $e^{C\Delta L}$ for a final unrestricted
+restoration is absorbed by this precision.
+The locality and suffix estimates of~\cite{C}
+are the same at the last stage.
+
+The nonempty objects in the remaining
+product have degree at least a fixed multiple
+of $t_*$. This includes the residual
+components at the stopping step of the inverse
+collection. If no short level was used,
+every initial ratio change has minimum
+degree at least the starting degree.
+After increasing $A_0$ the exponential
+degree estimate pays for global addresses,
+a fixed power of $E$ and the weights of
+the integer encodings, with a fixed positive
+rate left over. Thus U, Section 20, gives
+\begin{equation}\label{eq:word}
+     \|X-X'\|\le e^{-aE},\qquad
+      X'=\one+\sum_z\pi_z c_z W_z,\qquad |c_z|\le E^{-10}
+\end{equation}
+at any fixed required $a$, with a degree
+budget $C_a E$, unitary words $W_z$ and
+a probability distribution on their programs.
+The whole program and the support size of
+a selected net word are each at most
+$P E d^{p_1}$ for some fixed $p_1$.
+This follows from the list counts in~\cite{L},
+the spatial shell counts, and the dressed
+multipliers in U, Section 20. A local
+multiplier acquires a radius at most
+$P d^{p_1}$ under the deterministic layers
+of its own term. Their count is polynomial
+in $\Delta$ and the time-rectangle labels
+$O(d)$. There are $O(E)$ such local
+multipliers. Enlarge $p_1$ for their areas.
+The same support bound holds on retaining
+any sublist of these multipliers with
+their conjugations. It need not hold at
+interior times during a conjugation.
+In particular this argument does not
+charge a full torus for one word.
+
+\section{Compression and the short-state phase}
+Take regions $A_1,A_2$ of small fixed fractions
+of the side, mutually separated by a fixed
+fraction of $L$. The notation $A_i$ denotes
+a physical square here. On either square undo
+just the fixed unitaries in the cones of a set
+of markers of spacing $O(P)$, with at most one
+per initial component. The available count
+is at least $L^2/P$ since all initial support
+radii are polynomial in $m$. The estimate of T,
+Section 6.3, with $t_{\max}\le C d$ in the
+short part, gives compression projections $Z_i$
+with
+\begin{equation}\label{eq:work}
+ \|(\one-Z_i)Wg\|\le
+                 C\exp[-L^2/(P d)] .
+\end{equation}
+This applies to any unitary $W$ on at most
+$L^2/P$ sites after increasing the power,
+and to unperturbed vectors of norm one
+in any short kernel sublist containing the
+marker indices of the square. Here are the
+dependences in this estimate. The exponential
+moment has parameter $c/(1+t_{\max})$ and
+charges each marker an arbitrarily small
+fixed fraction of that parameter. The
+first links have bounded incidence at
+each component in I, followed by the
+sufficiently weak layers with polynomial
+incidence. In the version of~\cite{DI} the
+first incidence may also be polynomial but
+the larger adjustable Gram exponent pays
+for it. The growing terms are covered by
+\eqref{eq:slack}. A site of $W$ can cost
+at most $P$ marker incidences. The reversible
+compression of U, Section 18, turns a fixed
+fraction of the marker count into jointly
+zero letters up to the indicated vector error.
+A fixed number of initial permutations
+gathers and returns them, and the number
+of initial unitary layers and their local
+implementation costs before synthesis are
+polynomial in $m$. Thus one can reserve
+$\kappa L^2$ letters with
+$\kappa^{-1}\le P$ at depth $P L$ in the
+intermediate count. Rounding the count
+down equally on both squares has no effect.
+By~\eqref{eq:explicit}, both the error here
+and the guard error $q^{-c\kappa L^2}$
+in U, Section 22, are below $e^{-aE}$
+for any of the fixed required rates, after
+increasing the hypothesis powers.
+
+\subsection{Overlaps}
+For a short sublist $I$, write $P_I$ for
+its joint kernel projector. Its auxiliary
+parent has a constant gap and exponential
+interaction moment of strength at most $P$
+and spatial exponent at least $1/P$ as in
+T, Section 6.1. The row support radii are
+at most $P d$. If $I=I_1\cup I_2$ and the
+exclusive index sets have distance at least
+$L/P$, one consequently has
+\begin{equation}\label{eq:overlap}
+                \|P_{I_2}P_{I_1}-P_I\|\le e^{-L/P},
+\end{equation}
+allowing a larger fixed power on the right.
+Indeed the supports remain separated after
+the margins by~\eqref{eq:range}.
+Use U, Section 23, with a real-time cutoff
+$L/P'$ for sufficiently large $P'$.
+The commutator error up to this time is at
+most $P L^{C}e^{-L/P''}$ by the moment bound
+and Duhamel's formula. A Gaussian of variance
+comparable to the cutoff has an exponentially
+small tail at that cutoff and gives gap
+error $e^{-c L/P'}$. The polynomial factor
+$P L^{C}$ is absorbed for large enough
+$c_1$. This proves~\eqref{eq:overlap}.
+
+Omit the constraints near each working
+region in turn to obtain sublists $I_{A_i}$.
+The omitted neighborhoods have a positive
+fraction of $L$ between them. Cut the remaining
+index charts into overlapping final squares
+of side $L/P_0$ with $P_0$ a fixed power
+of $m$, chosen so the short test on each
+square fits in the nonguard part of the
+omitted working region. Its work area is
+at most $P(L/P_0)^2$ by T and~\cite{L},
+with the fixed coefficient power chosen
+\emph{before} $P_0$. All terms depending
+polynomially on $d$ alone fit for sufficiently
+large $c_1$. Use constant fractional overlaps
+at each recursive split, including two
+overlap bands for the initial periodic split.
+The depth of the splitting tree is
+$O(\log(2+P_0))$ and the number of nodes
+is polynomial in $P_0$. The smallest
+separation used is at least $c L/P_0$.
+Telescope~\eqref{eq:overlap} on this tree
+at polynomial total cost. The choice
+of $P_0$ precedes $c_1$.
+
+On each final square repeat the short test
+$O(1+L/t_*)$ times at logical cost $P L$.
+This applies also to the fixed sweep if
+there is no growing short scale. The
+contraction fixes its kernel exactly on both
+sides and its complementary norm is
+$e^{-cL}$ or smaller. The discrete counters
+of U have size logarithmic in the repetition
+count. Reuse the same work for consecutive
+squares, recording each failed return on
+an additional protected bit. Their number
+is polynomial in $m$. The guard can be left
+untouched, and routing to and from every
+square costs $O(L)$ per permutation. Thus
+each sublist contraction $T_i$ fixes
+$P_{I_{A_i}}$ exactly on both sides and has
+norm error at most $e^{-L/P}$ from this
+projector. It is realized by an exact
+zero-work matrix element on $Z_i$ in the
+sense of U, Section 23.1, at intermediate depth $P L$.
+
+\subsection{Repetitions and transfers}
+For clarity, use $P_g=|g\rangle\langle g|$.
+The two sublist projectors multiply to
+$P_g$ up to~\eqref{eq:overlap}. The kernel
+of either opposite sublist is accepted by
+the work projection of the other region up
+to~\eqref{eq:work}. It follows as in U,
+Section 23, that the ideal two-call accepted
+contraction $T$ has
+\[
+  \|T-P_g\|\le C e^{-L/P}+C e^{-a'E},\qquad
+      \|(T-P_g)P_g\|+\|P_g(T-P_g)\|\le C e^{-a'E}.
+\]
+The second estimate is the reason the
+contraction can be repeated even for
+$E\gg L$. Use $O(P(1+E/L))$ pairs.
+By telescoping against
+$P_g+(\one-P_g)T(\one-P_g)$ the final
+error is below $e^{-aE}$ for the required
+rate. Increase $a'$ and the repetition
+constant first. The total physical transfer
+error of the occupied-word permutations
+is bounded in mean by the number of calls
+times $C q^{-c\kappa L^2}$. This still has
+the required rate. For the fixed number
+of vectors tested in each use choose a
+single set of the transfer permutations
+with the corresponding small total error.
+The phase on a prescribed return word uses
+the compensating phase on a second word of
+small weight as in U, Section 22. All these
+operations take $P L$ intermediate time
+per pair. Thus one can phase the projection
+$P_g$ on the required list to any prescribed
+fixed rate in $E$, at cost
+$P(L+E)\le P' E$. The product-vector
+phase is included as a special case.
+
+A preliminary circuit giving overlap
+at least $1/2$ with $g$ costs at most
+$P L$ before synthesis. Use the large-lattice
+preparation with auxiliary error exponent
+$\lfloor\sqrt L\rfloor$ and the actual
+short list, as in U, Section 25.
+All its enlargements fit for large $c_1$.
+Its exponent can absorb the required
+polynomial count of charts. It uses the
+short thermal data already selected for $g$,
+whose largest growing length is $O(d)$.
+For clarity, the inner time and menu cutoffs
+for degree at most $O(d)$ use time-rectangle
+indices $O(1+\log d)$ by the charge in
+\cite{L}. Hence maintaining the original
+short choice at the auxiliary accuracy
+requires no longer menu as $L$ grows.
+The two phases of U, Section 25, then
+give $g$ to the required accuracy.
+
+\section{Executing the longer words}
+We give the remaining resource checks for U,
+Section 24. Use the two regions from Section 3
+and keep the full program in their designated
+work positions. The count $P E d^{p_1}$ in
+Section 2 fits by~\eqref{eq:explicit}.
+Parallel processing and fixed global wiring
+of the program take at most
+$P\sqrt E\,d^{p_2}+P L\le P' E$ depth,
+and the decoding square fits in the allocated
+region, taking the precision powers large
+enough for its area. Here and below the
+comparisons $P'\ge P$ allow changing fixed
+powers of $m$. A term with $T_1$ the
+time-rectangle index in U uses at most
+$P(1+T_1)^{p_3}$ deterministic command
+layers in addition to its selected
+multipliers. The exponents $p_j$ are
+fixed independently of $m$ by~\cite{L}.
+
+\paragraph{Windows and boxes.}
+Take a fractional window size $\alpha$ small enough for the control tracks
+of a spatial box to fit into one working
+region. More explicitly the dense queues
+in the logical square of side $C\alpha L$
+need at most $P_1(\alpha L)^2$ sites, with
+$P_1$ fixed before $\alpha$. Fix
+$\alpha\le c\sqrt{\kappa/P_1}$ with reciprocal
+polynomial, reducing further by a polynomial
+for the elementary data light cones if needed.
+Use the piece charges in U, Section 24.1,
+taking the local multiplier budget per
+piece a sufficiently small polynomial
+fraction of $\alpha L$. The deterministic
+part of each piece fits because
+$P(1+T_1)^{p_3}\ll\alpha L$.
+The term proportional to the spatial shell
+index is given coefficient $c\alpha$ in
+the duration allowance. It limits the sum
+of shell indices per window to $P L$.
+The total time charged on a word is $P E$:
+there are at most $P E/(\alpha L)$ extra
+pieces and each pays at most $O(\alpha L)$
+for repeating its deterministic terms and
+shell allowance. Thus $P(1+E/L)$ windows
+suffice. Their padded record capacity in
+total is still $P' E d^{p_4}$.
+
+Each window has $P L d^{p_4}$ sparse
+records at most. These fit in the
+$O((\alpha L)^{3/4})$ decoder side of U
+for $c_1$ sufficiently large, and the
+processing and transfer to a spatial box
+take $P L$ depth. The support cancellation
+for toggling one spatial box in U, Section 24.2,
+uses the original range of the data gates
+and the actual command budget in the window.
+After keeping a small enough coefficient
+for that budget, every enlarged box is
+disjoint from at least one of the two working
+regions. The number of boxes is
+$O(\alpha^{-2})$, a polynomial in $m$.
+The net word at every switch has the small
+support required for~\eqref{eq:work}.
+Using the box ratios in that section
+is important for this last statement.
+
+\paragraph{Scalar phases.}
+We spell out the only growing table check.
+For a two-index moment let $h\le C E$
+be the dyadic table side and take the
+time-rectangle label $T_1=O(d)$.
+The number of pages is at most
+$P(1+h^2/L^2)$ since $\kappa^{-1}\le P$.
+Reserve periods bounded above by a
+constant times
+\begin{equation}\label{eq:menu}
+        P(1+T_1)^{p_5}
+          (1+h^2/L^2)\log^2(2+h).
+\end{equation}
+The power and polynomial factor pay for
+the table types and all the extra temperature
+variants in~\cite{L}, using dyadic rounding.
+The sum of reciprocal periods over the
+choices fits by summing over dyadic $h$
+and taking $p_5$ sufficiently large.
+For $h\le L$ the wait is bounded by
+$P'(1+h+T_1^{2p_5})$. For $h>L$,
+$\log(2+h)=O(d)$ and the part involving
+$h^2/L^2$ is at most
+\[
+               P' h\,d^{p_5+2}\, E/L^2\le P' h
+\]
+by~\eqref{eq:explicit}. The other part
+has the former bound. Choose the fixed time
+power in the degree calculation large enough
+for these powers, before the last choices
+of $p,A$. Thus all scalar waits cost $P E$
+in total. The position-dependent tables
+of area $O(L^2)$ require only polynomially
+many pages in $m$. As in U the phase entries
+are nonuniform fixed angle gates.
+Computing the timetable uses the dyadic
+period rule there, and the number of
+windows in the extra scalar pass remains
+at most $P(1+E/L)$.
+
+\paragraph{Return.}
+On switching which region holds the program,
+apply~\eqref{eq:work} on the separate
+orthogonal keys, using the support estimate
+at that switch. The squared norms sum with
+their actual weights. The total error pays
+for at most $P(1+E/L)$ switches and fixed
+extra passes. U, Section 24.4, gives the
+unitary with selected return
+$Xg/(5/4)$ up to the required error.
+Since $X$ is close to identity by~\eqref{eq:word},
+the final overlap for the return exceeds
+$1/2$. Apply the last two phases of U,
+Section 25. The phases can be chosen on
+the ideal vectors, with errors telescoped
+under unitaries, including when a previously
+constructed circuit is reversed. This gives
+a total intermediate cost at most $P E$
+on the original spins, with all accuracies
+chosen to sum to at most $\eps$ in trace
+distance. The true normalized classical
+branch weights may be used throughout.
+
+\clearpage
+\section{Finishing the bounds}
+\begin{proof}[Proof of Theorem~\ref{thm:extend}]
+Choose $A,p$ larger than the finite list of
+power requirements in Sections 2--4, with
+slack for constants. The intermediate
+cost $P E$ yields $\exp(P) E$ after
+synthesizing the fixed operations, or
+$\poly(m)E$ with the extra inputs of~\cite{DI}.
+This proves the explicit range. For fixed
+$\eta>0$, if $L\ge m^{C_\eta'}$ then
+\[
+              m^A(1+\log(2+L))^p\le L^\eta .
+\]
+Indeed the log factor is at most
+$C_{\eta,p} L^{\eta/2}$ and the other half
+of the power pays $m^A C_{\eta,p}$.
+Below this threshold a direct spectral
+ensemble costs at most $\exp(C L^2)$
+elementary depth, absorbed into
+\eqref{eq:cost}. In the conditional version
+use the additional finite-state hypothesis
+of~\cite{DI} for exactly this polynomial
+range of $L$ in $m$. No uncontrolled
+temperature-dependent onset is used.
+\end{proof}
+
+\key{What is still missing.}
+This extends the accuracy range of the
+uniform estimate in I. It does not lower
+the cost of the fixed operations. A bound
+for all $E$ would also require another
+argument when the program occupies a
+nonnegligible fraction of the lattice or
+when the required accuracy exceeds the
+compression guarantee. The finite-state
+repair uses error of order $\exp[-C\Delta L^2]$
+and cannot be invoked merely with the
+accuracy in~\eqref{eq:explicit}.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{I} Companion manuscript, \emph{Reducing the temperature
+prefactors for two-dimensional Gibbs states} (2026).
+\bibitem{T} Companion manuscript, \emph{An explicit temperature
+prefactor for the logarithmic-depth construction}, Section 6
+(2026).
+\bibitem{U} Project manuscript, \emph{Logarithmic elementary depth for
+two-dimensional Gibbs states}, Sections 18--25 and the
+circuit inputs in~\cite{L} (19 December 2026).
+\bibitem{DI} Companion manuscript, \emph{Two finite circuit
+estimates for a single-exponential depth bound} (2026).
+\bibitem{C} Companion manuscript, \emph{Uniform temperature
+scales in geometric thermal comparison} (2026).
+\bibitem{L} Companion manuscript, \emph{Temperature accounting
+for the logarithmic-depth argument}, Sections 1--4 (2026).
+\end{thebibliography}
+\end{document}

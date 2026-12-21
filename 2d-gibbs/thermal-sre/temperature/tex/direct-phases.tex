@@ -1,0 +1,598 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Local phases by one expansion of the small terms}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}A single projection expansion}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\qp}{\mathcal{S}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ker}{\operatorname{ker}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Local phases by one expansion\\[4pt]of the small terms\par}
+\medskip
+\noindent
+We give an alternative to the tower of tests for the
+logarithmic-depth problem. The physical input scale may
+grow slowly with the required accuracy. All low terms
+are kept in a local inverse, and one exact ratio
+accounts for their omitted tails. After a change of
+basis the desired projector is a function of a matrix
+close to a product projection. The entire series for
+that function can be selected once. Its controlled
+terms can be executed by the sparse circuit of~\cite{SC,CT}.
+This argument uses the earlier thermal series but does
+not assume the inverse-layer collection or the common
+timing schedule for different lengths.
+
+\section{Scales and finite input}
+
+Use $E=\log(2L/\eps)$ with $0<\eps<1/2$ on a square
+torus. We take $E$ above the finite temperature threshold
+specified in the companion depth proof. Put
+\[
+ h=1+\log(2+E),\qquad x=\lceil h^{1/8}\rceil,\qquad
+        u=\log x,\qquad
+        S=\exp((1+\log x)^{O(1)}).
+\]
+When $Y$ is the side of the chart below, assume
+$E^{1/3}\le Y\le C E$, so $\log Y\asymp x^8$
+and $S=Y^{o(1)}$. The sites have fixed dimension.
+Take $\Delta=1+\beta J\le C\log x$ and use
+the physical resolution at length $x$ from
+\cite{SI}. We give estimates with constants uniform
+in $x$ for sufficiently large $x$.
+
+The fixed preparation $G_0$ starts with a product
+word and has boundedly many layers of unitaries
+or of invertibles within $e^{-c x\log x}$ of identity,
+of diameter $O(x)$. Its largest arbitrary symbol is
+on $O(x^2)$ spins. Above $x$ we use the original
+ordered thermal ratios of~\cite{C} through
+$r\log r<C_* E$. These have geometrically
+increasing lengths $r>x$, with the density
+and order of~\cite{SI}, Section 1.
+A single gate at $r$ is $\one+B_i$.
+We will use its inverse $K_i$. In all products
+under discussion the inverse list is in the
+order which inverts the forward preparation.
+
+\subsection{Series convention and input from the earlier calculation}
+
+A selected series uses terms $\pi_\omega z_\omega W_\omega$
+with $\pi_\omega$ the probability of a reversible
+choice, $W_\omega$ an ordered product of unitary
+symbols and $z_\omega$ its multiplier \emph{after}
+dividing by that probability. A term has a positive
+integer degree $d_\omega$. A bound on the multiplier
+includes the dyadic upper charges on its scalar
+factors in~\cite{U}, Section 3. In particular, a
+sum with bound $e^{-c d_\omega}$ has norm tail
+at most $e^{-c d_*}$ beyond degree $d_*$.
+No factor counting all the programs is needed in
+that estimate.
+
+We use the following finite-series inputs from
+\cite{U}, Sections 3 and 5--8, with~\cite{L},
+Sections 2--3, through the estimate for each
+\emph{original} ratio. These are hypotheses on the
+earlier analytic and record calculations. A
+cutoff in the rapid real times changes each gate
+by at most $e^{-E^2}$, with arbitrary fixed slack.
+For these cut-off gates, with the same notation,
+\begin{equation}\label{eq:atom}
+    B_i=\sum_\omega\pi_\omega z_\omega W_\omega,\qquad
+     |z_\omega|_{\rm up}\le e^{-c r\log r-c d_\omega},
+                 \qquad d_\omega\ge c r\log r .
+\end{equation}
+All words act on the indicated gate support.
+For total degree $n\le C E$ the lists use
+$n\poly(h)$ bits and instructions and
+$\poly(h)$ rounds of reversible record operations,
+in the sense of~\cite{SC}, Section 2.
+There are at most $\poly(h)$ fixed-size
+instructions per degree, allowing their
+dense product-formula portions to be written
+on their actual cones. Matrix entries of the
+local terms can be read at final execution.
+
+Here are details of the counts used from those
+inputs. In a generator the time rectangle $T$
+has charge at least $\lceil e^{T/2}\rceil$.
+The deterministic product formula steps are
+polynomial in $\Delta,T$, hence polynomial in
+$h$. Each local multiplier needs only its cone
+through those layers. Include the initial
+conjugated letter in this count. This gives
+$d\poly(h)$ symbols at degree $d$, by
+\cite{U}, Section 5, including the initial
+ball modification of~\cite{L}. Digital choices
+and local angles at a site come from
+$\poly(h)$ tables. The other numerical data
+can be arranged in two-index tables. If $l$
+is the dyadic size of the larger of the two
+indices, counting also bounded indices by
+$l=1$, then
+\begin{equation}\label{eq:index}
+      l\le C d_{\rm atom},\qquad
+               \sum_{\rm lookups} l\le n\poly(h).
+\end{equation}
+Indeed the powers in a moment are bounded by
+a constant times the degree of its generator
+occurrence. Single-index factorial and simplex
+denominators can instead use a table of
+$O(n\poly(h))$ entries. The inequality
+\eqref{eq:index} is required only on the
+two-index tables. The scalar values have
+bounded dyadic upper normalizations, and
+the large table is needed only at the end.
+
+In a chart the digital data for positions and
+the relative times of coarser seams use
+$O(Y\poly(h))$ axis entries by the nested
+rectangular schedule. Pad absent local
+interactions by zero on the full list of
+fixed interaction shapes. The address of
+an elementary matrix is then determined
+without reading numerical data. This is
+the short-chart convention of~\cite{U},
+Section 8. It also applies if $L$ is much
+larger than $E$. For a small denominator
+or multiplier use its upper charge from
+the scalar calculation, with a contraction
+for the exact remaining factor.
+
+\section{Low factors and a single ratio}
+
+The inverse $K_i=(\one+B_i)^{-1}$ has the
+same type of estimate~\eqref{eq:atom} for
+$K_i-\one$, with decreased constants.
+Use the geometric series in $-B_i$ and
+a unary power, adding degrees. Its extra
+factor $2^{j+1}$ for power $j\ge1$ is paid
+by the minimum degree per occurrence. We
+use this identity for the proof even
+though $K_i$ may have no exact short block.
+
+Let $g=\lceil A_0 h\rceil$ with sufficiently
+large fixed $A_0$. Define $L_i$ by keeping
+identity and degrees strictly below $g$ in
+$K_i$. Let $R_i$ equal either $L_i$ or
+$K_i$ in an arbitrary fixed choice of the
+positions. Write products in inverse order
+from left to right,
+\[
+        L_*=L_1\cdots L_N,\qquad
+        R_*=R_1\cdots R_N,\qquad
+              H=L_*^{-1}R_* .
+\]
+Spectator gates may be omitted consistently
+from both lists. These definitions include
+subsets used while passing from a low
+product to the whole list. All $L_i$ are
+invertible since their deviations are
+small. Only $r\log r\le C g$ can have
+$L_i\ne\one$.
+
+\begin{lemma}[High-degree changes]\label{lem:ratio}
+On a chart with $N\le E^4$ positions,
+both $H-\one$ and $H^{-1}-\one$ have
+selected series with nonempty degree
+at least $g$ and multiplier bounded by
+\begin{equation}\label{eq:high}
+               E^{-100} e^{-c_1 d}
+\end{equation}
+at total degree $d$, with a fixed $c_1>0$.
+The power $100$ can be increased in
+advance. Through $d\le C E$ their programs
+and the supports of selected words consist
+of at most $d\poly(h)$ records or sites,
+with $\poly(h)$ parallel processing rounds.
+The unitary symbols here are on a fixed
+number of spins. They do not contain the
+large unitaries from $G_0$.
+\end{lemma}
+\begin{proof}
+Put $L_{>i}=L_{i+1}\cdots L_N$. Cancellation
+gives the exact identity
+\begin{equation}\label{eq:telescope}
+          H=\prod_{i=1}^N
+        \left[\one+L_{>i}^{-1}L_i^{-1}
+                       (R_i-L_i)L_{>i}\right]
+\end{equation}
+in increasing $i$. For every nonzero
+insertion the difference has degrees at
+least $g$. For a large position with
+$r\log r>Cg$ all subsequent $L$ factors
+are identity by the inverse order, taking
+$C$ sufficiently large. Otherwise the
+conjugation can be restricted to the
+cone of the low suffix. Its radius is
+$O(g)$ and its factor count is $\poly(h)$
+by the geometric lengths. When choosing
+the spatially restricted positions use
+the full gate supports, independent of
+the internal word selections.
+
+Expand the low factors on this cone by
+their finite lists, and $L_i^{-1}$ and
+the needed inverses of low factors by
+geometric powers of the low deviations.
+All their nonempty choices have minimum
+degree at least $c x\log x\gg\log h$.
+Within the cone choose just the nonempty
+positions by a unary count and addresses
+of cost $\poly(h)$ each, enforcing their
+order. The unary power and these address
+costs are absorbed while retaining a
+fixed degree exponent. There is no bit
+cost per empty position. For the inverse
+of~\eqref{eq:telescope} take the reverse
+order and the geometric expansion for
+the inverse of each bracket, with its
+own unary count. Charge a global address
+of cost at most $C E^4$ for each selected
+bracket, in inherited order. Even after
+all such costs, the minimum degree $g$
+of a bracket permits~\eqref{eq:high} by
+choosing $A_0$ large. The estimates also
+prove absolute convergence. They handle
+strict subsets by giving omitted choices
+multiplier zero.
+
+The low cone and its list need only
+$\poly(h)$ records for an occupied position.
+All powers and sublists can be expressed by
+length fields, using separate bit streams
+and prefix ranks as in~\cite{AT}, Section 3.
+There are only a fixed number of additional
+types of ordered lists here. The thermal
+programs inside the lists use the counts
+of Section 1.1. Hence through degree $d$
+all words still have at most $d\poly(h)$
+elementary letters and touched sites and
+the same type of numerical data. In
+particular the inverse in the low cone
+is expanded only through the selected
+degree, even when the target error is
+much smaller than the accuracy of a
+single low truncation.
+\end{proof}
+
+\section{A projection in the perturbed product basis}
+
+Let $\mathcal V=R_*^{-1} G_0\Ran P$, for a
+specified product of letter conditions $P$,
+with the unspecified input letters free. In
+the initial frame write $G_0=U_0 B_0$ with
+the unitaries grouped on the left. Thus in
+this frame the target subspace is
+\begin{equation}\label{eq:orders}
+         (U_0^\dagg H U_0)^{-1} T^{-1}\Ran P,
+                \qquad T=B_0^{-1} U_0^\dagg L_* U_0 .
+\end{equation}
+For a prefix containing only some low factors,
+take just those factors in $L_*,R_*$, without
+a high change. Likewise allow initial
+subcircuits with the stated layer bounds.
+We consider a fixed sublist of constraints,
+so no masks from a hierarchy of coherent
+tests are needed at this point.
+
+\begin{lemma}\label{lem:low}
+The low product $T$ in~\eqref{eq:orders}
+satisfies the input to the register-efficient
+triangular reduction of~\cite{CT}, Section 2.
+For a new unitary frame $W$ with its additional
+live letters, this gives rows
+\[
+            r_i=Q_i+Y_i,\qquad
+                 \text{block scale of }Y_i
+                                \ \le Y^{-200}.
+\]
+Here $Q_i$ are the violations of specified
+product letters, including live work.
+The joint kernel is exactly the image of
+$T^{-1}\Ran P$ with blank work under $W^\dagg$.
+Each row or conjugation cone at one position
+has at most $S$ symbols, with at most $C x^2$
+spins in any one arbitrary unitary of its
+library. The number of live data spins per
+site is bounded by a constant.
+\end{lemma}
+\begin{proof}
+All nontrivial $L_i$ use only degrees below
+$g=O(x^8)$, in patches of polynomial radius
+in $x$. Their deviations have finite blocks
+at scale $e^{-c x\log x}$ by the choice
+weights in Section 2. The discrete calculations
+and controls of those lists can even use
+a polynomial in $x$ time scan of all possible
+local addresses and the polynomial-size
+tables. No table depends on the amplitudes
+of a superposition. Testing the total
+degree before the return gives an exact
+block of the low polynomial.
+The physical input $B_0^{-1}$ has weak
+factors with the same scale bound,
+accessible as arbitrary local matrix
+completions. The conjugations by $U_0$
+only add polynomially many symbols per
+block with the indicated maximal size.
+After recoloring where necessary there
+are $\poly(x)$ layers and supports. This
+gives precisely the low hypothesis of
+\cite{CT}, since $\log Y\asymp x^8$.
+Use the coefficient extraction and box
+allocation there, which implement the
+construction of~\cite{LT}. The last
+polynomial truncation in the rows is a
+left multiplication by an invertible
+matrix and preserves the kernel exactly.
+\end{proof}
+
+Write $P_0=\prod_i(\one-Q_i)$ on the
+enlarged space. In a fixed geometric
+order take
+\[
+   A_*=\prod_i\left(\one-\frac{r_i^\dagg r_i}
+                                    {(1+Y^{-200})^2}\right),
+ \qquad H'=W^\dagg(U_0^\dagg H U_0\otimes\one)W .
+\]
+All identities here extend the indicated
+operator by identity on the other registers.
+Let $\widehat\Pi$ project onto
+$(H')^{-1}\Ker(\one-A_*^\dagg A_*)$.
+The kernel is the intersection of the row
+kernels by positivity of each contraction,
+as in~\cite{AT}, Eq.~(5). Thus this is
+precisely the desired enlarged projection
+in the new coordinates. Put
+\begin{align}
+      S_0&=\one-\alpha^{-2}(H')^\dagg
+                    (\one-A_*^\dagg A_*)H',
+                \qquad \alpha=1+E^{-80},\nonumber\\
+        Z&=S_0-P_0,\qquad
+      D=S_0-S_0^2=Z-P_0 Z-ZP_0-Z^2 .                    \label{eq:Z}
+\end{align}
+For sufficiently large $E$, $\|H'\|\le\alpha$
+by Lemma~\ref{lem:ratio}. In particular $S_0$
+is a positive contraction. The eigenspace
+at one has projection $\widehat\Pi$ of
+the same rank as $P_0$. A telescope, using
+the $O(Y^2)$ row count and~\eqref{eq:high},
+gives $\|Z\|\le E^{-50}$ after taking
+$Y\ge E^{1/3}$. Thus all eigenvalues
+off $\widehat\Pi$ are at most $E^{-50}$
+by the min-max principle.
+
+\begin{proposition}[One projector series]\label{prop:phase}
+For $1\le M\le C E$ there is a finite
+approximation to $\widehat\Pi$ in operator
+norm with error at most $C'e^{-\eta M}$,
+with a scale bounded by a numerical constant.
+Its selected words use at most $S M$ local
+symbols and interval tests. The weighted
+selection has a fixed positive degree
+exponent. When $M\le Y S$, the phase
+$\one+(z-1)\Pi_{\mathcal V}$, $|z|=1$,
+can be implemented in nearest-neighbor
+depth $O(Y)$ and area $O(Y^2)$ on clean
+work with return, to error $C'e^{-\eta' M}$
+on this input. The constants are uniform
+once the lower cutoff on $x$ is sufficiently
+large.
+\end{proposition}
+\begin{proof}
+Set $b(v)=(1-\sqrt{1-4v})/2$ at the
+branch with $b(0)=0$. By scalar spectral
+calculus,
+\begin{equation}\label{eq:exact}
+                     \widehat\Pi=S_0-b(D).
+\end{equation}
+Indeed $b(t-t^2)=t$ for $0\le t\le1/2$
+and it is zero at $t=1$. This formula for
+a single phase differs from a repeated
+test where truncation must preserve the
+kernel exactly.
+
+In $A_*$ write each factor as $\one-Q_i$
+plus a deviation. As in~\cite{AT}, Eq.~(7),
+that deviation has a block at scale
+$6Y^{-200}$. Charge it degree $\lceil h\rceil$.
+For $H'$ use identity and the series
+of Lemma~\ref{lem:ratio}. Each unitary
+symbol of its word can be individually
+conjugated by the fixed frames, retaining
+their full action on the live data.
+The work to apply a restricted cone uses
+at most $S$ symbols by Lemma~\ref{lem:low}.
+All terms in $Z$ have a nonempty change,
+except for $(1-\alpha^{-2})(\one-P_0)$,
+which we charge degree $\lceil h\rceil$
+as well.
+
+Expand $b(D)$ directly in powers of~\eqref{eq:Z}.
+The coefficients have magnitude at most $C^k$
+at power $k$ by analyticity on $|v|\le1/8$.
+Choose $k$ by a unary code and expand the
+four summands within each copy. Select
+only occupied row positions with addresses
+in the chart and their unary counts. Between
+these positions keep the corresponding
+intervals of the original letter tests.
+There is an insertion per power, and a
+bounded number of products per occurrence
+of $Z$. Thus for $j$ insertions the extra
+cost is at most $C^j E^{5j}$, including
+addresses and rounding. Each low or
+scalar insertion pays at most $C E^{-60}$,
+and each high contribution has the bound
+\eqref{eq:high}. Reducing the rate gives a
+multiplier at most $e^{-4\eta d}$ at total
+degree $d$ with fixed $\eta>0$. The same
+holds for $Z$ alone. The only remaining
+term is the product test $P_0$ at unit
+scale. Dropping all terms of degree above
+$M$ therefore costs at most $C'e^{-4\eta M}$
+in operator norm.
+
+For implementation use~\cite{CT}, Section 3,
+at budget $M\le Y S$ and charge an additional
+$e^{\eta d}$ to the selected word to pay for
+its wire cuts. This use does not have a
+factor of $S$ in the duration. Indeed the
+program length and number of sparse records
+are bounded by $Y S^{C'}$, and the two-index
+table has at most $Y^2 S^{C'}$ entries.
+The geometric data, positions, length fields
+and degree tests are computed at the center.
+The lists for the rows, their word intervals
+and the frame restrictions are available
+in the bounded number of final exchanges
+described in~\cite{CT}. All circuits and
+their work fit there since $S=Y^{o(1)}$.
+If the chart has sublists of positions,
+pad their omission by a zero selection
+on the appropriate address. In the low
+cone of~\eqref{eq:telescope} a list of
+$O(\poly(h))$ such addresses is enough
+for each occupied position. This can
+either be tabulated locally or requested
+in advance of the symbol lookups. We use
+only boundedly many exchanges of this
+kind. In particular, repeated uses of
+a row block with private work can take
+place inside separately computed pieces.
+
+For a phase include the identity and the
+scalar $z-1$ in the selection at constant
+total scale. Conjugate by the low frames
+and select the appended word, obtaining
+the desired physical phase to the stated
+accuracy as a matrix element. The unitary
+passes through $W,U_0$ cost $Y^{o(1)}$
+depth by~\cite{CT}, Section 2. Convert this
+constant-scale approximation to an actual
+unitary on clean input by the padded
+two-reflection rotation of~\cite{AT,DI}.
+Explicitly increase the scale to
+$\csc(\pi/(4j+2))$ for a fixed integer $j$,
+and use $2j+1$ block calls or inverse calls.
+The accepted singular angles then have
+distance $O(e^{-c M})$ from $\pi/2$ since
+all unscaled singular values are within
+$O(e^{-c M})$ of one. Both the polar error
+and the complementary amplitude are within
+that bound. Reflections on the work use
+a mesh tree, costing $O(Y)$ depth.
+\end{proof}
+
+\section{A contraction for the shorter product}
+
+In a global calculation where there is no
+high change, one needs exact acceptance
+even for a test repeated many times.
+If $H=\one$, use $\alpha=1$,
+$S_0=A_*^\dagg A_*$ and $F$ the failed
+return of the scale-one block for $A_*$.
+Then $F^\dagg F=\one-S_0$. Replace~\eqref{eq:exact}
+by the identity of~\cite{AT},
+\[
+       \widehat\Pi=S_0-(\one-S_0) f(D)(\one-S_0),
+            \qquad f(v)=\frac{b(v)}{(1-b(v))^2}.
+\]
+The same coefficient bound and sparse
+selection apply to $f$. Its truncation
+has a scale-one block from the small
+terms. Applying it only in the failure
+space, as in~\cite{AT}, Section 4, gives
+a scale-one contraction fixing the desired
+kernel on both sides, with complementary
+norm at most $e^{-c M}$ for sufficiently
+large $M\le Y S$ and $M\le C E$.
+The full low row pass with shared work
+takes $Y^{o(1)}$ depth. With its conjugations
+and final zero selection the contraction
+costs $O(Y)$ depth and $O(Y^2)$ area.
+In particular one can take $M$ proportional
+to $Y\log x$. This assertion will only be
+needed for the product of the $L_i$ and
+the initial layers. It has no high passes
+requiring an exact finite implementation
+of a long thermal ratio.
+
+\key{Scope of this alternative.}
+The series in~\eqref{eq:exact} uses no
+recursive calls to previous kernel tests.
+The frame work and the allowed exchanges
+remain important. We use the finite
+time-rectangle, event and scalar estimates
+of the earlier thermal series, along with
+the discrete decoding of those records.
+The proof does not use the common
+regular schedule in Sections 12--17
+of~\cite{U}. The companion geometric
+argument specifies how to supply the clean
+work on the original spins.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{SI} Companion manuscript, \emph{Iterating the
+physical circuit at increasing lengths} (2026).
+\bibitem{C} Companion manuscript, \emph{Uniform temperature
+scales in geometric thermal comparison} (2026).
+\bibitem{U} Project manuscript, \emph{Logarithmic elementary
+depth for two-dimensional Gibbs states} (19 December 2026).
+\bibitem{L} Companion manuscript, \emph{Temperature accounting
+for the logarithmic-depth argument} (2026).
+\bibitem{CT} Companion manuscript, \emph{A large kernel
+test with bounded work per site} (2026).
+\bibitem{SC} Companion manuscript, \emph{Parallel evaluation
+of sparse ordered circuits} (2026).
+\bibitem{LT} Companion manuscript, \emph{Local triangular
+reduction of a weak circuit} (2026).
+\bibitem{AT} Companion manuscript, \emph{An exact kernel
+test with exponential rejection} (2026).
+\bibitem{DI} Companion manuscript, \emph{Two finite circuit
+estimates for a single-exponential depth bound} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,150 @@
+\section{Finishing the normalized preparation}
+We use the following elementary identity. If
+$v$ is a unit vector and $Q$ an orthogonal
+projection with $c=\|Qv\|\ge1/2$, choose
+\[
+     \Rea z=1-\frac{1}{2c^2},\quad |z|=1,
+         \qquad w=1-\frac1{1+(z-1)c^2}.
+\]
+Then $|w|=1$ and with
+$R_P(u)=\one+(u-1)P$,
+\begin{equation}\label{eq:amplify}
+               R_{|v\rangle\langle v|}(w)R_Q(z)v
+                                                   =(z-1)Qv .
+\end{equation}
+This follows by expanding the left side.
+The right side is the normalized projected ray
+up to phase. The identity needs the actual
+overlap, which can be chosen nonuniformly.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+First obtain a unitary $V$ on the actual
+lattice with $|\langle g|V|0\rangle|\ge1/2$.
+For this preliminary accuracy use the large-lattice
+box method at an auxiliary accuracy parameter
+$E_0=\lfloor L^{1/2}\rfloor$. We explain why
+the target branch in this use is the one
+specified in~\eqref{eq:branch}.
+The selected circuit through $t_*$ is kept
+unchanged. Its last length is $O(\log L)$,
+hence $O(\log E_0)$ and much smaller than
+$E_0$. The parent and the subset estimates
+of~\cite{dyadic, strong} apply to it directly.
+No new choice of the thermal comparison is
+required. Use boxes of side $O(E_0)$.
+The local short contraction and
+$O(E_0/t_*)$ repetitions approximate the
+kernel phase at any fixed exponential rate
+in $E_0$. The preliminary local continuation
+needs only polynomial cost in $\log E_0$
+because the short lengths are bounded by
+that scale. The bounded layers to encode
+the base and the fixed number of lists
+are unchanged. Work can be borrowed beside
+each box by Section 6 of~\cite{dyadic}.
+The number of boxes is polynomial in $L$,
+so the errors in the local two-phase updates
+sum to $o(1)$. This gives the stated $V$
+in depth $O(L)$, including the preceding
+physical work argument. It uses the actual
+short branch and does not require the
+target Hamiltonian to have a gap.
+
+Apply~\eqref{eq:amplify} to $v=V|0\rangle$
+and $Q=|g\rangle\langle g|$. Use
+Proposition~\ref{prop:gphase} for the latter
+phase and conjugate the product-state phase
+by $V$ for the phase about $v$. Each
+state-specific approximation is required
+on at most a fixed number of ideal vectors.
+Their errors telescope under the actual
+unitaries. This prepares the short vector
+to any prescribed exponential rate in $E$,
+up to phase, in depth $O_\zeta(E)$.
+
+Next use $U$ of Proposition~\ref{prop:wordblock}.
+Take $v=Ug$ and $Q=Z_A$.
+Since $\|X-\one\|=o(1)$ in the expansion,
+we have $\|Z_A U g\|>1/2$ for large $L$.
+The selected component, after normalization,
+differs from the ray of $Xg$ by at most
+$C e^{-aE}$. Implement~\eqref{eq:amplify}
+using the phase on $Z_A$ in
+Section~\ref{sec:transfer} and the phase
+about $g$ conjugated by $U$. The angles
+may refer to the exact unitary $U$ and
+the ideal $g$, with the incoming preparation
+error added using unitarity. The replacement
+of $V$ and $U$ by their conjugating circuits
+never requires a separate index register.
+No actual postselection occurs.
+
+We have prepared every short-branch label
+followed by its full correction in
+\eqref{eq:branch} to the required accuracy.
+Use the earlier positive weights adjusted
+by the ideal final norms, and the relative
+time-cutoff estimate of Section~\ref{sec:split}.
+All new errors can be chosen smaller than
+$\eps/4$ in total. Convexity of trace distance
+proves~\eqref{eq:goal}.
+\end{proof}
+
+\newpage
+\section*{Error and resource checks}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}p{.34\linewidth}p{.26\linewidth}p{.32\linewidth}@{}}
+\toprule
+Operation & Number of uses & Depth per use\\
+\midrule
+Compressed word and guard transfer
+  & $O_\zeta(1+E/L)$ & $O_\zeta(L)$\\
+A full outside-region test
+  & $O_\zeta(1+E/L)$ & $O_\zeta(L)$\\
+Global decoding and reversal
+  & bounded & $\sqrt E\,D^{O(1)}+O(L)$\\
+One spatial change of a data window
+  & $O_\zeta(1+E/L)$ & $O_\zeta(L)$\\
+An angular table window
+  & $O_\zeta(1+E/L)$ & $O_\zeta(L)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The overlap calculation is needed only at
+scale $e^{-cL}$ for a \emph{single} pair of
+outside-region tests. The global error uses
+a power of the two contractions. The error
+of preserving the desired ray in each pair
+is much smaller, since the short blocks fix
+their kernels exactly and the work projections
+are almost certain on that ray. The later
+program swaps use sparsity only at the ends
+of spatial updates.
+
+The supplementary script \texttt{banks.py}
+checks the rectangular all-zero control with
+arbitrary temporary letters for four alphabet
+sizes. It enumerates small guard transfers,
+compares products of overlapping kernel
+projections, checks a program swap with a
+reference, and compares the dressed subsequences
+and incrementally updated words against
+direct matrix products. These are finite
+identity checks. The asymptotic selection,
+locality and space bounds need separate
+review.
+
+\key{Range left by this argument.}
+Two strict inequalities in the estimates
+use the power gap between $E$ and $L^2$.
+The number of sites in the support bound
+for an individual programmed word is
+$E D^{O(1)}$, which is smaller than the
+witness count for an unsuccessful compression.
+Also the discrete decoding data of this size
+fit in one physical working region. Neither
+inequality is automatic at $E$ proportional
+to $L^2$. An arbitrarily small fixed $\zeta$
+does not justify setting it to zero.

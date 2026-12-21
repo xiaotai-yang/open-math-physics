@@ -1,0 +1,500 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={A local change of circuits with retained classical labels}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Retaining local mixing}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\qp}{\mathcal{S}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ker}{\operatorname{ker}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}A local change of circuits with\\[4pt]retained classical labels\par}
+\medskip
+\noindent
+A Gram comparison permits a local change of a purified
+input. For a second overlapping change one also needs a
+supply of mixed inputs. We keep a classical label for
+each purification. Its distribution can still be varied
+to span every operator on the original spin, although
+the enlarged local state may have a kernel. A positive
+reweighting argument preserves this property through
+a bounded number of changes.
+
+\section{Local registers and the claim}
+
+Write $\mathcal A_M(Y)=MYM^\dagg$ for an invertible
+matrix $M$. We use the geometry of~\cite{ST}, a square
+with a core $D$, a larger interior $I$ and open inputs
+$O$. The parameters $X$ and $q$ are as there. Each
+physical site $i$ may also carry a register $R_i$
+which is untouched by the given $G,G_-$. The input
+state on a site is $\sigma_i$ on the spin with $R_i$.
+Here is the invariant we use, with $K\ge1$.
+There is a complex-linear Hermiticity-preserving lifting
+$\Gamma_i$ from spin matrices to matrices supported on
+$\supp\sigma_i$ such that
+\begin{align}
+    \tr_{R_i}\Gamma_i(M)&= M,\qquad
+                 \Gamma_i(\tau_i)=\sigma_i,\qquad
+                 \tau_i=\tr_{R_i}\sigma_i,\nonumber\\
+   \|\sigma_i^{-1/2}\Gamma_i(M)\sigma_i^{-1/2}\|
+                                  &\le e^K\|M\| .          \label{eq:lift}
+\end{align}
+Inverses in~\eqref{eq:lift} act just on the support.
+Positivity is imposed on a neighborhood of $\tau_i$
+by this bound. We do not ask for a positive right
+inverse to partial trace on every density. Initially
+one may take the identity lifting at a spin with
+$\sigma_i\succeq e^{-K}\one$.
+
+\begin{theorem}[Local replacement]\label{thm:replace}
+Suppose $G,G_-$ satisfy~\cite{ST}, Theorem 1,
+with the stated hypotheses on the gates.
+Assume~\eqref{eq:lift} throughout $I$ with
+$K\le X^{1/10}$. For all sufficiently large $X$
+there is an identity of maps on the open input
+\begin{align}
+ \mathcal A_G\big(\sigma_I\otimes Y\big)
+   &=\sum_a c_a\ \tr_{\mathrm{new}}\,
+         \mathcal A_{B U}\!
+            \left(\mathcal A_{G_-}
+                       (\sigma'_I(a)\otimes Y)\right),
+                         \qquad \sigma_I=\bigotimes_{i\in I}\sigma_i ,
+                                                   \label{eq:main}\\
+        c_a&\ge0,\qquad
+        \sigma'_I(a)=\bigotimes_{i\in I}\sigma'_i(a_i),
+           \qquad \|B-\one\|\le e^{-c X\log X}.            \label{eq:cost}
+\end{align}
+Here $Y$ is arbitrary, including additional reference
+systems on which all operations are identity.
+The unitary $U$ and the invertible $B$ act inside
+the given square on the enlarged data. The trace
+removes only registers newly introduced in this
+identity. With only small gates one may take $B=\one$.
+For each $a_i$ the new site satisfies~\eqref{eq:lift}
+with $K$ replaced by $K+C_q\log X$. If the original
+enlarged site dimension was $d_i$, the new one
+is at most $q^2d_i^2$. The unnormalized scalar
+weights in~\eqref{eq:main} are allowed to depend
+on the fixed input data but not on $Y$.
+\end{theorem}
+
+Every label in the sum describes a new \emph{product}
+input. Merely producing an arbitrary ensemble of
+entangled purifications at this step would not
+give this invariant. The new controlled operations
+will distinguish separate local register values
+within one such product state.
+
+\section{A basis of nearby densities}
+
+Set $d_0=q^2$. Fix traceless Hermitians
+$H_z$ indexed by $z\in\mathbb Z/d_0\mathbb Z$
+with norm at most one, mean zero and affinely
+independent in the real space of traceless
+Hermitians. A scaled simplex has these properties.
+Use
+\[
+     s=X^{-30}e^{-K},\quad
+     \tau_i(z)=\tau_i+s H_z,\qquad
+     \sigma_i(z)=\Gamma_i(\tau_i(z)).
+\]
+These are densities. Indeed the second family
+lies between $(1-X^{-30})\sigma_i$ and
+$(1+X^{-30})\sigma_i$, and its partial trace is
+the first. The trace is one by~\eqref{eq:lift}.
+Their means are the original inputs. The first
+family obeys~\cite{ST}, Eq.~(2), since $q$ is
+fixed. It is a complex basis of all one-spin
+matrices. Write its dual coordinates as
+\[
+                   M=\sum_z l_{i,z}(M)\tau_i(z).
+\]
+Then $\sum_z l_{i,z}(M)=\tr M$ and
+\begin{equation}\label{eq:dual}
+        \max_z |l_{i,z}(M)|\le C_q s^{-1}\|M\|.
+\end{equation}
+To see this, subtract $(\tr M)\tau_i$ first
+and use the fixed simplex on the traceless
+part with sum of coefficients zero. For a set
+$S$ of sites let $l_{S,z_S}$ denote the tensor
+product of these functionals, and use
+$\Gamma_S=\bigotimes_{i\in S}\Gamma_i$.
+Expanding in matrix units gives
+\begin{align}
+ |l_{S,z_S}(M)|&\le (C'_q/s)^{|S|}\|M\|,\nonumber\\
+ \left\|\sigma_S(z_S)^{-1/2}\Gamma_S(M)
+              \sigma_S(z_S)^{-1/2}\right\|
+                  &\le (C'_q e^K)^{|S|}\|M\| .             \label{eq:many}
+\end{align}
+There are only $q^{2|S|}$ matrix units on
+the \emph{original} input. In the second estimate
+use the relative bound and order comparison at
+each site. These constants are independent of
+the dimensions of $R_i$.
+
+\section{Local densities realizing the transported terms}
+
+With $z=(z_i)_{i\in I}$ let $\sigma(z)=
+\bigotimes_i\sigma_i(z_i)$, and use $\tau(z)$
+for its physical marginal. Use the outcome
+of~\cite{ST}, Theorem 1, for these physical
+densities and define
+\begin{equation}\label{eq:Xi}
+      \Xi(z)=\sigma(z)+
+          \sum_\alpha \Gamma_{S_\alpha}(V_\alpha(z))
+                    \otimes \sigma_{I\setminus S_\alpha}(z).
+\end{equation}
+Here and below the sites in a product are
+always restored to their indicated positions.
+The correction with empty support is a scalar
+times $\sigma(z)$. The real-operator estimate
+in~\eqref{eq:many} and the penalty in~\cite{ST}
+give
+\[
+       (1-X^{-10})\sigma(z)
+                \preceq\Xi(z)\preceq(1+X^{-10})\sigma(z)
+\]
+since $\log C'_q+K\le X^{1/8}$ for large $X$.
+These are positive matrices with the appropriate
+support. They need not be normalized. Tracing
+$R_I$ gives exactly the interior matrices
+of~\cite{ST}. In particular the Gram estimate
+on the open input holds unchanged.
+
+We need an exact identity of positive sums
+\begin{equation}\label{eq:average}
+                    \av_z f(z)\Xi(z)=\sigma_I ,
+\end{equation}
+where the mean here uses the uniform product
+measure. A density $f$ which is close to one
+in sup norm alone would not suffice for the
+later step. We use the scalar version of the
+Fourier norm from~\cite{ST},
+\[
+             \|f\|_{\rm f}=\sum_\chi
+                          2^{|\supp\chi|}|\widehat f(\chi)|.
+\]
+
+\begin{lemma}[Positive reweighting]\label{lem:weights}
+Equation~\eqref{eq:average} holds with a real
+function satisfying $\|f-1\|_{\rm f}\le 2 X^{-10}$.
+Moreover $f(z)$ times the uniform product measure
+is a positive combination of product measures,
+each one-site probability at least $1/(2d_0)$.
+\end{lemma}
+\begin{proof}
+Let $\mathcal D f=\av_z f(z)\sigma(z)$.
+For a summand with support $S=S_\alpha$ put
+\begin{equation}\label{eq:B}
+   (B_\alpha f)(y)=\sum_{z_S}
+            f(z_S,y_{I\setminus S})
+        \ l_{S,y_S}\!\left(V_\alpha(z_S,y_{I\setminus S})\right).
+\end{equation}
+The sum inside this formula is unnormalized.
+The identity
+$\Gamma_S(V)=\sum_{y_S}l_{S,y_S}(V)\sigma_S(y_S)$
+gives
+\[
+          \av_z f(z)\Xi(z)=
+              \mathcal D\left(\one+\sum_\alpha B_\alpha\right)f .
+\]
+All functions of $z$ are retained in~\eqref{eq:B}.
+In particular the operator in a local correction
+can depend on distant labels.
+
+To estimate the norm in~\eqref{eq:B}, expand
+$f$ and $V_\alpha$ in characters. At the sites
+off $S$ their product uses at most the product
+of the two weights in the norm. For given
+characters on $S$ the sum costs at most
+$d_0^{|S|}$ times the bound for the tensor
+functional in~\eqref{eq:many}. To expand
+back on $y_S$ costs at most $(2d_0)^{|S|}$
+times the maximum there. It follows that
+\[
+      \|B_\alpha f\|_{\rm f}
+        \le (C''_q/s)^{|S_\alpha|}
+                  \|V_\alpha\|_{\rm f}\|f\|_{\rm f}.
+\]
+Since $\log(C''_q/s)\le X^{1/8}$, the sum of
+the operator norms is at most $X^{-10}$.
+Use $f=(\one+\sum B_\alpha)^{-1}1$. This
+gives the claimed estimate by the convergent
+Neumann series. The data preserve reality
+because the $V_\alpha$ are Hermitian and
+the basis is Hermitian.
+
+Finally let $\mathcal P$ on functions be the
+product over sites of the mean with probability
+$1/2$ and identity with probability $1/2$.
+Its eigenvalues on characters are
+$2^{-|\supp\chi|}$. Hence
+$\|\mathcal P^{-1}f-1\|_\infty\le 2X^{-10}$.
+Writing $g=\mathcal P^{-1}f$ gives exactly
+\begin{equation}\label{eq:prod}
+    d_0^{-|I|} f(z)=
+        \sum_a d_0^{-|I|}g(a)\prod_{i\in I}
+                    \left(\tfrac12\one_{\{z_i=a_i\}}
+                                     +\tfrac{1}{2d_0}\right),
+\end{equation}
+which proves the assertion.
+\end{proof}
+
+\section{The controlled local change}
+
+\begin{proof}[Proof of Theorem~\ref{thm:replace}]
+For fixed $z_i$ use a purification $|s_i(z_i)\rangle$
+of $\sigma_i(z_i)$ on the site with an additional
+copy of its entire local space. Set
+\[
+     |s(z)\rangle=\bigotimes_i |s_i(z_i)\rangle .
+\]
+Take a purification $|t(z)\rangle$ of the
+possibly unnormalized $\Xi(z)$ using the same copy
+registers. It need not be a product. Suppressing
+the identities on all registers other than the
+physical spins, form columns on the open input
+\[
+    L_z x=G_-(|s(z)\rangle\otimes x),\qquad
+    M_z x=G(|t(z)\rangle\otimes x).
+\]
+Then $L_z^\dagg L_z=E_I^z(F_-)$ and
+$M_z^\dagg M_z=\tr_I[\Omega(z)F]$ in
+\cite{ST}. These are within $e^{-c X\log X}$
+of each other and both lie between
+$\one/2$ and $2\one$. The estimates concern
+the entire open Hilbert space, with no
+condition on the incoming state.
+
+Write $L_z=V_z A_z$ and $M_z=W_z C_z$
+for their rectangular polars. Choose a unitary
+$U_z$ with $U_z V_z=W_z$, completing the
+isometries on orthogonal complements, and let
+\begin{equation}\label{eq:polar}
+      B_z=\one+W_z(C_z A_z^{-1}-\one) W_z^\dagg .
+\end{equation}
+Then $M_z=B_z U_z L_z$ exactly.
+To bound the difference of the positive parts,
+solve
+$C_z(C_z-A_z)+(C_z-A_z)A_z=C_z^2-A_z^2$
+by integration between $e^{-tC_z}$ and
+$e^{-tA_z}$ for $t\ge0$. Both decay at rate
+at least $1/\sqrt2$, giving a constant norm
+loss. Thus $\|B_z-\one\|\le e^{-c' X\log X}$
+for a fixed smaller rate. The formula also
+gives $B_z=\one$ in the exact case. All
+operators here are local to the chosen square.
+
+Keep one orthogonal label register $|z_i\rangle$
+at each site. Define
+\begin{align}
+       P_{i,z_i}&=
+      |s_i(z_i)\rangle\langle s_i(z_i)|
+                          \otimes |z_i\rangle\langle z_i|,\nonumber\\
+       p_i(z_i|a_i)&=\tfrac12\one_{\{z_i=a_i\}}
+                                         +\tfrac1{2d_0},\nonumber\\
+       \sigma'_i(a_i)&=\sum_{z_i}p_i(z_i|a_i) P_{i,z_i}.
+                                                        \label{eq:site}
+\end{align}
+Use $U_z$ and $B_z$ controlled on the label word,
+leaving the labels unchanged. These direct sums
+are $U,B$ of the theorem. With $c_a=d_0^{-|I|}g(a)$,
+equation~\eqref{eq:prod} gives exactly the desired
+weights of $L_z$ before the controlled actions.
+Afterward the columns are $M_z$. Tracing the
+new copies and labels and using~\eqref{eq:average}
+gives~\eqref{eq:main}. This is an identity of
+linear maps, since $M_z=B_z U_z L_z$ holds on all
+inputs and the density on the interior in the
+output formula enters linearly.
+
+For the next application the physical marginal
+of $P_{i,z}$ is $\tau_i(z)$ on the original
+spin. Use the new lifting
+\[
+                    \Gamma'_i(M)=\sum_z l_{i,z}(M)P_{i,z}.
+\]
+It has the prescribed partial trace, and it
+returns $\sigma'_i(a_i)$ on the marginal of
+that state by uniqueness of basis coordinates.
+The orthogonal projections $P_{i,z}$ have
+orthogonal labels. In their span the relative
+norm is at most
+$\max_z |l_{i,z}(M)|/p_i(z|a_i)$, bounded by
+$2d_0 C_q s^{-1}\|M\|$. This proves
+\eqref{eq:lift} with the allowed increase
+in $K$. Formula~\eqref{eq:site} also gives
+the dimension bound. All new registers
+can be assigned to the original sites.
+\end{proof}
+
+This step explains why keeping a purification
+alone would be insufficient. Its support would
+be one-dimensional and the last lifting could
+not span the one-spin matrix space. Keeping the
+label without forcing a product decomposition
+of its law would leave an uncontrolled input
+on the next square. Both properties are used
+in~\eqref{eq:site}.
+
+\section{Removing the gates in a bounded number of rounds}
+
+We give a version for the full lattice. Let
+$G_{\rm all}$ be a circuit with the radius,
+smallness and geometric sum hypotheses of
+\cite{ST} globally. The gate count $X^4$
+is only required in any square of side a
+sufficiently large fixed multiple of $X$.
+Assume the large lattice is tiled by squares
+or rectangles with sides in $[X,2X]$ and
+has room for these fixed enlargements.
+Partial tiles in a nonperiodic chart are
+allowed. Rectangles in place of squares
+in~\cite{ST} have the same radial proof using
+distance to the rectangle. Suppose the input
+is $\bigotimes\sigma_i$ with~\eqref{eq:lift}
+and $K\le X^{1/11}$.
+
+\begin{corollary}[A preparation on enlarged sites]\label{cor:all}
+The normalized output of
+$\mathcal A_{G_{\rm all}}$ on this product is
+a positive mixture of reduced states of
+normalized pure vectors as follows. Each
+enlarged site has a bounded number of spins
+for fixed initial local dimension and geometric
+constants. Each vector starts on a product
+over sites. It uses a bounded number of unitary
+layers and a bounded number of invertible
+layers with gates within $e^{-c X\log X}$
+of identity, all of diameter $O(X)$. In
+the absence of large gates the pure circuits
+on the enlarged sites can be taken unitary
+throughout.
+\end{corollary}
+
+\begin{proof}
+Assign each original gate to the rectangle
+of its center. Choose a bounded coloring so
+that sufficiently large fixed enlargements
+of the rectangles of a color are disjoint.
+Remove all gates of one color from the
+preparation list, using Theorem~\ref{thm:replace}
+at each of its rectangles. We justify this
+assertion when gates of other colors have
+arbitrary support overlaps with those removed.
+
+Take the interior to contain the $X$-neighborhood
+of the rectangle. Starting from it, follow
+all forward supports through the two lists
+with and without the designated gates. One
+can use a common padded list, with the
+omitted gates replaced by identities on
+their old supports. Include the removed
+gates even if their chosen centers were
+only in their enclosing boxes, enlarging
+the initial set by the maximum gate radius
+if necessary. Equivalently one may choose
+the gate centers in their supports. The
+total forward radius is $O(X)$. Moving
+unselected factors to the input side by
+disjoint commutations gives both products
+in the form
+\[
+        G(\one_I\otimes G_{\rm far}),\qquad
+              G_-(\one_I\otimes G_{\rm far})
+\]
+with the identical far circuit. Indeed a
+later unselected factor cannot touch an
+earlier selected one, and none acts on
+the interior. Use the local identity on
+the selected circuit, taking its open
+input and any remaining systems as the
+reference extension in~\eqref{eq:main}.
+The whole local calculation including
+all resulting gates lies inside the fixed
+enlargement. This proves the change also
+for disjoint rectangles of a color, one
+at a time. Their controlled output gates
+can be performed simultaneously.
+
+In the new preparation problem the unchanged
+gates still act only on the original spins.
+Registers from~\eqref{eq:site} are spectators
+until the corresponding controlled return.
+The bound for $K$ increases by at most
+$C_q\log X$ per round at each site, so it
+remains below $X^{1/10}$. Repeating for
+the bounded number of colors leaves only
+a product of the final local inputs, possibly
+depending on the entire classical history.
+Resolve that product into pure products on
+the enlarged sites. Execute the recorded
+returns in reverse order of the removals.
+All traces can be deferred to the end since
+each subsequent operation acts as identity
+on the registers to be traced. This argument
+also holds for unnormalized matrix actions.
+All weights are nonnegative. Normalize each
+completed pure vector and include its squared
+norm in the final classical law. This proves
+the statement. The bound $d_i\mapsto q^2d_i^2$
+iterated a bounded number of times is independent
+of $X$ and of the total size.
+\end{proof}
+
+\key{Scope.}
+The unitary extension in~\eqref{eq:polar} may
+be arbitrary on the square. The result is
+for geometric diameter. It does not bound
+its elementary compilation by a polynomial
+in $X$. The separate conversion from enlarged
+sites to three unitary layers on the actual
+spins uses the thermal state of the full system.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{ST} Companion manuscript,
+\emph{Moving a change of a Gram matrix to a small set of inputs}
+(2026).
+\end{thebibliography}
+\end{document}

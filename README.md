@@ -27,9 +27,20 @@ How quickly do Gibbs samplers reach equilibrium? How do correlations and entangl
 >
 > **Collection 1 · 45 of 48 cells verified in Lean 4 for qubits.** The [two tables](equivalences/gibbs-verification-status.pdf) contain 31 proved cells and 14 refuted cells. Three cells remain [open](#equivalences-in-three-or-more-dimensions).
 >
-> **Collection 2 · Eight bounds verified in Lean 4.** The [four mixing laws](mixing-times/README.md#four-mixing-laws-checked-in-lean) cover unfrustrated planar exchange, two easy-axis dilution laws and a subcritical random-exchange model. The other mixing regimes and Collections 3–4 remain analytical drafts awaiting independent review.
+> **Collection 2 · Eight bounds verified in Lean 4.** The [four mixing laws](mixing-times/README.md#four-mixing-laws-checked-in-lean) cover unfrustrated planar exchange, two easy-axis dilution laws and a subcritical random-exchange model. The other mixing regimes and the proposed circuit bounds await independent review. The [area-law proof map](thermal-area-law/joint/lean/) lists the separate Lean results in Collection 3.
 
 ---
+
+## Thermal states and sampling · December 2026
+
+| Question | Start here | What the evidence covers |
+| --- | --- | --- |
+| How much information crosses a cut? | [Area laws and the global Markov property](thermal-area-law/joint/) · [Separability](thermal-area-law/thermal-separability/) | Lean checks the numbered statements listed in the proof maps. The [combined verification log](thermal-area-law/joint/lean/verification-revised.txt) includes the fixed-marginal separation bound. |
+| How much entanglement survives a buffer? | [Formation, negativity and distillation](thermal-area-law/distant-entanglement/) | Analytical drafts distinguish general bounds, geometric restrictions and examples. |
+| How deep must a preparation circuit be? | [Nearest-neighbor draft](2d-gibbs/thermal-sre/nearest-neighbor/) · [Temperature study](2d-gibbs/thermal-sre/temperature/) | The proposed $O(\log L/\log\log L)$ depth at fixed error and temperature depends on two thermal inputs. Both require independent review. |
+| What follows from a sampler gap? | [Gap and entropy decay](equivalences/ckg-gap-mlsi/) · [Planar mixing](mixing-times/planar-gibbs/) · [Classical sampling](2d-gibbs/planar-sampling/) | The fixed-dimensional gap-to-MLSI problem and both whole-string classical sampling questions remain open. |
+
+OpenAI Codex assisted with derivations, manuscript preparation, code and verification. The formal checks concern the specific Lean propositions. The other arguments are drafts for independent review.
 
 ## Open questions
 
@@ -128,7 +139,7 @@ $$
 \le K\left[\log\left(\frac{L}{\varepsilon}\right)\right]^k.
 $$
 
-Even a sublinear bound $o(L)$ at fixed $\varepsilon$ remains open.
+The [December 21 argument](2d-gibbs/thermal-sre/nearest-neighbor/) proposes a sublinear bound conditional on [two inputs](2d-gibbs/thermal-sre/nearest-neighbor/input.tex). The unconditional question remains open.
 
 **What is known here.** Our [circuit draft](2d-gibbs/thermal-circuits.pdf#page=1) gives exact decompositions with depth independent of system size in two cases.
 

@@ -1,0 +1,838 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Temperature accounting for the logarithmic-depth argument}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Temperature in the linear schedule}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Temperature accounting for the\\[4pt]logarithmic-depth argument\par}
+\medskip
+\noindent
+This supplement studies the first power of $\log(2L/\eps)$.
+It uses specified circuit results of the earlier project
+manuscript~\cite{U}, called U below. Their proof has not
+been independently verified. The unconditional geometric
+comparison~\cite{C} and the polynomial correction
+argument~\cite{P} are separate. This supplement identifies
+a change needed when the strength varies, and gives a
+conditional bound with a singly exponential temperature
+factor. It leaves the cost of the initial ensemble open.
+
+\section{Inputs and claim}
+Write $b=\beta J$, $\Delta=1+b$, $E=\log(2L/\eps)$.
+Fix the local dimension and interaction range on the
+square torus. Take $s=\lceil e^{C_0\Delta}\rceil$ for a
+sufficiently large constant. Use the geometric schedule
+and the initial density $\sigma_s$ of~\cite{C}.
+Use separate interval colors in the two axes and their
+ordered pair as the box color. Symbols for temperature
+and length differ from U, where $b$ denotes a length.
+
+\key{First input.}
+Assume $\sigma_s$ is an exact mixture of product inputs
+followed by nearest-neighbor unitary circuits of depth
+at most $D$, uniformly for the sizes in the claim.
+Assume $D\le s^{a_0}$ for a fixed $a_0\ge1$.
+There is no uniform estimate of this form for that
+state in the previous project papers. It is stronger
+than the existence of a collection of invertible gates
+of diameter $O(s)$.
+
+\key{Circuit inputs from U.}
+We condition on the following parts of that manuscript,
+including the stated capabilities of the coherent
+schedules. These are assumptions on the proof used here.
+\begin{enumerate}
+\item The instruction, geometric routing and scalar-phase
+constructions in Sections 3--4, 7--8 and 15. They give
+a scale-controlled block from a description with a
+budget of $n$ in a chart of side $O(n)$, with depth
+$O(n)$ and area $O(n^2)$. Their labels include a
+bounded number of rows and columns for each local
+choice and rectangle masks for the product-formula
+layers. Numerical parameters can be nonuniform.
+\item The inverse-layer collection and its labeling
+in Sections 9--10, including the exponential charge
+for the labels. In particular at dyadic $t$, the
+collected inverse is $\one+X$ with degrees in
+$[t,2t)$, exponent $c>0$, and support in a fixed
+enlargement of a $t$-box. The residual has minimum
+degree $2t$.
+\item The contraction and joint scheduling results of
+Sections 12--17, including the sublist rules, return
+of work, coherent control of simultaneous alternatives,
+and the projection series with a single budget.
+We use the stated polynomial counts and exponents in
+these constructions. Section 18 is used only for its
+reversible permutation on a square of letters with a
+small fraction of nonzero symbols.
+\end{enumerate}
+The assumptions concern fixed local gate dimensions.
+We explain below how to handle larger numbers of
+local choices or work tracks by an explicit polynomial
+overhead. We use neither the proof of the initial
+ensemble in the older manuscripts nor U's result
+for its smaller-lattice precision regime.
+
+\begin{theorem}[Conditional accounting]\label{thm:main}
+Under the two inputs, for some constants $C,\zeta>0$
+independent of $b,L,\eps$, the thermal state admits
+a mixture of pure preparations on the original spins
+of trace error at most $\eps$ and maximum
+nearest-neighbor depth
+\[
+                  e^{C\Delta} E
+            \qquad\text{whenever}\qquad E\le L^\zeta .
+\]
+Here $\zeta$ can be small. This includes fixed and
+inverse-polynomial accuracy at sufficiently large size.
+\end{theorem}
+
+The conclusion is a reduction. In particular the
+theorem gives no proof that the uniform temperature
+prefactor for general spin Hamiltonians is at most
+singly exponential. Section~\ref{sec:scalar} is
+the main temperature calculation. If the coefficient
+per restored occurrence were bounded only by
+$e^{\poly(b)}$, the ordered series would have to
+absorb $\exp[r\,e^{\poly(b)}]$ at physical length $r$.
+Even the starting length required by that estimate
+would be too large.
+
+\section{A bound per restored occurrence}\label{sec:scalar}
+Use U's convention that a term selected with probability
+$\pi_\omega$ has multiplier $z_\omega$ after division
+by that probability. The estimate on $|z_\omega|_{\rm up}$
+includes rounding the absolute value of each scalar
+element upward to a power of two as in U, Section 3.
+In particular a bounded number of local scalar
+choices per event costs only a constant per event.
+Use $D_n=1+\log(2+n)$ below.
+
+At fixed restoration parameter $w$ the generator
+of a restored anchor $P_Z$ is the sum over signs of
+\[
+ \int_0^\infty g_\sigma(t)
+          \tau_{\sigma t}^{K(w)}(P_Z)\,dt,\qquad
+ |g_\sigma(t)|\le C\exp(-c e^t),\qquad
+ \tau_t^K(P)=e^{\ii tK}P e^{-\ii tK}.
+\]
+This is the kernel in~\cite{C} after exchanging the two
+integrals. All interactions and slopes have incident
+strength at most $C\Delta$ and a fixed number of
+shapes per site. Choose
+\[
+                      B=\lceil B_0\Delta^{12}\rceil
+\]
+with $B_0$ large. The first contribution uses the
+whole ball of radius $B$, intersected with the prescribed
+restriction. Use differences of successive unit radii
+only at $\ell>B$. For the first contribution put
+$\ell=0$ in the degree. Increase $C_0$ so that the
+two data sets of every ratio agree well beyond $B$.
+
+\begin{lemma}\label{lem:atom}
+In the series of U, Sections 5--8, one can take
+a rounded bound on the first contribution and each
+difference of the form
+\begin{equation}\label{eq:atom}
+     C\Delta\exp[-c\ell\log(2+\ell)-c' d_\omega],
+               \qquad d_\omega\ge1+c\ell\log(2+\ell)
+\end{equation}
+with $c,c'>0$ independent of $b$. For total degree $n$
+the discrete counts of U and the number of regular
+instruction times increase at most by a fixed
+polynomial in $\Delta$. At the initial and final
+restoration grid the same ordered-series convention
+as in U is used. The operator error from the
+underlying time cutoff is at most $e^{-E^3}$
+per occurrence in the regime $E\ge s$.
+\end{lemma}
+
+\begin{proof}
+Use $T=2+j+j'$ for the two unit time intervals starting
+at integers $j,j'$ in the Duhamel formula in U,
+Section 5. For the first contribution use only one
+interval with $j'=0$. Thus the kernel bound on the
+rectangle is $C\exp(-c e^T)$ with adjusted constants.
+The cutoff $T\le C_T\log(2+E)$ suffices for the
+stated error when the retained physical lengths are
+$O(E)$, using the original commutator norm before
+expansion. We give the two cases separately.
+
+\subsection*{Differences beyond the initial ball}
+Use a fixed order $p=16$ symmetric product formula.
+Choose a dyadic step $h\asymp c_2(\Delta T)^{-4}$,
+$m=\lceil10(T/h+1)\rceil$, and a dyadic endpoint
+bin $\chi\asymp c_3 m^{-5}$, both rounded down.
+Use a coarser restoration grid of dyadic size $B_T$
+with $B_T^{-1}\le h^p$ for all step choices at this
+$T$, including the first ball below. In a fixed step
+the product formula $C(t)$ is taken at the lower end
+of the coarser bin. At the actual restoration time
+the generator in its frame is
+\[
+  \ii C(t)^\dagg H_0 C(t)-C(t)^\dagg C'(t)
+        +\ii (w-\bar w)\,C(t)^\dagg W C(t).
+\]
+Here $H_0$ is the signed instantaneous Hamiltonian
+at $\bar w$, and $W$ its signed slope. The first two
+terms together have vanishing Taylor coefficients
+through order $p-1$. After summing those zero
+coefficients, expand the rest in the local cones
+of the fixed product formula. Its number of layers
+is fixed. With each coefficient of local strength
+bounded by $\Delta$, the rounded scalar bounds per
+ordinary residual event of excess degree $e$ and per
+special event, respectively, become
+\[
+       C\Delta(\Delta h)^p(C\Delta h)^e ,
+                  \qquad C\Delta(C\Delta h)^e .
+\]
+The slope term uses $|w-\bar w|\le h^p$ with
+the two separate affine parts of U, Section 7.
+A Taylor coefficient here contains at most one
+extra local interaction beyond its order. This
+accounts for every power of $\Delta$, since the
+choice of the positions of the factors and their
+fixed Weyl expansions contributes a factor at
+most constant to that power. For the last variable
+interval use the bare evolution at cost $C\Delta$
+per insertion and time factor $\chi$.
+
+Let $k=\lfloor c_4\ell\rfloor$ be the forced
+path length, $l$ the additional omission count,
+$n_1$ the number of ordinary residual events and
+$d'$ their and the special events' total excess
+Taylor degree. The path, omissions, order simplex,
+predecessor addresses, interval counts and dyadic
+ceilings are precisely those in U, Section 5.
+In particular the negative leg is traversed only
+once. The estimate there with the displayed
+temperature factors is
+\begin{align}
+ |z_\omega|_{\rm up}\le{}&
+ C\Delta^2(1+\ell)^2 e^{C m-c e^T}
+          \frac{(C\Delta T)^{k+l}}{(k+l)!}\nonumber\\
+ &{}\times
+ \big[C m^2\{m\Delta^{p+1}h^{p+1}+3\Delta\chi\}\big]^{n_1}
+                    (C\Delta h)^{d'} .              \label{eq:long}
+\end{align}
+Indeed the ordinary addresses cost
+$[C m^2(2+k+l+n_1)]^{n_1}$, and
+$(2+k+l+n_1)^{n_1}/n_1!\le e^{2+k+l+n_1}$.
+The two initial matrices supply the leading
+$\Delta^2$. Choose $c_2,c_3$ small enough for
+both geometric factors in~\eqref{eq:long} to have
+base at most $1/4$. This is uniform because
+$m\le C c_2^{-1}\Delta^4 T^5$ and $p=16$.
+
+Reserve a small constant exponential charge on
+\[
+  1+\lceil\ell\log(2+\ell)\rceil+
+             m+n_1+l+d'+\lceil T^A\rceil+\lceil e^{T/2}\rceil ,
+\]
+where $A$ is a sufficiently large fixed exponent
+for the time menus. Use $(k+l)!\ge k!l!$ and
+$(C\Delta T)^l/l!\le e^{4C\Delta T}4^{-l}$.
+For any fixed $A$, after paying the charge for $m$
+and the time powers, the time-dependent exponential
+is bounded by $C\exp(C'\Delta^8-c' e^T)$.
+For example $T^5\le C e^{T/2}$, and completing a
+square absorbs the product $\Delta^4 e^{T/2}$.
+When $T\le\sqrt\ell$ the remaining $k!$ gives
+$e^{-c\ell\log(2+\ell)}$ because $\ell>B$.
+For larger $T$ use $e^{C\Delta T}$ in place of
+the factorial ratio and retain the double exponential
+tail. Increasing $B_0$ absorbs $\Delta^8$ and the
+remaining polynomial factors. This proves
+\eqref{eq:atom} for the differences.
+
+\subsection*{The initial ball}
+There are no forced or special events here.
+Use $h\asymp c_2(B\Delta T)^{-4}$ with the
+same definitions of $m,\chi$. The following
+change avoids an $\exp(C m)$ scalar cost.
+Choose the ordinary count $n_1$ by unary code.
+For each event choose its interval directly from
+the at most $m$ slots, at cost at most $2m$,
+and its site from the entire ball, at cost
+$C B^2$. Require nondecreasing interval numbers.
+This describes every ordered interval allocation
+exactly once, including repetitions. Use the
+same ordered monomial integrals within occupied
+intervals. No bit is charged for an empty interval.
+At the end of each fixed step the actual product
+formula is a deterministic unitary conjugation
+and has no scalar cost.
+
+Even bounding every time-simplex denominator by
+one, the rounded cost of the special time-bin
+choice and all ordinary terms is at most
+\begin{equation}\label{eq:small}
+    C\Delta e^{C T-c e^T}
+       \left[C m B^2\{\Delta^{p+1}h^{p+1}
+                              +\Delta\chi\}\right]^{n_1}
+                            (C\Delta h)^{d'} .
+\end{equation}
+Here the endpoint bin has dyadic width $\chi$
+and is chosen from $1/\chi$ equally likely bins.
+Retain the factor $\chi$ in the bound on its
+integrated kernel moment. It cancels that selection
+cost exactly before rounding. All remaining costs
+for sign and unary time interval are included in
+$e^{C T}$. The fixed initial $P_Z$ costs $C\Delta$.
+The expression in square brackets is at most $1/4$
+after the stated choices. Charge the degree
+\[
+             1+n_1+d'+\lceil T^A\rceil+\lceil e^{T/2}\rceil .
+\]
+There is no need to charge $m$ in this case,
+since $m$ is bounded by a polynomial in $\Delta$
+times $T^5$, and we allow that polynomial in the
+physical time and space costs. This proves
+\eqref{eq:atom}.
+
+\subsection*{The labels and time menus}
+For a fixed list of time rectangles use the common
+dyadic restoration grid equal to the largest required
+$B_T$ on that list, expanding the rectangles in
+output order before binning. Stable sorting of the
+padded anchor and bin choices still gives the
+factor of inverse order factorial from U, Section 6.
+In a tie the monomial exponents are unchanged by
+the larger grid since the slope is still affine.
+Additional choices of fixed step lengths, bins and
+coarser grid values at each $T$ have cardinality
+at most $\Delta^{O(1)}(1+T)^{O(1)}$.
+On the first ball each step may use the complete
+restricted region, described by row and column
+masks. Its side $O(B)$ is below a small fraction
+of the smallest physical ratio scale. Each step
+uses polynomially many records in $\Delta,T$.
+The indices of the endpoint moment tables are
+bounded by a fixed multiple of the total degree,
+as they count inserted powers, excluding the
+deterministic product-formula layers. In
+\eqref{eq:small} sort the interval numbers and
+use segmented prefixes for the sums of powers.
+The test of their original ordering is parallel.
+There is no serial operation for every empty
+interval in the computation of those sums.
+
+For a budget $n$, $T=O(D_n)$ by the extra charge
+$\lceil e^{T/2}\rceil$. Cost factors polynomial
+in $\Delta$ may be accounted for with multiple
+tracks and time slots. For example if there are
+$\Delta^{C}$ variants of a family of gates at a
+site and global time residue in U, Section 15,
+allocate that many subslots at the same residue,
+with a code for the variant. Data choices can be
+selected by enumerating the variants, testing the
+code reversibly and executing the corresponding
+constant-size controlled gate. This is polynomial
+in $\Delta$ even with controlled routing. Alternatively
+increase the dyadic moduli by a common polynomial
+factor to allow all the additional variants.
+The sum of reciprocals still fits the available
+residues, including the factor $1/\sqrt h$ for
+the dyadic size $h$ of a moment table in U.
+The additional word length and waits at fixed
+$T$ are at most $\Delta^{C}(1+T)^{C'}$ times
+the old fixed-step count, for fixed powers.
+Choose $A$ for these powers of $T$.
+For the moment wait use
+$\sqrt h(1+T)^p\le C(1+h+T^{2p})$ with the
+same extra polynomial in $\Delta$.
+All label computations in a list of total degree
+$n$ therefore use
+$\Delta^{O(1)} n D_n^{O(1)}$ records and
+$\Delta^{O(1)}D_n^{O(1)}$ parallel processing
+rounds, with $\Delta^{O(1)}n$ regular slots.
+Discrete indexing at smaller budgets uses
+the same relative ordering data as in U,
+Section 8. This finishes the proof.
+\end{proof}
+
+\section{The resulting inverse layers}
+Choose the shell by a unary code, using one code for
+the initial ball and offsets above $B$ for later
+shells. This costs at most $2^{\ell+2}$ for any
+larger shell, absorbed in the factorial bound.
+Expand the restoration propagators and their inverses
+in the order specified in U, Section 6. The number
+of anchor occurrences on each ratio patch is $O(r)$
+by~\cite{C}. Consequently at order $m_1$ of a
+propagator the loss, including the ordinary slot
+constants, is at most
+\[
+              \frac{(C r\Delta)^{m_1}}{m_1!}
+                            \le\exp(C r\Delta).
+\]
+A bounded product of these costs is of the same
+form. The difference between the old and new
+restrictions contains at least one contribution
+of shell radius $\ell\ge c r$. It cannot be the
+initial ball. Thus the ordered multiplication by
+the remaining suffix, including the inverse, gives
+for each deviation $D_i-\one$ the rounded estimate
+\begin{equation}\label{eq:ratio}
+      \exp[-c r\log(2+r)-c' d_\omega],
+                   \qquad d_\omega\ge c r\log(2+r).
+\end{equation}
+Here $\log r\ge C_0\Delta$ with $C_0$ large enough.
+Order charges and dyadic ceilings are included by
+increasing the constant in the preceding factorial
+bound. The constants in~\eqref{eq:ratio} are
+independent of $b$. The temporal error $e^{-E^3}$
+survives the same propagators at error $e^{-E^2}$
+provided $E$ is larger than a sufficiently large
+fixed power of $2+s+D$.
+
+Apply the inverse-layer input from U at
+$t_0=\lfloor c_6 s\log(2+s)\rfloor$ for small fixed
+$c_6>0$. The spatial and incidence assertions follow
+from~\cite{C}. In the combinatorial charge estimate
+the physical anchor positions in a box and the
+connected component descriptions do not require
+new temperature labels. The increase in the number
+of elementary gates for a \emph{specified} term
+affects the execution cost. Its probability
+was already included in~\eqref{eq:ratio}.
+In particular the same charge gives, at each
+dyadic $t\ge t_0$, inverse blocks of scale
+$e^{-c' t}$ for $X$ and forward gates
+$R_a=(\one+X)^{-1}$. The new physical supports
+have diameter $O(t)$ with boundedly many per
+$t$-box. On the large lattice one stops at
+$t_{\max}=\Theta(E)$, with coefficient fixed for
+the desired error exponent. The residual and
+normalization estimates of U, Sections 6 and 9,
+or the product estimate of~\cite{C} for omitted
+later physical lengths, cost at most $\eps/4$
+after increasing that coefficient. In a product
+of perturbed ratios conjugate each relative
+error by the original suffix, whose losses
+are bounded by~\cite{C}. In the final inverse-layer
+identity the residual acts on the outside,
+so its norm estimate applies to every normalized
+vector.
+
+\section{The size of the constants in the unitary conversion}
+Put $Z=2+s+D$. In this section a polynomial cost
+in $Z$ always means a fixed power with a fixed
+coefficient. First take $E\ge Z^{K_1}$ and
+$L\ge Z^{K_2} E$ for sufficiently large fixed
+powers specified by the resource counts.
+All approximating calculations have a blank
+work word until the last paragraph of this section.
+The only gate set assumed on physical spins is
+that in U. The extra work is implemented internally.
+
+\subsection{Initial row and contraction estimates}
+Before the inverse layers the constraint rows are
+$W P_i W^\dagg$ with $P_i$ the one-site nonzero
+tests. The kernel projection for any subset of
+these rows is exact by undoing the corresponding
+cones of $W$, testing the selected input sites
+and applying $W$ again. The blank matrix elements
+can be kept in one flag per active site.
+This portion has support radius $D$ and depth
+polynomial in $Z$. Its contraction error is zero.
+
+For subsets in the ordered forward list the
+commutator and gap computation of~\cite{C},
+Section 4, applies in the input frame, with
+$t$ replacing $r$, deviation $e^{-c t}$ and
+lowest length $t_0$. The additional contribution
+to the commutator row bound is at most
+\[
+                C\sum_{t\ge t_0}
+                    (1+D+t)^4 e^{-c t}.
+\]
+It is arbitrarily small on increasing $C_0$.
+The exponential interaction moment in that frame
+has bounded constant at exponent $c/(1+D)$.
+Thus the radius in the ground-phase and
+single-insertion estimates of~\cite{C,P}
+is at most $\poly(Z) E$, even allowing for
+the two cones of $W$. The same estimates hold
+for the initial short sublist alone.
+
+Choose a threshold $T_*$ of order
+$A_0\log(2+E)$ with sufficiently large fixed
+$A_0$, rounded to a dyadic level when $t_0$
+is below the threshold. If the first level exceeds
+it, use only the exact initial projection as the
+short test. Otherwise in U, Sections 12--13 the
+early test error satisfies
+\[
+         \gamma_t\le\gamma_{t/2}^2
+                +C(1+D)^C(1+t)^C e^{-c t}.
+\]
+Indeed the two incidence counts of the parallel
+test are bounded by the number of length-$t$
+positions in distance $C(t+D)$ of a row,
+and the number of old rows and flags in that
+neighborhood. The extra margins in the omission
+rule are fixed multiples of $1+D$ in tile units.
+The gap and row norms have absolute bounds.
+Since $t\ge t_0$ and $D\le s^{a_0}$, the last
+summand is at most $\frac14 e^{-c' t}$ for a
+smaller absolute $c'>0$ and large $s$.
+Starting with zero error gives the claimed
+exponential short-test contraction of U by
+induction. A constant number of colors per scale
+is used here. Increasing the number of elementary
+instructions is not allowed to increase the
+number of inverse-layer colors.
+
+\subsection{Schedule with larger local tables}
+Here we explain precisely what scaling of the
+joint schedule in U is needed. In logical lattice
+coordinates the \emph{lengths} of the moving
+signals are unchanged. If a length-$t$ invocation
+has $Z^C t D_t^{C'}$ records, the additional
+$Z^C$ records per former location can be stored
+on $Z^{O(1)}$ tracks. Sorting networks, prefix
+operations, local Boolean circuits and the
+routing of the central computations then have
+cost $Z^{O(1)} t^{3/4}D_t^{O(1)}$ by the
+square routing construction. For example one
+can place all copies of a former site in a
+small square of side polynomial in $Z$.
+A permutation of a square of logical side $l$
+now costs $\poly(Z) l$. The number of sequential
+stages of a sorting network is at most a fixed
+power of $\log(2+Z)+\log(2+t)$, still bounded
+by $\poly(Z) D_t^C$. This storage interpretation
+leaves the logical support and the number of
+colors unchanged.
+
+In the long sequences, the new local menus and
+waits proved in Lemma~\ref{lem:atom} require
+$\poly(Z)t$ regular slots. In particular enlarging
+the time modulus by a power of two polynomial
+in $Z$ does not affect the prefix computation of
+next available times in U, Section 15. The waiting
+functions retain their nested dyadic periods.
+A stream of $\poly(Z)t$ slots passed through a
+queue of length $O(t)$ can be divided into
+$\poly(Z)$ of the original windows, keeping the
+data and returning only the control streams between
+windows. A computation of this kind may instead
+store multiple streams on separate tracks,
+using the same logical offsets of row and column
+signals. The deterministic product-formula layers
+continue to have fixed interaction shapes. The
+spatial periods of the two-index moment tables
+depend on the powers in the time integral and
+are still $O(t)$. When there are polynomially
+many additional one-index values from the new
+bins, use separate variants of the former
+one-index tables on the same rows, addressed
+by subslots. These are all polynomial changes in
+$Z$. They do not introduce a number of simultaneous
+tracks proportional to the number of length levels.
+
+For the dedicated status, decision and return
+lines of U, Section 14, keep pitch comparable to
+$t^{1/8}$ and the same dyadic valuation assignments.
+Finitely many overlaps per level are replaced
+by at most $\poly(Z)$ overlaps because the
+copy regions have radius at most $\poly(Z)t$.
+Indeed the radius increment per layer for copies
+is at most $\poly(Z)t$ and these increments sum
+geometrically, with the original bounded number
+of layers per scale. Color only these additional
+tracks or provide separate ones. Setting the
+masks by tests of all nearby decisions and
+broadcasting to the sparse grids costs
+$\poly(Z)t^{1/8}$ in the additional windows.
+The ordinary broadcast cycles have period
+$\poly(Z)t$ for the longer ranges, and still
+have boundedly many cycles in a length-$t$
+call after increasing the regular interval
+constant by a polynomial in $Z$. The number
+of protected counters and stored bits is
+multiplied at most by $\poly(Z)$. At a fixed
+regular time, each original site, with its
+additional tracks, performs a polynomial list
+of controlled operations on fixed-size registers.
+No operation on a space of dimension exponential
+in that number of tracks is synthesized as an
+arbitrary matrix.
+
+Thus in the schedule of U a correction at $t$
+including its restricted conjugations has regular
+duration $\poly(Z)t$ and additional depth
+$\poly(Z)t^{7/8}$, since
+$t^{3/4}D_t^C\le C' t^{7/8}$ for any fixed $C$.
+Conjugations here use one pass through each
+earlier encoding. This pass needs no call to the
+recursive contraction. Their costs add over
+dyadic lengths. In particular the two child
+contractions fit in the two halves of a single
+enlarged regular interval, with the correction
+on the excluded regions in that same interval.
+Across a call of largest length $T_*$ the
+additional layers contribute at most
+\[
+        \poly(Z) T_*
+              \sum_{t=t_0,2t_0,\ldots,T_*} t^{-1/8}
+                         \le\poly(Z) T_* .
+\]
+The initial subset tests can be counted separately
+at cost $\poly(Z)$ per occurrence. A counter
+of $O(\log E)$ bits per top tile still
+fits within a call at $T_*$. If all short
+layers are absent the exact initial tests can
+use the same counter procedure once per call
+by grouping the site flags into tiles of side
+$\Theta(\log(2+E))$. This avoids any requirement
+that $\log E$ exceed a power of $s$.
+
+\subsection{The final projection and spatial scale}
+In the local kernel construction of U, Section 17,
+use a chart of side $\poly(Z) E$ large enough
+for the insertion and phase estimates above.
+Choose $K_1$ large enough that its number of
+possible gate positions, including dyadic levels,
+is at most $E^3$. Long terms start at
+$t>A_0\log(2+E)$ and after reserving a degree
+exponent still pay at least $E^{-100}$ per
+nonempty selection by~\eqref{eq:ratio} and the
+inverse-layer estimates. If $R'$ denotes the
+remaining forward product and $P'$ the preceding
+kernel projection, the target is
+\[
+             R' P'\sum_{k\ge0}
+                    [(\one-R'^\dagg R')P']^k R'^\dagg .
+\]
+The coefficient accounting of U, Section 17, is
+unchanged. In particular the error in its common
+degree cutoff $C E$ decays at a fixed rate, since
+the cost of the $k+1$ differences of powers of
+the short test is paid by the $k$ nonempty long
+parts when $k\ge1$. The leading part uses a
+fixed power count of order $E/T_*$. The cutoff
+counts a short call as $T_*$, even if the
+physical cost is increased by a polynomial in
+$Z$. Both the allocated regular epochs and
+the windows for the other terms therefore take
+at most $\poly(Z) E$ time. For a larger spatial
+chart the row and column queues can be padded
+to the same polynomial multiple of $E$, including
+the offsets at their boundaries. The number
+of slots or windows increases by at most
+$\poly(Z)$. The depth including the constant
+number of amplitude rotations and the total
+work are bounded by $\poly(Z)E$ and
+$\poly(Z)E^2$, respectively.
+
+\subsection{Obtaining overlap and returning the work}
+It remains to supply the preliminary unitary
+with a lower bound on its overlap, and to account
+for physical workspace. We record details since
+using arbitrary synthesis for a whole initial
+test could invalidate the temperature estimate.
+
+Use boxes of side $E$ to $2E$ and two successive
+lists of forward gates, through $T_*$ and above it.
+In either list allow any previously chosen subset
+and retain the inherited order on adding a box.
+For the long list the identity already supplies
+overlap greater than $9/10$ by the $E^{-100}$
+deviation, the polynomial count in the box
+and bounded losses through later gates.
+For a short box we give a direct lower-precision
+construction using the individual phases
+of~\cite{P}, Sections 3--4.
+
+During the short update all rows have range
+$O(D+T_*+1)$. At accuracy $E^{-a}$ for a fixed
+large $a$, the local phase estimate in~\cite{P}
+requires side polynomial in $Z+\log(2+E)$.
+The phase simulation there uses sums and products
+of blocks. Each short inverse $1+X$ already has
+a block, and the forward gate uses
+$\sum_{k\ge0}(-X)^k$ cut at a sufficiently large
+multiple of $\log(2+E)$ to the indicated accuracy.
+The product of the scales along one row is bounded
+by $\exp(C\sum_{t\ge t_0}(1+D/t)^2e^{-ct})\le2$
+after increasing the starting threshold. The
+other operations on the phase patch thus have
+polynomial costs in $Z+\log(2+E)$. For each
+insertion the old and new rays have overlap at
+least $1/2$ because an insertion is near identity.
+The two local phases of~\cite{P} suffice. This
+uses no generator regularity assumption for the
+initial circuit $W$.
+
+For an overlap estimate at this lower precision
+one must not sum over all $L^2$ sites. In the
+proofs of the local phase and clustering estimates
+use the support size of the first observable in
+the commutator bound. It is polynomial in
+$Z+\log(2+E)$. For the omitted rows in the phase
+comparison sum by annuli around that support,
+bounding a shell of radius $l$ by
+$C(l+D+T_*+1)^2$ sites, then summing the exponential
+tail. This costs only polynomial factors in
+$Z+\log(2+E)$ when the exponent is $c/(1+D)$.
+All comparisons use only the short list.
+Color these insertions with separation a sufficiently
+large polynomial in $Z+\log(2+E)$ and use the
+parallel verification in Section 6 of~\cite{P}
+with the number of insertions in this box,
+at most $E^3$. Choosing $a$ large gives the
+overlap claim on the entire box. The depth is
+polynomial in $Z+\log(2+E)$, hence at most
+$\poly(Z) E$. The work may be reused between
+colors, since each ideal step returns blank work
+to the chosen accuracy. Choose spacing larger
+than the work side per simultaneous insertion,
+so $\poly(Z) E^2$ area suffices. The resulting
+physical circuit with its work is itself the
+preliminary overlap unitary. Include the work
+word in both final phase tests and use its actual
+overlap to set the two phases, as in U, Section 19.
+The lower-precision error is not part of the
+final error.
+
+For the last two phases, a box change is localized
+up to exponentially small vector error on a
+$\poly(Z) E$ enlargement, by the single-gate
+covariance and purification argument of~\cite{C}
+applied successively. This gives the local
+contraction on which to use the phase lemma
+as in U, Section 19. Summing the estimates only
+uses fixed powers of $L$ and fixed exponential
+rates, so enlarging by a polynomial in $Z$ suffices.
+For remote boxes of the same color one repeats
+the covariance comparison on the \emph{full}
+implemented local unitary. This prevents a loss
+from any change in local work states or in the
+preliminary overlap when executing the boxes in
+parallel.
+
+For clarity on obtaining the blank work, undo
+$W$ in a separate adjacent square on the cones
+of markers spaced by $C(1+D)$. Let $m$ be the
+number of markers and $P_i$ the test for a nonzero
+letter at marker $i$. Use the argument of
+Lemma 4 of~\cite{P} with
+$F=\prod_i\exp(\eta P_i)$ and
+$\eta=c_7/(1+t_{\max})$. A gate at $t$ conjugated
+by $W$ meets at most $k=C(1+t)^2$ such markers.
+The insertion discrepancy costs at most
+$C\eta k e^{\eta k} e^{-ct}$ by differentiating
+the conjugation. For small $c_7$ this costs
+$C\eta k e^{-ct/2}$, with the onward norm loss
+uniformly bounded. Charge once to each touched
+marker. The total log loss is at most
+\[
+       C\eta m\sum_{t\ge t_0}(1+D/t)^2e^{-ct/2}.
+\]
+This is less than $\alpha\eta m/4$ for the fixed
+small fraction $\alpha$ in the in-place permutation
+of U, Section 18. The probability that at least
+$\alpha m$ markers are nonzero is thus at most
+$e^{-c\eta m}$. Since $t_{\max}=O(E)$, an
+adjacent square of side $\poly(Z) E$ gives
+the required $\poly(Z)E^2$ blank work and
+any fixed exponential rate in $E$. Gather the
+markers by fixed permutations of this square,
+apply the in-place permutation, and restore by
+the inverse operations. The depth is $\poly(Z) E$.
+On the component with the promised blank spins
+the update is the intended unitary with returned
+work. Unitarity bounds the cost of the omitted
+component twice, exactly as in~\cite{P}.
+
+All box neighborhoods have side $\poly(Z)E$,
+so a polynomial number in $Z$ of colors suffices.
+The complete count is thus $\poly(Z) E$ at
+$E\ge Z^{K_1}$ and $L\ge Z^{K_2} E$.
+The powers can be chosen in this order. First
+fix the geometry, polynomial menu overhead and
+the exponential accuracy rates, then the chart
+and work multipliers. Increase $K_1$ for the
+few counts compared with fixed powers of $E$,
+and $K_2$ for the final spatial layout.
+
+\begin{proof}[Completion of the conditional theorem]
+For $E<Z^{K_1}$ use Theorem 1 of~\cite{P}. With
+its fixed small power of $L$ in the accuracy
+condition, the cost is polynomial in $Z$.
+Otherwise, if $L<Z^{K_2}E$ and $E\le L^\zeta$
+with $\zeta\le1/2$, then $L\le Z^{2K_2}$.
+Since $Z\le C s^{a_0}$, further decreasing
+$\zeta$ ensures $E\le C' s^{1/2}$.
+The comparison of~\cite{C} then permits omitting
+every correction. Choose $\zeta$ also for the
+first case, and take the initial threshold large.
+This proves the claim because $Z^{O(1)}\le e^{C\Delta}$.
+All mixture weights use the ideal normalizations.
+\end{proof}
+
+\key{Interpretation.}
+The initial state is an explicitly specified
+finite-range comparison with nonunitary filters.
+The assumption is a bound on the cost of an exact
+\emph{unitary ensemble} for that state. Replacing
+it by the diameter of its filters, or by a bound
+on the Schmidt coefficients of its purification,
+would leave a gap. The question about temperatures
+growing with size remains open even after this
+accounting.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{U} U. Project manuscript, \emph{Logarithmic elementary depth
+for two-dimensional Gibbs states}, 19 December 2026.
+The complete manuscript and proof obligations in Section 26
+are dependencies for the circuit inputs used here.
+\bibitem{C} Companion draft, \emph{Uniform temperature scales
+in geometric thermal comparison}, 20 December 2026.
+\bibitem{P} Companion draft, \emph{Elementary gates for
+the temperature-dependent correction}, 20 December 2026.
+\end{thebibliography}
+\end{document}

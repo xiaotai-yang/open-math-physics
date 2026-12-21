@@ -1,0 +1,206 @@
+\def\notetitle{Two matrix norm estimates for a partially transposed Gibbs marginal}
+\def\righttitle{Matrix norms for a thermal marginal}
+\input{tex/preamble.tex}
+\newcommand{\rt}{\mathfrak r}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cond}{\mathfrak h}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TT}{\mathsf T}
+\begin{document}\startnote
+\bigname{Two matrix norm estimates for a\\partially transposed Gibbs marginal}
+We give a reduction for the upper bound on logarithmic negativity. It passes through an operator on the full lattice and keeps the buffer as a matrix index. It makes no comparison of a trace distance to the distance after transposition. The reductions are finite-dimensional and apply equally to nonthermal states.
+
+\section{A norm and its implication}
+Let $A,B,C$ be three finite-dimensional quantum systems. All matrix norms below are unnormalized Schatten norms. Fix bases to identify operators on $ABC$ with matrices by
+\[
+      [\rt(X)]_{(a,a',b),(b',c,c')}=X_{abc,a'b'c'}.
+\]
+Thus $\rt$ uses the two $A$ indices as row labels, the two $C$ indices as column labels, and splits the buffer between the two. Define
+\[
+ \cond(T)=\sup_{\sigma_A,\nu_B}\inf_{\alpha_A}
+    \left\|\rt\left(\alpha_A^{-1/2}T\,\sqrt{\sigma_A}\sqrt{\nu_B}
+                       \right)\right\|_1 ,
+\]
+where each variable is a density matrix, with $\alpha_A$ faithful. An identity extension is understood wherever necessary.
+
+\claimbox{\begin{theorem}\label{main}
+For any operator $T$ on $ABC$,
+\[
+    \left\|(\Tr_B T^\dagger T)^{\Gamma_C}\right\|_1
+                   \le \cond(T^\dagger)\cond(T).
+\]
+In particular for $T=\sqrt\rho$ this gives
+$\EN(A:C)_\rho\le 2\log \cond(\sqrt\rho)$.
+\end{theorem}}
+
+The two uses of the estimate allow the optimizing density after one multiplication to become the input density for the next. A second result below allows products of several density powers on nested parts of the buffer in place of $\sqrt{\nu_B}$.
+
+\step{Limitation.}The norm $\cond$ can charge correlations of $A$ with its immediate neighborhood even when $C$ is independent. We give an example on the last page. This explains which additional estimate would be needed to obtain the full spatial result by this route.
+
+\newpage
+\section{An ordered factorization}
+For a fixed input density $\sigma_A$ and any $h>\cond(T)$ we claim there exist a faithful density $\alpha_A$ and a decomposition
+\begin{equation}\label{parts}
+ \alpha_A^{-1/2}T\sqrt{\sigma_A}=\sum_i L_i R_i,\qquad
+     L_i\text{ on }AB,\quad R_i\text{ on }BC,
+\end{equation}
+such that
+\begin{equation}\label{normparts}
+              \sum_i\|L_i\|_2^2\le h,\qquad
+         \sum_i\Tr_C R_i^\dagger R_i\preceq h\I_B .
+\end{equation}
+
+\step{Interchanging the density optimizations.}Write the trace norm in the definition of $\cond$ as
+\[
+ f(\alpha,\nu)=\|(\alpha^{-1/2}\otimes\I)
+                 X(\sqrt\nu\otimes\I)\|_1 ,
+       \quad X=\rt(T\sqrt{\sigma_A}).
+\]
+The placement of $\nu$ is ordinary right multiplication on the $B'$ column. With $\alpha$ fixed this is the trace of the square root of a positive matrix linear in $\nu$, so it is concave in $\nu$.
+
+For fixed $\nu$ the function is decreasing in $\alpha$ in positive matrix order, by the formula using the column Gram matrix containing $\alpha^{-1}$. It is also convex. For faithful $\alpha_0,\alpha_1$, put $D=\alpha_0^{-1/2}\alpha_1\alpha_0^{-1/2}$ and
+\[
+       G_s=\alpha_0^{1/2}D^s\alpha_0^{1/2}
+           \preceq (1-s)\alpha_0+s\alpha_1,\qquad 0\le s\le1 .
+\]
+We apply $f$ also to positive definite matrices of arbitrary trace. In the norm for $G_s$ the first multiplier may be replaced by $D^{-s/2}\alpha_0^{-1/2}$, since the column Gram matrix is unchanged. The three-lines inequality applied to this multiplier at a complex exponent gives
+\[
+ f((1-s)\alpha_0+s\alpha_1,\nu)\le f(G_s,\nu)
+       \le f(\alpha_0,\nu)^{1-s} f(\alpha_1,\nu)^s .
+\]
+On each edge the additional imaginary power is unitary. This proves convexity by the scalar arithmetic-geometric mean inequality.
+
+Use convex minimax with the compact set of all $\nu$ and the convex set of faithful $\alpha$. We can fix one $\alpha$ for which the supremum over $\nu$ is strictly smaller than $h$. The same argument applies if the original supremum uses faithful $\nu$ only. For $\nu_\epsilon=(1-\epsilon)\nu+\epsilon\I_B/\dim B$, the trace norm at $\nu_\epsilon$ is at least $\sqrt{1-\epsilon}$ times its value at $\nu$, uniformly in $\alpha$.
+
+\newpage
+\subsection{Separating the two matrix factors}
+Write $Z=\rt(\alpha_A^{-1/2}T\sqrt{\sigma_A})$. For any rectangular matrix $Y$,
+\[
+        \norm Y_1^2=\inf_{\omega}\Tr Y^\dagger\omega^{-1}Y
+\]
+with the infimum over faithful row densities. Cauchy--Schwarz gives one direction. Densities approaching $\sqrt{YY^\dagger}/\norm Y_1$ give the other if $Y\ne0$. Applying the formula with $Y=Z(\sqrt\nu\otimes\I)$ gives
+\[
+       \sup_{\nu}\inf_{\omega}
+        \Tr(\nu\otimes\I) Z^\dagger\omega^{-1} Z < h^2.
+\]
+The expression is affine in $\nu$ and convex in $\omega$ by operator convexity of inversion. A second use of minimax supplies one $\omega$ with
+\[
+        \Tr_{CC'}(Z^\dagger\omega^{-1}Z)\preceq h^2\I_{B'}.
+\]
+Factor $Z=(\sqrt{h}\,\omega^{1/2})(h^{-1/2}\omega^{-1/2} Z)$. The middle dimension is $(\dim A)^2\dim B$. Label it by $(i,u)$, with $u$ running through a basis of $B$. Use the entries
+\[
+\begin{aligned}
+ (L_i)_{ab,a'u}&=(\sqrt{h}\,\omega^{1/2})_{(a,a',b),(i,u)},\\
+ (R_i)_{uc,b'c'}&=(h^{-1/2}\omega^{-1/2} Z)_{(i,u),(b',c,c')}.
+\end{aligned}
+\]
+Multiplication gives \eqref{parts}. The first factor has squared Hilbert--Schmidt norm $h$ and the second satisfies the partial trace condition in \eqref{normparts}.
+
+\heading{A unitary cancellation}
+Let $M$ be any unitary on $AC$ and $Q=M^{\Gamma_C}$. For every $L$ on $AB$ and $R$ on $BC$,
+\begin{equation}\label{unit}
+                       \|RQL\|_2=\|RL\|_2 .
+\end{equation}
+Indeed for any matrix $D$ on $AB$,
+\[
+            \Tr_A Q D Q^\dagger = \Tr_A D\otimes\I_C .
+\]
+To check one $A$ matrix unit $|i\rangle\langle j|$, write $M_{ki}$ for the $C$ blocks. The sum is $\sum_k M_{ki}^{\TT}\overline{M_{kj}}=(\sum_k M_{kj}^\dagger M_{ki})^{\TT}=\delta_{ij}\I_C$. The $B$ factor is unchanged. Apply this identity to $D=LL^\dagger$ against $R^\dagger R$.
+
+
+\newpage
+\section{Taking two steps}
+Apply \eqref{parts} first to $T$ with arbitrary $\sigma$, and then to $T^\dagger$ with input $\alpha$, using $h'>\cond(T^\dagger)$ in the second step. Thus
+\[
+          \xi^{-1/2} T^\dagger T\sqrt\sigma
+          =\sum_{i,j} L'_j R'_j L_i R_i
+\]
+for some faithful density $\xi$ on $A$. Taking a trace against $Q$ and using Cauchy--Schwarz and \eqref{unit} gives
+\[
+ \left|\sum_{i,j}\Tr (R_i Q L'_j)(R'_j L_i)\right|
+ \le\left(\sum_{i,j}\|R_i L'_j\|_2^2
+                \sum_{i,j}\|R'_j L_i\|_2^2\right)^{1/2}
+ \le hh'.
+\]
+Each sum of squares is at most $hh'$ by taking the partial trace over $C$ in \eqref{normparts}. Taking the supremum over $M$ proves, for the Hermitian $X=(\Tr_B T^\dagger T)^{\Gamma_C}$, that
+\[
+                     \|\xi^{-1/2} X \sqrt\sigma\|_1\le hh'.
+\]
+It is essential here that $\sigma,\xi$ act only on $A$ and that the intermediate density cancels.
+
+\step{Choosing the initial density.}For $X\ne0$ set $s=\Tr_C|X|/\norm X_1$. Use $\sigma=(1-\epsilon)s+\epsilon\I_A/\dim A$. For every faithful $\xi$, the function
+\[
+              g(u)=\log\|\xi^{-u} X \sigma^u\|_1
+\]
+is convex on $[0,1/2]$ by three-lines, with the imaginary powers acting unitarily on both sides. The trace norm test $\operatorname{sign}(X)$ is exact at zero. Differentiating the real part of this fixed test there bounds the right derivative below by
+\[
+          \Tr s(\log\sigma-\log\xi)=D(s\Vert \xi)-D(s\Vert\sigma)
+                             \ge \log(1-\epsilon).
+\]
+Hermiticity ensures the same $s$ for the two logarithms. The last step follows from $\sigma\succeq(1-\epsilon)s$ and positivity of relative entropy. Therefore $hh'\ge\sqrt{1-\epsilon}\,\norm X_1$. Let $\epsilon$ decrease to zero and $h,h'$ approach the respective infima. This proves Theorem~\ref{main}.\hfill$\square$
+
+\newpage
+\section{A nested trace estimate}
+Let $B_1\subseteq\cdots\subseteq B_k=B$ be tensor subsystems, and $w_i>0$ with $\sum_i w_i=1/2$. For arbitrary densities $\omega_i$ on $R B_i$, set
+$M=\prod_{i=1}^k\omega_i^{w_i}$ in the displayed order. Define $N=\prod_{i=1}^k\nu_i^{w_i}$ with densities $\nu_i$ on $B_i$. Then for any $G\succeq0$ on $B$,
+\begin{equation}\label{nest}
+       \Tr M^\dagger(\I_R\otimes G)M\le \sup_{(\nu_i)}\Tr N^\dagger G N.
+\end{equation}
+Thus an extra common register cannot increase this supremum. This includes noncommuting densities at the different cuts.
+
+\step{Consistency of the maximizers.}Assume $G>0$ and maximize the continuous expression over the compact product of density sets. We first explain faithfulness. For fixed $\nu_1,\ldots,\nu_{k-1}$, the maximum over the last factor equals the Schatten $1/(1-2w_k)$ norm of $N_{<k}^\dagger G N_{<k}$, by scalar H\"older and diagonalization. More generally, we can regularize the entire optimization as follows. Add $\delta\sum_i\log\det\nu_i$ to the expression, with $\delta>0$. This gives a faithful maximizing tuple. Let $Z=\Tr N^\dagger G N$ and $\theta=N^\dagger G N/Z$ for this tuple.
+
+Vary the last factor first and then work backwards. The equation at $i$ is
+\[
+                  2 w_i Z\, \theta_{B_i}+\delta\I_{B_i}
+                   =(2 w_i Z+\delta\dim B_i)\nu_i .
+\]
+Indeed, vary $D_i=\nu_i^{w_i}$ with constraint $\Tr D_i^{1/w_i}=1$. Every later factor cancels under the trace in the logarithmic derivative since it commutes with its corresponding marginal, as established at earlier steps of this backward induction. The variation of $Z$ is $2 Z\,\Re\Tr \theta_{B_i}D_i^{-1}\dot D_i$. In the eigenbasis of $D_i$ the off-diagonal entries of $\theta_{B_i}$ vanish by stationarity. The diagonal multiplier equation and the trace-one condition then give the displayed formula. In particular
+\[
+       \theta_{B_i}\preceq (1+\delta\dim B_i/(2w_iZ))\,\nu_i .
+\]
+For $\delta$ small, $Z$ is bounded below by a positive constant by testing fixed faithful densities.
+
+\newpage
+\subsection{Interpolation on a simplex}
+For complex $z_i$ with $\Re z_i\ge0$ and $\sum_i \Re z_i=1/2$, consider
+\[
+           \left\|\left(\sqrt\theta\prod_{i=k}^{1}\nu_i^{-z_i}
+                      \otimes\I_R\right)
+                      \prod_{i=1}^{k}\omega_i^{z_i}\right\|_2 .
+\]
+Use faithful $\omega_i$ first. At a vertex with $\Re z_j=1/2$, the other exponents are purely imaginary. Remove the final unitaries on the right. In the squared norm, trace over the systems outside $R B_j$, from the largest downwards. The factors $\nu_i^{-\ii\Im z_i}$ with $i>j$ preserve the corresponding marginals by the backward stationarity calculation. At $j$ the factor
+$\nu_j^{-\bar z_j}\theta_{B_j}\nu_j^{-z_j}$ is bounded above by $(1+\delta\dim B_j/(2w_jZ))\I$. The remaining intervening factors are unitaries on $R B_j$, and the squared norm of $\omega_j^{z_j}$ on that space is one.
+
+This bounds the expression at every vertex uniformly in the imaginary parts. The same upper bound holds at real weights $w_i$ by the three-lines inequality along segments between the vertices and the opposite faces, inducting on the number of nonzero weights. At these real weights the square is exactly the left side of \eqref{nest} divided by $Z$. Let $\delta$ decrease to zero and use continuity to pass to arbitrary $\omega_i,G$. This proves \eqref{nest}.
+
+\section{How this enters a thermal estimate}
+The two-cut form of the moving-power estimate in the supplied manuscript [1] uses an extra row register $R$ of the dimension of $A$. For an arbitrary matrix $W$ with rows $ABCR$, use the norm
+\[
+ N_s(W)=\inf_\omega\|(\omega_1^{1/2}\omega_2^{1/2})^{-1} W\|_{1/s}.
+\]
+At $s=0$ the two factors live on $AR$ and $ABR$. At $s=1/2$ they live on $A$ and $ABR$. With $W=|\sqrt\sigma\rangle_{AR}\otimes\sqrt\nu_B\otimes\I_C$ the input norm is at most one, by using the pure vector and its tensor product with $\nu$ as the two densities, taking faithful limits. The output norm of $\sqrt\rho W$ is exactly the infimum in $\cond(\sqrt\rho)$, by the row-density formula on page 3. The $C$ row becomes a column label when computing the row Gram matrix on $ABR$.
+
+\newpage
+\subsection{The unproved step for a distributed family of cuts}
+Replacing the second density by several powers on $AB_iR$ has a natural comparison on the buffer by \eqref{nest}. Spreading the \emph{first} density is different. The optimizing factor may then act jointly on $A$ and a part of $B$. It cannot in general be taken outside the partial trace over $B$ on page 4. The resulting norm estimate therefore has no direct implication for the logarithmic negativity via that step. In the thermal proof of [1] the entropy calculation uses a large number of first cuts.
+
+\step{An example with an independent far system.}Let $B$ have labels $1,\ldots,n$ and $A$ have labels $0,\ldots,n$. Put $v_j=(|0\rangle+|j\rangle)/\sqrt2$ and take
+\[
+         T_{AB}=n^{-1/2}\sum_{j=1}^n
+              |v_j\rangle\langle v_j|\otimes|j\rangle\langle j|,
+         \qquad T=T_{AB}\otimes\sqrt{\rho_C}.
+\]
+This is positive with $\Tr T^2=1$, and $A:C$ is product. For $\sigma=|0\rangle\langle0|$, $\nu=\I_B/n$, the column blocks at different values of $j$ in the realigned matrix have disjoint row supports. Their trace norms add, giving
+\[
+ f(\alpha,\nu)=\frac{1}{n\sqrt2}
+            \sum_{j=1}^n\sqrt{\langle v_j|\alpha^{-1}|v_j\rangle}
+      \ \ge\ \frac{\sqrt n}{2}.
+\]
+Indeed $|\langle j|v_j\rangle|\le\sqrt{\alpha_{jj}}\,
+\|\alpha^{-1/2}v_j\|$, and the mean of $\alpha_{jj}^{-1/2}$ is at least $\sqrt n$. In particular a single choice of the first cut charges information local to the near party. This example concerns the auxiliary quantity only. It is no counterexample to the target on $\EN$.
+
+\heading{Context}
+{\small
+[1] \emph{Optimal Scaling of Thermal Area Laws and Global Markov Property for Quantum Gibbs States}, supplied manuscript, appendix on conditional information along a strip. We use its nested products as motivation. Theorems and inequalities above are proved directly.\par}
+\end{document}

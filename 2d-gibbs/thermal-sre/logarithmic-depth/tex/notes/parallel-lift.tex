@@ -1,0 +1,344 @@
+\section{A parallel change of the tests}\label{sec:algebra}
+
+\subsection{One inverse and its enlarged space}
+For one gate suppress $a,t$ and put
+$\delta=\delta_t$. Let $C_X$ be the unitary
+block for $X$ of scale $\delta$. Its working
+registers can be divided into a program and
+temporary computation. On \emph{every} input
+of the program and the data, the temporary
+registers initialized to zero return to zero.
+The program consists of the bits and letters
+for selecting the word and scalar phases,
+including possible unused positions on the tape.
+It has $t D(t)^{O(1)}$ spins. This follows from
+the construction of the series block:
+compute the list from the basis control words,
+apply the selected unitary and phases, and
+uncompute the entire list before reversing
+the preparation of the controls. On invalid
+descriptions use a fixed action before this
+reversal, with a dedicated phase bit giving
+zero in the specified matrix element.
+The reversible decoder is defined even for
+invalid inputs. In particular its ancillary
+storage is not part of the output program.
+The exact action on the program, including
+any superpositions of invalid words, can
+be fixed once and for all. We give details
+about the implementation in
+Section~\ref{sec:common}.
+
+Use one more bit, with a rotation $W$ taking
+$|0\rangle$ to $a_0|0\rangle+b_0|1\rangle$,
+where
+\[
+         a_0=(1+\delta)^{-1/2},
+                         \qquad b_0=\sqrt{\delta}\,a_0 .
+\]
+Put
+\begin{equation}\label{eq:U}
+ U=W^\dagg\big(|0\rangle\langle0|\otimes\one+
+                   |1\rangle\langle1|\otimes C_X\big) W .
+\end{equation}
+The bit and the program together are called
+the flag register at this gate. The isometry
+$J$ attaches that register in its zero word.
+Define
+\[
+         G_0=J J^\dagg,\quad F=\one-G_0,\quad
+         V=U J,\quad S=J^\dagg V=\frac{\one+X}{1+\delta}.
+\]
+In particular $S=R^{-1}/(1+\delta)$.
+We have $\|V-J\|\le2 b_0$ from~\eqref{eq:U},
+and $S^\dagg S, S S^\dagg\succeq(1-C\delta)\one$.
+
+The old test will be applied when the flag
+register is zero and a new selection bit is
+zero. The test on the other part of the
+space must have the right weights in order
+to fix the encoded target. Put
+\begin{equation}\label{eq:DB}
+ p=\delta^{1/3},\qquad
+ D_p=\sqrt p\,G_0+\sqrt{1-p}\,F,\qquad
+ L=F U^\dagg D_p^{-1},\qquad
+ B=\one-L^\dagg L/\alpha^2 .
+\end{equation}
+Here and below $p<1/2$ by the choice of
+the first length, and the scale is
+\begin{equation}\label{eq:alpha}
+     \alpha=(1-p)^{-1/2}
+       + 2b_0\big(p^{-1/2}-(1-p)^{-1/2}\big)=1+O(p).
+\end{equation}
+
+\begin{lemma}[Local range test]\label{lem:B}
+The positive contraction $B$ has a scale-one
+block at cost a bounded number of local
+program calls, operations on its flag and
+a zero test on the associated registers. It
+obeys
+\[
+          B D_p V=D_p V,\qquad \|B-G_0\|\le C p .
+\]
+The positive contraction
+\[
+     C_0=(1-p)G_0 + D_p B D_p + p F
+\]
+fixes $\operatorname{ran} V$ and satisfies
+$\|C_0-V V^\dagg\|\le C p$.
+\end{lemma}
+\begin{proof}
+The apparent inverse of $\sqrt p$ in
+\eqref{eq:DB} does not multiply the block
+scale of the whole operator. We have
+\begin{align*}
+ L&=(1-p)^{-1/2} F U^\dagg+
+       \big(p^{-1/2}-(1-p)^{-1/2}\big) F U^\dagg G_0,\\
+ F U^\dagg G_0
+   &= b_0 F W^\dagg
+       \big(|1\rangle\langle0|\otimes(C_X^\dagg-\one)\big) G_0 .
+\end{align*}
+The second identity uses $F G_0=0$.
+A projection onto a specified word or its
+complement has a block at scale one by
+computing a bit. A partial matrix unit
+on one bit has the same property by a
+projection and a flip. Use the sum of the
+two terms of $C_X^\dagg-\one$ at scale two.
+The displayed decompositions give an exact
+block for $L$ at scale~\eqref{eq:alpha} by
+one coherent sum with these relative scales.
+If $U_L$ is its block unitary and $Q$ its
+zero-work projection, the zero-work element
+of $U_L^\dagg(\one-Q)U_L$ is $B$.
+Computing the indicated selection into an
+additional bit implements this block.
+Only the work \emph{external} to the input
+flag is required to return to zero here.
+In particular the register of $G_0$ is
+allowed to change.
+
+Now $L D_p V=0$, proving the first identity.
+Since
+\[
+                 L^\dagg L
+                    =D_p^{-1}(\one-V V^\dagg)D_p^{-1},
+\]
+its $G_0$ diagonal block is $O(\delta/p)$,
+its mixed blocks are $O(\sqrt{\delta/p})$,
+and its $F$ diagonal block differs from
+$F$ by $O(p+\delta)$. These assertions use
+$J^\dagg V=S$ and $\|F V\|\le 2b_0$.
+Equation~\eqref{eq:alpha} proves the norm bound.
+Finally $(1-p)G_0+D_p^2+p F=\one$,
+so $C_0$ is a positive contraction fixing
+$V$. The estimates give
+$\|C_0-G_0\|\le C p$ and
+$\|G_0-V V^\dagg\|\le4b_0$, proving the claim.
+\end{proof}
+
+\subsection{One coherent choice at a patch}
+Let $f$ denote the bit which is one exactly
+for a nonzero flag word. Use an independent
+selection bit in state
+$|\chi\rangle=\sqrt{1-p}\,|0\rangle+\sqrt p\,|1\rangle$.
+There are three orthogonal choices on the
+two bits $f,\chi$ in their basis representation.
+For clarity, the table lists the operators
+by which the data and flag amplitudes are
+multiplied on entry, and again on exit after
+taking the matrix element of the selection
+bit on $|\chi\rangle$.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Basis values & Entry and exit operator & Local action\\
+\midrule
+$00$ & $D_0=\sqrt{1-p}\,G_0$ & permit nearby old tests\\
+$01$ or $10$ & $D_1=D_p$ & use $B$, omit nearby old tests\\
+$11$ & $D_2=\sqrt p\,F$ & omit nearby old tests\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the middle space the selection bit is the
+complement of $f$. In identifying this space
+with the full flag-and-data space, remove that
+bit by addition of the complement and restore
+it from the \emph{outgoing} flag word. Both
+$01$ and $10$ therefore belong to one coherent
+block. The operator $B$ can and generally does
+mix them. Keeping an extra copy of the entering
+value of $f$ across this action would implement
+a different operator.
+
+\subsection{A layer of disjoint patches}
+In this calculation we use a frame in which
+all older auxiliary registers are ordinary
+data coordinates with prescribed zero tests.
+We explain the change of frame in
+Section~\ref{sec:tower}. Include those tests
+in the old constraint list $(q_i)_{i\in I}$,
+and let $P_J$ denote its joint kernel projection
+for a sublist $J\subseteq I$. Suppose the
+old contractions $A_J$ have scale-one blocks
+and
+\[
+        A_J P_J=P_J A_J=P_J,\qquad
+                    \|A_J-P_J\|\le\gamma<1 .
+\]
+The new transformations $R_a$ on disjoint
+patches act only on the physical coordinates.
+Write $R=\prod_a R_a$ and $V=\bigotimes_a V_a$,
+including identity on spectators. Let $\Pi$
+be the joint kernel projection of
+$q_i'=R q_i R^{-1}$, $i\in I$. For every
+index $i$ take $N_i$ to include all patches
+meeting its old support and any designated
+extra nearby patches. We use
+\[
+        d=\max_i |N_i|,\qquad
+        h=\max_a|\{i:a\in N_i\}|,\qquad
+        C_q=\max(1,\max_i\|q_i'\|).
+\]
+Use $d,h\ge1$ as upper bounds when lists
+are empty. Assume a gap $\Delta>0$ for
+the sum of squares of the $q_i'$. We take
+a common $p$ at the level.
+
+For an assignment $\sigma_a\in\{0,1,2\}$
+define
+\[
+   I_\sigma=\{i\in I:\ \sigma_a=0\text{ for all }a\in N_i\},
+       \qquad D_\sigma=\bigotimes_a D_{\sigma_a,a},\qquad
+       B_\sigma=\prod_{a:\sigma_a=1} B_a .
+\]
+The old sublist on the right will have an
+implementation disjoint from the active
+$B_a$ on this assignment. In particular
+$B_\sigma$ commutes with $P_{I_\sigma}$.
+The selected contraction on the enlarged
+registers is
+\begin{equation}\label{eq:M}
+           M=\sum_\sigma D_\sigma B_\sigma
+                                    A_{I_\sigma}^{\,k}D_\sigma,
+                       \qquad k\in\{1,2\}.
+\end{equation}
+Use identity on any flag excluded from the
+layer. The two types of tests inside this
+formula are run concurrently. The selection
+registers of the table above give the
+displayed sum at scale one.
+
+\begin{theorem}[Parallel test]\label{thm:parallel}
+Suppose $C d p\le1/2$ for a sufficiently
+large fixed $C$. Then $M$ is a contraction
+and for $\widetilde\Pi=V\Pi V^\dagg$ we have
+\begin{align}
+      M\widetilde\Pi=\widetilde\Pi M=\widetilde\Pi,
+      \qquad
+      \|M-\widetilde\Pi\|\le \gamma^k+
+                       C p(1+C_q^2 d h/\Delta).
+                                                   \label{eq:Mbound}
+\end{align}
+The estimate is independent of the number
+of patches at the level.
+\end{theorem}
+\begin{proof}
+The identity $\sum_\sigma D_\sigma^2=\one$
+represents~\eqref{eq:M} as an isometric
+compression of a direct sum of contractions.
+On $V\Pi$, whenever an old check is retained,
+the inverse blocks on all its incident patches
+have selected $G_0 V=J S$. Their $S$ factors
+transport the new constraint to the old one,
+since $q_i S_{N_i}=S_{N_i}q_i'$ with
+$S_N=\prod_{a\in N} S_a$. All outside
+operations commute with this identity.
+It follows that $D_\sigma V\Pi$ passes
+the old $I_\sigma$ sublist. It is also
+fixed by every active $B_a$ by
+Lemma~\ref{lem:B}. Even with entanglement
+of the data this is an operator identity
+on each factor $D_p V_a$. Hence the
+compression fixes $\widetilde\Pi$ on both
+sides, using the same argument for the
+adjoints.
+
+Replace $A_{I_\sigma}^k$ by $P_{I_\sigma}$
+and call the result $M_0$. The change
+costs at most $\gamma^k$ in norm by direct
+sum and compression. The commutation with
+the projections gives
+\begin{equation}\label{eq:sandwich}
+     0\preceq M_0\preceq\sum_\sigma D_\sigma B_\sigma
+                                    D_\sigma
+                         =\bigotimes_a C_{0,a}.
+\end{equation}
+Each $C_{0,a}$ fixes $\operatorname{ran} V_a$
+and has complementary norm at most $C p$.
+On the complement of $\operatorname{ran} V$
+one of the patch factors is on its complement
+in every joint sector. Thus the compression
+of $M_0$ there has norm at most $C p$.
+
+For the other part use instead $B_\sigma\preceq\one$,
+giving
+\[
+ V^\dagg M_0 V\preceq \sum_\sigma
+          (D_\sigma V)^\dagg P_{I_\sigma}(D_\sigma V).
+\]
+Apply Theorem 4 of~\cite{linear} to the local
+isometries with orthogonal components
+$D_{j,a}V_a$, $j=0,1,2$. Success is now the
+first component, whose embedding is the
+fixed blank flag with data matrix
+$\sqrt{1-p}\, S_a$. Its squared singular values
+are at least $1-C p$. The other two components
+are the rejected output, which that theorem
+allows to be arbitrary. Its estimate gives
+the complementary norm of the right side on
+$\operatorname{ran}(\one-\Pi)$ at most
+$C C_q^2 d h p/\Delta$.
+
+For completeness, this last use of the
+volume bound is a projection calculation.
+Let $V'_a$ denote the just-defined
+three-component isometry, $K_a'=V'_a V_a'^\dagg$
+and $S_a'=\sqrt{1-p}\, S_a$. On a vector $y$
+in the direct sum of the selected old kernels,
+the $i$th constraint on $V'^\dagg y$ can be
+estimated using
+\[
+ q_i'\big(V_N'^\dagg-(S_N')^{-1}\langle0_N|\big),
+                         \qquad N=N_i .
+\]
+Here $\langle0_N|$ selects the designated successful
+word. The subtracted term kills $y$ after
+$ q_i'(S_N')^{-1}=(S_N')^{-1}q_i$.
+The difference in parentheses vanishes on
+the image of $V'_N$ and has squared norm
+at most $C d p$, by multiplying it by its
+adjoint. The far adjoints see only their
+image sectors. Thus
+\[
+ \|q_i' V'^\dagg y\|^2\le C C_q^2 d p
+       \left\|\left(\one-\prod_{a\in N_i}K'_a\right)
+                     \prod_{a\notin N_i}K'_a y\right\|^2 .
+\]
+The projections inside the norms sum to
+at most $h\one$, since a nonempty set of
+patches outside their images has to be
+entirely inside $N_i$ to contribute. The
+gap proves the bound, including when extra
+neighbors are omitted.
+
+Finally $\widetilde\Pi^\perp$ splits into
+the complement of $\operatorname{ran}V$
+and $V\,\operatorname{ran}(\one-\Pi)$.
+For a positive operator the norm of this
+compression is at most the sum of the
+two diagonal compression norms, by
+Cauchy--Schwarz for its positive form.
+Apply this to $M_0$ and add the direct-sum
+error. This proves~\eqref{eq:Mbound}.
+\end{proof}

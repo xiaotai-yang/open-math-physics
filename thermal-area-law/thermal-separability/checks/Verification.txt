@@ -1,0 +1,56 @@
+Thermal separability with a boundary prefactor
+Verification run on 20 December 2026 UTC
+
+Lean 4.29.1, arm64-apple-darwin24.6.0
+Lean commit f72c35b3f637c8c6571d353742168ab66cc22c00
+Mathlib v4.29.1, commit 5e932f97dd25535344f80f9dd8da3aab83df0fe6
+
+Workspace
+  Removed this library's previous build output from the search path.
+  Reused the existing Gibbs, JointAreaLaws and Mathlib development environment.
+  lake build
+  Build completed successfully (3375 jobs).
+  271 modules built from local ThermalSeparability sources
+  lake env lean Verify.lean
+  Checked 4232 declarations from 271 modules. Axiom dependencies are [propext, Quot.sound, Classical.choice].
+  lake env lean Audit.lean
+  142 individual axiom reports. See Audit.txt for the full transcript.
+  LEAN_NUM_THREADS=1 lake env leanchecker --fresh --verbose ThermalSeparability
+  Passed. The complete imported environment was replayed into a fresh kernel.
+
+Portable source distribution
+  The source tree was built in a separate location with no project build cache.
+  Only the standard Mathlib dependency caches were shared.
+  lake build
+  Build completed successfully (3375 jobs).
+  34 modules built from Gibbs sources
+  87 modules built from JointAreaLaws sources
+  271 modules built from ThermalSeparability sources
+  lake env lean Verify.lean
+  Checked 4232 declarations from 271 modules. Axiom dependencies are [propext, Quot.sound, Classical.choice].
+
+Deterministic numerical cross-checks, separate from the proof
+  python3 checks/identities.py
+  Nested rotations, derivative error 5.83e-12
+  Log Schatten norm, derivative error 1.84e-10
+  Single-site deletion, exponential error 2.67e-15
+  Transfer (2, 2, 2, 2), 1 round(s), slope error 4.31e-12
+  Transfer (2, 2, 2, 2), 4 round(s), slope error 2.19e-11
+  Transfer (2, 2, 2, 2), 11 round(s), slope error 7.15e-11
+  Transfer (2, 3, 3, 2), 1 round(s), slope error 9.32e-12
+  Transfer (2, 3, 3, 2), 4 round(s), slope error 2.86e-11
+  Transfer (2, 3, 3, 2), 11 round(s), slope error 2.52e-11
+  Transfer (3, 2, 1, 2), 1 round(s), slope error 1.83e-12
+  Transfer (3, 2, 1, 2), 4 round(s), slope error 1.18e-11
+  Transfer (3, 2, 1, 2), 11 round(s), slope error 5.47e-11
+  Prediction (2, 2, 2), derivative error 2.13e-11
+  Small reference (2, 2, 2), trace 0.14052, mirror score 0.00126
+  Prediction (3, 2, 2), derivative error 1.10e-11
+  Small reference (3, 2, 2), trace 0.15099, mirror score -0.02265
+  Prediction (2, 3, 2), derivative error 5.39e-11
+  Small reference (2, 3, 2), trace 0.19675, mirror score -0.00681
+  Crossed reset (2, 2, 2), retained-state error 7.24e-16
+  Crossed reset (2, 3, 3), retained-state error 7.11e-16
+  Crossed reset (3, 1, 2), retained-state error 7.60e-16
+  Gaussian shift, discrepancy 3.46e-16
+  Sine identity, error 0.00e+00

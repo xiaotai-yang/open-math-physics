@@ -1,0 +1,427 @@
+\section{Strong contacts at arbitrary positions in each column}\label{app:contacts}
+
+The linear width exponent also yields a class on the entire square
+torus with two-dimensional connectivity. In this section a term
+meeting at least two columns is a \emph{contact}. Count it in every
+column that it meets. Within a column there is no sparsity
+assumption. Terms and sites obey the same fixed range and strength
+bounds as before.
+
+\begin{theorem}\label{thm:contacts}
+Let $E=\log(2L^2/\eps)$ and $P=2+E+e^g$, where $g\ge1$.
+There is a constant $C$ depending only on the local parameters
+with the following property. Suppose every vertical interval
+of $\lceil P^C\rceil$ sites in each column meets at most $g$
+contacts. If that length exceeds $L$, count the entire column
+once. Then
+\[
+                           D_\eps(\rho)\le P^C .
+\]
+In particular $g=O(\log E)$ suffices for polylogarithmic depth.
+The contact positions may differ between every pair of columns.
+\end{theorem}
+
+We prove the result with possibly different fixed powers in the
+hypothesis and conclusion, which implies the displayed statement
+by increasing $C$. It suffices to treat large $P$. We may assume
+$L$ is much larger than the fixed range, since otherwise the
+whole system has bounded size.
+
+\subsection{Finite regions with few contacts per column}
+A preliminary observation is that a finite region of polynomial
+size in $P$, with $O(\log P)$ contacts per column in total, can be
+treated by the finite preparation of Appendix~\ref{app:thin}.
+We use the same conclusion in the following slightly greater
+generality.
+
+\begin{lemma}\label{lem:fewcontacts}
+On a box of polynomial side lengths in $P$, with either axis
+optionally periodic and any sites omitted, suppose the number
+of contacts per column is $O(\log P)$. Partition the horizontal
+axis into intervals, and let $\gamma$ be the product of their
+thermal states with inter-interval terms removed. At each interval
+boundary allow a single gate as in Proposition~\ref{prop:finite},
+now supported within a small fraction of the adjacent horizontal
+lengths and at arbitrary vertical positions. It and its inverse
+must have polynomial-scale blocks. Then the normalized filtered
+product is preparable to error $e^{-P^d}$ for any fixed $d>0$
+by polynomially many gates and $O(\log P)$ returned work sites.
+\end{lemma}
+\begin{proof}
+Repeat the two meshes in Proposition~\ref{prop:finite} in the
+horizontal direction, with fine interval lengths of order $\log P$.
+The comparison across one fine seam has total perturbation
+strength $O(\log P)$ because every crossing term is a contact
+in one of the boundedly many adjacent columns. This is the
+only use of the transverse width for bounding the individual
+seam propagators. In the proof of Lemma~\ref{lem:thinR},
+the number and total strength of auxiliary perimeter interactions
+need only be polynomial. The propagation distances used there
+are horizontal distances and all estimates still hold. Within
+a fine interval the remaining ordinary Gibbs preparation is on
+a vertical strip of width $O(\log P)$ and polynomial length.
+Apply Proposition~\ref{prop:finite} with $T=\one$, using the
+vertical direction as the longitudinal one, and use its ideal
+product-input and filter ensembles. That proposition gives
+branchwise preparations at the stipulated precisions. In this
+application one can replace its cost parameter $P_0$ throughout
+by $P$ with changes of the fixed powers, since the width is
+$O(\log P)$ and the number of sites is polynomial. One more
+bounded level of nesting leaves the cost and space polynomial
+and logarithmic respectively. For omitted sites use arbitrary
+connectivity before routing and retain the original coordinates
+for support estimates.
+\end{proof}
+
+\subsection{Two sets of proposed cuts}
+To describe the geometry use a graph with all consecutive
+vertical edges, also when their interactions are zero, and join
+every two sites in a contact. Every term has bounded diameter
+in this graph, and the graph distance dominates lattice distance
+up to a fixed factor. We may use finite-range propagation in
+this graph with uniform constants. Its balls have size at most
+$C(1+r)^2$ at radius $r$.
+
+Choose integer parameters in this order, increasing fixed
+constants and rounding up where needed. In these definitions
+\[
+ \begin{split}
+   m_x &= \lceil C_1 E e^{C_1 g}\rceil,\qquad
+   m_y = \lceil C_1 E\rceil,\qquad
+   h_x =\lceil C_2(m_x+1)^2(E+g+1)^2\rceil,\\
+   W &= 100(m_x+1)h_x,\qquad
+   N_* = C_3 (W+1)(g+1)(m_y+1),\\
+   h_y &=\lceil C_4(N_*+1)^2(E+h_x+1)^2\rceil,\qquad
+   H=1000 N_* h_y .
+ \end{split}                                                     \tag{S}
+\]
+Here $N_*$ and $H$ can also be rounded up. The letter $H$ in
+this appendix denotes a length. These quantities are bounded
+by fixed powers of $P$. Require the contact bound on intervals
+of length at least $100H$ as a *test length*, meaning on
+every interval of length $100H$, or on a whole shorter column.
+It then holds on every shorter interval as well. The constants
+$C_i$ can be fixed independent of the exponent in the final
+depth bound. If $L\le100H$, use Lemma~\ref{lem:fewcontacts}
+with one horizontal interval, reserving $O(\log P)$ sites by
+the last merge of Theorem~\ref{thm:tree}. We return to this
+case at the end.
+
+In the other case divide the horizontal and vertical axes
+into intervals of lengths $h_x$ to $2h_x$ and $h_y$ to $2h_y$,
+respectively. The following candidates are used.
+\begin{enumerate}
+\item At each horizontal-coordinate boundary group the crossing
+terms by proximity in the vertical coordinate. Use the short
+arc containing the support to determine crossing, with one
+anchor in the support. Join anchors at vertical distance at most
+$4 h_x$ and use connected components. Each component is one
+candidate. It contains at most $C_R g$ terms, spans at most
+$C_R(g+1)h_x$ vertical positions in diameter, and is separated
+from other components on this same boundary by more than
+$4h_x-O(R)$. Indeed the anchors lie in $O(R)$ columns.
+Any chain reaching length $H$ would have to use at least
+$cH/h_x$ anchors in a subinterval of length $2H$, contrary to
+the contact bound. A component confined to an interval of
+length $2H$ has the asserted count, which gives the diameter.
+\item At each vertical-coordinate boundary in each column,
+use a separate candidate for the within-column terms crossing
+that level, unless the column has a site in a contact within
+vertical distance $10 h_y$ of that level. In the latter case
+there is no proposed cut there. If eligible and no term crosses,
+keep the candidate with zero interactions.
+\end{enumerate}
+Call the two types $x$ and $y$. Candidates of type $x$ on
+distinct boundaries have horizontal separation $\Omega(h_x)$.
+A $y$ candidate is in a vertical stretch where all paths to
+another column must travel first at least $10h_y-O(R)$
+vertically. Consequently graph neighborhoods of radius $h_x/5$
+for type $x$ and $h_y/5$ for type $y$ are disjoint, even at
+the same height on adjacent columns. A $y$ neighborhood is
+confined to its one column.
+
+Remove all the proposed interactions and let $K_c$ denote
+the remainder. Use the rapid comparison in one round to restore
+all of them. In the right propagator restrict each anchor's
+real-time Hamiltonian to the graph neighborhood of its candidate
+of radius $h_i/100$ for type $i$. These neighborhoods may be
+taken around the full support sets. We obtain a product of
+matrices $M_j$ with norms and inverse norms at most $e^{C t_j}$,
+where $t_j$ is the number of terms for type $x$ and is one for
+type $y$. For a type $y$ candidate the number of possible
+supports is bounded by the fixed range. Use $S_c=e^{-K_c/2}$.
+
+\begin{lemma}\label{lem:contactcompare}
+Replacing the rotated state in~\eqref{eq:stripgram} by the
+normalization of $S_c(\prod_j M_j M_j^\dagger) S_c$ costs
+at most $e^{-25E}$ in trace distance.
+\end{lemma}
+\begin{proof}
+Use the suffix comparison of Lemma~\ref{lem:thinR}, with the
+slices there replaced by the disjoint graph neighborhoods
+just specified. We give the norm estimates because there
+can be exponentially many candidates. Set $M$ equal to the
+product of the individual restricted suffixes at the chosen
+flow parameter. In the interaction picture, disconnect the
+radius-$h_i/5$ candidate neighborhoods. A generator on an
+outer boundary meets only its own suffix after evolution by
+the disconnected Hamiltonian. Restrict once more inside this
+neighborhood at radius $h_i/10$ to remove the dependence on
+the suffix. For $|v|\le c_0 h_x$ the change is bounded by
+$C L^C e^{-c h_i}$ by propagation, for $c_0$ small. A conjugation
+costs at most $e^{C' t_j}$ per generator and the number of
+generators is polynomial in $L$. By increasing $C_2$,
+the difference of the interaction-picture propagators, with
+and without conjugation through the entire product, is
+at most $C L^C e^{-c' h_x}$. This follows by Duhamel about
+the unperturbed unitary and the bound $e^u-1\le2u$ for
+small $u$. The restricted middle evolution of the anchor
+observable meets just its own suffix. The single-candidate
+argument in Lemma~\ref{lem:thinR} therefore bounds the
+conjugated difference from the $h_i/100$ restriction by the
+same type of estimate. It uses only distances from the anchor
+to the omitted interactions. The tail of the rapid kernel above
+$c_0 h_x$ beats even $e^{C L^2}$ since $h_x$ dominates $E$
+and $L\le e^E$. Integrating the ratio generator and comparing
+the left Grams in positive order gives the assertion.
+\end{proof}
+
+\subsection{Confinement of the remaining components}
+Scale $G_j=M_j M_j^\dagger$ to norm one, and expand each as
+$p_j\one+(G_j-p_j\one)$, where $p_j=\tfrac12 e^{-C_5 t_j}$
+is at most half the minimum eigenvalue. The identity choice
+is a success. A zero-strength $y$ candidate can instead be
+declared successful deterministically. For any collection
+of disjoint lists of indices, the probability that each list
+fails to be entirely successful is at most the product over
+the lists of $1-\prod_{j\ {\rm in\ list}} p_j$. This holds
+under the actual trace normalization, since the sum of the
+other products on a list is at most that scalar times the
+original positive product. The estimate is also valid with
+empty lists, which always succeed.
+
+Except on total probability $e^{-20E}$ the following statements
+hold simultaneously, for large $C_1$.
+\begin{enumerate}
+\item For every vertical interval of length $4H$ and any $m_x$
+consecutive $x$ boundaries there is one boundary with
+\emph{all} candidates there whose neighborhoods meet the
+vertical interval successful. Indeed the sum of the $t_j$
+at one such boundary for this list is at most $C_R g$ by
+the contact bound and the component diameter estimate.
+Thus each list succeeds with probability at least $e^{-C g}$
+in the preceding product bound.
+\item On any one column every run of $m_y$ consecutive eligible
+$y$ candidates in their cyclic order has a success, provided
+there are that many distinct candidates. This follows from
+their constant lower probability.
+\end{enumerate}
+Union bounds over all choices cost at most $C L^C$. The lower
+probabilities and counting exponents used in fixing $C_1$ depend
+only on the physical parameters.
+
+At a fixed retained label set $T_j=(G_j-p_j\one)^{1/2}$ for the
+failures. Form components by joining sites in each term of $K_c$,
+all sites of each failed candidate's neighborhood, and also
+consecutive vertical sites except across successful $y$ cuts.
+A candidate is viewed as cutting a bond between consecutive
+columns or rows. The sites near a proposed boundary
+in a many-site term are on the corresponding sides in the natural
+interval order. Every component is independent in the normalized
+state $S_c(\prod_{j\ {\rm failed}}T_j^2) S_c$.
+
+We verify a useful deterministic bound. From any starting site
+take $m_x$ consecutive $x$ boundaries to either side. Within
+the vertical interval of radius $2H$ about that site there are
+successful barriers on both sides, leaving a horizontal range
+of width $< W$. Any path remaining in this vertical interval
+cannot cross the barriers, as no interaction or failed neighborhood
+there crosses them. A failed $x$ neighborhood meets only its
+own horizontal boundary. The same conclusion holds for cliques
+whose endpoints are in the interval since the whole candidate is
+included as soon as its neighborhood meets it.
+
+Within this range there are at most $C_R(W+1)g$ contact locations
+in the vertical interval enlarged by $H$ on each side.
+The intervals of height $30 h_y$ about them include all
+ineligible $y$ levels and all failed $x$ neighborhoods there.
+Between these intervals any path must stay on a single column.
+A subinterval clear of those locations of length greater than
+$C(m_y+1)h_y$ cannot be crossed, since in each column it
+contains $m_y$ consecutive eligible levels and a successful
+one. The bounded interaction range is accommodated by using
+only levels away from the subinterval endpoints. In a vertical
+distance $H/2$ there must be such a clear interval, since otherwise
+the total length would be at most
+$C_R(1+(W+1)g)(m_y+1)h_y<H/2$ by the choice of $C_3$.
+Here a single component step has vertical extent at most
+$C_R(g+1)h_x+h_y/10$ apart from an immaterial fixed constant,
+so it cannot skip that interval. This proves containment in
+a box of width $W$ and height $2H$ by considering the first
+exit, also on the torus. In particular all components have
+polynomial size and diameter.
+
+There are at most $C_R(g+1)$ contacts in each column of the
+box and at most $C(g+1)(m_x+1)$ in total strength of the
+failed $x$ candidates in it, since there are $O(m_x+1)$ proposed
+$x$ boundaries. On each column there are at most $C_R(g+1)$
+vertical runs of the component separated by successful cuts.
+Indeed, a run must contain a contact or be touched by a failed
+$x$ neighborhood to connect to another column. Every site in
+such a neighborhood can reach a contact on its own column
+within $h_x/100+O(R)$ vertical steps, by following the first
+change of column on a path to the anchor, or by reaching a
+contact directly. No eligible $y$ cut intervenes. This reasoning
+also covers a column incident on a clique of the neighborhood.
+A single isolated run needs no contact. Consequently at most
+$C_R(W+1)(g+1)(m_y+1)\le N_*$ failed $y$ factors occur in
+the component. Every column has a successful $y$ cut because a
+height-$H$ stretch has a long clean interval. Thus at least one
+free end of a vertical run is available in each component.
+
+\subsection{Implementing a component}
+We give details to distinguish the two different separation
+lengths. Write $T=T_x T_y$ for products of the failed gates
+of the two types on this component. Reserve $k=\lceil C_6\log P\rceil$
+sites just inside a successful $y$ cut on a column in the
+component. Its vertical run has length at least $h_y$ since
+the level spacing is at least $h_y$. The chosen sites have
+distance $\Omega(h_y)$ in the interaction graph from every
+failed neighborhood because there are no nearby contacts on that
+column and no other eligible level within $h_y$.
+Delete the terms of $K_c$ meeting them to obtain $K_d$ and
+write $S_d=e^{-K_d/2}$. We will use the work sites until the
+last merge. All circuit costs below are polynomial in $P$.
+
+\key{Changing orientation.}
+For the polar unitary of $S_d T$ first disconnect graph
+neighborhoods of radius $h_y/5$ about the $y$ candidates.
+They are disjoint from each other and from all $x$ candidates,
+including their supports. The argument of Lemma~\ref{lem:polar}
+works for this cut even with all the $x$ factors present.
+In the bound use $O(N_*+(m_x+1)(g+1))=O(N_*)$ for the sum
+of the logarithms of the condition numbers, and all the
+supports are at distance $\Omega(h_y)$ from the removed
+interactions. Indeed a path from an $x$ contact to this part
+of the column has to enter the column at a contact or start
+there. The error is at most
+$\poly(P)e^{C N_*-c h_y}$. At the disconnected endpoint
+keep the separate $y$ polar factors and treat the joint $x$
+polar on the remaining system. Now disconnect radius-$h_x/5$
+neighborhoods of the $x$ candidates. This costs
+$\poly(P)e^{C(m_x+1)(g+1)-c h_x}$, independent of $N_*$.
+Every resulting single-candidate polar is computable by
+Lemma~\ref{lem:polar} with $O(\log P)$ work, since its matrix
+and inverse have polynomial scales by $t_j=O(g+1)$.
+It thus suffices to prepare the normalization of
+$T_x T_y e^{-K_d} T_y T_x$.
+
+\key{The horizontal comparison.}
+The coarse $x$ boundaries separate the terms of $K_d$.
+Inside each of these coarse intervals take fine horizontal-coordinate
+intervals of length $a$ to $2a$ with $a=\lceil A\log P\rceil$.
+Drop terms between fine intervals, and call the product of their
+Gibbs states $\gamma$. Use the full rapid-gauge right propagator
+$V$ to restore them. Hence $e^{-K_d}\propto V^\dagger\gamma V$.
+Across an individual fine seam the strength is $O(g+1)$,
+and the calculation for the horizontal direction in
+Lemma~\ref{lem:fewcontacts} applies. It factors $V^\dagger$
+as disjoint fine-link gates followed by a single bounded-condition
+gate on each coarse interval, with polynomial block access.
+
+One can commute $T_y$ through $V^\dagger$ in this formula to
+exponentially small error. For the proof replace the generators
+of $V$ near each horizontal contact by the real-time restrictions
+to graph distance $h_y/20$ from its support. They avoid every
+failed $y$ neighborhood. The total strength being restored is
+$O((W+1)(g+1))$, hence the change in $V$ in operator norm is at most
+$\poly(P)e^{C N_*-c h_y}$ by real-time locality, the rapid kernel
+and variation of constants. Both $V$ and its inverse have norm
+at most $e^{C N_*}$, and the same holds for $T_x,T_y$ and their
+inverses. Thus replacing $T_x T_y V^\dagger$ by
+$T_x V^\dagger T_y$ costs at most $\poly(P)e^{C' N_*-c h_y}$
+on the final normalized density, by the norm bounds and the
+trace lower bound from the inverse. This comparison is used
+only in the error estimate. Implement the original $V$.
+
+\key{The vertical comparison.}
+We need product ensembles for $T_y\gamma T_y$ on the fine
+horizontal-coordinate intervals. Each has width $O(\log P)$.
+The proposed vertical levels are common to all columns even
+though eligibility varies. Inside the interval remove also
+all remaining interactions crossing any of those levels.
+The strength for one level is $O(a)$ by width. Restore with
+a rapid-gauge right propagator restricted to radius $h_y/100$
+of each such level. It is a product of independent gates there.
+The total number of levels in the component's bounding box
+is at most $C N_*$. A crude exponential in $a N_*$ for the
+norms of this comparison and inverses suffices against the
+distance $h_y$. Thus the density error, including all later
+normalizations, is at most $\poly(P)e^{C a N_*-c h_y}$.
+This follows by the same variation of constants argument,
+since the discarded part of the generator has norm at most
+$\poly(P)e^{-c h_y}$. At each level combine the adjoint
+of that right gate with all the failed $T_y$ there in this
+interval. Their supports are contained in one small fraction
+of the adjacent vertical lengths. The combined gate and inverse
+have polynomial-scale blocks, since there are at most $2a$
+single-column factors there with uniformly bounded condition
+numbers and both directions of the restricted comparison have
+cost $e^{C a}$. The product of the scales for these factors can
+be kept polynomial by rescaling each bounded-norm $T_y$ and
+its inverse to a constant scale. For example apply the
+isometry implementation of Lemma~\ref{lem:blocks} to the
+column consisting of $T_y/C$ and $(\one-T_y^2/C^2)^{1/2}$
+stacked in two outputs, with $C\ge2\|T_y\|$ a constant.
+The second block has a strictly positive lower bound before
+taking the square root. The inverse uses the same construction.
+This argument concerns the individual failed factors.
+
+Proposition~\ref{prop:finite} in the vertical direction now
+supplies the branch preparations. Intersecting cells with the
+component simply omits unused sites. One may keep the original
+cut levels on the surrounding box, extending its top and bottom
+to the next levels, since $L>100H$. Then apply
+Lemma~\ref{lem:cutprepare} in the horizontal direction with these
+ideal interval ensembles, the two layers for $V^\dagger$
+and the outer gates $T_x$. The product of $T_x$ factors on
+one coarse boundary has polynomial scale in both directions.
+Indeed each factor has scale $e^{C t_j}$ up to polynomial overhead that
+can be removed by the same two-output construction, and
+$\sum t_j=O(g+1)$ on that boundary. All accuracies can be taken
+$e^{-P^d}$ for a fixed sufficiently large $d$ since only a bounded
+number of such simulations are nested. Branch probabilities
+are always the ideal squared norms times the incoming probabilities,
+then normalized. These preparations use $O(\log P)$ work sites,
+including the inner calculations.
+
+\key{Release and error.}
+Apply the polar changes described above and then restore the
+reserved sites exactly as in the proof of Theorem~\ref{thm:strip}.
+In this case the distance is $\Omega(h_y)$ in the interaction
+graph and $\log\kappa(T)\le C N_*$, so the orientation error
+for this last step is at most $\poly(P)e^{C N_*-c h_y}$.
+Use the Hermitian-generator comparison and the phase addition
+lemma for this final normalized vector. Choose $C_6$ sufficiently
+large after the other polynomial degrees have been fixed.
+Deletion of sites only reduces the support and strength counts.
+For $L\le100H$ the same last step uses $T=\one$ and no distance
+assumption, using direct synthesis if all sites fit in the
+reserve.
+
+All terms with $-c h_y$ in the exponent dominate every displayed
+positive exponent there, including $C a N_*$, since $h_y$
+grows quadratically in $N_*+1$ with the additional factor in
+(S). The $h_x$ error similarly absorbs $(m_x+1)(g+1)$.
+For clarity, the powers used for $h_x,h_y$ are selected before
+$A$ and $C_6$. Their ratios to the indicated logarithmic costs
+and to $E+\log P$ diverge as $P\to\infty$. The last merge amplifies the preceding
+trace errors only by a polynomial. The total remaining error
+over at most $L^2$ components is thus at most $\eps/4$ for large
+$P$. The global left unitary is compiled by
+Lemma~\ref{lem:globalU} at error $\eps/4$. Swaps for a component
+can use reversed routes inside its bounding box, enlarged by a
+polynomial amount. Coloring these neighborhoods has polynomial
+cost. Summing the errors, including Lemma~\ref{lem:contactcompare}
+and the excluded probability, proves Theorem~\ref{thm:contacts}.
+\hfill$\square$

@@ -5,9 +5,15 @@
 At fixed positive temperature, **can every two-dimensional Gibbs state—including those of arbitrary noncommuting local Hamiltonians—be approximated by a classical mixture of shallow local unitary circuits?**
 
 > [!NOTE]
-> **Status — Open in this project.** The nearest-neighbor question remains open. A [new argument](thermal-sre/) gives constant layers of gates with sublinear diameter for arbitrary noncommuting Hamiltonians. The drafts await independent verification and have no Lean formalization.
+> **Status, December 21, 2026.** The nearest-neighbor question remains open. A new [unreviewed preparation argument](thermal-sre/punctures/) proposes three layers of arbitrary gates of polylogarithmic diameter with fixed gate partitions across the mixture. The [original sublinear bound](thermal-sre/) and later drafts remain available for comparison. The new argument awaits independent review and has no Lean formalization.
 
 ---
+
+## Latest drafts
+
+The [nearest-neighbor preparation manuscript](thermal-sre/nearest-neighbor/) gives a conditional depth estimate for one-site and nearest-neighbor gates. Start with [Theorem 1](thermal-sre/nearest-neighbor/statement.tex) and the [two required inputs](thermal-sre/nearest-neighbor/input.tex). The review guides cover [block diameter](thermal-sre/punctures/), [elementary depth](thermal-sre/elementary-depth/), [logarithmic depth](thermal-sre/logarithmic-depth/) and [temperature dependence](thermal-sre/temperature/). None of these circuit arguments has been checked in Lean.
+
+The [classical sampling note](planar-sampling/) asks whether the full outcome string of a nonadaptive product measurement can be sampled efficiently. Both the general and gapped versions remain open.
 
 ## The precise question
 
@@ -68,9 +74,9 @@ $$
 
 Here $\mathsf U_{d,w}$ consists of mixtures of outputs of $d$ layers of unitaries on the physical spins, with disjoint supports of diameter at most $w$ per layer. No ancillas or discards appear in the final circuits. The argument applies to the full state and uses estimates from the [noncommuting manuscript](noncommuting/). See the [proof guide](thermal-sre/README.md) for the dependencies and the error budget.
 
-The next geometric question is whether one can reduce the gate radius to $L^{o(1)}$ or even $(\log L)^{O(1)}$ while keeping the layer count constant. The separate question about $D_\varepsilon$ concerns elementary nearest-neighbor gates.
+The [puncture manuscript](thermal-sre/punctures/gibbs-polylog-width.pdf) proposes the stronger gate-diameter bound $C[\log(L/\varepsilon)]^D$ at global trace distance $\varepsilon$ using three layers. See [the argument and checks](thermal-sre/punctures/) and the [counterexample to the earlier composition conjecture](thermal-sre/punctures/quantum-history-obstruction.pdf). The circuit model here allows arbitrary gates on bounded-diameter supports.
 
-The [continuation on gate radii](thermal-sre/radius/) gives product estimates for mixed states at polylogarithmic separation and a conditional information bound for a full physical band of subpolynomial width. [The grid step](thermal-sre/radius/radius.pdf#page=152) still requires control after discarding the face spins. The [quantum history note](thermal-sre/history/) records a bound for binary tests and the open conjecture behind the conditional polylogarithmic preparation.
+The [continuation on gate radii](thermal-sre/radius/) gives product estimates for mixed states at polylogarithmic separation and a conditional information bound for a full physical band of subpolynomial width. [The grid step](thermal-sre/radius/radius.pdf#page=152) still requires control after discarding the face spins. The [quantum history note](thermal-sre/history/) records a binary-test bound and the conjecture used for the earlier conditional estimates.
 
 ---
 

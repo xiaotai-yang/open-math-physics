@@ -1,0 +1,685 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Exact blank positions and a high-precision preparation of the short branch}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Exact blank positions}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\dagg}{\dagger}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\av}{\mathbb E}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sgnset}{\{+,-\}}
+\newcommand{\pair}[1]{#1\overline{#1}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Err}{\mathcal{E}_{b}}
+\newcommand{\Var}{\mathcal{P}}
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cHaar}{\mathrm{Haar}}
+\newcommand{\cPst}{\mathrm{PS}}
+\newcommand{\vv}[1]{|#1\rangle}
+\newcommand{\bd}{\partial}
+\newcommand{\Poly}{\operatorname{poly}}
+\newcommand{\sk}{\smallskip}
+\newcommand{\tfracd}{\tfrac12}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vect}{\operatorname{vec}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\suppx}{\operatorname{supp}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Adv}{\operatorname{Ad}}
+\newcommand{\phase}{\operatorname{phase}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\plog}{\operatorname{polylog}}
+\newcommand{\Scale}{\operatorname{scale}}
+\newcommand{\Size}{\operatorname{size}}
+\newcommand{\wid}{\operatorname{wid}}
+\newcommand{\gray}{\mathcal{R}}
+\newcommand{\cAph}{\mathcal{A}}
+\newcommand{\ct}{\mathcal{T}}
+\newcommand{\net}{\mathsf{net}}
+\newcommand{\clk}{\mathsf{cl}}
+\newcommand{\idn}{\mathsf{I}}
+\newcommand{\wtg}{\mathfrak{w}}
+\newcommand{\cPcal}{\mathcal{P}}
+\newcommand{\proj}{\mathsf{P}}
+\newcommand{\eexp}{\operatorname{exp}}
+\newcommand{\kerx}{\operatorname{ker}}
+\newcommand{\rank}{\operatorname{rank}}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}RESEARCH DRAFT \quad / \quad 19 DECEMBER 2026 \quad / \quad FOR REVIEW}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Exact blank positions for an intermediate\\[4pt]state in the Gibbs construction\par}
+\medskip
+\noindent
+For the regime where the logarithm of the inverse
+tolerance is comparable to the volume, even a
+small probability of an unclean temporary register
+can matter. We give a modification of the short
+inverse layers of~\cite{dyadic} which leaves a
+positive density of exactly clean registers in
+a suitable basis. The associated intermediate
+vector has a proposed nearest-neighbor preparation
+of depth $O(E)$ to error $e^{-C E}$ even for
+$E$ comparable to the volume. We specify the
+remaining high-degree operator. Its preparation
+at that precision is an additional problem.
+
+\section{Statement}
+Use $n=L^2$, $E=\log(2L/\eps)$ and the physical
+bounds and circuit model of~\cite{banks}. We
+consider $c_0 L\le E\le C_0 n$ with arbitrary
+fixed $c_0,C_0>0$. In the notation of
+Section 2 of~\cite{banks}, a normalized branch
+has the form of the ray of $Xg$, where $g$
+is prepared by a fixed starting circuit of
+invertible gates and then short updates
+through $t_*=\Theta(\log E)$. There is
+freedom to choose the short updates if the
+remaining operator $X$ is correspondingly
+changed. We use the fixed branch ensemble
+and geometric comparison of the preceding
+drafts, subject to their stated need for
+review. The physical Hamiltonian can have
+arbitrary noncommuting interactions within
+the fixed dimensionless local bounds.
+
+\begin{theorem}[Short vector]\label{thm:short}
+With the earlier inputs of~\cite{strong,banks},
+the short inverse layers can be chosen so that
+the following hold.
+\begin{enumerate}
+\item In either of two prescribed separated
+squares of side comparable to $L$, a fixed
+positive fraction of the area can be made
+exactly blank on $g$ by a unitary of depth
+$O(L)$. The assertion holds on the whole
+short kernel for a sublist containing the
+necessary indices around that square.
+\item For every fixed $a>0$ there is a
+preparation of the ray of $g$ within
+vector error $e^{-a E}$ by elementary
+unitaries on the original spins of depth
+$O_{a,c_0,C_0}(E)$.
+\item The remaining $X$ still has an expansion
+about identity with exponentially weighted
+degree as in Lemma 2 of~\cite{banks}.
+\end{enumerate}
+\end{theorem}
+
+The last item concerns a complex expansion.
+It does not say that the final ray $Xg$
+has the same physical preparation at every
+indicated precision. In particular the need
+for coherent storage of the remaining terms
+is not removed by the first two items.
+
+\section{Limiting changes of a counting observable}
+\subsection{A fixed choice of marker basis}
+Let $G_b$ be the completed fixed part at
+initial length $b$, with the isolated inputs
+included. Its idempotents $q_i$ have support
+radius at most $R_b\le e^{C b}$. Divide the
+lattice into fixed square or rectangular
+cells of comparable side $B$ large enough
+that one full such support can be selected
+in each cell. Choose $B\le e^{C' b}$ using
+the fixed geometry of the reference input.
+The kernel of the selected idempotent,
+considered just in that cell, has dimension
+at most $1/q$ of the cell Hilbert dimension.
+Indeed before conjugation the product
+component is fixed on at least one spin.
+Similarity preserves the rank, and tensoring
+with the identity on the exterior multiplies
+kernel dimensions by the same factor.
+
+In each cell choose a unitary taking this
+kernel into the subspace with one designated
+letter zero. These are fixed-size unitaries
+with arbitrary synthesis depending on $b$.
+Use the designation in the original frame,
+writing $N_i$ for the pullback of the
+nonzero projection by the chosen unitary.
+The $N_i$ commute and the fixed branch
+has all $N_i$ zero. Put $N_S=\sum_{i\in S}N_i$
+on any set of cells. We call the largest
+$d$ such that a matrix has a nonzero block
+between two count eigenspaces of difference
+$d$ in absolute value its bandwidth in that
+count, using zero for the zero matrix.
+Bandwidths add as upper bounds in products.
+
+Use these cells as the coordinates for the
+dyadic collection in Sections 3--4 of
+\cite{dyadic}. The length assigned to an
+original physical ratio at radius $r$ is still
+$t\le a_1 r\log(2+r)<2t$ as in that proof,
+with $t_0=\Theta(b\log b)$. A $t$-box now
+has physical diameter $O(Bt)$. The original
+positions available in it at that level
+number at most $C B^2 \log^2(2+t)$.
+They require $O(\log B+\log(2+t))$ additional
+bits in the code per original leaf.
+Since $t_0$ is of order $b\log b$, the
+extra cost in the exponent per unit degree
+is $O(\log B/t_0)=o(1)$ as $b$ is increased.
+
+Every elementary thermal word of degree $d$
+has bandwidth at most
+\begin{equation}\label{eq:band}
+                         C d[1+\log(2+d)]^p
+\end{equation}
+in $N_S$, for any $S$, with constants
+independent of $B,b$. This follows from
+the dressed-factor support estimate in
+Section 2 of~\cite{banks}. Use the degree
+charge $\lceil e^{T_1/2}\rceil$ of~\cite{dyadic}
+on the time rectangle index $T_1$, so that
+the deterministic propagation depth per
+insertion is polynomial in $1+\log(2+d)$.
+A physical site meets just one cell.
+In taking products, diagonal functions of
+the $N_i$ can be inserted anywhere without
+affecting this estimate for total degree $d$.
+
+\subsection{A three-factor replacement}
+For a dyadic level $t$ split the active band
+into $[t,3t/2)$ and $[3t/2,2t)$. For one
+box $Q$ and one of the two subbands let $Y$
+be minus the sum of the indicated active
+labels, with the signs and coefficients
+of~\cite{dyadic}. Let $S$ be a rectangular
+set of cells covering their footprints.
+Its precise choice is given below. Choose
+an integer
+\[
+                 h_t=\lceil C_2 t[1+\log(2+t)]^p\rceil
+\]
+strictly larger than~\eqref{eq:band} for
+$d<2t$. Set
+\[
+  \Phi=(-1)^{\lfloor N_S/h_t\rfloor},\qquad
+  P_0=(\one+\Phi)/2,\quad P_1=(\one-\Phi)/2 .
+\]
+The additional factors in the following
+construction are all diagonal functions of
+the counts, so the bandwidth assertion for
+the incoming $Y$ holds inductively.
+
+Replace $\one+Y$ in the inverse product by
+\begin{align}
+  &(\one+D)(\one+U)(\one+V),\label{eq:three}\\
+  &D=P_0 Y P_0+P_1 Y P_1,\qquad
+    U=P_0 Y P_1,\qquad V=P_1 Y P_0 . \nonumber
+\end{align}
+In particular $D+U+V=Y$ and $U^2=V^2=0$.
+Since $Y$ cannot jump across a complete
+interval of width $h_t$, the same-parity
+part $D$ preserves each \emph{individual}
+count interval. Thus $(\one+D)^{-1}$ does
+also. The inverses of the other two factors
+are $\one-U,\one-V$. It follows that every
+forward gate in the new list has bandwidth
+at most $h_t$ in its support count.
+This is a deterministic statement on the
+whole input space. No power-series bound
+on the tail of the inverse has been used.
+
+\section{Preserving the connected expansion}\label{sec:preserve}
+There are two checks on~\eqref{eq:three}.
+The new products must preserve the degree
+cutoff property and be selectable in the
+same linear time budget on a patch.
+
+\subsection{Supports and cancellation}
+Let $C_3\ge 5$ be the uniform coefficient
+in the bound $C_3 d$ on coordinate spans
+in cell units. Original supports have this
+bound. At a correction box $Q$ use a
+rectangle starting at its lower corner and
+extending by the side lengths of $Q$ plus
+$C_3 d_{\rm top}$ in both directions, where
+$d_{\rm top}$ is the upper endpoint of
+the current subband. This contains every
+eligible footprint by the minimum-coordinate
+anchor convention. All these rectangles
+are short compared with $L/B$ at the
+lengths under consideration.
+
+In the connected expansion of~\cite{dyadic}
+multiply out~\eqref{eq:three} \emph{within}
+one subband. Its linear part is exactly $Y$.
+Use the original footprints and the original
+single common mark for this part. In
+particular a negative singleton still cancels
+with the identical positive term. The only
+extra contributions are ordered terms using
+at least two factors from $D,U,V$. Treat one
+such term as a single occurrence containing
+the two or three child words and give it
+the full common rectangle as footprint.
+It contains the corner mark. Its span is
+at most $2t+3 C_3 t/2$ for the first subband,
+with degree at least $2t$, and at most
+$2t+2 C_3 t$ for the second, with degree at
+least $3t$. Both obey the original $C_3 d$
+bound. The split into two subbands ensures
+this without increasing that coefficient
+at each generation.
+
+For each box at most one occurrence per
+subband is taken from the combined product
+at that position. Their restrictions are
+local and if necessary any two occurrences
+at the same box share the corner mark.
+The inter-component compatibility proof
+is unchanged. A new multiple occurrence has
+degree at least $2t$ even by itself. Every
+remaining singleton or other component has
+that minimum degree by the original cancellation.
+The factor order is fixed before the expansion.
+An increase by a bounded number of colors
+and factors at each length suffices to give
+disjoint layers with the new declared
+rectangles.
+
+\subsection{Description length and circuits}
+The extra choices per multiple occurrence
+are the subset of the three ordered factors,
+the type within $D$ if needed, and the two
+projectors beside each selected child.
+A projector is a sum of at most two
+functions of $N_S$. For the sign use the
+finite Fourier identity
+\[
+      (-1)^{\lfloor j/h\rfloor}
+             =\sum_{k=0}^{2h-1} c_k
+                        \exp(2\pi\ii k j/(2h)),
+       \qquad |c_k|\le1,\quad h=h_t .
+\]
+It follows by the discrete Fourier transform
+of the two constant half periods.
+The phases factor over the cells in $S$.
+The added integer choice cost and all fixed
+coefficients require at most $C\log(2+t)$
+bits of charge per immediate child. A multiple
+occurrence has its component children
+ordered together and labeled with their
+subband. The rectangle introduces just a
+bounded number of $t$-cells in the cover
+of Lemma 3 of~\cite{dyadic}. For its
+descendants the side of that rectangle is
+of order at most the corresponding degree,
+and the same connected covering and
+per-level length estimates hold. Rectangles
+of bounded aspect ratio can be queried by
+the dyadic dictionaries there, adding their
+side contacts if necessary. More explicitly,
+one can use squares of side $2t+C_3d_{\rm top}$
+starting at the same lower corner for the
+whole extra footprint, whether $Q$ is square
+or slightly rectangular. This preserves
+the two span inequalities and the corner
+intersection test.
+
+The sum of all supplementary code charges
+for a root of degree $d$ is bounded by
+\[
+          C d\sum_{u=t_0,2t_0,\ldots}
+                           \frac{\log B+\log(2+u)}{u}.
+\]
+Indeed a node with a multiple child uses
+the sum of the two or three degrees as its
+mass, so the number of such children obeys
+the same mass bound. The exponent loss can
+be made arbitrarily small by increasing $b$.
+The resulting series still have rounded
+multipliers exponentially small in degree,
+also for the individual factors $D,U,V$.
+In particular all the inversions used above
+are legitimate.
+
+The Fourier rotations over a whole $u$-rectangle
+can be implemented by simultaneous fixed-cell
+unitaries selected by axis intervals.
+For a chosen frequency $k$, expand $k$ in
+binary and use one parallel layer per bit
+with the corresponding angle $2\pi 2^j/(2h_u)$.
+There are $O(\log(2+u))$ such angles for that
+length. The common menu construction in
+Section 5 of~\cite{strong} permits reserving
+a class of time residues of modulus polynomial
+in $\log(2+u)$ per type and bit, by dyadic
+summability of reciprocal moduli. Scalar
+Fourier coefficients use an index in a
+one-coordinate table or a fixed number
+of pages if necessary. To make this last
+statement precise, whenever the enclosing
+budget is $s$, the table of $O(u\log^p(2+u))$
+entries, $u\le C s$, fits in an $O(s)$
+square. One may use one table at each $u$
+periodically on a square grid of side
+$O(\sqrt{u\log^p(2+u)})$ and distinguish
+the values of $u$ by the same dyadic time
+reservations. This includes the two phases
+for each normalized coefficient.
+The number of occurrences at level $u$ is
+$O(d/u)$ in a word of degree $d$, so
+\[
+           \sum_{u\ {\rm dyadic}}\frac{C d}{u}
+                             \log^{C'}(2+u)=O(d).
+\]
+The sparse control count can use an extra
+$O(u)$ per such parallel layer, still at
+most $d[1+\log(2+d)]^{O(1)}$ in total.
+All the fixed-cell operations are on
+bounded physical supports because $B$ is
+fixed. Their dependence on the initial
+branch can be assigned at the locations.
+These additions preserve the timing and
+area proofs of~\cite{strong}. They add
+only a fixed factor to the incidence per
+length, and the physical radius is at
+most $C B t$. The additional commutator
+row estimates are summable with a first
+length of order $b\log b$ since
+$\log B=O(b)$. This also verifies the
+assertion about the remaining expansion
+in Theorem~\ref{thm:short} by the same
+calculation as in~\cite{banks}.
+
+\section{Exact working regions}
+Let $M$ be the number of marker cells in
+the full torus. There are at most $C M/t^2$
+updates at each of the considered dyadic
+lengths. Thus the maximum increase of the
+total nonzero marker count, starting at the
+fixed vector, is at most
+\begin{equation}\label{eq:density}
+              C M\sum_{t=t_0,2t_0,\ldots}
+                         \frac{[1+\log(2+t)]^p}{t}.
+\end{equation}
+This uses the exact bandwidth of each of
+the three forward factors, rather than
+an estimate of a small amplitude in high
+count sectors. The fraction in~\eqref{eq:density}
+can be made smaller than any prescribed
+fixed constant. Here the count is in marker
+cells throughout. The bandwidth contribution
+of a physical word used only the number of
+physical sites it can affect, without any
+factor proportional to the size of a marker
+cell.
+
+The same bound holds for a marker square
+in a short \emph{sublist} kernel provided the
+sublist contains the marker constraints
+in its enlarged backward cone. In detail
+apply the following rule backwards through
+the ordered factors. When a gate can change
+any marker in the current set, adjoin all the
+markers of its rectangle to the set. If the
+expanded set had count at most $k$ before
+that gate, its count after the gate is at
+most $k+h_t$, since it includes the entire
+rectangle and the other count commutes with
+the gate. This bounds also the original
+smaller set. Gates disjoint from the set
+commute with its count projections. The
+total necessary margin in cell coordinates
+is $O(t_*)$ by geometric growth, hence
+$o(L/B)$ here. Pulling an arbitrary sublist
+vector back through the short gates puts
+it in the specified fixed kernel. The
+initial enlarged set therefore had count
+zero on the entire pulled-back subspace.
+
+Use two separated squares each containing
+a fixed positive fraction of all marker
+cells. Choose $b$ for the threshold of the
+reversible code in Corollary 3 of~\cite{dense},
+taking account of this fixed fraction.
+Undo the marker basis locally and compress
+the resulting array. Its deterministic
+weight bound suffices for exact blanks,
+also when entangled with all exterior
+spins. Fixed permutations to gather and
+return the marker positions take depth
+$O(L)$. The number of exactly blank letters
+in each region is at least $\kappa n$
+for some fixed $\kappa>0$, since $B$ is
+fixed. This proves item 1.
+
+\section{Increasing the precision on a ray}
+The transfer calculation in Sections 4--5
+of~\cite{banks} now has no error from the
+work projections on the target. The remaining
+error on rejected inputs from a random
+transfer can be as large as $e^{-c n}$,
+with a coefficient that need not be large.
+We show how to increase the rate for the
+desired ray.
+
+\begin{lemma}[A controlled phase on a fixed list]\label{lem:phase}
+On a fixed finite list of prescribed vectors
+of the $n$ spins one can apply the phase of
+a product word exactly with $O(L)$ elementary
+depth. For the phase of a ray prepared by
+a depth-$S$ circuit, the cost is $2S+O(L)$.
+The unitary outside the prescribed list
+need not be the rank-one phase.
+\end{lemma}
+\begin{proof}
+Take the product word to be zero. Select
+a fixed number $k$ of target spins such that
+$q^k$ exceeds the list length by at least
+two. Project each list vector onto zero on
+the remaining $n-k$ controls. In the target
+space choose a unit vector $v$ perpendicular
+to all these projections and to the zero
+word. The special unitary giving a desired
+phase $z$ on the target zero word, its
+inverse on $v$ and identity on the rest,
+conditioned on all controls being zero,
+has exactly the required action.
+
+To check the elementary cost, use that any
+special unitary on the fixed target is a
+commutator of two such unitaries. Split
+the controls in two, condition one
+commutator factor on each part and recurse
+to a fixed number of groups, so that each
+leaf uses at most a prescribed small fixed
+fraction of the lattice as controls. The
+number of calls is bounded. For such a
+leaf diagonalize the special unitary
+by unconditional target operations. Make
+its diagonal by products of opposite phases
+on pairs of levels. Each pair can be
+included in a $q$-tuple on the target
+by a fixed relabeling. Use the commutator
+of a diagonal with a conditional cyclic
+shift on the tuple as in Lemma 4 of
+\cite{banks}. The shift can use the
+additional constant number of target
+conditions for membership in that tuple.
+Enough other spins are available as
+arbitrary temporary registers since the
+control fraction was chosen sufficiently
+small. Those registers are restored, so
+they can include other control groups.
+The depth is $O(L)$ including the fixed
+permutations. Conjugating the construction
+by a preparation of the desired ray proves
+the last assertion with the appropriately
+transformed list.
+\end{proof}
+
+\begin{proof}[Proof of the remaining part of Theorem~\ref{thm:short}]
+Use the overlapping sublists and alternating
+guarded transfers in~\cite{banks}. Their
+genuine unitary product $W$ fixes $g$
+exactly. Indeed the working word is exactly
+blank whenever its region is used. The
+sublist contractions fix $g$ with norm
+one, so their unitary blocks have no
+rejection component on this vector. The
+guard transfers fix the joint blank word.
+The overlap of projections still gives
+contraction $e^{-c L}$ per pair up to a
+fixed constant, since the whole-kernel
+blank statements are now exact. For any
+prescribed unit $x\perp g$, choose the
+transfer randomness as in Proposition 6
+of~\cite{banks} with $O(1+E/L)$ pairs.
+Writing $Z$ for the final work projection,
+\[
+           Q=W^\dagg ZW,\qquad
+                Qg=g,\qquad \|Qx\|\le e^{-c_4 E}
+\]
+for some fixed $c_4>0$. For this last estimate
+the transfer error $O((1+E/L)q^{-\Omega(n)})$
+can be included since $E\le C_0 n$. This
+conclusion holds with $W$ of depth $O(E)$.
+
+Take a physically prepared vector
+$v=\alpha g+e x$, $\|x\|=1$, $x\perp g$
+and $|\alpha|\ge1/2$. Write $e\ge0$,
+omitting the argument if $e=0$.
+Use the two-phase formula of Section 7
+of~\cite{banks}, with projection $Q$ and
+$c=\|Qv\|$. The ideal result is the ray of
+$Qv$, with perpendicular norm at most
+$2 e e^{-c_4 E}$. For the phase of $Z$
+use the opposite-phase partner construction
+of Section 4 of~\cite{banks}. Since $Wg=g$
+is entirely in $Z$, the partner is orthogonal
+to it and can be chosen to have overlap
+in norm at most $q^{-\Omega(n)}$ with
+$W x$. Thus the error on $v$ is bounded
+by $2e q^{-\Omega(n)}$. The other phase,
+about the actually prepared $v$, can be
+performed exactly on its supplied input
+by Lemma~\ref{lem:phase}. The total new
+perpendicular norm is at most
+$e e^{-c_5 E}$ with a smaller fixed $c_5>0$.
+All selections may use the known exact
+vector at that iteration.
+
+Start with a vector of overlap at least
+$1/2$. This is obtained by the same
+lower-precision construction as in
+Section 7 of~\cite{banks}. More explicitly,
+the new short gates have analytic paths
+$(\one+sD)^{-1}$, $\one-sU,\one-sV$ with
+the corresponding inverse blocks and
+exponential bounds. The row radius is
+$O(B t_*)$, so all local resource bounds
+there are still polynomial in $\log E$
+or have a fixed prefactor. At a preliminary
+accuracy parameter $L^{1/2}$ the marker
+method of Section 6 of~\cite{dyadic}
+supplies the work beside each update
+independently of the exact large-region
+code proved here. It applies by the
+exponential gate bounds and fixed $B$.
+For the final phase iteration, the short
+sublist tests in~\cite{strong} use the
+selection verification in
+Section~\ref{sec:preserve}.
+
+The number of iterations to achieve any
+prescribed $e^{-a E}$ error is a constant
+depending on $a$ and $c_5$. Each uses a
+bounded number of calls to the preceding
+preparation and its inverse plus depth
+$O(E)$, which proves item 2. The true
+remaining operator is still
+$\mathcal P_{>} Z$ with $Z$ the new
+absolutely convergent gas. The estimates
+of Section~\ref{sec:preserve} give item 3
+by the degree and count argument of
+\cite{banks}.
+\end{proof}
+
+\key{Boundary of the conclusion.}
+An individual term of the remaining series
+can have a degree of order $n$, and there
+is no guarantee that it preserves a blank
+subspace of the size used here. The argument
+also makes no claim that all the decoding
+records at that precision fit simultaneously.
+Only the short intermediate vector has been
+treated at volume-order precision.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{dyadic} Accompanying draft, \emph{An elementary depth bound within one iterated logarithm of the target}.
+\bibitem{banks} Accompanying draft, \emph{Logarithmic depth at high precision on the original two-dimensional lattice}.
+\bibitem{strong} Accompanying draft, \emph{Logarithmic elementary depth for two-dimensional Gibbs states on sufficiently large lattices}.
+\bibitem{dense} Accompanying draft, \emph{A logarithmic depth bound up to a polylogarithmic loss in the error range}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,734 @@
+\draftsec{Elementary depth at the geometric scale}{app:optimal}
+
+This appendix uses the stronger finite descriptions of
+Appendices~\ref{app:coded} and~\ref{app:compiled}.
+We will use the larger step through $X=E^\gamma$ only when the
+lattice is large compared to $E/\log(2+E)$. For shorter lattices
+one programmable step suffices. A separate unitary reference in
+the latter case avoids paying for a small spatial decay rate in
+a repeated test.
+
+\begin{theorem}[Conditional elementary estimate]\label{th:improved}
+Under Inputs~\ref{in:seed} and~\ref{in:series}, for sufficiently
+large fixed $C,p$, the depth on the original spins satisfies
+\begin{equation}\label{eq:improved}
+       D_\eps(\rho)\le
+          \exp\!\big(\exp(C\Delta^3)\big)
+                          + C\frac{E}{\log(2+E)}
+                    \qquad (E\le L^2/d_L^p).
+\end{equation}
+Here $d_L=1+\log(2+L)$, and the gate width is one.
+The coefficient of the second term is independent of temperature.
+\end{theorem}
+
+It suffices to treat $h=1+\log(2+E)\ge m^{a_0}$ with $a_0$
+large enough for~\eqref{eq:steps}. In the other range
+the preliminary estimate of Section~\ref{sec:conclusion}
+is bounded by the first term after increasing
+$C$. In the rest of this appendix write
+\[
+                        Y=E/\log(2+E).
+\]
+We retain the original thermal list above the chosen base
+length through $r\log r<C_0 E$. The discarded suffix and
+the cutoff error are treated as in Section~\ref{sec:locality}.
+Its largest radius is $O(Y)$.
+
+\subsection{Local inverse products}
+
+Here and below the order of an inverse product is the order
+which inverts the preparation. Use the finite presentation of
+Proposition~\ref{pr:inverse} at length $X$ in~\eqref{eq:steps},
+or at length $y$ using one step and the same final inverse
+construction. Denote the chosen length by $s'$. For a single
+local inverse $T_i$ write
+\begin{equation}\label{eq:Ti}
+  E_i=\one-T_i T_i^\dagger,\qquad
+  U_i=T_i^\dagger(\one-E_i)^{-1/2},\qquad
+  T_i^{-1}=U_i(\one-E_i)^{-1/2}.
+\end{equation}
+Every $T_i$ has an exact scale-one block, $U_i$ is a true
+unitary on the data, and $E_i$ has an exact block at scale
+$e^{-c s'\log s'}$. After changing the constant in the exponent
+the same estimate holds for the difference of $U_i$ from the
+unitary used for that position in Proposition~\ref{pr:inverse}.
+For a normalized inverse weak change use the identity as this
+comparison unitary. At either choice of $s'$ the scale is
+smaller than any required fixed inverse power of $E$.
+Temporary work for $T_i,E_i$ is polynomial in $s'$,
+independently of the final accuracy exponent on the whole
+lattice.
+
+We record how to form the selected products that occur in
+this proof. A selected term has a degree, an ordered list
+of symbols and an upper charge as in~\eqref{eq:word}. We
+allow local blocks in these lists with private blank input
+and output slots. A numerical table for a finite symbol
+can be nonuniform at each position. It does not require a
+global quantum memory. Work for executing a fixed symbol
+of the original library is polynomial in $x$ by two-level
+elimination, even when the number of elementary gates is
+$\exp(O(x^2))$.
+
+\begin{lemma}[Products on a restricted chart]\label{lem:localproducts}
+Let $T_0=T_1\cdots T_l$ be a fixed sublist of the
+finite inverse, with at most $E^4$ gates on its chart,
+and let $K$ be an ordered product of the inverse thermal
+factors above $s'$ on the same chart with at most $E^4$
+positions. Put $T=T_0K$. The following matrices have
+selected series at positive degree with multiplier
+at most $E^{-80} e^{-c_2 d}$:
+\begin{enumerate}
+\item $K-\one$, $K^{-1}-\one$, $T_0T_0^\dagger-\one$ and
+$TT^\dagger-\one$,
+\item the difference from identity of the product of
+the forward gates $T_i^{-1}$ relative on the left to
+the product of $U_i$ in the same order, and the
+corresponding difference for the product of $U_i$
+relative to the product of $T_i^\dagger$.
+\end{enumerate}
+The second set of assertions also holds for inverses
+of the relative products. Up to degree $M\le C E$
+the instruction and record counts are bounded by
+$M\,\poly(s',h)$ with $\poly(s',h)$ rounds of
+discrete processing as in Appendix~\ref{app:sparse}.
+The physical supports of individual selected instructions
+have polynomial sizes and radii in $s',h$.
+All arbitrary library matrices as distinct from their
+explicit circuits still have at most $C x^2$ spins.
+\end{lemma}
+\begin{proof}
+Assign degree $t=\lfloor c_3 s'\log s'\rfloor$
+to an occurrence of $E_i$, with $c_3$ small. Its
+scale pays $e^{-2t}$ and a fixed power of $E$
+since $t\gg\log E$. Use the geometric and binomial
+series in~\eqref{eq:Ti}. For each factor its
+constant term is a single scale-one block or
+identity. All nonconstant terms have the indicated
+scale allowance with a smaller exponent. The
+thermal choices in $K$ obey~\eqref{eq:word}
+with the same convention for inverses, using
+unary powers as in Section~\ref{sec:locality}.
+Since $r>s'$, they also pay any required fixed
+power of $E$.
+
+For the third matrix in item 1 there is an exact
+factorization
+\begin{equation}\label{eq:defproduct}
+       T_0 T_0^\dagger
+       =\prod_{i=l,\ldots,1}
+          \big(\one-T_{<i} E_i T_{<i}^{-1}\big),
+                       \qquad T_{<i}=T_1\cdots T_{i-1}.
+\end{equation}
+This follows by peeling the last factor from $T_0$
+and using its left Gram. The similarity of a local
+term only uses the corresponding cone through boundedly
+many original layers, with $O((s')^C)$ symbols.
+Use $T_j^{-1}=T_j^\dagger\sum_{a\ge0}E_j^a$
+in these cones. For the last matrix in item 1 use
+\[
+    TT^\dagger
+        =\big[\one+T_0(K K^\dagger-\one)T_0^{-1}\big]
+                            (T_0T_0^\dagger).
+\]
+Conjugate each elementary symbol in a selected
+thermal word separately, since the intervening
+$T_0^{-1}T_0$ are identity. The entire unperturbed
+product of the fixed list does not need to be
+called for each insertion. For item 2, insert
+the changes of~\eqref{eq:Ti} into the products
+one position at a time. Transport the left ratios
+by the corresponding later suffixes, using only
+their local cones. The power series have uniformly
+bounded coefficients at each positive order
+except for the exponential grade allowance
+already specified. In particular inverse
+powers of the small scales are never used.
+
+In a product with many constant terms draw only
+the nonzero positions, with a unary count and
+ordered addresses. This convention also applies
+to the corrections to $T_j^\dagger$ in a cone.
+The exact constant word of any selected cone is
+retained. There is no choice cost per constant
+position. All addresses are polynomial in $E$,
+including the positions of a selected instruction
+inside a list of total degree $C E$. The number
+of new types of lists above the thermal description
+is bounded. A term with $j$ selected deviations
+costs at most $E^{C_4 j}$ for these additional
+labels and their arithmetic, allowing a fixed
+increase of $C_4$ for nested power counts and
+rounding. Each deviation pays that cost with
+slack since it carries degree at least
+$c s'\log s'\gg\log E$. The estimates apply
+also to products with degree larger than the
+cutoff: an address on an already selected
+word can be charged to its actual word length,
+using $\prod_{i=1}^j d_i\le (1+\sum_i d_i)^j$
+or bounded padding through the cutoff. More
+directly one may first truncate all the inner
+lists at degree $M$, bounding the original
+tails by weighted absolute sums, then truncate
+the total. Indeed at a bounded fraction of the
+weight exponent the sum over the nonconstant
+terms of one inverse at each place is
+$O(e^{-c t})$. On a word of degree $d_0$
+the added factor in absolute weighted sum from
+all such choices is at most
+$\exp(C d_0\poly(s',h)e^{-c t})$,
+absorbed by the original weight. This also
+bounds errors of the preliminary truncations
+with no address cost beyond the retained range.
+Parsing the fixed nesting by lengths, prefix
+sums, ranks of separators and address-controlled
+copies gives the stated polynomial overheads.
+For a thermal word the only two-index numerical
+lookups larger than the local library are those
+of Input~\ref{in:series}.
+\end{proof}
+
+\subsection{The phase without a recursive schedule}
+
+Suppose $P_0$ prescribes input letters, $Q=\one-P_0$,
+and $\Pi$ projects onto $T^{-1}\Ran P_0$ on the
+chart. The complementary space is the range of
+$T^\dagger Q$. Thus
+\begin{equation}\label{eq:directinverse}
+  \Pi=\one-T^\dagger Q
+        \sum_{j\ge0}\big[Q(\one-TT^\dagger)Q\big]^j Q T .
+\end{equation}
+The series converges since the matrices in item 1
+of Lemma~\ref{lem:localproducts} are small.
+Equivalently the middle inverse is the inverse
+of $QTT^\dagger Q$ on $\Ran Q$.
+This formula avoids taking a high power of a
+test with only constant rejection on its complement.
+
+On a chart of side $O(Y)$ use degree budget $C_a E$.
+The tail in~\eqref{eq:directinverse} costs at most
+$e^{-a E}$ with the constant chosen sufficiently
+large. To see this, take a smaller positive exponent
+in the weight of Lemma~\ref{lem:localproducts}.
+Every middle occurrence has weighted sum at most
+$E^{-50}$, paying for the power choice and the
+two alternatives in each $Q=\one-P_0$. Use
+idempotence to combine adjacent equal projections
+before expanding them. There are only $O(1+j)$
+projections. Their products of letter tests are
+the intervals of Appendix~\ref{app:sparse}.
+The outer $K,K^\dagger$ in $T,T^\dagger$ have
+a constant term and a small selected series.
+They and the middle series can be implemented
+as three separate blocks with fixed slack in
+their respective accuracy budgets. The two
+outer $T_0,T_0^\dagger$ are run as whole
+contractions at scale one. This gives a block
+of the projector at constant scale.
+
+The same calculation gives a constant-scale
+block up to $e^{-aE}$ of the actual forward
+product on any such square, since
+$T^{-1}=T^\dagger(TT^\dagger)^{-1}$.
+The scale can be taken at most $1+E^{-20}$
+for this product and its inverse by retaining
+identity at its known scale and giving the
+sum of nonempty words its actual small allowance.
+These bounds concern restricted products, whose
+counts are polynomial in $E$.
+
+\begin{lemma}[Time of the restricted calculations]\label{lem:fastchart}
+For sufficiently small fixed $\gamma>0$ all the
+calculations just described at length $s'=X$
+have depth $O(Y)$ with $O(Y^2)$ work on a square
+of side $O(Y)$. In particular one can apply
+$\one+(z-1)\Pi$ with returned work at error
+$e^{-a E}$ for every fixed required $a$.
+\end{lemma}
+\begin{proof}
+For the dense passes, group a fixed layer of
+local inverse blocks into boxes of side
+$\poly(X)$ large enough for one block's work
+and its radius. Color fixed enlargements,
+serialize within a box and protect a nonblank
+return by a failure counter. The required work
+then has bounded density. The time is
+$\exp(O(x^2))\poly(X,h)$, including the
+synthesis of the original library and the
+routing. The final joint return predicate
+can be gathered in $O(Y)$ depth.
+
+For the sparse series use Appendix~\ref{app:sparse}.
+We spell out the power choice in replacing $Y^{o(1)}$
+overheads there. For $s'=X$ all increases in
+instruction length, support, number of active
+symbols and private slots, and the records per
+degree are bounded by a fixed power of $X,h$
+times $\exp(O(x^2))$. All of these are at most
+$E^{C_5\gamma+o(1)}$, with constants fixed
+\emph{before} $\gamma$. The finite inverse
+polynomials were chosen before the current
+degree budget. Their gate lists can be stored
+already expanded and have at most $\poly(X,h)$
+entries per possible position. A bounded
+number of final lookup rounds supplies the
+records including their supports, even when
+a choice of a position names a list of
+elementary gates rather than one symbol.
+The original thermal choices have the record
+bounds of Input~\ref{in:series} and
+$E=O(Y\log E)$. There are at most
+$Y^2\poly(X,h)$ numerical entries, since
+the two-index tables have side at most $C E$.
+
+All uses of the small overhead in
+Appendix~\ref{app:sparse} have a strict
+power margin. Specifically the central
+area needs $Y^{3/2}$ times that overhead
+inside $Y^{9/5}$, regional sparse answers
+use $Y$ times it inside $Y^{3/2}$, and
+local time needs at most $Y^{9/10}$ times
+it. The piece lengths and scalar-correction
+loops have only fixed polynomial costs in
+the same parameters. Consequently we can
+take $\gamma$ small enough that each of
+these final overheads is below $Y^{1/25}$.
+Only a bounded number of transfers go through
+the whole mesh. In particular a length
+$C_a E$ selection still costs $O(Y)$ time,
+including its support-dependent wire cuts.
+The scales for those cuts are charged to
+the degree exponent as before. Use the
+two-reflection rotation of
+Proposition~\ref{pr:phase} for the phase.
+\end{proof}
+
+\subsection{Work for the unitary frame}
+
+At a stage of the calculation a whole set of spatial boxes has
+been included in the initial list. A box is included by putting
+in all its gates in their inherited positions, according to their
+specified anchors. This may give a sublist of any of the bounded
+number of layers. A later stage has the full initial list and
+arbitrary subsets of the thermal gates. Let $U$ be the circuit
+of~\eqref{eq:Ti} for the included initial list, in forward order.
+The other gates of the forward list can be written as weak
+changes on its output side, giving a product $F_{\rm w}U$.
+Indeed push each residual of~\eqref{eq:Ti} through the later
+unitaries only. Its radius grows to at most $Cs'$. The resulting
+conjugates in one layer can be kept in their original order,
+even if the supports now overlap.
+
+\begin{lemma}[Borrowed sites]\label{lem:borrow2}
+On a separate square of side $N=C_a Y$, with $L$ sufficiently
+large compared to $N$, use $s'=X$ and boxes of side comparable
+to $Y$. A fixed fraction of the sites can be made blank to
+norm error $e^{-a E}$ on the current normalized ray, at depth
+$O(N)$, for each required fixed $a$.
+
+For $L<C_*Y$ use $s'=y$ and a fixed number of boxes of side
+comparable to $L$. A square of any fixed positive side fraction
+of $L$ supplies a fixed fraction of its area in blanks to the
+same accuracy on $U|0\rangle$. For this second assertion
+we allow an additional unitary on at most $E h^{k_1}$ sites
+with any external work or reference, for any one fixed $k_1$,
+taking $p$ sufficiently large. The compression is independent
+of the selected sites.
+\end{lemma}
+\begin{proof}
+Omit a margin $C s'$ at box boundaries and the boundary of
+the working square. Inside a completed box undo the original
+frame $U_x$ on the retained sites by its inverse cones.
+This is a physical circuit of depth $\exp(O(x^2))=E^{o(1)}$
+by bounded overlap and direct synthesis. It is harmless to
+take the same restriction of each layer for the union of
+the retained sites. In an empty box use identity. Denote
+this local change by $C_0$. Test the originally pure sites
+in the completed interiors and the prescribed input letters
+elsewhere in the retained interiors. Their number $n$ is
+at least $cN^2$, using $N\asymp L$ in the second assertion.
+The strip loss is $O(s'/Y+s'/N)$ in the first assertion
+and $O(s'/L)$ with a fixed multiplier in the second.
+Proposition~\ref{pr:inverse} and~\eqref{eq:Ti} give an
+arbitrarily small fixed upper bound for each wrong-letter
+probability on $C_0 U|0\rangle$. The change from the
+comparison unitaries in that proposition is negligible
+by a telescope in each fixed cone with at most
+$\poly(s')$ gates.
+
+The commuting wrong-letter indicators have independent outcomes
+on any set spaced by $C s'$, since their backward cones through
+$C_0 U$ are disjoint on a product input. Color the sites with
+$O((s')^2)$ colors so that each color is such a set of at most
+$C N^2/(s')^2$ sites. A translated grid in a working square
+with a fixed boundary margin suffices. For a fixed small
+$\alpha>0$, the probability of at least $\alpha n/2$ errors
+is bounded by
+\begin{equation}\label{eq:marker2}
+                 C (s')^2 \exp(-c_\alpha N^2/(s')^2).
+\end{equation}
+Indeed some class would have at least $c\alpha N^2/(s')^2$
+errors. Apply the exponential moment bound to each class,
+taking the individual failure bound small enough.
+In the second assertion the extra unitary can affect at most
+$C x^2 E h^{k_1}$ markers after undoing $U_x$. Ignore those
+in the estimate and count them all as errors. This costs
+less than $\alpha n/4$ by~\eqref{eq:area}. All other
+joint probabilities are unchanged even with external
+registers. Also $L^2/y^2\gg E$ by increasing $p$, proving
+the required norm estimate in this case.
+
+In the first assertion $Y^2/X^2\gg E$. We must also allow
+$F_{\rm w}$ on a possibly much larger torus. In the $C_0$
+coordinates keep all weak factors in the backward cone of
+the marker set enlarged by $C X$, putting the others on
+the input side by disjoint commutations. The cone has
+side $O(N+Y)$ by the sum of the radii. In a single
+conjugated initial layer one may take the cone in the
+original order, undoing its common unitary conjugation
+and restoring it once. Equivalently, at that layer keep
+all supports meeting the set entering the layer. Its
+conjugated factors commute with one another, and expand
+the set by $O(X)$ in total. The omitted product acts
+outside the added margin. Its entire pullback through
+$C_0 U$ has support disjoint from the pulled-back marker
+tests. Product input therefore gives exactly the same
+joint statistics after this omitted product and
+normalization as before. Denote this normalized vector
+by $v$ and the retained product by $F_{\rm near}$.
+
+For $M$ the number operator of wrong letters, set
+$\lambda=c_6(\log E)^2/E$. Conjugating a change supported
+on at most $C r^2$ sites by $\exp(\lambda M)$ costs at
+most $e^{C\lambda r^2}$ in the norm of its deviation.
+Here $X\le r\le C E/\log E$ and $\log r\ge\gamma\log E$,
+using $r=X$ for initial gates. For $c_6$ small this
+cost leaves $e^{-c' r\log r}$ in the size of each
+deviation. There are only polynomially many retained
+factors. In particular
+\[
+ \op{F_{\rm near}},\quad \op{F_{\rm near}^{-1}},\quad
+ \op{e^{\lambda M} F_{\rm near} e^{-\lambda M}}\ \le 2 .
+\]
+On the component of $v$ with at most $\alpha n/2$ errors
+the resulting norm beyond $\alpha n$ is at most
+$2e^{-\lambda\alpha n/2}$. The remaining component
+is bounded by twice the square root of~\eqref{eq:marker2}.
+Since $\lambda N^2\ge c_6 C_a^2 E$ for large $E$,
+increase $C_a$ to obtain the required error even after
+normalization. In both cases route the markers to a square,
+relabel their prescribed letters, and apply
+Lemma~\ref{lem:compress} with $\alpha$ chosen below its
+threshold allowing for rounding. This gives the stated
+depth and number of sites.
+\end{proof}
+
+\subsection{Large lattices}
+
+Suppose $L\ge C_*Y$. Partition into boxes as in
+Lemma~\ref{lem:borrow2}. Include the finite initial
+gates one box at a time and then do the same with the
+remaining thermal gates. Use the original order of the
+gates inside every intermediate list. The multiplier $M$
+from the old unnormalized vector to the new one is the
+new forward product times the old inverse.
+It is supported on a square of side $O(Y)$. To see
+this, take the union of the changed gates and their
+forward cones in the common padded list. All other
+gates can be moved to the common input side and cancel.
+The cone estimate here uses the sum of diameters of
+the bounded initial layers and the geometric lengths
+of the remaining layers. The same cancellation applies
+to backward specifications of the input letter rows
+by taking their forward cones.
+
+By Lemmas~\ref{lem:localproducts} and~\ref{lem:fastchart}
+the multiplier and its inverse have norm at most
+$1+E^{-10}$ and the multiplier has a block to error
+$e^{-aE}$ at scale $5/4$. Denote its actual unitary
+by $V$ with blank work, and let $Z$ select a blank
+return. For the old normalized vector $\psi$ with
+this work, $ZV\psi$ is the desired new vector before
+normalization, with the known scale and the stated
+error. In particular its norm is larger than $1/2$.
+Use~\eqref{eq:rotate} with $P_1=Z$ and $P_0$ the
+old line including its blank work. Only the old
+line requires a local approximation.
+
+Move the unitary part $U$ to the input frame as in
+Section~\ref{sec:locality}. Lemmas~\ref{lem:gap}
+and~\ref{lem:lr} apply with $x$ there replaced by $X$
+and $u=\log X$, since the fixed layers now have weak
+size at most $e^{-cX\log X}$ in the polar convention.
+A row in the physical frame has the same kernel condition
+as the corresponding row before this change of basis.
+Take all input rows centered within a sufficiently large
+multiple of $Y$ of the support of the ratio. Every omitted
+row support is at least $c_a Y$ away, where $c_a$ can
+be made as large as needed by increasing the multiplier.
+Use a further enlargement to contain their full retained
+cones. In~\eqref{eq:directinverse} this takes only a
+restricted $T$, since those cones preserve each retained
+row. By~\eqref{eq:local} the selected projector times
+the blank test can replace $P_0$ on
+$V^\dagger\mathcal R_Z(z)V\psi$ to error $e^{-aE}$.
+Indeed the blank-to-blank matrix element is a contraction
+on the earlier patch and $Y\log X\asymp \gamma E$.
+The polynomial volume loss in Lemma~\ref{lem:lr}
+is covered by $\log L\le E$. Lemma~\ref{lem:fastchart}
+implements this phase, also jointly with the blank
+projection by including the latter in its block.
+This proves the update to the required accuracy with
+all its work returned.
+
+Borrow the work for the entire update from a disjoint
+square by Lemma~\ref{lem:borrow2}. Route it onto the mesh
+and back and reverse the compression. The target operation
+on the square is identity, so the excluded norm contributes
+at most twice its value, as in Section~\ref{sec:prep}.
+Choose $C_*$ after all enlargements. Color the boxes
+with disjoint enlarged regions for the update and work
+of each color. There are boundedly many colors. Choose
+the angles on the ideal states in any serial order within
+a color, then execute the disjoint physical circuits
+simultaneously. The total depth is $O(Y)$, and the vector
+errors of at most $C L^2$ updates are within the required
+budget for large fixed $a$.
+
+\subsection{Shorter lattices and the unitary reference}
+
+Assume now $L<C_*Y$. Use the one-step version of
+Proposition~\ref{pr:inverse} at $s'=y$. Here
+$\log L\asymp h$, $y$ is polynomial in $h$, and
+\eqref{eq:area} holds for all the fixed powers needed
+below. Let $U$ be the product in forward order of
+the unitaries in~\eqref{eq:Ti} from the full initial
+list. We prepare
+\[
+                              g=U|0\rangle .
+\]
+Its phase can be obtained by reversing the preparation
+of this one vector. Thus this part of the proof does
+not use a sequence of repeated sublist tests.
+
+\begin{lemma}[Product word phase]\label{lem:wordphase}
+On any fixed finite list of unit vectors a phase on one
+product word of all the spins has a depth $O(L)$
+implementation with error at most $e^{-cL^2}$
+on that list, with no further spins.
+\end{lemma}
+\begin{proof}
+Take the word to be all zeros. On a distinguished target
+apply the special unitary with diagonal
+$(z,\bar z,1,\ldots,1)$ controlled on all other sites
+being zero. Split the controls into a fixed number of
+small groups. For a single group the zero indicator
+addition of Lemma~\ref{lem:guard} controls a cyclic
+shift of the target, using the other groups as occupied
+helpers. Its commutator with a suitable diagonal
+matrix gives any prescribed diagonal special unitary
+on the target when the group is zero. Conjugate for
+a general special unitary. For a conjunction of groups
+use the special unitary commutator recursion of
+Lemma~\ref{lem:compress}. All helpers are returned
+exactly and the number of groups is fixed.
+This costs $O(L)$.
+
+The opposite phase may be placed on any chosen word
+with distinguished letter one, by conjugating with
+additions to the other sites conditional on that
+letter. Use the occupied-register broadcast in
+Lemma~\ref{lem:guard} in a bounded number of parts.
+Among these $q^{L^2-1}$ words there is one for which
+the sum of squared amplitudes in the list is at most
+the list size divided by $q^{L^2-1}$. This proves the
+claim. The phase on a smaller prescribed word follows
+in the same way with its own length in the exponent.
+\end{proof}
+
+Partition the torus into a fixed number of boxes of a
+small side fraction $\nu L$. Insert the corresponding
+unitaries of $U$ one box at a time in their prescribed
+positions. The ratio of consecutive partial products
+is a unitary supported on a fixed enlargement of that
+box, by cancellation. The margin $O(y)$ is $o(L)$.
+On its chart each of the two restricted products of
+unitaries has a block at scale $1+E^{-20}$ up to
+$e^{-a E}$ error. Use a dense pass of $T_i^\dagger$
+and the small relative series of item 2 of
+Lemma~\ref{lem:localproducts} on the left. For the
+inverse use the block adjoint. The sparse execution
+times are proved below. For the dense pass group
+the gates into boxes of side $\poly(h)$ with shared
+work and protected nonblank returns, as in
+Lemma~\ref{lem:fastchart}. The depth apart from
+mesh routing is $\exp(O(x^2))\poly(h)=E^{o(1)}$.
+Both passes use only a fixed work density in the
+enlarged box, plus $o(L^2)$ slots for sparse data.
+In particular no parallel register of size
+$\exp(C x^2)$ per fixed symbol is needed here.
+
+Use the singular-plane amplification at the end of
+Section~\ref{sec:phase}. It implements the ratio of
+unitaries on the data with the work returned,
+to the required accuracy on clean input. Borrow the
+work in a separate square of fixed side fraction as
+in Lemma~\ref{lem:borrow2}, taking $\nu$ sufficiently
+small relative to the available fraction of blank
+letters. Restore the layout and reverse the borrowing.
+Summing over the fixed number of boxes gives a physical
+unitary $W$ with $\op{W|0\rangle-g}\le e^{-a'E}$,
+at any prescribed fixed rate $a'$.
+Conjugate the phase of Lemma~\ref{lem:wordphase}
+by $W$, taking its test list after applying $W^\dagger$.
+The two line projectors differ in norm by at most
+$2 e^{-a'E}$. This implements the phase of $g$ on
+the required vectors.
+
+For the final change use
+\[
+                 J=K^{-1}T_0^{-1}U^\dagger .
+\]
+On the entire torus there are fewer than $E^4$
+positions for large $E$. Thus $J-\one$ is a small
+series of Lemma~\ref{lem:localproducts}.
+The truncation $J_*$ through degree $C_a E$ differs
+from $J$ by at most $e^{-aE}$. It contains at most
+$E\poly(h)$ data wires on each selected program and
+the same number of private slots before elementary
+synthesis. The active wires are known from the basis
+key. Use the two collections in Figure~\ref{fig:move}
+starting from $g$ and the two work squares of
+Lemma~\ref{lem:borrow2}. Its second assertion supplies
+\eqref{eq:robust}, also on both transfers with the
+external program. For a fixed key the entire selection
+of blocks including the failure sectors acts only on
+the active sites and the external slots. The keys
+remain orthogonal until both transfers are reversed.
+The argument for~\eqref{eq:glob} consequently gives
+\[
+                   \op{Z_A Vg-J_*g/(5/4)}\le e^{-a'E}.
+\]
+Here $V$ is the actual physical unitary on the lattice.
+Use~\eqref{eq:rotate} with the phase of $g$ just obtained
+and the phase of the specified return word after
+compression of $A$. Lemma~\ref{lem:wordphase} is
+needed on only a fixed list of vectors, determined
+by the ideal operations preceding each phase. The
+selection and vector errors add by unitarity.
+This prepares the desired normalized ray since
+$Jg=K^{-1}T_0^{-1}|0\rangle$.
+
+\subsection{Space and time at high precision}
+
+We give the time bound used for both the relative
+series on a small box and the final collection.
+Take $\eta>0$ sufficiently small and fixed.
+If $L\ge E^{1-\eta}$, apply Appendix~\ref{app:sparse}
+with side a fixed fraction of $L$. The number of
+records and wires is at most $E\poly(h)$, and
+the table counts are at most $E^2\poly(h)$ including
+the two-index tables. Relative to $L,L^2$ the
+extra factors are at most $L^{3\eta+o(1)}$ for
+$\eta<1/3$. Choose $\eta$ after the fixed polynomial
+overheads, so all the power margins in
+Lemma~\ref{lem:fastchart} still hold. This gives
+$O(L)$ time at bounded work density. For full lattice
+routing one can use a fixed number of pieces of
+small enough side fraction, as in Section~\ref{sec:finite}.
+A table of positions outside a smaller working square
+can always be placed there in batches with fixed
+additional constants. This handles the regime with
+no time for a logarithmic number of full mesh scans.
+
+If $L<E^{1-\eta}$, use the slack $L E^{o(1)}=o(Y)$.
+All lengths and record counts per degree through
+the \emph{unexpanded} library symbols are polynomial
+in $h$. In particular the pitch, the piece lengths
+and the number of slots per piece in~\eqref{eq:cuts}
+can be taken polynomial in $h$. The selected private
+work of each block fits inside its piece. Use fixed
+permutations, reversible sorts and segmented copies
+on $E\poly(h)$ slots, bringing in lattice data in
+$\poly(h)$ batches. By~\eqref{eq:area} there is
+room for this work and all temporary comparison
+records. It remains to account for two different
+types of numerical data.
+
+\term{Local symbols.}
+The finite instruction string and the number of
+possible Weyl coefficients of an original symbol
+can be as large as $K_0=\exp(O(x^2))\poly(h)$.
+Their addresses still use only $\poly(h)$ letters.
+Keep the choice of main or Weyl alternative and
+its index for each selected use. Execute a piece
+in its local order, padding the pieces to the
+same polynomial length in $h$ before synthesis.
+At a given step visit the digits of the corresponding
+instruction strings in order. For one digit, the
+table now has $\poly(h)$ entries per lattice
+position. Process it in $\poly(h)$ batches, by
+sorting requests next to their source, copying the
+answer bit, applying the indicated elementary gate
+in each piece and reversing the answer calculation.
+The controls are computed from the program alone.
+No angle string remains after the digit has been
+used. For the scalar of a Weyl alternative, one
+may loop over the $K_0$ possible indices and use
+the matching addresses, with powers from the
+multiplicities as in Appendix~\ref{app:sparse}.
+For a repeated sequence of scale-one selections
+on a common work slot, increment an initially
+zero counter on every nonblank return. Choose
+its modulus larger than the length of the
+sequence. Selecting the counter at zero imposes
+every earlier return, so a failed computation
+can reuse that slot without contaminating the
+selected matrix element. The counter has
+$O(\log K_0+\log E)$ digits. All loops together
+take at most $L K_0^C\poly(h)=o(Y)$ depth and
+$E\poly(h)$ work for sparse instructions, plus
+a fixed fraction of $L^2$ for the batches.
+Parallel pieces need no complete stored copy of
+a long synthesis.
+
+\term{Thermal tables.}
+The one-index tables have $E\poly(h)$ slots.
+Process the two-index numerical requests separately
+from the preceding loops, retaining the address
+records. They are scalar contractions and need
+only be selected once. For a dyadic size $l$
+use the allocation $n_l$ of Section~\ref{sec:finite},
+with fixed powers enlarged for the new record
+counts. Its proof applies since the original
+sum of indices is still $E\poly(h)$ over the
+selected thermal symbols. The local sweep length
+obeys
+\[
+       \poly(h)\big(1+E^2 h^{b_2}/L^2\big)=o(E/\log(2+E))
+\]
+by taking $p$ larger than the fixed powers of $h$
+here, using $h\asymp d_L$. The data movement
+and the address setup take $L\poly(h)$ time.
+The long local sweep has no factor $K_0$.
+This proves the time and space bounds for the
+two uses of the sparse calculation.
+
+\begin{proof}[Proof of Theorem~\ref{th:improved}]
+The large and short lattice constructions both cost
+$O(E/\log(2+E))$ in the range of~\eqref{eq:steps}.
+Start with the corresponding exact positive sum.
+The temperature-dependent constants were all fixed
+before the two size cutoffs, and the exponents
+$\gamma,\eta$ are fixed independent of temperature.
+Choose the branch probabilities at the last retained
+thermal product as in Section~\ref{sec:conclusion}.
+The cutoff, the approximations to the retained
+thermal changes, and the errors of normalized branch
+preparation are within $\eps$ for sufficiently large
+fixed rates. All physical work has been returned to
+the indicated accuracy. In the complementary range
+the finite-budget estimate of
+Section~\ref{sec:conclusion} costs $\exp(\poly(m))$.
+Using $m\le \exp(C_0\Delta^3)$ proves~\eqref{eq:improved}.
+\end{proof}

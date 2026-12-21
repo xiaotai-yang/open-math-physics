@@ -1,0 +1,3096 @@
+% Compile with latexmk -pdf join-area-laws-revised-lean.tex.
+% Keep joint-area-laws.bib in the same directory. All figures are drawn here.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.75in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{enumitem}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=magenta,urlcolor=blue,
+  pdftitle={Optimal Scaling of Thermal Area Laws and Global Markov Property for Quantum Gibbs States}]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+\newcommand{\doi}[1]{\mbox{\small\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}}
+\renewcommand{\bibfont}{\normalfont\normalsize\raggedright}
+\setlength{\bibsep}{6pt plus 1pt minus 1pt}
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{fact}{Fact}[section]
+\newcommand{\id}{\mathbf{1}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Alg}{\operatorname{Alg}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\ord}{A\mathbin{:}C\mid B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\addr}{\mathrm{addr}}
+\newcommand{\phys}{\mathrm{phys}}
+\newcommand{\dec}{\mathrm{dec}}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\rel}[2]{D(#1\Vert #2)}
+\newcommand{\mi}[2]{I(#1\mathbin{:}#2)}
+\newcommand{\cmi}[3]{I(#1\mathbin{:}#2\mid #3)}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Ac}{A^{\mathrm c}}
+\newcommand{\Sep}{\mathrm{SEP}}
+\newcommand{\PPT}{\mathrm{PPT}}
+\newcommand{\dsep}{\mathsf d}
+\newcommand{\dppt}{\mathsf d_{\PPT}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\appref}[1]{Appendix~\ref{#1}}
+\newcommand{\seclink}[1]{Section~\ref{#1}}
+\definecolor{region}{RGB}{200,218,238}
+\definecolor{edgeblue}{RGB}{41,75,123}
+\setlist{itemsep=3pt,topsep=5pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{17pt}
+\setlength{\abovecaptionskip}{6pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\clubpenalty=3000
+\widowpenalty=3000
+\title{Optimal Scaling of Thermal Area Laws and Global Markov Property for Quantum Gibbs States}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\vspace{-3.6em}
+\begin{abstract}
+We prove the global Markov property and a mutual information area law for quantum Gibbs
+states of locally interacting spin systems at any finite temperature. At low temperatures,
+our bound on the conditional mutual information decays exponentially with distance, with
+a decay length of order $\beta J$ and a prefactor of order $\sqrt{\beta J}$ per boundary
+edge, where $\beta$ is the inverse temperature and $J$ is the interaction strength.
+We also bound the mutual information across any cut by $O(\sqrt{\beta J})$ per boundary edge.
+These low-temperature bounds are optimal up to logarithmic factors.
+For the Gibbs state itself, we show that two regions a distance $r$ apart
+are within trace norm $K\sqrt a\,(\beta J/(1+\beta J))^{cr}$ of a separable
+state with the same marginals, where $a$ is the smaller boundary size.
+Our proof combines a thermal area law for real powers of the Gibbs state with a locality
+bound for real-time dynamics.
+\end{abstract}
+
+\section{Introduction}
+
+In quantum many-body physics, a basic question is how strongly one region of a system can be
+correlated with the rest. For a locally interacting spin system in thermal equilibrium, Wolf,
+Verstraete, Hastings, and Cirac~\cite{wolf} bounded the mutual information across a cut by the
+size of its boundary, a result known as the \emph{thermal area law}; see Ref.~\cite{alhambra}
+for a review. The argument applies to any state $\rho$. Let $\sigma$ be the Gibbs state of a
+local Hamiltonian $H$ at inverse temperature $\beta$. Replacing $\rho$ by $\rho_A\otimes\rho_{\Ac}$
+increases the entropy by $\mi A{\Ac}_\rho$, while the energy changes only through interactions
+crossing the boundary of $A$. Since $\sigma$ minimizes the free energy,
+\begin{equation}
+ \mi A{\Ac}_\rho\leq\rel{\rho}{\sigma}
+       +\beta\Tr\!\left[H(\rho_A\otimes\rho_{\Ac}-\rho)\right].
+ \label{eq:variational}
+\end{equation}
+Here $\rel{\rho}{\sigma}$ is the excess free energy of $\rho$ in units of temperature.
+
+Bounding the last term in Eq.~\eqref{eq:variational} by the operator norms of the boundary terms
+gives a cost per edge linear in $\beta J$, where $J$ bounds the interaction strength per site.
+At low temperatures, this can be a substantial overestimate. In a translation-invariant chain of
+free fermions, the temperature dependence is known explicitly~\cite{bernigau}. For general spin
+systems, Kuwahara, Alhambra, and Anshu~\cite{kaa} improved the Gibbs-state bound to $\beta^{2/3}$
+up to logarithmic factors, with a logarithmic dependence on the boundary size in higher
+dimensions. They also constructed a spin chain with mutual information at least
+$(\beta/\log\beta)^{1/5}$ across one bond~\cite{kaa}, and a recent preprint~\cite{zhang} reports
+$\beta^{1/4}$ along a sequence of inverse temperatures. A natural question is what the optimal
+power of $\beta$ is, and whether it holds without logarithmic boundary factors and for arbitrary
+states with the same additive excess free energy.
+
+A second question arises when we partition the system into $A$, $B$, and $C$, with $B$ separating
+$A$ from $C$ by a distance $r\coloneqq \dist(A,C)$ (Fig.~\ref{fig:regions}).
+Eq.~\eqref{eq:variational} makes no distinction between a thin buffer $B$ and a macroscopic one.
+To isolate the correlations between $A$ and $C$ beyond $B$, we consider the \emph{conditional
+mutual information} $\cmi ACB_\rho$. While correlations are typically quantified by correlation
+functions, some forms of long-range correlation evade them: in the ground state of the toric
+code~\cite{kitaev}, distant local observables have zero connected correlation, yet a linear
+combination of entanglement entropies on an annulus detects topological
+order~\cite{lw,kp,kimtee}. Conditional mutual information is also central to the entanglement
+bootstrap~\cite{shi} and the study of mixed-state phases~\cite{sang}.
+
+\begin{figure}[t]
+ \centering
+ \begin{tikzpicture}[scale=.78,>=Stealth]
+  \filldraw[fill=region] (-2,-2) rectangle (2,2);
+  \filldraw[fill=white] (-1.48,-1.48) rectangle (1.48,1.48);
+  \filldraw[fill=region] (-.65,-.65) rectangle (.65,.65);
+  \node at (0,0) {$A$};
+  \node at (0,1.04) {$B$};
+  \node at (0,1.74) {$C$};
+  \draw[<->,thin] (.66,0)--node[above,inner sep=2pt] {$r$} (1.47,0);
+ \end{tikzpicture}
+ \caption{A partition of the system into $A$, $B$, and $C$. The distance $r\coloneqq \dist(A,C)$
+ is measured in the full lattice. The bounds apply to arbitrary shapes.}
+ \label{fig:regions}
+\end{figure}
+
+In quantum information theory, nonnegativity of conditional mutual information is precisely the
+strong subadditivity of quantum entropy~\cite{ssa}. States with zero conditional mutual
+information admit an exact recovery map on $B$~\cite{petz} and have a simple
+structure~\cite{hjpw}; such states are called \emph{quantum Markov chains}. States with small
+conditional mutual information admit approximate recovery~\cite{fr,sfr,junge} and are called
+\emph{approximate quantum Markov chains}. Classically, and for commuting quantum
+Hamiltonians~\cite{brownpoulin}, the conditional mutual information of a Gibbs state vanishes
+once $r$ exceeds the interaction range. For non-commuting Hamiltonians, it is far from obvious
+whether this holds even approximately.
+
+In the literature, there has been considerable progress on this question. In one dimension,
+building on results for correlation functions~\cite{araki} and mutual
+information~\cite{bluhm}, Kato and Brand\~ao~\cite{kb} proved stretched-exponential decay in
+$\sqrt{r}$ at every positive temperature, which Kuwahara~\cite{kuwahara} improved to exponential
+decay in $r$. In higher dimensions, one distinguishes the \emph{local} Markov property (one
+region of bounded size) from the \emph{global} one (both macroscopic)~\cite{kuwahara,chenrouze}.
+At high temperatures, the global property is established via quantum belief-propagation
+channels~\cite{qbp,katokuwahara}, a quantum Dobrushin condition~\cite{blmt}, and a uniform bound
+valid even for proper subsets of the lattice~\cite{kyl}; see also Refs.~\cite{kkb,kkberratum}.
+At arbitrary finite temperatures, Kuwahara~\cite{kuwahara} treated two bounded regions, Chen and
+Rouz\'e~\cite{chenrouze} proved the local property, and Yang~\cite{yang} reduced its prefactor
+from exponential in volume to exponential in boundary size.
+
+We bound mutual information and conditional mutual information for arbitrary
+states in any dimension, with an additive
+correction $\rel{\rho}{\sigma}$ equal to the excess free energy in units of temperature.
+Theorem~\ref{thm:mi} bounds the mutual information across a cut by this correction
+plus $O(\min\{\beta J,\sqrt{\beta J}\})$ per boundary edge.
+Theorem~\ref{thm:cmi} bounds the conditional mutual information by the same
+correction plus an exponentially decaying term
+with a low-temperature prefactor of order $\sqrt{\beta J}$ per boundary edge and
+decay length $O(\beta J)$. Theorem~\ref{thm:lower} matches both low-temperature
+bounds up to logarithmic factors and constants in the exponent.
+
+How much entanglement can survive when we discard the buffer $B$?
+Even distant regions can share classical correlations. We therefore ask
+how well a mixture of product states reproduces their joint state. Theorem~\ref{thm:sep} bounds the error in the full trace
+norm and preserves both marginals. At low temperature, a separation of
+order $\beta J(1+\log a)$ suffices for any fixed accuracy, where $a$
+counts the edges of the smaller boundary.
+
+The proofs of Theorems~\ref{thm:mi} and~\ref{thm:cmi} use a thermal area law for real powers $\sigma^x$. We divide a layer
+around the cut into slabs and combine a determinant bound with complex interpolation.
+At $x=1/2$, a decomposition of $\sqrt{\sigma}$ gives a product state to compare with
+$\rho$. For conditional mutual information, we also use locality of real-time dynamics.
+The separability proof uses the same complex-time estimates twice. One part
+of the buffer lets us produce many pairs with nearly the desired marginal.
+A second part allows us to test this approximation with arbitrary joint
+measurements.
+
+\subsection{Concurrent work}
+
+Nishikawa and Kuwahara~\cite{nk2d} proved the global Markov property in two
+dimensions for cuts with a one-dimensional ordering. For arbitrary partitions,
+the global Markov property at all finite temperatures was established in
+Refs.~\cite{kim,nkglobal}. At low temperatures,
+both bounds have a prefactor of order $\beta J$ per boundary edge and a
+decay length of order $\beta J$.
+By combining the Poisson formula~\cite{yangpoisson} with our thermal area law,
+we reduce the prefactor to $O(\sqrt{\beta J})$ per boundary edge while
+retaining the same decay length.
+
+\clearpage
+\section{Results}\label{sec:overview}
+
+Consider a finite rectangular box $\Lambda\subset\ZZ^D$ with the graph distance.
+Each spin $x$ has a Hilbert space $\HH_x$ of dimension at most $d$. For a region
+$X\subseteq\Lambda$, we write $\HH_X\coloneqq \bigotimes_{x\in X}\HH_x$ and denote the
+algebra of operators on $\HH_X$ by $\Alg_X$. We extend operators by the identity
+outside their support. Let $\partial A$ be the set of nearest-neighbor edges
+between $A$ and its complement $\Ac$. We write $AB\coloneqq A\cup B$ for regions $A,B$.
+Throughout the paper we consider a local Hamiltonian
+\begin{equation}
+ H\coloneqq \sum_Z h_Z,\qquad h_Z=h_Z^\dagger\in\Alg_Z,\qquad
+ \diam(Z)\leq r_H,\qquad \sup_{x\in\Lambda}\sum_{Z\ni x}\norm{h_Z}\leq J ,
+ \label{eq:local}
+\end{equation}
+where $r_H\geq1$ is an integer. All constants in the upper bounds, including
+those implicit in $\lesssim$, depend only on $D,d,r_H$. For $\beta,J>0$ let
+\begin{equation}
+ \sigma\coloneqq \frac{e^{-\beta H}}{Z_\beta(H)},\qquad
+ Z_\beta(H)\coloneqq \Tr e^{-\beta H}.
+\end{equation}
+We use natural logarithms and write $S(\rho)\coloneqq -\Tr(\rho\log\rho)$.
+The relative entropy of $\rho$ with respect to $\sigma$ is
+\begin{equation}
+ \rel{\rho}{\sigma}\coloneqq \Tr\rho(\log\rho-\log\sigma)
+ =\beta\Tr[H(\rho-\sigma)]-S(\rho)+S(\sigma).
+\end{equation}
+Our first result concerns the mutual information
+$\mi A{\Ac}_\rho\coloneqq S(\rho_A)+S(\rho_{\Ac})-S(\rho)$.
+\begin{theorem}[Mutual information]\label{thm:mi}
+For any region $A$ and any state $\rho$ on $\Lambda$,
+\begin{equation}
+ \mi A{\Ac}_\rho\leq\rel{\rho}{\sigma}
+        + C|\partial A|\min\{\beta J,\sqrt{\beta J}\}.
+ \label{eq:mi}
+\end{equation}
+\end{theorem}
+\noindent Next we consider the conditional mutual information $\cmi ACB_\rho\coloneqq S(\rho_{AB})+S(\rho_{BC})-S(\rho_B)-S(\rho)$.
+\begin{theorem}[Conditional mutual information]\label{thm:cmi}
+There are constants $M,c>0$ such that for any partition $A,B,C$ of $\Lambda$
+and any state $\rho$ on $\Lambda$,
+\begin{equation}
+ \cmi ACB_\rho\leq\rel{\rho}{\sigma}
+ +M|\partial A|\sqrt{1+\beta J}
+ \left(\frac{\beta J}{1+\beta J}\right)^{\lceil c\,\dist(A,C)\rceil} .
+ \label{eq:cmi}
+\end{equation}
+\end{theorem}
+
+
+At thermal equilibrium the relative entropy vanishes. For $\beta J\geq1$ we have
+$\log(1+1/(\beta J))\asymp1/(\beta J)$, so the two theorems give
+\begin{equation}
+ \mi A{\Ac}_\sigma\lesssim|\partial A|\sqrt{\beta J},\qquad
+ \cmi ACB_\sigma\lesssim|\partial A|\sqrt{\beta J}\,
+                       e^{-c\,\dist(A,C)/(\beta J)}.
+ \label{eq:low}
+\end{equation}
+Note that at sufficiently high temperatures the mutual information of the Gibbs state
+admits a quadratic bound in $\beta J$~\cite{hightarea}.
+The next theorem matches the low-temperature bounds in Eq.~\eqref{eq:low}
+up to logarithmic factors.
+
+\begin{theorem}[Matching lower bounds for Gibbs states]\label{thm:lower}
+There are absolute constants $d,c,C,p>0$ such that for every sufficiently
+large $\beta J$ the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \textbf{Mutual information.}
+There is a spin chain of fixed interaction range whose Gibbs state
+satisfies, across a single cut,
+\begin{equation}
+ \mi A{\Ac}_\sigma\geq\frac{c\sqrt{\beta J}}{\log^{3/2}(2+\beta J)} .
+ \label{eq:line-power}
+\end{equation}
+\item \textbf{Conditional mutual information.}
+For any prescribed positive integer value of $\dist(A,C)$, there is
+a box $\Lambda\subset\ZZ^2$ with a partition $A,B,C$ realizing this distance.
+The region $A$ is a square with $|\partial A|\asymp\sqrt{\beta J}$, and
+there is a nearest-neighbor Hamiltonian whose Gibbs state satisfies
+\begin{equation}
+ \cmi ACB_\sigma\geq
+ \frac{c|\partial A|\sqrt{\beta J}}{\log^p(2+\beta J)}
+ \,e^{-C\,\dist(A,C)/(\beta J)} .
+ \label{eq:plane}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\noindent
+Both parts of Theorem~\ref{thm:lower} are proved in a separate
+\href{https://github.com/xiaotai-yang/open-math-physics/blob/23e694aa2528dc20c000771bea8b64faba06b265/thermal-area-law/joint/lean/JointAreaLaws/Manuscript.lean}{Lean formalization}.
+Here we prove the upper bounds in Theorems~\ref{thm:mi} and~\ref{thm:cmi} and
+the separability theorem below.
+
+\medskip
+\noindent\textbf{After discarding the buffer.}
+Write $\Sep(A:C)$ for the convex hull of product states on $A$ and $C$.
+For a state $\omega_{AC}$ define
+\[
+ \dsep(A:C)_\omega\coloneqq
+ \min_{\substack{\gamma\in\Sep(A:C)\\
+                  \gamma_A=\omega_A,\ \gamma_C=\omega_C}}
+      \norm{\omega_{AC}-\gamma}_1 .
+\]
+We use the full trace norm, with no factor of $1/2$.
+\begin{theorem}[Thermal separability]\label{thm:sep}
+Let $A,C$ be disjoint nonempty regions, $r=\dist(A,C)$,
+$a=\min\{|\partial A|,|\partial C|\}$ and $b=\beta J$.
+There are constants $K,c>0$, depending only on $D,d,r_H$, such that
+\[
+ \boxed{\displaystyle
+   \dsep(A:C)_\sigma\leq
+   \min\!\left\{2,\ K\sqrt a\left(\frac{b}{1+b}\right)^{cr}\right\}.}
+\]
+\end{theorem}
+\noindent
+Theorem~\ref{thm:sep} concerns the Gibbs state itself. For $b\geq1$ the
+prefactor is independent of $b$ and the decay length is of order $b$.
+This length is necessary even for two end spins. For $0<b\leq1$ the
+decay rate is at least $c\log 2$, and for sufficiently small $b$ the
+distance vanishes. We prove the theorem in \seclink{sec:thermal-sep}
+and treat the two temperature limits in \appref{app:sep-hot}.
+
+\section{Proofs of the two area laws}\label{sec:proofs}
+
+We separate $\sigma^{x+it}$ into the two factors $\sigma^{it}$ and $\sigma^x$.
+The real power $\sigma^x$ determines the cost of a cut. The unitary
+$\sigma^{it}$, which agrees with $e^{-i\beta tH}$ up to a phase,
+determines how far correlations can travel. We first prove
+Theorem~\ref{thm:mi} using only $\sqrt\sigma$. We then show how the time
+evolution enters when there is a buffer between $A$ and $C$.
+
+\subsection{A product state from the square root}\label{sec:sqrt}
+
+How expensive is it to write an operator as a sum of products across $A:\Ac$?
+For $1\leq p<\infty$ we measure the cost by the projective tensor norm
+\begin{equation}
+ \pi_p^{A:\Ac}(X)\coloneqq \inf_{X=\sum_j L_j\otimes R_j}\sum_j\norm{L_j}_p\norm{R_j}_p,
+ \qquad \norm{X}_p\coloneqq (\Tr |X|^p)^{1/p}.
+ \label{eq:pi}
+\end{equation}
+Here $L_j$ acts on $A$ and $R_j$ on $\Ac$. We write $\norm{\cdot}$ for the
+operator norm. We choose $p\coloneqq 1/x$ because $\norm{\sigma^x}_{1/x}=1$.
+Thus $\pi_{1/x}^{A:\Ac}(\sigma^x)$ measures the extra cost of imposing the cut.
+
+\begin{proposition}[Thermal area law]\label{prop:thermal}
+For $0<x\leq1$,
+\begin{equation}
+ \log\pi_{1/x}^{A:\Ac}(\sigma^x)
+ \lesssim |\partial A|\min\{\beta Jx,\sqrt{\beta Jx}\}.
+ \label{eq:thermal}
+\end{equation}
+\end{proposition}
+
+\noindent\emph{Proof of Proposition~\ref{prop:thermal}.}
+We prove the linear bound in \seclink{sec:linear}. The proof of the
+square-root bound begins in \seclink{sec:rank} and concludes in
+\seclink{sec:interpolation}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:mi}]
+We will construct a product state from any decomposition of $\sqrt\sigma$
+and compare its relative entropy with $\rel{\rho}{\sigma}$.
+
+Write $\sqrt\sigma=\sum_j X_j\otimes Y_j$. By rescaling each pair by
+reciprocal factors, we may assume $\norm{X_j}_2=\norm{Y_j}_2$.
+Then
+\begin{equation}
+ P\coloneqq \sum_j X_jX_j^\dagger,\qquad Q\coloneqq \sum_j Y_j^\dagger Y_j,\qquad
+ \Tr P=\Tr Q=\sum_j\norm{X_j}_2\norm{Y_j}_2 .
+\end{equation}
+Thus both traces equal the cost of the decomposition.
+Here $P$ acts on $A$ and $Q$ acts on $\Ac$.
+
+For any $a,b\in\HH_A\otimes\HH_{\Ac}$, Cauchy--Schwarz gives
+\begin{equation}
+ \begin{aligned}
+ |\langle a,\sqrt\sigma\,b\rangle|^2
+ &=\left|\sum_j\langle (X_j^\dagger\otimes\id)a,(\id\otimes Y_j)b\rangle\right|^2\\
+ &\leq\langle a,(P\otimes\id)a\rangle\langle b,(\id\otimes Q)b\rangle .
+ \end{aligned}
+ \label{eq:sqrt-cs}
+\end{equation}
+Since $\sqrt\sigma$ is invertible, neither $P\otimes\id$ nor $\id\otimes Q$
+can have a nonzero kernel. For every $b$, Eq.~\eqref{eq:sqrt-cs} gives
+\begin{equation}
+ \begin{aligned}
+ \big\|(P^{-1/2}\otimes\id)\sqrt\sigma\,(P^{-1/2}\otimes\id)b\big\|^2 &=\sup_{\norm a=1}
+ \big|\langle (P^{-1/2}\otimes\id)a,\sqrt\sigma\,(P^{-1/2}\otimes\id)b\rangle\big|^2\\
+ &\leq\sup_{\norm a=1}\norm a^2\,\langle b,(P^{-1}\otimes Q)b\rangle
+ \\ &=\langle b,(P^{-1}\otimes Q)b\rangle .
+ \end{aligned}
+\end{equation}
+Hence
+\begin{equation}
+ \big[(P^{-1/2}\otimes\id)\sqrt\sigma\,(P^{-1/2}\otimes\id)\big]^2
+ \preceq P^{-1}\otimes Q .
+\end{equation}
+Taking the operator square root and conjugating by $P^{1/2}\otimes\id$
+gives $\sqrt\sigma\preceq\sqrt P\otimes\sqrt Q$.
+Applying the operator-monotone logarithm yields
+$\log\sigma\preceq\log(P\otimes Q)$.
+
+Since $\Tr P=\Tr Q$, normalizing the two factors subtracts
+$2\log\Tr P$ from $\log(P\otimes Q)$. Expanding the relative entropy
+against this product state gives
+\begin{equation}
+ \begin{aligned}
+ \rel{\rho}{\sigma}+2\log\Tr P
+ &\geq D\!\left(\rho\,\middle\Vert\,\frac P{\Tr P}\otimes\frac Q{\Tr Q}\right)\\
+ &=\mi A{\Ac}_\rho
+   +D\!\left(\rho_A\,\middle\Vert\,\frac P{\Tr P}\right)
+   +D\!\left(\rho_{\Ac}\,\middle\Vert\,\frac Q{\Tr Q}\right)
+ \geq\mi A{\Ac}_\rho .
+ \end{aligned}
+ \label{eq:product-mi}
+\end{equation}
+Taking the infimum over decompositions proves
+\begin{equation}
+ \mi A{\Ac}_\rho-\rel{\rho}{\sigma}\leq 2\log\pi_2^{A:\Ac}(\sqrt\sigma).
+ \label{eq:mi-reduction}
+\end{equation}
+Applying Proposition~\ref{prop:thermal} at $x=1/2$ now gives Eq.~\eqref{eq:mi}.
+\end{proof}
+
+\subsection{Where the distance enters}\label{sec:derivative}
+
+Suppose $\dist(A,C)>r_H$, so no interaction meets both $A$ and $C$.
+If $e^{-i\beta tH}$ were exactly a product $U_{AB}U_{BC}$ of two unitaries,
+we could describe the evolution using two overlapping regions. We measure
+the cost of such a description by allowing a sum of ordered products,
+\begin{equation}
+ \norm X_{\ord}\coloneqq \inf_{X=\sum_j L_jR_j}\sum_j\norm{L_j}\norm{R_j},
+ \qquad L_j\in\Alg_{AB},\quad R_j\in\Alg_{BC}.
+ \label{eq:ord}
+\end{equation}
+The order matters because the factors can both act on $B$.
+
+\begin{proposition}[Real-time locality]\label{prop:real}
+Suppose $\dist(A,C)>r_H$. There is a constant $C_0$ such that
+for every real $t$,
+\begin{equation}
+ \log\norm{\sigma^{it}}_{\ord}\lesssim |\partial A|\sum_{nr_H\geq\dist(A,C)}\frac{(C_0\beta J|t|)^n}{n!}.
+ \label{eq:real}
+\end{equation}
+\end{proposition}
+
+\noindent\emph{Proof of Proposition~\ref{prop:real}.}
+See \seclink{sec:real}. A path of $n$ overlapping interactions can
+connect $C$ to $A$ only if $nr_H\geq\dist(A,C)$.
+
+\medskip
+In the following, we try to express the entropy difference as a derivative.
+Start with the identity
+\begin{equation}
+ \cmi ACB_\rho-\rel{\rho}{\sigma}
+ = S(\rho_{AB})+S(\rho_{BC})-S(\rho_B)+\Tr(\rho\log\sigma).
+ \label{eq:cancel}
+\end{equation}
+Each term on the right is obtained by differentiating one matrix power.
+Assume first that $\rho$ is full rank and define, for $0\leq\re z\leq1$,
+\begin{equation}
+ \ell_z(X)\coloneqq \Tr\big(\rho_B^{z-1}\rho_{AB}^{1-z}X\rho_{BC}^{1-z}\big),
+ \qquad f(z)\coloneqq \ell_z(\sigma^z).
+ \label{eq:f}
+\end{equation}
+At $z=0$, $\ell_0$ agrees with expectation in $\rho$ on each of the two
+regions. Indeed, for $L\in\Alg_{AB}$, tracing out $C$ first gives
+\begin{equation}
+ \ell_0(L)=\Tr_{AB}(\rho_B^{-1}\rho_{AB}L\rho_B)=\Tr_{AB}(\rho_{AB}L).
+\end{equation}
+Tracing out $A$ gives $\ell_0(R)=\Tr_{BC}(\rho_{BC}R)$ for $R\in\Alg_{BC}$.
+It follows that $f(0)=1$. Also $\ell_0(\log\sigma)=\Tr(\rho\log\sigma)$,
+since each term of $-\beta H-\log Z_\beta(H)$ belongs to one of the
+two algebras. Differentiating the four factors in Eq.~\eqref{eq:f} in order gives
+\begin{equation}
+ \begin{aligned}
+ f'(0)&=-S(\rho_B)+S(\rho_{AB})+\Tr(\rho\log\sigma)+S(\rho_{BC})\\
+      &=\cmi ACB_\rho-\rel{\rho}{\sigma}.
+ \end{aligned}
+ \label{eq:derivative}
+\end{equation}
+Since $f'(0)$ is real and $f(0)=1$, we have
+$f'(0)=\lim_{x\downarrow0}x^{-1}\log|f(x)|$.
+We will bound this limit by a weighted average of $\log\norm{\sigma^{it}}_{\ord}$ for $|t|\leq T$
+and a remainder that decays exponentially in $T$ (Lemma~\ref{lem:poisson}).
+
+\subsection{Separating real time from the thermal power}\label{sec:edges}
+
+We bound $f$ on the rectangle $0\leq x\leq1$, $|t|\leq T$.
+On the left edge we use Proposition~\ref{prop:real}.
+On the right edge every marginal in Eq.~\eqref{eq:f} is raised to a purely
+imaginary power, so its contribution is unitary. To control the two
+horizontal edges we interpolate between these estimates.
+
+\begin{fact}[Hadamard's three-lines theorem]\label{fact:lines}
+If $g$ is bounded and continuous on $0\leq\re z\leq1$ and analytic in
+the interior, then for $0<x<1$,
+\begin{equation}
+ \sup_{t\in\RR}|g(x+it)|
+ \leq\left(\sup_{t\in\RR}|g(it)|\right)^{1-x}
+      \left(\sup_{t\in\RR}|g(1+it)|\right)^x .
+\end{equation}
+In particular, a bound of one on both edges holds throughout the
+strip~\cite[Appendix to IX.4]{reedsimon}.
+\end{fact}
+
+\begin{lemma}[Bounds on the rectangle]\label{lem:edges}
+For every real $t$,
+\begin{align}
+ \log|f(it)|&\leq \log\norm{\sigma^{it}}_{\ord},\qquad \log|f(1+it)|\leq0,\label{eq:vertical}\\
+ \log|f(x+it)|&\leq \log\norm{\sigma^{it}}_{\ord}+\log\pi_{1/x}^{A:\Ac}(\sigma^x)
+                      \qquad (0<x<1).\label{eq:horizontal}
+\end{align}
+\end{lemma}
+\begin{proof}
+We first bound $\ell_z$ on each edge, keeping its argument free.
+This lets us interpolate a single product before summing over a decomposition.
+
+\medskip\noindent\textbf{Left edge of Eq.~\eqref{eq:vertical}.}\enspace
+For $L\in\Alg_{AB}$ and $R\in\Alg_{BC}$, trace out $A$ and $C$ separately.
+With
+\begin{equation}
+ P\coloneqq \rho_B^{-1/2}\Tr_A(\rho_{AB}^{1-it}L),\qquad
+ Q\coloneqq \Tr_C(R\rho_{BC}^{1-it})\rho_B^{-1/2},
+\end{equation}
+cyclicity of the trace gives
+$|\ell_{it}(LR)|=|\Tr_B(\rho_B^{it}PQ)|\leq\norm P_2\norm Q_2$.
+To bound $P$, expand its squared norm and apply Cauchy--Schwarz once more,
+\begin{equation}
+ \begin{aligned}
+ \norm P_2^2
+ &=\Tr_{AB}\big[(\sqrt{\rho_{AB}}\rho_B^{-1/2}P)^\dagger
+                     \rho_{AB}^{1/2-it}L\big]\\
+ &\leq\norm{\sqrt{\rho_{AB}}\rho_B^{-1/2}P}_2\,
+       \norm{\rho_{AB}^{1/2-it}L}_2\leq\norm P_2\norm L .
+ \end{aligned}
+\end{equation}
+The first norm equals $\norm P_2$ because $\Tr_A\rho_{AB}=\rho_B$.
+The second is at most $\norm L$ because $\Tr\rho_{AB}=1$.
+Hence $\norm P_2\leq\norm L$. The same calculation for $Q^\dagger$ gives
+$\norm Q_2\leq\norm R$. Summing over ordered products, we get
+\begin{equation}
+ |\ell_{it}(X)|\leq\norm X_{\ord}.
+ \label{eq:left-edge}
+\end{equation}
+Substituting $X=\sigma^{it}$ gives the first inequality in Eq.~\eqref{eq:vertical}.
+
+\medskip\noindent\textbf{Right edge of Eq.~\eqref{eq:vertical}.}\enspace
+At $z=1+it$ the three marginal powers are unitaries. Moving them to
+one side of the trace and using trace-norm duality gives
+\begin{equation}
+ |\ell_{1+it}(X)|=
+ |\Tr(X\rho_{BC}^{-it}\rho_B^{it}\rho_{AB}^{-it})|\leq\norm X_1 .
+ \label{eq:right-edge}
+\end{equation}
+Substituting $X=\sigma^{1+it}$ gives the second inequality in Eq.~\eqref{eq:vertical},
+since $\norm{\sigma^{1+it}}_1=\norm{\sigma}_1=\Tr\sigma=1$.
+
+\medskip\noindent\textbf{Interpolation for Eq.~\eqref{eq:horizontal}.}\enspace
+Fix $t$ and consider one term $M\otimes N$ in a decomposition of
+$\sigma^x$ across $A:BC$. We will show that
+\begin{equation}
+ |\ell_{x+it}(\sigma^{it}(M\otimes N))|
+ \leq \norm{\sigma^{it}}_{\ord}\norm M_{1/x}\norm N_{1/x}.
+ \label{eq:mixed}
+\end{equation}
+The Schatten exponent $1/x$ in Eq.~\eqref{eq:mixed} comes from interpolating
+between the operator norm on the left edge and the trace norm on the right.
+To see this, fix a singular value decomposition of $M$ and replace each
+positive singular value $\lambda$ by $\lambda^{z/x}$, leaving the singular
+vectors fixed and leaving zero singular values at zero. Call the resulting matrix
+$M(z)$ and define $N(z)$ in the same way. At $z=x$ we recover $M$ and $N$.
+
+Keep the time evolution $\sigma^{it}$ fixed and consider
+\begin{equation}
+ g(z)\coloneqq \ell_{z+it}\big(\sigma^{it}(M(z)\otimes N(z))\big).
+\end{equation}
+The singular value corresponding to $\lambda>0$ is
+$|\lambda^{z/x}|=\lambda^{\re z/x}$.
+
+On $\re z=0$, every nonzero singular value of $M(z)$ and $N(z)$ is one.
+Thus both matrices are contractions. For each term $LR$ in an ordered
+decomposition of $\sigma^{it}$, $M(z)$ acts on $A$ and commutes with $R$
+on $BC$. Hence
+\begin{equation}
+ LR(M(z)\otimes N(z))
+ =\big[L(M(z)\otimes\id_{BC})\big]\big[R(\id_A\otimes N(z))\big].
+\end{equation}
+The two factors still act on $AB$ and $BC$, respectively, and their
+norms are at most $\norm L$ and $\norm R$. Taking the infimum over
+decompositions and using Eq.~\eqref{eq:left-edge} gives
+\begin{equation}
+ |g(z)|\leq\norm{\sigma^{it}(M(z)\otimes N(z))}_{\ord}
+ \leq\norm{\sigma^{it}}_{\ord}.
+\end{equation}
+
+On $\re z=1$, the singular values of $M(z)$ are those of $M$ raised
+to the power $1/x$, and likewise for $N(z)$. Since $\sigma^{it}$ is
+unitary and the trace norm is multiplicative on tensor products,
+Eq.~\eqref{eq:right-edge} gives
+\begin{equation}
+ \begin{aligned}
+ |g(z)|&\leq\norm{\sigma^{it}(M(z)\otimes N(z))}_1
+ =\norm{M(z)}_1\norm{N(z)}_1\\
+ &=\Tr|M|^{1/x}\,\Tr|N|^{1/x}.
+ \end{aligned}
+\end{equation}
+
+At $z=x$, Hadamard's three-lines theorem (Fact~\ref{fact:lines})
+raises the trace bound to the power $x$, giving exactly the two
+Schatten norms in Eq.~\eqref{eq:mixed}. Thus
+\begin{equation}
+ \begin{aligned}
+ |\ell_{x+it}(\sigma^{it}(M\otimes N))|=|g(x)|
+ &\leq\norm{\sigma^{it}}_{\ord}^{1-x}
+       \big(\Tr|M|^{1/x}\,\Tr|N|^{1/x}\big)^x\\
+ &\leq\norm{\sigma^{it}}_{\ord}\norm M_{1/x}\norm N_{1/x},
+ \end{aligned}
+\end{equation}
+where the last inequality uses $\norm{\sigma^{it}}_{\ord}\geq\norm{\sigma^{it}}=1$.
+Finally, sum over a decomposition $\sigma^x=\sum_j M_j\otimes N_j$.
+Since $\sigma^{x+it}=\sigma^{it}\sigma^x$, we obtain
+\begin{equation}
+ |f(x+it)|\leq\norm{\sigma^{it}}_{\ord}
+ \sum_j\norm{M_j}_{1/x}\norm{N_j}_{1/x}.
+\end{equation}
+Taking the infimum over decompositions and then the logarithm proves
+Eq.~\eqref{eq:horizontal}.
+\end{proof}
+
+
+\subsection{How much time evolution do we need?}\label{sec:rectangle}
+
+The Poisson formula expresses the value of a harmonic function inside a
+strip as a weighted average of its boundary values. We will use that
+average to bound $\log|f|$ from above, as in complex interpolation
+arguments for recovery and trace inequalities~\cite{junge,sbt}.
+The key point is that we can choose the boundary values \emph{outside}
+the time interval $[-T,T]$ to control the top and bottom of the rectangle.
+
+\begin{fact}[Poisson integral on the unit strip]\label{fact:poisson}
+For $0<x<1$ set
+\begin{equation}
+ P_x(t)\coloneqq \frac{\sin(\pi x)}{2(\cosh(\pi t)-\cos(\pi x))}.
+ \label{eq:kernel}
+\end{equation}
+The harmonic extension of bounded, piecewise continuous boundary values
+$h(0,s)$ and $h(1,s)$ is
+\begin{equation}
+ h(x,t)\coloneqq \int_{\RR} P_x(t-s)h(0,s)\dd s+
+         \int_{\RR} P_{1-x}(t-s)h(1,s)\dd s .
+ \label{eq:strip}
+\end{equation}
+It attains the prescribed boundary values at every point of continuity.
+This is the strip Poisson formula of Ref.~\cite[Eq.~(III.1)]{yangpoisson}
+after doubling the strip width.
+\end{fact}
+
+\begin{fact}[Extended maximum principle]\label{fact:maximum}
+Let $\Omega\subset\mathbb C$ be a bounded domain,
+$f\colon\Omega\to\mathbb C$ analytic, and $h\colon\Omega\to\RR$ harmonic.
+Suppose that $\log|f|-h$ is bounded above in $\Omega$ and that
+\begin{equation}
+ \limsup_{\substack{z\to\zeta\\ z\in\Omega}}
+ \big(\log|f(z)|-h(z)\big)\leq0
+\end{equation}
+for all but finitely many $\zeta\in\partial\Omega$. Then
+\begin{equation}
+ \log|f(z)|\leq h(z)\qquad\text{for every }z\in\Omega .
+\end{equation}
+\end{fact}
+This is the case of finitely many exceptional boundary points in
+Ransford's extended maximum principle~\cite[Theorem~3.6.9]{ransford},
+applied to the subharmonic function $\log|f|-h$.
+
+\begin{lemma}[Finite-time Poisson bound]\label{lem:poisson}
+Suppose $\dist(A,C)>r_H$. For $T>0$, take
+\begin{equation}
+ M_T\coloneqq \max_{\pm}\log\norm{\sigma^{\pm iT}}_{\ord}
+ +\min\!\left\{2\log\dim\HH_A,\,C|\partial A|\min\{\beta J,\sqrt{\beta J}\}\right\},
+ \label{eq:MT}
+\end{equation}
+where $C$ is the constant in Proposition~\ref{prop:thermal}. Then
+\begin{equation}
+ \cmi ACB_\rho-\rel{\rho}{\sigma}
+ \leq\frac{\pi}{4}\int_{-T}^T\frac{\log\norm{\sigma^{it}}_{\ord}}{\sinh^2(\pi t/2)}\dd t
+       +\frac{4M_T}{\sinh(\pi T)} .
+ \label{eq:poisson}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In Eq.~\eqref{eq:horizontal} we can use either Proposition~\ref{prop:thermal}
+or the elementary bound $\pi_{1/x}^{A:\Ac}(\sigma^x)\leq(\dim\HH_A)^2$.
+Indeed, expand in matrix units on $A$. Each block of $\sigma^x$ has
+Schatten $1/x$ norm at most $\norm{\sigma^x}_{1/x}=1$ by compression.
+This second choice will be useful for a small region in
+\appref{app:sep-recovery}. Lemma~\ref{lem:edges} now gives the four
+bounds shown in Fig.~\ref{fig:poisson}.
+\begin{equation}
+ \begin{aligned}
+ \log|f(it)|&\leq \log\norm{\sigma^{it}}_{\ord},&
+ \log|f(1+it)|&\leq0 && (|t|\leq T),\\
+ \log|f(x+iT)|&\leq M_T,&
+ \log|f(x-iT)|&\leq M_T && (0<x<1).
+ \end{aligned}
+ \label{eq:four-sides}
+\end{equation}
+
+\begin{figure}[ht]
+ \centering
+ \begin{tikzpicture}[x=4cm,y=1cm,>=Stealth,font=\small]
+  \fill[region!40] (0,-1) rectangle (1,1);
+  \draw[edgeblue,thick] (0,-1) rectangle (1,1);
+  \foreach \x in {0,1}{
+   \draw[edgeblue,densely dashed,thick] (\x,1)--(\x,1.95);
+   \draw[edgeblue,densely dashed,thick] (\x,-1)--(\x,-1.95);
+  }
+  \foreach \y in {-1.52,1.52}{
+   \node[left,edgeblue] at (0,\y) {$2M_T$};
+   \node[right,edgeblue] at (1,\y) {$2M_T$};
+  }
+  \node[left] at (0,0) {$\log\norm{\sigma^{it}}_{\ord}$};
+  \node[right] at (1,0) {$0$};
+  \node[above] at (.5,1) {$M_T$};
+  \node[below] at (.5,-1) {$M_T$};
+  \node[left] at (0,1) {$iT$};
+  \node[left] at (0,-1) {$-iT$};
+  \node[right] at (1,1) {$1+iT$};
+  \node[right] at (1,-1) {$1-iT$};
+  \fill[edgeblue] (0,0) circle (1.5pt);
+  \draw[->,edgeblue,thick] (0,0)--(.26,0) node[right] {$x$};
+ \end{tikzpicture}
+ \caption{The four bounds on $\log|f|$ and the boundary values for the
+ Poisson integral. On the dashed rays we prescribe $2M_T$.
+ At the top edge the two upper rays carry half the total Poisson
+ weight. The same holds at the bottom. The arrow indicates the derivative
+ at the origin.}
+ \label{fig:poisson}
+\end{figure}
+
+In Fact~\ref{fact:poisson}, prescribe $\log\norm{\sigma^{is}}_{\ord}$ on the left edge and zero
+on the right for $|s|\leq T$. On both edges beyond this interval
+prescribe $2M_T$, as shown in Fig.~\ref{fig:poisson}. The resulting
+harmonic function is
+\begin{equation}
+ h(x,t)\coloneqq \int_{-T}^T P_x(t-s)\log\norm{\sigma^{is}}_{\ord}\dd s
+ +2M_T\int_{|s|>T}\big[P_x(t-s)+P_{1-x}(t-s)\big]\dd s .
+ \label{eq:boundary-values}
+\end{equation}
+Furthermore, all boundary values are nonnegative,
+\begin{equation}
+ h(x,T)\geq 2M_T\int_T^\infty
+       \big[P_x(T-s)+P_{1-x}(T-s)\big]\dd s=M_T .
+\end{equation}
+At $t=-T$ the half below $-T$ likewise gives $h(x,-T)\geq M_T$.
+The function $\log|f|-h$ is bounded above because $f$ is continuous
+on the closed rectangle and $h\geq0$. The boundary inequalities hold
+away from the four corners. Writing $h(x+it)\coloneqq h(x,t)$, we may therefore
+apply Fact~\ref{fact:maximum} to obtain $\log|f(x+it)|\leq h(x,t)$
+throughout the open rectangle. In particular, along the real axis,
+\begin{equation}
+ \log|f(x)|\leq h(x,0)\qquad(0<x<1).
+ \label{eq:harmonic-bound}
+\end{equation}
+
+Both sides vanish at $x=0$. Divide by $x$ and let $x\downarrow0$.
+The left side tends to $f'(0)$. For the two integrals in
+Eq.~\eqref{eq:boundary-values}, we use the evenness of the kernels and the limits
+for $s\ne0$.
+\begin{equation}
+ \lim_{x\downarrow0}\frac{P_x(s)}x=\frac{\pi}{4\sinh^2(\pi s/2)},
+ \qquad
+ \lim_{x\downarrow0}\frac{P_{1-x}(s)}x=\frac{\pi}{4\cosh^2(\pi s/2)} .
+\end{equation}
+Since $\sin(\pi x)\leq\pi x$ and $\cos(\pi x)\leq1$, the first limit
+bounds $P_x(s)/x$ from above. Its singularity at zero is canceled by $\log\norm{\sigma^{is}}_{\ord}=O(s^2)$ from Proposition~\ref{prop:real}.
+On $|s|>T$ both quotients decay exponentially, uniformly for $0<x\leq1/2$.
+Dominated convergence therefore applies, as in
+Ref.~\cite[Lemma~III.1]{yangpoisson}. Integrating the two limiting kernels over $|s|>T$ gives
+\begin{equation}
+ 2M_T\left(\coth\frac{\pi T}{2}-\tanh\frac{\pi T}{2}\right)
+ =\frac{4M_T}{\sinh(\pi T)} .
+\end{equation}
+Substituting Eq.~\eqref{eq:derivative} proves the lemma for full-rank
+$\rho$. The assertion for arbitrary $\rho$ follows by continuity.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:cmi}}\label{sec:cutoff}
+
+The integral in Eq.~\eqref{eq:poisson} involves only times up to $T$.
+Increasing $T$ makes the last term smaller for a fixed bound on $M_T$,
+but the bound in Proposition~\ref{prop:real} grows with time.
+We choose $T$ so that both contributions decay at least as fast as $e^{-T}$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:cmi}]
+Choose an integer
+$K\geq\max\{1,eC_0\}$ with $C_0$ from Proposition~\ref{prop:real}, and set
+\begin{equation}
+ T\coloneqq \left\lceil\frac{\dist(A,C)}{r_H}\right\rceil\log\left(1+\frac1{K\beta J}\right).
+ \label{eq:time}
+\end{equation}
+We will show
+\begin{equation}
+ \cmi ACB_\rho-\rel{\rho}{\sigma}
+ \lesssim |\partial A|\sqrt{1+\beta J}\,e^{-T},
+ \qquad e^{-T}=\left(\frac{K\beta J}{1+K\beta J}\right)^{\lceil\dist(A,C)/r_H\rceil} .
+ \label{eq:steps}
+\end{equation}
+Suppose first that $\dist(A,C)>r_H$ and $T\geq1$.
+Each order $n$ in Eq.~\eqref{eq:real} satisfies $nr_H\geq\dist(A,C)$.
+By our choice of $T$ and the inequality $\log(1+y)\leq y$,
+\begin{equation}
+ e^T\leq\left(1+\frac1{K\beta J}\right)^n,\qquad
+ K\beta JT\leq\left\lceil\frac{\dist(A,C)}{r_H}\right\rceil\leq n .
+\end{equation}
+The first inequality lets us absorb $e^T$ into each term of the series.
+The second gives $(C_0/K)^n\leq e^{-n}\leq e^{-K\beta JT}$.
+Thus for $|t|\leq T$,
+\begin{equation}
+ \begin{aligned}
+ e^T\log\norm{\sigma^{it}}_{\ord}
+ &\lesssim |\partial A|\sum_{nr_H\geq\dist(A,C)}
+ \frac{[C_0(\beta J+1/K)|t|]^n}{n!}\\
+ &\leq |\partial A|e^{-K\beta JT}\sum_{n\geq0}
+ \frac{[(K\beta J+1)|t|]^n}{n!}\\
+ &=|\partial A|e^{K\beta J(|t|-T)+|t|}\leq|\partial A|e^{|t|}.
+ \end{aligned}
+ \label{eq:tilt}
+\end{equation}
+In particular $\log\norm{\sigma^{\pm iT}}_{\ord}\lesssim|\partial A|$, so
+$M_T\lesssim|\partial A|\sqrt{1+\beta J}$.
+
+To bound the integral in Eq.~\eqref{eq:poisson}, note that $n\geq2$.
+Thus for $|t|\leq1$, each power $|t|^n$ in the first line of Eq.~\eqref{eq:tilt}
+is at most $t^2$. Bounding the remaining series at $t=1$ gives
+\begin{equation}
+ \log\norm{\sigma^{it}}_{\ord}\lesssim|\partial A|e^{-T}\min\{t^2,1\}\,e^{|t|}
+ \qquad (|t|\leq T).
+\end{equation}
+After division by $\sinh^2(\pi t/2)$, the time-dependent factor is
+bounded near zero and decays as $e^{-(\pi-1)|t|}$ at infinity.
+The integral in Eq.~\eqref{eq:poisson} is therefore $O(|\partial A|e^{-T})$.
+Since $1/\sinh(\pi T)\lesssim e^{-\pi T}$ for $T\geq1$, the bound on
+$M_T$ proves Eq.~\eqref{eq:steps}.
+
+For the remaining cases, we use the chain rule,
+\begin{equation}
+ \cmi ACB_\rho=\mi A{\Ac}_\rho-\mi AB_\rho\leq\mi A{\Ac}_\rho .
+ \label{eq:chain}
+\end{equation}
+For $\dist(A,C)\leq r_H$ the factor $\sqrt{1+\beta J}\,e^{-T}$ is comparable to
+$\min\{\beta J,\sqrt{\beta J}\}$. For $T<1$ we have $e^{-T}>e^{-1}$.
+In either case Theorem~\ref{thm:mi} gives Eq.~\eqref{eq:steps}.
+
+Finally, group the $\lceil\dist(A,C)/r_H\rceil$ factors in $e^{-T}$ into blocks of $K$
+and bound each full block by
+\begin{equation}
+ \left(1+\frac1{K\beta J}\right)^{-K}
+ \leq\frac{\beta J}{1+\beta J}.
+\end{equation}
+A final nonempty block of fewer than $K$ factors is bounded by
+$K\beta J/(1+K\beta J)\leq K\beta J/(1+\beta J)$.
+The number of blocks is $\lceil\dist(A,C)/(Kr_H)\rceil$.
+This proves Eq.~\eqref{eq:cmi} with $c\coloneqq 1/(Kr_H)$.
+\end{proof}
+
+\section{Real-time locality (proof of Proposition~\ref{prop:real})}\label{sec:real}
+
+The Lieb--Robinson bound~\cite{lr,lsmhigh,ns,locality} gives the
+approximate factorization~\cite[Lemma~6]{hhkl}
+\begin{equation}
+ U(t)\simeq U_{AB}(t)U_B(t)^\dagger U_{BC}(t)
+ \label{eq:target-product}
+\end{equation}
+in operator norm. We estimate the error in
+the ordered norm. The key is to remove $U_{BC}(t)$ first.
+
+\begin{proof}[Proof of Proposition~\ref{prop:real}]
+Let $H(t)$ satisfy Eq.~\eqref{eq:local} at each time.
+Write $H_Y(t)$ for the sum of the interactions supported in $Y$ and
+$U_Y(t)$ for the corresponding evolution. With $U\coloneqq U_\Lambda$, set
+\begin{equation}
+ U_Y'(t)=-i\beta H_Y(t)U_Y(t),\qquad U_Y(0)=\id,\qquad
+ G(t)\coloneqq \sup_{H(\cdot)}\norm{U(t)}_{\ord}\quad(t\geq0).
+\end{equation}
+
+Set $V\coloneqq U U_{BC}^\dagger$. Then $V'=-i\beta(HV-VH_{BC})$.
+Since $\dist(A,C)>r_H$, no interaction meets both $A$ and $C$.
+Thus $H-H_{AB}=H_{BC}-H_B$ is the sum of the terms touching $C$, and
+\begin{equation}
+ \frac{\mathrm d}{\mathrm dt}(U_{AB}^\dagger VU_B)
+ =-i\beta U_{AB}^\dagger
+ \big((H-H_{AB})V-V(H_{BC}-H_B)\big)U_B
+ =-i\beta U_{AB}^\dagger[H-H_{AB},V]U_B .
+\end{equation}
+The product on the left starts at the identity and has the same ordered
+norm as $U(t)$. Integration gives
+\begin{equation}
+ \norm{U(t)}_{\ord}-1
+ \leq\beta\int_0^t\sum_{Z_0\cap C\ne\varnothing}
+ \norm{[h_{Z_0}(s),V(s)]}_{\ord}\dd s .
+ \label{eq:factor}
+\end{equation}
+where we use the fact that left multiplication by an $AB$ unitary or right multiplication by a
+$BC$ unitary preserves the ordered norm.
+Write $U(t,s)\coloneqq U(t)U(s)^\dagger$ and similarly for $U_{BC}$.
+For fixed $X\in\Alg_{BC}$, differentiate
+$U(t,s)[X,V(s)]U_{BC}(t,s)^\dagger$ in $s$ and integrate from $0$ to $t$.
+Since $V(0)=\id$, we obtain
+\begin{equation}
+ [X,V(t)]=-i\beta\int_0^t U(t,s)\Big(
+ [[X,H_{BC}(s)],V(s)]
+ +[X,H(s)-H_{BC}(s)]V(s)\Big)U_{BC}(t,s)^\dagger\dd s .
+ \label{eq:propagate}
+\end{equation}
+The second term involves only interactions touching $A$. The first is
+another commutator with $V$, so we can iterate.
+To keep the support small, expand each local operator in products
+of single-site unitaries. In the shift and clock basis each coefficient
+is bounded by the operator norm, and a set of diameter at most $r_H$
+has only a bounded number of basis elements. The identity
+\begin{equation}
+ [P_1\cdots P_k,V]
+ =\sum_{a=1}^k P_1\cdots P_{a-1}[P_a,V]P_{a+1}\cdots P_k
+\end{equation}
+reduces the iteration to single-site unitaries $X$. If $X$ acts at $y$,
+only $h_Z$ with $y\in Z$ contribute. If $Z$ meets $A$, the path stops.
+Otherwise, expanding $[X,h_Z]$ as above gives a new site in $Z$.
+For each $Z$ the absolute coefficients sum to at most $C\beta\norm{h_Z}$
+because $\norm{[X,h_Z]}\leq2\norm{h_Z}$.
+
+\textbf{The norm along a path.}
+A path reaching $A$ after $n$ iterations gives, up to its coefficient,
+\begin{equation}
+ P_0U(t,s_1)P_1U(s_1,s_2)\cdots P_nU(s_n)R,
+ \qquad t\geq s_1\geq\cdots\geq s_n\geq0 .
+\end{equation}
+Each $P_i$ is a product of on-site unitaries. All right factors,
+including $U_{BC}(s_n)^\dagger$ from $V(s_n)$, form one $BC$ unitary $R$.
+Move the $P_i$ to the left using $U(b,a)P=P(P^\dagger U(b,a)P)$.
+These conjugations preserve the range and strength of the Hamiltonian.
+Since the intervals partition $[0,t]$, the remaining evolution has
+duration $t$. Thus the whole product costs at most $G(t)$.
+
+An unfinished path ends with $[X,V(s_n)]$, which gives two such products.
+Each iteration costs at most $C\beta\sum_{Z\ni y}\norm{h_Z}\leq C\beta J$,
+and the ordered times have volume $t^n/n!$. For an initial single-site
+unitary the remainder is therefore at most $2G(t)(C\beta Jt)^n/n!\to0$.
+
+\textbf{Counting from the boundary.}
+Including $Z_0$ in Eq.~\eqref{eq:factor}, a chain of $j$ overlapping
+interactions joining $C$ to $A$ requires $jr_H\geq\dist(A,C)$.
+Count in reverse order at fixed times. The last interaction meets $A$
+and overlaps the preceding support in $BC$, so it crosses the boundary
+of $A$. Every such interaction meets a site within distance $r_H$ of
+a boundary edge. Summing Eq.~\eqref{eq:local} over these sites bounds
+the total strength by $CJ|\partial A|$. Each preceding interaction need only meet
+a given support $Z$, so
+\begin{equation}
+ \sum_{Y:Y\cap Z\ne\varnothing}\norm{h_Y(s)}
+ \leq\sum_{y\in Z}\sum_{Y\ni y}\norm{h_Y(s)}
+ \leq |Z|J\lesssim J .
+\end{equation}
+Including the local expansions, the absolute coefficients thus sum to
+at most $|\partial A|(C_0\beta J)^j$. For fixed outer time $s$, the
+remaining $j-1$ times have ordered volume $s^{j-1}/(j-1)!$.
+Taking the supremum in Eq.~\eqref{eq:factor} gives
+\begin{equation}
+ G(t)\leq1+|\partial A|\int_0^t G(s)
+ \sum_{jr_H\geq\dist(A,C)}
+ \frac{(C_0\beta J)^j s^{j-1}}{(j-1)!}\dd s .
+\end{equation}
+Gronwall's inequality and termwise integration yield
+\begin{equation}
+ \log G(t)\leq|\partial A|
+ \sum_{jr_H\geq\dist(A,C)}\frac{(C_0\beta Jt)^j}{j!}.
+\end{equation}
+Since $\sigma^{it}$ differs from $e^{-i\beta tH}$ only by a phase,
+the choice of $H$ or $-H$ from the sign of $t$ proves Eq.~\eqref{eq:real}.
+\end{proof}
+
+\section{Thermal area law for real powers}\label{sec:thermal}
+
+For the linear bound in Proposition~\ref{prop:thermal} we expand the
+interactions across $A:\Ac$. For the square-root bound we insert a
+layer of $4u$ slabs and prove that for $0<x\leq1$ and every integer $u\geq1$,
+\begin{equation}
+ \log\pi_{1/x}^{A:\Ac}(\sigma^x)
+ \lesssim |\partial A|\left(u+\frac{\beta Jx}{u}\right).
+ \label{eq:absorb}
+\end{equation}
+
+\subsection{The linear bound}\label{sec:linear}
+
+\begin{proof}[Proof of the linear bound in Proposition~\ref{prop:thermal}]
+Write $H_Y$ for the sum of terms
+supported in $Y$ and $H_0\coloneqq H_A+H_{\Ac}$. Expanding the crossing
+terms in matrix units on their supports gives
+\begin{equation}
+ V\coloneqq H-H_0=\sum_i c_i L_i\otimes R_i,\qquad
+ \norm{L_i},\norm{R_i}\leq1,\qquad \sum_i|c_i|\lesssim J|\partial A|.
+ \label{eq:crossing}
+\end{equation}
+Each $h_Z$ contributes a bounded number of coefficients of modulus at
+most $\norm{h_Z}$. Every crossing term meets a site within distance
+$r_H$ of a boundary edge, so Eq.~\eqref{eq:local} gives the last bound.
+
+By the Lie--Trotter formula~\cite{trotter},
+\begin{equation}
+ e^{-\beta xH}=\lim_{N\to\infty}
+ \left[e^{-\beta xH_0/N}\left(\id-\frac{\beta x}{N}V\right)\right]^N .
+ \label{eq:dyson}
+\end{equation}
+Replacing $e^{-\beta xV/N}$ by its linear part gives an $O(N^{-2})$ error per factor.
+Set $L_0\coloneqq \id_A$. For each choice of indices in the expansion
+using Eq.~\eqref{eq:crossing}, H\"older's inequality gives
+\begin{equation}
+ \left\|\prod_{k=1}^N\big(e^{-\beta xH_A/N}L_{i_k}\big)\right\|_{1/x}
+ \leq \norm{e^{-\beta xH_A/N}}_{N/x}^{\,N}\prod_{k=1}^N\norm{L_{i_k}}
+ \leq (\Tr_A e^{-\beta H_A})^x .
+\end{equation}
+The analogous bound on $\Ac$ gives a combined cost of $Z_\beta(H_0)^x$.
+Summing the absolute coefficients and normalizing gives
+\begin{equation}
+ \pi_{1/x}^{A:\Ac}(\sigma^x)
+ \leq\left(\frac{Z_\beta(H_0)}{Z_\beta(H)}\right)^x
+ \lim_{N\to\infty}\left(1+\frac{\beta x}{N}\sum_i|c_i|\right)^N
+ \leq e^{C\beta Jx\,|\partial A|}.
+ \label{eq:linear}
+\end{equation}
+where we use $\log Z_\beta(H_0)-\log Z_\beta(H)\leq\beta\norm V$
+by the Gibbs variational principle.
+\end{proof}
+
+\subsection{Separating the two sides of the cut}\label{sec:rank}
+
+Partition the box into two exteriors $X,R$ and a layer $W$ in the order
+\begin{equation}
+ X,\quad W_1,\quad\ldots,\quad W_{4u},\quad R,\qquad
+ W\coloneqq \bigcup_{j=1}^{4u}W_j .
+ \label{eq:slabs}
+\end{equation}
+
+\noindent\textbf{Choosing the slabs.}
+For irregular cuts a neighborhood of width $u$ can be too large.
+We smooth the indicator function of $A$ by averaging it over a cube
+of radius $8r_Hu$ centered at each site $y\in\Lambda$
+(Fig.~\ref{fig:slab-layer}). Specifically, we define
+\begin{equation}
+ \chi_A(y)\coloneqq
+ \begin{cases}
+  1,& y\in A,\\
+  0,& y\in\Ac,
+ \end{cases}
+ \qquad
+ g(y)\coloneqq \frac{1}{(16r_Hu+1)^D}
+ \sum_{v\in\{-8r_Hu,\ldots,8r_Hu\}^D}\chi_A(y+v).
+ \label{eq:cut-average}
+\end{equation}
+Outside the box we extend $\chi_A$ by repeated reflection at its faces,
+repeating each endpoint. We have
+\begin{equation}
+ \sum_{y\in\Lambda}|g(y)-\chi_A(y)|\lesssim u|\partial A|.
+ \label{eq:smooth-cut}
+\end{equation}
+On the doubled periodic box obtained by reflection, a unit shift changes
+$\chi_A$ on at most $2^D|\partial A|$ sites. Each $v$ in the average
+requires at most $8Dr_Hu$ such shifts. Applying the triangle inequality
+and averaging over $v$ gives Eq.~\eqref{eq:smooth-cut}. For each integer $u\geq1$, define
+\begin{equation*}
+ \begin{aligned}
+ X&\coloneqq \{y\in\Lambda:g(y)\geq 3/4\},\\
+ W_j&\coloneqq \left\{y\in\Lambda:
+ \frac34-\frac{j}{8u}\leq g(y)<\frac34-\frac{j-1}{8u}\right\},
+ \qquad j=1,\ldots,4u,\\
+ R&\coloneqq \{y\in\Lambda:g(y)<1/4\}.
+ \end{aligned}
+\end{equation*}
+By construction, every interaction is supported on one region or two
+consecutive regions. We also have
+\begin{equation}
+ |W|+|X\setminus A|+|R\cap A|
+ \leq 4\sum_{y\in\Lambda}|g(y)-\chi_A(y)|\lesssim u|\partial A|.
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \definecolor{cutline}{RGB}{156,68,23}
+ \def\cutpath{(2.2,0)--(2.2,.38)--(2.6,.38)--(2.6,.72)--(1.9,.72)
+   --(1.9,.93)--(2.26,.93)--(2.26,1.46)--(1.88,1.46)
+   --(1.88,1.81)--(2.05,1.81)--(2.05,2.2)}
+ \fill[region] (0,0)--\cutpath--(0,2.2)--cycle;
+ \draw (0,0) rectangle (4.4,2.2);
+ \draw[cutline,thick] \cutpath;
+ \node at (.88,1.1) {$A$};
+ \node at (3.5,1.1) {$\Ac$};
+ \node[cutline,above] at (2.05,2.25) {$\partial A$};
+ \draw[-{Stealth[length=5pt]},edgeblue,thick] (4.68,1.1)--(5.55,1.1);
+ \begin{scope}[shift={(5.83,0)}]
+  % The five curves are level sets of the averaged indicator.
+  \foreach \x/\shade in {5.75/33,4.75/72,3.75/33,2.75/72,1.75/100}{
+   \fill[region!\shade] (0,0)--(\x,0)
+     .. controls +(.6,.85) and +(-.65,-.75) .. (\x,2.2)--(0,2.2)--cycle;
+  }
+  \foreach \x/\value in {1.75/{3/4},2.75/{5/8},3.75/{1/2},4.75/{3/8},5.75/{1/4}}{
+   \draw[edgeblue] (\x,0) .. controls +(.6,.85) and +(-.65,-.75) .. (\x,2.2);
+   \node[below,edgeblue,font=\footnotesize] at (\x,-.04) {$\value$};
+  }
+  \node[below,edgeblue,font=\footnotesize] at (.88,-.04) {$g=$};
+  \draw[cutline,densely dashed,semithick,shift={(1.55,0)}] \cutpath;
+  \draw (0,0) rectangle (7.5,2.2);
+  \foreach \x/\name in {.85/X,2.25/W_1,3.25/W_2,4.25/W_3,5.25/W_4,6.65/R}
+   \node at (\x,1.18) {$\name$};
+  \draw[edgeblue] (1.75,2.3)--(1.75,2.45)--(5.75,2.45)--(5.75,2.3);
+  \node[above,edgeblue,fill=white,inner sep=2pt] at (3.75,2.28) {$W$};
+  \foreach \x/\y in {1.91/.53,2.61/1.77,4.9/.53,5.58/1.77}{
+   \draw[edgeblue,line width=1pt] (\x-.21,\y)--(\x+.21,\y);
+   \fill[edgeblue] (\x-.21,\y) circle (1.65pt) (\x+.21,\y) circle (1.65pt);
+  }
+ \end{scope}
+\end{tikzpicture}
+\caption{Constructing the layer for $u=1$. The dashed line on the right
+shows the original cut. The solid curves mark levels of $g$ spaced
+by $1/8$. The short bonds illustrate interactions crossing a single
+curve.}
+\label{fig:slab-layer}
+\end{figure}
+
+\noindent\textbf{Returning to the original cut.}
+For an operator $Y$ on the whole box, fix the row $a$ and column $b$
+in a product basis on $W$. The resulting block acts on $XR$,
+\begin{equation}
+ Y_{ab}\coloneqq (\id_X\otimes\bra a\otimes\id_R)\,Y\,
+        (\id_X\otimes\ket b\otimes\id_R).
+ \label{eq:layer-block}
+\end{equation}
+Decomposing these blocks across $X:R$ gives
+\begin{equation}
+ Y_{ab}=\sum_j L_j^{ab}\otimes R_j^{ab}
+ \quad\Longrightarrow\quad
+ Y=\sum_{a,b,j}L_j^{ab}\otimes\ket a\bra b\otimes R_j^{ab}.
+\end{equation}
+Each $\ket a\bra b$ factors over the spins in $W$. To move one spin of $X\setminus A$ to the right, expand the left
+factor $L$ on that spin and apply H\"older's inequality,
+\begin{equation}
+ \begin{aligned}
+ L&=\sum_{s,t} L_{st}\otimes\ket s\bra t,\qquad
+ L_{st}\coloneqq(\id\otimes\bra s)L(\id\otimes\ket t),\\
+ \norm{L_{st}}_p&\leq
+ \norm{\id\otimes\bra s}\,\norm L_p\,\norm{\id\otimes\ket t}=\norm L_p .
+ \end{aligned}
+\end{equation}
+Group $\ket s\bra t$ with the right factor. There are at most $d^2$
+choices per spin. Move the spins in $R\cap A$ to the left in the same way.
+Taking the infimum over the block decompositions gives
+\begin{equation}
+ \begin{aligned}
+ \pi_p^{A:\Ac}(Y)
+ &\leq d^{2(|X\setminus A|+|R\cap A|)}
+       \sum_{a,b}\pi_p^{X:R}(Y_{ab})\\
+ &\leq d^{2(|W|+|X\setminus A|+|R\cap A|)}
+       \max_{a,b}\pi_p^{X:R}(Y_{ab})\\
+ &\leq e^{Cu|\partial A|}\max_{a,b}\pi_p^{X:R}(Y_{ab}).
+ \end{aligned}
+ \label{eq:restore}
+\end{equation}
+Here we used that there are at most $d^{2|W|}$ blocks, then applied
+the bound on $|W|+|X\setminus A|+|R\cap A|$ above.
+To prove Eq.~\eqref{eq:absorb} it suffices to
+bound each block by
+\begin{equation*}
+ \pi_{1/x}^{X:R}\big((\sigma^x)_{ab}\big)
+ \lesssim e^{C\beta Jx|\partial A|/u}
+ \qquad (0<x\leq1/2).
+\end{equation*}
+For $1/2<x\leq1$, multiply two decompositions of $\sigma^{x/2}$
+and apply H\"older's inequality to get
+\begin{equation*}
+ \pi_{1/x}^{A:\Ac}(\sigma^x)
+ \leq\big[\pi_{2/x}^{A:\Ac}(\sigma^{x/2})\big]^2 .
+\end{equation*}
+
+\section{How each slab reduces the cost}\label{sec:times}
+
+To bound the cost of decomposing $(\sigma^x)_{ab}$ across $X:R$,
+we need only estimate certain determinants (Lemma~\ref{lem:minors}).
+Their advantage is that the contributions of successive slabs
+multiply (Lemma~\ref{lem:slab-estimate}).
+
+\subsection{A determinant bound for product decompositions}\label{sec:det}
+
+For an operator $Y$ on $XR$, let $1\leq p<\infty$ and $1/p+1/p'=1$.
+For each integer $n\geq1$, define
+\begin{equation}
+ d_{n,p}(Y)\coloneqq \max_{\norm{L_i}_{p'},\,\norm{R_j}_{p'}\leq1}
+ \left|\det\big[\Tr[(L_i\otimes R_j)Y]\big]_{i,j=1}^n\right|^{1/n}.
+ \label{eq:minors}
+\end{equation}
+For $Y=P\otimes Q$ the entries $\Tr(L_iP)\Tr(R_jQ)$ form a matrix
+of rank at most one. Thus $d_{n,p}(Y)=0$ for sums of fewer than $n$
+products. The next lemma bounds the cost of a decomposition by the
+sum of $d_{n,p}(Y)$ over $n$.
+
+\begin{fact}[Hahn--Banach theorem]\label{fact:hahn-banach}
+Fix a vector $v$ in a complex normed space $V$. There exists a linear
+functional $b_v:V\to\mathbb C$ such that
+\begin{equation*}
+ b_v(v)=\norm v,\qquad |b_v(w)|\leq\norm w\quad\text{for every }w\in V.
+\end{equation*}
+\end{fact}
+
+\begin{fact}[Schatten duality]\label{fact:schatten-duality}
+Let $1/p+1/p'=1$, with $p'=\infty$ when $p=1$.
+For every square matrix $U$,
+\begin{equation*}
+ \norm U_p=\max_{\norm L_{p'}\leq1}|\Tr(LU)|.
+\end{equation*}
+Every complex linear functional $f$ on the space of $m\times m$
+matrices has a unique representing matrix $R$ satisfying
+\begin{equation*}
+ f(V)=\Tr(RV)\quad\text{for all }V,\qquad
+ \norm R_{p'}=\max_{\norm V_p\leq1}|f(V)|.
+\end{equation*}
+\end{fact}
+
+\begin{lemma}\label{lem:minors}
+For the cut $X:R$,
+\begin{equation}
+ \pi_p^{X:R}(Y)\leq\sum_{n\geq1}d_{n,p}(Y),\qquad
+ d_{n,p}(Y)\leq\sqrt n\,\norm Y_p .
+ \label{eq:det-cost}
+\end{equation}
+\end{lemma}
+\begin{proof}
+The link between the projective norm and the determinants is a linear
+map $T$ on the space of operators on $X$. We will construct $T$ so that,
+with its eigenvalues ordered by $|\lambda_1|\geq|\lambda_2|\geq\cdots$,
+\begin{equation*}
+ \Tr T=\pi_p^{X:R}(Y),\qquad |\lambda_n|\leq d_{n,p}(Y).
+\end{equation*}
+The first inequality in Eq.~\eqref{eq:det-cost} will then follow by
+summing over the eigenvalues.
+
+\smallskip
+\noindent\textbf{Writing the norm as a trace.}
+Fix $Y$ and apply Fact~\ref{fact:hahn-banach} with the norm $\pi_p^{X:R}$.
+We obtain a linear functional $b_Y$ with $b_Y(Y)=\pi_p^{X:R}(Y)$.
+For any $U\in\Alg_X$ and $V\in\Alg_R$,
+\begin{equation}
+ |b_Y(U\otimes V)|\leq\pi_p^{X:R}(U\otimes V)\leq\norm U_p\norm V_p .
+ \label{eq:dual-product}
+\end{equation}
+For any decomposition $Y=\sum_a P_a\otimes Q_a$, linearity gives
+$\pi_p^{X:R}(Y)=\sum_a b_Y(P_a\otimes Q_a)$. To turn this sum into
+a trace, recall that the map $U\mapsto f(U)P$ has trace $f(P)$.
+Indeed, in coordinates its diagonal entries are $f(e_i)P_i$, whose
+sum is $f(\sum_i P_i e_i)=f(P)$. Taking $f(U)=b_Y(U\otimes Q_a)$
+and $P=P_a$ for each summand gives the map $T:\Alg_X\to\Alg_X$,
+\begin{equation}
+ T(U)\coloneqq \sum_a b_Y(U\otimes Q_a)P_a,\qquad
+ \Tr T=\sum_a b_Y(P_a\otimes Q_a)=\pi_p^{X:R}(Y).
+ \label{eq:trace-map}
+\end{equation}
+
+\smallskip
+\noindent\textbf{Which determinant do we need?}
+Since $|\lambda_n|^n\leq|\lambda_1\cdots\lambda_n|$, it suffices to
+find admissible matrices $L_i,R_j$ in Eq.~\eqref{eq:minors} for which
+\begin{equation*}
+ \det\big[\Tr[(L_i\otimes R_j)Y]\big]_{i,j=1}^n
+ =\lambda_1\cdots\lambda_n .
+\end{equation*}
+Fix $n\leq\dim\Alg_X$. By Schur triangularization, choose a basis in
+which $T$ is upper triangular with the eigenvalues in the order above.
+The first $n$ vectors span an invariant subspace $E$. Thus
+$\det(T|_E)=\lambda_1\cdots\lambda_n$ in any basis of $E$.
+
+\smallskip
+\noindent\textbf{Choosing the matrices $L_i$ and $R_j$.}
+We use this freedom to choose a basis $U_1,\ldots,U_n$ of $E$ and
+matrices $L_i$ for which the matrix $[\Tr(L_iU_j)]$ has determinant one.
+This ensures that the matrix in Eq.~\eqref{eq:minors} and the matrix
+representing $T|_E$ have the same determinant even if their entries differ.
+
+For $j=1,\ldots,n$, choose $U_j\in E$ of Schatten $p$-norm one
+such that $\Tr(L_iU_j)=0$ for every $i<j$. A nonzero solution exists
+because there are only $j-1<n$ homogeneous linear constraints.
+By Fact~\ref{fact:schatten-duality},
+$\max_{\norm L_{p'}\leq1}|\Tr(LU_j)|=\norm{U_j}_p=1$.
+Choose a maximizing $L_j$ and adjust its phase so that
+$\Tr(L_jU_j)=1$. The resulting matrix is lower triangular,
+\begin{equation*}
+ [\Tr(L_iU_j)]_{i,j=1}^n
+ =\begin{pmatrix}
+ 1&0&\cdots&0\\
+ *&1&\cdots&0\\
+ \vdots&\vdots&\ddots&\vdots\\
+ *&*&\cdots&1
+ \end{pmatrix}.
+\end{equation*}
+Its determinant is one, so the $U_j$ are linearly independent and
+form a basis of $E$.
+
+To choose $R_j$, apply the second part of Fact~\ref{fact:schatten-duality}
+to the linear functional $V\mapsto b_Y(U_j\otimes V)$ on $\Alg_R$.
+By Eq.~\eqref{eq:dual-product}, its representing matrix satisfies
+\begin{equation*}
+ \Tr(R_jV)=b_Y(U_j\otimes V),\qquad
+ \norm{R_j}_{p'}=\max_{\norm V_p\leq1}|b_Y(U_j\otimes V)|
+ \leq\norm{U_j}_p=1.
+\end{equation*}
+The $(i,j)$ entry in Eq.~\eqref{eq:minors} is therefore
+\begin{equation}
+ \Tr[(L_i\otimes R_j)Y]
+ =\sum_a \Tr(L_iP_a)b_Y(U_j\otimes Q_a)
+ =\Tr[L_i T(U_j)].
+\end{equation}
+Let $M$ represent $T|_E$ in the basis $U_1,\ldots,U_n$. Substituting
+$T(U_j)=\sum_{k=1}^n M_{kj}U_k$ gives
+\begin{equation}
+ \big[\Tr[(L_i\otimes R_j)Y]\big]_{i,j=1}^n
+ =\big[\Tr(L_iU_k)\big]_{i,k=1}^n\,M .
+\end{equation}
+Taking determinants yields
+\begin{equation*}
+ \det\big[\Tr[(L_i\otimes R_j)Y]\big]_{i,j=1}^n
+ =1\cdot\det M=\det(T|_E)=\lambda_1\cdots\lambda_n .
+\end{equation*}
+The maximum in Eq.~\eqref{eq:minors} includes this choice of $L_i,R_j$. Hence
+\begin{equation}
+ |\lambda_n|\leq|\lambda_1\cdots\lambda_n|^{1/n}\leq d_{n,p}(Y),
+ \qquad
+ \pi_p^{X:R}(Y)=\Tr T\leq\sum_n|\lambda_n|\leq\sum_{n\geq1}d_{n,p}(Y).
+\end{equation}
+
+\smallskip
+\noindent\textbf{Bounding the rows.}
+For the second bound, H\"older's inequality gives
+\begin{equation}
+ \big|\Tr[(L_i\otimes R_j)Y]\big|
+ \leq\norm{L_i}_{p'}\norm{R_j}_{p'}\norm Y_p\leq\norm Y_p .
+\end{equation}
+Each row has Euclidean norm at most $\sqrt n\,\norm Y_p$.
+Hadamard's inequality bounds the absolute determinant by the product
+of the row norms. Taking the $n$th root gives $d_{n,p}(Y)\leq\sqrt n\,\norm Y_p$.
+\end{proof}
+
+\subsection{Determinant bound across the slabs}\label{sec:slab-product}
+
+\begin{lemma}\label{lem:slab-estimate}
+For $0<\re z\leq1$, every integer
+$n\geq1$ and every pair of product basis vectors $\ket a,\ket b$ of $W$,
+\begin{equation}
+ d_{n,1/\re z}\big((\sigma^z)_{ab}\big)
+ \leq\min\big\{\sqrt n,\;n^{-2u}e^{C\beta J|z|\,|W|}\big\}.
+ \label{eq:slab-estimate}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first bound follows from Lemma~\ref{lem:minors}, since
+$\norm{(\sigma^z)_{ab}}_{1/\re z}\leq\norm{\sigma^z}_{1/\re z}
+=(\Tr\sigma)^{\re z}=1$.
+
+\smallskip
+\noindent\textbf{The gain from a matrix product.}
+We factor the matrix in Eq.~\eqref{eq:minors} by region. For
+rectangular factors with an $n$ by $n$ product, we use
+\begin{equation}
+ |\det(T_0\cdots T_{4u+1})|^{1/n}
+ \leq\prod_{j=0}^{4u+1}\frac{\norm{T_j}_2}{\sqrt n}.
+ \label{eq:det-product}
+\end{equation}
+If the product is singular we are done. Otherwise every partial
+product $T_j\cdots T_{4u+1}$ has rank $n$. Let the columns of $S_j$
+be an orthonormal basis of its image for $1\leq j\leq4u+1$, and set
+$S_0=S_{4u+2}\coloneqq\id_n$. Inserting the projections $S_jS_j^\dagger$
+onto these images gives
+\begin{equation*}
+ T_0\cdots T_{4u+1}=\prod_{j=0}^{4u+1}(S_j^\dagger T_jS_{j+1}).
+\end{equation*}
+Each square factor has Frobenius norm at most $\norm{T_j}_2$.
+For a square matrix $M$ with singular values $s_1,\ldots,s_n$,
+\begin{equation*}
+ |\det M|^{1/n}=\left(\prod_{i=1}^n s_i^2\right)^{1/(2n)}
+ \leq\left(\frac1n\sum_{i=1}^n s_i^2\right)^{1/2}
+ =\frac{\norm M_2}{\sqrt n}.
+\end{equation*}
+Multiplying these bounds gives Eq.~\eqref{eq:det-product}.
+
+\smallskip
+\noindent\textbf{One factor per region.}
+Number the regions in Eq.~\eqref{eq:slabs} from $0$ to $4u+1$.
+Assign each interaction meeting $W$ to one consecutive pair containing
+its support. Writing $V_j$ for the sum assigned to $j,j+1$, we have
+$H=H_X+H_R+\sum_j V_j$. By the Lie--Trotter formula,
+\begin{equation}
+ e^{-\beta zH}=\lim_{N\to\infty}F_N,\qquad
+ F_N\coloneqq \left[e^{-\beta z(H_X+H_R)/N}
+       \prod_{j=0}^{4u}\left(\id-\frac{\beta z}N V_j\right)\right]^N.
+ \label{eq:slab-trotter}
+\end{equation}
+Expand each factor on a neighboring pair in products,
+\begin{equation*}
+ \id-\frac{\beta z}{N}V_j
+ =\sum_{\ell\geq0} P_{j,\ell}\otimes Q_{j,\ell},\qquad
+ \norm{P_{j,\ell}}=\norm{Q_{j,\ell}} .
+\end{equation*}
+Take $\ell=0$ for the identity. Expand the remaining terms in matrix
+units as in Eq.~\eqref{eq:crossing}. For each coefficient $c$, put
+$\sqrt{|c|}$ on each side and the phase on the left. Each squared
+norm then equals $|c|$. By Eq.~\eqref{eq:local},
+\begin{equation}
+ \sum_{j=0}^{4u}\sum_{\ell\geq1}\norm{P_{j,\ell}}^2
+ \lesssim \frac{\beta |z|}{N}\sum_{Z:\,Z\cap W\ne\varnothing}\norm{h_Z}
+ \leq \frac{\beta |z|}{N}J|W|.
+ \label{eq:slab-weights}
+\end{equation}
+
+Let $s_j$ list the $N$ choices of $\ell$ on the pair $j,j+1$.
+Write $U_X,U_j,U_R$ for the ordered products on $X,W_j,R$, respectively.
+Only $s_{j-1}$ and $s_j$ enter the product on $W_j$, so
+\begin{equation}
+ F_N=\sum_{s_0,\ldots,s_{4u}}
+ U_X(s_0)\otimes U_1(s_0,s_1)\otimes\cdots\otimes
+ U_{4u}(s_{4u-1},s_{4u})\otimes U_R(s_{4u}).
+ \label{eq:local-lists}
+\end{equation}
+For $\ket a=\bigotimes_j\ket{a_j}$, $\ket b=\bigotimes_j\ket{b_j}$
+and admissible matrices $L_i,R_k$ in Eq.~\eqref{eq:minors}, define
+\begin{equation}
+ T_0(i,s)\coloneqq \Tr[L_i U_X(s)],\quad
+ T_j(s,t)\coloneqq \bra{a_j}U_j(s,t)\ket{b_j},\quad
+ T_{4u+1}(t,k)\coloneqq \Tr[R_k U_R(t)].
+ \label{eq:three-matrices}
+\end{equation}
+Each list is a column index of one matrix and a row index of the
+next. Summing over the lists gives the matrix product
+\begin{equation*}
+ \Tr[(L_i\otimes R_k)(F_N)_{ab}]
+ =\sum_{s_0,\ldots,s_{4u}}T_0(i,s_0)T_1(s_0,s_1)\cdots T_{4u+1}(s_{4u},k)
+ =(T_0\cdots T_{4u+1})_{ik}.
+\end{equation*}
+
+\smallskip
+\noindent\textbf{Frobenius norms.}
+For lists $s,t$ with entries $s(k),t(k)$, the slab product is
+$U_j(s,t)=\prod_{k=1}^N Q_{j-1,s(k)}P_{j,t(k)}$. Summing independently
+at each step gives
+\begin{equation}
+ \begin{aligned}
+ \norm{T_j}_2^2
+ &\leq\sum_{s,t}\norm{U_j(s,t)}^2
+ \leq\sum_{s,t}\prod_{k=1}^N
+       \norm{Q_{j-1,s(k)}}^2\norm{P_{j,t(k)}}^2\\
+ &=\left(\sum_\ell\norm{Q_{j-1,\ell}}^2\right)^N
+   \left(\sum_\ell\norm{P_{j,\ell}}^2\right)^N .
+ \end{aligned}
+ \label{eq:frob}
+\end{equation}
+At the left end, $U_X(s)=\prod_{k=1}^N(e^{-\beta zH_X/N}P_{0,s(k)})$.
+H\"older's inequality as in
+\seclink{sec:linear} and the sum over $i=1,\ldots,n$ give
+\begin{equation*}
+ \norm{T_0}_2^2
+ \leq n\sum_s\norm{U_X(s)}_{1/\re z}^2
+ \leq n\big(\Tr_X e^{-\beta H_X}\big)^{2\re z}
+      \left(\sum_\ell\norm{P_{0,\ell}}^2\right)^N .
+\end{equation*}
+The same bound holds at the right end with $R$ and $Q_{4u,\ell}$.
+
+The two factors $\sqrt n$ at the ends cancel two denominators in
+Eq.~\eqref{eq:det-product}. This leaves $(1/\sqrt n)^{4u}=n^{-2u}$.
+Each neighboring pair contributes two equal sums of squares, giving
+one copy after taking square roots. Thus
+\begin{equation}
+ d_{n,1/\re z}((F_N)_{ab})
+ \leq n^{-2u}Z_\beta(H_X+H_R)^{\re z}
+       \prod_{j=0}^{4u}\left(1+\sum_{\ell\geq1}\norm{P_{j,\ell}}^2\right)^N .
+ \label{eq:matrix-chain}
+\end{equation}
+Including the free spins in $Z_\beta(H_X+H_R)$ only enlarges the
+bound. By $1+t\leq e^t$ and Eq.~\eqref{eq:slab-weights}, the product
+is at most $e^{C\beta J|z|\,|W|}$. As in \seclink{sec:linear},
+\begin{equation*}
+ \left(\frac{Z_\beta(H_X+H_R)}{Z_\beta(H)}\right)^{\re z}
+ \leq e^{\beta\re z\,\norm{H-H_X-H_R}}
+ \leq e^{\beta |z|J|W|}.
+\end{equation*}
+Letting $N\to\infty$ in Eq.~\eqref{eq:matrix-chain} and dividing by
+$Z_\beta(H)^{\re z}$ proves the second bound.
+\end{proof}
+
+\subsection{Interpolation for real powers}\label{sec:interpolation}
+
+\begin{proof}[Proof of the square-root bound in Proposition~\ref{prop:thermal}]
+
+The exponent still contains $|W|\lesssim u|\partial A|$.
+To cancel this factor of $u$, we need $|z|\leq 2x/u$ on the right
+edge and $z=x$ at the interpolation point. Both hold for
+\begin{equation}
+ z(w)\coloneqq\frac{2x}{1+uw},\qquad 0\leq\re w\leq1,\qquad z(1/u)=x .
+ \label{eq:coupling-strip}
+\end{equation}
+Throughout the strip $0<\re z(w)\leq2x\leq1$. On the right edge,
+\begin{equation*}
+ |z(1+is)|\,|W|\leq\frac{2x}{1+u}|W|\lesssim x|\partial A| .
+\end{equation*}
+
+Fix matrices $L_i,R_j$ admissible for $d_{n,1/x}$. As in \seclink{sec:edges},
+extend them analytically by replacing each positive singular value
+$\lambda$ by $\lambda^{(1-z)/(1-x)}$. This recovers $L_i,R_j$
+at $z=x$ and preserves admissibility for $d_{n,1/\re z}$ since
+\begin{equation}
+ \left|\lambda^{(1-z)/(1-x)}\right|^{1/(1-\re z)}
+ =\lambda^{1/(1-x)} \qquad (\re z<1).
+ \label{eq:dual-powers}
+\end{equation}
+At $\re z=1$ the operator norms are at most one. Now form the analytic determinant
+\begin{equation}
+ f(w)\coloneqq\det\big[\Tr[(L_i(z)\otimes R_j(z))(\sigma^z)_{ab}]\big]_{i,j=1}^n,
+ \qquad z=z(w).
+ \label{eq:strip-minor}
+\end{equation}
+It is bounded on the strip, and Lemma~\ref{lem:slab-estimate} gives
+\begin{equation*}
+ |f(is)|^{1/n}\leq\sqrt n,\qquad
+ |f(1+is)|^{1/n}\leq n^{-2u}e^{C\beta Jx|\partial A|}.
+\end{equation*}
+Apply the three-lines theorem (Fact~\ref{fact:lines}) at $w=1/u$,
+using the right edge directly if $u=1$. Taking the $n$th root
+and maximizing over $L_i,R_j$ gives
+\begin{equation}
+ d_{n,1/x}\big((\sigma^x)_{ab}\big)
+ \leq(\sqrt n)^{1-1/u}
+     \left(n^{-2u}e^{C\beta Jx|\partial A|}\right)^{1/u}
+ \leq n^{-3/2}e^{C\beta Jx|\partial A|/u}.
+ \label{eq:full-coupling}
+\end{equation}
+Sum over $n$ using Lemma~\ref{lem:minors}, then return to $A:\Ac$
+by Eq.~\eqref{eq:restore},
+\begin{equation}
+ \begin{aligned}
+ \pi_{1/x}^{X:R}\big((\sigma^x)_{ab}\big)
+ &\leq\sum_{n\geq1}d_{n,1/x}\big((\sigma^x)_{ab}\big)
+ \leq e^{C\beta Jx|\partial A|/u}\sum_{n\geq1}n^{-3/2},\\
+ \pi_{1/x}^{A:\Ac}(\sigma^x)
+ &\leq e^{Cu|\partial A|}\max_{a,b}\pi_{1/x}^{X:R}\big((\sigma^x)_{ab}\big)
+ \lesssim e^{C|\partial A|(u+\beta Jx/u)} .
+ \end{aligned}
+\end{equation}
+The sum converges, so taking logarithms gives Eq.~\eqref{eq:absorb}
+
+For $\beta Jx\geq1$ choose $u\coloneqq\lceil\sqrt{\beta Jx}\rceil$.
+Then $u+\beta Jx/u\leq3\sqrt{\beta Jx}$. For $\beta Jx<1$ use
+Eq.~\eqref{eq:linear}. This proves Proposition~\ref{prop:thermal}.
+\end{proof}
+
+\section{Separability of distant regions}\label{sec:thermal-sep}
+
+Consider first $b=\beta J\geq1$. The rate in Theorem~\ref{thm:sep} is then
+comparable to $1/b$. There are two obstacles to deducing this theorem from
+Eq.~\eqref{eq:low}. Its prefactor grows with $b$, and approximate recovery alone
+does not give closeness to a separable state in trace norm. We explain how
+to overcome both by using different parts of the buffer for different purposes.
+
+\subsection{Two gaps and three estimates}\label{sec:sep-road}
+
+Choose a cut $P:G$ with $A\subset P$, $C\subset G$, leaving distances of
+order $r$ both from $A$ to $G$ and from $P$ to $C$. Put
+\[
+ \ket M=\sum_{ij} M_{ij}\ket i\ket{\bar j},\qquad
+ \tau=\ket{\sqrt\sigma}\bra{\sqrt\sigma},\qquad
+ X=P\bar P,\qquad Y=G\bar G.
+\]
+A bar denotes a copy in the conjugate basis. We will approximate $\tau_{AY}$
+first, and only at the end discard $Y\setminus C$. Keeping $\bar G$ makes the
+state on $XY$ pure. This will let us control the effect of the last partial
+trace on every extension of the same $Y$ marginal.
+
+Our intermediate norm, on Hermitian matrices on two systems, is
+\[
+ \norm Z_{\PPT}=\sup\{\Tr MZ:\ M=M^\dagger,\ \norm M\leq1,\
+                                      \norm{M^\Gamma}\leq1\},
+ \qquad
+ \dppt(\omega)=\min_{\eta\in\Sep}\norm{\omega-\eta}_{\PPT}.
+\]
+Here $\Gamma$ transposes one party. The choice of party is immaterial.
+The two effects $(\id\pm M)/2$ have positive partial transpose (PPT).
+The comparison states in $\dppt$ are separable, with their marginals
+initially unrestricted. The first gap will give a small value of
+$\dppt(\tau_{AY})$. The second will allow us to pull a general test
+on $AC$ back to a PPT test on $AY$.
+
+We use the following three estimates. Their proofs in
+Appendices~\ref{app:sep-info}--\ref{app:sep-transfer} are independent of
+Theorem~\ref{thm:sep}.
+
+\begin{lemma}[Information used by the outputs]\label{lem:sep-info}
+If $\omega_{UV}$ has an extension $\zeta_{UEFV}$, then
+\[
+ \dppt(\omega)\lesssim
+ \big[\mi{UE}{FV}_\zeta-\mi EF_\zeta\big]^{1/3}.
+\]
+Also, for a state of a reference $U$ and $k$ isomorphic systems $V_i$,
+\[
+ \dppt\left(k^{-1}\sum_i\omega_{UV_i}\right)
+ \lesssim \sqrt{\mi U{V_1\cdots V_k}_\omega/k}.
+\]
+\end{lemma}
+
+The subtraction in the first bound is essential. The two sides may share
+a large amount of information in $EF$ before producing the outputs.
+
+\begin{lemma}[Recovery with the purifying registers]\label{lem:sep-rec}
+For a partition $A,B,G$ let $N=AB$, $Y=G\bar G$,
+$\tau^0=\ket{\sqrt{\sigma_N}}\bra{\sqrt{\sigma_N}}$ and
+$a_*=\min\{|\partial A|,|\partial G|\}$. Then
+\[
+ \cK(A,G)\coloneqq\norm{\tau_{A\bar N}-\tau^0_{A\bar N}}_1
+ \lesssim \sqrt{a_*}\,e^{-c\,\dist(A,G)/b}.
+\]
+Consequently an isometry on $B$ alone, with output $BY$, takes $\tau^0$
+to within $2\sqrt{\cK(A,G)}$ of $\tau$ in trace norm.
+\end{lemma}
+
+The last assertion is Uhlmann's theorem. Conversely any
+such recovery, even by a channel, bounds $\cK$ by its error, since the
+$A\bar N$ marginal is untouched. Exchanging and conjugating the two copies
+gives the same comparison on $\bar A N$.
+
+To state the last estimate, assign each site an integer level
+so that the levels of neighboring sites differ by at most one. A
+\emph{strip} of length $\ell$ between two sets consists of $\ell$
+successive intervening levels, each with at most $p$ sites. We allow
+disconnected levels. A prefix contains all sites up to a cut in this
+ordering, read from either end. A cut in the interior crosses at most
+$O(p)$ edges.
+
+\begin{lemma}[Restriction to the physical end]\label{lem:sep-transfer}
+Let $\zeta$ be any state on $AY$ with $\zeta_Y=\tau_Y$. Suppose that
+$\dist(A,G),\dist(P,C)\geq r/4$. Then
+\[
+ \norm{\sigma_{AC}-\zeta_{AC}}_1
+ \leq \norm{\tau_{AY}-\zeta}_{\PPT}+K(1+m)e^{-cr/b}
+\]
+in either of the following situations.
+\begin{enumerate}[label=\textup{(\roman*)}]
+ \item $P$ is the $\lfloor r/2\rfloor$ neighborhood of $A$,
+ $m=|A|$ and $r\geq K_0 m$ for a sufficiently large constant $K_0$.
+ \item There is a strip of length at least $r/4$ between $P$ and $C$,
+ and $m=p$.
+\end{enumerate}
+\end{lemma}
+
+\subsection{Proof of Theorem~\ref{thm:sep}}\label{sec:sep-proof}
+We can assume $r/b$ is larger than any fixed constant required below.
+It suffices to obtain a fixed polynomial in $a$ times $e^{-cr/b}$.
+Indeed, for $u\geq1/2$,
+\[
+ \min\{2,Ka^u e^{-cr/b}\}
+ \leq 2^{1-1/(2u)} K^{1/(2u)}\sqrt a\,e^{-cr/(2ub)} .
+\]
+Thus a fixed power of the boundary size can be absorbed by decreasing
+the decay rate. We use $c$ for constants that may decrease in this way.
+
+\paragraph{The two geometries.}
+Either there is a strip of length at least $3r/4$ with
+$p\lesssim a^{2D+1}$, or one end has at most $a^2$ sites and
+$r>K_0a^2$. To see this, for $r\leq K_0a^2$ use distance to the
+smaller-boundary end. Each positive level up to distance $r$ lies in
+the union of at most $a$ balls of radius $r$.
+
+Otherwise let $L$ be the longest side of the box and $w=|\Lambda|/L$.
+For $w\leq a$ project the smaller-boundary end onto that axis. The
+projection has at most $2a+1$ runs, since each transition uses a boundary
+edge. Each slice has diameter at most $w-1$. Distance to the projection
+therefore has positive levels of size $O(a^2)$ and is at least $r-w+1$
+at the other end. For $w>a$, color by membership in the smaller-boundary
+end. At most $a$ longitudinal lines contain both colors, so there is a
+monochromatic line. Monochromatic lines of both colors would make all
+$L$ slices mixed, giving $r\leq DL\leq Da$. Thus the other color occurs
+on at most $a$ lines and at most $a$ slices, as claimed.
+
+\paragraph{One small end.}
+Interchange the ends so that $m=|A|\leq a^2$, and take $P$ as in
+Lemma~\ref{lem:sep-transfer}(i). By Lemma~\ref{lem:sep-rec}, a channel
+on $P\setminus A$ appends $Y$ to $\sigma_P$, with $AY$ marginal within
+$\xi\lesssim(1+m)e^{-cr/b}$ of $\tau_{AY}$ and $P$ marginal within $\xi$
+of $\sigma_P$. Iterate on the same memory $k$ times. Trace contractivity
+bounds every pair error by $k\xi$. Since $\mi A{Y_1\cdots Y_k}\leq2m\log d$,
+Lemma~\ref{lem:sep-info} gives
+\[
+                     \dppt(\tau_{AY})\lesssim k\xi+\sqrt{m/k}.
+\]
+
+\paragraph{A strip.}
+Enlarge the two ends to the initial and final segments of the ordering.
+The final partial trace will remove the added sites. Divide the strip
+near its midpoint, as in Fig.~\ref{fig:sep-gaps}. Write
+$P=A\,L\,E\,F\,R$ and take $G$ to consist of the second gap and $C$.
+The four pieces $L,E,F,R$ each have length comparable to $r$.
+We need one refinement of the area law, proved in \appref{app:sep-budget}.
+For consecutive pieces $S,B,S'$ covering the system, with $B$ consisting
+of $\ell$ strip levels and both cuts in the strip,
+\[
+                   \cmi{S}{S'}{B}_\sigma\lesssim\frac{bp}{1+\ell}.
+\]
+At $\ell\gtrsim b$ the cost is $O(p)$, independent of temperature.
+The width $p$ controls all intermediate levels and can far exceed
+$|\partial S|$. This is why the estimate is consistent with
+Theorem~\ref{thm:lower}(ii).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.99cm,y=.78cm,>=Stealth,font=\small]
+ \foreach \l/\r/\lab/\col in {0/1.5/A/region,1.5/3.2/L/region!30,3.2/4.7/E/black!7,4.7/6.2/F/black!7,6.2/7.9/R/region!30,7.9/12.1/{}/white,12.1/13.6/C/region}{
+  \draw[edgeblue,fill=\col] (\l,0) rectangle (\r,.88);
+  \node at ({(\l+\r)/2},.44) {$\lab$};
+ }
+ \draw[edgeblue,very thick] (7.9,-.14)--(7.9,1.03);
+ \draw[->,edgeblue,thick] (2.35,.88)--(2.35,1.5) node[above] {$A_1,\ldots,A_k$};
+ \draw[->,edgeblue,thick] (7.05,.88)--(7.05,1.5) node[above] {$Y_1,\ldots,Y_k$};
+ \node at (4.7,1.27) {untouched};
+ \node at (10,.44) {second gap};
+ \draw[edgeblue] (0,-.15) |- (3.68,-.42) (4.22,-.42) -| (7.9,-.15);
+ \draw[edgeblue] (7.9,-.15) |- (10.46,-.42) (11.04,-.42) -| (13.6,-.15);
+ \node at (3.95,-.42) {$P$};
+ \node at (10.75,-.42) {$G$};
+\end{tikzpicture}
+\caption{The first gap contains the two memories $L,R$ and the central
+systems $E,F$. Each $Y_i$ includes a copy of $G$ and its mirror.
+The second gap allows us to keep only $C$ in each $Y_i$ and control the
+error for arbitrary joint measurements.}\label{fig:sep-gaps}
+\end{figure}
+
+Start with $\sigma_{L E F R}$. Use Lemma~\ref{lem:sep-rec} on $R$ to emit
+$Y$, discarding all unused registers. The result is within
+$\xi\lesssim(1+p)e^{-cr/b}$ of $\tau_{L E F R Y}$. Now use $L$ to emit
+$A$. This second application has memory $L$, reference $EFRG$ and
+emitted end $A$. Write $N=A^c$. By mirror exchange the true input on
+$N\bar G$ differs from the corresponding marginal of the canonical
+purification of $\sigma_N$ by at most $\xi$, since $G\subset EFRG$.
+Hence we may keep $\bar G$ throughout and obtain $\tau_{A L E F R Y}$
+within $O(\xi)$ after discarding the new $\bar A$.
+
+Run each channel $k$ times. They act on disjoint memories, so for any
+chosen pair we can discard all earlier emissions, perform the two chosen
+operations in the preceding order, and ignore later ones. The pairs
+can be correlated. Each pair has error $O(k\xi)$ by contractivity. Denote by $\chi$ the
+output on $A^k E F Y^k$. Data processing and Eq.~\eqref{eq:sep-budget} give
+\[
+ \begin{aligned}
+ \mi{A^k E}{F Y^k}_\chi-\mi EF_\chi
+ &\leq \mi{LE}{FR}_\sigma-\mi EF_\sigma\\
+ &=\cmi{L}{FR}{E}_\sigma+\cmi{E}{R}{F}_\sigma\lesssim p .
+ \end{aligned}
+\]
+In the last line we enlarged the unconditioned systems to fill both sides
+of each gap. Add the pairs $(A_i,Y_i)$ one at a time. Some increment is
+$O(p/k)$. Including the preceding pairs in the respective auxiliaries
+of Lemma~\ref{lem:sep-info} gives
+\[
+                      \dppt(\tau_{AY})\lesssim k\xi+(p/k)^{1/3}.
+\]
+
+\paragraph{Exact marginals and the second gap.}
+In both cases take $k=\lceil e^{\lambda r/b}\rceil$ for a sufficiently
+small fixed $\lambda>0$. We have a separable comparison to $\tau_{AY}$
+with PPT error $\delta\lesssim (1+m)e^{-c'r/b}$, where $m=p$ on a strip.
+Local tests are allowed, so each marginal has trace error at most $\delta$.
+To change a marginal $\mu$ to $\nu$, put $W=\mu+(\nu-\mu)_+$ and apply
+the contraction $V=\sqrt\nu W^{-1/2}$, using the inverse on the support.
+On failure prepare the normalized positive residual $\nu-V\mu V^\dagger$,
+if nonzero. The trace error on the joint state is $O(\sqrt\delta)$ since
+\[
+ \norm{(V-\id)\sqrt\mu}_2
+ \leq\norm{\sqrt\nu-\sqrt W}_2
+ \leq\sqrt{\Tr(W-\nu)}
+\]
+and the failure probability is at most twice the vector error.
+Apply these local channels successively. The resulting separable state
+$\zeta$ has the required marginals. By Lemma~\ref{lem:sep-transfer},
+\[
+ \norm{\sigma_{AC}-\zeta_{AC}}_1
+ \lesssim \sqrt\delta+(1+m)e^{-cr/b}
+ \lesssim (1+m)e^{-c''r/b}.
+\]
+The actual partial trace preserves separability and both target marginals.
+Since $m\lesssim a^{2D+1}$ in both cases, the cap gives the desired
+$\sqrt a$ prefactor.
+
+\paragraph{All temperatures.}
+For $b\geq1$, use $\log(1+1/b)\leq1/b$.
+For $0<b\leq1$ the incident strength is bounded by $1/\beta$, so the
+result at $b=1$ gives $K\sqrt a\,e^{-cr}$. For $b\leq b_0$ the entire
+state is separable for some $b_0>0$ depending only on the local parameters
+(see \appref{app:sep-hot}). On $[b_0,1]$, use
+$\log(1+1/b)\leq\log(1+1/b_0)$ and decrease $c$ once.
+This proves Theorem~\ref{thm:sep}, including the product state at $b=0$.
+\hfill$\square$
+
+\section{Discussion}\label{sec:discussion}
+
+Theorem~\ref{thm:sep} concerns the entanglement left after removing a buffer.
+We now return to a cut with no buffer. The same decomposition of $\sqrt{\sigma}$
+that gives Theorem~\ref{thm:mi}
+also controls entanglement across the cut. Let $A'$ and $(\Ac)'$ be
+copies of $A$ and $\Ac$. The R\'enyi reflected entropy of order $1/2$
+is the R\'enyi entropy of order $1/2$ on $AA'$ in the canonical
+purification $\operatorname{vec}(\sqrt{\sigma})$~\cite{duttafaulkner}.
+For a reduced state $\tau$, this entropy is
+$S_{1/2}(\tau)\coloneqq 2\log\Tr\sqrt{\tau}$.
+
+\begin{corollary}[R\'enyi reflected entropy]\label{cor:reflected}
+For every Gibbs state $\sigma$ in our setting and every cut $A:\Ac$,
+\begin{equation}
+ S_R^{(1/2)}(A:\Ac)_\sigma
+ =2\log\pi_2^{A:\Ac}(\sqrt{\sigma})
+ \lesssim |\partial A|\min\{\beta J,\sqrt{\beta J}\}.
+ \label{eq:reflected}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Let $s_j$ be the Schmidt coefficients of $\operatorname{vec}(\sqrt{\sigma})$
+across $AA':\Ac(\Ac)'$. The reduced state on $AA'$ has eigenvalues
+$s_j^2$, so its R\'enyi entropy of order $1/2$ is $2\log\sum_j s_j$.
+To identify this sum, write $\sqrt{\sigma}=\sum_k L_k\otimes R_k$.
+The singular values of the coefficient matrix of the purification
+are precisely the $s_j$. By the triangle inequality for the trace norm,
+\begin{equation*}
+ \sum_j s_j
+ =\left\|\sum_k\operatorname{vec}(L_k)\operatorname{vec}(R_k)^{\mathsf T}\right\|_1
+ \leq\sum_k\norm{L_k}_2\norm{R_k}_2 .
+\end{equation*}
+Here each rank-one term has trace norm $\norm{L_k}_2\norm{R_k}_2$.
+The Schmidt decomposition attains equality. Taking the infimum gives
+$\sum_j s_j=\pi_2^{A:\Ac}(\sqrt{\sigma})$, and Proposition~\ref{prop:thermal}
+at $x=1/2$ proves the bound.
+\end{proof}
+
+\medskip
+\noindent\textbf{Entanglement across the cut.}
+For a state $\rho$ on $A\Ac$, the \emph{distillable entanglement}
+$E_D(\rho)$ is the largest asymptotic rate at which the two parties can
+extract Bell pairs from copies of $\rho$ by local operations and two-way
+classical communication. The \emph{entanglement cost} $E_C(\rho)$ is the
+smallest rate of Bell pairs needed to prepare copies of $\rho$ by the same
+operations~\cite{bennettmixed,haydencost}. Both rates allow vanishing
+error and are measured in nats per copy, so one Bell pair counts as $\log 2$.
+
+The \emph{entanglement of formation} minimizes the average entanglement
+over pure-state decompositions~\cite{bennettmixed},
+\begin{equation*}
+ E_F(\rho)\coloneqq
+ \inf_{\rho=\sum_i p_i\ket{\psi_i}\bra{\psi_i}}
+ \sum_i p_i S\big(\Tr_{\Ac}\ket{\psi_i}\bra{\psi_i}\big).
+\end{equation*}
+The \emph{relative entropy of entanglement}~\cite{vedralplenio} minimizes
+relative entropy over separable states. The \emph{squashed
+entanglement}~\cite{christandlwinter} minimizes half the conditional
+mutual information over extensions of $\rho$,
+\begin{equation*}
+ E_R(\rho)\coloneqq\inf_{\tau\ \mathrm{separable}}\rel{\rho}{\tau},
+ \qquad
+ E_{\rm sq}(\rho)\coloneqq\tfrac12
+ \inf_{\Tr_B\omega=\rho}\cmi{A}{\Ac}{B}_{\omega}.
+\end{equation*}
+Here a separable state is a convex combination of product states across
+$A:\Ac$, and the auxiliary system $B$ is arbitrary. The standard bounds
+on these measures~\cite{horodeckilimits,haydencost,vedralplenio,christandlwinter} give
+\begin{equation*}
+ E_D(\rho)\leq E(\rho)\leq E_F(\rho)
+ \qquad\text{for } E\in\{E_C,E_R,E_{\rm sq}\}.
+\end{equation*}
+
+The \emph{entanglement of purification}~\cite{terhalpurification} and
+\emph{logarithmic negativity}~\cite{vidalwerner} are defined by
+\begin{equation*}
+ E_P(\rho)\coloneqq\inf_{\Tr_{A'B'}\ket\psi\bra\psi=\rho} S(\psi_{AA'}),
+ \qquad E_N(\rho)\coloneqq\log\norm{\rho^{T_A}}_1 .
+\end{equation*}
+The infimum runs over all purifications of $\rho$ with arbitrary auxiliary
+systems $A'$ and $B'$ on the two sides of the cut. Here $T_A$ denotes
+the partial transpose on $A$. Every such purification
+has $E_F=S(\psi_{AA'})$, and discarding the purifying systems cannot
+increase $E_F$. The canonical purification is one admissible choice, so
+\begin{equation*}
+ E_F(\sigma)\leq E_P(\sigma)
+ \leq S_R^{(1)}(A:\Ac)_\sigma\leq S_R^{(1/2)}(A:\Ac)_\sigma ,
+\end{equation*}
+where $S_R^{(1)}$ is the von Neumann entropy of $AA'$ in that purification.
+The last inequality uses $S(\tau)\leq S_{1/2}(\tau)$.
+
+On the canonical purification the logarithmic negativity equals
+$2\log\sum_j s_j$. It cannot increase when the copies are discarded, so
+\begin{equation*}
+ E_D(\sigma)\leq E_N(\sigma)\leq S_R^{(1/2)}(A:\Ac)_\sigma .
+\end{equation*}
+Thus Corollary~\ref{cor:reflected} gives the same $\sqrt{\beta J}$ area
+law for $E_D,E_C,E_F,E_R,E_{\rm sq},E_P$ and $E_N$.
+
+The chain construction in the earlier
+\href{https://github.com/xiaotai-yang/open-math-physics/blob/b49f4f6/thermal-area-law/square-root.pdf}{area-law draft}
+gives an analytical lower bound for $E_D$ up to logarithmic factors.
+Since $E_D$ is a lower bound for each of the other six quantities, the
+same examples give lower bounds for all seven. The Lean results for
+Theorem~\ref{thm:lower} concern mutual information and conditional mutual
+information. They do not establish these additional lower bounds.
+
+\medskip
+\noindent\textbf{Classical simulation and dynamics.}
+We now specialize to spin chains. The proofs are included
+in the accompanying Lean files
+(\href{https://github.com/xiaotai-yang/open-math-physics/blob/23e694aa2528dc20c000771bea8b64faba06b265/thermal-area-law/joint/lean/JointAreaLaws/SimulationLaws.lean}{Gibbs states},
+\href{https://github.com/xiaotai-yang/open-math-physics/blob/23e694aa2528dc20c000771bea8b64faba06b265/thermal-area-law/joint/lean/JointAreaLaws/Input/AllTimes.lean}{thermal correlators}, and
+\href{https://github.com/xiaotai-yang/open-math-physics/blob/23e694aa2528dc20c000771bea8b64faba06b265/thermal-area-law/joint/lean/JointAreaLaws/DynamicalLaw.lean}{operator Schmidt bounds}).
+
+Let $H=\sum_X h_X$ act on an $n$-site chain with bounded local dimension,
+finite interaction range and interaction strength $J$ as in Eq.~\eqref{eq:local}.
+For $0<\eps<1$, write
+\begin{equation*}
+ \rho_\beta\coloneqq e^{-\beta H}/Z,\qquad Z\coloneqq\Tr e^{-\beta H},
+ \qquad b\coloneqq\beta J,\qquad x\coloneqq\log(n/\eps).
+\end{equation*}
+We denote the running time in bit operations by $T_{\rm bit}$ and
+write $P(t)\coloneqq e^{itH}P e^{-itH}$.
+
+\begin{corollary}[Classical simulation of Gibbs states]\label{cor:gibbs}
+A deterministic classical algorithm produces a normalized matrix product
+state (MPS) $\Phi$ on the doubled chain and a positive, trace-one matrix
+product operator (MPO) $\sigma$ satisfying
+\begin{equation}
+ \norm{\Phi-\operatorname{vec}(\sqrt{\rho_\beta})}_2\leq\eps/2,
+ \qquad \norm{\sigma-\rho_\beta}_1\leq\eps .
+\end{equation}
+The respective bond dimensions $D_{\rm pur},D_{\rm MPO}$ and the running
+time satisfy
+\begin{equation}
+ \log D_{\rm pur},\quad \log D_{\rm MPO},\quad \log(T_{\rm bit}/n)
+ =O\big(\sqrt b+\sqrt x+(bx)^{1/3}\big).
+\end{equation}
+The same algorithm computes $\log Z$ to additive error $\eps$.
+\end{corollary}
+
+\begin{corollary}[Classical simulation of thermal OTOCs]\label{cor:otoc}
+For bounded-support contractions $V,W$, a deterministic classical algorithm
+estimates the regularized out-of-time-order correlator
+\begin{equation}
+ F(t)\coloneqq\Tr\!\left[\big(\rho_\beta^{1/4}V\rho_\beta^{1/4}W(t)\big)^2\right]
+\end{equation}
+to additive error $\eps$. For any fixed $c>0$, the bond dimension $D$
+and running time satisfy
+\begin{equation}
+ \log D,\quad \log(T_{\rm bit}/n)=
+ \begin{cases}
+ O_c\big(\sqrt b+\sqrt x+(bx)^{1/3}\big),& |t|\leq c\beta,\\[2pt]
+ O\big(\sqrt{1+b}+J|t|/\sqrt{1+b}+x\big),& t\in\RR .
+ \end{cases}
+\end{equation}
+The same bounds hold for the regularized two-point function
+$\Tr(\rho_\beta^{1/2}V\rho_\beta^{1/2}W(t))$.
+\end{corollary}
+
+For inverse-polynomial accuracy, $x=O(\log n)$. Substituting this into
+Corollaries~\ref{cor:gibbs} and~\ref{cor:otoc} gives the following
+running times for Gibbs states and for correlators at $|t|\leq c\beta$,
+\begin{equation}
+ \beta J=o(\log^2 n)\ \Longrightarrow\ T_{\rm bit}=n^{1+o(1)},
+ \qquad
+ \beta J=O(\log^2 n)\ \Longrightarrow\ T_{\rm bit}=n^{O(1)} .
+\end{equation}
+
+\begin{corollary}[Dynamical operator Schmidt area law]\label{cor:schmidt}
+For a bounded-support contraction $P$, let
+$X(t)\coloneqq\rho_\beta^{1/4}P(t)\rho_\beta^{1/4}$.
+Across any cut $A:\Ac$ with $a\coloneqq|\partial A|$, its operator
+Schmidt coefficients satisfy
+\begin{equation}
+ \log\sum_j s_j(X(t))
+ \leq Ca\left(\sqrt{1+b}+\frac{J|t|}{\sqrt{1+b}}\right).
+\end{equation}
+Let $D_\eps(X(t))$ be the least integer $D\geq1$ for which an operator
+of Schmidt rank at most $D$ approximates $X(t)$ within Hilbert--Schmidt
+error $\eps$. Then
+\begin{equation}
+ \log D_\eps(X(t))
+ \leq C\left[a\left(\sqrt{1+b}+\frac{J|t|}{\sqrt{1+b}}\right)
+             +\log\frac1\eps\right].
+\end{equation}
+\end{corollary}
+
+For $|t|=O(\beta)$, the dynamical contribution $J|t|/\sqrt{1+\beta J}$
+is itself $O(\sqrt{\beta J})$. The recurrence of this scale in thermal
+correlations, entanglement and classical simulation suggests
+a more general phenomenon. It would be interesting to determine which
+other properties of quantum many-body systems exhibit the same
+$\sqrt{\beta}$ dependence at low temperatures.
+
+
+\appendix
+\numberwithin{equation}{section}
+% Indexed receivers adapt Appendix E of the 18 December Gibbs-width notes.
+\section{From information to a separable approximation}\label{app:sep-info}
+
+We prove Lemma~\ref{lem:sep-info}. We first bound the error in predicting
+one pair selected from a list. We then use the bound to control repeated
+measurements. This lets us subtract the information already present in
+the auxiliary systems.
+
+\subsection{A random pair}
+Let $R$ be a reference, $V_1,\ldots,V_k$ receivers with the same dimension,
+and $\mathcal D_i:R\to U$ arbitrary channels. We claim
+\begin{equation}\label{eq:sep-index}
+ \dppt\left(\frac1k\sum_i(\mathcal D_i\otimes\cI)(\omega_{RV_i})\right)
+ \lesssim\sqrt{H_*/k},\qquad H_*=\mi R{V_1\cdots V_k}_\omega .
+\end{equation}
+This includes the second assertion of the lemma by taking all $\mathcal D_i$
+to be the identity. For a list of pairs take $R=U_1\cdots U_k$ and let
+$\mathcal D_i$ select $U_i$.
+
+Attach its index to each receiver and uniformly permute the labeled
+registers. In the doubling proof of Granha Jeronimo, Wu and Xu
+\cite[Sections~5--6]{jwx}, the information available at every step is
+at most $H_*$ by data processing. Here are the details of this refinement.
+For a symmetric list $Z_1,\ldots,Z_m$, $m\geq8$, the chain rule gives
+$j<\lfloor m/4\rfloor$ with
+$\cmi R{Z_{j+1}}{Z_1\cdots Z_j}\leq H_*/\lfloor m/4\rfloor$.
+The channel of Ref.~\cite[Definition~3.1 and Lemma~6.2]{jwx} on the first
+$j$ registers produces a replacement for the other $m-j$ registers.
+Its marginal on one output is the channel built for that output alone,
+by linearity in the target marginal at fixed input marginal. By the cited
+lemma and Pinsker, each new pair with $R$, after transposing the receiver,
+has PPT error $O(\sqrt{H_*/m})$ from the original pair.
+
+Run that channel on four disjoint groups of size $j$, using independent
+preparations for $j=0$. Keep $2m$ outputs and symmetrize. The errors sum
+geometrically over doublings, since partial transpose preserves the PPT
+norm. After even numbers of doublings the transposes cancel. A limit point
+is infinitely extendible, hence separable. For $k<8$ one can use Pinsker
+directly. Finally read the index $i$ and apply $\mathcal D_i$ to $R$.
+This preserves separability and contracts the PPT norm, since the operation
+and its conjugate by partial transpose are channels. This proves
+Eq.~\eqref{eq:sep-index}.
+
+\subsection{Repeating a weak test}
+Fix an effect $0\leq M\leq\id$ on $UV$ with $0\leq M^\Gamma\leq\id$.
+Write $h=\max_{\alpha,\gamma}\Tr M(\alpha\otimes\gamma)$, with the maximum
+over local states. For $G=\id+tM$, $0<t\leq1$, we have
+\begin{equation}\label{eq:sep-test}
+ \log\max_{\lambda\in\Sep(U^n:V^n)}\Tr\lambda G^{\otimes n}
+ \leq nt(h+K\sqrt t).
+\end{equation}
+It suffices to take $\lambda=\alpha_{U^n}\otimes\gamma_{V^n}$.
+Test the pairs in random order with success effect $G/(1+t)$. For fixed
+first $j$ indices, their joint success probability is $p_j\geq(1+t)^{-j}$.
+Let $\nu$ be the conditional state of the remaining pairs. Adding the other
+outcomes gives the original product marginal $\alpha'\otimes\gamma'$, so
+$p_j\nu\leq\alpha'\otimes\gamma'$. Thus
+\[
+ \mi{U^{n-j}}{V^{n-j}}_\nu
+ \leq\rel{\nu}{\alpha'\otimes\gamma'}\leq\log(1/p_j)\leq jt .
+\]
+Although $\nu$ may be entangled, Eq.~\eqref{eq:sep-index} bounds the mean
+$M$ score of the next uniformly chosen pair by $h+K\sqrt{jt/(n-j)}$.
+Multiply the conditional success bounds, restore $(1+t)^n$ and use
+$\sum_{j<n}\sqrt{j/(n-j)}\leq2n$ to get Eq.~\eqref{eq:sep-test}.
+
+\subsection{Reusing the auxiliary systems}
+Let $\zeta$ be the extension in the first assertion of the lemma, assumed
+faithful by approximation. Put
+\[
+ \Delta=\mi{UE}{FV}_\zeta-\mi EF_\zeta,\qquad
+ \xi=\zeta^{\otimes m},\qquad \mu=\zeta_{EF}^{\otimes m}.
+\]
+In the next display the symbols $U,E,F,V$ stand for their $m$ copies.
+Following the recovery argument of Ref.~\cite[Proposition~6]{btmon}
+on both sides, we obtain a channel $\cR_m$ from the two memories $E,F$
+to $UE,FV$ that is a mixture of products of local channels. For any
+positive definite $T$ and faithful density $\lambda$ on the memories,
+the Gibbs variational principle and the multivariate Golden--Thompson
+inequality~\cite{sbt} give
+\begin{align*}
+ \Tr\xi\log T-m\Delta-\rel{\mu}{\lambda}
+ &\leq \log\Tr\exp\big(\log T+\log\xi_{UE}+\log\xi_{FV}
+                     -\log\mu_E-\log\mu_F+\log\lambda\big)\\
+ &\leq \log\Tr\lambda B,\qquad B=\cR_m^*(T).
+\end{align*}
+In the order displayed, $\cR_m(\lambda)$ is the average of
+$L_v\lambda L_v^\dagger$ with density $\pi/[2(1+\cosh\pi v)]$, where
+\[
+ L_v=(\xi_{UE}^{z}\mu_E^{-z})\otimes(\xi_{FV}^{z}\mu_F^{-z}),
+ \qquad z=(1+iv)/2 .
+\]
+The new registers enter as identities. Each local map preserves trace
+by taking the partial trace over its new register.
+
+For $T$ invariant under simultaneous permutations of the copies, so is $B$.
+If $d_0$ is the one-copy dimension of $EF$, the powers of $B$ lie in the
+span of symmetrized matrix-unit words indexed by their multiplicities.
+Thus $B$ has at most $v_0=(m+1)^{d_0^2}$ distinct eigenvalues.
+Pinch $\mu$ in the eigenspaces of $B$ to get $\widehat\mu$. Take
+$\lambda=\widehat\mu B^{-1}/\Tr(\widehat\mu B^{-1})$. Then
+\[
+ \rel{\mu}{\lambda}+\log\Tr\lambda B
+ =\Tr\mu\log B+\rel{\mu}{\widehat\mu}
+ \leq\Tr\mu\log B+\log v_0,
+\]
+where $\mu\leq v_0\widehat\mu$ by pinching.
+
+Set $B_0=\id$ and $B_{j+1}=\cR_m^*(G^{\otimes m}\otimes B_j)$.
+Applying the preceding bound to these permutation-invariant tests cancels
+the intermediate terms $\Tr\mu\log B_j$, giving
+\[
+ mn\Tr\omega\log G\leq mn\Delta+\log\Tr B_n+n\log v_0 .
+\]
+Now $\Tr B_n/d_0^m$ is the score of $G^{\otimes mn}$ when we start with
+maximally mixed memories and use $\cR_m$ for $n$ rounds, keeping each
+new pair. This output is separable across the two laboratories.
+Apply Eq.~\eqref{eq:sep-test} and divide by $mn$. Sending first $n$ and then
+$m$ to infinity removes respectively $\log(d_0)/n$ and $\log(v_0)/m$.
+Since $\log G\geq tM-t^2\id/2$,
+\[
+              \Tr M\omega-h\leq\Delta/t+K\sqrt t .
+\]
+Take $t=\Delta^{2/3}$ for $0<\Delta\leq1$, a limit at zero and the
+trivial bound above one. The operators $2M-\id$ range over all the PPT
+tests in \seclink{sec:sep-road}. Convex minimax yields a single separable
+state for all of them. This proves Lemma~\ref{lem:sep-info}.
+\hfill$\square$
+
+\section{Conditional information along a strip}\label{app:sep-budget}
+
+For a buffer $B$ of $\ell$ successive levels of size at most $p$ separating
+the initial and final segments $S,S'$, we prove
+\begin{equation}\label{eq:sep-budget}
+             \cmi{S}{S'}{B}_\sigma\lesssim\frac{bp}{1+\ell}.
+\end{equation}
+Proposition~\ref{prop:thermal} bounds a decomposition across a single cut.
+Here we distribute a power of the Gibbs state over many cuts of comparable
+size. Each cut costs only the square of its share of the power.
+
+Let $A$ be the initial segment, $B_i$ the next $i$ levels,
+$P_i=AB_i$ and $G_i=P_i^c$. Put
+\[
+ d_i=\cmi A{G_i}{B_i}_\sigma
+    =S(\sigma_{P_i})-S(\sigma_{B_i})+S(\sigma_{A^c})-S(\sigma).
+\]
+This decreases with $i$ by the chain rule. Set $l_0=\lfloor\ell/2\rfloor$.
+Between $l_0$ and $\ell$ take $3h$ cuts separated by at least $4r_H$,
+with $h\asymp\ell$ and $h\geq2$. Write $I$ for the first $h$ and $J_1$
+for the last $2h$. We will show that
+\begin{equation}\label{eq:sep-recursion}
+ d_\ell\leq \tfrac12(d_{l_0}-d_\ell)+O(bp/\ell).
+\end{equation}
+This suffices since $d_\ell\leq d_{l_0}/3+O(bp/\ell)$ closes the induction
+for $d_\ell\lesssim bp/(1+\ell)$. For bounded lengths use
+$d_\ell\leq\mi A{A^c}_\sigma\lesssim bp$ by Eq.~\eqref{eq:variational}.
+
+\subsection{Moving the powers}
+Take a matrix with rows on $\Lambda R_0$, where $R_0$ is an auxiliary
+register, and arbitrary columns. For nested row sets $D_j$ in increasing
+order, with weights $u_j$, define
+\[
+ N_t(X)=\inf_{\omega_j}\norm{M^{-1}X}_{1/t},\qquad
+ M=\omega_1^{u_1}\cdots\omega_k^{u_k},\qquad 0\leq t\leq1/2 ,
+\]
+where the $\omega_j$ are faithful densities on $D_j$, and $1/0=\infty$.
+Give each selected cut weight $w=1/(2h)$, initially on $P_iR_0$.
+As $t$ runs from $0$ to $1/2$, move the weights of $I$ in order at unit
+speed to $P_i$. During a move the two parts occur consecutively, on
+$P_i$ then $P_iR_0$. The list stays nested and the weights of $J_1$ stay
+fixed. We claim
+\begin{equation}\label{eq:sep-move}
+ \log N_{1/2}(\sqrt\sigma W)\leq\log N_0(W)+O(bp/h).
+\end{equation}
+
+\paragraph{The optimizing densities.}
+It suffices first to take $W$ of full row rank. At an interior time put
+\[
+ Z=M^{-1}\sigma^t W,\qquad
+ \psi=\frac{(ZZ^\dagger)^{1/(2t)}}{\Tr(ZZ^\dagger)^{1/(2t)}} .
+\]
+At a minimum, omitting zero weights, we have
+\begin{equation}\label{eq:sep-optim}
+                      \omega_j=\psi_{D_j}.
+\end{equation}
+Indeed, all $B_j=\omega_j^{-u_j}$ have least singular value at least
+one. Thus $\norm Z$ bounds each $\norm{B_j}$ times the least singular
+value of $\sigma^t W$, so a minimum exists. For a variation $\dot Z=LZ$
+the log norm derivative is $\re\Tr\psi L$. Vary the $B_j$ from last to
+first. Conjugations by the already treated outer factors drop out of the
+trace since they commute with their respective marginals. The multiplier
+equation for $\Tr B_j^{-1/u_j}=1$ is therefore
+\[
+ \tfrac12(B_j^{-1}\psi_{D_j}+\psi_{D_j}B_j^{-1})
+       =\lambda_j B_j^{-1-1/u_j}.
+\]
+In the eigenbasis of $B_j$ the off-diagonal entries of $\psi_{D_j}$ vanish.
+Normalization now gives Eq.~\eqref{eq:sep-optim}.
+
+\paragraph{The energy derivative.}
+For $K_\sigma=-\log\sigma$, differentiating $\sigma^t W$ contributes
+$-\re\Tr\psi M^{-1}K_\sigma M$. Fix one interaction. Outer powers
+containing its support cancel by Eq.~\eqref{eq:sep-optim} and inner
+disjoint powers commute with it. The interaction crosses at most one
+selected cut. The remaining densities $\alpha$ on $P$ and $\omega$ on
+$PR_0$ are consistent marginals. Write their exponents as $fw,gw$,
+where $f,g\geq0$ and $f+g=1$, allowing either to vanish.
+
+For any contraction $L$ on $P$ we have
+\begin{equation}\label{eq:sep-cross}
+ \norm{\sqrt\omega\,\omega^{-gz}\alpha^{-fz}L
+                  \alpha^{fz}\omega^{gz}\sqrt\omega}_1\leq1,
+                 \qquad |\re z|\leq 1/2 .
+\end{equation}
+Absorb imaginary powers into $L$ and outer unitaries. For $0\leq x=\re z\leq1/2$
+interpolate the exponents $(\zeta x,(1-\zeta)x)$ on $0\leq\re\zeta\leq1$.
+At the first edge use H\"older on the powers of $\omega$. At the other,
+Cauchy--Schwarz and consistency give the bound since
+$\norm{\sqrt\omega\,\alpha^{-x}L\alpha^x}_2
+=\norm{\alpha^{1/2-x}L\alpha^x}_2\leq1$.
+Three-lines and adjunction prove Eq.~\eqref{eq:sep-cross}.
+
+A crossing interaction is a sum of products $L\otimes T$ of contractions
+with total coefficient $O(\norm{h_Z})$ by bounded support. The partial
+trace of $\psi$ against $T$ has the form $\sqrt\omega C\sqrt\omega$ with
+$\norm C\leq1$ by purification. Thus Eq.~\eqref{eq:sep-cross} bounds the
+analytic expectation of the conjugated interaction. Its derivative at
+zero is purely imaginary, the expectation of a commutator of Hermitian
+matrices. Cauchy's estimate at radius $3/8$ bounds the change in real part
+at $w\leq1/4$ by $O(w^2\norm{h_Z})$. Summed over the $3h$ cuts the
+dimensionless energy error is $O(hbpw^2)=O(bp/h)$.
+
+\paragraph{The entropy terms.}
+Differentiating the Schatten exponent at fixed $Z$ contributes $S(\psi)$.
+A weight derivative contributes $-\Tr\psi_{D_j}\log\omega_j=S(\psi_{D_j})$.
+Thus at the active cut, up to the preceding error, the derivative is
+\begin{align*}
+ &S(\psi)+S(\psi_{P_i})-S(\psi_{P_iR_0})-\Tr K_\sigma\psi_\Lambda\\
+ &\hspace{25mm}=-\rel{\psi_\Lambda}{\sigma}
+         -\cmi{R_0}{G_i}{P_i}_\psi\leq0 .
+\end{align*}
+Testing the minimum with a fixed optimizer bounds its upper derivative.
+On intervals away from zero, full row rank bounds $\lambda_{\min}(ZZ^\dagger)$
+below and a fixed trial tuple bounds $\norm Z$ above at the minimum.
+Eq.~\eqref{eq:sep-optim} thus keeps the densities uniformly faithful.
+The minimum is locally Lipschitz there, including at junctions where the
+vanishing powers tend to identities. At zero any fixed tuple bounds the
+upper limit. Integrating gives Eq.~\eqref{eq:sep-move}.
+For general $W$ apply it to $[W,\epsilon\id]$ and let $\epsilon\downarrow0$.
+Discarding columns decreases the output norm, and fixed densities give
+the required upper limit at the input.
+
+\subsection{Recovering the entropy difference}
+
+Take $m$ independent copies and $R_0=\bar A^m$. The energy error in
+Eq.~\eqref{eq:sep-move} is multiplied by $m$. Write $S_U=S(\sigma_U)$
+and let $E_U$ project onto eigenvalues of $\sigma_U^{\otimes m}$ in
+$[e^{-m(S_U+\delta)},e^{-m(S_U-\delta)}]$. Take
+\[
+       W=E_{P_{l_0}}E_{B_{l_0}}
+            \prod_{i\in I\cup J_1}^{\longrightarrow}E_{B_i}
+\]
+in increasing order, moving the input $A^m$ index to the rows.
+Before this rearrangement, right multiplication of
+$\sqrt{\sigma^{\otimes m}}$ by the product changes it by $o(1)$ in
+Hilbert--Schmidt norm, by telescoping and the law of large numbers.
+The rearrangement commutes with left multiplication on physical rows.
+
+\paragraph{Input.}
+The first rearranged factor has Gram matrix $\Tr_{A^m}E_{P_{l_0}}$.
+Use $E_{P_{l_0}}\leq e^{m(S_{P_{l_0}}+\delta)}\sigma_{P_{l_0}}^{\otimes m}$
+and the next projection $E_{B_{l_0}}$. This bounds the squared operator
+norm of the input by $e^{m(S_{P_{l_0}}-S_{B_{l_0}}+2\delta)}$.
+The partial product through $E_{B_i}$ maps $B_i^m$ to $(P_i\bar A)^m$,
+tensored with the identity farther out. Its range there has rank at most
+$e^{m(S_{B_i}+\delta)}$ and later factors multiply only on the right.
+Using uniform densities on these ranges, by faithful approximation,
+each inverse power multiplies $W$ by a scalar. Hence
+\[
+ m^{-1}\log N_0(W)\leq
+ \tfrac12(S_{P_{l_0}}-S_{B_{l_0}})+w\sum_{i\in I\cup J_1} S_{B_i}+O(\delta).
+\]
+
+\paragraph{Output.}
+The limiting lower bound per copy is $\sum_j u_j S(\tau_{D_j})$,
+where the supports here refer to one copy at the final time.
+To verify it, write the output as $M_1\cdots M_k Z$ with
+$M_j=\omega_j^{u_j}$ and set $T_0=\id$. On $D_j^m$ let $F_j$ project onto
+the image under $T_{j-1}M_j$ of the eigenspace of $\omega_j$ above
+$e^{-m(S(\tau_{D_j})-\delta)}$. Set $T_j=(\id-F_j)T_{j-1}M_j$.
+Nesting permits extending $T_{j-1}$ by identities at each step. The rank
+of $F_j$ is at most $e^{m(S(\tau_{D_j})-\delta)}$. Every projection of
+this rank has vanishing mass on $\tau^{\otimes m}$, by typicality at
+tolerance $\delta/2$. Telescoping on the output therefore gives
+$\norm{T_k Z}_2\geq1-o(1)$, while
+\[
+ \norm{T_k}\leq\exp\left[-m\sum_j u_j\big(S(\tau_{D_j})-\delta\big)\right].
+\]
+This proves the lower bound after $m\to\infty$, $\delta\downarrow0$.
+
+Finally, $S_{P_i}-S_{B_i}=d_i+S_\Lambda-S_{A^c}$, while purity gives
+$S(\tau_{P_i\bar A})-S_{B_i}=\cmi{A\bar A}{G_i}{B_i}_\tau\geq d_i$.
+Subtracting the input bound from the output bound yields
+\[
+ w\sum_{j\in J_1}d_j
+ \leq w\sum_{i\in I}(d_{l_0}-d_i)+O(bp/h).
+\]
+Since $w|J_1|=1$, $w|I|=1/2$ and $d_i$ decreases, this proves
+Eq.~\eqref{eq:sep-recursion} and hence Eq.~\eqref{eq:sep-budget}.
+\hfill$\square$
+
+\section{Recovery in the canonical purification}\label{app:sep-recovery}
+
+By Uhlmann's theorem~\cite{uhlmann} it suffices to bound $\cK(A,G)$
+in Lemma~\ref{lem:sep-rec}. First we relate $\cK(A,G)$ to ordinary
+information quantities. This settles small regions and very large
+separations. In the remaining range we compare two interior cuts. The
+first gives an operation near $A$. The second lets us control how that
+operation changes when we restore the far region $G$.
+
+\subsection{Two estimates from the strip Poisson formula}\label{sec:sep-rotate}
+
+These estimates hold for any faithful state $\sigma$. For nested sets
+$P_j=AB_j\subseteq Q$, put $\phi_j=\sigma_{B_j}$,
+$\phi_Q=\sigma_{Q\setminus A}$. Take $\theta_j\geq0$ summing to one and
+order the products from smaller to larger sets. Define
+\[
+ U(z)=\prod_j^{\longrightarrow}\sigma_{P_j}^{\theta_j z},
+ \qquad F(z)=\prod_j^{\longrightarrow}\phi_j^{\theta_j z},
+ \qquad T(z)=F(z)^{-1}U(z),\qquad
+ f(z)=\Tr\sigma_Q^{1-z}\phi_Q^z T(z).
+\]
+We have $|f(z)|\leq1$ on $0\leq\re z\leq1/2$. The left edge follows
+from unitarity. On the right edge it suffices that
+$\norm{\phi_Q^z T(z)}_2\leq1$. In the squared norm we may replace
+$\phi_Q$ by its restriction to the last buffer $B_k$ by partial trace.
+A single cut gives equality. If the last weight is $u<1$, then
+\[
+ \phi_k^z T(z)=\phi_k^{(1-u)z}T_<((1-u)z)\sigma_{P_k}^{uz},
+\]
+where $T_<$ uses the earlier weights rescaled to sum to one.
+By induction and interpolation as in Fact~\ref{fact:lines}, the first two factors
+together have Schatten $2/(1-u)$ norm at most one.
+Apply H\"older to the final factor.
+
+As in \seclink{sec:derivative}, differentiation at the origin gives
+$f(0)=1$ and $-f'(0)=d_*=\sum_j\theta_j\cmi{A}{Q\setminus P_j}{B_j}_\sigma$.
+Apply Fact~\ref{fact:poisson} on a strip of width $1/2$ to $1-\re f$.
+Divide by the distance to the left edge and let that distance decrease to
+zero. The boundary densities in the limit are proportional to
+$\sinh^{-2}(\pi v)$ and $\cosh^{-2}(\pi v)$. On each edge $f$ is an inner
+product of vectors of norm at most one. Their squared difference is at
+most twice the real deficit. The left edge gives
+\begin{equation}\label{eq:sep-left}
+ \int_{\RR}\norm{[T(-iv)-\phi_Q^{iv}\sigma_Q^{-iv}]\sqrt{\sigma_Q}}_2^2
+                      \frac{\dd v}{\sinh^2(\pi v)}\lesssim d_* .
+\end{equation}
+For a single cut $P$ define the isometry from $P\setminus A$ that inserts
+$A$ and an output label $a$ by its column of operators
+\[
+ V_{P,a}(u)=\sigma_P^{1/2+iu}\ket a_A\,\phi_P^{-1/2-iu},
+ \qquad \phi_P=\sigma_{P\setminus A}.
+\]
+Indeed $\sum_a V_{P,a}^\dagger V_{P,a}=\id$ by partial trace.
+The right edge after taking adjoints gives
+\begin{equation}\label{eq:sep-right}
+ \int_{\RR}\norm{[V_P(u)-V_Q(u)]\sqrt{\phi_Q}}_2^2
+             \frac{\dd u}{\cosh^2(\pi u)}\lesssim\cmi{A}{Q\setminus P}{P\setminus A}_\sigma .
+\end{equation}
+Here squared norms of columns sum over the labels. For $z=1/2+iu$ the
+norm in Eq.~\eqref{eq:sep-right} equals
+$\norm{\sigma_P^z\phi_P^{-z}\phi_Q^z-\sigma_Q^z}_2$.
+
+\paragraph{From rotated purifications to time zero.}
+Write $\delta=\cmi AGB_\sigma$ and
+$H_*=\min\{\mi A{BG}_\sigma,\mi G{AB}_\sigma\}$. We claim
+\begin{equation}\label{eq:sep-kms}
+                          \cK(A,G)\lesssim(\delta H_*)^{1/4}.
+\end{equation}
+Let $\tau(u),\tau^0(u)$ be the two vector states of Lemma~\ref{lem:sep-rec}
+with the powers $1/2$ replaced by $1/2+iu$. Use Eq.~\eqref{eq:sep-right}
+with inserted end $G$, $P=BG$ and $Q=\Lambda$. The isometry $V_Q(u)$
+takes the smaller vector to the larger one, whereas $V_P(u)$ acts on $B$
+alone. Tracing out the outputs and $B$ gives
+\[
+ \int_{-1}^1\norm{\tau(u)_{A\bar N}-\tau^0(u)_{A\bar N}}_1^2\dd u
+ \lesssim\delta .
+\]
+For a bipartition $S:S^c$ take the single set $S$ itself as both end and
+prefix in Eq.~\eqref{eq:sep-left}. For uniform $u\in[-h,h]$, $0<h\leq1$,
+\[
+ \EE\norm{(\sigma^{iu}-\sigma_S^{iu}\sigma_{S^c}^{iu})\sqrt\sigma}_2^2
+ \lesssim h\,\mi S{S^c}_\sigma .
+\]
+If $A$ realizes $H_*$, apply this to $S=A$ on both physical systems,
+using data processing for $\sigma_N$. After tracing, the same rotation
+$\sigma_A^{iu}$ remains on both sides. If $G$ realizes $H_*$, apply it
+to $S=G$ on the mirror of the full purification. The surviving rotation
+$(\sigma_N^{iu})^\trans$ then agrees with the one on the smaller mirror.
+The error is unchanged since for unitary $W$,
+$\norm{(\sigma^{iu}-W)\sqrt\sigma}_2=\norm{\sqrt\sigma(\sigma^{iu}-W)}_2$.
+The triangle inequality gives
+$\cK\lesssim\sqrt{\delta/h}+\sqrt{hH_*}$.
+Choose $h=\sqrt{\delta/H_*}\leq1$, with a limit at zero.
+
+\paragraph{What remains for a Gibbs state.}
+Write $r=\dist(A,G)$, $s=r/b$, $n=\min\{|A|,|G|\}$ and
+$a_*=\min\{|\partial A|,|\partial G|\}$. Eq.~\eqref{eq:low}
+bounds $\delta$ by $O(a_*\sqrt b\,e^{-cs})$. We can also use the
+smaller-volume end as the first argument of Lemma~\ref{lem:poisson}.
+Then the matrix-unit bound in Eq.~\eqref{eq:MT} gives $M_T\lesssim n$
+for the choice of $T$ in Eq.~\eqref{eq:time}, since this end has at
+most $2Dn$ boundary edges. The same integral estimate as in
+\seclink{sec:cutoff} gives $\delta\lesssim n e^{-cs}$, using the trivial
+bound $2n\log d$ for bounded $s$. Thus
+\[
+ \delta\lesssim\min\{n,a_*\sqrt b\}\,e^{-cs},\qquad
+ H_*\lesssim\min\{n,a_*\sqrt b\}.
+\]
+Substitution in Eq.~\eqref{eq:sep-kms} yields
+$\cK(A,G)\lesssim\min\{\sqrt n,\sqrt{a_*}\,b^{1/4}\}e^{-cs}$.
+The cap at two proves Lemma~\ref{lem:sep-rec} if $n\leq a_*^2$.
+For $s\geq L_0\log(2+b)$ with $L_0$ sufficiently large we can absorb
+$b^{1/4}$ in the exponential. By the geometry in
+\seclink{sec:sep-proof} it remains to handle a strip of length
+$\ell\asymp r$ and width $p$ polynomial in $a_*$, with
+\[
+              s_0\leq s\leq L_0\log(2+b).
+\]
+We can take $s_0$ sufficiently large. Throughout this argument we keep
+the specified $A,G$ and the actual $N=G^c$ fixed.
+
+\subsection{Choosing the two cuts}
+
+For any interior prefix $P$ a fixed fraction of the gap from the ends,
+\begin{equation}\label{eq:sep-int}
+ d(P)=\cmi A{P^c}{P\setminus A}_\sigma\lesssim p .
+\end{equation}
+Indeed choose an earlier prefix $A_0\supseteq A$ separated from the cut at
+$P$ by order $\ell$. The chain rule bounds $d(P)$ by
+$\cmi{A_0}{P^c}{P\setminus A_0}_\sigma\lesssim bp/\ell$ by
+Eq.~\eqref{eq:sep-budget}.
+
+We also need two elementary bounds on the dynamics.
+For the product $U$ in \seclink{sec:sep-rotate} with interior cuts spaced
+by $4r_H$,
+\begin{equation}\label{eq:sep-energy}
+         \rel{U(it)\sigma U(it)^\dagger}{\sigma}
+         \lesssim bp\,t^2\sum_j\theta_j^2 .
+\end{equation}
+Act with the largest prefix first. It preserves its marginal, so at
+each subsequent step the next prefix and its crossing terms still have
+their original joint marginal. Only crossing terms change in expectation.
+Their summed linear variation vanishes by Gibbs stationarity. The single
+power case of Eq.~\eqref{eq:sep-cross} and Cauchy's estimate about each
+imaginary argument bound the second derivative in the angle by a constant
+times the term norm. Sum over the cuts and use invariance of entropy.
+
+For a column $W$ of operators supported a distance $m$ inside a cut
+crossing $O(p)$ edges, write $H_{\rm in}$ for the Hamiltonian restricted to the inside.
+The Lieb--Robinson estimate used in \seclink{sec:real} gives
+\begin{equation}\label{eq:sep-lr}
+ \norm{\sigma^{it}W\sigma^{-it}-e^{-i\beta tH_{\rm in}}W e^{i\beta tH_{\rm in}}}
+ \lesssim pb|t|e^{-cm}\norm W,\qquad b|t|\leq c_0 m .
+\end{equation}
+Use Duhamel and start the commutator bound at each crossing term, whose
+support is bounded. The column is a single operator into a space with an
+extra label, so the bound is independent of the number of entries.
+The same argument applies to rows and, by finite-dimensional compression,
+to continuous labels.
+
+Take $q=e^{\kappa s}$ with $\kappa>0$ sufficiently small, so $q^{10}\leq b$
+in the remaining range. Divide the middle third into $\lceil q\rceil$
+bands. The drops in $d(P)$ telescope to at most $O(p)$. Thus two bounding
+prefixes $P\subset Q$ of one band satisfy
+\begin{equation}\label{eq:sep-pq}
+ \dist(P,Q^c)\gtrsim\ell/q,\qquad
+ \cmi{A}{Q\setminus P}{P\setminus A}_\sigma=d(P)-d(Q)\lesssim p/q .
+\end{equation}
+The first bound gives room for short real times. The second makes
+two operations nearly identical on the Gibbs state. Figure~\ref{fig:sep-cuts}
+shows how the two distances enter the argument. The fixed powers of $q$
+below serve only to separate these scales.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.97cm,y=.70cm,>=Stealth,font=\small]
+ \fill[region] (0,0) rectangle (1.55,.88) (12.4,0) rectangle (13.95,.88);
+ \fill[region!50] (3.72,0) rectangle (4.26,.88);
+ \fill[edgeblue!32] (6.25,0) rectangle (7.63,.88);
+ \draw[edgeblue] (0,0) rectangle (13.95,.88);
+ \foreach \x in {1.55,6.25,7.63,12.4} \draw[edgeblue] (\x,0)--(\x,.88);
+ \foreach \x in {3.76,3.91,4.06,4.21} \draw[edgeblue,thin] (\x,0)--(\x,.88);
+ \draw[dashed,edgeblue] (10.55,-.1)--(10.55,1.04);
+ \node at (.775,.44) {$A$};
+ \node at (13.175,.44) {$G$};
+ \node at (6.94,.44) {$Q\setminus P$};
+ \node[above] at (4,.97) {rotation cuts};
+ \draw[<->,edgeblue] (6.25,1.23)--node[above] {$\asymp\ell/q$}(7.63,1.23);
+ \draw[<->,edgeblue] (7.68,1.23)--node[above] {$\asymp\ell$}(10.5,1.23);
+ \foreach \x/\lab in {6.25/P,7.63/Q,10.55/N_0,12.4/N}{
+  \draw[edgeblue] (\x,0)--(\x,-.19) node[below] {$\lab$};
+ }
+\end{tikzpicture}
+\caption{The ticks indicate the last level of each prefix in the recovery
+proof. The short interval between $P$ and $Q$ costs little conditional
+information. The longer interval up to $N_0$ permits evolution for
+times of order $\ell/b$. The rotation cuts are used in the last step
+to leave $A$ untouched. The drawing is schematic.}
+\label{fig:sep-cuts}
+\end{figure}
+
+
+For $i=P,Q$ form the columns
+\[
+ Z_{i,j}(v)=\phi_i^{iv}\bra j_A\sigma_i^{-iv},
+ \qquad W_{i,aj}(u,v)=V_{i,a}(u) Z_{i,j}(v).
+\]
+The first operation moves the old $A$ to a label $j$. On input $\sigma_i$
+it leaves $\phi_i$ after discarding $j$. The isometry $V_i$ inserts a
+fresh $A$ and restores $\sigma_i$ after discarding $a$. In particular
+$W_i$ is isometric and stationary on $\sigma_i$.
+
+Fix $|u_0|\leq2$ and put $g(v)=\pi^{-1/4}e^{-v^2/2}$. The unitary Fourier
+transform with positive sign of $g(v)W_i(v+u_0,v)$ is
+\[
+ X_i(y)=g(\cL_i-y)W_i(u_0,0),\qquad \cL_i=[-\log\sigma_i,\,\cdot\,],
+\]
+since $W_i(v+u_0,v)=\sigma_i^{iv}W_i(u_0,0)\sigma_i^{-iv}$.
+For columns of operators on a subsystem $S$ use the weighted inner product
+\[
+ \langle X,Y\rangle_{\sigma_S}=\int_{\RR}\sum_{aj}
+              \Tr\sigma_S X_{aj}(y)^\dagger Y_{aj}(y)\dd y .
+\]
+It is unchanged when both columns are extended by identities.
+In its norm we have
+\begin{equation}\label{eq:sep-close}
+                            \norm{X_P-X_Q}_\sigma^2\lesssim p/q .
+\end{equation}
+Before the transform, replace $V_P Z_P$ by $V_P Z_Q$ using
+Eq.~\eqref{eq:sep-left}, then by $V_Q Z_Q$ using Eq.~\eqref{eq:sep-right}
+on the remaining marginal $\phi_Q$. The squared Gaussian is bounded by
+a constant times either kernel at the indicated shifts. Apply
+Eq.~\eqref{eq:sep-pq} and Plancherel.
+
+
+\subsection{Using the outer cut to control high frequencies}
+
+Write $L_S=\cL_S-y$, $\Delta_S=e^{-L_S}$ and omit the subscript for
+the full system. On the weighted Hilbert spaces the inclusion $J_S$ of
+operators supported in $S$ is isometric and satisfies
+\begin{equation}\label{eq:sep-compress}
+ J_S^\dagger\Delta J_S=\Delta_S,\qquad
+ J_S^\dagger\sqrt\Delta\,J_S\leq\sqrt{\Delta_S}.
+\end{equation}
+The first identity follows by cyclicity of trace at each $y$, the second
+by operator concavity. The useful feature of the frequency label is
+that it controls both a column and its adjoint. Summing over entries,
+\begin{equation}\label{eq:sep-gauss}
+ \int\sum X_i^\dagger X_i\dd y=\id,\qquad
+ \int e^y\sum X_i X_i^\dagger\dd y=e^{1/4}\id,\qquad
+ \norm{\Delta_i^{-1/2}X_i}_{\sigma_i}^2=e^{1/4}.
+\end{equation}
+The first follows from Plancherel. For the second put $W=W_i(u_0,0)$.
+The entries $W_{aj}^\#=\sqrt{\sigma_i}\,W_{aj}^\dagger\sigma_i^{-1/2}$
+form an isometric column by stationarity. Completing the square gives
+$e^{y/2}X_i(y)^\dagger=e^{1/8}g(\cL_i+y-1/2)W^\#$ entrywise. Apply
+the first identity to this column. The third follows by integrating
+$e^xg(x)^2$.
+
+Write $X=X_P$. We use the two norms $\norm Z_\sigma$ and
+$\norm{\Delta^{1/2}Z}_\sigma$. The latter is the weighted norm of the
+column with entries $e^{y/2}Z_{aj}^\dagger$.
+By Eq.~\eqref{eq:sep-gauss}, restricting the physical evolution in
+$e^{itL}X$ costs at most the right side of Eq.~\eqref{eq:sep-lr}
+with $\norm W=O(1)$ in both norms. The factor $e^{-ity}$ is a scalar
+of modulus one on each label.
+
+Let $f_q(x)=\Phi((x-q^3)/q^2)$ where $\Phi$ is the standard normal
+distribution function. We show that the part of $X$ with $L\geq q^3$
+has small norm. Indeed, $f_q(L)X$ can be replaced by a column $Z$ supported
+on $Q$ up to $O((1+p)e^{-cq^2})$ in both norms. To see this, use
+\[
+ f_q(x)=\tfrac12+\frac{1}{\pi}\int_0^\infty
+       e^{-q^4 t^2/2}\frac{\sin((x-q^3)t)}{t}\dd t .
+\]
+Up to $t=c_0/q$ use Eq.~\eqref{eq:sep-lr} across the gap in
+Eq.~\eqref{eq:sep-pq}, canceling the factor $1/t$. Beyond this time use
+the Gaussian tail and Eq.~\eqref{eq:sep-gauss}. Here $q^{10}\leq b$
+ensures $b e^{-c\ell/q}\lesssim e^{-c'q^2}$.
+
+On the other hand, $\norm{\Delta^{1/2}f_q(L)X}_\sigma\lesssim e^{-cq^2}$
+by splitting the spectrum at $q^3/2$. Below it use the bound on $f_q$,
+above it the factor $e^{-x/2}$. The reason for choosing the second cut
+is now visible. For the supported replacement, Eq.~\eqref{eq:sep-compress}
+gives
+\[
+ \langle X_Q,Z\rangle_\sigma
+ =\langle\Delta^{1/2}J_Q\Delta_Q^{-1}X_Q,\Delta^{1/2}Z\rangle_\sigma .
+\]
+The first vector on the right has norm $e^{1/8}$ by
+Eqs.~\eqref{eq:sep-compress}--\eqref{eq:sep-gauss}.
+Thus $|\langle X_Q,f_q(L)X\rangle_\sigma|\lesssim(1+p)e^{-cq^2}$.
+Setting $u=\langle X,f_q(L)X\rangle_\sigma$ and using $f_q^2\leq f_q$ gives
+\[
+ u\leq K(1+p)e^{-cq^2}+\norm{X-X_Q}_\sigma\sqrt u
+ \quad\Longrightarrow\quad u\lesssim (1+p)/q
+\]
+by Eq.~\eqref{eq:sep-close}. Since $f_q\geq1/2$ above $q^3$, and
+$\norm{\Delta^{1/2}X}_\sigma$ bounds the opposite tail, we obtain
+\begin{equation}\label{eq:sep-tail}
+ \norm{\id_{\{|L|\geq q^3\}}X}_\sigma^2+\norm{X-X_*}_\sigma^2
+ \lesssim (1+p)/q,\qquad X_*=e^{-L^2/(2q^8)}X .
+\end{equation}
+All manipulations can first be made on bounded intervals in $y$ and
+extended by the Gaussian integrability in Eq.~\eqref{eq:sep-gauss}.
+
+\subsection{Commuting the operation with the purification isometry}
+
+There are two natural embeddings of the weighted space on $N$ into
+the full space,
+\[
+                 J_N,\qquad
+                 \mathcal V=\Delta^{1/2}J_N\Delta_N^{-1/2}.
+\]
+Both are isometric by Eq.~\eqref{eq:sep-compress}. In vector notation the
+first applies an operator to the full purification. The second applies
+it to the smaller purification and then inserts $G\bar G$. Indeed, the
+scalar shifts cancel, and under $M\mapsto\ket{M\sqrt{\sigma_N}}$ the
+second embedding acts as
+\[
+ \ket{M\sqrt{\sigma_N}}\ \longmapsto\
+ \ket{\sqrt\sigma\,(\sigma_N^{-1/2}M\sqrt{\sigma_N}\otimes\id_G)} .
+\]
+This is the isometry $V$ on physical $N$ with entries
+$\sqrt\sigma\ket g_G\sigma_N^{-1/2}$. Our goal is
+\begin{equation}\label{eq:sep-pass}
+                   \norm{(J_N-\mathcal V)X}_\sigma^2\lesssim(1+p)/q ,
+\end{equation}
+where $X$ in the domain denotes its representative on $N$.
+
+\paragraph{Comparison by the strip Poisson formula.}
+Take $z=x+it$, $0\leq x\leq1/2$, and put $T=c_0s$. The Gaussian integral
+for $Y(z)=e^{zL}X_*$ in terms of $e^{ivL}X$ has coefficient
+\[
+             \frac{q^4}{\sqrt{2\pi}}\exp\big(q^8(z-iv)^2/2\big).
+\]
+Define $Y_N(z)$ by restricting the physical evolution in this integral
+to a prefix $N_0\subseteq N$ lying a distance of order $\ell$ beyond $Q$,
+retaining the shift $-y$. Its generator is $\beta H_{N_0}$ on the
+physical system. The operator $\Delta_N$ is defined by the
+actual marginal on $N$.
+
+For $|t|\leq T$, both norms of $J_NY_N(z)-Y(z)$ are bounded by $\eta=K(1+p)q^{-30}$.
+For $|v|\leq2T$ apply Eq.~\eqref{eq:sep-lr} at the cut of $N_0$.
+The extra factor $e^{q^8/8}$ is absorbed by the spatial exponential
+since $q^{10}\leq b$. For $|v|>2T$ use the Gaussian tail.
+We may assume $\eta\leq1$, as otherwise Eq.~\eqref{eq:sep-pass} is trivial.
+
+Put $H(z)=\Delta_N^z Y_N(z)$. On both vertical edges for $|t|\leq T$, the compression
+identity gives $\norm{H(z)}_{\sigma_N}\leq\norm{X_*}_\sigma+\eta$.
+At the center its concavity counterpart gives
+\[
+ \norm{H(1/4)}_{\sigma_N}
+ \geq\norm{\Delta^{1/4}J_NY_N(1/4)}_\sigma
+ \geq\norm{X_*}_\sigma-\eta,
+\]
+using Cauchy--Schwarz between the two error norms.
+For all real $t$ the Gaussian integral and Eq.~\eqref{eq:sep-gauss}
+give the crude bound $\norm{H(z)}_{\sigma_N}\lesssim e^{q^8/8}$
+by interpolation between the two norms. Choose $\kappa$ so small that
+$e^{-T/2}\leq q^{-40}$ and set
+\[
+                 \widetilde H(z)=e^{-e^{-T/2}\cos(z-1/4)} H(z).
+\]
+The scalar has modulus at most one. On $|t|\geq T$ it suppresses the
+crude bound to $O(q^{-40})$, and for $|t|\leq1$ it differs from one
+by $O(q^{-40})$.
+
+By Fact~\ref{fact:poisson} on this half-width strip, the value of
+$\widetilde H$ at $1/4$ is the boundary mean, with density
+$1/\cosh(2\pi t)$ on each side. The boundary variance is the mean
+squared norm minus the squared norm at the center, hence $O(\eta)$.
+The two edges are therefore close to the same vector on $[-1,1]$,
+which gives
+\[
+ \int_{-1}^1\norm{H(it)-H(1/2+it)}_{\sigma_N}^2\dd t\lesssim\eta .
+\]
+Choose $|t|\leq q^{-6}$ with squared difference $O(q^6\eta)$. By the
+definitions, both
+\[
+             J_N e^{itL_N}H(it),\qquad
+             \mathcal V e^{itL_N}H(1/2+it)
+\]
+are within $\eta$ of $e^{itL}X_*$. This vector is within $O(q^{-2})$
+of $X_*$ since $\norm{LX_*}_\sigma\lesssim q^4$. The first comparison
+and Eq.~\eqref{eq:sep-tail} give
+$\norm{e^{itL_N}H(it)-X}_{\sigma_N}\lesssim\sqrt{(1+p)/q}$.
+The edge difference gives the same estimate for the other input. Since
+both maps are isometric this proves Eq.~\eqref{eq:sep-pass}.
+
+\paragraph{A channel on the buffer alone.}
+Undo the Fourier transform in Eq.~\eqref{eq:sep-pass} by Plancherel.
+Integrate over $|u_0|\leq2$, put $u=v+u_0$ and restrict to $|u|\leq1$,
+$|v|\leq h=q^{-1/2}$, where the squared Gaussian is bounded below.
+For the uniform average this gives
+\[
+ \EE_{u,v}\norm{W_P(u,v)\ket{\sqrt\sigma}
+        -V W_P(u,v)\ket{\sqrt{\sigma_N}}}_2^2\lesssim (1+p)/(qh).
+\]
+We must still keep the old $A$ untouched. Take $m\asymp\ell$ spaced
+prefixes ending between $\ell/5$ and $\ell/4$ and use uniform weights
+in $F,U$ of \seclink{sec:sep-rotate}. In $Z_P(v)$ replace
+$\phi_P^{iv}\sigma_P^{-iv}$ by $F(-iv)^{-1}U(-iv)$. Compare each with
+$\phi_N^{iv}\sigma_N^{-iv}$ using Eq.~\eqref{eq:sep-left} on $N$.
+The mean squared cost on each input is $O(ph)$ by
+Eq.~\eqref{eq:sep-int} and $\sinh^{-2}(\pi v)\gtrsim h^{-2}$ on this interval.
+
+Move $U(-iv)$ to the mirror using the inequality
+$\norm{U\sqrt\lambda-\sqrt\lambda U}_2^2\leq\rel{U\lambda U^\dagger}{\lambda}$
+for unitaries. It follows from $-\log x\geq2(1-\sqrt x)$ in the two
+eigenbases. By Eq.~\eqref{eq:sep-energy} and data processing to $\sigma_N$
+this costs $O(bp h^2/m)$ in squared norm. The two identical mirror
+rotations commute through $V$ and cancel.
+
+Identifying the old label $j$ with the original $A$ leaves an isometry
+$Q_0=V_P(u)F(-iv)^{-1}$ acting on $B$ alone. It appends a fresh copy of $A$
+and its label. Choose $u,v$ with squared error $O((1+p)q^{-1/2})$, as
+guaranteed by the average. Apply $Q_0$, then $V$ on the fresh $A$ and $B$,
+then undo $Q_0$ on its range, retaining $Y$. The inverse on the range
+extends to a channel by preparing a fixed state on the orthogonal
+complement. On the comparison vector $Q_0\ket{\sqrt\sigma}$ this returns
+the target exactly. Contractivity gives
+$\cK(A,G)\lesssim \sqrt{1+p}\,e^{-cs}$.
+Using the polynomial bound on $p$ and the cap proves
+Lemma~\ref{lem:sep-rec}. \hfill$\square$
+
+In particular, for any contraction $M$ on $A$, Eq.~\eqref{eq:sep-compress}
+at $y=0$ and the test $M^\dagger\otimes M^\trans$ give the comparison of
+KMS correlations
+\[
+ 0\leq \Tr\sqrt{\sigma_N}M^\dagger\sqrt{\sigma_N}M
+         -\Tr\sqrt\sigma M^\dagger\sqrt\sigma M
+ \leq\cK(A,G).
+\]
+
+
+\section{From PPT tests to unrestricted tests}\label{app:sep-transfer}
+
+We prove Lemma~\ref{lem:sep-transfer}. The input states $\tau_{AY}$ and
+$\zeta$ have the same $Y$ marginal. Thus the action of the restriction
+$Y\to C$ matters only on extensions of $\tau_Y$, all of which are
+obtained by applying a channel to $X$ in the purification $\tau_{XY}$.
+We use this observation in two ways. For small $A$ we modify the test.
+On a strip we approximate the restriction map itself.
+
+\subsection{A small reference}
+
+Take $T=c_0 r/b$ for a sufficiently small fixed $c_0>0$. We may assume
+$T\geq4$ and $me^{-T}\leq1$ by the trivial trace bound. For any channel
+$\mathcal D:X\to E$ with $k_0=\dim E=2\dim\HH_A+1$, we claim
+\begin{equation}\label{eq:sep-transposed}
+       \norm{[(\mathcal D\otimes\cI_C)\tau_{XC}]^{\Gamma_C}}_1
+       \leq1+Km e^{-cr/b}.
+\end{equation}
+Write a Hermitian contraction on $EC$ in blocks $(Q_{ij})$, and put
+$D_{ij}=\mathcal D^*(\ket i\bra j)$,
+$Q_{ij}(z)=\sigma^z Q_{ij}^{\trans}\sigma^{-z}$. On the two half-strips
+$0\leq\pm\re z\leq1/2$, respectively, define
+\[
+ f_+(z)=\sum_{ij}\av{D_{ij}Q_{ij}(z)}_\tau,\qquad
+ f_-(z)=\sum_{ij}\av{Q_{ij}(z)D_{ij}}_\tau .
+\]
+At zero both equal the test expectation. Both are bounded by $k_0^2$
+by Schatten H\"older, applied on the right to
+$\sigma^z Q_{ij}^\trans\sigma^{1/2-z}$ and on the left by adjunction.
+On the right edge we have the identity
+\[
+ Q_{ij}(1/2+it)\ket{\sqrt\sigma}
+ =\big(\id\otimes[\sigma^{it}Q_{ij}^\trans\sigma^{-it}]^\trans\big)
+     \ket{\sqrt\sigma}.
+\]
+Use the adjoint identity on the left. For $|t|\leq T$ restrict the
+rotations to $G$ by Eq.~\eqref{eq:sep-lr}. On the mirror this gives a
+common unitary conjugation of $Q_{ij}$ on $\bar G$, disjoint from $X$.
+The resulting test is a unital completely positive image of $(Q_{ij})$.
+At $it$ apply the same restriction on the physical copy, where the
+restricted coefficients commute with $D_{ij}$. Hence
+\[
+ |f_\pm(\pm1/2+it)|\leq1+\eps,\qquad
+ |f_+(it)-f_-(it)|\leq\eps|t|,\qquad \eps\lesssim e^{-cr}.
+\]
+Indeed the prefactor in the locality error is bounded by
+$K k_0^2 |P| b(T+1)$, absorbed in the spatial exponential since
+$|P|\lesssim m(1+r)^D$, $\log k_0=O(m)$ and $r\geq K_0m$.
+
+Integrate the two functions on their respective half-rectangles of
+height $2T$, indenting at zero, with kernel
+\[
+           \frac{\pi e^{-B\cos z}}{\sin(\pi z)},\qquad
+           B=K(1+\log k_0)e^{-T}.
+\]
+Choosing $K$ large makes the horizontal contributions $O(e^{-\pi T})$
+since $\re\cos(x\pm iT)=\cos x\cosh T$. The jump on the central line
+costs $O(\eps)$ because it vanishes linearly. After division by $2\pi i$
+the absolute weights of the outer edges sum to at most
+$\int_\RR\dd t/\cosh(\pi t)=1$. The two half residues give
+$e^{-B} f_+(0)$. Since $B=O(me^{-T})=O(1)$, this proves
+Eq.~\eqref{eq:sep-transposed}.
+
+Now fix a Hermitian contraction $M$ on $AC$ and let
+$N=M\otimes\id_{Y\setminus C}$. Test Eq.~\eqref{eq:sep-transposed}
+with $\operatorname{diag}(M^\trans,-M^\trans,\id_C)$ on the three
+summands of $E$. Maximizing over extensions of $\tau_Y$ and taking the
+semidefinite dual gives, up to arbitrarily small slack,
+\[
+ W\geq\id,\qquad \pm N^{\Gamma_A}\leq\id_A\otimes W,\qquad
+                   \Tr\tau_Y(W-\id)\lesssim m e^{-cr/b}.
+\]
+Indeed the dual minimizes $\Tr\tau_Y W$ subject to domination of the
+transposed block test, and a large scalar is strictly feasible.
+Thus $W^{-1/2}NW^{-1/2}$ is a PPT test. Filtering on $Y$ changes either
+state by at most $2\sqrt{\Tr\tau_Y(W-\id)}$ in trace norm, by applying
+the filter to a purification. Testing the difference proves part (i).
+
+\subsection{A strip of bounded width}
+
+In part (ii) it suffices to find a Hermitian matrix $D$ such that
+\begin{equation}\label{eq:sep-signed}
+ \norm{\tau_{XC}-D}_1\leq\eps,\qquad
+ \norm D_1,\ \norm{D^{\Gamma_C}}_1\leq1,\qquad
+                    \eps\lesssim (1+p)e^{-cr/b}.
+\end{equation}
+Here and below the constants in the error bound can change. We first
+explain the sufficiency, then construct $D$. It is important that no
+partial transpose is applied to the trace error.
+
+\paragraph{Normalization.}
+In Schmidt coordinates on $X:Y$ the weighted Choi matrix of the restriction
+is $\eta=\tau_{XC}$. Compress $D$ to the support of $s_0=\eta_X$ on the
+reference and put
+\[
+ W=s_0+\big|\Tr_C|D|-s_0\big|+\big|\Tr_C|D^{\Gamma_C}|-s_0\big|.
+\]
+This dominates both partial traces of absolute values. Moreover
+$\Tr(W-s_0)\leq4\eps$ since $\Tr D\geq1-\eps$,
+$\Tr_C D^{\Gamma_C}=\Tr_C D$, and taking the absolute value adds a
+positive operator of trace at most $\eps$ in each case.
+
+Let $\mathcal S$ have ordinary Choi matrix $W^{-1/2}DW^{-1/2}$,
+with both multipliers on $X$, on the conjugate support in $Y$.
+Splitting $D$ into positive and negative parts gives a difference of
+completely positive maps whose sum is trace nonincreasing. The same
+holds after output transpose by splitting $D^{\Gamma_C}$. Thus for a
+Hermitian contraction $M$ the pullback $H=(\cI\otimes\mathcal S^*)M$
+satisfies
+\[
+ \norm H\leq1,\qquad
+ \norm{H^{\Gamma_A}}
+ =\norm{(\cI\otimes(\trans\circ\mathcal S)^*)(M^\trans)}\leq1 .
+\]
+In particular $\norm{(\cI\otimes\mathcal S)(Z)}_1\leq\norm Z_{\PPT}$
+on Hermitian inputs. Applied to the purification defined by $W^\trans$
+this map gives $D$. Replacing that vector by the one for
+$s_0^\trans=\tau_Y$ costs at most $\sqrt{\Tr(W-s_0)}$ in vector norm.
+It follows that $\mathcal S$ and true restriction agree to trace error
+$O(\sqrt\eps)$ on this purification and, by processing the reference, on
+every extension of $\tau_Y$. Apply this to both states in the lemma.
+
+\paragraph{Three local operations.}
+For an end $S$ with complement $N$, use the column
+\[
+        B_{aj}=\sqrt\sigma\big(\ket a\bra j_S\otimes\sigma_N^{-1/2}\big).
+\]
+This moves the old $S$ to output $j$ and inserts a new $S$ together with
+a mirror label $a$. Both $\sum B_{aj}^\dagger B_{aj}=\id$ and
+$\sum B_{aj}\sigma B_{aj}^\dagger=\sigma$ follow by partial trace.
+The column has an isometric approximation $B'$ on $S$ and its nearest
+eighth of the gap with $\norm{(B-B')\sqrt\sigma}_2\leq\eps$.
+Indeed, apply Lemma~\ref{lem:sep-rec} with $S$ the emitted end and this
+eighth as the available buffer, extending the buffer to the chosen cut
+if necessary. The opposite region has boundary $O(p)$. Precede the
+resulting local isometry by moving out the old $S$, which leaves the
+input marginal $\sigma_N$.
+
+Let $L=(L_j)$ be two consecutive uses at $P$ and $R=(R_i)$ one use at
+$C$, now indexing the entire outputs. In the order $L$ then $R$ keep
+the first left mirror, the second old left register and the old right
+register. Their joint state is within $\eps$ of $\tau_{XC}$. Indeed the
+first use gives exactly $\tau_{\Lambda\bar P}$ after discarding the
+old index. Replace the second by its local version, which reads out $P$
+and leaves $C$ untouched. The last use reads out $C$. In a sequence
+replace the last operation first. Each changed operation then has input
+$\sigma$ after averaging over the preceding labels.
+
+% Crossed columns and signed normalization adapt Section 73 of the
+% noncommuting Gibbs notes and Appendix D of the Gibbs-width notes.
+\paragraph{The two orders.}
+Put $R_i(z)=\sigma^{iz}R_i\sigma^{-iz}$ and form the analytic matrix
+\[
+        F(z)_{ij;kl}=\Tr L_j R_i(z)\sigma L_l^\dagger R_k(\bar z)^\dagger .
+\]
+For real $t$ it is the partial trace of the cross term between the
+two unit vectors with entries $L_jR_i(t)\sqrt\sigma$ and
+$R_i(t)L_j\sqrt\sigma$. Thus $\norm{F(t)}_1\leq1$. For
+$|t|\leq T=c_0r/b$ these vectors differ by at most $\eps$. Replace the
+columns by the local approximations and restrict the right evolution by
+Eq.~\eqref{eq:sep-lr}, leaving disjoint supports. Hence $F(t)$ is within
+$\eps$ of either output state and
+$\norm{F(t)-F(t)^\dagger}_1\leq\eps$.
+At $t-i/2$ the partial transpose on the right labels has trace norm at
+most one. Its entries, by cyclicity, are
+\[
+ \Tr\!\left[(R_i^\#(t)L_j\sqrt\sigma)
+                   (L_l R_k^\#(t)\sqrt\sigma)^\dagger\right],
+ \qquad R_i^\#(t)=\sqrt\sigma\, R_i(t)^\dagger\sigma^{-1/2}.
+\]
+Both arrays have norm one because stationarity makes $R^\#(t)$ an
+isometric column.
+
+\paragraph{Averaging before taking the norm.}
+Write $\re$ for the Hermitian part of a matrix, and set
+$B(t)=\re\int_\RR F(t+x-i/2)\dd x/\cosh(\pi x)$, so
+$\norm{B(t)^\Gamma}_1\leq1$. Integrate $F(t+z)/\sinh(\pi z)$ around
+the lower half-strip, indenting at zero. The finite spectral expansion
+is bounded on the strip, so
+\[
+ \re F(t)-B(t)
+   =\frac i2\operatorname{PV}\int_\RR
+        \frac{F(t+x)-F(t+x)^\dagger}{\sinh(\pi x)}\dd x .
+\]
+Average uniformly on $|t|\leq h\leq1$. For $0<x<h$ the two translates
+by $\pm x$ of the averaging density differ in $L^1$ by at most $2x/h$.
+For $h\leq|x|\leq1$ use $1/|x|$, then exponential decay, with the
+trivial error two beyond $T-1$. This gives
+\[
+ \norm{\EE_{|t|\leq h}\big(\re F(t)-B(t)\big)}_1
+       \lesssim\eps(1+\log(1/h))+e^{-cT}.
+\]
+
+It remains to compare the average to time zero without differentiating
+an extensive Hamiltonian. Take a right end $D_0$ containing the local
+$R'$ and $m\asymp r$ spaced right prefixes ending in the middle third,
+away from $D_0$ and the localized $L'$. Use the products $U,F_{\rm buf}$
+of \seclink{sec:sep-rotate} with erased end $D_0$, uniform weights and
+full outer system. Put $U_t=U(it)$ and
+$V_t=\sigma_{D_0^c}^{it} F_{\rm buf}(it)^{-1}$. By
+Eqs.~\eqref{eq:sep-left}, \eqref{eq:sep-int}, \eqref{eq:sep-energy}
+and Pinsker,
+\[
+ \EE_{|t|\leq h}\norm{(\sigma^{it}-V_tU_t)\sqrt\sigma}_2^2\lesssim hp,
+ \qquad
+ \norm{U_t\sigma U_t^\dagger-\sigma}_1\lesssim |t|\sqrt p .
+\]
+For the output in the order $L$ then $R(t)$ discard the last physical
+$\sigma^{it}$, replace $R$ by $R'$, and replace the intervening
+$\sigma^{-it}$ by $V_{-t}U_{-t}$. The first factor commutes through $R'$
+and disappears on tracing. Replace $L$ by $L'$ and move $U_{-t}$ past
+it onto the input. By stationarity and the two estimates, the mean
+trace error from the time-zero output is $O(\eps+\sqrt{hp}+h\sqrt p)$.
+
+Take $h=e^{-c_1 r/b}$ with fixed $c_1>0$. Restrict $\EE B(t)$ to the
+three retained labels. It is within $O((1+p)e^{-c'r/b})$ of $\tau_{XC}$
+and its partial transpose has trace norm at most one. Dividing by the
+larger of one and its trace norm at most doubles the error. This proves
+Eq.~\eqref{eq:sep-signed} and completes Lemma~\ref{lem:sep-transfer}.
+\hfill$\square$
+
+\section{Temperature dependence of thermal separability}\label{app:sep-hot}
+\subsection{Exact separability at high temperature}
+
+For completeness we give a short proof of full separability at high
+temperature using a positive product representation, as in
+Ref.~\cite[Corollary~6]{kyl}. Remove scalar terms and
+let $k\geq1$ bound the number of sites per term, for example
+$k=(2r_H+1)^D$. Full separability holds whenever
+\[
+                     b\leq b_0=\frac{1}{2e\,k(4d)^k}.
+\]
+At each site of dimension $d_x$ let $P_x$ be a Haar pure projector and
+set $D_x=(d_x+1)P_x-\id$. Then $\Tr D_x=1$, $\norm{D_x}_1\leq2d$, and
+the Haar second moment gives $M=\int d_x P_x\Tr(D_xM)\dd P_x$.
+Tensoring these identities, it suffices to prove positivity at $S=\Lambda$
+of the real number
+\[
+ Z(S)=\Tr\!\left[\Big(\bigotimes_{x\in S}D_x\Big)
+                \exp\!\left(-\beta\sum_{Z\subseteq S}h_Z\right)\right].
+\]
+
+In the exponential series, join positions in a word $W=(Z_1,\ldots,Z_m)$
+if their supports overlap, allowing repetitions. Write $U=\bigcup_j Z_j$.
+All positions meeting $x$ lie in one connected component. Its operators
+commute with the rest and the number of interleavings cancels the
+binomial factor in the factorial. Thus
+\[
+ Z(S)-Z(S\setminus\{x\})
+ =\sum_{\substack{W\ {\rm connected}\\x\in U\subseteq S}}
+ w(W)Z(S\setminus U),\qquad
+ w(W)=\frac{(-\beta)^m}{m!}
+ \Tr_U\!\left[\Big(\bigotimes_{y\in U}D_y\Big)h_{Z_1}\cdots h_{Z_m}\right].
+\]
+Overcount by rooted spanning trees on the positions with root meeting
+$x$. There are at most $m^m$ choices, by recording one parent per
+position, with the root its own parent. The sum of $\beta\norm{h_Z}$
+over the root labels is at most $b$, and that over each child label is
+at most $kb$ for a given parent. Consequently
+\[
+ \sum_{\substack{W\ {\rm connected}\\x\in U}}
+ |w(W)|\,2^{|U|-1}
+ \leq\sum_{m\geq1}\frac{m^m(4d)^{km}}{2m!}\,b(kb)^{m-1}
+ \leq\frac1{2k}\sum_{m\geq1}\big[ek(4d)^k b\big]^m\leq\tfrac12 .
+\]
+Starting with $Z(\varnothing)=1$, induct on $|S|$ to obtain
+$Z(S)\geq Z(S\setminus\{x\})/2$. Indeed the preceding ratios on smaller
+sets give $Z(S\setminus U)\leq 2^{|U|-1}Z(S\setminus\{x\})$.
+The positive product integral, normalized by the partition function,
+is separable by compactness.
+
+\subsection{Why the decay length is linear at low temperature}
+\label{sec:sep-xx}
+
+For every sufficiently large $b$ there is a nearest-neighbor qubit chain
+with $J=1$ and end spins at distance $\Theta(b)$ whose joint state has
+full trace-norm distance at least $0.4$ from every separable state. Thus even for $a=1$ a bound with
+a temperature-independent prefactor requires a decay length $\Omega(b)$.
+
+Use the XX chain with weak end bonds~\cite{xxends}. Fix $\alpha=1/100$,
+$n=\lfloor\alpha^2 b/20\rfloor$ and take $2n$ spins with
+\[
+ H=\frac14\sum_{j=1}^{2n-1}a_j(X_jX_{j+1}+Y_jY_{j+1}),\qquad
+ a_1=a_{2n-1}=w=\alpha/\sqrt n,\quad a_j=1\ \text{otherwise}.
+\]
+Here $X,Y,Z$ denote the Pauli matrices. The incident strength is at
+most one. The Jordan--Wigner operators
+$c_j=(\prod_{k<j}Z_k)(X_j+iY_j)/2$ turn $H$ into free hopping.
+In odd/even order the one-particle matrix is
+$\tfrac12\left(\begin{smallmatrix}0&M\\ M^\trans&0\end{smallmatrix}\right)$
+with $M$ lower bidiagonal, $M_{jj}=a_{2j-1}$ and $M_{j+1,j}=1$.
+Write $M=Q|M|$ with $Q$ orthogonal.
+
+The inverse $N=M^{-1}$ has entries
+$N_{ij}=(-1)^{i-j}/\prod_{k=j}^i M_{kk}$ for $i\geq j$ and zero otherwise.
+With $L=w^{-2}$, the corner dominates the Frobenius norm,
+\[
+ \norm{N-(-1)^{n-1}L e_n e_1^\trans}_2^2
+ \leq 2n/w^2+n^2=(2\alpha^2+\alpha^4)L^2 .
+\]
+Since $QN=|N|$ and $\norm{N e_1}\geq L$,
+$\av{e_1,|N|e_1}\geq L^2/\norm N$. Expanding the same matrix element
+using the corner gives
+$|Q_{1n}|\geq(1+\alpha^2)^{-1}-\sqrt{2\alpha^2+\alpha^4}>0.98$.
+
+The ground state fills the negative one-particle levels. The off-diagonal
+block of the negative spectral projection is $-Q/2$. In the $n$-particle
+sector the string in $c_1^\dagger c_{2n}$ contributes just a sign,
+since a transfer between the ends leaves $n-1$ occupied interior sites.
+Thus for a suitable sign the contraction
+$W=\pm(X_1X_{2n}+Y_1Y_{2n})/2$ has ground expectation $|Q_{1n}|$.
+Its expectation in any product state is at most $1/2$ by the Bloch ball
+bound.
+
+If $s_i$ are the singular values of $M$, the one-particle energies are $\pm s_i/2$.
+A union bound on incorrect thermal occupations, using $e^{-x}\leq x^{-2}$,
+bounds the excited weight by
+\[
+       2\sum_i e^{-bs_i/2}\leq 8b^{-2}\norm N_2^2
+       \leq 8b^{-2}(1+\alpha^2)^2 L^2<0.021 .
+\]
+This lowers the expectation of $W$ by at most $0.042$, proving the claimed
+separation by convexity and trace duality.
+
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\hypersetup{urlcolor=edgeblue}
+\bibliographystyle{unsrtnat}
+\bibliography{joint-area-laws}
+
+\end{document}

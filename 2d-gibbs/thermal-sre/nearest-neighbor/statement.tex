@@ -1,0 +1,127 @@
+\noindent{\small\sffamily\bfseries\color{sea}MATHEMATICAL PHYSICS\hfill RESEARCH DRAFT \quad 21 DECEMBER 2026}
+\par\vspace{11pt}
+\noindent{\LARGE\bfseries\color{ink}Nearest-neighbor preparation of\\[3pt]two-dimensional Gibbs states\par}
+\vspace{8pt}
+\noindent\textbf{Abstract.}
+We study whether a thermal state of a general two-dimensional spin system
+can be approximated by a classical mixture of shallow unitary circuits.
+The gates act on single spins or nearest-neighbor pairs. We give a conditional
+reduction to a finite thermal decomposition and a weighted expansion of local
+changes. At fixed inverse temperature and fixed error
+the proposed depth is $O(\log L/\log\log L)$.
+The new step uses codes on uniformly mixed sites to control
+local matrix elements on an entire space of incoming states.
+The bound separates the cost of increasing
+accuracy from the cost of compiling the first local matrices. The latter
+remains doubly exponential in a polynomial of the inverse temperature.
+
+\section{Statement}\label{sec:statement}
+Let $\Lambda=(\mathbb Z/L\mathbb Z)^2$ with one spin of dimension $q\ge2$
+per site. Write $H=\sum_Z h_Z$ with Hermitian terms of graph diameter
+at most $r_0$ and $\sup_i\sum_{Z\ni i}\op{h_Z}\le J$. Fix $q$ and $r_0$.
+Allow inhomogeneous, noncommuting terms. For $\beta\ge0$ set
+\[
+   \rho=\frac{e^{-\beta H}}{\tr e^{-\beta H}},\qquad
+   b=\beta J,\quad \Delta=1+b,\quad E=\log(2L/\eps),
+              \quad h=1+\log(2+E).
+\]
+All logarithms are natural. For $0<\eps<1/2$ let $D_\eps(\rho)$ be the least
+$D$ for which a finite probability law $(p_z)$ and circuits $U_z$ of depth
+at most $D$ satisfy
+\[
+ \td\left(\rho,\sum_z p_z U_z(|0\rangle\langle0|)^{\otimes L^2} U_z^\dagger\right)
+  \le \eps,\qquad \td(\rho,\sigma)=\tfrac12\op{\rho-\sigma}_1 .
+\]
+A layer uses disjoint one-site and nearest-neighbor two-site unitaries.
+The circuit acts on the original spins throughout. Its label and all gate
+parameters may be chosen nonuniformly. No external ancillary spins,
+measurements, postselection or final discards are allowed.
+
+\begin{theorem}[Conditional depth bound]\label{th:main}
+Assume Inputs~\ref{in:seed} and~\ref{in:series} of Section~\ref{sec:input}.
+There are constants $C,p$, independent of $\beta,J,L,\eps$, such that
+for $E\le L^2/[1+\log(2+L)]^p$,
+\begin{equation}\label{eq:result}
+       \boxed{\displaystyle
+          D_\eps(\rho)\le \exp\!\big(\exp(C\Delta^3)\big)
+                             +C\,\frac{E}{\log(2+E)}.}
+\end{equation}
+The gate width is one. Appendix~\ref{app:optimal} gives the final argument.
+\end{theorem}
+
+\status{Status.}
+The two inputs are claims of the accompanying notes and still need
+independent verification. No gap, mixing or clustering assumption is
+imposed on $H$. Classical sampling costs are unrestricted.
+
+\clearpage
+\subsection{Temperature and size}
+There are two distinct questions about~\eqref{eq:result}. Fixing $b$,
+one asks how much additional depth is needed as $L$ increases or $\eps$
+decreases. Allowing $b$ to vary, one asks for an estimate uniform even
+when $L$ is comparable to an exponential in $b$. The coefficient of the growing term in
+\eqref{eq:result} is absolute. The threshold above which it dominates
+can be very large.
+
+At fixed error and fixed $b$, the growing term is of order
+$\log L/\log\log L$ for sufficiently large $L$. The precision condition
+covers every fixed inverse power of $L$ and, eventually, every
+$E\le L^{2-\eta}$ for fixed $\eta>0$. It does not cover
+$\eps=e^{-cL^2}$. The same gates and the same maximum-over-labels
+depth convention apply in all these regimes.
+
+\begin{center}
+\begin{tabular}{@{}p{.31\linewidth}p{.61\linewidth}@{}}
+\toprule
+\textbf{Question} & \textbf{Conclusion under the stated inputs}\\
+\midrule
+Fixed temperature & Width one and $O_b(E/\log(2+E))$ depth in the stated range.\\[3pt]
+Uniform temperature & The additive cost is doubly exponential.
+Reducing it to $e^{\poly(\Delta)}$ remains open.\\[3pt]
+Fixed number of layers & The same physical scale argument gives a
+separate bound on the diameter of arbitrary block gates
+(Corollary~\ref{cor:width}).\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Hastings formulated thermal triviality in circuit terms and treated
+two-dimensional commuting interactions~\cite{Hastings}.
+At sufficiently high temperature one has a product-state
+decomposition~\cite{Bakshi}. In one dimension a bounded-block
+decomposition is available at every fixed temperature~\cite{Chain}.
+The question here concerns the full two-dimensional, noncommuting
+class, with the width of each gate kept microscopic.
+
+\subsection{Proof outline}
+Sections~\ref{sec:locality}--\ref{sec:conclusion} first give an
+independent, weaker estimate with growing term $O(E/(1+\log h))$.
+Appendices~\ref{app:coded}--\ref{app:optimal} replace the large-budget
+construction. They retain the stronger spatial decay through two
+changes of scale while keeping the gates elementary.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.63\linewidth}rr@{}}
+\toprule
+\textbf{Main argument} & \textbf{Section} & \textbf{Page}\\
+\midrule
+Thermal data and the separate geometric result & \ref{sec:input} & \pageref{sec:input}\\
+The gap and locality of the auxiliary Hamiltonian & \ref{sec:locality} & \pageref{sec:locality}\\
+A phase of a local kernel & \ref{sec:phase} & \pageref{sec:phase}\\
+Local updates on a large lattice & \ref{sec:prep} & \pageref{sec:prep}\\
+Full-lattice preparation at higher precision & \ref{sec:finite} & \pageref{sec:finite}\\
+Combining regimes and the temperature question & \ref{sec:conclusion} & \pageref{sec:conclusion}\\
+\midrule
+\textbf{Technical arguments} & & \\
+Local change of basis & \ref{app:basis} & \pageref{app:basis}\\
+Parallel execution of a selected word & \ref{app:sparse} & \pageref{app:sparse}\\
+Workspace on the original spins & \ref{app:work} & \pageref{app:work}\\
+Iterating the physical scale step & \ref{app:iteration} & \pageref{app:iteration}\\
+Coded columns on the original sites & \ref{app:coded} & \pageref{app:coded}\\
+Finite inverse blocks and exact averaging & \ref{app:compiled} & \pageref{app:compiled}\\
+The $E/\log(2+E)$ depth estimate & \ref{app:optimal} & \pageref{app:optimal}\\
+\bottomrule
+\end{tabular}
+\end{center}

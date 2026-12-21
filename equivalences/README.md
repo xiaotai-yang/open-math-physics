@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Six-page guide (PDF)](gibbs-two-tables.pdf) · [Full proofs and appendices (PDF)](gibbs-two-tables-proofs.pdf) · [Verification report (PDF)](gibbs-verification-status.pdf) · [Verification table (XLSX)](gibbs-verification-status.xlsx) · [Edit proofs and tables](../CONTRIBUTING.md#publish-research)
 
+The [CKG gap and entropy decay drafts](ckg-gap-mlsi/) investigate the remaining questions. The separation on bounded-degree graphs uses geometry outside the fixed-dimensional lattice problem. The [planar paper](../mixing-times/planar-gibbs/) presents a separate proof route in two dimensions.
+
 This collection maps out **which dynamical thermalization properties and static correlation properties of quantum Gibbs states imply one another**, and **which properties survive restricting a system to every open subcube**.
 
 > [!IMPORTANT]

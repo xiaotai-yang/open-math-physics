@@ -1,0 +1,933 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Two finite circuit estimates for the single-exponential bound}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}What the local compiler requires}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Two finite circuit estimates for a\\[4pt]single-exponential depth bound\par}
+\medskip
+\noindent
+We isolate the circuit estimates still needed to remove
+the outer exponential from the proposed nearest-neighbor
+bound. One concerns known states on finite systems.
+The other concerns a normalized map from an open port
+to the port and an interior with a copy. In both cases
+we can use a unitary block at polynomial scale and one
+sufficiently high prescribed accuracy. We remove the
+two-copy replacement of exceptional inputs, give a small
+block calculation for the orientation change, and reduce
+the cost of implementing a near-isometry to the stated
+block problem. These reductions apply to the general
+noncommuting setting. The two input estimates have
+not been proved.
+
+\section{The two tasks}
+Let $\Delta=1+\beta J$, $E=\log(2L/\eps)$ and
+$m=\exp(O(\Delta^4))$ as in the improved upper
+bound~\cite{I}, with the disk ratio of~\cite{Z}.
+A polynomial cost in $m$ is singly exponential
+in $\Delta^4$. The spin dimension and range are fixed.
+The construction concerns pure circuits on the original
+spins, with arbitrary averaging over classical labels.
+
+Use the finite positive expansions of~\cite{I}
+with the following conventions.
+\begin{enumerate}
+\item Reserve independent mixed positions as
+in~\cite{Z}. A copy of the whole inside can be
+retained for each good physical transfer. The
+arc fields are those of the selected disk
+representations. All scalar factors are kept
+in the positive weights.
+\item Keep each merged exceptional group as one
+joint source. Incorporate its internal transfers
+into the source, including any untaken incident
+corridors as specified in~\cite{I}. There is
+no replacement of this source by a product
+over its constituent plaquettes. Other individual
+plaquettes are also called sources. All source
+spaces omit the prescribed blanks for the later
+returns.
+\item For the disk and corridor positive tolerances
+use $e^{-m^{h_1}}$ and $e^{-m^{h_2}}$, respectively,
+with the fixed large powers and second separation
+from Section 4.1 of~\cite{Y}. The support of any
+source and of all actual transfers has diameter
+at most $m^d$ for a fixed $d$, with a polynomial
+number of spins. The polynomial powers may be large.
+\end{enumerate}
+
+A block at scale $\alpha$ is a unitary whose
+designated matrix element on blank work is the
+specified matrix divided by $\alpha$. For a
+rectangular map one uses a blank input to the
+additional data registers as well. The output
+work is selected to be blank. Approximation
+error is on the matrix before division by
+the scale. The block itself is a unitary
+circuit. The threshold below is deliberately
+strong on precision, and weak on classical
+complexity.
+
+\key{Input 1. Finite states.}
+There is a choice of the positive representations
+and their classical refinements such that every
+joint source density has an ensemble within trace
+error $e^{-m^p}$ whose normalized vectors have
+blocks to vector error $e^{-m^p}$ at scale
+$\poly(m)$. They use $\poly(m)$ gates and at most
+$m^w$ work spins. For known pure preparations
+use the same hypothesis on a state vector
+directly. On smaller lattices one needs a
+state ensemble at the stipulated precision
+for the ordinary finite Gibbs state itself,
+as specified separately in Section 6.
+
+\key{Input 2. Normalized columns.}
+For the same choices, let $M$ be the normalized
+inside amplitude of a good corridor or fresh
+disk, $T_{\rm phys}$ its physical transfer of
+\cite{S}, Proposition 7, and $U_\partial$ the
+unitary in its cut identity. The map
+\begin{equation}\label{eq:map}
+   A:x\longmapsto (U_\partial^\dagg T_{\rm phys}
+                             \otimes\one_{\rm copy})
+                                  (x\otimes |M\rangle)
+\end{equation}
+has a block at scale $\poly(m)$, error
+$e^{-m^p}$, with $\poly(m)$ gates and at most
+$m^w$ work spins. Here $x$ is an arbitrary
+vector of the assigned exterior port. Equation
+\eqref{eq:map} fixes the entire input subspace.
+One only needs a choice of the participating
+data, for each Hamiltonian, for which both
+inputs hold. The assertion is not imposed
+on all arbitrary matrices satisfying the raw
+size bounds of the pressure proof.
+
+The power $w$ controlling workspace is fixed
+before requesting the Gram exponent $a$ or $p$. It is enough for the
+inputs to hold at the finitely many fixed
+precisions used below, with the indicated
+choices of size powers made in order. A
+convenient sufficient formulation allows
+every fixed $p$ with polynomial circuit size
+depending on $p$. The column Gram satisfies
+$\|A^\dagg A-\one\|\le m^{-a}$ for arbitrarily
+large fixed $a$ by the estimates of~\cite{S}.
+The block existence in Input 2 is additional.
+A short description of the factors at
+exponential scale does not imply it.
+
+\begin{theorem}[Conditional reduction]\label{thm:main}
+Assume the component estimates in~\cite{I}
+and the scheduling inputs listed in Section 1
+of~\cite{L}. Under Inputs 1 and 2, the depth
+of the resulting mixture can be taken at most
+\begin{equation}\label{eq:bound}
+                     e^{C\Delta^4} E
+                    \qquad(E\le\sqrt L)
+\end{equation}
+at global trace distance $\eps$, with the
+finite-size requirement in Section 6.
+No bound on the synthesis cost of the generic
+polar extensions or of the original two-copy
+unitaries is needed.
+\end{theorem}
+
+\section{Working at one precision on a source}
+A source density need not be faithful. The
+following observation avoids requesting a
+relative error on a singular marginal.
+
+\begin{lemma}\label{lem:ensemble}
+Suppose two states $\omega,\widetilde\omega$
+on $n$ spins have trace distance $\delta$,
+and $\widetilde\omega$ has an ensemble of
+known vectors with short preparations.
+There is an exact ensemble of
+$\omega$ each of whose rays is within
+$C\delta^{1/4}$ in vector norm, with
+suitable phase, of a ray in the given
+ensemble of $\widetilde\omega$.
+\end{lemma}
+\begin{proof}
+Purify $\widetilde\omega$ using the given
+labels. Enlarge the label register by zero
+columns if needed. Uhlmann's theorem gives
+a purification of $\omega$ on the same space
+at Euclidean distance at most $\sqrt{2\delta}$.
+Let $v_i,\widetilde v_i$ be the two lists
+of subnormalized column vectors. Thus
+$\sum_i\|v_i-\widetilde v_i\|^2\le2\delta$.
+
+Discard zero true columns. Call a column
+bad if $\|v_i-\widetilde v_i\|>
+\delta^{1/4}\|v_i\|$. Their total true
+probability $b$ is at most $2\sqrt\delta$.
+Each other true unit ray is within
+$2\delta^{1/4}$ of the corresponding
+given ray. For small $\delta$ we have
+$b\le1/4$. If $b>0$ choose independently
+a good true unit ray $g$ and a bad true
+unit ray $f$ with their respective
+conditional laws. Average the two projectors
+of the \emph{unnormalized} vectors
+\[
+                 \sqrt{1-b}\,g\ \pm\ \sqrt b\, f .
+\]
+The cross terms cancel, giving the exact
+state after averaging the two choices.
+The vectors after normalization are within
+$C\sqrt b$ of $g$, uniformly even if
+the two directions nearly coincide. Give
+their squared norms to the positive weights.
+If $b=0$ use the initial good list. A fixed
+larger constant covers the trivial range of
+$\delta$. Only the given good approximations
+will have to be prepared. No circuit for
+$f$ is required.
+\end{proof}
+
+This lemma allows trace error in Input 1.
+After taking normalized rays a nearby unit
+vector differs by a unitary within the same
+order of norm error from identity, by rotating
+in their two-dimensional span. An approximation
+to the vector with a fixed clean work input
+and clean return can use that same rotation
+on the enlarged space. The support is local
+to the source and its work. In particular the
+hypothesis in~\cite{Y} will be met without
+any inverse spectrum of the source density.
+
+\section{A polynomial block for the column suffices}
+Here we specify the finite-accuracy conversion,
+including the positive part of a polar decomposition.
+On a region with at most $m^d$ sites use
+accuracy $e^{-m^p}$ with fixed exponents, making
+the input exponent larger for all accuracy
+losses. The exponents in the workspace bound
+will be specified independently of the precision.
+
+\subsection{Controlling block scales}
+We recall a finite block calculation used below.
+Sums with polynomially bounded sum of absolute
+weighted scales and products with polynomial
+scale product have short blocks. In a long
+product the same work can be reused by keeping
+a failure counter. Execute a factor only if
+the counter is zero and then increment the
+counter if the common work is nonblank. Use
+modulus larger than the number of factors.
+On the selected all-zero path this gives exactly
+the product, with no return to zero after
+failure. The controlled operations are reversible
+also off that path. The index and the counter
+cost logarithmically many sites in the list
+length. At fixed nesting depth they add
+$O(\log m)$ to the maximum work, apart from
+the explicit data registers. The preparations
+of polynomial lists of scalars can be made by
+ordinary two-level eliminations on the index.
+We use the block tools of~\cite{D}, Appendix
+on prefix estimates, with this convention.
+
+For a Hermitian block $B$ at polynomial scale
+and polynomial real time, a unitary with the
+action of $e^{\ii t B}$ to any such high
+precision on the clean input can be obtained
+with polynomial cost. Split into polynomially
+many steps with scale times duration at most
+$1/2$, use the Taylor series to polynomial
+degree and implement its constant-scale
+approximation to an isometry by the rotation
+described below. In particular the clean
+matrix element is an exact block of a finite
+approximation at scale one. The local matrix
+need only be known through its given block
+and adjoint. For nearly Hermitian approximating
+blocks symmetrize the input first.
+
+Suppose $B=B^\dagg$ has $\|B\|\le\eta$,
+where $\eta=m^{-a}$, and a block at polynomial
+scale. We can have a finite approximation
+at block scale $C\eta$ at any required
+precision. To see this implement the two
+real-time exponentials giving a unit-scale
+block approximating $\sin(B/(2\eta))$.
+Use the series
+\[
+      \arcsin x=\sum_{k\ge0}
+         \frac{\binom{2k}{k}}{4^k(2k+1)}x^{2k+1}.
+\]
+The coefficient sum is $\pi/2$ and the
+spectrum of the desired input lies in
+$[-1/2,1/2]$. The tail after a polynomial
+number of terms is sufficiently small and
+the errors on the powers telescope. Multiply
+by $2\eta$. This uses time polynomial in
+$1/\eta$, which is allowed for this step.
+In particular the unscaled bound in physical
+operator norm does not have to be the scale
+of the originally supplied block.
+
+\subsection{The positive part}
+Let the map in~\eqref{eq:map} be $A$ and put
+$B=A^\dagg A-\one$. Its spectrum obeys the
+preceding bound at the chosen power. Use the
+given block, with sufficiently accurate input,
+to approximate $B$ and then use the sine and
+arcsine construction with twice the allowance.
+The series of $\tfrac12\log(\one+B)$ now
+gives an exact block of a finite approximation
+$X$ to that logarithm at scale $C\eta$.
+Its powers have a geometrically summable
+scale since the block is small. The number
+of terms is polynomial and work can be reused.
+
+We need an invertible approximant to $e^X$
+with \emph{both} change scales close to zero.
+Use the nilpotent summands of~\cite{Z}, Lemma 2,
+on the data only. Their summed scales
+including the scalar term are at most
+$C_q m^d\eta=\xi$, taken below $1/10$.
+Use the finite alternating product in
+Section 3 of~\cite{J} for this constant
+generator. A factor from a square-zero $Y$
+is $\one+tY$ with exact inverse $\one-tY$.
+The difference proof in~\cite{J}, Lemma 2,
+gives scale $C\xi^2 h$ for two sweeps
+of maximum step $h$. Indeed the proof
+uses only the adjacent transposition
+commutators, whose scales have a factor
+$\xi^2$, and no sample-time change for
+a constant generator. Refinement is exact
+for $\one+tY$. The same argument applies
+to the scalar exponential. A paired forward
+and backward sweep therefore has an exact
+change block of scale $C\xi^2 h$ in either
+direction, by multiplying by a single
+inverse sweep of scale at most $e^\xi$.
+There are $O(k)$ pairs at order $2k$ and
+$h=O(1/k^2)$. The remaining unpaired sweep
+has a change block at scale $e^\xi-1$ by
+telescoping its factors. Telescoping these
+pairs and the last sweep gives changes of
+scale $C\xi$ in both directions, uniformly
+in $k$. Thus for every required fixed
+precision we have a finite invertible
+approximation to $(A^\dagg A)^{1/2}$ with
+both change scales at most $C m^d\eta$.
+The precision power need not be used in
+choosing the exponent of $\eta$.
+
+\subsection{The polar isometry}
+By a convergent binomial series using the
+small block for $B$, form a block for
+$A(\one+B)^{-1/2}$ at polynomial scale.
+Use an ancilla rotation to increase the
+scale to $\alpha=1/\sin(\pi/(4k+2))\ge2$
+for a polynomially bounded integer $k$.
+Alternate the reflection on the initial
+clean subspace, conjugated by the block
+unitary, with the reflection off the return
+subspace. On each singular plane the initial
+angle is $\arcsin(\sigma/\alpha)$, where
+$\sigma$ is the singular value of the
+encoded map before division by $\alpha$.
+After $k$ steps this angle is multiplied
+by $2k+1$. At $\sigma=1$ the return is
+exact. When the encoded map is within
+$\delta$ of the target isometry the final
+angle error is at most $C\delta$, since
+$k/\alpha$ is bounded and $\alpha\ge2$.
+Its polar factor differs from the target
+by at most $C\delta$ by the inverse square
+root formula. This proves an isometry
+approximation on the entire clean input
+space, including a reference, and with the
+work returned to that accuracy. The same
+procedure applies to the state blocks in
+Input 1.
+
+For later use one can choose an \emph{exact}
+unitary extension of the desired isometry
+within $O(\delta)$ of this circuit on
+the full space. Indeed the two range
+projections $P,Q$ differ by $O(\delta)$.
+The polar unitary of
+$QP+(\one-Q)(\one-P)$ maps the first range
+to the second and is $O(\delta)$ from
+identity. Correct within the second range
+by the relative unitary of its two isometries
+and extend that correction by identity.
+This choice is for the proof only. It
+imposes no synthesis requirement on the
+complement of the promised subspace.
+
+The practical work for these conversions
+is the input workspace, a polynomial in
+the sizes of the data registers and
+$O(\log m)$ address and counter bits at
+fixed nesting. In the matrix-element
+formula for a nilpotent summand one can
+borrow as many sites as the original
+support for the partial trace and its
+maximally entangled reference. Successive
+sums, products, powers and sweeps use the
+same work by the counter rule above.
+The degree of the polynomial in $m$ bounding
+the quantum work is therefore controlled by
+$d,w$, independently of the requested
+precision power. The gate count can depend
+polynomially on that power's precision
+parameter $m^p$.
+
+\section{The other fixed matrices}
+\subsection{Orientation corrections}
+We give the short-block argument for the
+small physical changes of orientation. This
+is needed in the general case since the
+growth of the ordinary boundary scale
+$e^{C\Delta s}$ cannot be charged directly
+as a polynomial in $m$. Here
+$s=\lceil e^{B\Delta}\rceil$ and
+$\log m=O(\Delta^4)$.
+
+Use the one-step identity in~\cite{D},
+Appendix I, with $U_j,V_j$ the restricted
+base gates. Write $P_j$ for the replacement
+on the left and $B_j$ for the right one,
+so that
+\[
+         V_j^\dagg A_- U_j=P_j A_- B_j .
+\]
+The ordinary term $U_j^\dagg$ is unitary.
+We need the small difference $P_j-U_j^\dagg$
+in block scale. The right gates are used
+in defining the local matrices, not applied as
+unitary gates to the final pure state.
+On a patch of a fixed number of cells the
+log scale of any of the finitely many full
+or restricted thermal propagators or inverses
+is $O(\Delta s)$, by the strength calculation
+of~\cite{Z}, Section 3.2. They have polynomial
+descriptions at any required fixed precision.
+
+The difference between a full update and
+its restriction has a block of scale
+$e^{-c s\log s}$ to that precision. For the
+generator difference use the Duhamel and
+quadrature proof in~\cite{Z}, Section 3.1,
+individually at the ordinary crossing anchors,
+with either rapid kernel. The fixed imaginary
+shift of $1/2$ changes only the total variation
+and tail constants. For a difference of
+propagators use Duhamel in the restoration
+parameter. It inserts this generator difference
+once between a full and a restricted propagator.
+Their block cost is absorbed by taking $B$
+large. For the remaining parameter integral
+use a polynomial number of quadrature nodes
+on each affine interval, with weights of
+bounded total variation, by the same analytic
+estimate as in~\cite{J}. In detail on a complex
+neighborhood of inverse-polynomial thickness
+the generator norm is polynomial on the
+patch by the rapid kernel bound. Thus
+propagators and inverses have at most
+exponential of polynomial norms there.
+Taylor approximation on a polynomial
+number of shorter intervals and moment
+matching give the required $e^{-m^{p'}}$
+precision. The sum over the nonempty
+intervals on this patch and the extra
+factor for crossing strength are polynomial
+in $s$. Inverse differences use the inverse
+identity. This argument does not use a
+product expansion relative to every cell.
+
+To check the subsequent algebra write the
+two patch prefixes as
+\[
+ A_\pm=V_\pm^\dagg S U_\pm
+          =F_\pm^\dagg e^{-H_\pm/2} Z_\pm^\dagg ,
+ \quad F_\pm=V_{\pm,\rm ex}^{-1} V_\pm,\qquad
+      Z_\pm=U_\pm^\dagg U_{\pm,\rm ex}.
+\]
+The changes from identity in $F_\pm,Z_\pm$
+and in their inverses have the small scale
+just proved. The patch left factor is
+$P_{\rm patch}=F_+^\dagg U_*^\dagg F_-^{-\dagg}$
+where $U_*$ is the full one-step unitary.
+It differs from $U_j^\dagg$ at the same
+small scale by a finite telescope. The
+actual step takes
+$V_+^{-\dagg} P_{\rm patch} V_-^\dagg$,
+uses normalized partial trace to retain a
+fixed set of cells, and reverses the change
+of coordinates. With $U_j^\dagg$ in place of
+$P_{\rm patch}$ the middle operator is already
+on the retained cells by cancellation.
+Consequently the difference from $U_j^\dagg$
+can be evaluated throughout by applying the
+same linear operations to the small difference.
+The partial trace uses the maximally entangled
+pair construction of~\cite{Z}. All the other
+block scales cost at most $e^{C\Delta s}$
+for this one-step calculation. This proves
+the small scale of $P_j-U_j^\dagg$.
+Moving the correction to the output also
+uses just a fixed number of local cones,
+including at the change of orientation near
+the selected interior regions of~\cite{Z}.
+
+For an output change $\one+X$ known through
+such a small block, use the logarithm series
+and the nilpotent construction of Section 3.2
+to obtain an invertible approximation with
+both change blocks at scale $e^{-c' s\log s}$.
+The power in the fixed approximation error
+can be as large as needed. No auxiliary large
+unitary synthesis remains for these steps.
+Ordinary boundary rotations bordering a
+temporary disk are direct real-time unitaries
+of~\cite{J} in the ordinary region. At every
+good physical transfer the rotation at its
+own boundary can be included in~\eqref{eq:map},
+with later tiny changes moved after it by
+the same unitary conjugation. This is why
+no separate claim on fast simulation of an
+arbitrary angular field is needed.
+
+\subsection{Direct initialization of the joint groups}
+In the previous construction a group was
+temporarily replaced by separate input vectors
+and later restored using a relative comparison
+with two copies. We can dispense with that
+step. Use a single product component for each
+entire joint source, with a projection onto
+its chosen initial vector, including its own
+prescribed subspaces. Their supports are disjoint
+and their diameters are bounded by $m^d$.
+This does allow more links incident on one
+source. Choose the Gram exponent $a$ in the
+column estimate \emph{after} the diameter
+bound has been fixed. A joint source meets
+at most a fixed polynomial in $m$ of the
+disjoint links, and their positive parts
+have both change scales at most $C m^d m^{-a}$,
+with $d$ enlarged by a fixed amount for the
+port sizes. The product of near-unit scales
+on all those incidences is bounded by two
+when $a$ is sufficiently large. The same
+applies to every subset of a given weak
+layer. Thus the two-copy restoration
+unitary and its small accompanying factor
+are absent. This uses the stronger accuracy
+of the actual physical column. The first
+disk \emph{order} estimate need not pay for
+the large source size.
+
+\section{Assembling the approximating rays}
+The ordering of the local accuracies is
+important. We first give the construction on a
+sufficiently large lattice.
+\begin{enumerate}
+\item Begin with the exact positive representation
+of~\cite{I} using the slot modification of~\cite{Z}.
+Keep joint sources as just explained. In a first
+use of~\cite{Y} remove the arbitrarily small good
+output tolerances of the two positive expansions.
+This is the argument in Section 4.1 of that note.
+Those output changes occur after the large
+source and the corresponding physical transfer.
+Their subsequent cones, including slot operations
+on neighboring plaquettes, involve a bounded
+number of mesh squares. The required log condition
+powers in those cones do not depend on $h_1,h_2$.
+In this first repair all other operations can
+be taken ideal. Keep its new weak gates at the
+end as explicit blocks, using~\cite{J}.
+This fixes the maximum group size exponent.
+\item For each selected positive source use
+Lemma~\ref{lem:ensemble} and Input 1, refined
+before the other maps act. The vectors on the
+ideal side form the \emph{exact} desired density,
+so new weights may be chosen before using the
+later linear operations. In particular all
+identities of unnormalized positive sums are
+preserved. Use the approximate vector
+circuits with returned work on the other side.
+Use the approximate column implementations
+of Section 3 at the good transfers. Each such
+step consists of a positive part with exact
+small forward and inverse change blocks,
+and a unitary extension applied on the
+corresponding blank subspace. The latter is
+approximated physically by the given block
+procedure. On the ideal side the extension
+can be chosen as in Section 3.3. Include
+the weak approximations and ordinary unitaries
+of Section 4 and the center returns of~\cite{Z}.
+\item Temporary clean work for an actual
+unitary implementation may be supplied by
+a separate collection of reserved sites.
+Their count per plaquette is a positive
+polynomial fraction of the volume, as in
+\cite{Z}. If a larger region is needed,
+use a square of polynomial side in $m$,
+with the exponent fixed by the source sizes
+and $w$. A bounded number of stages of
+disjoint supporting boxes suffices as follows.
+Group simultaneously required operations
+of one original disjoint layer by a mesh
+larger than their supports and large enough
+for a common work supply for one operation.
+Color fixed enlargements of the new boxes
+by a bounded number of colors and serialize
+the assigned operations within each box.
+The same work can be used after each ideal
+return. The ideal total operation on the
+box is a unitary on the whole enlarged
+system, and the total error on that unitary
+is at most a polynomial count times the
+individual error, by the extensions already
+chosen. Ideal operations on the clean input
+do not mix the work with their outputs.
+Unneeded work slots can be made uniform by
+independent letters or the same product
+average at the end. Do this before the
+final grouped center rotations. All slots
+used as records of a physical transfer are
+kept separate from the temporary work.
+\item In a second application of~\cite{Y},
+use the local error lists from these
+approximations. At this point the large
+support diameter, the workspace diameter
+and the counts per layer are already
+specified. Make the precision exponent
+larger than all resulting fixed powers.
+The transport of one local discrepancy to
+the output is through a bounded number of
+the enlarged box layers. Each gate there
+has at most polynomial log condition number,
+independently of precision. For a
+unitary approximation it is zero.
+One may treat the source preparation as
+a unitary on each source and work region,
+the other product components being the
+prescribed blanks. The ability to rotate
+one known ray into a nearby one suffices
+for the ideal extension at this first step.
+By multiplying the single changes in their
+hybrid order we get exactly the local lists
+of the hypothesis of~\cite{Y}. Its new
+weak blocks correct the entire ensemble,
+with no factor of the lattice area.
+\end{enumerate}
+Both repairs use the \emph{same} original
+starting density $V_s^\dagg S_{\rm cells}^2 V_s$
+after normalization. The second one therefore
+does not assume that the representation
+produced by the first one is a thermal
+state with new local fields.
+
+\section{Depth and the finite-lattice condition}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For clarity, the input space power $w$ is fixed
+before choosing the Gram and precision exponents.
+Determine the fixed support powers in the first
+repair, then the enlarged group and temporary
+work sizes. These determine a fixed polynomial
+bound on every row radius and on the number of
+encounters per row. The rows impose product-word
+constraints before the initial source unitaries,
+or one joint vector constraint per source
+before the first positive layer. In the latter
+description the constraints on the promised
+blank sites are also included. Choose the
+Gram accuracy exponent $a$ to make the sum
+of all first positive changes meeting any
+one row, times the number of other rows in
+its enlarged support, smaller than $1/100$.
+The bounds are independent of the accuracy
+of numerical implementations. Indeed $a$
+affects the gate count of the small-scale
+amplitude multiplication, but it need not
+increase the power of the data or work area.
+Take the accuracy powers for the second
+repair last. The scale exponents for the
+later weak gates can be made arbitrarily
+large, and their physical supports are
+fixed by the original thermal cone.
+
+We now have the positive resolution used by
+the final argument of~\cite{T}, Section 6,
+with only polynomial elementary costs in
+$m$. In detail, a similarity of one row
+by the unitary layers preserves its norm,
+and the changes of each weak layer contribute
+at most the sum of its local change bounds
+on the row up to fixed constants. The sum
+of its neighboring commutator bounds obeys
+the preceding smallness requirement, as in
+Section 6 of~\cite{I}. This holds for every
+subset. The product of scales in a block
+for a row and for its adjoint is bounded
+by an absolute constant. The initial sweep
+can use the blocks directly, including
+controlled use with one enable bit, and
+the weak layer updates can use their
+given forward and inverse blocks. There
+is no need to synthesize a unitary on all
+sites in a polynomial-radius ball by
+elimination. Every initial unitary already
+has a polynomial-size description on
+the actual spins. The disjoint initial
+operations in a work box can be compiled
+as one unitary list, with only polynomial
+depth in $m$. For a preliminary inversion
+of a unitary frame in the marker calculation
+one can reverse that same list, including
+any work sites it used.
+
+The same gap, increasing-length estimates and
+physical work supply of~\cite{T} now apply
+since $m^C e^{-c s\log s}\ll1$ at every
+required fixed power $C$. The powers for
+the initial circuit depth overhead and for
+the \emph{later} temporary work multiplicity
+can depend on the finite precision chosen
+above, without changing the support used
+in either repair. For $L\ge m^{C_*}E$,
+with a sufficiently large fixed power,
+the elementary schedules then cost
+$\poly(m)E$, including the smaller logarithmic
+budget case of~\cite{T}, Section 6.4.
+There is no outer synthesis exponent.
+
+For the remaining $L<m^{C_*}E$ with
+$E\le\sqrt L$ we have $L<m^{2C_*}$.
+The additional small-lattice input is simply
+that the actual Gibbs state on these finite
+squares has an ensemble on the original
+spins at trace distance at most
+$\exp[-C_q(1+\beta J)L^2]$ and elementary
+depth $\poly(m)$, with no external ancillary
+system. The finite-state repair~\cite{F},
+Corollary 3, even gives exact preparation
+from this. It would suffice just to give
+these states at their requested errors.
+No such finite-state input is required
+for the large-size implication. Combining
+the two regimes gives~\eqref{eq:bound}.
+\end{proof}
+
+\section{A weaker version using the actual input}
+The preceding statement asks for the column on
+a full input space. There is a useful reduction
+in the number of directions that must actually
+be approximated. It does not require a lower
+bound on the spectrum of the incoming port
+density.
+
+\begin{lemma}\label{lem:weighted}
+Consider a prescribed pure branch, written as a
+product of a fixed number of layers of disjoint
+invertible gates on a product of known states on
+disjoint regions. The number of sites in each
+region and each gate diameter are polynomial
+in $m$, with bounded support diameters for the
+regions in the same units. The log condition
+costs are polynomial in $m$. Suppose two lists
+$F_j,\widetilde F_j$ have these properties with
+the same enlarged supports, and for each $j$
+\begin{equation}\label{eq:actual}
+  \frac{\|(\widetilde F_j-F_j)v_{<j}\|}{\|v_{<j}\|}
+                      \le e^{-m^p},\qquad
+ v_{<j}=F_{j-1}\cdots F_1 v_0 ,
+\end{equation}
+where $v_0$ is the product input. One can scale
+all gates to uniformly bounded norms and inverse
+norms up to an exponential of a fixed polynomial,
+and use that convention in~\eqref{eq:actual}.
+Then the final approximate vector is a product
+of local changes applied to the true vector as
+in~\cite{Y}, with per-change errors at most
+$e^{-m^p+\poly(m)}$ and polynomial incidence.
+The exponent in the extra polynomial depends on
+the support and condition powers only. The
+choice of the approximants can depend on the
+whole classical label.
+\end{lemma}
+
+\begin{proof}
+Replace the gates from last to first. Within
+a disjoint layer use any fixed order. Put
+$P=F_{j-1}\cdots F_1$,
+$D=P^{-1}(\widetilde F_j-F_j)P$.
+Its support lies in the backward cone of
+the gate. Enlarge that cone to the union
+$B$ of input components it meets. Let
+$v_0=v_B\otimes v_{B^c}$ with unit factors.
+All gates hit going forward from $B$ in
+$P$ can be put at the output side, writing
+\[
+            P=P_c(\one_B\otimes P_r).
+\]
+Only disjoint gates are commuted. Since the
+depth in these units is bounded,
+$\log\kappa(P_c)\le\poly(m)$.
+The numerator in~\eqref{eq:actual} is
+$\|P_c(D v_B\otimes P_r v_{B^c})\|$.
+The denominator is at most
+$\|P_c\|\|P_r v_{B^c}\|$. Therefore
+\[
+                  \|D v_B\|\le\kappa(P_c)e^{-m^p}.
+\]
+Use $D_0=(D v_B)\langle v_B|$ on $B$
+instead of $D$. This replacement is exact
+on the input. In the output frame for the
+current hybrid, localize the change
+$\one+F_j^{-1}(\widetilde F_j-F_j)$ first.
+Equivalently its pullback is
+$\one+(P^{-1}F_j^{-1}P)D$, where the
+additional conjugated inverse has norm at
+most $\exp(\poly(m))$ by cancellation in
+the backward cone. Replace $D$ by $D_0$
+there. Transport this new near-identity
+factor by the whole current hybrid to the
+output. All propagations use boundedly
+many layers of the prescribed local gates.
+The earlier input is still the true one,
+and the later gates already include the
+chosen approximants. Thus each change
+is exact on its required vector, with the
+stated local bounds. The polynomial incidence
+follows by counting the possible starting
+locations within the resulting polynomial
+radius. Multiplying in hybrid order proves
+the lemma.
+\end{proof}
+
+For the application, combine the positive
+part and unitary of a single return on its
+data before testing~\eqref{eq:actual}.
+For a clean input on the interior, that
+quantity uses only
+\[
+        \tr\big[(\widetilde A-A)^\dagg
+                  (\widetilde A-A)\rho_{\rm in}\big]
+\]
+under a square root, with $\rho_{\rm in}$
+the normalized port marginal. If implementing
+a layer in larger work boxes, use disjoint
+box operations and the analogous expression
+for each such operation. Require the same
+norm, block and inverse bounds of the
+approximating operations used in the proof
+of Theorem~\ref{thm:main}. In particular the
+approximating columns must have a uniformly
+well-controlled Gram on their allowed input
+space, but the target action may be matched
+only in the displayed weighted norm. Then
+the final local correction works as before.
+The test can also be evaluated just on a
+finite cone with the other gates deleted.
+Indeed in the proof above the quantity
+$\|D v_B\|$ is determined by that cone.
+Controlling it suffices directly. This
+does not give a uniform guarantee from
+a small \emph{average over the whole set
+of branch labels}.
+
+\section{The open tasks}
+The joint source can include arbitrary fields
+on long portions of an inner boundary and
+positive products prescribed by a separation
+argument. In Input 1 we need some compatible
+choice whose sources are efficiently preparable.
+It would be incorrect to use the small number
+of terms in the physical Hamiltonian as a
+size bound for the description of all these
+new matrices. Even on a smaller square without
+any such fields the uniform finite Gibbs
+preparation is a genuine question.
+
+For Input 2, the Gram estimate limits the norm
+of the \emph{answer}. The known expression for
+the column passes through products of nonunitary
+matrices and uses normalization by an operator
+on a whole strip. Multiplying the scales of
+the available individual blocks may still cost
+$\exp(\poly(m))$. Obtaining a polynomial-scale
+block of the normalized map, or another
+preparation avoiding it, is essential.
+The two tasks are sufficient targets for
+the improved dependence, not established
+properties of general Hamiltonians.
+
+\clearpage
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{I} Companion manuscript, \emph{Reducing the temperature
+prefactors for two-dimensional Gibbs states} (2026).
+\bibitem{Z} Companion manuscript, \emph{An efficient physical
+replacement for erasing temporary disks} (2026).
+\bibitem{Y} Companion manuscript, \emph{Exact correction of
+local errors in a thermal ensemble} (2026).
+\bibitem{S} Companion manuscript, \emph{Thermal comparison across
+separated boundary terms} (2026).
+\bibitem{L} Companion manuscript, \emph{Temperature accounting
+for the logarithmic-depth argument}, Section 1 (2026).
+\bibitem{D} Project manuscript, \emph{Nearest-neighbor
+circuits for Gibbs states in two dimensions} (2026).
+\bibitem{J} Companion manuscript, \emph{An invertible approximation
+with exact blocks in both directions} (2026).
+\bibitem{T} Companion manuscript, \emph{An explicit temperature
+prefactor for the logarithmic-depth construction}, Section 6 (2026).
+\bibitem{F} Companion manuscript, \emph{Exact ensemble repair
+on the original spins} (2026).
+\end{thebibliography}
+\end{document}

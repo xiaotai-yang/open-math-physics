@@ -1,0 +1,701 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={An exponential obstruction on the nearest-neighbor qubit square}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Qubits and nearest-neighbor bonds}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}An exponential obstruction on the\\[4pt]nearest-neighbor qubit square\par}
+\medskip
+\noindent
+We test a proposed temperature bound for \emph{all}
+two-dimensional noncommuting Hamiltonians in a restrictive
+part of that class. One qubit per site and only
+nearest-neighbor pair terms suffice to exclude
+$\exp(O(\sqrt{\beta J}))\log(L/\eps)$.
+We use the anisotropic model of Kitaev~\cite{K},
+including the toric-code mechanism of~\cite{K,SDV,KSV}.
+The point requiring care here is a lower bound on the
+energy of \emph{every} pattern of defects, with the
+temperature and the size free to vary independently.
+We sum the closed walks and control the error of the
+change of observables. Neither ground-state dominance
+nor a truncation at fourth order is assumed.
+
+\section{Claim}
+Use the ordinary periodic $L\times L$ square with $L$
+even, $L$ sufficiently large. Use $b=\beta J$ and
+$E=\log(2L/\eps)$, where
+$\sup_x\sum_{Z\ni x}\|h_Z\|\le J$.
+Let $D_\eps$ be the least maximum depth over convex
+combinations of pure circuit outputs that approximate
+the normalized Gibbs state in trace distance
+$\tfrac12\|\cdot\|_1\le\eps$. Each branch starts
+in a product and has disjoint one-qubit or
+nearest-neighbor two-qubit unitaries in a layer.
+All classical choices are unrestricted.
+\begin{theorem}\label{thm:q}
+There is a single choice of nearest-neighbor
+noncommuting interactions, independent of $b,L$, with
+one qubit per site, such that for all sufficiently
+large $b,L$ and $0<\eps\le 1/8$,
+\begin{equation}\label{eq:result}
+                  D_\eps\ge c\min\{L,\exp(b/35000)\}.
+\end{equation}
+The constant $c>0$ is absolute. The numerical exponent
+is only a convenient explicit value. For every fixed
+$\eps<1$ the same conclusion holds with a constant
+$c_\eps$. A version on an open square and on all
+sufficiently large integer sides follows in Section 7.
+\end{theorem}
+
+Taking $L$ to be the nearest even integer to $e^{b/35000}$
+shows that any uniform upper bound $F(b)E^p$ with $p$
+fixed requires
+\[
+               \log F(b)\ge b/35000-p\log(1+b)-C_p
+\]
+at any fixed small error. This excludes every subexponential
+temperature prefactor. A bound with an unquantified onset
+$L_0(b)$, or with a separate large additive term in $b$,
+has different quantifiers. No lower bound on the limiting
+ratio $D_\eps/\log L$ at a \emph{fixed} $b$ follows here.
+
+\section{The Hamiltonian and its signs}
+Label cells by $r=(u,v)$ with periods
+$(L/2,L/2),(L/2,-L/2)$, and write $x=(1,0),y=(0,1)$
+for the two cell directions. There are $N=L^2/2$ cells.
+The physical sites of cell $r$ are
+\[
+                A_r=(-u-v,u-v),\qquad B_r=A_r+(1,0)
+                     \pmod L .
+\]
+Thus $A$ sites have even coordinate sum, $B$ sites
+odd. Define $D_r=Z_{A_r}Z_{B_r}$ and
+\[
+       X_r^{\rm bond}=X_{A_r}X_{B_{r+x}},\qquad
+       Y_r^{\rm bond}=Y_{A_r}Y_{B_{r+y}}.
+\]
+The first bond is vertical upward, the second downward.
+Put $\lambda=1/5$ and
+\begin{equation}\label{eq:H}
+ H=-\frac{J}{1+2\lambda}
+        \sum_r(D_r+\lambda X_r^{\rm bond}
+                          +\lambda Y_r^{\rm bond}).
+\end{equation}
+Every site has three incident bonds, of total norm $J$.
+Incident bonds anticommute and disjoint bonds commute.
+The Hamiltonian uses a subset of the square edges.
+Preparation gates are allowed on \emph{all} square edges.
+
+\begin{center}
+\begin{tikzpicture}[x=.87cm,y=.83cm,font=\small]
+ \foreach \i in {0,...,5}{
+   \foreach \j in {0,...,3}{
+     \pgfmathtruncatemacro{\p}{mod(\i+\j,2)}
+     \ifnum\p=0
+       \ifnum\i<5\draw[ink,line width=1.5pt] (\i,\j)--(\i+1,\j);\fi
+       \ifnum\j<3\draw[teal,line width=1.2pt] (\i,\j)--(\i,\j+1);\fi
+       \ifnum\j>0\draw[orange!85!black,line width=1.2pt] (\i,\j)--(\i,\j-1);\fi
+     \fi
+   }}
+ \foreach \i in {0,...,5}{
+   \foreach \j in {0,...,3}{
+     \pgfmathtruncatemacro{\p}{mod(\i+\j,2)}
+     \ifnum\p=0\fill[ink] (\i,\j) circle(2.5pt);
+     \else\filldraw[draw=ink,fill=white,line width=.7pt] (\i,\j) circle(2.4pt);\fi
+   }}
+ \draw[ink,line width=1.5pt](6.4,2.85)--(7.4,2.85) node[right,ink] {$ZZ$ dimer};
+ \draw[teal,line width=1.2pt](6.4,2.0)--(7.4,2.0) node[right,ink] {$XX$ bond};
+ \draw[orange!85!black,line width=1.2pt](6.4,1.15)--(7.4,1.15) node[right,ink] {$YY$ bond};
+ \fill[ink](6.55,.25)circle(2.5pt) node[right] {$A$};
+ \filldraw[draw=ink,fill=white](8.3,.25)circle(2.4pt) node[right] {$B$};
+\end{tikzpicture}\par\smallskip
+\begin{minipage}{.93\linewidth}\small
+Figure 1. The physical geometry in a local chart. A
+horizontal pair is one dimer. Each elementary square
+in the coordinates of the dimers gives a six-bond loop.
+\end{minipage}
+\end{center}
+
+\subsection{A faithful test of operator identities}
+We recall the sign argument of~\cite{previous}.
+Use the abstract algebra with one Hermitian involution
+per bond and just the stated commutations and
+anticommutations. For independent formal signs $u_e$
+on all bonds take $2N$ Majorana operators $a_i,d_i$
+with anticommutator twice the identity for equal
+indices and zero for different generators. Map a bond
+from $A_i$ to $B_j$ to $\ii u_e a_i d_j$.
+The direct sum over signs is faithful on the abstract
+algebra. Indeed the ordered square-free words span.
+Their images have distinct sign characters multiplying
+fixed nonzero Majorana monomials, hence are linearly
+independent. This also transfers norm bounds and
+positive inequalities to the spin system. The direct
+sum is a finite matrix star algebra, so all positive
+elements have square roots there, and evaluation
+on the spins is a star homomorphism. No multiplicity
+of any sign sector in the spin representation has
+been assumed.
+
+Put $d'_i=u_{i,0}d_i$ with $u_{i,0}$ the dimer sign.
+For a weak bond from $i$ to $j$ put $v_{ij}=u_e u_{j,0}$,
+using the same sign in the reverse direction
+for walks of cells. Write $T_{ij}=v_{ij}$ for
+$j=i+x,i+y$ and zero otherwise. In these coordinates
+the image of $(1+2\lambda)H/J$ is
+\[
+            -\ii a^{\mathsf T}M d',\qquad
+                      M=\one+\lambda T,\quad \|T\|\le 2.
+\]
+Products of $v$ along closed walks have spin
+representatives in the center of the bond algebra.
+For example a step $i$ to $j=i+x$ or $i+y$
+is the weak bond times the dimer at $j$, represented
+by $v_{ij}a_i a_j$. In the reverse direction reverse
+the order of the two bonds. Multiplying along a walk
+cancels intermediate Majoranas. Thus an open walk
+with distinct endpoints has image $v_{\rm walk}a_i a_j$,
+and a closed walk has image $v_{\rm walk}\one$.
+In particular each word has norm one.
+
+Let $F_r$ be the product of the four signs around
+the cell square $r,r+x,r+x+y,r+y$.
+The same letter denotes its spin representative.
+Multiplying the six bonds left after canceling
+two successive copies of a dimer gives
+\begin{equation}\label{eq:plaquette}
+        F_r= Z_{A_r}
+       (X_{A_{r+x}}Y_{B_{r+x}})\, Z_{B_{r+x+y}}\,
+                       (Y_{A_{r+y}}X_{B_{r+y}}).
+\end{equation}
+In particular the $F_r$ and $D_i$ are commuting
+Hermitian tests.
+
+\section{Removing the mixing of particles and holes}
+In the sign representation take the real polar decomposition
+\[
+ P(t)=\big[(\one+tT)^{\mathsf T}(\one+tT)\big]^{1/2},
+ \qquad O(t)=(\one+tT)P(t)^{-1},\qquad 0\le t\le\lambda .
+\]
+The inverse exists since $2\lambda<1$.
+There is one spin unitary $U$ acting in every sign
+representation by the transformation
+$a\mapsto O(\lambda)a$, $d'\mapsto d'$.
+Specifically set $B(t)=O'(t)O(t)^{\mathsf T}$, which is
+antisymmetric. Lift
+\[
+             G(t)=-\tfrac14\sum_{i\ne j} B(t)_{ij} a_i a_j
+\]
+to spin operators by the open walks described above.
+Take $U'=U G$ starting from identity and evaluate at
+$\lambda$. The commutator with $a$ is $B(t)a$ and
+that with $d'$ is zero. Hence $U a U^\dagg=O(\lambda)a$
+in each representation by the differential equation.
+Every lifted open word is anti-Hermitian with a real
+coefficient, so the spin evolution is unitary.
+
+For explicit locality, use the power series in
+$C(t)=t(T+T^{\mathsf T})+t^2 T^{\mathsf T}T$
+for $P(t)$ and $P(t)^{-1}$. Each coefficient is a sum
+of paths with the signs above. Counting absolute weights
+at each starting site, $C(t)$ has majorant $4t+4t^2$.
+At $t=1/5$ this is $24/25<1$. A slightly larger value
+still gives a convergent scalar series. This proves
+absolute convergence including for the derivative
+and products. In $B(t)$ use the off-diagonal entries
+only, since the diagonal vanishes. Each path of
+length $k$ uses at most $2k$ bonds and has diameter
+at most $2k$. The total absolute weights per starting
+site have an exponential moment in $k$, uniformly
+in lattice size and $t$. For the sum through any
+one site there is only a further polynomial cost
+in $k$, by counting possible starting sites.
+In particular the spin terms $G_Z(t)$ obey
+\begin{equation}\label{eq:lr}
+       \sup_{t,z}\sum_{Z\ni z}|Z|\|G_Z(t)\|
+                                e^{c\diam Z}\le C .
+\end{equation}
+
+Put $P=P(\lambda)$ and let $S$ be the central
+spin operator represented by $\tr P$ times the
+identity, given by its convergent closed walks.
+Then
+\begin{equation}\label{eq:forms}
+  (1-2\lambda)\sum_i(\one-D_i)
+  \preceq\ \frac{1+2\lambda}{J} U H U^\dagg+S\
+  \preceq (1+2\lambda)\sum_i(\one-D_i).
+\end{equation}
+Indeed the transformed quadratic form is
+$-\ii a^{\mathsf T}P d'$. For
+$c_i=(a_i-\ii d'_i)/2$ we have
+$\ii a_i d'_i=\one-2c_i^\dagg c_i$.
+Symmetry of $P$ gives
+$-\ii a^{\mathsf T}P d'=-\tr P+2\sum P_{ij}c_i^\dagg c_j$.
+Now use $(1-2\lambda)\one\preceq P\preceq(1+2\lambda)\one$
+and transfer the inequalities to the spins.
+
+\section{A uniform cost for every pattern of fluxes}
+Let $S_0$ be the scalar value of $S$ when every
+$v_{ij}=1$. We show
+\begin{equation}\label{eq:flux}
+  S_0\one-S \succeq \frac{\lambda^4}{40}
+                    \sum_r(\one-F_r)-C N e^{-cL}\one .
+\end{equation}
+On the all-positive flux subspace
+$\|S-S_0\one\|\le C N e^{-cL}$, taking the norm
+of the restriction. In particular we will not have to
+assume that the noncontractible signs minimize the
+energy in any specified physical sector.
+
+\subsection{The coefficient of a closed walk}
+A path is a sequence of steps $\pm x,\pm y$.
+Call a step positive if it is $x$ or $y$.
+Use the series for
+\[
+     \tr P=\sum_{j\ge0}\binom{1/2}{j}
+             \tr[\lambda(T+T^{\mathsf T})
+                           +\lambda^2T^{\mathsf T}T]^j .
+\]
+For an ordered closed word of length $d$ there are
+$s$ positions of the adjacent pair negative, positive
+in its linear order. Each can independently be
+realized by the quadratic factor $T^{\mathsf T}T$,
+as the pairs do not overlap. The coefficient of the
+word, apart from $\lambda^d$ and its signs, is
+\[
+          \sum_{h=0}^s\binom{s}{h}\binom{1/2}{d-h}
+                             =\binom{s+1/2}{d}.
+\]
+Let $t$ count the negative-to-positive transitions
+in cyclic order. Averaging the root of the closed
+word over its $d$ steps is allowed because we sum
+over all starting points and words, and its sign
+product is invariant. Exactly $t$ cuts lose a transition.
+The averaged coefficient is
+\begin{equation}\label{eq:coefficient}
+       (1-t/d)\binom{t+1/2}{d}
+        +(t/d)\binom{t-1/2}{d}
+             =\frac1{2d}\binom{t-1/2}{d-1}.
+\end{equation}
+This averaging holds also for periodic words by
+counting the root choices with multiplicity.
+
+All words of length $d\ge L/2$ together have
+absolute weight at most $C N e^{-cL}$ by the
+power-series majorant. Shorter closed words lift
+to closed planar walks because a nonzero period
+has coordinate sum of absolute values at least $L$.
+Write $d=2n$ for their length. For $n>0$ we have
+$1\le t\le n$. The sign in~\eqref{eq:coefficient}
+is positive for odd $t$, negative for even $t$.
+Backtracks have trivial flux. At $d=4$ each
+elementary square occurs with eight rooted
+orientations with $t=1$, each of coefficient
+$1/128$. The contribution to $S_0\one-S$ is
+therefore $\lambda^4\sum_r(\one-F_r)/16$.
+
+\subsection{Controlling all higher orders}
+For any planar closed walk the sign is the product
+of $F_r$ on a set of faces in its bounding rectangle.
+For example reduce the walk modulo two on edges and
+fill the resulting cycles modulo two with elementary
+squares. There are at most $\lfloor n^2/4\rfloor$
+such faces since the two spans sum to at most $n$.
+For commuting signs $f_i$,
+$1-\prod f_i\le\sum(1-f_i)$.
+After summing all translations of a given word the
+loss from this inequality is thus at most its
+rectangle area times $\sum_r(1-F_r)$.
+Only negative coefficients can lower the desired
+positive difference.
+
+For $n=3$ the negative coefficients have $t=2$.
+There are twelve possible cyclic sign patterns
+with distinguished starting position, since
+two runs of each sign split three positive and
+three negative steps into two positive parts each,
+and one has six choices of initial position
+with two choices of the marked positive run.
+For each such pattern there are
+$\sum_{h=0}^3\binom3h^2=20$ choices of axes closing
+the walk. The absolute coefficient is $1/1024$.
+The area is at most two. This costs at most
+$(15/32)\lambda^6$ per unit of total flux deficit.
+
+For $n\ge4$ and even $t\ge2$ the absolute coefficient
+is at most $|\binom{3/2}{2n-1}|/(4n)$.
+Indeed in increasing $t$ by one the absolute
+binomial ratio is $(t+1/2)/(2n-3/2-t)\le1$
+up to $t=n-1$. The total number of planar closed
+words of length $2n$ is $\binom{2n}n^2$, by
+choosing the positive steps and then matching axes.
+We can therefore bound the loss at degree $2n$ by
+$A_n\lambda^{2n}$ per unit, with
+\[
+     A_n=\frac{n}{16}\binom{2n}{n}^2
+                    \left|\binom{3/2}{2n-1}\right|.
+\]
+We have $A_4=11025/2048$, $A_5=2837835/65536$,
+and $A_{n+1}/A_n\le16$. Indeed the squared central
+binomial ratio times $(n+1)/n$ equals
+$4(2n+1)^2/(n(n+1))$. The remaining ratio is
+$(2n-5/2)(2n-3/2)/(2n(2n+1))$, giving the bound
+by multiplication. At $\lambda=1/5$,
+\[
+   \frac1{16}-\frac{15}{32}\lambda^2
+       -A_4\lambda^4-\frac{A_5\lambda^6}{1-16\lambda^2}
+        >\frac1{40}.
+\]
+This proves~\eqref{eq:flux} in every sign representation.
+Every short word has sign one on the all-positive
+flux space, proving the second assertion there too.
+
+\section{Entropy and decoding}
+Use $Z^e_i=Z_{A_i}$, $X^e_i=X_{A_i}X_{B_i}$ and
+$Y^e_i=\ii X^e_i Z^e_i$ on the encoded dimer qubit,
+with spare $Z$ equal to $D_i$. These are realized
+by a controlled bit addition from $A_i$ to $B_i$.
+Equation~\eqref{eq:plaquette} becomes
+\[
+        F_r=D_{r+x}D_{r+x+y}\,
+                Z^e_r Y^e_{r+x}Y^e_{r+y}Z^e_{r+x+y}.
+\]
+At cells with $u+v$ even, rotate $Z^e$ to $X$
+and $Y^e$ to $Z$. At odd cells rotate $Y^e$
+to $X$ and $Z^e$ to $Z$. These rotations exist
+by orthogonality of the two axes. The plaquette
+apart from the two spare signs becomes the product
+of four $X$ at even starting cells and four $Z$
+at odd starting cells. Call the controlled bit
+additions and rotations together $C_{\rm dec}$.
+
+The $X$ squares are vertices of a graph, two diagonal
+neighbors sharing a spin which represents their edge.
+The $Z$ squares are its faces. These are the ordinary
+stars and plaquettes of a toric code. The graph is
+a square torus of side $L/2$, using changes $(1,1)$
+and $(1,-1)$ in cell coordinates. Its graph and dual
+are connected. A product of stars is identity only
+for the empty or entire set, by inspecting each edge.
+The same holds for faces. There is no mixed relation
+except these, since both binary supports must
+vanish, and the two families commute. There are
+$N-2$ independent checks on $N$ retained qubits.
+The spare signs give $N$ more independent conditions.
+It follows that every nonempty joint space for the
+$D_i,F_r$ has dimension four, including the all-positive
+space. This also follows by expanding the joint Pauli
+projections.
+
+Put $\omega=U\rho_\beta U^\dagg$ and define
+\[
+   {\cal N}=\sum_i(\one-D_i)/2+\sum_r(\one-F_r)/2,
+       \qquad p=\tr(\omega{\cal N})/(2N).
+\]
+By~\eqref{eq:forms} and~\eqref{eq:flux}, with
+$E_*=-J S_0/(1+2\lambda)$,
+\begin{equation}\label{eq:energy}
+     U H U^\dagg-E_*\one\succeq
+        (J/17500){\cal N}-C J N e^{-cL}\one .
+\end{equation}
+Indeed $2\lambda^4/[40(1+2\lambda)]=1/17500$,
+and the dimer coefficient is larger.
+On the all-positive space the energy differs
+from $E_*$ by at most $C J N e^{-cL}$.
+The Gibbs variational principle with the uniform
+state on that space gives
+\[
+   (b/17500)\,2Np \le S_{\rm vN}(\omega)-\log4
+                          +C b N e^{-cL}
+                 \le 2N\HH(p)+C b N e^{-cL}.
+\]
+For the second inequality pinch into the joint
+spaces. Each block has entropy at most $\log4$,
+and subadditivity and concavity bound the Shannon
+entropy of the signs by $2N\HH(p)$, using binary
+entropy in natural units. This uses the density
+of all defects and includes all particle sectors.
+
+Since $\HH(p)\le p\log(e/p)$, we obtain
+\begin{equation}\label{eq:density}
+                       p\le C(e^{-b/17500}+e^{-c' L}).
+\end{equation}
+For $b\le L$, either $p\le e^2 e^{-b/17500}$
+or $p\le C b e^{-cL}$. For $b>L$, either
+$p\le e\,e^{-b/35000}$ or $p\le C e^{-cL}$.
+Both alternatives give~\eqref{eq:density} with
+a smaller $c'$.
+
+After $C_{\rm dec}$ the negative probability of an
+ordinary toric check is bounded by the sum for
+its $F_r$ and its two spare signs. The original
+Hamiltonian and $U$ are invariant under cell
+translations. Even without that invariance the
+average over placements of the test below suffices.
+In the invariant case each individual failure of
+$D_i,F_r$ is bounded by $2p$, so each ordinary
+check fails with probability at most $6p$.
+
+\section{The geometric test after the rotation}
+We use a deformable-string test related to~\cite{TK,clock}.
+Use a chart in the graph of stars. In graph coordinates
+take two paths from $(0,0)$ to $(8k,0)$ via heights
+$4k$ and $-4k$, each first vertical, then horizontal,
+then vertical. Let $Z_1,Z_2$ be products of $Z$ on
+the retained spins of their edges. Their product is
+the product of the $64k^2$ face checks in the rectangle.
+Use $X$ given by the product of stars at both coordinates
+of magnitude at most $2k$, a loop of $X$ on the edges
+leaving this square. It anticommutes with each path
+since each exits once. For $k\le L/200$ the chart fits.
+
+The retained spin positions in physical coordinates
+are, up to translation, reflection or interchange of
+axes, twice the graph edge midpoints. Indeed graph
+basis steps $(1,1),(1,-1)$ in cells change the
+physical $A$ position by $(-2,0),(0,2)$. The
+physical neighborhoods of radius $k/2$ of the three
+supports have empty common intersection. To see this,
+a site near both paths has nearby path midpoints
+within $k/2$ of one another in graph maximum distance.
+These must be on the same end column on opposite sides
+of the endpoint, at most $k/2$ from it. The loop
+is at least $2k+1/2$ from either endpoint. A further
+two neighborhood radii in graph units cannot bridge
+that gap. These comparisons hold in a common chart
+including the enlarged sets.
+
+\subsection{The locality error}
+For a contraction $O$ supported on $S$ the observable
+$U^\dagg O U$ is within $C|S| e^{-c h}$ in norm of
+a contraction on the $h$-neighborhood of $S$.
+For completeness, a commutator with a contraction
+outside that neighborhood is bounded by summing
+paths of overlapping generator terms, with at least
+one term. For a local initial test on $X$, the
+Jacobi identity removes the commutator with the
+evolved sum of terms meeting $X$ by unitary
+transport. The remaining terms are bounded by
+twice their norm times the commutator at the next
+support, integrated over the earlier time. Iterating
+gives the path bound also for time-dependent
+generators, reversing time for the inverse flow.
+At each step the sum of next-term norms including
+the choice of an attachment site for the following
+step is bounded by~\eqref{eq:lr} with the exponential
+weight retained. Total diameter at least $h$ pays
+$e^{-c h}$, and the ordered time integral yields
+$\lambda^j/j!$ for $j$ steps. The first choice of
+site costs $|S|$. This proves the commutator bound
+uniformly on the distant complement. Averaging over
+unitaries there gives the claimed local contraction.
+
+For a preparation branch $W$ of depth $d\le k/8$ put
+$V=C_{\rm dec} U W$. The exact pullbacks
+$V^\dagg Z_j V,V^\dagg X V$ are within
+$\eta_k=C k e^{-c k}$ of contractions supported on
+the respective $k/2$-neighborhoods. Indeed first
+undo the fixed decoder, use $h=k/8$ up to rounding
+in the last paragraph, then use exact propagation
+through $W$. All three supports have size $O(k)$
+before pulling back. The constant-size decoder is
+absorbed for $k$ large.
+
+\subsection{A witness for all mixtures}
+Use a pure product input denoted by $|0\rangle$.
+Set $u_j=V^\dagg Z_j V|0\rangle$ and $T=V^\dagg X V$.
+Write $P_j$ for the projection imposing the input
+word off the $j$th enlarged path and $P=P_1P_2$.
+We have $\|(\one-P_j)u_j\|\le\eta_k$. Thus
+\[
+       |\langle Z_1Z_2\rangle|
+        =|\langle u_1,u_2\rangle|
+                    \le\|P u_1\|+2\eta_k .
+\]
+Here and below expectations are on $V|0\rangle$.
+Indeed one can insert $P_1,P_2$ at the cost shown,
+and they commute. If $P u_1$ is nonzero, its normalized
+vector has the input word on the enlarged loop.
+The expectation of $T$ there differs by at most
+$2\eta_k$ from its input expectation. The expectation
+on $u_1$ is exactly its negative by anticommutation.
+The trace distance between $u_1$ and the normalized
+projection is $\sqrt{1-\|P u_1\|^2}$. Consequently
+\[
+                 |\langle X\rangle|\le
+                          \sqrt{1-\|P u_1\|^2}+\eta_k .
+\]
+This bound is automatic if $P u_1=0$. The test
+$M=(Z_1Z_2+X)/2$ therefore has expectation at most
+$1/\sqrt2+2\eta_k$ on every decoded shallow mixture.
+
+\begin{proof}[Proof of Theorem~\ref{thm:q}]
+For the true decoded state $C_{\rm dec}\omega C_{\rm dec}^\dagg$,
+the union bound on negative checks gives
+\[
+               \langle M\rangle\ge 1-C k^2 p .
+\]
+Choose $k=\lfloor c_0\min(L,e^{b/35000})\rfloor$
+with $c_0$ sufficiently small. By~\eqref{eq:density}
+the true deficit is at most $1/64$ for large $L,b$.
+Also $2\eta_k\le1/64$. Since $\|M\|\le1$ the trace
+distance from every decoded mixture of original depth
+at most $k/8$ is at least
+$(1-1/32-1/\sqrt2)/2>1/8$. The common decoding is
+unitary, hence preserves trace distance. This gives
+the claim.
+\end{proof}
+
+\subsection{Fixed errors up to one}
+For any fixed $\eps<1$ use $m_0$ disjoint translates
+of the patch with separations at least $10k$.
+Reduce $c_0$ in the choice of $k$ so these patches
+fit and the true average deficit is as small as needed.
+In each patch measure the two-outcome effect
+$(\one+M)/2$ and give the outcomes scores $1,-1$.
+The test accepts if the mean exceeds
+$\tau=(1+1/\sqrt2)/2$. For the true state Markov's
+inequality on the mean deficit from one bounds the
+rejection probability by $C k^2p/(1-\tau)$.
+
+In any one shallow branch the outcomes are independent
+up to a total variation error $o(1)$ for fixed $m_0$
+as $k$ grows. Indeed the exact pullbacks of the
+two effects in each patch can be replaced by positive
+effects summing to identity on its enlarged patch,
+to error $O(\eta_k)$, by the same unitary average
+on the complement as above. Apply this average to
+the entire effect, whose support has size $O(k)$.
+The enlarged patches are disjoint, so on the product
+input the replacement probabilities factor. For each
+joint word the error is $O(m_0\eta_k)$ by telescoping
+the product, and there are just $2^{m_0}$ words.
+The replacement means are at most
+$1/\sqrt2+O(\eta_k)$. The acceptance probability
+therefore tends to at most
+$\exp[-m_0(\tau-1/\sqrt2)^2/2]$ by Hoeffding's
+inequality. This bound survives averaging over circuit
+branches. First choose $m_0$ large, then $c_0$ small
+and $k$ large, so the two testing errors sum to less
+than $1-\eps$. This proves the asserted extension.
+
+\clearpage
+\section{Open square or arbitrary side length}
+Take an open $n\times n$ array of cells with
+$n=\lfloor L/8\rfloor$, translated into the interior
+of the physical square using the same coordinate
+formulas. Delete every bond leaving the array, keep
+all dimers, and give unused sites zero Hamiltonian.
+This works for an open square and also in the interior
+of a torus of odd or even side. Distances in the
+central chart have no wrap shortcuts.
+
+Keep all $n^2$ dimer tests and the $(n-1)^2$
+complete plaquettes. The polar and walk expansions
+apply with the missing steps omitted. Every closed
+walk lifts to the plane and its filling lies in the
+rectangle. All length-four loops of each complete
+plaquette are present. For higher orders, the number
+of placements of any word covering a given face
+is at most the same rectangle area used in the torus
+estimate. Thus~\eqref{eq:flux} now holds with zero
+remainder, as does the bound on the positive sector.
+After decoding, the two checkerboard families are
+independent. In any nonempty set of squares of a
+given color a square with minimal sum of lower-left
+coordinates has its lower-left vertex in no other
+chosen square of that color. Thus no nonempty
+product in the family is scalar. The spare checks
+are independent as well. All joint eigenspaces
+have the same dimension $g=2^{2n-1}$, including
+the positive one.
+
+Repeat the entropy proof with $\log g$ in both
+places and $n^2+(n-1)^2$ in place of $2N$.
+It gives $p\le e^{1-b/17500}$ for the average
+defect probability. The average decoded failure
+over all complete plaquettes is $O(p)$ by
+bounded incidence. Translate the entire test
+pattern in the central part of the array, keeping
+the checkerboard parity fixed. There are
+$\Omega(n^2)$ choices when $c_0$ is sufficiently
+small, each test uses $O(k^2)$ checks, and any
+specified check appears in $O(k^2)$ placements
+per test. Thus one common translation gives
+average deficit at most $C k^2p$. The locality
+proof is uniform at the open boundary. The same
+testing argument proves~\eqref{eq:result} with
+$c_\eps$ in this geometry.
+
+\key{Scope.}
+The Hamiltonian is an example used to test a universal
+bound. Nothing in the argument restricts the other
+Hamiltonians in the class. The result does not supply
+a matching upper estimate. It uses the full Gibbs state
+and a mathematical test of that state. Implementing
+the decoding or the test is not required in an
+allowed preparation. The related companion
+argument~\cite{clock} gives a larger explicit exponent
+using a larger spin dimension and accommodates
+positive perturbations mixing the clock sectors.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{K} A. Kitaev, \href{https://arxiv.org/abs/cond-mat/0506438}
+{Anyons in an exactly solved model and beyond} (2006).
+\bibitem{SDV} K. P. Schmidt, S. Dusuel and J. Vidal,
+\href{https://arxiv.org/abs/0709.3017}{Emergent fermions
+and anyons in the Kitaev model} (2008).
+\bibitem{KSV} G. Kells, J. K. Slingerland and J. Vala,
+\href{https://arxiv.org/abs/0903.5211}{A description of
+Kitaev's honeycomb model with toric-code stabilizers} (2009).
+\bibitem{TK} A. Tikku and I. H. Kim,
+\href{https://arxiv.org/abs/2210.06796}{Circuit depth
+versus energy in topologically ordered systems} (2022).
+\bibitem{previous} Project draft, \emph{Shallow unitary
+ensembles for Kitaev honeycomb Gibbs states}, Section 2
+for the bond representation, 18 December 2026.
+\bibitem{clock} Companion draft, \emph{An exponential temperature
+obstruction with nearest-neighbor pair interactions}, Section 4
+for the product-input test, 20 December 2026.
+\end{thebibliography}
+\end{document}

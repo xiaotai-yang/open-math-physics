@@ -1,0 +1,474 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Temperature, cut size and the cost of a finite lattice}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}From a thermal cut to a circuit}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Temperature, cut size and the cost\\[4pt]of a finite lattice\par}
+\medskip
+\noindent
+We derive a finite-precision Schmidt bound for arbitrary
+cuts in two dimensions by varying the interpolation point
+in the supplied thermal area-law draft~\cite{draft}.
+We then give a unitary preparation with no additional spins.
+There is a square root of inverse temperature in the
+exponent for \emph{each unit of cut length}. The length
+of the full cut is a separate obstruction to obtaining
+a depth logarithmic in system size by this method.
+All steps are included here, with no use of the
+fixed-temperature preparation manuscripts or the separate
+formalization mentioned in the supplied draft.
+
+\section{Statements}
+Let $H=\sum_Z h_Z$ on a finite square lattice with open
+or periodic boundary conditions, or a rectangle with
+those boundary conditions. The local dimension is
+$q\ge2$. Each $h_Z=h_Z^\dagg$ has graph diameter at most
+$R_0\ge1$. Suppose $\sup_i\sum_{Z\ni i}\|h_Z\|\le J$.
+Write
+\[
+  b=\beta J,\qquad \rho=e^{-\beta H}/\tr e^{-\beta H},
+   \qquad F=\sqrt\rho,\qquad
+   a=|\partial A|,
+\]
+where $|\partial A|$ counts graph edges across $A:A^c$.
+Constants depend only on $q,R_0$. For a nontrivial cut
+define
+\[
+ {\cal R}(a,b,x)=\min\!\left\{
+    a b+x,\quad
+    a\sqrt{1+b}+\sqrt{a x}+(a^2 b x)^{1/3}\right\}.
+\]
+Operator Schmidt coefficients are the ordinary Schmidt
+coefficients of the vectorization, putting each spin and
+its copy on the same side. Write $\|\cdot\|_2$ for the
+unnormalized Hilbert--Schmidt norm. All logarithms are natural.
+
+\begin{theorem}[One cut]\label{thm:cut}
+For $x\ge1$ there exists a sum $F_{A,x}$ of $r$ products
+across the cut such that
+\[
+             \|F-F_{A,x}\|_2\le e^{-x},\qquad
+          \log r\le C{\cal R}(a,b,x).
+\]
+More precisely, when $b>0$ and $y\ge C a\sqrt{1+b}$, the
+Schmidt coefficients $s_i$ of $F$ in decreasing order satisfy
+\begin{equation}\label{eq:tail}
+   \left(\sum_{i>\lfloor e^y\rfloor}s_i^2\right)^{1/2}
+         \le \exp\!\left[-c\min\left\{
+                   \frac{y^2}{a},\frac{y^3}{b a^2}\right\}\right].
+\end{equation}
+The case $b=0$ has rank one.
+\end{theorem}
+
+\begin{theorem}[Physical spins only]\label{thm:strip}
+Let $n$ be the number of spins, and suppose a path
+visits every site once by nearest-neighbor steps
+with every prefix cut of size at most $a_*$. For
+$0<\eps<1/2$ put $x=\log(4n/\eps)$. There is a convex
+combination of pure states within trace distance $\eps$
+of $\rho$, every one of which is prepared by a circuit
+of depth at most
+\begin{equation}\label{eq:upper}
+          C n\exp\!\big[C\min\{n,{\cal R}(a_*,b,x)\}\big].
+\end{equation}
+The gates act on a single original spin or a neighboring pair.
+The same bound holds for the number of gates. There is
+no claim of efficient classical sampling or a prescription
+for finding the gates in that time.
+\end{theorem}
+
+On a square of side $L$ the path can snake across the rows,
+with all prefix cuts of size at most $2L+2$ on the torus.
+At $b\ge1$ and $E=\log(2L/\eps)$ this implies
+\begin{equation}\label{eq:square}
+ \log(1+D_\eps)\le C\min\left\{L^2,\,
+     L\sqrt b+\sqrt{L E}+(b L^2 E)^{1/3}\right\}.
+\end{equation}
+In particular at inverse-polynomial accuracy the bound
+on the logarithm is $O(L\sqrt b)$.
+It does not give $\exp(C b)E$ uniformly in $L$.
+For example, near $L=\exp(c b)$ it is far larger.
+The estimate is useful as a bound on an isolated
+patch or as a bound on the quantum information needed
+across a chosen family of cuts.
+
+\key{Relation to the supplied draft.}
+The slab geometry, product of transfer matrices and
+determinant argument come from Sections 5 and 6 of~\cite{draft}.
+Its equation (103) gives the same three powers at
+constant cut size for a chain, with algorithmic claims.
+Here we use a variable interpolation parameter to bound
+the whole tail including growing, irregular cuts.
+The physical synthesis proof below needs only existence of
+these approximations. It works for general noncommuting
+interactions and on the original Hilbert space.
+
+\section{A movable interpolation point}
+We give the details since precision costs in a single-cut
+estimate can affect its use on an entire lattice.
+Put $u\ge1$ integral. The following elementary geometry will
+be used for a layer of $4u$ slabs.
+\begin{lemma}\label{lem:geometry}
+There is a partition in the order
+$X,W_1,\ldots,W_{4u},Y$, with $W=\bigcup_j W_j$, such that
+each term lies on at most two consecutive parts and
+\[
+      |W|+|X\setminus A|+|Y\cap A|\le C u a.
+\]
+Empty slabs are allowed.
+\end{lemma}
+\begin{proof}
+Average the indicator of $A$ over a square of radius
+$8uR_0$ centered at each site, rounding $R_0$ upward
+first. For open ends extend the indicator by reflection
+with the endpoint repeated, obtaining period twice the
+side. A unit shift on this periodic extension has total
+absolute difference at most $4a$. Summing along paths
+of shifts and averaging proves that the smoothed function
+$g$ differs from the indicator in $\ell_1$ by at most
+$C u a$. Moving the center by one lattice step changes
+$g$ by at most $(16uR_0+1)^{-1}$ by cancellation of
+the common summands. Use $X=\{g\ge 3/4\}$, $Y=\{g<1/4\}$
+and the intervening intervals of width $1/(8u)$ in decreasing
+order, closed at the lower end. The oscillation on a term
+is strictly less than this width. Each site counted on
+the left of the claimed bound contributes at least $1/4$
+to the absolute difference.
+\end{proof}
+
+Fix product words $v,w$ on $W$ and use the block
+$F(z)_{vw}=\langle v|\rho^z|w\rangle$ on $X,Y$, with
+identities on the two exterior factors.
+For $0<\Re z\le1$ set $p=1/\Re z$ and $p'$ dual to $p$.
+Given $n_0$ matrices on each exterior of Schatten
+$p'$-norm at most one, put
+\[
+      M_{ij}(z)=\tr[(L_i\otimes R_j)F(z)_{vw}],
+                      \qquad 1\le i,j\le n_0 .
+\]
+\begin{lemma}[Slab determinant, after~\cite{draft}]\label{lem:det}
+Uniformly in those choices,
+\begin{equation}\label{eq:edges}
+        |\det M(z)|^{1/n_0}\le
+        \min\{\sqrt{n_0},\, n_0^{-2u}\exp(C b|z|u a)\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The first bound follows from $\|\rho^z\|_p=1$,
+contractivity of taking a block, H\"older's inequality,
+and Hadamard's inequality. We include the proof of the
+second bound for clarity.
+
+Split off the two Hamiltonians $H_X,H_Y$ entirely
+inside the exteriors. Group the remaining terms as
+$V_j$ on consecutive pairs $j,j+1$ of the partition
+numbered $0$ to $4u+1$. Each remaining term meets $W$.
+Use the product formula
+\[
+ \lim_{N\to\infty}\left[
+     e^{-\beta z(H_X+H_Y)/N}
+       \prod_{j=0}^{4u}(\one-\beta zV_j/N)
+                      \right]^N=e^{-\beta zH}.
+\]
+For a pair factor use $P_{j,0}\otimes Q_{j,0}=\one\otimes\one$
+and expand its remaining part as $\sum_{l>0}P_{j,l}\otimes Q_{j,l}$.
+Expanding individual terms in matrix units, splitting
+absolute coefficients evenly and putting the phase on
+one side, gives
+\[
+ r_j=\sum_l\|P_{j,l}\|^2=\sum_l\|Q_{j,l}\|^2,\qquad
+             \sum_j(r_j-1)\le C b|z||W|/N .
+\]
+The number of spins per term is bounded. For each adjacent
+pair let its internal index be its entire string of $N$
+choices of $l$. At a slab $W_j$ only the left and right
+indices enter. The corresponding matrix $T_j$ has entries
+given by the $v_j,w_j$ matrix element of the ordered product
+of the selected operators there. Its squared Hilbert--Schmidt
+norm is bounded by $(r_{j-1}r_j)^N$ by summing the products of
+squared norms.
+
+At $X$ use a matrix $T_0$ with row index $i$ and column its
+right string, with entries given by tracing the product
+against $L_i$. For each string the product of $N$ exponentials
+interspersed with the chosen $P$ factors has $p$-norm at most
+$Z_X^{\Re z}$ times the product of their operator norms.
+Indeed each exponential has Schatten $Np$-norm
+$Z_X^{\Re z/N}$ for $Z_X=\tr_X e^{-\beta H_X}$.
+Hence $\|T_0\|_2^2\le n_0 Z_X^{2\Re z} r_0^N$.
+The analogous end matrix $T_{4u+1}$ has the corresponding
+bound with $Z_Y,r_{4u}$.
+
+The unnormalized trace matrix for this approximant is
+$T_0\cdots T_{4u+1}$. For rectangular factors with
+square product of size $n_0$,
+\[
+       |\det(T_0\cdots T_{4u+1})|^{1/n_0}
+                     \le\prod_j \frac{\|T_j\|_2}{\sqrt{n_0}} .
+\]
+For a nonsingular product insert orthogonal projections
+onto the images of each successive suffix, all of dimension
+$n_0$. This expresses the product in isometric coordinates
+as a product of square compressions. Their Hilbert--Schmidt
+norms can only decrease. Apply the arithmetic-geometric
+mean inequality to the squared singular values of each.
+A singular product obeys the bound directly.
+
+The two end factors cancel two denominators, leaving
+$n_0^{-2u}$. The remaining product $\prod_j r_j^N$ is at
+most $\exp(C b|z||W|)$. For $Z=\tr e^{-\beta H}$,
+\[
+             (Z_X Z_Y/Z)^{\Re z}\le e^{b|z||W|}
+\]
+by the variational principle, since dropping the terms
+meeting $W$ costs at most $J|W|$ in operator norm and
+including the free spins only increases the numerator.
+Take the limit and use Lemma~\ref{lem:geometry}.
+\end{proof}
+
+\subsection{Optimizing the precision}
+Let $t_j$ be the Schmidt coefficients of $F(1/2)_{vw}$.
+Take the test matrices at $z=1/2$ to be the adjoints of
+the first $m$ left and right Schmidt operators
+in Hilbert--Schmidt norm. The determinant is then $\prod_{j\le m}t_j$.
+If $m$ exceeds the rank, the estimate for $t_m=0$
+is automatic. Extend each test matrix to complex $z$
+by keeping its singular vectors and replacing every
+positive singular value $\nu$ by $\nu^{2(1-z)}$,
+leaving zeros at zero. The new matrices satisfy the
+required dual norm bounds, including at $\Re z=1$.
+
+Take $0<\lambda\le1$ and set
+\[
+                 z(\zeta)=\frac{\lambda}{\lambda+\zeta},
+            \qquad 0\le\Re\zeta\le1 .
+\]
+The determinant is analytic and bounded on the strip,
+$z(\lambda)=1/2$ and $|z(1+\ii t)|\le\lambda$.
+On the left edge use the first bound in~\eqref{eq:edges}
+and on the right use the second. Three-lines interpolation
+at $\zeta=\lambda$ gives
+\begin{equation}\label{eq:parameter}
+ t_m\le\left(\prod_{j\le m}t_j\right)^{1/m}
+     \le m^{1/2-2u\lambda}
+                 \exp(C_0 b a u\lambda^2).
+\end{equation}
+For $\lambda=1$ the right edge alone suffices.
+In the area-law estimate one may take $\lambda=1/u$.
+The additional freedom in~\eqref{eq:parameter} gives
+a stronger estimate for small discarded mass.
+
+For a large number $y$ take
+\[
+   u=\lfloor c_0 y/a\rfloor,\qquad
+   \lambda=\min\{1,y/(16(1+C_0)b a)\},\qquad
+   k=\lfloor e^{y/2}\rfloor .
+\]
+When moving back from the blocks to the original cut,
+the number of blocks times the maximal rank multiplier
+per block is at most
+\[
+     q^{2(|W|+|X\setminus A|+|Y\cap A|)}
+                                     \le e^{C_1 u a}.
+\]
+Indeed restore each product matrix unit on $W$.
+For each misplaced spin in $X$ or $Y$ expand its
+matrix indices and group that matrix unit into the
+other side. Choose $c_0$ so that $C_1 c_0\le1/4$.
+For $y\ge C_2 a\sqrt{1+b}$, with $C_2$ sufficiently
+large, we have $u\ge c_0 y/(2a)$, $\log k\ge y/3$,
+and $u\lambda\ge 10$. The last assertion follows by
+bounding $u\lambda$ below by a constant times
+$\min(y/a,y^2/(b a^2))$.
+Truncating each block to rank $k$ costs at most
+\[
+ \left(\sum_{j>k} t_j^2\right)^{1/2}
+      \le \frac{k^{1-2u\lambda}}{\sqrt{4u\lambda-2}}
+                         \exp(C_0 b a u\lambda^2)
+      \le \exp(-u\lambda y/2).
+\]
+Here we used an integral bound on a decreasing power
+and $C_0 b a\lambda\le y/16$. The full approximation
+has rank at most $k e^{C_1 u a}\le e^y$.
+The triangle inequality over blocks costs at most
+$e^{y/4}$ in norm, since each matrix unit has
+Hilbert--Schmidt norm one. Best rank approximation
+therefore gives~\eqref{eq:tail}, using
+$u\lambda y\ge c\min(y^2/a,y^3/(b a^2))$.
+
+\begin{proof}[Completion of Theorem~\ref{thm:cut}]
+The second option in $\mathcal R$ follows by taking $y$
+a sufficiently large multiple of that expression.
+For the first option, expand just the crossing
+interaction $V$ between $A$ and $A^c$ in matrix units.
+The sum of product operator-norm costs is $O(Ja)$
+by finite range. In the same product formula with $z=1/2$
+and $H_0=H-V$, expand the factors $\one-\beta V/(2N)$.
+H\"older's inequality with Schatten exponent $2N$
+on each exponential on each side bounds the sum of
+products of Hilbert--Schmidt norms after normalization by
+\[
+   \left(\frac{\tr e^{-\beta H_0}}{Z}\right)^{1/2}
+                         (1+C b a/N)^N\le e^{C' b a}.
+\]
+Passing to the limit bounds the sum of Schmidt coefficients
+of $F$, by the trace norm of the matrix of its amplitudes.
+If their sum is $S$, their squared tail after $r$ is at
+most $S^2/(r+1)$ since the first omitted coefficient is
+at most $S/(r+1)$. Taking $r=\lceil e^{2C' b a+2x}\rceil$
+suffices.
+\end{proof}
+
+\section{One ensemble for all the prefix cuts}
+For a product word $z$ let $p_z=\|F|z\rangle\|^2$
+and $v_z=F|z\rangle/\sqrt{p_z}$. The probabilities sum
+to one and this ensemble has density $\rho$.
+Fix a common rank $r$ from Theorem~\ref{thm:cut}
+at the maximum prefix size $a_*$. The approximating
+operator $F_{A,x}$ may differ at every cut.
+Its image of a product word has rank at most $r$
+there. Consequently the best rank-$r$ vector errors
+$\delta_{z,j}$ at the $j$th prefix satisfy
+\begin{equation}\label{eq:mean}
+             \sum_z p_z\,\delta_{z,j}^2
+                 \le\sum_z\|(F-F_{A_j,x})|z\rangle\|^2
+                 \le e^{-2x}.
+\end{equation}
+The norms inside the sum on the right are vector norms.
+The errors are for approximating a unit vector by a
+possibly unnormalized vector.
+
+For each $z$ consider projections $P_{z,j}$ onto the
+leading $r$ left Schmidt vectors of the original $v_z$
+at those prefixes, extended by the identity. Apply them
+in decreasing order of prefix length to get
+\[
+                 u_z=P_{z,1}\cdots P_{z,n-1}v_z .
+\]
+After $P_{z,j}$ the rank there is at most $r$,
+and all subsequent projections act on its left side.
+The telescoping identity for the product of contractions
+gives $\|u_z-v_z\|\le\sum_j\delta_{z,j}$.
+Normalize $u_z$ to $w_z$, choosing any product word
+if $u_z=0$. Then $\|w_z-v_z\|\le2\sum_j\delta_{z,j}$,
+including the zero case. Pure-state trace distance is at
+most vector distance. By~\eqref{eq:mean} and Cauchy--Schwarz
+the mixture with probabilities $p_z$ and vectors $w_z$ is
+within $2(n-1)e^{-x}\le\eps$ of $\rho$. Thus passing to
+multiple cuts has cost only a logarithm in the accuracy
+parameter. No individual rare branch had to be estimated
+using a lower bound on its probability.
+
+\subsection{Unitary synthesis on the path}
+A pure vector with ranks at most $r$ along the path can
+be generated with a moving register of $k=\lceil\log_q r\rceil$
+sites \emph{within} the unfilled part of the path.
+Use the Schmidt supports of the suffixes. Each support
+at step $j$ is contained in the tensor product of the
+next spin and the following support. In orthonormal bases
+the inclusion is an isometry. Start with the one-dimensional
+initial support. Store its label and each later label in
+$k$ sites by padding. With one more blank spin the isometry
+extends to a unitary on these $k+1$ sites, emitting the
+leftmost spin and storing the new label on the rest.
+When at most $k+1$ spins remain, one last unitary maps the
+labels directly into the suffix states. For $r=1$ use
+single-site gates.
+
+For completeness, an arbitrary unitary on $h$ successive
+spins is synthesizable up to global phase with $\exp(O_q(h))$
+nearest-neighbor gates and no extra sites. A two-level
+special unitary between basis words differing at one position
+is a single-spin special unitary with equality controls
+on the other positions. A special unitary on one spin is
+a commutator of two special unitaries. To see this,
+diagonalize it and write the diagonal as consecutive ratios
+of phases around a cycle, possible because the determinant
+is one. The commutator of the phase diagonal and the cyclic
+shift gives those ratios. Multiply each factor by a scalar
+phase to make it special unitary and conjugate both back.
+Splitting the controls in half, take the commutator of
+the two factors controlled on their respective halves.
+It acts trivially if either test fails. This recursion uses
+$O(h^2)$ one-site or two-site gates before routing,
+and a further $O(h)$ factor suffices to route by swaps
+and restore each pair.
+
+For words differing in several positions follow a path
+changing one position at a time, using signed exchanges
+to bring them to adjacent words, applying the wanted
+two-level action with the known signs, and undoing the
+exchanges. Elimination of matrix entries by two-level rotations
+and then diagonal phases with determinant one costs
+$O(q^{2h})$ two-level actions. These facts give the
+claimed exponential bound. They also allow direct synthesis
+on all $n$ sites, taking the smaller of that cost and
+the moving-register construction. This proves
+Theorem~\ref{thm:strip}. For the snake path a prefix has at
+most two changes in each column and two along the current
+row, including periodic seams. This proves~\eqref{eq:square}.
+
+\key{Interpretation for temperature.}
+For each cut the bound on the active Schmidt space at fixed
+accuracy is exponential in $a\sqrt b$ at large $b$. The global
+construction implements arbitrary basis changes on that
+space. To reach $\exp(C b)\log(2L/\eps)$ one would need
+to control the geometric complexity of those basis changes
+or find an ensemble adapted to a different circuit.
+The closed-loop example in the companion note~\cite{lower}
+already has an ensemble with bounded exact log rank per
+edge independent of temperature when the optional
+perturbation vanishes. A cut estimate alone gives
+no substitute for the missing geometric argument.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{draft}
+Supplied manuscript, \emph{Optimal Scaling of Thermal Area Laws and
+Global Markov Property for Quantum Gibbs States}, 22-page revision.
+See Sections 5--7, in particular equations (72)--(75),
+(88)--(99) and (103).
+\bibitem{lower}
+Companion draft, \emph{An exponential temperature obstruction
+with nearest-neighbor pair interactions}, 20 December 2026.
+\end{thebibliography}
+\end{document}

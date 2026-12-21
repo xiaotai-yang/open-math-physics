@@ -1,0 +1,652 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={A decomposition into Gibbs states with isolated points}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Local changes of the Hamiltonian}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}A decomposition into Gibbs states\\[4pt]with isolated points\par}
+\medskip
+\noindent
+We strengthen the point-isolation argument by absorbing
+all its weak filters into the Hamiltonians of the
+remaining spins. The only operations after the split
+are now unitaries. The key estimate concerns a product
+of perturbations at distant sites on the copy of
+a thermal square root. We show how to replace it by
+an additive sum of changes in the Hamiltonian, at
+an error uniform over every outcome of the positive
+decomposition. This applies to arbitrary finite-range
+interactions in two dimensions.
+
+\section{Result}
+Write $K=\beta H$, $\rho_K=e^{-K}/\tr e^{-K}$,
+$b=\beta J$, $\Delta=1+b$ and $E=\log(2L/\eps)$,
+with $0<\eps<1/2$ and $J$ an incident norm bound
+for $H$. We work on an open or periodic square of side
+$L$, with fixed site dimension and interaction range.
+As in~\cite{points} a set $D$ of deleted points
+removes all terms meeting them and $K_{\setminus D}$
+acts on just the remaining spins.
+Distances for balls are in maximum coordinates.
+Use $\mathsf N(X)=X/\tr X$ for nonzero positive $X$.
+
+\begin{theorem}\label{thm:main}
+Fix $a\ge1$. Put
+\[
+       R=\lceil C\Delta^2(E+\Delta)\rceil,\qquad
+                   m=\lceil C(2+\Delta)^C e^b R\rceil .
+\]
+For $L\ge 2m$ tile the lattice by rectangles of sides
+between $m$ and $2m$. There is a fixed set of candidate
+points $i$ at mutual distances at least $12R$, and
+a positive mixture of states
+\begin{equation}\label{eq:blocks}
+         U_D^\dagg\left[\bigotimes_{i\in D}\tau_i
+                  \ \otimes\
+                  \rho_{K_{\setminus D}+\sum_i Y_i}\right]U_D
+\end{equation}
+within global trace distance $\eps$ of $\rho_K$.
+Every branch has the following properties.
+\begin{enumerate}
+\item In each rectangle $D$ contains one or two candidates.
+The individual $\tau_i$ are normalized densities of
+operator norm at most $3/4$.
+\item $U_D$ is a product of unitaries supported on
+the radius-$R$ balls at $i\in D$.
+\item Each Hermitian $Y_i$ acts on the remaining spins
+in the radius-$R$ ball at its candidate. The balls are
+disjoint, and $\|Y_i\|\le (2+\Delta)^{-a}$.
+\end{enumerate}
+The constants depend only on the fixed physical
+bounds and $a$. The changes $Y_i$ are in dimensionless
+units and admit the exponential bound~\eqref{eq:ballnorm}
+on their decomposition by radius. Their interactions can have increasing diameter
+and need not be pair interactions.
+\end{theorem}
+
+In particular the overhead for spacing in this
+construction is at most $e^{O(b+1)}E$, with log
+pitch $b+O(\log(2+b))$ when $E$ is polynomial
+in $1+b$ in the large-lattice regime. The entropy
+obstruction of Theorem 5 of~\cite{points} applies
+to~\eqref{eq:blocks}. This is a sharp leading
+exponent for isolating mixed spins at, for example,
+$L$ of order $e^{2b}$ and fixed small error.
+The statement does not bound the depth to prepare
+the remaining Gibbs state, or the cost of synthesizing
+the unitaries in elementary gates.
+
+\subsection{A separated perturbation lemma}
+Assume $R\le L/12$, which holds in the theorem.
+We first work on the remaining lattice, with the
+unperturbed, finite-range dimensionless Hamiltonian
+denoted by $K_0$ and $S=e^{-K_0/2}$. Deleted sites
+may equivalently be given independent trivial spins
+with no interactions and then omitted.
+Let $B_i=B(i,R)$ denote the separated balls,
+$K_i$ the restriction of $K_0$ to $B_i$, and
+$X_i=X_i^\dagg$ a perturbation on each ball.
+Suppose $\|X_i\|\le1$ and, for some fixed $c_0>0$,
+\begin{equation}\label{eq:ass}
+       X_i=\sum_{d=0}^R X_{i,d},\quad
+       \supp X_{i,d}\subset B(i,d),\qquad
+       \sum_d e^{c_0 d/\Delta^2}\|X_{i,d}\|\le1.
+\end{equation}
+For $0\le w\le1$ set, on each ball,
+\begin{equation}\label{eq:localpath}
+      H_i(w)=-\log\!\left(e^{-K_i/2} e^{w X_i}
+                                           e^{-K_i/2}\right),
+                    \qquad Y_i(w)=H_i(w)-K_i .
+\end{equation}
+By operator monotonicity of the logarithm,
+$\|Y_i(w)\|\le w\|X_i\|$.
+
+\begin{lemma}\label{lem:sim}
+For any fixed $A>0$, for the stipulated $R$ with
+sufficiently large coefficient,
+\begin{equation}\label{eq:sim}
+ \frac12\left\|
+    \mathsf N\left(S e^{\sum_i X_i} S\right)
+                -\rho_{K_0+\sum_i Y_i(1)}\right\|_1
+                                 \le e^{-A(E+\Delta)} .
+\end{equation}
+The individual $Y_i(1)$ have approximations supported
+on $B(i,R/4)$ with errors at most $e^{-A(E+\Delta)}$.
+\end{lemma}
+
+The proof compares square roots to avoid the condition
+number of the product of all $e^{X_i}$. A local path in each ball is exact,
+and we compare its differential on the two sides
+of the global square root. We use a contour
+transport as in the earlier project work~\cite{transport}
+and the many-region estimate from~\cite{points}.
+Details are given to track the uniformity when
+$R$ is only polynomial in $\Delta$ times $E$.
+
+\section{Locality in one ball}
+In this section suppress $i$, put $H=K_i+Y$ and
+$S_w=e^{-H(w)/2}$. Set
+\[
+             S_w W_w=e^{-K_i/2}e^{wX_i/2},
+         \qquad Z_w=W_w X_i W_w^\dagg .
+\]
+The polar factor $W_w$ is unitary and $\|Z_w\|\le1$.
+For $D_w=S_w^{-1} S_w'$ one has
+\begin{align}
+ H'&=-g(\mathrm{ad}_{H})Z_w,\qquad
+                  g(x)=\frac{x}{2\sinh(x/2)},\nonumber\\
+ W_w' W_w^\dagg&=-\tfrac12 f(\mathrm{ad}_{H})Z_w,\qquad
+                  f(x)=\tanh(x/4),\nonumber\\
+ D_w&=\tfrac12\big(Z_w+f(\mathrm{ad}_{H})Z_w\big),
+                \qquad \mathrm{ad}_{H}(X)=[H,X].     \label{eq:ode}
+\end{align}
+Indeed $D_w+W_w'W_w^\dagg=Z_w/2$ and
+$D_w+D_w^\dagg=Z_w$. For an energy difference
+$x$ the divided difference for $D_w$ is
+$(1-e^{x/2})H'_{jk}/x$. Solving gives~\eqref{eq:ode}.
+At zero take the continuous values.
+The Fourier formulas in the convention
+$\tau_t^H(X)=e^{\ii tH}X e^{-\ii tH}$ are
+\[
+ g(x)=\int_{\mathbb R}\frac{\pi e^{\ii tx}}
+                               {2\cosh^2(\pi t)}\,dt,\qquad
+ f(x)=-2\ii\int_{\mathbb R}
+                        \frac{e^{\ii tx}-1}{\sinh(2\pi t)}\,dt .
+\]
+For example translation of the first contour by
+$\ii$ for $x>0$ encloses the double pole at $\ii/2$
+and gives $(1-e^{-x})g(x)=x e^{-x/2}$.
+For the second formula integrate the principal
+value of $e^{\ii tx}/\sinh(2\pi t)$ by moving to
+height $1/2$ with half residues on the two boundaries.
+The factor on the translated line is $-e^{-x/2}$,
+giving the value $\ii(1-e^{-x/2})/[2(1+e^{-x/2})]$.
+The subtracted constant has zero principal value.
+Parity gives negative $x$. In particular $\|H'\|\le1$.
+
+\subsection{A weighted norm and the cost of the finite volume}
+Let $\mathbb E_d$ denote normalized partial trace
+outside $B(i,d)$ followed by inserting identities.
+For $\nu=c_1/\Delta^2$ with $c_1$ sufficiently
+small, use
+\[
+       m_\nu(O)=\|O\|+
+            \max_{0\le d\le R} e^{\nu d}\|O-\mathbb E_d O\|.
+\]
+We use $m_\nu(O_1 O_2)\le
+C(m_\nu(O_1)\|O_2\|+\|O_1\|m_\nu(O_2))$,
+by comparison to the product of the conditional
+expectations. Also $m_\nu(X_i)\le3$ if $c_1\le c_0$.
+The following bound holds with $\alpha=1/10$ and
+any fixed small $\theta>0$, by choosing $c_1$ after
+$\theta$. We obtain
+\begin{equation}\label{eq:bare}
+   m_\nu(\tau_t^{K_i}O)
+                 \le C R^\alpha e^{\theta|t|}m_\nu(O) .
+\end{equation}
+
+For detail, for an operator initially supported
+within radius $d$, restricting its evolution
+to radius $l\ge d$ costs at most
+\[
+           C R^C e^{C\Delta|t|-c(l-d)}\|O\|.
+\]
+This is the elementary finite-range path and
+Duhamel estimate in~\cite{comp}, summing over
+a boundary of at most polynomial length and
+absorbing $1+|t|$ into the exponential. Here
+$\Delta\le R$. Choose a margin
+$p=\lceil C_2(\log(2+R)+\Delta |t|)\rceil$,
+with $C_2$ sufficiently large for that polynomial
+and the velocity. For $l\ge p$ first restrict
+the input by $\mathbb E_{l-p}$, at cost at most
+$e^{-\nu(l-p)}m_\nu(O)$. Expand the retained input
+in successive differences of $\mathbb E_d$,
+of norm at most $C e^{-\nu d}m_\nu(O)$.
+The errors of restriction of their evolutions,
+after multiplying by $e^{\nu l}$, sum to at most
+\[
+       C R^C e^{C\Delta|t|}m_\nu(O)
+                         \sum_{j\ge p}e^{-(c-\nu)j}
+                        \le C m_\nu(O).
+\]
+Taking the conditional expectation of the final
+operator costs at most a factor two in this
+comparison. When $l<p$ the trivial norm estimate
+suffices. The remaining loss is bounded by
+$C e^{\nu p}$, which is at most $C R^\alpha
+e^{\theta|t|}$ for small $c_1$. This proves~\eqref{eq:bare}.
+
+\subsection{Adding an extended term in the ball}
+For $Y=Y(w)$ fixed during the real-time evolution,
+\[
+      V(t)=e^{\ii t(K_i+Y)}e^{-\ii tK_i},\qquad
+                            V'=\ii V\tau_t^{K_i}(Y).
+\]
+Replacing this generator by its conditional
+expectation at radius $d$ still gives a unitary
+evolution, so the norm error is at most the
+integral of the generator error. Using~\eqref{eq:bare}
+and the product inequality gives
+\begin{align}
+  m_\nu(\tau_t^{K_i+Y}O)
+     &\le C R^\alpha (1+|t|)e^{\theta|t|}
+                   [m_\nu(O)+\|O\|m_\nu(Y)].           \label{eq:one}
+\end{align}
+Indeed $\tau_t^{K_i+Y}O=V(t)\tau_t^{K_i}(O)V(t)^\dagg$,
+and $m_\nu(V(t))\le 1+C R^\alpha |t|e^{\theta|t|}
+m_\nu(Y)$. Only one of the three factors needs
+the weighted norm in each summand. The ordinary
+operator norm of the others is unchanged.
+
+Integrating~\eqref{eq:one} gives the same estimate
+with a constant in place of the time dependence
+for $g(\mathrm{ad}_{H})$. For $f$ the corresponding
+loss has one extra $\log(2+R)$. Indeed for
+$R^{-C_3}\le |t|\le1$ this follows from the
+$1/t$ singularity. For shorter times integrate
+the evolution of $\ii[H,O]$. Its ordinary norm
+is at most $C R^C\|O\|$, and its weighted norm
+is at most
+\[
+       C R^C[m_\nu(O)+\|O\|m_\nu(Y)] .
+\]
+For the unmodified part of the commutator, first
+expand $O$ in successive conditional expectations
+as above and use the fact that the commutator
+increases the support radius by at most $R_0$.
+For $Y$ use the product inequality and $\|Y\|\le1$.
+Thus $C_3$ can be chosen to cover the polynomial
+on the short interval. The same proof in ordinary
+norm gives $\|f(\mathrm{ad}_{H})O\|
+\le C\log(2+R)\|O\|$.
+
+Differentiate $Z_w$ by the commutator with
+$W_w'W_w^\dagg$. The estimates and~\eqref{eq:ode}
+give
+\[
+     m_\nu(Y')+m_\nu(Z_w')
+      \le C R^\alpha\log(2+R)
+                        [m_\nu(Y)+m_\nu(Z_w)] .
+\]
+Use the integral inequality from $w=0$ and Gronwall.
+Since $Y(0)=0$ and $Z_0=X_i$, we get the uniform
+bound
+\begin{equation}\label{eq:gronwall}
+ m_\nu(Y)+m_\nu(H')+m_\nu(Z_w)+m_\nu(D_w)
+                              \le\exp(C R^{1/3}).
+\end{equation}
+The power $1/3$ is chosen with slack. The factor on
+the right costs much less than the available spatial
+exponent, since $R\ge C_*\Delta^3$ and
+$R^{1/3}/(\nu R)\le 1/(c_1 C_*^{2/3})$.
+Choose $C_*$ large. This proves the last assertion
+of Lemma~\ref{lem:sim} by restriction at $R/4$,
+also uniformly along the whole path.
+
+\section{Transport from the individual balls}
+Let $K(w)=K_0+\sum_i Y_i(w)$, $S(w)=e^{-K(w)/2}$.
+$K(w)$ can contain an extended term in each ball.
+Let $A_i^*,F_i^*$ be the two rapid comparison
+generators of~\cite{comp} for this global path,
+applied to $H_i'(w)$. Let $A_i,F_i$ be the same
+formulas for just $H_i(w)$ in its own ball.
+The two comparison identities are
+\begin{align}
+ S(w)'&=-\sum_i A_i^* S(w)+ S(w)\sum_i F_i^*, \nonumber\\
+ S_{i,w}'&=-A_i S_{i,w}+ S_{i,w} F_i
+                        = S_{i,w}D_{i,w},\quad
+                       S_{i,w}=e^{-H_i(w)/2}.
+                                                       \label{eq:both}
+\end{align}
+They are algebraic identities for any smooth
+Hamiltonian path, since only the first derivative
+at a single parameter is used. Define
+$J_i=F_i-D_{i,w}=S_{i,w}^{-1}A_i S_{i,w}$.
+The local estimates~\eqref{eq:one} and
+\eqref{eq:gronwall} and the fixed rapid integral
+give
+\begin{equation}\label{eq:small}
+           m_\nu(A_i)+m_\nu(F_i)+m_\nu(J_i)
+                                      \le e^{C R^{1/3}} .
+\end{equation}
+In ordinary norm $A_i,F_i$ are bounded by a
+fixed constant by $\|H_i'\|\le1$, and $J_i$ by
+$C\log(2+R)$ from the estimate on $D_{i,w}$.
+
+\subsection{Real-time comparison including the earlier changes}
+We verify the following estimate for any operator
+$O_i$ satisfying~\eqref{eq:small} and any product
+$T$ of invertibles in the candidate balls of
+condition number at most ten per ball. The required bound is
+\begin{equation}\label{eq:many}
+   \|T^{-1}(\tau_t^{K(w)}O_i-
+                         \tau_t^{H_i(w)}O_i)T\|
+                                 \le e^{-A'(E+\Delta)}
+\end{equation}
+when $|t|\le C_4(E+\Delta)$.
+Here $C_4,A'$ can be fixed arbitrarily before the
+coefficient of $R$. It also holds for input
+$\tau_{-t}^{H_i(w)}O_i$ in place of $O_i$
+at the same $t$.
+
+First omit all distant conjugations. The only
+terms crossing $B_i$ are ordinary local terms
+of $K_0$. Duhamel compares the two evolutions
+by integrating their commutators with the
+evolution restricted to the inside of $B_i$.
+Use~\eqref{eq:one},~\eqref{eq:gronwall} to
+replace the latter operator by its conditional
+expectation at radius $R-2R_0-2$. That expectation
+commutes with all the crossing terms. The error
+is at most
+\[
+           C R^C e^{C R^{1/3}+2\theta |t|-\nu(R-2R_0-2)} .
+\]
+For the modified input the inner times merely
+shift by $-t$. The same bound holds with a
+fixed enlargement of the time coefficient. This
+proves the ordinary estimate with sufficient
+slack, including the conjugation at $i$.
+
+For the other balls use the alternating difference
+argument of Section 2.1 of~\cite{points}. Its
+disconnection at radius $3R$ still works since
+each extended term is contained within one ball
+of radius $R$. We give the additional check on the
+generator at the new boundary. Inside $B(j,3R)$,
+a boundary term evolved by the disconnected
+Hamiltonian has exponentially small commutator
+with any unitary on $B_j$. Indeed one can first
+delete the interactions crossing radius $2R$.
+Between radii $2R$ and $3R$ the Hamiltonian
+is finite range with incident norm bound $b$.
+The boundary operator inside the $3R$ region
+can be evolved on this annulus to error
+$C R^C e^{C\Delta |t|-cR}$ by the ordinary
+path estimate and Duhamel across radius $2R$.
+For this step expand each boundary term over
+its bounded-size inside and outside supports
+in matrix units. Its exterior evolution has
+norm unchanged even when the exterior includes
+other extended terms. The annulus evolution
+misses $B_j$. Thus the difference induced
+by a unitary on $B_j$ has the stated bound,
+including the polynomial boundary count.
+The alternating expansion of~\cite{points}
+therefore gives $e^{-c R k}\|O_i\|$ for the
+joint difference of $k$ distant balls, decreasing
+$c$ if needed. Summation against the product
+of conjugations, with cost at most eleven per
+active ball, gives~\eqref{eq:many}.
+The argument works with disconnected occupied
+subregions since missing bonds only shorten
+the lists being bounded.
+
+In particular $\|A_i^*-A_i\|$ and
+$\|T^{-1}(F_i^*-F_i)T\|$ are at most
+$e^{-A'(E+\Delta)}$ after increasing the fixed
+radius coefficient. For $|t|>C_4(E+\Delta)$
+use the rapid double exponential tail of the
+kernel, which pays even $10^{L^2}$ and
+$\exp(C R^{1/3})$. In the large-time tail we only need the ordinary
+norms, bounded by $C\log(2+R)$ even for $J_i$.
+Since $R\le L/12$ one can choose $C_4$ before
+the coefficient of $R$.
+
+\subsection{An exact identity after shifting the contour}
+Use the fixed normalized $\mu(t)$ proportional to
+$e^{-\cosh t}$ and define
+\begin{align*}
+    \widehat A_i&=\int_{\mathbb R}\mu(t)
+       \tau_t^{K(w)}\tau_{-t}^{H_i(w)}(A_i)\,dt,\\
+    \widehat J_i&=\int_{\mathbb R}\mu(t+\ii/2)
+       \tau_t^{K(w)}\tau_{-t}^{H_i(w)}(J_i)\,dt .
+\end{align*}
+The first is anti-Hermitian, and
+\begin{equation}\label{eq:transport}
+                 \widehat A_i S(w)= S(w)\widehat J_i .
+\end{equation}
+Indeed conjugating the first integrand by $S(w)^{-1}$
+on the left and $S(w)$ on the right replaces the
+two evolution times by $t-\ii/2$ and $-t+\ii/2$
+on $J_i$, since $J_i=\tau_{-\ii/2}^{H_i(w)}A_i$.
+Change variable and move the contour to the real
+line. The vertical sides vanish by the rapid
+decay of $\mu$ on that strip, with the system
+held finite. In estimating the difference on
+the real line there is no factor from an
+imaginary-time evolution. Both scalar kernels
+integrate to one. The second part of~\eqref{eq:many}
+therefore gives
+\[
+        \|\widehat A_i-A_i\|+
+                   \|T^{-1}(\widehat J_i-J_i)T\|
+                              \le e^{-A'(E+\Delta)}
+\]
+with the usual choice of constants. The exact
+transfer~\eqref{eq:transport} is essential since
+an ordinary small norm error need not stay
+small under a thermal square-root conjugation.
+
+\begin{proof}[Proof of Lemma~\ref{lem:sim}]
+Use~\eqref{eq:transport} to subtract the transported
+pair in~\eqref{eq:both}. Thus
+\[
+      S(w)'=-A_{\rm err} S(w)
+                     + S(w)\left(\sum_iD_{i,w}+F_{\rm err}\right),
+\]
+where $A_{\rm err}=\sum_i(A_i^*-\widehat A_i)$
+is anti-Hermitian and
+$F_{\rm err}=\sum_i(F_i^*-F_i+J_i-\widehat J_i)$.
+The norm of the first and the norm of the second
+after any allowed product conjugation are at most
+$C L^2 e^{-A'(E+\Delta)}$.
+
+The exact right propagator of $\sum_i D_{i,w}$
+is the product
+\[
+            V_0(w)=\prod_i e^{w X_i/2}W_{i,w}^\dagg ,
+\]
+by the defining local polar identity. Its
+per-ball condition number is at most $e$.
+Let $V$ be the right propagator including
+$F_{\rm err}$. Then $V(w)V_0(w)^{-1}$
+has right generator $V_0(w)F_{\rm err}V_0(w)^{-1}$.
+Conjugate this equation by $V_0(1)^{-1}$ on
+the left and $V_0(1)$ on the right. Each
+conjugating condition number is at most
+$e^2<10$. Integrating proves
+\[
+            \|V_0(1)^{-1}V(1)-\one\|
+                                  \le C L^2 e^{-A'(E+\Delta)} .
+\]
+The left unitary propagator costs the same error
+from identity by unitarity. Hence $S(1)$ equals
+$S V_0(1)$ up to a small left unitary and a
+small relative error on the right. The normalized
+left Grams differ by at most a constant multiple
+of these errors by the amplitude comparison in
+Section 3 of~\cite{points}. Since
+$V_0(1)V_0(1)^\dagg=e^{\sum_i X_i}$, this proves
+\eqref{eq:sim} upon increasing $A'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the list in Sections 2, 3 and 6.1 of~\cite{points}
+with half the trace error and sufficiently small
+initial weak factors. Stop at equation (9) there,
+before the positive iteration. Its output on
+the occupied lattice is
+$\mathsf N(S\prod_i(\one+Z_i)S)$ with Hermitian
+$Z_i$ supported on the individual balls and
+arbitrarily small norm $(2+\Delta)^{-a'}$ in
+the exponentially weighted ball-sum norm at
+$c_0/\Delta^2$. Take $X_i=\log(\one+Z_i)$.
+The convergent power series and submultiplicativity
+give~\eqref{eq:ass} with norm at most
+$2(2+\Delta)^{-a'}$. Taking $a'$ sufficiently large
+gives $\|Y_i(1)\|\le\|X_i\|\le(2+\Delta)^{-a}$.
+Apply Lemma~\ref{lem:sim} to each normalized branch.
+The error is uniform in its weight and sums by
+convexity. Including the same mixed centers,
+unitaries and probabilities as in~\cite{points}
+gives~\eqref{eq:blocks}. All changes from using
+half the error fit in the original constants.
+\end{proof}
+
+\section{An interaction bound independent of the error}
+We record why the increasing diameter of each $Y_i$
+does not require allowing a single interaction of fixed
+norm at an arbitrarily large distance. For any fixed
+$a$ in Theorem~\ref{thm:main}, its choices can ensure
+\begin{equation}\label{eq:ballnorm}
+           Y_i=\sum_d Y_{i,d},\quad
+           \supp Y_{i,d}\subset B(i,d),\qquad
+             \sum_d e^{c d/\Delta^3}\|Y_{i,d}\|
+                                        \le(2+\Delta)^{-a}.
+\end{equation}
+In particular the total added incident strength
+is small. Multiplying each summand by a fixed
+power of its number of sites can be accommodated
+by increasing the original target exponent and
+decreasing $c$.
+
+To see this, for one fixed $X_i$ use a Hermitian
+decomposition in~\eqref{eq:ass} and truncate it at
+radius $d$ by keeping the summands up to that
+radius. Denote the result by $X^{[d]}$.
+Define $Y^{[d]}$ by~\eqref{eq:localpath} at $w=1$
+using $X^{[d]}$ and the restriction of $K_0$ to
+that ball. For $d\le d'\le 2d$ and
+$d\ge C_5\Delta^3$ we claim
+\begin{equation}\label{eq:adjacent}
+                     \|Y^{[d']}-Y^{[d]}\|
+                                  \le e^{-c' d/\Delta^2}.
+\end{equation}
+First replace $X^{[d']}$ by $X^{[d]}$ on the
+larger system. The inputs differ in norm by
+at most $e^{-c_0 d/\Delta^2}$. Since both
+exponents have norm at most one, Duhamel for
+their exponentials and their common eigenvalue
+lower bound $e^{-1}$ give a relative order
+comparison with loss $C e^{-c_0 d/\Delta^2}$.
+This comparison passes through the larger
+thermal root and the logarithm, giving the
+same additive norm bound up to a constant.
+
+Now use the \emph{single-ball} amplitude proof
+of Lemma~\ref{lem:sim} on the larger system,
+with inner radius $d$ and full input $X^{[d]}$.
+For explicit parameters take the time cutoff
+$c_6 d/\Delta^2$ for a small fixed $c_6$.
+The term $C d^{1/3}$ in~\eqref{eq:gronwall} is
+absorbed by $c_1 d/(10\Delta^2)$ by increasing
+$C_5$. The time loss in~\eqref{eq:many} is
+absorbed by choosing $c_6$ small. The rapid
+tails beat $e^{-c d/\Delta^2}$ since
+$d/\Delta^2\ge C_5\Delta$. No remote balls
+or volume factors enter. Write $S'$ for the
+larger initial root. Before taking traces the
+proof gives
+\[
+ e^{-K_{d'}-Y^{[d]}}
+      =U\, S' V_0(\one+D)(\one+D)^\dagg V_0^\dagg S' U^\dagg,
+ \quad V_0V_0^\dagg=e^{X^{[d]}},
+ \quad \|U-\one\|+\|D\|\le e^{-c d/\Delta^2}.
+\]
+Here $K_{d'}$ is the larger restriction, and
+$U$ is unitary. The right error gives a relative
+order comparison, so taking logarithms costs
+$C e^{-c d/\Delta^2}$. Undoing the left unitary
+at the logarithm costs at most
+$2\|U-\one\|(\|K_{d'}\|+1)$, with
+$\|K_{d'}\|\le C\Delta d^2$. This polynomial
+is absorbed in the exponential. This proves
+\eqref{eq:adjacent}. In particular using the
+trace-distance conclusion alone would not
+justify this step.
+
+Begin at $d_0=\min(R,\lceil C_5\Delta^3\rceil)$
+and double until reaching $R$, clipping the last
+radius. The first term has norm bounded by the
+initial small norm of $X_i$, since the same
+bound holds on its truncated sum. Each later
+increment costs~\eqref{eq:adjacent} and has
+radius at most twice the preceding one.
+Use $c$ in~\eqref{eq:ballnorm} small enough for
+the initial weight to be at most two and to
+absorb the linear increase at later radii.
+The sum of the weighted increments is bounded
+by $C e^{-c' C_5\Delta/2}$, made smaller than
+half the required tolerance by increasing $C_5$.
+The choice of $c'$ can be fixed before this
+last increase. Choose the initial weak norm
+with the remaining slack. This proves
+\eqref{eq:ballnorm}.
+
+\key{Remaining issue.}
+The Gibbs Hamiltonians in~\eqref{eq:blocks}
+have sparse weak extra terms in addition to
+having isolated points. Their large supports
+are controlled here by the locality estimate
+along an isolated path, with thin, mutually
+separated neighborhoods. Repeated use on
+overlapping neighborhoods would require a new
+argument. Also a point deletion leaves a path
+around the point and so cannot directly replace
+a cut of positive width in the previous preparation
+construction. The conclusion is an unconditional
+reduction for the thermal state and gives no
+matching uniform upper bound on elementary depth.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{points} Companion draft, \emph{Isolating one spin
+in every large square of a general quantum Gibbs state},
+Sections 2--3 and 6 (2026).
+\bibitem{comp} Companion draft, \emph{Uniform temperature scales
+in geometric thermal comparison}, Section 2 (2026).
+\bibitem{transport} Project draft, \emph{A puncture argument
+for polylogarithmic gate diameter in two-dimensional Gibbs states},
+Section 4 (2026).
+\end{thebibliography}
+\end{document}

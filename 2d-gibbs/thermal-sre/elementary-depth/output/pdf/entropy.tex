@@ -1,0 +1,254 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={An entropy comparison for polylogarithmic depth in two dimensions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Entropy and elementary depth}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\dagg}{\dagger}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\av}{\mathbb E}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sgnset}{\{+,-\}}
+\newcommand{\pair}[1]{#1\overline{#1}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Err}{\mathcal{E}_{b}}
+\newcommand{\Var}{\mathcal{P}}
+\newcommand{\HH}{\mathrm{h}_2}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}RESEARCH DRAFT \quad / \quad 18 DECEMBER 2026 \quad / \quad PROPOSED PROOF}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}An entropy comparison for polylogarithmic\\[4pt]depth in two dimensions\par}
+\medskip
+\noindent
+We propose a proof of the weak depth conjecture of the
+2D Gibbs project. The main new step is to compare
+two partition functions with a joint operation on two
+distant boundaries. The comparison is by a pair of
+variational problems with \emph{separate} marginal
+constraints. A measurement used to define a trial
+state makes one overlap nearly independent of its
+whole purifying exterior. Consequently the marginal
+constraints suffice to match a \emph{joint} overlap
+for a Markov entropy bound of Nishikawa and
+Kuwahara~\cite{NK}. One more measurement, made before
+the variational comparison, bounds the entropy loss.
+The proof uses the analytical drafts~\cite{width,depth,corridor,open}
+of this project. The new argument and these dependencies
+require independent review.
+
+\section{Claim and proof structure}\label{sec:intro}
+Consider $K=\beta H=\sum_X k_X$ on the periodic
+$L\times L$ square lattice of spins of dimension
+$q\ge2$. Assume Hermitian terms of range at most $R_0$
+and $\sup_i\sum_{X\ni i}\|k_X\|\le\theta$. Fix $q,R_0,\theta$.
+Set $\rho=e^{-K}/\tr e^{-K}$ and $E=\log(2L/\eps)$.
+
+\begin{theorem}[Proposed weak bound]\label{thm:weak}
+There are constants $C,k<\infty$ depending only on the
+fixed bounds such that for $0<\eps<1/2$ there are a
+finite probability distribution $p_z$ and circuits $U_z$
+on the original spins satisfying
+\[
+  \frac12\left\|\rho-\sum_z p_z U_z
+   (|0\rangle\langle 0|)^{\otimes L^2} U_z^\dagg\right\|_1
+    \le\eps,\qquad
+             \max_z\operatorname{depth}(U_z)\le C E^k .
+\]
+The gates are arbitrary one-site and nearest-neighbor
+two-site unitaries.
+\end{theorem}
+
+Only classical data are shared. In particular the auxiliary
+systems and measurements below are used in proofs and
+in specifying a classical ensemble. There is no efficient
+sampling assertion. Each circuit branch is pure and has
+no discards or additional working spins. Theorem~\ref{thm:radius} on page~\pageref{thm:radius} gives a separate
+constant-layer representation with block diameter $O(E)$.
+The argument gives no linear elementary-depth estimate.
+
+\subsection{The local task inherited from the companion drafts}
+We specify which assertion of~\cite{open} will be replaced.
+The fixed geometry is recalled in Section~\ref{sec:mesh}.
+At one edge there is an isolated corridor $X$ between two
+openings, with two separated port strips lying just outside
+its sides. On $X$ there is a regular matrix $L_X$ with
+a copy index on the right and a physical index on the left.
+The symbol $L$ without a region subscript denotes the
+side length of the full lattice. Earlier records give
+a product $F$ of fixed operators on copies. The Gram
+matrix on the port strips, denoted by $Q_e$ in Section 4
+of~\cite{open}, is
+\begin{equation}\label{eq:terminal}
+ W=\tr_X[(\one\otimes M^\dagg M/\|M\|_2^2)\,G G^\dagg],
+                       \qquad M=L_X F .
+\end{equation}
+Here $\|\cdot\|_2$ is the Hilbert--Schmidt norm, and $G$
+is the product of two invertible interface matrices on
+disjoint strips. Each uses the external port and the
+nearby internal copies on its own side. The normalized
+weight in~\eqref{eq:terminal} is positive, and $W>0$.
+
+For any pair of positive semidefinite matrices $Z_\pm$ on
+the two external ports with $Z_+-Z_-$ nonnegative on all
+positive products, set
+\[
+       D_s=\tr_{\rm ports}[(Z_s\otimes\one) GG^\dagg],
+        \qquad w_s=\|L_X F\sqrt{D_s}\|_2^2,
+        \qquad s\in\sgnset .
+\]
+Then $w_s=\|M\|_2^2\tr W Z_s$. The two $D_s$ are positive
+definite for nonzero tests. Their difference is nonnegative
+on every positive product on the two inner strips. Indeed
+a product inserted there gives a positive product at the
+external ports. The $Z_s$ themselves can each be entangled.
+The cases of zero tests are immediate. If $Z_+=0$ then
+testing against identity also forces $Z_-=0$.
+
+\begin{theorem}[Local comparison]\label{thm:local}
+In the fixed geometry below, with the additional
+planned crossings in Section~\ref{sec:mesh}, the two
+weights satisfy
+\begin{equation}\label{eq:target}
+                    w_+\ \ge\ e^{-\Err}\,w_- ,
+                \qquad 0\le\Err\le C e^{-c b} ,
+\end{equation}
+uniformly in the local Hamiltonian data, the fixed
+first records of nonzero weight and the two tests.
+Here $b$ is the sufficiently large but fixed base
+length. Constants are independent of the probabilities
+of the records and tests.
+\end{theorem}
+
+By Lemma 13 of~\cite{corridor} this places $W$ within
+relative positive order $1\pm C e^{-cb}$ of a separable
+positive matrix. For example the signed mean on normalizing
+$w_++w_-$ to one is bounded below by $-\tanh(\Err/2)$.
+In finite dimension this is the dual test for the
+distance to the separable cone in the norm
+$X'\mapsto\|W^{-1/2} X' W^{-1/2}\|$.
+The proof of Theorem~\ref{thm:weak} in
+Section~\ref{sec:finish} uses this conclusion in place
+of Lemma 3 of~\cite{open}. In particular we will not
+assume an order bound on its \emph{narrower} matrix $Q_c$.
+
+\subsection{How the comparison works}
+Define the vectorization of a matrix $N$ by
+$\mathrm{vec}(N)=\sum N_{ij}|i\rangle|\bar j\rangle$.
+The bar labels the copy register. An operator $V$
+on that register right multiplies $N$ by $V^{\trans}$.
+We sometimes specify an operation directly by its
+right multiplier.
+
+First read an auxiliary record $y$ on copies in the
+interior, with the same instrument for both signs.
+Write $w_{s,y}$ for the new weights, so
+$\sum_y w_{s,y}=w_s$. At each $y$ use the logarithm
+of the unnormalized physical density as an effective
+Hamiltonian with a minus sign. We prove that
+\begin{equation}\label{eq:plan}
+       \log w_{+,y} \ge \log w_{-,y}
+                   - I(R:T\mid B)_{-,y}-C e^{-c b}.
+\end{equation}
+The letters $R,B,T$ refer to spatial regions specified
+below. The information is in the normalized physical
+state for the minus sign at this $y$. A stack of
+measurements with a quantum register retained on the
+other flank makes the mean of this information small
+under the minus law.
+
+Inside the proof of~\eqref{eq:plan} there is a second
+record $h$. We use it only in a variational trial.
+Its outcomes allow the choice of separate marginal
+constraints that force agreement on an overlap, even
+though the overlap has two distant components.
+The entropy of this extra record is handled by the
+chain rule. The proof does not compare the individual
+probabilities of $h$ for the two signs.
+
+\key{Notation for errors.}
+All logarithms are natural. We allow the constants in
+$\Err=C e^{-c b}$ to change between uses. All such
+bounds tend to zero as $b$ grows with the previously
+chosen coefficients fixed. For the one step that
+needs much higher precision we give the power of the
+pitch explicitly.
+
+\input{variational}
+\input{entropygeom}
+\input{entropyscreen}
+\input{entropylog}
+\input{pressure}
+\input{entropyfinish}
+\input{logradius}
+
+\begin{thebibliography}{9}
+\raggedright
+\small
+\bibitem{NK} H. Nishikawa and T. Kuwahara,
+\href{https://arxiv.org/abs/2612.29166}{Quantum Thermal States Are Globally Markov at Any Temperature},
+arXiv:2612.29166, especially Theorems S3, S4 and Proposition S23.
+\bibitem{width} Earlier project draft,
+\emph{A puncture argument for polylogarithmic gate diameter in two-dimensional Gibbs states},
+Sections 2--5 and Appendices A--F.
+\bibitem{depth} Companion draft,
+\emph{Nearest-neighbor circuits for Gibbs states in two dimensions},
+especially Sections 3--4 and Appendices D, F and I.
+\bibitem{corridor} Companion draft,
+\emph{Reducing the square problem to a single corridor},
+especially Sections 6, 7 and 9.
+\bibitem{open} Companion draft,
+\emph{A larger allowance for the cost of separation},
+Sections 1--6.
+\bibitem{NS} B. Nachtergaele and R. Sims,
+\href{https://arxiv.org/abs/math-ph/0506030}{Lieb--Robinson bounds and the exponential clustering theorem},
+Comm. Math. Phys. 265, 119--130 (2006).
+\bibitem{LR} E. Lieb and D. Robinson,
+\href{https://doi.org/10.1007/BF01645779}{The finite group velocity of quantum spin systems},
+Comm. Math. Phys. 28, 251--257 (1972).
+\end{thebibliography}
+\end{document}

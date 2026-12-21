@@ -1,0 +1,806 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Recovering columns from full-rank matrix logarithms}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Full-rank logarithms}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Recovering columns from full-rank\\[4pt]matrix logarithms\par}
+\medskip
+\noindent
+We give two sufficient conditions for the finite
+preparations in the Gibbs circuit problem. Both
+use logarithms of positive definite matrices. The
+first varies one product of local filters. The
+size of the bias required for an accurate column
+can be bounded independently of the requested
+accuracy. The second uses reduced densities after
+one small channel. It can add a spin without an
+inverse power of the input's smallest eigenvalue.
+For the thermal interface the only additional
+square polar has an implementation by the earlier
+comparison estimates. Efficient blocks of the new
+logarithms remain an open input.
+
+\section{The two questions}
+A known state on $n$ spins may be specified by
+a density $A$. For an orthonormal product basis
+indexed by $y$, its columns
+\begin{equation}\label{eq:metts}
+   \psi_y=\frac{A^{1/2}|y\rangle}
+                   {\sqrt{\langle y|A|y\rangle}},
+       \qquad p_y=\langle y|A|y\rangle
+\end{equation}
+give an ensemble. The labels and probabilities
+may be chosen off line. When $A$ is a Gibbs
+density the operation is normalized imaginary
+time on a product state. A product description
+of the input does not provide a lower bound on
+the probability of a successful implementation
+of the imaginary-time filter.
+
+The other question is an isometry on an
+arbitrary incoming state. For an invertible
+square $X$ on $D C$, define
+\begin{equation}\label{eq:J}
+   \mathcal J_X=\mathop{\rm pol}
+       \big[(X^\dagg\otimes\one_{C'})
+                        (\one_D\otimes|I_C\rangle)\big],
+   \qquad |I_C\rangle=\sum_k |k\rangle_C|k\rangle_{C'} .
+\end{equation}
+Here $\mathop{\rm pol}(L)=L(L^\dagg L)^{-1/2}$
+on a full column rank input. The incoming
+register is $D$. It may be entangled with a
+reference. We use vectorization
+$|M\rangle=\sum_{ij} M_{ij}|i\rangle|j\rangle$.
+The map~\eqref{eq:J} includes the open
+normalization in the thermal interface
+problem of~\cite{TC}.
+
+In the earlier prefix construction~\cite{PS},
+Theorem 2, one asks for logarithms of output
+Grams of rectangular products, after adding a
+small multiple of identity. In the case of one
+column those Grams already encode pure states.
+In what follows the filters are placed on a
+\emph{square} positive matrix, before any
+restriction to a column, or a full-rank density
+on a smaller system is used at every step.
+Having a short circuit for the original
+Hamiltonian alone does not provide the
+assumed logarithms.
+
+\subsection{Block conventions}
+A block of $Y$ at scale $b$ is a unitary with
+designated blank-work matrix element $Y/b$.
+Errors are in operator norm before division by
+$b$. We count elementary one-site and two-site
+gates on fixed-dimensional spins, with a polynomial
+cost for routing. We use clean work, returned
+to the stated accuracy, in the finite block
+problems. The reductions to the physical spins
+in~\cite{DI} treat how such work can be supplied.
+All bounds described as polynomial below include
+the sizes and scales of the indicated input
+blocks and the number $N\ge2$ of requested
+natural-log accuracy units, i.e.\ error $e^{-N}$.
+An input block can be requested at
+$e^{-N'}$ precision with $N'$ polynomial in the
+same parameters. The time to supply it
+must be included.
+
+\section{Biasing local projections}
+Let $X$ be invertible and
+\[
+        A=XX^\dagg,\qquad e^{-W}\one\preceq A
+                         \preceq e^W\one,\qquad W\ge1.
+\]
+The matrix $A$ need not be trace normalized.
+Let $P_1,\ldots,P_k$ be projections on disjoint
+constant-size sets, $P=\prod P_i=J J^\dagg$
+for a given isometry $J$ with an elementary
+implementation. Put
+\begin{equation}\label{eq:bias}
+       H_0=\sum_i(\one-P_i),\qquad
+       D_t=e^{-t H_0},\quad
+       A_t=D_t A D_t,\quad H_t^{\rm log}=-\log A_t.
+\end{equation}
+Take $k\ge1$.
+All the matrices $A_t$ are positive definite
+for finite $t$. Scalar rescalings of $X$ by
+positive numbers do not affect the question.
+
+\begin{theorem}[One family of positive matrices]\label{thm:bias}
+Suppose $\operatorname{pol}(X^\dagg)$ has
+a given implementation and blocks are available
+for
+\[
+         H_{j/k}^{\rm log},\qquad
+         0\le j\le k T,\qquad
+                T=\lceil 2W+4\rceil .
+\]
+Then $\operatorname{pol}(X^\dagg J)$ can be
+implemented to error $e^{-N}$ with polynomial
+cost in $n,k,W,N$ and the stated access costs.
+The number of listed logarithms and the largest
+$t$ are independent of $N$ for fixed $A,W$.
+Their norms are at most $W+2kT$.
+The construction can reuse the work for the
+logarithms, with at most a constant factor
+and polynomial data storage plus logarithmic
+address and precision counters.
+\end{theorem}
+
+This is a statement about a specified circuit
+input. Even if $A$ is the Gibbs state of a
+local Hamiltonian, the filtered matrix
+$D_t A D_t$ need not be the thermal density
+obtained by adding $2tH_0$ to that Hamiltonian.
+The distinction matters for noncommuting
+interactions.
+
+\subsection{Square polar path}
+Let $V_t=\operatorname{pol}(X^\dagg D_t)$.
+The norm bound follows by order from
+$e^{-kt}\one\preceq D_t\preceq\one$.
+For $d=1/k$ we have exactly
+\begin{equation}\label{eq:update}
+   V_{t+d}=V_t\,\mathop{\rm pol}( D_d A_t^{1/2})^\dagg .
+\end{equation}
+Indeed $X^\dagg D_t=V_t A_t^{1/2}$ and
+$D_{t+d}=D_t D_d$. The singular values of
+$D_d$ lie in $[e^{-1},1]$. A scale-one block
+of $D_d$ uses local controlled rotations with
+a clean return selected on the filters.
+Theorem 1 of~\cite{PS} gives the unitary on
+the right in~\eqref{eq:update} with polynomial
+cost from $H_t^{\rm log}$.
+Concatenate these unitaries in the order
+of the matrix product. Each one is used
+once. Errors add by telescoping on the clean
+subspaces, with the remaining circuits unitary.
+No intermediate logarithm is generated by
+recursively calling the preceding one.
+
+The desired column is exactly
+\[
+        \mathop{\rm pol}(X^\dagg J)=
+                  V_T\,\mathop{\rm pol}(A_T^{1/2} J)
+\]
+because $D_T J=J$. Simply replacing the
+last polar by $J$ would introduce a
+bias-dependent error. We next give an
+accurate final operation at the same fixed
+bias $T$.
+
+\subsection{A final column even at arbitrarily high precision}
+Write $B=A_T$, $C=B^{1/2}$, $Q=\one-P$,
+$L=CJ$, and choose $\ell=e^{-W}/2$.
+The spectrum of $L^\dagg L$ is in
+$[e^{-W},e^W]$ since $J^\dagg B J=J^\dagg A J$.
+In contrast,
+\begin{equation}\label{eq:small}
+       \|Q B Q\|\le e^{W-2T}\le\ell/8 .
+\end{equation}
+For $\lambda=e^u$ let
+\[
+ f=(B/(B+\lambda\one))^{1/2},\qquad
+ g=(\lambda/(B+\lambda\one))^{1/2},\qquad
+ R_\lambda=\lambda(LL^\dagg+\lambda\one)^{-1}.
+\]
+All functions of one positive matrix use
+spectral calculus. The exact identities
+\begin{align}
+ D_\lambda&=\sqrt\lambda(LL^\dagg+\lambda\one)^{-1} L
+                        =g(\one-f Q f)^{-1}fJ, \nonumber\\
+ R_\lambda&=g(\one-f Q f)^{-1}g
+                                                    \label{eq:res}
+\end{align}
+follow by factoring the denominator as
+$(B+\lambda\one)^{1/2}(\one-f Q f)
+(B+\lambda\one)^{1/2}$. For $\lambda\ge\ell$
+one has
+\[
+       \|fQf\|=\|Q f^2 Q\|\le \|Q B Q\|/\lambda\le1/8 .
+\]
+Thus the inverse in~\eqref{eq:res} has a
+constant gap. The two functions $f,g$ are
+logistic square roots of the known variable
+$-\log B+u$. They and the inverse admit
+polynomial-scale blocks by the same analytic
+polynomial construction as in~\cite{PS},
+Section 1.2. The reflection of $P$ checks
+the constant-size projections on their
+separate registers and combines the outcomes
+coherently.
+
+For clarity, the elementary implementation
+facts used here are as follows. The two
+logistic functions on a rescaled bounded
+spectral interval have bounded analytic
+extensions to a strip of inverse-polynomial
+width. Their Chebyshev coefficient tails
+decay as $\poly(b)e^{-c j/b}$ at degree $j$
+for an interval and block scale at most $b$,
+by the Laurent expansion on a Bernstein
+ellipse. These polynomials have polynomial
+coefficient sum. A unitary block of a
+Hermitian contraction can be made the
+compression of an involution by putting
+the block and its adjoint off the diagonal
+on a flag. Products with reflection about
+the selected subspace then give the
+Chebyshev polynomials at unit scale by the
+two-dimensional rotation formula. Polynomial
+sums and products have block scales at most
+the sum and product of their constituent
+scales. For a positive inverse at gap at
+least $1/2$ and polynomial block scale $b$,
+one can sum the geometric series of
+$\one-Y^\dagg Y$ times $Y^\dagg/b$ for
+the block $Y$ of the matrix divided by $b$.
+Here $\one-Y^\dagg Y$ has scale one by
+testing a failed return and reversing
+the block. The required length is polynomial
+since the contraction factor is at most
+$1-1/(4b^2)$. These constructions allow
+polynomial precision slack. Products reuse
+work by counting nonzero returns, selecting
+a zero counter at the end. The modulus
+exceeds the word length, so a failed return
+cannot rejoin the selected matrix element.
+
+By the inverse square-root integral, the
+target is
+\begin{equation}\label{eq:int}
+       \operatorname{pol}(L)=
+                   \frac1\pi\int_{-\infty}^\infty D_{e^u}\,du .
+\end{equation}
+From $u=\log\ell$ through an upper cutoff
+$W+C_1(N+1)$, compute the integral by positive
+moment quadrature. The error from larger
+$u$ is at most $2 e^{(W-u_{\max})/2}$.
+For the finite quadrature observe that
+in singular coordinates on the range of
+$L$, $D_{e^u}$ has entries
+$\sqrt{e^u} x/(x^2+e^u)$ for singular values
+$x$ of $L$. These functions are uniformly
+bounded in $|\Im u|\le1/2$ and the
+vectors defining the singular bases do
+not vary. On real intervals of length
+at most $1/4$, Taylor approximation on
+the complex disks of radius $1/2$ around
+their midpoints costs only polynomial
+degree. Use positive quadrature exact
+through that degree on each interval.
+There are polynomially many nodes of
+polynomial total weight. This controls
+operator norm independently of dimension.
+
+For the lower tail the inverse in
+\eqref{eq:res} can be poorly conditioned.
+Instead use only the two blocks at $\ell$:
+\begin{equation}\label{eq:tail}
+      \int_{-\infty}^{\log\ell} D_{e^u}\,du
+            = h(R_\ell)D_\ell,\qquad
+      h(x)=\int_0^1
+               \frac{v^{-1/2}}{1-(1-v)x}\,dv .
+\end{equation}
+Only the spectrum on the range of $L$ enters.
+Indeed substitute $e^u=\ell v$ and apply
+the resolvent identity. On this range
+$0\le R_\ell\le1/3$. On the orthogonal
+complement $R_\ell=\one$, but $D_\ell$
+has no component there. Assign any
+bounded value to $h(1)$ in the product.
+
+Here are details to keep the polynomial
+scale bound in~\eqref{eq:tail}. Use a
+Hermitian block for $R_\ell$ at scale
+$b\ge2$ polynomial in all parameters.
+The series $h(x)=\sum_{j\ge0}c_j x^j$ has
+$0\le c_j\le2$. Truncation to degree
+$d=O(N+1)$ suffices on $[0,1/3]$.
+To bound the polynomial on the larger
+interval $[-b,b]$ multiply it by
+\[
+     w(x)=\Pr\!\left(\operatorname{Bin}
+              \left(k',\frac{x^2}{b^2}\right)
+                      \le\left\lfloor\frac{k'}{4b^2}\right\rfloor
+                                                           \right).
+\]
+This is a polynomial of degree at most
+$2k'$ in $x$, taking values in $[0,1]$
+there. For $|x|\le1/3$ its complement
+is at most $e^{-c k'/b^4}$, and for
+$|x|\ge2/3$ it is at most $e^{-c k'/b^4}$,
+by the bounded-variable tail bound for
+Bernoulli sums, with rounding absorbed
+by the choice of $k'$. Take
+$k'=C b^4(N+1+d\log(2b))$, rounded up.
+Then the product polynomial is bounded
+by seven on $[-b,b]$, since the sum
+before the cutoff is bounded by six
+for $|x|\le2/3$ and by $2(d+1)b^d$
+elsewhere. It has error $O(e^{-N})$
+on $[0,1/3]$ with slack in the constants.
+Its Chebyshev coefficients on $[-b,b]$
+are bounded by fourteen by the cosine
+integral. Hence it has polynomial degree
+and total block scale. In particular
+a small error in the $D_\ell$ block cannot
+be amplified by evaluation at the null
+space of $LL^\dagg$.
+
+Applying this bounded polynomial to
+$D_\ell$ completes the integral. For
+precision accounting one can use the
+involution construction on the actual
+Hermitian block, with scale enlarged by
+a fixed factor at the start. For contractions
+$R,S$ one has $\|T_j(R)-T_j(S)\|\le
+j^2\|R-S\|$ for self-adjoint $R,S$.
+Indeed subtract the two Chebyshev recursions
+and solve the inhomogeneous equation using
+second-kind polynomials $U_i$ with
+$\|U_i(R)\|\le i+1$. The initial difference
+costs at most $j\|R-S\|$ and the later
+sources at most $2\sum_{i=1}^{j-1} i\|R-S\|$.
+Thus polynomial accuracy slack suffices
+throughout, including in the last polynomial
+and in the earlier logistic functions.
+The bounded inverse perturbation follows
+from the resolvent identity.
+
+Finally a polynomial-scale block within
+$e^{-N'}$ of an isometry is converted into
+a clean isometry implementation by padding
+its scale to $1/\sin(\pi/(4j+2))$ and using
+$j$ two-reflection rotations. Take the first
+such scale above the block scale and at
+least two. The number of calls is polynomial,
+and both the angular error and the difference
+of the polar isometries are $O(e^{-N'})$,
+as in~\cite{DI}, Section 3.3.
+This proves Theorem~\ref{thm:bias}.
+
+\subsection{Applications to the two inputs}
+For a faithful source density $A$ take
+$X=A^{1/2}$, whose square polar is identity.
+The projections $P_i$ are the one-site
+letters in $y$. Theorem~\ref{thm:bias}
+gives~\eqref{eq:metts} from logarithms
+of $D_t A D_t$. For an arbitrary source
+density $\omega$ on $n$ spins use
+\[
+       A=(1-\delta)\omega+
+                      \delta\,\one/q^n .
+\]
+This has trace distance at most $\delta$
+from $\omega$ and one may take
+$W=n\log q+\log(1/\delta)+1$.
+Here the norm bound and time interval
+can depend on the desired regularization.
+For an ordinary finite Gibbs state use
+$W=1+n(\log q+2\beta J)$ without any
+regularization.
+
+For~\eqref{eq:J} apply the theorem to
+$X\otimes\one_{C'}$, with $P_i$ projecting
+each pair $i i'$ to a normalized maximally
+entangled vector for $i\in C$. The isometry
+$J$ adjoins these pairs. Their common
+normalization cancels in taking the polar.
+The logarithms now act on
+\begin{equation}\label{eq:thermalfamily}
+               D_t(XX^\dagg\otimes\one_{C'})D_t .
+\end{equation}
+Every filter is a product on disjoint pairs.
+This includes arbitrary entanglement of the
+input on $D$. We give an alternative with
+only one additional constant-size local
+channel per queried matrix.
+
+\section{A second construction using a local channel}
+Let $A>0$ on $R i$ with $i$ a single
+$q$-level spin. The next spin may be erased
+or projected to a known letter $y$. Write
+$J$ for the normalized embedding of $R$
+in $R i i'$ by attaching a maximally
+entangled pair, or in $R i$ by attaching
+$|y\rangle$, respectively. Set
+\begin{equation}\label{eq:smallwidth}
+  B=A\otimes\one_{i'}\quad\text{or}\quad A,
+   \qquad C=J^\dagg B J.
+\end{equation}
+Thus $C=\tr_i A/q$ in the first case and
+$C=\langle y|A|y\rangle$ in the second.
+Both $B$ and $C$ have spectrum in
+$[e^{-W},e^W]$ when $A$ does.
+For real $u,v$ and $z\in[-1/2,1/2]$
+form the positive matrix on a direct sum
+\begin{equation}\label{eq:flag}
+ M_{u,v}(z)=
+ \begin{pmatrix}
+    e^u B & z e^{(u+v)/2}B J\\
+    z e^{(u+v)/2}J^\dagg B & e^v C
+ \end{pmatrix}.
+\end{equation}
+This direct sum keeps $R$ common. It only
+enlarges the local output by a constant
+number of levels. After conjugating by the
+inverse square roots of the two diagonal
+entries the off-diagonal block is
+$z B^{1/2} J C^{-1/2}$, an isometry times
+$z$. Thus $M_{u,v}(z)$ lies between
+$1/2$ and $3/2$ times its block diagonal part.
+
+\begin{theorem}[Adding one spin]\label{thm:flag}
+From blocks of $\log M_{u,v}(z)$ at a
+polynomial list of real parameters with
+$|u|,|v|\le C_0(W+N+1)$ and $|z|\le1/2$,
+one can implement
+\[
+                     B^{1/2} J C^{-1/2}
+\]
+to error $e^{-N}$ with polynomial cost
+in $W,N,n$ and the block parameters.
+The matrices, up to known scalar factors,
+can be obtained by a trace-preserving
+channel on $i$, retaining the indicated
+direct sum as a block of its output.
+\end{theorem}
+\begin{proof}
+Let $s=e^u$, $t=e^v$ and
+$f(\lambda)=\sqrt\lambda/(1+\lambda)$.
+The derivative of the upper right block at
+zero satisfies
+\begin{align}
+ -\left.\partial_z[(\one+M_{u,v}(z))^{-1}]_{12}
+                                             \right|_{z=0}
+  &=\sqrt{st}(\one+sB)^{-1}B J(\one+tC)^{-1}\nonumber\\
+  &= f(sB)\,B^{1/2}J C^{-1/2}\,f(t C).
+                                                     \label{eq:der}
+\end{align}
+For any scalar $x>0$,
+$\int_{\mathbb R} f(e^u x)\,du=\pi$.
+Thus the double integral of~\eqref{eq:der}
+divided by $\pi^2$ is the required isometry.
+In particular the method has no amplification
+cost $e^{|u-v|/2}$ despite the large ratio
+of the two scales.
+
+Here are details of the call count.
+The integrals can be truncated at
+$C_0(W+N+1)$ by exponential tails of $f$
+in log coordinates. On a complex strip
+$|\Im u|,|\Im v|\le1/2$ the two factors of
+$f$ are uniformly bounded. For the tail
+of the other variable one may use its
+integrated norm $O(W+1)$. Positive quadrature
+as in Section 2 therefore has a polynomial
+number of terms of polynomial total weight.
+
+At fixed $u,v$, write
+$\one+M(z)=T^{1/2}(\one+z H)T^{1/2}$,
+where $T=\one+M(0)$ and $H$ is an
+off-diagonal Hermitian contraction by the
+order comparison above. Thus the inverse
+is bounded by four for $|z|\le3/4$.
+On $[-1/2,1/2]$ its Taylor polynomial at
+zero of degree $d$ has error $O((2/3)^d)$.
+Use interpolation at the $d+1$ Chebyshev
+roots after rescaling by two. The derivative
+at zero of the interpolant is a linear
+combination of the values of total absolute
+weight $O((d+1)^3)$. Indeed the discrete
+cosine formula for each coefficient has
+weight at most two, and differentiating
+the rescaled Chebyshev terms costs at most
+$2j^2$ at degree $j$. The Taylor polynomial
+is reproduced exactly, including its derivative.
+It follows that the interpolation derivative
+has exponentially small error with polynomial
+prefactor. This avoids a finite difference
+with exponentially large coefficients.
+
+For real nodes evaluate the inverse block
+as the logistic function of $\log M$.
+The norm of this logarithm is at most
+$W+|u|+|v|+2$. The polynomial and
+amplification estimates from Section 2
+apply. This proves the cost and precision
+claims.
+
+Finally the map $B\mapsto M$ at $z=1$
+is a congruence by the column
+$\left(\begin{smallmatrix}\sqrt s\,\one\\
+\sqrt t\,J^\dagg\end{smallmatrix}\right)$. Apply a dephasing on the
+direct-sum label to obtain the desired $z$,
+using the two relative signs with probabilities
+$(1\pm z)/2$. Appending the identity on $i'$
+is completely positive. For erasure divide
+by $qs+t/q$ to make the result trace preserving.
+For projection add a separate output summand
+$t\tr_i[(\one-|y\rangle\langle y|)A]$
+and divide by $s+t$. This gives a local
+trace-preserving channel in both cases.
+The additional summand is positive definite
+for $q\ge2$. Taking the logarithm of the
+output respects its direct-sum blocks and
+a known scalar normalization changes the
+logarithm by a scalar. This proves the
+channel statement.
+\end{proof}
+
+\subsection{Using the one-spin result repeatedly}
+For a source in~\eqref{eq:metts} project away
+one site at a time, using the letter of $y$.
+The smaller positive matrices are the ordinary
+principal blocks
+$\langle y_1\cdots y_j|A|y_1\cdots y_j\rangle$.
+Given the logarithms in~\eqref{eq:flag}
+for each of these successively smaller inputs,
+start with the last scalar space and add the
+sites back in reverse order. The inner inverse
+square root at every interface cancels
+the adjoining square root. Thus the output
+is exactly~\eqref{eq:metts} in the ideal
+calculation. No outcome is postselected
+in the resulting circuit. The records here
+specify the matrices in the hypothesis and
+the classical probabilities in the ensemble.
+
+For~\eqref{eq:J} use instead $A=XX^\dagg$
+on $D C$, successively tracing the spins of
+$C$ with normalized partial traces. With
+the corresponding copy spins, and identities
+on copies already adjoined, the reversed
+isometries now give
+\begin{equation}\label{eq:tracecolumn}
+        (A^{1/2}\otimes\one_{C'})
+         (\one_D\otimes|I_C\rangle)\,
+                                 (\tr_C A)^{-1/2}.
+\end{equation}
+The normalizations cancel, by the factor
+$1/q$ in the compressed matrix in~\eqref{eq:smallwidth}.
+Applying $\operatorname{pol}(X^\dagg)$ to
+the physical registers gives exactly
+$\mathcal J_X$. The singular values of all
+the smaller positive inputs before the local
+channels remain between $e^{-W}$ and $e^W$,
+by compression or unital positive maps.
+All the isometries are norm one, so polynomially
+many errors can be added by telescoping.
+The one-site construction uses no intermediate
+logarithms of a rank-one column Gram.
+
+\section{The square polar for the actual interface}
+We verify the remaining square operation for
+the patch in~\cite{TC}. The exterior part $D$
+in this calculation is only the exterior side
+of the inner band $P_0$. Let $C$ be the whole
+isolated inside of the disk or corridor, as
+in that paper. Its regular amplitude is $L_C$.
+The input strip may be extended by idle
+positions. Use
+\begin{equation}\label{eq:X}
+          X=(S_{0,D}\otimes L_C)\,G ,
+\end{equation}
+where $S_{0,D}$ is the ordinary exact split
+root on $D$ and $G$ is the central right
+ratio. With the common scalar omitted this
+gives precisely the column $J$ of~\cite{TC},
+Eq.~(1), since
+\[
+          X^\dagg(\one_D\otimes|I_C\rangle)
+             =G^\dagg(S_{0,D}\otimes|L_C^\dagg\rangle)
+\]
+in the natural matrix and vector convention,
+with the identity on $C'$ implicit.
+The log norms of $X$ and $X^{-1}$ are
+bounded above by a polynomial in the fixed
+patch parameter $m$. Thus $W$ above can
+be taken polynomial in $m$.
+
+\begin{proposition}\label{prop:polar}
+For an ordinary disk the square polar
+$\operatorname{pol}(X^\dagg)$ in the two
+reductions has a short implementation in
+the sense of~\cite{TC}. The same holds in
+the corridor given the field blocks required
+there.
+\end{proposition}
+\begin{proof}
+Work on the finite union $D C$, cutting only
+the new outer boundary of $D$ in taking this
+restriction. It is on whole cells with a
+margin to the central ratio. Use the split
+and joined comparisons $d,a$ there with a
+common $S_{\rm cell}$ of initial roots.
+Write $U_j,V_j$ for exact propagators
+and $\widehat U_j,\widehat V_j$ for the regular
+ones. Then
+\[
+      S_a=U_a^\dagg S_{\rm cell}V_a,\quad
+      G=\widehat V_d^{-1}\widehat V_a,\quad
+      E_j=V_j^{-1}\widehat V_j .
+\]
+For split factors use a further subscript
+$D$ or $C$. The central ratio agrees with
+the one on the whole geometry by the
+reserved outer margin and exact cone
+cancellation. In particular $E_{d,D}$
+is defined on $D$ alone. The inside factor
+is $\widehat U_{d,C}^\dagg S_{{\rm cell},C}
+\widehat V_{d,C}$ whereas on $D$ the root
+uses the \emph{exact} $U_{d,D},V_{d,D}$.
+It follows by direct multiplication that
+\begin{align}
+  X&=Z S_a R,\qquad
+       Z=(U_{d,D}^\dagg\otimes
+                 \widehat U_{d,C}^\dagg)U_a,\nonumber\\
+  R&= E_a G^{-1}(E_{d,D}^{-1}\otimes\one_C)G.
+                                                   \label{eq:factor}
+\end{align}
+Indeed $\widehat V_d(E_{d,D}^{-1}\otimes\one_C)G$
+is the desired right product prior to taking
+out $V_a$ on the left. This explains why the
+error on just one side is inverted here.
+
+By~\cite{TC}, Section 3, on the indicated
+finite region the difference $R-\one$ has
+a block at scale $e^{-c s\log s}$ up to
+any of the prescribed errors. The same
+comparison uses all of $C$ and still has only
+the fixed number of exceptional ends and the
+polynomial count of ordinary gates. In the
+split contribution conjugate the $D$-side
+difference by $G$ using the weighted estimate
+of that section. Both factors of $Z$ are
+computed by the unitary propagator calculation
+there. Thus
+\[
+        \operatorname{pol}(X^\dagg)=
+            \operatorname{pol}(R^\dagg S_a)Z^\dagg
+\]
+is supplied by~\cite{PS}, Theorem 1 applied
+to the joined Hamiltonian and $R^\dagg$.
+All singular values of $R$ lie in $[1/2,2]$
+by the same estimate. The additional
+requirements for a corridor enter through
+the separated Hamiltonians and their
+restrictions, as in~\cite{TC}.
+\end{proof}
+
+\section{Consequences and limits}
+Combine Proposition~\ref{prop:polar} with
+either Theorem~\ref{thm:bias} or
+Theorem~\ref{thm:flag}.
+The following is one sufficient condition
+for the two finite inputs of~\cite{DI} on
+large lattices.
+\begin{enumerate}
+\item For a choice of the source densities,
+regularized at the required accuracy if
+necessary, supply short blocks for the
+logarithms in~\eqref{eq:bias} for product
+letters, or in~\eqref{eq:flag} for principal
+blocks along each selected string.
+\item For~\eqref{eq:X} supply either the
+logarithms of~\eqref{eq:thermalfamily}
+or those in~\eqref{eq:flag} for successive
+normalized marginals of $XX^\dagg$.
+Retain the access requirement on the chosen
+corridor fields of~\cite{TC}.
+\end{enumerate}
+In both cases require polynomial costs in
+$m$ at the specified accuracies and the
+fixed workspace exponent of~\cite{DI}.
+There is a fixed nesting of the block
+procedures, with all consecutive queries
+reusing the same work. The projected-letter
+construction allows arbitrary classical
+costs of selecting the letters, but all
+circuits for a chosen label are charged.
+Under these conditions the assembly in
+\cite{DI} gives the single-exponential
+depth bound $e^{O(\Delta^4)}\log(2L/\eps)$
+in its large-lattice regime. The separate
+finite-lattice hypothesis there still has
+to be imposed for its uniform conclusion.
+In particular an implementation with clean
+temporary work need not give an equivalent
+one on a small lattice with no spare sites.
+
+\subsection{Why black-box access to the initial logarithm is insufficient}
+A simple query example locates one limitation of
+a prospective proof. On $n$ qubits with $d=2^n$
+let $K_x=-3(\log d)|x\rangle\langle x|$ and
+$A_x=e^{-K_x}$. A block of $K_x/(3\log d)$
+costs one membership query for $x$ up to fixed
+gates. The column for the product vector
+$|+\rangle^{\otimes n}$ has squared overlap
+\[
+                    \frac{d^3}{d^3+d-1}
+\]
+with $|x\rangle$. If all product-biased logs
+of Theorem~\ref{thm:bias} for this input could
+be supplied uniformly with polynomially many
+such queries and polynomial scales, its
+procedure would find $x$ with constant probability
+using polynomially many queries.
+
+For completeness, on the trajectory with an
+empty membership oracle, let $p_{j,x}$ be the
+probability of querying $x$ at step $j$.
+A hybrid replacing oracle calls from the last
+to the first bounds the difference of the two
+output vectors by $2\sum_j\sqrt{p_{j,x}}$.
+Averaged over $x$ this is at most $2T/\sqrt d$
+for $T$ queries by Cauchy--Schwarz. The empty
+oracle has mean probability at most $1/d$
+of outputting $x$, and change in any probability
+is bounded by the distance of the vectors.
+This proves the contradiction for large $n$.
+
+This example concerns a nonlocal oracle and
+a uniform construction from queries. The
+setting of the Gibbs question gives the local
+interactions and permits nonuniform choices.
+The example therefore gives no lower bound
+for the requested physical ensemble.
+It explains why an additional argument is
+needed even though the biased logs have
+polynomial norms.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{PS} Companion manuscript, \emph{A polar calculation
+with logarithmic spectral cost}, Theorems 1 and 2 (2026).
+\bibitem{TC} Companion manuscript, \emph{Isolating the
+rectangular polar in a thermal transfer}, Sections 1--4
+(2026).
+\bibitem{DI} Companion manuscript, \emph{Two finite circuit
+estimates for a single-exponential depth bound}, Theorem 1
+and Sections 3 and 6 (2026).
+\end{thebibliography}
+\end{document}

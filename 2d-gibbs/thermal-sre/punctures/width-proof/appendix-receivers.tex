@@ -1,0 +1,199 @@
+\section{A receiver bound from total mutual information}
+\label{app:receivers}
+
+We use the forging construction of Granha Jeronimo, Wu and
+Xu~\cite{JWX} for measurements with positive partial transpose
+(PPT). A Hermitian test $H$ in $\calP$ gives such a measurement
+with effects $(\one\pm H)/2$. We use their channel,
+the one-output implication of their Lemma~6.2, and their idea
+of increasing the number of receivers by local processing.
+For this application we need a bound on a centered score for
+the original state. Distance to some separable state alone
+does not give that bound. We keep track of the accessible
+change of the reference, including when earlier records have
+already been read.
+
+For a state $\tau$ on $R F$ let
+\[
+ J(F\to R)_\tau=\sup_{\text{finite POVM on }F}
+                          \sum_z p_z\|\tau_R^z-\tau_R\|_1 .
+\]
+For $F=F_1\cdots F_n$ the POVM may be joint on all
+receivers. The centered test $P$ is as in
+Appendix~\ref{app:rotation}.
+
+\begin{lemma}[Receiver bound]\label{lem:receiverapp}
+For any state on $R F_1\cdots F_n$,
+\begin{equation}\label{eq:receiverall}
+ \frac1n\sum_{i=1}^n P(\tau_{R F_i})\le
+   J(F_1\cdots F_n\to R)_\tau
+       + C\sqrt{\frac{I(R:F_1\cdots F_n)_\tau}{n}} .
+\end{equation}
+There is no dimension or permutation assumption.
+With a classical record $b$ one may average the left
+side and the first term over $b$ and use conditional
+information given $b$ in the square root.
+\end{lemma}
+
+\subsection{The channel and its single-output estimate}
+
+Here we include a first-variation proof of the score estimate
+we need from~\cite{JWX}. For a state $X$ on $A B C$ write
+$L=X_{AC},Y=X_{BC},s=X_C$. Work on the support of $s$.
+Let $\mathcal T_s$ denote the derivative of the logarithm
+at $s$. With identity factors implicit, set
+\begin{align}
+ \mathcal T_s(V)&=\int_0^\infty
+              (s+u)^{-1} V(s+u)^{-1}\dd u,\nonumber\\
+ \Lambda_Y(V)&=\left(\tr_C\big[Y(\one_B\otimes
+                             \mathcal T_s(V))\big]\right)^{\mathsf T}.
+                                                        \label{eq:forge}
+\end{align}
+This is the forging channel of~\cite{JWX}. The Choi matrix
+in output-input order is the full transpose of
+$(\id_B\otimes\mathcal T_s)(Y)$, which is positive with
+input marginal identity. The channel sends $s$ to $X_B^{\mathsf T}$.
+If $B$ is a list, restriction to one output gives the
+channel of the corresponding marginal with the same input $C$.
+These facts follow by self-adjointness of $\mathcal T_s$
+and $\mathcal T_s(s)=\one$. One can extend off the support
+by preparing $X_B^{\mathsf T}$ on its orthogonal complement.
+
+For every Hermitian $H$ on $A B$ with both norm bounds of
+$\calP$ we have
+\begin{equation}\label{eq:forgeppt}
+ |\tr H X_{AB}-
+     \tr H^{\Gamma_B}(\id_A\otimes\Lambda_Y)(L)|
+                               \le \sqrt{2 I(A:B\mid C)_X}.
+\end{equation}
+This also follows immediately by applying Lemma~6.2 of
+\cite{JWX} to $(\one\pm H)/2$ and using Pinsker.
+For the direct proof, use the quadratic objective
+\[
+    f_t(W)=\|(\one-W)\sqrt X\|_2^2+
+                                      t\|\sqrt L W\|_2^2 ,
+\]
+and let $W_t$ minimize this over operators on $BC$ only.
+On that subspace the two weights are $Y,s$. In the left
+eigenbasis of $s$ and right eigenbasis of $Y$, the minimizer
+has entries given by the overlaps multiplied by $y/(y+t s_i)$
+for the corresponding eigenvalues $s_i,y$. Then
+\[
+      \int_0^\infty [ f_t(W_t)-\min_W f_t(W)]\frac{\dd t}{t}
+                               = I(A:B\mid C)_X .
+\]
+Here the second minimum is unrestricted. Indeed on each
+pair of eigenvectors the minimized cost is the squared
+overlap times $x t l/(x+t l)$ for weights $x,l$,
+and integrating $t x/(1+t)-x t l/(x+t l)$ against
+$\dd t/t$ gives $x\log(x/l)$. Subtract the two relative
+entropies $D(X\Vert L)-D(Y\Vert s)$ with identity on $B$.
+
+To differentiate at $W_t$, expand $H=\sum_a P_a\otimes Q_a$
+with Hermitian factors on $A,B$. On Hilbert--Schmidt space
+$\mathcal H(U)=\sum_a Q_a U P_a$ is a self-adjoint contraction
+because on the row-$B$ and column-$A$ indices it is precisely
+the partial transpose of $H$ on $A$, up to order of factors.
+For $W$ on $BC$ one has
+$\mathcal H(\sqrt L W)=\sqrt L H W$. This is the
+partial-transpose observation of~\cite{JWX}.
+
+Put $a(t)=\tr X(\one-W_t)^\dagger H(\one-W_t)$ and
+$b(t)=\tr L H W_t W_t^\dagger$. The latter is real by the
+self-adjointness just noted. The derivative of the objective
+in the indicated direction, with $t$ held fixed, is
+\[
+        D f_t(W_t)[H\dot W_t]=a'(t)+t b'(t).
+\]
+Indeed in the second term use self-adjointness of $\mathcal H$
+to differentiate its quadratic form. At zero $a$ vanishes,
+since the limiting projection onto the support of $Y$ fixes
+$\sqrt X$. At infinity $a$ tends to $\tr H X_{AB}$.
+Also $t b(t)$ vanishes at both endpoints and
+\[
+  \int_0^\infty W_t W_t^\dagger\dd t
+           =(\id_B\otimes\mathcal T_s)(Y).
+\]
+For this identity write
+$W_t=\sum_{y>0} y(y+t s)^{-1}P_y$ for the spectral projections
+of $Y$. Cross terms in $W_t W_t^\dagger$ vanish and the
+substitution $u=y/t$ gives the integral. Thus $\int b(t)\dd t$
+is the second expectation in~\eqref{eq:forgeppt}. The signed
+difference in that equation equals the integral of the
+displayed first variation against $\dd t$.
+
+By completing the square, the magnitude of that variation
+is at most
+\[
+  2\sqrt{f_t(W_t)-\min f_t}\,
+        \sqrt{\|\dot W_t\sqrt Y\|_2^2+
+                                   t\|\sqrt s\,\dot W_t\|_2^2}.
+\]
+The two norm estimates here use $H$ and $\mathcal H$,
+respectively. The integral of the second radicand against
+$t\dd t$ is $1/2$. In the same two eigenbases this follows
+from $\int_0^\infty t y^2 s_i^2/(y+t s_i)^3\dd t=y/2$
+for $y>0$, then summing the squared overlaps.
+Cauchy--Schwarz proves~\eqref{eq:forgeppt}. This argument
+requires no faithfulness beyond restricting $s$ to its support.
+
+\subsection{Increasing a list while keeping the reference fixed}
+
+\begin{proof}[Proof of Lemma~\ref{lem:receiverapp}]
+Both $J$ and the total mutual information are nonincreasing
+under any channel on the whole list. Embed the different
+receiver spaces as distinct summands of one common space,
+recording the original index in the summand, and uniformly
+permute the list. This is such a channel. The single-receiver
+score of the resulting exchangeable state is exactly the
+original average. Indeed the centered difference is block
+diagonal in the index with weights $1/n$. The optimizing
+tests can be taken block diagonal, since pinching preserves
+both norm bounds. It suffices to treat exchangeable lists.
+
+Write $k$ for the initial mutual information. For a current
+list of length $N\ge8$, choose $0\le l<\lfloor N/4\rfloor$
+such that
+\[
+           I(R:F_{l+1}\mid F_1\cdots F_l)
+                                   \le k/\lfloor N/4\rfloor
+\]
+by the chain rule. Apply~\eqref{eq:forge} to two disjoint
+groups of $l$ inputs, independently on each group. The
+template $Y$ in each case is the current list marginal,
+with $l$ registers as input side and all remaining $N-l$
+registers as output side. Here one uses the given state as
+data defining a channel. Only the two disjoint groups serve
+as quantum inputs. For $l=0$ prepare two independent copies
+of the list marginal. Permute all outputs uniformly. We
+obtain a list of length $2(N-l)\ge3N/2$ by a channel acting
+off $R$.
+
+Each individual new receiver with $R$ is described by
+\eqref{eq:forgeppt} using the chosen prefix, by the marginal
+property and exchangeability. Its own marginal is transposed,
+while $\tau_R$ stays fixed. Thus testing its centered difference
+by the partially transposed test proves that the old score
+is at most the new score plus $C\sqrt{k/N}$. Both norm
+constraints persist on transposing. Iterating costs at most
+$C'\sqrt{k/n}$ since the lengths grow geometrically.
+For $n<8$ use Pinsker and data processing directly.
+
+For completeness, on a list of length $N$ reached this way,
+take a finite informationally complete measurement on one
+receiver with reconstruction matrices $D_i$. Applying it
+on all receivers would give a classical list $Y_1,\ldots,Y_N$
+with $I(R:Y_1\cdots Y_N)\le k$. There is a position $i$
+with $I(R:Y_i\mid Y_{<i})\le k/N$. Measure only the preceding
+receivers. Conditional on that record the mean trace defect
+of $R$ and the untouched receiver $i$ is at most
+$\max_j\|D_j\|_1\sqrt{2k/N}$ by linear reconstruction and
+Pinsker. On forgetting the record the product centering
+costs at most the initial $J$, since the record is a POVM
+on the initial receivers. By exchangeability this bounds
+the current single-receiver score. The receiver space is
+fixed along the iteration, so the reconstruction constant
+is fixed when $N$ tends to infinity. This proves
+\eqref{eq:receiverall}. Applying it separately at each
+initial record and using Jensen proves the last assertion.
+\end{proof}

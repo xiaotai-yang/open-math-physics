@@ -1,0 +1,214 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Linear-depth selection and a projection estimate independent of the volume}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Selecting thermal terms at linear depth}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\dagg}{\dagger}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\av}{\mathbb E}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sgnset}{\{+,-\}}
+\newcommand{\pair}[1]{#1\overline{#1}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Err}{\mathcal{E}_{b}}
+\newcommand{\Var}{\mathcal{P}}
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cHaar}{\mathrm{Haar}}
+\newcommand{\cPst}{\mathrm{PS}}
+\newcommand{\vv}[1]{|#1\rangle}
+\newcommand{\bd}{\partial}
+\newcommand{\Poly}{\operatorname{poly}}
+\newcommand{\sk}{\smallskip}
+\newcommand{\tfracd}{\tfrac12}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vect}{\operatorname{vec}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\suppx}{\operatorname{supp}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Adv}{\operatorname{Ad}}
+\newcommand{\phase}{\operatorname{phase}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\plog}{\operatorname{polylog}}
+\newcommand{\Scale}{\operatorname{scale}}
+\newcommand{\Size}{\operatorname{size}}
+\newcommand{\wid}{\operatorname{wid}}
+\newcommand{\gray}{\mathcal{R}}
+\newcommand{\cAph}{\mathcal{A}}
+\newcommand{\ct}{\mathcal{T}}
+\newcommand{\net}{\mathsf{net}}
+\newcommand{\clk}{\mathsf{cl}}
+\newcommand{\idn}{\mathsf{I}}
+\newcommand{\wtg}{\mathfrak{w}}
+\newcommand{\cPcal}{\mathcal{P}}
+\newcommand{\proj}{\mathsf{P}}
+\newcommand{\eexp}{\operatorname{exp}}
+\newcommand{\kerx}{\operatorname{ker}}
+\newcommand{\rank}{\operatorname{rank}}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}RESEARCH DRAFT \quad / \quad 19 DECEMBER 2026 \quad / \quad FOR REVIEW}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Linear-depth selection of thermal terms\\[4pt]and a bound for simultaneous checks\par}
+\medskip
+\noindent
+We refine two steps in the proposed near-logarithmic
+upper bound~\cite{near}. The first result realizes the
+coherent selection of the large-scale thermal corrections
+in depth $O(E)$, including the decoding on a two-dimensional
+mesh. The second gives a contraction estimate for a
+simultaneous change of many local ground-state tests.
+Its error depends on local incidence and the size of
+a single perturbation. There is still a cost in repeating
+tests of the short part of the construction. These
+results do not establish the full logarithmic conjecture.
+
+\section{The split in the upper bound}
+Use $E=\log(2L/\eps)$ and $D=1+\log(2+E)$.
+All polynomial factors in $D$ below have fixed
+exponents. We continue to allow nonuniform classical
+choices and arbitrary one-spin and nearest-neighbor
+two-spin gates. The auxiliary clean area is $O(E^2)$
+on an $O(E)$ square. The argument for using this
+area with only the original spins in~\cite{work}
+requires $L\ge C_* E$.
+
+Recall the local problem after splitting the
+noncommuting thermal comparison at a length
+$s_*=\Theta(\log E/\log\log E)$. Let $P$ project
+onto the joint kernel of the short constraints,
+on an $O(E)$ square with their full supports.
+The other factors give a local product $R$ which
+is very close to identity. The new kernel is
+$R\,\operatorname{ran} P$ and its orthogonal
+projection is
+\begin{equation}\label{eq:series}
+            \Pi=R\,P\sum_{k\ge0}
+                          [(\one-R^\dagg R)P]^k R^\dagg .
+\end{equation}
+The short construction in~\cite{near} includes
+an exact modification of the lower-level gates.
+Their omitted tails are part of $R$. All terms
+in $R-\one$ have small coefficients even with
+the weight on the degree used there. A single
+degree cutoff $C E$ for the products in
+\eqref{eq:series} and for the active lengths
+of the expansions of $P$ suffices for
+exponentially small error.
+
+For a unitary word, an \emph{instruction} will
+specify gates applied at a given logical time.
+The physical execution can have a spatially
+varying delay. A block of a matrix is its
+matrix element, up to the stated positive scale,
+between fixed zero words of working registers.
+
+\begin{theorem}[Selection of the remaining terms]\label{thm:select}
+Use the thermal ratios of~\cite{near}, with the
+bounded geometric scale ratios, rectangular
+geometry specified below and common time cutoff.
+One can take the series for the remaining factors
+of Proposition 6 there so that the following holds.
+For total degree at most $C E$ the thermal terms
+in an $O(E)$ patch can be selected in nearest-neighbor
+depth $O(E)$ with $O(E^2)$ clean work spins.
+This includes the signs, scalar weights, adjoints,
+inverse series and ordered products needed for
+$R$, $R^\dagg$ and $\one-R^\dagg R$ in
+\eqref{eq:series}. It preserves the small
+multiplier and exponential truncation bounds
+of that proposition, with adjusted constants.
+The statement is for a block of the selected
+sum at its prescribed scale.
+
+The words can be interleaved with up to
+$C E$ additional instructions, each a fixed
+bounded number of parallel layers of
+bounded-neighborhood operations. These extra
+instructions use a fixed finite menu per
+location and constant-sized control, with
+their locations in the sequence computed by
+the same decoder. Space for any persistent
+test registers and conditions on their final
+matrix element must be supplied separately.
+\end{theorem}
+
+The last qualification matters in using the result
+for~\eqref{eq:series}. The short tests in~\cite{near}
+are implemented with growing local cost.
+A bound on the depth of selecting the remaining
+terms does not bound the cost of those tests.
+
+\input{signals}
+\input{menus}
+\input{volume}
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{near} Accompanying draft, \emph{Near-logarithmic elementary depth for two-dimensional Gibbs states}, Sections 2--7.
+\bibitem{work} Accompanying draft, \emph{Physical work registers and local tests in the two-dimensional Gibbs problem}.
+\bibitem{prior} Project draft, \emph{An entropy comparison for polylogarithmic depth in two dimensions}, Section 8.
+\bibitem{depth} Project draft, \emph{Nearest-neighbor circuits for Gibbs states in two dimensions}, Appendix F.
+\end{thebibliography}
+\end{document}

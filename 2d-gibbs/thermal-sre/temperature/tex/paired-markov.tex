@@ -1,0 +1,475 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Global Markov estimates for a thermal square root}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Global Markov and purification}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Global Markov estimates for\\[4pt]a thermal square root\par}
+\medskip
+\noindent
+A global conditional mutual information bound is stated
+on the physical spins. The measurement step of the
+preparation problem uses a vector with one more copy
+of each spin. We give a conversion with separate costs
+for different parts of a cut. The new estimate avoids
+a volume factor at short endpoints. It applies before
+arbitrary postselection and does not assume commutativity.
+In particular it deals with nonuniform distances
+in a single finite system.
+
+\section{A bound for the unrotated product}
+For a tripartite density $\rho$ use identity extensions
+on missing factors. Write $d_A=\dim\mathcal H_A$ and
+$D=I(A:C\mid B)_\rho$. We use natural logarithms.
+All inverses below are on the appropriate supports.
+For clarity we prove the estimates for positive
+definite states, enough for finite Gibbs states.
+
+\begin{theorem}\label{thm:petz}
+One has
+\begin{equation}\label{eq:basic}
+ \left\|\rho^{1/2}
+       -\rho_{AB}^{1/2}\rho_B^{-1/2}\rho_{BC}^{1/2}\right\|_2
+    \le C \min\{1,\sqrt{D\log(2d_A+2d_A/D)}\}.
+\end{equation}
+The right side is understood to vanish at $D=0$.
+One can replace $d_A$ by $\min(d_A,d_C)$.
+The norm is the unnormalized Hilbert--Schmidt norm.
+\end{theorem}
+
+The product in~\eqref{eq:basic} has unit Hilbert--Schmidt
+norm and gives a canonical choice of a Petz recovery
+amplitude. The bound concerns this product itself.
+For background on recovery by rotated maps see~\cite{recover}.
+We use the strip method of the supplied draft~\cite{area},
+here applied to a different scalar function.
+
+\begin{proof}
+Consider on $0\le\Re z\le1/2$ the function
+\[
+        f(z)=\tr \rho^{1-z}\rho_{AB}^{z}
+                                      \rho_B^{-z}\rho_{BC}^{z}.
+\]
+It is bounded in the strip at fixed dimension.
+We have $f(0)=1$ and $f'(0)=-D$. On the
+left edge $|f|\le1$ by unitarity. On the
+right edge set
+\[
+ U_t=\rho^{1/2+\ii t}\rho_{BC}^{-\ii t},\qquad
+ V_t=\rho_{AB}^{1/2+\ii t}\rho_B^{-1/2-\ii t}
+                                         \rho_{BC}^{1/2}.
+\]
+These have Hilbert--Schmidt norm one. For the
+second, trace first over $A$ in $V_t^\dagg V_t$.
+Their inner product $\tr U_t^\dagg V_t$ equals
+$f(1/2+\ii t)$ by cyclicity. Thus $1-\Re f$
+is nonnegative throughout, and its right-edge
+value is $\|U_t-V_t\|_2^2/2$.
+By the strip Poisson formula of Section 3.4
+of~\cite{area}, rescaled to width $1/2$,
+\begin{equation}\label{eq:avg}
+         \int_{\mathbb R}\frac{\|U_t-V_t\|_2^2}
+                                    {\cosh^2(\pi t)}dt\le C D .
+\end{equation}
+Indeed the right-edge Poisson weight at real
+$x$ is $\sin(2\pi x)/(\cosh(2\pi t)+\cos(2\pi x))$.
+Drop the nonnegative left-edge contribution,
+divide by $x$, and take the limit at zero.
+Fatou's lemma suffices. If $D=0$ continuity
+already proves the assertion.
+
+\subsection*{Frequency tails with only one dimension}
+Let $\omega$ be a density on $A R$ and
+$\xi=\one_A\otimes\omega_R$.
+For the Hilbert--Schmidt vector
+$\omega^{1/2+\ii t}\xi^{-\ii t}$ use eigenbases
+of $\omega$ and $\xi$ on opposite indices.
+The frequencies are $s_{ij}=\log\lambda_i-\log\mu_j$,
+with squared masses
+$\lambda_i|\langle i|j\rangle|^2$. The two
+exponential moments are
+\[
+   \sum_{ij}\lambda_i|\langle i|j\rangle|^2 e^{-s_{ij}}
+              =\tr\xi=d_A,\qquad
+   \sum_{ij}\lambda_i|\langle i|j\rangle|^2 e^{s_{ij}}
+              =\tr\omega^2\xi^{-1}\le d_A .
+\]
+For the last inequality, $\omega\preceq d_A\xi$
+by pinching in an $A$ basis and bounding each
+diagonal block by their sum. Equivalently
+$\omega^{1/2}\xi^{-1}\omega^{1/2}\preceq d_A\one$,
+by interchanging a matrix times its adjoint with
+its adjoint times the matrix. Thus the squared
+mass beyond frequency $r$ in absolute value is
+at most $2d_A e^{-r}$.
+
+This applies to $U_t$ with $R=BC$ and to
+$\rho_{AB}^{1/2+\ii t}\rho_B^{-\ii t}$ with
+$R=B$. The linear operation
+\[
+        X\mapsto X\rho_B^{-1/2}\rho_{BC}^{1/2},
+               \qquad X\in\operatorname{Alg}(AB)
+\]
+is an isometry of Hilbert--Schmidt spaces,
+by tracing over $C$. It gives exactly $V_t$
+in the second application. Consequently the
+frequency estimates hold separately for both
+vectors with no charge for the spectrum of
+the large system.
+
+For $T\ge1$ use the scalar kernel
+\[
+                 K_T(t)=\frac{\sin(T t)}{\pi t}e^{-t^2}.
+\]
+Its Fourier multiplier is the convolution of
+the indicator of $[-T,T]$ with a normalized
+Gaussian, hence between zero and one and within
+$C e^{-cT^2}$ of one on $[-T/2,T/2]$.
+This follows by writing the sine quotient as
+the integral of $e^{\ii t s}/(2\pi)$ over that
+interval of frequencies. The spectral estimate
+and orthogonality above give for each $Y=U,V$
+\[
+ \left\|Y_0-\int K_T(t)Y_t\,dt\right\|_2
+                 \le C e^{-cT^2}+\sqrt{2d_A}e^{-T/4}.
+\]
+Also $\int |K_T(t)|^2\cosh^2(\pi t)\,dt\le C T$
+by bounding the sine quotient by
+$C\min(T,1/|t|)$.
+By~\eqref{eq:avg} and Cauchy--Schwarz,
+\[
+      \|U_0-V_0\|_2\le C\sqrt{T D}
+                   +C e^{-cT^2}+C\sqrt{d_A}e^{-T/4}.
+\]
+Take $T$ a large constant times $\log(2d_A+2d_A/D)$
+when $D\le1$. Otherwise use the norm bound two.
+Interchanging the two ends takes the adjoint of
+the product, giving the other dimension choice.
+\end{proof}
+
+\section{Localizing errors in the purification}
+Write $\widehat A=A A'$ for a set and its copy,
+and similarly for $C$. Let $\Phi$ be the vectorization
+of $\rho^{1/2}$ in product coordinates.
+Order the sites in $A$ as $a_1,\ldots,a_n$, with
+site dimensions at most $q$. Set $A_j=\{a_j,\ldots,a_n\}$,
+$B_j=B\cup\{a_1,\ldots,a_{j-1}\}$ and
+$L_j=B\cup\{a_1,\ldots,a_j\}$, with $L_0=B$.
+Use the marginal on $L_j C$ to define
+\[
+  \delta_j=\left\|\rho_{L_j C}^{1/2}
+       -\rho_{L_j}^{1/2}\rho_{L_{j-1}}^{-1/2}
+                                      \rho_{L_{j-1} C}^{1/2}\right\|_2,
+       \qquad t_j=\min\left(1,\sum_{k=j}^n\delta_k\right).
+\]
+
+\begin{theorem}\label{thm:local}
+For any such order,
+\begin{align}
+  \left\|\rho^{1/2}
+       -\rho_{AB}^{1/2}\rho_B^{-1/2}\rho_{BC}^{1/2}\right\|_2
+                 &\le\sum_{j=1}^n \delta_j ,                 \label{eq:sum}\\
+ I(\widehat A:\widehat C\mid B)_\Phi
+                 &\le C(1+\log q)\sum_{j=1}^n\sqrt{t_j}.
+                                                               \label{eq:paired}
+\end{align}
+Each $\delta_j$ has the bound of Theorem~\ref{thm:petz}
+with dimension $q$ and information at most
+$I(A_j:C\mid B_j)_\rho$ on a \emph{full} partition.
+\end{theorem}
+\begin{proof}
+The multiplier $\rho_{L_j}^{1/2}\rho_{L_{j-1}}^{-1/2}$
+preserves the Hilbert--Schmidt norm of an operator
+on $L_{j-1} C$ by tracing over $a_j$.
+Telescoping from $n$ down to $j$ therefore bounds
+the error for the cut $A_j:B_j:C$ by
+$\sum_{k=j}^n\delta_k$. The intermediate positive
+square roots cancel in the product. This proves
+\eqref{eq:sum}. The conditional information on
+the marginal at step $j$ is at most that on
+the stated full partition by data processing.
+
+For that full cut let $\Psi_j$ be the vectorization
+of $\rho_{A_j B_j}^{1/2}\rho_{B_j}^{-1/2}
+                             \rho_{B_j C}^{1/2}$.
+The reduction on $\widehat A_j B_j$ is exactly
+that of the canonical vector for $\rho_{A_j B_j}$.
+Indeed the isometry just used on the right
+only extends the copy of $B_j$ into that copy
+and the $C,C'$ systems. This local canonical
+vector has $S(\widehat A_j\mid B_j)=0$
+by purity and the equality of the two $B_j$
+entropies. The same statement holds with
+$a_j$ put into $B_j$, since
+$A_j B_j=A B$ is unchanged. In particular,
+in $\Psi_j$ we have
+\[
+  S(a_j'\mid \widehat A_{j+1} a_j B_j)
+                                        =-S(a_j\mid B_j).
+\]
+Compare just the left side with $\Phi$ by
+conditional entropy continuity on $a_j'$.
+The trace distance of the reductions is at
+most $t_j$ and the cost is at most
+$C(1+\log q)\sqrt{t_j}$ by the common-majorant
+bound in Section 7 of~\cite{points}. The
+right side is the same physical conditional
+entropy in $\Phi$. Consequently
+\[
+ \left|S(\widehat A_j\mid B_j)_\Phi-
+                  S(\widehat A_{j+1}\mid B_{j+1})_\Phi\right|
+                          \le C(1+\log q)\sqrt{t_j}.
+\]
+Sum over $j$. Purity of $\Phi$ and the symmetry
+under copy exchange with complex conjugation give
+$I(\widehat A:\widehat C\mid B)_\Phi
+                       =2 S(\widehat A\mid B)_\Phi$.
+This proves~\eqref{eq:paired}.
+\end{proof}
+
+\section{A polynomial short distance in a Gibbs state}
+Let $\rho$ be the Gibbs state of a fixed-range
+Hamiltonian on a finite two-dimensional square
+or rectangle, with $b=\beta J$ and $\Delta=1+b$,
+where $J$ bounds the sum of incident term norms.
+The proof uses Theorem 2 of~\cite{area}. Periodic
+boundary conditions work by the same path and
+ordered-product estimates, using the periodic
+average in the cut argument as in~\cite{cut}.
+Write $d_i=\dist(i,C)$ in the lattice metric,
+and suppose the following volume profile holds
+for some $M\ge1$ and a fixed $p$. We require
+\begin{equation}\label{eq:profile}
+    d_i\ge w\ \ (i\in A),\qquad
+      |\{i\in A:d_i\le r\}|\le M(1+r)^p
+                      \quad(r\ge w).
+\end{equation}
+The estimate allows a finite number of narrow
+ends and increasing clearances away from each end.
+
+\begin{corollary}\label{cor:taper}
+With constants depending only on the fixed
+bounds and $p$,
+\begin{equation}\label{eq:taper}
+  I(\widehat A:\widehat C\mid B)_\Phi+
+  \left\|\rho^{1/2}-
+       \rho_{AB}^{1/2}\rho_B^{-1/2}\rho_{BC}^{1/2}\right\|_2
+          \le C (1+M\Delta)^C e^{-c w/\Delta}.
+\end{equation}
+The prefactor is independent of the length of
+the long parts under the stated profile.
+In particular $w\ge C\Delta(\log(2+M\Delta)+
+\log(1/\delta))$ suffices for error $\delta<1/2$.
+\end{corollary}
+\begin{proof}
+Order $A$ by increasing distance to $C$.
+A useful point concerning the full-partition
+hypothesis is that the single-site conditional
+information $D_j=I(a_j:C\mid B_j)$ is bounded
+by the information between $a_j$ and \emph{all}
+of $C\cup(A_j\setminus a_j)$ given $B_j$.
+That bound can be too large when the next
+site is adjacent. Instead use the entire
+remaining set $A_j$ as in Theorem~\ref{thm:local}
+and a spatially resolved version of the
+global Markov estimate.
+
+For clarity the latter follows from the strip
+interpolation in Section 3 of~\cite{area} with
+the transport estimate of~\cite{NK}, Theorem S4.
+The details for arbitrary end fields are given
+in Section 4.3 of~\cite{prefactor}. For a partition
+$U,J',V$ with no interaction touching both
+ends, the CMI at equilibrium is bounded by
+\[
+       C\Delta^C \sum_{x\in U:\,\dist(x,J')\le R_0}
+                           e^{-c\,\dist(x,V)/\Delta}.
+\]
+In fact the Poisson integrand is the log
+ordered-product norm times
+$\pi/(4\sinh^2(\pi t/2))$.
+For a crossing near $x$ its contribution to
+the log norm is bounded by $C\Delta$ times
+the integral up to $|t|$ of the smaller of
+one and the path tail
+$\sum_{n\ge l}(C\Delta v)^n/n!$,
+where $l\ge\dist(x,V)/R_0-2$ is the
+distance to the source in interaction steps.
+For $\dist(x,V)>4R_0$ this gives the displayed
+bound by splitting at a small multiple of
+$\dist(x,V)/\Delta$ and retaining the quadratic
+zero at the origin. At smaller distances one
+may keep the cap after one step whenever the
+ends do not interact. If $w\le 4R_0$ and
+a remaining site is that near, charge the
+corresponding \emph{single-site} $D_j$ by
+$2\log q$ directly. Only $M(1+4R_0)^p$ such
+sites are possible.
+
+For all other sites apply the displayed
+bound with $U=A_j$, $J'=B_j$, $V=C$.
+Thus $D_j\le C\Delta^C\sum_{i\in A_j}
+e^{-c\,d_i/\Delta}$. Summing by integer
+distance and using~\eqref{eq:profile} gives
+\[
+          D_j\le C (1+M\Delta)^C e^{-c' d_{a_j}/\Delta}.
+\]
+Indeed a fixed power of $1+r$ is absorbed
+by a fixed decrease in the exponential rate
+and a polynomial in $\Delta$. For fixed $q$
+the error of Theorem~\ref{thm:petz} is bounded
+by $C D_j^{1/3}$, including at large $D_j$.
+The same distance sum now bounds $t_j$
+by a polynomial in $1+M\Delta$ times another
+fixed exponential in $-d_{a_j}/\Delta$.
+One last sum in~\eqref{eq:paired} proves
+\eqref{eq:taper}.
+\end{proof}
+
+\subsection{A version using just the supplied global bound}
+There is a direct alternative to the spatially
+resolved transport estimate when the whole
+boundary of $A$ is small, or the gap is uniform.
+With $I=I(A:C\mid B)_\rho$, Theorem~\ref{thm:petz}
+and conditional entropy continuity give
+\[
+ I(\widehat A:\widehat C\mid B)_\Phi
+        \le C(1+\log d_A)
+           \min\!\left\{1,\left[I\log(2d_A+2d_A/I)
+                                               \right]^{1/4}\right\}.
+\]
+Apply Theorem 2 of the supplied draft with the
+full partition. In a chart of side $S$,
+for either end of dimension at most $q^{C S^2}$,
+the paired information and the unrotated vector
+error are at most
+\[
+                   C(1+S+\Delta)^C
+                       e^{-c\dist(A,C)/\Delta}.
+\]
+It follows that when $S\le e^{C'\Delta}$ and
+one needs a fixed inverse power of $S$,
+a distance $O(\Delta(\log(2+S)+\log(2+\Delta)))$
+suffices. In particular it is $O(\Delta^2)$
+for that use.
+
+\section{Where this improves the preparation analysis}
+An arc in a finite patch may have a short endpoint
+clearance $w$ and, away from the endpoint boxes,
+a much larger minimum clearance $W$. If all
+sites of $A$ with $d_i<W$ are within distance
+$C(1+d_i)$ of one of $k$ endpoints, then
+the volume count in~\eqref{eq:profile} through
+$r<W$ holds with $M=C k$ and $p=2$.
+Above $W$ use the whole area $C S^2$.
+The proof of Corollary~\ref{cor:taper} gives
+\[
+   C(1+k+\Delta)^C e^{-c w/\Delta}
+             + C(1+S+\Delta)^C e^{-c W/\Delta}
+\]
+for the sum of errors. To check the split,
+for $d_{a_j}<W$ carry the additional
+$C S^2\Delta^C e^{-c W/\Delta}$ through each
+sum over at most $C S^2$ sites. Taking fixed
+roots and applying the same argument to the
+remaining near summands gives the two displayed
+terms with decreased exponents. For
+$d_{a_j}\ge W$ only the second calculation
+is needed. This avoids charging a large patch
+area at its smallest clearance.
+
+There is also an immediate application to
+stationary emissions. For $Q=AB$ and its complement
+$C$, the exact linear map
+\[
+ T_{\rho}:X\mapsto X\rho_{AB}^{-1/2}\rho^{1/2}
+\]
+is an isometry on the Hilbert--Schmidt operators
+of $Q$, with an identity on the physical index
+of $Q$ and additional $C,C'$ outputs.
+At $X=\rho_{AB}^{1/2}$ the map sends that vector
+to the canonical one. The approximating isometry
+$X\mapsto X\rho_B^{-1/2}\rho_{BC}^{1/2}$ is
+trivial on the copy of $A$ as well. Its error
+on the canonical input is just the vector
+error in~\eqref{eq:basic}. Adjoint and copy
+exchange give the corresponding reversed
+emission. The same vector error holds on a
+purification of an extension with the same
+input marginal, by evaluating the squared
+difference on that marginal. Thus the estimate
+is suitable for the \emph{stationary} part of
+the two-scale measurement test.
+
+\key{What is still missing.}
+The estimates concern the actual thermal vector.
+Conditioning its copies on long earlier measurement
+records can change both the vector and its modular
+Hamiltonian. A successful conditioned measurement
+can have arbitrarily low probability. Bounds in
+mean or on the stationary input do not automatically
+hold on every resulting paired support. Also the
+column identities in the earlier preparation proof
+use relative operator estimates at the crossing.
+The improved polynomial clearance for this test
+does not by itself justify reducing the size
+of every opening to that polynomial.
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{area} Supplied draft, \emph{Optimal Scaling of
+Thermal Area Laws and Global Markov Property for Quantum
+Gibbs States}, 22-page revision, Sections 2--4.
+\bibitem{NK} H. Nishikawa and T. Kuwahara,
+\href{https://arxiv.org/abs/2612.29166}{Quantum Thermal States Are
+Globally Markov at Any Temperature}, Theorem S4 (2026).
+\bibitem{recover} D. Sutter, O. Fawzi and R. Renner,
+\href{https://arxiv.org/abs/1504.07251}{Universal recovery
+map for approximate Markov chains} (2016).
+\bibitem{cut} Companion draft, \emph{Temperature, cut size
+and the cost of a finite lattice} (2026).
+\bibitem{points} Companion draft, \emph{Isolating one spin
+in every large square of a general quantum Gibbs state},
+Section 7 (2026).
+\bibitem{prefactor} Companion draft, \emph{An explicit temperature
+prefactor for the logarithmic-depth construction}, Section 4.3
+(2026).
+\end{thebibliography}
+\end{document}

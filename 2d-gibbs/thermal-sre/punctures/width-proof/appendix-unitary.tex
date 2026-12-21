@@ -1,0 +1,284 @@
+\section{Three layers on the original spins}\label{app:unitary}
+
+We give the conversion used in Theorem~\ref{thm:main}.
+The random isometries and the compression argument are from
+\file{channelconvert} of~\cite{N}. Using a triangulation for
+the compression gives an explicit layer count. We state only
+the scale range needed here. A layer may contain arbitrary gates
+of bounded diameter on disjoint sets of spins.
+
+\begin{proposition}\label{prop:three}
+Suppose a mixture of circuits of channels starting on product
+inputs approximates $\rho$ to trace distance $\epsilon$.
+At most one $q$-dimensional spin per site persists between
+layers. The gates within a layer are disjoint, with sum of
+maximum layer diameters at most $r$, where $r/\log L\to\infty$
+and $r=o(L)$. The whole choice of a circuit is classical and
+can be made before execution. Then
+\[
+      \inf_{\zeta\in\mathsf U_{3,C r}}\Dt(\zeta,\rho)
+                \le\epsilon+C L^C e^{-c r}.
+\]
+The three layers can have the same respective gate partitions
+for every member of the mixture.
+\end{proposition}
+
+\subsection{A recovery channel with diffuse output}
+
+Tile the square torus by a regular square grid of real pitch
+$l\in[\ell,2\ell]$, with the number of intervals a multiple of
+three. This is possible by taking $3\lfloor L/(3\ell)\rfloor$
+intervals in each direction, as $\ell=K r=o(L)$.
+Divide every square by the diagonal of positive slope into
+two triangles. Assign sites on edges to one of their incident
+triangles once and for all. Each tile $Q$ has at least $c\ell^2$
+sites and the total strength crossing it is $O(\ell)$. Let $B$
+be the part of $Q$ within $\alpha\ell$ of its geometric boundary,
+$A=Q\setminus B$, $C_0=Q^c$. For a small fixed $\alpha>0$ and
+large $L$, $|B|\le C\alpha\ell^2$ and
+$\dist(A,C_0)\ge\alpha\ell$. We claim that there is a channel
+$\mathcal R:B\to Q$ with
+\begin{align}
+ \mathcal R(\rho_B)&=\rho_Q,\qquad
+ \Dt((\mathcal R\otimes\id)(\rho_{B C_0}),\rho)
+                                   \le C L^C e^{-c\ell}, \label{eq:recoverytile}\\
+ \|\mathcal R(\nu)\|&\le e^{-c_0\ell^2}
+                         \quad\text{for every density $\nu$ on $B$}.
+                                                    \label{eq:tileoperator}
+\end{align}
+For~\eqref{eq:recoverytile} use~\eqref{eq:wholeCMI} and
+\eqref{eq:mlapp} in the order with $Q$ on the left.
+For some $\gamma=1/2+it$ the matrix
+$\rho_Q^\gamma\rho_B^{-\gamma}\rho_{B C_0}^\gamma$
+is within $C L^C e^{-c\ell}$ of $\rho^\gamma$ in
+Hilbert--Schmidt norm. Taking the left Gram gives
+the recovered physical density for
+\[
+ \mathcal R(X)=\rho_Q^\gamma
+   (\one_A\otimes \rho_B^{-\gamma}X\rho_B^{-\overline\gamma})
+                                      \rho_Q^{\overline\gamma}.
+\]
+Partial trace gives trace preservation, and the exact
+marginal identity is immediate.
+
+To prove~\eqref{eq:tileoperator} put $\theta=\beta J$.
+First, $\rho_B\succeq e^{-(\log q+2\theta)|B|}\one$.
+In dimensionless units write the Hamiltonian as
+$H_{B^c}+V$ with $\|V\|\le\theta |B|$. On each product
+of a unit vector of $B$ and an eigenvector of $H_{B^c}$
+of energy $E_j$, scalar Jensen lower bounds the expectation
+of the unnormalized Gibbs operator by $e^{-E_j-\theta|B|}$.
+Sum over $j$ and use the partition function upper bound
+$q^{|B|}e^{\theta |B|}\sum_j e^{-E_j}$ by eigenvalue
+monotonicity.
+
+Second, we show $\|\rho_Q\|\le e^{C\ell-c_1\ell^2}$.
+For the isolated Gibbs state on $Q$, the bound follows by
+depolarizing a ground state as in~\cite{GLMT}. Replace each
+spin by $\one/q$ independently with probability $p$. The
+energy increase is at most $2p\theta |Q|$, by summing the
+chance of meeting each interaction. The entropy of the
+trial state is at least
+$|Q|(1-1/q)p\log(1/p)$ by additivity of the minimum output
+entropy of the depolarizing channel~\cite{King}, using its
+one-site spectrum on a pure state. For small fixed $p>0$
+the Gibbs variational principle therefore gives
+$\log Z_Q+E_{\min}\ge c|Q|$ for the isolated system.
+Its largest Gibbs eigenvalue is at most $e^{-c|Q|}$.
+
+For the boundary comparison let $H=H_0+D$ in dimensionless
+units, removing the interactions crossing $Q$ in $H_0$.
+Write $\sigma$ for the corresponding product of the two
+isolated Gibbs states. For small fixed $u>0$ we have
+$\|\rho^{u/2}\sigma^{-u/2}\|\le e^{C\ell}$. Indeed for each
+crossing term $v_Z$, the norm of its $j$-fold commutator
+with $H$ is bounded by $\|v_Z\| C^j j!$. At step $k$ a
+word has support of size at most $C(k+1)$ and the sum of
+strengths meeting it is at most $C'(k+1)$. Thus
+$\|e^{-tH}D e^{tH}\|\le C\ell$ for all $0\le t\le u/2$
+by the convergent series. This is the norm of the left
+generator of $e^{-tH}e^{tH_0}$, up to sign. Integrate and
+use $|\log Z_H-\log Z_{H_0}|\le\|D\|\le C\ell$.
+For a rank-one projector on the tile extended by identity,
+denoted $P$, Schatten H\"older now gives
+\[
+ \tr\rho P=\|\rho^{1/2}P\|_2^2
+ \le \|\rho^{(1-u)/2}\|_{2/(1-u)}^2
+       \|\rho^{u/2}\sigma^{-u/2}\|^2 \|\sigma^{u/2}P\|_{2/u}^2
+ \le e^{C\ell}\|\sigma_Q\|^u.
+\]
+This proves the second bound. By positivity and
+\eqref{eq:recoverytile}, any output of $\mathcal R$ is
+dominated by $e^{(\log q+2\theta)|B|}\rho_Q$. Choose $\alpha$
+sufficiently small. This gives~\eqref{eq:tileoperator}.
+
+\subsection{Random isometries}
+
+For a channel $\Phi$ of input dimension $D$ and output
+dimension at least $D$, there is a finite mixture of
+isometries within trace distance $\sqrt{\|\Phi(\one)\|}$
+on every input, also with any reference. Indeed if $K_j$
+are its Kraus matrices let $M=\sum_j z_jK_j$ with independent
+uniform fourth roots of unity. Averaging $M X M^\dagger$
+gives $\Phi(X)$. The fourth moment is
+\[
+ \Expect(M^\dagger M-\one)^2
+     =\sum_{i\ne j}K_i^\dagger K_j K_j^\dagger K_i
+     \preceq\Phi^*(\Phi(\one))\preceq\|\Phi(\one)\|\one .
+\]
+Take an isometric polar extension $W$ with $M=W|M|$.
+Then $(M-W)^\dagger(M-W)=(|M|-\one)^2
+\preceq(M^\dagger M-\one)^2$. Stack the $M$ and $W$ families
+separately as columns with square-root probability weights.
+Both columns are isometries and their operator-norm difference
+is at most the claimed bound. Apply to a purification and
+trace out the column record.
+
+In particular for any channel $\mathcal N$ from a register
+of dimension $D\le e^{c_0\ell^2/2}$ to $B$, the composite
+$\Phi=\mathcal R\mathcal N$ satisfies
+$\|\Phi(\one)\|\le e^{-c_0\ell^2/2}$ by~\eqref{eq:tileoperator}.
+Reduce $c_0$ for the output dimension condition as needed.
+This estimate is uniform over every branch of the original
+channel circuit.
+
+\subsection{Compressing to three color classes}
+
+Color the grid vertices $(i,j)$ by $i+j\bmod3$, well-defined
+also at the periodic seams. Each triangle has vertices of
+all three colors. The star of a vertex is the union of the
+six incident tiles, with the site assignments already fixed.
+The stars of each one color partition the sites.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.60cm,y=0.60cm,line cap=round,line join=round]
+\foreach \k/\col in {0/teal,1/blue,2/brick}{
+ \begin{scope}[shift={({7.9*\k},0)}]
+ \begin{scope}
+ \clip (0,0) rectangle (7,4);
+ \foreach \x in {0,...,7}{
+  \foreach \y in {0,...,4}{
+   \pgfmathtruncatemacro{\choice}{mod(\x+\y,3)}
+   \ifnum\choice=\k
+    \path[fill=\col!9] (\x,\y) ++(1,0) -- ++(0,1) -- ++(-1,0)
+              -- ++(-1,-1) -- ++(0,-1) -- ++(1,0) -- cycle;
+   \fi
+  }
+ }
+ \draw[step=1,ink!32,very thin] (0,0) grid (7,4);
+ \foreach \x in {0,...,6}{
+  \foreach \y in {0,...,3}{
+   \draw[ink!32,very thin] (\x,\y)--++(1,1);
+  }
+ }
+ \foreach \x in {0,...,7}{
+  \foreach \y in {0,...,4}{
+   \pgfmathtruncatemacro{\choice}{mod(\x+\y,3)}
+   \ifnum\choice=\k
+    \draw[\col,thick] (\x,\y) ++(1,0) -- ++(0,1) -- ++(-1,0)
+              -- ++(-1,-1) -- ++(0,-1) -- ++(1,0) -- cycle;
+    \fill[\col] (\x,\y) circle (1.6pt);
+   \fi
+  }
+ }
+ \end{scope}
+ \draw[ink!50,very thin] (0,0) rectangle (7,4);
+ \pgfmathtruncatemacro{\layer}{\k+1}
+ \node[font=\small\sffamily,text=\col] at (3.5,-0.55) {Layer \layer};
+ \end{scope}
+}
+\end{tikzpicture}
+\caption{Part of the periodic triangulation. Each outlined
+hexagon is one gate on six triangles. Its central dot is
+the vertex used for assigning circuit crossings. The thin
+lines inside a hexagon indicate the tiles whose register
+subspaces are compressed separately.}
+\label{fig:three}
+\end{figure}
+
+Fix one circuit branch. Dilate its gates to unitaries with
+fresh local environments, keeping the discards without ever
+using them again. Place each environment at a site of its
+gate. A gate on $S$ needs at most $2|S|$ extra qudits since
+the Kraus rank is at most $q^{2|S|}$. Purify product inputs
+locally. This large space is only for the proof.
+
+Call a gate crossing if it meets more than one tile.
+For one tile, the union of all crossing supports meeting it
+in a layer of diameter $b_j\ge1$ has at most $C b_j\ell$
+sites. Indeed they lie in a $C b_j$ neighborhood of its
+boundary and the supports are disjoint. No crossing occurs
+for $b_j<1$. By the matrix-unit expansion, a crossing
+unitary has operator Schmidt rank at most $q^{6|S|}$ across
+the tile cut. By submultiplicativity, the rank across any
+one tile of the entire dilation or any subcircuit obtained
+by deleting gates, including its inverse, is at most
+\begin{equation}\label{eq:ranktile}
+                         q^{C r\ell}.
+\end{equation}
+
+To assign a crossing gate pick a site $x$ of it and a vertex
+$v$ of its tile having largest barycentric coordinate at $x$.
+The continuous piecewise affine function equal to one at $v$
+and zero at every other vertex is at least $1/3$ at $x$.
+Its Lipschitz constant in the maximum norm is at most $2/l$,
+as follows from the two linear coordinate differences on each
+right triangle. Thus, for $\ell>20 r$, it is strictly positive
+on the $2r$-ball about $x$. Every site of that ball, even on
+a tile boundary, belongs to the star of $v$.
+
+Let $U_0$ denote the unitary dilation with all crossing gates
+deleted, here using local notation. Restore the crossing
+gates one color class at a time in their original positions
+to give $U_1,U_2,U_3$. The ratio $U_i U_{i-1}^\dagger$
+is a product of disjoint unitaries on the stars of that
+color. To see this, insert one gate at a time. The ratio
+is that gate conjugated by the later gates currently present.
+Its support starts in the $r$-ball about the chosen site
+and grows by at most $r$ under the later layers. The star
+containment therefore applies to every insertion. Combine
+the insertions at each vertex. Each star factor has operator
+Schmidt rank at most $q^{C' r\ell}$ across any of its tiles
+by~\eqref{eq:ranktile} on the ratio, since all other factors
+act on the opposite side.
+
+After $U_0$ the pure state is a product across tiles. Start
+with the one-dimensional span of each of these vectors.
+At each color, replace the subspace in each tile by the
+span of the images of its previous subspace under the
+tile-side operators of a Schmidt decomposition of its star
+unitary. Its dimension grows by a factor at most
+$q^{C' r\ell}$. The entire star unitary sends the product of
+its old subspaces into the product of the new ones. Indeed
+the inclusion holds for each individual output tile, so it
+holds for the intersection of their commuting projectors.
+For $K$ sufficiently large every subspace at every step has
+dimension at most $e^{c_0\ell^2/2}$ and can be encoded in
+the original spins of its tile. The initial vectors are encoded
+as blanks. The first two steps are isometries between encoded
+subspaces on each star and extend to physical unitaries there.
+
+\begin{proof}[Completion of Proposition~\ref{prop:three}]
+At the end of the third step the exact branch is obtained
+by decoding each tile and discarding the local environments,
+a channel on its last encoded register. Compose this channel
+with erasure of $A$ and recovery by $\mathcal R$. Applying all
+tile erasure-recovery maps to the original mixture increases
+its distance from $\rho$ by at most $C L^C e^{-c\ell}$, by
+contractivity and a telescope of~\eqref{eq:recoverytile}
+against $\rho$. These recovery maps are common to every branch.
+
+For each fixed branch replace the resulting channel of each
+last register by the random isometries above. Their total
+error is at most $L^2 e^{-c_0\ell^2/4}$ by another telescope
+with arbitrary references. Fix all the random choices.
+Since the stars of the third color partition the tiles, the
+last encoded isometry on each star followed by the six tile
+isometries is one isometry on its input subspace into the
+physical star. Extend it to a unitary by completing orthonormal
+bases. This gives the third layer, with no additional tile
+layer and no persistent auxiliary spins. The diameter of a
+star is at most $2l\le4\ell$. Averaging all choices proves the
+proposition.
+\end{proof}

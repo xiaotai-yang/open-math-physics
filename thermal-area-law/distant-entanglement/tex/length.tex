@@ -1,0 +1,396 @@
+\def\notetitle{A single exponential cutoff for thermal entanglement on chains and strips}
+\def\righttitle{Exact entanglement length}
+\input{tex/preamble.tex}
+\usepackage{tikz}
+\newcommand{\gam}{\Gamma}
+\newcommand{\Ord}{\mathrm{ord}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\OT}{\mathsf T}
+\newcommand{\Supp}{\operatorname{supp}}
+\newcommand{\sop}{\mathrm{op}}
+\begin{document}\startnote
+\bigname{A single exponential cutoff for thermal\\entanglement on chains and strips}
+Consider finite open spin chains with onsite and nearest-neighbor terms. Include the inverse temperature in $K=\beta H$. Let $d$ bound each site dimension and let $B$ bound the sum of norms incident on each site in $K$. Set $\gam=1+B+\log d$.
+
+\claimbox{\step{Theorem 1.}There is an absolute $K_0$ such that for any number of disjoint sets $A_1,\ldots,A_m$ at pairwise distance at least $\exp(K_0\gam)$, the Gibbs marginal is exactly separable across these sets,
+\begin{equation}\label{exact}
+     \rho_{A_1\cdots A_m}=\sum_h p_h
+          \rho_{A_1,h}\otimes\cdots\otimes\rho_{A_m,h},
+                  \qquad \rho=\ee^{-K}/\Tr\ee^{-K}.
+\end{equation}
+The sets may each contain arbitrarily many intervals. Neither the number of intervals nor their lengths occur in the cutoff.}
+
+\step{Sharp exponential order.}On a rectangular strip of width $w$ with fixed interaction diameter, site dimension and incident strength $J$, put $b=\beta J\ge1$. The theorem gives, with constants depending only on these fixed local bounds,
+\[
+                r\ge\exp(C b w)\quad\Longrightarrow\quad
+                       \EF=\EN=\ED=0 .
+\]
+For fixed local bounds allowing the example in Part Q, and sufficiently large $b$, there are examples at each $1\le r\le\exp(c b w)$ with strictly positive $\ED$, even with a single site on one side. Consequently the worst-case exact cutoffs for all three quantities are $\exp(\Theta(bw))$. This concerns strict positivity, not an order-one yield near the cutoff.
+
+\step{Context.}Scalet [1] proved an exact finite entanglement length for two half-chains. The block decomposition of Pilatowsky-Cameo et al. [2] also implies an exact cutoff. We address its dependence on temperature. We use the ordered time argument of [3] and a finite-region comparison adapted from [4]. We give the needed versions below, including their dimension dependence. The conclusion is about separated marginals. It supplies no depth bound for preparing the whole chain.
+
+\newpage
+\section{Plan of proof}
+The finite-region estimate uses two short observed end intervals of length $l$ at the ends of a much longer chain. Their marginal is in the interior of the separable cone, with a guaranteed identity contribution of size $\exp(-C\gam l)$. Section~\ref{thermal} proves the entropy estimates for this step. Sections~\ref{measurement} and \ref{interior} use a measurement of the canonical purification and an entropy maximization at fixed marginal. This part permits a gap length of order $l\exp(C\gam)$.
+
+\begin{center}
+\begin{tikzpicture}[x=.485cm,y=.54cm]
+\foreach \x/\y in {0/4,10/16,22/26}
+ {\fill[teal!22] (\x,1) rectangle (\y,2);
+  \draw[teal,thick] (\x,1) rectangle (\y,2);}
+\foreach \x/\y/\z in {4/10/1,16/22/2}
+ {\fill[blue!8] (\x,1) rectangle (\y,2);
+ \draw[blue,thick] (\x,1) rectangle (\y,2);
+ \node[blue,font=\footnotesize\sffamily] at ({(\x+\y)/2},1.5) {gap \z};
+ \fill[teal!55] (\x-1,1) rectangle (\x,2);
+ \fill[teal!55] (\y,1) rectangle (\y+1,2);
+ \draw[blue,dashed,thick] (\x-1,.7) rectangle (\y+1,2.3);}
+\foreach \x/\z in {1.5/1,13/2,24.5/3}
+ \node[ink,font=\footnotesize\sffamily] at (\x,1.5) {run \z};
+\draw[blue,thick] (3,.53)--(3,.18)--(11,.18)--(11,.53);
+\node[blue,font=\footnotesize\sffamily] at (7,-.37) {one base operator};
+\draw[teal,thick] (13,2.55)--(13,2.9)--(25,2.9)--(25,2.55);
+\node[teal,font=\footnotesize\sffamily] at (19,3.45) {a longer correction};
+\end{tikzpicture}
+\end{center}
+{\small\color{muted}A gap has a short collar on each adjacent observed run. After removing the thermal weights within runs by invertible local filters, the leading contributions for different gaps act on disjoint collars. A correction may reach beyond both collars.}
+
+\step{From short to long ends.}Restore the couplings at the gaps one gap at a time. The imaginary-time factor for inserting a gap's two couplings can be truncated to that gap and $k$ sites on each side at cost at most $\exp[-D\gam k]$ for $k\ge l=\lceil\exp(C_D\gam)\rceil$. This estimate uses interval growth and holds even if some other gaps have already been coupled. The leading operator is the short-end comparison after removing local Gibbs weights. Its remaining identity contribution is still at least $\exp(-C\gam l)$.
+
+\step{A uniform correction.}Products of the corrections are small on their supports, but a global sum of their norms grows with the number of gaps. We group them by connected sets of affected gap labels. Section~\ref{positive} constructs a probability distribution over disjoint groups. Each chosen group uses the available identity only at its own labels. Expanding the average recovers the exact marginal. This avoids any loss in the cutoff when the number of observations grows.
+
+\newpage
+\section{Entropy bounds in a finite chain}\label{thermal}
+Use an open chain of $n$ sites partitioned in order into $X,Y,Z$ with $s=|Y|\ge n/12$. Suppose $n\ge\exp(C_0\gam)$ with a sufficiently large numerical $C_0$. Write $K=P_{XY}+Q_{YZ}$. We first claim that for densities $U$ on $XY$ and $V$ on $YZ$ with common restriction $W$ to $Y$,
+\begin{align}
+ S(U)+S(V)-S(W)-\Tr PU-\Tr QV
+       &\le\log\Tr\ee^{-K}+\eta_n,\nonumber\\
+                       \eta_n&=\exp[-n\exp(-C_1\gam)] .  \label{med}
+\end{align}
+Here $C_1$ is an absolute constant and $C_0$ can be increased after $C_1$ is fixed. The actual Gibbs marginals give $I(X:Z|Y)\le\eta_n$. One may reverse the order of the chain.
+
+\subsection{Real times}
+Write $K=D+L$ with $D$ on $YZ$ and $L$ consisting of the terms meeting $X$. Define $U(t)=\ee^{\ii tK}\ee^{-\ii t D}$. Its derivative is $U(t)\ii\ee^{\ii tD}L\ee^{-\ii tD}$. If $D$ is cut at the $Y,Z$ edge, the analogous unitary $U_0(t)$ acts only on $XY$. We have
+\begin{equation}\label{lr}
+ \|U(t)-U_0(t)\|\le (2\gam |t|)^{s+1}/(s+1)! .
+\end{equation}
+Indeed only the $X,Y$ bond of $L$ evolves under $D$. Denote that bond by $F$, label the $Y$ sites $1,\ldots,s$, and compare the evolution of $F$ in $D$ to that on the first $j$ sites of $Y$ alone. Duhamel comparison with the Hamiltonian cut after $j$ bounds the difference by the integral of the commutator norm of the cut bond with the evolution on these $j$ sites. For $j>1$ subtract the evolution on the first $j-1$ sites, which commutes with that bond. At $j=1$ use the bound $2\gam\|F\|$. Iterating this estimate gives $\|F\|(2\gam |t|)^s/s!$ at $j=s$. Integrating the difference of the unitary generators proves \eqref{lr}.
+
+For the norm $\|M\|_{\Ord}=\inf\sum_i\|L_i\|\|R_i\|$ over $M=\sum_i L_i R_i$ with the factors on $XY,YZ$, respectively, matrix units on $X$ give $\|M\|_{\Ord}\le d^{2n}\|M\|$. Thus for $|t|\le T=n\exp(-C_2\gam)$,
+\begin{equation}\label{ord}
+       \log\|\rho^{\ii t}\|_{\Ord}\le
+                   \ee^{-n}\min(t^2,1) .
+\end{equation}
+Use the product $U_0(-t)\ee^{-\ii t D}$ and \eqref{lr}, absorbing scalar phases. Choose $C_2$ large enough to dominate $d^{2n}$ by the factorial bound, and $C_0$ large enough that $T\ge1$.
+
+
+\newpage
+\subsection{Two uses of the strip Poisson formula}
+For \eqref{med} take faithful $U,V,W$ first and use the function of [3],
+\[
+  f(z)=\Tr(W^{z-1} U^{1-z}\rho^z V^{1-z}),
+                              \qquad 0\le\Re z\le1 .
+\]
+It has $f(0)=1$ and $f'(0)$ equal to the difference between the left side of \eqref{med} and the log partition function. Indeed the functional at zero evaluated with an insertion in place of $\rho^0$ gives expectation in $U$ or $V$ on either of their algebras, by taking the opposite partial trace. The boundary at $1+\ii t$ has modulus at most one by trace duality. On the other boundary, insert a term $L_iR_i$ of $\rho^{\ii t}$. The modulus of its contribution is at most the product of Hilbert--Schmidt norms of
+\[
+          W^{-1/2}\Tr_X(U^{1-\ii t}L_i),\qquad
+                 \Tr_Z(R_i V^{1-\ii t})W^{-1/2}.
+\]
+Bound the first norm by $\|L_i\|$ using any Hilbert--Schmidt unit $D$ on $Y$, since $\|\sqrt U W^{-1/2}D\|_2=1$. The second estimate follows by adjoints. Hence $\log|f(\ii t)|\le\log\|\rho^{\ii t}\|_{\Ord}$. Throughout the strip $f$ is bounded for the fixed matrices. The strip Poisson upper bound for $\log|f|$ at real $x$, divided by $x$ as $x\downarrow0$, now gives
+\[
+ f'(0)\le \frac{\pi}{4}\int_{\mathbb R}
+       \frac{\log\|\rho^{\ii t}\|_{\Ord}}{\sinh^2(\pi t/2)}\,\dd t .
+\]
+For example use the nonnegative boundary majorant on the left and zero on the right. Its left Poisson kernel is $\sin(\pi x)/(2\cosh(\pi t)-2\cos(\pi x))$. The integrable limit follows by \eqref{ord}. Outside $[-T,T]$ use $2n\log d$. This proves \eqref{med} by increasing $C_1,C_0$ in order. For general $U,V$ mix with the respective maximally mixed states at the same weight and take a limit.
+
+\step{A square-root estimate.}For any faithful $\omega$ on $XYZ$, set
+\[
+ F(z)=\omega_{XY}^z\omega_Y^{-z}\omega_{YZ}^z,\qquad
+             f_1(z)=\Tr\omega^{1-z} F(z) .
+\]
+On $0\le\Re z\le 1/2$ we have $|f_1|\le1$. At zero real part this is trace duality, at $1/2$ it follows by Cauchy--Schwarz and $\|F(1/2+\ii t)\|_2=1$ by partial trace. Apply the Poisson formula on the half-width strip to $1-\Re f_1$ and use $-f'_1(0)=I(X:Z|Y)_\omega$. The nonnegative contribution from the right boundary gives
+\begin{equation}\label{rot}
+ \int_{-1}^1 \|\omega^{1/2+\ii t}-F(1/2+\ii t)\|_2^2\,\dd t
+                                   \le C I(X:Z|Y)_\omega .
+\end{equation}
+
+\newpage
+\subsection{Unrotated vectors and the cost of a record}
+Put $D_{\rm all}=\dim(XYZ)$. The two paths of vectors in \eqref{rot} have derivative in Hilbert--Schmidt norm at most $C(1+\log D_{\rm all})$. For $F$ the three terms after differentiation have squared norms $\Tr\omega_S(\log\omega_S)^2$ with $S=XY,Y,YZ$, respectively, by taking partial traces. For a density on dimension $D$, the spectral random variable $-\log p_i$ with probabilities $p_i$ has tail at most $\min(1,D\ee^{-t})$, proving the estimate. If the distance at zero is $v$, it is at least $v/2$ on an interval of length at least $c v/(1+\log D_{\rm all})$. We obtain
+\begin{equation}\label{root}
+   \|\sqrt\omega-\sqrt{\omega_{XY}}\,\omega_Y^{-1/2}
+                       \sqrt{\omega_{YZ}}\|_2
+           \le C[(1+\log D_{\rm all}) I(X:Z|Y)_\omega]^{1/3}.
+\end{equation}
+We use this crude dimension factor only in a finite chain. The same bound holds with the factors in reverse order by taking adjoints.
+
+Write $\widehat X=XX'$ and similarly for the other registers in the canonical purification $\Psi=\ket{\sqrt\rho}$, with primes for the column index. For a cut as in \eqref{med}, let $v$ denote the left side of \eqref{root} with $\omega=\rho$. Then
+\begin{equation}\label{pair}
+ I(\widehat X:\widehat Z|Y)_\Psi
+   =2 S(\widehat X|Y)_\Psi
+   \le C(1+n\gam)\sqrt v .
+\end{equation}
+The equality follows from purity and exchange of the physical and mirror copies followed by complex conjugation. In the vector for the product of roots in \eqref{root}, the marginal on $\widehat X Y$ is the same as in $\ket{\sqrt{\rho_{XY}}}$. Indeed adjoining $\widehat Z$ acts by an isometry on $Y'$ because $\Tr_Z\rho_{YZ}=\rho_Y$. In this smaller canonical vector $S(\widehat X|Y)=S(Y')-S(Y)=0$. The trace distance error is at most $v$ in half trace norm, so entropy continuity proves the bound. An outcome $h$ obtained by measuring any part of $Z'$ therefore satisfies $I(X:h|Y)\le C(1+n\gam)\sqrt v$ by data processing.
+
+\step{Convention for errors.}In a chain of $n$ sites with the indicated cuts, a fixed positive power of $\eta_n$ times any fixed polynomial in $n,\gam$ is at most $\exp[-n\exp(-C\gam)]$ for a new numerical $C$, provided $C_0$ is sufficiently large. We keep exponential factors in the shorter end length explicit.
+
+\newpage
+\section{A measurement for a short end}\label{measurement}
+Consider the chain of length $n=2l+g$ with two end intervals of length $l$ and intervening gap $g$. Suppose
+\begin{equation}\label{finitegap}
+                     g\ge l\exp(C_3\gam).
+\end{equation}
+Here $C_3$ will be sufficiently large. Denote the left end by $T$ and the next three intervals of $q=\lfloor g/8\rfloor$ sites by $B_0,B_1,B_2$. Write $X=TB_0$, $B'=B_1' B_2'$ for the two copy intervals and $B_{\rm mid}=B_1B_2$. In this section only, abbreviate $B_{\rm mid}$ to $B$. The remainder of the chain is $G$.
+
+Following [4], we claim there is a measurement on $B'$ with record $h$ such that
+\begin{align}
+ \sum_h p_h\|\Psi^h_{T\widehat G}-\Psi^h_T\otimes\Psi^h_{\widehat G}\|_1
+    &\le \exp[C\gam l-n\exp(-C\gam)],\label{dec}\\
+             I(T:h|B_0)&\le\exp[-n\exp(-C\gam)] .      \label{hcost}
+\end{align}
+The second assertion follows from \eqref{pair}. For the first, put $\omega=\rho_{XB}$ and $\lambda=\omega_B$. Use the isometry from $B$ to $\widehat X B$
+\[
+        V=\sum_j \sqrt\omega\,
+           (\ket j_X\otimes\lambda^{-1/2})\otimes\ket j_{X'} ,
+\]
+where the output factors are reordered as needed. The isometry identity follows from partial trace. Applied to $\ket{\sqrt\lambda}$ this gives $\ket{\sqrt\omega}$. Discarding the emission $\widehat X$ leaves the memory $B$ in the original state $\lambda$.
+
+Let $V_0$ similarly use $X B_1$ and act trivially on $B_2$. Then
+\[
+ \|(V-V_0)\sqrt\lambda\|_2
+    =\|\sqrt\omega-\sqrt{\omega_{XB_1}}\,
+             \omega_{B_1}^{-1/2}\sqrt{\omega_{B}}\|_2
+    \le \exp[-n\exp(-C\gam)]=:\epsilon .
+\]
+Indeed $I(X:B_2|B_1)_\omega\le I(X:B_2 G|B_1)_\rho$, so \eqref{med} and \eqref{root} apply. The squared isometry difference on any purification of the memory depends only on the memory marginal. In particular this estimate is valid when an earlier record is present, with the average taken over that record.
+
+\newpage
+\subsection{Extracting one classical record}
+Starting in $\lambda$, use $V$ for $k$ successive emissions. On $T$ of each emission use a finite informationally complete measurement with trace-norm inversion cost at most $2d_T$, $d_T=\dim T$, even with a reference. One construction uses pure projectors $\pi_j$ and weights $w_j$ giving the unitary-invariant second moment $(\I+\mathrm{Swap})/[d_T(d_T+1)]$ as a finite convex combination of $\pi_j\otimes\pi_j$. Such a combination exists by compactness and finite-dimensional convexity. The effects are $d_T w_j\pi_j$ and the inverse images of the output letters are $(d_T+1)\pi_j-\I$.
+
+Call the outcomes $Y_i$ and let $B_2$ now denote the final part of the memory. The chain rule gives
+\[
+       \sum_{i=1}^k I(B_2:Y_i|Y_{<i})\le 2\log d_{B_2}.
+\]
+Choose a fixed $i$ with term at most the average. Retain $h=Y_{<i}$ and keep emission $i$ unmeasured. By Pinsker's inequality in each classical block, inversion on $T$ and Cauchy--Schwarz, the mean conditional product defect of this $T$ and the final $B_2$ is at most $4d_T\sqrt{(1+\log d_{B_2})/k}$. Measuring emission $i$ at the end would give the same joint distribution and memory as measuring it initially.
+
+Replace the steps after $i$ by $V_0$, starting at the last one. At each replacement the input memory still has unconditioned marginal $\lambda$, so the trace-norm cost with the record included is at most $2\epsilon$. The resulting operations leave $B_2$ unchanged and can be omitted. The mean product defect changes by at most three times the summed trace-norm cost since the earlier outcome probabilities do not change. The resulting bound is
+\[
+             4 d_T\sqrt{(1+\log d_{B_2})/k}+6k\epsilon .
+\]
+The conditioned input densities to step $i$ form an ensemble $\sum_h p_h\lambda^h=\lambda$. Apply the effects $(p_h\lambda^{-1/2}\lambda^h\lambda^{-1/2})^{\OT}$ on the mirror of the canonical memory. These commute with $V$. This realizes the same ensemble by a measurement on $B'$ in $\ket{\sqrt\omega}$.
+
+\step{Restoring the rest of the chain.}Use the reversed order in \eqref{root} at $XB_1,B_2,G$. It replaces $\sqrt\rho$ by
+$\sqrt{\rho_{B_2G}}\rho_{B_2}^{-1/2}\sqrt{\rho_{XB}}$
+at error $\exp[-n\exp(-C\gam)]$. This adjoins $\widehat G$ isometrically from the physical $B_2$ and commutes with the measurement. Tracing $B_2$ cannot increase the product defect. Returning to $\Psi$ costs at most a constant times the vector error, by matching the smaller outcome weights before normalizing individual blocks. Choosing $k=\lceil\epsilon^{-1/2}\rceil$ proves \eqref{dec}.
+
+
+\newpage
+\section{An identity contribution inside the separable cone}\label{interior}
+Let $\rho^h_{T B_0}$ denote the conditional state for the preceding measurement. We will replace its $T$ marginal by $\nu_h$ satisfying
+\begin{equation}\label{floor}
+     \nu_h\succeq \ee^{-2\gam l}\I_T/d_T,\qquad
+ \sum_h p_h\|\nu_h-\rho_T^h\|_1\le\exp[-n\exp(-C\gam)] .
+\end{equation}
+Use $K=P+Q$ with $P$ consisting of terms touching $T$, so $\|P\|\le\gam l$. For fixed marginal $z$ on $B_0$ define
+\[
+  f(z)=\max_{\theta:\theta_{B_0}=z}
+                       [S(T|B_0)_\theta-\Tr P\theta] .
+\]
+This is concave by conditional entropy concavity. A maximizer $\theta_z$ is faithful on $T\otimes\Supp z$, since mixing with $\I_T/d_T\otimes z$ otherwise has infinite right entropy derivative. First variation in directions with zero $T$ partial trace gives, on that support,
+\[
+  \theta_z=\frac{\exp(-P_z-\I_T\otimes H_z)}
+                  {\Tr\exp(-P_z-\I_T\otimes H_z)},\qquad
+  D(\xi\|\theta_z)=f(z)-S(T|B_0)_\xi+\Tr P\xi
+\]
+for $\xi_{B_0}=z$. Here $P_z$ is the compression and $H_z$ is Hermitian. For any unit vector on $T$, evaluate its diagonal element of the reduced numerator using an eigenbasis of $H_z$ on the other factor. Scalar Jensen in the spectral resolution gives at least $\ee^{-\|P_z\|}\Tr\ee^{-H_z}$. The denominator is at most $d_T\ee^{\|P_z\|}\Tr\ee^{-H_z}$ by eigenvalue comparison.
+
+Take $z_h=\rho^h_{B_0}$ and $\nu_h=(\theta_{z_h})_T$. The first bound in \eqref{floor} follows. To bound the mean relative entropy apply \eqref{med} with $\theta_{\rho_{B_0}}$ on $TB_0$ and the original Gibbs marginal on the complement of $T$. Subtracting the Gibbs free entropy yields
+\[
+     f(\rho_{B_0})-S(T|B_0)_\rho+\Tr P\rho\le\eta_n .
+\]
+We dropped a nonnegative conditional mutual information from the left side. Since $\sum p_h f(z_h)\le f(\rho_{B_0})$, the mean relative entropy is at most $\eta_n+I(T:h|B_0)$. Pinsker, partial trace and \eqref{hcost} give \eqref{floor}. This argument controls the error in mean. It makes no assertion about the smallest eigenvalue of each original conditional state.
+
+\newpage
+\subsection{The two-end lemma}
+Repeat the measurement construction at the right end $T'$ of length $l$, where in this paragraph $T'$ means the second end, not a mirror. The measurement supports are disjoint and each belongs to the other's exterior. After performing both measurements with records $h,h'$, compare the resulting state on the two ends and the records with the one in which $T$ has been replaced by $\nu_h$, retaining everything else. By \eqref{dec}, data processing and \eqref{floor}, the trace error is at most $\exp[C\gam l-n\exp(-C\gam)]$. The same holds for the replacement of $T'$ by its own selected state $\nu'_{h'}$. The two replacement channels commute, so their errors add. Forgetting the records gives
+\[
+ \bigg\|\rho_{TT'}-\sum_{h,h'}p_{hh'}\,\nu_h\otimes\nu'_{h'}\bigg\|_1
+                    \le \exp[C\gam l-n\exp(-C\gam)] .
+\]
+The local substitutions in this argument retain the marginal distribution of both records. No independence of the records is assumed.
+
+\step{A norm ball.}On any $k$ sites of individual dimension at most $d$, a Hermitian $Y$ can be written as a real linear combination of products of Hermitian contractions with coefficient sum at most $(2d^2)^k\|Y\|$. Expand in matrix units, split each unit into Hermitian real and imaginary parts and take the Hermitian part of the expansion. For any such product $P$, $\I\pm P$ is positive diagonal in a product basis. Consequently $\I+Y$ is fully separable whenever $(2d^2)^k\|Y\|\le1$.
+
+The comparison state contains the separable summand $\ee^{-4\gam l}\I_{TT'}/(d_Td_{T'})$ by expanding both floors. Half of this summand absorbs the entire trace error by the norm ball when $C_3$ in \eqref{finitegap} is large. This proves the finite estimate
+\begin{equation}\label{two}
+   \rho_{TT'}-\ee^{-C_4\gam l}\I_{TT'}
+        \ \in\ \sep(T:T')\qquad\text{for}\quad g\ge l\exp(C_3\gam).
+\end{equation}
+Here $\sep$ denotes the cone of unnormalized separable operators. The proof used only a chain consisting of the two short ends and their gap. The constant $C_4$ can be fixed numerically before any imaginary-time truncation scale is chosen.
+
+\step{Why keep the identity?}Being close to a separable state in trace norm does not imply exact separability. The strictly positive term in \eqref{two} is needed twice, once for the finite chain and once again for incorporating the long-range imaginary-time corrections of the full system.
+
+\newpage
+\section{Changing two bonds in imaginary time}\label{imaginary}
+Let $K_*$ be any Hamiltonian obtained by retaining a subset of the terms of $K$, and $V$ the sum of at most two missing bonds. Take their support as an initial set $S$ of at most four sites. For $0\le t\le 1/2$ consider
+\[
+    E(t)=\ee^{tK_*}\ee^{-t(K_*+V)},\qquad
+    \frac{\dd}{\dd t}E(t)=[K_*,E(t)]-E(t)V .
+\]
+We require a norm estimate independent of the chain length and the distance between the bonds. Start the series at $\I$ and use the ordered words obtained by iterating the displayed differential equation. Keep track of an envelope, initially $S$, enlarged only when a commutator meets the envelope and extends it by one site. A disjoint commutator is zero. Right multiplication by $V$ never extends it. The number of components is at most two.
+
+After $j$ extensions, the sum of linear map norms of all actions within the current envelope is at most $C\gam(4+j)$, using $\|[h,\cdot]\|\le2\|h\|$ and including the right multiplication. The sum of norms of actions extending it is at most $C\gam$ because there are at most four boundary bonds. For a word with $p$ extensions, sum over the remaining $k$ internal actions and their positions, using the upper bound $C\gam(4+p)$ throughout. At $t\le1/2$ the total norm cost is at most
+\begin{equation}\label{factorial}
+ \sum_{k\ge0}\frac{\binom{k+p}{p}}{(k+p)!}
+   (C\gam)^p[C\gam(4+p)]^k
+             =\frac{(C\gam)^p}{p!}\exp[C\gam(4+p)] .
+\end{equation}
+This bound is summable. In particular $\log\|E(t)\|\le\exp(C_5\gam)$, also for every spatial restriction containing the two bonds.
+
+Let $E_k$ be the value at $1/2$ with the Hamiltonians restricted to the full interval between the two bonds plus $k$ sites on each side, clipped at the chain ends. Count the exterior site of each bond as the first such site. The difference $E_k-E_{k-1}$ contains only words with at least $k-1$ extensions. By \eqref{factorial}, for every fixed $D>0$ we can take
+\begin{equation}\label{ell}
+       l=\lceil\exp(C_D\gam)\rceil,\qquad
+       \|E_k-E_{k-1}\|\le\exp(-D\gam k)\quad(k>l).
+\end{equation}
+Indeed $p!\ge(p/\ee)^p$ makes the tail geometric at the stated scale. The constants are uniform over which other bonds have already been restored.
+
+\newpage
+\section{One factor for each gap}\label{gaps}
+Enlarge the observed sets into disjoint consecutive runs, with a label $i$ for membership in $A_i$. To do so read the observed sites in order and fill the interval between successive observations with equal labels. At a change of label leave the middle third of the intervening unobserved interval as a gap and give the outer thirds to the adjacent runs. Assign the unused chain ends to their nearest run. With just one label there is nothing to prove. Otherwise every run and every gap has length at least a quarter of the minimum original separation for large separations. It will suffice that all these lengths exceed $l\exp(C_3\gam)$, with $l$ from \eqref{ell}. We prove full separability across the enlarged runs.
+
+Cut the chain at the two ends of each gap $G_j$, leaving
+\[
+       K^{(0)}=K_{\rm runs}+\sum_{j=1}^m K_{G_j}.
+\]
+Here $m$ is now the number of gaps. Let $V_j$ be the two removed bonds of $G_j$, $K^{(j)}=K^{(j-1)}+V_j$, and
+\[
+ E_j=\ee^{K^{(j-1)}/2}\ee^{-K^{(j)}/2},\qquad
+       E_1\cdots E_m=\ee^{K^{(0)}/2}\ee^{-K/2}.
+\]
+For empty bonds keep their geometric position. Apply the local congruence $\ee^{K_{\rm runs}/2}$ on both sides of the unnormalized run marginal and divide by $\prod_j Z_{G_j}$ with $Z_{G_j}=\Tr\ee^{-K_{G_j}}$. This is invertible and preserves separability in either direction. The resulting operator is exactly
+\begin{equation}\label{runidentity}
+      X=\cE_G\big[(E_1\cdots E_m)(E_1\cdots E_m)^\dagger\big],
+ \qquad
+      \cE_G(M)=\Tr_G\!\left[(\I\otimes\bigotimes_j\rho_{G_j}^0)M\right],
+\end{equation}
+where $\rho_{G_j}^0=\ee^{-K_{G_j}}/Z_{G_j}$. This unital completely positive map is a product of independent gap expectations. The order of the $E_j$ is part of the formula.
+
+\step{Base operators.}Write $E_{j,k}$ for the restriction of Section~\ref{imaginary} at gap $j$. The supports of $E_{j,l}$ are disjoint. Moreover $S_j=\cE_{G_j}(E_{j,l}E_{j,l}^\dagger)$ acts on just two collars of length $l$. The other gap bonds do not enter this restriction. Thus $S_j$ is exactly the left side of the same local congruence for a chain consisting only of these two collars and $G_j$, before subtracting any scalar identity. We will use
+\begin{equation}\label{res}
+            S_j=Q_j+\lambda\I,\qquad
+              Q_j\in\sep,\qquad \lambda=\exp(-C_6\gam l).
+\end{equation}
+
+\newpage
+To see \eqref{res}, apply \eqref{two}. The ratio of the short-chain partition function to $Z_{G_j}$ is at least $\exp(-C\gam l)$ by eigenvalue comparison with the Hamiltonian acting on $G_j$ alone. Congruence on the collars takes identity to a product whose least eigenvalue is at least $\exp(-C\gam l)$. Subtracting this smaller scalar identity leaves a positive matrix diagonal in a product eigenbasis of the two collar Hamiltonians. This proves the claim, fixing $C_6$ independently of $D$ in \eqref{ell}.
+
+\subsection{A finite expansion by affected gaps}
+Write $\cV_{j,k}(M)=E_{j,k}M E_{j,k}^\dagger$. In \eqref{runidentity} apply the following expansions by composition, in the original order, to $\I$:
+\[
+  E_j(\cdot)E_j^\dagger=\cV_{j,l}+
+       \sum_{k>l}\big(\cV_{j,k}-\cV_{j,k-1}\big) .
+\]
+The sums stop at the chain ends. Call a label $j$ marked when a difference at some $k_j>l$ is chosen. The base map has induced operator norm at most $\exp(\gam l)$ by taking $C_D$ large enough. The difference map has norm at most $\exp(-D\gam k_j)$, with any desired fixed $D$ by first applying \eqref{ell} with a larger constant. This follows by inserting and subtracting a mixed product. All maps preserve Hermiticity.
+
+Assign to a mark $(j,k)$ the interval of labels $F(j,k)$ consisting of every gap met by its support interval and all gaps adjacent to any run met by that interval. Include $j$ itself. This counts both adjacent gaps even when the mark reaches just a short part of a long run. We have
+\[
+                      |F(j,k)|\le C(1+k/l)
+\]
+since all runs and gaps have length at least $l$. Two marks with disjoint label intervals have disjoint supports. Also a mark cannot intersect a base operator with label outside its interval.
+
+Group marks into connected components under intersection of label intervals. A component $\gamma$ specifies its marked labels, their $k_j$ and their union interval $F_\gamma$. Assign to it the base maps with labels in $F_\gamma$ that are unmarked. In the original order apply the specified maps and these assigned bases to identity, then apply the gap expectations for $F_\gamma$. Call the resulting Hermitian operator $Y_\gamma$. Distinct components have disjoint label intervals, act on disjoint sets of sites and use disjoint gap expectations. A base outside all these intervals contributes $S_j$. The same facts hold when we start with any collection of components with pairwise disjoint label intervals.
+
+\newpage
+\subsection{The cost of a connected correction}
+The expansion just described is exact, with identities on unused sites understood,
+\begin{equation}\label{polymer}
+ X=\sum_{\mathcal D\ {\rm disjoint}}
+       \left(\bigotimes_{\gamma\in\mathcal D}Y_\gamma\right)
+        \otimes\left(\bigotimes_{j\notin\bigcup_{\gamma\in\mathcal D}F_\gamma} S_j\right).
+\end{equation}
+Here disjoint means disjoint in gap labels. Each choice of marked differences has a unique decomposition into the indicated components. Conversely, a collection with disjoint intervals requires exactly those marks, with the remaining maps at their base values. The tensor products in \eqref{polymer} follow from disjoint physical supports. This uses no commutation between the maps within a component.
+
+Put $s_\gamma=\sum_{j\,{\rm marked\ in\ }\gamma} k_j$. Then
+\begin{align}
+   |F_\gamma|&\le C_7 s_\gamma/l,\qquad
+   |\Supp Y_\gamma|\le C_7 s_\gamma ,\nonumber\\
+   \|Y_\gamma\|&\le \exp[-D\gam s_\gamma+\gam l|F_\gamma|].
+                                                        \label{weights}
+\end{align}
+The second count is only on observed sites. A marked support outside its own gap uses at most $2k_j$ such sites, and the additional bases use at most $2l|F_\gamma|$. Long gap interiors are traced out by contractions in operator norm. The norm inequality follows by composing the induced norm bounds and using this contractivity.
+
+For any given label $i$ the number of distinct $\gamma$ with $i\in F_\gamma$ and $s_\gamma=s$ is at most $\exp(C_8 s)$. Indeed every marked label must be within $C_7s/l$ positions of $i$ by connectedness and \eqref{weights}. Choose the set of marked positions in that range. In increasing order the associated $k_j$ are a composition of $s$, of which there are at most $2^s$. This accounts for all data of $\gamma$.
+
+Choose $D$ sufficiently large after $C_6,C_7,C_8$ are fixed. Take $z_\gamma=\exp(-D\gam s_\gamma/2)$. By \eqref{weights}, \eqref{res} and the norm ball of Section~\ref{interior}, we have
+\begin{align}
+    \I+\frac{Y_\gamma}{z_\gamma\lambda^{|F_\gamma|}}
+       &\ \text{fully separable on its support},\label{ygood}\\
+    \sup_i\ \sum_{\gamma:\ i\in F_\gamma} 2^{|F_\gamma|}z_\gamma
+       &\le\tfrac12 .                                  \label{small}
+\end{align}
+For \eqref{ygood} the log cost besides $-D\gam s_\gamma/2$ is at most $[1+C_6]C_7\gam s_\gamma+C_7 s_\gamma\log(2d^2)$. For \eqref{small} sum a geometric series in $s$ using the preceding count. These choices do not depend on the number of gaps.
+
+\newpage
+\section{An exact positive sum}\label{positive}
+Insert \eqref{res} into \eqref{polymer}. For a set $T$ of gap labels, use $Q_j$ at exactly the labels outside $T$. The remaining tensor factor, up to the positive scalar $\lambda^{|T|}$, is
+\begin{equation}\label{XT}
+   X_T=\sum_{\substack{\mathcal D\ {\rm disjoint}\\
+                              F_\gamma\subseteq T\ {\rm for\ all}\ \gamma\in\mathcal D}}
+                   \bigotimes_{\gamma\in\mathcal D}
+                            \frac{Y_\gamma}{\lambda^{|F_\gamma|}} .
+\end{equation}
+In particular the empty choice gives identity. These operators act off the $Q_j$ supports. We prove $X_T$ separable by exhibiting a probability distribution over disjoint collections. It suffices to have joint inclusion probabilities $\prod_{\gamma\in\mathcal D}z_\gamma$ for each disjoint $\mathcal D$. Then \eqref{XT} is the mean of products of the local factors \eqref{ygood} over the selected collection.
+
+For a subset $U\subseteq T$ write
+\[
+  Z(U)=\sum_{\mathcal D\ {\rm disjoint\ in\ }U}
+                       \prod_{\gamma\in\mathcal D}(-z_\gamma),
+\]
+where an allowed component has $F_\gamma\subseteq U$. For $i\in U$ split according to whether a component covers $i$ to get
+\[
+ Z(U)=Z(U\setminus\{i\})-
+       \sum_{\gamma:\ i\in F_\gamma\subseteq U} z_\gamma Z(U\setminus F_\gamma).
+\]
+Induction from $Z(\varnothing)=1$ gives $Z(U)\ge Z(U\setminus\{i\})/2>0$. Indeed the ratios of the terms $Z(U\setminus F_\gamma)$ to $Z(U\setminus\{i\})$ are at most $2^{|F_\gamma|-1}$ by induction, so \eqref{small} suffices.
+
+Now give an exact collection $\mathcal D$ in $T$ the probability
+\[
+       \left(\prod_{\gamma\in\mathcal D} z_\gamma\right)
+                     Z\!\left(T\setminus\bigcup_{\gamma\in\mathcal D}F_\gamma\right).
+\]
+It is nonnegative. Summing over all supersets of a fixed disjoint collection gives its required inclusion probability, since each nonempty set of additional compatible components has alternating total coefficient zero. Taking the fixed collection empty proves normalization. This establishes separability of \eqref{XT} and hence of \eqref{polymer}.
+
+Undo the local congruences on the runs, discard their extra sites, group runs with the same label and normalize. This proves Theorem 1 with a cutoff $\exp(K_0\gam)$ because $\log l=O(\gam)$ and the required minimum gap and run lengths are $l\exp(C_3\gam)$.\hfill$\square$
+
+\newpage
+\section{Strip width and optimality of the exact cutoff}
+Let a finite open rectangle have transverse size $w$ and a distinguished long direction. Spins have dimension $d_0$, terms have diameter at most $R$ in lattice distance and incident norm sum at most $J$ before multiplication by $\beta$. Take $R\ge1$, $b=\beta J\ge1$. Group $R$ consecutive columns into one chain site, with a shorter last group if necessary. The grouped chain has nearest-neighbor interactions and
+\[
+  \log d\le Rw\log d_0,\qquad B\le Rwb,\qquad
+               \gam\le C b w .
+\]
+If two sets have graph distance at least $r$, their sets of grouped columns are separated by at least $(r-w)/R-1$. Thus for $r\ge\exp(C' b w)$ one may enlarge all observations to their full grouped columns and apply Theorem 1. The original answer follows by partial trace. The same proof works with $w$ the number of sites in a transverse rectangular section in fixed dimension, adjusting the bound on its diameter.
+
+\step{Matching examples for every width.}Fix local dimension $16$ and range two, allowing ancillary unused spin factors. Part Q gives planar examples with a single receiving spin at any distance $r$ using height at most
+\[
+                   K[1+b^{-1}\log(2+r)] .
+\]
+For $w$ larger than a fixed constant, $b$ sufficiently large and $r\le \exp(c b w)$, choose $c$ small enough that this height is at most $w$. Unused rows with zero Hamiltonian do not affect the rate. For the boundedly many smaller widths use the one-dimensional example of Part Q on one row, decreasing $c$ once. The lower bound for $w=1$ itself permits nearest-neighbor interactions. This proves the claimed sharp exponential order. It is a worst-case statement over Hamiltonians with fixed local bounds. The upper bound holds for every allowed Hamiltonian.
+
+\heading{References and scope}
+{\small
+[1] S. O. Scalet, \href{https://arxiv.org/abs/2602.20694}{Spatial entanglement sudden death in spin chains at all temperatures}.\par
+[2] S. Pilatowsky-Cameo et al., \href{https://arxiv.org/abs/2609.35973}{One-dimensional quantum Gibbs states in constant circuit depth}.\par
+[3] \emph{Optimal scaling of thermal area laws and global Markov property for quantum Gibbs states}, supplied manuscript, Section 4 and the appendix on recovery. We use its ordered real-time functional, with a finite-volume estimate on the long-time tail.\par
+[4] \emph{Exact separability of finite thermal regions at a distance}, workspace draft, December 20, 2026. Sections 2--4 give the stationary measurement and the fixed-marginal maximization underlying Sections \ref{measurement}--\ref{interior} here.\par
+[5] \emph{Ordinary distillation at arbitrary distance with a single spin on one side}, companion draft, Part Q. This is used only for the lower comparison.\par}
+\end{document}

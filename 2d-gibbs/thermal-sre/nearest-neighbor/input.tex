@@ -1,0 +1,190 @@
+\draftsec{Thermal inputs}{sec:input}
+
+We use the maximum coordinate distance for intermediate squares.
+It is equivalent up to a factor two to graph distance. All constants may
+depend on $q,r_0$ and fixed geometric choices. A comparison length
+is a spatial length in a list of invertible matrices. It does not describe
+the width of a gate in the final circuit. If $A$ is invertible write
+$\Cmap A(M)=AMA^\dagger$. Scalar normalizations of positive sums
+will be applied only at their outputs.
+
+\subsection{A finite positive resolution}
+The first input specifies where the temperature cost enters. A
+\emph{weak change} of size $\eta$ means an invertible matrix $D$
+with $\op{D-\one}+\op{D^{-1}-\one}\le\eta$.
+
+\begin{assumption}[Starting matrices]\label{in:seed}
+For fixed $c_0,C_0>0$ there is a mesh parameter $m$ with
+\[
+             e^{c_0\Delta}\le m\le e^{C_0\Delta^3}.
+\]
+On tori large enough for a fixed polynomial in $m$ the following data
+are available.
+\begin{enumerate}
+\item There is an invertible matrix $V$ built from boundedly many
+layers of gates of diameter at most $m^{c_1}$, with the log norms
+and log inverse norms of the individual gates bounded above by
+$m^{c_1}$. Up to a scalar one has the exact positive resolution
+\begin{equation}\label{eq:start}
+       V V^\dagger=\sum_z c_z G_z P_z G_z^\dagger,\qquad
+        c_z\ge0,\qquad P_z=\bigotimes_i P_{z,i}.
+\end{equation}
+Each $P_{z,i}$ is pure or maximally mixed. Each tile of side comparable
+to $m$ contains at least one maximally mixed input. The $G_z$ have
+boundedly many layers of unitaries and weak changes of diameter at most
+$m^{c_1}$. The weak changes can be taken of size $m^{-a}$ for a
+sufficiently large fixed $a$ chosen after the geometric powers.
+\item The full $\rho$ is the normalization of
+$\Cmap{D_N\cdots D_1}(V V^\dagger)$, with matrices ordered at
+increasing geometric lengths $r=s,Ms,\ldots$ for a fixed $M>1$.
+There are boundedly many disjoint layers at each length. In a square
+of side $d$ there are at most $C(1+d/r)^2$ centers at that length.
+The matrices have diameter at most $Cr$ and are weak changes of size
+\begin{equation}\label{eq:fast}
+                              e^{-c r\log r}.
+\end{equation}
+Here $\log s\ge c_2\Delta$, $s\le m^{c_1}$, and $s\log s$
+dominates every required fixed multiple of $\log m$ by the initial
+choice of constants. When a length reaches the scale of the torus
+the same description allows a last unrestricted square.
+\end{enumerate}
+\end{assumption}
+
+The initial mixed position must be available before the gates of
+$G_z$. An identity reduced density at a site entangled with the other
+inputs would not suffice. The proposed source of~\eqref{eq:start}
+is the two-stage opening construction, with one unused mixed position
+in each plaquette and the entire exceptional group prepared as one
+source~\cite{Seed,Slots}. The second part is the ordinary ordered
+comparison~\cite{Comp}. The large arbitrary matrices are confined to
+the first part.
+
+\subsection{A weighted description of a change}
+
+A block of $A$ at scale $\alpha$ is a unitary whose matrix element
+between designated blank work words is $A/\alpha$. When additional
+output spaces are specified, the corresponding data registers start
+blank as well. A block is used by coherent selection and reversal.
+No physical outcome is accepted or rejected by measurement.
+
+We call a finite string $\omega$ a program when it specifies a product
+$W_\omega$ of unitary symbols in a given order. If it is drawn with
+probability $\pi_\omega$, the operator specified by multipliers
+$z_\omega$ is $\sum_\omega\pi_\omega z_\omega W_\omega$.
+A bound on $z_\omega$ includes the reciprocal cost of drawing the
+string. In particular, if $|z_\omega|\le A e^{-\lambda d_\omega}$ for
+a positive integer degree $d_\omega$, truncation above degree $n$
+costs at most $A e^{-\lambda n}$ in operator norm. The same conclusion
+holds for countably many choices when the retained programs are finite.
+
+\begin{assumption}[Thermal words]\label{in:series}
+Use a budget $T$ with $1+\log(2+T)\ge c\Delta$ and consider the
+positions of Input~\ref{in:seed} with $r\log r\le C_*T$. With
+$h_T=1+\log(2+T)$, one can replace $D_i$ by
+$\widehat D_i=\one+B_i$ within $e^{-T^2}$ on the same support, where
+\begin{equation}\label{eq:word}
+ B_i=\sum_\omega\pi_{i,\omega}z_{i,\omega} W_{i,\omega},
+ \qquad
+ |z_{i,\omega}|_{\rm up}\le e^{-c r\log r-c d_\omega},
+ \qquad d_\omega\ge c r\log r .
+\end{equation}
+The rates are independent of temperature. The following are part
+of this input.
+\begin{enumerate}
+\item Each word uses at most $d_\omega\poly(h_T)$ unitary symbols
+of bounded size and range. For total retained degree $n\le C T$
+the descriptions, including any needed controls, use
+$n\poly(h_T)$ binary records of $\poly(h_T)$ bits. The records
+can be generated from coherent binary choices in $\poly(h_T)$
+rounds of bounded-size Boolean operations per record up to
+polynomial factors in $h_T$, sorts, prefix operations and indexed
+reads of the discrete records. One may add $Y\poly(h_T)$ records
+for the axis data of a square of side $Y$. Invalid choices contribute
+zero. The short truncations at $n=\poly(h_T)$ on squares of
+polynomial side in $h_T$ use polynomially many choices of local
+numbers and polynomially many records in $h_T$.
+\item The remaining data consist of fixed numerical entries indexed
+by the records. There are $\poly(h_T)$ choices per lattice position,
+one-index tables of size $O(T\poly(h_T))$ in total, and two-index
+tables with $\poly(h_T)$ variants. If $l$ is the dyadic size of the
+largest index of such a two-index request, using $l=1$ at zero,
+then $\sum l\le n\poly(h_T)$ over these requests. Table entries
+can be used as nonuniform gates. A prior coherent oracle for them
+is not supplied.
+\item A multiplier is a product of phases, numbers of modulus at most
+one and powers of two with digital exponents. The upper charge in
+\eqref{eq:word} bounds the product of these powers even if the
+other factors are replaced by one in modulus. The exponents and
+their sums have $\poly(h_T)$ bits. The arithmetic for selecting a
+term respects the same record bounds.
+\end{enumerate}
+\end{assumption}
+
+These are the scalar and discrete estimates in the thermal expansion
+of~\cite{Words,Temperature}. The distance penalty is obtained there
+before counting words, by forcing a path in a difference of two
+Heisenberg evolutions. The real-time kernel has a double exponential
+tail. Charging a time interval of index $j$ at least $e^{j/2}$ units
+of degree leaves only $O(\log(2+T))$ such indices. Inserting local
+corrections between the deterministic product-formula layers only
+requires the cones of the inserted symbols. The elementary time
+schedule of the older expansion is not assumed here. An operator
+norm bound on $B_i$ alone would give no such list of instructions.
+
+\clearpage
+\subsection{Changing the starting length}
+
+For $x\ge m$ let $\rho_x$ be the normalized result through the last
+length at most $x$ in Input~\ref{in:seed}. We will need the following
+consequence of the two inputs. The proof is in
+Appendix~\ref{app:iteration}.
+\begin{proposition}[Physical scale step]\label{pr:scale}
+There are constants $p_0,C,c>0$ such that, for any integer $x\ge m^{p_0}$
+and $L\ge Cx$, $\rho_x$ has an exact positive resolution by product
+words followed by boundedly many layers of radius $Cx$. The layers
+are unitary or consist of weak changes of size $e^{-c x\log x}$.
+The product words may be on all the original spins, with no other
+registers.
+\end{proposition}
+
+To see why the rate matters, a change initially reaching $x$ sites in
+one direction will be charged a factor $e^{\mu C x}$ in a locality
+estimate. Proposition~\ref{pr:scale} pays this charge with
+$\mu=c'\log x$, for some $c'>0$. The earlier size $m^{-a}$ at a
+polynomial radius in $m$ would give a much smaller rate.
+
+\begin{corollary}[Separate geometric bound]\label{cor:width}
+At every accuracy one can use three layers of arbitrary unitary
+blocks on the original spins, of diameter at most
+\begin{equation}\label{eq:width}
+             C\min\{L,\exp(C\Delta^3)+E/\log(2+E)\}.
+\end{equation}
+This is a statement about the geometric support of unrestricted blocks.
+\end{corollary}
+\begin{proof}
+Take $x=\lceil\max(m^{p_0},C' E/\log(2+E))\rceil$.
+Use a whole-system spectral ensemble if $L<C''x$.
+The norm change of the omitted suffix is at most
+$\exp(C L^2 e^{-c x\log x})-1$ by geometric summation.
+For the same reason, deleting the remaining weak factors in a branch
+costs at most this quantity on a unit input, with changed constants.
+Normalization costs at most twice the vector error. Keep the original
+probabilities of the normalized branches. Taking $C'$ large yields
+the required trace distance.
+
+The remaining unitaries have total layer diameter $O(x)$.
+Use a common square mesh of pitch a sufficiently large multiple of
+$x$, with a multiple of three periods and the positive diagonal drawn
+in each square. The vertices have colors $i+j$ modulo three. Each
+triangle touches one vertex of each color. First keep all gates
+internal to individual triangles. Assign a crossing gate to a vertex
+whose barycentric coordinate at a point of its support is at least
+$1/3$. Insert the crossing gates in their original positions one
+color at a time. The left ratio for one insertion is that gate
+conjugated by its later suffix. Its support remains in the six triangles
+at the chosen vertex, by the diameter sum and the Lipschitz bound of
+twice the reciprocal pitch on the barycentric coordinate. These stars
+are disjoint within a color. Absorb the initial tile unitaries into
+the first color. A whole-system gate covers the case where the mesh
+does not fit.
+\end{proof}

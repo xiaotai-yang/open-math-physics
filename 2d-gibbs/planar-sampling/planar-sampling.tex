@@ -1,0 +1,265 @@
+% Compile twice with pdfLaTeX. No external figures or bibliography.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,mathtools,geometry,xcolor,fancyhdr,tikz,booktabs}
+\geometry{hmargin=.96in,top=.96in,bottom=.94in,headheight=15pt,headsep=14pt,footskip=29pt}
+\definecolor{ink}{HTML}{133549}
+\definecolor{sea}{HTML}{006961}
+\definecolor{rust}{HTML}{934219}
+\definecolor{wash}{HTML}{EAF4F3}
+\definecolor{light}{HTML}{C2DBD8}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,bookmarksopen=true,
+pdftitle={Classical sampling from two-dimensional quantum Gibbs states}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea}QUANTUM GIBBS STATES \enspace / \enspace TWO DIMENSIONS}
+\fancyhead[R]{\small\sffamily\color{ink}Research note \quad \thepage\ / \pageref*{last}}
+\fancyfoot[L]{\small\sffamily\color{ink}20 December 2026 \quad Analytical draft for independent review}
+\fancyfoot[R]{\small\sffamily\hyperlink{start}{Return to conjecture}}
+\renewcommand{\headrulewidth}{.45pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\heading}[2]{\pdfbookmark[1]{#1}{#2}{\sffamily\bfseries\fontsize{19}{22}\selectfont\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\addvspace{7pt}{\large\sffamily\bfseries\color{ink}#1\par}\nobreak\vspace{-3pt}}
+\newcommand{\lead}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\boxtext}[1]{\par\addvspace{4pt}\begingroup\setlength{\fboxsep}{9pt}\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\TV}{d_{\mathrm{TV}}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{d_{\mathrm{tr}}}
+\newcommand{\arx}[2]{\href{https://arxiv.org/abs/#1}{#2}}
+\newcommand{\page}[1]{\hyperref[#1]{p.~\pageref*{#1}}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\hypertarget{start}{}
+\heading{Can a classical sampler match the quantum one?}{question}
+A shallow preparation can hide two computational costs. Someone must choose a branch of the mixture and specify its gates. Even with that information, someone must generate the joint measurement outcomes. Short-range entanglement alone bounds neither cost. The project's draft \emph{Two stages of openings and a cubic temperature exponent}, Theorem 1, allows arbitrary classical weights and nonuniform gates in its proposed logarithmic-depth bound at fixed temperature and inverse-polynomial error.
+
+\sub{A comparison with a common output}
+Fix the site dimension $q$, range $R$ and a constant $b<\infty$. On an $L\times L$ square, $n=L^2$, absorb temperature into $K=\beta H=\sum_X k_X$ and require
+\[
+ \operatorname{diam} X\le R,\qquad
+ \max_v\sum_{X\ni v}\|k_X\|\le b,\qquad \rho_K=e^{-K}/\tr e^{-K}.
+\]
+Use explicitly specified local matrices of polynomial bit length, allowing polynomial-time approximation to any requested number of bits. Take as input single-site measurements $M_v$ with a bounded number of outcomes, specified before seeing any results. The target is the full string with distribution
+\[
+ P_{K,M}(x)=\tr\!\left[\rho_K\bigotimes_v M_v(x_v)\right].
+\]
+The computational basis alone gives a narrower test. For the unrestricted Hamiltonian class any product of projective bases can be absorbed by onsite conjugation, up to input precision.
+
+\boxtext{\textbf{Conjecture A \enspace No superpolynomial advantage for nonadaptive readout.}
+For every promise family of such $K$ admitting a uniform quantum algorithm to prepare $\rho_K$ within trace distance $\eps$ in $\poly(n,1/\eps)$ time, there is a uniform randomized classical algorithm that, given $K,M,\eps$, generates a sample with law $Q$ satisfying $\TV(Q,P_{K,M})\le\eps$ in $\poly(n,1/\eps)$ time.}
+
+Here $\D(\rho,\sigma)=\|\rho-\sigma\|_1/2$ and $\TV(P,Q)=\|P-Q\|_1/2$. The algorithm may depend on the family. Both sides receive the same classical instance, with no advice about its solution. An even broader version assumes efficient quantum sampling of $P_{K,M}$ alone. Neither statement would exclude a polynomial speedup.
+
+\sub{Which version to investigate first}
+\lead{Conjecture B.} Restrict A to qubits with a uniform positive gap for the exact \arx{2311.09207}{Chen--Kastoryano--Gily\'en (CKG) sampler}, with shifted Metropolis acceptance and unit rate per onsite Pauli proposal. The draft \emph{Quantum Gibbs sampling in two dimensions and the unfrustrated Heisenberg model}, Theorem 1, proposes that this implies the boundary condition on \page{patch}. We can also assume that condition directly.
+
+\lead{Why promise anything?} An arbitrary diagonal Gibbs law already has a depth-zero product ensemble. Pages \pageref{contours}--\pageref{last} give a fixed-temperature reduction illustrating why requiring every such law to be easy would be much stronger. Difficulty shared by both computers gives no quantum advantage.
+
+\lead{Where the evidence points.} The local version has a constructive argument under a spatial promise (\page{patch}). For the full string I would test the explicit family on \page{condtest} before assuming the conjecture. The obstruction on \page{cond} explains why ordinary spatial mixing alone does not justify a simple sampling strategy.
+
+\newpage
+\heading{A test with an exactly known thermal mixture}{test}\label{condtest}
+Let $U$ be any constant-depth nearest-neighbor qubit circuit on the square. The commuting parent Hamiltonian and its state are
+\[
+ H_U=-\sum_v UZ_vU^\dagger,\qquad
+ \rho_{\beta,U}=U\left(\bigotimes_v \frac{I+\tanh(\beta)Z_v}{2}\right)U^\dagger .
+\]
+Light cones bound both the range and the total incident strength by constants depending on the depth. To draw the branch, flip each input bit independently with probability
+$p=(1+e^{2\beta})^{-1}$. Then apply $U$. This gives an efficient quantum preparation, an explicit product-input ensemble and exactly zero connected correlations beyond twice the light-cone radius. Here and below gates and couplings must have efficient classical descriptions.
+
+\boxtext{\textbf{Necessary test for A.} Can every such $U$ be sampled classically with small total variation error for every fixed $0<p<1/2$? A hard family would refute A. A simulation would settle this subclass only. Here the noise acts once on the input.}
+
+Even arbitrary distant Hamiltonian changes have no influence beyond a constant buffer for this subclass. Conjugating the modified Hamiltonian by $U^\dagger$ gives independent fields plus a perturbation whose support has expanded by at most the circuit radius. A test expanded backwards by the same radius remains disjoint from that perturbation.
+
+\sub{Why the measurement rule matters}
+For $H_{\rm cl}=-\sum_v X_v\prod_{w\sim v}Z_w$, take $U$ to be Hadamards followed by controlled-$Z$ gates on the edges. Its thermal state is the ideal cluster state with independent $Z$ faults of rate $p$. For equatorial measurements these flip the ideal outcome bits. At fixed $\beta$, $\Pr(\text{no fault})=(1-p)^n$ vanishes. An ideal sampling hardness argument needs a separate robustness step.
+
+With \emph{adaptive} single-site readout, a sufficiently cold fixed-temperature cluster resource supports fault-tolerant computation. Compile a one-dimensional local fault-tolerant circuit into its two-dimensional space-time cluster, using bounded-size measurement patterns per location. Each independent phase fault affects a bounded-size gadget in this simulation. Choosing $p$ sufficiently small puts the induced local noise below threshold. This uses classical feedforward. See \arx{quant-ph/9903099}{Gottesman's local threshold} and \arx{quant-ph/0405134}{Nielsen and Dawson's cluster simulation}. Efficient classical simulation of this adaptive task would imply $\mathsf{BQP}=\mathsf{BPP}$.
+
+\sub{What is known at the two ends}
+At sufficiently high temperature \arx{2403.16850}{Bakshi, Liu, Moitra and Tang} give an efficient classical product-state sampler. For harder regimes see \arx{2404.14639}{Bergamaschi, Chen and Liu} and \arx{2408.01516}{Rajakumar and Watson}, especially Sections 3.2--3.3 of the latter. Their geometric, degree and accuracy guarantees must be read together. The repetition construction there uses $O(\log n)$ copies per bit for small constant additive error, with growing incidence. It does not resolve the bounded-strength square-lattice test above.
+
+\arx{2604.05870}{Harley and K\"onig} exhibit robust long-range localizable entanglement in two-dimensional thermal stabilizer states. Their result illustrates the power of reading intermediate spins. It gives no classical hardness theorem for nonadaptive sampling.
+
+\newpage
+\heading{What logarithmic patches can already do}{implications}\label{patch}
+\boxtext{\textbf{Proposition 1 \enspace Finite square.} For fixed $q,R,b$, on a square of side $s$ one can construct a positive, normalized approximation to the Gibbs state within trace distance $\eta$ as a tree tensor network, in classical time
+$\exp(O_{q,R,b}(s))\,\poly(\text{input length},1/\eta)$.
+One can evaluate product effects on the approximation and sample a product readout within the same bound, allowing rounding. The proof on pp.~\pageref{proof}--\pageref{tree} is independent of the preparation drafts.}
+
+A full square therefore costs $\exp(O(\sqrt n))$ at inverse-polynomial error. This is still superpolynomial. A square of side $O(\log(n/\eps))$ costs polynomial time, even though it contains order $\log^2(n/\eps)$ spins.
+
+\sub{Local observables under a spatial promise}
+For a region $A$ of diameter at most $a r$, suppose deleting the interactions crossing the boundary of a window $W$ around $A$ changes its marginal by at most
+\begin{equation}\label{bi}
+ \D\big((\rho_K)_A,(\rho_{K_W})_A\big)\le C_a e^{-c_a r}.
+\end{equation}
+Here $K_W$ contains the terms wholly in $W$. Take the cut farther than $r+R$ from $A$, clipping the window at the physical boundary. Use known uniform constants. The arbitrary-exterior condition of the planar draft implies \eqref{bi} by cancelling the crossing terms. No change to an existing physical edge is needed.
+
+\lead{Corollary.} A norm-one observable of fixed support diameter can be estimated deterministically to additive error $\eps$ in $\poly(n,1/\eps)$ time. Choose $r=O(\log(2/\eps))$ so the right hand side is at most $\eps/4$. Apply Proposition 1 on $W$ with $\eta=\eps/4$, and use $|\tr O(\rho-\sigma)|\le 2\D(\rho,\sigma)$. This also works for an efficiently specified product effect on a whole logarithmic window by taking a comparable buffer. One can sample its entire product readout. A dense operator on that many sites may itself require a superpolynomial description.
+
+\sub{A sufficient condition for the full string}
+Fix an efficiently chosen order. Write $Y_i$ for the next outcome, $B_i$ for the earlier outcomes within distance $r$, and $F_i$ for the rest of the past. Suppose, in addition to \eqref{bi}, that the \emph{measured law} satisfies, in nats,
+\begin{equation}\label{mi}
+ I_P(Y_i:F_i\mid B_i)\le C e^{-c r}\qquad\text{uniformly in }i .
+\end{equation}
+Then a polynomial-time classical sampler exists. Take $r=O(\log(n/\eps))$. Pinsker and Jensen bound the mean change from omitting $F_i$ by $\sqrt{C e^{-cr}/2}$. Compute the $(Y_i,B_i)$ law implicitly on a buffered window to TV error $\delta$ using \eqref{bi} and Proposition 1. The mean error in its conditional under the true past is at most $2\delta$, by adding and subtracting the approximate conditional times the true marginal. Assign arbitrary conditionals at zero mass. Sum both errors and rounding over $n$ steps by telescoping with true prefixes and approximate suffixes. Choose each contribution at most $\eps/(3n)$. In particular, the inequality used for any approximate joint law $Q$ is
+\[
+ \sum_z P_{B_i}(z)\TV(P_{Y_i\mid z},Q_{Y_i\mid z})
+ \le \TV(P_{Y_iB_i},Q_{Y_iB_i})+\TV(P_{B_i},Q_{B_i}).
+\]
+No inverse probability of a rare prefix appears. The thermal conditional mutual information with an intact quantum buffer does not imply \eqref{mi}.
+
+\newpage
+\heading{Proof of the finite-square algorithm}{proof1}\label{proof}
+Bisect rectangles along a longest side down to individual sites. At an internal node $D$ with children $A,B$, let $h\ge1$ be the shorter side, $K_0=K_A+K_B$ and $V=K_D-K_0$. The cross terms have total norm (sum of individual norms) at most $c_0 h$ by finite range. All constants below depend only on $q,R,b$. On each root-to-leaf path, $\sum h=O(s)$, since every two bisections reduce the maximum side at least to its rounded-up half.
+
+\sub{One short imaginary-time step}
+Choose a constant integer $m$ large enough, put $t=1/(2m)$, $p=2m$, $A_D=e^{-tK_D}$ and write
+\[
+ T(t)=e^{-t K_D}e^{tK_0}=\sum_{j\ge0}T_j,\qquad
+ T_j=\frac{t^j}{j!}\mathcal L^j(I),\qquad
+ \mathcal L(X)=-[K_0,X]-VX .
+\]
+This follows by differentiating the product with $T(0)=I$. In particular $A_D=T(t)(A_A\otimes A_B)$. For any term in the expansion after $i$ operations, its support has size at most $k i$ with $k=\max_X |X|$. Only internal terms touching the support can contribute a commutator. Thus the sum of operator norms of descendants is bounded by the parent norm times $2bki+c_0 h$. For $C\ge\max(2bk,c_0)$ and $2Ct\le 1/4$,
+\begin{equation}\label{coeff}
+ \|T_j\|\le (Ct)^j \binom{h+j-1}{j}\le 2^h 4^{-j}.
+\end{equation}
+Also, by eigenvalue comparison and multiplicativity of Schatten norms,
+\[
+ \|A_A\|_p\|A_B\|_p\le e^{t\|V\|}\|A_D\|_p\le 2^{a h}\|A_D\|_p
+\]
+with a fixed integer $a\ge0$. Indeed each eigenvalue of $K_D$ differs from the corresponding one of $K_0$ by at most $\|V\|$. Take unnormalized Schatten norms throughout.
+
+\sub{A decreasing precision requirement at high orders}
+For an integer $u\ge1$, target relative Schatten-$p$ error $2^{-u}$ for $A_D$. Set $B_* = u+(a+1)h+4$. Define recursively
+\begin{equation}\label{rec}
+ F_D(u)=\sum_{0\le j<B_*} T_j
+ \left[F_A(B_*-j)\otimes F_B(B_*-j)\right].
+\end{equation}
+At a leaf use a rational Taylor approximation with relative error $2^{-u}$, possible in $O(u+1)$ terms by bounded local norm and dimension. If the child relative errors are at most $2^{-v}$, the product has relative error at most $2\cdot2^{-v}+2^{-2v}\le3\cdot2^{-v}$. The ideal child product is used to bound the discarded tail. Consequently
+\[
+ \frac{\|F_D(u)-A_D\|_p}{\|A_D\|_p}
+ \le 2^{(a+1)h}\!\left(3\cdot2^{-B_*}\sum_{j<B_*}2^{-j}
+                    +\sum_{j\ge B_*}4^{-j}\right)
+ \le 2^{-u}.
+\]
+This proves the induction. Using the same high accuracy in every summand would lose the path bound on the next page.
+
+\newpage
+\heading{Counting, contracting and sampling}{proof2}\label{tree}
+\sub{Compute coefficients by collecting equal strings}
+Choose a fixed rational local operator basis containing the identity, e.g.\ identity, off-diagonal matrix units and all but one diagonal unit. Apply the recurrence $T_{j+1}=t\mathcal L(T_j)/(j+1)$ in this basis, summing equal strings after each step. There are at most $\exp(O(h+j))$ candidate strings for order $j$.
+
+To see this, include all sites in the constant-width band of the cut as roots, $O(h)$ sites. Use the bounded-degree graph joining sites at distance at most $R$ (or one if $R=0$). Every successive support added by $V$ is in the band. Each new support added by a commutator intersects the preceding union. The union, including old sites whose final label is identity, has at most $O(h)+kj$ sites and every component meets the band. Count these sets by a deterministic breadth-first exploration from all roots, recording one membership bit for each newly queried neighbor. This uses $O(h+j)$ bits. The site labels add $O(h+j)$ more. Each local update costs polynomial work per string. This count avoids enumerating all orderings of the interactions.
+
+\sub{Represent the recursion on one tree}
+Across a path, the child precision in \eqref{rec} satisfies
+\[
+ u_{\rm child}=u_{\rm parent}+(a+1)h+4-j,\qquad
+ \sum_{\rm path} j\le u_{\rm root}+O(s).
+\]
+A bond index can record the full history of the chosen order and one product string at each ancestor. The number of histories is $\exp(O(s+u_{\rm root}))$ by the preceding count, including $O(1+j)$ bits to delimit each order. At a node, extend the incoming history by one choice and pass it to both children, multiplying its scalar coefficient just once. At a leaf multiply the recorded local matrices in root-to-leaf order, followed by the leaf approximation. This explicitly realizes \eqref{rec} with a binary tree tensor network of that bond dimension. Coefficient tables can be reused or recomputed within the same exponential bound.
+
+\sub{Return to the original temperature}
+At the root put $A=e^{-tK}$, $F=F_{\rm root}(u)$, $G=F^m$ and $\delta=2^{-u}\le\eta/(8m)$, with $u$ minimal. Telescoping and Schatten H\"older give
+\[
+ \|G-A^m\|_2\le m\delta(1+\delta)^{m-1}\|A\|_{2m}^m
+                  \le (\eta/4)\|A^m\|_2,\qquad 0<\eta<1 .
+\]
+Normalize the two vectorized matrices. Their Euclidean distance is at most $\eta/2$. Tracing out the second register bounds $\D(GG^\dagger/\tr GG^\dagger,\rho_K)$ by $\eta/2$.
+
+The $2m$ copies share a tree. Fusing their indices raises the bond dimension to a fixed power. Contract prefix probabilities and draw each symbol conditionally, rounding to $O(\log(n/\eta))$ bits with sufficient slack. For rational inputs use exact intermediate arithmetic. A common denominator per local entry and factorials up to the largest order, raised to polynomial powers, suffice for all contracted terms. Each term has polynomial bit length, and the logarithm of their number is polynomial in $n$, input bits and $u$. This also controls division on rare prefixes. For other inputs, round local terms first. Differentiating the normalized exponential along $K+\theta E$ and using Schatten H\"older gives $\|\partial_\theta\rho\|_1\le2\|E\|$. Thus total operator error $O(\eta)$ suffices with a suitably reduced internal tolerance. For measurements, rationally approximate all effects, enforce the sum by subtraction and mix in $O(\eta/n)$ uniform noise to restore positivity after sufficiently fine rounding. The resulting TV errors add over sites. This proves Proposition 1.
+
+\newpage
+\heading{A failure of locality after conditioning}{conditional}\label{cond}
+\lead{Proposition 2.} Even an exactly constant-depth, efficiently sampled, diagonal Gibbs family with finite-range independence can violate \eqref{mi} by a constant for a specified order. This rules out a general argument based on arbitrary measurement orders. It leaves Conjectures A and B intact.
+
+Put spins $X_v$ on the vertices of an open square of side $L$ and spins $Y_e$ on the edges. Here $X,Y$ are classical signs. Use a refined lattice with bounded spacing and pad empty sites with free spins. The dimensionless energy is
+\[
+ K=-J_0\sum_{e=uv}Y_e X_u X_v .
+\]
+Draw independent fair $X_v$, independent signs $N_e$ with $\Pr(N_e=-1)=p=(1+e^{2J_0})^{-1}$, then set $Y_e=X_u X_v N_e$. This samples the Gibbs law exactly in the ideal coin model, by a bounded-depth local reversible circuit. As in the parent example, any distant perturbation beyond the doubled circuit radius has zero effect.
+
+Take two vertices $a,b$ separated from each other and the boundary by at least $L/5$ up to rounding. Reveal all edge variables, then $X_a$, then $X_b$, then all other vertices. Given any collection of edges alone, $X_b$ is fair by global spin-flip symmetry. Yet all edges together predict $X_aX_b$ with error below $1/10$ at sufficiently small fixed $p$, as shown below. Thus for $r<L/6$ the conditional information at $b$ is at least $\log 2-h_2(1/10)>0$, where $h_2$ is binary entropy in nats. Indeed the local past leaves entropy $\log 2$ and the full past permits prediction of $X_b$.
+
+\sub{Why the relative sign is recoverable}
+Choose any assignment $\widehat X$ minimizing the number of disagreements $Y_e\ne\widehat X_u\widehat X_v$. Efficiency of this estimator is unnecessary. If its relative sign at $a,b$ is wrong, the domain walls of $X\widehat X$ separate them. In the dual square they decompose into edge-disjoint simple cycles and simple paths ending at the outer boundary. To see this, every interior dual vertex has even degree. Split the exterior face into boundary endpoints, trace trails, and split repeated vertices. At least one component separates $a$ from $b$ by parity on a path joining them.
+
+Each such contour is itself a cut in the primal rectangle. On the cut, $\widehat X$ disagrees exactly on the edges with $N_e=+1$. Flipping one side cannot improve the minimizer, so at least half the cut edges have $N_e=-1$. For a fixed length-$\ell$ contour this costs at most $(2\sqrt{p(1-p)})^\ell$ by a binomial tail bound.
+
+Any separating contour of length $\ell<L/10$ is a loop surrounding $a$ or $b$ and starts within $O(\ell)$ of that vertex. There are at most $C\ell^2 4^\ell$ such loops. For $\ell\ge L/10$ the crude bound $CL^2 4^\ell$ is also $O(\ell^2 4^\ell)$. Summing over $\ell$ gives the claimed uniform error for small $p$. Sampling the vertices first avoids this inference problem completely.
+
+\lead{Interpretation.} The obstruction uses a law with a direct classical sampler. Any proof based on \eqref{mi} must choose an order carefully or use a different condition that retains hidden information. Difficult inference for one order would still leave the cost of generating the joint law undecided.
+
+\newpage
+\heading{Why an unrestricted sampler would be surprising}{hardness}\label{contours}
+\lead{Proposition 3.} Even for diagonal nearest-neighbor Hamiltonians on an open square, fixed site dimension four, and a sufficiently large constant bound $b$, a uniform classical polynomial-time sampler for \emph{all} instances at TV error $1/10$ would put $\mathsf{NP}$ in $\mathsf{BPP}$. The analogous quantum assumption would put $\mathsf{NP}$ in $\mathsf{BQP}$. We allow inhomogeneous, size-dependent rational couplings.
+
+\sub{A reduction using two Ising spins per site}
+Start with a graph with $m$ edges and $d\le 2m$ nonisolated vertices. Finding a cut within $m/100$ of optimum would give at least $0.98$ of optimum, since the optimum is at least $m/2$. This suffices for the gap hardness of \href{https://www.cs.umd.edu/~gasarch/TOPICS/pcp/hastadopt.pdf\#page=55}{H\aa stad's Max-Cut result}. Equivalently one can start with a fixed NP-hard gap version separated by more than $m/100$.
+
+Use a $d$ by $m$ array of $w\times w$ tiles, padding to a square with free sites. In the first spin layer make each horizontal strip an independent free-boundary ferromagnetic Ising rectangle of width $w$. In the second layer use independent vertical strips. The exponent in the uncoupled Gibbs weight is $J_0\sum_{\langle u,v\rangle}\sigma_u\sigma_v$ within strips, with fixed large $J_0$. Let $x_i$ and $y_e$ be the corresponding strip majority signs, with ties settled by the first spin. All these signs are independent fair bits.
+
+\begin{center}
+\begin{tikzpicture}[x=.77cm,y=.58cm,font=\sffamily\small]
+\fill[sea!16] (0,2) rectangle (5,3);
+\fill[sea!16] (0,0) rectangle (5,1);
+\fill[rust!14] (2,0) rectangle (3,4);
+\draw[step=1,gray!63] (0,0) grid (5,4);
+\node[above,ink] at (2.5,4) {$e=(i,j)$};
+\node[left,ink] at (0,2.5) {$i$};
+\node[left,ink] at (0,.5) {$j$};
+\node[sea] at (2.5,2.5) {\large$+$};
+\node[rust] at (2.5,.5) {\large$-$};
+\node[anchor=west,align=left,text width=8.1cm,ink] at (5.65,2) {Each column represents one edge. Couple the two spins at each site in its two marked tiles with opposite signs. The column sign can satisfy both preferences precisely when the edge crosses the cut.};
+\end{tikzpicture}
+\end{center}
+Take $\Delta=1/100$, $\delta=\Delta/32$ and let $G$ require every tile to have at most $\delta w^2$ exceptions to its strip sign in each layer. The next page proves $\Pr_0(G^c)\le \poly(m,w)e^{-cw}$ in the uncoupled law. The event is invariant under independent strip flips, so the majority signs stay uniform conditional on $G$.
+
+Write $S_{i,e}$ for the sum of the onsite products of the two layers in tile $(i,e)$. Orient each edge $e=(i,j)$ arbitrarily. Introduce a tilt by multiplying the weight by $e^T$, where for fixed $\lambda=1000$,
+\[
+ T=\frac{\lambda}{w^2}\sum_{e=(i,j)}(S_{i,e}-S_{j,e}),\qquad
+ T_0=\lambda\sum_{e=(i,j)}y_e(x_i-x_j).
+\]
+Always $|T|\le2\lambda m$. On $G$, $|T-T_0|\le8\delta\lambda m$, since each marked tile has at most $2\delta w^2$ incorrect products. For fixed $x$, maximizing $T_0$ over $y$ gives $2\lambda$ times the cut size of $x$.
+
+\newpage
+\heading{Controlling the strip errors}{tails}\label{last}
+In the tilted law, $\Pr(G^c)\le e^{4\lambda m}\Pr_0(G^c)=o(1)$ for $w=(m+1)^2$. On $G$, compare all assignments missing the optimum by at least $\Delta m$ to a single optimal assignment and its best $y$. Their total conditional probability is at most
+\[
+ 2^{d+m}\exp[-(2\Delta-16\delta)\lambda m]=o(1).
+\]
+Thus one approximate sample, followed by majority decoding, gives a near-optimal cut with high constant probability. Finite small sizes can be handled by enumeration. The square has polynomial size and the incident norm is at most $4J_0+\lambda$, constant throughout. The two layers occupy the same sites. No interactions span different tiles except nearest-neighbor bonds within a strip.
+
+\sub{Proof of the uncoupled estimate}
+Take one free-boundary rectangle with shorter side $w$. Decompose the dual edges crossing disagreeing bonds into simple contours as on \page{cond}, using a deterministic rule. Fix an edge-disjoint collection of contours with total length $\ell$. The probability that they all occur is at most $e^{-2J_0\ell}$. Indeed their union is a cut, obtained by the symmetric difference of their individual sides. Flipping the spins on that cut is injective and increases the Gibbs weight by $e^{2J_0\ell}$.
+
+There are at most $C$ times the rectangle area times $4^\ell$ possible contours of length $\ell$. A union bound excludes all contours of length at least $w/10$ except with probability $\poly(m,w)e^{-cw}$. A shorter contour encloses a small side of at most $C_1\ell^2$ sites. For a loop use its bounding box. A boundary path has endpoints on the same or adjacent sides and the short boundary arc closing it has length $O(\ell)$. Sites outside all small sides have the same spin, by parity of crossings.
+
+For one tile, let $Z$ be the sum of $C_1\ell^2$ over short contours present whose small side meets it. At length $\ell$ at most $C_2w^2 4^\ell$ candidates qualify, by proximity to the tile. For each candidate $\gamma$ let $I_\gamma$ indicate occurrence and set $a_\gamma=C_1|\gamma|^2/w$. Expand the product below. Collections sharing an edge cannot occur, and the remaining collections obey the joint flip estimate. Therefore
+\[
+ \EE_0 e^{Z/w}
+ =\EE_0\prod_\gamma\big[1+(e^{a_\gamma}-1)I_\gamma\big]
+ \le\exp\!\left(\sum_\gamma(e^{a_\gamma}-1)e^{-2J_0|\gamma|}\right).
+\]
+Using $e^x-1\le xe^x$ and $\ell<w/10$, the exponent is bounded by
+\[
+ C_1 C_2 w\sum_{\ell\ge1}\ell^2\big(4e^{-2J_0+C_1/10}\big)^\ell
+ \le \delta w/2
+\]
+for sufficiently large fixed $J_0$. Markov's inequality gives $\Pr_0(Z>\delta w^2)\le e^{-\delta w/2}$. Union bound over tiles and layers. With no long contour and all these bounds, the common spin outside the small sides is the majority in every tile of the strip. This proves the estimate and finishes Proposition 3.
+
+\lead{Scope.} All three propositions are arguments in this note, subject to independent review. The accompanying finite checks test the cut expansion, precision recursion, a noisy parity example, dual cut identities and the column optimization. They do not verify the asymptotic proofs. Neither Conjecture A nor B is resolved here.
+
+\end{document}

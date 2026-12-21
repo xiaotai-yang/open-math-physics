@@ -1,0 +1,287 @@
+\section{One shared budget for the last projection}\label{sec:large}
+At lengths $t>t_*$ the forward gates of
+Proposition~\ref{prop:layers} have the representation
+\begin{equation}\label{eq:high}
+          R_{t,Q}-\one=\sum_{k\ge1}(-X_{t,Q})^k .
+\end{equation}
+Select $k$ by a unary code. Each factor has
+degree at least $t$, and charged multiplier
+at most $e^{-c d}$ for its own degree, so
+the unary cost $2^k$ is absorbed at large
+$t_0$. Choose the constant in $t_*=\Theta(\log E)$
+sufficiently large. After reserving half a
+degree exponent, the remaining bound for a
+nonzero term of~\eqref{eq:high} can be taken
+to be $E^{-100} e^{-c' d}$, with total degree
+$d$. There is no repeated inverse block call
+in this selection. The chosen connected words
+are emitted directly.
+
+For the local sublist on a square of side
+$O(E)$, let $R$ be the product of the selected
+forward changes above $t_*$ in a sufficiently
+large $O(E)$ enlargement. The omitted ones
+cancel from the conjugations in the sublist.
+The new common kernel is $R\,\operatorname{ran}P$
+for $P$ in Theorem~\ref{thm:test}. Put
+$Y=\one-R^\dagg R$. There are at most $E^3$
+gate positions at sufficiently large $E$.
+The expansion with charged weight for $R$
+and $R^\dagg$ has bounded scale, while that
+for $Y$ has scale at most $E^{-50}$. Indeed
+a term with $k$ nonidentity positions can be
+selected with a unary count and $k$ ordered
+addresses at cost at most $2(C E^3)^k$.
+Only nonempty terms occur in $Y$. This
+remains true with dyadic ceilings and any
+fixed extra polylogarithmic address cost.
+The list of ordered positions is described
+by dyadic length, box and color. The subsets
+used in the box updates and the enlarged
+chart are determined by rectangles, as in
+Section 3 of~\cite{linear}.
+
+The full sublist projection is
+\begin{equation}\label{eq:Pi}
+              \Pi=R\,P\sum_{k\ge0} (Y P)^k R^\dagg .
+\end{equation}
+For $k=0$ use $R A_*^{\lceil M/t_*\rceil}R^\dagg$
+with total outside degree at most $M=\lceil C_4 E\rceil$.
+For $k\ge1$ use
+\[
+       P=\sum_{n\ge0} D_n,\qquad
+       D_0=\one,\quad D_n=A_*^n-A_*^{n-1}\quad(n\ge1).
+\]
+Retain only
+\begin{equation}\label{eq:sum}
+                t_*\sum_{\text{all test choices}} n
+                       +\sum_{\text{all other choices}} d
+                                      \le M .
+\end{equation}
+For $n\ge1$, $\|D_n\|\le2 e^{-c(n-1)t_*}$.
+We explain a small adjustment of the exponential
+weight near $n=1$. For $0<\eta<c/2$,
+\[
+       \sum_{n\ge0}e^{\eta n t_*}\|D_n\|
+                    \le C e^{\eta t_*}.
+\]
+Take $\eta$ also small enough that
+$e^{\eta t_*}\le E$ and below the reserved
+exponents of~\eqref{eq:high}. For each
+$k\ge1$, the $k$ occurrences of $Y$ pay
+for the $k+1$ factors $C E$, since their
+charged scale is at most $E^{-50}$.
+Summing over $k$ bounds the total norm
+lost in~\eqref{eq:sum} by $C e^{-\eta M}$.
+The leading term obeys a comparable estimate.
+The exponent margin for the real-time cutoff
+and the final level in Proposition~\ref{prop:layers}
+is chosen independently.
+
+For implementation, select the number of
+$Y$'s by a unary code and the $n$'s from
+$0,\ldots,\lfloor M/t_*\rfloor$ by padded
+integer codes. The two summands of a difference
+can be drawn by one bit. The scalar cost is
+at most $2^{k+1}(C M)^{k+1}$ in addition to
+the $R,R^\dagg,Y$ factors. This is absorbed
+by $E^{-50k}$ for $k\ge1$. Use a separate
+binary choice for the leading term. Thus
+the entire projection approximation has
+a block at constant scale. This is the
+single-cutoff argument of Section 6
+of~\cite{near}, now with cost $t_*$ per
+test group in the degree.
+
+\subsection{Interleaving the two types of operations}
+The number of calls to $A_*$ is $O(E/t_*)$.
+Their total implementation depth is
+$O(E[1+\log t_*])$. The other selected
+words have total degree $O(E)$ and the
+linear selection procedure from
+Section~\ref{sec:primitives} and
+Section~\ref{sec:labels} applies.
+The two duration bounds can be combined on
+the same array. We give details about timing
+since selected words can have different lengths.
+
+Take an epoch length $H$ a power of two,
+of order $t_*[1+\log t_*]$ large enough
+for a call including its counter operation.
+Schedule every call at the next epoch
+boundary, with idle padding until then.
+Other instructions use the waiting rules
+of Section 2 of~\cite{linear}. All moduli
+are powers of two bounded by $D(E)^{O(1)}$.
+Prefix composition of residue maps therefore
+still computes the timetable within the
+small decoder. Each call costs at most
+$2H$ including its padding. The total number
+of logical times is $O(E[1+\log t_*])$.
+A call uses a fixed circuit on the selected
+short sublist, with internal controls for
+all the masks. Its elementary layers are
+known before drawing any times. Enable the
+whole epoch with a single Boolean signal.
+At site $(i,j)$ logical time $a$ is executed
+at physical time $c_0 a+i+j$ in the units
+of the row and column signals, as in
+\cite{linear}. Use the fixed constant $c_0$
+for the elementary gates. All gates sharing
+a site have their prescribed order, including
+those between an epoch and a thermal word.
+
+For clarity, the row and column input queues
+need storage only for a window of $O(E)$
+logical times at once. Break the padded
+schedule into such windows. Use the sparse
+signals of Lemmas 2--3 of~\cite{linear} in
+each window, at $O(E)$ depth per window
+including control return. A global enable
+can be generated by a single record per
+logical time, expanded by line prefixes
+to the requested rows. Keep the discrete
+selection bits throughout, recomputing any
+window data reversibly. The number of
+records including the padded times remains
+$E D(E)^{O(1)}$. Only the control streams
+are reversed at the ends of the windows.
+The data, the masks in a partial call and
+the counters persist. Delaying an entire
+next window until the preceding one has
+finished does not reorder overlapping
+operations. The number of windows is at
+most $C(1+\log t_*)$. This proves the total
+depth with $O(E^2)$ working spins. The
+final zero matrix element includes the
+counters. By Theorem~\ref{thm:test} it
+gives the selected product exactly.
+
+Finally take the constant-scale combination
+with identity for $\one+(z-1)\Pi$, $|z|=1$.
+The padded singular-value rotations of
+Theorem 8 of~\cite{near} use a bounded
+number of calls to this block, its inverse
+and zero-word phases on the patch. They
+give the desired unitary phase on clean
+inputs with error $e^{-a E}$, including
+return of the work, on increasing $C_4$.
+The estimates hold for any fixed $a>0$.
+For a short sublist alone one can just
+use $A_*^{\lceil M/t_*\rceil}$ for its
+projection. For a sublist still in the
+fixed part one can pad the shorter recursion
+by empty changes through $t_*$.
+
+\subsection{Physical preparation}
+\begin{proof}[Proof of Theorem~\ref{thm:dyadic}]
+Build the fixed layers as in~\cite{work},
+then use the inverse layers through $t_*$
+as one list of forward changes and those
+above $t_*$ as a further list. Within each
+list use the box updates of Section 3
+of~\cite{work}. The gap, uniform locality
+and all-subset estimates needed for that
+argument were checked in~\eqref{eq:gapcost}.
+In particular one may choose the boxes
+and all their enlarged supports of side
+$O(E)$.
+
+A unitary of overlap at least $1/2$ for the
+last list is identity, because the total
+local weight of the changes above $t_*$
+is inverse-polynomially small. For the
+short list use the low-precision argument
+of Section 7 of~\cite{near} with the
+interpolation $(\one+v X)^{-1}$. The local
+radius, number of factors in each row and
+individual block sizes are $D(E)^{O(1)}$.
+The inverse is analytic on $|v|\le2$ and
+can be implemented as a block to any fixed
+inverse power of $E$ by its Neumann expansion
+through $O(\log E)$ powers. Its scale is at
+most $(1-2e^{-c t})^{-1}$ up to a fixed
+choice of weight bound. The differentiated
+series has the analogous bound with a
+constant times the weak deviation.
+A coherent choice of order and separate
+work registers suffice here, since the
+precision and all counts are polynomial
+in $D(E)$ on the small patch. The product
+of the scales in one row remains bounded
+by the cone estimate. Consequently the
+finite-range Gaussian continuation used
+there gives the local overlap with
+$D(E)^{O(1)}$ cost and $O(E^2)$ total
+work. This coarse precision is used only
+for overlap. The phase angles depend on the
+actual unitary, with its work included in
+the projections. Fixed weak layers are
+treated by the same argument on fixed-size
+factors.
+
+The two phases of the preceding subsection
+and that overlap unitary now implement
+one normalized box update with exponential
+accuracy. Borrow the clean work by
+Section~\ref{sec:area}, accounting also
+for the work-word controls. The full
+operation is unitary on an enlarged physical
+square. Choose the distance between boxes
+of one color after these enlargements,
+and finally take $C_*$ large enough.
+The parallel comparison and vector error
+telescope in Sections 3--4 of~\cite{work}
+use only the spatial support of these
+unitaries. Their depths can exceed the
+diameter. They therefore give the same
+exponential accuracy for the full normalized
+vector, after the fixed increases of the
+error exponents. There are boundedly many
+lists and colors.
+
+For the original growing product the
+identity~\eqref{eq:Z} says
+$\mathcal P=Z_J(K_0\cdots K_J)^{-1}$.
+The bound on $Z_J-\one$ acts on the left,
+so this replaces each normalized output
+with negligible vector error without
+using a lower bound on an unnormalized
+many-body norm. The omitted last original
+gates and the initial time cutoff obey
+the same type of comparison. Use the
+original ideal weights. Convexity of trace
+distance and the top thermal comparison
+then yield the stated error. The total
+depth is $O(E[1+\log t_*])$, as claimed.
+\end{proof}
+
+\key{The remaining loss.}
+The additional factor in this proof comes
+from $T(t)\le2T(t/2)+O(t)$ through the
+short cutoff $t_*=\Theta(\log E)$.
+Each level adds a constant to the current
+bound on $T(t)/t$. The work and selection
+arguments do not remove this accumulated
+cost. This is an upper-bound issue and
+gives no evidence that an extra iterated
+logarithm is necessary. The adjacent work
+patch also remains a restriction at very
+small error for a given $L$.
+
+\key{Finite checks and review priorities.}
+The supplementary code compares the grouped and
+ungrouped ordered products in 27 examples using
+exact integer coefficients of Pauli words. It
+checks components including contacts introduced
+only by the marks. Other scripts compare the
+isometry estimate with direct singular values,
+simulate two levels of reuse with dirty rejected
+components, and verify the marker counts through
+70 levels. These tests do not establish the
+uniform estimates. The main points for review
+are the coding cost in Section~\ref{sec:labels},
+the separation of parked work from enabled
+descendants in Section~\ref{sec:test} and the
+interaction of the local degree cutoff with
+the earlier thermal expansion.

@@ -1,0 +1,266 @@
+\section{When the local square does not fit}\label{sec:finite}
+
+We now have $L<C_* R$ and $E\le L^2/d_L^p$. Hence $h\asymp d_L$
+and
+\begin{equation}\label{eq:area}
+                    E h^k=o(L^2)
+\end{equation}
+for each of a fixed finite list of exponents $k$, on choosing
+$p$ sufficiently large. We first prepare the short state $\psi_{\rm s}$
+and then implement the remaining change globally. We describe the
+two uses of the physical workspace separately.
+
+\subsection{Two working regions}
+Take two disjoint squares $A,B$ of small fixed side fraction of $L$,
+separated by a fixed fraction of $L$. Write $C_A,C_B$ for the local
+compression unitaries constructed below. In uncompressed coordinates
+let $Z_i$ project onto a specified word of $m_0=\lfloor\kappa L^2\rfloor$
+zeros after $C_i$, with $\kappa>0$ fixed and small.
+The projections commute. For any required fixed $a$ we need
+\begin{equation}\label{eq:robust}
+        \op{(\one-Z_i)V\psi_{\rm s}}\le e^{-aE}
+                           \qquad(i=A,B)
+\end{equation}
+for all unitaries $V$ on at most $E h^{k_1}$ sites, including
+arbitrary external registers in a prescribed initial state.
+The power $k_1$ will cover the program supports of
+Lemma~\ref{lem:tail}. We also need the estimate with $V=\one$
+in operator norm on a kernel of any short sublist containing all
+the corresponding input constraints of the working square.
+
+In the large-budget range use the marker construction with
+$\lambda=c_5/h$. All actual lengths of the short product are
+$O(x+h)$, and $x\le h$. The argument of~\eqref{eq:tilt}
+therefore applies. The additional unitary after frame reversal
+can meet at most $C(1+x)^2 E h^{k_1}$ markers. Its extra logarithmic
+cost is bounded by $\lambda$ times this count, since the tilted
+product on the affected sites is bounded by that exponential.
+This is absorbed by~\eqref{eq:area}, with an exponent of order
+$L^2/h$ left over. The proof acts in any reference dimension.
+This gives~\eqref{eq:robust} with compression depth $O(L)$.
+In the finite-budget range the short product is just $G_0$.
+Use Lemma~\ref{lem:exactwork} in Appendix~\ref{app:work} with radius
+$O(x)$ to get both assertions exactly, at cost $\exp(O(x^2))+O(L)$.
+
+\subsection{The phase about the short state}
+Let $P=|\psi_{\rm s}\rangle\langle\psi_{\rm s}|$.
+For $i=A,B$ omit the constraints in a fixed fractional neighborhood
+of $i$ and denote the corresponding kernel projection by $P_i$.
+Take the neighborhoods disjoint with separation $\Omega(L)$.
+Row supports have radius $O(x+h)=o(L)$ and the two lists together
+cover every index. Thus Lemma~\ref{lem:lr} gives
+\begin{equation}\label{eq:pair}
+             \op{P_B P_A-P}\le e^{-cLu}.
+\end{equation}
+Moreover $\op{(\one-Z_A)P_B}$ and $\op{(\one-Z_B)P_A}$
+are at most $e^{-aE}$. A same-region projection $P_i$ acts
+away from its working square.
+
+There is a scale-one contraction $T_i$ which fixes $P_i$ on
+both sides, has error at most $e^{-c'Lu}$ from $P_i$ and uses
+the nonguard portion of the work in $i$. To see this, split the
+sublist into a bounded number of overlapping squares of side
+$Y$ a sufficiently small fixed fraction of $L$. Use a binary
+tree with fixed fractional overlaps, cutting a circle into
+two arcs with two overlaps at the first periodic split.
+At each node intersect the current list with its two pieces.
+Their exclusive supports have separation $\Omega(L)$, with
+a smaller fixed constant. By Lemma~\ref{lem:lr} the product of
+leaf projections agrees with the root projection to error
+$O(e^{-c''Lu})$. At each leaf use the second assertion of
+Proposition~\ref{pr:phase} with $M_0$ a fixed multiple of $Y u$.
+The hypothesis on $M_0$ holds because $L u\le C_* E$.
+Choose the subdivision fine enough that its work fits.
+An empty sublist is tested by identity. Keep a separate
+protected bit for each nonblank return before reusing work.
+The product fixes the root kernel exactly. Route into the
+local mesh and back by fixed permutations. In the large-budget
+range the cost is $O(L)$ per sublist.
+
+To explain the role of the guards, put $Z=Z_A Z_B$.
+If every transfer imposed this joint selection, one pair of
+calls would have accepted contraction $T=T_B Z T_A Z$.
+We claim
+\begin{align}
+       \op{T-P}&\le C e^{-cLu}+C e^{-aE},\nonumber\\
+       \op{(T-P)P}+\op{P(T-P)}&\le C e^{-aE}.              \label{eq:pairerr}
+\end{align}
+In the first estimate replace the two contractions by $P_i$.
+In $P_B Z_A Z_B P_A$ remove $Z_A$ against $P_B$ and $Z_B$
+against $P_A$, then use~\eqref{eq:pair} and~\eqref{eq:robust}.
+The second estimate uses exact acceptance of $P$ and the
+work estimates on that line without replacing $T_i$.
+Telescope powers of $T$ against the corresponding powers of
+$P+(\one-P)T(\one-P)$. This gives
+\[
+             \op{T^j-P}\le Cj e^{-aE}
+                         +(C e^{-cLu}+C e^{-aE})^j .
+\]
+Choose $j=O(1+E/(L u))$ with sufficiently large multiplier.
+
+For a fixed finite list of vectors a physical unitary followed
+by the last work selection realizes this estimate up to
+$O(j e^{-cL^2})$ on that list, by the reversible transfers of
+Lemma~\ref{lem:guard}. Apply the final word phase and reverse
+this unitary. This implements $\mathcal R_P(z)$ on the list
+with error $e^{-a'E}$ for any prescribed $a'$, taking $a$
+large enough. The cost in the large-budget range is
+\[
+                         O(L+E/u)=O(R).
+\]
+The same procedure supplies a phase about the product input.
+The individual low-precision insertions of Section~\ref{sec:prep}
+now give a preliminary circuit with overlap at least $9/10$
+with $\psi_{\rm s}$. There are at most $E^4$ insertions.
+For each color use separate adjacent work squares just large
+enough for that computation and inverse-polynomial accuracy.
+The marker estimate applies with $c_5/h$ in the large-budget
+range. In the other range use the exact compression of
+Appendix~\ref{app:work}. Enlarging the coloring for these small
+computations still costs $E^{o(1)}$ in the large-budget range.
+Use~\eqref{eq:rotate} and the two phases to obtain $\psi_{\rm s}$
+to the required accuracy.
+
+\subsection{One collection of active wires}
+
+Use Lemma~\ref{lem:tail} for the entire torus and let $J_*$ be
+the truncation of $H_{\rm rel}^{-1}$ through $C_a E$ degrees.
+Then
+\[
+   \op{J_*-H_{\rm rel}^{-1}}\le e^{-a E},\qquad
+   \op{J_*-\one}\le E^{-10}.
+\]
+The desired vector is the normalization of $H_{\rm rel}^{-1}\psi_{\rm s}$.
+The program, its generated records and its active data wires
+each use at most $E\poly(h)$ sites. In particular the low
+preparation itself is absent from the word. The active wires
+are determined by the basis key before any data are moved.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex,
+   box/.style={draw=rulegray,minimum width=2.65cm,minimum height=1.10cm},
+   job/.style={font=\scriptsize\sffamily,text=ink,align=center}]
+\foreach \x/\n/\lab in {0/1/{Gather outside $A$},3.84/2/{Move work to $B$},
+ 7.68/3/{Gather $A$ and run},11.52/4/{Return the data}}{
+   \node[font=\small\sffamily\bfseries,text=ink] at (\x,1.10) {\n};
+   \node[box,fill=blue!2] at (\x,0.18) {};
+   \node[job] at (\x,-.72) {\lab};
+}
+\foreach \a in {1.49,5.33,9.17}
+  \draw[->,thick,sea] (\a,.18)--++(.86,0);
+\foreach \x in {0,3.84,7.68,11.52}{
+  \draw[fill=pale,draw=sea] (\x-.97,-.12) rectangle ++(.61,.61);
+  \draw[fill=pale,draw=sea] (\x+.36,-.12) rectangle ++(.61,.61);
+  \node[job] at (\x-.665,.18) {$A$};
+  \node[job] at (\x+.665,.18) {$B$};
+}
+\foreach \x in {0,11.52}
+  \draw[fill=sea,draw=sea] (\x-.97,-.12) rectangle ++(.61,.61)
+    node[midway,font=\scriptsize\bfseries,text=white] {$A$};
+\foreach \x in {3.84,7.68}
+  \draw[fill=sea,draw=sea] (\x+.36,-.12) rectangle ++(.61,.61)
+    node[midway,font=\scriptsize\bfseries,text=white] {$B$};
+\end{tikzpicture}
+\caption{The darker square holds the program. A swap collects each active
+data wire exactly once. The return reverses the two groups of swaps,
+including a move of the program back to $A$.}
+\label{fig:move}
+\end{figure}
+
+Start with the program in the designated letters of $A$. Reserve
+a separate slot for the first input of each touched wire. Swap
+the touched data outside $A$ into their slots, leaving blank
+placeholders in those data positions. Compress $B$, exchange the
+two work words and undo the data compression of $A$. Now swap
+the remaining touched inputs from $A$ into their slots. All active
+data are available in the work in $B$. Run the ordered product by
+the method of Appendix~\ref{app:sparse}. Return last outputs to
+the corresponding first slots by address-controlled permutations.
+Reverse the two collections of data swaps and the intervening
+workspace exchange. Keep transfer and selection registers until
+the indicated reversal. Invalid programs can have empty wire lists
+and zero multiplier.
+
+At either exchange the only net operation on the logical data, for
+a fixed key, is on the active set together with the external work
+in the abstract calculation. The temporary placement permutations
+are undone. Equation~\eqref{eq:robust} therefore applies even if
+data and slots are entangled. On $Z_A Z_B$ the two identifications
+of a work register with physical blank letters agree exactly after
+the physical swaps. On the complement the difference costs at most
+twice its norm. The keys remain orthogonal through the exchanges,
+so squared errors sum with their actual probabilities. This use of
+two switches for selected words does not employ the repeated
+guarded tests of the preceding subsection.
+
+After erasing the program by its inverse preparation, the selected
+component is the desired sum. Allocate relative weights $1$ and $1/4$
+to identity and the small sum, multiplying the latter coefficients by
+four. Lemma~\ref{lem:tail} pays for all internal scale losses.
+The resulting physical unitary $V$ satisfies
+\begin{equation}\label{eq:glob}
+                 \op{Z_A V\psi_{\rm s}-J_*\psi_{\rm s}/(5/4)}
+                                               \le e^{-a'E}
+\end{equation}
+after increasing $a$. For the final identification use
+\eqref{eq:robust} once more on each selected word and its bounded
+absolute sum. The norm of this projection exceeds $1/2$.
+A phase of $Z_A$ on the prescribed vector can be implemented as
+in Lemma~\ref{lem:guard}, placing the opposite phase on a word
+of negligible weight. Use~\eqref{eq:rotate} with $P_1=Z_A$
+and the phase about $\psi_{\rm s}$ already obtained. This gives
+the normalized target to error $e^{-a''E}$ for any prescribed
+fixed $a''$.
+
+\subsection{Time and space of the collection}
+In the finite-budget range we may serialize the data instructions
+after the collection, using a polynomial-time scan for the numerical
+angles. The program space is still $E\poly(h)$, and~\eqref{eq:area}
+leaves room for work. In the large-budget range we use the following
+two sizes. First suppose $L\ge E/h^{b_0}$ for a fixed large $b_0$.
+All the program counts are $L\poly(h)$ and the two-index tables
+have at most $L^2\poly(h)$ possible entries. Apply
+Lemma~\ref{lem:mesh} at $Y$ comparable to $L$.
+For routing, divide the lattice outside the region currently
+holding the program into a bounded number of pieces of sufficiently
+small side fraction. For each piece interleave the required blank
+tracks and the data by a fixed permutation. The temporary work then
+fits into the allocated fraction of the available letters. Undo
+the layout after this call, retaining its separate answer slots.
+The data slots and sparse processing use $o(L^2)$ further positions.
+This costs $O(L)$ in total.
+
+If $L<E/h^{b_0}$, we can afford $L\poly(h)$ depth with $b_0$
+chosen after the fixed powers in these operations. Sort the
+$E\poly(h)$ sparse requests in the working array. The data
+positions and the fixed local library can be processed in
+$\poly(h)$ batches with $\poly(h)$ bits per temporary record
+using this same workspace. The local symbols have bounded size
+here, so the finite strings and exact residuals in
+Appendix~\ref{app:sparse} use only $\poly(h)$ slots per symbol.
+The number of simultaneous pieces, each of size $\poly(h)$, is
+at most $E\poly(h)$. They fit by~\eqref{eq:area}.
+
+For the numerical tables with two indices of dyadic size $l$,
+Input~\ref{in:series} permits at most $C E h^{b_1}/l$ requests
+of that size. For each padded request allocate
+\[
+           n_l=\max\!\left\{1,
+                 \left\lfloor\frac{L^2 l^2}{E^2 h^{b_2}}\right\rfloor\right\}
+\]
+positions. Summing over dyadic $l\le CE$ gives at most
+$C E h^{b_1}+C L^2 h^{b_1-b_2}$ positions in total. Choose $b_2$
+and $p$ large enough to include address and workspace bits at each.
+Copy the request address to those positions by reversible binary
+doubling with fixed permutations. Each position processes its share
+of the possible entries in a local loop of length at most
+\[
+                \poly(h)\left(1+E^2h^{b_2}/L^2\right)=O(E/u).
+\]
+Test the address and apply the matching scalar rotation.
+Only one entry can match per request. Reverse the address copying
+and select all return bits at the end. This allows serial local
+work without a lattice permutation per page of the table. All
+powers in this case are chosen before $b_0$. This proves cost
+$O(L+E/u)=O(R)$ in the large-budget range.

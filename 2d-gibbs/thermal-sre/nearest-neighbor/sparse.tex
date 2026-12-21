@@ -1,0 +1,254 @@
+\draftsec{Evaluating an ordered word}{app:sparse}
+
+The cost of a selected operator word can be smaller than the sum
+of the times of its symbols. The key resource here is its small
+coefficient. We use part of this coefficient to join short
+computations by maximally entangled pairs in a matrix element.
+
+\begin{lemma}\label{lem:mesh}
+In the large-budget range let $Y$ satisfy $E^{1/3}\le Y\le CE$
+and let $S=\exp((1+\log x)^{O(1)})$, enlarged by fixed powers
+where needed. A basis program specifies an ordered list of at
+most $S d$ local instructions for $d\le SY$. There are $O(1)$
+data wires per site. An instruction acts on at most $S$ persistent
+wires within radius $S$. It may itself be a block with $S$ private
+blank registers and at most $S$ library symbols. An arbitrary library
+symbol acts on at most $C x^2$ spins. At most $S d$ intervals of
+letter projections in a fixed wire order may be interleaved. A
+given wire always has the same tested letter.
+
+Suppose the sparse instructions are generated in $S$ rounds
+on $S Y$ records of $S$ bits by the operations in
+Input~\ref{in:series}. The final symbol, local instruction and
+numerical tables may have $S Y^2$ entries, with boundedly many
+successive rounds of final reads. Then the ordered product can be
+selected coherently at scale $e^{\eta d}$ for any fixed $\eta>0$,
+in depth $O(Y)$ and space $O(Y^2)$ on the mesh, including work
+return in the block. An empty product can be treated separately.
+\end{lemma}
+
+\subsection{Routing and intervals}
+A fixed permutation on a square of side $s$ costs $O(s)$ depth
+on its mesh. Form the regular bipartite multigraph of source rows
+and destination rows with an edge for each transferred entry.
+Its decomposition into matchings supplies intermediate column
+indices. Route by rows, columns and rows. Each line permutation
+uses the adjacent exchanges of a fixed odd-even sort in $O(s)$
+layers. The same argument in a fixed enlargement works for
+boundedly many tracks. A reversible sort of records can use
+a bitonic network, with fixed routing at each of $O(\log^2 s)$
+stages and the comparison bits retained for reversal. Prefix
+sums or segmented prefix copies use a balanced tree. An indexed
+read of a classical entry with multiple requests is implemented
+by sorting requests next to their source and copying along that
+segment. Quantum payloads are moved by permutations computed
+from the address bits, never by copying their contents.
+
+Between successive uses of one wire, its prescribed letter
+projection commutes past every operation on other wires. It
+need occur at most once by idempotence, including before the
+first use and after the last. On untouched wires one test
+suffices for the whole word. To identify the surviving tests,
+write each interval as a disjoint union of $O(\log Y)$ nodes
+in a binary tree on the wire order. Store its time at each
+node. A query about a wire and a gap of times uses the path
+to its leaf. At each node subtract the two prefix counts of
+test times. Sort by node and time with the endpoints of the
+gap included. This handles the touched wires using only
+$YS^{O(1)}$ records. Untouched wires are processed region by
+region below. Replace each surviving test on a touched wire
+by a unitary with one private blank and a specified return.
+
+\subsection{Cutting a sparse list into pieces}
+Use a translated square mesh of pitch $D$ on the physical data.
+For $n\le S d$ instructions with diameter at most $S$ the
+expected number meeting two tiles is at most $2 S n/D$ under
+a uniform translation modulo $D$. A periodic coordinate may
+use one shorter final tile, increasing the bound by a fixed
+factor. One can test the possible translations in parallel
+with polynomial overhead in $S$ for the choices below. Put
+every crossing instruction in its own piece. Within each
+tile retain the other instructions in their inherited order
+and divide them into successive pieces of at most $B$ operations.
+
+Cut a wire between consecutive uses in different pieces.
+If a wire returns to a piece, allocate a fresh slot there.
+The first input and last output require no cut. With bounded
+data density the number $b'$ of cuts satisfies
+\begin{equation}\label{eq:cuts}
+           b'\le C S^2 n/D+C D^2 n/B .
+\end{equation}
+The first term charges two edges per wire of every crossing
+instruction. For the rest there are at most $n/B$ internal
+divisions of tile lists. A consecutive pair of uses across
+such a division can occur at most once per wire, with
+$O(D^2)$ wires in a tile. Take $D$ and then $B$ sufficiently
+large fixed polynomials in $S$ to obtain
+$b'\log q\le\eta d/2$, enlarging $S$ for the interval tests
+and the fixed powers in the record counts. The private work
+of a block stays wholly within its piece.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,>=Latex]
+  \draw[ink,thick] (0,2.3)--(3.15,2.3);
+
+  \draw[ink,thick] (2.15,.6)--(8.4,.6);
+  \draw[sea,thick] (3.15,1.45) ..controls (3.65,1.45) and (3.65,2.3).. (3.15,2.3);
+  \draw[sea,thick] (2.15,.6) ..controls (1.65,.6) and (1.65,1.45).. (2.15,1.45);
+  \draw[ink,thick] (2.15,1.45)--(3.15,1.45);
+  \node[draw=sea,fill=pale,minimum width=1.1cm,minimum height=.62cm] at (1.15,2.3) {$U$};
+  \node[draw=sea,fill=pale,minimum width=1.1cm,minimum height=.62cm] at (6.7,.6) {$V$};
+  \node[left] at (0,2.3) {$\ket{v}$};
+  \node[right] at (8.4,.6) {$q^{-1}VU\ket{v}$};
+  \node[font=\small,text=sea,anchor=west] at (3.75,2.04) {$\langle\Phi|$};
+  \node[font=\small,text=sea,anchor=east] at (1.60,1.04) {$\ket{\Phi}$};
+  \node[font=\scriptsize\sffamily,text=muted] at (2.65,1.72) {reference};
+\end{tikzpicture}
+\caption{One cut. The second input is supplied by a Bell pair.
+The sending output and the reference are tested against the same
+pair. The two pieces can run in parallel. The operation is a
+matrix element of a larger unitary.}
+\end{figure}
+
+For $\ket{\Phi}=q^{-1/2}\sum_{a=0}^{q-1}|aa\rangle$ we have
+\[
+  (\langle\Phi|_{12}\otimes\one_3)
+             (\ket{v}_1\otimes\ket{\Phi}_{23})=q^{-1}\ket{v}_3 .
+\]
+Prepare all receiving pairs and route the initial inputs. Run
+each piece locally in order, all pieces in parallel. Route the
+last outputs back to the data and undo the corresponding pair
+preparations on the sending outputs and references. The blank
+matrix element is the desired product multiplied by $q^{-b'}$.
+This follows by contraction of the wire indices in the original
+time order even if two pieces send wires to each other. The
+permutations and cut counts are determined by sorting symbol
+incidences by tile, wire and time.
+
+\subsection{Exact local numerical data}
+
+It is necessary to account for inhomogeneous matrices. For a
+symbol $U$ of dimension $D'\le q^{C x^2}$ choose a finite
+instruction string for a unitary $V$ with
+$\op{U-V}\le \delta/(D')^2$. Use $\delta$ so small that over
+$n'$ library symbols $(1+\delta)^{n'}\le e^{\eta d/2}$.
+Since $n'\le d S^{O(1)}$, one inverse fixed power of $S$
+suffices. The length of a string, the cost of executing it
+and the number of numerical corrections below are at most
+$K=e^{O(x^2)}S^{O(1)}=Y^{o(1)}$. To see this eliminate with
+$O((D')^2)$ two-level rotations. Map the two words of a
+rotation to neighboring words by a path of controlled
+transpositions. Round only the rotation angles to binary
+grids of step $c\delta/(D')^4$ and telescope. Comparisons
+and the control reversals are exact. Each rounded rotation
+uses products for its binary digits.
+
+For a tensor Weyl basis $(P_\lambda)$ on these spins, use
+\[
+ U=V+\frac{\delta}{(D')^2}
+                 \sum_{\lambda=1}^{(D')^2}a_{U,\lambda} P_\lambda,
+ \qquad
+ a_{U,\lambda}=\frac{D'}{\delta}
+                     \tr(P_\lambda^\dagger(U-V)).
+\]
+Every $|a_{U,\lambda}|\le1$. Take the main choice with
+probability $1/(1+\delta)$ and the uniform Weyl alternative
+with the remaining probability. Select its scalar by a
+two-level rotation. This is exact at scale $1+\delta$.
+An entry requested $k$ times uses the powers
+$a_{U,\lambda}^{2^j}$ controlled on the bits of $k$.
+There is no coherent black box for an unspecified real number.
+All such rotations will be nonuniform gates at assigned positions.
+
+\subsection{Where the registers fit}
+\begin{proof}[Proof of Lemma~\ref{lem:mesh}]
+Use regions of side comparable to $Y^{3/4}$ and a central
+working square of side comparable to $Y^{9/10}$. A constant
+enlargement allows both layouts at once. All discrete decisions
+on the sparse program can be computed at the center in depth
+$Y^{9/10+o(1)}$ by the elementary record operations above.
+Each of the $O(Y^{1/2})$ regions can receive a complete copy
+of the basis program. The copies occupy $Y^{3/2+o(1)}$
+bits, less than the central area. Make them by reversible
+binary doubling at the center and deliver them by one fixed
+permutation of the full mesh in $O(Y)$ depth. Separate answer
+slots of the same total size can be returned by a second fixed
+permutation. Only boundedly many such exchanges will be used.
+
+Divide the final table entries in advance among the regions.
+There are at most $Y^{3/2+o(1)}$ per region. A region can
+receive every request in a word, including all its digits,
+in $Y^{1+o(1)}$ slots. Even so, it cannot store a long
+record per lattice site. Use $Y^{o(1)}$ successive batches
+of its fixed table. If the processing, routing and history
+of one record require $S_1=Y^{o(1)}$ wires, use batches
+of at most $\lfloor Y^{3/2}/(100 S_1)\rfloor$ entries,
+with a fixed size adjustment for rounding. Pack a batch
+by a fixed permutation. Order its requests, copy answers
+and reverse the temporary routing. A pass takes
+$Y^{3/4+o(1)}$ depth including reversals. All digit passes
+and all angle multiplicity operations fit in these batches.
+For scalar selections combine the failed returns of a
+batch into a protected bit by reversible OR. Selecting all
+protected bits at zero imposes every earlier return, so
+the other wires may be reused. The digit answers are
+collected at the center. When an address specifies a
+local list, the first exchange returns its symbols and
+incidences. A further exchange can request their numerical
+data. The lists of Appendix~\ref{app:basis} are preexpanded
+to symbols before being entered in this table.
+
+For data routing each region has $Y^{1+o(1)}$ assigned
+slots, one for each possible first wire. Send a requested
+wire to its slot by an address-controlled permutation within
+the corresponding batch of positions. Untouched wires need
+only the one selection bit of their interval test, computed
+in batches by the binary tree queries. Bring the disjoint
+arrays of data slots to the center by a fixed permutation.
+There the piece circuits have $Y^{1+o(1)}$ slots in total.
+A piece of polynomially many symbols in $S$ can scan its
+finite strings and move its operands in time polynomial
+in $S,K$, hence $Y^{o(1)}$. Return the final data by the
+inverse routing. This construction copies no quantum wire.
+All classical choices remain as controls until their
+reversal, including for superpositions of different words.
+
+Finally select the scalar $q^{b'}(1+\delta)^{n'}e^{-\eta d}$,
+which is at most one by~\eqref{eq:cuts} and the choice of
+$\delta$. For example take the integral and fractional parts
+of each logarithm to base two using one-index tables for
+$b',n',d$, and a final table for the sum of the integer
+parts. Fractional mantissas may instead be implemented by
+two factors $q^{b'}e^{-\eta d/2}$ and
+$(1+\delta)^{n'}e^{-\eta d/2}$ on the large square. For
+small memory one can choose $D,B,\delta$ with a fixed
+factor of slack, use upward binary exponents for the two
+positive logarithms and a downward exponent for $\eta d$,
+then apply the remaining scalar contractions. If necessary
+treat bounded degrees separately. This gives the stated
+matrix element. All powers of $S,K$ occur inside smaller
+regions with power slack. Each of the boundedly many
+operations on the full square has depth $O(Y)$.
+\end{proof}
+
+\term{Finite-budget implementation.}
+In that range $\log Y$ can be much smaller than $x$.
+On a local square the coefficients of Section~\ref{sec:phase}
+can instead be evaluated serially. Keep the program for
+$M_0$ degrees and compute only requested data. It uses
+$O(M_0\poly(h))$ bits for the choices, thermal symbols,
+and addresses of the instantaneous row or frame
+operations. Here $Y\ge E^{1/3}$ and in our applications
+$M_0\le C Y(1+\log x)$, so this fits in $O(Y^2)$
+positions. The row symbols themselves need not be
+stored on the program. Scan the possible positions,
+apply the specified block by an equality control and
+reverse the address calculation. The work of one
+selected row can be reused with a failure counter.
+The absence of nontrivial low thermal factors leaves
+only the fixed-frame cones of radius $O(x)$ and
+individual fixed gates on $O(x^2)$ spins. Synthesis
+costs $\exp(O(x^2))$ times a fixed polynomial in
+$E,x$. All additional scratch fits by taking
+$B$ in the cutoff $E\ge x^B$ sufficiently large.
