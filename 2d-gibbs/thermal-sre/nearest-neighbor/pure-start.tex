@@ -1,0 +1,360 @@
+\draftsec{Obtaining the mixed sites from pure words}{app:pure}
+
+Here we prove that the starting decomposition does not need
+to supply any mixed digits. The argument uses an exact map
+on positive sums. It is specific to the ordinary starting
+amplitude of Appendix~\ref{app:ordinary}. The map need not
+preserve trace on an individual branch. It fixes the sum
+before normalization, which is the property needed here.
+
+\begin{theorem}[Producing a mixed input]\label{th:pure}
+Assume only the pure-word version of Input~\ref{in:seed}.
+One can obtain the mixed-site version with a pitch at most
+a fixed power of $m$, preserving the range of available
+weak sizes up to fixed changes of exponents. Consequently
+Theorem~\ref{th:main} and Corollary~\ref{cor:width} hold
+under the pure-word version alone.
+
+For the reduction in Theorem~\ref{th:tempstep} one may
+also start with the pure-word version of its finite circuit
+hypothesis. Its other assumptions and precision range are
+unchanged. The new local unitary factors need efficient
+blocks, and can be excluded from the sites used to obtain
+work in Appendix~\ref{app:optimal}. In particular they need
+not have a separately assumed in-place implementation.
+\end{theorem}
+
+\subsection{An exact map at a single cell}
+
+For a site $i$ put
+$\mathcal D_i(X)=(\one_i/q)\otimes\tr_i X$
+with tensor positions understood. Write
+$V=G S(0)$ with $G=(V^{[0]})^\dagger$ in
+\eqref{eq:baseordinary}. In a level-zero cell
+choose $i$ near its center. Restore just the cell
+terms incident on $i$ in the cell Hamiltonian.
+The exact comparison of Appendix~\ref{app:ordinary}
+on this one interval gives an invertible $D_i$
+such that, writing $K_-$ for the cell with these
+terms deleted and suppressing the $i$ factor in it,
+\begin{equation}\label{eq:cellfactor}
+       e^{-K_{\rm cell}}=D_i(\one_i\otimes e^{-K_-})D_i^\dagger,
+                \qquad \op{D_i},\ \op{D_i^{-1}}\le e^{C b}.
+\end{equation}
+In this appendix only, $D_i$ denotes this single-site
+restoration. The integrated norm of the generator
+is at most $C b$. Hence the map
+$\Cmap{D_i}\mathcal D_i\Cmap{D_i^{-1}}$
+fixes $S(0)^2$. All gates of $G$ miss the
+central ball of radius $s/6$ for large $s$,
+since the anchors at level zero are in a fixed-width
+boundary strip and the real-time radii are at most
+$s/100$. In particular $\mathcal D_i$ commutes with
+$\Cmap G$ and its inverse. Define
+\begin{equation}\label{eq:fixsum}
+      \widehat D_i=G D_i G^{-1},\qquad
+      \mathcal M_i=\Cmap{\widehat D_i}
+                      \mathcal D_i\Cmap{\widehat D_i^{-1}} .
+\end{equation}
+Then $\mathcal M_i(V V^\dagger)=V V^\dagger$
+exactly. Any product of these maps has the
+same property.
+
+The support of $\widehat D_i$ has radius $O(s)$
+by cancellation. We will use
+\begin{equation}\label{eq:smallcell}
+                \op{\widehat D_i},\
+           \op{\widehat D_i^{-1}}\le e^{C\Delta}.
+\end{equation}
+To prove this restrict the generator of~\eqref{eq:cellfactor}
+to the central ball, giving $D_i^0$. The difference
+in either direction has norm $\le e^{-c s\log s}$
+by~\eqref{eq:walkforce} and variation of constants,
+including the single-site factor $e^{C b}$.
+Conjugating the difference by $G$ uses a bounded
+number of the level-zero groups, with total condition
+loss at most $e^{C_M b s}$. The central approximation
+commutes with $G$. Increasing the constant in the
+lower bound on $\log s$ gives~\eqref{eq:smallcell}.
+This use of a central region is related to the
+single-site returns of~\cite{Slots}.
+
+\subsection{The local laws on a branch}
+
+Apply~\eqref{eq:fixsum} to the full resolution and,
+on a branch of that sum, conjugate it back through
+$G_z$. On the input the resulting map is
+\begin{equation}\label{eq:conjreset}
+             \Cmap{F}\mathcal D_i\Cmap{F^{-1}},
+             \qquad F=G_{z,\rm loc}^{-1}\widehat D_i .
+\end{equation}
+Here $G_{z,\rm loc}^{-1}$ is the part of $G_z^{-1}$
+in the cone of the whole map of~\eqref{eq:fixsum}.
+In pulling back a map one cancels the outer gates
+first, omitting a conjugation on either side when
+its support is disjoint. Thus~\eqref{eq:conjreset}
+is an exact formula with the other inputs untouched.
+This cone has diameter at most a fixed power of $m$.
+There are only polynomially many weak gates there,
+so their norm and inverse norm products are bounded
+by two for $a$ large. All other gates are unitary.
+Consequently
+\[
+             \op F,\ \op{F^{-1}}\le e^{C\Delta}.
+\]
+
+Let $v$ be the unit product word on the cone and put
+$\phi=F^{-1}v$. Choose an orthonormal basis $(f_k)$ at
+$i$ for which all vectors
+$\phi_k=(\langle f_k|\otimes\one)\phi$ have norm
+$\op\phi/\sqrt q$. For example take the Fourier
+basis relative to an eigenbasis of the one-site
+marginal. Define the rectangular matrix $J_k$ by
+$J_k u=F(u\otimes\phi_k)$. Then
+\begin{equation}\label{eq:resetlaw}
+  \Cmap F\mathcal D_i\Cmap{F^{-1}}(|v\rangle\langle v|)
+       =\frac1q\sum_{k=1}^q J_k J_k^\dagger,\qquad
+  \frac{\op{\phi_k}}{\op{F^{-1}}}\le
+       \sigma_{\min}(J_k)\le \op{J_k}
+                        \le\op F\op{\phi_k}.
+\end{equation}
+In particular every summand has rank $q$. Normalize
+it just for purposes of its eigenvalue law. Every
+nonzero probability is at least
+$1/(q\,\op F^2\op{F^{-1}}^2)\ge e^{-C'\Delta}$.
+Its largest probability is therefore at most
+$1-e^{-C'\Delta}$ after adjusting constants.
+There is no condition on the least Schmidt coefficient
+of the incoming vector.
+
+Choose $g=\lceil C_q e^{C'\Delta}\rceil$ centers with
+disjoint enlarged cones, with the constant chosen so
+$(1-e^{-C'\Delta})^g\le1/q$. For each of the $q$ choices
+in~\eqref{eq:resetlaw} per center, the normalized
+product law of the $g$ summands has largest atom at
+most $1/q$. It is a mixture of uniform laws on $q$
+distinct eigenwords, by the probability polytope
+argument in Appendix~\ref{app:iteration}. Each eigenword
+is a tensor product of local left singular vectors of
+the $J_k$. One maximally mixed input spin and all
+other letters pure suffice to produce the selected
+uniform law by a unitary on this region.
+
+For the geometry take a new pitch $m'=m^{c_3}$ up to
+rounding. The bound $m\ge e^{c_0\Delta}$ ensures that
+$g$ is polynomial in $m$. Take $c_3$ large enough
+that within the middle half of each $m'$-tile one
+can choose the centers in a square of side
+$O((m')^{1/2})$, with disjoint cones for \emph{all}
+branch geometries. There is a center near every
+level-zero cell center and the cell diameters are
+polynomial in $m$. Fix the center choices before
+reading the branch label. The maps~\eqref{eq:fixsum}
+are therefore identical for the whole sum.
+After pulling them back, their inputs on each
+branch are a product across the disjoint regions.
+Use~\eqref{eq:resetlaw}, the uniform law resolution
+and all the original gates of $G_z$.
+The scalar normalizations are positive and can be
+put in the weights. This recovers $V V^\dagger$
+exactly. In particular no measurement, trace, or
+reset is needed in the actual preparation.
+
+The new pitch obeys $\log m'=O(\Delta^3)$ and the
+old lower bound on $s\log s$ can be used with
+the fixed multiplier $c_3$. The exponent $c_3$
+depends only on the support powers and on fixed
+local constants. It is independent of $a$ once the
+initial cone condition loss is at most two.
+For any required power $a'$ at the new pitch
+it suffices to start with $a>c_3 a'$ with slack.
+This proves the first assertion of
+Theorem~\ref{th:pure}, including its use when
+a smaller torus is handled directly by synthesis.
+
+\subsection{Block cost of the transported restoration}
+
+We verify the additional claim about the temperature
+reduction. We can first use the finite correction of
+Appendix~\ref{app:temperature} on the purely prepared
+branches. This leaves the same $V V^\dagger$ and
+supplies the old weak gates at arbitrary required
+precisions. Choose the larger pitch after this
+geometric step. We will now use the given circuit
+costs to produce the new factors with cost
+$\mathcal A(m)^{O(1)}$ up to an increase of the
+fixed exponent $d$.
+
+\begin{lemma}\label{lem:resetcost}
+Both $\widehat D_i$ and its inverse have blocks at
+scale $e^{C\Delta}\poly(m)$ and to any required
+fixed power accuracy $e^{-m^v}$ using $\poly(m)$
+elementary gates and temporary spins. The powers
+may depend on $v$.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:realtilt} on the single cell
+to the unrestricted and central restorations,
+also to an arbitrary partial interval in either
+direction. For inverse products reverse the generator
+order and sign. The same implementation gives
+blocks at scale $e^{C_M b s}\poly(m)$ for the
+boundedly many groups of $G$ in the cone and
+their inverses taken together. To check this
+extension of that lemma, there are only polynomially
+many local restoration intervals. The sum of the
+integrated generator norms including the individual
+absolute kernel bounds is $O_M(b s)$ by the boundary
+count in Appendix~\ref{app:ordinary}. Use one
+interpolation variable for the whole product.
+The exponential type in the proof of that lemma
+is bounded by this total. At a real sample all
+intervals are unitary evolutions of the prescribed
+kind. Different restrictions at their anchors
+do not change any of the analytic estimates.
+This avoids multiplying a separate interpolation
+overhead for each interval.
+
+For the difference $D_i-D_i^0$ use variation of
+constants on $[0,1]$. The integrand contains
+one generator difference between two of the
+partial propagators just discussed.
+For each real parameter value this difference
+has a block at scale $e^{-c s\log s}$ to the
+required precision with polynomial cost.
+Indeed this is precisely the marked difference
+in~\eqref{eq:roundednew} at distance $c s$,
+taking the time budget a sufficiently large
+power of $m$ and fixing the restoration time
+before the real-time expansion. One can use
+zero slope in~\eqref{eq:residualnew} for the
+evolutions at that value of the parameter.
+There are no restoration-bin choices, and the
+real-time choices and degree estimates are
+unchanged. For the remaining integral choose
+a positive quadrature with polynomially many
+nodes. To justify it, the generators and the
+corresponding propagators and inverses are
+analytic on a complex neighborhood of
+inverse-polynomial thickness, of norms at most
+$\exp(\poly(m))$ there. For the generators this
+follows by bounding the extra factor
+$e^{2 |t|b|\Im w|}$ under the double exponential
+kernel. Propagators satisfy the same type of
+bound by integration along a path of bounded
+length. Divide the unit interval into polynomially
+many pieces of at most one quarter of that
+thickness and match polynomially many Taylor
+moments on each. The Cauchy estimate gives
+$e^{-m^v}$ error with arbitrary fixed additional
+power slack. The total weight of the quadrature
+is one, so the small scale survives. For an
+inverse difference also use the two inverses
+of the original single-cell restorations.
+
+Finally use
+\[
+        \widehat D_i=D_i^0+G(D_i-D_i^0)G^{-1}
+\]
+and the analogous formula for its inverse.
+In the second term cancel all gates outside
+the cone. The block scale there is at most
+$e^{C_M b s-c s\log s}\poly(m)$, which is
+smaller than one by the choices of $B$ and
+$s\log s$ in Input~\ref{in:seed}. Errors of
+the blocks can be suppressed by increasing
+the fixed accuracy power to absorb their log
+scales. This proves the claim.
+\end{proof}
+
+\subsection{The new local unitaries}
+
+\begin{proof}[Completion of Theorem~\ref{th:pure}]
+Each normalized left singular column needed
+in~\eqref{eq:resetlaw} is of the form
+\[
+  \frac{F (|u\rangle\langle f_k|_i\otimes\one)
+                 F^{-1} v}
+       {\op{F (|u\rangle\langle f_k|_i\otimes\one)
+                 F^{-1} v}},
+\]
+where $u$ is a one-site right singular vector
+known nonuniformly. The denominator is at least
+$e^{-C\Delta}$ by~\eqref{eq:resetlaw} and the
+lower bound on $\op\phi$. Lemma~\ref{lem:resetcost}
+and the initial circuit hypothesis give a block
+of the normalized column at scale
+$\mathcal A(m)^{O(1)}$. The products of old
+weak scales after adding identity are bounded,
+since only polynomially many weak gates occur.
+The old unitary circuits are explicit.
+
+Use the $q$ columns at each center as one
+isometry, at the cost of a fixed factor in
+scale. It has a mathematical unitary extension
+given by a bounded list of exponentials with
+bounded-scale generators after polynomial
+amplification. Here are details for this last
+access statement. Use the ordinary inclusion
+of $q$ computational words and the column
+isometry. An upper bound on their block scales
+can be made a constant by amplifying each
+isometry on its specified input and using
+its clean matrix element. For the spare
+isometry of Lemma~\ref{lem:extend}, choose
+$q$ other computational words whose total
+squared projection on the output space is at
+most $1/100$. This is possible by averaging
+since the rank is $q$ and the cell is large.
+Enlarge the declared patch by fixed factors
+if necessary. The overlap is only a $q$ by
+$q$ matrix, so its small-scale block can be
+given directly. The construction of that lemma
+now provides the generators at bounded scale
+to the required precisions. All costs here are
+polynomial in the previous block costs and
+precision logarithms. A unitary sending one
+free digit and the other prescribed letters
+to the $q$ selected eigenwords on the $g$
+local indices is just a permutation on $q$
+specified inputs, followed by the separate
+extensions. The permutation costs polynomially
+many operations in $g$ by paths of controlled
+transpositions. In particular there is no
+product of $g$ column normalization costs.
+
+The resulting additional initial layer has
+the required access for
+Appendix~\ref{app:temperature}. To see why
+actual unitaries on arbitrary data and work
+were unnecessary there, note that all use
+inside a larger block only requires its
+matrix element and the adjoint with returned
+temporary work. For the finite replacement at
+the end of a scale change use the actual
+exponentials just constructed, as in
+Proposition~\ref{pr:inverse}. The only operation
+requiring a separate in-place reversal of the
+original frame is extraction of work in
+Lemma~\ref{lem:borrow2}. There undo only the
+original directly executable frame, and omit
+from the markers the entire additional square
+in each $m'$-tile. Their area fraction is
+$O(1/m')$ in large working squares, by the
+placement above. The one-site estimate on
+the other letters is unchanged, since these
+additional unitaries act on the excluded
+squares alone in the original input frame.
+Every other use, including the preparation
+of the reference by restricted ratios, runs
+with the borrowed work available. In the
+large-budget case using arbitrary synthesis,
+one can simply invoke the first assertion of
+this theorem. In the smaller-budget case of
+Appendix~\ref{app:temperature}, $\mathcal A(m)$
+and the necessary lower cutoff on $E$ can
+be enlarged by fixed powers for $m'$ and the
+new access costs. These changes preserve the
+single-exponential form. This completes the
+proof.
+\end{proof}

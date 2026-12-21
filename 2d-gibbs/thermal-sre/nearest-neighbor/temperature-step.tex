@@ -1,0 +1,350 @@
+\draftsec{Which temperature costs survive}{app:temperature}
+
+Here we give a second reduction for the temperature question.
+It asks for elementary data at just the original starting length.
+In particular it does not assume a circuit realization of any
+of the large isometries in Appendix~\ref{app:iteration}.
+Write
+\[
+      \mathcal A(m)=\exp\!\big(C(1+\log m)^d\big)
+\]
+for a fixed $d\ge1$. A fixed polynomial in $\mathcal A(m)$
+still has this form after increasing $C$. We may take
+$\mathcal A(m)\ge m$.
+
+\subsection{A sufficient finite estimate}
+
+Consider the following strengthening of Input~\ref{in:seed}.
+It concerns a choice of the resolution, and the cost bounds
+are uniform over all its labels.
+\begin{enumerate}
+ \item Each initial unitary acts by an elementary circuit
+ on its declared set or a fixed enlargement, costing
+ $\mathcal A(m)$ and using no other clean spins.
+ Its declared action is a unitary on the full data space.
+ If a physical work square is included in this description,
+ count the whole square among the data throughout. Keep
+ the bounded layer and polynomial radius conditions.
+ \item For a weak change its inverse deviation has a block
+ of scale $m^{-a}$ to accuracy $e^{-m^v}$ using at most
+ $\mathcal A(m)$ operations and work spins, for any required
+ fixed large $v$. The powers $d,C$ may depend on the finite
+ list of precisions. The geometric powers and the parameter
+ $m$ have been fixed before choosing the final accuracy.
+\end{enumerate}
+Call this the \emph{finite circuit hypothesis}. A bound
+on the operator norm of the weak deviation is already
+in Input~\ref{in:seed}. What is added in the second item
+is access to its small matrix element at the indicated
+cost. One may equivalently use a forward deviation at
+this scale by a geometric series and a small decrease
+in the power $a$. One sufficiently large fixed $v$ will
+suffice. Small discrepancies of initially supplied
+unitaries can also be tolerated if the approximating
+circuits are true data unitaries with this full-space
+accuracy, by the same correction used below.
+
+\begin{theorem}[Reduction to the starting length]\label{th:tempstep}
+Assume the pure-word version of Input~\ref{in:seed}
+and the finite circuit
+hypothesis. For every fixed $0<\zeta<2$ there is
+a constant $k$ and a threshold
+$A_b=\exp(C_\zeta\Delta^k)$ such that
+\begin{equation}\label{eq:tempstep}
+    D_\eps(\rho)\le A_b+C_\zeta E/\log(2+E)
+              \quad\text{if } L\ge A_b,\qquad
+                                 E\le L^{2-\zeta}.
+\end{equation}
+The same type of estimate holds on all tori in this
+precision range if the ordinary Gibbs states on $L<A_b$
+have approximations on their own spins at the requested
+errors with depth $\exp(C'\Delta^{k'})$ for some
+fixed $C',k'$. Enlarge the additive term in that case.
+\end{theorem}
+
+This is a sufficiency statement. The two finite estimates
+in it are open. The small-lattice clause is relevant even
+at fixed error when temperature varies.
+
+\subsection{The common amplitude does not need an oracle}
+
+We first check a detail needed to start the construction at
+$m$. The apparent cost of the unnormalized amplitude in
+\eqref{eq:baseordinary} could otherwise introduce another
+exponential even with the preceding hypothesis.
+
+\begin{lemma}\label{lem:initialamplitude}
+In the geometric gates of~\eqref{eq:baseordinary} there
+are approximants at any fixed power precision $e^{-m^v}$
+in both directions. Each approximant and its actual inverse
+have exact blocks with log scales bounded by a fixed
+polynomial in $m$ independent of $v$. The circuits for
+these blocks use $\poly(m)$ elementary gates and work
+spins, with powers allowed to depend on $v$. The same
+log scale bound holds for one local cone, with the
+polynomial enlarged according to its size.
+\end{lemma}
+\begin{proof}
+We use Lemma~\ref{lem:paired} on short subintervals.
+For an isolated root, split the time so the sum of the
+local generator scales times the subinterval length
+is $<m^{-C_1}$. Here and below choose $C_1$ sufficiently
+large that the number of spins times this bound satisfies
+that lemma. The Taylor series without its constant term
+gives a small block for the deviation to any required
+accuracy. There are only polynomially many subdivisions.
+A local term has a constant-size block after scaling by
+its norm, since $q$ and the interaction range are fixed.
+
+Consider next a group of the level-zero restoration.
+Subdivide at changes of its local affine data. It contains
+only polynomially many slope occurrences, each active
+on one unit interval. Other intervals with no active
+occurrence need not be retained. Inside such an interval
+the real-time Hamiltonian for each anchor has the form
+$H_0+(w-w_0)H_1$ in its signed restriction. The sum of
+local scales for each of the two matrices is at most
+a fixed polynomial in $m$. Shorten the time range in
+\eqref{eq:kernelnew} to $0\le t\le C_v\log m$ in the
+two signs, with the constant large enough for the
+requested error and all cone losses. The total absolute
+mass of the kernels is bounded independently of this
+choice. For large $m$ the time upper bound is at most
+$m$, for each fixed $v$.
+
+Here are details giving small scales without a large
+table of power coefficients. On a restoration subinterval
+of length $\ell$ use $w=w_0+\ell u$, $0\le u\le1$.
+Expand the real-time propagator in powers of $u$
+in the interaction picture of $H_0$. Its coefficient
+of degree $j$ is an ordered integral of $j$ copies
+of $\ii\ell H_1$ conjugated by evolution under $H_0$,
+with a final free unitary. Its scale before the
+time integral over the kernel is bounded by
+$(t\ell C_m)^j/j!$ where $C_m$ bounds the sum
+of scales for $H_1$. Use its adjoint series on the
+other side of the local slope. Choose $\ell=m^{-C_2}$
+up to a shorter final interval so $m\ell C_m\le1/4$.
+The sum of scales for the resulting power coefficients
+of the full generator is bounded by a polynomial
+independent of $v$. The time-ordered expansion on
+the restoration subinterval now gives a block of
+scale $O(\ell\,\poly(m))$ for its change. Indeed
+one can integrate products of normalized powers by
+\eqref{eq:ties} with total factor at most $1/j!$
+at order $j$. Increase $C_2$ for the required
+$m^{-C_1}$ smallness.
+
+For completeness these integrals have finite
+polynomial-size realizations. Retain a sufficiently
+large polynomial number of terms in each factorial
+tail. Use real-time evolutions of $H_0$ to the
+required exponential accuracy by small Taylor
+steps of bounded scale and the unitary amplification
+in Section~\ref{sec:phase}. In the ordered integrals
+one can use times $t u_1,t u_1u_2,\ldots,
+t u_1\cdots u_j$. The normalized simplex measure
+is a product of probability measures, with densities
+$(j-i+1)u_i^{j-i}$ for $1\le i\le j$.
+For each variable use a positive quadrature that
+matches real monomials through a sufficiently large
+polynomial degree. Such a rule with at most degree
+plus two nodes follows by finite-dimensional convexity
+of the moment curve. In the outer integral use
+the positive and negative parts of the real and
+imaginary kernel separately. The total variation
+increases by a bounded factor for this last step.
+These quadratures give the required accuracy since
+replacing the real-time exponentials by their
+Taylor polynomials to much higher precision gives
+polynomials in all the variables of polynomial
+degree, uniformly on the integration boxes.
+The norm of the exponent and all possible log
+losses are polynomial there. The appropriate
+factorials and powers of $t$ are included before
+this polynomial comparison. The Taylor polynomials
+in this justification need not be used as the blocks
+of long real-time evolutions.
+
+The product quadratures are selected on separate
+index registers, with only polynomially many nodes
+per variable. Evaluate products of their node
+values reversibly to a sufficiently large polynomial
+number of bits, and use binary powers of the
+fixed real-time propagator to implement a selected
+time. For a time $t$ in the normalization of a
+coefficient one can always use its upper bound
+$m$ for scale and $t/m$ for the selected scalar.
+All errors of the scalar arithmetic can be made
+smaller than the requested accuracy after allowing
+for polynomial log losses. This procedure has
+polynomial cost even though the Cartesian product
+of the quadrature rules need not be tabulated.
+Apply Lemma~\ref{lem:paired} to each resulting
+small change with precision enlarged for the
+number and conditioning of all subintervals.
+The block scale per subdivision is then bounded
+by an absolute constant, and their number was fixed
+independently of $v$. Products and reverse products
+of these exact pairs prove the claim.
+\end{proof}
+
+\subsection{Initialization and the change of scales}
+
+Use Lemma~\ref{lem:initialamplitude} in
+Lemma~\ref{lem:exactrepair}. We may therefore replace
+the weak inverse changes in the finite circuit hypothesis
+by exact finite approximants at the single large
+power $v$, defining the forward factors by inversion.
+As in Appendix~\ref{app:compiled} the discrepancies
+transported through their later cones have norm
+$e^{-m^v+\poly(m)}$. The repair lemma is applied on
+squares of a fixed polynomial side in $m$ enclosing
+these cones. It gives weak factors with exact small
+blocks in both directions. The weak changes and their
+inverses are now available at small scales at any
+required logarithmic accuracy using geometric series.
+All expressions in this paragraph use polynomially
+many calls to blocks of cost at most $\mathcal A(m)$,
+up to fixed increases in $C,d$.
+
+There is a minor difference at the first use of
+Lemma~\ref{lem:reserve}. There the formula
+$V C V^{-1}$ would involve the original amplitude
+at an arbitrarily high accuracy. One can obtain
+that accuracy by Lemma~\ref{lem:initialamplitude}
+and use the telescope of the one-site changes
+on their restricted cones. The product of
+the large scales is absorbed by $t=e^{-m^{b_1}}$
+just as in that lemma. At later uses of the
+common amplitude include the original thermal
+ratios by Proposition~\ref{pr:ordinary}. For
+the repair which needs exact inverse pairs
+one uses Lemma~\ref{lem:paired} there as well.
+
+\begin{proof}[Proof of Theorem~\ref{th:tempstep}]
+Use the second assertion of Theorem~\ref{th:pure} to
+obtain the mixed-site data, renaming the new pitch $m$.
+Its proof uses the common amplitude lemma above and
+specifies the sites to omit in the work calculation.
+If $h\ge m^{a_0}$ use the large-budget proof of
+Appendix~\ref{app:optimal}. Its cost is
+$O(E/\log(2+E))$ without the additive term.
+We give the details for $h<m^{a_0}$. First require
+$E\ge\mathcal A(m)^{A_0}$, for a sufficiently large
+fixed power $A_0$ chosen below. The general large
+torus case with smaller $E$ will follow by requesting
+a smaller error.
+
+Take $y=\lceil m^{a_1}\rceil$ with $a_1>2a_0+2$
+sufficiently large for the first physical change
+in Appendix~\ref{app:iteration}. Apply the coded
+version directly from $m$ to $y$. The old layers
+now have polynomial radii in $m$, and a fixed
+polynomial bound on their number of positions
+in each $O(y)$ chart. The disjoint layers have
+bounded count. Their inverse and forward deviations
+are small at scale $m^{-a}$, with a fixed decrease
+of $a$ allowed. Take $a$ sufficiently large after
+$a_1$ and all radius powers. Then every old change
+costs at most $y^{-100}$ with slack. This replaces
+the middle condition of~\eqref{eq:jumprange}
+at this first jump. The thermal changes start
+at $s$, so $s\log s\gg\log m$ with the required
+constant. Increasing $a_1$ in advance makes the
+radius for the old frame and the other short
+gates at most $y^{1/8}$ as required by the
+support calculation. There are enough uniform
+positions by $c(y/m)^2\gg y^{19/10}$. The
+initial unitary frame can be implemented and
+undone exactly at the cost in the hypothesis.
+The remaining estimates in Appendix~\ref{app:coded}
+use just these bounds and the common amplitude
+calculation above. In particular no arbitrary
+synthesis on a polynomial-size region has been
+used. The first step produces weak scales
+$e^{-c y\log y}$, smaller than all required
+powers of $1/E$ since $h<m^{a_0}$.
+
+For $L\ge C_* E/\log(2+E)$ perform the second
+step to $X=\lceil E^\gamma\rceil$, choosing
+$\gamma$ as in Appendix~\ref{app:optimal}.
+The lower condition $y^{p_1}\le X$ follows
+by increasing $A_0$, and the upper condition
+on $\log X$ follows from $h<m^{a_0}$. Every
+initial symbol is now an explicit list with
+at most $\mathcal A(m)^{C_3}$ elementary gates
+and private slots, in place of an arbitrary
+unitary on $O(x^2)$ sites in~\eqref{eq:steps}.
+The number of gates, work and rounds per local
+block calculation is bounded by
+$\mathcal A(m)^{C_4}\poly(X,h)$. In the proof of
+Lemma~\ref{lem:fastchart} all the extra powers
+of $\mathcal A(m)$ are at most $E^{C_5/A_0}$.
+Choose first $\gamma$ small and then $A_0$
+large for the finitely many strict power margins.
+The marker proof still applies since the unitary
+frame has polynomial radius in $m$ and can be
+undone within these time bounds. Thus this case
+has the desired depth.
+
+For $L<C_* E/\log(2+E)$ use just the first
+step to $y$ and its final inverse presentation.
+In particular retain the ordinary thermal ratios
+above $y$. The precision range gives
+\begin{equation}\label{eq:extramargin}
+              L^2/E\ge E^{\zeta/(2-\zeta)} .
+\end{equation}
+All the area margins now hold with each
+$E\poly(h)$ replaced by
+$E\,\mathcal A(m)^{C_6}\poly(h)$. This includes
+the active-site count after undoing the original
+frame in Lemma~\ref{lem:borrow2}, and
+$L^2/y^2\gg E$. The time for the dense symbol
+groups is bounded by $\mathcal A(m)^{C_7}\poly(h)$
+apart from the full mesh. To check the other
+times, for $L\ge E^{1-\eta}$ use the power
+margins of Lemma~\ref{lem:fastchart} with $\eta$
+small and $A_0$ large as above. For
+$L<E^{1-\eta}$ the full scans and local piece
+instructions cost at most
+$L\mathcal A(m)^{C_8}\poly(h)=o(E/\log(2+E))$.
+Here all lists can be stored through their
+elementary gates, using~\eqref{eq:extramargin}.
+For the two-index tables the sweep bound is
+at most
+\[
+       \mathcal A(m)^{C_9}\poly(h)
+                                (1+E^2/L^2)=o(E/\log(2+E))
+\]
+by the same margin, after using the larger
+record counts in the allocation. Equivalently
+retain the original table counts for the
+thermal choices and process the finite local
+symbols separately. All these inequalities
+require only finitely many lower bounds on
+$A_0$ independent of $m$. The construction
+with the unitary reference in
+Appendix~\ref{app:optimal} gives the conclusion.
+
+Finally, for $E<\mathcal A(m)^{A_0}$ and a
+sufficiently large torus increase the working
+budget to $\mathcal A(m)^{A_0}$ and set the working
+error to $2L\exp(-\mathcal A(m)^{A_0})\le\eps$.
+This budget respects the precision range when
+$L$ exceeds a sufficiently large fixed power of
+$\mathcal A(m)$ depending on $\zeta$. Its cost and
+the needed size threshold are bounded by
+$\exp(C_\zeta\Delta^k)$ for a fixed $k$ because
+$\log m=O(\Delta^3)$. Increase $C_\zeta$ for
+bounded starting cases. This proves the stated
+large-torus result. The final clause uses exactly
+the finite-lattice estimate specified there.
+\end{proof}
+
+The work margin~\eqref{eq:extramargin} is used
+only in this temperature reduction. When the
+first matrices require arbitrary synthesis,
+Theorem~\ref{th:main} has the original, larger
+precision range. Neither assertion extrapolates
+to all precisions on a fixed finite torus.

@@ -1,0 +1,147 @@
+\draftsec{The finite-budget argument}{app:bounded}
+
+\begin{proposition}\label{pr:bounded}
+Assume the starting decomposition and let $h<m^{a_0}$.
+For sufficiently large fixed $p$ and $E\le L^2/d_L^p$,
+the required depth is at most $\exp(\poly(m))$.
+\end{proposition}
+
+\begin{proof}
+We first separate volume from accuracy. Set
+$E_\#=\exp(2m^{a_0})$. For $L\ge E_\#^2$, replace
+$\eps$ by $2L e^{-E_\#}\le\eps$ and use just the
+large-budget argument of Appendix~\ref{app:optimal}.
+Its hypotheses hold since $1+\log(2+E_\#)>m^{a_0}$
+and $E_\#\le L^2/d_L^p$ for large $m$, uniformly
+over these $L$. Its proof in that range is independent
+of this appendix. The depth is $O(E_\#)$, as required.
+
+Henceforth $L<E_\#^2$, so both $\log L$ and $\log E$
+are $O(m^{a_0})$. Polynomial time in $E,L$ is affordable.
+We must still use only the physical spins.
+Put $x=\lceil m^{a_0+2}\rceil$. If $E<x^2$,
+Corollary~\ref{cor:width} has polynomial diameter
+in $m$ and direct synthesis suffices. Indeed a
+unitary on $k$ spins needs $O(q^{2k})$ two-level
+rotations by elimination. Each can be implemented
+with polynomial overhead by paths of controlled
+transpositions and one controlled single-site
+rotation, as in Appendix~\ref{app:work}. Enlarged
+routing squares can be serialized, since their
+total number is at most polynomial in $L$.
+
+Now $E\ge x^2$, whence $L/x\to\infty$ by the
+precision condition and $h\ge c\Delta$. Take
+the exact branch of Proposition~\ref{pr:scale}
+at $x$, resolving all mixed letters. Its initial
+layers have total diameter $O(x)$ and all weak
+gates have size at most $e^{-c x\log x}$.
+The product of their norms and inverse norms,
+even on the entire torus and on any sublist,
+is at most $1+E^{-100}$ for large $m$.
+In fact their number is at most $C L^2$ and
+$x\log x\gg\log L+\log E$.
+
+\term{A bounded number of groups.}
+Apply each unitary layer by ordinary synthesis
+on its supports. Within one weak layer group the
+gates by the boxes of a square mesh of a small
+fixed side fraction of $L$. Their supports are
+contained in fixed small enlargements. The number
+of groups in the entire calculation is bounded
+independently of all parameters. Inductively
+let $B$ be an exact circuit on the data preparing
+the normalized vector just before a group.
+
+For this group write $M$ for its product of weak
+gates. Choose a disjoint work square of fixed
+side fraction of $L$. Lemma~\ref{lem:exactwork}
+applied to the specified prefix makes a fixed
+fraction of its area blank \emph{exactly} on
+that vector. The prefix is the mathematical
+list of initial unitaries and weak gates applied
+so far, so its total layer diameter is still
+$O(x)$. This use of the lemma does not depend
+on the depth of $B$. Call the compression $C$.
+Because $M$ acts outside this square, the
+compressed new ray lies in the same blank sector.
+
+For a single contraction $A$ one extra blank
+letter suffices for a block. For instance
+$x'\mapsto |0\rangle A x'+
+|1\rangle(\one-A^\dagger A)^{1/2}x'$ is
+an isometry which can be extended on that
+letter and the support of $A$. Synthesize
+these blocks for the group gates divided by
+their norms, reusing one slot with a counter
+of $O(\log L)$ digits as in Section~\ref{sec:phase}.
+The required work fits. Pad the group scale
+to $5/4$. On the compressed input the selected
+norm is greater than $1/2$ by the whole-torus
+norm and inverse estimates. In~\eqref{eq:rotate}
+use the blank return test and the exact line phase
+of $CB\ket0$. The latter is conjugation of a
+product-word phase by the known preparation $CB$.
+Here polynomial time in $L$ permits the exact
+multiple-control construction of
+Appendix~\ref{app:work}. Undo $C$ after the
+rotation. This gives an exact preparation of
+the new ray up to phase. The cost of the
+preceding preparation is multiplied by at most
+a fixed constant per group. The bounded number
+of groups thus gives cost
+$\exp(O(x^2))\poly(E,L)$ for the initial ray
+$\psi_{\rm s}$ and its phase.
+
+\term{One global change.}
+It remains to apply the ordinary thermal ratios
+above $x$, without introducing any initial frame
+gates into their supports. Use the cutoff of
+Section~\ref{sec:locality}, and denote the ordered
+remaining forward product by $J$. Every nonempty
+choice in a single ratio carries degree at least
+$c x\log x$ and multiplier at most
+$e^{-c x\log x-c d}$ at degree $d$.
+There are $O(L^2(1+\log(2+E)))$ positions.
+Choose only nonempty locations using a unary
+count and ordered addresses. Disallow repeated
+indices. The logarithmic cost per address is
+$O(d_L)$ and is paid by $c x\log x$ with
+slack. In particular with a small positive
+exponential weight in total degree, the sum
+of the block scales of the nonempty terms is
+at most $E^{-50}$. The truncation $J_*$ at
+degree $C_a E$ consequently satisfies the
+two estimates of Section~\ref{sec:finite}.
+
+The selected words, records and active sites
+need at most $E\poly(d_L)$ slots by
+Specification~\ref{in:series}. We can run the
+words in the original order serially, executing
+an addressed gate by a scan of the possible
+controls and entries. Arbitrary real scalars
+in a table can be supplied directly by controlled
+rotations. Binary exponents for contractions
+can use a counter and powers of a one-digit
+scale, with multiplied exponents first summed
+as in that specification. No table of all
+programs is required. The number of scans and
+time per scan are polynomial in $E,L$.
+Reversible comparison and address records fit
+with the same fixed increase of the powers in
+\eqref{eq:area}.
+
+Use Lemma~\ref{lem:exactwork} on two disjoint
+squares of fixed side fraction of $L$. It gives
+\eqref{eq:robust} with zero error since the
+active sites have count $o(L^2)$ by the area
+margin. The global calculation of
+Section~\ref{sec:finite} now prepares the new
+ray using the phase of $\psi_{\rm s}$ just
+constructed. It has time at most
+$\exp(O(x^2))\poly(E,L)$. The cutoff and
+normalization errors obey the estimates of
+Section~\ref{sec:conclusion}. Since $x$ is
+polynomial in $m$, all costs are at most
+$\exp(\poly(m))$, as claimed.
+\end{proof}

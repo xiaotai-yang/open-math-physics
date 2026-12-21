@@ -1,0 +1,734 @@
+\draftsec{A coarse energy test on finite systems}{app:energy}
+
+Here is a different way to address the smaller tori
+in Theorem~\ref{th:fullcrit}. The sufficient condition
+involves an experiment with a single basis measurement.
+It uses a fixed energy resolution, has an inverse-cost
+success probability and asks for no exponentially
+accurate state preparations. The basis may be chosen
+separately for each test density. We do not know a
+proof of this condition for every local Hamiltonian.
+
+\subsection{The test and its implication}
+
+Let $K$ be Hermitian on $n$ spins, and take an integer
+$M\ge2$ with $\op K\le M$. In the application $K$ is
+the dimensionless Hamiltonian. Use integers
+$-M-2\le j\le M+2$ and
+\[
+ P_j=\one_{\{|K-j|\le3\}},\qquad
+ \mathcal D_U(X)=\sum_x p_{U,x}X p_{U,x},
+ \qquad p_{U,x}=U\ket x\langle x|U^\dagger .
+\]
+The notation $\one_{\mathcal E}$ denotes a spectral
+projection. Test only nonzero $P_j$. The measurement
+for $\mathcal D_U$ is in the basis $U\ket x$, and
+the result is forgotten.
+
+\begin{definition}[Energy test]\label{def:energy}
+For $B\ge2$, each $j$ and each density $\sigma$
+supported on $P_j$, there exists an elementary
+circuit $U$ of size at most $B$ on the data with
+\begin{equation}\label{eq:energytest}
+    \tr\!\left[\one_{\{K\le j+\log B\}}\,
+                     \mathcal D_U(\sigma)\right]\ge 1/B.
+\end{equation}
+\end{definition}
+
+The quantifier on $\sigma$ includes mixtures.
+In particular the same basis need not serve all
+vectors in a degenerate eigenspace. The test only
+asks about the energy after the measurement, with
+an allowed increase of order $\log B$ and unrestricted
+decrease. Throughout this appendix a polynomial
+in $n,M,B,N$ can include the cost of a Hermitian
+block of $K$ at scale polynomial in $n,M,B$, with
+logarithmic work. For a local $K$ of incident
+bound $b$ one can take $M\ge 2+n b$ and select a
+local term by its norm. Each term is a constant-size
+block. Scalar shifts may be omitted.
+
+\begin{theorem}[Preparation from the energy test]\label{th:energy}
+If Definition~\ref{def:energy} holds, then for
+every integer $N\ge2$ the Gibbs density of $K$
+admits a finite mixture at trace distance $e^{-N}$
+with at most $\poly(n,M,B,N)$ elementary gates
+in every branch and at most
+$C\log(2+n+M+B+N)$ returned clean spins.
+It suffices that the basis circuits are on the data.
+No coherent implementation of a choice function
+$\sigma\mapsto U$ or of the entire distribution
+of basis circuits is required.
+\end{theorem}
+
+The utility of this statement is its precision
+dependence. The measurement in~\eqref{eq:energytest}
+is a way of stating a hypothesis. The circuits
+in the conclusion implement pure states unitarily.
+
+\subsection{A positive operator for each energy window}
+
+Set $g=\log B$, $Z=\tr e^{-K}$ and use
+\[
+           R_j=(\one+e^{2(K-j-g)})^{-1}.
+\]
+For every $\sigma$ as in~\eqref{eq:energytest},
+some $U$ has $\tr[\sigma\mathcal D_U(R_j)]\ge1/(2B)$.
+It follows that there is a finite probability
+distribution $\mu_j$ on the allowed circuits with
+\begin{equation}\label{eq:energyframe}
+ Q_j=\av_{U\sim\mu_j}\mathcal D_U(R_j),\qquad
+       0\preceq Q_j\preceq\one,\qquad
+       P_j Q_j P_j\succeq(2B)^{-1}P_j .
+\end{equation}
+Indeed the convex hull of the compressions to
+$P_j$ is compact, since the allowed list lengths
+are bounded and the gates vary over compact sets.
+If it misses the displayed order interval, strict
+separation from the translate of the positive cone
+gives a nonzero positive separator. Normalizing
+its trace gives a contradicting $\sigma$.
+For an empty window any single circuit suffices.
+
+The trace cost is
+\begin{equation}\label{eq:tracecost}
+        \sum_j e^{-j}\tr Q_j=\sum_j e^{-j}\tr R_j
+                              \le C B Z .
+\end{equation}
+For an eigenvalue $x$ of $K$, bound the terms
+with $j\ge x-g$ by $e^{-j}$ and the others by
+$e^{-j}e^{2(j+g-x)}$. Both geometric sums
+are at most $C e^{g-x}$. There are two uses
+of the same $Q_j$.
+\begin{enumerate}
+\item As an ensemble it has nonnegative weights
+$\mu_j(U)\langle x|U^\dagger R_j U|x\rangle$
+on the unit vectors $U\ket x$. All weights
+are scalar data chosen off line.
+\item As an operator it is the mean of positive
+contractions $W R_j W^\dagger$ with
+$W=U D U^\dagger$, where $D$ applies independent
+uniform cyclic phases at all sites. Averaging $D$
+deletes every off-diagonal matrix element in the
+computational basis. A single draw is a short
+circuit around a function of $K$.
+\end{enumerate}
+The second expression avoids any circuit for the
+large discrete list of weights in the first.
+
+We record the sampling precision needed below.
+For independent positive contractions $Y_i$ with
+common expectation $Q$ on $q^n$ dimensions,
+a sample of size $\poly(n,a,1/\delta)$ gives
+\begin{equation}\label{eq:energyconcentration}
+   \Pr\left\{\left\|\frac1l\sum_{i=1}^l Y_i-Q\right\|
+                                      >\delta\right\}\le e^{-a}
+\end{equation}
+for $0<\delta<1$, $a\ge1$. For a direct proof
+expand the trace of the $2k$-th power of the sum
+of centered matrices. A singleton index has
+zero contribution by independence. There are
+at most $k l^k k^{2k}$ other words for $l\ge k$,
+each of absolute trace at most $q^n$.
+Use the positive even power to bound the norm
+moment. Take $k=\lceil C_q(n+a)\rceil$ and
+$l=\lceil C k^2/\delta^2\rceil$.
+
+\subsection{A frame with a small relative error}
+
+We construct the inputs before the final correction.
+For a matrix $Y$ put
+\[
+               Y^\natural=e^{-K/2}Y e^{K/2}.
+\]
+This is a similarity. We will keep both $\op Y$
+and $\op{Y^\natural}$ small without separately
+implementing the exponential and its inverse.
+
+Write $l_u(x)=(1+e^{-u x})^{-1}$ and set
+\begin{align*}
+ \omega_j(x)&=l_u(x-j+1/2)-l_u(x-j-1/2),&
+                     f_j(x)&=\sqrt{\omega_j(x)},\\
+ f_j^\pm(x)&=e^{\pm(x-j)/2} f_j(x),&
+        F_j(x)&=l_u(x-j+2)-l_u(x-j-2).
+\end{align*}
+Use $u=C_0(1+\log B)$ for a sufficiently large
+absolute $C_0$. In matrix expressions evaluate
+all four functions on $K$. Put
+$P'_j=\one_{\{|K-j|\le1\}}$.
+On $P'_j$, $F_j\ge 1-2e^{-u}$, and outside $P_j$
+its norm is at most $e^{-u}$.
+With $\lambda=c_0/B$ and $c_0$ sufficiently small,
+write
+\[
+               T_j=F_j Q_j F_j,\qquad
+               Y_j=(T_j+\lambda\one)^{-1/2}.
+\]
+For $A_j=\one-Y_j T_j Y_j$ one has
+$0\preceq A_j\preceq\one$ and
+\begin{equation}\label{eq:energywhiten}
+      \op{P'_j A_j P'_j}
+                         \le C B(\lambda+e^{-2u}).
+\end{equation}
+In fact for $v=A_j^{1/2}w$ with $\|w\|\le1$,
+$\|Q_j^{1/2}F_j v\|\le\sqrt\lambda$.
+Removing the part outside $P_j$ costs at most
+$e^{-u}$. Apply~\eqref{eq:energyframe} to $P_j F_j v$
+and use the lower bound on $F_j$ on $P'_j$.
+This gives~\eqref{eq:energywhiten} even for an
+input having components in several energy windows.
+
+For each $j$ fix one average $\bar Q_j$ from
+\eqref{eq:energyconcentration} within $\delta$
+of $Q_j$, and set
+\[
+       X_j=(F_j\bar Q_j F_j+\lambda\one)^{-1/2},
+   \qquad C_j=X_j F_j Q_j F_j X_j,\qquad
+                        S=\sum_j f_j C_j f_j .
+\]
+We may take $\delta$ a sufficiently small fixed
+power of $1/(2+B)$. Indeed
+$\op{X_j-Y_j}\le C\delta\lambda^{-3/2}$ by
+integrating the difference of the two positive
+resolvents against $t^{-1/2}dt/\pi$ for
+$0<t<\infty$. Thus $C_j$ differs in norm from
+$\one-A_j$ by at most $C\delta/\lambda^2$.
+The choice of $X_j$ uses a short fixed list
+independent of $N$. It is important that $C_j$
+still contains the true $Q_j$.
+
+We claim, with the preceding constants adjusted,
+\begin{equation}\label{eq:energysmall}
+                \op{\one-S}+\op{\one-S^\natural}
+                                         \le 1/1000.
+\end{equation}
+The scalar sum of the $\omega_j$ telescopes and
+differs from one by at most $2e^{-2u}$ on $[-M,M]$.
+Also $\sum_j(f_j^\pm)^2\preceq C\one$, and
+$\sum_j(\one-P'_j)(f_j^\pm)^2\preceq C e^{-c u}\one$
+by geometric tails. These two estimates hold
+with $f_j$ as well. By~\eqref{eq:energywhiten}
+the column map $v\mapsto(A_j^{1/2}f_j^\pm v)_j$
+therefore has squared norm at most
+$C(B\lambda+B e^{-2u}+e^{-c u})$. Use its two
+signs and the row times column estimate to bound
+$\sum_j f_j^- A_j f_j^+$. The terms with
+$C_j-(\one-A_j)$ cost at most $C\delta/\lambda^2$
+by the same estimate. Since
+$S^\natural=\sum_j f_j^- C_j f_j^+$, this gives
+the second bound in~\eqref{eq:energysmall}.
+The first follows with both signs replaced by
+the unmodified functions.
+
+\subsection{Correcting a mean by random congruences}
+
+The following calculation is useful because the
+matrix $S$ may require exponentially many terms
+in its description. The procedure uses only
+short sampled lists and a fixed number of
+independent draws per recursion. It controls
+coherent errors through their contribution to
+a positive average.
+
+\begin{lemma}\label{lem:meancorrection}
+Suppose $D_0$ is a random Hermitian matrix of
+finite support with $\op{D_0},\op{D_0^\natural}
+\le1/64$ for every draw. Put $S_0=\one-\av D_0$.
+There are random products $W$ such that
+\begin{equation}\label{eq:correctmean}
+         \op{\av W S_0 W^\dagger-\one}\le e^{-a},
+             \qquad \op W,\op{W^\natural}\le2,
+                      \qquad a\ge2 .
+\end{equation}
+Each $W^\natural$ uses polynomially many samples
+of $D_0^\natural$ and a formula of polynomial
+size in $a$. If the samples have blocks to
+exponential accuracy at polynomial scale and
+cost with logarithmic work, the products have
+the same property at bounded scale.
+\end{lemma}
+\begin{proof}
+Recursively draw four independent copies
+$A,B',C,D$ of $D_l$, and take
+\begin{equation}\label{eq:randomsquare}
+ D_{l+1}=(AB'+B'A)/2-\tfrac14 C(\one-D)C .
+\end{equation}
+Use the same $C$ on both sides. The matrix is
+Hermitian. With $S_l=\one-\av D_l$, independence
+and expansion give
+\[
+ S_{l+1}=\av(\one+D_l/2)\,S_l\,(\one+D_l/2) .
+\]
+The linear part cancels because $S_l$ commutes
+with $\av D_l$. The quadratic term here explains
+the repeated $C$ in~\eqref{eq:randomsquare}.
+Both of the sample norms are bounded by $a_l$
+where $a_0=1/64$, $a_{l+1}=2a_l^2$, since
+similarity preserves every product in the
+recursion. At $r=O(1+\log a)$ one has
+$a_r\le e^{-a}$. Take
+\[
+             W=(\one+D_{r-1}/2)\cdots(\one+D_0/2)
+\]
+with independent full draws at different levels.
+Then $\av W S_0 W^\dagger=S_r$ and both product
+norms are bounded by $\prod_l(1+a_l/2)<2$.
+The formula for one draw of $D_l$ contains at
+most $7^l$ leaves when repeated terms are written
+out. In implementing $W^\natural$ apply the
+same formulas to $D_0^\natural$. No adjoint of
+the similarity is being substituted for a
+similarity of an adjoint.
+
+We include the scale detail. A block of a
+matrix $Y$ of norm at most $1/64$ at any
+polynomial scale can be changed to a block
+at scale $1/8$ to accuracy $e^{-a}$ with
+polynomial cost. Pad its scale to $d/16$
+with $d$ odd and polynomial, taking $d\ge17$.
+The ordinary two-reflection iteration on the
+selected singular planes gives a block with
+singular values
+\[
+                  y=\sin(d\arcsin(16x/d))
+\]
+for singular values $x$ of $Y$. These $y$
+are at most $1/2$, with slack. Invert this
+change by the odd series for
+$(d/16)\sin(\arcsin(y)/d)$.
+Its coefficients are nonnegative, since
+successive odd terms have ratio
+$(k^2-d^{-2})/((k+1)(k+2))$ from degree
+$k$ to $k+2$, by the differential equation
+of the sine of the arcsine. Their sum is
+$(d/16)\sin(\pi/(2d))<1/8$ by monotone
+convergence at one. On the singular planes
+the terms of degree $2k+1$ are implemented
+as $Y'(Y'^\dagger Y')^k$ with $Y'$ the
+amplified block. Truncation after $O(a+1)$
+terms suffices. An approximate initial block
+implements the same calculation on its actual
+matrix, since the norm slack persists.
+
+Now the block scales obey $b_0=1/8$,
+$b_{l+1}\le b_l^2(1+(1+b_l)/4)\le2 b_l^2$
+in~\eqref{eq:randomsquare}. The product
+scale is at most $\prod_l(1+b_l/2)<2$.
+Errors can be bounded by telescoping in
+these sums and products, using the same
+scale bounds for accurate approximants, or
+by allowing a constant factor at each level
+of recursion. A polynomial increase in input
+precision suffices. The sum choices have
+bounded size at each level. Reuse the
+leaves' work in products, increasing a
+counter on nonzero returns and selecting
+zero with a modulus exceeding the number
+of factors. Equivalently use a single
+counter for all discarded product work at
+every level. In the latter convention each
+completed child has a designated selection
+word, and only its private work is released.
+A failed child still forces a positive
+counter increment. The counter itself
+never enters a coherent sum choice. The
+nested choices take $O(1+\log a)$ digits
+along a path, in addition to a leaf and the
+counter. This proves the claims.
+\end{proof}
+
+\subsection{Producing the finite ensemble}
+
+\begin{proof}[Proof of Theorem~\ref{th:energy}]
+Take $a=C(N+1+\log(2+M+B))$ sufficiently large.
+Use fresh averages $\widehat Q_j$ in place of
+$Q_j$ in the middle of $C_j$, keeping the
+$X_j$ fixed. Call the resulting matrix
+$\widehat S$. The mean is $S$. By
+\eqref{eq:energyconcentration} we can use
+polynomial sample size so that all these averages
+are within $\delta'$ in norm except with
+probability at most $e^{-2a}$. Here $\delta'$
+is a sufficiently small power of $1/(2+B)$.
+On this event of high probability the norms of
+$\widehat S-S$ and $(\widehat S-S)^\natural$
+are at most $C\delta'/\lambda$ by the row and
+column estimates in~\eqref{eq:energysmall}.
+Condition the finite sampling law on this
+event. Each remaining $D_0=\one-\widehat S$
+satisfies Lemma~\ref{lem:meancorrection}.
+Even without conditioning, both norms of
+$\widehat S$ are at most $C/\lambda$.
+Thus $\op{S-S_0}\le C e^{-2a}/\lambda\le e^{-a}$
+for the conditional mean $S_0$.
+The products of the lemma consequently give
+\[
+                      \op{\av W S W^\dagger-\one}
+                                             \le 5e^{-a}.
+\]
+Conditioning here is a choice of a classical
+probability law. There is no test of the
+acceptance event by a quantum circuit.
+
+\term{Circuit sizes of the individual blocks.}
+We spell out the functional calculus used for
+these finite lists. If a contraction is the
+Hermitian part of a selected unitary block,
+put this unitary and its adjoint off diagonal
+on one flag to obtain a Hermitian involution.
+Compress to the equal superposition on the
+flag and the selected work word. The product
+of the involution and reflection in that
+subspace has compressed powers $T_l(X)$
+for the compressed matrix $X$, by the
+two-dimensional rotation in each eigenvector
+plane. Here $T_l$ denotes the Chebyshev
+polynomial in this paragraph. The endpoint
+eigenvalues follow by continuity.
+Linear combinations therefore use the sum
+of the absolute coefficients as block scale,
+with only logarithmic work for polynomial
+degree. All the index rotations are nonuniform
+unitaries on $O(\log d)$ spins for degree $d$,
+and can be synthesized in $\poly(d)$ gates.
+
+The scalar functions $R_j,F_j,f_j^\pm$ and
+$f_j$ are bounded by an absolute constant
+on $|\Im x|\le c/u$. For the square root use
+\[
+  f_j(x)=\sqrt{1-e^{-u}}\,
+          l_u(x-j+1/2)^{1/2}
+          l_u(-x+j+1/2)^{1/2}.
+\]
+In the strip the denominators have positive
+real part. The decaying factor absorbs either
+exponential in $f_j^\pm$. If the block scale
+of $K$ is $s'\ge M$, apply the Laurent series
+on the circle $|z|=1+c'/(s'u)$ after setting
+$x=s'(z+z^{-1})/2$. The coefficients have
+geometric decay $C e^{-c l/(s'u)}$ at order
+$l$. This yields all these blocks at polynomial
+cost and scale, even to error $e^{-a'}$ for
+any required polynomial $a'$.
+
+For $X_j$ use a block of
+$H=F_j\bar Q_j F_j+\lambda\one$ made Hermitian
+by taking its Hermitian part, with scale $s''\ge3$.
+In the ideal problem $\lambda\one\preceq H\preceq2\one$.
+For a sufficiently accurate actual matrix
+the lower endpoint is at least $\lambda/2$.
+The binomial series gives
+\[
+ H^{-1/2}=\frac{H}{(s'')^{3/2}}
+      \sum_{k\ge0} c_k\left(\one-\frac{H^2}{(s'')^2}\right)^k,
+       \qquad
+                 \sum_{k\ge0}c_k x^k=(1-x)^{-3/4}.
+\]
+Indeed the scalar power of $H$ is $1-3/2$.
+Here $0<c_k\le1$, and the matrix inside the
+power has a scale-one block by selecting a
+failed return and reversing the circuit for
+$H/s''$. The norm ratio is at most
+$1-(\lambda/(2s''))^2$, so polynomially many
+terms suffice. The perturbation estimate for
+$X_j$ already proved controls the use of the
+actual matrix. These operations have fixed
+nesting depth and logarithmic work. They
+supply $D_0^\natural$ using
+\[
+       \one-\sum_j f_j^- X_j F_j\widehat Q_j
+                                      F_j X_j f_j^+ .
+\]
+In particular the sampled lists can always be
+compiled at polynomial scale for the lemma.
+All precision exponents used here can be made
+polynomial in $n,M,B,N$. We do not use a
+circuit block for $Q_j$ itself.
+
+\term{Converting the columns to a probability law.}
+Take independent choices of $W$ from the lemma
+and the columns of the $Q_j$. Write
+\[
+ \begin{split}
+       v_{W,j,U,x}&=W^\natural f_j^- X_j F_j U\ket x,\\
+       t_{j,U,x}&=e^{-j}\mu_j(U)
+                     \langle x|U^\dagger R_j U|x\rangle,\qquad
+              T=\sum_{j,U,x}t_{j,U,x}.
+ \end{split}
+\]
+Then
+\begin{equation}\label{eq:framefinish}
+ \av_W\sum_{j,U,x}t_{j,U,x}\,
+          v_{W,j,U,x}v_{W,j,U,x}^\dagger
+          = e^{-K/2}(\av_W W S W^\dagger)e^{-K/2}.
+\end{equation}
+Each vector on the left has a polynomial-scale
+block at any of the required precisions with
+logarithmic work. The right-hand side lies
+between $(1\pm 5 e^{-a})e^{-K}$ in order.
+Its normalization has trace distance at most
+$C e^{-a}$ from the desired density, by
+Schatten H\"older or the same order bound
+on the difference. Under the probability law
+obtained by dividing the left weights by $T$,
+the mean $m_2$ of $\|v\|^2$ is at least
+$(1-5e^{-a}) Z/T\ge c/B$
+by~\eqref{eq:tracecost}.
+
+It is essential to control all branches even
+when a particular $v$ has tiny norm.
+Partition the probability law at
+$\|v\|^2=m_2/2$. If every vector is above
+this threshold, keep the initial list.
+Otherwise write $p$ for the mass above,
+including equality, and draw a vector $v_+$
+and a vector $v_-$ independently from
+the two conditional laws. Form the two
+vectors with equal probabilities
+\[
+                \sqrt p\,v_+\ \pm\
+                    e^{\ii\theta}\sqrt{1-p}\,v_- ,
+\]
+choosing $\theta$ so the cross term in
+the squared norm vanishes. Their mean
+outer product is unchanged. For every pair,
+$p\|v_+\|^2\ge p\,m_2/2$.
+The norm bound $\|v\|^2\le C/\lambda$
+and the mean imply $p\ge c\lambda m_2$.
+Consequently all retained norms are at least
+an inverse polynomial in $B$. The vectors
+are still sums of at most two specified
+blocks. Reweight the probabilities by
+squared norm and normalize the vectors.
+This gives precisely the normalized state
+in~\eqref{eq:framefinish} in the ideal case.
+
+Finally, a vector of inverse-polynomial norm
+specified on the product input at polynomial
+block scale can be normalized by two-reflection
+rotation. For example pad the scale until
+the selected norm of the actual approximant
+is $\sin(\pi/(4k+2))$ with $k$ polynomial.
+After $k$ iterations the work returns on
+the selected vector with certainty, up to
+a global phase. Product phases on the input
+and the work can be implemented exactly by
+the word controls of Appendix~\ref{app:work}.
+The normalization of the approximant costs
+only an inverse-polynomial norm in the error
+estimate. Choose sufficient precision for
+each vector and use the ideal weights.
+The resulting trace error is at most $e^{-N}$.
+All counts are uniform over the labels.
+This proves the theorem.
+\end{proof}
+
+\subsection{Small tori and the remaining question}
+
+\begin{corollary}\label{cor:energyfinite}
+Fix $A_b=\exp(C\Delta^k)$ in
+Theorem~\ref{th:fullcrit}.
+For $L<A_b$ suppose the energy test holds with
+$B=\exp(C'\Delta^{k'})$ for the Hamiltonian
+remaining after omission of the interactions
+touching a prescribed set of $w$ sites, where
+$w$ is a sufficiently large fixed polynomial in
+$\Delta$ chosen after these constants. Then the
+small-torus clause in that theorem holds.
+In particular this clause needs no input at
+accuracy $e^{-E}$ in the energy test.
+\end{corollary}
+\begin{proof}
+If $n=L^2\le2w$, use direct spectral synthesis.
+Otherwise take $M=\lceil 2+n b\rceil$ and
+$N=\lceil C''(E+1+bw)\rceil$ in
+Theorem~\ref{th:energy}. The logarithmic work
+fits in $w$ since $E\le n$, $\log n\le 2C\Delta^k$
+and $\log B=C'\Delta^{k'}$. The growth of
+$\log w$ costs only a change of constants.
+Return the omitted sites by
+Corollary~\ref{cor:spins}. The error is at
+most $\eps$ and all sizes are $\exp(\poly(\Delta))$.
+\end{proof}
+
+One stronger sufficient test can help interpret
+\eqref{eq:energytest}. Suppose a short circuit
+$U$ makes $\|\mathcal D_U(K)-K\|\le h_0$.
+For $\sigma$ supported on $P_j$, the measured
+state then has mean energy at most $j+3+h_0$.
+The probability below $j+4+h_0$ is at least
+$1/(2M+O(1+h_0))$ if that threshold is within
+the spectral range, by the lower bound $-M$ on
+the energy. Above the range the probability
+is one. Thus $h_0=\poly(\Delta)$ and polynomial
+cost in $A_b$ suffice for the test after
+enlarging $B$. Conversely, the energy test
+itself needs only the lower probability in
+\eqref{eq:energytest}, even for a density
+chosen after the Hamiltonian is fixed.
+
+\status{Scope.}
+The calculation removes the fine-precision
+demand from one sufficient condition. It
+does not prove that short basis measurements
+with this return probability exist. It also
+does not give normalized blocks for an open
+boundary input in the starting decomposition.
+Those act on an entire subspace, whereas the
+pairing in~\eqref{eq:framefinish} uses a
+freely chosen classical ensemble.
+
+
+\subsection{Two tests using only pure inputs}
+
+The universal quantifier over mixed test states
+in Definition~\ref{def:energy} can be reduced to
+pure inputs. We can also allow a different basis
+after the measurement, or use a condition on the
+number of output words. Neither of these tests
+requires a circuit for the test input itself.
+
+\begin{lemma}[Uniformizing a family of positive tests]\label{lem:phasecover}
+Let $P$ be a projection and $\mathcal M$ a compact
+family of positive contractions. Suppose each unit
+vector $v\in\Ran P$ has $\langle v,Mv\rangle\ge t$
+for some $M\in\mathcal M$, with $0<t\le1$.
+Assume the family has an operator-norm $t/2$-net
+of $l$ elements from that family. There is a finite
+probability law on the net with
+\[
+              P(\av M)P\succeq
+                      \frac{c t}{1+\log l}\,P .
+\]
+\end{lemma}
+\begin{proof}
+Take any test density $\sigma=\sum_i p_i
+|v_i\rangle\langle v_i|$ supported on $P$ in
+an orthonormal eigenbasis. Use the random unit
+vector $v=\sum_i s_i\sqrt{p_i}\,v_i$ for independent
+uniform signs. For each positive $M$,
+\[
+          \av\|\sqrt M v\|^{2k}
+            \le (2k)^k(\tr \sigma M)^k .
+\]
+Indeed after expansion only tuples in which
+each sign occurs an even number of times survive.
+Pair the equal indices, bound each inner product
+by the product of norms, and sum first over the
+indices within a fixed pairing. This gives
+$(\tr\sigma M)^k$ per pairing and overcounts
+the nonnegative bounds. The number of pairings
+is at most $(2k)^k$.
+For $k=\lceil 2+\log l\rceil$, with positive
+probability all the net values are at most
+$8k\tr\sigma M$, by Markov's inequality and a
+union bound. One of them is at least $t/2$.
+Thus some net element has $\tr\sigma M\ge t/(16k)$.
+Use the finite convex separation argument of
+\eqref{eq:energyframe}.
+\end{proof}
+
+\begin{proposition}\label{pr:puretests}
+The conclusion of Theorem~\ref{th:energy}
+holds if either of the following tests is
+satisfied for every nonempty $P_j$ and each
+unit vector $v\in\Ran P_j$. Let $B\ge 2$.
+The circuits in the tests use at most $B$
+elementary gates each, and may depend on $v,j$.
+\begin{enumerate}
+\item There are two circuits $U,V$ such that
+\[
+  \sum_x |\langle x|U^\dagger v\rangle|^2
+         \|\one_{\{K\le j+\log B\}}V\ket x\|^2
+                                                    \ge 1/B .
+\]
+In particular one can take $V=U$ if the
+original energy test is known just for pure
+states.
+\item Write $r_j=\min(q^n,\lceil B e^j Z\rceil)$
+and let $P_{<r_j}$ project onto the first $r_j$
+computational words starting at index zero.
+There is a circuit $U$ for which
+\begin{equation}\label{eq:compressenergy}
+                  \op{P_{<r_j} U^\dagger v}^2\ge 1/B .
+\end{equation}
+\end{enumerate}
+In the second test $v$ may be compressed into
+a subspace with logarithmic dimension
+$j+\log Z+O(\log B)$, with only the stated
+probability of being there. This is a statement
+about each vector separately.
+\end{proposition}
+\begin{proof}
+We use just three properties of~\eqref{eq:energyframe}
+and~\eqref{eq:tracecost}. The $Q_j$ are positive
+contractions with lower compression bound $1/(2B')$
+and trace cost at most $C B' Z$ for
+$B'=\poly(n,M,B)$. They have positive decompositions
+into unit vectors of the required preparation cost,
+with unrestricted classical weights. They are also
+means of positive contractions with the stated
+block costs. Indeed all estimates through
+\eqref{eq:correctmean} use only these facts with
+$B'$ in place of $B$. In~\eqref{eq:framefinish}
+one substitutes the new unit vectors and their
+weights in place of $U\ket x$ and
+$\mu_j(U)\langle x|U^\dagger R_j U|x\rangle$,
+respectively. The two-vector normalization
+and all work bounds are unchanged.
+
+For the first test use
+\[
+      M_{U,V}=U\mathcal D_{\one}(V^\dagger R_j V)U^\dagger
+\]
+as the positive contractions in
+Lemma~\ref{lem:phasecover}. The lower bound on
+each vector is at least $1/(2B)$ by the scalar
+lower bound for $R_j$. For the second test take
+$M_U=U P_{<r_j} U^\dagger$ with bound $1/B$.
+For either family one can take
+$\log l=O_q(B\log(2+n B))$. Indeed a fixed
+one- or two-site unitary has a net of polynomial
+size in inverse precision, by a volume bound in
+a fixed number of real coordinates. Use accuracy
+$c/B^2$ at each of at most $2B$ gates. Count
+the choices of gate sites separately. The
+telescope for products and norm contractivity
+of the diagonal expectation give the two
+required net accuracies. Averaging over the
+finite net thus provides the compression
+bound with polynomial $B'$. Use zero on
+empty windows.
+
+In the first case a sampled test is a further
+average over $U D V^\dagger R_j V D^\dagger
+U^\dagger$ with $D$ the random phases used
+above. The positive vector law uses the basis
+$U\ket x$ and the diagonal entries of
+$V^\dagger R_j V$. The trace is unchanged.
+In the second case the individual projector
+has a short block by testing the first
+different digit against the fixed threshold.
+The disjoint prefix conditions can be tested
+by successive controlled flips onto a single
+flag. The full-space case uses identity.
+The column decomposition uses the first
+$r_j$ words of $U$. On a nonempty band,
+$e^j Z\ge e^{-3}$ since some eigenvalue
+is at most $j+3$. Hence the weighted trace
+sum is at most $(2M+5)(B+e^3)Z$.
+All three requirements follow. The change
+from $B$ to $B'$ costs only a fixed factor
+in the logarithmic work bound.
+\end{proof}
+
+At $L\le\exp(\poly(\Delta))$ and
+$B=\exp(\poly(\Delta))$ these alternatives
+are compatible with the same temperature
+target. For example when $r_j=q^n$ the
+second test is automatic, irrespective of
+the complexity of the states in that band.
+The question it leaves is a circuit estimate
+on the remaining bands. The proof does not
+replace it by a bound on their dimensions
+alone.

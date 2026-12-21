@@ -9,7 +9,7 @@ the latter case avoids paying for a small spatial decay rate in
 a repeated test.
 
 \begin{theorem}[Conditional elementary estimate]\label{th:improved}
-Under Inputs~\ref{in:seed} and~\ref{in:series}, for sufficiently
+Under the mixed-site version of Input~\ref{in:seed}, for sufficiently
 large fixed $C,p$, the depth on the original spins satisfies
 \begin{equation}\label{eq:improved}
        D_\eps(\rho)\le
@@ -23,9 +23,8 @@ The coefficient of the second term is independent of temperature.
 
 It suffices to treat $h=1+\log(2+E)\ge m^{a_0}$ with $a_0$
 large enough for~\eqref{eq:steps}. In the other range
-the preliminary estimate of Section~\ref{sec:conclusion}
-is bounded by the first term after increasing
-$C$. In the rest of this appendix write
+Proposition~\ref{pr:bounded} gives the required
+bound after increasing $C$. In the rest of this appendix write
 \[
                         Y=E/\log(2+E).
 \]
@@ -185,7 +184,7 @@ sums, ranks of separators and address-controlled
 copies gives the stated polynomial overheads.
 For a thermal word the only two-index numerical
 lookups larger than the local library are those
-of Input~\ref{in:series}.
+of Specification~\ref{in:series}.
 \end{proof}
 
 \subsection{The phase without a recursive schedule}
@@ -276,7 +275,7 @@ records including their supports, even when
 a choice of a position names a list of
 elementary gates rather than one symbol.
 The original thermal choices have the record
-bounds of Input~\ref{in:series} and
+bounds of Specification~\ref{in:series} and
 $E=O(Y\log E)$. There are at most
 $Y^2\poly(X,h)$ numerical entries, since
 the two-index tables have side at most $C E$.
@@ -425,75 +424,30 @@ depth and number of sites.
 
 \subsection{Large lattices}
 
-Suppose $L\ge C_*Y$. Partition into boxes as in
-Lemma~\ref{lem:borrow2}. Include the finite initial
-gates one box at a time and then do the same with the
-remaining thermal gates. Use the original order of the
-gates inside every intermediate list. The multiplier $M$
-from the old unnormalized vector to the new one is the
-new forward product times the old inverse.
-It is supported on a square of side $O(Y)$. To see
-this, take the union of the changed gates and their
-forward cones in the common padded list. All other
-gates can be moved to the common input side and cancel.
-The cone estimate here uses the sum of diameters of
-the bounded initial layers and the geometric lengths
-of the remaining layers. The same cancellation applies
-to backward specifications of the input letter rows
-by taking their forward cones.
+Suppose $L\ge C_*Y$. Use the update of
+Section~\ref{sec:prep}. In the polar convention of
+\eqref{eq:Ti} the weak sizes at the base length
+are at most $e^{-cX\log X}$. The hypotheses for
+Lemmas~\ref{lem:gap} and~\ref{lem:lr} are therefore
+satisfied. For a box, the ratio of its two restricted
+products is supported on a square of side $O(Y)$.
+Use Lemmas~\ref{lem:localproducts} and~\ref{lem:fastchart}
+on the two lists at scale $1+E^{-20}$ each, padding
+their product to $5/4$. The local initial line
+phase uses~\eqref{eq:directinverse} on the enlarged
+row cones of that section. Include the clean
+return projection for the other work in its block.
+The number of dense and sparse calls per box
+is bounded independently of $E,L$.
 
-By Lemmas~\ref{lem:localproducts} and~\ref{lem:fastchart}
-the multiplier and its inverse have norm at most
-$1+E^{-10}$ and the multiplier has a block to error
-$e^{-aE}$ at scale $5/4$. Denote its actual unitary
-by $V$ with blank work, and let $Z$ select a blank
-return. For the old normalized vector $\psi$ with
-this work, $ZV\psi$ is the desired new vector before
-normalization, with the known scale and the stated
-error. In particular its norm is larger than $1/2$.
-Use~\eqref{eq:rotate} with $P_1=Z$ and $P_0$ the
-old line including its blank work. Only the old
-line requires a local approximation.
-
-Move the unitary part $U$ to the input frame as in
-Section~\ref{sec:locality}. Lemmas~\ref{lem:gap}
-and~\ref{lem:lr} apply with $x$ there replaced by $X$
-and $u=\log X$, since the fixed layers now have weak
-size at most $e^{-cX\log X}$ in the polar convention.
-A row in the physical frame has the same kernel condition
-as the corresponding row before this change of basis.
-Take all input rows centered within a sufficiently large
-multiple of $Y$ of the support of the ratio. Every omitted
-row support is at least $c_a Y$ away, where $c_a$ can
-be made as large as needed by increasing the multiplier.
-Use a further enlargement to contain their full retained
-cones. In~\eqref{eq:directinverse} this takes only a
-restricted $T$, since those cones preserve each retained
-row. By~\eqref{eq:local} the selected projector times
-the blank test can replace $P_0$ on
-$V^\dagger\mathcal R_Z(z)V\psi$ to error $e^{-aE}$.
-Indeed the blank-to-blank matrix element is a contraction
-on the earlier patch and $Y\log X\asymp \gamma E$.
-The polynomial volume loss in Lemma~\ref{lem:lr}
-is covered by $\log L\le E$. Lemma~\ref{lem:fastchart}
-implements this phase, also jointly with the blank
-projection by including the latter in its block.
-This proves the update to the required accuracy with
-all its work returned.
-
-Borrow the work for the entire update from a disjoint
-square by Lemma~\ref{lem:borrow2}. Route it onto the mesh
-and back and reverse the compression. The target operation
-on the square is identity, so the excluded norm contributes
-at most twice its value, as in Section~\ref{sec:prep}.
-Choose $C_*$ after all enlargements. Color the boxes
-with disjoint enlarged regions for the update and work
-of each color. There are boundedly many colors. Choose
-the angles on the ideal states in any serial order within
-a color, then execute the disjoint physical circuits
-simultaneously. The total depth is $O(Y)$, and the vector
-errors of at most $C L^2$ updates are within the required
-budget for large fixed $a$.
+Borrow the work for this entire operation from
+a disjoint square by Lemma~\ref{lem:borrow2}.
+Choose $C_*$ after fixing the data margins and
+the blank fractions. A bounded number of colors
+suffices for the enlarged data and work supports.
+Hence the total depth is $O(Y)$. The vector errors
+of at most $C L^2$ updates are within the required
+budget for a sufficiently large fixed rate $a$.
 
 \subsection{Shorter lattices and the unitary reference}
 
@@ -510,41 +464,6 @@ list. We prepare
 Its phase can be obtained by reversing the preparation
 of this one vector. Thus this part of the proof does
 not use a sequence of repeated sublist tests.
-
-\begin{lemma}[Product word phase]\label{lem:wordphase}
-On any fixed finite list of unit vectors a phase on one
-product word of all the spins has a depth $O(L)$
-implementation with error at most $e^{-cL^2}$
-on that list, with no further spins.
-\end{lemma}
-\begin{proof}
-Take the word to be all zeros. On a distinguished target
-apply the special unitary with diagonal
-$(z,\bar z,1,\ldots,1)$ controlled on all other sites
-being zero. Split the controls into a fixed number of
-small groups. For a single group the zero indicator
-addition of Lemma~\ref{lem:guard} controls a cyclic
-shift of the target, using the other groups as occupied
-helpers. Its commutator with a suitable diagonal
-matrix gives any prescribed diagonal special unitary
-on the target when the group is zero. Conjugate for
-a general special unitary. For a conjunction of groups
-use the special unitary commutator recursion of
-Lemma~\ref{lem:compress}. All helpers are returned
-exactly and the number of groups is fixed.
-This costs $O(L)$.
-
-The opposite phase may be placed on any chosen word
-with distinguished letter one, by conjugating with
-additions to the other sites conditional on that
-letter. Use the occupied-register broadcast in
-Lemma~\ref{lem:guard} in a bounded number of parts.
-Among these $q^{L^2-1}$ words there is one for which
-the sum of squared amplitudes in the list is at most
-the list size divided by $q^{L^2-1}$. This proves the
-claim. The phase on a smaller prescribed word follows
-in the same way with its own length in the exponent.
-\end{proof}
 
 Partition the torus into a fixed number of boxes of a
 small side fraction $\nu L$. Insert the corresponding
@@ -728,7 +647,6 @@ thermal changes, and the errors of normalized branch
 preparation are within $\eps$ for sufficiently large
 fixed rates. All physical work has been returned to
 the indicated accuracy. In the complementary range
-the finite-budget estimate of
-Section~\ref{sec:conclusion} costs $\exp(\poly(m))$.
+Proposition~\ref{pr:bounded} costs $\exp(\poly(m))$.
 Using $m\le \exp(C_0\Delta^3)$ proves~\eqref{eq:improved}.
 \end{proof}

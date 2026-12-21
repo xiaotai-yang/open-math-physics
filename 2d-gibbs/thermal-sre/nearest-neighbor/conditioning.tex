@@ -1,0 +1,561 @@
+\draftsec{A fixed local condition bound suffices}{app:conditioning}
+
+We show that the power $a$ in Input~\ref{in:seed}
+does not have to be supplied by the initial construction.
+The relevant quantity is a sum of log condition numbers
+on one neighborhood. It is unchanged by scalar rescaling
+of the individual gates. We first give the precise
+hypothesis and then prove the reduction.
+
+\begin{definition}[Starting resolution with fixed conditioning]\label{def:coarse}
+Use the choices of $m,s$ and the amplitude $V$ in
+Input~\ref{in:seed}. Assume
+\begin{equation}\label{eq:fixedstarting}
+   V V^\dagger=\sum_z p_z A_z |0\rangle\langle0| A_z^\dagger,
+               \qquad p_z\ge0
+\end{equation}
+up to a common scalar, with the product word on the full lattice.
+Each $A_z$ has at most $d_0$ disjoint layers of invertible
+matrices $A_\nu$ of diameter at most $R_0=m^{c_0'}$
+for fixed $c_0'$. For each branch impose
+\begin{equation}\label{eq:distortion}
+ \sup_{\substack{D\text{ square}\\\text{of side } R_0}}
+       \sum_{\nu:\,\mathrm{supp}(A_\nu)\cap D\ne\varnothing}
+       \log\!\left(\op{A_\nu}\,\op{A_\nu^{-1}}\right)
+                          \le\eta_* .
+\end{equation}
+Here $\eta_*>0$ is a sufficiently small fixed number
+depending on the layer bound and local geometry.
+\end{definition}
+
+The dependence on the layer bound in this definition is
+important. Factoring the same matrix into many small
+steps does not reduce the sum in~\eqref{eq:distortion}.
+Unitary gates contribute zero and have no restriction
+on their distance from identity.
+
+\begin{theorem}\label{th:fixedstarting}
+Definition~\ref{def:coarse} suffices for
+Theorem~\ref{th:main} and Corollary~\ref{cor:width}.
+In particular neither an adjustable accuracy in
+\eqref{eq:distortion} nor a mixed starting position
+is required.
+\end{theorem}
+
+\subsection{One round of the reduction}
+
+Call a list at scale $R$ sparse in this proof if
+it has boundedly many geometric layers of radius
+$O(R)$ and only boundedly many factors meeting
+an $R$-square. These bounds are fixed independently
+of $R$. A product of unitary layers need not satisfy
+the second bound.
+
+\begin{lemma}[Quadratic improvement]\label{lem:squarestep}
+Let $T$ be a sparse list of inverse factors $\one+D_i$
+at scale $R$ with $\op{D_i}\le\delta$ on the data.
+For $\delta$ sufficiently small, on the product input
+there is an exact identity
+\begin{equation}\label{eq:quadratic}
+          T^{-1}|0\rangle=\lambda W (T')^{-1}|0\rangle,
+                                         \qquad\lambda\ne0 .
+\end{equation}
+The new inverse $T'$ is sparse at scale $C_1R$,
+and both changes at each of its positions are of
+size at most $C_2\delta^2$. The unitary $W$ is a
+product in the original local geometry of
+exponentials of skew-adjoint generators of norm at
+most $2\delta$. In particular
+$\op{W^\dagger O W-O}\le C_3\delta$ for any
+one-site contraction $O$. The constants can be
+kept fixed on successive rounds.
+\end{lemma}
+\begin{proof}
+In the support of the $i$th factor let $P_i$
+be the projection onto its prescribed input word,
+and put
+\[
+ S_i=-(\one-P_i)D_iP_i+P_iD_i^\dagger(\one-P_i).
+\]
+Form the products, in a fixed inherited order,
+\[
+ \begin{split}
+ T(t)&=\prod_i(\one+tD_i),\qquad
+ B(t)=\prod_i(\one-tD_i-tS_i),\\
+ W(t)&=\prod_i e^{tS_i},\qquad
+                  F(t)=B(t)T(t)W(t).
+ \end{split}
+\]
+The first derivative of $F$ at zero vanishes
+identically. Moreover $(\one-P_i)(D_i+S_i)P_i=0$,
+so each factor of $B(1)$ preserves the product
+line and is invertible at small $\delta$.
+Thus $B(1)|0\rangle=\lambda|0\rangle$.
+Take $W=W(1)$ and $T'=F(1)$. This gives
+\eqref{eq:quadratic}. The one-site estimate
+follows by telescoping the unitary layers.
+In one layer only the factor touching the site
+affects its initial observable.
+
+To obtain individual small matrices for $F(1)$,
+use the same padded expression $F_\Gamma(t)$
+for every subset $\Gamma$ of the initial factors,
+putting $D_i=S_i=0$ elsewhere. All its first
+derivatives at zero vanish. If two subsets differ
+only in one box of side $C_1 R$, the ratio
+\[
+          F_{\Gamma'}(t) F_\Gamma(t)^{-1}
+\]
+agrees with identity through degree one.
+All its unchanged inputs cancel outside the
+forward cones of the changed positions. This
+is an exact local expression in at most a
+fixed number of original factors and their
+inverses, with enlargement of the box by
+at most a fixed multiple of $R$.
+Expand at weight $\rho=c_1/\delta$, with
+$c_1$ sufficiently small. That is, charge
+a Taylor coefficient of degree $j$ its norm
+times $\rho^j$. Each geometric inverse series
+has cost at most $(1-3c_1)^{-1}$ and each
+rotation costs at most $e^{2c_1}$.
+The total weighted sum for this ratio and
+its inverse is bounded by a fixed constant.
+The part of degrees at least two therefore
+costs at most $C_2\delta^2$ at $t=1$.
+
+Insert the boxes from the empty subset to
+the full one. Multiply consecutive ratios on
+the left. Choose $C_1$ large enough compared
+to the old layer radius sum in units of $R$,
+so the enlargement needed is at most half a
+new box width. A fixed coloring gives disjoint
+enlarged boxes in each color. The new factors
+are precisely these ratios. The new layer and
+density bounds can therefore be chosen in advance
+by coloring boxes of a given size with this
+fixed enlargement. Increase the original bounds
+to include them and choose $C_1$ accordingly.
+Then fix $C_2,C_3$ for these bounds.
+The same argument works on rounded periodic
+meshes with an increase of the numerical
+constants. We use it only when the stated
+boxes fit.
+\end{proof}
+
+\subsection{Collecting the starting factors}
+
+\begin{proof}[Proof of Theorem~\ref{th:fixedstarting}]
+Normalize each factor of $A_z$ to have norm one
+and write it as $U_\nu H_\nu$ in right polar
+form. Give the scalars to the weights.
+For $\theta_\nu=\log\kappa(A_\nu)$ one has
+\[
+       \op{H_\nu^{-1}-\one}=e^{\theta_\nu}-1
+                                            \le 2\theta_\nu .
+\]
+Move the unitary parts to the left, giving
+$A_z=U T^{-1}$ with a product of conjugated
+weak factors on the right. Each conjugation
+enlarges the original support by at most
+$C d_0 R_0$. Within each old disjoint layer
+all the conjugates use the same earlier
+unitary prefix, and hence commute. In that
+layer collect the factors with centers in
+each $R_0$-box into a single product.
+The sum of the original changes there is
+at most $C\eta_*$. Each grouped deviation
+has norm at most $\exp(C\eta_*)-1$.
+Coloring enlargements gives the sparse
+list of Lemma~\ref{lem:squarestep}, with
+fixed starting constants.
+
+Take $C_2\delta_0<1/2$ where $\delta_0$ is
+this last upper bound, enlarging $C_2$ if
+necessary. After $j$ rounds each new deviation
+is bounded by
+\[
+               C_2^{-1}(C_2\delta_0)^{2^j}.
+\]
+For any prescribed fixed $a$ it suffices to
+take $2^j=O_a(1+\log m)$ to reach $m^{-a}$.
+The radius is then at most
+$R_0(1+\log m)^{C}$ with a constant multiplier
+which may depend on $a$. Its polynomial
+exponent in $m$ can be fixed before $a$.
+Collect all the unitary layers in the
+resulting product by the mesh proof of
+Corollary~\ref{cor:width}, using the geometric
+sum of their radii. Adjust the positive weights
+by the factors $|\lambda|^2$ of~\eqref{eq:quadratic}.
+This gives the pure-word version of
+Input~\ref{in:seed}. Now apply
+Theorem~\ref{th:pure}. The construction used
+only a fixed polynomial lower threshold on $L$.
+Below it the original whole-torus provision
+applies. This proves the claim.
+\end{proof}
+
+The argument also allows a prescribed small
+inverse power at the start if it is enough
+to ensure~\eqref{eq:distortion}. For example
+in the geometry of Definition~\ref{def:coarse}
+a size $c m^{-2c_0'}$ for every inverse
+deviation suffices for small $c$.
+Indeed each disjoint layer has at most
+$C R_0^2$ nonempty supports meeting a given
+$R_0$-square. A change of size $\delta<1/2$
+gives $\log\kappa\le 4\delta$.
+
+\subsection{Using a matrix block in place of an initial circuit}
+
+We next weaken the implementation assumption. It is useful
+to state it on the normalized initial matrices themselves,
+without asking separately for their inverses, their polar
+unitaries, or exponentially small blocks of any defects.
+
+\begin{theorem}\label{th:coarseaccess}
+Assume Definition~\ref{def:coarse}. In addition suppose
+that each $A_\nu/\op{A_\nu}$ has a block at scale
+$\mathcal A(m)$ using at most $\mathcal A(m)$ gates
+and $(1+\log m)^{d_1}$ temporary clean spins for a
+fixed $d_1$. Use a single sufficiently large fixed
+power accuracy $e^{-m^v}$. Then the large-size bound
+of Theorem~\ref{th:tempstep} holds, with new fixed
+constants, without its separate finite circuit
+hypothesis. The small-size clause still requires
+the corresponding finite Gibbs estimate, for which
+Corollary~\ref{cor:spins} applies.
+\end{theorem}
+
+The logarithmic space bound here is an alternative
+to the more generous work allowance for weak blocks
+of a resolution with an already executable unitary
+frame. All logarithms of block costs below are
+bounded by a fixed power of $1+\log m$.
+We give the implementation details in three steps.
+
+\begin{lemma}[Two copies of a unitary]\label{lem:mirror}
+Given blocks of a unitary $U$ and its adjoint with
+the size and work bounds of Theorem~\ref{th:coarseaccess},
+one can implement $U\otimes U^\dagger$ to the indicated
+power accuracy with $\mathcal A(m)^{O(1)}$ gates,
+allowing a fixed increase in the exponents and in
+the requested input precision. The two equal-size
+registers and all the required extra spins may be
+in arbitrary states. The extra spins are returned
+to the same accuracy.
+\end{lemma}
+\begin{proof}
+Use a flag spin of dimension $q$ in an arbitrary
+state. On two consecutive values $j,j+1$ modulo $q$
+of the flag the skew-adjoint matrix
+\[
+             |j+1\rangle\langle j|\otimes U
+                   -|j\rangle\langle j+1|\otimes U^\dagger
+\]
+has an available block by a sum of two terms.
+It changes sign under the reflection testing $j$.
+Apply Lemma~\ref{lem:occupied} for time $\pi/2$.
+Undo the corresponding signed exchange of the
+two flag letters. This acts by $U$ on the first
+data register when the flag is $j$, by $U^\dagger$
+there when it is $j+1$, and by identity otherwise.
+Conjugate by the exchange of the two data registers
+conditional on $j+1$. The inverse now acts on
+the second register. Multiply this construction
+over all $j$. For each flag value the first
+register receives $U$ once and the second receives
+$U^\dagger$ once. This proves the claim for all
+$q$, including odd dimensions. All conditional
+exchanges are products of controlled swaps.
+\end{proof}
+
+\begin{lemma}[Preparing a unitary frame on its product word]
+\label{lem:frameword}
+Suppose a bounded number of geometric layers of
+unitaries on regions of polynomial diameter in $m$
+is given by blocks as in Lemma~\ref{lem:mirror}.
+Use a polynomially large torus threshold depending
+on the supports. There is a choice of a bounded
+number of layers of data unitaries $W_j$, each
+of polynomial diameter, whose product agrees on
+the specified product input with the given
+unitary frame. Each $W_j$ has a full-space
+elementary approximation of the indicated
+accuracy on the data alone at cost
+$\exp((1+\log m)^{O(1)})$. The support powers
+need not depend on the accuracy power.
+\end{lemma}
+\begin{proof}
+Insert all the original gates anchored in one
+box at once, using boxes of side a sufficiently
+large fixed multiple of the total layer radius.
+Use the original order of the factors for
+all partial products. As in
+Appendix~\ref{app:optimal}, the ratio of
+successive partial products is a unitary $M$
+on a fixed enlargement of that box obtained
+from just the cones of the changed gates.
+
+The earlier partial product on the input is
+a known mathematical unitary frame $U_-$.
+Choose a separate nearby square, with its
+retained interior outside the support of $M$,
+and take the inverse of $U_-$ on the cones
+needed to undo it in that interior. Denote
+this exact unitary on the separate square
+by $D$. The sites in its interior recover
+their specified product letters on $U_-|0\rangle$.
+A further separate square of the same size
+can be used for the inverse copy. By
+Lemma~\ref{lem:mirror}, $D\otimes D^\dagger$
+has a full-space approximation without
+prescribed blank sites. Apply that lemma to a block
+for the whole restricted $D$. Amplify each
+unitary to the required accuracy with the
+work returned and reuse this work, adding
+the errors of the individual approximations
+on the clean input. This supplies precisely
+the small-work block needed by the lemma.
+If the two squares have different local data,
+the second square is assigned the identical
+circuit description in its own coordinates.
+It need not be in a copy of the initial state.
+
+The recovered sites in the first square now
+supply clean work for $M$. On this input one
+can implement it by its individual blocks
+and unitary amplification using the same
+work once more. Its actual circuit is close
+on the specified clean subspace to the
+inclusion followed by $M$. There is a full-space
+unitary within a constant times this error of
+that circuit with exactly the desired action
+on the subspace. In detail, the two range
+projections $P,Q$ differ by at most twice
+the error. The polar unitary of
+$QP+(\one-Q)(\one-P)$ is close to identity
+by its square-root series and takes one
+range to the other. Inside the latter range
+the remaining unitary between the aligned
+inclusions is close to identity as well.
+Extend it by identity on the complement.
+This proves the full-space assertion.
+
+Conjugate this exact extension by the exact
+$D\otimes D^\dagger$ in the order just described,
+undoing both operations after use. Its action
+on the current word preparation is precisely $M$,
+and the physical circuit is close to it on
+the entire patch. All extra occupied work for
+the mirror lies in a fixed enlargement and
+belongs to the data throughout. Color the
+target boxes for disjointness of their full
+enlargements. Use the corresponding serial
+order for the ideal vectors and then execute
+disjoint gates together. There are a bounded
+number of colors. If the old gate radii are
+small, enlarge the box side in advance by
+a fixed power of $m$ to contain all required
+work. This proves the lemma.
+\end{proof}
+
+\subsection{Normalized starting matrices at one precision}
+
+\begin{proof}[Proof of Theorem~\ref{th:coarseaccess}]
+First replace each normalized matrix by the actual
+finite matrix given by its block. Renormalize
+its norm to one, changing its scale by the same
+scalar. Its inverse norm is still bounded by two
+for small $\eta_*$, because before replacement
+every least singular value is at least
+$e^{-\eta_*}$. The extra log condition cost
+per position is $O(e^{-m^v})$. The per-box sum
+still has the needed slack. Use
+Lemmas~\ref{lem:initialamplitude}
+and~\ref{lem:exactrepair} on the resulting
+discrepancies and retain the correction gates
+at the output. The single-gate replacement
+ratios are within $e^{-m^v+\poly(m)}$ of
+identity on polynomial cones. The added
+gates have exact finite small blocks in
+both directions. They can be left out of
+the following iterations since they act
+after the word preparations. In particular
+their radius does not enter the original
+per-box smallness estimate.
+
+Write $A$ for one actual finite matrix
+after this replacement. We can query this
+exact block as often as needed. Set
+$H=A^\dagger A-\one$ and
+$\tau=\max(2\log\kappa(A),m^{-C_4})$.
+Then $\op H\le\tau$. Take $C_4$ sufficiently
+large for the floor summed over each original
+box to be small. We describe how to obtain
+$H$ at block scale $C\tau$ and arbitrary
+required fixed accuracy. Simulate the two
+real-time exponentials for
+$\sin(H/(2\tau))$ at unit scale by the
+Taylor and amplification procedure of
+Section~\ref{sec:phase}. The sine itself
+has a block at unit scale. The power series
+\[
+             H=2\tau\arcsin(\sin(H/(2\tau)))
+\]
+has total scale at most $\pi\tau$ and
+geometric convergence since the argument
+has norm less than $1/2$. The simulation costs
+are polynomial in the original block scale,
+$1/\tau$ and the accuracy logarithm.
+The clean work is still at most a fixed power
+of $1+\log m$ by counters and reuse as in
+Appendix~\ref{app:occupied}. Power series at
+identity now give the change of
+$(A^\dagger A)^{-1/2}$ at scale $C'\tau$.
+The unitary $A(A^\dagger A)^{-1/2}$ can be
+queried to any such precision by amplification.
+This constructs the data for the polar
+grouping in Theorem~\ref{th:fixedstarting}.
+Its common initial smallness parameter can
+be chosen for all fixed factors lost here.
+At a location with a large original support
+the number of active input data spins counts
+toward the data, independently of the stated
+temporary work bound.
+
+The quadratic step also works at small block
+scales. To see this use the exact restricted
+ratio for each box in Lemma~\ref{lem:squarestep}.
+There are only boundedly many factors.
+For each write identity plus its linear part
+plus the rest at $t=1$. The scales are
+$O(\delta)$ for the linear part and
+$O(\delta^2)$ for the rest by the geometric
+or exponential series starting in degree two.
+In the product delete the constant and the
+sum of all linear parts, which vanish in the
+deviation by the derivative identity. Every
+remaining term has cost $O(\delta^2)$,
+and there are boundedly many such terms.
+The inverse ratio works in the same way.
+Increase $C_2$ for the scale estimates.
+This argument applies to the mathematical
+expressions, whose approximations can be
+evaluated consistently at increased precision.
+
+At each iteration one fixed nesting of
+power series and block products increases
+the number of calls by at most $\poly(m)$
+for any fixed required logarithmic accuracy
+$m^{v'}$. The additional accuracy needed
+per level is $O(\poly(1+\log m))$ bits
+for counts and block scales. Indeed
+all intermediate scales in a local expression
+are polynomially bounded after the polar
+step, polynomial length powers telescope,
+and the inverse of the smallest deviation
+allowance required in these rounds is at
+most a fixed power of $m$. Take exactly
+the first number of doublings for which
+the desired inverse power is guaranteed by
+the upper recursion. One can use that recursion
+itself for every scale allowance, even when
+a true deviation vanishes. At the original
+polar step an extra fixed power of $1+\log m$
+also covers the logarithm of $\mathcal A(m)$.
+The total time over $O(\log(2+\log m))$
+levels is bounded by $\exp((1+\log m)^{O(1)})$.
+The clean work at a nested call obeys
+$b_{j+1}\le C b_j+(1+\log m)^C$, since work
+for successive factors of a product can be
+reused at the cost of a counter and activation
+controls. This stays polylogarithmic over
+these rounds. Each of the new unitary
+rotations has a block with these same bounds.
+A product in any one cone of polynomial
+size can again use amplified unitaries in
+sequence on the same clean work.
+
+We now have an exact representation of the
+given pure word in the form $U_* T_*^{-1}|0\rangle$
+up to scalar. The combined frame $U_*$ has
+boundedly many geometric layers after collecting
+its rotations. Its factors meet the hypotheses
+of Lemma~\ref{lem:frameword}, and $T_*^{-1}$
+has the desired weak scale. We need the
+word action of that lemma only after moving
+the weak changes to the left in the identity below.
+\begin{equation}\label{eq:moveweak}
+   U_* T_*^{-1}|0\rangle
+       =(U_* T_*^{-1}U_*^\dagger)\, U_*|0\rangle .
+\end{equation}
+Each conjugated weak gate uses the original
+mathematical unitary frame on its cone and
+inherits a small block of its changes.
+The radius and incidence costs are still
+polynomial in $m$ with powers independent
+of the prescribed weakness. In fact the
+combined frame has total radius bounded
+by a fixed multiple of the last box size,
+and the last weak factors are sparse at
+that size, so a bounded recoloring suffices.
+For the rightmost word action alone substitute
+the exact extensions of Lemma~\ref{lem:frameword}.
+They have elementary approximations on their
+whole regions. The extension with the same
+word action need not agree with $U_*$
+on the other input vectors, which is why
+the conjugation in~\eqref{eq:moveweak}
+is performed first.
+
+Retain the original output correction from the
+first paragraph. If needed take its size a
+sufficiently high inverse power by the choices
+in Lemma~\ref{lem:exactrepair}. Its cone powers
+were fixed on the first geometry, independently
+of the initial block accuracy power. We have
+obtained the pure-word finite circuit hypothesis
+allowing a full-space unitary approximation.
+The final replacement and correction in
+Appendix~\ref{app:temperature} apply, followed
+by Theorem~\ref{th:pure}. This proves
+Theorem~\ref{th:coarseaccess}.
+\end{proof}
+
+\subsection{The remaining quantitative question}
+
+It is helpful to separate the two tests for a proposed
+construction of the starting matrices.
+Let $B_C$ be the list of its gates meeting a square
+of side $R_0$, and let $\lambda_{\nu,\min}$ and
+$\lambda_{\nu,\max}$ be the least and greatest eigenvalues
+of $A_\nu^\dagger A_\nu$. Then~\eqref{eq:distortion}
+is exactly the requirement that on every branch
+\[
+   \prod_{\nu\in B_C}
+             \frac{\lambda_{\nu,\max}}{\lambda_{\nu,\min}}
+                               \le \exp(2\eta_*) .
+\]
+Thus a common scalar, even an exponentially small one,
+is irrelevant. For the computational question the actual
+scale of a circuit block \emph{after} this normalization
+matters. For example, given a block of $A_\nu$ at scale
+$\alpha_\nu$, the scale paid in
+Theorem~\ref{th:coarseaccess} is
+$\alpha_\nu/\sqrt{\lambda_{\nu,\max}}$.
+The first display cannot bound this quantity. A block
+may have a very small matrix element even for a multiple
+of an exactly unitary answer.
+
+The current argument converts a power of $\log m$
+in the number of clean work spins to an exponential
+in a power of $\log m$ in the running time. This is
+compatible with the single-exponential target because
+$\log m=O(\Delta^3)$. Allowing $m^c$ clean work spins
+for every unspecified unitary block in that conversion
+could instead cost $q^{m^c}$. This is why a bound on
+the number of spins of each patch, without further
+information on its implementation, still leaves the
+temperature question open.

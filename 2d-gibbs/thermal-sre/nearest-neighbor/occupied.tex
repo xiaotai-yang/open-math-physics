@@ -1,0 +1,279 @@
+\draftsec{Extending a column with occupied work}{app:occupied}
+
+This appendix addresses one part of the finite circuit
+hypothesis in Appendix~\ref{app:temperature}. A short block
+of a normalized column does not by itself supply a circuit
+on its original data. Here we allow the temporary spins of
+the implementation to start in arbitrary states, including
+entanglement with the input. The cost is exponential in the
+\emph{number of clean spins in the given block}.
+The result is useful when that number is polylogarithmic
+in $m$. The block itself still has to be supplied.
+
+\subsection{An off-diagonal generator}
+
+\begin{lemma}\label{lem:occupied}
+Let $P$ be a data projection with an elementary circuit
+for the reflection $Z=\one-2P$. Let $K^\dagger=-K$ and
+$ZKZ=-K$. Given a block of $K$ of scale $\alpha\ge1$
+with $w$ blank work spins, one can implement $e^K$
+on the data with operator error $e^{-N}$ using $w+1$
+other spins in arbitrary states. The action on these
+spins is identity to the same accuracy. The gate
+count is polynomial in $q^{w+1},\alpha,N$, the given
+circuit sizes and the number of sites in their enclosing
+patch. The circuits used to define the block and
+the reflection may be controlled, with all costs
+counted. Input error $e^{-N'}$ in $K$ is allowed
+with $N'$ a sufficiently large multiple of $N+1$.
+\end{lemma}
+\begin{proof}
+Let $U$ be the block unitary on work and data.
+On two letters of a further spin put
+\[
+       J=|1\rangle\langle0|\otimes U-
+                       |0\rangle\langle1|\otimes U^\dagger .
+\]
+It vanishes on the remaining letters. Its exponential
+at a real time is a conjugated two-level rotation
+using controlled $U$. Put
+$Q=|+\rangle\langle+|\otimes|0^w\rangle\langle0^w|
+\otimes\one$, $R=2Q-\one$, and let $Z_Q$
+apply $Z$ on $Q$ and identity on its complement.
+Then
+\[
+      D=(J+RJR)/2,\qquad
+      (D-Z_Q D Z_Q)/2=QJQ
+           = |+,0^w\rangle\langle+,0^w|\otimes K/\alpha .
+\]
+Indeed $D$ removes the mixed blocks of $J$,
+and the last subtraction removes its complementary
+diagonal block. For an approximate input the
+same expressions take the skew-adjoint part and
+the part odd under $Z$. Both operations are norm
+contractions and preserve $K$.
+
+Conjugate the displayed sum to put the single work
+word at each computational word in turn and sum the
+generators. After multiplication by $\alpha$ we have
+$\one_{\rm work}\otimes K$ exactly in the ideal case.
+There are $4q^{w+1}$ exponentiable summands with
+total coefficient norm at most $\alpha q^{w+1}$.
+The extra word controls use
+Lemma~\ref{lem:compress}. In particular no operation
+presumes that the physical work word is known.
+
+For the exponential of their sum divide the time
+into $O(1+\alpha q^{w+1})$ steps with summed
+generator norms at most one per step. Apply the
+symmetric alternating sweeps in the proof of
+Lemma~\ref{lem:paired} to each step. That accuracy
+argument uses only exact exponentials of the
+individual summands and the summed norm bound.
+Here every sweep and inverse is an actual unitary,
+so one simply concatenates the sweeps in the
+alternating order. Use error $e^{-N}$ divided
+by a fixed multiple of the number of steps, and
+sum the errors. Perturbing a skew-adjoint generator
+by $\delta$ changes its unit-time exponential in
+norm by at most $\delta$, by integration of the
+derivative between the two evolutions. This proves
+the assertion, with routing inside the patch.
+\end{proof}
+
+\subsection{Finding an accessible intermediate subspace}
+
+Let the incoming port have dimension $d_I=q^i$
+and the additional data have dimension $d_D=q^j$.
+A prescribed isometry $B$ has the form
+\[
+             Bx=\sum_{l=0}^{d_D-1}|l\rangle B_l x,\qquad
+                         \sum_l B_l^\dagger B_l=\one .
+\]
+We need an easily described isometry $C$ which
+is nearly orthogonal to $B$ on the \emph{whole}
+incoming space. A pointwise estimate for individual
+basis columns would lose a factor of $d_I$.
+
+\begin{lemma}\label{lem:spare}
+If $d_D\ge C_0(1+\log d_I)^4$ for a sufficiently
+large numerical constant, there is an isometry $C$
+with $\op{C^\dagger B}\le1/4$ of the form
+\[
+                  Cx=r^{-1/2}\sum_{a=1}^r
+                         s_a|l_a\rangle U_a x ,
+         \qquad r=\lceil C_1(1+\log d_I)^2\rceil .
+\]
+The $l_a$ are distinct nonzero words, the signs
+are real and $U_a$ are product Weyl unitaries.
+Both the extension of $x\mapsto Cx$ from
+$|0^j\rangle x$ and the reflection about
+$\Ran C$ use $\poly(i+j)$ gates with no clean
+work.
+\end{lemma}
+\begin{proof}
+Draw the words independently with replacement
+from the nonzero choices, the signs independently
+and fairly, and the Weyl operators independently
+and uniformly. Let $X_a$ be the Hermitian dilation
+with upper right block $s_a B_{l_a}^\dagger U_a$
+and lower left its adjoint, with diagonal zero.
+Then $\av X_a=0$, $\op{X_a}\le1$ and
+\[
+                        \av X_a^2\preceq\one/(d_D-1).
+\]
+For the first diagonal block sum $B_l^\dagger B_l$.
+For the other use the Weyl average of $B_l B_l^\dagger$,
+whose scalar is its normalized trace.
+On $[-1,1]$ we have $e^t\le1+t+2t^2$.
+Successively condition on the last independent
+matrix and use the Golden--Thompson trace
+inequality~\cite{GT}. This gives
+\[
+             \av\tr \exp\big(\textstyle\sum_a X_a\big)
+                  \le 2d_I\exp\big(2r/(d_D-1)\big).
+\]
+The largest eigenvalue of the dilation is
+the operator norm of its upper right block.
+Thus the probability that this norm exceeds
+$\sqrt r/4$ is at most the last bound times
+$e^{-\sqrt r/4}$. Choose $C_1$ large for this
+probability to be less than $1/4$, then $C_0$
+large for the collision probability
+$r(r-1)/(2(d_D-1))$ to be less than $1/4$.
+Fix a successful choice. Prepare the uniform
+signed superposition of the $r$ words by
+two-level rotations and apply the corresponding
+controlled local Weyl factors. The reflection
+is a conjugated word test. All operations use
+the in-place controls of Appendix~\ref{app:work}.
+\end{proof}
+
+\subsection{Two rotations for a rectangular column}
+
+\begin{proposition}\label{pr:occupiediso}
+Suppose $i+j\le\poly(m)$ and consider the isometry
+$B$ of Lemma~\ref{lem:spare}. Suppose it has a block
+at scale at most $\mathcal A(m)$ using $\mathcal A(m)$
+gates and at most $(1+\log m)^{C_2}$ extra clean
+spins, to error $e^{-N'}$ for $N'$ a sufficiently
+large fixed power of $m$. Besides the work, the
+$j$ additional data spins are supplied in their
+prescribed letters at the input to this block.
+For any required smaller fixed power $N$ with
+sufficient slack there is an elementary unitary
+taking $|0^j\rangle x$ to $Bx$ within $e^{-N}$
+uniformly over the input and all references.
+It uses at most $(1+\log m)^{C_3}$ neighboring
+spins in arbitrary states and returns them to
+the same accuracy. It approximates a true
+unitary extension tensored with their identity
+on the full space. The cost is at most
+$\mathcal A(m)$ with adjusted fixed $C,d$.
+\end{proposition}
+\begin{proof}
+Use the $C$ just constructed and put
+\begin{equation}\label{eq:oblique}
+ R=C^\dagger B,\quad D=(\one-CC^\dagger)B
+                    (\one-R^\dagger R)^{-1/2},\quad
+ X=R\frac{\arcsin\sqrt{R^\dagger R}}{\sqrt{R^\dagger R}} .
+\end{equation}
+Use value one for the quotient at zero.
+The isometries $C,D$ are orthogonal. The first
+rotation $\exp(\pi(D C^\dagger-C D^\dagger)/2)$
+takes $C$ to $D$. The second is
+\[
+                     \exp(C X D^\dagger-D X^\dagger C^\dagger).
+\]
+On $D$ its value is $C R+D(\one-R^\dagger R)^{1/2}=B$.
+This follows by taking singular vectors of $R$ or
+by expanding the exponential into even and odd
+powers. Both generators change sign under reflection
+about $\Ran C$. They operate on the actual data.
+The unitary providing the initial $C$ acts first.
+
+We give the space details for blocks of these generators.
+View $B$ as a map on the input with its additional
+data fixed. Its compression against $C$ gives $R$.
+A naive compression for this last map would allocate
+$j$ temporary clean spins. To avoid that allocation
+in the products on the full data, use the embedded
+matrix $\bar R=C R C^\dagger$. A product
+$B C^\dagger$ on the data alone is obtained by
+undoing the extension of $C$, testing the prescribed
+$j$ letters by one protected predicate, then applying
+the given block of $B$. The selected data action is
+exactly $B C^\dagger$ up to its scale. Multiplying
+on the left by the known range projection of $C$
+gives $\bar R$. All functions in~\eqref{eq:oblique}
+may now be evaluated in this embedding, with
+identity on the complementary subspace for the inverse
+square root. For example
+\[
+        D C^\dagger=(\one-CC^\dagger)(B C^\dagger)
+                           (\one-\bar R^\dagger\bar R)^{-1/2}.
+\]
+Only full data matrices and their adjoints are used
+in constructing the two skew-adjoint blocks.
+
+To control scales, form the Hermitian dilation $H_R$
+of $\bar R$ on an extra two-level register. Its
+norm is at most $1/4$. At any required precision
+one can give it a block at scale below $3/5$.
+Indeed form $\sin(3H_R)$ at unit scale by two
+real-time evolutions with opposite signs, and use
+$\arcsin(\sin(3H_R))/3=H_R$. The absolute
+coefficient sum of the arcsine series divided by
+three is $\pi/6$, and the tail decays geometrically
+since $\sin(3/4)<1$. The evolutions use small Taylor
+steps and the amplification in Section~\ref{sec:phase},
+with polynomial cost in the original scale and
+precision logarithm. A Hermitian approximation
+with sufficiently small error has the same margin.
+The inverse square root and arcsine quotient now have
+convergent power series with geometrically decaying
+block costs. The other factors have scales at most
+$\mathcal A(m)$ with fixed enlargements of the
+exponents.
+
+All these calls have fixed nesting depth. In one
+product reuse the block work by keeping a counter of
+nonblank returns as in Section~\ref{sec:phase}.
+In the amplified real-time steps one uses the same
+work after each approximate unitary, summing the
+vector errors on clean input by telescoping.
+The choice indices, controls, and counters need
+at most $O(\log(\mathcal A(m)+N))$ additional
+spins per level. Series lengths, gate counts
+and the inverse error allowances can be chosen
+as claimed since the log of each cost and the
+number of levels are bounded by fixed powers of
+$1+\log m$. Finally apply Lemma~\ref{lem:occupied}
+to each generator with the known reflection of
+$C$. This gives the full-space unitary approximation
+and proves the claim.
+\end{proof}
+
+For a column $J$ with
+$\op{J^\dagger J-\one}\le m^{-a}$ use its isometry
+$B=J(J^\dagger J)^{-1/2}$ and a weak positive
+factor on the input. This also only needs embedded
+operators. Apply the sine and arcsine argument to
+$((JC^\dagger)^\dagger JC^\dagger-CC^\dagger)/m^{-a}$
+using a smaller fixed time in the sine and rescale
+at the end. Equivalently use the original input
+inclusion in place of $C$ for this calculation,
+so the construction of the polar block precedes
+the choice of the intermediate isometry. This gives
+a block of scale $O(m^{-a})$ for the Gram change
+at cost polynomial in $m^a$ and the old costs.
+The positive factor and inverse changes follow
+by power series. The polar isometry block meets
+the same space bound as before with changed powers.
+The full-space implementation error can therefore
+be included in the repair of Appendix~\ref{app:temperature}.
+This argument does not supply an initial block
+of $J$ at the required scale. It also needs the
+specified occupied spins outside the patch, so it
+does not resolve the independent issue of preparing
+an arbitrary smaller torus.

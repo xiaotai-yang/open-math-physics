@@ -1,0 +1,769 @@
+\draftsec{Removing the small-work condition on starting blocks}{app:internal}
+
+In Appendix~\ref{app:conditioning} the number of initially clean
+spins used to specify a block enters exponentially in the
+conversion on occupied registers. Here we avoid that conversion
+when the starting prescription is available also on the same
+lattice with selected single-site interactions deleted. We
+reserve actual input positions by an exact positive identity
+and restore their interactions at the end. The reserve must
+be constructed before fixing the physical size of the work
+boxes. In particular its cost cannot be estimated by charging
+a fixed error at every unsuccessful trial in a work box.
+
+\begin{theorem}[Starting blocks with unrestricted internal use]
+\label{th:internal}
+Use the same ordinary mesh $s,m$ and local bounds for the
+Hamiltonian and its restrictions. Suppose that the starting
+resolution of Definition~\ref{def:coarse} is available, with
+$R_0\ge s$, for all such local Hamiltonians, including after
+deleting all terms incident on a prescribed collection of
+separated cell centers. Keep the spins of these centers in
+this hypothesis. Suppose each normalized gate
+$A_\nu/\op{A_\nu}$ has a block of scale at most
+$\mathcal A(m)$ to one sufficiently high fixed power
+accuracy $e^{-m^v}$, using at most $\mathcal A(m)$
+elementary gates and $\mathcal A(m)$ temporary spins.
+The geometric exponents are fixed before this precision,
+and the constants in $\mathcal A(m)$ may depend on it.
+
+Then for each fixed $0<\zeta<2$ the conclusion of
+Theorem~\ref{th:tempstep} holds for sufficiently large
+tori. The same small-torus clause or its variant in
+Corollary~\ref{cor:spins} suffices for the remaining sizes.
+\end{theorem}
+
+There is no further condition on the number of clean spins
+in an initial block beyond the stated circuit budget.
+The cost of a matrix element at scale $\mathcal A(m)$ is
+still an assumption. The point selection used here is
+a variant of the initial-scale construction in~\cite{Points}.
+We need block estimates through the entire selection,
+and we will use the fixed-conditioning argument before
+allocating its work physically.
+
+\subsection{A list of isolated point trials}
+
+Let $H_*$ be a sufficiently large fixed constant.
+We first establish an exact positive representation
+on the ordinary mesh. Choose candidate sites in
+distinct cells near their centers, separated by
+a sufficiently large fixed multiple of $R_0$.
+Use lists of $n_0=\poly(m)$ such candidates in
+disjoint larger boxes. Write $K_{\setminus D}$ for
+the Hamiltonian with the terms incident on the
+set $D$ removed, on the remaining sites.
+Let $\sigma_s$ denote the normalized starting
+density from~\eqref{eq:baseordinary}. All changes
+described below are on the data, with the small
+matrix elements used only for the later compiler.
+
+\begin{proposition}\label{pr:pointreserve}
+One can choose $n_0$ and the list pitch polynomial
+in $m$ so that $\sigma_s(K)$ is a finite positive
+sum of matrices proportional to
+\begin{equation}\label{eq:punctures}
+    \Cmap{B_2 U_D B_1}
+       \left(\left(\bigotimes_{i\in D}\tau_i\right)
+                    \otimes \sigma_s(K_{\setminus D})\right).
+\end{equation}
+At least one site per list belongs to $D$.
+The $\tau_i$ are one-site densities and
+$U_D$ is a product of ordinary single-cell
+real-time comparison unitaries, with elementary
+approximations to error $e^{-N}$ of size
+$\poly(m,N)$ without work. $B_1$ misses $D$
+and consists of one gate near each candidate
+of size at most $m^{-H_*}$ at radius $O(s)$.
+The gates in $B_2$ have size at most $e^{-c s\log s}$
+at that same radius. Their enlargements are
+disjoint across candidates.
+
+Both weak lists have blocks of their forward
+and inverse changes at the stated small scales
+with slack in the exponents. For any required
+$N\le\exp((1+\log m)^{d_*})$ with $d_*$ fixed,
+accuracy $e^{-N}$ uses time
+$\exp((1+\log m)^{O(1)})$ and at most
+$m^{C}(1+\log(2+N))^{C}$ temporary spins.
+The power in space can be fixed independently
+of $d_*$. The claims are for sufficiently large
+starting parameters for each fixed $d_*$.
+\end{proposition}
+
+\begin{proof}[Positive weights]
+Use the exact rapid comparison of a cell with its
+central site decoupled. With $S_-$ the root
+before this single restoration and $S$ after,
+write $U_i S=S_- V_i$ where $U_i$ is unitary.
+Both norms of $V_i$ and its inverse are at most
+$e^{C b}$. Put $M_i=V_i V_i^\dagger/\op{V_i}^2$,
+so $e^{-C'\Delta}\one\preceq M_i\preceq\one$.
+Choose $p=m^{-H_1}$ for a large fixed $H_1$
+and $N_i=M_i-p\one\succeq0$. In the product
+over one list expand each $M_i=N_i+p\one$.
+Keep all terms with at least two identity choices.
+Split the term with no identity uniformly into
+$n_0$ pieces and combine piece $i$ with the term
+having exactly the $i$th identity. This gives
+\[
+      p\left(\one_i+\frac{N_i}{n_0p}\right)
+                            \otimes\bigotimes_{j\ne i}N_j .
+\]
+Here the identity in the bracket acts on the
+whole cell. Take $n_0\ge m^{2H_1}$.
+In every product call the bracket or an identity
+a success and its center a member of $D$.
+All other positions carry $N_i$. The law is
+positive irrespective of the number of
+simultaneous successes.
+
+On a success expand the bracket perturbation
+$Y$ in a fixed Hermitian basis on the center
+spin, $Y=\sum_{j=1}^{q^2}H_j\otimes Y_j$ with
+$\op{H_j}\le1$. For fixed $0<\alpha<1/4$ use
+\[
+   \one+Y=\frac1{2q^2}\sum_{j,\pm}
+       (\one\pm\alpha H_j)\otimes
+                          (\one\pm q^2Y_j/\alpha).
+\]
+The two factors are positive by the small size
+of $Y$ and the bounded dimension of the center.
+When $Y=0$ one may just use the product identity.
+Under $S_-$ the first factor supplies $\tau_i$
+after scalar normalization, with a small
+perturbation on the right of the remaining
+root and a later $U_i^\dagger$ on the cell.
+On a failure instead use
+\[
+ N_i=\op{V_i}^{-2} V_i
+       \big(\one-p\op{V_i}^2 V_i^{-1}V_i^{-\dagger}\big)
+                                                    V_i^\dagger .
+\]
+Thus after the exact cell comparison the
+new matrix on either type of remaining cell
+has the form
+\begin{equation}\label{eq:smallcopy}
+                 S_c(\one+X_0)S_c,\qquad
+                            S_c=e^{-K_c/2}
+\end{equation}
+up to the displayed local return and the
+separate center letter on success. Here $K_c$
+is the retained cell Hamiltonian with the center
+omitted on success, and $X_0$ is Hermitian.
+For large $H_1$ its scale is smaller than any
+prescribed fixed inverse power of $m$.
+The corresponding circuit assertion is verified
+below. This finishes the positive expansion
+before moving the perturbations to the physical side.
+\end{proof}
+
+\subsection{Moving a perturbation through a cell root}
+
+Let $\varphi$ be the transform of $\mu$ in
+Appendix~\ref{app:ordinary} and set
+\[
+  p_*(x)=1+\frac1{\pi\mu(0)}
+          \int\mu(t)\frac{e^{\ii tx}-1}{\ii t}\,dt ,
+       \qquad h_*(x)=e^{-x/2}p_*(x).
+\]
+Then $p_*(x)+p_*(-x)=2$ and
+\begin{equation}\label{eq:shiftedmult}
+ h_*(x)=\frac1{\pi\mu(0)}
+       \int\frac{\mu(t-\ii/2)}{1/2+\ii t}\,
+                                         e^{\ii tx}\,dt .
+\end{equation}
+For the latter formula $p_*'=\varphi/(\pi\mu(0))$,
+and $p_*$ tends to zero at negative infinity
+by Fourier inversion. The transform $\varphi$
+decays at least as $C e^{-|x|}$ by a contour
+shift through unit height, so $h_*$ tends to
+zero there too. Both expressions for $h_*$
+satisfy the equation
+$h_*'+h_*/2=e^{-x/2}\varphi(x)/(\pi\mu(0))$
+by a shift through $-\ii/2$. Boundedness at
+negative infinity proves equality.
+
+For Hermitian $X$ put
+$P=p_*(\mathrm{ad}_{K_c})X$ and
+$Y=h_*(\mathrm{ad}_{K_c})X$. In the energy
+basis $P+P^\dagger=2X$ and $S_c P=Y S_c$.
+Apply this to $X_j$, writing the results
+as $P_j,Y_j$, and put $X_{j+1}=-P_jP_j^\dagger$.
+Then
+\begin{equation}\label{eq:balanced}
+       \one+X_j=\tfrac12(\one+P_j)(\one+P_j)^\dagger
+                                      +\tfrac12(\one+X_{j+1}).
+\end{equation}
+The first term of~\eqref{eq:balanced} in
+\eqref{eq:smallcopy} becomes the actual
+physical change $\one+Y_j$. Terminate at
+$J=\lceil4\log_2(2+s)\rceil$. For the residual
+use the exact physical invertible
+\[
+                  S_c(\one+X_J)^{1/2}S_c^{-1}.
+\]
+Only one term of this expansion is selected
+per cell. We next verify the scales, including
+for passage through the ordinary boundary
+gates. In particular every residual in
+\eqref{eq:balanced} is positive after identity
+is added.
+
+\subsection{Spatial estimates at the level of blocks}
+
+We give details of the accuracy and work bounds.
+In this subsection a scale is the scale of a
+constructed block to the stated accuracy.
+The matrices being compared are exact, and
+the block implementations can be refined
+to higher accuracy in the prescribed range.
+For a family $O_r$ on balls of radii
+$0\le r\le R$ around a candidate, extend by
+identity outside a ball and take $O_{-1}=0$.
+The last ball contains the whole cell, $R=O(s)$.
+Use $\mathfrak a(O)$ to bound the scales of
+all the $O_r$, and $\mathfrak b(O)$ for an
+upper bound on the scales of the successive
+differences after multiplying by
+$e^{\xi r}$ with $\xi=c_8\log s$ for small
+fixed $c_8>0$. Obtain each restricted family
+by the same prescription with terms outside
+its ball omitted. Keep the scalar choices
+from the original cell, for example $\op{V_i}$
+in the definition of $M_i$. The center is
+deleted from $K_c$ at every radius on success.
+The elementary difference telescope gives
+\begin{equation}\label{eq:tame}
+ \mathfrak b(O W)
+      \le \mathfrak b(O)\mathfrak a(W)
+                          +\mathfrak a(O)\mathfrak b(W).
+\end{equation}
+
+For clarity we verify the following estimates
+with fixed $C$ independent of precision:
+\begin{align}
+ \mathfrak a(X_0)&\le m^{-H_1+C},
+       &\mathfrak b(X_0)&\le e^{C s^{1/3}},\nonumber\\
+ \mathfrak a(P)+\mathfrak a(Y)&\le m^C\mathfrak a(X),
+       &\mathfrak b(P)+\mathfrak b(Y)&\le
+                          e^{C s^{1/3}}\mathfrak b(X).
+                                                  \label{eq:spatialblock}
+\end{align}
+We describe first a kernel calculation used in all
+four bounds. In the integrals use time cutoff
+$T=C(1+\log(N+m^C))$ with the powers and
+constants large enough for any required extra
+accuracy. More generally we can take $T$ a
+fixed polynomial in $1+\log m$ for the specified
+precision range, so $T\ll s^{1/30}$.
+In estimates of a small difference use extra
+precision to absorb weights through $e^{C s\log s}$
+and any subsequent log costs.
+For a real-time conjugation of an operator
+supported at radius $j$ compare successive
+Hamiltonian restrictions at radii $r-1,r$,
+where $l=r-j\ge s^{1/4}$. The difference
+has a block of scale
+\begin{equation}\label{eq:forcedblock}
+                m^C e^{-c l\log s}
+\end{equation}
+times the given input scale, for $|t|\le T$.
+The same holds with an integrated real or
+complex measure of bounded total variation.
+
+To see this, insert the changed boundary terms
+by Duhamel. Iterate~\eqref{eq:walkforce}
+starting with one of the local boundary terms
+as $O$ and the input operator on its inner
+ball as the other member of the commutator.
+Reverse the evolution first as needed.
+Until $k=\lfloor c_9 l\rfloor$ successive
+brackets the initial commutators vanish.
+Use the exact intervening restricted real-time
+unitaries of that formula, including the
+successive deletions of local terms meeting
+the current site set. All the intervals
+are real. Expanding one bracket costs twice
+the scale of its local multiplier, with
+a bounded number of choices. The original
+input block occurs once on a selected path.
+The sum of the scales is bounded by
+$m^C (C\Delta T)^k/k!$ with fixed extra
+powers of $1+T$ allowed. This gives
+\eqref{eq:forcedblock} since $\Delta=O(\log s)$.
+The reversed leg and the return leg together
+have linear rather than quadratic total time
+in the length of the original interval.
+
+Here is a finite implementation with space
+controlled independently of the accuracy
+power. Substitute successive ratios on the
+time simplex as in Lemma~\ref{lem:initialamplitude}.
+Use a dyadic quadrature exact on polynomials
+through degree $d=\poly(m,N)$ in each variable.
+A mesh smaller than $1/(8d^2)$ on the unit
+interval suffices with total absolute weight
+at most twice the original mass for each
+positive measure. Indeed the Markov inequality
+for the derivative of a polynomial bounds its
+supremum by twice the maximum on the mesh.
+Extend the integration functional on these grid
+values by finite-dimensional norm duality.
+Split a complex measure into its signed real
+and imaginary parts only in the outer variable.
+The factor $2^{k+O(1)}$ from all ordered
+integrations is absorbed into $C^k$ above.
+The outer cutoff can be rounded to an integer.
+A product of dyadic grid values representing
+a duration has $O((1+k)\log(2+d))$ bits.
+For the quadrature error, replace the
+real-time exponentials on each selected
+path by Taylor polynomials for estimation
+alone. The summed local norms, durations
+and number of exponentials along a path are
+polynomial in $m$, and their accuracy
+logarithms need be at most $\poly(m,N)$.
+Thus a fixed polynomial degree in each
+variable is sufficient even including
+the absolute quadrature weights.
+The node and term registers use
+$\poly(m,1+\log(2+N))$ bits.
+Use controlled unitary simulations on the
+binary digits of the duration as in
+Lemma~\ref{lem:realtilt}. No record of length
+$N$ is needed. Products, including any
+selected scalar factors, use protected
+return counters. All reversible arithmetic
+for the dyadic products has polynomial
+space in those bit lengths.
+
+For $p_*$ use the subtracted integrand near
+zero, or equivalently
+\[
+ \frac{e^{\ii t\,\mathrm{ad}_{K_c}}X-X}{\ii t}
+    =\int_0^1 e^{\ii v t\,\mathrm{ad}_{K_c}}[K_c,X]\,dv .
+\]
+Its cost is polynomial in $m$ times the
+input scale since the sum of local norms
+is polynomial. For the distant comparison
+of an input at $j$, its initial commutator
+is identical for both restrictions and
+enlarges the support by at most the local
+range. Use~\eqref{eq:forcedblock} on that
+commutator. For either multiplier in
+\eqref{eq:spatialblock}, split the difference
+of two successive outputs into the map
+at the larger radius on $X_r-X_{r-1}$
+and the difference of the maps on $X_{r-1}$.
+In the latter expand $X_{r-1}$ in its
+successive differences. At $l<s^{1/4}$
+use the ordinary bound times $e^{\xi l}$,
+at most $e^{C s^{1/3}}$. Beyond it
+\eqref{eq:forcedblock} pays $e^{\xi l}$.
+This proves the last line of~\eqref{eq:spatialblock}.
+
+For the first line use the single-site
+propagators in the definition of $X_0$.
+For $V_i$ and either inverse or adjoint the
+ordinary scale is $C e^{C b}$ by the filtered
+interpolation of Lemma~\ref{lem:realtilt},
+uniformly also for partial intervals.
+For successive differences use variation
+of constants with a single generator difference.
+Its weighted scale is bounded by the same
+calculation just made at one site, using
+the shifted kernel of~\eqref{eq:kernelnew}.
+The two partial propagators cost at most
+$C e^{C b}$ together after increasing $C$.
+The restoration parameter can be integrated
+by positive quadrature with $\poly(m,N)$
+nodes as in Lemma~\ref{lem:resetcost}.
+For the input on a success the one-site
+basis functionals cost a constant. These
+bounds and~\eqref{eq:tame} prove the first
+line of~\eqref{eq:spatialblock}.
+
+\begin{proof}[Completion of Proposition~\ref{pr:pointreserve}]
+Put $a_j=\mathfrak a(X_j)$. The recurrence
+$a_{j+1}\le m^{2C} a_j^2$ holds by
+\eqref{eq:spatialblock}. Choose $H_1$ for
+$a_j\le m^{-H_2 2^j}$ with $H_2$ larger
+than $H_*+C+10$. Hence all changes on the
+physical side are as small as required,
+and the positivity used in~\eqref{eq:balanced}
+holds. By~\eqref{eq:tame} and $\mathfrak a(P_j)\le1$,
+\[
+ \mathfrak b(X_{j+1})\le 2e^{C s^{1/3}}\mathfrak b(X_j),
+           \qquad
+ \mathfrak b(Y_j)\le e^{C(1+j)s^{1/3}}.
+\]
+Thus replacing $Y_j$ by its radius-$s/6$
+family member costs $e^{-c s\log s}$ in
+block scale, by summing the actual differences.
+For the final square root in the iteration use
+the ordinary binomial series for the change and
+the inverse change. Even with the full cost
+$e^{C b s^2}$ of the two cell roots the resulting
+scale is smaller than $e^{-c s\log s}$ because
+$2^J\ge s^4$. Blocks of the roots at this large
+scale require only $\poly(m,\log(2+N))$ work.
+For example expand the exponential of the sum
+of local terms, using the LCU block of that sum
+at the sum of its term norms, a Taylor index
+through $\poly(m,N)$ and a common failure counter.
+Successive calls to the same block share work.
+
+Return to the physical coordinates of the whole
+starting density, with $G=(V^{[0]})^\dagger$.
+The product $G$ is unchanged by the point
+deletions. For $Y$ an ordinary weak output
+change on a cell, with central restriction
+$Y_c$, evaluate
+\[
+                      G Y G^{-1}=Y_c+G(Y-Y_c)G^{-1}.
+\]
+Only boundedly many gates in the cone occur.
+Their total scale in both directions is at
+most $C e^{C_M b s}$ by the argument in
+Lemma~\ref{lem:resetcost}, using the filtered
+interpolation. Thus the second term has small
+scale $e^{-c s\log s}$ and the first still
+costs at most $m^{-H_*}$ with slack.
+For the final residual use its whole small
+scale. All these changes miss the deleted
+centers since $G$ misses them. Use geometric
+inverses for the inverse deviations.
+For the success returns apply the same
+calculation to $U_i^\dagger$ less its central
+restriction, using the unshifted kernel.
+The discrepancy $(G U_i^\dagger G^{-1}) U_i$
+from identity then has scale $e^{-c s\log s}$.
+The true $U_i^\dagger$ is an ordinary unitary
+flow and uses Lemma~\ref{lem:realtilt}'s
+real-time calculation without work.
+These are respectively $B_1,B_2,U_D$ of
+\eqref{eq:punctures}, in the indicated order.
+
+We specify the effect of nesting on the space
+estimate. The ordinary and difference bounds
+can be computed separately. For the latter,
+the expansion of an input at a smaller radius
+uses the original difference blocks by a
+single sum over their radii. Products in
+\eqref{eq:tame} use one occurrence of a
+difference and ordinary factors elsewhere.
+Thus the number of nested levels is $O(\log s)$,
+with at most $\poly(m,N)$ calls per level and
+never an enumeration of all the simultaneous
+simplex nodes. Use extra precision logarithm
+$\poly(m,N)$ for the log scales, counts and
+the final binomial and geometric tails.
+Inside a repeated power reuse block scratch
+with a counter. The space recurrence is
+\[
+ b_{j+1}\le C b_j+C m^{C}(1+\log(2+N))^{C}
+\]
+with fixed $C$. All variable selection lists
+and signed finite quadrature weights are
+read by scanning one index at a time or
+prepared by two-level elimination on their
+logarithmic index registers. In particular
+no $\poly(N)$-space array of the coefficients
+is required. The growth $C^J$ is polynomial
+in $m$ and the time is at most
+$\poly(m,N)^{O(1+\log m)}$. This proves the
+resource estimates. The physical identity
+uses the exact convergent expressions.
+Finite block approximations are used only
+when compiling this identity.
+\end{proof}
+
+\subsection{Deleting the selected outputs of the old circuit}
+
+\begin{lemma}\label{lem:removeoutputs}
+Suppose a pure-word resolution as in
+Definition~\ref{def:coarse} is given for the
+Hamiltonian with the incident terms at $D$
+omitted, on the full lattice including $D$.
+Take the partial trace over $D$. If these
+sites have sufficiently separated backward
+cones, the resulting input for the remaining
+lattice has a pure-word resolution without
+these sites. It uses the remaining factors
+of the old list and a disjoint layer of
+unitary source preparations on their input
+side. Given the normalized blocks in
+Theorem~\ref{th:internal}, the source unitaries
+can be chosen with blocks at the same type of
+cost, initially allowing an arbitrarily small
+local approximation error at one prescribed
+power accuracy. In this lemma the required
+extra work is allowed to be external to the
+physical patches.
+\end{lemma}
+\begin{proof}
+In one branch put all the gates in the backward
+cones of the deleted outputs at the input
+side, preserving their own order. The other
+gates can be moved past them by disjointness
+and act trivially on the deleted sites.
+Indeed an earlier gate intersecting a gate
+in the cone would itself be in that cone.
+The cones are disjoint and their inputs
+are independent product words. Take the
+partial trace on each cone output by expanding
+in a basis at its one designated site. Choose
+the basis Fourier to its reduced eigenbasis
+so the $q$ column norms are all equal.
+The norm of the initial cone output after
+normalizing the individual gates is at least
+$e^{-C\eta_*}$ by covering the cone by boundedly
+many original boxes. Thus every nonzero
+selected norm is bounded below by a constant.
+This calculation is an identity of positive
+sums before later gates. Give the squared
+norms to the coefficients.
+
+For the computation, use the polar and sine
+calculation of Theorem~\ref{th:coarseaccess}
+on the finite approximants to the original
+gates. The estimates on scales there are
+independent of the number of work spins.
+The products of the weak scales after adding
+identity in this cone are bounded by
+$\exp(C\eta_*+o(1))$, and the unitary scales
+can be taken one at high precision.
+The product can therefore be evaluated as
+a block at bounded scale, followed by the
+matrix element of the chosen one-site vector.
+Normalize the resulting vector by its known
+norm, or use a constant-scale block before
+amplification. This gives an approximation
+at the stated cost. A unitary extension of
+this prepared line on the remaining data
+with such block access exists, for example
+by a Householder reflection. Choose the
+global phase of the output vector $v$ so
+its overlap with the input word $u$ is real
+and nonpositive. Then $\op{u-v}\ge1$ and
+reflection about the orthogonal complement
+of $u-v$ sends $u$ to $v$.
+Its block uses the normalized difference
+column and its adjoint. It can be amplified
+on clean work as a unitary on the entire
+data space. Perturbing a prepared unit vector
+by $\delta$ can be included in a unitary
+extension error $O(\delta)$ by rotating the
+two lines with their phases aligned.
+The geometry of the underlying source is
+still just the original cone.
+\end{proof}
+
+\subsection{Order of the size and precision choices}
+
+\begin{proof}[Proof of Theorem~\ref{th:internal}]
+We detail the order of compilation. It matters
+because the supply of reserved sites can be
+much sparser than the initial gate supports.
+
+\term{The initial approximation.}
+For $K_{\setminus D}$ include the selected
+sites first as free sites. Its ordinary starting
+density is exactly the one on the complement
+tensored with the maximally mixed state on $D$.
+The admissible gates are assumed for this ordinary
+Hamiltonian as in the statement. Take the
+partial trace in Lemma~\ref{lem:removeoutputs}
+\emph{before} any physical allocation of work.
+All remaining matrices are now on the complement.
+Replace the original normalized gates by their
+finite block matrices. Replace the new input
+unitaries by mathematical extensions of the
+normalized finite columns. For example a
+sufficiently accurate finite column block
+defines an exact vector by taking its matrix
+element and its true norm. It can be amplified
+to prepare this vector to higher precision
+by the known singular-plane angle. The same
+holds for the reflection in the proof of the
+lemma. The ideal and new preparations can use
+unitary extensions within the original accuracy
+on their full spaces.
+
+Each discrepancy, transported to the output
+through the bounded number of layers, is now
+of size $e^{-m^v+\poly(m)}$ at radius polynomial
+in $m$. Use Lemmas~\ref{lem:initialamplitude}
+and~\ref{lem:exactrepair} for the original
+unfiltered starting amplitude of the
+complement. Its circuits are the ordinary ones
+with deleted centers left out, with no operation
+touching those sites. This gives an exact
+positive sum with new very weak correction
+gates at the output, still off $D$. These
+gates have exact small change blocks and
+size below $e^{-m^{c_1}}$ for a fixed $c_1>0$,
+choosing the first input power sufficiently
+large. All supports so far are fixed polynomial
+powers of $m$ independently of $v$. The
+finite matrices and the added correction
+blocks can now be queried at any needed cost
+for higher precision. The original hypothesis
+is used only at this first accuracy.
+
+\term{Reducing weakness before allocating work.}
+In~\eqref{eq:punctures} leave $U_D$ and $B_2$
+till the end. On the remaining sites bring
+$B_1$ next to the earlier layers, transporting
+the very weak output correction of the preceding
+paragraph through $B_1$ if necessary.
+This costs bounded condition and scale,
+since its cone meets at most polynomially
+many such changes with $H_*$ chosen large.
+Alternatively choose the candidate spacing
+to exceed their cone diameters before
+constructing the lists. The powers for this
+spacing depend only on the first geometry
+and initial repair geometry. The retained
+correction can still be kept at the output.
+For the rest, the fixed small condition
+hypothesis holds after choosing $\eta_*$
+small enough for the initial cone covering,
+and $H_*$ sufficiently large. The new source
+unitaries contribute no log cost. The factors
+of $B_1$ have radius $O(s)$ and only boundedly
+many meet an old box after the spacing choice.
+Their change blocks are available in the
+sense of Proposition~\ref{pr:pointreserve}.
+In this step we can keep them as weak factors
+without performing a polar decomposition.
+
+Apply Lemma~\ref{lem:squarestep} on the
+complement before increasing the work radius.
+Let $j_*$ be a sufficiently large fixed multiple
+of $1+\log(2+\log m)$. After $j_*$ iterations
+the remaining changes can be made smaller than
+\begin{equation}\label{eq:tinytemp}
+                 \exp\big(-(1+\log m)^{d_2}\big)
+\end{equation}
+for any fixed required $d_2$. Their radii and
+the sum of the unitary layer radii are bounded
+by a fixed polynomial in $m$. The proof for
+blocks in Appendix~\ref{app:conditioning} works
+also with the larger work allowance. Its scale
+recursion is still quadratic. In particular
+the small blocks are constructed by deleting
+the constant and linear terms in each local
+ratio. A normalization by the \emph{actual}
+norm of a possibly vanishing deviation is
+unnecessary. Use the upper bounds of the
+recursion with a first allowance fixed between
+zero and its convergence threshold.
+The unitary part on the rest is now an actual
+mathematical frame $U_*$, with access to
+its gates through amplified blocks.
+
+\term{Choosing an upper bound for the work.}
+After the initial replacement fix
+$\mathcal A_0=\exp(C(1+\log m)^{d_3})$ large
+enough for the given circuit sizes, for the
+stored initial matrices, and with $d_3\ge2$.
+For any required fixed $P$ use accuracy
+logarithms up to $\mathcal A_0^P$ in the
+remaining block calculations. For the new
+point matrices the work estimate of
+Proposition~\ref{pr:pointreserve} is a fixed
+polynomial in $m$ and $1+\log(\mathcal A_0^P)$.
+At each subsequent doubling, one nesting of
+power series and products uses at most
+a constant times the preceding work plus
+a fixed polynomial in $m$ and
+$1+\log(\mathcal A_0^P)$. Indeed a power
+through order $\poly(\mathcal A_0^P)$ needs
+only its index and a protected counter,
+with successive calls reusing the earlier
+block. The same is true of the polar
+calculation, even for a scale $\mathcal A_0$.
+For the large accuracy, Taylor selection
+of a bounded-scale generator uses an
+index through $\poly(\mathcal A_0^P)$ with
+the coefficients hard-wired. Controls
+on an entire previous circuit can be
+combined and then reversed. The number
+of doublings is $O_{d_2}(1+\log(2+\log m))$.
+The corresponding space multiplier is
+only $(1+\log m)^{O_{d_2}(1)}$.
+Thus all work per call fits in
+$\mathcal A_0^{C_5}$ with a fixed $C_5$
+independent of $P$ and $d_2$, for sufficiently
+large $m$ depending on the fixed powers.
+The time may be increased to
+$\exp((1+\log m)^{O(1)})$. This verifies
+the distinction between work and time
+needed in this choice of constants.
+
+\term{Using the reserved letters.}
+There is a known blank input site per
+polynomial-pitch list of candidates.
+Take a mesh of side $M=\mathcal A_0^{C_6}$
+with $C_6$ sufficiently large for all the
+geometric radii above and one such work supply
+per mesh square, in a fixed enlargement.
+In each geometric unitary layer of $U_*$
+assign gates by these squares, color fixed
+enlargements and serialize within each
+square. Reuse the selected blank inputs in
+$D$. There are polynomially many positions
+in $M$. Their circuits can be routed entirely
+within these enlargements. Amplification on
+the selected clean input works for every
+vector on the remaining data and returns
+the same sites to the required accuracy.
+An exact unitary on the extended square,
+close in full norm to the physical circuit,
+can be chosen to have exactly that action on
+the clean subspace, by the subspace alignment
+in Lemma~\ref{lem:frameword}. As in
+\eqref{eq:moveweak} first move the remaining
+weak factors to the left through the original
+mathematical $U_*$. This uses the actual
+small cones before allocation, and leaves
+them on the complement of $D$. Only the
+preparation from a product word uses the
+new full-space extensions.
+
+After this step rotate the reserved letters
+into the pure components of their $\tau_i$,
+specified classically. The weak changes on
+the remaining data commute with that filling.
+Apply the single-cell returns $U_D$ and then
+$B_2$, using their approximations and small
+blocks from Proposition~\ref{pr:pointreserve}.
+The identity~\eqref{eq:punctures} was applied to
+the full positive sum on each chosen complement.
+Consequently the word preparations with
+\emph{ideal} extensions give the original
+starting resolution exactly on the full lattice.
+
+Finally fix the required weak powers at pitch
+$M$, and choose $d_2>d_3$ with sufficient slack.
+The size~\eqref{eq:tinytemp}, the original repair
+sizes and $e^{-c s\log s}$ are smaller than
+every required inverse power of $M$.
+Take $P$ sufficiently large for the final
+full-space replacement errors and the
+geometric repair at this pitch in
+Appendix~\ref{app:temperature}. The preceding
+space calculation is unaffected. We have
+the pure-word version of its finite circuit
+hypothesis at the enlarged pitch with
+$\log M=\poly(\Delta)$, and still
+$s\log s$ dominates every required fixed
+multiple of $\log M$. The proof there uses
+this last domination and a fixed polynomial
+upper bound on $\log M$ in $\Delta$.
+Its final additive term is therefore
+$\exp(\poly(\Delta))$ with new exponents.
+This proves the theorem.
+\end{proof}

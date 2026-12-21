@@ -1,0 +1,673 @@
+\draftsec{The ordinary thermal expansion}{app:ordinary}
+
+Here we derive the thermal list and its word estimates directly
+for a specified starting amplitude. We give details because a
+selection with a small total norm can still be too costly
+if the choices in its program have very small probability.
+The calculation uses the comparison of~\cite{Comp} and
+the interaction-picture idea of~\cite{Words,Temperature}.
+A common fine grid and stable ordering of sampled bins
+give the needed estimates independently of a circuit
+schedule for an entire sequence of inverse layers.
+
+\begin{proposition}\label{pr:ordinary}
+For every sufficiently large integer $s\ge e^{C_0\Delta}$,
+the starting amplitude $V$ of~\eqref{eq:baseordinary}
+below has the support and log norm bounds of
+Input~\ref{in:seed} when $s\le m^{c_1}$, increasing
+the fixed exponent if needed. Its remaining list gives
+the normalized Gibbs density and satisfies~\eqref{eq:fast}
+and Specification~\ref{in:series}.
+Only the positive resolution~\eqref{eq:start}, including
+the mixed inputs and weak sizes, is an additional
+hypothesis for this choice of $V$.
+\end{proposition}
+
+\subsection{A common restoration order}
+
+Fix a sufficiently large integer $M$.
+For $L\ge Ms$ let $p_*= \lfloor\log_M(L/s)\rfloor$,
+$l_j=L/M^{p_*-j}$ and $r_j=M^j s$,
+$0\le j\le p_*$. In each direction cut at the integers
+$\lfloor a l_j\rfloor$ modulo $L$ for integer $a$.
+These give nested boxes, ending at the whole torus.
+One has $r_j\le l_j<M r_j$. For $L<Ms$ use one cell
+and no changes. Combine terms of the same support so
+only a fixed number of shapes at each site is needed.
+Anchor each at one of its sites by a fixed rule.
+
+Write $K=\beta H$. Retain initially just the terms
+internal to a level-zero cell to form $K(0)$.
+At stage $j=1,\ldots,p_*$ restore each remaining
+term first contained in a level-$j$ box.
+At every level color the boxes by a bounded number
+of colors, with boxes incident even at a corner
+having different colors and with same-color boxes
+disjoint on enlargement by $l_j/5$. A greedy coloring
+of the bounded-degree adjacency graph suffices.
+In each stage order the anchors lexicographically
+by the tuple of their box colors, starting with
+the largest boxes. Restore all terms of one tuple
+linearly in the same unit interval. The incident
+strength of $K(w)$ and of its slope $P$ on an interval
+is at most $b$.
+
+Let $\mu(u)=c_* e^{-\cosh u}$ have unit integral,
+$\varphi(\lambda)=\int e^{\ii u\lambda}\mu(u)\,du$ and
+write $\mathrm{ad}_K B=[K,B]$. Put
+\[
+ a(\lambda)=\frac{1-\varphi(\lambda)}{\lambda},\qquad
+ f(\lambda)=\frac{1-e^{\lambda/2}\varphi(\lambda)}{\lambda},
+ \qquad A=a(\mathrm{ad}_K)P,\quad F=f(\mathrm{ad}_K)P ,
+\]
+with the continuous values at zero. For $S=e^{-K(w)/2}$
+we have $S'=-AS+SF$. Indeed dividing a matrix entry
+of $S'$ by the right eigenvalue of $S$ gives the
+multiplier $(e^{-\lambda/2}-1)/\lambda$ for the
+corresponding energy difference. Also $A^\dagger=-A$.
+If $U'=UA$, $V_{\rm ex}'=V_{\rm ex}F$ start at
+identity and continue through all intervals, then
+$US=S(0)V_{\rm ex}$. The individual slope $P_Z$
+contributes
+\begin{equation}\label{eq:kernelnew}
+ F_Z=-\ii\int_{\mathbb R}\mu(u+\ii/2)
+        \int_0^u e^{\ii tK}P_Z e^{-\ii tK}\,dt\,du .
+\end{equation}
+This follows by shifting the integration contour,
+whose vertical sides vanish by the double exponential
+decay throughout the strip. Thus $\op{F_Z}\le C\op{P_Z}$
+also after restricting the real-time Hamiltonian.
+Equivalently~\eqref{eq:kernelnew} is a sum over two
+signs of integrals on $t\ge0$ with kernels satisfying
+$|g_\pm(t)|\le C\exp(-c e^t)$.
+
+For the comparison at $j$ use the exact generators
+through stage $j$. In all later intervals restrict
+the real-time Hamiltonian in each term of~\eqref{eq:kernelnew}
+to the box of radius $\lfloor r_j/100\rfloor$
+about its anchor, retaining terms wholly contained there.
+Call the right propagator $V^{[j]}$. In particular
+\begin{equation}\label{eq:baseordinary}
+      V=(V^{[0]})^\dagger S(0),\qquad
+      e^{-K}=(V^{[p_*]})^\dagger S(0)^2 V^{[p_*]} .
+\end{equation}
+Only the products at the end of the schedule occur here.
+When all terms lie in one cell use $V=S(0)$.
+
+\subsection{The spatial grouping}
+
+In each stage after $j$ group the contributions with
+anchors in a common level-$j$ box.
+All anchors there have the same tuple prefix down
+to that box. Interleaved contributions with that
+prefix in a different box are disjoint and can
+be moved past them. The integrated total slope
+per box over these stages is $O(b l_j)$ since
+only terms in a fixed-width strip by its boundary
+can occur. Thus the norms and inverse norms of
+the grouped matrices are at most $\exp(C b l_j)$.
+
+These groups can be put in boundedly many disjoint
+layers, allowing an enlargement by $l_j/8$.
+To check it orient the graph of overlapping supports
+in their order. In a single stage consider a directed
+path up to the first exit from a chart of radius
+$l_{j+1}/8$ about its start. In this chart there
+are at most four parents, with distinct parent colors
+when distinct. The prefix down to a parent must
+increase when the parent changes. Inside one parent
+the child color must strictly increase at every step.
+Consequently this path has bounded length, precluding
+the first exit for large $M$. The top level needs
+only a single box. After the first stage $j+1$ every
+later group lies within $C l_j$ of a line of the
+level-$(j+1)$ partition removed in its own stage.
+At an intersection one may use a line removed in
+that stage. Distinct parallel lines have spacing
+at least $l_{j+1}-1$, including the final seams
+through the wrap. Among three successive later
+stages met by a path, two chosen lines have the
+same orientation. Their distance would be
+$O(l_j)$ by the within-stage bound, a contradiction.
+Layering by longest incoming path gives the claim.
+The bounds hold for sublists and interval restrictions.
+
+To pass from $j$ to $j+1$ cancel the common initial
+stages. Write $r=r_j$. Group both lists now by
+parent box within a stage. At stage $j+1$ the new
+generator is exact in each parent, since the parents
+remain disconnected. Later new generators use the
+larger balls. In both cases the old real-time data
+agree with the new throughout distance $c r$ of
+each anchor, with possible common deletions at
+the parent boundary. Replace groups from earliest
+to latest. For old and new groups $T,T'$ and the
+remaining old suffix $N$, the relative correction
+on the right is
+\begin{equation}\label{eq:groupordinary}
+                      \one+N^{-1}T^{-1}(T'-T)N .
+\end{equation}
+The physical change is its adjoint. The group has
+$O_M(r)$ anchor occurrences since they are in the
+boundary strips of boundedly many children.
+In the suffix only a forward cone at the old scale
+survives. It meets a bounded number of old boxes by
+the preceding grouping, with $O_M(r)$ occurrences
+in total. Reordering parent groups has only permuted
+disjoint old factors. One can use the old sublist
+with the already processed anchors deleted.
+Thus the new corrections fit in the parent boxes
+enlarged by $l_{j+1}/8$ for $M$ large. Use the
+within-stage argument on the first stage for this
+comparison and the preceding path argument thereafter.
+This gives boundedly many layers and
+$O((1+d/r)^2)$ centers on every square of side $d$.
+It also gives the bounded layers of $V$ at $j=0$.
+The cell roots have log costs $O(b s^2)$ with $M$
+fixed. The support and logarithmic bounds follow.
+
+\subsection{A path in a difference}
+
+At one fixed restoration time, absorb the sign
+of the real time into the Hamiltonians and write
+$\tau_t^H(B)=e^{\ii tH}B e^{-\ii tH}$.
+For a slope $P_Z$ and two restrictions $H,H'$
+above use Duhamel's formula
+\[
+ \tau_v^{H'}(P_Z)-\tau_v^H(P_Z)
+     =\ii\int_0^v \tau_{v-t}^{H'}
+                 [H'-H,\tau_t^H(P_Z)]\,dt .
+\]
+Expand the difference of Hamiltonians into at most
+$C_M r^2$ local terms $Y$, each at distance
+$\ge c r$ from $Z$. For one such $Y$ set
+$R_O(t)=[\tau_{-t}^H(Y),O]$ for an operator $O$
+with declared support $Z_O$. Delete all terms
+meeting $Z_O$ to get $H_{\bar O}$. Direct
+differentiation gives
+\begin{align}
+ R_O(t)={}&\tau_{-t}^{H_{\bar O}}[Y,O] \nonumber\\
+ &+\ii\sum_{Z'\cap Z_O\ne\varnothing}\int_0^t
+ \tau_{-(t-u)}^{H_{\bar O}}[R_{H_{Z'}}(u),O]\,du .
+                                                        \label{eq:walkforce}
+\end{align}
+Here $H_{Z'}$ denotes the term on $Z'$.
+Start with $O=P_Z$ and iterate the second term
+$k=\lfloor c' r\rfloor$ times, with $c'$ small.
+At every prior node $[Y,O]=0$ by the interaction
+range. Each step has boundedly many choices even
+at a boundary. The real times are ordered in a
+simplex of length $t$. This proves the norm estimate
+\begin{equation}\label{eq:forcednorm}
+     \op{[Y,\tau_t^H(P_Z)]}
+       \le C\op Y\,\op{P_Z}(C\Delta t)^k/k!
+\end{equation}
+by unitarity and the commutator bound.
+The kernel of the resulting double integral in
+$t,u=v-t$ is $g_\pm(t+u)$. Below $t+u\le\sqrt r$
+the factorial gives $e^{-c r\log r}$,
+since $\Delta\le C\log r$. Above that cutoff
+use the trivial commutator estimate and the kernel
+tail. The sum over $Y$ costs only a polynomial.
+A telescope in the restoration propagator,
+with the group and suffix norm bounds, proves
+$\op{N^{-1}T^{-1}(T'-T)N}\le
+e^{C_M b r-c r\log r}$ with a fixed positive
+decay rate before increasing the starting $s$.
+This implies~\eqref{eq:fast} for the matrix and
+its inverse after fixing $C_0$ sufficiently large.
+The telescoping comparisons end in~\eqref{eq:baseordinary}.
+
+For the word calculation note the order of
+\eqref{eq:walkforce}. Start from $Y$, evolve on
+the negative leg for total time $t$, then on the
+positive leg for time $t$ to return the commutator
+to the original frame. Finally evolve by $H'$ for
+time $u$. There are $k$ forced events on the
+negative leg. At the earliest one form the last
+unevaluated commutator with the terminal $H_{Z'}$
+and the next bracket at the same time. The other
+events take one bracket each. Between successive
+events include the deletion of the terms meeting
+the appropriate $Z_O$, using ordinary insertions
+of their opposite generators in an expansion
+around $H$. We call these omission events.
+The first segment starting at $Y$ has no omission.
+Their addresses are among boundedly many neighbors
+of the current path site. All three legs together
+have duration at most $2(t+u)$, independent of $k$.
+
+\subsection{The common grid}
+
+To avoid confusion with a propagator, write $T_*$ for
+the budget $T$ of Specification~\ref{in:series} in this proof and
+$h_*=1+\log(2+T_*)$. We require
+$r\log r\le C T_*$ and $\Delta\le C h_*$.
+Take $h_*$ above a fixed constant, increasing it
+by a constant if necessary. In the single and double
+integrals cut each nonnegative endpoint at the
+integer $J=\lceil C_J h_*\rceil$. By unitarity in
+the original Duhamel expression this costs at most
+$e^{-T_*^4}$ per anchor for $C_J$ large.
+The error remains below $e^{-T_*^2}$ in~\eqref{eq:groupordinary},
+including the propagator products and inverses.
+For example a variation of the generator of total
+integrated size $\delta$ changes a group in norm
+by at most $\delta\exp(C_M b r+C\delta)$ by
+variation of constants. Here $b r=O(T_*)$.
+We may choose the cutoff only in the expansion for
+a difference and separately in each ordinary factor
+of its Duhamel telescope. We estimate all the real
+times of the resulting finite intervals by convergent
+series, without discarding their lower-degree parts.
+
+Fix order $p=16$ and dyadic lengths
+\[
+     a\asymp c_a h_*^{-6},\qquad
+                    \chi=a^8,\qquad \sigma=a^p.
+\]
+Here $c_a>0$ is a sufficiently small fixed constant.
+Use bins of length $\chi$ for the nonnegative real
+time endpoints and bins of length $\sigma$ in each
+unit restoration interval. For each real endpoint
+choose its integer part $j$ by unary coding and
+its subbin uniformly among the $1/\chi$ possibilities.
+Use separate choices in the two integrations.
+Full intervals of length $a$, possibly one shorter
+interval with known length an integral multiple of
+$\chi$, and one variable final interval of length
+$v'\in[0,\chi]$ give the grid up to that endpoint.
+There are at most $m_*=C(1+J/a)$ intervals on
+each leg. Shared endpoints in the double integral
+use the same subbin and variable. There are only
+$\poly(h_*)$ choices for all the local grid parameters.
+
+On every fixed interval use a symmetric order-$p$
+product formula $C(v)$ for $e^{\ii v H_0}$
+on the signed Hamiltonian at the left end of its
+restoration bin. Here $0\le v\le a$ is time
+from the start of the interval. Color the local
+terms in a fixed number of disjoint layers.
+The symmetric forward and reverse half steps are
+of order two. To raise order $2d$ to $2d+2$,
+compose steps at $c v,(1-2c)v,c v$ where
+$c=(2-2^{1/(2d+1)})^{-1}$. The first error
+coefficient in the formal logarithm cancels by
+$2c^{2d+1}+(1-2c)^{2d+1}=0$, and the logarithm
+has only odd powers by reversibility. Thus the
+formula uses a fixed number of layers. On the
+variable interval take $C=\one$.
+
+If $H=H_0+(w-\bar w)H_1$ within the restoration
+bin, the ordinary generator remaining in the
+frame of $C$ on a fixed interval is
+\begin{equation}\label{eq:residualnew}
+ \ii C(v)^\dagger H_0 C(v)-C(v)^\dagger C'(v)
+        +\ii(w-\bar w)C(v)^\dagger H_1 C(v) .
+\end{equation}
+Use the commutator of this skew-adjoint matrix
+with the current operator. Earlier completed
+intervals can be applied as actual conjugations
+at their endpoints. Forced and omission events
+within an interval use their local brackets
+in the same $C(v)$ frame. This follows by
+differentiating $C(v)^\dagger O(v)C(v)$
+between events and conjugating the inserted
+operator in a bracket. It preserves the nesting
+of~\eqref{eq:walkforce}.
+
+We record precise bounds before the time integrations.
+A degree counted below is a nonnegative excess $e$
+in the Taylor power of $v$. Normalize each monomial
+by the length of its interval, and normalize
+$w-\bar w$ by $\sigma$. Expand local matrices
+in tensor Weyl words. The cost for one occurrence,
+after charging all fixed-size choices, is at most
+\[
+\begin{array}{ll}
+ C\Delta(C\Delta a)^p(C\Delta a)^e
+       &\text{ordinary residual on a fixed interval},\\
+ C\Delta(C\Delta a)^e
+       &\text{a local term in a forced or omission event},\\
+ C\Delta
+       &\text{ordinary or other local term on a variable interval}.
+\end{array}
+\]
+The two initial coefficients of a difference supply
+one further $C\Delta$ each, for $P_Z$ and $Y$.
+For a single ordinary atom only $P_Z$ is needed.
+For justification, the first two terms in~\eqref{eq:residualnew}
+cancel through degree $p-1$ as a sum, by the order
+of the step. Delete those coefficients globally
+before expanding the other coefficients on local
+sets. Every differentiated formula term is local
+conjugation of one slope or one Hamiltonian term by
+a subset of the fixed layers. Its full cone has
+bounded size. The power $j$ contributes at most
+$C\Delta(C\Delta)^j$ before inserting the interval
+length, by the exponential series in that cone.
+One can supply the power choices by unary coding,
+and specify the successive local factors and their
+Weyl letters at constant cost per power. Factorial
+denominators only improve this bound. The last
+term has the extra $\sigma\le a^p$, so it can
+start at excess zero. Every explicit local term
+of a special bracket is affine in $w$, and the
+same reasoning applies without the cancellation.
+The bare intervals have no Taylor expansion in
+$v$ inside their generators. All choices of left
+or right multiplication in commutators are included.
+Rounding the positive scalar majorants up to binary
+powers for the local selections multiplies the
+constant per event or per power by only a fixed
+factor. Zero entries may be assigned zero weight.
+
+\subsection{Ordered bins and support addresses}
+
+Here is the integration rule used twice in the
+construction. For $n$ events on a union of successive
+fixed intervals of lengths $a_j$ of total length $A$,
+sample $n$ independent interval labels with weights
+$a_j/A$ and sort them, retaining the original tie
+order. One may pad $A$ to a dyadic upper endpoint
+$\widehat A<2A$ and send all padded choices to
+a zero multiplier. No choices are needed at $A=0$.
+The probability of a retained sorted list of
+counts $n_j$ is
+\[
+        \frac{n!}{\prod_j n_j!}
+                      \prod_j(a_j/\widehat A)^{n_j}.
+\]
+A monomial with nonnegative normalized powers
+$e_1,\ldots,e_l$ in the successive times in a
+single interval of length $a_j$ integrates to
+\begin{equation}\label{eq:ties}
+ \int_{0<v_1<\cdots<v_l<a_j}\prod_{i=1}^l
+                   (v_i/a_j)^{e_i}\,d^l v
+   =\frac{a_j^l}{l!}
+                 \prod_{i=1}^l\frac{i}{i+\sum_{j'\le i} e_{j'}} .
+\end{equation}
+This follows by integrating from the first variable
+upwards. After division by the bin probability the
+common majorant is $\widehat A^n/n!$.
+Sample the event types and the path labels in
+chronological slots after sorting. The variable
+final interval is treated separately with its
+own count and weight $(v')^l/l!$ since no
+Taylor expansion in $v'$ is needed there.
+Those powers will be integrated against the
+outer kernel. The final labels are reversible
+functions of the sampled bits. No history of a
+sort is discarded.
+
+For restoration use the same rule, with one
+slot for each anchor occurrence and each of
+the $1/\sigma$ bins of its unit interval. Sample
+ordered propagator terms by drawing occurrences
+independently and uniformly, with dyadic padding
+to at most twice their number $B_0$, and drawing
+the bin indices independently. Sort by the
+restoration interval and bin, retaining raw order
+on a tie. For a specified sequence including the
+anchor choices, the number of preimages under
+this stable ordering is $n!/\prod_j n_j!$, with
+counts now for ties of the time bins, even if
+the same anchor is repeated. The orders internal
+to each tie are prescribed, and only the interleaving
+of ties is free. Thus the combined factor is at
+most $(2B_0)^n/n!$ with the remaining contractions
+in~\eqref{eq:ties}. For an inverse or opposite order
+assign powers in increasing time order before
+reading the selected product backwards. All slopes
+of the evolving interactions are constant in the indicated interval.
+
+For a fixed diagram, the location cost of an
+ordinary residual is at most
+\begin{equation}\label{eq:addressnew}
+                   C m_*^2(2+k+l+n)
+\end{equation}
+when there are $k$ path events, $l$ omissions and
+$n$ ordinary residuals on the legs. Indeed every
+residual commutator disjoint from the current
+declared support vanishes. A deterministic completed
+step enlarges the support by a fixed radius.
+Every other event introduces at most a fixed
+number of sets of bounded diameter. Hence the
+current support is contained in balls of radius
+$C m_*$ about the starting sites and preceding
+event locations. One can keep the raw product
+of unitaries in each selected commutator term
+even if an individual declared cone is larger
+than its true support. Draw a predecessor and
+a displacement in such a ball. Use the first
+eligible predecessor to avoid multiplicities.
+An invalid or noncanonical description has
+weight zero. In the exact sum this deletes an
+ordinary event only when both sides of its
+commutator cancel. Forced events and omissions
+use the path addresses chosen by local offsets.
+At the end of a fixed interval take the forward
+cone of the current operator for the actual
+conjugation by the fixed layers. These gates
+carry no scalar cost.
+
+For clarity, one can find all ordinary locations
+in parallel. Give each such event a pointer to
+an earlier record and a displacement. Reject
+pointers not decreasing in time, and use pointer
+doubling and displacement addition to find each
+root in $O(\log(2+k+l+n))$ rounds. The path
+itself uses prefix sums of the local offsets.
+Generate the enlarged balls around all records,
+sort by site and time and take the earliest
+eligible record at the requested site.
+This tests the first-predecessor convention,
+using a fixed overestimate of every radius.
+The same records with a fixed enlargement give
+a list of all sites which can be touched in a
+completed deterministic step. Include all gates
+in the relevant region, even those of value
+identity. Using full cones for these fixed layers
+is legitimate because no contributions outside
+can act on the declared support during the step.
+Each interval and every set of these masks
+costs $\poly(h_*)$ overhead per record.
+
+\subsection{Multipliers and instruction counts}
+
+For one double integral let $T_1=2+j+j'$ for the
+two integer endpoint labels. For a single integral
+use $T_1=2+j$ and $k=l=0$. The absolute kernel
+integral on the endpoint rectangle is bounded
+by $C\chi^2 e^{-c e^{T_1}}$, or with one power of
+$\chi$ for the single interval. This pays exactly
+for the subbin choices, including when the two
+legs of duration $t$ share the endpoint. Integrate
+the normalized powers of the variable endpoints
+as part of this scalar. The remaining cost of
+the integer addresses is $e^{C T_1}$.
+Put $n=n_f+n_b$ for the ordinary counts on the
+fixed and bare intervals. Use independent unary
+counts for the bounded number of legs, the two
+kinds of intervals, the omissions and ordinary
+events, and a bounded alphabet of event types
+with the indicated counts. The factors from these
+choices are at most $C^{1+k+l+n}$. Under
+\eqref{eq:ties} the joint time factor is at most
+\[
+          \frac{(C T_1)^{k+l}}{(k+l)!}
+              \frac{(C T_1)^n}{n!}\chi^{n_b}.
+\]
+Indeed the number of groups of times is bounded,
+so splitting their factorials costs at most a
+constant per event. In counting bare forced
+events one may simply bound their lengths by
+one. If $d'$ is the total excess Taylor degree,
+\eqref{eq:addressnew} and the local bounds give
+the rounded majorant below for a difference.
+\begin{align}
+ &C\Delta^2 r^2 e^{C T_1-c e^{T_1}}\,
+             \frac{(C\Delta T_1)^{k+l}}{(k+l)!}
+             (C\Delta a)^{d'}\nonumber\\
+ &\hspace{8mm}\cdot
+      [C T_1 m_*^2\Delta(C\Delta a)^p]^{n_f}
+                   [C T_1 m_*^2\Delta\chi]^{n_b}.
+                                                    \label{eq:roundednew}
+\end{align}
+Here $(2+k+l+n)^n/n!\le e^{2+k+l+n}$ was absorbed.
+For an ordinary atom replace $C\Delta^2 r^2$
+by $C\Delta$. The constants inside the
+geometric factors may be fixed before choosing
+$c_a$. Since $m_*\le C h_*/a$,
+$T_1,\Delta\le C h_*$, all the bases involving
+$a$ or $\chi$ can be made at most $1/8$ by this
+choice. In particular there is no exponential
+charge for the number of empty fixed intervals.
+
+For $k>0$ bound $1/(k+l)!$ by $1/(k!l!)$ and
+use $(C\Delta T_1)^l/l!\le 4^{-l}e^{4C\Delta T_1}$.
+When $T_1\le\sqrt r$, the forced factorial beats
+this extra exponent and gives $e^{-c r\log r}$
+for large $r$ since $\Delta\le C\log r$. When
+$T_1>\sqrt r$, use the double exponential
+kernel bound and $(C\Delta T_1)^k/k!\le e^{C\Delta T_1}$.
+Assign the degree
+\[
+ d=1+l+n+d'+\lceil e^{T_1/2}\rceil
+                 +\one_{\{k>0\}}\lceil r\log r\rceil .
+\]
+Decreasing the constants in the weights gives
+a bound $C\Delta e^{-c_1 d}$ on an ordinary
+atom and $e^{-c_2 r\log r-c_1 d}$ on a difference.
+The latter includes the choice of $Y$.
+For a group difference $T'-T$ telescope in each
+ordered coefficient, designating one changed
+occurrence of~\eqref{eq:kernelnew} by the
+difference expansion. The position choice
+costs at most the order, absorbed by increasing
+the constant per occurrence. The old and new
+generators have the same restoration slots.
+Thus an ordered product at order $n_0$ has
+the additional bound
+$(C_M r\Delta)^{n_0}/n_0!$ from the ordinary
+atoms, sorting, scalar rounding and choice
+of order. Multiply the bounded number of
+products in~\eqref{eq:groupordinary}. The
+sum of the scalar losses before applying the decay of the marked
+occurrence is at most $e^{C_M r\Delta}$,
+and one marked occurrence pays
+$e^{-c_2 r\log r}$. Increase $C_0$ to obtain
+\eqref{eq:word} with the sum of the degrees,
+uniformly in $\Delta$. All series converge
+absolutely with a smaller degree weight.
+Time cutoff errors were estimated on the
+unexpanded propagators. One can truncate the
+convergent series at any required degree before
+execution.
+
+We finish the record accounting. Throughout
+retain total degree $n_*\le C T_*$. The unary
+counts, path addresses, time slots, ordering
+keys, multiplier exponents and symbol addresses
+have $n_*\poly(h_*)$ bits. In sampling an
+unbounded unary count use a padded stream through
+the retained budget. Every program of permitted
+degree consumes a bounded length of that stream.
+Charge a failed parse or overflow to a single
+zero multiplier, using the unused bits as
+independent spectators. The consumed prefixes
+identify the retained choices with exactly
+their stated probabilities. To parallelize,
+read an array of unary counts for the outer
+orders, then the counts at each subsequent
+fixed type of list, using ranks of terminators
+and prefix sums to locate the sublists. Use
+separate streams for the fixed number of
+levels, with known padded maxima from total
+degree. For uniform choices with calculated
+bounds use the indicated number of bits at
+offsets given by another prefix sum. This
+does not require a serial traversal of the
+time events. All final letters of a nested
+commutator are placed on the left in reverse
+order of insertion or on the right in insertion
+order according to their signs. The two sides
+of a deterministic conjugation are placed by
+the same rule. Expanding the $m_*$ possible
+completed steps and their enlarged local
+supports therefore costs only $\poly(h_*)$
+per initial or selected event.
+
+The discrete geometry can be stored on any
+restricted chart and its fixed enlargements.
+Use local coordinates there. Give each
+interaction the rank of its restoration interval
+among the intervals represented on the chart,
+with a distinguished rank for an initial term.
+Only comparisons and equality of ranks enter
+the affine data. Restriction to the whole
+parent or either ball uses four endpoints
+per box with separate wrap flags. The local
+lists of group and suffix anchors can be
+stored in advance. At a given length the
+bounded overlap of the grouped cones gives
+bounded multiplicity at each site. The number
+of lengths through the cutoff is $O(h_*)$.
+A chart for a single ratio has side $O(r)$.
+For a sublist on a larger chart re-index each
+individual ratio in its own chart or use the
+common order there. These ranks use $O(h_*)$
+bits even when $\log L$ is much larger.
+The geometric path choices and the addresses
+in the predecessor calculation can all be
+made with formal shapes and offsets first.
+One bounded number of final reads supplies
+the anchors, the ranks of terms in all the
+declared cones and the table entries at their
+sites. The valid trajectories and any affine
+flags are then determined by the local ranks
+and the restriction masks. There is no
+successive chain of numerical queries along
+the path.
+
+The local numerical entries are fixed contractions
+and constant-size unitaries. They depend on
+local terms, the slope flags, the time grid
+and a bounded number of geometric variants,
+giving $\poly(h_*)$ possibilities per site.
+A higher power in a Taylor coefficient uses
+the repeated local letters and the corresponding
+factorial. In~\eqref{eq:ties} one can use
+two one-index tables for $i/(i+t)$ by writing
+\[
+       i/(i+t)= (i\,2^{-\lceil\log_2 i\rceil})
+          \,(2^{\lfloor\log_2(i+t)\rfloor}/(i+t))\,
+                   2^{\lceil\log_2 i\rceil-\lfloor\log_2(i+t)\rfloor}.
+\]
+This costs at most two in the upper charge per
+event. Factorials, interval powers and integer
+powers of local bounds admit the same one-index
+convention with an upward-rounded binary exponent.
+Dyadic exponents can be computed with integer
+arithmetic. Non-dyadic constants can be separated
+as powers of a fixed magnitude and a phase with
+the same addresses. Indices in these tables are
+$O(n_*)$ since $p$ and the number of brackets
+per event are fixed. An endpoint kernel moment
+has at most two independent powers. These count
+only bare events on the corresponding legs,
+including repetitions of a shared endpoint.
+Hence the sum of the dyadic largest indices
+is $O(n_*)$ up to polynomial factors in $h_*$.
+Its time subbin and sign variants number
+$\poly(h_*)$. This leaves exactly the allowed
+two-index tables. Normalizing a complex moment
+by the integral majorant uses a fixed scalar
+contraction. Counts, their prefix sums, and
+the digital exponents have $\poly(h_*)$ bits.
+All such selections are finite nonuniform
+gates. The retained lists at polynomial budgets
+in $h_*$ on polynomial-size charts have only
+polynomially many local entries to scan.
+These checks complete the proof of
+Proposition~\ref{pr:ordinary}.

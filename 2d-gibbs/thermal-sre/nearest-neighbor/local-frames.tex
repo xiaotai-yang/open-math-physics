@@ -1,0 +1,606 @@
+\draftsec{Short input states for thermal columns}{app:flat}
+
+A normalized thermal column can have a very small
+denominator for two reasons. Its norm can be
+atypically small among all inputs, and even the
+root-mean-square norm can be much smaller than
+the operator norm of the thermal root. Here we
+remove the first loss simultaneously along an
+entire temperature path. We also control the
+physical action of dressed local tests at fixed
+inverse-power accuracy. The second loss is
+still a barrier to the single exponential.
+
+\subsection{A single frame for many positive matrices}
+
+\begin{theorem}\label{th:flat}
+For $M\ge1$ nonzero positive semidefinite matrices
+$A_1,\ldots,A_M$ on $n$ spins of fixed dimension
+$q$, put $d=q^n$ and $R=2+n+M$. There is a finite
+probability law on unit vectors $y$ such that
+\begin{equation}\label{eq:flat}
+   \av |y\rangle\langle y|=\one/d,\qquad
+       R^{-C}\le\frac{d\langle y|A_j|y\rangle}{\tr A_j}
+                   \le R^C \quad\text{for every }y,j.
+\end{equation}
+One can use a common division of a line of spins
+into consecutive blocks of $O(\log R)$ sites.
+Each vector is obtained by preparing maximally
+entangled pairs between neighboring blocks and
+then applying one unitary within each block.
+The initial unpaired letters are blank.
+Each circuit costs $\poly(R)$ elementary gates.
+It needs no other spins. The constants in the
+block lengths and in $C$ depend only on $q$.
+\end{theorem}
+
+The line can be any nearest-neighbor snake.
+The law need not be represented by a single
+orthonormal basis. We will delete bad samples
+and then correct the weights in order to keep
+the first identity of~\eqref{eq:flat} exact.
+
+\subsection{A moment bound for one random unitary}
+
+We give the details needed for a dimension-independent
+deletion estimate. Let $U$ be Haar on dimension $d_0$.
+For a real polynomial of the form
+\[
+           f(U)=c+\sum_{i,j,k,l} T_{ij,kl}
+                                      U_{ij}\bar U_{kl}
+\]
+one has
+\begin{equation}\label{eq:unitmoment}
+                  \|f\|_{L^2}\le C \|f\|_{L^1}
+\end{equation}
+with a numerical $C$ independent of $d_0$.
+The norms here are classical norms with respect
+to Haar measure.
+
+For clarity, the Haar moment of $l$ entries
+and $l$ conjugate entries for $l=2,4$ is the
+sum over two permutations of the row and column
+contractions. Their coefficient matrix is the
+inverse of
+\[
+          G_{\pi,\sigma}=d_0^{\#\text{cycles}(\pi^{-1}\sigma)} .
+\]
+Indeed the average conjugation by $U^{\otimes l}$
+is orthogonal projection for the Hilbert--Schmidt
+inner product onto the permutation span when
+$d_0\ge l$. To check the span, a commuting
+operator also commutes with $g^{\otimes l}$ for
+all invertible $g$ by differentiation, complex
+linearity and polar decomposition. On a tensor
+of $l$ distinct basis vectors, diagonal scalings
+force its image to be a linear combination of
+their permutations. Applying the invertible
+maps gives the same formula on every linearly
+independent tuple and then on all tuples by
+continuity. Independence of the permutations
+follows on the original tensor. The orthogonal
+projection in this basis has the displayed inverse
+Gram matrix. For fixed $l$ its coefficients have
+modulus at most $C_l d_0^{-l}$, by diagonal
+dominance at large dimension and an increased
+constant at the remaining dimensions.
+
+Use the Hermitian representative of $T$ and remove
+its row and column traces, absorbing the constant
+terms by unitarity. Thus
+$\sum_i T_{ij,il}=\sum_j T_{ij,kj}=0$ for the
+new tensor. For its polynomial $f_0=f-\av f$,
+the second moment is
+$\|T\|_2^2/(d_0^2-1)$, where $\|T\|_2$ is
+the Hilbert--Schmidt norm. In the fourth moment
+a permutation fixing any index in either list
+kills the contraction by the partial traces.
+Each surviving contraction is bounded by
+$\|T\|_2^4$. Indeed there are no self-pairings.
+Contract all the shared indices of a pair of
+tensors at once, apply the Frobenius norm bound
+for a matrix product, and continue, using tensor
+products for disjoint components.
+Thus $\av f_0^4\le C\|T\|_2^4/d_0^4$ and
+$\|f\|_{L^4}\le C'\|f\|_{L^2}$. Interpolation
+gives~\eqref{eq:unitmoment}. For $d_0<4$ use
+norm equivalence on the fixed finite-dimensional
+function spaces.
+
+\subsection{A chain of random blocks}
+
+Take $D=q^a$ the first such power at least
+$C_0 R^{10}$ for a sufficiently large fixed
+$C_0$. If $n\ge4a$ divide the line into blocks
+of between $2a$ and $4a$ letters using the
+same partition for all samples. At each interface
+reserve $a$ spins on either side as a normalized
+maximally entangled pair of dimension $D$.
+All other letters are zero. Use independent
+Haar unitaries $U_j$ on the whole blocks to
+produce $y$. If $n<4a$ use a single block
+with no pairs. In both cases whole-block
+twirling gives $\av |y\rangle\langle y|=\one/d$.
+
+To evaluate $\langle y|A|y\rangle$ start with
+any purification of $A/\tr A$ and contract
+from the first block to the last. On a block
+of dimension $d_0$ let $p$ and $s'$ be the
+incoming and outgoing pair dimensions,
+respectively. Each is $D$, except that the
+first input and the last output have dimension
+one. Apply the inverse Haar unitary, contract
+the incoming leg with its partner by the
+normalized pair, and test the unused letters
+against zero. The outgoing leg is left for
+the next step. Conditional on any preceding
+nonzero contraction, denote by $X$ the
+ratio of squared norms at this step.
+It has mean
+\[
+                          \mu=s'/(p d_0).
+\]
+The product of these means over the line is $1/d$.
+
+To verify concentration first take a pure
+normalized state on the incoming leg and the
+current data, written as
+$\sum_{\ell=1}^p|\ell\rangle v_\ell$.
+External registers give a convex combination
+of such cases after restriction. For this pure
+input
+\[
+      X=p^{-1}\sum_{j=1}^{s'} |Z_j|^2,\qquad
+      Z_j=\sum_{\ell=1}^p
+              \langle \ell,j,0|U^\dagger v_\ell\rangle .
+\]
+The $Z_j$ are Hilbert--Schmidt pairings with
+matrices $B_j$ of norm one in that inner
+product, with disjoint prescribed column sets.
+In particular $\tr B_i^\dagger B_j=\delta_{ij}$.
+The second Haar moment formula gives, for $d_0>1$,
+\begin{equation}\label{eq:twohaarmoment}
+        \av |Z_i|^2|Z_j|^2
+           \le \frac{1+\delta_{ij}}{d_0^2-1}.
+\end{equation}
+In fact the two omitted contributions have
+negative coefficients multiplying the
+nonnegative traces of $B_i B_i^\dagger B_j B_j^\dagger$
+and $B_i^\dagger B_i B_j^\dagger B_j$.
+Consequently at a nonfinal block
+$\av (X/\mu-1)^2\le C/D$, also for mixed
+inputs by convexity. The chance of a relative
+error exceeding $1/(3n)$ is at most $C n^2/D$.
+
+For the last block $s'=1$. In the pure case
+diagonalize $B_1$ by singular vectors using
+Haar invariance. Its largest singular value
+is at least $1/\sqrt p$ by its rank bound.
+Thus $Z_1$ is distributed as
+$\sum_i \lambda_i U_{ii}$ up to complex
+conjugation, with $\lambda_1\ge1/\sqrt p$.
+For $0<u\le1/4$, the chance that
+$|U_{11}|<u/\sqrt{d_0}$ is at most $u^2$,
+by the first coordinate of a uniform complex
+unit vector. This bound follows by writing
+the squared coordinates as independent unit
+exponentials divided by their sum.
+Apply an independent uniform phase to the
+first row. Outside the preceding event,
+the varying summand traces a circle of radius
+at least $u/\sqrt{p d_0}$. For any center,
+the fraction of the circle in a disk of radius
+$u^3/\sqrt{p d_0}$ is at most $C u^2$ by
+the chord bound. We obtain
+\[
+      \Pr\{X/\mu<u^6/p\}\le C u^2 .
+\]
+For a mixture, if the mean over its pure
+components is below half the threshold then
+at least half of their mass is below the threshold.
+This gives the same bound with doubled constant
+and threshold $u^6/(2p)$. The upper tail
+$\Pr\{X/\mu>u^{-2}\}\le u^2$ follows from
+the mean. These statements include the
+single-block case.
+
+\begin{proof}[Proof of Theorem~\ref{th:flat}]
+For each of the $M$ matrices declare bad the
+steps failing the respective bounds, taking
+$u=c R^{-4}$ at the last step. Use the closed
+conditions on squared norms without dividing
+by the preceding norm. A failure starting
+at zero can be ignored since an earlier failure
+has already occurred. On the common good set
+the product of the nonfinal ratios to their
+means is between two positive numerical constants.
+The last ratio is bounded above and below by
+fixed powers of $R$. This proves the desired
+estimates on that set.
+
+For any Hermitian test $T$ on the full output
+put $f(y)=\langle y|T|y\rangle$. With all
+other unitaries fixed this is a polynomial
+of the form in~\eqref{eq:unitmoment} in the
+one unitary $U_j$. A failure at step $j$
+depends only on this unitary and earlier ones.
+Its conditional probability is bounded as
+just proved, uniformly in all other choices.
+Cauchy--Schwarz and~\eqref{eq:unitmoment}
+therefore give
+\[
+         \int_{\rm bad}|f| \le
+          C M\big(n^2/\sqrt D+u\big)\int |f|
+                                         <\tfrac14\int|f|
+\]
+by the choices of $C_0,c$. The last constant
+is independent of the test, including indefinite
+tests of zero trace.
+
+If $\one/d$ were outside the convex hull of
+the good projectors, strict separation, after
+subtracting a scalar, would produce a centered
+test $f$ positive on the good set. But the two
+sign parts of a nonzero centered test each
+integrate to half its absolute mean, a
+contradiction. The good set is compact, so
+finite convexity gives the asserted law.
+The initial pairs require only local rotations
+and permutations on blocks, and the remaining
+unitaries have dimensions at most $D^4$.
+Two-level synthesis gives the gate count
+on the original spins.
+\end{proof}
+
+\subsection{A common family on a temperature path}
+
+Let $K$ be the ordinary dimensionless Hamiltonian
+on a finite set of $n$ spins, with bounded arity
+$k_0$, fixed local dimension and incident norm at
+most $b$. Use
+\[
+ R=2+\lceil n(1+b)\rceil,\qquad
+ S_t=e^{-tK/2},\qquad Z_t=\tr e^{-tK},
+                    \qquad 0\le t\le1 .
+\]
+All statements here permit arbitrary noncommuting
+terms. Choose an integer $a\ge C(1+\log R)$,
+representing a desired logarithmic accuracy.
+The number $a$ can be larger than any one fixed
+multiple of $\log R$.
+
+\begin{proposition}\label{pr:filteredcolumns}
+There is a fixed distribution as in
+Theorem~\ref{th:flat}, using block lengths
+$O(\log R)$, such that on every label and
+throughout the path
+\begin{align}
+       R^{-C}Z_t/d\ \le\ \|S_t y\|^2
+                          &\le R^C Z_t/d,\nonumber\\
+  \psi_y(t)&=S_t y/\|S_t y\|,\qquad
+   \sigma_{tK}=\frac d{Z_t}\av
+                \|S_t y\|^2|\psi_y(t)\rangle\langle\psi_y(t)|.
+                                                     \label{eq:pathframe}
+\end{align}
+Here $\sigma_{tK}=S_t^2/Z_t$.
+For this family there are explicit matrices
+$Q_i(y)$ and $B_i(t,y)$ for $1\le i\le n$.
+The $Q_i(y)$ are commuting projections with
+common kernel the line of $y$, each supported
+on $O(\log R)$ consecutive spins. One has
+\begin{equation}\label{eq:filtercolumn}
+ \begin{split}
+     \|S_t^{-1}B_i(t,y)S_t-Q_i(y)\|&\le e^{-a},\\
+                  \|B_i(t,y)\psi_y(t)\|&\le e^{-a}.
+ \end{split}
+\end{equation}
+A block of each $B_i$ has scale at most
+$\exp(C\Delta a)$, with a circuit of
+$\poly(R,a,N)$ elementary gates and
+$O(\log(2+R+a+N))$ work spins for error $e^{-N}$.
+All constants are independent of the smallest
+eigenvalue of $\sigma_{tK}$.
+\end{proposition}
+
+\begin{proof}
+Write $B_i(t,y)$ in terms of an energy cutoff.
+For $g=C_1\Delta a$ define
+\[
+ \ell(x)=(1+e^{-2x})^{-1},\qquad
+              f_g(x)=\ell(x+g)-\ell(x-g).
+\]
+The first estimate we need is
+\begin{equation}\label{eq:windowerror}
+ \|(1-f_g)(\mathrm{ad}_K) O\|\le e^{-C_2 a}
+\end{equation}
+on contractions supported on $C_3\log R$
+sites, taking $C_1$ large after $C_2,C_3$.
+For a direct verification use the nested
+commutator bound
+\[
+       \|\mathrm{ad}_K^l O\|
+          \le (2b)^l \prod_{j=0}^{l-1}
+                         (|\supp O|+ k_0 j) .
+\]
+In an individual term of the expansion one
+can only add an interaction meeting its
+current support. This proves the bound
+even on disconnected sets.
+
+Take a smooth function $\chi$ equal to
+one on $[-1/2,1/2]$ and zero off
+$[-3/4,3/4]$. The Fourier $L^1$ norm of
+$(1-f_g(x))\chi(x/g)$ is at most
+$C(1+g)e^{-g/2}$ by bounding the $L^1$
+norms of the function and its second
+derivative on the two frequency ranges.
+On the other part factor out $x^l$ with
+$l\ge2$. The Fourier $L^1$ norm of
+\[
+       (1-f_g(x))(1-\chi(x/g))x^{-l}
+\]
+is at most $C(1+l)^2(1+g)(C/g)^l$ by
+the same two derivatives and integration
+over $|x|\ge g/2$. Real-time conjugation
+has norm one. Apply the second multiplier
+to $\mathrm{ad}_K^l O$ with $l=\lceil C_4 a\rceil$,
+then fix $C_1$ sufficiently large.
+The prefactors are absorbed since
+$\log(1+g)=O(\log R+\log(1+a))$ with
+the constants fixed. This gives~\eqref{eq:windowerror}.
+
+Use a mesh of $O(R)$ points of $[0,1]$
+of spacing at most $1/R$, including the
+endpoints. The following list of tests
+has at most twice this size, so the block
+division of Theorem~\ref{th:flat} can be
+fixed in advance for that upper bound.
+For each site $i$ take the three consecutive
+blocks consisting of its block and its two
+neighbors, using fewer at the ends. Let $W$
+run through the tensor Weyl basis on this
+set and put $T_{i,W}=(1-f_g)(\mathrm{ad}_K)W$.
+At every mesh point $t$ include both
+\[
+        e^{-tK},\qquad
+         A_t=\sum_{i,W} T_{i,W}^\dagger e^{-tK}T_{i,W} .
+\]
+Zero tests can be padded by the identity.
+This is one positive test for all the indicated
+errors together. The number of terms in its
+definition is at most $R^{C_5}$ since the
+support lengths have already been fixed.
+Set $C_3$ for these lengths and take
+$C_2$ sufficiently large for these counts
+and the constants of the frame theorem.
+In particular
+$\tr A_t\le R^{C_5}e^{-2C_2 a} Z_t$.
+These two comparisons extend from the grid
+to every $t$ by order with a numerical loss.
+In fact $e^{-tK}$ at two neighboring parameters
+differs by factors between $e^{-1}$ and $e$
+because $K$ commutes with itself and
+$\|K\|\le R$. Congruences preserve this order.
+We obtain~\eqref{eq:pathframe}, and also
+\[
+     \langle y| A_t|y\rangle
+                         \le e^{-2a}\|S_t y\|^2 .
+\]
+
+Take $Q_i(y)$ to be the one-site violation
+conjugated by the circuit preparing $y$.
+The pair preparation can be done on separate
+neighboring legs using a single disjoint
+layer on those legs. Its full extent when
+conjugating a one-site test through the
+preparation is inside the specified three
+blocks. Set
+\[
+       B_i(t,y)=
+          [e^{-t x/2}f_g(x)]_{x=\mathrm{ad}_K} Q_i(y).
+\]
+The first bound of~\eqref{eq:filtercolumn}
+is~\eqref{eq:windowerror}. For the second,
+expand $Q_i(y)$ in the indicated Weyl basis.
+The squared absolute coefficients sum to at
+most one by normalized Hilbert--Schmidt
+orthogonality. Since $Q_i(y)y=0$, the squared
+norm of $B_i(t,y) S_t y$ is at most
+$\langle y| A_t|y\rangle$ by Cauchy--Schwarz.
+This proves the simultaneous bound without
+charging $\|S_t^{-1}\|$ for any label.
+
+For the cost, the function $e^{-t x/2}f_g(x)$
+is analytic on $|\Im x|\le1/4$ and bounded
+there by $C e^{g/2}$ with exponentially
+decaying tails beyond $|\Re x|\ge g$.
+On a horizontal line its $L^1$ norm is at
+most $C(1+g)e^{g/2}$. Shifting its Fourier
+integral gives a time kernel bounded by
+$C(1+g)e^{g/2} e^{-|u|/4}$ up to the
+Fourier convention. Truncate at $C(N+g)$,
+and use a positive moment quadrature on
+each signed part through degree
+$\poly(R,N,g)$ as in Appendix~\ref{app:return}.
+To bound the error one can approximate
+$e^{\ii uK}$ by Taylor polynomials on the
+time interval and use the same estimate
+on the other side of the conjugation.
+At the selected nodes implement real-time
+evolution by Section~\ref{sec:phase} and
+use a controlled word test for $Q_i(y)$
+in the given basis. Increase the accuracy
+logarithm for the Fourier scale and the
+polynomial counts. The scale is at most
+$e^{C\Delta a}$. The selection and product
+counters use just the stated logarithmic
+work. This proves the proposition.
+\end{proof}
+
+\subsection{What a second low eigenvalue would obstruct}
+
+We give an operational check on this construction.
+It is useful even when the mean squared norm
+$Z_t/d$ is exponentially small. Put
+\[
+                   H_y(t)=\sum_i B_i(t,y)^\dagger B_i(t,y)
+\]
+and order the eigenvalues increasingly with
+multiplicity. The definition uses only $K$,
+the chosen input, and the scalar functions above.
+In particular the test does not use a circuit
+for $\psi_y(t)$.
+
+\begin{proposition}\label{pr:rowgap}
+Use the paths of Proposition~\ref{pr:filteredcolumns}
+and a grid of $\lceil 10R\rceil$ equal steps.
+For every label either some point of this grid
+has
+\[
+                      \lambda_2(H_y(t))< e^{-a/2}
+\]
+or one can prepare $\psi_y(1)$ up to phase
+and vector error $e^{-a/4}$ using
+$\poly(R,a)e^{C\Delta a}$ gates and
+$O(\log(2+R+a))$ returned work spins.
+If the bad labels have total final weight
+$\eta$ in~\eqref{eq:pathframe}, these same
+resources give the Gibbs density at trace
+distance $\eta+e^{-a/4}$.
+\end{proposition}
+
+The size of the counter in a high power matters
+for the last work assertion. We first give an
+elementary implementation using a single extra flag.
+
+\begin{lemma}\label{lem:walkpower}
+For a scale-one block of a contraction $A$,
+a scale-one block of $(\one-A^\dagger A)^k$
+can be implemented with $O(k)$ calls and a
+single extra flag, besides the given work and
+the cost of controls and reflections in the
+specified spaces.
+\end{lemma}
+\begin{proof}
+Write $U$ for the block unitary, $P$ for the
+input selection and $Q$ for the output selection.
+For the unitary $W=(2P-\one)U^\dagger
+(\one-2Q)U$ the compression of
+$(2+W+W^{-1})/4$ to $P$ is $\one-A^\dagger A$.
+In fact this operator commutes with $P$ since
+the mixed blocks cancel in $W+W^\dagger$.
+
+Here are details for evaluating a bounded
+polynomial on the circle with one flag.
+For $p(z)=((2+z+z^{-1})/4)^k$ let
+$P_0(z)=z^k p(z)$. The nonnegative Laurent
+polynomial $1-|P_0|^2$ on the circle is
+$|Q_0(z)|^2$ there for a polynomial of
+degree at most $2k$. To see this multiply
+by the minimal power $z^l$ making it a
+polynomial. Nonzero off-circle roots come
+in reciprocal conjugate pairs and circle
+roots have even multiplicities by
+nonnegativity. Keep one root per pair
+and half the circle multiplicities.
+The Laurent polynomials then agree up to
+a positive constant by comparing the roots
+after multiplying by $z^l$. Adjust the
+modulus of the coefficient. The identically
+zero and constant cases are immediate.
+
+The polynomial column $(P_0,Q_0)^{\mathsf T}$
+has norm one on the circle. If its degree
+is $j>0$, the highest coefficient is
+orthogonal to the constant coefficient by
+the $j$th Fourier coefficient of its norm
+squared. Let $L$ be projection onto that
+highest vector. Multiplying by
+$\one-L+z^{-1}L$ gives a polynomial column
+of degree at most $j-1$ with the same norm
+on the circle. Reversing these steps from
+a constant unit vector implements the
+column at $z=W$ by at most $2k$ controlled
+calls on the flag, using its spectral
+decomposition only for verification.
+Apply $W^{-k}$ and select the first flag
+entry. Compress on $P$ to obtain the
+stated power. All coefficients can be
+chosen nonuniformly.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:rowgap}]
+Suppose the second eigenvalue bound holds
+on the whole grid in the direction
+$\lambda_2\ge e^{-a/2}$. The Rayleigh quotient
+on $\psi_y(t)$ is at most $n e^{-2a}$.
+Thus the ground projection differs from its
+line projection by at most $\sqrt n e^{-3a/4}$,
+by expanding in the eigenbasis. We describe
+a phase on this line to substantially better
+accuracy than $e^{-a/4}$.
+
+Take a block of the column of the $B_i$
+stacked on an index register, with common
+scale $\sqrt n\,b_*$ where $b_*\le e^{C\Delta a}$.
+Use the uniform index for the choice and
+keep it as output. Its normalized squared
+Gram is $H_y(t)/(n b_*^2)$. Choose
+\[
+                  k=\lceil 4 a n b_*^2 e^{a/2}\rceil .
+\]
+Lemma~\ref{lem:walkpower} gives the power of
+the complementary Gram. On the excited
+space its norm is at most $e^{-4a}$.
+On the ground space the difference from
+identity is at most $k e^{-2a}/b_*^2$.
+Choose accuracy logarithm $C'\Delta a$
+in the $B_i$ blocks with sufficient slack
+for the count. The power on the actual
+contractions differs by at most twice $k$
+times the input contraction error by a
+direct telescope. Thus one obtains a block
+of the line projection to $e^{-a/2}$ error,
+with slack in the lower bound on $a$.
+Converting a line phase to a unitary uses
+Proposition~\ref{pr:phase} at bounded scale.
+
+The normalized curve satisfies
+$\dot\psi_y(t)=-\tfrac12(K-\langle K\rangle_t)\psi_y(t)$.
+Its speed is at most $R$. Consecutive vectors
+therefore have overlap above $1/2$.
+Starting at $y$, use~\eqref{eq:rotate} with
+identity and the phases of the two successive
+lines. The accumulated vector error, including
+all work, is $O(R e^{-a/2})\le e^{-a/4}$.
+All controlled gates used in the walk can be
+compiled by constant-size operations and
+word tests. In particular $k$ copies of the
+work and a counter of length $\log k$ are
+both unnecessary. The stated bounds follow.
+For the ensemble replace the remaining labels
+by an arbitrary product preparation and use
+convexity.
+\end{proof}
+
+\status{Implication and limitation.}
+On the ordinary smaller tori with $\log n=\poly(\Delta)$
+one can afford $a=\poly(\Delta)$ without
+reintroducing a second exponential. The
+logarithmic work can be returned by
+Corollary~\ref{cor:spins} under the corresponding
+test on the Hamiltonian with those positions
+omitted. Its error loss $e^{C b w}$ fits
+by taking $w$ of order $\log(2+R+a)$ and
+$a$ larger than the requested error logarithm
+plus $C' b w$. This particular implication
+covers error logarithms polynomial in $\Delta$
+when the bad weight is sufficiently small.
+It does not give the whole precision range of
+Theorem~\ref{th:grid}. The small Rayleigh
+quotient in~\eqref{eq:filtercolumn} does not
+exclude additional low eigenvectors, and
+the common denominator bound in~\eqref{eq:pathframe}
+does not give a bounded scale for the filter
+$S_t$ on arbitrary data. No uniform spectral
+claim about $H_y(t)$ is made here.

@@ -1,82 +1,68 @@
-\section{Preparing the large lattice}\label{sec:prep}
+\draftsec{One update on a large torus}{sec:prep}
 
-Assume first $L\ge C_*R$, with $C_*$ fixed after the working
-margins have been chosen. We describe the target states before
-discussing the physical supply of work. The total radius through
-all layers is at most $C(x+E/\log(2+E))=o(R)$ in the large-budget
-range. In the finite-budget range the ratio need not tend to zero
-uniformly. It is bounded by a fixed constant since $\log x\le\log E$.
-In either case a fixed multiple of $R$ contains the required cones.
+In the large-budget range suppose $L\ge C_*Y$, with
+$C_*$ fixed after choosing the margins below. Consider
+one branch at scale $X$. A constant number of layers of
+initial matrices is followed by the retained thermal
+list of Section~\ref{sec:locality}. The sum of the
+layer diameters through the entire list is $O(Y)$.
+Here is the local operation used in Appendix~\ref{app:optimal}.
 
-\subsection{Two phases for one update}
-Let $\psi_0$ and $\psi_1$ be the normalized states before and after
-an update. Suppose $V$ is a unitary with
-$c=|\langle\psi_1,V\psi_0\rangle|\ge1/2$.
-For $v=V\psi_0$ and $\mathcal R_P(z)=\one+(z-1)P$ choose
-\begin{equation}\label{eq:angles}
-      |z|=1,\qquad \Re z=1-\frac1{2c^2},\qquad
-             w=1-\frac1{1+(z-1)c^2}.
-\end{equation}
-The denominator has real part $1/2$, so $|w|=1$.
-For $P_j=|\psi_j\rangle\langle\psi_j|$, direct multiplication gives
-\begin{equation}\label{eq:rotate}
- V\mathcal R_{P_0}(w)V^\dagger\mathcal R_{P_1}(z)V\psi_0
-              =(z-1)\langle\psi_1,v\rangle\psi_1 .
-\end{equation}
-The coefficient has modulus one. The same formula gives a normalized
-projection if $P_1$ is an arbitrary projection and
-$c=\op{P_1v}$. The angle uses the actual overlap, which may be
-chosen by unrestricted classical calculation.
-
-For one change in a list, the left multiplier on the output vector
-is the gate ratio $M$ transported through its later suffix. The two
-norms $\op M,\op{M^{-1}}$ are uniformly bounded by the cone
-calculation of Lemma~\ref{lem:gap}. Let $A$ be a contraction on the
-entire distant complement, disjoint from this multiplier. Its
-expectation in the normalized state changes by
+Partition the lattice into boxes of side comparable
+to $Y$. First include the initial gates one box at a
+time, by their anchors. Then include the remaining
+gates by the same procedure. At every intermediate
+step use the inherited order in the list. For two
+successive unnormalized preparations $A_0,A_1$ let
 \[
-         \frac{\langle A M^\dagger M\rangle
-                     -\langle A\rangle\langle M^\dagger M\rangle}
-              {\langle M^\dagger M\rangle}.
+                M=A_1 A_0^{-1},\qquad
+        \psi_i=A_i\ket0/\|A_i\ket0\|.
 \]
-By Lemma~\ref{lem:lr} and trace-norm duality this bounds the trace
-norm change on the whole complement. Uhlmann's theorem gives a
-unitary on the retained square taking one vector close to the other,
-with at most a square-root loss in the error. This existence statement
-does not presume an efficient implementation of the unitary.
+Take the union of all changed positions and their
+forward cones in the common list, using identity
+placeholders at missing positions. Other gates can
+be moved to the input and cancel in the ratio.
+Thus $M$ is on a square of side $O(Y)$, independent
+of the number of boxes included earlier. On this
+square there are at most $E^4$ gates for large $E$.
+The weak changes at $X$ and later lengths have
+sizes smaller than any fixed inverse power of $E$.
+All other factors are unitary. Thus
+$\|M\|,\|M^{-1}\|\le1+E^{-10}$ with slack,
+in the convention with scalar factors removed.
 
-Partition the positions by boxes of side comparable to $R$. In each
-of the two growing stages insert or replace one box at a time, and
-do this separately within each fixed weak layer. For any fixed $a>0$,
-a unitary $W$ within an enlargement of side $C_a R$ satisfies
-\begin{equation}\label{eq:ideal}
-                       \op{W\psi_0-\psi_1}\le e^{-aE}.
-\end{equation}
-Indeed telescope the preceding construction over the polynomial
-number of changes in the current box. The margins cover every
-suffix cone, and $uR=E$ pays for the polynomial factors in $L$
-because $\log L\le E$.
+Suppose a unitary $V$ has a block for $M$ at scale
+$5/4$ with absolute error $e^{-aE}$ on this square.
+Test a blank return by $Z$. On the vector $\psi_0$
+with this work the selected norm exceeds $1/2$,
+so~\eqref{eq:rotate} with $P_1=Z$ obtains $\psi_1$
+up to phase and error $O(e^{-aE})$. The other phase
+would test the full line of $\psi_0$ including the
+blank word. Keep instead only the input rows of
+$\psi_0$ centered within a large multiple of $Y$
+of the support of $M$. Enlarge again to contain the
+complete forward cones of these rows. The physical
+projector onto their common kernel is a local
+projection $\Pi$. If $T$ is the inverse preparation
+restricted to these cones and $P$ the corresponding
+input-word test, this is the projector onto
+$T^{-1}\Ran P$. The reason is the same cancellation
+of unchanged gates in each row $A_0 Q_i A_0^{-1}$.
 
-Take the sublist projectors $\Pi_j$ on a larger square, with the
-full supports of all retained rows. By enlarging once more if necessary,
-Lemma~\ref{lem:lr} gives
-\begin{equation}\label{eq:local}
-             \op{(\Pi_j-P_j)A\psi_j}\le e^{-aE}
-\end{equation}
-for any contraction $A$ on the preceding square. This estimate
-allows both $V$ and $W$. Apply it with $VW^\dagger$ at the first
-phase in time, and with $V^\dagger W$ and identity at the other.
-Equations~\eqref{eq:ideal}--\eqref{eq:local} then justify replacing
-$P_j$ by $\Pi_j$ in~\eqref{eq:rotate} at vector error $O(e^{-aE})$.
-If $V$ uses work, include its initial word in both target vectors
-and test that word jointly with $\Pi_j$. The estimate applies
-to the blank-to-blank element of $A$. We never need to run $W$.
-
-Use Proposition~\ref{pr:phase} at $Y=C'_a R$ with a sufficiently
-large fixed multiple of $E$ as $M_0$. Its size condition follows
-from $E/Y=O(u)$. A further margin contains the defining cones
-of every retained row. The phase calculation costs $O(R)$ depth
-in the large-budget range and uses $O(R^2)$ work.
+Use the phase of $\Pi$ jointly with the blank test
+in place of the initial line phase. It is required
+on just $V^\dagger\mathcal R_Z(z)V\psi_0$ with
+the indicated work convention. Its blank matrix
+element uses a contraction on the first square,
+so~\eqref{eq:local} gives error $e^{-aE}$ by taking
+the margins sufficiently large. Indeed all omitted
+row supports are far away even after allowing
+their full radii, $Y\log X\asymp\gamma E$ and
+$\log L\le E$. The work for the phase implementation
+itself can start clean and be returned. Local
+blank tests with clean space for reversible
+combination can use a quadtree. The communication
+distances are geometric, giving depth $O(Y)$.
 
 \begin{figure}[ht]
 \centering
@@ -85,7 +71,7 @@ in the large-budget range and uses $O(R^2)$ work.
   \draw[fill=pale,draw=sea,thick] (.63,.53) rectangle (3.72,2.92);
   \fill[sea] (1.40,1.06) rectangle (2.95,2.39);
   \node[text=white,align=center] at (2.175,1.73) {Updated\\box};
-  \node[text=sea] at (2.175,2.65) {Support for $V$ and $W$};
+  \node[text=sea] at (2.175,2.65) {Support of $M$};
   \node[text=link] at (2.175,3.18) {Local kernel tests};
   \draw[draw=muted,fill=black!3] (5.15,0) rectangle (8.6,3.45);
   \foreach \j in {0,...,7}{
@@ -106,112 +92,43 @@ in the large-budget range and uses $O(R^2)$ work.
   \node[anchor=west,align=left,text=muted] at (8.9,.56)
     {The work is borrowed,\\then returned in place.};
 \end{tikzpicture}
-\caption{A local update. Each margin is a fixed multiple of $R$.
+\caption{A local update. Each margin is a fixed multiple of $Y$.
 The temporary work comes from a separate set of physical sites.
 The diagram shows the logical supports before the routing permutations.}
 \label{fig:regions}
 \end{figure}
-\subsection{Obtaining the overlap}
-For the final replacements $L_i\to K_i$ the individual norm changes
-are at most $E^{-100}$ before the bounded cone losses. There are
-at most $E^4$ positions in the box, so $V=\one$ suffices. For the
-other stages a box may have very small overlap with its starting
-vector. We obtain $V$ by single insertions at low precision.
 
-The rows during these insertions have radius $O(x+h)$. Each
-individual forward or inverse change is close enough to identity
-for the individual overlap to exceed $1/2$. Use~\eqref{eq:rotate}
-with $V=\one$ for that insertion. An inverse-polynomial error
-$E^{-a_1}$ requires only a square of side polynomial in $x+h$
-for the two phases. Indeed the first two assertions of
-Lemma~\ref{lem:lr} use the size of the local support, with the
-omitted terms summed by shells, and hence have no factor $L^2$
-in this calculation.
+The remaining ingredients are a time-$O(Y)$ realization
+of the two blocks and $O(Y^2)$ work sites. The former
+will use the small exact defect of a finite inverse in
+Appendix~\ref{app:compiled}. The latter will come from
+a disjoint square. Consider a compression of that square
+which makes the required positions blank on a
+subspace with rejected norm $\delta$ in the input.
+On the accepted sector identify the borrowed
+positions with the external blank letters and
+interleave them by a fixed permutation. Reverse
+the layout and compression after the calculation.
+In the external description the implemented
+operations act on the data square and the external
+letters alone. They commute with the accepted
+sector test. Their output, including the return,
+therefore agrees with the desired target up to
+the calculated error on the accepted component.
+On the rejected sector the input norm is $\delta$
+and the target norm there is at most $\delta$
+plus the external implementation error. This
+bounds the overall vector error by $2\delta$
+plus twice that implementation error. It uses
+locality of the implemented operations on the
+patch, without assuming locality of a phase on
+the full ray.
 
-Here are implementation details at this lower precision. A row is
-a local product of the inverse factors, the letter test and the
-forward factors on the appropriate cone. For each $L_i^{-1}$ use
-the geometric sum of its small block through order $C h$ for any
-prescribed inverse power of $E$. The product of the block scales is
-bounded by the encounter estimates of Lemma~\ref{lem:gap} and the
-same argument using the scales in~\eqref{eq:word}. Initial matrices
-use direct elimination. A phase on a local kernel can be obtained
-from powers of $\one-H_I/\alpha$, where $\alpha$ is the sum of
-the squared row scales. One power has a scale-one block by choosing
-a row proportionally to that squared scale, selecting failure and
-reversing its block. By the gap, $O(\alpha h)$ powers suffice.
-Amplify the resulting phase as in Proposition~\ref{pr:phase}.
-One may use slightly larger scales and more accurate row blocks so
-that the sum of their errors is negligible. In the large-budget
-range all these computations have size $E^{o(1)}$, with work
-polynomial in $x+h$. In the finite-budget range the work is
-polynomial in $x$ and the time at most $\exp(\poly(x))$ times
-a fixed polynomial in $E$.
-
-Color the single insertions with spacing sufficient for these
-work areas. A polynomial in $x+h$ number of colors suffices.
-The choice of $B$ above ensures the charts and all small
-computations fit in the current box with its margin.
-Each color has disjoint operations, and work can be reused
-between colors. The number of insertions in the box is at most
-$E^4$. By taking $a_1$ sufficiently large the total error is
-less than $1/100$, including the return of the work. The actual
-unitary thus obtained has the required overlap in~\eqref{eq:angles}.
-The final accuracy depends on the two precise phases, without a
-factor multiplying the preliminary error.
-
-\subsection{Work from the original spins}
-We record an estimate that also applies on sublist kernels. The term
-\emph{marker} means a site at which the input letter is tested.
-Let $n_0$ be the number of markers in a square away from the data
-operation, and undo the fixed unitary frame on their cones.
-In the input frame of Lemma~\ref{lem:gap} put
-\[
-                 B_\lambda=\exp\left(\lambda\sum_i Q_i\right),
-                        \qquad \lambda=c_4 u^2/E .
-\]
-The sum here is only over markers. For a gate $\one+D$ in the
-weak product $F$ meeting $k$ markers, conjugation by $B_\lambda$
-changes it, as a ratio to its old value, by at most
-$C\lambda k e^{\lambda k}\op D$. This follows by differentiating
-the conjugation on its support. Transport the discrepancy through
-the original later suffix. The previously established condition
-losses are bounded. At length $r$, $k\le Cr^2$ and
-$\lambda k\le c r\log r/2$ by~\eqref{eq:fast}, the cutoff
-$r\log r<C_*E$ and a small $c_4$. The same bound holds for the
-fixed gates at $x$ since $E\ge x^B$. Charging the discrepancy to
-each touched marker yields
-\begin{equation}\label{eq:tilt}
- \log\op{B_\lambda F B_\lambda^{-1} F^{-1}}
- \le C\lambda n_0\left(x^{C'}e^{-c' x\log x}
-                              +\sum_{r>x}e^{-c' r\log r}\right).
-\end{equation}
-The partial suffixes have bounded condition loss in each cone because
-they are physical subcircuits with unitary changes of basis at the ends. This prevents an accumulation from an arbitrary
-serialization of overlapping conjugates.
-
-If the pulled-back input has its marker letters fixed, $B_\lambda$
-acts on it as identity. By~\eqref{eq:tilt} the norm of the normalized
-output outside the sector with at most $\alpha n_0$ nonzero markers
-is at most $e^{-c_\alpha\lambda n_0}$ for any fixed small $\alpha$,
-taking the threshold on $x$ large. Lemma~\ref{lem:compress}
-of Appendix~\ref{app:work} supplies a fixed fraction of prescribed
-blank sites there. Since $\lambda R^2=c_4 E$, an adjacent square
-of side a sufficiently large constant times $R$ supplies the
-required $O(R^2)$ work to arbitrary fixed exponential rate.
-The computation uses a fixed permutation to interleave the work
-and data. Undo it and the compression after the intended blank
-return. On the excluded component use unitarity to bound the
-error by twice its norm. This is valid even for entanglement with
-the data, since the borrowed square lies outside the intended
-data operation.
-
-Finally color the $R$-boxes with disjoint enlarged neighborhoods
-within a color. The number of colors is fixed. For any serial
-ordering within a color, the overlap and phase choices can be
-made on the corresponding ideal intermediate vectors. The actual
-unitaries have disjoint supports and can then run simultaneously.
-All errors add by the triangle inequality under unitaries.
-The total number of updates is at most $C L^2(1+\log(2+E))$.
-With a sufficiently large fixed $a$ their errors sum to less
-than $\eps/4$. This finishes the construction for $L\ge C_*R$.
+Choose a bounded coloring of the boxes with disjoint
+data and work neighborhoods in each color. Fix the
+angles using the ideal states in any serial order
+within that color. The disjoint physical circuits
+can be run simultaneously. All errors then add by
+unitarity in that serial order. Appendix~\ref{app:optimal}
+gives the remaining block and work estimates and the
+smaller-torus construction.

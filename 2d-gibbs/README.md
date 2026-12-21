@@ -1,17 +1,17 @@
 # 4 · Are All 2D Gibbs States Short-Range Entangled?
 
-[Home](../README.md) · [Two-page summary (PDF)](summary.pdf) · [Restricted cases (PDF)](thermal-circuits.pdf) · [General interactions (PDF)](noncommuting.pdf) · [Sublinear gate diameter](thermal-sre/thermal-sre.pdf) · [Research notes](notes/)
+[Home](../README.md) · [Earlier summary (PDF)](summary.pdf) · [Restricted cases (PDF)](thermal-circuits.pdf) · [General interactions (PDF)](noncommuting.pdf) · [Sublinear gate diameter](thermal-sre/thermal-sre.pdf) · [Research notes](notes/)
 
 At fixed positive temperature, **can every two-dimensional Gibbs state—including those of arbitrary noncommuting local Hamiltonians—be approximated by a classical mixture of shallow local unitary circuits?**
 
 > [!NOTE]
-> **Status, December 21, 2026.** The nearest-neighbor question remains open. A new [unreviewed preparation argument](thermal-sre/punctures/) proposes three layers of arbitrary gates of polylogarithmic diameter with fixed gate partitions across the mixture. The [original sublinear bound](thermal-sre/) and later drafts remain available for comparison. The new argument awaits independent review and has no Lean formalization.
+> **December 21, 2026.** The [revised circuit paper](thermal-sre/nearest-neighbor/output/pdf/nearest-neighbor-gibbs.pdf) and its [thermal companion](thermal-sre/nearest-neighbor/output/pdf/starting-decomposition.pdf) give a proposed **unconditional** nearest-neighbor depth bound of $O(\log L/\log\log L)$ at fixed positive temperature and fixed global error. Both manuscripts await independent review.
 
 ---
 
 ## Latest drafts
 
-The [nearest-neighbor preparation manuscript](thermal-sre/nearest-neighbor/) gives a conditional depth estimate for one-site and nearest-neighbor gates. Start with [Theorem 1](thermal-sre/nearest-neighbor/statement.tex) and the [two required inputs](thermal-sre/nearest-neighbor/input.tex). The review guides cover [block diameter](thermal-sre/punctures/), [elementary depth](thermal-sre/elementary-depth/), [logarithmic depth](thermal-sre/logarithmic-depth/) and [temperature dependence](thermal-sre/temperature/). None of these circuit arguments has been checked in Lean.
+[Theorem 1](thermal-sre/nearest-neighbor/statement.tex#L39-L54) allows arbitrary noncommuting interactions within the local model below. [Appendix H](thermal-sre/nearest-neighbor/thermal-words.tex) derives the weighted expansion. The companion supplies the local estimates for the starting decomposition, and [Appendix N](thermal-sre/nearest-neighbor/assembly.tex#L596-L619) completes the proof. See the [reading guide and numerical checks](thermal-sre/nearest-neighbor/). These circuit results have no Lean formalization.
 
 The [classical sampling note](planar-sampling/) asks whether the full outcome string of a nonadaptive product measurement can be sampled efficiently. Both the general and gapped versions remain open.
 
@@ -52,20 +52,20 @@ $$
 - **Error metric:** global trace distance measured **after averaging** over the classical randomness.
 
 ### Targets
-**Main target (polylogarithmic depth).** Can we choose $K,k$ depending only on $(q,R,J,\beta)$ so that this bound holds for every $L\ge 2$ and $0\lt\varepsilon\lt 1/2$?
+**All-accuracy target.** Can we choose $K,k$ depending only on $(q,R,J,\beta)$ so that this bound holds for every $L\ge 2$ and $0\lt\varepsilon\lt 1/2$?
 
 $$
 \sup_H D_\varepsilon\bigl(\rho_{\beta,L}(H)\bigr)
 \le K\left[\log\left(\frac{L}{\varepsilon}\right)\right]^k.
 $$
 
-**Weaker target (sublinear depth).** At fixed accuracy $\varepsilon$, can one at least show that the supremum is $o(L)$? *(Note: bounds on quasi-local Hamiltonian evolution time or on gates acting on whole blocks do not automatically give nearest-neighbor depth without a separate compilation argument.)*
+**Scope of the new bound.** Let $E=\log(2L/\varepsilon)$. The proposed proof covers $E\le L^2/[1+\log(2+L)]^p$ for a sufficiently large fixed $p$, including every fixed inverse power of $L$ as the error. In particular, at fixed error the proposed depth is sublinear. The all-accuracy question above and a [single-exponential additive cost in inverse temperature](thermal-sre/nearest-neighbor/conclusion.tex#L84-L121) remain open.
 
 ---
 
 ## General interactions with gates of growing diameter
 
-[Corollary 20 of the new draft](thermal-sre/thermal-sre.pdf#page=25) allows an arbitrary unitary on each support. For some fixed $d_*,C,\delta,c>0$ the proposed bound is
+[Corollary 20 of the earlier draft](thermal-sre/thermal-sre.pdf#page=25) allows an arbitrary unitary on each support. For some fixed $d_*,C,\delta,c>0$ the proposed bound is
 
 $$
 \sup_H \inf_{\sigma\in\mathsf U_{d_*,\,C L^{1-\delta}}}
@@ -91,13 +91,15 @@ The [continuation on gate radii](thermal-sre/radius/) gives product estimates fo
 
 ## Where the attempted proofs stopped
 
+These are earlier approaches. The [revised proof](thermal-sre/nearest-neighbor/README.md#how-the-two-proofs-fit-together) uses a different construction.
+
 For commuting Hamiltonians, Gibbs operators factor cleanly into local pieces. For general **noncommuting** Hamiltonians, cutting a region couples its interior to the boundary through noncommuting terms, and four natural strategies each hit a distinct missing step in the [general draft](noncommuting.pdf):
 
 | Attempted approach | Progress in the general draft | Missing step |
 | --- | --- | --- |
 | **Recover a region from a buffer** | [Theorem 46, p. 93](noncommuting/linear.tex) bounds conditional mutual information for a full partition. | The [checkerboard construction](thermal-sre/channel.tex) uses correlated marginals at sublinear diameter. Reducing the diameter further requires controlling many more corners. |
 | **Measure a thin grid and reverse** | [Theorem 124, p. 276](noncommuting/conditionalcost.tex) reduces preparation to a joint pure state on $O(L^2/E)$ unmeasured sites, with $E = \log(L/\varepsilon)$. | Preparing that conditional joint state is still open: couplings to the measured grid spins can correlate distant rectangles. |
-| **Convert channels into unitary branches** | [Theorem 125, p. 279](noncommuting/channelconvert.tex) converts a bounded-storage channel preparation into layers of block unitaries. | The [new channel preparation](thermal-sre/channel.tex) supplies the input at sublinear diameter. Elementary gate synthesis remains open. |
+| **Convert channels into unitary branches** | [Theorem 125, p. 279](noncommuting/channelconvert.tex) converts a bounded-storage channel preparation into layers of block unitaries. | The [new channel preparation](thermal-sre/channel.tex) supplies the input at sublinear diameter. That construction alone gives no nearest-neighbor depth estimate. |
 | **One layer of disjoint thermal filters** | [Theorem 131, p. 290](noncommuting/finefilters.tex) confines the remaining filters to small cells. | Inputs can cross cell boundaries; normalizing a filtered branch is a global operation whose success probability can incur a volume cost, and the input depth bound exceeds polylogarithmic. |
 
 - **An obstruction to a natural shortcut:** [Theorem 133, p. 299](noncommuting/obstruction.tex) constructs full-rank states out of two layers of bounded, invertible local factors where two regions at distance $\Theta(L)$ can still decode a Bell pair. Thus **local invertibility alone cannot rule out long-range entanglement** (though the same draft shows these obstructive states stay a positive trace distance away from the Gibbs family).
@@ -194,7 +196,7 @@ $$
 
 This controls all bounded measurements on $A \cup C$, though a global circuit ensemble must also prepare the buffer spins and control branch depth.
 
-### Why this leaves the circuit question open
+### Why negativity alone does not control circuit depth
 
 If a state admits an exact mixture of pure circuits of depth $h$, then whenever $r \gt 2h$ the backward light cones of $A$ and $C$ are disjoint: every branch has a product marginal on $A \cup C$, so the averaged marginal $\rho_{AC}$ is separable (or within trace distance $\varepsilon$ of separable at global error $\varepsilon$). Going in reverse—from small negativity to a global shallow-circuit decomposition—does not follow automatically.
 
@@ -213,12 +215,14 @@ Tracing out even a single spin leaves a classical mixture on the rest, so *every
 
 | Manuscript | Length / PDF | LaTeX source |
 | --- | --- | --- |
-| Two-page summary of main results and open questions | [2 pages (PDF)](summary.pdf) | [summary.tex](summary.tex) |
+| Nearest-neighbor preparation of two-dimensional Gibbs states | [147 pages (PDF)](thermal-sre/nearest-neighbor/output/pdf/nearest-neighbor-gibbs.pdf) | [main.tex](thermal-sre/nearest-neighbor/main.tex) · [Proof guide](thermal-sre/nearest-neighbor/) |
+| A starting decomposition on the square lattice | [41 pages (PDF)](thermal-sre/nearest-neighbor/output/pdf/starting-decomposition.pdf) | [thermal.tex](thermal-sre/nearest-neighbor/thermal/thermal.tex) |
+| Earlier summary of results and questions | [2 pages (PDF)](summary.pdf) | [summary.tex](summary.tex) |
 | Local circuit decompositions of two-dimensional thermal states | [20 pages (PDF)](thermal-circuits.pdf) | [main.tex](thermal-circuits/main.tex) · [all sections](thermal-circuits/) |
 | Local recovery and preparation bounds in two-dimensional Gibbs states | [305 pages (PDF)](noncommuting.pdf) | [main.tex](noncommuting/main.tex) · [all sections](noncommuting/) |
 | Constant layers of sublinear-diameter unitaries for two-dimensional Gibbs states | [26 pages (PDF)](thermal-sre/thermal-sre.pdf) | [main.tex](thermal-sre/main.tex) · [proof guide](thermal-sre/) |
 
-**Building the PDFs:** Run `pdflatex main.tex` from inside each manuscript's directory, repeating until cross-references stabilize.
+Run `bash build.sh` in [nearest-neighbor](thermal-sre/nearest-neighbor/) to rebuild the revised paper and its companion. For the older papers, run pdfLaTeX on the linked entry file until cross-references stabilize.
 
 ---
 

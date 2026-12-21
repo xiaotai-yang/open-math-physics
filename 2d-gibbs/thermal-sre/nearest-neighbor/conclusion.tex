@@ -1,44 +1,53 @@
 \section{Consequences and limits}\label{sec:conclusion}
 
-\begin{proposition}[Preliminary estimate]\label{pr:previous}
-Under the hypotheses of Theorem~\ref{th:main} there is a bound
-\[
- D_\eps(\rho)\le \exp(\exp(C\Delta^3))+C E/(1+\log h).
-\]
-\end{proposition}
-\begin{proof}
-First choose the thermal powers in Proposition~\ref{pr:scale} and
-$a_0$ in~\eqref{eq:choice}. Take the finite-budget cutoff $B$
-large enough for all local charts. The powers in~\eqref{eq:area}
-are fixed by the program, support, and table estimates. They do
-not depend on $L,\beta$ or $\eps$. Take $p$ larger than this
-finite list. Sites below any fixed starting threshold can be
-covered by increasing the absolute constants.
+\subsection{Combining the regimes}
 
-At $E\ge x^B$, the argument of Section~\ref{sec:prep} or
-Section~\ref{sec:finite} gives the normalized target for each
-specified branch. Choose the probability of that branch
-proportional to its original coefficient times its squared
-norm at the last retained product. This is permitted because
-the required preparation is a convex combination. For unit
-vectors the trace distance of their projectors is at most
-their vector distance after choosing phases. Thus the branch
-errors sum with these probabilities. The dropped suffix,
-real-time cutoff, and the accumulated local or global circuit
-errors together cost at most $\eps$ by the fixed choices of rates.
+We separate the thermal input from the two circuit calculations.
+In each row the initial ensemble is exact and the preparation error
+is at most a sufficiently small multiple of $\eps$.
+\begin{center}
+\small
+\begin{tabular}{@{}p{.32\linewidth}p{.39\linewidth}l@{}}
+\toprule
+Regime & Construction & Depth\\
+\midrule
+$h\ge m^{a_0}$, $L\ge C_*Y$ &
+Local line phase with two scale changes & $O(Y)$\\
+$h\ge m^{a_0}$, $L<C_*Y$ &
+Unitary reference and one collection & $O(Y)$\\
+$h<m^{a_0}$ &
+Increase precision or use a bounded number of global updates
+& $\exp(\poly(m))$\\
+\bottomrule
+\end{tabular}
+\end{center}
 
-The time in the large-budget range is $O(R)=O(E/(1+\log h))$.
-In the finite-budget range it is bounded by
-$\exp(\poly(x))\poly(E,L)$ when $L<C_*R$,
-and by $\exp(\poly(x))\poly(E)$ in the large-lattice case.
-Since $x$ is then polynomial in $m$, $h<m^{a_0}$ and $L$
-enters only if $L<C_*R$, both are at most $\exp(\poly(m))$.
-The smaller $E$ case was handled by synthesis in
-Section~\ref{sec:locality}. Finally $\log m=O(\Delta^3)$.
-All gates in these bounds are single-site and nearest-neighbor
-two-site unitaries, including the synthesis on small systems.
-This proves the preliminary estimate.
-\end{proof}
+The first two rows are proved in Appendix~\ref{app:optimal}.
+Its large-budget proof uses the mixed version of
+Input~\ref{in:seed} and Appendices~\ref{app:iteration}--\ref{app:compiled},
+together with the physical circuit estimates of
+Sections~\ref{sec:locality}--\ref{sec:finite} and
+Appendices~\ref{app:sparse}--\ref{app:work}.
+The last row is Proposition~\ref{pr:bounded}.
+It uses the first row at a larger accuracy budget
+only when the torus is sufficiently large for that argument.
+There is no invocation of the last row in either of the first two.
+
+At the last retained thermal product choose branch probabilities
+proportional to the original coefficients times the squared
+norms at that product. For unit vectors the trace distance of
+their projectors is at most their vector distance after choosing
+phases. Hence the errors sum with these probabilities.
+The suffix cost in Section~\ref{sec:locality} is at most
+$\eps/10$ for sufficiently large fixed $C_0$. The errors
+of the truncated ratios, of selected series and of the physical
+updates sum to at most $C L^{C'} e^{-a E}$, below $\eps/2$
+with $a$ large since $\log L\le E$. The number of fixed
+accuracy rates and area powers is finite. Take $p$ above
+these powers and enlarge the constants for bounded sizes.
+Finally $\log m=O(\Delta^3)$, giving the additive
+temperature term in~\eqref{eq:result}. Appendix~\ref{app:assembly}
+concludes the proof using the starting construction of~\cite{Start}.
 
 \subsection{What the lower bounds test}
 Two independent arguments in the project concern different
@@ -83,26 +92,49 @@ in this model is
                      D_\eps(\rho)\ \le\ e^{\poly(1+\beta J)}
                               +C E/\log(2+E).
 \]
-The geometric support argument alone does not bound the elementary
-cost of the local isometries. A possible sufficient input would
-be a short preparation for each finite source and a short block
-for the normalized map from the exterior into the exterior and
-the restored interior, with the required accuracy and a supply
-of work on the original spins~\cite{Finite}. The near-isometry estimates leave these implementation
-requirements open.
+Appendix~\ref{app:temperature} gives a sufficient condition
+directly on the original resolution. If the first
+circuits have polynomial cost in $m$, the additive
+cost of that construction is polynomial in $m$.
+For $m\le e^{C\Delta^3}$ this gives $e^{O(\Delta^3)}$.
+If also $m\le e^{C\Delta}$ it gives $e^{O(\Delta)}$.
+These statements concern the large tori of
+Theorem~\ref{th:tempstep} and would require corresponding
+finite-torus estimates for uniformity over size.
+
+For the full precision range Theorem~\ref{th:nolabel}
+dispenses with the ordinary cell labels used by
+Theorem~\ref{th:fullcrit}. It uses instead a
+uniform block estimate for the normalized starting
+gates under bounded changes of the interactions.
+The proposed source construction~\cite{Finite} needs
+short preparations of finite states and normalized maps from
+an exterior into the exterior and a restored interior.
+Appendices~\ref{app:occupied} and~\ref{app:return} give two
+ways of reducing their work requirements. Appendix~\ref{app:energy} shows that
+a probability test at fixed energy resolution would
+suffice on the smaller tori. Theorem~\ref{th:grid}
+needs these two tests only on rounded interactions.
+Appendix~\ref{app:positivetransfer} transfers an
+additional class of positive weights without the
+cost of inverting an entire cell Gibbs density.
+Obtaining the initial circuits remains open.
 
 \status{Points for independent review.}
-The first check is whether the proposed thermal resolution
-supplies the mixed positions and the adjustable power in
-Input~\ref{in:seed} simultaneously. The second concerns the
+The first check is the proof in~\cite{Start}
+of the local estimates in Appendix~\ref{app:assembly}.
+Using just the first ring of~\cite{Start} instead gives
+the same depth estimate with $\Delta^4$ in the inner
+exponent. The second ring uses the parallel-strip argument.
+A separate check concerns the
 multiplier bounds after accounting for the choices in
-Input~\ref{in:series}. Inside the reduction, the sensitive places
+Specification~\ref{in:series}. Inside the reduction, the sensitive places
 are the simultaneous column estimate in Appendix~\ref{app:iteration},
-the work density in Appendix~\ref{app:basis}, and the use of
+the correction on the data in Appendix~\ref{app:compiled}, and the use of
 the active wire set on both sides of~\eqref{eq:glob}.
 The stronger rate further requires checking the small block for
 the Gram difference, the exact finite inverse construction,
-and the sparse time and space bounds in the last three appendices.
+and the sparse time and space bounds in Appendices~\ref{app:coded}--\ref{app:optimal}.
 The numerical tests distributed with the source check finite
 identities in these arguments. They do not establish the
 asymptotic estimates.

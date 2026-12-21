@@ -123,13 +123,18 @@ span calculation already allows an arbitrary exterior.
 \subsection{Switching between occupied regions}
 
 \begin{lemma}\label{lem:guard}
-The two-region calculation of Section~\ref{sec:finite} can impose
-the joint blank selection before each alternating call on a fixed
-finite list of unit vectors, up to total error $C j e^{-c L^2}$
-in the final selected component for $j$ pairs. A phase on the
-last blank word can be realized to the same accuracy on the
-requested list. Each transfer or phase uses depth $O(L)$ plus
-a bounded number of compressions and their inverses.
+On a torus one can add the zero-word indicator of
+a specified set of at most $\kappa L^2$ letters to
+a target and broadcast a controlled vector of additions
+in depth $O(L)$ using arbitrary occupied helpers
+which are returned. For a word split into two
+comparable parts with a prescribed guard in the first
+part, there is a random reversible transformation
+fixing zero such that every nonzero input leaves
+the designated final guard blank with probability
+at most $C e^{-c k}$, where $k$ is the word length
+and the guard is a fixed positive fraction of it.
+Here $\kappa$ is a sufficiently small fixed constant.
 \end{lemma}
 \begin{proof}
 We first explain the needed operations on occupied temporary
@@ -172,15 +177,14 @@ subtract the corresponding original values. The same commutator
 with a zero indicator gives vector additions conditional on a
 nonzero word. All helper letters are restored exactly.
 
-In compressed coordinates let $x$ denote the incoming work
-word and $y$ the outgoing one, each of length $m_0$. Choose
+In a word of even length let $x$ denote the first half
+and $y$ the second, each of length $m_0$. Choose
 two independent uniform fixed words $r,s$ and apply
 \[
           y\gets y+r\,\one_{\{x\ne0\}},\qquad
           x\gets x+s\,\one_{\{y\ne0\}} .
 \]
-Leave the last third of the incoming positions untouched
-as a guard in the next calculation. On a joint blank the
+Designate the last third of the first half as the final guard. On a joint blank the
 permutation is identity. On any other pair the probability
 that the guard ends blank is at most
 $q^{-m_0}+q^{-\lfloor m_0/3\rfloor}$. Indeed the first
@@ -188,37 +192,44 @@ step leaves $y$ nonzero except with probability at most
 $q^{-m_0}$, and the second then adds a uniform word.
 This bound applies to arbitrary coherent inputs, since
 the pullback of the guard projection is diagonal.
-On selecting the incoming word after the next calculation
-the mean norm error from omitting the nonblank sector is
-bounded by the square root of that probability. The next
-calculation preserves the guard. This estimate holds even
-if other work on the rejected sector was changed.
+For an odd length let the second part have
+one more letter and use the two respective lengths
+for the random strings.
+Changing the fraction of the first part used as the
+guard changes only the exponential constant.
+\end{proof}
 
-For a succession of calls compare the final selected operation
-backwards. At the last transfer the input is the actual output
-of the preceding calls, independent of the new random words.
-The accepted ideal term carries the preceding word projection,
-so the same argument applies at the preceding transfer.
-Sum the mean norm errors by contractivity and choose one
-realization for the prescribed finite list. The resulting
-expression has the joint selections used in~\eqref{eq:pairerr}.
+\begin{lemma}[Product word phase]\label{lem:wordphase}
+On any fixed finite list of unit vectors a phase on one
+product word of all the spins has a depth $O(L)$
+implementation with error at most $e^{-cL^2}$
+on that list, with no further spins.
+\end{lemma}
+\begin{proof}
+Take the word to be all zeros. On a distinguished target
+apply the special unitary with diagonal
+$(z,\bar z,1,\ldots,1)$ controlled on all other sites
+being zero. Split the controls into a fixed number of
+small groups. For a single group the zero indicator
+addition of Lemma~\ref{lem:guard} controls a cyclic
+shift of the target, using the other groups as occupied
+helpers. Its commutator with a suitable diagonal
+matrix gives any prescribed diagonal special unitary
+on the target when the group is zero. Conjugate for
+a general special unitary. For a conjunction of groups
+use the special unitary commutator recursion of
+Lemma~\ref{lem:compress}. All helpers are returned
+exactly and the number of groups is fixed.
+This costs $O(L)$.
 
-Finally a zero-word phase $z$ and the opposite phase $\bar z$
-on one other specified word can be realized by a commutator
-of a cyclic shift of the first letter, controlled on the
-remaining zeros, and a diagonal phase with the prescribed
-successive ratios. A conditional vector addition moves the
-second distinguished word to an arbitrary word beginning
-with one. Among these words choose one with total squared
-projection on the prescribed vectors bounded by their
-number times $q^{1-m_0}$. This proves the phase estimate.
-If $V$ is the preceding physical unitary and $Z_f$ the
-last return projection, closeness of $Z_f Vv$ to $Pv$
-on the requested vectors and on the target vector implies
-closeness of $V^\dagger Z_f Vv$ to $Pv$. Indeed
-$\op{Z_f V\psi_{\rm s}-\psi_{\rm s}}\le\delta$ implies
-$\op{(\one-Z_f)V\psi_{\rm s}}\le\sqrt{2\delta}$, hence
-$\op{V\psi_{\rm s}-\psi_{\rm s}}\le\delta+\sqrt{2\delta}$.
-Any resulting square-root loss is absorbed by increasing
-the requested input accuracy.
+The opposite phase may be placed on any chosen word
+with distinguished letter one, by conjugating with
+additions to the other sites conditional on that
+letter. Use the occupied-register broadcast in
+Lemma~\ref{lem:guard} in a bounded number of parts.
+Among these $q^{L^2-1}$ words there is one for which
+the sum of squared amplitudes in the list is at most
+the list size divided by $q^{L^2-1}$. This proves the
+claim. The phase on a smaller prescribed word follows
+in the same way with its own length in the exponent.
 \end{proof}

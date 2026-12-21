@@ -6,8 +6,8 @@ exponential in the area. We describe a more structured choice
 with the same local Gram calculation. The idea is to use
 a code that gives the required moments on every input message
 simultaneously. Only conditional identities on the specified
-message spaces will be used. In particular no large table
-of amplitudes is read by an oracle.
+message spaces will be used. All numerical entries used by the
+construction have explicit local addresses.
 
 \subsection{Access convention}
 
@@ -22,9 +22,9 @@ Constants and fixed polynomial degrees can be chosen for
 that list. A symbol can be an elementary gate or an arbitrary
 unitary on $O(x^2)$ spins, including a one-bit control.
 The cost of these symbols in elementary gates is charged in
-Appendix~\ref{app:optimal}. Temporary registers can be
-external to the patch for a block. They will be supplied
-within the array in the actual preparation.
+Appendix~\ref{app:optimal}. Temporary registers for a
+block can be outside its patch. They will be supplied within
+the array in the actual preparation.
 
 Sums and products of blocks use the sum of absolute weighted
 scales and the product of scales, respectively. A normalized
@@ -189,6 +189,20 @@ its inverse use counts of completions after each
 prefix. The integer and angle tables are polynomial
 in $X$, including when the label is in superposition.
 Unused addresses can be assigned zero choice weight.
+
+A label space need not fill an integral number of physical
+registers. Use consecutive valid computational words in
+a sufficiently large register, with its own validity
+predicate. An isometry given on this space is taken to
+vanish on invalid inputs when used as a block. Include
+a protected test of validity at its input. A compression
+to the space or its basis projection uses the same predicate.
+The index calculations above are reversible on valid words,
+so these conventions also implement the adjoints.
+An inverse or an analytic function on a label space is
+evaluated there, with the identity of that space taken to
+be its valid-word projection. This prevents any accidental
+extra columns in a Gram or a polar matrix.
 
 \subsection{Selecting local transport}\label{sec:finiteaccess}
 
@@ -779,9 +793,9 @@ a nonuniform site where that inclusion has a fixed
 letter, after a known placement of the message.
 This gives the tile preparation followed by a weak
 factor with both changes available as required.
-All unused ancillas in these descriptions belong to
-the blocks for the matrices, not to the data
-preparation they describe.
+All temporary registers in these descriptions belong to
+the circuits for the matrix elements. The positive
+resolution acts on the data alone.
 
 It remains to verify the letter estimate for the
 unitary part. At one comparison, suppress every
@@ -822,6 +836,21 @@ Within each comparison the unbounded series used
 above are geometric or analytic series with a uniform
 convergence margin. The support cutoffs are applied
 to selected terms before their numerical truncation.
+In particular when a product of choices has an upper
+scale $s_\omega$ after division by its sampling probability,
+a cutoff can be taken at a smaller common scale $s$ if
+$s_\omega\le s$ on that part of the list. Select
+$s_\omega/s$ there and zero elsewhere. For a product
+of identities and changes of costs $\eta_i$ one may
+first draw each position with odds $\eta_i:1$.
+This gives the common cost $\prod_i(1+\eta_i)$.
+If the cost includes an exponential weight on
+degree, use the weighted odds and remove that weight
+in the selected scalar. The cost of a degree tail
+is then bounded before summing its terms. This is
+how the tail selections in Lemma~\ref{lem:smgram}
+are made without conditioning on an event of
+unknown probability.
 In each partial expectation update a chosen term
 calls the preceding term once. Products with polynomial
 length use a telescoping error allowance, and a loss
@@ -832,3 +861,35 @@ such procedures, including the fixed number of colors.
 This gives the claimed costs for every required fixed
 power of the accuracy and completes the proof.
 \end{proof}
+
+\subsection{Order of the estimates}
+
+The inequalities used in the comparison have different
+roles. For reference, the powers for a new tile are
+summarized below. The last two columns concern counts
+of positions, except for the label count which is given
+in bits.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{.47\linewidth}ll@{}}
+\toprule
+Quantity & Required size & Available bound\\
+\midrule
+Test support after conjugation
+ & $C X^{5/4}\log X$ & $v_*=\lfloor X^{4/3}\rfloor$\\
+Test and small tilt support
+ & $v_*+O(X\log X)$ & $k=\lfloor X^{3/2}\rfloor$\\
+Label and syndrome bits
+ & $O(k\log X)$ & $o(X^{19/10})$\\
+Uniform positions for encoding
+ & $C X^{19/10}$ & $\Omega((X/y)^2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The far larger count of possible tests never appears
+as a circuit cost. The local code identity holds for
+all of them by linearity. The remaining issue is that
+an exponentially accurate block of a matrix and one
+of its inverse need not be inverses of the same finite
+matrix. That issue is addressed next.
