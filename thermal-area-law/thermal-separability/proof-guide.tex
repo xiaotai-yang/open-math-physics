@@ -1,0 +1,107 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[left=0.92in,right=0.92in,top=1in,bottom=0.9in,headheight=23pt,headsep=14pt,footskip=29pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,fancyhdr,tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[pdfauthor={},pdftitle={Thermal separability | A two-page proof guide},colorlinks=true]{hyperref}
+\definecolor{teal}{HTML}{00675E}
+\definecolor{navy}{HTML}{172E49}
+\definecolor{grayline}{HTML}{BCCDCB}
+\definecolor{mint}{HTML}{E1F1EB}
+\definecolor{blue}{HTML}{DBE6F2}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}Thermal separability}
+\fancyhead[R]{\small\sffamily\color{navy}Proof guide\qquad\thepage\enspace/\enspace2}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grayline}\leaders\hrule height 0.45pt\hfill}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\setlength\emergencystretch{1.2em}
+\setlength\abovedisplayskip{6pt}
+\setlength\belowdisplayskip{6pt}
+\raggedbottom
+\newcommand{\lead}[1]{\par\smallskip{\large\bfseries\color{navy}#1}\par\nobreak}
+\newcommand{\tagline}[1]{{\bfseries\color{teal}#1}\enspace}
+\newcommand{\headline}[1]{{\color{navy}\fontsize{19}{23}\selectfont\bfseries #1}\par}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\sep}{\mathrm{SEP}}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\op}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\id}{\operatorname{id}}
+\begin{document}
+\pdfbookmark[0]{From two gaps to trace distance}{start}
+\headline{From two gaps to trace distance}
+A thermal state can keep classical correlations over long distances. The goal is to keep both end marginals exactly and approximate the joint state by a mixture of products. Let $\rho=\ee^{-\beta H}/\tr\ee^{-\beta H}$ in a finite rectangular box. Write $b=\beta J$, where $J$ bounds the sum of interaction norms at each site. For disjoint nonempty $A,C$ let $r$ be their distance and $a$ the size of the smaller inner boundary. Theorem 1 gives
+\[
+ \min_{\substack{\gamma\in\sep(A:C)\\ \gamma_A=\rho_A,\ \gamma_C=\rho_C}}
+ \op{\rho_{AC}-\gamma}_1
+ \le\min\left\{2,K\sqrt a\left(\frac b{1+b}\right)^{cr}\right\}.
+\]
+The norm is unhalved. Only the spatial dimension $D$, site dimension bound $d$ and interaction range determine $K,c$. This guide gives the reduction. Section numbers refer to the full proof.
+
+\lead{One pure state, two different questions}
+Take the canonical purification $\tau$ with coefficient matrix $\sqrt\rho$. Cut the buffer near its midpoint and put $X=P\bar P$, $Y=G\bar G$. Bars denote mirror copies.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\fill[blue] (0,0) rectangle (1.65,.65);
+\fill[mint] (10.35,0) rectangle (12,.65);
+\draw[navy] (0,0) rectangle (12,.65);
+\foreach \x in {1.65,6,10.35} \draw[navy] (\x,0)--(\x,.65);
+\node at (.825,.325) {$A$};\node at (11.175,.325) {$C$};
+\node[teal] at (3.825,.325) {$A$ to $G$};
+\node[teal] at (8.175,.325) {$P$ to $C$};
+\draw[navy,decorate,decoration={brace,amplitude=4pt}] (0,.76)--(5.95,.76) node[midway,above=4pt] {$P$};
+\draw[navy,decorate,decoration={brace,amplitude=4pt}] (6.05,.76)--(12,.76) node[midway,above=4pt] {$G$};
+\end{tikzpicture}
+\end{center}
+\tagline{First gap.} Find $\zeta\in\sep(A:Y)$ with the marginals of $\tau_{AY}$ and
+$\|\tau_{AY}-\zeta\|_{\ppt}\le\delta$. Here the tests are Hermitian contractions whose partial transposes are also contractions. Local recovery produces repeated pairs. The sum of their information costs telescopes because the memories are reused and the center is untouched. The marginal repair is local, with a square-root loss in the error.
+
+\tagline{Second gap.} Find $D=D^*$ within $\epsilon$ of $\tau_{XC}$ in trace norm with $\|D\|_1,\|D^{\Gamma_C}\|_1\le1$. In Schmidt coordinates $\tau_{XC}$ is the weighted Choi matrix of restriction $\mathcal R:Y\to C$. Compress $D$ to the reference support and put $s_0=\tau_X$ and
+\[
+ W=s_0+\left|\tr_C|D|-s_0\right|+\left|\tr_C|D^{\Gamma_C}|-s_0\right|.
+\]
+Both absolute values together have trace at most $4\epsilon$. The Choi matrix $W^{-1/2}D W^{-1/2}$ defines a signed map $\mathcal S$. Section 7.4 proves
+\[
+ \|(\id\otimes\mathcal S)(Z)\|_1\le\|Z\|_{\ppt},\qquad
+ \|(\id\otimes(\mathcal R-\mathcal S))(\lambda)\|_1\le 2\sqrt{4\epsilon}+\epsilon.
+\]
+The first holds for Hermitian $Z$. The second holds whenever $\lambda_Y=\tau_Y$. This is why we restore the marginals before converting the test bound.
+
+\lead{The witness is an ordinary partial trace}
+Take $\gamma=(\id\otimes\mathcal R)(\zeta)$. This state is separable and has exactly $\rho_A,\rho_C$ as its marginals. Insert $\mathcal S$ twice in the triangle inequality to get
+\[
+ \|\rho_{AC}-\gamma\|_1\le\delta+2(2\sqrt{4\epsilon}+\epsilon).
+\]
+This step never transposes an error bounded only in trace norm. On a strip of width $p$, both errors are at most $K(1+p)\ee^{-cr/b}$ for $b\ge1$, with a change of constants.
+
+\newpage
+\pdfbookmark[0]{How the estimates fit together}{steps}
+\headline{How the estimates fit together}
+\tagline{Geometry \quad\S2.} For $b\ge1$ set $s=r/b$. The distance levels from the end with smaller boundary give either a strip of width $p\le K a^{2D+1}$ or an end of volume $n\le a^2$ with $r>K_0a^2$. In the second case the whole middle can be wide.
+
+\lead{Pay for the extra information in one pair}
+\tagline{Lemma 4 \quad\S4.} For any extension $\omega_{UEFV}$ of $\omega_{UV}$, there is a separable approximation to $\omega_{UV}$ in the PPT norm with error at most
+\[
+ (1+\mathrm e+2\sqrt{160})\,[I(UE:FV)-I(E:F)]^{1/3}.
+\]
+A single rotation for all receivers bounds the sum of their squared test advantages by $80$ times the mutual information with the reference. This controls products of weak tests. Iterating one analytic map gives the opposite inequality for the same tests.
+
+\tagline{Discard the pair \quad\S7.2.} Let $I_j$ denote the information between the memories after round $j$. Local isometries preserve the information before discarding, so the cost of round $j$ is exactly $I_{j-1}-I_j$. Subtracting the information of the untouched center bounds the sum by $Kp$. Among $k$ rounds, one costs at most $Kp/k$. If an operation incurs error $\xi$, the total PPT error is $O(k\xi+(p/k)^{1/3})$ before restoring the marginals.
+
+\lead{Control the cost of recovery}
+\tagline{Recovery \quad\S\S3, 5, 6.} For $\ell$ intervening levels let $d_\ell$ be the conditional mutual information of the ends given the buffer. Distributing the Gibbs power over separated cuts gives
+\[
+ d_\ell\le\tfrac13d_{\lfloor\ell/2\rfloor}+Kbp/\ell,
+ \qquad d_\ell\le Kbp/(1+\ell).
+\]
+Two interior cuts then serve different purposes. One short interval has a small information drop. The remaining distance allows a real-time locality estimate. A Gaussian average and a common rotation yield recovery with the entire mirror retained. With the polynomial width factor allowed, the error $\xi$ decays exponentially in $s$. One can choose the number of rounds to grow at a smaller exponential rate.
+
+\tagline{Signed comparison \quad\S7.3.} Cross the two orders of the reset columns. On one edge of a complex strip their outputs nearly agree. On the other edge partial transpose gives a contraction. Averaging a scalar test and subtracting its value at zero removes the contour singularity. Minimax gives a single $D$ for all tests.
+
+\tagline{Small end \quad\S8.} A single repeated reference pays at most $2n\log d$ in information. For the second gap transfer each test separately. The two signs are handled by positive matrices with marginal dominated by $\tau_Y$. Compact separation covers singular $\tau_Y$. Filtering the test on $Y$ now gives a PPT contraction with a small cost on every extension of that marginal.
+
+\tagline{Temperature \quad\S9.} The trace cap of two converts the resulting polynomial in $a$ to $\sqrt a$ by reducing the decay rate. At $4k(4d)^k b\le1$, single-site deletion gives full separability for interactions on at most $k$ sites. Four phases suffice to decompose each matrix unit into a linear combination of positive rank-one operators. The remaining expansion is bounded by a geometric series in $2kb(4d)^k$. Enlarging the strength bound to reach $b=1$ covers the intervening temperatures.
+\end{document}
+
