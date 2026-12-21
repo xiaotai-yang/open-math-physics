@@ -1,0 +1,881 @@
+\input{ckgdefs}
+\newcommand{\running}{A fixed range for the gap test}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\err}{\epsilon_{\rm rem}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\Wh}{\widehat W}
+\newcommand{\Qh}{\widehat Q}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\pr}{\mathfrak p}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\Ff}{\mathsf F}
+\newcommand{\op}{\mathrm{op}}
+\begin{document}
+\startnote{QUANTUM SPIN SYSTEMS \quad / \quad ALL FIXED DIMENSIONS}
+{Gap stability at one fixed perturbation range\\ and a pressure expansion}
+{We reduce the stability test of [PS] to a single
+fixed range. With an initial gap and a uniformly
+local unitary preparing the canonical Gibbs vector,
+uniform ordinary MLSI, uniform complete MLSI,
+stability of the gap and stability of exponential
+clustering are equivalent at this range. Auxiliary
+registers are allowed in the preparation. If the
+constant rate fails, perturbations in a region of
+diameter $O(r)$, with strength at most a power of
+$\log r$ divided by $r$, must give gaps at most
+$r^{-\delta}$ for any fixed $\delta<1/d$.
+We use two ideas. Local failure probabilities are
+detected at a volume-independent radius by conditioning
+and a low-frequency filter. A finite sequence of changes
+preserving the log partition function converts
+ordinary fields to observables of very small second
+moment. This last transformation needs only the
+original spectral gap.}
+
+\section{Statements and hypotheses}
+
+Work with bounded finite-range interactions
+$D=\beta H$ on open qubit cubes in a fixed dimension $d$.
+Use the exact Gaussian CKG generator of [PS], width one,
+shifted Metropolis acceptance, all three Pauli seeds at
+rate one. Write $\rho=e^{-D}/\tr e^{-D}$, $\psi=\sqrt\rho$
+in vector notation, $K=\sum_x K_x$ for the positive
+KMS parent, $g$ for its gap, and $\alpha$ for the
+ordinary relative entropy contraction exponent.
+Use the maximum metric. For a perturbation with specified
+Hermitian terms put $\|V\|_{\loc}=\sup_i\sum_{Z\ni i}\|V_Z\|$.
+
+Assume a common gap $g\ge g_0>0$ on the given family
+and the following preparation property. There are a
+bounded number of auxiliary qubits at each doubled
+site, a vector $\varphi$ on their joint space and a
+unitary $W$ such that
+\begin{equation}\label{W}
+   W\Omega=\psi\otimes\varphi,\qquad
+   \dist(W^{\pm1} O W^{\mp1},\mathcal B(A[l]))
+       \le C(1+|A|)^C e^{-c l^\nu}\|O\|
+                         \quad (\supp O\subseteq A).
+\end{equation}
+The vector $\Omega$ is a product of reference unit
+vectors at the enlarged sites and the locality
+constants are uniform with $0<\nu\le1$. The
+auxiliary space can be absent. In particular a
+uniform gap along a bounded twice differentiable
+interaction path from zero gives \eqref{W} without
+auxiliaries by [SF]. We impose no condition on
+commutators and no gap on a restriction.
+
+\begin{theorem}\label{main}
+There is a fixed finite range $R_*$ depending only
+on these uniform data, for which the following
+conditions are equivalent on the family.
+\begin{enumerate}
+\item The original ordinary MLSI coefficients are
+uniformly positive.
+\item The original complete MLSI coefficients are
+uniformly positive.
+\item For some $\eps>0$, all $D+V$ with
+$\diam Z\le R_*$ and $\|V\|_{\loc}\le\eps$ have
+recomputed CKG gaps bounded uniformly below.
+\item For some $\eps>0$ the thermal states under the
+same perturbations have exponential covariance decay
+for local tests. It suffices to test Hermitian
+contractions on balls of radius $R_*$, with bound
+$C e^{-c\dist(A,B)}$ for supports $A,B$.
+\end{enumerate}
+In the first two conditions there are no perturbations.
+In the forward direction the third and fourth conditions
+hold at every fixed range by [E].
+\end{theorem}
+
+\begin{theorem}\label{collapse}
+If uniform ordinary MLSI fails under the hypotheses,
+fix any $0<\delta<1/d$. For every sufficiently large
+integer $r$ some member has a change $V$ with
+\begin{equation}\label{quant}
+    \diam\supp V\le Cr,\qquad
+    \diam Z\le R_*,\qquad
+    \|V\|_{\loc}\le C\log^p(2+r)/r,\qquad
+                         g(D+V)\le r^{-\delta} .
+\end{equation}
+Here the support of $V$ means the union of its
+specified supports. In fact one can force a large
+correlation on the perturbed sample at a comparable
+distance scale, as made precise in the proof.
+\end{theorem}
+
+The exponent of the gap in this assertion is weaker
+than the one in [PS] for logarithmically growing
+perturbation range. The sample sizes in \eqref{quant}
+have no upper bound in terms of $r$.
+In particular neither assertion deduces rapid
+mixing from the unperturbed gap.
+
+\paragraph{Plan.}
+Sections~2--3 treat a local pressure calculation
+without assuming \eqref{W}. Section~4 uses
+\eqref{W} to detect local failures, including for
+arbitrary exterior Hamiltonians and baths.
+Section~5 uses the small free-energy cost of the shell
+in [SR] and iterates the resulting bound.
+
+\section{Preserving pressure to high order}\label{secpressure}
+
+Let $\ell=\log(2+r)$ with $r$ large.
+Throughout, an error denoted by $\err$ can be required
+to be at most any prescribed fixed inverse power of
+$r$, with higher initial powers allowed for sums,
+polynomial factors and roots. The exponent of the
+polynomial in $\ell$ in a bound may be enlarged a
+finite number of times. Write $\pr(H)=\log\tr e^{-H}$.
+Take
+\[
+      F=\sum_{i\in S}O_i,\qquad
+      O_i=O_i^\dagger,\quad\|O_i\|\le1,\qquad
+       \supp O_i\subseteq i[R],\quad \diam S\le C_* r,
+\]
+with $R$ fixed. Use the averaged observable generator
+$\cA_D$ of [Vd, Section 3] with density
+$2\sech(2\pi\,\cdot)*(\pi^{-1/2}e^{-(\cdot)^2})$
+on the modular rotation. For another Hamiltonian
+$H$ write $\cA_{H,J}$ for the corresponding sum
+over the centers $J$, recomputing the rows and
+drift at $H$. This preserves its own thermal
+expectation term by term. Let $\cT=e^{u\cA_D}$ with
+$u=C_1\ell$, where the constant can be increased
+according to the desired precision.
+
+\begin{lemma}[Local pressure expansion]\label{normal}
+Fix an integer $k\ge2$. There are Hermitian matrices
+$C_{j,i}$, $1\le j\le k$, supported on $i[\ell^{C}]$
+with $\|C_{j,i}\|\le\ell^C$, such that
+\begin{align}
+     C_{1,i}&=\cT O_i+O(\err),\nonumber\\
+  \|(C_{j,i}-\rho(C_{j,i})\one)\psi\|_2&\le\err,         \label{small}\\
+     H_*(t)&=D-\sum_{j=1}^k t^j\sum_{i\in S} C_{j,i},
+                                                               \nonumber\\
+    |\pr(H_*(t))-\pr(D-tF)|
+         &\le C r^d\ell^C |t|^{k+1}+\err
+                        \qquad (|t|\le r^{-1/2}).        \label{pressure}
+\end{align}
+The first error is in operator norm. Moreover, putting
+$c_j=\sum_{i\in S}\rho(C_{j,i})$, the Taylor polynomial
+of $\pr(D-tF)$ at zero of order $k$ has coefficients
+\begin{equation}\label{coeff}
+                    \pr(D)+\sum_{j=1}^k (c_j+O(\err))t^j .
+\end{equation}
+The construction needs a gap only at $D$.
+\end{lemma}
+
+The point of the last assertion is that Taylor
+coefficients other than the first can be retained
+without leaving a variance contribution of second
+order at every site. This matters for a sparse
+signal in a large volume.
+
+\subsection{Two locality facts used for the expansion}
+
+If $A_i$ is a Hermitian test of norm and supporting
+radius at most a fixed polynomial in $\ell$, then
+\begin{equation}\label{poisson}
+       G_i=\int_0^u e^{v\cA_D} A_i\,\dd v,\qquad
+                 -\cA_D G_i=A_i-\cT A_i .
+\end{equation}
+It admits a local replacement $\tilde G_i$ and a ball
+$J_i$ about $i$, both with radii at most a fixed
+polynomial in $\ell$, such that
+\begin{equation}\label{residual}
+     -\cA_{D,J_i}\tilde G_i=A_i-\cT A_i+O(\err).
+\end{equation}
+Indeed take the evolution restricted to a large ball
+of centers in the integral and localize the result
+on a larger ball by tracial twirling. The usual
+exponential locality for $\cA_D$ at time $O(\ell)$
+gives the needed errors, and the generator with
+these centers has norm at most $C|J_i|$. The constants
+for the radii can be increased before summing these
+errors. In \eqref{poisson}, a scalar part of the input
+causes no issue.
+
+The second fact concerns a polynomial path
+$H(t)=D+\sum_{n=1}^k t^n E_n$ where each $E_n$
+is a sum with one term per center in $S$, of
+norm and supporting radius at most a polynomial
+in $\ell$. For a fixed localized $\tilde G_i$ as
+above the expression
+\begin{equation}\label{field}
+                      \cA_{H(t),J_i}\tilde G_i
+\end{equation}
+has derivatives to every needed fixed order bounded
+by a polynomial in $\ell$ on $|t|\le r^{-1/2}$.
+Each Taylor coefficient is supported up to $\err$
+on $i[\ell^{C'}]$, and its local approximation
+can be taken by a fixed linear tracial localization.
+This is uniform for bounded polynomial norms and
+radii as specified above. The constants and exponents
+may depend on those specified bounds.
+
+Here are details. Choose $L_0$ a sufficiently large
+polynomial in $\ell$ containing all specified ranges
+and radii. The weighted incident norm with weight
+$|Z|\exp(\diam Z/L_0)$ is uniformly bounded for
+$H(t)$ because the extra terms cost at most
+$r^{-1/2}$ times a fixed power of $\ell$.
+The norm of \eqref{field} computed using an open
+ball of radius $l$ about $i$ differs from its full
+value by at most $C\ell^C e^{-cl/L_0}$ for
+$l\ge 4L_0$. Use the single-seed variation proof
+of [PS, Lemma 3] and Gaussian Plancherel on the
+two jump columns, comparing real-time evolution to
+the open ball before integrating the frequency.
+The drift uses the real-time kernel for the
+hyperbolic tangent as in [E, Appendix I]. Near
+its simple pole subtract the value at zero and
+use the real-time derivative of the input. Equivalently
+split at $e^{-cl/(2L_0)}$, using this derivative
+on the smaller interval and the unshifted comparison
+on the rest. The required derivative has polynomial
+bounds since the initial commutator on a single
+seed does, and the integrated gain column is
+bounded by Plancherel. All extra rotation times have
+exponential tails.
+
+In an open ball of radius $l$ the Hamiltonian and
+each required derivative have norm bounded by
+$C(1+l)^C\ell^C$. Duhamel on the real-time factors
+gives the same type of bound on all fixed derivatives
+of \eqref{field} there. Each derivative adds a fixed
+power of time under integrable weights, and at the
+drift pole the subtraction can be differentiated
+as well. To transfer these bounds to the full system,
+take differences between consecutive open radii.
+Their sup norms are exponentially small in $l/L_0$
+as just proved, and all derivatives have polynomial
+bounds. For a derivative of fixed order $j$ take
+a one-sided difference with step $e^{-c'l/L_0}$
+using $c'>0$ small enough compared to $c/(j+1)$.
+The error uses the next derivative. Begin beyond
+$l=C L_0\ell^2$, where the differences fit inside
+the parameter interval, choosing the side pointing
+inward. This gives summable tails of size $\err$
+even after the polynomial losses. Up to that radius
+one open evaluation already has polynomial bounds
+in $\ell$. This proves the second fact; the same
+argument applies independently to each polynomial
+path in a family with these bounds.
+
+
+\subsection{Successive pressure-preserving changes}
+
+\begin{proof}[Proof of Lemma~\ref{normal}]
+Start with $H=D-tF$ and work successively at
+degrees $j=1,\ldots,k$. At the start of stage $j$
+write
+\[
+               H=D-\sum_{n=1}^k t^n\sum_{i\in S} A_{n,i}.
+\]
+Use $A_i=A_{j,i}$ in \eqref{poisson}--\eqref{residual}.
+The resulting $\tilde G_i$ and $J_i$ are fixed for
+the duration of this stage. If one were to add
+the following velocity to the Hamiltonian,
+\begin{equation}\label{velocity}
+                 -t^j\sum_{i\in S}\cA_{H,J_i}\tilde G_i ,
+\end{equation}
+the pressure derivative would be zero by stationarity
+of every center at the current $H$.
+
+We implement only its Taylor coefficients through
+order $k$. For $0\le z\le1$ let
+$H_z(t)=D-\sum_n t^n\sum_i A_{n,i}(z)$, initialized
+at the input polynomial. Keep $n<j$ fixed and set
+\begin{equation}\label{ode}
+  \frac{\dd A_{n,i}}{\dd z}=
+     E_{i[L_n]}
+        [t^{n-j}]\, \cA_{H_z(t),J_i}\tilde G_i ,
+                           \qquad j\le n\le k .
+\end{equation}
+Here $[t^a]$ is the Taylor coefficient at zero and
+$E_B$ is tracial localization to $B$.
+The right side uses only the already determined
+degrees $\le n-j<n$. Thus this is successive
+integration of known continuous functions.
+Apply the second locality fact at each degree
+to choose a fixed polynomial radius $L_n$ in
+$\ell$ and obtain the next polynomial norm bound.
+For this use one can set the undetermined higher
+degrees to zero. The localization errors in all
+coefficients are at most $\err$. The finite number
+of steps is fixed independently of $r$.
+The degree $j$ output is $\cT A_i+O(\err)$
+by \eqref{residual}. At the end of the construction
+each degree has undergone exactly such a final
+replacement and is unchanged thereafter. The
+ordinary variance gap of $\cA_D$ gives
+\[
+             \|(\cT A_i-\rho(A_i)\one)\psi\|_2
+                          \le C e^{-c g_0 u}\|A_i\|
+\]
+by [Vd, Section 3]. The choice of $u$ gives
+\eqref{small} since the norm loss is only
+polylogarithmic. The powers in the locality
+bounds are independent of the constant multiplying
+$\ell$ in $u$, by taking the localization radii
+large enough.
+
+Taylor's theorem for \eqref{field} on the resulting
+polynomial path shows that its Hamiltonian velocity
+differs from \eqref{velocity} in total operator norm
+by at most
+\[
+                 C r^d \ell^C |t|^{k+1}+\err .
+\]
+We used the second locality fact for the full
+polynomial after all its degrees had been constructed.
+Taking expectation at the current $H_z(t)$ and
+integrating over $z$ proves \eqref{pressure} over
+all stages. At every order through $k$ the error
+in the velocity coefficient is at most $\err$ in
+total norm. The corresponding pressure coefficients
+also have error at most $\err$. Indeed a fixed
+derivative of a finite Gibbs expectation at zero
+costs only a fixed polynomial in the total norms of
+the coefficients, by the ordered Duhamel expansion,
+Schatten H\"older and the quotient rule. No moment
+of the ambient Hamiltonian is required. To be
+explicit, for $s_j\ge0,\ \sum_j s_j=1$,
+\[
+ \big|\tr\rho^{s_1}B_1\cdots\rho^{s_a}B_a\big|
+                               \le\prod_j\|B_j\|.
+\]
+Thus those derivatives cost at most fixed powers
+of $r$ and can be absorbed in the prior precision.
+
+Finally compute the coefficients of $\pr(H_*(t))$
+using its centered entries. In every ordered trace
+with at least one such entry the same H\"older
+bound can be improved to negligible size. Rotate
+cyclically to a largest heat interval
+$s_j\ge1/k$. For a centered entry $B$ next to that
+interval, interpolation gives
+\[
+       \|\rho^{1/(2k)} B\|_{2k}
+          \le \|B\|^{1-1/k}\|\sqrt\rho B\|_2^{1/k}.
+\]
+The entries are Hermitian. One factor is negligible
+by \eqref{small}, and all other factors and sums
+cost at most polynomial powers. The same argument
+works for an interval preceding the first operator
+after cyclically joining the end intervals of the
+Duhamel expression. The scalar parts give exactly
+$\sum_j c_j t^j$ in the logarithm. This proves
+\eqref{coeff}.
+\end{proof}
+
+\section{The input needed along ordinary fields}
+
+This section controls a Taylor remainder, not the
+coefficients of the preceding construction. We
+only need the ability to bound correlations under
+ordinary perturbations of a fixed range. Fix
+$0<\delta<1/d$. Let $t_0=\ell^{p_0}/r$
+for a fixed $p_0$ to be chosen in Section~5.
+Take $S$ as in Section~2 and allow variations
+$-\sum_{i\in S} t_i O_i$ with $|t_i|\le 2t_0$.
+
+\begin{lemma}\label{remainder}
+Assume that for all such variations, all pairs
+of tests $O_i,O_j$ separated in their centers
+by more than $r^\delta$ have ordinary covariance
+of modulus at most $e^{-r^{\delta'}}$, for a
+fixed $\delta'>0$. It suffices to assume this
+for the probes under consideration. For sufficiently
+large fixed $k$, depending on the required precision
+and on $\delta,d$,
+\begin{equation}\label{expansion}
+             \pr(D-t_0 F)-\pr(D)
+                         =\sum_{j=1}^k c_j t_0^j+\err .
+\end{equation}
+The same assertion holds with the covariance
+hypothesis made directly on Kubo covariances.
+\end{lemma}
+
+\begin{proof}
+The mixed Hessian of the log partition function
+is the Kubo covariance, the centered integral of
+$\tr \rho_H^s O_i \rho_H^{1-s}O_j$ over $0\le s\le1$.
+First reduce ordinary covariance to this quantity.
+For disjoint fixed supports the two agree to error
+$C e^{-c\dist(i,j)}$ under the common finite-range
+bounds. Indeed in the eigenbasis of $\rho_H$,
+for two levels $a,b$ and $x=\log(a/b)$,
+\[
+        \frac{a+b}{2}-\frac{a-b}{x}
+       =(a-b)\left(\tfrac12\coth(x/2)-\frac1x\right),
+       \qquad
+       \tfrac12\coth(x/2)-\frac1x
+          =2\int_0^\infty \frac{\sin(vx)}{e^{2\pi v}-1}\dd v .
+\]
+The latter identity follows by expanding the denominator
+as a geometric series and using the partial fraction
+expansion of $\coth$. Values at zero are continuous limits.
+The factor $a-b$ makes the difference an integral
+of expectations of commutators of the first
+test, rotated at the two real times $\pm v$,
+with the second. The ordinary product equals its
+symmetrization here. For small times the commutator
+has norm bounded by $C |v|e^{C |v|-c\dist(i,j)}$
+by real-time locality, integrating the derivative
+of the first test whose initial commutator is local.
+Use this until a small multiple of the separation,
+then the trivial bound. This proves the reduction
+with a smaller $\delta'>0$ if necessary.
+
+The mixed derivatives of $\pr(D-\sum_i t_i O_i)$
+of every fixed order are bounded by constants
+depending only on the order, by Duhamel and the
+trace inequality in the previous proof. In a
+mixed derivative of order $k+1$ at a point on
+the segment $[0,t_0]$, choose any pair of its
+anchors farther than $r^\delta$ apart. The
+derivative is a derivative of order $k-1$ of
+their Kubo covariance. Approximate it by successive
+forward differences of step $r^{-A}$, allowing
+repeated coordinates. Uniform boundedness of the
+next derivative makes the error $O_k(r^{-A})$,
+and the differences themselves cost at most
+$2^{k-1}r^{(k-1)A} e^{-r^{\delta'}}$. Thus all
+these terms are negligible even after summation.
+
+In the remaining tuples all indices lie within
+$r^\delta$ of the first, so the absolute derivative
+of order $k+1$ along the segment is at most
+$C_k r^{d+d\delta k}+\err$. The remainder after
+multiplication by $t_0^{k+1}$ is bounded by
+\[
+             C_k \ell^{p_0(k+1)} r^{d-1-(1-d\delta)k}
+                        +\err .
+\]
+Since $1-d\delta>0$, choose $k$ sufficiently large.
+Use \eqref{coeff} at that order.
+\end{proof}
+
+
+For the gap version take $0<\delta_0<\delta<1/d$.
+If throughout the box of fields the gaps are
+$\ge r^{-\delta_0}$, the required covariance bound
+holds with some $0<\delta'<\delta-\delta_0$.
+For example, the KMS covariance of two fixed tests
+is bounded by
+\[
+                  C e^{-g(H)u}+C e^{C u-c\dist(i,j)}
+\]
+for every $u>0$, by evolving the second test,
+moving the individual reversible terms to the
+farther test in the integral up to time $u$,
+and summing their localization bounds as in
+[E, Appendix I]. The passage to ordinary covariance
+costs an exponentially small error in the distance,
+also by that appendix. Take $u$ a sufficiently small
+multiple of the distance. All local bounds of the
+Hamiltonian are uniform here.
+
+Combining the two lemmas and the Gibbs variational
+principle, under the correlation hypothesis we get,
+for every physical state $\xi$,
+\begin{equation}\label{variational}
+  \sum_{i\in S}\tr(\xi-\rho) C_{1,i}
+       \le t_0^{-1}\DD(\xi\Vert\rho)
+              -\sum_{j=2}^k t_0^{j-1}
+                         \sum_{i\in S}\tr(\xi-\rho) C_{j,i}
+                  +\err .
+\end{equation}
+For this implication choose $k$ large enough also
+to absorb $r^d\ell^C t_0^k$ in the remainder.
+The power of $\ell$ may depend on $k$, which has
+already been fixed when $r$ tends to infinity.
+
+\section{Detection at a fixed radius}
+
+Use the original setting of [SR], now with
+\eqref{W}. Let $\diam I\le a_*r$ and let $\nu$ be
+the Gibbs state of an arbitrary change off $I[r]$,
+including any finite bath. Define
+\[
+   Y=\sqrt\nu,\qquad X=W^\dagger(Y\otimes\varphi),
+     \qquad n_j=\langle X,p_j X\rangle,\quad
+     n(S)=\sum_{j\in S}n_j .
+\]
+Here $W$ acts trivially on both bath legs, and $p_j$
+means failure of the product vacuum on the entire
+enlarged site. Denote $L_x=W^\dagger(K_x\otimes\one)W$.
+As in [SR], $\langle X,L_x X\rangle$ is negligible
+throughout $I[3r/4]$. Put
+\[
+     m_i=\sum_j(1+\dist(i,j))^{-a} n_j,\qquad a>d+3 .
+\]
+In the following proof we can and will truncate this
+sum at a radius $H=\lceil\ell^{C_2}\rceil$ for a
+sufficiently large fixed $C_2$. We only use it to
+bound terms having stretched exponential tails or
+supported in fixed balls. For these estimates, deleting
+the tails \emph{before} weakening their decay to
+$(1+\dist)^{-a}$ costs $\err$.
+
+\begin{lemma}\label{detection}
+For each $\epsilon>0$ there are fixed $R,C_\epsilon$
+such that for all large $r$ and all $i\in I[r/2]$,
+\begin{equation}\label{local}
+             n_i\le \epsilon m_i+
+                 C_\epsilon\|(\nu-\rho)_{i[R]}\|_1+\err .
+\end{equation}
+This is an estimate for the physical sample marginal
+of $\nu$ and includes the truncated version of $m_i$.
+\end{lemma}
+
+\subsection{A relative trace estimate}
+
+For a Hermitian contraction $T$ on the enlarged
+product coordinates in $i[b]$, $1\le b\le r/40$,
+the following strengthening of [SR, Lemma 2] is useful:
+\begin{equation}\label{linear}
+ \big|\langle X,T X\rangle-\langle\Omega,T\Omega\rangle\big|
+      \le C(1+b)^C\sum_{\dist(i,j)\le b+H}
+                           (1+\dist(i,j))^{-a}n_j+\err .
+\end{equation}
+Here and below, a bound for a contraction scales with
+its norm. The same conclusion holds for a doubled
+data test on $Y$ compared to $\psi$.
+To see this, first compress
+$WTW^\dagger$ in $\varphi$ to obtain a doubled data
+test. For a data test start directly with that test.
+Apply a real-time filter at the parent $K$ with
+integral one, Fourier support in $(-g_0/2,g_0/2)$
+and absolute tail $C e^{-c\sqrt{|v|}}$, as in [SR].
+This leaves the expectation on $Y$ unchanged up
+to $\err$. Indeed use centers $i[r/5]$ for times
+$|v|\le c_1 r$ by real-time localization and the
+small energy on these centers. The omitted tail
+of the filter is negligible. On the reference the
+filtered test minus its reference expectation
+annihilates $\psi$. Tensor with the auxiliary
+identity and conjugate back by $W^\dagger$.
+The resulting Hermitian test kills $\Omega$ exactly,
+and outside $i[b+l]$ has approximation error
+$C(1+b)^C e^{-c l^{\nu'}}$ for some $\nu'>0$,
+by successive approximations and real-time propagation.
+In particular both uses of the auxiliary state have
+only been compressions against a fixed unit vector.
+
+Compress the approximants by the projection onto
+at least one failure on their support and take
+successive differences. The error increases by
+at most a fixed factor since the test kills
+$\Omega$. Each term is bounded in both signs by
+its norm times the sum of $p_j$ in its support.
+Summing the tails gives \eqref{linear}, using
+$(1+b+l)^a\le(1+b)^a(1+l)^a$. Truncate the tails
+at $l=H$ before making this polynomial estimate.
+The estimate also applies to a test localized
+around $i$ with stretched exponential tails by
+expanding the input first. Enlarge $H$ by a fixed
+factor or its exponent for repeated truncations.
+
+\subsection{Conditioning and a small patch}
+
+\begin{proof}[Proof of Lemma~\ref{detection}]
+We track the small remainder relative to $m_i$.
+Take a large fixed $b$, independent of $r$, and
+write
+\[
+    P=\one-\prod_{j\in i[b]}(\one-p_j),\qquad
+    t=\|PX\|^2,\qquad Y_1=WPX .
+\]
+Thus $n_i\le t\le (1+b)^a m_i$.
+The analogues of the small errors in the
+conditioning proof of [SR] are as follows:
+\begin{equation}\label{post}
+      \sum_{x\in i[b/2]}
+         \langle Y_1,(K_x\otimes\one)Y_1\rangle
+              \le C e^{-c b^{\nu'}}m_i+\err .
+\end{equation}
+In fact $L_x$ has the compressed expansion of
+[Vd, equation labeled \texttt{ann}]. Up to radius
+$b/3$ the terms commute with $P$. Larger terms
+are bounded in both signs by
+$B_x=C\sum_{l>b/3}e^{-c l^{\nu'}}\sum_{j\in x[l]}p_j$,
+which commutes with $P$. Adding $B_x$ to the smaller
+radius sum gives a positive operator commuting with
+$P$; hence $P L_x P\le L_x+2B_x$.
+Sum and truncate as above. This proves \eqref{post}.
+The exponent $\nu'$ may decrease at finitely many steps.
+
+Let $O$ be any physical Hermitian contraction on
+$i[b/16]$, and write $O^0=O-\rho(O)\one$,
+$B=e^{u_b\cA_D}O^0$, $u_b=C_3\log b$.
+The choice of $C_3$ allows any required inverse
+power of $b$ in $\|B\psi\|$. As in [Vd], local
+stationarity of the row marginal and propagation
+give
+\[
+    |\langle Y_1,L_{B-O^0}Y_1\rangle|
+               \le C e^{-c b^{\nu'}} m_i+\err .
+\]
+Here $L$ with an operator subscript denotes physical
+left multiplication, extended by identities. To
+check the scaling, the current estimate in [Vd]
+has the factor $\sqrt{t}$ times the square root
+of the energy in \eqref{post}. The propagation
+error for the restriction to $i[b/2]$ has the
+factor $t$. This proves the displayed bound
+after absorbing powers of $b$. On the original
+$Y$ the same expectation difference is $\err$
+by using instead the available distance of order
+$r$ to the exterior change.
+
+In product coordinates let $T=W^\dagger L_B W$.
+The auxiliary vector does not appear in this
+definition. We have $\|T\Omega\|\le b^{-M}$
+for any prescribed $M$ by choosing $C_3$ suitably.
+The operator has supported approximants on
+$i[b/2+l]$ of error at most
+$C(1+b)^C e^{-c(b+l)^{\nu'}}$ for $l\ge0$
+by locality, since $u_b$ is logarithmic in $b$.
+Therefore
+\[
+     \|T-PTP\|\le C b^{-M},\qquad
+               \langle\Omega,(T-PTP)\Omega\rangle=0 .
+\]
+The norm estimate follows by using the approximant
+supported within $i[b]$ on the local vacuum.
+The displayed test itself has a localized expansion
+with first norm $C b^{-M}$ on $i[b]$ and a stretched
+exponential tail beyond it. Apply \eqref{linear} to
+this expansion. For every fixed $D_1$, taking $M$
+large enough, we obtain
+\[
+       |\langle X,(T-PTP)X\rangle|
+                               \le b^{-D_1}m_i+\err .
+\]
+For the tails of the expansion one truncates at a
+polylogarithmic radius and uses the ordinary norm
+for the discarded error. The logarithmic time cost
+in the approximation bounds can be absorbed by
+increasing $b$ after choosing $M$.
+
+Combining the comparisons, for $R\le b/16$ let
+$d_i=\|(\nu-\rho)_{i[R]}\|_1$. The unnormalized
+physical marginal of $Y_1$ on $i[R]$ has discrepancy
+from $t\rho_{i[R]}$ at most
+\begin{equation}\label{physical}
+                        d_i+b^{-D_1}m_i+\err ,
+\end{equation}
+with an increase of the prior power if needed.
+This estimate is uniform over the initial tests.
+It also holds for the smaller support selected below.
+
+For the passage to the doubled vector we use the
+compressed failure test
+\[
+          \Qh_i=\langle\varphi|W p_i W^\dagger
+                                             |\varphi\rangle .
+\]
+It kills $\psi$, is localized at $i$, and has
+$\langle Y,\Qh_iY\rangle=n_i$. Its conjugate
+$T'=W^\dagger(\Qh_i\otimes\one)W$ is positive and
+kills $\Omega$. Its compressed expansion through
+radius $b$ is unchanged by compression by $P$.
+The larger terms give a total cost
+$C e^{-c b^{\nu'}}m_i+\err$ as in \eqref{post}.
+Consequently
+\begin{equation}\label{aux}
+                  n_i\le \langle Y_1,\Qh_i Y_1\rangle
+                         +C e^{-c b^{\nu'}}m_i+\err .
+\end{equation}
+The test on the right acts only on data. This avoids
+any assumption that conditioning preserves the
+auxiliary vector.
+
+Take $D_1$ much larger than $4a+20$ and choose
+$l=\lceil C_4(\log b)^{1/\nu'}\rceil$, $R=3l$.
+If $t\le b^{-D_1}m_i+\err$ then the conclusion is
+immediate. Otherwise \eqref{post}, divided by $t$,
+is at most $e^{-c' b^{\nu'}}$ by using a higher
+power of $r^{-1}$ for the error in that estimate
+than in the threshold for $t$. This is smaller
+than $e^{-C(1+l)^{2d}}$ since $b$ can be chosen
+sufficiently large. Apply [E, Appendix K] on
+$i[3l]$ to the normalized amplitude $Y_1/\sqrt t$.
+The bath and the auxiliary space are idle for
+these rows and can be padded with extra labels
+to square matrix dimensions. The test gives
+agreement with a canonical vector changed outside
+that ball on the physical and retained copy sites
+to trace error $2e^{-k_0}$ where
+$k_0=\lceil(6l+1)^d\rceil$.
+The full-buffer estimate [E, Appendix J] on
+both canonical vectors, square-root continuity
+and \eqref{physical} now give
+\[
+   n_i\le C\sqrt{t(d_i+b^{-D_1}m_i+\err)}
+                       +t b^{-D_1}+C e^{-c b^{\nu'}}m_i+\err .
+\]
+Here use \eqref{aux} and truncate $\Qh_i$ on
+$i[l]$ with error $b^{-D_1}$, taking $C_4$ large
+and then increasing $b$. The window error
+$C(1+l)^C e^{-cl}$ has the same required precision.
+Since $t\le(1+b)^a m_i$, the terms not involving
+$d_i$ are arbitrarily small multiples of $m_i$
+up to $\err$. Apply the arithmetic-geometric mean
+inequality to the remaining square root and fix
+$b$ to prove \eqref{local}.
+\end{proof}
+
+
+\section{Iteration and the size of the nearby gap}
+
+For completeness the shell comparison of [SR, Section 3]
+holds unchanged with \eqref{W}. For $r/10\le v\le r/2$
+and $h=\lceil\ell^{p_1}\rceil$ with $p_1$ a sufficiently
+large fixed number, there is a physical state $\xi$ on
+the original sample with
+\begin{align}
+       \|\xi_{I[v-C h]}-\nu_{I[v-C h]}\|_1&\le\err ,
+                                                    \nonumber\\
+           \DD(\xi\Vert\rho)&\le C\ell^{p_2} n(S_v)+\err ,
+        \qquad S_v=\{j:|\dist(j,I)-v|\le C h\}.       \label{exchange}
+\end{align}
+Here $p_2$ is fixed by the preparation and microscopic
+bounds. To check the extension, start both systems
+with their own copy of $\varphi$, reset the enlarged
+sites in the separating shell to their product vacua,
+and exchange the two enlarged interiors in product
+coordinates. The trace comparison at each reset
+uses the dephasing argument preceding \eqref{linear},
+compressed on data first, or \eqref{linear} itself
+with a polylogarithmic fixed power for the radius.
+Earlier product-coordinate resets fix the local
+vacuum and are contractions. The physical entropy
+bound uses only the data copies as the conditioning
+systems in [SR, equation labeled \texttt{sandwich}].
+The enlarged bare swap still exchanges the physical
+spins away from its seam. The two preparations
+commute with the full enlarged swap, so the norm
+localization at the seam is unchanged. Auxiliary
+sites are discarded for the energy and entropy.
+Their per-site dimension is fixed. All radii in
+these estimates can be enlarged by fixed powers
+of $\ell$ at the start. Thus \eqref{exchange}
+uses only the stated preparation. In particular,
+the size of the shell exponent is independent
+of the Taylor order in Section~2.
+
+Fix $a_*$ from the one-radius theorem of [E].
+Take $\epsilon$ in Lemma~\ref{detection} so small that
+$\epsilon\sup_i\sum_j(1+\dist(i,j))^{-a}\le1/8$.
+Fix the resulting $R$ and let $R_*\ge2R+2$.
+Choose $p_0>p_2+p_1+5$ in the definition of $t_0$.
+Choose $r/8\le s\le r/3$ and put $S=I[s]$,
+$a_r=\lfloor r/\ell^2\rfloor$. For each $i\in S$
+choose a physical Hermitian contraction $O_i$
+on $i[R]$ with
+$\tr(\nu-\rho)O_i=d_i=\|(\nu-\rho)_{i[R]}\|_1$.
+Choose $v$ between $s+a_r/3$ and $s+2a_r/3$
+so that
+\[
+                  n(S_v)\le C h\, n(I[s+a_r])/a_r
+\]
+by averaging. This leaves all supports from
+the pressure construction inside the retained
+interior of \eqref{exchange} for large $r$.
+
+Suppose the hypothesis of Lemma~\ref{remainder}
+holds for these fields. Take the state $\xi$ of
+\eqref{exchange} in \eqref{variational}. At degree
+one the left side agrees with $\sum_{i\in S} d_i$
+up to $\err$. Indeed $C_{1,i}$ is the evolved
+$O_i$ to this precision. The changed Gibbs state
+has the same expectation on the original and
+evolved test up to $\err$, by local stationarity
+through the clean buffer [SR, Section 2].
+For all degrees $j\ge2$, \eqref{linear} on data
+gives
+\[
+     \sum_{i\in S}|\tr(\xi-\rho) C_{j,i}|
+                  \le C\ell^{C_k} n(I[s+a_r])+\err .
+\]
+The radii and norms cost only a power of $\ell$
+at fixed $k$, and all tails can be truncated well
+before the edge of the retained interior.
+We conclude that
+\[
+      \sum_{i\in S}d_i
+        \le C\left(\frac{\ell^{p_2} h}{a_r t_0}
+                       +t_0\ell^{C_k}\right)n(I[s+a_r])+\err .
+\]
+The first coefficient tends to zero by the choice
+of $p_0$, and the second tends to zero for any
+fixed $C_k$. Thus summing \eqref{local} gives
+\[
+             n(I[s])\le\tfrac12 n(I[s+a_r])+\err .
+\]
+Iterate for at least $c\ell^2$ steps and use the
+polynomial bound on the last count. This gives
+negligible count in $I[r/8]$. Project onto the
+product vacuum there and use locality of $W$
+to get $\|\nu_I-\rho_I\|_1\le\err$.
+This is the one-radius test with arbitrary bath.
+
+If a family satisfies the fourth condition of
+Theorem~\ref{main}, then all the field boxes above
+are allowed for sufficiently large $r$ by the
+fixed range and vanishing incident strengths.
+There is a common successful radius, hence uniform
+complete MLSI by [E]. The forward implications and
+the gap-to-covariance implication follow from [E].
+This proves Theorem~\ref{main}.
+
+For Theorem~\ref{collapse}, denote the desired
+exponent in \eqref{quant} by $\delta_0$, and choose
+$\delta_0<\delta<1/d$ and
+$0<\delta'<\delta-\delta_0$. Failure of uniform
+MLSI means that for every sufficiently large $r$
+some sample fails the one-radius test. On that
+sample, for at least one choice of fields along
+the iteration the assumption of Lemma~\ref{remainder}
+must fail. Thus there is a perturbation
+$V=-\sum_{i\in S}t_i O_i$, $|t_i|\le 2t_0$,
+and a pair at center distance $>r^\delta$ with
+covariance modulus greater than $e^{-r^{\delta'}}$.
+The gap comparison following Lemma~\ref{remainder}
+implies $g(D+V)<r^{-\delta_0}$. The perturbation
+has fixed range at most $2R$, total supporting
+diameter $O(r)$ and incident norm at most
+$2(2R+1)^d t_0$. This proves \eqref{quant}.
+\hfill$\square$
+
+\paragraph{What the hypothesis provides.}
+A single gapped endpoint supplies the finite-order
+pressure construction. The use of a preparation
+is confined to the detection and exchange estimates
+and the control of higher terms by the local
+failure count. Stability is used only for Taylor
+remainders along real perturbations at one fixed
+range. A family with a gap just at its endpoints
+is not assumed to have either extra property.
+
+\paragraph{Inputs and status.}
+[E] is the earlier proof edition
+\path{gibbs-two-tables-proofs.tex} in the equivalences
+directory. [PS], [SR], [Vd] and [SF] are
+\path{pressure-stability.tex}, \path{shell-reset.tex},
+\path{vacuum-density.tex} and \path{size-flow.tex}.
+This is an analytical draft for independent verification.
+\end{document}

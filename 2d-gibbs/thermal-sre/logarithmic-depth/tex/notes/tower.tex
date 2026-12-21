@@ -1,0 +1,239 @@
+\section{Keeping the encodings during the test}\label{sec:tower}
+Order all selected changes in the short construction
+by increasing length and the prescribed colors within
+a length. The bounded number of colors in the
+underlying factorization is fixed here. For a prefix
+ending at layer $j$, denote by $\mathcal U_j$ the
+product
+\begin{equation}\label{eq:frames}
+                   \mathcal U_j=U_1 U_2\cdots U_j ,
+\end{equation}
+where $U_i$ is the product of the unitaries
+\eqref{eq:U} in layer $i$. Thus the most recent
+unitary acts \emph{first} in this encoding.
+Each acts only on its data and its own flag.
+A fresh block ancilla used inside $B$ is
+separate from all these flag registers.
+The equations in this section concern the
+logical data and flags, before any extra
+basis copies for local controls.
+
+Let $P_I^{(j)}$ be the physical kernel projection
+with just the indicated constraints after the
+prefix. Let $\mathcal F$ be a subset of the
+flag positions through this prefix. Write
+$Z_{\mathcal F}$ for the product of their
+zero-word projections, and let
+\begin{equation}\label{eq:target}
+    \mathcal P^{(j)}(I,\mathcal F)
+         =\mathcal U_j(P_I^{(j)}\otimes Z_{\mathcal F})
+                                      \mathcal U_j^\dagg .
+\end{equation}
+Call the sublist allowed when for every
+retained physical constraint $i\in I$ it
+contains in $\mathcal F$ all selected flag
+positions of length $u$ within distance
+$C_1 u$ of $i$. The fixed $C_1$ can include
+$R_b/t_0$ and all support margins. It suffices
+that through a layer at $u$ this neighborhood
+contains every gate of that layer, including
+the support of its full block unitary, meeting
+the earlier physical row. This is possible
+by the row support bound. No condition in
+the reverse direction is needed. We can
+retain a flag without any physical constraint
+near it.
+
+\subsection{The encoded induction}
+We construct a contraction of scale one
+fixing~\eqref{eq:target} for every allowed
+sublist. The full test near $\Lambda$ takes
+all the short flags of a sufficiently large
+chart. Indices and flags outside the required
+cones are spectators. One can first restrict
+the physical circuit used for the sublist
+to the old and new gates in a padded chart.
+The formula for each row is unchanged because
+the complete ordered cone is inside the
+chart. In this restriction the joint gap
+estimates apply to that subset of the
+original gates. The chart needs only an
+$O_b(t_*)$ margin for the short cones
+and their local implementations.
+
+At a new layer use the frame before conjugation
+by $\mathcal U_{j-1}$. The old constraints
+in that frame are the physical ones and
+independent zero conditions on earlier flags
+in $\mathcal F$. Use only new sites $a$
+belonging to $\mathcal F$ to form $V$.
+An excluded new site does not act on a
+retained old physical row, by the sublist
+rule. Thus its $R_a$ and $U_a$ have no
+effect on the newly specified projection
+in this frame. Formula~\eqref{eq:target}
+for the new layer is exactly the conjugate
+of $\widetilde\Pi$ of Theorem~\ref{thm:parallel}
+by $\mathcal U_{j-1}$. Notice that this
+change of frame uses the \emph{complete}
+earlier encoding, including flags on which
+a particular old sublist places no condition.
+
+The operation $D_\sigma$ of~\eqref{eq:M}
+acts on new flags and commutes with the
+change of frame. The transformed old tests
+are the already constructed tests for the
+earlier allowed sublist with the selected
+omissions. Each active local $B$ is now
+conjugated by $\mathcal U_{j-1}$. These
+conjugations are part of the local operations
+on the selected correction patches. There is
+no full change of frame before each smaller
+test. We apply the overall encoding
+\eqref{eq:frames} and its adjoint only at the
+outer boundary of one invocation.
+
+Here is the support and omission convention
+used to implement this induction. Every
+$U_a$ at length $u$ has its data and its
+own flag in a radius $C_2 u$. Storage
+and the paths used for its computation
+are included in a fixed enlargement.
+Gates of a common color can be separated
+as required by bounded coloring, or their
+independent computations serialized among
+a bounded number of subcolors. The latter
+does not alter the logical formula for a
+disjoint layer.
+
+When conjugating a product of active $B_a$,
+keep the union of the earlier cones of
+their supports under~\eqref{eq:frames}.
+A factor can be retained on a padded
+cone as long as all its earlier predecessors
+that can be needed are kept. More explicitly,
+process the successive layers of the
+conjugation in order starting at $j-1$.
+Retain every gate whose declared support
+meets the current subset of the chart, then
+enlarge by all such supports. A deterministic
+larger subset at any step gives the same
+operator identity by cancellation. One can
+therefore use full balls around each selected
+center with radii growing by a constant
+times the length of the processed layer.
+The sum of those lengths is $O(t)$ even
+including the previous colors at the
+same length. The union of the resulting
+neighborhoods has a circuit of duration $O(t)$
+using one restricted passage in each direction.
+Overlapping cones use the earlier unitaries
+once on their union. Assuming a separate
+nonoverlapping conjugation at each selected
+center would be unnecessarily restrictive.
+All the data, persistent flag words and
+shared computational area touched by this
+procedure are within distance $C_3 t$ of
+a selected center. Separate tracks for
+redundant status copies can extend further.
+Their lengths are chosen after the exclusion
+radii, as explained below. They do not occupy
+data or shared computation tracks.
+
+Use nested dyadic tiles of side $t$ for
+the masks, independently of the anchor
+boxes of the inverse products. For each
+new patch in choice 1 or 2 omit all earlier
+flag positions on tiles at distance at most
+$C_4 t$ from its center. Omit all physical
+indices on tiles at distance at most $C_5 t$.
+Use an extra whole tile if necessary to
+cover a boundary and choose $C_5>C_4+C_1+10$.
+Take $C_4$ large enough for disjointness
+of the selected correction work from
+the active earlier operations. Indeed those
+operations are confined to a union of
+$C_3 u$ neighborhoods of their active flag
+centers at $u\le t$, and fixed neighborhoods
+of their active physical indices. The
+constant $C_3$ was determined from the
+one-pass cone of the $U$'s before choosing
+$C_4$. Signals on separate tracks are
+addressed in Section~\ref{sec:time}.
+The surviving sublist is allowed since
+any removed earlier flag near a physical
+index also removes that index. This rule
+specifies $N_i$ for both kinds of indices.
+It starts with the inherited sublist, so
+it is valid under further nested omissions.
+
+In one layer the number of new patches
+per neighborhood is bounded and at most
+$C_b(1+t)^2$ old indices can be omitted
+per such patch. For the earlier flags
+this follows by summing the spatial
+densities $O(u^{-2})$ and allowing a
+boundary count at each length. Thus the
+constants $d,h$ in Theorem~\ref{thm:parallel}
+are bounded by $C_b,C_b(1+t)^2$ respectively.
+The frame convention also explains the
+disjoint implementation required there.
+On a fixed pattern the old circuit operates
+only away from the enlarged correction
+regions. Replacing its contraction by its
+kernel projection for the norm bound gives
+the old physical projector and flag zero
+tests after undoing the frame. These commute
+with the $B_a$ on the selected regions.
+
+\subsection{Rate of contraction}
+At the first color at each length use $k=2$
+in~\eqref{eq:M}, and use $k=1$ in other
+colors. Include a doubling with an empty
+layer if necessary. The rule gives a
+contraction of scale one and a uniform bound
+$\gamma_t$ on the norm away from
+\eqref{eq:target}, with
+\begin{equation}\label{eq:rate}
+          \gamma_t\le\gamma_{t/2}^2
+                       + C_b(1+t)^2 e^{-c' t}.
+\end{equation}
+Each earlier flag test is an independent
+projection before the earlier change of frame,
+so the gap needed in this calculation is at
+least $\min(\Delta,1)$. Equation~\eqref{eq:rate}
+holds for any allowed sublist and a reference
+on untouched registers.
+
+The physical fixed part has a constant-cost
+sweep for arbitrary active indices as in
+Lemma 7 of~\cite{near} specialized to the
+fixed auxiliary list. Use sufficiently many
+fixed repetitions to start the induction.
+The incidence constants involving $R_b$ can
+be taken at most $e^{C b}$, and $t_0$ has
+order $b\log b$. The gate support estimates
+in the dyadic collection use fixed constants
+independent of this lower cutoff after it
+is large enough. Thus for large fixed $b$
+the last term in~\eqref{eq:rate} is at
+most $\tfrac14 e^{-a' t}$ at a suitably
+small fixed $a'>0$. Induction gives
+$\gamma_t\le\tfrac12 e^{-a' t}$.
+The square consumes only the other quarter.
+The conditional actions have the same
+preassigned duration on every choice,
+including the empty active sublist.
+
+For the final short test, use all the
+flags on the short chart. Encode the
+blank flags by $\mathcal U_{\rm all}$,
+apply the extended test, undo the encoding
+and select the blank flags. By~\eqref{eq:target}
+this is a scale-one contraction obeying
+\eqref{eq:goal}. The two boundary passes
+each have duration $O(\sum_{u\le t_*}u)
+=O(t_*)$ before the timing of the extended
+test is included. The purpose of the
+remaining sections is to prove that the
+extended test also fits this bound.

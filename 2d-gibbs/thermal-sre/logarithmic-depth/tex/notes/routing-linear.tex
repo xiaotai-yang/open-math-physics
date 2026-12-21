@@ -1,0 +1,482 @@
+\section{A common sequence of long operations}\label{sec:common}
+This section verifies that the simultaneous
+choices used above have an implementation
+by ordinary elementary layers. We give the
+details because bounding the longest selected
+word separately for each classical assignment
+would not prove a bound for a coherent circuit.
+
+\begin{lemma}[Shared operations]\label{lem:hardware}
+At length $t$, a correction calculation and
+its conjugations as in Section~\ref{sec:tower}
+can be implemented with the following resources:
+\begin{enumerate}
+\item $O_b(t)$ regular steps of the common
+nearest-neighbor operations described below,
+\item $O_b(t^{1-\eta})$ additional elementary
+layers at $D(t)^{O(1)}$ preassigned boundaries,
+for some fixed $\eta>0$,
+\item the protected registers and sparse tracks
+of Section~\ref{sec:time}, and a fixed density
+of shared temporary registers in the indicated
+spatial enlargement.
+\end{enumerate}
+The common operations are the same for all
+lengths and all calls, as functions of the
+position and the global regular time.
+The bounds include control by the specified
+choice, with identity on the other branches.
+\end{lemma}
+
+\subsection{The selection task inside a correction}
+We start with one invocation of $C_X$ or
+$C_X^\dagg$ at length $u$. Its exact argument
+is a selection of the terms of total degree
+between $u$ and $2u$ in the inverse factor.
+By Sections 2--4 of~\cite{dyadic} it has
+the following description. The choices come
+from a tape and a list of phase bits of total
+length $uD(u)^{O(1)}$. All other needed
+discrete data fit in $u D(u)^{O(1)}$ bits.
+For fixed choices produce the ordered list of
+data instructions and phase instructions, with
+a sparse description of their row and column
+controls. The processing uses $D(u)^{O(1)}$
+rounds of sorting, fixed wiring, Boolean
+operations on $D(u)^{O(1)}$ bit records and
+parallel prefix operations. There are
+$uD(u)^{O(1)}$ records. No numerical angle
+table of area $u^2$ is loaded into this
+computation. The angle entries reside at
+the data sites or at positions addressed by
+a pair of integer indices.
+
+For a valid word the data operation is a
+sequence of unitaries, with the chosen
+constant phases acting on control words.
+The scalar of modulus at most one represented
+by a sign choice is an average of two phases.
+No work state is left over from selecting
+the gate after the control computation is
+reversed. In particular, as a unitary on
+the program space the selection can be
+written
+\[
+                 \mathcal H^\dagg
+                    \left(\sum_z |z\rangle\langle z|
+                                         \otimes W_z\right)\mathcal H ,
+\]
+where $\mathcal H$ prepares the basis-choice
+superposition. All scalar phases are included
+in $W_z$. Invalid strings can use identity on
+the data and a fixed sign from a dedicated
+independent bit, giving zero in the intended
+matrix element. The same convention is used
+for all time alignments. This fixes the unitary
+on the \emph{whole} program and guarantees
+that changing the timing, without changing
+$W_z$ or $\mathcal H$, has no effect on
+the algebra in~\eqref{eq:U}. The adjoint
+uses $W_z^\dagg$ in place of $W_z$. It can
+use the same direction of control movement
+and a reversed list of matrix factors.
+
+\key{Local processing.}
+Let $b_u$ be comparable to $u^{3/4}$, rounded
+for the layouts. All the discrete processing
+fits in a square of side $O(b_u)$. For each
+fixed wire permutation within it use the
+mesh routing in Section 2 of~\cite{near}.
+Sorting networks and retained intermediate
+histories use depth $b_u D(u)^{O(1)}$ and
+$u D(u)^{O(1)}$ space, within the available
+area. Initial preparation and final reversal
+of the program rotations, the zero-word
+controls in Lemma~\ref{lem:B}, the local
+arithmetic for choosing terms and the
+formation of the timetable are additional
+layers. The corresponding bounds hold
+with controls by filling neighboring
+tracks with copies of the enable bit,
+uncomputing those copies, and using fixed
+finite-dimensional controlled gates.
+A bounded number of local choices in the
+formula for $L$ can be run in successive
+controlled windows, with each control
+included at the source of the relevant
+instructions.
+
+\subsection{Translating and expanding command lists}
+The instructions of~\cite{linear} are to
+be supplied on the row and column queues
+of a square of side $O(u)$. In a single
+selected word there are $O(u)$ command
+times including the menu padding described
+below. For each time the default on a
+track is an empty record. Single sites
+use one marked row and column. A genuine
+product-formula layer of spatial shell index
+$s$ can use $O(1+s)$ row and column records,
+one for each participant line. It does not
+require a nondefault global word transmitted
+to every cell at each step. Indeed outside
+the indicated rectangle no action is needed,
+and the finite orientation or template bits
+can be included in the participating tracks.
+In a scalar instruction include the selected
+sign at the addressed intersection.
+The total number of nonempty records is
+$uD(u)^{O(1)}$ by the degree bound:
+there are at most polynomially many
+microsteps in the time rectangle label,
+which itself is $O(D(u))$, and the sum
+of the spatial shell indices is $O(u)$.
+The coordinate-dependent starting delays
+are included in the target positions of
+the records.
+
+We refine the distribution in Lemma 2
+of~\cite{linear} so that its long steps are
+only translations. Arrange the input,
+output and command arrays in a square formed
+from $b_u$-tiles, padding the number of
+tiles on each side to a power of two.
+This can use a fixed enlargement and an
+initial $b_u$-tile near the center, sending
+out to a bounded number of quadrants.
+In each doubling copy the entire discrete
+list from its holder in each old tile into
+three local registers for the other
+quadrants. Make the copies at corresponding
+relative positions of their tiles. For
+the translations into the adjacent quadrants
+shift by the full side of the old square
+in one coordinate. For the opposite quadrant
+use two such shifts. A bounded number of
+tracks suffices, because each such motion
+is a translation of a subset of the lattice
+and can be done on its own track. A doubling
+from $h$ tiles per side takes $O(h b_u)$
+regular steps, giving $O(u)$ in total.
+No data spin outside the working chart
+has to be moved.
+
+At the start and end of a translation,
+additional layers load or unload the sending
+positions into a fixed directional track.
+All intermediate regular steps translate
+that track by one site, with no dependence
+on the originating level. For a reversible
+realization on a finite array, pair the
+forward track with a return track. Swap
+the two internal registers and swap between
+neighbors in opposite directions. This gives
+opposite unit translations with reflection
+at the external boundary. Use a margin and
+unload returning words before they meet
+that boundary. Initially and after unloading,
+the other positions carry zeros. Inactive
+positions remain empty, also during a
+pause for additional layers. This mechanism
+requires neither a spatially programmable
+swap at every long step nor a separate
+choice of direction bit at every site for
+every possible length.
+
+Expand the sparse records into the dense
+queue positions within each $b_u$-tile
+by the local paging and sorting calculation
+of~\cite{linear}. Use pages of at most
+$b_u^2/D(u)^p$ positions with $p$ a
+sufficiently large fixed power, reversing
+the lookup after a page is written. It
+costs $b_u D(u)^{O(1)}$ additional layers.
+The copies of the list have size
+$u D(u)^{O(1)}$ per tile, well within the
+$O(b_u^2)$ capacity. They can be returned
+by the reverse doublings. Recreate them
+if needed when the queues are uncomputed.
+All operations use bit additions on basis
+records and hence work coherently. The
+number of start, stop and local processing
+windows is $D(u)^{O(1)}$.
+
+\subsection{Common local gates at regular times}\label{sec:clock}
+At a crossing the horizontal and vertical
+control records have a bounded number of
+bits. A nonempty matching pair applies a
+bounded number of candidate local gates
+and the indicated phases. These gates
+depend on the absolute lattice location,
+the regular clock, and the control bits.
+We detail how the possible numerical choices
+can be made independent of the originating
+length. This is in addition to the bound
+on the number of times needed for \emph{one}
+length in~\cite{linear}.
+
+For data coordinate $(i,j)$ let the crossing
+be at regular time
+\begin{equation}\label{eq:offset}
+                         c_{10} a+i+j ,
+\end{equation}
+where $a$ is a global integer instruction
+time. The site can use the menu of $a$ as
+part of the prescribed nonuniform gate at
+that regular time. Only the times with
+integral $a$ are used at that site. A local
+square with a prescribed start chooses
+the first $a$ so that the earliest needed
+crossing and its arrivals from the queues
+fall after that start. The offset $i+j$
+at the corner is known and the variation
+over the square is $O(u)$, so this adds
+$O(u)$ time. Negative global indices cause
+no difficulty for residues. In computing
+the controller only the relevant residues
+and the local offsets are needed, and can
+be supplied as discrete data of $D(u)^{O(1)}$
+bits. The queues can be loaded in their
+prescribed positions directly. The spatial
+offsets in~\eqref{eq:offset} ensure the same
+ordering of overlapping data operations as
+in Lemma 3 of~\cite{linear}, by taking
+$c_{10}$ larger than their fixed range.
+Within a regular step use a fixed coloring
+for constant-range synthesis and for the
+motion of the control tracks. Vacant tracks
+apply identity. The return motion after a
+crossing sequence uses tracks with no data
+action, or reverses the control movements
+by the other directional lanes.
+
+The following list covers the classes of
+gates needed at a crossing.
+\begin{enumerate}
+\item Ordinary local instructions include
+bounded-support Weyl factors, phases with
+the Weyl coefficients of the original
+physical matrices and a finite list of signs
+or template bits. Use the data location
+itself, so that even a position-dependent
+Hamiltonian has only a fixed menu there.
+The local amplitudes of $K(w)$ are the
+fixed physical coefficients times the discrete
+bin factors accounted for separately.
+\item The fixed product-formula layers have
+a menu of size polynomial in the time rectangle
+label $T_1$ of the generator. This follows
+from rounding the interpolation parameter
+to the coarser grid for that $T_1$, while
+retaining its exact difference in the
+residual as in Section 3 of~\cite{linear}.
+The signed time, product-formula coefficients,
+step lengths and these coarser choices use
+only $T_1^{O(1)}$ possibilities. Whether a
+physical term is fully present, absent, or
+being restored at that time is supplied by
+a fixed number of row and column bits. Off
+the $O(1)$ nearby mesh lines it is determined
+by membership in the ball. A line takes binary
+choices along its length on the transverse
+track. The bounded-range support shapes have
+a fixed finite coloring. At a site the actual
+matrix for the prescribed menu can therefore
+be fixed independently of the spatial scale.
+\item One-index scalar tables at length
+$u$ have at most $C u$ entries per table.
+Use separate factors for integer numerators
+and denominators, including the cumulative
+time denominators, so their number of types
+is bounded. Tables for the smaller number
+of step and grid values can likewise be
+combined into a table of length $O(u)$.
+If necessary assign local entries for all
+the $D(u)^{O(1)}$ possible discrete values.
+Give these one-index tables rows with
+dyadic valuation $\lfloor\log_2 u\rfloor$
+and place the entries periodically in
+the columns with period at most $C' u$
+large enough to index the whole table.
+Because the lengths are dyadic, no row
+has to implement an unbounded number of
+lengths. A fixed enlargement of the chart
+contains a suitable line and a complete
+period. A one-hot row and column then select
+the phase with a bounded menu at its site.
+The integer exponent left by the dyadic
+rounding uses one such command per relevant
+binary digit. The table functions here are
+those of the elementary scalar factors, not
+an arbitrary table of all the coefficients
+of a whole word.
+\item For the two variable-endpoint moments of
+equation (11) of~\cite{near}, let $a_1,a_2$
+denote their two exponents. Take $h$ the least
+power of two strictly larger than
+$\max(a_1,a_2)$, using $h=1$ for zero.
+Use a table of period $h$ in each axis,
+addressed by the two indices modulo $h$.
+For each $T_1$ there are only polynomially
+many types of the other arguments, including
+the time bins and orientation. A table for
+a fixed $h,T_1$ and type is independent of
+the size of the invoking patch. Its normalized
+phase uses the same upper exponential bound
+on the moment throughout. The table occurs
+within a fixed multiple of the patch size
+since $h=O(u)$. We next give its time cost.
+\end{enumerate}
+
+Reserve disjoint residue classes of the global
+instruction times for these menus. For the
+ordinary choices use bounded moduli, including
+the one-index tables. For the fixed-step
+choices at $T_1$ and the moment choices at
+$h,T_1$ use powers of two comparable to,
+respectively,
+\[
+             C_{11}(1+T_1)^p,\qquad
+             C_{11}\sqrt h\,(1+T_1)^p .
+\]
+The number of choices per $T_1$ or per pair
+is polynomial in $T_1$, and $h$ runs through
+powers of two. Thus the sum of the reciprocals
+of all requested moduli is less than one
+for large enough fixed $p,C_{11}$. Reserve
+the residues in increasing order of their
+moduli. The previously used ones occupy
+exactly the sum of their fractions, so an
+unused residue is available. This assignment
+is common to \emph{all} invocations. At each
+moment occurrence the wait is at most
+\[
+             C\sqrt h\,(1+T_1)^p
+                 \le C'\big[1+a_1+a_2+(1+T_1)^{2p}\big].
+\]
+The powers are bounded by the degree of the
+corresponding generator term. Taking the
+fixed time-rectangle power in the degree
+definition of~\cite{linear} sufficiently
+large, or using $\lceil e^{T_1/2}\rceil$
+with a fixed constant, pays for all these
+waits and the fixed-step ones. The joint
+duration is therefore $O(u)$.
+
+There is one change to the classical timing
+calculation in~\cite{linear}. Some of the
+moment moduli now exceed $D(u)^{O(1)}$.
+We explain how to avoid materializing a
+large table of residues for every command.
+A waiting step with modulus $m$ sends
+an earliest time $x$ to
+\[
+         f(x)=r+1+m\left\lceil\frac{x-r}{m}\right\rceil ,
+\]
+the time just after its instruction at
+residue $r$. The bound needed for a whole
+record list is a parallel prefix computation
+of such functions. Every product of them
+is nondecreasing, has period in the sense
+$f(x+M)=f(x)+M$ for $M$ the largest modulus
+in the product, and has only one jump per
+period. Indeed a constituent with modulus
+$M$ rounds to a fixed residue class modulo
+$M$. All subsequent moduli divide $M$
+and preserve that property of the image.
+The periodicity and monotonicity then give
+the one-jump assertion. A product is specified
+by $M$, the value at zero and the first
+positive argument at which its value increases.
+To compose two such records, evaluate their
+composition at zero and use a binary search
+on $[1,M]$ for the increase, with $M$ now
+the maximum of the two moduli. This takes
+$D(u)^{O(1)}$ bit operations. A balanced
+prefix tree thus schedules all commands in
+the claimed small decoder. Fixed offsets
+can be included by translations. This
+calculation makes no sequential query to
+the full array at each waiting step.
+
+\subsection{Accounting for simultaneous alternatives}
+\begin{proof}[Proof of Lemma~\ref{lem:hardware}]
+For one invocation at $u$, the regular
+duration is $O_b(u)$ including the translations
+of the discrete list, the signal motions with
+the indicated waiting times, and their return.
+The additional windows have total depth
+$O_b(u^{3/4}D(u)^{O(1)})$ before the controls
+from an enclosing call. These bounds also
+cover single-program projections and their
+controlled versions. A bounded number of
+such operations at $t$ and at most a bounded
+number of parallel layers at each earlier
+$u\le t$ suffice for a whole correction and
+its restricted conjugations. Thus their
+regular duration is bounded by $C_b t$.
+Choose the interval constant $C_6$ large
+enough to cover them, including their status
+services. The additional depth after supplying
+the controls from the enclosing length $t$
+is at most
+\[
+    C_b\sum_{u\le t,\ {\rm dyadic}}
+                     u^{3/4}D(u)^{O(1)}
+                      +C_b t^{1/8}D(t)^{O(1)}
+                                  \le C_b' t^{7/8}.
+\]
+The number of additional windows is
+$D(t)^{O(1)}$ as claimed. Here a window
+can consist of many layers of purely local
+processing, which require only one interval
+of availability of their activation controls.
+
+For precision about overlapping schedules,
+reserve distinct fixed-direction lanes for
+the copy translations and for the input and
+return signals, and other independent lanes
+for the sparse services of Section~\ref{sec:time}.
+The number of kinds is fixed. A start window
+loads a translation only where the enclosing
+job is active. Its entire path is in that
+job's allocated area. A stop window there
+removes the moving record. If a different
+job uses the same area on another choice,
+the disabled load and unload are identity.
+Make the local control operations themselves
+conditional, including the swaps for a
+paused window. They can be performed on
+copies of those choice bits that stay fixed
+across that window. The bits from a higher
+choice are kept separate during its activation
+and reversed when the local identification
+of Section~\ref{sec:algebra} has been restored.
+
+On a fixed valid choice of which jobs are
+active, the regular operations are therefore
+exactly the translations and site actions for
+those jobs. All paths that use the same
+tracks simultaneously on that choice are
+disjoint, by the spatial margins and bounded
+coloring for the same layer. The data gates
+at a crossing use only the records there
+and the global clock. A fixed number of
+elementary sublayers suffices for their local
+multiplexing and for the separate tracks at
+a site. This description gives the same
+physical layers for every assignment, so
+linearity gives the joint action on coherent
+choices. In the middle sector even the
+entering and exiting program status values
+can differ. Only the three-way choice used
+to control that job is held fixed during
+its execution.
+
+This proves the lemma. In particular the
+proof uses a common motion and a common
+angle schedule on the long parts. Allocating
+one entire elementary sequence per possible
+ancestor in each regular step would have
+reintroduced an unbounded overhead.
+\end{proof}

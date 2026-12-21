@@ -1,0 +1,471 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Removing the fixed power loss in the error range for two-dimensional Gibbs states}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Precision below the volume scale}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\dagg}{\dagger}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\av}{\mathbb E}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sgnset}{\{+,-\}}
+\newcommand{\pair}[1]{#1\overline{#1}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Err}{\mathcal{E}_{b}}
+\newcommand{\Var}{\mathcal{P}}
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cHaar}{\mathrm{Haar}}
+\newcommand{\cPst}{\mathrm{PS}}
+\newcommand{\vv}[1]{|#1\rangle}
+\newcommand{\bd}{\partial}
+\newcommand{\Poly}{\operatorname{poly}}
+\newcommand{\sk}{\smallskip}
+\newcommand{\tfracd}{\tfrac12}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vect}{\operatorname{vec}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\suppx}{\operatorname{supp}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Adv}{\operatorname{Ad}}
+\newcommand{\phase}{\operatorname{phase}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\plog}{\operatorname{polylog}}
+\newcommand{\Scale}{\operatorname{scale}}
+\newcommand{\Size}{\operatorname{size}}
+\newcommand{\wid}{\operatorname{wid}}
+\newcommand{\gray}{\mathcal{R}}
+\newcommand{\cAph}{\mathcal{A}}
+\newcommand{\ct}{\mathcal{T}}
+\newcommand{\net}{\mathsf{net}}
+\newcommand{\clk}{\mathsf{cl}}
+\newcommand{\idn}{\mathsf{I}}
+\newcommand{\wtg}{\mathfrak{w}}
+\newcommand{\cPcal}{\mathcal{P}}
+\newcommand{\proj}{\mathsf{P}}
+\newcommand{\eexp}{\operatorname{exp}}
+\newcommand{\kerx}{\operatorname{ker}}
+\newcommand{\rank}{\operatorname{rank}}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}RESEARCH DRAFT \quad / \quad 19 DECEMBER 2026 \quad / \quad FOR REVIEW}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}A logarithmic depth bound up to a\\[4pt]polylogarithmic loss in the error range\par}
+\medskip
+\noindent
+The two-region construction of~\cite{banks}
+assumes a fixed power gap between the volume
+$n=L^2$ and $E=\log(2L/\eps)$. We show
+that a fixed power of $\log n$ as a divisor
+of the volume suffices. The improved input
+is an in-place reversible code for every
+word of small but positive relative weight.
+We also use a single exponential moment
+on all the marker positions. The earlier
+assumptions and the need for review of the
+circuit proof are unchanged.
+
+\section{Claim}
+Use the model of Theorem 1 of~\cite{banks},
+with arbitrary bounded-range, bounded-strength
+dimensionless quantum interactions in two
+dimensions, at fixed local dimension and with
+$0<\eps<1/2$. In particular no commutation
+or physical gap assumption is made.
+
+\begin{theorem}\label{thm:dense}
+Given the inputs and constructions of
+\cite{strong,banks}, there are fixed constants
+$C,p$ such that for
+\begin{equation}\label{eq:limit}
+              E\le \frac{L^2}{[1+\log(2+L)]^p}
+\end{equation}
+the Gibbs density is within trace distance
+$\eps$ of a mixture of unitary circuits of
+maximum depth $C E$. Each uses a product input,
+the original spins only, and one-site and
+nearest-neighbor two-site gates.
+\end{theorem}
+
+The exponent $p$ in this statement is not
+optimized. It controls memory and word
+supports. The circuit depth has no additional
+factor of $\log E$.
+The condition includes every fixed power
+$E\le L^{2-\zeta}$ asymptotically. It still
+leaves a gap to volume-order $E$.
+
+\section{A finite permutation up to phases}
+Use a fixed alphabet of size $q\ge2$.
+A basis permutation up to phases suffices,
+because the use of its blank positions is
+checked on computational probabilities.
+When such a code is reversed we use its
+exact inverse, including those phases.
+
+\begin{lemma}\label{lem:code}
+There is a fixed $\alpha>0$ such that on
+$m$ letters, for sufficiently large $m$,
+a circuit of $\poly(m)$ elementary gates
+without any other letter sends every word
+of weight $\le \alpha m$ to a word whose
+first $\lfloor m/3\rfloor$ letters are
+zero. It acts as a permutation up to phases
+on all words. Arbitrary internal connectivity
+is allowed in this gate count.
+\end{lemma}
+\begin{proof}
+We first specify a small circuit fact.
+A Boolean predicate of a fixed-alphabet word
+with a bounded-fan-in formula of depth
+$O(\log m)$ can control a specified
+single-letter special unitary with polynomial
+gate count and without scratch. A leaf uses
+a one-site test controlling an operation on
+the separate target. Negation uses an
+uncontrolled operation and its inverse under
+the original control. For an AND write the
+desired unitary as the commutator of two
+special unitaries and control them by its two
+children. Their controlled commutator gives
+identity unless both hold. Every element of
+$SU(q)$ is such a commutator: diagonalize it,
+use a cyclic shift and a diagonal unitary
+with prescribed successive ratios, and
+adjust the scalar phases of the two factors.
+The number of calls grows at most by a
+constant at each depth. A single-letter
+permutation can be multiplied by a phase
+to be special unitary, giving the variant
+with phases.
+
+The predicate that a given symbol is a
+strict majority has such a formula. Form
+one bit per letter. In parallel groups of
+three binary integers, replace each triple
+by the two binary integers of bitwise
+sum without carry and the shifted carry,
+using constant-depth circuits for each bit.
+This reduces the number of summands to two
+in $O(\log m)$ stages. There are $O(\log m)$
+bits, so a ripple addition and comparison
+also use $O(\log m)$ depth. Unfolding the
+bounded-fan-in circuit at its output gives
+the claimed formula with polynomial size.
+
+Use the first letter $x$ and replace all
+others $y_i$ by $y_i-x$ modulo $q$.
+If the word has weight at most $\alpha m$
+for small enough $\alpha$, then the new
+last $m-1$ letters have strict majority
+$-x$. Add their majority to $x$ when one
+exists, by one controlled shift per alphabet
+value. This is a permutation up to phases
+and makes $x$ zero on every promised word.
+
+It remains to move words with a highly
+concentrated histogram into an initial
+interval of the last $m-1$ letters regarded
+as a base-$q$ integer. We describe this
+step to justify its gate count. With one
+clean letter a reversal of an integer
+interval $[a,b]$ in a register of length
+$l$ can be made with polynomially many
+gates, returning that letter. Add the
+indicator of membership to the clean
+letter and, on value one, perform
+\[
+                   v\longmapsto a+b-v \pmod{q^l}.
+\]
+Then subtract the indicator. Membership
+is invariant under this modular reflection
+since the interval is mapped onto itself.
+The comparison uses a balanced first-different-digit
+formula, with $O(\log l)$ depth. The controlled
+reflection uses digit complements followed by
+a known addition. For the addition visit
+digits from most to least significant,
+computing each carry condition by a comparison
+of the as-yet unchanged lower digits with
+a fixed threshold. Thus every elementary
+condition uses the earlier circuit fact.
+On an unpromised input of the control letter
+these are still reversible permutations
+up to phases. All statements about returning
+the letter assume it initially zero.
+
+Any two adjacent intervals can now be
+interchanged preserving their internal
+orders by reversing the two intervals and
+then their union. Sort the suffix by its
+histogram inductively. If the last $l-1$
+letters have already been grouped into
+histogram intervals, then on $l$ letters
+there are $q$ copies of that partition,
+one per possible leading digit. Each
+subinterval belongs to a known histogram
+of length $l$. There are at most
+$q(l+1)^q$ such subintervals. By adjacent
+swaps group equal histograms, with their
+lengths calculated nonuniformly. Repeat
+through $l=m-1$. The entire number of
+operations is polynomial for fixed $q$.
+Place all histograms with at least
+$m-1-\lfloor\alpha m\rfloor$ copies of one
+symbol first. Their combined size is at most
+\[
+              q\sum_{j\le\alpha m}
+                         \binom{m-1}{j}(q-1)^j
+                             \le q^{(m-1)/2}
+\]
+for sufficiently small fixed $\alpha$
+and large $m$, by the elementary binomial
+entropy bound. Use the newly blank first
+letter throughout. The leading suffix digits
+are now zero as claimed.
+\end{proof}
+
+\begin{corollary}\label{cor:mesh}
+On a square of side $N$, for fixed
+$\alpha_1,\alpha_2>0$ there is an in-place
+depth-$O(N)$ circuit making at least
+$\alpha_2 N^2$ prescribed positions zero
+on \emph{every} input word of weight at most
+$\alpha_1 N^2$. Here the two constants may
+be chosen sufficiently small.
+\end{corollary}
+\begin{proof}
+Let $h^C$ bound the depth for a single
+$h$ by $h$ code of Lemma~\ref{lem:code},
+including routing within that square.
+Choose a fixed integer $J>C+2$ and put
+$h=\lfloor N^{1/J}\rfloor$. Work on a
+subsquare of side $h^J$, at least $N/2$
+for large $N$. Concatenate the code over
+$J$ levels. At each level use $h^2$ child
+squares and act on the corresponding
+retained positions in those children,
+one code per coordinate. Retain just the
+positions guaranteed to be zero. The
+fraction retained is at least $4^{-J}$
+in the subsquare. A failure at the top
+requires at least $(\alpha h^2)^J$
+nonzero original letters. This exceeds
+$\alpha_1 N^2$ on taking $\alpha_1$
+sufficiently small. The necessary fixed
+permutations of the whole square each take
+$O(N)$ depth as in~\cite{work}, and
+$J h^C=O(N)$. The statement follows,
+with the usual adjustment to bounded sizes.
+\end{proof}
+
+\section{A single moment for the entire array}
+Take the short part of~\cite{banks}, through
+$t_*=\Theta(\log E)$. Use the same two
+regions. In an inner square of each region
+choose a full array of marker sites of fixed
+spacing larger than the fixed cones. The
+number $M$ in one array satisfies
+$M\ge c_b L^2$. Let $N_S$ count the nonzero
+letters of this entire array after undoing
+the fixed unitaries in their cones. In this
+section $S$ denotes that complete marker
+set. We show
+\begin{equation}\label{eq:prob}
+          \Pr(N_S\ge \alpha_1 M/2)
+                          \le \exp[-c_b L^2/(1+t_*)].
+\end{equation}
+The same estimate holds for any normalized
+vector in the short joint kernel containing
+the indicated product-component indices.
+
+To see this, use
+$\lambda=c_0/(1+t_*)$ and the multiplicative
+commutator calculation of Section 2 of~\cite{work}.
+One should retain the factor of $\lambda$
+in that calculation. If $k$ of the current
+bare projections meet a gate $R$, the cost
+in deviation from identity of transporting
+the bare exponential through it is at most
+\begin{equation}\label{eq:ret}
+           C\lambda k e^{\lambda k}\|R-\one\| .
+\end{equation}
+Indeed differentiate $e^{v H}(R-\one)e^{-v H}$
+for $0\le v\le\lambda$, where $H$ is the
+sum of the $k$ involved bare projections.
+They commute, $0\preceq H\preceq k\one$,
+and the inverse gate has bounded norm.
+The fixed unitary conjugations preserve
+these facts. Terms whose bare supports
+do not meet the gate cancel.
+
+For a dyadic gate at $t\le t_*$ the count
+is $k\le C(1+t^2)$ by spacing, so
+$e^{\lambda k}e^{-c t}\le C e^{-c t/2}$
+on taking $c_0$ sufficiently small.
+Charge~\eqref{eq:ret} once to each involved
+marker. The fixed first links have bounded
+degree and deviations $C e^{-c b}$.
+The other fixed changes and the losses
+under the suffix conjugations are bounded
+as in Section 6 of~\cite{dyadic}. Thus the
+log of the additional norm is at most
+$\eta\lambda M$ with arbitrarily small
+fixed $\eta$ on choosing $b$ sufficiently
+large. The initial bare exponential fixes
+all the relevant product components, with
+arbitrary other inputs. We obtain
+$\langle e^{2\lambda N_S}\rangle\le
+e^{2\eta\lambda M}$, which proves~\eqref{eq:prob}
+by taking $2\eta<\alpha_1/2$.
+
+An arbitrary unitary supported on at most
+$\alpha_1 M/C_b'$ sites meets at most
+$\alpha_1 M/2$ of the marker projections
+in the original frame, with $C_b'$ fixed
+by the fixed cones. For the other positions
+their entire joint distribution is unchanged.
+The probability that the output has more
+than $\alpha_1 M$ nonzero letters is bounded
+by~\eqref{eq:prob} even after this perturbation.
+Use Corollary~\ref{cor:mesh} and the fixed
+permutations to gather the marker positions
+and return them. Thus the two compression
+circuits $C_A,C_B$ in Lemma 3 of~\cite{banks}
+can retain $m=\lfloor\kappa L^2\rfloor$
+guaranteed positions at the indicated cost,
+with failure in vector norm at most
+$e^{-c_b' L^2/(1+t_*)}$ for all these
+inputs.
+
+\section{Finishing the extension}
+\begin{proof}[Proof of Theorem~\ref{thm:dense}]
+Use~\cite{strong} at large $L/E$ and
+\cite{banks} with the preceding replacement
+otherwise. In the latter case $\log E$
+and $\log L$ are comparable. We specify
+all the uses of a power gap in
+\cite{banks}.
+\begin{enumerate}
+\item The word supports at transfers and
+the number of bits of all the discrete
+records are at most $C E D^{c_1}$ with
+$D=1+\log(2+E)$ and fixed $c_1$, by the
+degree estimates, the sorting and the
+limited number of microsteps per generator.
+The exponents there are fixed before taking
+the ratio $E/L^2$. Take $p>c_1+2$.
+Then both counts are $o(L^2)$ as needed,
+including for the padded record lists.
+The work-projection error just proved is
+smaller than $e^{-a E}$ for any prescribed
+fixed $a$. The same holds for the guard
+errors $q^{-\Omega(L^2)}$. Thus the
+two-region phase proof is unchanged.
+\item The number of moment pages at endpoint
+size $h$ is $O(1+h^2/L^2)$. The waiting
+bound in equation (13) of~\cite{banks} uses
+a fixed exponent $p_1$ for the time-rectangle
+types, with its parameter $T_1=O(D)$.
+For $h>L$ use
+$h^2/L^2\le C h/[1+\log(2+L)]^p$
+and take $p>p_1+3$. The charge per query
+is again bounded by $C h$. The smaller
+values of $h$ and all other controls use
+the same bounds as in that proof.
+\item The global decoding depth
+$\sqrt E\,D^{O(1)}$ is $O(E)$ independently
+of the power gap. Its footprint fits by
+increasing $p$ for the fixed exponents
+there. The data windows still have length
+$O(L)$ and number $O(1+E/L)$. The choice
+of the fixed work fraction precedes the
+small spatial box size and the threshold
+on $L$. No inverse bound on a density of
+size $L^2$ enters these changes.
+\end{enumerate}
+There are only finitely many inequalities
+for the choice of $p$. The phase identities,
+normalizations and final ensemble comparison
+of~\cite{banks} therefore give the result.
+\end{proof}
+
+\key{Remaining issue.}
+This extension concerns the error range.
+When $E$ is comparable to the volume,
+the moment bound~\eqref{eq:prob} is too
+weak for the work return in this proof,
+and $E D^{O(1)}$ records can exceed the
+total number of physical letters.
+A fixed-constant upper bound on $E/L^2$
+alone does not solve either problem.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{strong} Accompanying draft, \emph{Logarithmic elementary depth for two-dimensional Gibbs states on sufficiently large lattices}.
+\bibitem{banks} Accompanying draft, \emph{Logarithmic depth at high precision on the original two-dimensional lattice}.
+\bibitem{work} Accompanying draft, \emph{Physical work registers and local tests in the two-dimensional Gibbs problem}.
+\bibitem{dyadic} Accompanying draft, \emph{An elementary depth bound within one iterated logarithm of the target}.
+\end{thebibliography}
+\end{document}

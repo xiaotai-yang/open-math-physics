@@ -1,0 +1,528 @@
+\input{ckgdefs}
+\newcommand{\running}{A quadratic test for inverse polylogarithmic MLSI}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Str}{\mathcal S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\begin{document}
+\startnote{THE GAP QUESTION \quad / \quad GENERAL NONCOMMUTING INTERACTIONS}
+{A logarithmic comparison with a quadratic entropy inequality for Gaussian Gibbs samplers}
+{For the exact CKG sampler the ordinary modified log-Sobolev
+coefficient and a quadratic entropy coefficient of the Hermitian
+parent differ by at most a factor $C\log(2+N/g)$, with $N$ sites and
+gap $g$. We regularize a trial state by a countable set of short
+Taylor expansions of the real Pauli orbits. This gives a polynomial
+bound in a complex strip. On the real line the parent energy controls
+the same vector. Interpolation gives one logarithm after integration
+against the entropy-production kernel. At a uniform gap, inverse
+polylogarithmic MLSI is therefore equivalent to an entropy bound
+on each dyadic spectral subspace. We also obtain stability of
+the inverse polylogarithmic property under small changes measured
+in the Euclidean norm of the local interaction strengths.}
+
+\section{Results}
+
+Use $N$ qubits with dimensionless Hamiltonian $D=\sum_X D_X$.
+For the first two results only a fixed bound on $|X|$ and
+$\sup_x\sum_{X\ni x}\|D_X\|\le J$ are needed. Scalar terms can
+be dropped. Write $\rho=e^{-D}/\tr e^{-D}$. Use the exact Gaussian
+CKG generator $\LL$ on observables with width one, shifted Metropolis
+acceptance, and all three onsite Pauli seeds at rate one per site
+and seed. Define
+\[
+ \cM(A)=\rho^{1/4}A\rho^{1/4},\qquad K=-\cM\LL\cM^{-1},
+ \qquad \cE(Y)=\tr Y^\dagger K(Y).
+\]
+This parent $K$ acts on Hilbert--Schmidt space. It is positive
+semidefinite with kernel spanned by $\sqrt\rho$. Its first positive
+eigenvalue is $g$, the KMS gap. Use natural logarithms and put
+\begin{align*}
+ \cI(\eta)&=-\tr\eta\LL(\log\eta-\log\rho),\qquad
+ \alpha=\inf_{\eta>0,\ \eta\ne\rho}\frac{\cI(\eta)}{\DD(\eta\Vert\rho)},\\
+ \Str_\rho(Y)&=\|Y\|_2^2\DD(Y^2/\|Y\|_2^2\Vert\rho)
+                        \quad (Y=Y^\dagger,\ Y\ne0),\qquad \Str_\rho(0)=0,\\
+ \beta_2&=\inf_{\substack{Y=Y^\dagger\\\Str_\rho(Y)>0}}
+                       \frac{\cE(Y)}{\Str_\rho(Y)}.
+\end{align*}
+Here $\eta$ is a state and $\alpha$ is the exponent of ordinary
+entropy decay with prefactor one. The explicit definition of
+$\beta_2$ avoids conventions about factors of two in $L^2$
+log-Sobolev inequalities. Set
+$\ell=\log(2+N/\min\{g,1\})$.
+
+\begin{theorem}[Comparison]\label{compare}
+With a constant depending only on the local bounds,
+\begin{equation}\label{sand}
+              \boxed{\quad \pi\beta_2\ \le\ \alpha\
+                         \le\ C\ell\,\beta_2 .\quad}
+\end{equation}
+\end{theorem}
+
+For each nonempty dyadic spectral band
+$[2^j g,2^{j+1}g)$ of $K$, $j\ge0$, put
+\[
+ B_j=\sup_{\substack{Y=Y^\dagger,\ \|Y\|_2=1\\
+              Y\text{ in that spectral subspace}}}
+                   \DD(Y^2\Vert\rho),\qquad
+        B_*=\max_j\frac{1+B_j}{2^j g}.
+\]
+The supremum is over arbitrary superpositions within a band.
+
+\begin{corollary}[Band criterion]\label{bands}
+One has
+\[
+                 \frac{c}{\ell B_*}\le \alpha
+                                   \le \frac{C\ell}{B_*}.
+\]
+At a uniform gap an inverse polylogarithmic lower bound on $\alpha$
+is equivalent, up to the powers of the logarithm, to
+$B_j\le C\,2^jg\log^p(2+N)$ on all bands. In particular, to refute
+every such lower bound it suffices to find normalized Hermitian
+matrices orthogonal to $\sqrt\rho$ for which
+$\DD(Y^2\Vert\rho)/\cE(Y)$ exceeds every fixed power of the logarithm
+along a sequence. Conversely such a sequence can be found inside
+single bands if the lower bounds fail.
+\end{corollary}
+
+Now take fixed-dimensional open cubes, with fixed interaction
+range and incident bound. For a second Hamiltonian $D'=D+W$ put
+\[
+        s^2=\sum_x\left(\sum_{X\ni x}\|W_X\|\right)^2.
+\]
+Use primes for the recomputed quantities.
+\begin{theorem}[Perturbations]\label{pert}
+All ordered eigenvalues of the two parents, counted with
+multiplicity, satisfy
+\[
+           |\sqrt{\lambda_j(K')}-\sqrt{\lambda_j(K)}|
+                                                       \le C_0s .
+\]
+If $g\ge g_0>0$ and $s\le\sqrt{g_0}/(2C_0)$ with $C_0$ chosen
+sufficiently large, then
+\[
+     c\,\beta_2\le\beta'_2\le C\,\beta_2,\qquad
+     \frac{c\,\alpha}{\log(2+N)}
+          \le\alpha'\le C\log(2+N)\,\alpha .
+\]
+The constants in these comparisons can also depend on $g_0$.
+\end{theorem}
+
+An example is a coherent collection of changes of incident strength
+$c/\sqrt N$ at all sites for small fixed $c$. Its total norm budget
+can grow as $\sqrt N$. These results do not assume any gap on
+smaller boxes.
+
+\section{Two boundary integrals and a real-line estimate}
+
+For a seed $P$, write $[D,P_\nu]=\nu P_\nu$, $P=\sum_\nu P_\nu$,
+$\phi(v)=(2\pi)^{-1/4}e^{-v^2/4}$, and
+\[
+ \tau_z(A)=e^{\ii zD}Ae^{-\ii zD},\quad
+ a(u)=\min(1,e^{-u-1/2}),\qquad
+ J_u(s)=\sqrt{a(u)}\sum_\nu\phi(u-\nu)e^{\ii s\nu}P_\nu .
+\]
+We use the standard formulas of [E, Appendix I]. For a faithful
+state $\eta$, $Y=\sqrt\eta$, the seed energy is
+\begin{equation}\label{rows}
+  \cE_P(Y)=\iint\sech(2\pi s)
+          \|J_u(s)Y-YJ_{-1-u}(s)^\dagger\|_2^2\,\dd u\,\dd s .
+\end{equation}
+The same row formula holds for all matrices in place of $Y$.
+It follows by completing the square at the two frequencies,
+using the Fourier transform of the hyperbolic secant and
+$\rho^{-1/2}J_u(0)\sqrt\rho=J_{-1-u}(0)^\dagger$.
+In particular $\|K\|\le C N$, since each jump column and its
+reflected partner are bounded in the corresponding left and right
+actions. This also follows from Plancherel and $\|P\|=1$.
+
+With $X_z=\rho^{-z/2}\eta^z\rho^{-z/2}$ define
+\[
+ f(z)=-\tr\sqrt\rho X_{1-z}\sqrt\rho\,\LL_P(X_z),\quad
+ q(s)_u=\eta^{\ii s}J_u(s)\eta^{-\ii s}Y,\qquad
+ A(t)=q(t/2)-q(-t/2).
+\]
+Norms of $q,A$ are in $\mathcal H=L^2(\dd u;\HS)$.
+The function $f$ is bounded on $0\le\re z\le1$ in each fixed
+problem. KMS symmetry gives $f(z)=f(1-z)$.
+Its values $f(1/2), f(0), f'(0)$ are respectively
+$\cE_P(Y),0,\cI_P(\eta)$, the last denoting the seed contribution.
+
+On the imaginary edge $X_{\ii t}$ is unitary and
+$\sqrt\rho X_{1-\ii t}\sqrt\rho X_{\ii t}
+=\rho^{\ii t/2}\eta\rho^{-\ii t/2}$. Use the Lindblad product
+rule on $X_{\ii t}^\dagger X_{\ii t}$ to get
+\begin{equation}\label{qnorm}
+ R(t):=\re f(\ii t)=
+   \tfrac12\int\|[X_{\ii t},J_u(0)]\rho^{\ii t/2}Y\|_2^2\,\dd u
+                   =\tfrac12\|A(t)\|_{\mathcal H}^2.
+\end{equation}
+For the second equality multiply the commutator expression by
+$\eta^{-\ii t/2}\rho^{\ii t/2}$ on the left and
+$\eta^{-\ii t/2}$ on the right. All these factors are unitary.
+The opposite edge has the same real part by reflection. The strip
+Poisson formula at the midpoint and its inward derivative at zero give
+\begin{align}
+  \cE_P(Y)&=\int_{\RR}\sech(\pi t)\,R(t)\,\dd t,\label{mid}\\
+  \cI_P(\eta)&=\int_{\RR}\frac{\pi}{2}
+      \left(\frac1{\cosh(\pi t)-1}+
+            \frac1{\cosh(\pi t)+1}\right)R(t)\,\dd t .\label{end}
+\end{align}
+Indeed the Poisson densities at $x\in(0,1)$ are
+$\sin(\pi x)/(2(\cosh(\pi t)\mp\cos(\pi x)))$.
+Near zero $R(t)=O_\eta(t^2)$, justifying division by $x$ and
+dominated convergence. Equations \eqref{mid}--\eqref{end}
+give $\cI_P(\eta)\ge\pi\cE_P(Y)$.
+For $|t|\ge1$ the second kernel is bounded by a constant times
+the first. The singularity at zero is the only remaining cost.
+
+\begin{lemma}\label{real}
+For $|t|\le 2$,
+$\|A(t)\|_{\mathcal H}\le C\sqrt{\cE_P(Y)}$ with a numerical
+constant independent of $\eta$.
+\end{lemma}
+\begin{proof}
+We include the short argument from [M]. On the real line,
+$q(s-\ii/2)_u=q(s)_{-1-u}^\dagger$ and
+$d(s)=q(s)-q(s-\ii/2)$ has squared norm in
+$L^2(\sech(2\pi s)\dd s;\mathcal H)$ equal to \eqref{rows}.
+For $|v|\le2$ the shift difference $q(s+v)-q(s)$ is obtained
+from $d$ by the multiplier
+\[
+                      m_v(\xi)=
+               \frac{e^{\ii v\xi}-1}{1-e^{\xi/2}}.
+\]
+Its removable value at zero is understood. It is uniformly bounded
+and analytic on $|\im \xi|\le3\pi/2$. The multiplier is bounded
+in the indicated weighted space. In detail, between unit
+intervals $i,j$ its unweighted $L^2$ norm is at most
+$C e^{-b|i-j|}$, $\pi<b<3\pi/2$, by shifting the Fourier
+contour for compactly supported smooth inputs and using
+Plancherel. The square roots of the weights cost at most
+$C e^{\pi|i-j|}$, leaving a summable convolution. Apply to
+the finite exponential sums via a broad Gaussian cutoff
+and pass to the limit by the Gaussian approximate identity.
+
+To evaluate at $s=0$, undo the unitary factors of $q(s)$.
+The difference divided by $\sqrt{a(u)}$ has the form
+\[
+           F_s(u)=\sum_\nu \phi(u-\nu)e^{\ii s\nu}B_\nu
+\]
+with matrices independent of $s$. The identity
+$F_0(u+2\ii s)=e^{s^2-\ii s u} F_s(u)$ and the disk
+submean inequality imply
+$\int a(u)\|F_0(u)\|_2^2\dd u\le
+ C\int_{-1}^1\int a(u)\|F_s(u)\|_2^2\dd u\,\dd s$.
+Here the weights $a$ have bounded ratios within distance one.
+It follows that $\|q(v)-q(0)\|_{\mathcal H}^2\le C\cE_P(Y)$.
+Apply this at $v=\pm t/2$.
+\end{proof}
+
+\section{Regularizing the trial state}
+
+The next step bounds analytic continuation in a fixed strip using
+a small admixture, without imposing any spatial restriction on
+the Hamiltonian beyond bounded arity and incident norm.
+
+\begin{lemma}\label{reg}
+Let $0<\eps<1/4$. For any state $\sigma$ there is a faithful
+state $\eta$ with $\|\eta-\sigma\|_1\le4\eps$ for which every
+seed obeys
+\begin{equation}\label{strip}
+      \sup_{\substack{|\re z|\le2\\ |\im z|\le c_0}}
+                  \|A(z)\|_{\mathcal H}\le C\sqrt{N/\eps}
+\end{equation}
+for a fixed $c_0>0$.
+\end{lemma}
+\begin{proof}
+Uniformly for every seed,
+$\|(\ad_D)^kP\|\le C_*^k k!$. Indeed the sum of incident
+norms at the next commutator is bounded by $J$ times the
+current size of the visited set, which grows by at most
+the arity per step. Choose $0<a_0<1$ with $a_0 C_*\le1$.
+For $m\in\ZZ$, $k\ge0$, take the contractions
+\[
+        B_{Pmk}=\tau_{m a_0/4}
+                    \left((\ii a_0\ad_D)^kP/k!\right).
+\]
+Use a trace-nonincreasing positive map
+\[
+        T(\sigma)=\frac{c_1}{N}
+          \sum_{P,m,k}(1+|m|)^{-2} 2^{-k}
+                          B_{Pmk}\sigma B_{Pmk}^\dagger
+\]
+with a sufficiently small numerical $c_1$. Put
+$\xi=(1-\eps)\sigma+\eps 2^{-N}\one$,
+$\eta_0=\sum_{j\ge0}\eps^j T^j(\xi)$ and normalize $\eta_0$ to
+$\eta$. The trace of $\eta_0$ is between $1$ and $(1-\eps)^{-1}$.
+Thus $\eta\ge (1-\eps)^2\sigma$ and
+$\eta\ge \eps T(\eta)$. This gives the claimed distance and
+\[
+   \|\eta^{-1/2}B_{Pmk}\eta^{1/2}\|
+                   \le C\sqrt{N/\eps}\,(1+|m|)2^{k/2}.
+\]
+Three lines gives the same bound for
+$\eta^{-s}B_{Pmk}\eta^s$, $0\le s\le1/2$.
+
+For $|\im z|\le a_0/8$, take $m$ nearest to $4\re z/a_0$.
+Taylor expansion of $\tau_z(P)$ in these contractions has
+coefficients $((z-m a_0/4)/a_0)^k$ with modulus at most $4^{-k}$.
+Consequently
+\begin{equation}\label{controlled}
+       \|\eta^{-s}\tau_z(P)\eta^s\|
+                       \le C\sqrt{N/\eps}\,(1+|\re z|).
+\end{equation}
+For $\eta^s\tau_z(P)\eta^{-s}$ the same bound follows by taking
+adjoints and conjugating $z$, since $P$ is Hermitian.
+For complex $z$ in this strip with $|\re z|\le2$, discard
+$a(u)\le1$ in the squared integral defining the norm of $q(z)$.
+Fourier transform in $u$ and use Plancherel. The resulting integral
+is
+\[
+       \int_{\RR}|\widehat\phi(v)|^2
+        \|\eta^{\ii z}\tau_{z+v}(P)\eta^{-\ii z}Y\|_2^2\,\dd v
+\]
+up to reversing $v$ for the Fourier convention. Equation
+\eqref{controlled} bounds it by $C N/\eps$, since the real
+powers of $\eta$ have exponents of magnitude $|\im z|$
+and the weight is Gaussian. This gives \eqref{strip}.
+\end{proof}
+
+\begin{proposition}[Production after regularization]\label{upper}
+For the same $\eta$ and any $0<\delta<1/2$,
+\begin{equation}\label{log}
+       \cI(\eta)\le C\log\left(2+\frac{N}{\eps\delta}\right)
+                         \left(\cE(\sqrt\eta)+N\delta\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $L=\log(2+N/(\eps\delta))$ and
+$u=C(\sqrt{\cE_P(Y)}+\sqrt\delta)$, with $C$ as in
+Lemma~\ref{real}. On $|\re z|\le2$, $\im z=0$ the norm of
+$A(z)$ is at most $u$. In the upper half of the rectangle
+of \eqref{strip}, and likewise the lower half,
+the harmonic measure of the three other edges at $z$
+with $|\re z|\le 3/2$, $|\im z|\le c_0/2$ is at most
+$C'|\im z|$. For example dominate by the sum of
+$|\im z|/c_0$ and the Poisson extension on the half-plane
+of the indicator of the complement of $[-2,2]$ multiplied
+by two. This majorant is at least one on the other edges.
+Testing against unit vectors and using the subharmonicity
+of the log modulus gives
+\[
+              \|A(z)\|_{\mathcal H}
+                     \le u\exp(C'' L|\im z|).
+\]
+Cauchy's derivative bound on disks of radius $c/L$ now yields
+$\|A'(t)\|_{\mathcal H}\le C L u$ on $|t|\le1$. Since
+$A(0)=0$ and the real-line bound also holds,
+\[
+                 R(t)\le C u^2\min(1,L^2 t^2).
+\]
+Integration against the second kernel of \eqref{end} near zero
+and use of \eqref{mid} elsewhere cost at most $C L u^2$.
+Sum over all seeds.
+\end{proof}
+
+\section{Centering and the two entropy coefficients}
+
+We recall a centering inequality from [LB, Section 5].
+For Hermitian $Y$, $a=\tr Y\sqrt\rho$ and $X=Y-a\sqrt\rho$,
+\begin{equation}\label{center}
+          \Str_\rho(Y)\le\Str_\rho(X)+C\|X\|_2^2.
+\end{equation}
+Here is the interpolation argument. Put $s(z)=1/2-z/4$,
+$Q_z(B)=B-\rho^{s(z)}\tr\rho^{1-s(z)}B$ and
+$T_z(a,B)=a\rho^{s(z)}+Q_z(B)$. On $\re z=0$ the two
+terms are Hilbert--Schmidt orthogonal and $Q_z$ is an orthogonal
+projection. On $\re z=1$,
+$\|T_z(a,B)\|_4^2\le |a|^2+C_1\|B\|_4^2$.
+Indeed $\|Q_z(B)\|_4\le2\|B\|_4$, and in the expansion of
+$\tr(T_z^\dagger T_z)^2$ all terms linear in $Q_z(B)$
+or its adjoint vanish by the trace defining $Q_z$.
+The other terms are bounded by H\"older.
+At $0<t<1$, $1/p=s(t)$, interpolation thus gives
+\[
+       \|T_t(a,B)\|_p^2
+                    \le |a|^2+C_1^t\|B\|_p^2 .
+\]
+Indeed for $B=U|B|$ of $p$-norm $b>0$ use analytic input
+$b C_1^{(t-z)/2}U(|B|/b)^{p s(z)}$ and test with a
+norming dual matrix continued using exponent $p'(1-s(z))$,
+$1/p'=1-1/p$. Zero eigenspaces contribute zero.
+Substitute $B=\rho^{1/(2p)-1/4}X\rho^{1/(2p)-1/4}$,
+so $Q_t(B)=B$. Both sides agree at $p=2$. For Hermitian $V$,
+the derivative there of
+$\|\rho^{1/(2p)-1/4}V\rho^{1/(2p)-1/4}\|_p^2$
+is $\frac12\Str_\rho(V)$ by differentiating the trace power.
+The right derivative gives \eqref{center}.
+
+We also use $\cE(|X|)\le\cE(X)$. In the Jordan decomposition
+$X=X_+-X_-$ the cross pairing of $X_+,X_-$ under $K$ is
+nonpositive by differentiating the positivity-preserving
+semigroup $e^{-tK}=\cM e^{t\LL}\cM^{-1}$ at zero. The
+pairing at time zero vanishes. Finally $\alpha\le2g$ by
+testing the entropy decay on a small perturbation of $\rho$ in
+a Hermitian gap eigenmode of $\LL_*$. The quadratic variation
+of relative entropy there is positive and scales as $e^{-2gt}$.
+
+\begin{proof}[Proof of Theorem \ref{compare}]
+The lower comparison was proved at \eqref{end}. For the upper
+comparison let $X$ be any centered Hermitian unit vector. Then
+$\cE(X)\ge g$. Use $\sigma=X^2$ in Lemma~\ref{reg}, and choose
+\[
+        z=\frac{\min(1,g)}{2+N},\qquad
+                   \eps=z^6,\qquad\delta=z^2 .
+\]
+Since $\|K\|\le CN$ and
+$\|\sqrt\eta-\sqrt\sigma\|_2^2\le\|\eta-\sigma\|_1$,
+\[
+   \cE(\sqrt\eta)\le\cE(X)+C N\sqrt\eps\le C'\cE(X).
+\]
+Here $N\delta\le g$ as well. The change of relative entropy is
+at most $C(N\eps+\eps\log(1/\eps))\le C'$ by finite-dimensional
+entropy continuity and $\|\log\rho\|\le CN$. Proposition
+\ref{upper} gives
+\[
+             \Str_\rho(X)\le C+C\ell\,\cE(X)/\alpha .
+\]
+The numerical additive term is at most a constant times
+$\cE(X)/\alpha$ by the gap and $\alpha\le2g$. Homogeneity
+and \eqref{center} prove the upper comparison, since
+$\cE(Y)=\cE(Y-a\sqrt\rho)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{bands}]
+The number of nonempty bands is at most $C\ell$.
+For a centered Hermitian unit $Y$, write $Y=\sum_jY_j$
+using the orthogonal spectral projections. These preserve
+Hermiticity. Set $\omega=(Y^2+\rho)/2$ and
+$A=\log\omega-\log\rho+(\log2)\one\ge0$. By log monotonicity
+and the entropy variational principle,
+\[
+  \Str_\rho(Y)\le\tr Y^2 A
+    \le C\ell\sum_j\tr Y_j^2 A
+    \le C\ell\sum_j(\Str_\rho(Y_j)+(\log2)\|Y_j\|_2^2).
+\]
+Indeed the middle step is Cauchy--Schwarz on $Y_j\sqrt A$.
+The last step uses nonnegativity of relative entropy to $\omega$.
+Apply the definition of $B_*$, then \eqref{center}, noting
+$B_*\ge1/g$. This gives $\beta_2^{-1}\le C\ell B_*$.
+For the reverse use $\beta_2\le\alpha/\pi\le 2g/\pi$
+and test each band to get $B_j\le 2^{j+1}g/\beta_2$.
+Thus $B_*\le C/\beta_2$. Apply Theorem~\ref{compare}.
+\end{proof}
+
+\section{Stability of the spectral and quadratic tests}
+
+We give the details for the last theorem. Use the common
+space of rows in \eqref{rows} for $D$ and $D'$, including
+the seed index. Write $\mathcal R_D$ for the linear map
+stacking those rows with the square root of the time weight.
+Then $K=\mathcal R_D^\dagger\mathcal R_D$ and
+\begin{equation}\label{perturb}
+                   \|\mathcal R_{D'}-\mathcal R_D\|\le C_0 s .
+\end{equation}
+For a seed at $x$ put $b_y=\sum_{X\ni y}\|W_X\|$. The
+finite-range commutator bound and Duhamel formula give
+\[
+      \|\tau_t^{D'}(P)-\tau_t^D(P)\|
+           \le C e^{\eta |t|}\sum_y e^{-c_\eta\dist(x,y)} b_y
+\]
+for any fixed small $\eta>0$. Interpolate the exponential
+commutator estimate with the trivial bound before integrating
+in time. For the left part of the row omit acceptance and
+use Plancherel on the frequency variable after applying the
+jump difference to an arbitrary unit vector in matrix space.
+The result is bounded by the mean square of the last display
+with the time translated by a Gaussian. For the right part
+use reflection of the label and the adjoints in the same way.
+Integrate against the exponential time weight, choosing $\eta$
+sufficiently small. Sum over $x$ by convolution with a summable
+kernel. This proves \eqref{perturb} and the asserted eigenvalue
+estimate by the variational principle for singular values.
+
+Choose $C_0$ in the theorem twice as large as necessary for
+\eqref{perturb} on the segment $D+tW$, $-1\le t\le2$.
+For $s\le\sqrt{g_0}/(2C_0)$ the singular-value estimate
+then gives gap at least $g_0/4$ along this whole segment.
+The local bounds used throughout can be chosen for this entire
+segment. For $q(t)=\log\tr e^{-D-tW}$,
+\begin{equation}\label{qpp}
+           0\le q''(t)\le\Var_{\rho_{D+tW}}W
+                               \le C s^2/g_0 .
+\end{equation}
+The first upper bound is the logarithmic-mean versus arithmetic-mean
+inequality in an eigenbasis. For the second, test the gap with
+$(W-\tr\rho_{D+tW}W)\sqrt{\rho_{D+tW}}$. The rows reduce to
+commutators of the rotated jumps with $W$. Apply the preceding
+commutator and Plancherel estimates without the Duhamel integral.
+
+For any state $\sigma$ use the variational principle at $D-W$:
+\[
+ \DD(\sigma\Vert\rho')=\DD(\sigma\Vert\rho)
+                       +\tr\sigma W+q(1)-q(0)
+       \le 2\DD(\sigma\Vert\rho)+q(-1)+q(1)-2q(0).
+\]
+The same inequality holds with primes reversed and the second
+difference based at $1$. Both remainders are $O(s^2/g_0)$ by
+\eqref{qpp}. On a Hermitian unit vector centered at $\sqrt{\rho'}$
+this gives
+\[
+      \Str_{\rho'}(Y)\le 2\beta_2^{-1}\cE(Y)+C s^2/g_0
+          \le 4\beta_2^{-1}\big(\cE'(Y)+C_0^2s^2\big)+C s^2/g_0.
+\]
+Use $\cE'(Y)\ge g_0/4$, $\beta_2\le2g/\pi$ and the
+uniform upper bound on $g$ to absorb the constants.
+For the upper gap bound choose a Pauli direction of zero mean on
+one site and estimate its parent commutators as in \eqref{qpp};
+the trial vector has norm one. The reverse estimate is identical.
+Center via \eqref{center} at the appropriate reference, and apply
+Theorem~\ref{compare}. This proves Theorem~\ref{pert}.
+\hfill$\square$
+
+\section{How the comparison can be used}
+
+The spectral gap alone controls the squared norm of a centered
+amplitude. Corollary~\ref{bands} locates the extra requirement
+precisely. At energy $E$ the relative entropy of its square must
+be $O(E\,\mathrm{polylog}(N))$, uniformly on the \emph{whole}
+band. The a priori entropy bound $O(N)$ suffices for
+$E\ge N/\mathrm{polylog}(N)$. The general lower bands remain
+the main question. No comparison in this paper uses the
+eigenvalue gap of a spatial restriction.
+
+Theorem~\ref{pert} gives a sharper form of the completion
+obstruction of \path{patches.tex}. Suppose every sample of
+gap at least $g_0/4$ satisfies
+$\alpha\ge c[\log(2+N)]^{-p}$ at fixed enlarged local bounds.
+If the constant implication at gap $g_0$ fails, then every
+bad patch at radius $r$ can only have a completion of gap
+at least $g_0$ and Euclidean error $s\le c_0\sqrt{g_0}$
+when $\log(2+N)\ge c'(r/\log(2+r))^{1/p}$, for $p>0$.
+Indeed correct the interaction through the interior of the
+patch, keeping a fixed fraction of the collar. The corrected
+sample is still gapped by \eqref{perturb}, and is an exact
+comparison for both exterior choices. Apply the exact
+obstruction of \path{patches.tex}. Here both choices must agree
+on the inner interaction being corrected, as in the bad
+patches supplied by failure of the one-radius criterion.
+
+\paragraph{Inputs and comparison with classical results.}
+[E] is \path{open-math-physics/equivalences/gibbs-two-tables-proofs.tex}.
+[M] and [LB] are \path{modular.tex} and \path{lower-bound.tex}
+in \path{research/open1-quantum/}. They supply the parent
+calculus, the real-line shift estimate and the centering
+argument, which we have detailed for the present application.
+A related classical logarithmic comparison using the smallest
+positive transition probability is due to
+\href{https://arxiv.org/abs/2212.06028}{Salez, Tikhomirov
+and Youssef}. The proof here uses analytic regularization
+of the quantum Pauli orbits. This is a research draft and
+has not been independently verified.
+\end{document}

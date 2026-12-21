@@ -1,0 +1,215 @@
+\draftsec{Locality in a branch}{sec:locality}
+
+\subsection{Choice of scales}
+We separate two ranges. The distinction only affects the implementation
+time of the smallest matrices. Choose a large fixed integer $a_0$,
+larger than $16p_0$, and put
+\begin{equation}\label{eq:choice}
+ x=\begin{cases}
+       \lceil h^{1/8}\rceil & h\ge m^{a_0},\\
+       \lceil m^{a_0+1}\rceil & h<m^{a_0},
+    \end{cases}
+ \qquad u=\log x,\qquad R=E/u .
+\end{equation}
+We call these the large-budget and finite-budget ranges, respectively.
+A fixed increase in $m$ absorbs all bounded initial cases. In the
+large-budget range $u\asymp 1+\log h$ and
+\begin{equation}\label{eq:slack}
+                \exp(Cx^2)\exp((1+\log x)^{C'})=E^{o(1)}
+\end{equation}
+for any fixed $C,C'$. In the finite-budget range one may spend a fixed
+polynomial in $E$ times $\exp(\poly(x))$ and remain within the
+additive term in~\eqref{eq:result}.
+
+Fix a sufficiently large constant $B$ after all the polynomial bounds
+below. We first work with $E\ge x^B$. Then $L\ge\sqrt E$ in the claimed
+precision range, $x\ge m^{p_0}$, and the charts of
+Proposition~\ref{pr:scale} fit. Also $\Delta=O(h)$. For $E<x^B$ in the
+finite-budget range, Corollary~\ref{cor:width} has polynomial diameter
+in $m$ and direct unitary synthesis gives depth $\exp(\poly(m))$.
+Indeed a unitary on $k$ spins needs $O(q^{2k})$ two-level eliminations,
+each realizable with $\poly(k)$ elementary operations and routing
+by controlled rotations (Appendix~\ref{app:work}). Overlapping
+enclosing squares of disjoint supports can be serialized with a
+polynomial number of colors. In the large-budget range $E\ge x^B$
+holds above a fixed initial threshold.
+
+Choose one branch of $\rho_x$ and write $G_0$ for its preparation
+from the product word. Retain the later ratios only through
+$r\log r<C_* E$. As in Corollary~\ref{cor:width} the omitted product
+costs at most $\eps/10$ for large fixed $C_*$. Use Input~\ref{in:series}
+with $T=E$ for the retained factors. The errors $e^{-E^2}$ per gate
+are negligible even after normalization. To see this, transport a
+single replacement ratio through the original later suffix.
+The growing cone meets boundedly many gates per later length,
+and its condition loss is at most
+$\exp(C\sum_{r>x}e^{-c r\log r})$. Multiply the resulting ratios
+in hybrid order. There are at most $C L^2(1+\log(2+E))$ of them
+and $\log L\le E$. The error on any normalized ray is thus
+$O(e^{-aE})$ for every fixed $a$ above a suitable threshold.
+
+\subsection{Short and long corrections}
+
+Index the retained positions so that their inverse product is
+$K_1\cdots K_N$, with $K_i=(\one+B_i)^{-1}$. A geometric expansion
+gives a description of $K_i-\one$ of the form~\eqref{eq:word},
+with reduced rates. Choose the power by a unary code. Its cost at
+power $j$ is at most $2^{j+1}$ and each occurrence already has
+degree at least $c r\log r$. Use independent selections and add
+their degrees. The total series is absolutely convergent.
+
+Set $g_0=\lceil A_0 h\rceil$ for a large constant $A_0$. Write
+$L_i$ for the identity plus the terms of $K_i-\one$ of degrees
+strictly below $g_0$. A nontrivial $L_i$ has $r\log r\le C g_0$.
+All $L_i$ are invertible and both $L_i$ and $K_i$ satisfy the weak
+bounds of~\eqref{eq:fast}, after reducing $c$.
+A change from $L_i$ to $K_i$ costs at most $E^{-100}$
+in the individual ratio for large enough $A_0$.
+In the finite-budget range $x\gg h$, so all $L_i$ are identity.
+
+We use three stages. First perform the fixed layers of $G_0$ in order.
+Then insert the $L_i^{-1}$ on the output side in their prescribed
+order, obtaining a normalized vector denoted by $\psi_{\rm s}$.
+Finally change the $L_i$ to $K_i$ in the inverse product. Within a
+stage we may insert any subset of the corresponding positions, always
+retaining their inherited order. In a fixed weak layer we may likewise
+use any subset. A unitary layer of $G_0$ can be applied directly.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Latex]
+\fill[pale] (0,0.37) rectangle (4.45,1.58);
+\fill[blue!3] (5.02,0.37) rectangle (9.47,1.58);
+\fill[pale] (10.04,0.37) rectangle (14.49,1.58);
+\node[font=\small\sffamily\bfseries,text=sea] at (2.225,1.25) {Initial branch};
+\node[font=\small\sffamily\bfseries,text=ink] at (7.245,1.25) {Short corrections};
+\node[font=\small\sffamily\bfseries,text=sea] at (12.265,1.25) {Remaining terms};
+\node at (2.225,.77) {$G_0\ket{0}$};
+\node at (7.245,.77) {$(L_1\cdots L_N)^{-1}G_0\ket{0}$};
+\node at (12.265,.77) {$(K_1\cdots K_N)^{-1}G_0\ket{0}$};
+\draw[->,ink,thick] (4.5,.975)--(4.97,.975);
+\draw[->,ink,thick] (9.52,.975)--(9.99,.975);
+\node[font=\footnotesize,text=muted] at (2.225,.04) {radius $O(x)$};
+\node[font=\footnotesize,text=muted] at (7.245,.04) {degree $<g_0$ per factor};
+\node[font=\footnotesize,text=muted] at (12.265,.04) {degree $\ge g_0$ per change};
+\end{tikzpicture}
+\caption{The three vectors are displayed before normalization. The
+invertible products specify the desired rays. The actual circuit
+changes one normalized ray to the next using unitary phases.}
+\label{fig:stages}
+\end{figure}
+
+\subsection{An auxiliary Hamiltonian}
+For a fixed intermediate list move all initial unitary gates to the
+left and write the preparation as $U_0F$. This is a change of basis
+in the proof. Its radius is $O(x)$. With $Q_i$ the violation of the
+specified input letter at site $i$, define
+\begin{equation}\label{eq:rows}
+     q_i=FQ_i F^{-1},\qquad H_I=\sum_{i\in I}q_i^\dagger q_i ,
+                   \qquad P_I=\text{projection onto }\Ker H_I .
+\end{equation}
+The $q_i$ are commuting idempotents. The common kernel of the full
+list is the line of the normalized vector proportional to $F\ket{0}$.
+In physical coordinates we conjugate the projectors by $U_0$.
+
+\begin{lemma}[Uniform gap and locality]\label{lem:gap}
+Every $H_I$ has a gap at least $1/2$ above its kernel. The rows and
+their squares admit decompositions into terms $v_\alpha$ on sets
+$S_\alpha$ containing their anchors such that, for $\mu=c_1 u$,
+\begin{equation}\label{eq:moment}
+  \sup_y\sum_{\alpha:\,y\in S_\alpha}
+           |S_\alpha|\op{v_\alpha}\,e^{\mu\diam S_\alpha}\le C_1 .
+\end{equation}
+The constants are uniform over the intermediate lists and $I$.
+\end{lemma}
+\begin{proof}
+Compare each row to its previous value, first through the fixed
+layers and then through successive lengths. At the fixed scale its
+change has norm at most $C x^2 e^{-c x\log x}$ on diameter $O(x)$.
+Indeed in the original physical order there are $O(x^2)$ gates in
+the cone and the unitaries have condition number one. Compare the
+similarity with and without the weak changes and undo the common
+unitary frame. At a later length $r$ the growing cone has diameter
+$O(r)$ by geometric summation. It meets a bounded number of new
+gates, so its row change is bounded by $C e^{-c r\log r}$ with
+the product of preceding condition losses bounded. The same estimates
+hold for the squares. Use the on-site operators and these successive
+differences as the decomposition. The counts of anchors and sites
+in a ball are polynomial in its radius. Since $\log r\ge u$,
+a sufficiently small $c_1$ gives~\eqref{eq:moment}.
+
+For the gap, write $\chi=\sup_i\sum_{j\ne i}\op{[q_i,q_j^\dagger]}$.
+At the product input this sum is zero. Telescope through the same
+prefixes, counting only partners within $O(r)$ at each change.
+Thus $\chi\le C\sum_{r\ge x}(1+r)^6 e^{-c r\log r}<1/2$,
+overestimating by all integer radii.
+Idempotence gives $(q_i^\dagger q_i)^2\succeq q_i^\dagger q_i$
+since $\op{q_i v}^2=\langle q_i v,q_i^2 v\rangle
+\le \op{q_i^\dagger q_i v}\op{q_i v}$. For distinct indices,
+\[
+ (q_i^\dagger q_i)(q_j^\dagger q_j)
+   =(q_i q_j)^\dagger q_i q_j+q_i^\dagger[q_i,q_j^\dagger]q_j .
+\]
+Pair adjoints and use $2ab\le a^2+b^2$ in the last term to obtain
+$H_I^2\succeq(1-\chi)H_I$.
+\end{proof}
+
+\begin{lemma}[Three locality estimates]\label{lem:lr}
+With the common input frame, real-time commutators of contractions
+on sets at distance $l$ obey
+\[
+ \op{[e^{\ii t H_I}A e^{-\ii t H_I},B]}
+     \le C |\supp A|e^{-\mu l}(e^{C_2|t|}-1)
+\]
+for disjoint supports. The following estimates hold with a fixed
+$c>0$.
+\begin{enumerate}
+\item In the normalized full-kernel vector $\psi$, the covariance
+of $A,B$ is at most $C(1+|\supp A|)^C e^{-c u l}$
+in modulus.
+\item If omitted row supports are at distance at least $l$ from
+the support of $A$, then
+$\op{(P_I-|\psi\rangle\langle\psi|)A\psi}
+\le C L^C e^{-c u l}$.
+For the short list the polynomial can instead be taken in
+$l,x+h$ and the size of the support, for a local square.
+\item If $I_1\cup I_2=I$ and the two sets of exclusive row supports
+are at distance at least $l$, then
+$\op{P_{I_2}P_{I_1}-P_I}\le C L^C e^{-c u l}$.
+\end{enumerate}
+In physical coordinates allow an additional margin $Cx$ for $U_0$.
+\end{lemma}
+\begin{proof}
+Iterate the commutator integral inequality over successive intersecting
+interaction supports. The time integrals give $|t|^k/k!$ and each link
+costs at most $2C_1$ after summing over the next site by~\eqref{eq:moment}.
+The path spans distance $l$, so its exponential weights pay $e^{-\mu l}$.
+The sum starts at $k=1$. The Gaussian proof of exponential clustering
+\cite{NS} then gives the covariance assertion. In detail the commutator
+integral against a Gaussian-smoothed frequency step has a $1/t$ kernel
+at zero. The factor $e^{C_2|t|}-1$ controls it. Take a time cutoff
+$T_1=c_3ul$ and time variance proportional to $T_1$. For small $c_3$
+the short-time integral, Gaussian tail and wrong-side spectral weight
+at gap $1/2$ are all bounded by a polynomial in $1+ul$ times
+$e^{-c_4 ul}$. Decrease $c_4$ to absorb the polynomial.
+
+For the second assertion replace each projector by $e^{-T_1 H_I^2}$
+at cost at most $e^{-T_1/4}$. Its real-time representation is a Gaussian
+average of variance $2T_1$. The ground energy vanishes on both lists,
+so on $A\psi$ it suffices to compare evolutions of $A$. Duhamel's
+formula inserts the omitted interactions. Apply the commutator estimate
+for $|t|\le T_1$ and the Gaussian tail outside. For short lists count
+the omitted anchors by successive shells about the test and sum their
+decaying bounds. This replaces the volume by the stated polynomial.
+
+For the last assertion let $H_0$ be the common sublist and $D_1,D_2$
+the exclusive sums. Compare $e^{\ii t H_I}$ with
+\[
+     e^{\ii t(H_0+D_2)}e^{-\ii t H_0}e^{\ii t(H_0+D_1)} .
+\]
+The difference is bounded by a double time integral of commutators
+of the $H_0$ evolution of $D_1$ with $D_2$, by differentiating the
+product. The estimates just used apply. Between $P_{I_2}$ and $P_{I_1}$
+the displayed product reduces exactly to $P_{I_2}P_{I_1}$. The Gaussian
+average of the other evolution gives $P_I$ to the gap accuracy.
+\end{proof}

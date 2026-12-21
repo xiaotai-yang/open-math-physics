@@ -1,0 +1,313 @@
+\section{A single cutoff for all projector occurrences}
+\label{sec:tests}
+Fix a square of indices $\Lambda$ of side $O(E)$.
+We now prove the phase condition of~\cite{work}
+with depth $E\plog E$. In what follows $\Lambda$
+can also be taken at an intermediate stage. Include
+an arbitrary subset of the current list as in
+Section~\ref{sec:inputs}.
+
+\subsection{A contraction for the short circuit}
+Let $P$ be the kernel projection of the sublist
+for the short circuit alone. While building this
+circuit use its current intermediate state. The
+tests furnished by Section~\ref{sec:inverse}
+give exact blocks of $q_i/\alpha$ as matrix
+elements with $\alpha$ a common constant
+upper bound on their scales. Smaller scales can
+be padded by a rotation. Write
+\[
+        f_i=q_i^\dagg q_i/\alpha^2,\qquad
+                   A_i=\one-f_i,\qquad 0\preceq f_i\preceq\one .
+\]
+A sweep is an ordered product of these $A_i$.
+Take a local coloring for the order within a
+sweep, using the same order thereafter.
+
+\begin{lemma}\label{lem:sweep}
+A product $A$ of $\plog E$ sweeps satisfies
+\[
+                  A P=P A=P,\qquad \|A-P\|\le1/2 .
+\]
+Any ordered list comprising $O(E)$ such products
+interleaved with selected elementary words can
+be used in the zero matrix element of a single
+circuit of Lemma~\ref{lem:compiler}, with the
+work and depth stated there.
+\end{lemma}
+\begin{proof}
+The number of later checks overlapping any one
+check and the corresponding earlier count
+are at most $d_0=\plog E$ since the entire
+short support has radius $O(R_b+s)$.
+For the ordered sweep put $x_i=A_i x_{i-1}$
+and $\ell_i^2=\|x_{i-1}\|^2-\|x_i\|^2$.
+Both $\|f_i^{1/2}x_{i-1}\|$ and
+$\|x_i-x_{i-1}\|$ are at most $\ell_i$,
+by $0\preceq f_i\preceq\one$.
+For the final vector $x_m$, move the estimate
+of $\|f_i^{1/2}x_m\|$ back through the later
+checks. A disjoint contraction only decreases
+the norm. At a meeting check $j$ use
+$x_j=x_{j-1}+(x_j-x_{j-1})$. Thus
+\[
+        \|f_i^{1/2} x_m\|\le
+                       \ell_i+\sum_{j>i:\,j\sim i}\ell_j .
+\]
+The sweep preserves $P^\perp$. For $x_0\in P^\perp$
+the short parent gap $\Delta>0$ now gives
+\[
+       (\Delta/\alpha^2)\|x_m\|^2
+       \le\sum_i\|f_i^{1/2}x_m\|^2
+       \le (1+d_0)^2(\|x_0\|^2-\|x_m\|^2).
+\]
+This proves the contraction in $C(1+d_0)^2$
+sweeps. Each $A_i$ fixes $P$ on either side.
+
+For storage use tiles of side $\plog E$ large
+enough for a whole short block computation,
+its radius and $C\log E$ counter bits in
+working tracks. Assign a check to the tile
+of its center. Use a bounded coloring of tiles
+to keep their enlargements disjoint, with
+all the checks in one tile serialized. There
+are $\plog E$ checks per tile. This uses
+$\plog E$ depth per sweep and $O(E^2)$ sites
+over the square. For example, each tile can
+place the scratch for a single check in a
+fixed spare part, moving the needed sites
+there by local swaps and returning them.
+The tile side is chosen after the cost of
+one check. Serializing $\plog E$ centers does
+not require enlarging that scratch. The
+location of a center within a tile and the
+kind of operation at that center are indexed
+by only $\plog E$ choices.
+
+Here is the matrix element calculation for
+repeated use. Let $U_i$ be a block unitary
+with zero-to-zero element $q_i/\alpha$.
+Apply $U_i$, increment the tile counter
+if the block work is zero, then apply
+$U_i^\dagg$. Increment the same counter
+if the block work is now \emph{nonzero}.
+Use a reversible zero test with its own
+scratch, computed and uncomputed. At counter
+value zero with no increments the first
+test selected the nonzero work sector.
+The second selected the zero work sector.
+Hence the data block between blanks is
+\[
+    \langle 0|U_i^\dagg
+       (\one-|0\rangle\langle0|_{\rm work})
+                          U_i|0\rangle=\one-f_i .
+\]
+Choose the counter modulus larger than the
+total possible number of increments over the
+whole forward instruction list. The list
+has length $E\plog E$ and a logarithmic
+counter suffices. No operation on the data
+or test work changes the counter otherwise.
+In the zero final matrix element every history
+therefore has only passing tests, and the
+work is again blank at each such boundary.
+The accumulated matrix element is exactly
+the ordered product, with no loss of scale.
+This argument applies separately on each
+basis word of the program controls, including
+a variable number of sweeps. There is no
+requirement on rejected histories apart from
+unitarity and the counter rule. All work
+between checks is covered by fixed track
+areas of the tiles. This verifies the last
+condition in Lemma~\ref{lem:compiler}.
+\end{proof}
+
+\subsection{Effect of the remaining list on a subspace}
+Let $R$ be the product of the gates of
+Proposition~\ref{prop:remain} reachable from the
+short tests in $\Lambda$ by later overlapping
+supports. Include only the selected gates at the
+given intermediate stage. The cone radius is
+$O(E)$ and the number of gates is at most
+$C E^2(1+\log E)\le E^3$ for sufficiently large $E$.
+The exact conjugation by this $R$ agrees with
+the full conjugation on every short $q_i$,
+$i\in\Lambda$, by cancellation. The new joint
+kernel is precisely $R\,\operatorname{ran}P$,
+including spectators. Its orthogonal projection is
+\begin{equation}\label{eq:Pi}
+       \Pi=R\,P\sum_{k=0}^\infty (Y P)^k R^\dagg,
+                         \qquad Y=\one-R^\dagg R .
+\end{equation}
+Indeed $P R^\dagg R P$ on the range of $P$
+has inverse given by this series between
+the two projections. The norm condition holds
+since the entire selected product $R$ is close
+to identity on this region.
+
+We need quantitative bounds on the series for
+$R,R^\dagg,Y$. Select from the ordered list
+of at most $2E^3$ factors a count $j$ by
+unary code and an increasing list of $j$
+positions by padded integer codes, keeping
+only valid lists. For $R$ use the product of
+the $X_i$ at those positions, with the empty
+term equal to identity. For $Y$ use the list
+of $R^\dagg R$ and negate the nonempty terms.
+Adjoints reverse all words and conjugate the
+scalar factors. The cost on a selected term
+is at most
+\[
+             2(C E^3)^j E^{-p_0 j}
+                                  e^{-\lambda' d}
+\]
+where $d$ sums its degrees. In particular
+$R,R^\dagg$ have bounded scale with degree
+weight, and $Y$ has scale $\le E^{-50}$ with
+degree weight. This also proves convergence
+in~\eqref{eq:Pi}. Reducing the exponent if
+necessary permits counting all nonempty slots
+in the degree.
+
+\begin{theorem}[Local projector]\label{thm:projector}
+For the complete sublist, including the selected
+remaining gates, the phase
+$\one+(z-1)\Pi$, $|z|=1$, has an implementation
+to error $e^{-aE}$ for any fixed $a>0$, in
+depth $E\plog E$ using $O(E^2)$ clean work
+spins in a square of side $O(E)$. The bound
+is in operator norm on clean inputs and includes
+return of the work to its zero word.
+\end{theorem}
+\begin{proof}
+Put $M=\lceil K E\rceil$ for a sufficiently
+large fixed $K$. For the $k=0$ term of
+\eqref{eq:Pi}, use
+\[
+                          R A^M R^\dagg
+\]
+and truncate the two outside series at
+\emph{combined} degree $M$. This costs
+$C(e^{-\lambda' M}+2^{-M})$ in error.
+Its block scale is bounded by a constant.
+This separate treatment avoids paying for a
+choice among many terms for the leading
+projection.
+
+For $k\ge1$ expand each occurrence of $P$
+independently by
+\begin{equation}\label{eq:tel}
+        P=\sum_{n\ge0} P_n,\qquad
+          P_0=\one,\qquad P_n=A^n-A^{n-1}\quad(n\ge1).
+\end{equation}
+Here $\|P_n\|\le 3\cdot 2^{-n}$ for $n\ge1$,
+by Lemma~\ref{lem:sweep}. Keep only the
+products for which
+\begin{equation}\label{eq:budget}
+           \sum_{\text{all }P\text{ choices}} n
+                      +\sum_{\text{all remaining terms}} d
+                                                   \le M .
+\end{equation}
+The second sum includes the two outside
+series and every $Y$. Every $Y$ has positive
+degree, so $k\le M$. This expansion converges
+absolutely in the following precise sense.
+For small $\eta>0$, weight each component by
+$e^{\eta n}$ or $e^{\eta d}$. The sum of the
+weighted operator norms in~\eqref{eq:tel}
+is at most a constant $C_1$. In each of the
+series from~\eqref{eq:program} take the
+expectation of the weighted absolute scalar.
+This is at most a constant $C_2$ for the end
+series and $E^{-50}$ for each $Y$, since
+$\eta$ can be smaller than their weight
+exponents. The resulting majorant is at most
+\[
+                 C_2^2\sum_{k\ge1} C_1^{k+1} E^{-50k}.
+\]
+Thus the omitted norm is $O(e^{-\eta M})$.
+In taking this norm the two terms of each
+$P_n$ are still together. They have the same
+degree for the cutoff, including the shorter
+one.
+
+For the \emph{block scale} the two terms can
+now be separated. Select $k\ge1$ by a unary code,
+each $n$ by a padded uniform integer in $[0,M]$,
+and the signs of the differences by a fair bit
+with the appropriate sign and factor two.
+For $n=0$ use just identity. For a selected
+term the extra multiplier, including all
+$k+1$ choices of $P_n$, is bounded by
+$2^{k+1}[C(M+1)]^{k+1}$, even with rounding.
+It is absorbed by $E^{-50 k}$ for $k\ge1$.
+The resulting scale is bounded by a constant,
+uniform in $E$. The geometric choice may give
+zero for $k$ outside the cutoff. The leading
+part and this series are added by a single
+binary choice.
+
+The two estimates address different requirements.
+The exponentially small error uses decay of
+\emph{differences} in~\eqref{eq:tel}. Their
+implementation needs no exponentially small
+block scale. Each occurrence after the first
+is paid for by a small $Y$, and even the first
+is paid for in every nonleading term. Moreover
+the total number of grouped sweeps is at most
+$M$, by~\eqref{eq:budget}. It is essential here
+to avoid using a full precision budget in each
+occurrence of $P$.
+
+The counts and the chosen lengths determine
+the locations of the sweep instructions between
+the words. Prefix sums and duplication of the
+known sweep list produce them in the allowed
+rounds. For the leading part there are exactly
+$M$ groups. For all the others the size of the
+output list and the data for its generation
+are $O(E\plog E)$ by~\eqref{eq:budget} and
+Proposition~\ref{prop:remain}. Lemmas~\ref{lem:compiler}
+and~\ref{lem:sweep} therefore give a block of
+the desired approximation to $\Pi$ at constant
+scale with the stated resources. This also
+applies with no remaining gates, when $A^M$
+alone suffices.
+
+Finally take the linear combination with
+identity for the desired phase, also at constant
+scale. We include the usual amplification
+argument to specify the precision on the work.
+Pad the scale to $b_*=\csc(\pi/(4j+2))$ for a
+fixed integer $j\ge1$ large enough. Denote the
+resulting block unitary by $U$ and the work-zero
+projector by $Q$. The product of $j$ successive
+two-reflection rotations after $U$ uses
+$2j+1$ calls to $U$ or $U^\dagg$ and reflections
+about $Q$. On a right singular vector of
+$Q U Q$ with singular value $x$ the accepted
+component after the rotations is the corresponding
+left singular vector times
+$\sin((2j+1)\arcsin x)$, up to a common sign.
+Indeed in the plane of the accepted and rejected
+components the reflections about $Q$ and
+$U Q U^\dagg$ rotate by twice their angle,
+with the usual overall sign to rotate toward
+the accepted component. The two components
+for different singular vectors are orthogonal
+by unitarity. Since $Q U Q$ restricted to
+the zero space is within $O(e^{-c M})$ of the
+desired unitary divided by $b_*$, all singular
+values differ from $1/b_*$ by $O(e^{-c M})$.
+The complementary amplitudes are $O(e^{-c M})$
+and the polar unitary differs from the target
+by $O(e^{-c M})$ by the singular value bounds.
+Reflections about all work zeros use a tree
+of local conjunctions and its reversal, of
+depth $O(E)$ with a constant density of fresh
+space. A coherence control or a further
+specified zero word can be treated by the same
+tree and a distribution of its bit. Increase
+$K$ for the chosen $a$. This proves the theorem.
+\end{proof}

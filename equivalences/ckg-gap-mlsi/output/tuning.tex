@@ -1,0 +1,448 @@
+\input{ckgdefs}
+\newcommand{\running}{Tuning the gap in a rare set}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\HB}{\mathrm{HB}}
+\newcommand{\CK}{\mathrm{CKG}}
+\newcommand{\Del}{\Delta}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\startnote{THE GAP QUESTION \quad / \quad A GRAPH COUNTEREXAMPLE}
+{A constant CKG gap with an MLSI coefficient\\ of order $1/N$ on bounded-degree graphs}
+{We give a family of diagonal ferromagnetic Ising Hamiltonians at
+one fixed temperature with uniformly bounded degree and incident
+interaction norm. The full quantum Gaussian CKG gap stays positive,
+whereas the ordinary MLSI coefficient is of order $1/N$.
+The field is chosen by continuity of the finite-volume gap.
+A uniform Poincar\'e inequality on a high-probability part of the
+state space forces the crossing eigenfunction to put most of its
+squared mass on an exponentially rare set. We also prove a general
+version of this tuning argument for bounded-degree spin systems.
+The graphs here cannot have bounded-range embeddings in any one
+fixed-dimensional lattice.}
+
+\section{Statement and scope}
+
+Let $G_N$ be a graph on $N$ vertices, with parallel edges counted
+with multiplicity. Put $q_i=(1-Z_i)/2$ and define
+\begin{equation}\label{H}
+        D_h=\sum_{ij\in E(G_N)}(1-Z_iZ_j)/2 + h\sum_i q_i .
+\end{equation}
+We use inverse temperature one, the exact CKG sampler of
+\href{https://arxiv.org/abs/2311.09207}{Chen, Kastoryano and Gily\'en}
+with Gaussian width one and shifted Metropolis acceptance, and all
+three Pauli seeds at unit rate per site. The spectral gap is the
+positive KMS gap of minus the observable generator. Write $\alpha$
+for the largest rate of contraction of relative entropy with
+prefactor one, in natural units.
+
+\begin{theorem}\label{main}
+For every sufficiently large even $N$ there is a loopless,
+$64$-regular bipartite multigraph $G_N$ and a field
+$20\le h_N\le180$ such that
+\[
+        g_{\CK}(D_{h_N})\ge c,\qquad
+        c/N\le \alpha_{\CK}(D_{h_N})\le C/N .
+\]
+The constants are positive and independent of $N$.
+The incident norm is at most $244$. Parallel edges can be combined
+into a single bounded interaction on each pair.
+\end{theorem}
+
+The field can depend on $N$ and does not require any change in the
+temperature or the clock rates. Only bounded degree is imposed in
+this theorem. Section~\ref{geo} identifies the precise geometric
+obstruction to applying it to fixed-dimensional cubes.
+
+\section{Two reductions}
+
+Identify a spin configuration with its set $S$ of minus spins.
+Its energy in \eqref{H} is $|\partial S|+h|S|$, where $\partial S$
+is the edge boundary. Write $\mu$ for the Gibbs law. For any such
+finite spin law let $P_i$ denote conditional expectation given all
+spins other than $i$. Use the rate-one heat bath with
+\[
+             \cE(f)=\sum_i \|(1-P_i)f\|_{2,\mu}^2,\qquad
+             \lambda=\min_{\Var_\mu f>0}
+                         \frac{\cE(f)}{\Var_\mu f}.
+\]
+Its flip rate at site $i$ is $1/(1+e^b)$, where $b$ is the
+energy increase of the flip. Write $\cI$ for entropy production
+on positive densities $u$, so $\cI(u)=\sum_i\mu[(u-P_i u)\log u]$.
+
+\begin{lemma}[Exact sampler]\label{diag}
+For a diagonal binary Hamiltonian in these conventions,
+\[
+       g_{\CK}\ge c\min(1,\lambda),\qquad
+       \alpha_{\CK}\le 4\,\cI(u)/\Ent_\mu(u)
+\]
+for every positive nonconstant density $u$.
+\end{lemma}
+\begin{proof}
+On diagonal matrices the two flip seeds give combined rate
+$a(b)=2\EE\exp(-\max\{b+G+1/2,0\})$, $G$ standard normal.
+The loss and drift terms are diagonal and the diagonal algebra
+is invariant. Direct integration gives
+\[
+       a(b)=2\big[\Phi(-b-1/2)+e^{-b}\Phi(b-1/2)\big],
+\]
+with $\Phi$ the normal distribution function. Hence
+$a(b)=e^{-b}a(-b)$, and $2\Phi(-1/2)\le a(b)\le2$ for $b\le0$.
+Comparison with the heat-bath rate gives a ratio in
+$[2\Phi(-1/2),4]$ at all $b$. This proves the claim on the
+diagonal by the edge formulas. In particular a diagonal density
+is an admissible quantum state after multiplication by the
+equilibrium probabilities.
+
+By KMS reversibility the orthogonal complement of the diagonal
+algebra is invariant as well. Each seed separately gives a
+nonnegative quadratic form for minus the generator. The $Z_i$ seeds
+alone give eigenvalue $a(0)$ per differing site on each off-diagonal
+matrix unit. This proves the lower bound on the full gap. These
+are the diagonal reductions of the repository note
+\emph{Does the CKG spectral gap imply rapid mixing?}
+\end{proof}
+
+For clarity we give the smoothing argument needed to use a
+Poincar\'e eigenfunction for \emph{modified} log-Sobolev decay.
+It also gives a reusable comparison between the two classical
+entropy inequalities. Assume a bounded-degree dependence graph
+with degree at most $\Del$ and a uniform lower bound $\eps>0$
+on the two conditional probabilities.
+
+\begin{lemma}[One sweep]\label{sweep}
+If $\mu f^2=1$ and $f$ is real, there is a strictly positive
+density $u$ with
+\[
+  \Ent_\mu(u)\ge\Ent_\mu(f^2)-C\cE(f),\qquad
+                         \cI(u)\le C\cE(f).
+\]
+The constant depends only on $\Del,\eps$.
+\end{lemma}
+\begin{proof}
+Start at $v=f^2$ and replace $v$ by $P_i v$ once at each site
+in color order, using at most $\Del+1$ independent color classes.
+Let $e_j(v)=\|(1-P_j)\sqrt v\|_2$ and
+$d_i=\|\sqrt v-\sqrt{P_i v}\|_2$ just before site $i$ is updated.
+Then $d_i^2\le 2e_i(v)^2$ by conditioning, and
+$\Ent_\mu(v)-\Ent_\mu(P_i v)\le C_\eps e_i(v)^2$.
+For the latter use the entropy bound by variance divided by the
+mean on each two-point fiber, together with
+$(\sqrt{v_1}+\sqrt{v_2})^2\le 2(P_i v)/\eps$. A zero fiber costs zero.
+
+At $j=i$ the new $e_j$ is zero. At a neighbor it increases by at
+most $d_i$. For a distinct nonneighbor it cannot increase, by
+the reverse triangle inequality for the norm in the $i$ variable
+and conditional independence given all other spins. In a color
+class $B$, $\sum_{i\in B}d_i^2$ is therefore at most twice the
+sum of the squared $e_i$ at the start of the class. The vector
+of all $e_j$ at its end is bounded entrywise by its initial
+value plus the adjacency matrix times $(d_i\one_{i\in B})_i$.
+The matrix norm is at most $\Del$. Iterating over the bounded
+number of classes bounds the total entropy loss and the final
+$\sum_j e_j^2$ by $C\cE(f)$, since taking absolute values
+does not increase the initial energy.
+
+The output $u$ is positive by the full sweep. Directly after
+updating site $i$ the two values across its flip are equal.
+Subsequent nonneighbor updates preserve any ratio bound and each
+neighbor update costs at most $\eps^{-1}$ by comparing its two
+conditional laws. The final ratios lie between $\eps^\Del$ and
+$\eps^{-\Del}$, so $(a-b)(\log a-\log b)\le
+C(\sqrt a-\sqrt b)^2$ on all final edges. This proves the
+production estimate by the two-point covariance formula.
+\end{proof}
+
+\section{Tuning a gap through a rare set}
+
+For a set of configurations $\cG$, the reflected heat bath keeps
+all rates between configurations in $\cG$ and rejects exits. Its
+invariant law is $\mu(\cdot\mid\cG)$.
+
+\begin{proposition}[Tuning criterion]\label{tune}
+Consider continuous paths of finite diagonal Hamiltonians on
+$N$ binary sites with uniformly bounded interaction degree and
+incident norm. Suppose that throughout each path there is a set
+$\cG$ with
+\[
+ \mu(\cG^c)\le e^{-b_N},\qquad
+        \lambda_{\rm reflected}(\cG)\ge\lambda_0>0,\qquad
+                  b_N\longrightarrow\infty .
+\]
+The set may vary. If the full heat-bath gap crosses a fixed
+$\lambda_*\in(0,\lambda_0/4]$, then at a crossing
+\[
+                g_{\CK}\ge c\min(1,\lambda_*),\qquad
+                \alpha_{\CK}\le C\lambda_*/b_N .
+\]
+Only the estimates at the crossing are required.
+\end{proposition}
+\begin{proof}
+Take a mean-zero unit eigenfunction $f$ at this gap. Conditional
+variance on $\cG$ and Cauchy--Schwarz on its complement give
+\[
+ \mu(f^2\one_\cG)\le
+       \lambda_*/\lambda_0+
+       \frac{\mu(\cG^c)}{\mu(\cG)}\mu(f^2\one_{\cG^c}).
+\]
+Indeed the interior Dirichlet energy with unnormalized weights
+is at most $\cE(f)$ and $\mu(f\one_\cG)=-\mu(f\one_{\cG^c})$.
+Thus the law $f^2\mu$ has mass at least $1/2$ on $\cG^c$ for
+all large $N$. Binary data processing gives
+$\Ent_\mu(f^2)\ge b_N/2-\log2$. Apply Lemmas~\ref{sweep}
+and \ref{diag}. Continuity of the gap follows by conjugating the
+chain by the square root of its strictly positive equilibrium
+probabilities and taking the second eigenvalue of a continuous
+symmetric matrix path.
+\end{proof}
+
+A useful weakening is to replace the reflected gap by
+$\mu(f^2\one_\cG)\le C_0\cE(f)+\eta_N\mu f^2$ for centered
+functions, where $\eta_N=o(1)$. The same proof works at every
+crossing of $\lambda_*\le1/(4C_0)$. This version does not require
+the reflected dynamics to retain the full geometry of the basin.
+
+\section{A uniform bound in the typical region}\label{basin}
+
+We now check the criterion. Use $D_h$ from \eqref{H},
+$\Del=64$ and $20\le h\le180$. We first work with any
+$64$-regular graph having the following property for some
+integer cutoff $m_0$:
+\begin{equation}\label{peel}
+   e(A)\le 2|A|\qquad (|A|\le m_0),
+\end{equation}
+where $e(A)$ counts edges internal to $A$. Let $\cG$ consist of
+the configurations whose connected components of minus spins all
+have size at most $m_0$. At $h=180$ the argument below works also
+with $m_0=N$ and without \eqref{peel}.
+
+\begin{lemma}\label{reflected}
+The reflected heat bath on $\cG$ has gap at least $1/16$.
+\end{lemma}
+\begin{proof}
+Call a nonempty connected set $C$ of at most $m_0$ vertices a
+polymer. Two polymers are compatible if they are disjoint and
+nonadjacent. A configuration in $\cG$ is a compatible collection,
+with weight proportional to the product of
+$w(C)=\exp(-|\partial C|-h|C|)$.
+At any specified vertex the number of connected sets of size $k$
+containing it is at most $64^{2(k-1)}$, by a walk around a
+spanning tree. Thus
+\begin{equation}\label{small}
+ \sup_x\sum_{C\ni x}|C|w(C)
+     \le \sum_{k\ge1} k\,64^{2(k-1)}e^{-20k}
+     <1/130.
+\end{equation}
+
+First use whole-polymer deaths at rate one per present polymer
+and births at rate $w(C)$ for each allowed addition. These rates
+satisfy detailed balance. Give a change of one polymer $C$
+length $|C|$ and use the path metric. Between configurations
+differing by $C$ use the same clocks. Its death removes the
+discrepancy, and the total rate of new discrepancies weighted
+by size is at most
+$(1+64)|C|\sup_x\sum_{B\ni x}|B|w(B)<|C|/2$.
+The distance is the total size of the symmetric difference of
+the collections, since one can always remove before adding.
+This proves decay of the Lipschitz seminorm at rate at least
+$1/2$. Explicitly the one-step bound for small time $t$ on each
+adjacent pair is $1-t/2+O_N(t^2)$ times its length. Sum along
+shortest paths and iterate in the limit of small steps. Testing
+an eigenfunction gives gap at least $1/2$.
+
+Write $\pi=\mu(\cdot\mid\cG)$. It remains to compare the form
+\[
+   \cE_{\rm pol}(f)=\sum_{S\in\cG}\pi(S)
+     \sum_{C\text{ component of }S}(f(S)-f(S\setminus C))^2
+\]
+to the reflected single-spin form. For a component $C$ of
+size $m$, delete sites until it is empty. At each step choose
+uniformly among vertices of the remaining part of $C$ with
+at most eight incident edges in that part. At least half are
+eligible by \eqref{peel}, even if this part is disconnected.
+They have no neighbors in other initial components. The energy
+decreases by at least $64-16+20=68$ at each deletion. At
+$h=180$ allow every vertex instead, since even the worst
+decrease is then at least $180-64$. All intermediate
+configurations stay in $\cG$.
+
+If $\Delta_j f$ is the change on deletion $j+1$,
+Cauchy--Schwarz gives
+\[
+ (f(S)-f(S\setminus C))^2\le
+                          2\sum_{j=0}^{m-1}2^j(\Delta_j f)^2 .
+\]
+Average over deletion orders. Fix an intermediate configuration
+$T$ and the next deleted vertex $i\in T$. Let $A$ be the set
+already deleted, $|A|=j$. The original $S=T\cup A$ is determined,
+and $C$ is the component of $i$ there. The ratio
+$\pi(S)/\pi(T)$ is at most $e^{-68j}$. The probability of deleting
+exactly $A$ first, in any order, and then $i$, is bounded by
+\begin{equation}\label{prob}
+        \frac{2^{j+1}j!}{m(m-1)\cdots(m-j)}
+          =\frac{2^{j+1}}{(m-j)\binom{m}{j}} .
+\end{equation}
+
+We give the count that keeps this comparison uniform.
+For $j\ge1$ group the possibilities into $M\le m<2M$ with
+$M=2^a j$, $a\ge0$. For each group at most
+$\binom{2\Del M}{j}$ choices of $A$ can occur. In fact explore
+the component of $i$ in $T\cup A$ in a fixed breadth-first
+order. Vertices of $T$ are known. For distinct queried vertices
+outside $T$ record a one if they belong to $A$ and a zero
+otherwise. There are at most $2\Del M$ queries, and all of $A$
+is discovered because it belonged to the initial component.
+Pad the record with zeros. It reconstructs $A$ for fixed $T,i$.
+Using $\binom{m}{j}\ge(m/j)^j$ and $\binom{2\Del M}{j}
+\le(2e\Del M/j)^j$, the total of \eqref{prob} in this group
+is at most
+\[
+             2^{j+1}(2e\Del)^j
+       \begin{cases}1,&a=0,\\ 2/M,&a\ge1.\end{cases}
+\]
+The sum of the last factors is at most three. At $j=0$ there
+is just one possible original configuration and component,
+with step probability at most one. Consequently the coefficient
+of $(f(T)-f(T\setminus\{i\}))^2$ is at most
+\[
+      2\pi(T)\left(1+6\sum_{j\ge1}
+                 (8e\Del e^{-68})^j\right) < 4\pi(T).
+\]
+Every used deletion has rate at least $1/2$ in the reflected
+heat bath. Counting each undirected edge in its deletion
+direction gives $\cE_{\rm pol}\le8\cE_{\rm reflected}$.
+Together with the polymer gap this proves the lemma.
+\end{proof}
+
+\section{Construction and crossing}
+
+Take $\delta=10^{-8}$ and $m_0=\lfloor\delta N\rfloor$.
+A union of $64$ independent random perfect matchings of the
+two halves of $N$ vertices satisfies \eqref{peel} with positive
+probability. For a specified set of size $s$ with $a,b$ vertices
+in the two halves, the probability of at least $2s$ internal
+edges is at most
+\[
+           \binom{64 a}{2s}(2b/N)^{2s}.
+\]
+Choose the successful edges by their left endpoints and
+matching labels. Within each matching, sampling without
+replacement only decreases the probability of simultaneous
+success compared with the indicated power. Multiply by
+$\binom Ns$ and use $a,b\le s$ to obtain the upper bound
+$(e^3\,64^2 s/N)^s$. Summed for $1\le s\le m_0$ this is
+less than one. Fix a qualifying graph for each $N$.
+
+Under $\mu$, even without a restriction on component size,
+the probability of any specified component $C$ is at most
+$w(C)$ by its injective deletion. Hence, uniformly in $h$,
+\[
+       \mu(\cG^c)\le
+           N\sum_{k>m_0}64^{2(k-1)}e^{-20 k}
+                              \le e^{-cN}
+\]
+for all sufficiently large $N$. At $h=180$ the full gap is
+at least $1/16$ by Lemma~\ref{reflected}. At $h=20$ use the
+indicator of the event $B$ of at most $m_0$ plus spins.
+For a configuration in $B$ with plus set $T$ of size $k$,
+\[
+       D_{20}(S)-D_{20}(\text{all minus})
+          =|\partial T|-20k \ge 40k
+\]
+by \eqref{peel}. Only $k=m_0$ contributes to the exit rate.
+The event has probability at most $2^N e^{-20(N-m_0)}$
+by comparison with all plus. Its Rayleigh quotient is at most
+\[
+       2N\binom{N}{m_0}e^{-40m_0}\le e^{-c'N},
+\]
+using $\mu(B)\ge\mu(\text{all minus})$ and
+$\log(eN/m_0)<21$ for large $N$. The full heat-bath gap
+therefore crosses $1/256$ along the interval. Proposition
+\ref{tune} applies with $b_N=cN$ and proves the gap lower and MLSI upper bounds in Theorem~\ref{main}.
+\hfill$\square$
+
+\section{The matching quantum lower bound}
+
+For completeness the lower bound holds on the full matrix algebra.
+Let $E_i$ dephase site $i$ in the computational basis, $E=\prod_i E_i$,
+$\rho$ the diagonal equilibrium and $\eta$ a faithful state. The exact
+entropy decomposition is
+\[
+      \DD(\eta\Vert\rho)=\DD(E\eta\Vert\rho)+\DD(\eta\Vert E\eta).
+\]
+Each flip-seed semigroup commutes with $E$, as it preserves the
+diagonal and off-diagonal subspaces. Its contribution to the decrease
+of the second term is nonnegative by data processing. The $Z_i$ part
+of the generator on states is $a(0)(E_i-\id)$, so by convexity of
+relative entropy its contribution to the total production is at least
+$a(0)\DD(\eta\Vert E_i\eta)$. Here we used
+$\DD(\eta\Vert\rho)-\DD(E_i\eta\Vert\rho)=\DD(\eta\Vert E_i\eta)$.
+By telescoping the dephasings in any order and applying data processing
+under the earlier ones,
+\[
+        \DD(\eta\Vert E\eta)\le\sum_i\DD(\eta\Vert E_i\eta).
+\]
+Consequently the quantum coefficient is bounded below by the smaller
+of $a(0)$ and the classical coefficient for the CKG rates.
+
+For a classical density $u$, put $b=\log(1/\min\mu)=O(N)$. On
+$0\le x\le e^b$ one has
+$x\log x-x+1\le C(1+b)(\sqrt x-1)^2$, by continuity of the ratio
+through one on $[0,4]$ and direct comparison above four. Therefore
+\[
+ \Ent_\mu(u)\le C(1+b)\mu[(\sqrt u-1)^2]
+          \le 2C(1+b)\Var_\mu\sqrt u .
+\]
+The classical entropy production for the CKG rates is at least
+four times the Dirichlet form of $\sqrt u$ for those rates, by
+$(x-y)(\log x-\log y)\ge4(\sqrt x-\sqrt y)^2$.
+Lemma~\ref{diag} now supplies the required lower bound.
+Approximation extends the entropy contraction to all inputs.
+
+\section{What blocks a lattice application}\label{geo}
+
+For every set of at most $\delta N$ vertices the edge boundary
+has size at least $60$ times its volume. Graph balls therefore
+grow by a factor at least $1+60/64$ per step until they reach
+that size. In any fixed dimension $d$ with range at most $R$,
+a graph ball of radius $k$ on distinct lattice sites has at most
+$(2Rk+1)^d$ vertices. Taking $k$ large and then $N$ large gives
+a contradiction. The example separates the constants with
+bounded coordination, bounded arity and bounded interaction
+strength, leaving the fixed-dimensional problem open.
+
+The tuning criterion itself has no expansion hypothesis. For
+a lattice construction it suffices to find a path crossing a
+fixed gap with the centered-function estimate after
+Proposition~\ref{tune} and $b_N$ growing faster than every
+fixed power of $\log N$. Merely knowing that $\cG$ has high
+probability is insufficient. The uniform reflected bound is
+the step for which the proof used cheap deletions at every
+subscale.
+
+\paragraph{Numerical check.}
+The accompanying \path{check_tuning.py} also tests the crossing on
+a single $64$-regular example, the complete graph on $65$ sites.
+The heat-bath gap reaches $1/256$ near $h=56.55145$.
+The comparison gives $g_{\CK}\ge 0.00241$ to the stated precision,
+while an explicit trial density has quotient $9.91\times10^{-6}$.
+The script uses the birth--death chain on the minus count. For this
+ferromagnet the first nonconstant eigenspace contains an increasing
+function by order-preserving coupling and projection of the spanning
+set of increasing functions by long-time evolution. Its symmetrization
+is nonconstant since it separates the two extremes. This checks the
+full heat-bath gap via the count chain. The finite computation is
+independent of the large-$N$ graph proof.
+
+\paragraph{Related methods.}
+The polymer representation, couplings and comparison to spin
+updates are related to
+\href{https://arxiv.org/abs/1901.06653}{Chen, Galanis, Goldberg,
+Perkins, Stewart and Vigoda, \emph{Fast algorithms at low temperatures
+via Markov chains}}. The random deletion comparison is given in full
+above. The sweep argument adapts the calculation in the earlier
+notebook \path{shells.tex} under
+\path{notebooks/2026-12-14/given-the-result-we-have-for/work/}.
+This analytical proof awaits independent review.
+\end{document}

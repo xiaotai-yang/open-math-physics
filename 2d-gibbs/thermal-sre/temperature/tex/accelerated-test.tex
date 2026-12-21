@@ -1,0 +1,490 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={An exact kernel test with exponential rejection}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}A finite kernel test}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\qp}{\mathcal{S}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ker}{\operatorname{ker}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}An exact kernel test with\\[4pt]exponential rejection\par}
+\medskip
+\noindent
+We construct a scale-one contraction which fixes a prescribed
+subspace exactly. Its norm on the orthogonal complement is
+$e^{-\Omega(X)}$ at elementary depth $X\exp((1+\log m)^{O(1)})$
+in a square of comparable side. Here $X$ is a large length
+chosen once as a function of the temperature parameter $m$.
+The construction is designed for the first part of the
+multiscale Gibbs circuit. It uses a finite polynomial only
+in a failure space. Truncating that polynomial has no effect
+on the accepted subspace, however often the test is repeated.
+
+\section{Data on the square}
+
+Use fixed spin dimension $q$ and take $\log X\asymp m^p$
+for fixed $p>0$. Write $\qp=\exp((1+\log m)^{O(1)})$,
+with fixed powers that may increase in successive bounds.
+Then $\qp=X^{o(1)}$. A block of $D$ at scale $\alpha$ is a
+unitary with designated matrix element $D/\alpha$ between
+blank work words. A block at scale one can be used
+inside other matrix elements. It is not a measurement.
+
+On a square of side $\qp X$ consider
+\begin{equation}\label{eq:goal}
+                    \mathcal V=H^{-1}T^{-1}\Ran P .
+\end{equation}
+Here $P$ is a product of blank letter tests on a specified
+subset of the data, with identity on the rest. The order
+in~\eqref{eq:goal} specifies the inverse preparation.
+We impose the following conditions.
+
+\key{Low orders.}
+$T$ satisfies the hypotheses of~\cite{LT}, Theorem 1,
+with the smallness exponent there sufficiently large.
+The maximum number of spins in its arbitrary library
+symbols is $h\le m^{p_0}$ with $p_0<p$. The work
+and symbol lists required by that theorem are available
+nonuniformly. We use a fixed sublist of constrained spins.
+A common unitary frame of boundedly many layers of
+polynomial-radius gates of the indicated library size
+may be removed at the outset and restored afterward.
+
+\key{Higher orders.}
+The ordered product $H$ has at most $X^4$ factors
+$\one+D_a$. Set $\ell=\lceil\log X\rceil$. Each
+factor has a parameter $t_a$ with
+$C_0\ell\le t_a\le X$, where $C_0$ is a sufficiently
+large fixed constant. The input estimates are as follows,
+for a fixed $\nu>0$.
+\begin{enumerate}
+\item $D_a$ has a block at scale at most $e^{-\nu t_a}$.
+The product of the resulting blocks for $\one+D_a$
+with scales $1+e^{-\nu t_a}$ can be executed in depth
+$\qp X$ and area $\qp X^2$. It suffices to have
+a bounded number of disjoint layers per dyadic $t$
+with bounded spatial overlap of the computational
+neighborhoods, depth $\qp t$, and at most $\qp$ registers
+per position per level. Here we can use $\qp$ tracks
+for all $\log X$ levels.
+\item There is an exact finite selection
+\begin{equation}\label{eq:series}
+           D_a=\sum_{\omega}\pi_{a,\omega} z_{a,\omega}
+              V_{a,\omega},\qquad
+         |z_{a,\omega}|\le e^{-\nu d_{a,\omega}},\quad
+                  t_a\le d_{a,\omega}<2t_a .
+\end{equation}
+In this notation $\pi$ is the probability of a
+reversible choice, and each $V$ is an ordered list
+of at most $\qp d$ local unitary symbols. The diameter
+and the number of affected data spins per symbol
+are at most $\qp$. A supplied many-spin symbol
+obeys the same size restriction $h$ as above.
+The bound holds with the scalar rounding convention
+of~\cite{SC}, Section 7. For lists of total degree
+at most $X$, the choices, ordered instructions and
+scalar factors use the record operations of~\cite{SC},
+Section 2, in $\qp$ rounds with $\qp X^2$ records.
+The ordinary library and scalar tables have at most
+$\qp X^2$ entries. A common conjugation of the
+individual words by the fixed unitary frame is
+permitted.
+\end{enumerate}
+The two requirements serve different purposes.
+The whole product is needed a bounded number of
+times, including its scale. Repeated small terms
+will instead be selected directly from~\eqref{eq:series}.
+
+\begin{theorem}\label{thm:test}
+Under these hypotheses there is a contraction $M$ with
+a scale-one block in depth $\qp X$ and area $\qp X^2$
+using only elementary nearest-neighbor gates on a square
+of side $\qp X$. With $\Pi$ the orthogonal projection
+onto $\mathcal V$ we have
+\begin{equation}\label{eq:con}
+                 M\Pi=\Pi M=\Pi,\qquad
+                         \|M-\Pi\|\le e^{-c X}
+\end{equation}
+for a fixed $c>0$. The constants allow $H$ to be empty.
+The statement also applies to a bounded choice of such
+tests by coherent control.
+\end{theorem}
+
+\section{An exact first test}
+
+Use Theorem 1 of~\cite{LT} with $A=200$, padding the
+blocks to the same scale $\xi=X^{-200}$. Denote its
+live work by $\mathcal B$ and its basis change by $W$.
+On the enlarged space the row matrices are
+$r_i=Q_i+Y_i$ with $Q_i$ a letter violation and
+$Y_i$ supplied at scale $\xi$. Write
+\[
+    P_i=\one-Q_i,\qquad P_0=\prod_i P_i,\qquad
+              \widehat H=W^\dagg(H\otimes\one_{\mathcal B})W .
+\]
+Then the desired subspace on this space is
+$\widehat H^{-1}\bigcap_i\Ker r_i$.
+Set $\sigma=1+\xi$ and
+\begin{equation}\label{eq:A}
+        A_i=\one-\sigma^{-2}r_i^\dagg r_i,\qquad
+             A_*=A_s\cdots A_1
+\end{equation}
+in any one fixed order by disjoint colors.
+The $A_i$ are positive contractions with exact scale-one
+blocks. Indeed, use a block of $r_i/\sigma$ at unit
+scale, select the complement of its successful output
+and reverse the block. This gives the indicated matrix
+element. Keep a separate returned flag where needed.
+One has
+\begin{equation}\label{eq:afix}
+           \Ker(\one-A_*^\dagg A_*)=\bigcap_i\Ker r_i .
+\end{equation}
+Equality of norms along the product of contractions
+forces equality at every step, and a positive contraction
+is identity on all vectors of norm equality. This proves
+\eqref{eq:afix} by induction.
+
+A single pass in~\eqref{eq:A} fits the claimed time
+and space. The rows have density and radius at most
+$\qp$. There are at most $\qp$ colors by coloring enlarged
+squares and serializing the rows in one square.
+In a fixed row or basis change the number of symbols is
+at most $\qp$ locally. Even direct elimination for each
+large library unitary costs $\exp(O(h))\poly(h)=X^{o(1)}$
+gates, using only $\poly(h)$ working sites. For example
+use the two-level construction of~\cite{SC}, Section 4,
+with exact angles. The local executions take $X^{o(1)}$
+depth, which here can be charged a bounded number
+of times. This cost would be too large if multiplied
+by $X$ in a repetition count.
+
+Since there are at most $X^4$ high factors, increase
+$C_0$ so their product scale is at most
+$\alpha=1+\xi$. Use padding for equality. The same
+bound holds for $\widehat H$. In the block for this
+matrix require successful high work, then in the
+block for $A_*$ require nonsuccess. Call the resulting
+rectangular contraction $F$. If $U$ is the sequential
+block unitary, $J$ attaches all its blank work and
+$D$ is the indicated output selection, then
+\[
+        F=DUJ,\qquad F^\dagg F
+          =\alpha^{-2}\widehat H^\dagg
+                     (\one-A_*^\dagg A_*)\widehat H.
+\]
+The second block acts on the data with its own work
+and leaves the high work unchanged. This proves the
+formula even when the unselected high component is
+entangled with the data. Put
+\begin{equation}\label{eq:S}
+                         S=\one-F^\dagg F .
+\end{equation}
+This is a positive contraction, and its eigenspace
+at one is exactly the desired enlarged subspace.
+Denote the projection onto it by $P_*$.
+It has the same rank as $P_0$ by invertibility.
+
+\section{Small terms in the failure correction}
+
+Expand $S=P_0+Z$. First, in each factor of~\eqref{eq:A}
+we have $A_i=P_i+E_i$ with
+\begin{equation}\label{eq:err}
+ E_i=(1-\sigma^{-2})Q_i-\sigma^{-2}
+             (Q_iY_i+Y_i^\dagg Q_i+Y_i^\dagg Y_i).
+\end{equation}
+This has a block at scale at most $6\xi$.
+Keeping no $E_i$ in $A_*$ or its adjoint gives $P_0$.
+Keeping no $D_a$ gives identity in $\widehat H$.
+Consequently the term of $Z$ with no $E_i,D_a$
+is $(1-\alpha^{-2})(\one-P_0)$, of scale at most
+$2\xi$. All other terms of $Z$ contain at least
+one such insertion. There are at most $X^4$ rows
+for large $X$. The product bounds
+$(1+6\xi)^{2X^4}$ and
+$(1+e^{-\nu C_0\ell})^{2X^4}$
+for the two pairs of passes show that
+\begin{equation}\label{eq:norm}
+                  \|Z\|\le X^{-150}.
+\end{equation}
+The absolute scales rather than the norms also
+satisfy this estimate after the constant term
+has been taken out. By the min-max principle
+and the rank equality, all eigenvalues of $S$
+off $\Ran P_*$ are in $[0,X^{-150}]$.
+
+For $|u|<1/4$ define
+\[
+ b(u)=\frac{1-\sqrt{1-4u}}2,\qquad
+        g(u)=\frac{b(u)}{(1-b(u))^2}
+                  =\sum_{k\ge1} c_k u^k .
+\]
+The branch is fixed at zero. The coefficients satisfy
+$|c_k|\le C^k$, for example by the maximum on the
+circle of radius $1/8$. These scalar coefficients
+have only one index. Set $D_0=S-S^2$. On an
+eigenvector of eigenvalue $x\le 1/2$ we have
+$b(x-x^2)=x$, while $g(0)=0$. Thus
+\begin{equation}\label{eq:filter}
+             S-(\one-S)g(D_0)(\one-S)=P_* .
+\end{equation}
+The precise placement of the factors $\one-S$
+will give a scale-one test even if the series
+for $g$ is truncated. It remains to implement
+its small part. The identity
+\begin{equation}\label{eq:D}
+             D_0=Z-P_0Z-ZP_0-Z^2
+\end{equation}
+ensures that powers of $D_0$ have no paths made
+entirely of unperturbed factors.
+
+\begin{lemma}[One selected series]\label{lem:series}
+There is a scale-one block of a contraction $G$ with
+$\|G-g(D_0)\|\le e^{-cX}$ at depth $\qp X$ and area
+$\qp X^2$.
+\end{lemma}
+\begin{proof}
+Assign degree $\ell$ to an $E_i$ insertion and to
+the separate scalar term of $Z$. For a $D_a$ insertion
+use the degree of~\eqref{eq:series}. Apply these
+rules also to adjoints. Let $d$ be the total degree.
+Use the expansion of $g$, then~\eqref{eq:D}, then
+the indicated products for each occurrence of $Z$.
+
+We spell out the coefficient cost of a selection.
+Choose $k\ge1$ by a unary code and one of the four
+types in~\eqref{eq:D} at each of its positions.
+For each copy of $Z$ choose the scalar term or
+a constant number of product types from
+\[
+        -\alpha^{-2}\widehat H^\dagg\widehat H
+         +\alpha^{-2}\widehat H^\dagg A_*^\dagg A_*
+                                                   \widehat H,
+\]
+requiring a nonempty set of insertions in the
+latter choices. For every pass draw an insertion
+count by a unary code and name each occupied
+position by a padded binary address. Check
+inherited order and absence of duplicates within
+a pass. Between successive positions keep
+the intervening product of unperturbed factors.
+The number of such intervals is linear in the
+number of insertions including the special
+scalar terms. On high passes the unperturbed
+factor is identity. Other intervals are letter
+tests in the order of~\eqref{eq:A}, possibly
+reversed. The full $P_0$ is one such interval.
+
+For $j$ insertions including scalar terms, $k\le j$.
+All choices just specified, the coefficient $c_k$,
+constant factors and their dyadic roundings cost
+at most $C^j X^{5j}$, since there are at most $X^4$
+positions per address. A low or scalar occurrence
+pays $O(X^{-200})$. A high occurrence of degree
+$u$ pays $e^{-\nu u}$ with $u\ge C_0\ell$.
+Increasing $C_0$ if necessary, the complete
+multiplier divided by the drawing probability,
+including the internal prices of~\eqref{eq:series},
+is therefore at most
+\begin{equation}\label{eq:weight}
+                            e^{-4\eta d}
+\end{equation}
+for some fixed $\eta>0$. Here a cost $X^5$
+for a high occurrence is absorbed in its own
+exponent. No address in the entire physical
+lattice is used. The same calculation covers
+the upper bound in powers of two obtained by
+rounding each elementary scalar up to its
+next dyadic magnitude.
+
+All the omitted terms of degree greater than
+$X$ cost at most $e^{-4\eta X}$ in norm,
+by summing probabilities. One may first
+use an infinite string of random bits to
+justify this bound. Every retained program
+has a finite length at most $\qp X$ apart
+from the permitted lookup tables, so only
+a finite circuit is needed. Invalid and
+over-budget strings contribute zero. The
+choice of a signed or complex scalar
+means its selection as a matrix element,
+with probabilities prepared coherently.
+
+Here is the instruction count needed to
+apply~\cite{SC}, Theorem 1 and Corollary 2.
+Each $E_i$ is one of the local blocks
+of~\eqref{eq:err} and uses $\qp$ symbols
+and private slots. Repeated requests for
+the same row use separate private slots
+inside their respective pieces. The high
+words require one further step. For any
+single original symbol $V$ in~\eqref{eq:series},
+conjugate by $W$ and by the initial fixed
+frame if present. The resulting instruction
+uses only the bounded cone of $V$ through
+these layers. To verify this, in each layer
+cancel all gate pairs not meeting the
+current support. The $O(\log m)$ groups
+of~\cite{LT} have polynomial total geometric
+radius and $\qp$ symbols in a cone. Any
+additional fixed frame has the same upper
+bounds. Thus each new instruction still
+has $\qp$ local symbols, data and private
+work. This uses the identity
+$W^\dagg(V_1V_2) W=(W^\dagg V_1 W)(W^\dagg V_2 W)$
+on the full enlarged data. One must keep
+the live basis-change registers throughout
+the word.
+
+The lists of symbols for row blocks, their
+private data, and the conjugation circuits
+inside a neighborhood are fixed per position
+with at most $\qp$ entries there. They can
+be read as records using local offsets and
+the symbol names, padding each instruction
+by a polynomial in this overhead. In a cone
+one may include all predecessors in the
+geometric enlargement by successive layers.
+A $\qp$-size list at one selected position
+suffices to determine the support and order
+in these bounded cones. Scalar tables indexed
+by degree or a low position are covered by
+the same bound. The selection of the outer
+types and their insertion lists uses prefix
+sums, stable sorting and comparisons of the
+same records. A concrete layout uses separate
+streams of choice bits for the unary lengths,
+the occupied positions and each type of
+internal high choice. Prefix ranks of
+terminating separators give the offsets,
+and a prefix sum of emitted lengths gives
+the word order. This introduces no sequential
+decoder of length $d$ at every symbol.
+The joint decoding assumption on~\eqref{eq:series}
+handles all high occurrences including their
+internal scalar data.
+
+In total there are at most $\qp d$ symbols
+and interval instructions, with a library
+size at most $\qp X^2$. Take a sufficiently
+large representative of $\qp$ as the parameter
+in~\cite{SC}. Its size condition on arbitrary
+unitaries follows from $p>p_0$. The elementary
+block for one word at scale $e^{\eta d}$ is
+paid for by~\eqref{eq:weight}. Adjust the
+scalar multiplier by $e^{\eta d}$ as in
+Section 7 of~\cite{SC}. The resulting
+blank matrix element is the truncated sum
+at scale one. This proves the lemma.
+\end{proof}
+
+\section{Implementing the correction only on failure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:test}]
+Take $G$ from Lemma~\ref{lem:series}. On the
+enlarged data form the matrix element
+\begin{equation}\label{eq:impl}
+ J^\dagg U^\dagg\big[(\one-D)-D U J\,G\,
+                       J^\dagg U^\dagg D\big]U J
+            =S-(\one-S)G(\one-S).
+\end{equation}
+For implementation compute a bit distinguishing
+$D$ and $\one-D$. On $\one-D$ use identity.
+On $D$ use $U^\dagg$, select the input work zero,
+apply the block for $-G$, restore the zero
+embedding, apply $U$ and select $D$ again.
+The middle bracket is a block at scale one.
+One may keep the distinguishing bit, compare
+to the recomputed final bit and select equality.
+Equivalently control on the stored bit and undo
+its computation from the output, selecting return
+to zero. Thus the two alternatives form a direct
+sum with no scale loss. A projection in this
+procedure can be implemented by computing its
+predicate on a new bit and requiring its
+designated return. Global predicates on work
+use a tree across the square followed by its
+reversal, with depth and space within the
+claimed bounds.
+
+The right side of~\eqref{eq:impl} fixes $P_*$
+exactly on both sides for \emph{every} contraction
+$G$ because $(\one-S)P_*=P_*(\one-S)=0$.
+Its error from $P_*$ is at most $e^{-cX}$ by
+\eqref{eq:filter}. The whole circuit uses only
+a bounded number of calls to the full $U$ and
+its adjoint. In particular the long ordered
+powers in the series never call the full first
+test at each occurrence. Conjugate back by $W$
+and compress on the initial blank of $\mathcal B$.
+On its orthogonal complement in the original
+data the estimate is unchanged, and on the
+target subspace the matrix element remains
+identity. The fixed frame, if used, is undone
+in the same way. A bounded choice of sublists
+can be made using a separate controlled circuit
+for each, with the enable bit distributed across
+the square. All costs are as stated.
+\end{proof}
+
+\key{Role of the accuracy threshold.}
+Exponential accuracy of an unrestricted approximate
+projector on the square would not suffice here.
+Even leakage of order $e^{-cX}$ on its target
+could accumulate at lattice sizes with
+$\log L\gg e^{cX}$. Equation~\eqref{eq:impl}
+ensures exact acceptance with finite gates.
+The high-order approximation is made solely
+between two factors which annihilate the
+target. The remaining problem for small
+systems is independent of this precision issue.
+The proof uses $\log X$ larger than the sizes
+of the arbitrary input matrices measured in spins.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{LT} Companion manuscript,
+\emph{Local triangular reduction of a weak circuit} (2026).
+\bibitem{SC} Companion manuscript,
+\emph{Parallel evaluation of sparse ordered circuits} (2026).
+\end{thebibliography}
+\end{document}

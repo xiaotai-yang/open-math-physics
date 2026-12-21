@@ -1,0 +1,196 @@
+% Optional figure: run python3 diagram.py before compiling this file.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.91in,bottom=.88in,left=.96in,right=.96in,headheight=22pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathpazo,microtype,xcolor,graphicx,fancyhdr}
+\usepackage[hypertexnames=false,pdfauthor={},pdftitle={Thermal entanglement after discarding a buffer}]{hyperref}
+\definecolor{ink}{HTML}{183347}
+\definecolor{teal}{HTML}{00685F}
+\definecolor{blue}{HTML}{2C5485}
+\definecolor{muted}{HTML}{536674}
+\definecolor{ice}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}Quantum Gibbs states}
+\fancyhead[R]{\small\sffamily\color{muted}Temperature dependence}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!38}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\small\sffamily\color{muted}Research note \enspace / \enspace Analytical draft for independent review}
+\fancyfoot[R]{\small\bfseries\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.0pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\heading}[1]{\par\medskip{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\step}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sep}{\mathrm{SEP}}
+\newcommand{\EF}{E_{\mathrm F}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ED}{E_{\mathrm D}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\titleline}[1]{{\fontsize{18}{21}\selectfont\sffamily\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\claimbox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\begin{document}
+\fontsize{10.8}{13.3}\selectfont
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+{\fontsize{21}{25}\selectfont\sffamily\bfseries\color{ink}Thermal entanglement after\\[1pt]discarding a buffer\par}
+\smallskip
+Let $\rho=\ee^{-\beta H}/\Tr\ee^{-\beta H}$ on an open rectangular spin lattice with incident strength $\sup_x\sum_{Z\ni x}\norm{h_Z}\le J$. Write $b=\beta J$, $r=\dist(A,C)$ and $a=\min(|\partial A|,|\partial C|)$, counting edges inside the box. Only $\rho_{AC}$ is available for distillation. All logarithms are natural.
+
+\claimbox{\step{Proposed lower bound.}There is a sequence of two-dimensional models of range at most two, local dimension at most nine and $J=1$, with $A$ a square of $N$ sites, such that
+\[
+   a=2\sqrt N,\qquad b=10^6 N^8,\qquad r=2N^8,\qquad
+   \ED(A:C)_\rho\ \ge\ c N .
+\]
+Here $N$ runs through sufficiently large even squares and $c>0$ is absolute.}
+Thus a bound $K a^\alpha \ee^{-c' r/b}$ with temperature-independent constants fails for $\alpha<2$, even when $r$ grows proportionally to $b$. The ratio $r/b=2\cdot10^{-6}$ is small and fixed. This example leaves open what happens for $r/b\to\infty$. The Hamiltonian varies with $N$.
+
+The same obstruction applies to squashed entanglement, relative entropy of entanglement, entanglement cost, entanglement of formation and logarithmic negativity. Each upper bounds two-way distillable entanglement. For a linear boundary bound $Kaf(b)\ee^{-c' r/b}$ this family forces $f(b)\gtrsim b^{1/16}$ along the sequence. No optimality in this power is claimed.
+
+\heading{How many qubits can use a small boundary?}
+A moving head carries the qubits of a register across a single edge, one at a time. The ground space is a superposition of the stages of this process. Each of order $N$ output sites has a constant probability of holding its designated qubit. A weak interaction there couples that qubit to a long XX chain. With constant probability a measurement in $A$ recovers all selected qubits together.
+\IfFileExists{tmp/pdfs/layout.pdf}{\par\includegraphics[width=\linewidth]{tmp/pdfs/layout.pdf}\par}{}
+\step{Geometry.}Write $N=s^2$, $s$ even, and $n=N^8$. Use the box $[1,s+N]\times[1,s+2n]$. A path snakes through $A=[1,s]^2$, ending at $(s,s)$, then visits $(s,s+1)$ and the $N$ sites $(s+j,s+1)$. Vertical chains start at selected sites of this last row. Take $C$ to be the entire row $y=s+2n$. Unused sites are free. Successive path sites are nearest neighbors. The square touches two sides of the box, so its internal edge boundary has size $2s$. The horizontal coordinates of $C$ cover the full width, giving the asserted distance $2n$.
+
+\newpage
+\titleline{1\quad A local Hamiltonian for the register}
+Use the $2N+1$ sites of the path. The alphabet is $L_0,L_1,e,H,Q_0,Q_1,f,R_0,R_1$. The letters $L,R$ carry data on the left and right. The head is empty ($H$) or carries one qubit ($Q$). Omitting bit subscripts, legal words have the form
+\[
+                 L^i e^u\, h\, f^v R^\ell,\qquad h\in\{H,Q\}.
+\]
+Allow $L$ only on sites $1,\ldots,N$ and $R$ only on sites $N+2,\ldots,2N+1$. Penalize violations by unit projectors. To enforce the grammar, require the first letter in $\{L,e,H,Q\}$ and the last in $\{H,Q,f,R\}$. The allowed consecutive pairs are
+\[
+ LL,Le,LH,LQ,ee,eH,eQ,Hf,HR,Qf,QR,ff,fR,RR .
+\]
+Add a unit projector for each failed boundary or pair test. Denote their sum, including the site restrictions, by $H_{\rm legal}$.
+
+\medskip\step{Transitions.}Each rule $x\leftrightarrow y$ contributes $(\ket x-\ket y)(\bra x-\bra y)$ at each allowed location. Sum over the bit labels $z=0,1$, using diagonal controls for the neighboring conditions. Write $H_{\rm move}$ for this sum.
+\[
+\begin{array}{@{}ll@{}}
+ h f\leftrightarrow e h & h=H,Q_0,Q_1,\\
+ L_z H\leftrightarrow Q_z f &\text{first site in }[1,N]\text{, preceded by }L\text{ or at the left edge},\\
+ e Q_z\leftrightarrow H R_z &\text{second site in }[N+2,2N+1]\text{, followed by }R\text{ or at the right edge}.
+\end{array}
+\]
+These rules preserve legality in both directions, the number $M=i+\ell+\I_{\{h=Q\}}$ of data qubits and their left-to-right order. Use the same count of data letters on illegal words.
+
+\medskip\step{Spectrum.}At fixed $M$ and fixed ordered data, the legal configurations form a path. For given $(i,\ell,h)$, translations of the head form one segment. The segments occur in order of $2i+\I_{\{h=Q\}}$, with consecutive values linked at alternating ends by the last two rules. Indeed the possible indices are precisely the integers from $\max(0,2M-2N-1)$ through $\min(2N+1,2M)$. There are at most $2N+2$ segments of length at most $2N+1$, hence at most $T_*=(2N+2)^2$ vertices.
+
+For example, an empty head at its leftmost position can pick up the last left qubit if $i>0$. It translates to the right with that qubit. At its rightmost position it can drop the qubit if $\ell<N$, becoming empty again with $i$ reduced by one and $\ell$ increased by one. The reverse journey undoes these changes. Thus the graph has no move that permutes the data.
+
+Let $P_{\rm bad}$ test $LQ$ at positions $N,N+1$. This pattern occurs at one end of every path with $M>N$ and never for $M\le N$. With $\mu=1/[100(N+1)^5]$, take
+\[
+ K=\tfrac1{100}\big[H_{\rm legal}+H_{\rm move}+P_{\rm bad}+\mu(N-M)\big].
+\]
+The constant shift can be ignored. Every term has diameter at most two. Even before scaling, the incident sum is below $50$ by grouping the orthogonal bit cases of each rule.
+
+Illegal words have energy at least $(1-\mu(N+1))/100$. On a path of $T$ vertices with a unit endpoint penalty, telescoping each amplitude from that endpoint and using Cauchy--Schwarz bounds the squared norm by $T^2$ times the energy. Thus $M>N$ costs at least $(T_*^{-2}-\mu(N+1))/100\ge\mu/100$. For $M<N$ the shift suffices. At $M=N$ the path Laplacian has a uniform zero vector and first excitation $2-2\cos(\pi/T)\ge 4/T^2$ before scaling. The ground space therefore encodes exactly $N$ qubits with gap $\Delta\ge\mu/100$.
+
+\newpage
+\titleline{2\quad A weak first bond and a distant Bell pair}
+\step{Projected interaction.}Write $U$ for the encoding by the uniform path state at $M=N$. There are $N+1$ empty-head segments of $N+1$ positions and $N$ loaded segments of $N+2$ positions. Set $T=(N+1)^2+N(N+2)$. At output $j$ (path site $N+1+j$), a letter $R$ necessarily holds logical qubit $j$. For a Pauli matrix $P$ let $P^{R_j}$ act there on the $R$ subspace and vanish on its complement. Then
+\[
+ U^\dagger P^{R_j} U=p_j P_j,\qquad
+ p_j=\frac{j(N+1)+(j-1)(N+2)}{T}.
+\]
+Indeed, $R_j$ is occupied when $i+\I_{\{h=Q\}}\le j-1$ and the action leaves the clock configuration unchanged. Use the set $\mathcal J=\{N/4,\ldots,N/2\}$, on which $p_j\ge1/16$.
+
+\medskip\step{An ideal chain.}Let $W=(X\otimes X+Y\otimes Y)/2$ for the Pauli matrices. On $2n$ spins take
+\[
+ H_{\rm XX}=\tfrac12\sum_{k=1}^{2n-1}a_k W_{k,k+1},\qquad
+ a_1=\epsilon/n,\quad a_2=1/\sqrt n,\quad
+ a_{2n-1}=\epsilon/\sqrt n,\quad \epsilon=10^{-2},
+\]
+with other $a_k=1$. The first spin will be the logical qubit. The extra weak second bond allows the first bond to be $O(1/n)$, which is important for the thermal comparison. We adapt the weak-end XX calculation in [1,2].
+
+Using $c_j=(\prod_{k<j} Z_k)(X_j+\mathrm iY_j)/2$, adjacent hopping $c_j^\dagger c_{j+1}+c_{j+1}^\dagger c_j$ equals $W_{j,j+1}$. The open-chain Jordan--Wigner transformation gives a hopping matrix with odd-even block $M/2$, where $M_{jj}=a_{2j-1}$ and $M_{j+1,j}=a_{2j}$. Other entries vanish. Here $M$ denotes a matrix, independent of the earlier count. Put $G=M^{-1}$, $D=n/\epsilon^2$ and $\lambda=(-1)^{n-1}$. Direct inversion gives
+\[
+ G_{n1}=\lambda D,\qquad
+ \norm{G-\lambda D e_n e_1^{\mathsf T}}_F^2
+ \le (3\epsilon^2+\epsilon^4)D^2.
+\]
+For $i\ge j$, the inverse entry is $(-1)^{i-j}\prod_{k=j}^{i-1}a_{2k}/\prod_{k=j}^{i}a_{2k-1}$. Apart from the corner, nonzero entries have magnitudes $n/\epsilon$ at $(1,1)$, $\sqrt n/\epsilon$ on the remaining first column and last row, and at most one elsewhere. If $Q$ is the polar factor of $M$, then $G=Q^{\mathsf T}|G|$. Put $\eta=\sqrt{3\epsilon^2+\epsilon^4}$. Since $\langle e_1,|G|e_1\rangle\ge \norm{Ge_1}^2/\norm G$, the first column gives
+\[
+ \lambda Q_{1n}\ge (1+\eta^2)^{-1/2}-\eta >0.98 .
+\]
+
+\medskip\step{Thermal fidelity.}The unique ground state occupies the $n$ negative modes. Its single-particle correlation matrix has endpoint entry $-Q_{1n}/2$ by the negative spectral projector. The end hopping acts only between configurations with one occupied endpoint, leaving $n-1$ occupied interior sites. Hence the Jordan--Wigner string there has a fixed sign. Thus a choice of $\pm W_{1,2n}$ has ground expectation above $0.98$. Its positive eigenspace is one Bell state.
+
+Writing $s_j$ for the singular values of $M$, at $b=10^6 n$ the probability of any wrong occupation is at most
+\[
+ 2\sum_j\ee^{-bs_j/2}\le 8\norm G_F^2/b^2<0.001 .
+\]
+Here $\ee^{-x}\le x^{-2}$. The possible loss in expectation of a contraction is at most twice the excited weight. The thermal endpoint state consequently has overlap above $0.97$ with the Bell projector, which dominates the signed observable.
+
+\newpage
+\titleline{3\quad Passing from the code to the Gibbs state}
+For each $j\in\mathcal J$, attach spins $2,\ldots,2n$ of the ideal chain vertically above output $j$. Let $H_0$ be the sum of the terms within these chains, omitting their first bond. Take
+\[
+ H=K+H_0+V,\qquad
+ V=\sum_{j\in\mathcal J}\frac{\epsilon}{2np_j}
+             \frac{X^{R_j}X_{j,2}+Y^{R_j}Y_{j,2}}{2}.
+\]
+Thus $v=\norm V=O(N/n)$, and the incident strength is at most one for large $N$. Compressing to the clock ground space yields exactly the independent ideal chains, with free unused logical qubits. Denote their Gibbs state by $\gamma$ in the encoded space.
+
+\heading{Why the number of chain spins does not cost entropy}
+Let $P=UU^\dagger\otimes\I$ and let $q=\Tr[(\I-P)\rho]$. Write $\omega,\nu$ for the normalized diagonal blocks in $P$ and $\I-P$, respectively. For any block state $\sigma$ let $\mathcal F(\sigma)=b\Tr(H\sigma)-S(\sigma)$. Pinching increases entropy, and the only off-diagonal energy comes from $V$. By positivity of the block matrix, $\norm{P\rho(\I-P)}_1\le\sqrt{q(1-q)}$. Hence
+\[
+ \mathcal F(\gamma)\ge\mathcal F(\rho)\ge
+ (1-q)\mathcal F(\omega)+q\mathcal F(\nu)-h_2(q)-2bv\sqrt q.
+\]
+Within the code, $\mathcal F(\omega)-\mathcal F(\gamma)=D(\omega\Vert\gamma)$. Write $F_0=-\log\Tr_{\rm chains}\ee^{-bH_0}$, including any free spectator spins in the trace. A fixed pure codeword tensored with the chain Gibbs state yields $\mathcal F(\gamma)\le F_0+bv$. Subadditivity, the clock gap and the chain variational principle give $\mathcal F(\nu)\ge F_0+b\Delta-bv-(2N+1)\log 9$. Combining gives
+\begin{equation}\label{blocks}
+ (1-q)D(\omega\Vert\gamma)
+ +q\big[b\Delta-2bv-(2N+1)\log 9\big]\le h_2(q)+2bv\sqrt q.
+\end{equation}
+The bracket is $\Omega(N^3)$ and $bv=O(N)$. Using $h_2(q)\le\log 2$ and absorbing half of the bracket by Young's inequality gives $q=O(N^{-3})$. Now the right side of \eqref{blocks} is $o(1)$. Pinsker's inequality and the off-diagonal estimate imply
+\[
+       \norm{\rho-\gamma}_1\le 2\sqrt q+2q+\sqrt{2D(\omega\Vert\gamma)}=o(1).
+\]
+
+\heading{Distillation after tracing out the buffer}
+In $A$, test whether position $N/2$ carries an $L$ letter. In the code this succeeds with probability
+\[
+ \frac{(N/2+1)(N+1)+(N/2)(N+2)}{T}\ge\tfrac12 .
+\]
+On success transfer the qubits at sites $j\in\mathcal J$ coherently to output registers, leaving their values unmeasured. In every accepted clock configuration these are identical logical subsystems, in the same order. The test acts only on the clock label. Tracing the other sites therefore leaves exactly the ideal endpoint pairs in the accepted state of $\gamma$.
+
+For $\rho$ the success probability is at least $1/3$ for large $N$, and the accepted outputs are $o(1)$ away in trace norm. Each pair has Bell overlap at least $0.95$. Apply independent bilateral Pauli twirls to dephase each pair in its Bell basis. For $m=|\mathcal J|$, the joint Bell-diagonal state has a maximally mixed marginal and entropy at most $m[h_2(0.05)+0.05\log 3]$ by subadditivity. Hashing [3] therefore gives more than $0.43m$ nats per success. Keeping the successful copies gives $\ED(\rho_{AC})\ge 0.43m/3$ for large $N$. No operation touched the buffer.\hfill$\square$
+
+\newpage
+\titleline{4\quad What a uniform prefactor can mean}
+\step{All distances, even with a fixed boundary.}There is a separate obstruction in a chain. If a bound is required for all $r$, any finite prefactor depending on $a$ alone fails for $\ED$ and its upper bounds. One may let $r\to\infty$ with $a=1$ while taking $b$ much larger than $r$.
+
+Here is a direct construction based on the concentric pairs of the rainbow chain [4]. For every finite number of pairs the ground state of an open XX chain can be made arbitrarily close to a tensor product of nested Bell pairs, with a choice of sign for each pair. Start with a single positive hopping. Given an even chain with positive hoppings, add one site on each end with hopping $t>0$ and let $t$ tend to zero.
+
+For clarity, the old hopping matrix $h$ is invertible by the tridiagonal determinant recursion. Its diagonal inverse entries vanish by sublattice symmetry. Its end-to-end inverse entry is nonzero by the cofactor formula, since the corresponding minor is a product of hoppings. Write $V$ for the two columns selecting the old ends. The two eigenvalues near zero solve the equation on the added sites
+\[
+       -t^2 V^*(h-\lambda)^{-1}V u=\lambda u.
+\]
+Consequently the two normalized endpoint modes converge to symmetric and antisymmetric combinations. Precisely one is occupied, and the occupied old subspace converges to the old negative subspace. The limiting many-body vector is the old ground state times an endpoint Bell pair. Passing the last creation operator past the fixed number of old particles changes only the relative sign. This proves the finite induction with arbitrarily small accumulated error. Each finite chain has a unique ground state and a positive gap.
+
+Take $4m$ spins, retain the first and last $m$ spins and discard the middle $2m$. Now $r=2m+1$ and $a=1$. Choose the couplings by the induction and then a finite $b$ large enough for the Gibbs state to be within trace norm $0.02$ of the Bell product. One can also require $b\ge m^2$. The same twirling and hashing estimate gives $\ED\ge0.43m$. This argument makes no claim about the optimal $b$ needed.
+
+\heading{Two useful positive statements}
+\step{Bounded measures.}For the geometric measure the fidelity inequalities give
+\[
+ E_G(\rho_{AC})=1-\max_{\sigma\in\sep}\norm{\sqrt{\rho_{AC}}\sqrt\sigma}_1^2
+ \le \min_{\sigma\in\sep}\norm{\rho_{AC}-\sigma}_1.
+\] Any trace-separation estimate therefore transfers without a temperature penalty. The convex-roof interpretation is in [5].
+
+\step{Fixed smaller volume.}For $v=\min(|A|,|C|)$ fixed, trace error $\delta$ to the separable set implies $\EF\le h_2(t)+t v\log d$ for some $t\le\min(1,\delta)$. Indeed [5] gives a pure ensemble with mean weight $t=E_G$ outside the largest Schmidt coefficient. Use entropy concavity on this weight. Also $E_N\le\log(1+d^v\delta)$ by the induced trace norm of partial transpose. These estimates preserve exponential decay with temperature-independent constants when the input estimate has that form and the volume stays fixed.
+
+{\footnotesize\color{muted}
+[1] \emph{Trace-norm separation of distant regions in quantum Gibbs states}, local research draft, December 18, 2026, proof of Theorem 2. The first two hopping coefficients and the clock coupling here differ from that example.\\{}
+[2] L. Campos Venuti et al., \href{https://arxiv.org/abs/0708.0587}{Long-distance entanglement and quantum teleportation in XX spin chains}.\\{}
+[3] I. Devetak and A. Winter, \href{https://arxiv.org/abs/quant-ph/0306078}{Distillation of secret key and entanglement from quantum states}.\\{}
+[4] G. Ram\'irez, J. Rodr\'iguez-Laguna and G. Sierra, \href{https://arxiv.org/abs/1503.02695}{Entanglement over the rainbow}.\\{}
+[5] A. Streltsov, H. Kampermann and D. Bru\ss, \href{https://arxiv.org/abs/1006.3077}{Linking a distance measure of entanglement to its convex roof}.\par}
+\end{document}

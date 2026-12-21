@@ -1,0 +1,514 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Exact work space on the short branch}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Exact space for high precision}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Exact work space on the short branch\\[4pt]and a uniform precision range\par}
+\medskip
+\noindent
+In the temperature accounting for small lattices,
+a factor depending on temperature reduces the
+available fraction of the lattice. This matters
+at errors close to exponential in the area. In
+the regime where that fraction is too small,
+local blocks of logarithmic or larger side are
+affordable within the current depth prefactor.
+We use them to obtain a \emph{constant} fraction
+of clean sites exactly on the short branch and
+on all of its sparse perturbations. The argument
+also applies to the short subspaces needed by
+the alternating phase circuit.
+
+\section{Result}
+Use the physical model, constants and project proof
+inputs of~\cite{UA}, including the 19 December
+logarithmic schedule U~\cite{U}. Thus $H$ is a
+general finite-range Hamiltonian on the square
+torus with fixed site dimension $q$ and incident
+norm sum bounded by $J$.
+Set $\Delta=1+\beta J$, $E=\log(2L/\eps)$,
+$0<\eps<1/2$, and $d=1+\log(2+L)$.
+Depth counts disjoint layers of nearest-neighbor
+two-site or one-site unitaries in a classical
+mixture of pure circuits on the original spins.
+Error is global trace distance after averaging.
+
+\begin{theorem}\label{thm:rate}
+Subject to the cited analytical and circuit
+inputs, there are constants $C,p$ depending only
+on the local bounds and construction choices,
+such that the Gibbs state can be prepared
+to error at most $\eps$ at depth
+\begin{equation}\label{eq:main}
+       \exp\!\big(\exp(C\Delta^4)\big)\,E
+                  \quad\text{for all}\quad
+                         E\le L^2/d^p .
+\end{equation}
+\end{theorem}
+The improvement over~\cite{UA} is that no
+temperature factor occurs in the precision
+threshold. That manuscript gives the same
+depth for every fixed power $L^{2-\eta}$
+with a constant depending on $\eta$.
+Here we use arbitrary synthesis on extra
+blocks of polynomial size in the temperature
+mesh. Thus the improvement in the threshold
+is for the double-exponential bound.
+An analogous improvement for a conditional
+single-exponential cost does not follow.
+
+\section{An exact local compression}
+We give the linear algebra separately.
+Consider an invertible circuit $G$ written
+in disjoint layers of gates of diameters
+at most $r_1,\ldots,r_j$. Ignore on-site
+scalar multiples. Put
+\[
+                   R=1+\sum_{\ell=1}^j r_\ell .
+\]
+For a set of sites $D$ write
+$\mathcal V_D$ for the image under $G$ of the
+space with prescribed product input on $D$
+and arbitrary input elsewhere. All supports
+are in lattice coordinates.
+
+\begin{lemma}[A patch with errors]\label{lem:patch}
+Let $D$ be a square of side $h\ge C_q R$
+or a rectangle with sides from $h$ to $2h$.
+There is a subspace $\mathcal H_D$ on $D$
+of dimension at most $q^{|D|/2}$ which
+supports the $D$ factor of every vector
+\[
+                O v,\qquad v\in\mathcal V_D,
+\]
+where $O$ is arbitrary on at most $c_q|D|$
+sites of $D$, with arbitrary additional sites
+outside. The constants can be chosen using
+only the local dimension and the lattice.
+In particular a single unitary on $D$
+can make at least $\lfloor |D|/2\rfloor$
+sites identically zero on the entire span.
+\end{lemma}
+\begin{proof}
+For the moment set $O=\one$. In one layer
+every gate crossing the split $D:D^c$
+meets $D$ only in its inner boundary band
+of width at most $\lceil r_\ell\rceil$.
+A nonzero diameter is at least one and
+a zero diameter has no crossing. At most
+$C h r_\ell$ sites of $D$ occur in the
+crossing gates together. Their product
+has an expansion in at most
+$q^{2 C h r_\ell}$ terms of the form
+$X_D\otimes Y_{D^c}$ by matrix units on
+the inside part. Gates on one side alone
+give one term. Multiply the expansions
+over the layers in order. Applied to the
+fixed product on $D$, the inside factors
+span dimension at most $q^{C' h R}$.
+This is a common space for \emph{all}
+outside inputs.
+
+Set $v_0=|D|$. Expand the inside part of
+any $O$ in a product operator basis with
+identity as its first element. Even allowing
+arbitrary joint action on the exterior, this
+increases the dimension bound to at most
+\begin{equation}\label{eq:rank}
+    q^{C' h R}
+     \sum_{i\le c_q v_0}
+                       \binom{v_0}{i}(q^2-1)^i .
+\end{equation}
+For $c_q<1/2$ the sum is at most
+$\exp[v_0(\HH(c_q)+c_q\log(q^2-1))]$
+by the binomial bound, with natural logarithms.
+Take $c_q$ so the parenthesis is at most
+$(\log q)/4$, and then $C_q$ so
+$C'hR\le v_0/4$. This proves the dimension
+claim. Map an orthonormal basis of this space
+into the prescribed zero sector and extend
+to a unitary. This uses no work register.
+\end{proof}
+
+The result is independent of every condition
+number in $G$. It is a support statement.
+A uniform cost for synthesizing the basis
+change does not follow from having an
+upper bound on its dimension.
+
+\begin{proposition}[A constant fraction in a large square]\label{prop:blank}
+Let $B$ be a square of side $l\ge C h$
+with $h=\lceil C_q R\rceil$ as above.
+When the input product is prescribed in
+the square, there is a unitary on $B$
+which makes $\lfloor c_1 l^2\rfloor$
+specified sites simultaneously zero on
+every $O v$ in Lemma~\ref{lem:patch} with
+$v\in\mathcal V_B$ and $O$ acting on at most
+$c_2 l^2$ sites of $B$ and arbitrarily outside.
+The constants $c_1,c_2>0$ are independent of
+$R,l$. Elementary depth is at most
+\[
+                         e^{C h^2}+C l .
+\]
+One can replace the prescribed input
+condition by the corresponding joint
+constraints $G(\one-P_i^0)G^{-1}v=0$
+on that square.
+\end{proposition}
+\begin{proof}
+Partition $B$ into rectangles as in the lemma
+and perform the basis changes in parallel.
+They cost $e^{C h^2}$ including routing, by
+two-level synthesis on each rectangle.
+Choose a square array with $N^2\ge c_3 l^2$
+of the output positions that are zero in
+the absence of an error, using a fixed
+permutation of depth $O(l)$.
+A patch with at most $c_q$ times its size
+in touched sites still has its specified
+zeros exactly. The sum of the sizes of
+the other patches is at most $c_2 l^2/c_q$.
+This is valid for an operator that entangles
+different patches. Indeed the local span
+calculation used an arbitrary exterior.
+The joint vector on the selected letters
+is therefore supported on words of weight
+at most $c_2 l^2/c_q$.
+Use the reversible code of U, Section 18.1.
+It gives a fixed positive fraction of
+zeros on every word of weight at most
+$\alpha_1 N^2$, at depth $O(N)$, for
+a fixed $\alpha_1>0$. Choose
+$c_2\le\alpha_1 c_q c_3$. The common zero
+sector contains the entire span, including
+coherent superpositions involving different
+error sets. This proves the claim. For
+the constraints, pull back through the
+invertible $G$. If $P_i^0$ prescribes a
+component rather than a site, take all
+components meeting the square, including
+their prescribed initial preparation in $G$.
+\end{proof}
+
+\section{The intermediate range of lattice sizes}
+Write $m=\exp(O(\Delta^4))$ for the mesh in
+I~\cite{I}. Increase numerical coefficients
+so that $m\ge e^\Delta$. Use fixed powers
+$A_0,p_0$ from~\cite{UA}, Eq.~(2).
+For $d\ge m^{A_0}$ and $L\ge m^{A_0}$,
+$E\le L^2/d^{p_0+1}$ is within that
+estimate. For $L$ below any required fixed
+power of $m$, direct spectral synthesis
+on the torus is covered by~\eqref{eq:main}.
+The same large-lattice preparation as
+in~\cite{UA} covers $L\ge m^{c_0} E$
+above a fixed power threshold.
+It remains to treat
+\begin{equation}\label{eq:mid}
+ m^{c_1}\le L\le m^{c_0}E,\qquad
+       d<m^{A_0},\qquad E\le L^2/d^p ,
+\end{equation}
+where $c_1$ can be chosen large after
+$A_0,c_0$. In this range
+\[
+           \log(2+E)\asymp d,\quad
+           \Delta\le d,\quad
+           L^{C}e^{m^{C'}}\le \exp(m^{C''})
+\]
+for any fixed $C,C'$ and a suitable
+fixed $C''$. Thus polynomial time in
+$L$ is available here. The \emph{space}
+limit is still exactly the original
+lattice.
+
+\subsection{The short circuit and its sublists}
+Use the short comparison circuit and global
+word of U, Section 20, as in~\cite{UA},
+Section 2. Take the threshold of order
+$\log(2+E)$ or use the fixed part alone
+when this is below the first growing
+length. The short circuit has an invertible
+extension $G$ in the notation of
+Lemma~\ref{lem:patch}. Its input is a product
+after including the disjoint preparations
+of the initial components in the first layer.
+A sum of upper bounds on diameters is
+\[
+                       R\le m^{c_4}+C d\le m^{c_5}
+\]
+for fixed exponents, by bounded depth at
+the initial mesh and geometric summation
+of the short lengths. Only the exact finite
+matrices of this specified circuit are used.
+On every sublist containing all the prescribed
+component indices in one of the working
+squares, the joint kernel thus has the
+property of Proposition~\ref{prop:blank}
+there. If desired, use an inner square at
+a fixed fractional margin so all participating
+initial components are covered by the
+opposite sublist. The margin is sufficient
+by increasing $c_1$.
+
+Take two separated squares of fixed side
+fraction as in U, Section 21. There is a
+\emph{constant}, independent of all
+temperature parameters, such that either
+square supplies that fraction of $L^2$
+sites as exact work on the short vector
+$g$, including after arbitrary perturbations
+of $c_6 L^2$ sites for a small fixed
+$c_6>0$. Both assertions of the robust
+compression lemma of U now hold with
+zero error. The depth for a compression
+or its inverse is $\exp(m^{O(1)})+O(L)$
+by~\eqref{eq:mid}. These exact subspace
+maps may have arbitrary classical description
+cost. This is where the double exponential
+in the temperature estimate is being used.
+
+The short projections and their phases
+therefore still have room. In~\cite{UA},
+Section 3, split their final pieces as finely
+as required by the polynomial-in-$m$ work
+multiplicity. This step already fits for
+$L\ge m^{c_1}$ and needs no factor $E$
+in the area of a final test. The overlap
+proof, the number of repetitions and
+the elementary control operations are
+unchanged. For a guard of constant area
+fraction the random transfer and compensating
+word errors are $\exp(-c L^2)$ even after
+a polynomial number of uses. This is below
+$e^{-aE}$ at any fixed rate under~\eqref{eq:mid}
+for sufficiently large $L$. The preliminary
+constant-overlap preparation with budget
+$\lfloor\sqrt L\rfloor$ also fits as there.
+This verifies the phases on the prescribed
+finite lists of vectors.
+
+\subsection{Separating the dependence on the initial mesh}
+To finish, the program and the net word
+supports must fit a constant fraction of
+the area. We make explicit which earlier
+estimates are needed here. In~\cite{UA} they
+were all bounded using powers of $m$.
+For these two counts only, a sharper
+bound in~\eqref{eq:mid} is
+\begin{equation}\label{eq:record}
+             C E\,d^{p_1}
+\end{equation}
+for a fixed exponent $p_1$ independent
+of $m$. It is important to put the
+fixed operations and the \emph{entire}
+short inverse part into $g$ before making
+these counts.
+
+To see~\eqref{eq:record}, the residual
+words are made solely of thermal ratio
+events. The layouts, turns and gates of
+the disk and corridor ensemble are absent
+from the words. At the physical length
+$r$ of a ratio the list of restoration
+positions in any one box of that scale
+has $O(r)$ members. It is addressed by
+coordinates and the ordered position data,
+using $O(d)$ bits per index. The smallest
+nonempty growing layer has degree at least
+$c s\log(2+s)$. If this exceeds the short
+threshold, the initial ball of radius
+$O(\Delta^{12})$ and the remaining shells are
+still encoded by the same lists. No full
+table of a small-scale arbitrary gate is
+in the program. If a short residual
+component occurs instead, its cell
+coordinates and labels have the same
+polylogarithmic address bounds.
+
+Specifically the ordered series of~\cite{L},
+Sections 2--3, uses
+$\Delta^{C} n (1+\log(2+n))^{C'}$ records
+on a degree budget $n$, with possible
+polynomial factors in $d$ for global
+addresses. This gives~\eqref{eq:record}
+since $\Delta\le d$ and $n=O(E)$.
+The price of a global address in the
+coefficients is paid by the lower degree
+of a nonempty word, as in~\cite{UA},
+Section 2. In the support calculation in
+U, Sections 20 and 24, the deterministic
+conjugation layers are made of ordinary
+local real-time steps. Their depth for one
+generator is at most $\Delta^C d^{C'}$,
+and there are at most $C E$ selected
+local factors in total, with polynomial
+slack in $d$ allowed. Their ranges after
+dressing are therefore bounded by a fixed
+power of $d$. This proves the second
+count in~\eqref{eq:record}, including
+at the ends of the spatial toggles.
+The argument needs no assumption about
+the support of a prefix \emph{within}
+an unfinished pair of conjugations.
+
+\subsection{An alternative to the dense time schedule in this range}
+Only polynomial time in $L$ is needed for
+the rest of the construction in~\eqref{eq:mid}.
+We give the details to avoid an implicit
+increase in the number of clean tracks.
+Keep the full basis-choice tape and processed
+records of~\eqref{eq:record} through the
+word selection. Every table entry in U is
+addressed by $O(d)$ bits, including the
+two-index values whose tables have area
+$O(E^2)$ times polynomial factors in $d$.
+One can scan all addresses using equality
+checks and single controlled angles.
+This takes polynomial time in $L$ per
+query, with $O(d)$ additional clean sites.
+The same procedure handles the physical
+site addresses and fixed interaction shapes.
+No quantum random access to a classical
+table is required.
+
+For an individual dressed factor one may
+execute all its deterministic conjugations
+separately, by the suffix formula in U,
+Section 24.1. The factor is a bounded support
+unitary surrounded by a circuit and its
+inverse, each of depth at most $d^{O(1)}$
+of bounded range gates. Thus it can be
+restricted to a square of side $d^{O(1)}$
+about the local factor by cancellation.
+For each position in the ordered list,
+scan the possible physical centers with
+one-hot equality controls. For a fixed
+center, pick in advance one of the two
+working regions at macroscopic distance
+from its entire cone. A table for this
+choice is fixed by geometry. Move the
+program to that region, perform the
+conditional operation and move to the
+next scheduled location. This scan has
+polynomially many steps, and the action
+on every valid word is in its original
+order. For an inactive command the data
+are unchanged. Masks on interaction terms,
+ordered local multipliers and time indices
+require only their polynomial-in-$d$ series
+descriptions. Computing the local controls
+and reversing them does not erase the
+basis key. Both the scans and the constant
+number of nested loop indices require
+only additional polylogarithmic work.
+A fixed permutation to route any control
+and the corresponding inverse may be used
+on all occupied registers, restoring their
+order before a switch. This deliberately
+slow alternative avoids storing an area
+of numerical angles or a queue array with
+a temperature-dependent fraction of the
+lattice.
+
+Every switch is after a complete dressed
+factor or an identity. The entire net
+operator on each basis key then has support
+bounded by~\eqref{eq:record}. Take $p>p_1+2$
+after including the record bits and
+ancillary computation, with enough slack for
+all the discrete overhead above. This makes
+the full program fit into the designated
+work and makes the support less than
+$c_6 L^2$. The switches in U, Section 24.4,
+are now exact on the ideal description.
+Indeed the data vector for each key lies
+in both work projections by
+Proposition~\ref{prop:blank}; an arbitrary
+superposition with the keys retained is in
+the same subspace. Every completed program
+can be uncomputed on returning to the first
+working region. The zero-return matrix element
+therefore has the ideal action on $g$ up to
+the original series error. The phase about
+$g$ and the return phase perform the final
+normalization as in U, Section 25.
+
+\begin{proof}[Proof of Theorem~\ref{thm:rate}]
+Use~\cite{UA} outside~\eqref{eq:mid} or
+direct small-system synthesis as explained
+above. Inside that range the preceding
+construction costs at most
+$L^{O(1)}\exp(m^{O(1)})$ by the local
+syntheses and the polynomial counts.
+Equation~\eqref{eq:mid} absorbs this into
+$\exp(m^{O(1)})$. Take $p$ large enough
+for both uses. Since $m=\exp(O(\Delta^4))$
+and $E\ge1$, this gives~\eqref{eq:main}.
+\end{proof}
+
+The remaining loss of a power of the
+logarithm in the precision threshold has
+two sources here. The net supports and
+programs in~\eqref{eq:record} are larger
+than the bare degree. Also the transfer
+errors of U, Section 22, are small at a
+specified rate per unit of available area.
+The exact subspace compression removes the
+marker loss in the intermediate regime.
+It does not make the entire computation
+exact at any $E$.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{UA} Companion manuscript, \emph{A larger range of
+precision with uniform temperature costs} (2026).
+\bibitem{U} Project manuscript, \emph{Logarithmic elementary
+depth for two-dimensional Gibbs states}, Sections 18--25
+(19 December 2026).
+\bibitem{I} Companion manuscript, \emph{Reducing the temperature
+prefactors for two-dimensional Gibbs states} (2026).
+\bibitem{L} Companion manuscript, \emph{Temperature accounting
+for the logarithmic-depth argument}, Sections 2--3 (2026).
+\end{thebibliography}
+\end{document}

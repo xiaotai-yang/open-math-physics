@@ -88,4 +88,3 @@ python3 checks/identities.py
 The [NumPy checks](checks/identities.py) use deterministic complex matrices to test the ordering of factors, signs of shifts, transposes, derivatives, label reductions and polarization. They are useful when editing these formulas. Formal verification is independent of these numerical examples.
 
 The input PDF is preserved in its original location. Its SHA-256 is `98b28473b7e0d9529c46e232097803024a5d6e1c41cf5e39e829bf325dab70f3`.
-

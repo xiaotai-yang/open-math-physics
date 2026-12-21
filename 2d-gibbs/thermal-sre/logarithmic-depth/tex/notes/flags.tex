@@ -1,0 +1,207 @@
+\section{A way to reuse the test registers}\label{sec:flags}
+One overhead can be removed from a possible implementation
+of the phases. The result below concerns the verification
+procedure itself. It does not make an assumption of
+commutativity of the tests. A sweep consists of an ordered
+sequence of two-outcome orthogonal checks on the data.
+Let $P$ be the common passing projector, that is, the
+orthogonal projection on the intersection of the ranges
+of the passing projections. Write $A_j$ for the ordered
+product of the passing projections in sweep $j$. Assume
+\begin{equation}\label{eq:contraction}
+       \|A_j(\one-P)\|\le\gamma<1
+\end{equation}
+for a fixed $\gamma$. The sweep may vary with $j$.
+There is no physical measurement in the circuit.
+
+\begin{lemma}[Flags for repeated noncommuting checks]\label{lem:flags}
+Suppose each check has a nearby flag with a fixed large
+alphabet, and its rejecting projection can coherently
+control a shift of the flag and a phase. Use separate
+flags for checks in the same sweep, reusing the array
+from sweep to sweep. Suppose the $n$ flags can be
+ordered on a nearest-neighbor path. For a list of $k$
+unit input vectors, including possible external references,
+one can implement the phase $R_P(z)$ on each of these
+inputs, up to vector error at most
+\[
+              C\sqrt{k}\big(e^{-c T}+e^{-c n}\big),
+\]
+by $T$ sweeps, their inverses and $O(T)$ additional
+layers, plus a single test for all flags being zero.
+All flags start and end in their zero words up to
+the stated vector error. The choices in this construction
+are allowed to depend on the list of inputs.
+\end{lemma}
+
+A path can run through a square of flags in alternating
+row order. Extra idle flags can be included. A single
+simultaneous zero test on a square of side $O(E)$
+with a constant number of extra work registers per site
+uses depth $O(E)$ by a Boolean tree and its inverse.
+Thus if one can implement the postulated sweep in
+bounded depth, the lemma needs $O(E^2)$ sites rather
+than an independent array of this size at every
+one of $O(E)$ times.
+
+\subsection{A classical contraction on the flags}
+Take a fixed alphabet of size $Q$, a sufficiently
+large power of the physical dimension. Use Euclidean
+norm on real probability vectors, $e_0$ for the zero
+letter and $s$ for the uniform unit vector of
+coordinates $Q^{-1/2}$. On each neighboring
+pair perform a uniform permutation of all pair
+values except $00$, leaving $00$ fixed.
+The mean transition matrix is the orthogonal
+projection $P_{i,i+1}$ on
+\[
+                \operatorname{span}\{e_0 e_0,s s\}.
+\]
+Apply the even and odd edges of the path in
+two layers with independent permutations.
+On the subspace perpendicular to both
+$z_0=e_0^{\otimes n}$ and $u=s^{\otimes n}$,
+the norm of the mean two-layer map is bounded
+by a constant $\gamma_0<1$ independent of $n$.
+
+Here is a proof of the uniform bound. On a chain
+of length at least two the joint fixed space is
+$\operatorname{span}\{z_0,u\}$. Use any invertible
+single-site change sending $e_0,s$ to two basis
+vectors: consistency of the adjacent pair ranges
+then permits just the two constant words.
+On three sites the nontrivial angle between
+consecutive pair ranges tends to zero in cosine
+as $Q\to\infty$. More explicitly,
+\[
+       \|P_{12}P_{23}-P_{123}\|\le C Q^{-1/2},
+\]
+where $P_{123}$ is their intersection projection.
+Replace $s$ by the unit vector obtained by
+removing its $e_0$ component. Both pair projections
+and the three-site projection change by at most
+$C Q^{-1/2}$, using the formula $V(V^\dagg V)^{-1}V^\dagg$
+on the two columns, which have Gram eigenvalues
+between $1/2$ and $2$. The replaced projections
+commute with product equal to the replaced
+intersection projection.
+For $h_i=\one-P_{i,i+1}$ this gives
+\[
+     h_i h_{i+1}+h_{i+1}h_i\succeq
+                    - C Q^{-1/2}(h_i+h_{i+1}).
+\]
+Indeed on the complement of the joint zero
+space the sum $h_i+h_{i+1}$ has spectrum at least
+$1-CQ^{-1/2}$, by the two-projection formula,
+or the norm bound on the two subspaces' overlap.
+Square this sum and subtract its single projections.
+Disjoint pairs contribute positive anticommutators.
+Thus $\sum_i h_i$ has gap at least $1/2$ for large
+enough fixed $Q$.
+
+For clarity, if $P_m\cdots P_1$ is a sweep of
+orthogonal projections with positive gap $\Delta$
+for $\sum_j(\one-P_j)$ off the joint kernel,
+and each check overlaps at most $d_*$ others,
+its norm on the orthogonal complement of the
+common passing space is at most
+$(1+\Delta/\max(1,d_*)^2)^{-1/2}$.
+Indeed write $x_j=P_j x_{j-1}$ and
+$\ell_j=\|x_j-x_{j-1}\|$. Starting at $x_m$ and
+commuting $\one-P_i$ backwards through the
+later commuting checks in the norm estimate,
+one gets $\|(\one-P_i)x_m\|\le
+\sum_{j>i:\,j\sim i}\ell_j$.
+At a noncommuting check use
+$x_j=x_{j-1}+(x_j-x_{j-1})$ instead.
+Summing the squares gives at most
+$d_*^2(\|x_0\|^2-\|x_m\|^2)$, and $x_m$
+remains orthogonal to the common passing
+space if $x_0$ was. This proves the bound
+and applies to the flag chain.
+
+\subsection{Reusing flags without accepting old errors}
+\begin{proof}[Proof of Lemma~\ref{lem:flags}]
+At each check apply identity on the passing
+space. On the rejecting space apply an independent
+uniform scalar sign and add an independent uniform
+letter modulo $Q$ to its flag. Between successive
+sweeps apply the two permutation layers just
+described and also apply them after the last sweep.
+Every realization is unitary. The random choices
+will be fixed ahead of time.
+
+Expand the data evolution as a sum over histories
+of pass and reject projections. The vector for a
+history is its ordered projection product on the
+data, times the resulting flag word and a scalar sign.
+The expected squared norm of the projection onto
+the final zero word is the sum of the squared data
+norms times the individual return probabilities.
+Indeed cross terms of different histories vanish
+under the independent signs. The squared data
+norms are exactly the probabilities in an
+ordinary sequential measurement.
+
+For a fixed history, let $m$ count sweeps with
+at least one rejection. On probability vectors
+the mean flag update in any such sweep is the
+two-layer contraction following a projection $R$
+which averages the rejected coordinates. It
+fixes $u$. Put $z'=(z_0-\langle u,z_0\rangle u)/
+\sqrt{1-|\langle u,z_0\rangle|^2}$. For a
+nonempty rejection list,
+\[
+             \|R z'\|^2
+                =\frac{Q^{-k'}-Q^{-n}}{1-Q^{-n}}
+                       \le Q^{-1}
+\]
+where $k'$ is its size. For any unit vector
+perpendicular to $u$, the component along $z'$
+after $R$ has magnitude at most $Q^{-1/2}$
+by self-adjointness. The two permutation layers
+therefore give squared norm at most
+$\gamma_0^2+(1-\gamma_0^2)/Q=:\lambda^2<1$
+on that input. Sweeps without rejections do
+not increase this norm. Starting at $z_0$, the
+mean return probability for this history is
+at most $Q^{-n}+\lambda^m$ by the decomposition
+along and perpendicular to $u$.
+
+The repeated checks leave the common passing
+space exactly unchanged, with all flags zero.
+For any input in its orthogonal complement,
+all nonzero history vectors stay in that complement.
+In any sweep the probability of no rejection
+given the past is at most $\gamma^2$ by
+\eqref{eq:contraction}. Consequently the mean
+of $\lambda^m$ under the history law is at most
+$(\gamma^2+(1-\gamma^2)\lambda)^T$.
+Thus the expected squared false acceptance
+on that input is at most
+\[
+              Q^{-n}+
+                   \big(\gamma^2+(1-\gamma^2)\lambda\big)^T .
+\]
+For $k$ specified vectors choose one realization
+whose sum of squared false acceptances on their
+orthogonal components is no more than its mean.
+The same argument works with a reference untouched.
+Apply the zero-flag phase and undo the evolution.
+On any one input the vector error is at most
+twice its false-acceptance amplitude. This
+proves the claim.
+\end{proof}
+
+The point of the lemma is the small storage
+even when one certificate involves many sweeps.
+It applies to a bounded list of states as needed
+in~\eqref{eq:two}. The choices need not be good
+in operator norm on all possible inputs.
+For the full parent at increasing scales, exact
+local checks with the required cost have not
+been supplied here. The projection on the
+kernel of a single $q_i^\dagg q_i$ can itself
+involve all scales. A direct repeated implementation
+of such a projection would reintroduce a large
+depth factor.

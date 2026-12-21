@@ -1,0 +1,346 @@
+\section{A reduction on an arbitrary square torus}\label{sec:square}
+
+We now return to general interactions. This part is a reduction.
+It gives circuits in the requested model for the pure inputs of a
+remaining layer of thermal filters. In particular, no computational
+assumption about how to prepare states on a small square will be used.
+The final mathematical operation of jointly normalizing the filters
+is unresolved.
+
+\begin{theorem}[Inputs before a disjoint thermal layer]\label{thm:source}
+Fix $q,R,\theta$ on the $L\times L$ torus. Let
+$E=\log(L/\eps)$ and take $E$ sufficiently large.
+There is a partition into rectangular cells of side lengths
+$\Theta(\sqrt{\log E})$, or smaller for a single small torus, with the following
+property. Put $K_C=\sum_{X\subseteq C}k_X$ and
+$S=\bigotimes_C e^{-K_C/2}$. There are a fixed nearest-neighbor
+unitary circuit $U$ of depth $\poly(E)$ and an ensemble of exact
+circuit outputs $\phi_z$ from the all-zero input with maximum
+nearest-neighbor depth $\poly(E)$, on the original spins, such that
+\begin{equation}\label{eq:filtered}
+ T\left(\rho,\ \sum_z p_z U^\dagger
+   \frac{S|\phi_z\rangle\langle\phi_z|S}{\|S\phi_z\|^2} U\right)
+                         \le\eps .
+\end{equation}
+Each filter $e^{-K_C/2}$ has dimension and condition number at most
+$\poly(E)$. Each $\phi_z$ factors over disjoint groups of $\poly(E)$ spins of
+diameter $\poly(E)$, and the ensemble may be finite. There is no
+independence assumption on the classical labels.
+\end{theorem}
+
+The analogous earlier reduction in \texttt{finefilters.tex}
+of~\cite{local} has the same cell scale but a larger cost
+$\exp(O(E/\sqrt{\log E}))$ for its input vectors. In the present
+proof, a small change of a product of matrices is first moved
+through their polar factors by an identity proved in
+Section~\ref{sec:balance}. This is important because the condition
+numbers of many cells multiply. None of the following estimates
+uses a conjecture about the decay of conditional mutual information.
+
+\subsection{The regular comparison}
+We explain the scales, keeping their order of choice explicit.
+Fix $b=\lceil B\sqrt{\log E}\rceil$ and $a=M b$, with $M$ a
+sufficiently large constant. Use two additional lengths
+$h_0=\lceil K_0\log E\rceil$ and $h=\lceil K_h E\rceil$.
+The order is to choose the link and geometric constants fixing
+$M$, then the decay rates in Section~\ref{sec:marks}, then $K_0$,
+then $B$ so that $h_0/b^2\le1$, finally $K_h$. In particular
+$a\ll h_0\ll h$ for large $E$. If $L<10a$, use one cell. A
+computational word $x$ with probability proportional to
+$\langle x|S^2|x\rangle$ gives~\eqref{eq:filtered} directly.
+
+Otherwise partition the axes on four nested meshes, starting
+with the largest. A length parameter $r$ specifies intervals
+of lengths $r$ to $2r$, formed by distributing the remainder
+inside each parent. At $h$ and $h_0$ use the whole torus as
+one box if $L<4h$ or $L<4h_0$, respectively. In those cases
+only the upper bound $4h$ or $4h_0$ will be used for that
+mesh. Call the boxes coarse at $h$, intermediate at $h_0$,
+cells at $a$ and fine at $b$. Use maximum-coordinate distance
+for geometric counts, equivalent up to constants to graph distance.
+
+Restore the cell-crossing interactions first within intermediate
+boxes, next across intermediate boundaries inside coarse boxes,
+finally across coarse boundaries. When a mesh has one box the
+corresponding cross-boundary stage is empty. Assign each term
+to a site of its support and group anchors by fine box. In each
+stage color the fine boxes so that the $b/5$ enlargements of
+boxes of one color are disjoint. This takes a bounded number of
+colors independent of all scale ratios. Increase the assigned
+terms linearly in one unit interval per color, using a fixed
+number of rounds. Keep the schedule unchanged when terms are
+deleted.
+
+Write $U_{\rm ex},V_{\rm ex}$ for the unitary and right propagator
+of~\eqref{eq:flow} with the rapid-decay gauge, now over all rounds,
+so that $U_{\rm ex}e^{-K/2}=S V_{\rm ex}$. For $V_c$ truncate only
+the outer time to $|u|\le T_0=10\log E$ in each contribution to $F$.
+For $V_0$ use this cutoff and additionally restrict the real-time
+Hamiltonian of each anchor to its ball of radius $\lfloor b/100\rfloor$.
+Then $V_0$ is a bounded number of layers of disjoint matrices.
+Each fine box carries total perturbation strength at most $Cb$ since
+all anchors are near cell seams. Thus the gates and inverses have
+norm at most $e^{Cb}$, also for parts of rounds. Conjugation by any
+suffix has an exact cone of radius $D_1 b$, with $D_1$ numerical
+up to fixed geometric choices. All its gates are confined to the
+bands along cell seams. The large-time and spatial errors of this
+construction are treated in Section~\ref{sec:marks}.
+
+We will use the following resource observation many times.
+The ordered evolution of any list of these right generators and
+inverses, of integrated absolute strength $g$ (sum of norms of
+the local summands before the Fourier integrals), has a representation
+as an integral of unitaries with absolute mass $\le C e^{Cg}$.
+On a union of $\poly(E)$ sites with $g\le\poly(E)$ this integral
+also gives a sum of $\poly(E)$ elementary unitary circuits at the
+same scale to error $e^{-E^d}$ for any fixed $d$.
+Indeed, for a left generator $G$ split it into anti-Hermitian and
+Hermitian parts and subtract a scalar bound on the latter on each
+round. The equation now has form $X'=(A-zD)X$ with $A^\dagger=-A$
+and $D\succeq0$, evaluated at $z=1$. Right ordering can be
+reversed in time. Integrate using the same kernel as in
+Lemma~\ref{lem:lchs} and restore the removed scalar. On the
+imaginary axis the generator is an imaginary multiple of a signed
+real sum of conjugations. The ordered series for the combined
+generators gives the same polynomial degree estimate and
+Lemma~\ref{lem:real} applies on each round. The tail of the
+integral beyond frequency $T$ costs at most $C e^{Cg-c\sqrt T}$.
+This last fact will allow keeping the exact integral during
+positive regrouping. In particular, a whole restricted product
+on many boxes can be represented using one frequency, without
+enumerating one independent index per gate.
+
+\subsection{Cutting the regular comparison across the bands}
+The support of the generators of $V_0$ is a thin network along the
+cell boundaries. Along each edge between two junctions place
+$m$ transverse cuts extending across that band, including margins
+of $O(b)$ outside its support. We choose $m$ as a large fixed
+integer below. Choose $M$ sufficiently large compared to $m$ that
+the cut-to-cut and cut-to-junction separations are at least $D_2b$,
+with $D_2$ a sufficiently large constant compared to all the cone
+constants. A cut is between sites in the longitudinal coordinate.
+Delete any interactions crossing it in the local real-time data and
+generator lists for the band. The deletions extend beyond all
+the balls in which they can matter. Call the resulting product $V_d$.
+Then $V_d$ is a product $\bigotimes_v V_v$ over nodes, each node
+either a junction with its adjoining ends or a section between
+two successive cuts. Unused sites receive identity.
+
+For the change at cut $i$ let $F_i$ be the ratio on the right of
+$V_d$ restoring just that cut. By cancellation through the bounded
+number of layers,
+\begin{equation}\label{eq:Fd}
+                  V_0=V_d\prod_i F_i .
+\end{equation}
+Each ratio is supported within $Cb$ of its own cut, with disjoint
+enlargements even after a further conjugation by $V_d$ or its inverse.
+Indeed all changed gates meet a fixed enlargement of the cut, and
+an unchanged gate cancels unless reached in a subsequent overlapping
+layer. The same ratio is obtained with any subset of the other
+distant cuts already restored. Each $F_i$ meets only the two nodes
+on that link. We need a norm estimate stronger than the crude
+$e^{Cb}$ gate bound.
+
+\begin{lemma}[Transverse ratios]\label{lem:ratio}
+There is a constant $K_*$ independent of $b,m,M$ such that
+$F_i,F_i^\dagger,F_i^{-1},F_i^{-\dagger}$ and each conjugate of
+these four matrices by $V_d$ have norm at most $K_*$.
+\end{lemma}
+\begin{proof}
+The argument uses the one-dimensional counting of the transverse
+changes in~\cite{local}, including their localization. Because of
+the exact cones, the gates in the ratios and the additional
+conjugations can first be restricted to a straight band around
+the cut, with all other gates omitted. This retains the complete
+generators of the gates in those cones. The number of rounds stays
+bounded, and the total strength of anchors per longitudinal
+coordinate is bounded uniformly since only interactions meeting the
+long seam are added. Real-time Hamiltonians in the retained balls
+are still two-dimensional, with bounded range and strength.
+
+Use the longitudinal coordinate along the band to describe an
+interval containing the support of an operator. Decompose every
+generator contribution into successive differences of restrictions
+of its real-time dynamics to balls of increasing radius up to
+the original restriction. For each anchor, the resulting pieces
+at radius $j$ have norms at most $C_A e^{-Aj}$ times the original
+strength, for every fixed $A>0$. This follows from the finite-range
+propagation estimate with arbitrary fixed spatial exponent,
+integrated against $e^{-c\cosh u}$. A restriction may also omit
+the interactions at the cut. For the difference of the two
+generators, a radius-$j$ piece vanishes unless the anchor is
+within $j+O(R)$ longitudinal sites of the cut. Thus the difference
+has an expansion in intervals about the cut with finite absolute
+norm sums weighted by $e^{A\,\mathrm{length}}$ for every fixed $A$.
+
+We recall why these bounds persist under conjugation by a bounded
+number of these propagators, including reversals and adjoints.
+For an initial interval of length $l$, use the ordered commutator
+series, tracking the interval covered so far. A step not enlarging
+the current interval of length $l'$ has summed cost $\le C l'$.
+An enlarging step of radius $j$ adds at most $C(j+1)$ sites
+and costs at most $h_j$, with $\sum_j h_j e^{A j}<\infty$ at
+every fixed $A$. Only anchors within $O(j+1)$ of the two ends
+can enlarge it. With enlargements $j_1,\ldots,j_k$ the length
+never exceeds $l+C\sum_i(j_i+1)$. Summing the nonenlarging
+steps and interleavings at fixed total time costs the exponential
+of a constant times this length. Including the requested exponential
+weight, the result is bounded by
+\[
+                   e^{C_A l}\sum_{k\ge0}\frac1{k!}
+                     \left(\sum_j C h_j e^{C_A(j+1)}\right)^k .
+\]
+Hence an input with every fixed exponential moment retains that
+property, with constants allowed to change.
+
+The right ratio in~\eqref{eq:Fd} is the endpoint of the ordered
+exponential of the difference of generators conjugated by the
+deleted suffix, as follows by differentiating the path which
+uses the new prefix and the old suffix. The interval bounds just
+proved apply, with intervals containing the cut. Multiplication
+adds at most the sum of their lengths. The time factorial thus
+sums the entire exponential, with the same argument for the
+inverse and adjoints. Conjugating once more by $V_d$ uses the
+same commutator estimate. This proves the uniform bound.
+\end{proof}
+
+\subsection{Positive splitting at selected links}
+For operators supported near cut $i$ use the multiplicative map
+$\mathcal L(A)=V_d A V_d^{-1}$. The four bounds of
+Lemma~\ref{lem:ratio} control this map on the specified matrices
+despite its potentially large norm on all matrices. For each cut
+write $G_i=F_i F_i^\dagger$ and rescale $F_i$ by a scalar to arrange
+$\|G_i\|=1$. Ignore overall positive scalars. All bounds on the
+four matrices change by only fixed factors.
+
+\begin{proposition}\label{prop:regular}
+Select any subset of coarse grid edges between the junctions
+of the $a$-cell mesh as protected. Let $N$ be a positive matrix
+whose support misses the right ratios $F_i$ of every unprotected
+edge. Then $V_0 N V_0^\dagger$ is a finite positive sum of
+$R_z N R_z^\dagger$ where
+\[
+          R_z=V_d\prod_i D_i^z=C_z V_d,\qquad
+          C_z=\prod_i \mathcal L(D_i^z).
+\]
+Here $D_i^z=F_i$ on protected edges. Each link matrix and its
+inverse, both before and after $\mathcal L$, have uniformly bounded
+norms up to an overall scalar. At a designated split the matrix
+is a product across the cut, with the two separate factors
+satisfying these bounds. The conjugated link matrices still act
+on disjoint port pairs. On deleting the protected edges, the
+connected groups of nodes after splitting have $O(b^4)$ nodes
+each and diameter $O(b^3)$ in site units.
+\end{proposition}
+\begin{proof}
+Use~\eqref{eq:Fd} to keep the protected ratios around $N$ and
+to use $G_i$ on the other links. These operations commute
+because their supports are disjoint. In each list of $m$ cuts
+along an unprotected edge apply the
+list identity of Section~\ref{sec:strip}, with
+$\Delta_i=G_i-p\one$, $\lambda_*=1-c_*p$ and
+$D_i^+=\Delta_i/\lambda_*$ in place of the corresponding factors
+there. The identity is unchanged, since
+$G_i-D_i^+=p(\one-c_*G_i)/\lambda_*$. Choose $p,c_*>0$ small fixed
+constants. In each product summand there is a split link with
+identity weight or a designated link with weight
+\[
+                 \one+X_i,\qquad
+             X_i=p^{-1}\lambda_*^{m-1}\Delta_i .
+\]
+All other link weights, up to scalars, are $G_i$, $G_i-p\one$ or
+$\one-c_* G_i$. For their square factors $D_i$ in $D_i D_i^\dagger$
+one can use respectively
+\[
+              F_i,\qquad F_i(\one-p F_i^{-1}F_i^{-\dagger})^{1/2},
+                  \qquad (\one-c_* G_i)^{1/2}.
+\]
+By Lemma~\ref{lem:ratio} the arguments subtracted from identity
+have norm below $1/4$ both before and after $\mathcal L$ on
+taking $p,c_*$ small enough. Power series therefore give uniform
+bounds for these factors and their inverses after conjugation,
+even though $\mathcal L$ need not preserve adjoints.
+
+We describe the further regrouping of the designated links, adapting
+the edge argument of~\cite{comm}. Put $P_i=\Delta_i/\|\Delta_i\|$.
+Then $\|\mathcal L(P_i)\|\le C$ since $\|\Delta_i\|=1-p$.
+Choose $u_0\in(0,1/4)$ fixed so
+$u_0\|\mathcal L(P_i)\|\le1/4$. For a designated link indexed
+by its coarse edge $e$ write $X_i=t_e P_i$. We will replace these
+factors with $\one\pm u_0P_i$ on some edges and factors of
+deviation at most $\zeta=e^{-D_3 b^2}$ on all remaining edges,
+for a sufficiently large fixed $D_3$. All edges already split
+are kept split.
+
+Expand the designated products and take connected components of
+the selected edges, using adjacency at coarse vertices.
+For a connected set $\gamma$ of $k$ edges use the activity
+$c_\gamma=\lambda_0^k$ with a sufficiently small absolute
+$\lambda_0>0$. There are at most $4^{2k}$ connected sets of
+this size through a fixed vertex by a doubled edge traversal,
+and each has at most $k+1$ vertices. Thus~\eqref{eq:smallpoly}
+holds with the vertex set of each component. The same scalar
+recursion as there yields a positive combination of products
+over vertex-disjoint components of factors
+\[
+                  \one+\lambda_0^{-k}\bigotimes_{e\in\gamma} X_{i(e)}.
+\]
+Take $m$ large enough that $\max_e |t_e|\le\lambda_0 u_0/4$.
+For each component separately, subdivide each coordinate circle
+of the coarse grid into intervals of at most
+$D_4=\lceil C(1+\log(1/\zeta))\rceil$ vertices, using the minimum
+number of intervals and a uniform translation. If the circle fits
+in one interval use no cuts. Each edge has cut probability at most
+$2/D_4$, so there is a choice with at most $2k/D_4$ cut edges.
+For this choice the coefficient of the product of $P_i$ has
+modulus $\le(u_0/4)^k$, at most the product of radii with
+radius $\zeta$ on cut edges and $u_0$ elsewhere for $C$ large.
+Use the correlated signs of Lemma~\ref{lem:strippositive}, replacing
+the individual radii $1/2$ there by these radii. Unused designated
+edges have identity.
+
+On a radius-$u_0$ edge use $D_i=(\one\pm u_0P_i)^{1/2}$ with
+the uniform bounds just established. On a radius-$\zeta$ edge
+split the matrix as a positive sum of products over the two
+halves. Indeed expand $P_i$ in products of single-site Hermitian
+contractions, with total absolute coefficient at most $e^{C b^2}$
+since its support has $O(b^2)$ sites. This follows e.g.\ by
+a fixed Hermitian basis on each site with bounded dual trace norms.
+For each product split the coefficient using correlated signs
+between the two halves, with radii $e^{-D_5 b}$ on each side.
+Their product pays the coefficient sum times $\zeta$ for $D_3$
+large enough. This leaves factors $\one\pm e^{-D_5 b}P_{\rm half}$
+or identity on each half. Use their positive square roots.
+Conjugation by $V_d$ costs at most $e^{C b}$ on either half by
+the exact cone and the total strength of the participating gates.
+Choose $D_5$ larger than this coefficient, before $D_3$. The bounds
+on the square factors and inverses follow by the same power series.
+The cones remain disjoint at distinct cuts and respect each
+split because $V_d$ is a node product.
+
+All the uniform norm constants of the conjugated link matrices
+are independent of $m$. Choose $m$ large enough for the preceding
+smallness and for Proposition~\ref{prop:gridgap}. Then choose
+$M$ large enough for the geometric clearances. The connected groups
+after splitting have at most $D_4^2=O(b^4)$ coarse vertices,
+plus the bounded number of intermediate nodes per incident edge.
+This bound follows since all uncut edges of each component lie
+inside the chosen boxes, and components do not share vertices.
+The diameter is $O(bD_4)$.
+
+On protected edges the original ratios meet the same conditioning
+bound. After deleting these edges the preceding component count
+applies to the remaining graph, with loose stubs assigned to
+the adjacent junction or treated separately. This proves the
+proposition.
+\end{proof}
+
+At this scale every node contains $O(M b^2)=O(\log E)$ spins
+since its active strip has width $O(b)$ and length $O(a)$.
+The enlarged neighborhoods of individual cuts also have
+$O(\log E)$ sites. They can be assigned entirely to the two
+incident nodes, splitting along the transverse cut. Matrix
+entries on these supports, including those of the conjugated
+link matrices and their polar factors, can be used directly in
+exact elementary synthesis. This observation will let us apply
+Proposition~\ref{prop:gridgap} on each relevant group.

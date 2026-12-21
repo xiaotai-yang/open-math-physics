@@ -1,0 +1,437 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Exact positive weights and thermal Schmidt tails}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Positive weights across a cut}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Exact positive weights and thermal\\[4pt]Schmidt tails\par}
+\medskip
+\noindent
+The thermal area law in~\cite{draft} controls approximation of an ensemble.
+A different step in a preparation argument might require
+a portion of the \emph{exact} density to be easy to prepare.
+Here we give a quantitative obstruction to that step.
+It applies to arbitrary choices of the ensemble and
+allows weak noncommuting interactions on all the bonds
+of a rectangular lattice. It also gives a regime in
+which the precision dependence in the companion
+cut estimate~\cite{cut} can be checked against a lower
+bound. It places no superexponential lower bound on
+the depth of approximate circuits.
+
+\section{The two questions}
+Let $A:B$ be a cut, $\mathcal S_r$ the convex hull of pure
+states of Schmidt rank at most $r$, and define
+\[
+   p_r(\rho)=\max\{p:\rho\succeq p\tau,\ \tau\in\mathcal S_r\},
+   \qquad
+   d_r(\rho)=\min_{\tau\in\mathcal S_r}
+                         \tfrac12\|\rho-\tau\|_1 .
+\]
+All states are normalized, and we take $0\le p\le1$.
+The first quantity gives the largest total probability
+of the indicated pure branches in any exact ensemble.
+The second permits an approximation of the entire state.
+Even an excellent upper bound on $d_r$ need not give a
+useful lower bound on $p_r$.
+
+Take $b=\beta J$, where the sum of incident term norms is
+at most $J$ at every spin. The cut separates the two
+halves of a $2m$ by $a$ rectangle of qubits with open
+boundaries. Its length is $a$.
+\begin{theorem}\label{thm:weights}
+There are absolute constants $c_0,c,C>0$ such that for
+every sufficiently large $b$ and every integer $a\ge1$,
+with $m=\lfloor c_0 b\rfloor$, there are noncommuting
+nearest-neighbor Hamiltonians for which
+\begin{equation}\label{eq:main}
+     e^{-C a b^2}\le p_r(\rho_\beta)\le e^{-c a b^2},
+         \qquad d_r(\rho_\beta)\ge e^{-C a b^2},
+                   \qquad 1\le r\le e^{c a b}.
+\end{equation}
+The construction permits nonzero interactions in both
+lattice directions. A version below allows arbitrary
+small perturbations on every edge, with explicit
+temperature-dependent thresholds.
+\end{theorem}
+
+A preparation starting in a product \emph{across the cut}
+and using at most $d$ layers of physical nearest-neighbor
+gates has Schmidt rank at most $4^{ad}$. All unitaries
+on either whole side can be free here. Thus for
+$d\le c' b$ the upper bound on $p_r$ also bounds the
+weight of all such branches combined. In particular,
+a universal trial that leaves an exact positive
+component of this type with probability $e^{-O(a b)}$
+is impossible. This conclusion includes arbitrary
+classical correlations in the trial. A trial using
+a more extensive quantum correction across the cut
+is a different operation.
+
+\section{The row Hamiltonian}
+Let $n_j=|1\rangle\langle1|_j$ and let $T_{j,j+1}$
+exchange $01$ and $10$ while annihilating $00$ and $11$.
+On a row use the dimensionless operator
+\begin{equation}\label{eq:row}
+        K=\sum_{j=1}^{2m}(-1)^j n_j+
+                            \sum_{j=1}^{2m-1}T_{j,j+1}.
+\end{equation}
+The unperturbed physical Hamiltonian will be
+$H_0=(J/4)\sum_{i=1}^a K_i$.
+The local strength is at most $3J/4$. The on-site
+and hopping terms do not commute.
+
+Use fermion operators
+$c_j=(\prod_{i<j}Z_i)|0\rangle\langle1|_j$
+within the row. Direct multiplication gives the
+canonical anticommutation relations, $n_j=c_j^\dagg c_j$,
+and $T_{j,j+1}=c_j^\dagg c_{j+1}+c_{j+1}^\dagg c_j$.
+Thus $K$ is the second quantization of the real
+tridiagonal matrix $h=D+B$, with staggered diagonal
+$D_{jj}=(-1)^j$ and path adjacency $B$.
+Since $DB+BD=0$, $h^2=\one+B^2$.
+There are $m$ negative and $m$ positive eigenvalues,
+all of modulus in $[1,3]$. Indeed along the interpolation
+$D+tB$ no eigenvalue crosses zero.
+The ground state fills the negative modes. An excitation
+removes an occupied negative mode or fills a positive
+one. Every excitation costs at least one in the units
+of $K$. The ground state on all rows is unique.
+
+\subsection{A bound on the smallest Schmidt coefficient}
+Let $U$ be the real orthogonal eigenvector matrix
+of $h$, with the negative columns first. Write $V$
+for these first $m$ columns, and $V_L,V_R$ for the
+restrictions to the two halves. We claim
+\begin{equation}\label{eq:jacobi}
+        |\det V_L\det V_R|
+        =\frac1{\prod_{\lambda_i<0<\lambda_j}
+                         |\lambda_i-\lambda_j|}
+        \ \ge\ 6^{-m^2}.
+\end{equation}
+The first entry of an eigenvector determines the
+others by the tridiagonal recurrence, so that entry
+is nonzero and the eigenvalues are simple.
+The $k$th entry equals the first times a monic polynomial
+of degree $k-1$ in the eigenvalue, since all off-diagonal
+entries are one. Therefore a square minor formed by the
+first $s$ rows and any $s$ columns is the product of
+the corresponding first entries times a Vandermonde
+determinant. Apply this for $s=m$ to the negative and
+to the positive columns, and divide their product
+by the determinant of $U$ in absolute value.
+Only the cross differences survive in the denominator.
+The positive minor has the same absolute value as
+$\det V_R$ by complementary minors of an orthogonal
+matrix. This proves~\eqref{eq:jacobi}.
+
+Choose an orthonormal basis of the occupied subspace
+diagonalizing $V_L^\dagg V_L$. In this basis its modes
+are
+\[
+          \sqrt{\lambda'_j}\,l_j^\dagg+
+          \sqrt{1-\lambda'_j}\,r_j^\dagg ,
+                     \qquad j=1,\ldots,m,
+\]
+where $l_j^\dagg,r_j^\dagg$ create orthonormal modes
+on the two halves and $0<\lambda'_j<1$.
+This follows from $V_L^\dagg V_L+V_R^\dagg V_R=\one$
+and~\eqref{eq:jacobi}. Completing the two mode bases
+amounts to unitaries within each side of the cut.
+Order all left modes before all right ones within a row.
+The corresponding basis change on occupations is a tensor
+product across the cut. In particular the parity string
+in a right creation operator is still accounted for.
+
+On the left half define an invertible diagonal operator
+$D_L$ multiplying an occupation word $s$ by
+$\prod_{j:s_j=1}\sqrt{(1-\lambda'_j)/\lambda'_j}$.
+It maps the ground vector up to normalization to
+\begin{equation}\label{eq:omega}
+       \Omega=2^{-m/2}\prod_{j=1}^m(l_j^\dagg+r_j^\dagg)
+                                                      |\mathrm{vac}\rangle.
+\end{equation}
+All products of creation operators here are in increasing
+index order. The condition number satisfies
+\[
+      \kappa(D_L)\le
+      \prod_j[\lambda'_j(1-\lambda'_j)]^{-1/2}
+              =|\det V_L\det V_R|^{-1}\le6^{m^2}.
+\]
+The same lower bound $6^{-m^2}$ holds for the smallest
+Schmidt coefficient of the original ground vector, by
+expanding the product and using
+$\min(\sqrt{\lambda'},\sqrt{1-\lambda'})
+                   \ge\sqrt{\lambda'(1-\lambda')}$.
+
+\section{The entire low-energy subspace}
+Set $M=ma$, $D_*=\bigotimes_i(D_L)_i$ and
+$\Omega_*=\Omega^{\otimes a}$. Work in the indicated
+mode bases. Then $D_*$ acts solely on the left and
+$\kappa(D_*)\le6^{m^2a}$. Fix
+$k=\lfloor M/100\rfloor$. Let $P$ project on all
+states with at most $k$ excitations counted across all
+rows, and set $Q=\one-P$.
+
+\begin{lemma}\label{lem:low}
+Every normalized pure vector $\psi$ of Schmidt rank
+at most $\exp(M/10)$ satisfies
+\begin{equation}\label{eq:distance}
+                 \langle\psi,Q\psi\rangle\ge
+                            \delta,\qquad
+                        \delta=\tfrac12\,6^{-2m^2 a}.
+\end{equation}
+The same bound on the expectation holds for
+$\mathcal S_{\lfloor\exp(M/10)\rfloor}$.
+\end{lemma}
+\begin{proof}
+The transformed subspace $D_*\,\mathrm{ran}\,P$
+is contained in the span of products of at most
+$k$ Majorana operators acting on $\Omega_*$.
+Indeed a state with a specified set of excitations
+is obtained by a product of that many creation and
+annihilation operators in the eigenbasis.
+The change of one-particle basis is linear on the
+operators. Conjugating by $D_*$ only rescales
+the individual left creation and annihilation operators,
+leaving the right ones unchanged. Each such operator
+is a linear combination of two Majoranas. We use
+$c+c^\dagg$ and $\ii(c^\dagg-c)$ in the new mode
+basis, separately on each row. These are Pauli strings.
+Signs and powers from reordering them do not affect
+the resulting span. Operators in different rows act on
+different tensor factors.
+
+The vector $\Omega_*$ is maximally entangled across
+the cut of dimension $2^M$ on each side. Its Pauli
+translates are either orthogonal or agree up to phase.
+For a direct verification in one row, the expansion
+of~\eqref{eq:omega} has terms $|s\rangle|1-s\rangle$
+of equal magnitude, with sign
+\[
+                   (-1)^{\sum_{i<j}(1-s_i)s_j}
+\]
+from moving all right creations past the later left ones.
+A Pauli translate shifts the binary support and adds
+a linear phase up to a scalar. The supports either
+coincide or are disjoint. If they coincide, the
+difference of the two quadratic phases after the bit
+shift is affine, giving cancellation unless it is
+constant. Tensor products preserve the conclusion.
+
+Thus the indicated span admits an orthonormal basis
+of maximally entangled vectors of cardinality at most
+\[
+       \sum_{j=0}^k \binom{4M}{j}
+                   \le (400e)^{M/100}\le e^{0.071M}.
+\]
+There are $4M$ Majoranas, and the binomial sum follows
+by inserting the weight $(1/400)^j$ and using
+$(1+1/400)^{4M}\le e^{M/100}$.
+The squared overlap of a rank-$r$ unit vector with a
+maximally entangled vector is at most $r/2^M$,
+by projecting on its left Schmidt support.
+The squared norm projected onto the entire span is
+therefore at most $e^{0.071M}r/2^M\le1/2$ for
+$r\le e^{M/10}$ and $M\ge2$.
+
+Apply this to $D_*\psi/\|D_*\psi\|$, whose Schmidt
+rank is unchanged. Since $D_*P\psi$ lies in that span,
+\[
+   \|D_*\|\|Q\psi\|\ \ge\
+         \|D_*\psi-D_*P\psi\|\ \ge\
+         \|D_*\psi\|/\sqrt2\ \ge\
+         1/(\sqrt2\|D_*^{-1}\|).
+\]
+This proves~\eqref{eq:distance}. The mixed assertion
+follows by linearity.
+\end{proof}
+
+\section{Positive weights at finite temperature}
+For the unperturbed Gibbs state $\rho_0$ we have the
+elementary spectral estimate
+\begin{equation}\label{eq:prob}
+     \tr Q\rho_0\le 2^{2M}e^{-b(k+1)/4}
+                      \le\exp(2M\log2-bM/400).
+\end{equation}
+The partition function was bounded below by its ground
+contribution. The argument needs no postselection on
+that ground state.
+
+\subsection{Interactions between rows}
+Let $H=H_0+V$ with arbitrary Hermitian terms of $V$
+on single sites or neighboring pairs, with incident
+norm sum at most $\eta J$. We may take
+\begin{equation}\label{eq:size}
+          \eta\le e^{-20 b m}.
+\end{equation}
+For example one may add $X X$ or other interactions
+on all vertical bonds. There is no symmetry or
+quadratic assumption on $V$. We also give a larger
+threshold for a class of perturbations below.
+For $0\le t\le\beta/2$, write $V(t)=e^{tH_0}V e^{-tH_0}$.
+Only the at most two rows met by a term enter each
+conjugation. Since $\|K_i\|\le4m$, it follows that
+\[
+                 \|V(t)\|\le 2M\eta J e^{2 b m}.
+\]
+Put $R(t)=e^{tH_0}e^{-tH}$. It satisfies $R'=-V(t)R$,
+whence $\|R(\beta/2)\|\le e^{bM\eta e^{2bm}}$.
+Writing $e^{-\beta H/2}=e^{-\beta H_0/2}R(\beta/2)$
+and taking the product with its adjoint gives an upper
+bound in positive order for the unnormalized densities.
+The ratio of partition functions costs at most
+$e^{\beta\|V\|}\le e^{2bM\eta}$ by the variational
+principle. Consequently, for sufficiently large $b$,
+\begin{equation}\label{eq:perturbed}
+             \rho_\beta\preceq e^{bM/2000}\rho_0,\qquad
+               \tr Q\rho_\beta\le e^{-bM/1000}.
+\end{equation}
+
+For perturbations consisting of $Z$ fields and $ZZ$
+couplings, including all vertical bonds, the larger
+allowance $\eta\le e^{-20b}$ suffices.
+Indeed the imaginary-time conjugate of $c_j$ in a
+row is the corresponding linear combination of
+annihilators with coefficients from $e^{-tJh/4}$.
+Its norm is the Euclidean norm of the coefficient
+vector by the canonical anticommutation relations.
+This is at most $e^{3b/8}$, and likewise for a
+creator. Hence a conjugated $Z=\one-2c_j^\dagg c_j$
+has norm at most $3e^{3b/4}$, giving the bound
+$9e^{3b/2}$ in place of $e^{2bm}$ above for a pair.
+This proves~\eqref{eq:perturbed} also in this case.
+These terms need no fermion interpretation across
+different rows.
+
+\begin{proof}[Proof of Theorem~\ref{thm:weights}]
+For $m\le b/10000$,
+\[
+      \frac{\tr Q\rho_\beta}{\delta}
+             \le 2\exp[-bM/1000+2(\log6)mM]
+             \le 2e^{-bM/2000}.
+\]
+Choose $c_0=1/10000$. For any $\rho_\beta\succeq p\tau$
+with $\tau\in\mathcal S_r$ and $r\le e^{M/10}$,
+Lemma~\ref{lem:low} gives $p\delta\le\tr Q\rho_\beta$.
+Testing the difference between $\tau$ and $\rho_\beta$
+with $Q$ also gives $d_r\ge\delta-\tr Q\rho_\beta\ge\delta/2$.
+Finally $\|H\|\le2MJ$ by the strength bound, so
+$\rho_\beta\succeq e^{-4bM}\one/2^{2M}$. This maximally
+mixed state is a mixture of product words. Using
+$m\ge b/20000$ for sufficiently large $b$ proves
+all statements after choosing the constants.
+\end{proof}
+
+\section{Implications for the general problem}
+\key{A precision regime with matching rank estimates.}
+For any sufficiently large $b$ and $a\ge1$, at accuracy
+$\eps=e^{-C_* a b^2}$ for a sufficiently large
+fixed $C_*$, the worst-case logarithm of the smoothed
+Schmidt number across a cut of length $a$ has order
+$a b$. Indeed Theorem~\ref{thm:weights} gives the lower
+bound. For the upper bound use Theorem 1 of~\cite{cut}
+with $x=\log(4/\eps)$. Its three terms are
+\[
+       a\sqrt{1+b}+\sqrt{a x}+(a^2 b x)^{1/3}
+                                                    =O(a b).
+\]
+Normalizing the approximating operator in Hilbert--Schmidt
+norm changes the vectorized purification by at most
+$2e^{-x}$. Tracing the copies gives the required trace
+distance, and resolving those copies in a product basis
+gives rank at most the operator Schmidt rank in every
+pure column. This argument also shows
+$\log\SN_\eps\gtrsim\sqrt{a\log(1/\eps)}$
+on the example with variable $m$, whenever
+$m$ can be taken as a sufficiently small constant times
+$\sqrt{\log(1/\eps)/a}$ between a large constant
+and $b/10000$. This last bound need not be sharp
+at intermediate precisions.
+
+\key{Square geometry.}
+For an $L$ by $L$ open square with $L\ge 2m$ even one
+may place the strip at its center with $a=L$, and use
+the vertical bisection. The other spins can have any
+independent Hamiltonian of the allowed strength, with no
+interaction to the strip. Taking the strip marginal
+preserves positive order, contracts trace distance,
+and cannot increase Schmidt number across the induced
+cut. The latter follows by expanding partial traces in
+product bases of the discarded sites. A periodic square
+changes the cut length by a factor two. Thus the
+obstruction applies to the full square class as well.
+
+\key{What this rules out.}
+Extracting a separable component across a fully severed
+cut with positive probability bounded below by
+$\exp[-C a b]$ cannot be a universal step. Allowing
+$e^{o(a b)}$ Schmidt rank in that component does not
+fix the problem. More broadly, if the target is changed
+by trace distance $\xi$ before extracting weight $p$,
+the same test requires
+\[
+                         p\delta\le\tr Q\rho_\beta+\xi .
+\]
+An approximation with
+$\xi$ much larger than $\delta$ is compatible with this
+test. In particular this does not rule out a method
+using a unitary acting in a collar of width proportional
+to $b$ with a sufficiently large coefficient, or a method
+that never asks for the positive decomposition above.
+It gives no $e^{\Omega(b^2)}$ depth lower bound.
+The separate geometric lower bound in~\cite{depth}
+uses a loop test at fixed error.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{draft}
+Supplied manuscript, \emph{Optimal Scaling of Thermal Area Laws and
+Global Markov Property for Quantum Gibbs States}, 22-page revision.
+See the reflected entropy and chain estimates in Section 7.
+\bibitem{cut}
+Companion draft, \emph{Temperature, cut size and the cost
+of a finite lattice}, 20 December 2026.
+\bibitem{depth}
+Companion draft, \emph{An exponential temperature obstruction
+with nearest-neighbor pair interactions}, 20 December 2026.
+\end{thebibliography}
+\end{document}

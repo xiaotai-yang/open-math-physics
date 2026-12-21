@@ -1,0 +1,568 @@
+% Optional figure: run python3 layout.py before compiling this file.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.91in,bottom=.88in,left=.96in,right=.96in,headheight=22pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,graphicx,fancyhdr,titlesec}
+\usepackage{enumitem}
+\setlist{nosep,topsep=4pt,leftmargin=1.6em}
+\titleformat{\section}{\large\sffamily\bfseries\color{teal}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\id}{\mathbf1}
+\newcommand{\one}{\mathbf1}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\E}{\mathbb E}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\usepackage[hypertexnames=false,pdfauthor={},pdftitle={Distilling entanglement across a thermal buffer}]{hyperref}
+\definecolor{ink}{HTML}{183347}
+\definecolor{teal}{HTML}{00685F}
+\definecolor{blue}{HTML}{2C5485}
+\definecolor{muted}{HTML}{536674}
+\definecolor{ice}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}Quantum Gibbs states}
+\fancyhead[R]{\small\sffamily\color{muted}One-way distillation}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!38}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\small\sffamily\color{muted}Research note \enspace / \enspace Analytical draft for independent review}
+\fancyfoot[R]{\small\bfseries\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.0pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\heading}[1]{\par\medskip{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\step}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sep}{\mathrm{SEP}}
+\newcommand{\EF}{E_{\mathrm F}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ED}{E_{\mathrm D}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\claimbox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\begin{document}
+\fontsize{10.7}{13.25}\selectfont
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+{\fontsize{21}{25}\selectfont\sffamily\bfseries\color{ink}Distilling entanglement across\\[1pt]a thermal buffer\par}
+\smallskip
+A lower bound on conditional mutual information can persist when the two observed ends are separable. We instead estimate the coherent information of the physical end spins conditioned on a distant square. This gives a one-way protocol after the entire buffer has been discarded.
+
+\claimbox{\step{Proposed theorem.}For every sufficiently large $b$ there is a finite rectangular box in $\mathbb Z^2$, a nearest-neighbor Hamiltonian with fixed local dimension bound and incident strength at most one, and a square $A$ with $a=|\partial A|\asymp\sqrt b$. For $\rho=\ee^{-bH}/\Tr\ee^{-bH}$ set $C_r=\{x:\dist(x,A)\ge r\}$. Simultaneously for all integers $1\le r\le c_0 b$,
+\[
+ E_D^{\,C_r\to A}(\rho_{AC_r})
+ \ \ge\ \frac{c\,a\sqrt b}{\log^p(2+b)} .
+\]
+Here $p,c,c_0>0$ are absolute constants, $\partial A$ counts crossing edges, and rates use nats.}
+
+\step{Comparison with upper bounds.}Since $E_D\le E_{\rm sq}\le I(A:C_r\mid B_r)/2$ for $B_r=\Lambda\setminus(AC_r)$, the conditional information estimate of [1] gives $O(a\sqrt b\,\ee^{-c' r/b})$. Also $E_D\le \min(E_F,E_N)$, and the order-$1/2$ reflected entropy bound in [1] bounds both by $O(a\sqrt b)$. The example matches these powers up to logarithms throughout $1\le r\le c_0 b$. The constant $c_0$ is small. The construction does not establish the decay rate at $r/b\to\infty$.
+
+\heading{How the construction works}
+Each column in the square holds many qubits with distinct addresses. The qubits can exchange positions. A tree of registers outside the square routes the interactions by address. Its leaves couple to separate spin chains with a weak first bond. The last spin of each chain shares almost one Bell pair with the corresponding logical qubit.
+\IfFileExists{tmp/pdfs/registers.pdf}{\par\includegraphics[width=\linewidth]{tmp/pdfs/registers.pdf}\par}{}
+
+\step{What must be checked.}The comparison with the ideal chains controls relative entropy per chain. Section~\ref{sec:hash} converts that estimate into a physical rate without applying any decoding operation across the buffer. The construction uses the quantum registers, clock comparisons and spatial placement of [2], adapted here in Sections~\ref{sec:exchange}--\ref{sec:free}. The modified end bonds, the coherent information estimate and the distillation conclusion are the changes relevant to this question. This draft includes the implementation argument for review. No formal verification is claimed.
+
+\newpage
+\fontsize{10.25}{12.1}\selectfont
+\setlength{\parskip}{3pt}
+\section{A distant pair with a weak first bond}\label{sec:lead}
+Work temporarily at inverse temperature $t$ with an absolute incident strength bound $J_0\ge1$. In the end take $t=b/J_0$ and divide the physical Hamiltonian by $J_0$. Throughout set $n=\lfloor t/10^6\rfloor$ and take $t$ sufficiently large that $n\ge3$. A \emph{lead} consists of the last $2n-1$ spins of the chain below. Its input is site 2 and its output is site $2n$.
+
+\step{An ideal chain.}Let $W=(X\otimes X+Y\otimes Y)/2$ for the Pauli matrices. On $2n$ spins take
+\[
+ H_{\rm XX}=\tfrac12\sum_{k=1}^{2n-1}a_k W_{k,k+1},\qquad
+ a_1=\epsilon/n,\quad a_2=1/\sqrt n,\quad
+ a_{2n-1}=\epsilon/\sqrt n,\quad \epsilon=10^{-2},
+\]
+with other $a_k=1$. The first spin will be the logical qubit. The extra weak second bond allows the first bond to be $O(1/n)$, which is important for the thermal comparison. We adapt the weak-end XX calculation in [3].
+
+Using $c_j=(\prod_{k<j} Z_k)(X_j+\mathrm iY_j)/2$, adjacent hopping $c_j^\dagger c_{j+1}+c_{j+1}^\dagger c_j$ equals $W_{j,j+1}$. The open-chain Jordan--Wigner transformation gives a hopping matrix with odd-even block $M/2$, where $M_{jj}=a_{2j-1}$ and $M_{j+1,j}=a_{2j}$. Other entries vanish. Put $G=M^{-1}$, $D=n/\epsilon^2$ and $\lambda=(-1)^{n-1}$. Direct inversion gives
+\[
+ G_{n1}=\lambda D,\qquad
+ \norm{G-\lambda D e_n e_1^{\mathsf T}}_F^2
+ \le (3\epsilon^2+\epsilon^4)D^2.
+\]
+For $i\ge j$, the inverse entry is $(-1)^{i-j}\prod_{k=j}^{i-1}a_{2k}/\prod_{k=j}^{i}a_{2k-1}$. Apart from the corner, nonzero entries have magnitudes $n/\epsilon$ at $(1,1)$, $\sqrt n/\epsilon$ on the remaining first column and last row, and at most one elsewhere. If $Q$ is the polar factor of $M$, then $G=Q^{\mathsf T}|G|$. Put $\eta=\sqrt{3\epsilon^2+\epsilon^4}$. Since $\langle e_1,|G|e_1\rangle\ge \norm{Ge_1}^2/\norm G$, the first column gives
+\[
+ \lambda Q_{1n}\ge (1+\eta^2)^{-1/2}-\eta >0.98 .
+\]
+
+\step{Thermal fidelity.}The unique ground state occupies the $n$ negative modes. Its single-particle correlation matrix has endpoint entry $-Q_{1n}/2$ by the negative spectral projector. The end hopping acts only between configurations with one occupied endpoint, leaving $n-1$ occupied interior sites. Hence the Jordan--Wigner string there has a fixed sign. Thus a choice of $\pm W_{1,2n}$ has ground expectation above $0.98$. Its positive eigenspace is one Bell state.
+
+Writing $s_j$ for the singular values of $M$, at $t\ge10^6 n$ the probability of any wrong occupation is at most
+\[
+ 2\sum_j\ee^{-ts_j/2}\le 8\norm G_F^2/t^2<0.001 .
+\]
+Here $\ee^{-x}\le x^{-2}$. The possible loss in expectation of a contraction is at most twice the excited weight. The thermal endpoint state consequently has overlap above $0.97$ with the Bell projector, which dominates the signed observable.
+\step{The interaction to be implemented.}Define
+\[
+ \lambda_t=\frac{t\epsilon}{2n}\le10^4,\qquad
+ W_t=\lambda_t(X\otimes X+Y\otimes Y)/2 .
+\]
+Then the first bond is exactly $W_t/t$. Its strength in units of temperature is bounded uniformly, so every comparison in the register construction can absorb $\norm{W_t}$ in a fixed constant. The second weak bond lies entirely within the lead and is implemented directly. Each lead has its own qubits. Only the first bond is simulated.
+
+For $N$ independent ideal chains, denote the first qubits by $Q=q_1\cdots q_N$, the output spins by $Z=z_1\cdots z_N$, and the sum of all within-lead Hamiltonians by $H_{\rm out}$. Put
+\[
+ H_*=H_{\rm out}+t^{-1}V_*,
+ \qquad V_*=\sum_{i=1}^N (W_t)_{q_i,2_i},
+ \qquad \omega=\ee^{-tH_*}/\Tr\ee^{-tH_*}.
+\]
+Thus $\omega=\bigotimes_i\omega_i$. Each pair $q_i z_i$ has Bell overlap at least $0.97$.
+
+\newpage
+\fontsize{10.7}{13.25}\selectfont
+\setlength{\parskip}{5pt}
+\section{From a simulated state to one-way distillation}\label{sec:hash}
+The only information needed from the construction is the following statement. We give the construction and estimates in the remaining sections.
+
+\begin{proposition}[Comparison with independent chains]\label{prop:simulation}
+Let $P$ be a sufficiently large fixed integer. Take powers of two $k,N$ satisfying \eqref{eq:parameters}. There is a two-dimensional spin system of uniformly bounded strength and local dimension with $N$ independent groups, each containing $N$ leads. The cores of the groups fit in a square $A$ of side $\lceil\sqrt t\rceil$. All output spins lie at distance at least $2n-2$ from $A$. For each group a change of coordinates on the registers and ancillary spins, without acting on the leads, gives a state $\tau$ on $Q$ and the leads with
+\[
+ D(\tau\Vert\omega)\le K N/k .
+\]
+The total log dimension of the supports of the operations in this change of coordinates that cross the boundary of $A$ is $k^{O(1)}$ per group. The decoded system $Q$ is obtained on the $A$ side.
+\end{proposition}
+
+\step{A rate for correlated pairs.}For one group let $\tau_i$ be the reduced state on $q_i$ and its entire lead. Subadditivity gives $\sum_i D(\tau_i\Vert\omega_i)\le D(\tau\Vert\omega)$. By Pinsker and Cauchy--Schwarz,
+\[
+ \frac1{2N}\sum_i\norm{\tau_i-\omega_i}_1\le\sqrt{K/(2k)}.
+\]
+Consequently the mean error probability of the target Bell projections is at most $0.03+\sqrt{K/(2k)}\le0.05$ for large $k$. We need no global approximation in trace distance.
+
+For a single pair with error $e_i$, dephasing in the Bell basis by bilateral Pauli twirling can only increase the conditional entropy $S(z_i\mid q_i)$, by concavity and local unitary invariance. The resulting marginal on $q_i$ is maximally mixed. Thus the chain rule, strong subadditivity and concavity of binary entropy give
+\[
+ S(Z\mid Q)_\tau
+ \le\sum_i S(z_i\mid q_i)_\tau
+ \le N[h_2(0.05)+0.05\log3-\log2]<-0.43N.
+\]
+In the second bound $h_2(x)+x\log3$ is increasing up to $3/4$ and is evaluated at the mean error. The pairs themselves may be correlated.
+
+\step{Returning to the physical region.}Write $A_g$ for the spins of this group inside $A$. A decoding gate touching a subsystem $D\subset A_g$ and the exterior, disjoint from $Z$, leaves $S(Z\mid A_g\setminus D)$ unchanged. Its difference from $S(Z\mid A_g)$ is a conditional mutual information between zero and $2\log\dim D$. The gate therefore costs at most $2\log\dim D$. Local isometries preserve conditional entropy before discarding any outputs. Discarding all conditioning outputs except $Q$ can only increase it. Hence
+\[
+ -S(Z\mid A_g)_\rho\ge -S(Z\mid Q)_\tau-k^{O(1)}\ge0.4N .
+\]
+Here $N$ grows faster than the fixed polynomial cost for the choices below. The Devetak--Winter hashing inequality [4] applies directly to $\rho_{ZA_g}$. Only the two ends participate. The change of coordinates was used to bound an entropy and is absent from the protocol.
+
+\newpage
+\section{Choice of scales and the lower bound}\label{sec:finish}
+Choose $k$ to be the least power of two above or equal to $\log(2+t)$, and $N$ the largest power of two not exceeding $\sqrt t\,k^{-5P}$. Then $N\ge k^{12P}$ for all sufficiently large $t$. The height $h=\log_2(N/k^8)$ is a positive integer. These choices satisfy \eqref{eq:parameters}. The constant $P$ is chosen after the polynomial implementation costs are fixed.
+
+The square is at the bottom left corner of the box. All leads extend vertically upwards, so their output spins lie in $C_r$ for every $r\le2n-2$. The rest of $C_r$ can be discarded. For example $c_0=10^{-6}/J_0$ suffices for large $b$. Use hashing in the direction from the distant spins to the square in each group. There are $N$ groups using distinct spins at every crossing. Thus
+\[
+ E_D^{\,C_r\to A}\ \ge\ 0.4 N^2
+ \ \gtrsim\ \frac{t}{\log^{10P}(2+t)}
+ \ \gtrsim\ \frac{a\sqrt b}{\log^{10P}(2+b)} .
+\]
+The protocol can be run separately on each group, so no additivity conjecture for $E_D$ is used. This proves the proposed theorem subject to Proposition~\ref{prop:simulation}.
+
+\heading{What this establishes}
+For the ratio $E_D/a$ the lower bound has power $1/2$ in $b$. In particular, a bound $E_D\le K a\, b^\alpha e^{-c r/b}$ with fixed $\alpha<1/2$ would fail, even if its right side were multiplied by a fixed power of $\log(2+b)$. The same conclusion applies to $E_F$ and $E_N$. Parallel copies of the entire box can increase the boundary size and the achievable rate by the same factor, with all couplings between copies set to zero.
+
+The construction is inhomogeneous and depends on $b$. It shows a large rate at a fixed fraction of the thermal length. A proposed lower bound proportional to $\exp(-C r/b)$ for arbitrarily large $r/b$ requires another mechanism. A small nonzero correlation or a violation of a separability witness does not supply a positive distillation rate.
+
+\step{Changing the fixed range.}For any prescribed constant $L$, one can realize the same rate through $r\le Lb$ if the allowed range may depend on $L$. Embed the lattice with integer spacing $m> L/c_0$, keep the original interactions on the embedded sites and fill the other locations with independent spins. Take the filled square enclosing the original $A$. All target endpoints remain at vertical distance at least $m(2n-2)$ and the boundary size changes by a constant factor. This rescaling does not give an unbounded ratio $r/b$ for any single fixed range.
+
+\heading{Sources and scope}
+{\small
+[1] \emph{Optimal Scaling of Thermal Area Laws and Global Markov Property for Quantum Gibbs States}, supplied research draft, Theorem 2 and Corollary 1. Only the upper-bound comparison uses this input.\par
+[2] \emph{Thermal area laws with excess free energy}, local research manuscript, Sections on exchange Hamiltonians, local implementation and free energy. The implementation below adapts those arguments and portions of their source to a single register size and the modified XX coupling.\par
+[3] \emph{Thermal entanglement after discarding a buffer}, local research note, Section 2. See also L. Campos Venuti et al., \href{https://arxiv.org/abs/0708.0587}{Long-distance entanglement and quantum teleportation in XX spin chains}.\par
+[4] I. Devetak and A. Winter, \href{https://arxiv.org/abs/quant-ph/0306078}{Distillation of secret key and entanglement from quantum states}.\par}
+\newpage
+\fontsize{10.4}{12.8}\selectfont
+\setlength{\parskip}{3.2pt}
+
+\section{An exchange Hamiltonian}\label{sec:exchange}
+We analyze one copy of the register system. Take powers of two $k,N$, with $k$ large and $N=k^8 2^h$, $h\ge1$. The sizes will satisfy
+\begin{equation}\label{eq:parameters}
+ N\ge k^{12P},\qquad N^2 k^{10P}\le t<4N^2 k^{10P},\qquad
+                 \log(2+t)\le k .
+\end{equation}
+Here $P$ is a sufficiently large absolute integer. All polynomial costs in $k$ below have fixed exponents independent of $P$. We choose $P$ after these costs are specified. Section~\ref{sec:finish} specifies the rounding for each $b$.
+
+\paragraph{Registers and allowed addresses.}
+Each of $N$ registers holds an address in $\{1,\ldots,N\}$ and a qubit. They are arranged as follows.
+\begin{itemize}
+\item Take a full binary tree of height $h$. The root allows the whole address interval. At each branch split the interval into two equal halves, one for each child. Thus a vertex $v$ at depth $j$ has domain $D_v$ of size $s_j=N/2^j$. Each internal vertex holds $m=k^6$ registers. Each leaf holds one register with $k^8$ possible addresses.
+\item Attach a path to the root. Its position $p$ next to the root holds one register. The rest of the path, called the core, consists of $M$ single registers, where
+\[
+                   N-M=1+m(2^h-1)+2^h\le 2N/k^2.
+\]
+All path registers allow every address.
+\end{itemize}
+An address specifies the chain to which its qubit will couple. Write $x_u$ for the address at a register position $u$, using $D_u$ also for its vertex's domain. For positions $u,v$ at neighboring vertices directed from the core toward the leaves, define the exchange cost
+\[
+   T_{uv}=\id_{\{x_u\in D_v\}}(\id+S_{uv})+\id_{\{x_u=x_v\}} .
+\]
+Here $S_{uv}$ swaps the complete registers on the indicated invariant domain. A forbidden exchange costs zero. At each internal tree vertex $v$ use the additional diagonal penalty
+\begin{equation}\label{eq:balance}
+      \Pi_v=\id_{\{|n_v-m/2|>m/k^2\}},\qquad
+ n_v=\#\{\text{registers at $v$ with address in the left child's half}\}.
+\end{equation}
+
+On each edge sum $T_{uv}$ over all pairs of positions across that edge. If the edge enters an internal tree vertex, include its penalty \eqref{eq:balance} too. Weight these edge costs by one within the core, by $w_0$ on the edge to $p$, and by $w_j$ on the edge entering depth $j$, where
+\begin{equation}\label{eq:weights}
+                 w_j=\frac{k^{-9P}}{N\,2^j}.
+\end{equation}
+Write $L$ for the resulting positive Hamiltonian.
+
+\paragraph{Interaction with the leads.}
+Take $N$ disjoint leads as in Section~\ref{sec:lead}. In this section and the rest of the proof $W$ denotes $W_t=\lambda_t(X\otimes X+Y\otimes Y)/2$, so $\norm W\le10^4$. This constant is absorbed in all estimates. At position $u$ use
+\[
+       F_u=\sum_{i\in D_u}\id_{\{x_u=i\}} W_{u,i},
+\]
+where $W_{u,i}$ acts on the qubit at $u$ and input $i$. Couple only the leaves to the leads. The interaction in units of temperature is
+\begin{equation}\label{eq:V}
+                          V=k^8\sum_{v\ {\rm leaf}} F_v .
+\end{equation}
+To decode, sort the core qubits by address. Send the first occurrence of $i$ to output $q_i$. Fill missing outputs in order with the remaining qubits, ordered by address and then position, followed by $N-M$ fresh zero qubits. The addresses are retained. This is an isometry acting only on the core. Put $V_*=\sum_{i=1}^N W_{q_i,i}$.
+
+\subsection{The trial state}
+Given any state of $N$ qubits $q_i$ and the leads, distribute the qubits by the isometry
+\[
+   \psi\ \longmapsto\
+   \frac1{\sqrt{|\mathcal X|}}\sum_{x\in\mathcal X}
+                \operatorname{sgn}(x)\,|x\rangle\otimes U_x\psi .
+\]
+Here $\mathcal X$ is the set of allowed bijections from registers to addresses, with any fixed ordering of positions, and $U_x$ sends qubit $i$ to the position bearing $i$. A bijection exists by filling the tree from the leaves up, since a subtree with domain size $s$ uses at most $2s/k^2$ registers. Every allowed exchange reverses the sign and follows the qubits, so all $T_{uv}$ have zero expectation. The $k^8$ addresses in each leaf domain are equally likely by relabeling, and hence
+\begin{equation}\label{eq:trial}
+                \langle V\rangle=\langle V_*\rangle_{\rm input}.
+\end{equation}
+
+At a vertex $v$, condition on all the strict descendants. The same number of addresses has been used in each half. The $m$ addresses of $v$ are a uniform sample without replacement from what is left in $D_v$, since all remaining permutations within this set preserve the constraints. Thus
+\begin{equation}\label{eq:trialcost}
+  \langle\Pi_v\rangle\le 2e^{-2k^2},\qquad
+  t\langle L\rangle\le 2t e^{-2k^2}\sum_{j<h}2^j w_j\le Nk^{-20}.
+\end{equation}
+Indeed for $u\ge0$, expanding the product over the draws gives $\E(1+u)^{n_v}\le(1+u/2)^m$, since any $l$ specified draws fall in the left half with probability at most $2^{-l}$. Taking $1+u=e^\lambda$ and using $\cosh(\lambda/2)\le e^{\lambda^2/8}$ proves the tail bound by optimizing in $\lambda$ and interchanging halves. The last estimate uses $h=O(k)$ and $P$ fixed.
+
+\begin{lemma}[Averaging over the addresses]\label{lem:average}
+For any state of the registers and leads, possibly correlated with an exterior system, put $E=\langle L\rangle$ and $U=N^2 k^{9P} E$. In the decoded state let $S_{\rm addr}$ be the entropy of the core addresses. Then
+\begin{align}
+ S_{\rm addr}&\le C(1+N/k^2+U)\log(2N), \label{eq:adr}\\
+ \big|\langle V\rangle-\langle V_*\rangle\big|
+ &\le C\left(N/k+k\big(U+\sqrt{NU}\big)\right). \label{eq:av}
+\end{align}
+\end{lemma}
+
+\subsection{The order of the core}\label{sec:young}
+The sorting rule preserves the order of occurrences of each address under adjacent swaps of distinct addresses. After sorting, an exchange of adjacent distinct addresses in the core acts on addresses alone. On equal addresses the extra penalty in $T_{uv}$ controls $\id+S^{\rm addr}_{uv}$, since this last operator is two there. Thus on the sorted state
+\[
+    \sum_{i<M}\langle\id+S^{\rm addr}_{i,i+1}\rangle\le 2E.
+\]
+In this subsection swaps act only on addresses. Put
+\[
+         Y=M^{-1}\sum_{u<v\le M}(\id+S_{uv}).
+\]
+Each $-S_{uv}$ is a product of at most $2M$ negated adjacent swaps, each used at most twice. Telescoping $\id$ minus the product and using Cauchy--Schwarz and $(\id+S)^2=2(\id+S)$ gives $\langle Y\rangle\le C M^2 E$.
+
+Let $\mathcal A_l$ be the span of tensors alternating on some $M-l$ slots. Define $D$ to be $l$ on $\mathcal A_l\ominus \mathcal A_{l-1}$, starting with $\mathcal A_{-1}=0$. Here the simultaneous relabeling acts on the address Hilbert space. We claim $D\preceq 4Y$. These operators commute since the spaces $\mathcal A_l$ are invariant under permutations. Any nonzero joint eigenspace, with eigenvalues $l,\alpha$, is also invariant under the simultaneous action of $U(N)$ and hence under $E_{ij}=\sum_u |i\rangle\langle j|_u$ by differentiation and taking linear combinations. In it choose a vector with lexicographically largest occupation numbers $n_i$, the joint eigenvalues of $E_{ii}$. They are nonincreasing by relabeling, and $E_{ij}$ kills the vector for $i<j$. If $m_0$ addresses occur, then
+\[
+  2M\alpha=M^2+\sum_i(n_i^2-2i n_i)\ \ge\ M(M-m_0).
+\]
+Indeed $\sum_{ij}E_{ij}E_{ji}=NM\id+2\sum_{u<v}S_{uv}$ and $[E_{ij},E_{ji}]=E_{ii}-E_{jj}$ give the identity. The inequality uses $2\sum i n_i\le(m_0+1)M$ by pairing opposite indices and $\sum n_i^2\ge M$. At most $2(M-m_0)$ slots contain repeated addresses. For two addresses occurring once, the raising equation $E_{ij}v=0$ says the two amplitudes obtained by interchanging them add to zero. Fixing the slots and values of all repetitions leaves an alternating tensor. Since the vector is orthogonal to $\mathcal A_{l-1}$, this gives $l\le2(M-m_0)\le4\alpha$.
+
+Write $d(x)=M-|\{x_u:u\le M\}|$. Every basis word in the support of $\mathcal A_l$ has $d(x)\le l$ and the projectors preserve occupation numbers. Consequently
+\begin{equation}\label{eq:d}
+              \E d(x)\le\langle D\rangle\le C M^2 E .
+\end{equation}
+Pinching in the eigenspaces of $D$ increases entropy, and
+$\dim \mathcal A_l\le\binom Ml\binom N{M-l}N^l\le N^{N-M+3l}$. The entropy of the eigenvalue is at most $\log(M+1)$. Since $N-M\le 2N/k^2$, this proves \eqref{eq:adr}.
+
+
+
+\subsection{From the core to the leaves}
+Purify the original state to $\psi$. For two positions with nested domains let $P_{uv}=\id_{\{x_u\in D_v\}}$. The swap on this domain conjugates $F_u$ to $F_v$. Therefore
+\begin{equation}\label{eq:one-swap}
+   \big|\langle P_{uv}(F_v-F_u)\rangle\big|
+      \le 2\norm W\|(\id+S_{uv})P_{uv}\psi\|.
+\end{equation}
+Indeed compare the expectations in $P_{uv}\psi$ and $-S_{uv}P_{uv}\psi$. For adjacent positions the squared norm on the right is at most $2\langle T_{uv}\rangle$.
+
+Write $m_j=m$ for $j<h$, $m_h=1$, and define
+\[
+         Y_j=\frac{s_j}{m_j}\sum_{u\ {\rm at\ depth}\ j}F_u .
+\]
+In particular $Y_h=V$. First compare the core to the root. For any core position $u$ and root position $v$, telescope the negated swaps along the path between them and back, exchanging just the endpoints. Weighted Cauchy--Schwarz gives
+\[
+      \|(\id+S_{uv})\psi\|^2
+               \le C(M+2/w_0)E\le C U/N,
+\]
+since each edge occurs at most twice. Here the core-to-$p$ edge and the edge from $p$ to the root both have weight $w_0$ in $L$. Average \eqref{eq:one-swap} over the $m$ root positions and sum over $u$. Replacing the resulting factor $M/m$ by $N/m$ costs at most $\norm W(N-M)$. In $\sum_{u\ {\rm in\ core}} F_u$, the first occurrences agree exactly with the decoded terms in $V_*$. There are $d(x)$ remaining occurrences and $N-M+d(x)$ missing outputs. Thus \eqref{eq:d} gives
+\begin{equation}\label{eq:root}
+     |\langle Y_0\rangle-\langle V_*\rangle|
+                   \lesssim N/k^2+U+\sqrt{NU}.
+\end{equation}
+
+For consecutive levels $j,j+1$ put $m'=m_{j+1}$ and sum over all register pairs across edges between them. Consider
+\[
+        Z_j=\frac{s_j}{m m'}\sum_{u,v} P_{uv}(F_v-F_u).
+\]
+Each parent address belongs to exactly one child interval, so the sum of the $-F_u$ terms is $-Y_j$. Each $F_v$ in the other sum occurs as many times as the parent has addresses in that child's half. Replacing this count by $m/2$ gives exactly $Y_{j+1}$. By \eqref{eq:balance}, the error per parent is bounded in absolute value by $2\norm W s_j(k^{-2}\id+\Pi_{\rm parent})$ in operator order. Hence
+\[
+ \big|\langle Y_{j+1}-Y_j-Z_j\rangle\big|
+        \le 2\norm W(N/k^2+s_j E/w_j)=2\norm W(N/k^2+U).
+\]
+This is the reason for the local balance test. No independence of neighboring registers is needed. Finally \eqref{eq:one-swap} and Cauchy--Schwarz give
+\[
+   |\langle Z_j\rangle|
+      \lesssim\frac{s_j}{m m'}\sqrt{2^{j+1}m m'\, E/w_{j+1}}
+      \lesssim\sqrt{NU}.
+\]
+Sum over $h=O(k)$ levels and use \eqref{eq:root}. This proves \eqref{eq:av} and Lemma~\ref{lem:average}.
+
+
+\section{Implementing the exchanges}\label{sec:clocks}
+We next construct a positive Hamiltonian $K$ on spins of fixed dimension. Initially we allow specified pairs of sites to interact across a long distance. Section~\ref{sec:bridge} replaces every such interaction by a path of ordinary spins.
+
+\paragraph{Data.}
+Store each nonleaf address by its free binary digits, since the fixed prefix is known at its vertex. A leaf uses $k^8$ two-bit slots. The word $00$ is empty, $10,11$ carry a qubit and $01$ is invalid. A valid leaf has one occupied slot, whose index specifies the address, and all other slots empty. Implement $V$ by the following physical operator $V_{\rm phys}$. Couple each occupied slot to its own input by $k^8 W$, with the operator zero on an empty or invalid slot. This is local and agrees with $V$ on valid leaves. Its norm is at most $10^4Nk^8$ on the whole space. It enters the Hamiltonian divided by $t$.
+
+\paragraph{An edge test.}
+Use a separate circuit for each edge $e$. Denote its unweighted sum of exchange costs and the possible balance penalty by $L_e$. There are at most $m^2+1$ summands. On valid inputs the probability of rejection is between $L_e/(6(m^2+1))$ and $L_e$ as quadratic forms. On invalid leaf inputs it is one.
+
+To achieve this, choose a summand uniformly in coherent superposition, padding the list to a power of two with zeros and retaining the choice. For a balance test reject exactly on $\Pi_v$. For $T_{uv}$ reject equal addresses, accept forbidden exchanges, and otherwise test for the $+1$ eigenspace of the swap. This last test prepares a control in $|+\rangle$, swaps conditionally and rejects on seeing $|+\rangle$ again. Its probability is $(\id+S_{uv})/2$ on that branch. On equal addresses $\id\preceq T_{uv}\preceq3\id$, as required. The branch predicates for the swap are invariant under the permitted swap.
+
+These operations have polynomial circuit size in $k+\log N$. Use bit comparisons, binary addition and, at a leaf, a count and index of occupied slots. Boolean gates can be computed reversibly into clean bits with NOT, controlled NOT and Toffoli gates. Erase temporary values by reversing each calculation after copying its result. A valid leaf can be converted to a binary register by computing the index, swapping the occupied qubit into a blank qubit and clearing the known occupation pattern controlled by the index. All data used by the swap test can thus be made available with no temporary copies distinguishing the two orders. Store a single output bit for rejection, including a preliminary check on leaf validity. On each tree edge bring the parent's data to the child side once by transferring its qubits and perform the test there.
+
+\paragraph{A clock for a circuit.}
+For each edge $e$ use a string of bits with legal words $1^s0^{l_e-s}$, $0\le s\le l_e$, and forbid $01$. The first two designated steps acquire locks at the two endpoints by turning on the corresponding clock bits. These steps precede all nonidentity gates. Forbid two locks at one vertex by unit penalties. At a lock step require the other locks at the vertex to be off. Thus an advancing clock can wait for a register while occupying its first lock. Local identity steps can be inserted at will.
+
+Let $a_e$ be one on the core and its edge to $p$ (the latter is stronger here than in $L$ and has zero cost in the trial), and $w_j$ on an edge entering depth $j$ of the tree. Multiply all terms of this clock except the unit lock penalties by $a_e$. Give the idle state weight $\pi_0=1$ and all other states weight $\pi_s=\eta$, a small inverse power of $k$ fixed below. At step $s$ with gate $U_s$ use the positive term with quadratic form
+\begin{equation}\label{eq:clock}
+         \min(\pi_{s-1},\pi_s)
+         \left\|\frac{\psi_s}{\sqrt{\pi_s}}-
+                        U_s\frac{\psi_{s-1}}{\sqrt{\pi_{s-1}}}\right\|^2 .
+\end{equation}
+It flips just bit $s$, conditioned on bit $s-1$ being one and bit $s+1$ zero, with fixed boundary bits and the lock condition above. Its norm is at most two. Penalize a nonzero work bit while the clock bit of its first use is zero. At the last clock bit test for rejection. Each penalty is a projection before multiplication by $a_e$. Call the sum of all these terms, including the syntax and lock penalties, $K$.
+
+\paragraph{Layout inside a cell.}
+We describe the spatial implementation to specify which interactions will later be replaced. A vertex fits in a square cell of side $L_{\rm cell}=k^{c_1}$ for a fixed integer $c_1$. A constant number of circuits visit it. Use fresh slots for the successive occurrences of a qubit in a circuit. Between occurrences, move it along a path by swaps with clean work bits. The circuit clock follows the swaps and can walk between successive tasks by identity steps. Thus each elementary location, including every data location, is visited a bounded number of times, and each gate location can be accommodated on one site. In particular a data qubit can be moved to private work space on the first visit after both locks have been acquired. The last test bit is placed at the output.
+
+For an explicit planar layout with separate spins at crossings, put the bounded-size groups for gates, locks, slots and path ends at distinct points of a row. There are polynomially many in $k$, each with bounded incidence. Give each connection on that row a different height. Go vertically from its first point to this height, across horizontally and down to its last point. At each site there is at most one horizontal path and only a bounded number of vertical paths. A route carrying a qubit carries the clock steps for its swaps on the same track. Other clock routes use identity steps. Paths between consecutive core cells can use straight vertical tracks through the common side with distinct columns for different connections, reaching them by the row construction at both ends. There are polynomially many steps and work bits, including after routing, with absolute exponents. At a leaf reserve one vertical track per slot for its lead.
+
+On a tree edge a clock or qubit can also pass between the two cells by a single \emph{temporary} adjacency of two path ends. The number of passages per edge is polynomial in $k$, including returns of the clock. The clock and data move together on a transfer. Reserve distinct locations for the ends of different passages. Insert ordinary local steps on both sides so that each passage is separated from the others and from all locks, original data, lead inputs and final tests by at least ten steps. For a data transfer these steps can be swaps into fresh slots. The terms crossing any one temporary adjacency are supported on a pair of sites, using separate spins for different pairs. Every term meeting the designated clock and work spins in this pair has norm $O(w_j)$ and belongs to that circuit. The total interaction strength at any spin is bounded independently of $k,N,t$. Enlarging a cell by a polynomial factor in $k$ for these reservations is included in $L_{\rm cell}$.
+
+\paragraph{Nearest neighbors.}
+At each visit to a site reserve at least three consecutive clock bits there, adding identity steps. All gates internal to that site, including lock operations, can use bits with both neighbors on the same site. For a move from site $x$ to the next site $y$, use the last bit at $x$ for the data swap, with predecessor at $x$ and successor at $y$. The first bit at $y$ is an identity step. Thus the swap, its clock conditions and the initialization check for the new slot all use at most $x,y$. Place all locks of a vertex together. The number of visits at a site is bounded by the track count above, so this prescription uses a fixed local dimension. The same rule puts the two ends of a temporary adjacency at single sites, ready for the replacement below.
+
+\subsection{Decoding and energy}
+For each clock configuration undo the prefixes of the circuits that have started their computation. For each circuit separately, do this only when its own clock word is valid, both locks are held and neither conflicts with another lock. Its only external control bits are the lock bits at its two vertices. The selected circuits act on disjoint data. This gives a controlled unitary on the whole space. In the decoded basis separate the invalid part of a leaf by an isometry, replacing an invalid register by a fixed allowed value and keeping its former state and an error flag in an auxiliary system. On valid inputs the auxiliary system is in a fixed pure state. We refer to these auxiliaries, the clocks and the work bits as $F$.
+
+\begin{lemma}\label{lem:clock}
+Fix any sufficiently large integer $D_0$. The weight $\eta$ can be chosen so that, for an absolute $c_2$ independent of $P$, the following estimates hold for every state. Write $E_K=\langle K\rangle$ before decoding. Then
+\begin{align}
+       \langle L\rangle_{\rm dec}&\le k^{c_2} E_K ,\label{eq:ccomparison}\\
+       B_0&\le N k^{-D_0}+ k^{c_2} E_K/w_h . \label{eq:cbad}
+\end{align}
+Here $B_0$ is the sum of the probabilities that a circuit's clock and work bits are not jointly idle and clean after decoding, plus the sum of the invalid-leaf probabilities. In particular
+\begin{equation}\label{eq:cV}
+      |\langle V_{\rm phys}\rangle-\langle V\rangle_{\rm dec}|
+                       \le C k^{16} B_0 .
+\end{equation}
+The signed trial in \eqref{eq:trial} lifts isometrically, with decoded registers unchanged, to a state with $\langle K\rangle\le\langle L\rangle_{\rm trial}$.
+\end{lemma}
+
+\begin{proof}
+First assume the clocks are legal and compatible. In the decoded basis the moves along a clock act as identity transports. For the trial, sum the decoded state tensored with clean work bits over all such clock configurations with amplitudes proportional to $\prod_e\sqrt{\pi_{s_e}}$. Undo the decoding. Every term of \eqref{eq:clock} vanishes. At a completed circuit rejection can only come from a balance test, and its expectation is at most $\langle L_e\rangle_{\rm trial}$. For these tests $a_e$ equals the weight in $L$. A work bit that has not yet been visited is still zero.
+
+Here is the comparison for an arbitrary state. Purify it, keeping all clock words as separate amplitude indices. For a given $e$, require that $e$ and the edges sharing an endpoint with it have legal words and no lock conflicts involving them. The probability of exceptions is bounded by the relevant syntax and lock penalties divided by the smallest $a_f$ in this group. On all other configurations, retreat the clocks of the group to idle, then advance the clock of $e$ alone to its last step. Retreat only releases locks. The decoded amplitudes along this path are compared by \eqref{eq:clock}. No other circuit changes its decoded action, since a released lock had no conflict and a newly acquired one is free.
+
+Here are the details of the path bound. For a fixed exterior clock word, divide each decoded amplitude by the product of $\sqrt{\pi_s}$ over clocks in the group. Denote the resulting vectors along the path by $v_x$, with $x=0$ when the group is idle and $x=y$ at the end of the path. Write $a_{\min}$ for the smallest $a_f$ in the group, which contains at most five circuits. By \eqref{eq:clock} the cost of a step $z\to z'$ is at least
+\[
+             a_{\min}\eta^5\|v_{z'}-v_z\|^2 .
+\]
+Let $Q_e$ project onto clean work for $e$, and let $R_e$ be its final rejection projection conjugated back by its circuit. Denote the compression of $R_e$ to clean work by $M_e$, extended by identity on that work. For a start $x$,
+\[
+ \begin{aligned}
+  \|M_e^{1/2}v_x\|
+     &\le \|v_x-v_0\|+\|(\id-Q_e)v_0\|+\|R_e Q_e v_0\|\\
+     &\le \|v_x-v_0\|+2\|(\id-Q_e)v_0\|+\|v_0-v_y\|+\|R_e v_y\| .
+ \end{aligned}
+\]
+At $0$ work penalties control the second term, and at $y$ the final penalty controls the last term, in squared norm with the same multiplier $a_{\min}\eta^5$. Cauchy--Schwarz along the path bounds the two differences. The length and the number of possible starts $\prod_f(l_f+1)$ are polynomial in $k$. The amplitude before division has no larger norm under $M_e^{1/2}$. Thus summing over starts and exterior words gives a polynomial times the local costs divided by $a_{\min}$, also allowing for the exceptional clock configurations.
+
+The operator $M_e$ controls $L_e$ on valid inputs up to a polynomial by the edge test. Its block on invalid inputs is identity, with no off-diagonal block since $0\preceq M_e\preceq\id$. This controls both the invalid probability and the polynomially bounded cost on the replacement value. Finally $a_{\min}$ is at least a constant times the weight of $e$ in $L$. The extra position $p$ keeps the weak tree edges out of the groups for core edges. Summing counts each cost only a bounded number of times. This gives \eqref{eq:ccomparison} and bounds the sum of invalid probabilities by $k^{O(1)} E_K/w_h$.
+
+For the clock estimate, return just one clock to idle. For each fixed exterior and $s>0$ the squared norm of its amplitude is at most twice $\eta$ times the squared idle norm plus a polynomial times the propagation costs divided by $a_e$, by the same path argument. Syntax errors and lock conflicts are charged as before. At idle work errors are charged directly. Choose $\eta$ so $2\max_e l_e\,\eta\le k^{-D_0}$, and sum. This gives \eqref{eq:cbad}. Finally, the physical interaction at a leaf agrees with the decoded one when its clock is idle and the leaf valid. Both are diagonal in the clock configuration, and on the idle sector the physical interaction preserves validity. Their norms are at most $10^4k^{16}$ per leaf. This proves \eqref{eq:cV}.
+\end{proof}
+
+
+\section{Replacing a long interaction by local spins}\label{sec:bridge}
+The interaction across a temporary adjacency has the form $wT$, with $T$ Hermitian of bounded norm on two end systems of bounded dimension. We will use a constant number of parallel paths of even length $l$ between the ends. The following estimate keeps the error \emph{per passage} small even though there are many passages.
+
+\begin{lemma}\label{lem:bridge}
+Let $D$ be the sum of the open uniform chains with hopping $1/2$ on the paths, each shifted to ground energy zero. Such a scalar shift can be spread uniformly over the sites. Let $\epsilon\le1/8$ satisfy
+\[
+                   \epsilon\ge C\sqrt{wl\log(2l)} .
+\]
+There is a local replacement $H_{\rm link}$ for $wT$, using the paths, such that the difference $R=H_{\rm link}-wT$ obeys
+\begin{equation}\label{eq:R}
+ R\succeq\epsilon D-C\epsilon w\log(2l)\id .
+\end{equation}
+There is an isometry $J$ from the two ends to the ends and paths such that
+\begin{equation}\label{eq:J}
+     J^\dagger R J\preceq C\epsilon w\log(2l)\id,\qquad
+     \norm{J^\dagger OJ-O}\le C\epsilon^2\norm O
+\end{equation}
+for any operator $O$ on the ends and any additional systems, with identity action on the paths. Finally
+\begin{equation}\label{eq:ZD}
+              \log\Tr e^{-uD}\le C e^{-cu/l}\qquad(u\ge l).
+\end{equation}
+All constants may depend on the fixed bounds on the end systems.
+\end{lemma}
+
+\begin{proof}
+For one path let $h$ be the uniform hopping matrix. All the following mode statements follow from the spin operators of Section~\ref{sec:lead}. Its eigenvectors and eigenvalues are
+\[
+    v_m(j)=\sqrt{\frac{2}{l+1}}\sin\frac{\pi mj}{l+1},
+      \qquad \xi_m=\cos\frac{\pi m}{l+1},\qquad 1\le m\le l .
+\]
+Fill the negative modes to obtain the unique ground vector $\Omega$. The excitation energies are sums of the $|\xi_m|$, whose $j$-th smallest value is at least $cj/l$. This proves \eqref{eq:ZD} by multiplying $1+e^{-u|\xi_m|}$ over modes. Let $D^{-1}$ denote the inverse off the ground space and zero on it.
+
+There are two useful facts about the Pauli $X$'s at the ends. Their ground means vanish, and
+\begin{equation}\label{eq:green}
+ \langle X_i D^{-1}X_i\rangle_\Omega\le C\log(2l),\qquad
+       |\langle X_1D^{-1}X_l\rangle_\Omega|=2 .
+\end{equation}
+Indeed $X_1=c_1+c_1^\dagger$ and $X_l=(c_l^\dagger-c_l)\prod_j Z_j$. On the ground vector the parity factor is a sign. The diagonal sum is $\sum_m |v_m(i)|^2/|\xi_m|$. In the cross sum the hole terms have opposite sign to the particle terms. Up to the parity sign this gives $\sum_m v_m(1)v_m(l)/\xi_m=(h^{-1})_{1l}$, of modulus two by the tridiagonal recursion.
+
+For any contraction $A$ on the end systems and any vector $\psi$,
+\begin{equation}\label{eq:form}
+    |\langle\psi,A X_i\psi\rangle|
+       \le C\sqrt{\log(2l)}\,\|\psi\|\langle\psi,D\psi\rangle^{1/2}
+                   \qquad(i=1,l).
+\end{equation}
+To see this let $a_m$ annihilate an excitation, taking a creation operator for a filled mode. Then $\sum_m|\xi_m|\|a_m\psi\|^2=\langle D\rangle_\psi$. Apply Cauchy--Schwarz to the annihilation part of $X_i$ with the diagonal sum in \eqref{eq:green}. Move the creation part to the other side of the inner product. Parity preserves $D$.
+
+Expand $T$ as a bounded sum of products of Hermitian end operators, one product per path. Write $P_0$ for the joint ground projection, identified with the ends, and $Q_0=\id-P_0$. On each path use $A X_1+B X_l$, with $A,B$ at their respective ends. By \eqref{eq:green} we can choose the coefficient and sign of each product so that for the sum $V_0$ of these couplings,
+\[
+      K_0=P_0 V_0 D^{-1} V_0 P_0=K_{\rm left}+K_{\rm right}-T .
+\]
+Indeed the cross coefficient is $\pm4$ and different paths give no cross term. The two diagonal terms are multiples of the separate squares, summed over the paths, hence local to the ends. Here $K_0$ is viewed as an operator on the ends and is positive with norm $O(\log(2l))$. Take
+\[
+ H_{\rm link}=D+\sqrt w\,V_0+w(K_{\rm left}+K_{\rm right}),
+ \qquad R=D+\sqrt w\,V_0+wK_0 .
+\]
+Each of the left and right controls acts on a different end of its path. In the second expression $K_0$ is extended by identity on the paths.
+
+On $Q_0$ the gap is at least $c/l$, so \eqref{eq:form} gives
+$-\epsilon D\preceq Q_0\sqrt w V_0 Q_0\preceq\epsilon D$. To prove \eqref{eq:R}, reserve $\epsilon D$ and complete the square against $(1-2\epsilon)D$ on $Q_0$. The subtraction on $P_0$ is $wK_0/(1-2\epsilon)$, whereas the available diagonal term there is $wK_0$. This proves \eqref{eq:R}.
+
+For the reverse estimate, identify $P_0$ with the isometry appending $\Omega$ on all paths. Put $Y=\sqrt w D^{-1}V_0P_0$ and
+\[
+                J=(P_0-Y)(\id+Y^\dagger Y)^{-1/2}.
+\]
+We have $\norm Y^2\le Clw\norm{K_0}\lesssim\epsilon^2$. In compressing $R$ by $P_0-Y$ the terms of order $w$ cancel exactly, leaving $Y^\dagger(\sqrt w V_0+wK_0)Y$. This is bounded above by $\epsilon Y^\dagger D Y+w\norm{K_0}\norm Y^2\id$, which proves the first estimate of \eqref{eq:J}. The second follows since $P_0^\dagger O Y=0$.
+\end{proof}
+\subsection{Fitting the paths in two dimensions}\label{sec:layout}
+
+Use $N$ copies with the same parameters. Each has its own spin factors, including at crossings. Put $A$ in the bottom left corner of an open rectangular box, with side $\lceil\sqrt t\rceil$. Put all cores and positions $p$ in $N$ adjacent vertical columns of cells, ending at the top of $A$. This fits because $NL_{\rm cell}\le\sqrt t\,k^{c_1-5P}$. Thus $|\partial A|=2\lceil\sqrt t\rceil$.
+
+Place the roots above the columns. In the row at depth $j$ use $2^j$ groups of $N$ cells, one group per address interval, keeping the copy order in each group. Run all leads vertically upwards on distinct columns from the last row. The second site of each XX chain is its first physical lead spin. The remaining $2n-2$ bonds of that lead go straight up, so the last spin is at distance at least $2n-2$ from $A$.
+
+Between two successive rows reserve a different horizontal height for each passage across all copies. Go vertically up from the source to this height, across horizontally and up to the target. Use separate vertical tracks for the passage ends in each cell, reached by the row construction of Section~\ref{sec:clocks}. Each site carries only boundedly many spins since crossing tracks use different spins. At each end of a path the first coupling acts at the port and the next lattice site. The links from $p$ to the roots use the same prescription with $j=0$. We can place their initial ports on the upper edge of $A$ with the first path spins just outside, by routing within those cells downwards. In particular all replacement paths lie outside $A$.
+
+The entire width at depth $j$ and the number of horizontal heights needed to enter that row are each bounded by $k^{O(1)} N2^j\le C\sqrt t\,2^j$ for $P$ large. This also covers the cell heights and the space for the vertical tracks. A constant number of parallel paths for a passage can use the same route on separate spins. An extra spin at one site permits adjusting parity. Thus the even path lengths satisfy
+\begin{equation}\label{eq:length}
+               l_f\le C\sqrt t\,2^{j(f)}\le C' k^{5P} N2^{j(f)}
+\end{equation}
+in a copy with parameters $k,N$, where $j(f)$ is the depth entered. All interactions are now on sites or nearest-neighbor pairs, with bounded local dimension and strength. Indeed each replacement uses a fixed number of new spins per track, the end terms have norm $O(w_j\log(2l_f))$, and all other terms have bounded norm and incidence. We take dimension one in unused locations. The box is extended upwards to accommodate all leads.
+
+\subsection{Total cost of the replacements}
+We return to estimates per copy. Denote the path Hamiltonian of passage $f$ by $D_f$. Choose $\epsilon=k^{c_4-2P}$ with $c_4$ sufficiently large and independent of $P$. Equations~\eqref{eq:weights} and \eqref{eq:length} give $w_j l_f\le Ck^{-4P}$ at depth $j$, so Lemma~\ref{lem:bridge} applies. There are at most $k^{O(1)}2^j$ passages per copy at that depth. Consequently
+\begin{align}
+   t\sum_f C\epsilon w_{j(f)}\log(2l_f)
+       &\le N k^{O(1)-P}(1+h)\le N k^{-10},\label{eq:err}\\
+   \sum_f\log\Tr e^{-t\epsilon D_f/4}
+       &\le N k^{-10} .\label{eq:bath}
+\end{align}
+For the second inequality, $t\epsilon/l_f\ge k^{3P-O(1)} N/2^{j(f)}\ge k^{3P-O(1)}$ and we used \eqref{eq:ZD}. These estimates hold for $P$ sufficiently large. The physical Hamiltonian per copy is
+\begin{equation}\label{eq:Hphys}
+          H_{\rm all}=H_{\rm out}+t^{-1} V_{\rm phys}
+                                +K+\sum_f R_f .
+\end{equation}
+Although the separate differences $R_f$ include long terms, in \eqref{eq:Hphys} these cancel exactly against the corresponding terms of $K$.
+
+Let $J_{\rm all}$ be the product of the isometries in Lemma~\ref{lem:bridge}. Their end systems are disjoint. The only terms of $K$ touched at a passage of depth $j$ have total norm $O(w_j)$, and the leads and $V_{\rm phys}$ are untouched. Thus \eqref{eq:J}, applied one passage at a time, and \eqref{eq:err} give
+\begin{equation}\label{eq:upperK}
+ t J_{\rm all}^\dagger (K+\textstyle\sum_f R_f)J_{\rm all}
+                      \preceq tK+C N k^{-10}\id .
+\end{equation}
+For each term of $K$ the change from one isometry is bounded by $C\epsilon^2$ times its norm, even with all other spins present. Isometric compression is contractive, so telescoping over the passages proves the claim also for entangled inputs.
+
+
+\section{The free energy comparison}\label{sec:free}
+We prove Proposition~\ref{prop:simulation}. All the following estimates refer to one copy. For $H$ at inverse temperature $t$ write $\F_H(\mu)=t\Tr H\mu-S(\mu)$. Its excess over its minimum is the relative entropy to the Gibbs state, by substitution. Denote the minimum for $H_*$ by $F_*$. In particular
+\[
+                  \F_{H_*}(\tau)=F_*+D(\tau\Vert\omega).
+\]
+
+\paragraph{A trial for the physical Hamiltonian.}
+Start with $\omega$, distribute its first qubits by \eqref{eq:trial}, lift to the circuit clocks, and apply $J_{\rm all}$. All steps are isometries and preserve total entropy. By \eqref{eq:trialcost} and Lemma~\ref{lem:clock}, the clock state has $t\langle K\rangle\le Nk^{-20}$. Each clock is active with probability at most $l_e\eta$ by comparison to idle, with all work clean after decoding. Thus the input coupling changes by at most $C N k^{16-D_0}$ by \eqref{eq:trial} and \eqref{eq:cV}. The last step costs at most $C N k^{-10}$ by \eqref{eq:upperK}. Taking $D_0$ large, we obtain for the true Gibbs state
+\begin{equation}\label{eq:fupper}
+           \F_{H_{\rm all}}(\rho)\le F_*+C N k^{-9}.
+\end{equation}
+
+\paragraph{The entropy of the extra spins.}
+Decode $\rho$ by Lemma~\ref{lem:clock} to get $\theta$ on the registers and leads, retaining all other systems separately. Sort the core to obtain $\tau$ on $Q$ and the leads. These changes of basis and isometries preserve total entropy and leave the lead Hamiltonians untouched. Set
+\[
+       E_K=\Tr K\rho,\qquad Y=t\epsilon\sum_f\Tr D_f\rho .
+\]
+After decoding let $s$ be the sum of the following entropy bounds, keeping the core addresses separate.
+\begin{itemize}
+\item Include the joint entropy of all replacement paths. They lie outside $A$, and their state is unchanged by decoding. This entropy is at most $Y/4+C N k^{-10}$ by applying $S(\mu)\le\langle H'\rangle_\mu+\log\Tr e^{-H'}$ with $H'=(t\epsilon/4)\sum_f D_f$ and using \eqref{eq:bath}.
+\item Include the log dimensions of all $N-M\le2N/k^2$ registers outside the core. Their sum is $O((N/k^2)\log(2N))=O(N/k)$.
+\item Include the entropy of each clock together with its work bits and of each leaf auxiliary. For any circuit crossing the boundary use its full log dimension instead. There are only a bounded number of these per copy, with total log dimension $k^{O(1)}\le N/k$.
+\end{itemize}
+For the last item we bound the entropy by a local energy estimate. Each subsystem involved has log dimension at most $k^{c_5}$ for a fixed $c_5$ determined by the layout. Choose $D_0>c_5+40$ in Lemma~\ref{lem:clock}. For each ordinary subsystem apply the same entropy inequality with $H'$ equal to $k^{c_5+1}$ times the projection off its reference vector. This bounds the sum of their entropies by $k^{c_5+1} B_0+C N k^{-10}$.
+
+By \eqref{eq:weights} and \eqref{eq:parameters}, $tw_h\ge k^P N/2^h\ge k^P$. Hence \eqref{eq:cbad}, \eqref{eq:cV} and \eqref{eq:ccomparison} imply, increasing $P$ if needed,
+\begin{equation}\label{eq:errors}
+ \begin{aligned}
+   s&\le Y/4+tE_K/8+C N/k ,\\
+   \big|\langle V_{\rm phys}\rangle_\rho-\langle V\rangle_\theta\big|
+       &\le t E_K/8+C N/k ,\\
+   k^4U&\le k^{4+c_2}N^2 k^{9P} E_K\le t E_K/2 .
+ \end{aligned}
+\end{equation}
+The circuit and layout costs fix $c_1,c_5$, then the idle weight fixes $c_2$. The path estimate fixes $c_4$ independently. Finally take a fixed $P$ large enough for the layout, \eqref{eq:err}, \eqref{eq:bath} and \eqref{eq:errors}. All bounds apply for sufficiently large $k$.
+
+\paragraph{The reverse comparison.}
+Subadditivity gives $S(\rho)\le S(\tau)+S_{\rm addr}+s$. By \eqref{eq:Hphys}, \eqref{eq:R} and \eqref{eq:err},
+\[
+ \begin{aligned}
+  \F_{H_{\rm all}}(\rho)
+  &\ge \F_{H_*}(\tau)+\langle V_{\rm phys}\rangle_\rho-\langle V_*\rangle_\tau
+         +tE_K+Y-S_{\rm addr}-s-CN k^{-10}\\
+  &\ge F_*+D(\tau\Vert\omega)+s+k^4U-S_{\rm addr}
+          -\big|\langle V\rangle_\theta-\langle V_*\rangle_\tau\big|-C N/k.
+ \end{aligned}
+\]
+The last step uses \eqref{eq:errors}. This lower bound can be compared with the trial state for the same physical Hamiltonian.
+\paragraph{Absorbing the errors.}
+Comparison with \eqref{eq:fupper} yields
+\[
+ D(\tau\Vert\omega)+s+k^4U\le S_{\rm addr}
+ +\big|\langle V\rangle_\theta-\langle V_*\rangle_\tau\big|+C N/k .
+\]
+Apply Lemma~\ref{lem:average}. Since $\log(2N)\lesssim k$, the right side is at most
+\[
+ C(N/k+kU+k\sqrt{NU})\le C' N/k+\tfrac12 k^4 U .
+\]
+The inequality follows by completing the square for sufficiently large $k$. This proves the required relative entropy estimate.
+
+\paragraph{Location of the change of coordinates.}
+The analytical decoding first undoes the circuit prefixes with controls on the circuit clock and the two sets of incident locks. For each clock word the selected prefixes act on disjoint register and work data. These controlled operations can be applied one circuit at a time in any fixed order, with clock and lock bits unchanged. Only the circuits at the junction of $p$ with the root and its immediate neighbors can involve spins on both sides of the square. There are a bounded number per group and each uses only $k^{O(1)}$ two-level systems. The long paths are left untouched. The leaf isometries lie outside the square and the core sorting is entirely inside. All these actions are disjoint from the lead spins. This proves the last assertion of Proposition~\ref{prop:simulation} and completes the proof.\hfill$\square$
+\end{document}

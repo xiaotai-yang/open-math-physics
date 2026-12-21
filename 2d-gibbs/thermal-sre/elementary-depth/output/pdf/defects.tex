@@ -1,0 +1,310 @@
+\section{Allowing exceptional links}\label{sec:defect}
+We now weaken the criterion in a different direction.
+It suffices to work with a \emph{nearby} corridor density
+in multiplicative order. The tolerance can be inverse
+polynomial in $\log m$ even if one individual link has
+condition number exponential in $m$. A trace distance
+tolerance alone is not used.
+
+\begin{theorem}[Tolerance in the input density]\label{thm:robust}
+There are numerical $c,\delta>0$ such that the conclusion
+of Theorem~\ref{thm:criterion} follows under the following
+weaker hypothesis. On each corridor a positive matrix
+$\sigma_e$ admits a pure ensemble passing~\eqref{eq:weak}
+with parameter $\delta$ and satisfies
+\begin{equation}\label{eq:neargamma}
+       (1-\xi)\sigma_e\preceq\gamma_e\preceq(1+\xi)\sigma_e,
+                \qquad \xi=\frac{c}{(1+\log m)^2}.
+\end{equation}
+Overall positive scalars on $\sigma_e$ are allowed when
+forming its ensemble. If the parameter in the test on
+$\sigma_e$ is at most $m^{-\nu_0}$ for a fixed $\nu_0>0$,
+one may take $\xi$ to be a sufficiently small \emph{constant}
+depending on $\nu_0$.
+\end{theorem}
+The same assertion permits mixed resolutions of the nearby
+density with the entropy bound of Corollary~\ref{cor:mixed},
+using the pure refinement there with room in the threshold.
+For instance one may omit a set of labels if the sum of its
+subnormalized densities is at most $(\xi/2)\gamma_e$ in
+positive order. This is automatic for an omitted set of POVM
+effects summing to at most $(\xi/2)\one$ on the purifying
+register. A small sum of the probabilities in one specified
+input alone gives a different condition.
+
+The proof has two parts. An exact positive expansion concentrates
+large errors into separated sets. A two-copy argument then
+removes the effect of the complicated states inside those sets
+on distant ports. We give the latter step first.
+
+\subsection{Comparing a region with one source changed}
+Consider a network on the plaquette graph as in the proof
+of Theorem~\ref{thm:criterion}. A connected or disconnected
+set $B$ of vertices may have one arbitrary joint unit
+vector there, in place of their separate initial vectors.
+All other vertices have fixed individual vectors. The
+links incident to or outside $B$ are invertible gates on
+disjoint port pairs. Internal links in $B$ can be included
+in its vector. Assume that after scalar rescaling the
+Gram of each remaining gate satisfies
+\[
+                    (1-\eta)\one\preceq G_e\preceq\one .
+\]
+Use graph distance from the whole of $B$. Keep all vertices
+up to distance $r-1$ and the incident links extending to
+distance $r$, where just the exterior ports are left open.
+Let $T$ be the map of these open input ports obtained by
+appending the fixed inputs and applying all the retained
+links. It is injective since each link is invertible.
+Let $T'$ use another choice of the joint vector on $B$.
+The outputs and the input spaces in these definitions
+are the same.
+
+\begin{lemma}[Two copies]\label{lem:swap}
+For $\eta<1/16$ and $p=|B|(8\eta)^r<1/2$ there is a
+scalar $a>0$ such that
+\begin{equation}\label{eq:swap}
+      (1-p)a\, T'^\dagg T'\preceq T^\dagg T
+                \preceq (1-p)^{-1}a\,T'^\dagg T'.
+\end{equation}
+Consequently $T=\sqrt a\,D U T'$ for a unitary $U$
+and an invertible $D$ on the output patch with
+$\|D-\one\|\le C p$.
+\end{lemma}
+\begin{proof}
+For unit vectors $x,y$ on the exterior ports consider
+$\|Tx\|^2\|T'y\|^2$. Expand each link Gram independently
+in each copy as
+\[
+                  G_e=(1-\eta)\one+
+                                \big(G_e-(1-\eta)\one\big).
+\]
+The terms are nonnegative scalars since the link pairs
+are disjoint and all factors are positive. Call the
+second choice active. Conditional on any choices of other
+links, its probability in the normalized expansion is
+at most $\eta$, since
+$G_e-(1-\eta)\one\preceq\eta G_e$.
+This holds with entangled input ports, even for simultaneous
+conditioning on any other subset of choices.
+A path in the union of active links connecting $B$ to
+an exterior port has a simple first part of length $r$
+from some vertex of $B$, choosing the last visit to $B$.
+For each of the at most $|B|4^r$ potential paths,
+the probability is at most $(2\eta)^r$, by assigning
+each link to a copy and applying the conditional bound
+successively. This proves the bound $p$.
+
+On the complementary event swap the two copies on the
+whole union of components reachable from $B$, including
+all of $B$. Every link leaving this set is inactive in
+both copies. Swap the choices inside it as well. This
+preserves all weights while exchanging the two inner
+inputs and leaving the two exterior inputs unchanged.
+It is an involution, including for a source on several
+components. Thus the contributions from this event
+are identical for $\|Tx\|^2\|T'y\|^2$ and
+$\|T'x\|^2\|Ty\|^2$. Both are between $1-p$ and
+one times their respective totals. Fix $y$ and take
+$a=\|Ty\|^2/\|T'y\|^2$ to obtain~\eqref{eq:swap}.
+
+On the range of $T'$ define $F(T'x)=Tx/\sqrt a$.
+Its singular values are between $\sqrt{1-p}$ and
+$1/\sqrt{1-p}$. Extend its polar isometry to a unitary
+on the patch, and its left positive factor by identity
+on the perpendicular complement of the range of $T$.
+This gives $D,U$ as stated.
+\end{proof}
+
+The argument depends on the number of possible starts
+of a path, with no inverse density matrix of $B$. A
+bound using a product of the condition numbers at all
+the incident ports of $B$ could be exponential in
+$|B|$. The comparison holds as an identity of maps
+on the still open ports, so it can be inserted while
+these ports are entangled with the rest of the graph.
+
+\subsection{Separating the exceptional sets}\label{sec:split}
+The following expansion adapts the small-strip input
+lemma of~\cite{comm} to require space between the exceptional
+regions. Fix an integer $r\ge2$. Let $x_e$ be Hermitian
+operators on disjoint registers on the edges of a square
+torus graph, with $\|x_e\|\le c_1/r^2$ for a sufficiently
+small numerical $c_1$. For $0<\zeta<1/2$ the product
+$\bigotimes_e(\one+x_e)$ is a positive sum of products
+of positive operators. In each summand all but a set of
+exceptional edges have factors within $\zeta$ of identity.
+The endpoint sets of the exceptional edges can be
+grouped into disjoint sets $B$ with
+\[
+  \dist(B,B')>4r+4\quad(B\ne B'),\qquad
+  B\text{ contained in a box of side }
+                  D\le C r(1+\log(1/\zeta)).
+\]
+We permit all edges with both endpoints in one $B$ to be
+treated as exceptional.
+
+Here are details. Call two edges adjacent for this expansion
+if the minimum distance of their endpoints is at most
+$4r+4$. The graph of edges has degree bounded by
+$d=C_1r^2$. Expand the product and group the chosen
+edges by their connected components $P$ in this graph.
+Its operator activity is $X_P=\bigotimes_{e\in P}x_e$.
+Components may be used together when disjoint and
+nonadjacent. For a small numerical $c_2>0$ put
+$\lambda=c_2/d$ and $c_P=\lambda^{|P|}$. The sum over
+compatible collections with activities $-c_P$ on
+any subset $F$ of available edges has value $Z_F>0$
+and
+\[
+                  Z_F\ge(1-1/(2d))Z_{F\setminus\{e\}} .
+\]
+Indeed separate components containing $e$ and induct
+as in Lemma 10 of~\cite{depth}. Removing a component
+of size $j$ and all its neighbors costs at most
+$(1-1/(2d))^{-(d+1)j}\le e^{3j}$ in the ratio.
+There are at most $(4d)^{j-1}$ connected sets of
+size $j$ containing $e$, by a rooted plane spanning
+tree with at most $4^{j-1}$ shapes and $d$ choices
+for each child. Thus $\sum_{j\ge1}(4d)^{j-1}
+e^{3j}\lambda^j\le1/(2d)$ for the indicated choice.
+Expanding each activity as $c_P(\one+X_P/c_P)-c_P\one$
+now gives a positive sum of products of
+$\one+X_P/c_P$ over separated components. The coefficient
+of fixed retained components is their product of $c_P$
+times the positive $Z$ on the remaining allowed edges.
+
+Take $c_1$ small enough that $\|x_e\|\le\lambda/4$.
+For each retained $P$ choose a periodic rectangular
+grid with sides at most
+$D=\lceil C_2 r(1+\log(1/\zeta))\rceil$. Translate
+the two sets of lines independently and uniformly.
+On a shorter circle with at most $D$ vertices omit
+cuts in that direction. On a longer one use
+$\lceil n/D\rceil$ intervals on the $n$ positions
+and distribute the remainder. Mark as good any
+edge having an endpoint within $3r+4$ of a line.
+Each edge has probability at most $C_3 r/D$ of being
+marked, so for this $P$ one can mark $k$ of its
+edges with $k\log(1/\zeta)\le |P|\log 4$ by taking
+$C_2$ large. Choose the translation separately for
+each $P$. Then
+\[
+           \lambda^{-|P|}\prod_{e\in P}\|x_e\|
+                      \le 4^{-|P|}\le \zeta^k.
+\]
+Write $\one+X_P/c_P$ as a convex combination of
+products $\bigotimes_{e\in P}(\one+s_e a_e Y_e)$,
+where $Y_e=x_e/\|x_e\|$, $a_e=\zeta$ on marked
+edges and $a_e=1$ elsewhere. Indeed take uniform
+signs $s_e=\pm1$ biased by the factor
+$1+t\prod s_e$ with $t=\lambda^{-|P|}
+\prod\|x_e\|/\prod a_e\le1$. Only the full
+multilinear term survives besides identity.
+Zero factors are omitted from the initial expansion.
+Edges not in a retained component are good. Within
+each component use one set $B$ of endpoints of the
+unmarked edges in each grid box. Distinct boxes leave
+the required margin and different retained components
+are already separated. This proves the expansion.
+
+\subsection{Proof of the robust criterion}
+\begin{proof}[Proof of Theorem~\ref{thm:robust}]
+Use $x_e=\sigma_e^{-1/2}\gamma_e\sigma_e^{-1/2}-\one$
+in Section~\ref{sec:split}. Take $\zeta=e^{-m^3}$ and
+$r=\lceil C_4(1+\log m)\rceil$, with $C_4$ a large
+numerical constant. In the variant with test parameter
+$m^{-\nu_0}$ take $r$ a sufficiently large constant
+depending on $\nu_0$. Both choices allow the stated
+$\xi$ and give $D\le C r m^3$. Conjugate each resulting
+factor by $\sqrt{\sigma_e}$ to obtain an exact positive
+expansion of $\bigotimes_e\gamma_e$.
+
+\emph{Good factors.}
+The new matrix on a good edge is within relative order
+$1\pm\zeta$ of $\sigma_e$. It has a representation
+$F\sigma_e F^\dagg$ with $\|F-\one\|\le C\zeta$.
+For verification choose the positive solution
+\[
+       F=\sigma_e^{-1/2}
+           (\sqrt{\sigma_e}\,\gamma_e^{\rm new}\sqrt{\sigma_e})^{1/2}
+                     \sigma_e^{-1/2}.
+\]
+Taking square roots in positive order gives
+$\sqrt{1-\zeta}\,\one\preceq F\preceq\sqrt{1+\zeta}\,\one$.
+The normalized images of the reference vectors give
+an exact pure ensemble after reweighting and change
+in norm by $O(\zeta)$. Their Grams still pass the
+test with at most twice the parameter by the bound
+$\kappa_e\le e^{C m}$ of Section 5. Thus their polar
+isometries and weak links are available. Use any
+resolutions on the exceptional edges.
+
+\emph{Preparing the exceptional states.}
+A whole set $B$ with its internal corridors can first
+be made into a single joint unit vector. Perform the
+absorptions of the exterior port matrices into plaquettes
+as in the original proof, and include all internal
+strong transformations of $B$ in its specified vector.
+All these operations are algebraic, with the norm
+recorded for the classical law. The remaining good
+links connect separate vertices or run to distinct
+ports of the sets $B$. They have normalized Gram lower
+bound $1-\eta$ with $\eta\le C\delta$ or
+$\eta\le C m^{-\nu_0}$, respectively. Take $\delta$
+sufficiently small. Keep the later polar isometries
+aside as one unitary layer.
+
+Replace the vector at each $B$ temporarily by a
+product over its individual vertices, with arbitrary
+product words on the internal corridors included
+there. The unremoved good links now give an ordinary
+weak, bounded-degree graph. The radius-$r$ patches
+around the $B$ are disjoint. Apply Lemma~\ref{lem:swap}
+to recover the actual joint vector sources after
+all weak links, with a unitary and a small output
+gate on each patch. The available sites of the internal
+corridors are included with the source in this argument.
+The scalar $\sqrt a$ from that lemma is included in
+the classical weights. All these substitutions are
+exact on the exterior ports. Since $|B|\le D^2$,
+\[
+                    p\le D^2(8\eta)^r\le m^{-40}
+\]
+for large enough $C_4$, or large enough fixed $r$ in
+the second version. Entire torus patches at bounded
+sizes are also permitted, using the constant-cost
+convention. We can equivalently take $L$ larger than
+all these fixed lengths.
+
+\emph{Gap and implementation.}
+Use the product inputs at the individual vertices
+before the weak links. They give $\chi\le1/8$ in
+\eqref{eq:row} through the usual weak interpolation
+by taking the numerical constant small enough.
+Apply the patch unitaries and then the gates $D$
+of Lemma~\ref{lem:swap} by linear interpolation.
+A row meets at most $C(D+r)^2$ other rows in its
+enlargement, in graph units. Each idempotent changes
+by at most $Cp$ since only boundedly many disjoint
+patch gates act on its previous support. Thus the
+increase of $\chi$ is $O((D+r)^2p)=o(1)$. Here the
+letter $D$ in the size count denotes the box bound,
+independent of the name of the output gate in that
+lemma. Apply the polar isometries with their blanks.
+The additional physical gate layer from the chosen
+holes has error per gate $e^{-c_W b\log b}$.
+Even using the entire new support diameter
+$M=C m(D+r)\le e^{C'\alpha b}$ in site units, every
+fixed polynomial cost in $M$ is absorbed by that
+error. In particular the bound on $\chi$ persists.
+
+The increasing-scale and reserve arguments in the
+proof of Theorem~\ref{thm:criterion} now use $M$ in
+place of $m$ for the support diameter. The bounds
+still hold since $\log M=O(b)$ and the first extra
+scale has error $e^{-c b\log b}$. The number of
+elementary gates in an arbitrary fixed patch may
+be very large as a function of the fixed parameters
+but is independent of $L,\eps$. This proves the result.
+\end{proof}

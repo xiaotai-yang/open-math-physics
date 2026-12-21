@@ -1,0 +1,375 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Exact ensemble repair on the original spins}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Elementary cost of finite corrections}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Exact ensemble repair on the original spins\par}
+\medskip
+\noindent
+An exceedingly accurate approximation of a full-rank
+state can be upgraded to an exact ensemble without
+synthesizing an arbitrary unitary on the full patch.
+We give a construction with three uses of an existing
+preparation or its inverse and a polynomial number
+of additional gates. A second construction makes
+the accuracy threshold depend only on the rank in
+relative order. These statements concern classical
+mixtures of known pure states. They do not implement
+a specified linear map on an unknown input.
+
+\section{Finite systems}
+Consider $n$ sites of dimension $q$, on any connected
+graph. The circuit starts with a pure product word
+and uses one-site and neighboring two-site unitaries.
+Let $\mathcal C_D$ be the convex hull of projectors
+onto its outputs of depth at most $D$. The sets are
+compact by finite dimensionality, the finite number
+of gate layouts at fixed depth, and compactness of
+the gate groups. All gate parameters and probabilities
+may be chosen nonuniformly. Logarithms are natural.
+
+\begin{theorem}[Linear cost in the old depth]\label{thm:linear}
+Let $\sigma\in\mathcal C_D$ be faithful, put
+$\lambda=\lambda_{\min}(\sigma)$, $\Lambda=\|\sigma\|$,
+$\kappa=\Lambda/\lambda$ and $K_q=(2q^2)^n$.
+For any density $\rho$ such that
+\begin{equation}\label{eq:radius}
+      -\delta\sigma\preceq \rho-\sigma\preceq\delta\sigma,
+                  \qquad \delta\le\frac1{8K_q^2\kappa},
+\end{equation}
+one has
+\[
+                         \rho\in\mathcal C_{3D+C_q n^4}.
+\]
+For qubits one may use $K_2=2^n$. The
+dimension factor in the error threshold incurs
+no corresponding factor in the quantum depth.
+\end{theorem}
+
+\subsection{Product directions}
+A product involution $P$ is a tensor product
+of Hermitian one-site unitaries, allowing identities.
+Every Hermitian $B$ has a finite expansion
+\begin{equation}\label{eq:directions}
+                B=\sum_P a_P P,\qquad a_P\in\mathbb R,
+       \qquad \sum_P|a_P|\le K_q\|B\|.
+\end{equation}
+Indeed each diagonal matrix unit is half the
+difference of identity and a reflection. For an
+off-diagonal unit $|i\rangle\langle j|$, take
+half the sum of the corresponding two-level
+$X$ and $\ii Y$. Each two-level Pauli extended
+by zero can be written as the average of two
+involutions by taking opposite signs on the
+other levels. Expand all matrix units tensorwise
+and take the Hermitian part. This even gives
+$q^{2n}$ instead of $(2q^2)^n$. For qubits
+use the usual Pauli expansion and Cauchy--Schwarz.
+The sum of squared coefficients is
+$2^{-n}\tr B^2\le\|B\|^2$.
+
+\begin{lemma}[A single real direction]\label{lem:one}
+If $\psi$ is prepared by a circuit of depth
+$D$, $P$ is a product involution, and $t$ real
+with $|t|\le 1/4$, the normalized vector in
+the direction of $(\one+tP)\psi$ can be prepared
+up to phase at depth $3D+C_q n^4$ without
+extra spins.
+\end{lemma}
+\begin{proof}
+Write $P\psi=\mu\psi+\xi$ with $\xi\perp\psi$
+and $\mu$ real, and let $N=\|(\one+tP)\psi\|$.
+Choose $\sin\theta=t/N$ with positive cosine.
+After $e^{\ii\theta P}$ the vector is
+\[
+   (\cos\theta+\ii\mu\sin\theta)\psi+\ii\sin\theta\,\xi .
+\]
+The coefficient of $\psi$ has modulus
+$(1+t\mu)/N$ by normalization. Rotate its
+phase to $\ii(1+t\mu)/N$ by a phase about
+$\psi$, leaving $\xi$ unchanged. The result
+is $\ii(\one+tP)\psi/N$. Realizing the phase
+uses the inverse of the preparation, a phase
+on its product input and the preparation
+itself. The original preparation is used once
+at the start.
+
+For clarity, a product-word phase has polynomial
+cost even for odd local dimension. An operation
+in $SU(q)$ controlled on a word of $m$ other
+sites can be obtained by a commutator of two
+such operations with the controls split in
+halves. Every element of $SU(q)$ is such a
+commutator, by diagonalizing and choosing a cyclic
+shift and a diagonal matrix with the required
+successive ratios, then adjusting both determinants.
+The balanced recursion costs $O_q((m+1)^2)$
+elementary gates before routing. For a word
+phase of angle $\phi$ implement the controlled
+$\exp[\ii\phi(|0\rangle\langle0|-\one/q)]$
+on its last letter, then recurse on the other
+letters with angle $\phi/q$. This costs
+$O_q(n^3)$ gates before swaps.
+
+For $e^{\ii\theta P}$ diagonalize the individual
+involutions first. Write the last one as its
+mean times identity plus a linear combination
+of at most $q-1$ diagonal differences of two
+levels. For each difference apply its one-site
+phase conjugated by the swaps of those two
+levels controlled by negative signs of the
+preceding individual involutions. The parity
+changes the sign exactly. The identity part
+reduces the length by one and all summands
+commute. This costs $O_q(n^2)$ gates before
+swaps. A connected graph permits routing each
+pair by $O(n)$ swaps and their reversal. This
+proves the depth estimate on the original sites.
+\end{proof}
+
+\subsection{Correcting the quadratic term}
+\begin{proof}[Proof of Theorem~\ref{thm:linear}]
+For a Hermitian remainder $D_0$ with
+$-v\sigma\preceq D_0\preceq v\sigma$, solve
+\[
+     A\sigma+\sigma A=D_0,\qquad
+           A=\int_0^\infty e^{-x\sigma}D_0e^{-x\sigma}\,dx .
+\]
+Order in this integral gives $\|A\|\le v/2$.
+Use~\eqref{eq:directions} for $A$, take
+$t=1/(4K_q\kappa)$ and write
+\[
+     M_P=\one+t\operatorname{sgn}(a_P)P,
+                 \qquad c_P=|a_P|/t .
+\]
+There is an exact identity
+\begin{equation}\label{eq:iter}
+       D_0=\sum_P c_P(M_P\sigma M_P^\dagg-\sigma)+D_1,
+              \qquad D_1=-t\sum_P |a_P|P\sigma P .
+\end{equation}
+Because $P\sigma P\preceq\kappa\sigma$, we have
+$-(v/8)\sigma\preceq D_1\preceq0$. The total
+coefficient $\sum_P c_P$ is at most
+$2v K_q^2\kappa$.
+
+Start at $D_0=\rho-\sigma$ and repeat on the
+remainder with the \emph{same} $\sigma$, norm
+allowance divided by eight at each step.
+The sum of all coefficients is at most
+$2\delta K_q^2\kappa/(1-1/8)<1$.
+The remainder goes to zero and we are left
+with a positive sum of $\sigma$ and the
+matrices $M_P\sigma M_P^\dagg$. There are
+only finitely many distinct product directions
+and two signs, so repeated coefficients can be
+combined. For each initial branch use
+Lemma~\ref{lem:one} and multiply the classical
+weight by the squared norm. Their final sum
+is one by trace. Each circuit uses just one
+real direction. The iteration in~\eqref{eq:iter}
+is entirely in the choice of the classical
+coefficients.
+\end{proof}
+
+\begin{corollary}\label{cor:gibbs}
+Let $K$ be a dimensionless finite spin Hamiltonian
+with $\|K\|\le b n$ after a scalar shift. Set
+$\rho=e^{-K}/\tr e^{-K}$. If
+\[
+        \tfrac12\|\sigma-\rho\|_1\le e^{-C_q(1+b)n},
+                   \qquad \sigma\in\mathcal C_D ,
+\]
+then $\rho\in\mathcal C_{3D+C_q' n^4}$, with
+sufficiently large fixed $C_q$. The same conclusion
+holds with $C_q(1+b)n$ replaced by
+$C_q(n+W)$ for an arbitrary target with
+$\log\kappa(\rho)\le W$.
+\end{corollary}
+\begin{proof}
+We have $\lambda_{\min}(\rho)\ge e^{-W}/q^n$
+and for the Gibbs case $W\le2 b n$. If the
+absolute norm distance is below half that lower
+bound, the minimum eigenvalue of $\sigma$ is
+at least half the same bound and its condition
+number is at most $3 e^W$. We may use
+$\delta=2e^W q^n\|\sigma-\rho\|$ in
+Theorem~\ref{thm:linear}. Its required bound
+follows by increasing $C_q$.
+\end{proof}
+
+\section{A relative radius depending only on rank}
+The next variant also permits a singular reference,
+provided the target has the same support. It replaces
+the linear depth coefficient by a fixed polynomial.
+We invoke the ancilla-free addition theorem of the
+earlier circuit manuscript~\cite{D}, Section 2.
+Its input is a sum of a known list of preparable
+vectors with a bound on the sum of the absolute
+coefficients after normalization. For two vectors
+with the smaller coefficient at most one quarter
+of the larger one, this bound is at most $5/3$.
+
+\begin{theorem}\label{thm:rank}
+Let $\sigma\in\mathcal C_D$ have rank $r\ge1$.
+Under the addition result just stated, every
+density $\rho$ with
+\[
+   -\delta\sigma\preceq\rho-\sigma\preceq\delta\sigma,
+                      \qquad\delta\le\frac1{1+4\sqrt r}
+\]
+belongs to $\mathcal C_{\poly(n,D)}$. Every
+additional superposition needs at most two
+of the old branches.
+\end{theorem}
+\begin{proof}
+Write $\sigma=\Psi\Psi^\dagg$ where the
+columns of $\Psi$ are $\sqrt{p_i}\psi_i$ from
+a finite ensemble with all $p_i>0$. Use inverses
+on the support. With $V=\sigma^{-1/2}\Psi$ and
+$A=\sigma^{-1/2}(\rho-\sigma)\sigma^{-1/2}$,
+\[
+         \rho=\Psi(\one+X)\Psi^\dagg,\qquad
+       X=V^\dagg A V,\qquad \|A\|\le\delta .
+\]
+Set $b_i=\|V|i\rangle\|$. Then $\sum b_i^2=r$,
+and $\sum_j |X_{ij}|^2\le\delta^2 b_i^2$
+since $VV^\dagg$ is the support projection.
+Thus
+\begin{equation}\label{eq:budget}
+      \sum_{j\ne i}|X_{ij}|\,\frac{b_j}{b_i}
+                         \le\delta\sqrt r .
+\end{equation}
+
+For each $i<j$ with $X_{ij}\ne0$ decompose
+its two off-diagonal entries by a positive
+rank-one matrix with diagonal entries
+\[
+     a_{ij}=|X_{ij}|\,\frac{b_j}{b_i}f,\qquad
+     a_{ji}=|X_{ij}|\,\frac{b_i}{b_j}f^{-1}.
+\]
+Their product is $|X_{ij}|^2$ and we choose
+the phase for $X_{ij}$. Take $f=4$ if
+$p_i b_j/b_i\ge p_j b_i/b_j$ and $f=1/4$
+otherwise. After multiplication by $\Psi$
+the smaller of the two vector coefficients
+is at most one quarter of the larger.
+By~\eqref{eq:budget} the total diagonal
+charge at each $i$ is at most $4\delta\sqrt r$
+and the available entry of $\one+X$ is
+at least $1-\delta$. The remainder is a
+nonnegative diagonal matrix. This proves
+an exact positive resolution using the stated
+two-vector addition. A depth-$D$ circuit has
+size at most $nD$, and the polynomial size
+estimate for that addition is also a depth
+bound. The number of classical terms and the
+smallest individual $p_i$ are absent.
+\end{proof}
+
+The same argument can be useful for a change
+only on a set of copy spins. For an arbitrary
+amplitude $L$ take all its nonzero columns as
+initial vectors after normalization. Suppose
+one inserts $\one+X$ on just a copy space of
+dimension $d$, with $\|X\|\le1/(1+4\sqrt d)$.
+Fix all the other column indices. The row sums
+in~\eqref{eq:budget} for these groups are bounded
+by $\delta\sqrt d$ with $b_i=1$, independently
+of the sizes of the physical columns. Zero
+columns can be removed from the compressed
+coefficient matrix. The two-vector proof
+therefore applies to the normalized
+$L(\one+X)L^\dagg$ if the input column rays
+are available. The number of spins in the
+whole lattice does not enter this relative
+threshold.
+
+\section{What cost can be removed}
+Let $\Delta=1+\beta J$ and let the side $m$
+be at most $\exp(C\Delta^4)$ as in~\cite{I}.
+Every fixed polynomial in $m$ is at most
+$\exp(O(\Delta^4))$. For a finite patch on
+at most $\poly(m)$ sites, an arbitrary exact
+density can be synthesized by elimination at
+cost $\exp(\poly(m))$. Corollary~\ref{cor:gibbs}
+shows that for a faithful target of polynomial
+log condition number, going from trace error
+$e^{-m^k}$ to an exact ensemble can instead
+cost only three calls of the old circuit and
+$\poly(m)$ additional elementary layers. Here
+$k$ is a sufficiently large fixed power.
+The second exponential can be avoided in
+\emph{that conversion}.
+
+The same statement applies to an isolated
+unfiltered regular amplitude when its log
+condition number is polynomial in $m$, by
+applying the corollary to its normalized
+left Gram. The extension does not require
+locality of the corresponding matrix logarithm.
+In particular a search for efficient finite
+ensembles in this regime need only achieve
+the specified high precision.
+
+This does not show that the needed approximate
+ensembles can be prepared in polynomial depth
+in $m$. Also a circuit for a known output ray
+does not specify a unitary extension of an
+isometry which must work on an arbitrary
+entangled input. The latter occurs in the
+corridor and pocket steps of~\cite{I}. A
+small error on one input column is insufficient
+to replace it. Thus the present estimates do
+not remove the second exponential from the
+full elementary claim of that manuscript.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{D} Project manuscript, \emph{Nearest-neighbor
+circuits for Gibbs states in two dimensions}, Section 2
+(2026).
+\bibitem{I} Companion manuscript, \emph{Reducing the
+temperature prefactors for two-dimensional Gibbs states}
+(2026).
+\end{thebibliography}
+\end{document}

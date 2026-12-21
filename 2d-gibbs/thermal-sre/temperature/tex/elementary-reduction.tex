@@ -1,0 +1,821 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Elementary gates for the temperature-dependent correction}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Elementary correction circuits}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Elementary gates for the\\[4pt]temperature-dependent correction\par}
+\medskip
+\noindent
+We prove a reduction for general noncommuting interactions.
+It gives a polynomial cost for turning a specified
+positive ensemble at one length into an approximate
+Gibbs ensemble. The polynomial has temperature-independent
+degree. A singly exponential temperature bound on the
+initial preparation would thus give the same temperature
+dependence for the weak depth conjecture.
+The argument does not establish the initial bound
+or the desired first power of the logarithm.
+
+\section{Result and prerequisites}
+Use the exact construction of Theorem 1 of~\cite{comp}.
+There $b=\beta J$ bounds the dimensionless incident
+strength on the $L\times L$ torus, $q$ and $R_0$ are
+fixed, $E=\log(2L/\eps)$ and $0<\eps<1/2$. The initial
+state $\sigma_s$ is specified by that construction
+for any $s\ge\exp(C(1+b))$. Its ordered corrections
+are near-identity gates $D_i$ at lengths
+$r=s,Ms,\ldots$ with $M$ a fixed numerical constant,
+and each satisfies
+\[
+                 \|D_i-\one\|+\|D_i^{-1}-\one\|
+                                      \le e^{-c r\log r}.
+\]
+We use their specific thermal origin for the circuit
+cost. Numerical constants in the threshold for $s$
+may be increased. All polynomial degrees below depend
+only on $q,R_0$ and numerical geometry. The probability
+distribution on pure normalized branches is free.
+
+\begin{theorem}[Reduction to one temperature scale]\label{thm:con}
+Assume that $\sigma_s$ is an exact mixture of outputs
+of depth-$D$ circuits on the original spins, with
+one-site and nearest-neighbor gates, and
+\[
+                    \log(2+D)\le c_0 s\log s .
+\]
+There are fixed $C_0,K$ and a sufficiently small $c_0>0$
+such that for
+\begin{equation}\label{eq:range}
+  P=\lceil C_0(2+s+D+E)\rceil,\qquad
+    L\ge P^K \qquad\text{or}\qquad E\le c_0 s\log s,
+\end{equation}
+the true Gibbs state lies within trace distance $\eps$
+of a mixture of circuits of depth at most $P^K$
+using just the original spins and the same gate rules.
+\end{theorem}
+
+For example, if both $s$ and $D$ can be taken at most
+$\exp(C_1(1+b))$ with the required lower threshold
+on $s$, this gives
+\[
+              D_\eps(\rho)\le e^{C_2(1+b)}
+                                         [\log(2L/\eps)]^K
+\]
+for $E\le L^\zeta$ with a fixed $\zeta>0$ depending
+on $C_1$ and $K$, including every fixed or
+inverse-polynomial error eventually. The initial
+preparation is needed also in the regime of small
+lattices. There the specified $\sigma_s$ can equal
+the actual Gibbs state. No general bound of the
+assumed magnitude is obtained here.
+
+\key{Main issue.}
+A gate with tiny operator deviation can have arbitrarily
+large circuit complexity. Our estimate uses a real-time
+commutator expansion to give a small sum of absolute
+weights for the deviation after a potentially costly
+thermal conjugation. We detail how to select the terms
+on a quantum register. The polynomial space available on
+a large lattice permits a simpler precision argument
+than a linear-time construction. In particular the
+reversible extraction of blank spins below needs only
+a sparse set of widely spaced sites.
+
+\section{Implementing a single thermal ratio}
+A block for a matrix $A$ at scale $\alpha$ is a
+unitary circuit with matrix element $A/\alpha$
+between specified zero work words. It acts on an
+arbitrary input on its data spins. Polynomial cost
+in this section means polynomially many gates and
+temporary spins in $P$, including routing within
+a patch of polynomial size. We take
+$s\le r\le C P$ throughout.
+
+\begin{lemma}\label{lem:gate}
+For each retained $D_i$ at $r$ and each fixed
+integer $j\ge1$, each of $D_i-\one$ and
+$D_i^{-1}-\one$ has a block of scale
+$\alpha_r=e^{-c' r\log r}$ with absolute matrix
+error at most $e^{-P^j}$ and polynomial cost.
+Here $c'>0$ is independent of the temperature
+and is fixed before $c_0$.
+\end{lemma}
+
+We first record the elementary operations for the
+proof. A discrete sum $\sum_\omega p_\omega z_\omega U_\omega$
+with probabilities $p_\omega$, controlled unitaries
+$U_\omega$ and $|z_\omega|\le\alpha$ gives a block of
+scale $\alpha$ by preparing $\sum\sqrt{p_\omega}|\omega\rangle$,
+controlling the word and a rotation with entry
+$z_\omega/\alpha$, then unpreparing the label.
+Independent choices in a product can use separate
+registers. An adjoint takes the adjoint block.
+A list of polynomial length with arbitrary
+fixed probabilities is preparable by successive
+two-level rotations. Lists in a polynomial number
+of independent slots are therefore allowed, including
+conditional choices from tables of polynomial size.
+Basis controls can use a tree of reversible AND
+operations on temporary bits, undone after the control.
+These are implemented by fixed-size gates on qudits.
+A complex coefficient computed in binary can be
+used with exponentially small absolute error in
+polynomial gates. Compute its modulus and phase,
+then use binary-controlled rotations.
+Square roots and angles can use bisection, with
+Taylor series for sine and cosine on bounded intervals.
+Near a zero modulus one can set the entry to zero at
+the chosen tolerance. Near a rotation endpoint use
+twice the requested number of precision bits for its
+cosine, since the inverse cosine is H\"older of exponent
+$1/2$ there. All numerical choices are nonuniform.
+
+An evolution $e^{\ii v A}$ of a sum of polynomially
+many bounded-support Hermitian terms of total norm
+bound $g=\poly(P)$, $|v|\le\poly(P)$, costs polynomial
+gates at any precision $e^{-P^j}$, with blank work
+returned to that accuracy. Split into segments with
+$|v|g$ per segment at most $1/4$.
+Each term divided by a positive norm bound is the
+average of two local unitaries using
+$X\pm\ii\sqrt{\one-X^2}$. The Taylor series truncated
+at sufficiently large polynomial degree therefore
+has a block at scale two by the selection rule,
+padding with a zero entry. For a unitary block matrix
+$\mathcal U$ with zero block $B$ and projection $\Pi$
+onto zero work, the unitary
+\[
+    -\mathcal U(\one-2\Pi)\mathcal U^\dagg
+                       (\one-2\Pi)\mathcal U
+\]
+has zero block $3B-4BB^\dagg B$ by expansion.
+For $B=V/2$ and $V$ unitary this gives $V$.
+A block error $\eta$ gives $O(\eta)$ error in
+this block and $O(\sqrt\eta)$ error on blank inputs
+including the other output components, by unitarity.
+Choose the internal precision higher and telescope.
+This is an instance of the Taylor series method
+of~\cite{taylor}. The same argument works for a
+Hermitian sum given by polynomially many blocks and a
+polynomial sum of weighted scales. Real times and
+coefficients may be controlled by earlier labels.
+Fixed local terms can be stored in a table with any
+affine interaction strength in a scalar coefficient.
+Classical computations of polynomial size are made
+reversible by saving intermediates and uncomputing
+after copying the output.
+
+\subsection{The normalization factors}
+Use the notation of Section 3 of~\cite{comp}. Each
+gate, before taking an adjoint, is a ratio
+\[
+     N^{-1}T^{-1}T'N,\qquad
+      N^{-1}T^{-1}(T'-T)N
+                    \quad\text{for its deviation}.
+\]
+Its inverse deviation is
+$N^{-1}(T')^{-1}(T-T')N$. The suffix $N$ is
+restricted by cancellation to the indicated patch.
+All factors have a total of at most $C r$ anchor
+occurrences after combining terms on the same set.
+Indeed they meet the old cell boundaries, of length
+$O(r)$ in that patch, with at most a fixed number of
+sets per site. Their total strength is $O(b r)$.
+Take the Duhamel difference for $T'-T$. One
+generator is a difference $F'_Z-F_Z$ at a common
+restoration parameter, with the corresponding old
+and new propagators on its two sides. All other
+factors are ordinary ordered propagators or their
+inverses. These use the real-time formula
+\begin{equation}\label{eq:g}
+      F_Z(w)=-\ii\int_{\mathbb R}\mu(u+\ii/2)
+          \int_0^u\tau_v^{K(w)}(P_Z)\,dv\,du,\qquad
+          \tau_v^A(X)=e^{\ii v A}X e^{-\ii v A}
+\end{equation}
+of~\cite{comp}, with the respective restrictions.
+The shifted kernel has modulus at most $C e^{-c e^{|u|}}$.
+Each ordinary occurrence has total weight at most
+$C\|P_Z\|$ in unitaries, using the local unitary
+decomposition just described. Thus the total
+ordered series costs at most $\exp(C b r)$.
+It suffices for the one designated difference
+to gain a factor $e^{-c r\log r}$ in absolute weights.
+
+\subsection{The distinguished occurrence}
+We give the propagation calculation, including its
+time ordering as in~\cite{linear}. At fixed $w$ the
+larger real-time Hamiltonian is $H_1$, the smaller
+$H_0$, and $H_1-H_0=\sum_Q Q$ uses terms at distance
+at least $c r$ from $P_Z$. These are dimensionless and
+both strength bounds are $b$. If necessary leave a
+disconnected exterior in $H_0$ or omit it.
+For $v\ge0$, $\sigma=\pm1$, the difference of
+the two evolved $P_Z$ is the sum over $Q$ of
+\[
+   -\ii\sigma\int_0^v
+    \tau_{\sigma(v-x)}^{H_1}\tau_{\sigma x}^{H_0}
+                  [P_Z,\tau_{-\sigma x}^{H_0}(Q)]\,dx .
+\]
+This follows by differentiating the two propagators
+with a moving split point. The sign here uses the
+larger minus the smaller evolution.
+Set $J_X$ equal to the sum of terms of $H_0$ meeting
+$X$. For a single local $P_X$ supported there let
+$C_X(t)=[P_X,\tau_{-\sigma t}^{H_0}(Q)]$. Then
+\begin{equation}\label{eq:rec}
+ C_X'=-\ii\sigma[H_0-J_X,C_X]
+         -\ii\sigma[P_X,[J_X,\tau_{-\sigma t}^{H_0}(Q)]] .
+\end{equation}
+This follows from the Jacobi identity and
+$[P_X,H_0-J_X]=0$. Use variation of constants for
+the first commutator. In the second choose one
+term of $J_X$ for the next $P_X$.
+The number of choices is bounded since this is
+the support of one term. Iterate $k=\lfloor c_4 r\rfloor$
+times with $c_4$ sufficiently small. Until then
+$C_X(0)=0$ by the distance to $Q$. At the last
+step use the actual remaining commutator.
+
+The resulting words use $k$ forced integration
+times ordered in $[0,x]$. Each successive difference
+of times is an evolution by $H_0-J_X$ at the
+corresponding step. The terminal evolution on $Q$
+uses $H_0$. Expand each commutator into its two
+choices of side. Each local term is an average
+of local unitaries times a norm bound. The sum
+of coefficient magnitudes at a given $x$, apart
+from the exterior integrals, is at most
+\[
+                 2\|P_Z\|\|Q\|\frac{(C b x)^k}{k!}.
+\]
+This is an estimate on the actual word representation,
+since all intervening evolutions are unitary.
+It remains true with a uniform padded choice of
+local path step and a fixed $C$ containing that
+padding. For the extra integrations in~\eqref{eq:g}
+put $|u|\in[l,l+1]$ with integer $l\ge0$.
+Using $v,x\le l+1$ in absolute value, their total
+cost, summing over $Q$ and signs, is at most
+\begin{equation}\label{eq:dist}
+   C(1+b)^2(1+r)^2
+   \sum_{l\ge0} e^{-c e^l}(l+1)^2
+                           \frac{(C b(l+1))^k}{k!}.
+\end{equation}
+For $l+1\le\sqrt r$ use the factorial bound as in
+Lemma 4 of~\cite{comp}. Otherwise use
+$(C b(l+1))^k/k!\le e^{C b(l+1)}$ and the kernel
+tail. Thus~\eqref{eq:dist} is at most
+$e^{-c_5 r\log r}$. This still holds after the
+$O(r)$ choices of designated anchor and
+the $\exp(C b r)$ cost of the other propagators,
+decreasing the exponent and increasing the fixed
+coefficient in the threshold for $s$.
+
+\subsection{Finite coherent choices}
+\begin{proof}[Proof of Lemma~\ref{lem:gate}]
+We specify the approximation and the implementation
+of the integral weights. The choices below are made
+in a fixed order. First truncate $|u|$ at an integer
+$T=C_j\lceil\log P\rceil$ in every occurrence.
+The error is smaller than $e^{-3P^j}$ for sufficiently
+large $C_j$, even allowing the cost $\exp(C b r)$
+of the remaining factors and the bound
+$e^{C b(l+1)}$ in the distinguished occurrence.
+For an ordinary propagator expand each nonempty
+restoration interval separately, in increasing or
+decreasing order as needed. On that interval the
+sum of absolute weights at order $m$ is at most
+$g^m/m!$, with $g=C b$ times the number of
+available anchors on that interval. The sum of
+all the $g$'s is $O(b r)$ with bounded multiplicities.
+The same bound works for prefixes and suffixes of
+a variable interval, using its full unit length.
+Use an order cutoff $P^{C'_j}$ separately in each
+interval, with $C'_j$ sufficiently large after
+$C_j$. The factorial bound, summing the polynomial
+number of intervals, gives another error smaller
+than $e^{-3P^j}$. Increasing these margins at the
+start covers constants for small parameters.
+
+For clarity, an ordered list of $m$ time points in
+$[0,a]$ can be written in decreasing order as
+$a z_1,a z_1z_2,\ldots,a z_1\cdots z_m$.
+The Jacobian transforms the integral into
+$a^m/m!$ times expectation with the independent
+densities $(m-i+1)z_i^{m-i}$ on $[0,1]$.
+This includes the $k!$ used in~\eqref{eq:dist}.
+Translate or reverse the intervals when appropriate.
+All remaining integrations use affine maps from
+$[0,1]$, retaining the interval lengths. The same
+variable is used wherever an endpoint occurs twice.
+In particular no independence of two uses of a
+time variable is assumed.
+
+Here is a quantitative justification of polynomial
+quadrature despite the number of time variables.
+For each fixed discrete choice, before evaluating
+unitaries, the integrand is a product of exponents
+of matrices, local factors, powers, and shifted
+kernel values. Conjugations use opposite signs
+of the argument in the two exponentials. Thus it
+extends analytically in each single variable
+on the complex disk of radius two about $1/2$,
+holding the others real. Its norm there, including
+any scalar factors, is at most $\exp(P^{C''_j})$
+for some fixed $C''_j$. Indeed the time coordinates
+are products of $[0,1]$ variables and fixed shifts
+or lengths at most $T+1$ with only polynomial
+multiplicity. A single complex coordinate increases
+these products by at most a polynomial factor.
+The arguments of $\mu$ are still $O(T+1)$ since
+the outer $u$ variables are on unit intervals.
+Norms of the exponents are bounded by polynomials
+using the sum of local strengths on the patch.
+Positive powers have polynomial degree, and the
+number of discrete words before quadrature is at
+most $\exp(\poly(P))$. All such bounds are fixed
+before selecting the quadrature degrees.
+
+For each coordinate choose a positive quadrature
+matching moments of its probability measure
+through degree $P^{C'''_j}$. At most that degree
+plus two nodes suffice by convexity of the moment
+curve. The Taylor tail on $[0,1]$ is bounded by
+$C\exp(P^{C''_j})\,4^{-P^{C'''_j}}$ by Cauchy's
+inequality. Telescoping one coordinate at a time
+through contractions and summing the discrete
+words proves the required accuracy at a fixed
+large degree exponent. No table on the Cartesian
+product of all times is used. Absolute-weight
+bounds survive this replacement because the nodes
+are real with nonnegative weights and all estimates
+used suprema on their respective intervals.
+
+For the label law choose the ordinary order with
+weights proportional to $g^m/m!$ through the cutoff.
+Conditional on that order choose uniform anchor
+slots, signs and the local unitary choices. Choose
+the ordinary bins $l$ with probabilities proportional
+to $(l+1)e^{-c e^l}$, including constants for
+both signs in $g$. In the distinguished occurrence
+use the positive bin weights of~\eqref{eq:dist},
+a padded choice of $Q$, and constant-size choices
+at each step of~\eqref{eq:rec}. For the outer
+Duhamel integral use the list of designated anchors,
+with an interval parameter for each chosen anchor.
+Each choice of integration variable uses its positive
+quadrature weights. Invalid slots have zero entry.
+Divide actual scalar factors by these upper weights
+\emph{locally}, before including the common product
+of their normalizing sums. The quotients have
+modulus at most one. In the path the remaining
+positive powers of $x/(l+1)$ also have modulus
+at most one. When $b=0$ the correction is zero.
+The product of the normalizing sums is at most
+$e^{-c_5 r\log r}$ after the indicated reduction
+of $c_5$. Thus this product can be padded up to
+$\alpha_r$ by a scalar rotation.
+
+All lists have polynomial length or a polynomial
+number of slots with polynomially many alternatives
+per slot. Conditional operations are implemented
+by reversible table lookup, direct enumeration
+of the polynomial number of local sites and the
+controlled simulations above. One may tabulate
+the shifted scalar kernels divided by their bounds
+at the outer nodes. The nodes, probabilities and
+fixed local matrices are nonuniform constants.
+The remaining arithmetic uses products and sums
+of polynomial length, with numbers of at most
+polynomial bit size at the required accuracy.
+The Jacobian weights were included as probabilities,
+so tiny quadrature weights need never be inverted.
+The factorial normalizations use only prescribed
+integers and can be incorporated into the fixed
+order and bin laws. Taking all numerical and
+unitary errors $e^{-P^{C_6}}$ with a fixed sufficiently
+large $C_6$ proves the block claim by telescoping.
+This completes the construction without any access
+to a nonlocal oracle.
+\end{proof}
+
+\section{Phases of a local constraint space}
+Choose $h\le C(s+E/\log(2+E))$ and truncate the
+ordered list by Corollary 2 of~\cite{comp}, at
+cost at most $\eps/3$. In the rest of this paper
+we work in the frame before the specified depth-$D$
+unitary $W$ of an initial branch. For any ordered
+sublist $T$ of the retained gates write
+\[
+       \widetilde T=W^\dagg T W,\quad
+       \psi=\frac{\widetilde T|0\rangle}{\|\widetilde T|0\rangle\|},
+       \qquad q_i=\widetilde T P_i\widetilde T^{-1},
+           \quad P_i=\one-|0\rangle\langle0|_i .
+\]
+All $q_i$ are supported within distance
+$C(h+D)$ of their sites. We need a projection
+for a sublist of \emph{constraints}, distinct from
+the choice of gates in $T$. For an index set $I$
+put $H_I=\sum_{i\in I} q_i^\dagg q_i$ and let
+$\Pi_I$ project onto its kernel.
+
+Lemma 6 of~\cite{comp} and its proof give the
+following estimates, which are uniform in $T$.
+The gap of $H_I$ above its kernel is at least
+$3/4$, also when $I$ is a proper subset because
+the commutator row sum can only decrease.
+For $I=\Lambda$ the kernel is the ray of $\psi$.
+The decomposition into one-site terms and changes
+at successive lengths satisfies
+\[
+       \sup_x\sum_{\nu:\,x\in S_\nu}
+          |S_\nu|\|h_\nu\|e^{\mu\diam S_\nu}\le C,
+        \qquad \mu=c\,s\log s/(s+D).
+\]
+In that proof we used $R=D$. Here $\mu^{-1}\le C P$.
+For a polynomial-size $I$ the norm of $H_I$ is
+polynomial. We will also use the exponential
+clustering estimate there in the input frame,
+so the separation in its exponent is the actual
+support separation in that frame.
+
+\begin{lemma}\label{lem:phase}
+Let $S$ be a square of side $O(h+D+1)$. For any
+fixed $A>0$ take $I$ to include all sites within
+distance
+\[
+               C_A(1+h+D+E/\mu)
+\]
+of $S$, with at most polynomially many sites.
+For a contraction $X$ on $S$,
+\begin{equation}\label{eq:localphase}
+        \|(\Pi_I-|\psi\rangle\langle\psi|)X\psi\|
+                                         \le e^{-A E}.
+\end{equation}
+On the same polynomial-size enlargement including
+the supports of its rows, the phase
+$\one+(z-1)\Pi_I$ for $|z|=1$ has a polynomial
+circuit with polynomial blank work returned to
+zero up to error $e^{-A E}$ on arbitrary data.
+\end{lemma}
+\begin{proof}
+For the first assertion use the Gaussian
+$e^{-\gamma H_I^2}$ and its full-lattice counterpart
+with $\gamma=C_7 E$. They approximate the two
+projections within $e^{-9\gamma/16}$ by the gap.
+The Fourier representation averages $e^{\ii t H_I}$
+over a centered Gaussian of variance $2\gamma$.
+Since $\psi$ has energy zero in both systems, in
+their actions on $X\psi$ it suffices to compare the
+evolutions of $X$. Truncate to $|t|\le C_8 E$.
+The tail is at most $C e^{-C_8^2 E/(4C_7)}$.
+Each omitted whole term $q_i^\dagg q_i$ is a
+bounded matrix at distance at least
+$C_A(1+h+D+E/\mu)-C(h+D)$ from $S$.
+Duhamel comparison using the commutator estimate
+in the proof of Lemma 6 of~\cite{comp} costs at most
+$C E L^4\exp(C C_8 E-C_A E/2)$.
+Choose $C_7,C_8,C_A$ in that order.
+This proves~\eqref{eq:localphase}.
+
+To implement $H_I$ first form each $q_i$ as a
+product of blocks. The outer $W$ and inner
+$W P_i W^\dagg$ require only the relevant causal
+cones of $W$, of polynomial size. In the
+conjugation through $T$ retain the ordered gates
+meeting the growing support, at most
+$C(1+D/r)^2$ at length $r$. The number of
+factors is polynomial. For each forward or
+inverse gate use Lemma~\ref{lem:gate} and add
+identity at total scale $1+\alpha_r$.
+The product of these scales, in both directions
+together, is at most
+\[
+                   \exp\!\left(
+        C\sum_{r\ge s}(1+D/r)^2 e^{-c' r\log r}\right)\le 2
+\]
+for a sufficiently small $c_0$ and a large enough
+starting threshold. Products of the block errors
+are thus controlled by telescoping, since the same
+bound holds for partial products. Summing the
+squared blocks gives $H_I$ at polynomial scale.
+Use the same approximate $q_i$ block and its adjoint
+in each product, giving an exactly Hermitian
+approximation. Numerical precision in
+Lemma~\ref{lem:gate} may be increased before
+these compositions.
+
+Let $M_0\ge1+\|H_I\|$ be a polynomial upper bound.
+Use a control bit in equal superposition, conditionally
+apply $e^{\ii H_I/M_0}$, then undo the superposition.
+The probability amplitude for zero on an eigenvector
+of eigenvalue $x$ has modulus $|\cos(x/(2M_0))|$.
+It equals one at zero and is at most $1-c/M_0^2$
+on the rest of the spectrum. Repeat on $C_A M_0^2 E$
+fresh controls, rounding upward. Phase the all-zero
+controls by $z$ and undo the repetitions. On a
+positive eigenvector the norm change from identity
+is at most twice the all-zero amplitude. On the
+kernel the phase is exact. The same estimate in
+operator norm on blank inputs follows by the
+orthogonal spectral decomposition. The controlled
+evolutions use the polynomial Taylor implementation
+from Section 2, with error small enough for the
+number of calls and with the Hamiltonian approximation
+error handled by Duhamel. This proves the claim
+including the returned control bits.
+\end{proof}
+
+\section{A unitary update of one gate}
+Inserting a missing $D_i$ changes $\psi_0$ to
+$\psi_1=B\psi_0/\|B\psi_0\|$ with
+\[
+                 B=W^\dagg N D_i N^{-1} W
+\]
+where $N$ is the selected later suffix. By the
+ordered cones of~\cite{comp}, $B$ and $B^{-1}$
+are supported on a square $S$ of side $C(1+h+D)$,
+their norms are at most two, and
+$\|B-\one\|\le C e^{-c s\log s}$. The last bound
+uses the product of condition numbers in the
+physical frame, where only boundedly many gates
+per later length are encountered. Conjugation by
+$W$ preserves the estimate. In particular
+$v=|\langle\psi_1,\psi_0\rangle|\ge1/2$.
+
+For a projection $Q$ write $R_Q(z)=\one+(z-1)Q$.
+Take a phase $z$ with $\Re z=1-1/(2v^2)$,
+$\gamma=1+(z-1)v^2$ and $w=1-1/\gamma$.
+Then $\Re\gamma=1/2$ and $|w|=1$. For the two
+rank-one projections $Q_j=|\psi_j\rangle\langle\psi_j|$
+we have
+\[
+      R_{Q_0}(w)R_{Q_1}(z)\psi_0
+           =(z-1)\langle\psi_1,\psi_0\rangle\psi_1 .
+\]
+Indeed the coefficient of $\psi_0$ cancels.
+Replace these projections by the respective local
+ones of Lemma~\ref{lem:phase}. For the first phase
+applied one uses $\psi_0=\|B\psi_0\| B^{-1}\psi_1$.
+For the second the exact intermediate vector is a
+bounded linear combination of $\psi_0,\psi_1$ and
+$\psi_1=B\psi_0/\|B\psi_0\|$. Thus
+\eqref{eq:localphase} gives vector error
+$C e^{-A E}$ up to phase using polynomial gates
+and polynomial clean work. The ideal localized
+product itself is a unitary on the data.
+
+\section{Using only the original physical spins}
+Here is a simple way to obtain the required work,
+using extra spatial separation to keep the proof
+independent of a high-rate compression algorithm.
+No measurement of the state is involved.
+
+\begin{lemma}\label{lem:blank}
+For any fixed polynomial number of blank spins
+and any fixed $A$, a sufficiently large polynomial
+square disjoint from the data of an update can
+supply them on the ideal state before that update,
+within vector error $e^{-A E}$. The extraction and
+its inverse are polynomial-size circuits with no
+initial work. The statement holds on any of the
+ideal sublist states in the input frame.
+\end{lemma}
+\begin{proof}
+Place markers at separation $C(1+h+D)$, with $C$
+large enough that every
+$\widehat D_i=W^\dagg D_i W$ meets at most one.
+For an arbitrary subset $S$ of markers define
+$F=\prod_{j\in S}e^{10P_j}$, where $P_j$ tests
+a nonzero letter. We claim
+\begin{equation}\label{eq:moment}
+                      \|F\psi\|\le e^{|S|}.
+\end{equation}
+Since $F|0\rangle=|0\rangle$, compare
+$F\widetilde T F^{-1}$ to $\widetilde T$ by
+moving each discrepancy through the original
+later suffix. The elementary discrepancy
+\[
+    F\widehat D_i F^{-1}\widehat D_i^{-1}-\one
+\]
+vanishes for a gate missing $S$. Otherwise it
+is supported near that gate and has norm at
+most $C e^{10} e^{-c r\log r}$, since at most
+one marker enters. In transmitting this error
+through the later suffix, conjugate it first by
+$W$, then through the physical suffix in its
+given order, then by $W^\dagg$. At the later
+length $u$ the support meets at most
+$C(1+D/u)^2$ gates by the prefix support
+calculation. The norm loss is bounded by two
+after decreasing $c_0$. Each marker meets
+at most $C(1+D/r)^2$ original gates at length
+$r$. The product of identity plus the transmitted
+discrepancies therefore has norm at most
+\[
+     \exp\left(C e^{10}|S|\sum_{r\ge s}
+                         (1+D/r)^2 e^{-c r\log r}\right)
+                       \le e^{|S|}.
+\]
+For the product identity here, replace gates in
+increasing order of application, conjugating each
+left relative error by its still unchanged suffix.
+Applying it to the normalized $\psi$ proves
+\eqref{eq:moment} without dividing by a small
+unnormalized branch weight.
+
+The probability that \emph{all} letters of any
+chosen subset $S$ are nonzero is consequently
+at most $e^{-18|S|}$, using the squared norm.
+For three letters there is a fixed reversible
+permutation making the first output zero whenever
+at least two inputs vanish. Indeed the number of
+such inputs is $1+3(q-1)\le q^2$, the number of
+available words with first output zero. Use this
+permutation on triples and recurse on their first
+outputs in a ternary tree of height $t$. A nonzero
+final letter implies a binary subtree of $2^t$
+nonzero original letters, by choosing two nonzero
+children at each internal node. There are at most
+$3^{2^t-1}$ choices of this subtree. The probability
+of a nonzero output is therefore at most
+$3^{2^t-1}e^{-18\cdot 2^t}$. The permutation proof
+applies to the basis probabilities of the quantum
+state with any spectators, since no two input words
+are identified.
+
+For $m_0$ needed blank letters take $m_0$ disjoint
+trees with $2^t$ the next power of two above
+$C_A(E+\log(2+m_0))$. Then $3^t$ is polynomial,
+and the union bound on the output failures
+can be made at most $e^{-3A E}/4$.
+Projection onto the common zero word followed
+by normalization changes the vector by at most
+twice the square root of that bound. This projection
+is only a comparison in the proof. The permutations
+and routing by swaps use polynomial gates and
+polynomial area.
+\end{proof}
+
+The ideal update acts just on its data. On the
+component with good blanks the implemented circuit
+reproduces that ideal unitary to the stated accuracy,
+including returning the blanks, even when the
+other spins are entangled with its data. Transport
+the selected labels by swaps, restore their
+positions and undo the extraction. Since the
+extraction is disjoint from the ideal update,
+the projected-vector error is paid only twice,
+by unitarity. Thus the physical update is an
+ordinary circuit on the original spins with the
+promised error on its ideal input.
+
+\section{Scheduling and the range of accuracy}
+\begin{proof}[Proof of Theorem~\ref{thm:con}]
+For a fixed branch work from the product input
+in the frame before $W$ and apply $W$ once at the
+end. The required simulated gates are the ordered
+list conjugated by $W$. Their choice can depend
+on the branch. The estimates for the ideal
+sublist states apply after inserting any subset
+in inherited order.
+
+First suppose $L$ exceeds a sufficiently large
+fixed power of $P$. Color the gate centers so
+that every two centers in one color are farther
+apart than the complete data and working patches
+of their updates, with an additional margin
+$C_A(1+h+D+E/\mu)$. This takes only polynomially
+many colors by the gate density bound. The
+maximum total number of updates is $C L^2$.
+At each color compute the individual unitary
+choices using the shared ideal initial state of
+that color. No evaluation cost for the classical
+description is required.
+
+To justify parallel use, consider the gates in
+a color sequentially. Insertions already made
+elsewhere in the color change neither the dressed
+operator $B$ of the current insertion nor the
+local constraint operators of its two phases.
+Indeed the data determining these operators lie
+in their finite ordered cones. The expectations
+of $B$ and $B^\dagg B$ change by at most
+$C L^2 e^{-A E}$ in total, increasing the
+spacing coefficient if necessary, by clustering
+and the covariance formula in Section 5
+of~\cite{comp}. The same is true for the squared
+overlap $v^2=|\langle B\rangle|^2/
+\langle B^\dagg B\rangle$. Using the original
+$z,w$ for the new value of $v^2$ leaves the
+coefficient of $\psi_0$ in the two-phase formula
+bounded by $C L^2 e^{-A E}$, since it is affine in
+$v^2$ with bounded coefficients. By unitarity the
+output is still close to the desired ray.
+The phase estimates and the blank extraction hold
+for the new sublist. The simulated unitary operations
+and the extraction circuit can be fixed independently
+of the input values outside the indicated patches.
+Thus this same physical circuit works in the sequential
+verification. It can be run simultaneously on the
+disjoint patches. Telescope on ideal inputs, choosing
+$A$ large enough to absorb all powers of $L$ in these
+estimates. Each step here uses only polynomial depth
+and a polynomial patch side. The number of colors
+is polynomial, so the full depth is polynomial in $P$.
+The ideal branch probabilities are those of the seed
+ensemble reweighted by the squared norms of the
+retained correction product. Convexity of trace
+distance and the truncation error now give the claim.
+
+Choose a fixed integer $K$ at least the polynomial
+degrees needed for the side and depth, with slack
+for all fixed constants. These degrees do not
+depend on $c_0$ once it is small enough. If instead
+$E\le c_0 s\log s$, Corollary 2 of~\cite{comp}
+permits dropping every correction for sufficiently
+small $c_0$, regardless of $L$. Direct preparation
+of the initial ensemble suffices.
+\end{proof}
+
+For the example after the theorem we have
+$D\le s^a$ for a fixed $a\ge1$ because $s$ itself
+is at least singly exponential in $1+b$.
+Take $\zeta=1/(4aK)$. When $L<P^K$ and
+$E\le L^\zeta$ we have $E\le P^{1/(4a)}$.
+Substituting the definition of $P$ gives
+$P\le 2C_0(2+s+D)\le C s^a$ after increasing
+the fixed minimum size. Hence $E\le C' s^{1/4}$,
+which is covered by the second clause of~\eqref{eq:range}
+above that threshold. Any bounded exceptional sizes
+with $s,D,E$ bounded can be handled by finite
+synthesis under the stated $L<P^K$ condition.
+
+\key{Status of the reduction.}
+The construction retains the Boltzmann factor in
+the initial length needed to absorb a seam condition
+number. All subsequent quantum resources used in
+this proof are polynomial in $P$. The argument of
+Section 2 was designed to have temperature-independent
+polynomial degree, with no claim of optimal gate
+scheduling. It borrows ingredients from the earlier
+logarithmic-depth draft~\cite{linear}, including
+the propagation path and the pair of phases, but
+does not use its linear-time compiler. It gives
+no evidence that arbitrary block unitaries at
+the initial scale have equally efficient elementary
+descriptions.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{comp} Companion draft, \emph{Uniform temperature
+scales in geometric thermal comparison}, Theorem 1,
+Corollary 2 and Sections 4--5 (2026).
+\bibitem{linear} Project draft, \emph{Logarithmic elementary
+depth for two-dimensional Gibbs states}, Sections 5--6
+and 19 (19 December 2026).
+\bibitem{taylor} D. W. Berry, A. M. Childs, R. Cleve,
+R. Kothari and R. D. Somma, \href{https://arxiv.org/abs/1412.4687}
+{Simulating Hamiltonian dynamics with a truncated Taylor
+series} (2015).
+\end{thebibliography}
+\end{document}

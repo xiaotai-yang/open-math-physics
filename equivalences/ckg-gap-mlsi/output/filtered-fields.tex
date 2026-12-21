@@ -1,0 +1,761 @@
+\input{ckgdefs}
+\newcommand{\running}{Spatially varying fields at strong coupling}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\pp}{\partial}
+\newcommand{\er}{\epsilon_{\rm rem}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\bo}{\mathrm{box}}
+\newcommand{\tsp}{\mathsf T}
+\newcommand{\bcap}{\mathfrak b}
+\newcommand{\broad}{\mathcal V}
+\begin{document}
+\startnote{ARBITRARY NONCOMMUTING INTERACTIONS \quad / \quad STABILITY}
+{Spatially varying filtered fields\\ for the Gaussian CKG sampler}
+{Starting at any bounded-range qubit Hamiltonian, we construct
+perturbation paths that approximate prescribed local directions
+to any fixed inverse power of the logarithm, in incident norm.
+Along these paths an inverse polylogarithmic ordinary MLSI rate
+is stable over an inverse polylogarithmic interval, as are all
+positive parent eigenvalues. The fields use products of filtered
+Pauli letters. Separating the frequency variables in the derivative
+of a jump avoids any bound on the imaginary-time evolution of an
+unfiltered letter at half the inverse temperature. This argument
+has no weak-coupling hypothesis. The paths generally differ from
+the prescribed straight paths and allow increasing interaction
+range. We make precise where the distinction enters.}
+
+\section{Statement}
+
+Consider arbitrary Hermitian interactions $D$ on open cubes of $N$
+qubits in any fixed dimension $d$, with uniformly bounded maximum
+range and incident norm. Use the maximum metric and absorb inverse
+temperature into $D$. Write
+\[
+ \|W\|_{\loc}=\sup_y\sum_{X\ni y}\|W_X\|,\quad
+ \|W\|_\mu=\sup_y\sum_{X\ni y}
+                  |X|e^{\mu\diam X}\|W_X\| .
+\]
+Bounds in these norms are for the indicated decompositions.
+We can carry interaction labels separately even when they have
+the same support. We drop scalar terms when prescribing a field.
+Use the original onsite three-Pauli Gaussian CKG sampler with
+width one and shifted Metropolis acceptance [Q]. At any point
+let $\rho=e^{-D}/\tr e^{-D}$, $\psi=\sqrt\rho$,
+$\cM X=\rho^{1/4}X\rho^{1/4}$ and
+\[
+ K=-\cM\LL\cM^{-1},\quad g=\gap K,\quad
+ \cE(Y)=\langle Y,KY\rangle_{\HS},\quad
+ \cS(Y)=\|Y\|_2^2\DD(Y^2/\|Y\|_2^2\Vert\rho)
+                               \quad(Y=Y^\dagger).
+\]
+Here $\LL$ acts on observables and $\cS(0)=0$.
+Use the shifted reciprocal coefficient of [D2],
+\begin{equation}\label{B}
+  B=\sup_{0\ne Y=Y^\dagger}
+          \frac{\cS(Y)}{\cE(Y)+g\|Y\|_2^2}.
+\end{equation}
+It equals $\gamma^{-1}$ there by the absolute-value inequality.
+It is comparable with $1/\beta_2$, where $\beta_2$ uses
+the same quotient without $g$ and is the reciprocal of the
+resulting supremum. We will use
+\begin{equation}\label{rates}
+  \alpha\ge c/B,\qquad g\ge c/B,\qquad g\le C,
+\end{equation}
+where $\alpha$ is the ordinary entropy exponent. The first
+two use [D2] and the KMS strip computation [Q]. The upper
+gap bound for the interactions along our paths follows from
+the one-site commutator test as detailed below.
+
+\begin{theorem}\label{main}
+Fix $A>0$ and let $W$ be any prescribed Hermitian perturbation
+of bounded range and incident norm at most one. Write
+$\ell=\log(2+N)$. Suppose $B_0\le N$ at $D$. There are
+$p,C,\mu>0$ depending only on $A$, the dimension and the
+fixed local bounds, and a differentiable path $D_s$ with
+$D_0=D$ so that, throughout
+\[
+                   |s|\le c[(1+B_0)\ell]^{-p},
+\]
+one has
+\begin{align}
+ &\|D_s\|_\mu\le C,\quad
+       \max\{\diam X:(D_s)_X\ne0\}\le C\ell,\qquad
+       \|\dot D_s-W\|_{\loc}\le \ell^{-A},                   \label{geom}\\
+ &\tfrac12\le\frac{1+B_s}{1+B_0}\le2,\qquad
+       \tfrac12\le\frac{\lambda_j(K_s)}{\lambda_j(K_0)}\le2
+                  \quad\text{for all }\lambda_j(K_0)>0 .   \label{stab}
+\end{align}
+The eigenvalues are ordered with multiplicity. In the
+difference in \eqref{geom} we combine the original support
+of a field with the fixed-size box containing it, and use
+the expansion in Section~\ref{boxes} for the tails.
+\end{theorem}
+
+Thus for any family with inverse polylogarithmic ordinary
+MLSI at the starting samples the theorem applies at
+sufficiently large $N$, by [Q] at those samples.
+It retains an inverse polylogarithmic rate.
+In particular a loss of a fixed fraction of the gap
+in a shorter interval than every inverse polylogarithm
+along the specified paths would disprove the relaxed
+implication on the \emph{starting} family at a uniform gap.
+The factor two in \eqref{stab} can be replaced by any
+fixed larger-than-one factor by shrinking the interval.
+
+\paragraph{What the conclusion does not say.}
+The path uses fields recomputed at the instantaneous
+Hamiltonian, with an explicit spatial truncation.
+It is generally not the path $D+sW$. In particular
+the total operator norm of the integrated error from
+the prescribed direction can grow with $N$. We have no
+principle here to identify the spectra of the endpoints
+of those two paths. For the exact temperature direction
+the earlier notes [V, EF] do give a straight-path statement,
+by a separate cancellation.
+
+\section{The filtered direction}
+
+For a seed $P$ let $[D,P_\nu]=\nu P_\nu$ and put
+\[
+ \cU_v X=e^{-\ii vD}Xe^{\ii vD},\quad
+ \theta X=e^{D/2}Xe^{-D/2},\qquad
+ \pp_X Y=XY-Y\theta X .
+\]
+We use a Gaussian of variance $u$ written as
+$G_u(z)=(2\pi u)^{-1/2}e^{-z^2/(2u)}$.
+For $M\ge1$ define the letter
+\begin{equation}\label{letter}
+       P^{(M)}=\int_{-M}^{M}\sum_\nu G_4(b-\nu)P_\nu\dd b .
+\end{equation}
+Expand each prescribed term in Pauli words on its support.
+Select an anchor $j$ within each support and group terms
+there. The sum of the absolute coefficients per anchor and
+the number of letters per word are bounded by a constant.
+Replace every nonidentity letter by \eqref{letter} for the
+current $D_s$ and symmetrize each product with its adjoint.
+Call the resulting direction $W^{(M)}=\sum_j W_j^{(M)}$.
+An onsite field already has this form with one letter.
+Products of the filtered letters need not commute.
+
+We use
+\[
+        M=C_A\log(2+\ell),\qquad R=\lceil C_R\ell\rceil .
+\]
+Constants are fixed in that order, with $C_R$ large enough
+for the polynomial precision chosen below. For a fixed
+instantaneous $D_s$, write $\operatorname{poly}(\ell)$ for
+bounds by a fixed power with a constant factor. In particular
+$e^{C M}$ is allowed, while $e^{C M^2}$ is not.
+We first construct the path, then prove the relative
+form estimates at a point.
+
+\section{Locality of the path}\label{boxes}
+
+\paragraph{A box expansion.}
+Take $\mu>0$ fixed and an a priori bound $\|D_s\|_\mu\le J_*$
+strictly larger than the corresponding initial norm.
+For the grouped seed at $j$ fix a small box $B_j$ containing
+all its letters and the anchor. For each larger box $B$
+containing $B_j$, let $E_B$ be normalized partial trace
+onto its support, tensored back with identity. Define
+$\Delta_B$ by taking successive differences of $E_B$
+in each of the $2d$ faces. In a coordinate endpoint that
+can be moved inward by one without excluding $B_j$, take
+the difference with the endpoint moved inward. At its
+minimum use the undifferenced value. Thus
+$\sum_{B\supset B_j}\Delta_B=\id$ by telescoping, and
+$\Delta_{B_j}=E_{B_j}$. All boxes lie in the cube. Write
+\[
+          \tsp_R^j=\sum_{B\supset B_j,\ \diam B\le R}\Delta_B .
+\]
+We use the ordinary differential equation
+\begin{equation}\label{ode}
+                \dot D_s=\sum_j\tsp_R^j W_j^{(M)} .
+\end{equation}
+The functions on the right are smooth at each finite size
+by the real-time Gaussian representation. Keep each box term
+separately, and integrate it from zero, adjoining it to the
+original interaction. All omitted scalar trace shifts can
+equally be retained throughout.
+
+Here are the required bounds, with no loss in the exponent
+$\mu$ before truncating:
+\begin{equation}\label{boxdecay}
+    \|\Delta_B W_j^{(M)}\|
+         \le C(1+M)^C (1+\diam B)^C e^{-\mu\diam B}.
+\end{equation}
+For details write $\delta_i=\id-E_{\Lambda\setminus\{i\}}$.
+For $X(u)=\cU_u P$ and $i\ne k$ the bounds used are
+\begin{align}
+ \|\delta_i X(u)\|&\le C e^{C|u|-\mu\dist(i,\supp P)},\\
+ \|\delta_i\delta_k X(u)\|&\le C e^{C|u|-\mu\dist(i,k)} .
+                                                        \label{mixed}
+\end{align}
+For the first bound differentiate the variation, subtract
+the full commutator evolution on that variation, and sum
+only terms meeting $i$. Each such term $D_Z$ costs
+$C\|D_Z\|\sum_{l\in Z}\|\delta_l X(u)\|$ since the
+average off $Z$ commutes with $D_Z$. For the second,
+a term meeting $i$ but missing $k$ costs
+$C\|D_Z\|\sum_{l\in Z}\|\delta_l\delta_k X(u)\|$
+by the same reasoning. Use the symmetric bound for
+terms meeting $k$ alone. Those meeting both cost at most
+$C\|D_Z\|$. Terms meeting neither cancel. Multiply by
+the indicated positive distance exponentials and take
+the maximum. The ratio for changing one site in $Z$
+is at most $e^{\mu\diam Z}$, and the terms meeting both
+also pay at most that factor. Integration of the
+commutator evolution and Gronwall give \eqref{mixed}.
+This is the two-point version of [Sp, Section 2].
+
+Fourier inversion in \eqref{letter} uses a Gaussian
+in real time, so both estimates hold on every filtered
+letter with $C(1+M)$ in place of $C e^{C|u|}$.
+For products, $\|\delta_i X\|$ is equivalent up to
+numerical constants to the maximum norm of the
+commutators with one-site Paulis. For two distinct sites
+the corresponding double commutators give the same
+equivalence for $\delta_i\delta_k$, by averaging twice.
+The product rule proves both bounds for the grouped
+terms with polynomial factors in $1+M$. When distinct
+letters are differentiated the two single-site distances
+sum to at least $\dist(i,k)-\diam B_j$.
+
+For a longest edge of $B$, if its two endpoints are
+both outside their minimum positions, $\Delta_B$ includes
+the two opposite face differences. These are averages
+of the double variation over the disjoint faces in the
+following elementary sense. Removing the face is a
+product of the one-site averages there, and identity
+minus that product telescopes into their single-site
+differences with contractions. Use the second bound of
+\eqref{mixed} on the two opposite faces. If only one
+endpoint was moved outward, use the first bound on its
+face, since the letters lie within $\diam B_j$ of the
+opposite face. Remaining differences cost at most two
+each. This proves \eqref{boxdecay} after counting the
+sites of the faces.
+
+\paragraph{Choice of interval.}
+The number of boxes of diameter $l$ containing a
+fixed anchor and the number of anchors in distance $l$
+of any fixed site are polynomial in $1+l$. Thus the
+derivative of the interaction in \eqref{ode} has
+$\mu$-norm $\le C(1+M+R)^C$. Continuity keeps the
+a priori bound for an inverse polylogarithmic interval.
+The omitted derivative has global operator norm
+$\le C N (1+M)^C e^{-\mu R/2}$, which can be made
+$N^{-m}$ for any required fixed $m$. Below $\er$
+denotes such a remainder, with the exponent increased
+before the finitely many polynomial losses. The constants
+$C_R$ affect prefactors, with no effect on polynomial
+exponents. The assertion is first for sufficiently large
+$N$.
+
+At the initial Hamiltonian the single-letter error
+in ordinary norm is $C e^{-cM}$. Use the bounded arity
+to shift the time contour in the Gaussian formula,
+exactly as for the window in [D2, Section 4].
+At a later point, changing the Hamiltonian from $D$ to
+$D_s$ changes \eqref{letter} by at most
+$C(1+M)\|D_s-D\|_\mu$. Indeed Duhamel and the
+single-site propagation estimate for the initial evolution
+sum a perturbation by its incident norm times $C e^{C|u|}$
+at real time $u$. Integrate this against the Gaussian.
+The product rule gives a bound
+\[
+        \sup_j\|W_j^{(M)}-W_j\|
+           \le C(1+M)^C
+                   ( e^{-cM}+\|D_s-D\|_\mu ).
+\]
+As $\|\Delta_B\|\le 4^d$ this also bounds the individual
+error in a box, up to a fixed factor. For large boxes
+use \eqref{boxdecay} as well, since $\Delta_B W_j=0$
+for $B\ne B_j$. Take the geometric mean of the two
+bounds, sum over the boxes and anchors and use an
+interval $|s|\le c\ell^{-p}$ with $p$ large.
+Choosing $C_A$ large for the requested accuracy yields
+\eqref{geom}. This construction requires small total
+\emph{incident} change. It does not impose smallness of
+the initial noncommuting terms.
+
+\section{A form derivative for the full filtered field}
+
+Use the following notation at a fixed point of the path.
+During Sections 4--6 take the \emph{full} direction
+$W'=W^{(M)}$. We treat the truncation error in Section 7.
+For the jump $V$ at the seed $P$ write
+\[
+ f_v(u;y)=\phi(u-y)e^{-\ii v y},\;
+ \phi(z)=(2\pi)^{-1/4}e^{-z^2/4},\;
+ a(u)=e^{-(u+1/2)_+},\quad
+ V=\sqrt{a(u)}\sum_\nu f_v(u;\nu)P_\nu .
+\]
+Here $a(u)$ denotes acceptance, independent of the density
+used in [D2]. With $w(v)=\sech(2\pi v)$ the parent form is
+\begin{equation}\label{rows}
+             \cE(Y)=\int w(v)\|\pp_V Y\|_2^2 .
+\end{equation}
+Row integrals include both real variables $u,v$ and
+all physical seeds. Use $\cE_X$ for centers in $X$,
+$\cE_x$ at a single site, retaining the full Hamiltonian.
+The velocity of $\psi$ and the covariant row derivative are
+given by [V, Section 6], before the weak-interaction
+assumption there is used:
+\begin{align}
+  A&=-m(\ad_{D_s})(W'-\tr\rho W'),\qquad
+                    m(y)=\tanh(y/4)/y, \quad m(0)=1/4,
+                                                        \label{vel}\\
+  \dot\psi&=A\psi+\psi A,\qquad
+  \dot\pp_V+[\pp_V,L_A+R_A]=\pp_{\dot V+[V,A]} .
+                                                        \label{cov}
+\end{align}
+$L,R$ denote left and right multiplication. The right
+side of \eqref{cov} is a single row with its exact thermal
+partner, by differentiating $\theta V=\psi^{-1}V\psi$.
+
+For the rest of the proof suppose $B_s\le 4(1+N)$ and
+set $L=(1+B_s)\ell$. Write $\operatorname{poly}(L)$
+for a fixed polynomial dependent on the local bounds and
+$A$ in the theorem (the latter is distinct from the
+matrix in \eqref{vel}). In particular $1/g$ and $1/\alpha$
+are at most $CL$, and $L=O((1+N)\ell)$.
+We claim
+\begin{equation}\label{goalrow}
+   \int w(v)\|\pp_{\dot V+[V,A]}Y\|_2^2
+            \le \operatorname{poly}(\ell)\cE(Y)+\er\|Y\|_2^2 .
+\end{equation}
+
+\subsection{Windows and their rows}
+
+For each fixed $a_0\in(0,1/4)$ let
+\[
+ X_{b,h}(P)=\sum_\nu e^{-a_0(b-\nu)^2-\ii h\nu}P_\nu .
+\]
+The disk submean bound of [Q] and convolution with a
+Gaussian give
+\begin{align}
+ \int a(b)\|\pp_{X_{b,h}(P)}Y\|_2^2\dd b
+                   &\le C e^{2\pi|h|}\cE_x(Y),\label{sing}\\
+ \|\pp_{X_{b,h}(P)}Y\|_2
+                   &\le C e^{|b|/2+\pi|h|}\sqrt{\cE_x(Y)} .
+                                                        \label{pointrow}
+\end{align}
+In detail, in \eqref{rows} after removing $\sqrt{a(u)}$
+a displacement $u\mapsto u+\ii z$ gives the rotation
+$v-z/2$ up to a scalar of modulus $e^{z^2/4}$. Integrating
+the submean inequality on a unit disk gives the real
+rotation bound at $h$ with $e^{2\pi|h|}$. Convolve in $u$
+to reach the wider window, paying
+$\sqrt{a(b)/a(u)}\le e^{|b-u|/2}$. Use Young's
+inequality or Cauchy--Schwarz to get the integral and
+pointwise assertions. We also have
+\begin{align}
+ \|X_{b,h}(P)\|+\|\theta X_{b,h}(P)\|
+                   &\le C (1+ e^{b/2}),\label{norm}\\
+ \sqrt{a(b)}\left(\|X_{b,h}(P)\|+\|\theta X_{b,h}(P)\|\right)
+                   &\le C e^{-c|b|/k},\qquad
+        k=C(1+R)^d.                                    \label{norm2}
+\end{align}
+For the first, Fourier inversion and completing the square
+give the assertion. For the second, interaction arity
+is at most $k$ and the incident bound is fixed. Nested
+commutators of the onsite seed obey $(Ck)^j j!$
+at order $j$, so shift the Gaussian Fourier contour
+by $c/k$. For $\theta$ complete the square first.
+The norm of the right-hand envelope in $L^2(\dd b)$
+is polynomial in $\ell$. The same estimates hold with
+$a_0=1/4$ in \eqref{sing}, \eqref{norm} and \eqref{norm2}.
+
+Spatial localization will always be in ordinary operator
+norm. For $|h|\le C_1\ell$, the operators in
+\eqref{norm2} have approximants on $x[C_2\ell]$
+with error at most $\er$, by \eqref{mixed} inside the
+Fourier integral. The two factors can be approximated
+independently. Similarly the operators in \eqref{norm}
+for $|b|\le M$ cost at most $\operatorname{poly}(\ell)$.
+The approximation can be made to any fixed required power
+by increasing $C_2$. The same arguments show the
+ordinary propagation estimates for the physical
+generator and any Gaussian modular average as used in
+[V]. More explicitly one can omit acceptance in the
+norm-square estimate for a jump column, apply Plancherel
+in its frequency label, and insert \eqref{mixed} and
+the trivial bound at real times in the Gaussian integral.
+Thus the column is uniformly bounded and has an
+exponentially small error on a radius-$l$ ball, including
+matrix amplifications. The reflected column uses the
+label $u\mapsto-1-u$. For the drift, the hyperbolic
+tangent formula of [E, Appendix I] uses an exponentially
+integrable time tail and a first real-time difference
+at the pole. The commutator with $D_s$ of the onsite
+letter is bounded and exponentially localized since
+$\|D_s\|_\mu$ is bounded. This gives uniform constants
+also in that formula. In the real-time bound reduce the
+exponent of distance if necessary to make the time growth
+integrable against the fixed exponential weights.
+For $g\le C$ in \eqref{rates}, test $K$ on $P\psi$
+where $P$ is a one-site traceless Hermitian unitary
+of zero mean. The row is $[V,P]\psi$ with summable
+squared norms by the same propagation estimate.
+
+\subsection{The derivative with two energy variables}
+
+For an unsymmetrized term with $k_0$ letters
+$P_1,\dots,P_{k_0}$ set $\lambda=\sum_i\lambda_i$,
+where $\lambda_i$ is the frequency of $P_i$, and
+write $W_\lambda'$ for the corresponding frequency
+component, summing when needed. Differentiation of
+$f_v(u;\ad_{D_s})$ gives
+\begin{equation}\label{div}
+ \dot V=\sqrt{a(u)}
+   \int_0^1\sum_{\nu,\lambda}
+     \partial_y f_v(u;\nu+z\lambda)[W'_\lambda,P_\nu]\dd z .
+\end{equation}
+This is the divided difference formula for the two
+eigenvalues $\nu,\nu+\lambda$ of the adjoint action.
+It includes $\lambda=0$ by continuity; one may also
+differentiate the time integral and change the time
+of insertion to the fraction $z$. Here $\partial_y$ is
+the ordinary scalar derivative. The scalar weight in
+$[V,A]$ for the same ordered commutator is
+$\sqrt{a(u)}m(\lambda) f_v(u;\nu)$.
+
+We give the estimate for \eqref{div}. Fix the centers
+$b_i\in[-M,M]$ of the Gaussian windows in the word,
+write $b_*=\sum_i b_i$, and change variables in the
+scalar functions to
+\[
+         r_0=\nu-u+z b_*,\qquad r_i=\lambda_i-b_i .
+\]
+Apart from a numerical factor and the rotations
+$e^{-\ii v\nu}$ and $e^{-\ii z v\lambda_i}$, the
+weight after removing $\sqrt{a(u)}$ is
+\[
+  \left(-\frac{r_0+z\sum r_i}{2}-\ii v\right)
+        \exp\left(-\frac{(r_0+z\sum r_i)^2}{4}
+                                   -\frac{\sum r_i^2}{8}\right),
+\]
+where sums in this display start at one. Take $a_0>0$
+sufficiently small in terms of the maximum word length.
+Factoring out $e^{-a_0\sum_{i=0}^{k_0}r_i^2}$ leaves
+a polynomial times a strictly decaying Gaussian, uniformly
+in $z$. Its Fourier transform at $(s_i)$ is bounded by
+\[
+                 C(1+|v|)\exp(-3\pi\textstyle\sum_i|s_i|).
+\]
+This follows by shifting each contour by $3\pi$ in the
+favorable direction. Importantly these constants are
+independent of the centers $b_i$. For the commutator
+with $A$ use $z=0$, replace the prefactor by $m(\lambda)$
+and use exponent $3\pi/2$ in each Fourier variable
+by first separating $m$ itself. To be precise,
+$m(y)=\int_0^{1/4}\sech^2(qy)\dd q$ has a real-rotation
+measure with finite exponential moment of every order
+below $2\pi$. This follows by the Fourier formula for
+$\sech^2$, as in [V]. Its time translates all the word
+letters simultaneously. Only one row is needed at a time,
+so one such exponential moment suffices.
+
+The resulting terms are commutators of products of
+$X_{b_i,zv+s_i}(P_i)$ with $X_{u-z b_*,v+s_0}(P)$,
+up to scalar phases of modulus one and harmless
+reversals of the $s_i$ signs. For the commutator
+with $A$ there is the additional common time of $m$.
+Apply the exact row rule
+\begin{equation}\label{product}
+        \pp_{UV}Y=U\pp_VY+(\pp_UY)\theta V .
+\end{equation}
+For the row on $P$ use \eqref{sing}, changing the
+acceptance center at cost at most $e^{|b_*|/2}$ in norm.
+Otherwise use \eqref{pointrow} on the marked letter,
+\eqref{norm2} on $P$ with the same change of acceptance,
+and \eqref{norm} on all other letters. Each term of
+\eqref{product} pays just one factor
+$e^{\pi|v|}$ and an integrable rotation cost in the
+Fourier variables. After the $b_i$ integrals every
+additional factor is polynomial in $\ell$.
+For an anchor $j$ the resulting $L^2(\dd u)$ norm
+of the row applied to $Y$, at $v$, is at most
+\begin{equation}\label{oneanchor}
+    \operatorname{poly}(\ell)(1+|v|)e^{\pi |v|}
+                 \left(\sqrt{\cE_x(Y)}+\sqrt{\cE_{B_j}(Y)}\right).
+\end{equation}
+For the term with $m$ the assertion is the same after
+its time integral.
+
+Use \eqref{norm}--\eqref{norm2} for the crude row bounds
+to discard $|v|>C_3\ell$ and Fourier or common times
+larger than $C_3\ell$. These crude bounds use only the
+operator norms of the two products and their $\theta$
+images, with no $e^{\pi|v|}$ factor. Similarly one may
+truncate $|u|\le C_4 k\ell$. For the remaining terms
+the commutator and its $\theta$ image have negligible
+norm at $\dist(j,x)>C_5\ell$ by spatial localization
+of all exact factors as above. This proves the required
+error control even after polynomial counting losses.
+Use \eqref{oneanchor} on the nearby anchors. The
+squared exponential in $v$ cancels the decay of $w(v)$
+on the truncated interval, leaving a polynomial. The
+balls have polynomial overlap in $\ell$. This proves
+\eqref{goalrow}.
+
+\section{Poisson transport}
+
+We spell out the changes in [V, EF] so as to specify
+which estimates a general noncommuting perturbation must
+satisfy. Use the observable generator $\cA$ averaged
+over modular rotations with $p_0(v)=\pi^{-1/2} e^{-v^2}$
+and put
+\[
+  q_1(y)=\sech(y/16)^{32},\quad
+  q_0(y)=\sech(y/16)^{16},\quad
+  A_1=q_1(\ad_{D_s})^{-1} A,\qquad
+  F=\int_0^\infty e^{u\cA}(2A_1)\dd u .
+\]
+The functions $q_i$ are characteristic functions of
+even densities $k_i$, with exponential moments of all
+orders below $8\pi$. As in [EF, Section 9] form
+\begin{align}
+ z(v)&=p_0(v)/2+\ii(p_0*{\rm pv}\,\operatorname{csch}
+                                      (2\pi\,\cdot))(v),\nonumber\\
+ B_L&=\int\overline{z(v)}L_{[V,F]^\dagger}\pp_V,\qquad
+ B_R=\cJ B_L\cJ,\qquad \cJ Y=Y^\dagger,\nonumber\\
+ S&=L_{A_1}+R_{A_1}-B_L-B_R,\qquad
+        \widehat S=\int k_1(b)\cU_b S\cU_{-b}\dd b .
+                                                        \label{S}
+\end{align}
+Here $|z(v)|\le Cw(v)$ and the integral for $B_L$ uses
+the same labels as \eqref{rows}. The Poisson identity
+[V, Lemma 3] proves skew-adjointness, Hermiticity
+preservation and $S\psi=A_1\psi+\psi A_1$.
+It is valid for any Hermitian centered $A_1$.
+Thus $\widehat S\psi=\dot\psi$ in the full direction,
+and the multiplication part of $\widehat S$ is
+$L_A+R_A$ in \eqref{cov}.
+
+Write $A_1=\sum_j G_j$ by applying these maps to
+the field at each anchor with its mean removed.
+We need the bounds
+\begin{align}
+ \|G_j\|+\|\theta G_j\|&\le\operatorname{poly}(\ell),\nonumber\\
+ \|\pp_{\cU_v G_j}Y\|_2&\le\operatorname{poly}(\ell)
+                        e^{\pi|v|}\sqrt{\cE_{B_j}(Y)} .
+                                                        \label{G}
+\end{align}
+The operator and its $\theta$ image have exponentially
+decreasing spatial tails with polynomial prefactor.
+Indeed $q_1^{-1}=\cosh(y/16)^{32}$ is a fixed
+linear combination of imaginary shifts of magnitude at
+most two. They shift each letter of the product.
+Completion of the square moves the center $b_i$ of
+a Gaussian by a bounded amount and costs $e^{C(1+M)}$.
+Use \eqref{norm} and \eqref{pointrow} for the shifted
+windows with $a_0=1/8$. Use the rotation measure of
+$m$ in \eqref{vel} with its exponential moment.
+The product rule \eqref{product} pays this moment only
+for the marked letter. Scalars have zero row.
+The same estimates using \eqref{mixed}, interpolated
+with the trivial bound in time, prove the tail claim.
+
+As averaging preserves the lower entropy rate of the
+original sampler, the mixing argument in [V, Section 4]
+allows truncating the time integral at $T=C_6 L$
+with negligible operator error. Explicitly, on a centered
+Hermitian $G$, Pinsker gives
+$\|e^{u\cA}G\|\le C\sqrt N e^{-\alpha u/2}\|G\|$.
+Dissipative propagation, with the uniform constants verified
+after \eqref{norm2}, localizes the evolution of each $G_j$
+to $j[C_7 L]$. In the approximation one may use the
+full-Hamiltonian generator restricted to the centers
+$J_j=j[C_7 L]$, and then localize its output as a separate
+step. Thus
+\begin{equation}\label{F}
+    F=\sum_j F_j+O(\er),\qquad
+    F_j=2\int_0^T e^{u\cA_{J_j}}G_j\dd u,\qquad
+                       \|F_j\|\le\operatorname{poly}(L).
+\end{equation}
+
+The commutator estimate in [V, Section 4] now yields
+\begin{equation}\label{derK}
+ |\langle Y,(\dot K+[K,\widehat S])Y\rangle|
+         \le \operatorname{poly}(L)\cE(Y)+\er\|Y\|_2^2 .
+\end{equation}
+For clarity, to commute the row at label $i$ through
+a summand $L_C\pp_{V_j}$ of $B_L$, use
+\[
+ [\pp_{V_i},L_C\pp_{V_j}]
+      =L_{[V_i,C]}\pp_{V_j}+L_C[\pp_{V_i},\pp_{V_j}] .
+\]
+The coefficient $C=[V_j,F]^\dagger$ uses only
+polynomially many nearby anchors in $L$ up to negligible
+error. The two commutators on the right are negligible
+for centers separated by more than $C_8 L$. For nearby
+centers use the norms of the coefficients and exact rows
+on $Y$ to bound both products, as in [V, equation
+labeled \texttt{leibniz}]. The envelopes now have
+polynomial integrals, by \eqref{norm2}. The extra
+rotation $b$ in \eqref{S} costs at most $e^{2\pi|b|}$
+in the squared row bound and $O(\ell)$ extra radius
+for $|b|\le C_9\ell$. Its tail in operator norm is
+negligible. This gives a polynomial in $L$ for
+the squared commuted rows, and $B_R$ follows by adjoint
+reflection. Combine with \eqref{goalrow} and Cauchy--Schwarz
+in differentiating \eqref{rows}. This proves \eqref{derK}.
+
+\section{Entropy in the same frame}
+
+We use the entropy derivative identity and two-column lemma
+of [EF, Sections 3 and 5--7]. Here are the precise row
+bounds and the frequency separation needed with this
+choice of field. Put
+$\mathcal G_b=q_0(\ad_{D_s})\cU_b$. We first claim
+\begin{equation}\label{filtered}
+    \|\pp_{\mathcal G_b F_j}Y\|_2
+          \le \operatorname{poly}(L)e^{\pi|b|}
+                               \sqrt{\cE_{J_j}(Y)}
+                              \qquad (Y=Y^\dagger).
+\end{equation}
+Increase $C_7$ to include $B_j$. As in [EF], take
+a Kraus column $U$ for $e^{u\cA_{J_j}}$ and the second
+column $G_j U$. The norms of both columns and their
+reflections are bounded by \eqref{G}. For the reflected
+column use $\theta(G_j)^\dagger$ and reversal of the
+product. The integrated squared row of $\cU_v U$ with
+weight $w(v)$ is at most $Cu\cE_{J_j}(Y)$ by the
+finite-time channel identity of [EF, Section 3].
+For the second column use the product rule and
+\eqref{G}. The factor $e^{2\pi|v|}$ in the square
+of \eqref{G} is at the integrability threshold for $w$.
+Here use the weight of the two-column lemma
+\emph{before} integrating. It is bounded by
+$C e^{-3\pi|v-b|}$ both on the real line and after
+the half shift of the convolution for $q_0$.
+For the term with the row of $G_j$, its integral against
+$e^{\pi|v|}$ costs $C e^{\pi|b|}$. For the term with
+the row of the time channel use Cauchy--Schwarz with $w$,
+also at cost $C e^{\pi|b|}$. The same estimates hold for
+the reflected products since the row sum for a reflected
+column on Hermitian $Y$ equals the original sum.
+This proves \eqref{filtered} after integration in $u$.
+The images $\mathcal G_b F_j$ and $\theta\mathcal G_b F_j$
+also have norm at most $\operatorname{poly}(L)$ and
+spatial approximants at radius $C_{10}L$ to error
+$\er$ for $|b|\le C_{11}\ell$. As in [EF] shift the
+kernel, not an error in an ordinary localized approximation.
+
+For a Hermitian amplitude $Y$ with velocity $\widehat S Y$
+we obtain
+\begin{equation}\label{derS}
+                   |\dot{\cS}(Y)|\le
+       \operatorname{poly}(L)\cE(Y)+\er\|Y\|_2^2 .
+\end{equation}
+We detail the substitution into [EF]. Take
+$r_1=\nu-u,r_2=\nu'-u,r_3=\lambda$, with the two jump
+frequencies $\nu,\nu'$ and the frequency $\lambda$
+of $F$. In its equation labeled \texttt{mult} the last
+factor is now
+\[
+           e^{-(r_1^2+r_2^2)/8}
+               q_1(r_1-r_2-r_3)/q_0(r_3).
+\]
+On either tube in [EF, Section 6] of widths
+$\pi(5/4,5/4,1/4)$ or $\pi(5/4,1/4,5/4)$ its modulus
+is at most
+$C e^{-(r_1^2+r_2^2)/8+2(|r_1|+|r_2|)-|r_3|}$
+on real parts. Thus the scalar entropy identity of
+Chen, Ding and Lu used there gives the same separated
+row integrals. The two row norms in each integrand are
+\[
+ \|\pp_{\broad(u,v+s_1)}Y\|_2,\qquad
+ \|\pp_{[\broad(u,v+s_2),\mathcal G_{s_3} F]}Y\|_2 ,
+\]
+with $\broad(u,h)=\sqrt{a(u)}X_{u,h}(P)$ at $a_0=1/8$,
+and weights as in [EF, equation labeled \texttt{target}].
+The first norm in $L^2(\dd u)$ uses \eqref{sing}.
+In the second, sum \eqref{F} over anchors within
+$C_{12}L$ and use \eqref{product}. For the row on the
+jump, use \eqref{sing} and the bound on both filtered
+multipliers. For the row on $F_j$, use \eqref{filtered}
+and \eqref{norm2}. These use respectively the first
+and second tube. In the first case the time variable $v$
+is truncated at $C_{13}\ell$ before using \eqref{sing}
+twice, since $|z(v)|\le Cw(v)$ cancels the squared
+exponential. All tails use ordinary and reflected
+operator bounds. Every multiplicity and remaining
+integral is polynomial in $L$. This proves \eqref{derS}.
+Only the scalar identity in [EF] and the implementation
+of the separated estimates there are invoked. In
+particular the last step does not invoke its hypothesis
+about a weak noncommuting perturbation.
+
+\section{Returning to the truncated path}
+
+For clarity the form and entropy derivatives have so far
+used the full field $W'$. The physical derivative in
+\eqref{ode} differs from it by $Z$ with $\|Z\|\le\er$.
+Keep the \emph{same} frame $\widehat S$ of \eqref{S}.
+For the entropy derivative of a fixed amplitude the change
+is $\tr Y^2(Z-\tr\rho Z)$, costing at most
+$2\er\|Y\|_2^2$. For the energy, the derivative of a
+real-time letter in the difference direction is bounded
+in operator norm by $2|h|\|Z\|$ at time $h$. Apply
+Plancherel in $u$ after dropping acceptance to control
+the left multiplication in the row. For the right
+multiplication differentiate its reflected jump instead.
+The reflected label $-1-u$ is independent of the
+Hamiltonian. Thus the squared row error, integrated with
+$w$ and summed, is at most $C N\|Z\|^2\|Y\|_2^2$.
+This keeps \eqref{derK} valid, after increasing the
+preliminary precision. In particular an imaginary
+shift is never applied to $Z$ itself.
+
+Use $\dot Y=\widehat S Y$ to compare amplitudes, a
+unitary transport preserving Hermiticity. It need not
+carry the exact thermal line for the truncated direction.
+From \eqref{derK} the absolute log derivatives of
+positive ordered eigenvalues are bounded by
+$\operatorname{poly}(L)$ almost everywhere, since
+$\er/g$ can be made small. This follows also at
+degeneracies by integrating the form comparison with
+an additive multiple of identity and applying min--max.
+Consequently for every nonzero Hermitian amplitude the
+positive denominator in \eqref{B} has absolute log
+derivative bounded by the same type of polynomial,
+using \eqref{rates}. By \eqref{derS},
+\[
+  \left|\frac{\dd}{\dd s}\log\left(1+
+      \frac{\cS(Y)}{\cE(Y)+g\|Y\|_2^2}\right)\right|
+                   \le C[(1+B_s)\ell]^p .
+\]
+Integrate and take suprema in both directions. Continuity
+of $B_s$ follows directly by maximizing on the compact
+unit sphere with positive denominator. Until $1+B_s$
+first exits the factor-two interval about $1+B_0$, we
+have $B_s\le4(1+N)$ and the integrated bound is at most
+$C'|s|[(1+B_0)\ell]^p$. Shrinking the interval by a
+fixed factor and increasing $p$ if needed for \eqref{geom}
+gives Theorem~\ref{main}. The construction was for
+sufficiently large $N$. For the finitely many smaller
+sizes use the straight path and compactness of the
+bounded Hamiltonian sets with the primitive CKG gap
+continuous and positive. Increase $C$ to cover their
+ranges and reduce $c$ if needed.\hfill$\square$
+
+\paragraph{Dependencies.}
+[D2], [Q], [V], [EF] are the companion notes
+\path{dual-state.tex}, \path{quadratic-test.tex},
+\path{quantum-flow.tex} and \path{entropy-flow.tex}.
+[Sp] is \path{research/open1-quantum/sparse.tex}, and
+[E] is the repository's \path{gibbs-two-tables-proofs.tex}.
+The scalar entropy identity used through [EF] is from
+\href{https://www.alphaxiv.org/abs/2610.31571}{Chen,
+Ding and Lu, Appendix C.2}. This is an analytical draft
+for independent verification.
+\end{document}

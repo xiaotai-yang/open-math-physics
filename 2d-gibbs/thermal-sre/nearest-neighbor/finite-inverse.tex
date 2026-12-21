@@ -1,0 +1,398 @@
+\draftsec{Finite inverse blocks and exact averaging}{app:compiled}
+
+We specify what is kept between two scale changes. Arbitrary
+precision in the definition of a block does not give an exact
+finite circuit for that matrix. This matters for a kernel test
+which will be repeated. We replace a list by finite matrices
+close to the ideal list. We then correct the entire positive sum
+by small changes on the data. All errors at this stage are local
+in the sense made precise below.
+
+\subsection{Finite blocks for an amplitude and its inverse}
+
+For the last correction we need one approximation to the common
+amplitude $V$ and its actual matrix inverse. We give the argument
+for a small local gate, using the product cancellation of
+Murota, Dai and Koczor~\cite{MDK} in its alternating form.
+We include the bounds for nonunitary factors.
+
+\begin{lemma}\label{lem:paired}
+Let $D=\one+B$ on $n$ spins, where $B$ is available at small
+scale $\delta$, with $C_q n\delta\le 1/100$. At any required
+precision $e^{-N}$ there is an invertible $D'$ within $e^{-N}$
+of $D$ with inverse within $e^{-N}$ of $D^{-1}$. Both $D'$
+and its exact inverse have finite blocks of scale at most a
+constant with polynomial resources in $n,N$ and the input
+costs. The constant does not depend on $N$.
+\end{lemma}
+\begin{proof}
+Approximate $\log(\one+B)$ by a finite matrix $Z$ given by a
+block of scale at most $3\delta$, using the convergent series
+with sufficiently large polynomial precision. We can arrange
+that the two exponentials of $\pm Z$ suffice within one
+quarter of the required error. Write $Z$ as a scalar identity
+plus $O_q(n)$ square-zero matrices at scale $C_q'\delta$.
+Indeed let $E_j$ trace out the first $j$ letters with normalized
+trace and reinsert identity. In
+$E_{j-1}Z-E_jZ$ the factor at site $j$ is traceless.
+Use a fixed basis of square-zero matrices on that site,
+including the off-diagonal units and
+$(|a\rangle+|b\rangle)(\langle a|-\langle b|)$ for consecutive
+letters. The coefficients on the other sites are normalized
+partial traces and boundedly many one-site matrix elements.
+Each has a block at the stated scale. The last scalar is
+known nonuniformly. Increase $C_q$ so the sum of the scales
+is at most one. Each exponential of an individual square-zero
+matrix $N_j$ is exactly $\one+tN_j$ with inverse
+$\one-tN_j$.
+
+For a symmetric product step $P(d)$ take the exponentials at
+$d/2$ in forward and reverse order, including the scalar. Its
+scale and inverse scale are at most $e^{|d|}$.
+Use the grid $t_j=1-e^{-jh}$, $h>0$, with steps
+$d_j=(1-t_j)(1-e^{-h})$. The ordered sweep $Q(h)$ acts by
+multiplying in increasing grid order from left to right.
+Here are accuracy details for the alternating construction.
+On functions analytic on disks about $1$ write
+\[
+    L_h f(t)=P(d) f(t+d),\quad d=(1-t)(1-e^{-h}),
+       \qquad
+    \frac{L_h-\one}{h(1-t)}=\sum_{i\ge0} h^i D_i ,
+                 \quad D_0=\partial_t+Z.
+\]
+The singularities are removable. The formal solution of
+$L_h f=f$, $f(1,h)=\one$, is unique by the differential
+recursion for the coefficients. It is even in $h$
+because $L_{-h}=L_h^{-1}$. Its constant term at zero
+is $V=e^Z$.
+
+For the supremum on disks of radii $1\le r<r'\le2$,
+$\|D_i f\|_r\le(C/(r'-r))^{i+1}\|f\|_{r'}$ by Cauchy's
+estimate on $|h|=c(r'-r)$, first at $|t-1|=r$.
+The inverse of $D_0$ with zero terminal value costs at
+most $2e^2$ by straight integration. With $k=2p$ and
+$r_j=2-j/k$ the recurrence
+$D_0 f_j=-\sum_{i=1}^j D_i f_{j-i}$ gives
+$\|f_j\|_{r_j}\le e^2(C_1 k^2)^j$ for $j<k$.
+Indeed the sum of the induction ratios is bounded by
+$2e^2\sum_{i\ge1}(Ck)^{i+1}/(C_1 k^2)^i\le1$
+after taking $C_1$ large. The polynomial $f_{<k}$
+is bounded on the radius $1+1/k$ disk for
+$|h|\le h_0=c_2/k^2$. Its divided residual on the
+unit disk is at most $C k$ there, and the first
+$k$ coefficients vanish. Telescoping along the grid
+with $\sum_j h(1-t_j)\le2$ and partial products
+bounded by $e$ yields
+\[
+           \|Q(h)-f_{<k}(0,h)\|\le C k (h/h_0)^k
+                                       \quad(0<h<h_0).
+\]
+
+Let $B(h)=f_{<k}(0,h)V^{-1}$.
+Then $B$ is even, $B(0)=\one$ and
+$\|B(h)-\one\|\le1/2$ on $|h|\le h_1=c_3 h_0$.
+Put $h_j=h\sin(\pi j/(2p))$. In the indicated order,
+\[
+                 \prod_{j=1}^{2p-1}B(h_j)^{(-1)^{j+1}}
+                                         =\one+O(h^{2p}).
+\]
+To verify vanishing of the low coefficients include index zero
+and replace each squared sine by
+$(1-\cos(\phi+\pi j/p))/2$. At each
+$\phi=(2l+1)\pi/(2p)$, $0\le l<2p$,
+reflection of the cyclic order pairs equal arguments with
+opposite powers, with no fixed indices. A cyclic rotation
+exposes the pairs for cancellation. The coefficient at
+$h^{2i}$ is trigonometric of degree at most $i$, so for
+$0<i<p$ it vanishes identically. Return to $\phi=0$.
+The norm is at most $2^{2p}$ on the $h_1$ disk.
+For $h$ a sufficiently small fixed fraction of $h_1$,
+the remaining error and the errors of replacing the
+polynomials by the true sweeps are at most $e^{-c_4p}$
+by the preceding estimates. The intervening $V$ factors
+cancel. Stop each grid when the remaining length is
+$\le e^{-C_5p}$, using one final symmetric step.
+This adds at most $O(e^{-C_5p})$ per sweep before
+the bounded-product losses, with $C_5$ chosen large.
+All the grids have polynomial length since $h_j\ge h/p$.
+Use $p$ a sufficiently large multiple of $N+1$,
+including slack for inversion.
+
+It remains to bound the scale of
+$D'=Q_1 Q_2^{-1}\cdots Q_{2p-2}^{-1}Q_{2p-1}$,
+where $Q_j$ now denotes the actual finite sweep.
+Two sweeps of maximum step $h$ have an exact difference
+block at scale $C h$. Refine each grid to its union
+with the other. In a given coarse step split each
+exponential into its proportional substeps and put
+them in refined order by adjacent swaps. Each swap
+costs a commutator of the changes from identity,
+at most $2 |d_i d_j|$ times the corresponding
+two generator scales and a bounded factor.
+The total for one coarse step of length $d$ is
+$O(d^2)$, and all partial product scales are bounded.
+Summing proves the difference estimate. Write each
+adjacent pair as identity plus the difference
+times the other inverse. Its scale is $1+C h$
+in either direction, and the unpaired sweep costs
+at most $e$. This proves a constant bound since
+$p h=O(1)$. Each inverse is the inverse of the
+chosen finite product, not a separate approximation.
+\end{proof}
+
+\subsection{A correction for local discrepancies}
+
+\begin{lemma}[Repair on the data]\label{lem:exactrepair}
+Suppose $\Omega=V V^\dagger=\sum_z c_z \rho_z$ is a positive
+resolution, where the $\rho_z$ may be unnormalized or singular.
+Suppose $V$ has polynomial log costs and gate counts in all
+cones of side $O(X)$, with total radius $O(X)$.
+For every required fixed $p$ suppose the gates of $V$ admit
+approximants with errors at most $e^{-X^p}$ in both directions,
+whose exact forward and inverse blocks have log scales at most
+a fixed polynomial in $X$ independent of $p$. All their supports
+are unchanged. If $\widetilde\rho_z=D_z\rho_zD_z^\dagger$
+where $D_z$ is a list of spatial changes of radius $O(X)$,
+polynomial incidence and size $e^{-X^p}$ for a sufficiently
+large fixed $p$, then $\Omega$ is an exact positive sum of
+\[
+                        H_{z,l}\widetilde\rho_z H_{z,l}^\dagger .
+\]
+The $H_{z,l}$ have boundedly many layers of radius $O(X)$
+with exact finite blocks of scale at most $e^{-X^2}$ for
+both changes, using polynomial resources in $X$ and the
+input blocks.
+\end{lemma}
+\begin{proof}
+Use the argument of Lemma~\ref{lem:reserve} with the following
+two-sided change. Write $\widetilde V$ for the approximate
+product, $A=\widetilde V^{-1} V$ and
+$D'_z=\widetilde V^{-1}D_z\widetilde V$. The ratio $A$
+and the transformed changes are products of changes on
+radius $O(X)$ of size at most $\exp(-X^p+X^{a})$ at
+polynomial incidence. This follows by changing one gate
+at a time through its original cone. Use the unital product
+$\mathcal E$ of that lemma and
+\[
+  \mathcal M_z=\Cmap A\,\mathcal E\,
+                      \Cmap{A^{-1}(D'_z)^{-1}} .
+\]
+Cancelling the right factor and using unitality gives
+\[
+       \sum_z c_z \mathcal M_z
+                \big(\Cmap{\widetilde V^{-1}}(\widetilde\rho_z)\big)
+                                             = A A^\dagger .
+\]
+The normalized Choi matrix of $\mathcal M_z$ is a congruence
+of the product of the one-site Choi matrices by
+$A\otimes(A^{-1}(D'_z)^{-1})^{\mathsf T}$. Undoing the
+product Choi normalization on each local change costs at
+most $\exp(C X^2\log(q/t))$. Choose $t=e^{-X^{b_1}}$
+for a fixed large $b_1$, then choose $p$ still larger.
+The product cone calculation in Lemma~\ref{lem:reserve}
+gives Kraus matrices proportional to products $C$
+of one-site matrices within $C_q t$ of identity.
+Applying $\Cmap{\widetilde V}$ gives
+$H=\widetilde V C\widetilde V^{-1}$. Group the sites
+by $X$-squares. The transported groups commute and
+admit a bounded coloring on fixed enlargements.
+The scale of a group change in either direction is
+at most $C X^2 t$ times the product of scales in a
+single cone. The latter is $\exp(\poly(X))$ with
+the power fixed before $b_1$. This proves the claim.
+\end{proof}
+
+For our common amplitudes the hypotheses hold.
+Use the exact blocks of the initial amplitude through
+the first length $x$, as described in
+Section~\ref{sec:finiteaccess}. On the later ratios
+through $X$ apply Lemma~\ref{lem:paired} to the
+finite-accuracy small blocks of~\eqref{eq:word}.
+At length $r$ the dimension count is $O(r^2)$ spins
+and the small scale is $e^{-c r\log r}$.
+Hence the lemma applies uniformly for large starting
+length. Its products are polynomial in the requested
+precision and have bounded log scale in both directions.
+The physical support of the specified matrix is still
+the original gate region. Extra work in its block
+does not enter the spatial cone for the repair.
+
+\subsection{A finite contraction for a unitary}
+
+An ordinary norm guarantee on the defect from unitarity
+would give no way to select the small terms below. The
+following approximation has an exact defect block.
+
+\begin{lemma}\label{lem:defect}
+Let $A$ be Hermitian with a bounded-scale block available
+at exponential accuracy. At any fixed power accuracy
+$e^{-N}$, $N\le X^a$, there is a contraction $T$ with
+an exact finite block at scale one satisfying
+\[
+          \op{T-e^{-\ii A}}\le e^{-N}.
+\]
+Both $\one-TT^\dagger$ and $\one-T^\dagger T$ have
+exact finite blocks at scale $e^{-N}$. Resources are
+polynomial in $N,X$ and the block costs. The same holds
+for a polynomial number of such factors.
+\end{lemma}
+\begin{proof}
+Symmetrize a sufficiently accurate finite approximation
+to the generator. Split the time into pieces so that
+each piece has Hermitian matrix $B$ at scale $\le1/4$.
+Approximate $e^{-\ii B}$ by
+$P=\sum_{j=0}^m(-\ii B)^j/j!$, padding the scale
+to two. One two-reflection rotation gives an exact
+unit-scale block of
+\[
+             T=\tfrac32 P-\tfrac12 PP^\dagger P .
+\]
+This follows by the singular-plane identity
+$\sin(3t)=3\sin t-4\sin^3 t$.
+All degrees from one through $m$ in
+$PP^\dagger-\one$ vanish as polynomials in the
+\emph{same} Hermitian $B$. The remaining terms have
+blocks of total scale at most
+$\sum_{j>m} (1/2)^j/j!$. The same holds for the
+opposite product. As
+$\one-TT^\dagger=(\one-PP^\dagger)^2
+(4\one-PP^\dagger)/4$, both defects have exact
+blocks of the required small scale by choosing
+$m$ a sufficiently large multiple of $N+1$.
+The ordinary norm approximation follows from the
+Taylor error and the finite cubic formula. For
+several factors telescope their defects with the
+finite contractions on both sides and increase
+the accuracy for the count.
+\end{proof}
+
+\subsection{Two physical steps}
+
+We summarize the result in a form used for the depth estimate.
+Let $h=1+\log(2+E)$ and restrict for now to $h\ge m^{a_0}$
+with a large enough fixed $a_0$. Use
+\begin{equation}\label{eq:steps}
+         x=\lceil h^{1/8}\rceil,\qquad
+         y=x^{p_2},\qquad X=\lceil E^\gamma\rceil ,
+\end{equation}
+where $p_2$ is sufficiently large, in particular $p_2>16$,
+and $\gamma>0$ is a sufficiently small fixed number.
+Assume $L\ge\sqrt E$. The old geometric result yields
+the invariant of Appendix~\ref{app:iteration} at $x$.
+For fixed $\gamma$ both jumps $x\to y$ and $y\to X$
+obey~\eqref{eq:jumprange} for sufficiently large $E$,
+and fit on the lattice. All powers in the block costs
+can be fixed before choosing $\gamma$. The factor
+$\exp(O(x^2))$ for elementary implementation of one
+old library symbol is $E^{o(1)}$.
+
+\begin{proposition}[Physical inverse presentation]\label{pr:inverse}
+The density through $X$ has an exact positive resolution
+on the physical spins. After resolving the remaining mixed
+positions into basis words each ray can be written as the
+normalization of $T_*^{-1}|0\rangle$, where $T_*$ has a bounded
+number of layers, with diameter $O(X)$ and disjoint gates
+within each. For every gate $T_i$ there is an exact finite
+unit-scale block and an exact finite block of
+$\one-T_iT_i^\dagger$ at scale $\delta=e^{-c X\log X}$.
+Each of these uses at most $X^{C}$ symbols and private work
+spins, counting the initial $O(x^2)$-spin library as above.
+There is a circuit $U$ of actual mathematical unitaries of
+the same geometry such that each gate of the forward
+presentation is within $O(\delta)$ of its respective
+gate of $U$ after a scalar normalization.
+
+Moreover $U=U_x W$ with $U_x$ the original unitary frame
+at $x$, of elementary cost $\exp(O(x^2))$ per layer, and
+$W|0\rangle$ has wrong-letter probability less than any
+fixed small constant on the originally pure positions
+for large $x$. These positions occupy a fraction tending
+to one on squares of side $\gg x$.
+\end{proposition}
+\begin{proof}
+Apply Proposition~\ref{pr:coded} at the first jump.
+We replace its unitary exponential generators by finite
+exactly Hermitian block approximants at a sufficiently
+high power accuracy in $y$. Keep their mathematical
+exponentials unitary for the next application. Such an
+exponential has a unit-scale block to arbitrary precision
+at cost polynomial in its generator scale, description
+and accuracy logarithm, by the construction of
+Lemma~\ref{lem:defect}. For a weak output gate use a
+finite block for the change of its inverse, adding identity
+and defining the new gate to be the inverse of this matrix.
+The opposite change remains available at arbitrary
+precision by a geometric expansion with the same
+smallness after reducing the rate. The replacements
+are close in norm on the full data spaces. Exponents
+for these finite accuracies are taken after all
+geometric bounds in Lemma~\ref{lem:exactrepair}.
+A one-gate discrepancy transported through a bounded
+number of layers has polynomial incidence and bounded
+cone condition loss. Use that lemma to restore the exact
+sum. The final corrections have exact small blocks
+in both directions. In particular there is still a
+mixed input per $y$-tile. We have a finite description
+which can be queried with any predetermined polynomial
+accuracy cost at the next length, without carrying
+the first construction to an arbitrary accuracy
+depending on the next length.
+
+At the second jump form the exact list as in
+Proposition~\ref{pr:coded}. The old unitary frame can
+retain the separate exponential factors. Its bounded
+number of layers is sufficient for this second jump.
+Now replace \emph{all} inverse unitary factors, including
+the preceding ones if needed, by the finite contractions
+of Lemma~\ref{lem:defect} at accuracy $e^{-X^a}$
+for a sufficiently large fixed $a$. Initial symbol
+unitaries can remain unchanged. The corresponding
+forward gates are the mathematical inverses of
+these contractions. For each inverse weak factor
+$\one+D$ use its accurate finite approximation
+$\one+D'$ with an exact small change block. If its
+change scale is $\xi$, use $(\one+D')/(1+\xi)$
+on the inverse side. Its unscaled forward factor
+was chosen before this scalar convention. The scalar
+goes into the classical weights. Its defect has an
+exact block at scale $O(\xi)$ by expanding out the
+identity. Apply Lemma~\ref{lem:exactrepair} before
+this rescaling, taking the error power sufficiently
+large. Its corrections admit the same convention.
+This constructs the asserted $T_i$, including
+the small blocks for their exact defects. The circuits
+for the blocks use polynomially many
+gates and work slots. Private work is allocated
+only when these blocks are called.
+
+To verify the letter estimate, denote the unitary part
+of the first scale change in the $U_x$ frame by $W_1$,
+and that of the second in the preceding frame by $W_2$.
+Before the tiny replacements the unitary part is
+$U_x W_1 W_2$. Drop all weak corrections including
+the repair gates. Use the actual nearby unitaries for
+the exponential factors, taking $U=U_x W_1 W_2$
+with these choices. The correction to the probability
+on a tested site from the first finite replacement
+is negligible, by telescoping on the $O(y)$
+cone of $W_1$ in that first comparison.
+The bound of Proposition~\ref{pr:coded} for $W_1$
+holds on arbitrary vectors whose first-scale pure
+letters are specified, allowing its mixed inputs
+to be arbitrary. The state $W_2|0\rangle$ violates
+one of the required letters in this cone with
+probability at most $C y^2 X^{-8}$, by a union
+bound on commuting tests. Project onto the
+required letters in the cone. The component
+removed has norm at most $C y X^{-4}$.
+On the retained component use the first-scale
+bound, since the observable has no support
+outside that cone. This proves the assertion
+on each original pure position. At the original
+scale $x$ only one mixed digit per tile was kept.
+\end{proof}
+
+The presentation uses exact matrix elements of short
+unitary circuits. It makes no claim that a nonunitary
+factor itself is applied as a deterministic gate.
+The distinction is used in the next appendix.

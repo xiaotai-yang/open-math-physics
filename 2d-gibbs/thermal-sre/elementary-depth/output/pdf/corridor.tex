@@ -1,0 +1,955 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Reducing the square problem to a single corridor}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}One corridor at a time}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\dagg}{\dagger}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}RESEARCH DRAFT \quad / \quad 18 DECEMBER 2026 \quad / \quad SUFFICIENT CONDITION}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Reducing the square problem to\\[3pt]a single corridor\par}
+\medskip
+\noindent
+For the conjectured polylogarithmic depth of unitary ensembles,
+this note reduces the choice of labels for an entire lattice
+to separate choices on individual corridors. Each test concerns
+a single positive matrix on two boundary strips. The matrix
+is obtained by putting a vector into the corridor and leaving
+the two strips open. We ask for near factorization in positive
+order. Theorem~\ref{thm:average} on page~\pageref{thm:average}
+gives an alternative involving just the average matrix,
+with no measurement to choose. It would suffice to
+prove a constant relative approximation by a separable
+operator. Theorem~\ref{thm:fixedloss} on page~\pageref{thm:fixedloss}
+allows any fixed multiplicative loss on an inner
+pair of strips. Theorem~\ref{thm:ppt} gives a variant
+using positive partial transpose.
+Theorem~\ref{thm:mix} gives a sufficient condition in terms of
+local energy expectations. The general test is open.
+Theorem~\ref{thm:tiles} on page~\pageref{thm:tiles} proves
+the depth bound for a lattice of strongly coupled
+squares with separated contact windows.
+
+An unconditional step is a local change between the two
+directions of thermal comparison. It uses a partial trace
+over whole cells in coordinates where the central root is
+a tensor product. This gives a local identity with the
+required norm bounds on both sides. It lets us open at
+least one hole at every junction while keeping an \emph{exact}
+ensemble at a fixed scale, with a small local change on
+every branch. No success probabilities need to be multiplied
+over the lattice.
+
+\section{Problem and the finite test}\label{sec:model}
+Let $K=\beta H$ on the square torus of side $L$, with
+local dimension $q\ge2$, range $R$ and
+$\max_x\sum_{X\ni x}\|k_X\|\le\theta$ for Hermitian terms
+$k_X$ of $K$. Fix $q,R,\theta$. The target $\rho$ is
+$e^{-K}/\tr e^{-K}$. Write $D_\eps$ for the smallest maximum
+depth of a finite convex combination of circuits on the
+original spins preparing the state to trace distance
+$\eps$ after averaging. Each branch starts from the
+same zero product word and uses only one-site and
+nearest-neighbor two-site unitaries. We work with arbitrary
+classical choices and $0<\eps<1/2$. All results below use
+the scale comparison and physical implementation of the
+accompanying draft~\cite{depth}. We call its target
+$D_\eps\le\poly(E)$ the weak bound, where $E=\log(2L/\eps)$.
+
+\subsection{Base matrices}
+Use the undeleted system of Appendix F of~\cite{depth},
+with $O(\log E)$ reserved sites in each widely separated
+reserve set. Interaction terms meeting them are omitted.
+For $L<10\lceil A\log E\rceil$ use the tree estimate there.
+We work at a large integer length $b$ independent of
+$L,\eps$. We may assume $E$ sufficiently large depending
+on $b$, so that $L$ exceeds every fixed length used here.
+Smaller $E$ allows direct synthesis, since $L\le e^E$.
+
+For any additional term deletions let $U,V$ denote the
+base unitary and right comparison of the rapid gauge of
+Section 3 and Appendix F of~\cite{depth}. Use the original order
+of restoration, restricting the Hamiltonian of each
+real-time integral to radius $\lfloor b/100\rfloor$ of
+its anchor. Use $S=\bigotimes_C e^{-K_C/2}$ on the base
+cells, where $K_C$ includes only the surviving terms
+inside that cell. Define
+\[
+                     A=V^\dagg S U .
+\]
+We use the same order and tie rules throughout, with
+deleted terms set to zero. The base density needed for
+the larger scales is proportional to $A A^\dagg$.
+The unitary $U$ cancels in this density. It is useful
+in the proof of a puncture.
+
+All extra geometric cuts will be between whole cells.
+For a region $X$ let $A_X$ use only the terms contained
+in $X$. With an arbitrary number of disjoint regions
+partitioning the lattice, the matrix for all cross-region
+terms removed is the tensor product of these matrices.
+
+\subsection{Definition of a corridor}
+A mesh of large but fixed pitch $m=\lceil e^{\alpha b}\rceil$
+will be used, with a square hole of radius about $w=W b$
+near each vertex, following the geometry of~\cite{width}. Here $W$ and $\alpha$ are sufficiently
+large constants in that order. A corridor $X_e$ between
+two successive holes occupies a neighborhood of the
+associated coarse edge, tapering to fit inside the
+holes at the ends. The complementary regions are the
+plaquettes $D_v$. See Section~\ref{sec:geometry} for
+the precise geometry and all allowed displacements.
+All lengths and numbers of spins in this test are bounded
+in terms of the fixed data only.
+
+On the system with the holes separated, call its right
+comparison $V_{\rm open}$. Let $V_{\rm sep}$ be the right
+comparison when in addition every corridor is separated
+from both incident plaquettes. Exact cancellation of
+gates at a distance gives
+\begin{equation}\label{eq:K}
+        V_{\rm open}^\dagg V_{\rm sep}^{-\dagg}
+           =\prod_e K_e,\qquad K_e=K_{e,L}K_{e,R}.
+\end{equation}
+Each $K_{e,L}$ acts near the interface with just one
+plaquette. Call the strip it uses in that plaquette
+the left port. The other factor uses the right port
+in the other plaquette. The two supports are disjoint.
+Different corridors have disjoint supports as well,
+including all ports. The ratio and the geometry
+are proved below. The designation left and right
+is arbitrary, also for a horizontal corridor.
+
+The test concerns the isolated corridor density
+\[
+                  \gamma_e=\frac{A_{X_e} A_{X_e}^\dagg}
+                            {\tr(A_{X_e} A_{X_e}^\dagg)}.
+\]
+For a unit vector $\phi$ on the corridor define on the
+ports the positive definite Gram matrix
+\begin{equation}\label{eq:gram}
+       W_e(\phi)=\langle\phi|K_e^\dagg K_e|\phi\rangle_{X_e}.
+\end{equation}
+There is no projection on either plaquette here.
+
+\begin{theorem}[Single-corridor criterion]\label{thm:criterion}
+There is a numerical constant $\delta>0$ for which the
+following suffices for the weak bound. At one sufficiently
+large fixed $b$ and for the geometry below, for each
+corridor arising in the construction suppose there is a
+finite pure ensemble of $\gamma_e$ in which every vector
+of positive weight satisfies
+\begin{equation}\label{eq:weak}
+        (1-\delta)X\otimes Y\preceq W_e(\phi)
+                    \preceq(1+\delta)X\otimes Y
+\end{equation}
+with positive definite $X,Y$ allowed to depend on the
+corridor and the vector. Each ensemble can be chosen
+independently. There is no hypothesis on plaquette
+ensembles, on an interpolation, or on a spectral gap.
+\end{theorem}
+
+For a universal bound the hypothesis must hold uniformly
+in the local data entering these tests, including the
+prescribed deletions. The local data of a test can include
+the interaction terms just outside its boundary through
+the definition of~\eqref{eq:K}. No data beyond a fixed
+neighborhood are needed. No claim of polynomial time
+for solving even one such test is made. The large fixed
+size permits arbitrary elementary synthesis on a single
+region. We also give a mixed version.
+Theorem~\ref{thm:robust} on page~\pageref{thm:robust}
+permits perturbations of the corridor densities and
+uses a two-copy estimate for the resulting exceptional
+regions.
+
+\begin{figure}[htbp]
+\centering
+\input{corridor-map}
+\caption{A single edge of the coarse mesh, with widths exaggerated.
+The entire region between the blue port strips is the corridor
+of Section 1. The central region in gold is used only for the
+bounded-loss refinement of Section~\ref{sec:loss}. Both flanks
+end at openings, allowing separate measurements there.}
+\end{figure}
+
+\section{A comparison in either direction}\label{sec:double}
+Distances use maximum-coordinate distance. We recall
+two elementary estimates for the base description.
+Every time interval of its $U,V$ has bounded depth
+on patches of radius $C b$ and bounded overlap per
+layer, by Lemma 41 of~\cite{depth}. A gate and its
+inverse have norms at most $e^{Cb}$. The reason is
+that $O(b)$ strength is varied near the perimeter
+of each base cell. The data of each gate are
+also confined to a radius $C b$ region. In particular
+if two instances differ along a curve, the ratios of
+the corresponding circuits, in either order, act only
+within $C b$ of that curve. A ratio splits over
+portions with separated neighborhoods of this size.
+These statements follow by cancelling gates outside
+the cones of changed gates, using the same assigned
+layers even for a gate that becomes identity. Enlarge
+$C$ to include the data neighborhoods. For a cut
+along cell edges, the $S$ factors in both instances
+are identical.
+
+The identity $A=V^\dagg S U$ directly puts the
+nonunitary factor of a cut on the physical side.
+For a positive expansion over candidate holes it is
+useful to have it on the input side instead. Simply
+pushing it through $S$ can cost $e^{C b^2}$ for
+one cell. The next lemma gives the stronger perimeter
+cost.
+
+\begin{lemma}[Changing the side at one hole]\label{lem:switch}
+Let a square hole of radius $w=Wb$ be rounded to
+whole base cells and denote by $A^-$ the matrix
+when all terms meeting both sides of its boundary
+are removed. For fixed $W$ sufficiently large there
+is an exact identity
+\begin{equation}\label{eq:hole}
+                    A=P A^- B,\qquad
+       \|B\|+\|B^{-1}\|\le e^{C_W b},\qquad
+       \|P-P_0\|\le e^{-c_W b\log b}
+\end{equation}
+where $P_0$ is unitary. The factors $P,B,P_0$ use
+only a neighborhood of the hole of radius $C_W b$.
+They can be taken to be functions of just those local
+data, with a larger $C_W$. The identity holds
+simultaneously for any set of candidate holes with
+disjoint sufficiently enlarged neighborhoods, with
+the respective products of the $P$ and $B$ factors.
+\end{lemma}
+\begin{proof}
+\emph{Isolate a large fixed patch.}
+First restrict all data to a square patch containing
+the proposed hole with a margin $K b$, rounded to
+whole cells. The constant $K$ will be sufficiently
+large in terms of the cone radii. Use a subscript
+$p$ for these patch matrices. Write $H,H^-$ for
+the dimensionless Hamiltonians on it. In this
+proof a small error means at most $e^{-c b\log b}$
+for some $c>0$, allowing decreases of $c$ after
+multiplication by $e^{C_{W,K}b}$.
+
+On this patch, with $S$ the isolated cell roots there,
+\[
+      U_p^\dagg S V_p=Z e^{-H/2}F,\qquad
+      A_p=F^\dagg e^{-H/2} Z^\dagg ,
+\]
+where $Z$ is unitary, and $Z-\one,F-\one$ are small.
+There are corresponding $Z_-,F_-$ for $A^-_p$.
+For detail, the exact comparison $U_{\rm ex}e^{-H/2}=
+S V_{\rm ex}$ uses the untruncated real-time data in
+the same schedule. The changed generator contributions
+have small integrated norm. For $|u|\le\sqrt b$ this
+follows from the factorial commutator bound of Section 5
+of~\cite{depth} at distance $\lfloor b/100\rfloor-O(R)$,
+using only ordinary operator norm. Outside this interval
+the rapid kernel is smaller than $C\exp(-c e^{\sqrt b})$
+in integrated mass including the inner time. The sum
+of the varied strengths on the whole patch is $O_{W,K}(b)$.
+Duhamel comparison thus still gives small errors on
+the propagators and right ratios, even paying the entire
+norm of the patch propagator and inverse. Taking
+$Z=U_p^\dagg U_{\rm ex}$ and $F=V_{\rm ex}^{-1}V_p$
+proves the assertions.
+
+Use also the exact rapid comparison just for reinserting
+the crossing terms of the hole on the patch,
+\[
+                      U_*e^{-H/2}=e^{-H^-/2} V_* .
+\]
+Its cost in norm for $V_*^{\pm1}$ is at most
+$e^{C_W b}$. The unitary $U_*$ and both $V_*^{\pm1}$
+are approximated to small error by operators supported
+within $Cb$ of the hole boundary, by the same estimate
+with anchor restrictions. The approximant for $U_*$
+can be unitary. On the patch we now have
+\begin{align}
+    P_p A_p^-&=A_p C_p,\nonumber\\
+    P_p&=F^\dagg U_*^\dagg F_-^{-\dagg},
+          & C_p&=Z V_*^{-1} Z_-^\dagg .          \label{eq:pc}
+\end{align}
+Thus $P_p$ is close to a local unitary, and $C_p$
+is close to a local operator with the stated norm
+and inverse bounds. Their exact supports may still
+reach the patch boundary.
+
+\emph{Localize the two sides together.}
+In cell-root coordinates~\eqref{eq:pc} becomes
+\[
+        X S=S Y,\qquad
+        X= V_p^{-\dagg} P_p (V_p^-)^\dagg,\qquad
+        Y= U_p C_p (U_p^-)^\dagg .
+\]
+On replacing $P_p,C_p$ by the local approximants,
+both $X,Y$ are exactly local, by the ratio cancellation
+at the beginning of this section. The replacement errors
+are small even after all the $V$ factors, since the
+patch has only boundedly many base cells. Keep a union
+$J$ of whole cells containing both resulting supports
+and enough margin for another application of the
+base cones. Take $K$ large enough that this enlargement
+and the data cones are strictly inside the patch.
+Let $\mathbb E_J$ be normalized partial trace off $J$,
+reinserting identity. Then
+\begin{equation}\label{eq:twirl}
+         (\mathbb E_J X)S=S(\mathbb E_J Y)
+\end{equation}
+\emph{exactly}. In fact $X=S Y S^{-1}$, and $S$ is
+a product on $J$ and its complement. The outer
+similarity cancels by cyclicity of the partial trace.
+Each matrix changes by at most twice its small
+approximation error, by contractivity.
+
+Set $P=V_p^\dagg(\mathbb E_J X)(V_p^-)^{-\dagg}$
+and $C=U_p^\dagg(\mathbb E_J Y)U_p^-$. These are
+still close to $P_p,C_p$ at small error and have
+strictly local support by cancellation. Their formulas
+using the full lattice circuits instead of the patch
+circuits give \emph{the same matrices} tensored
+with identity. The surviving gates and data have not
+changed. Equation~\eqref{eq:twirl} holds for the global
+$S$ as well. Hence $P A^-=A C$ globally, and $B=C^{-1}$
+exists with the claimed bound by inverse perturbation.
+Take $P_0$ the adjoint of the local unitary approximating
+$U_*$. Finally change several holes in succession. Their
+separations leave all the local formulas unchanged, proving
+the simultaneous identity.
+\end{proof}
+
+The use of the linear equation $P A^-=A C$ is important
+here. Truncating the two factors of $P A^- B$ independently
+would not give this argument.
+
+\section{An exact choice of holes and the resulting geometry}\label{sec:geometry}
+Here is a useful strengthening of a list-of-trials construction.
+A single unsuccessful candidate cannot force a large component
+in the chosen geometry. We use a positive identity in place
+of excluding a small \emph{global} weight.
+
+\subsection{Placement}
+Use a periodic square mesh with interval lengths between
+$m$ and $2m$ on each axis. At each junction put a list of
+$n=\lceil e^{\alpha_0 b}\rceil$ candidate squares of nominal
+radius $Wb$, along the positive diagonal from the junction,
+with successive displacements of $D_0 b$ in each coordinate.
+Use rounding to base cells by the locations of their centers.
+Choose $W$ large compared with the base ratio cone and data
+constants, $D_0$ large compared with $W$ and the constants
+of Lemma~\ref{lem:switch}, then $\alpha_0$ large as below
+and $\alpha>\alpha_0+1$. The lists extend less than $m/100$
+in each coordinate at large $b$. The enlarged candidate
+neighborhoods can be taken disjoint across all lists.
+
+\begin{lemma}[One selected opening per junction]\label{lem:open}
+$A A^\dagg$ is an exact positive sum of matrices of the form
+\begin{equation}\label{eq:ensemble}
+          P_{\rm u}\,D_{\rm w}\,A_{\rm open}
+               \left(\prod_{i\ {\rm unselected}} H_i\right)
+                  A_{\rm open}^\dagg D_{\rm w}^\dagg P_{\rm u}^\dagg .
+\end{equation}
+Here there is one selected hole per list. $A_{\rm open}$ uses
+just these holes separated from their surroundings, with
+the full isolated Hamiltonian retained on each hole.
+Each $H_i$ is a positive operator confined to a neighborhood
+of its own unselected candidate of radius $C_W b$.
+$P_{\rm u}$ is a layer of local unitaries and $D_{\rm w}$
+a layer of local invertible gates, at the selected holes,
+of diameters $O_W(b)$. Every gate of $D_{\rm w}$ is
+within $e^{-c_W b\log b}$ of identity.
+\end{lemma}
+\begin{proof}
+Start with all candidate holes separated. Lemma~\ref{lem:switch}
+expresses the full density as a congruence of the resulting
+matrix with the product of $B_i B_i^\dagg$ on its input,
+and the $P_i$ on its output. Divide each $B_i B_i^\dagg$
+by its norm to get $T_i$. For $p=e^{-C_0 b}$ with $C_0$
+large enough they satisfy $4p\one\preceq T_i\preceq\one$.
+On each list independently use the identity in Section 5
+of~\cite{depth}, following~\cite{chain}. Put
+$\Delta_i=T_i-p\one$, $D_i=\Delta_i/\lambda$,
+$\lambda=1-p/2$, and use $i>0$ on the right,
+\[
+ \prod_{i\ge0}T_i
+  =\Delta_0\left(\prod T_i-\prod\Delta_i\right)
+    +p\one_0\left(\prod T_i-\prod D_i\right)
+    +(p\one_0+\lambda^{n-1}\Delta_0)\prod D_i .
+\]
+Telescope both differences into positive products.
+In the first difference use $T_i-\Delta_i=p\one$.
+In the second use $T_i-D_i=p(\one-T_i/2)/\lambda$,
+with the identity at zero. Thus every product has
+one selected factor proportional to identity except
+in the last product, where after scalar rescaling it is
+$\one+E_i$ with
+\[
+          \|E_i\|\le p^{-1}\exp(-p(n-1)/2).
+\]
+Take $\alpha_0>C_0+1$. This error is smaller than
+$\exp(-b^3)$ for large $b$.
+
+For each unselected candidate let $J_i$ be its resulting
+positive factor, absorbing scalar normalizations into
+the coefficient of the summand. Restore its cut algebraically
+by putting $H_i=B_i^{-1}J_i B_i^{-\dagg}$ on the input
+of $A_{\rm open}$. The corresponding $P_i$ has been
+included in that matrix by~\eqref{eq:hole}. Disjointness
+makes the substitutions simultaneous. For a selected
+factor conjugate $(\one+E_i)^{1/2}$ by $A_{\rm open}$
+to move it to the output. Its cone still has radius
+$O_W(b)$. The crude condition number for this conjugation
+is at most $e^{C_W b^2}$, including the isolated cell
+roots. The change from identity is therefore smaller
+than $e^{-b^3/2}$. Take $E_i=0$ if its factor is identity.
+Separating the unitary $P_{0,i}$ from the remaining $P_i$
+and combining the two small gates at each selected
+site gives~\eqref{eq:ensemble}. No operation has been
+conditioned on a measurement in a running circuit.
+\end{proof}
+
+\subsection{The ports}
+For clarity, deform the original mesh by bilinear
+interpolation on its rectangles so each junction moves
+to its selected candidate center. The displacement
+function has Lipschitz constant below $1/10$ in maximum
+norm at large $b$, since its vertex values are $o(m)$.
+The deformation and its inverse therefore have bounded
+Lipschitz constants. In original coordinates for a
+horizontal edge write $t$ for distance along the edge
+to its nearer endpoint, and $y$ for perpendicular
+displacement. Take the corridor on the length of
+the edge with
+\[
+                    |y|\le \tfrac{1}{10}\min(t,m/8).
+\]
+Exchange coordinates on a vertical edge. Map these
+regions forward, omit the separated square holes,
+and assign whole base cells using their centers, breaking
+ties consistently. Each remaining cell off the corridors
+and holes is assigned to its deformed plaquette.
+Use the same regions if a reserve set leaves a part empty.
+
+We record the required clearances. In original coordinates
+outside the inverse images of the holes, the distance
+to every incident junction is at least a fixed positive
+multiple of $W b$, up to $O(b)$ from rounding. For two
+perpendicular incident corridors, proximity to both
+would require $|y|\le |x|/10+O(b)$ and
+$|x|\le |y|/10+O(b)$ near their common junction.
+The same argument with a prescribed enlargement by
+$C b$ puts any possible intersection inside the hole
+by increasing $W$ first. Opposite incident corridors
+are separated along the edge by the hole. Nonincident
+edges have separation of order $m$. Across an occupied
+corridor the two plaquettes are separated by at least
+$c W b-O(b)$, using the lower bound on $t$ there.
+There are no additional contacts through a hole because
+all terms crossing its boundary have been deleted.
+Finally, each unselected candidate is displaced from the
+selected center of its list by at least $D_0 b$ in
+both coordinates on a diagonal. In the inverse mesh
+the two coordinates of this displacement are comparable
+in absolute value and remain away from the corridor
+cones. Taking $D_0$ large puts its entire $H_i$ support,
+with a further margin for the base gates, in one
+plaquette.
+
+The only terms changed in separating corridors are
+therefore the ones at the individual interfaces.
+Their data neighborhoods and ratio cones at scale $b$
+are disjoint between distinct interfaces. This proves
+\eqref{eq:K}. For the complete amplitudes we have
+\begin{equation}\label{eq:amp}
+     A_{\rm open}=\left(\prod_e K_e\right)
+         \left(\bigotimes_v A_{D_v}\otimes
+                  \bigotimes_e A_{X_e}\otimes
+                  \bigotimes_j A_{{\rm hole},j}\right) U_{\rm rem}.
+\end{equation}
+Here $U_{\rm rem}=U_{\rm sep}^\dagg U_{\rm open}$ is
+a unitary supported in the interface neighborhoods.
+It commutes with all $H_i$. Thus the density in the
+middle of~\eqref{eq:ensemble}, before $D_{\rm w}$,
+is exactly a product of independent plaquette densities,
+independent corridor densities and isolated hole densities,
+acted on by congruence with the $K_e$. The plaquette
+density at $v$ is proportional to
+\[
+                  A_{D_v}\left(\prod_{i\ {\rm in}\ D_v}H_i\right)
+                               A_{D_v}^\dagg .
+\]
+A vacant port has a one-dimensional space. Such ports
+and isolated empty components cause no changes in these
+formulas.
+
+\section{Proof of the implication}
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+Choose the tested ensembles on each isolated corridor
+and arbitrary pure resolutions of the plaquette and hole
+densities of Section~\ref{sec:geometry}. Initially all
+these vectors are independent. An exact normalized
+ensemble for $A A^\dagg/\tr(A A^\dagg)$ uses the
+resulting positive coefficients multiplied by the final
+squared norms and then normalized. We describe the
+preparation of each resulting vector, leaving the
+reweighting until all further scale comparisons and work
+restorations are included.
+
+\subsection*{The constant-scale parent}
+For a chosen $\phi$ let $T_e$ be the map appending $\phi$
+to the two port inputs and applying $K_e$. Thus
+$T_e^\dagg T_e=W_e(\phi)$. By the test,
+\[
+          T_e (X^{-1/2}\otimes Y^{-1/2})=J_e B_e,\qquad
+      J_e^\dagg J_e=\one,\quad B_e>0,\quad
+      \|B_e-\one\|\le 2\delta ,
+\]
+using the polar decomposition. Absorb $X^{1/2},Y^{1/2}$
+into their respective plaquette vectors and normalize them,
+keeping the scalar weights. This is a separate operation
+on each plaquette in the description of its input vector.
+Other ports of the same plaquette are disjoint, so their
+changes are compatible. There is no bound required on
+the condition numbers of these matrices.
+
+We now have a product of normalized plaquette vectors,
+normalized isolated hole vectors and blank corridors.
+Apply $\prod B_e$ to the disjoint pairs of ports,
+then the isometries $J_e$ with the blank corridors.
+Each isometry extends to a unitary on the corridor
+and its two ports. The remaining changes at the holes
+are $D_{\rm w}$ and $P_{\rm u}$. All these supports have
+fixed size at the present choice of $b$. A unitary on
+one such support has fixed elementary synthesis cost.
+In particular, the initial product preparation and the
+isometries with blanks are allowed ideal unitaries,
+with swaps through omitted sites reversed. The nonunitary
+factors will be handled by the parent path.
+
+Place a single rank-one complement test on each initial
+plaquette, each isolated hole, and each blank corridor,
+omitting empty regions. The joint kernel is the input
+line. There are boundedly many indices and supports in
+a ball of radius $m$. These tests can be obtained from
+the analogous zero-word tests by the initial preparation.
+Conjugate them by common similarity through the path,
+writing the resulting idempotents as $q_i$. Take
+$H_I=\sum_{i\in I}q_i^\dagg q_i$ for any subset of
+indices. During the interpolation to $B_e$ for all
+edges the uniform gap $1/2$ holds for every such $H_I$
+off its kernel by Lemma 15 of~\cite{depth} with $\delta$
+sufficiently small. Its pair proof applies verbatim to
+any subset since the full terms are kept for the selected
+indices. The unitary layer implementing $J_e$ preserves
+all these gaps.
+
+Interpolating the weak gates of $D_{\rm w}$ costs
+$O(e^{-c_W b\log b})$ per constraint. To verify a uniform
+gap here and later, for commuting idempotents use
+\begin{align}
+    H_I^2&\succeq(1-\chi)H_I,&
+    \chi&=\sup_i\sum_{j\ne i}\|[q_i,q_j^\dagg]\| .       \label{eq:row}
+\end{align}
+Indeed $(q_i^\dagg q_i)^2\succeq q_i^\dagg q_i$ by
+$q_i^2=q_i$ and Cauchy--Schwarz. In
+\[
+    (q_i^\dagg q_i)(q_j^\dagg q_j)
+       =(q_i q_j)^\dagg(q_i q_j)+q_i^\dagg[q_i,q_j^\dagg]q_j
+\]
+the anticommutator error is bounded below by minus
+the indicated commutator norm times the sum of the two
+squares. This proves~\eqref{eq:row}.
+The port changes perturb each projection by $O(\delta)$
+with boundedly many neighbors. They therefore give
+$\chi\le1/8$ by taking $\delta$ small. All subsequent
+unitaries preserve $\chi$. A weak layer at the holes
+meets only boundedly many of the current supports per
+gate and conversely. The increase of $\chi$ is thus
+$O(e^{-c_W b\log b})$. For a unitary step one can
+use the unitary layer itself between the respective
+paths, or continuously interpolate with a logarithm
+of norm at most $\pi$ per disjoint gate.
+
+\subsection*{The increasing scales}
+With $a_0=b$, let $a_j$ and $R_j=G_j G_{j-1}^{-1}$
+be the lengths and weak ratios of Appendix F
+of~\cite{depth}. At each scale $l=a_j$ the gates are
+within $\eta_j=\exp(-c a_{j-1}\log a_{j-1})$
+of identity. There are boundedly many layers,
+with boundedly many gates in a ball of radius $l$
+per layer. The support of a constraint after linear
+interpolation through that scale has radius at most
+$C(m+l)$, by the sum of the earlier lengths. It
+meets at most $C(1+m)^2$ gates per layer. The norm
+of each idempotent thus remains bounded by a numerical
+constant for $b$ sufficiently large, since
+$\sum_{j\ge1}(1+m)^2\eta_j$ tends to zero as
+$b$ increases. Its change in a layer at level $j$
+is $O((1+m)^2\eta_j)$. There are at most
+$C(1+m+l)^2$ nearby indices that can contribute
+to the change of a commutator in its row. Consequently
+the total extra row sum is bounded by
+\[
+      C\sum_{j\ge1}(1+m+a_j)^2(1+m)^2
+                       e^{-c a_{j-1}\log a_{j-1}} .
+\]
+This tends to zero with $b$ even though $m=\lceil
+e^{\alpha b}\rceil$, since $a_j\le a_{j-1}^4+
+C e^{a_{j-1}/A}$ and the lengths grow at least
+quadratically up to the last step. In particular all
+global and subset gaps are at least $1/2$ by~\eqref{eq:row}.
+One first fixes $W,D_0,\alpha_0,\alpha$ and the hierarchy
+constants and then takes $b$ sufficiently large.
+
+\subsection*{Gates and work}
+Apply the physical implementation of Appendices D and F
+of~\cite{depth}. We detail the needed hypotheses.
+The entire constant-scale part has gates, inverse
+gates and analytic interpolations on fixed-size supports.
+One can synthesize unitary blocks and their derivatives
+at fixed cost. The number of constraints in a region
+of given size is at most a constant times the number
+of cells of the original lattice in its $O(m)$ enlargement.
+They can also be assigned distinct physical locations,
+one in each disjoint nonempty input region.
+For a constraint at a growing scale the number of
+weak gates or inverses needed in its block is at most
+$C(1+m)^2$ per layer, constant as a function of $E$.
+By Lemma 44 of~\cite{depth} and block rescaling as in
+Appendix F each such gate has a constant-scale block
+to precision $e^{-E^2}$ with $\poly(E)$ cost.
+The product of the block scales is polynomial since
+there are $O(1+\log\log E)$ levels. The support radii,
+analytic and derivative bounds are polynomial. A
+product counter and the separate gate constructions
+use $O(\log E)$ work spins. The constants can depend on
+$b,m$ and are independent of the eventual reserve
+spacing and work coefficient.
+
+Therefore Lemma 35 of~\cite{depth} applies by its proof,
+giving a unitary on the undeleted sites implemented
+using the reserved sites temporarily. Choose their
+number per set sufficiently large, then take the
+spacing a sufficiently high fixed power of $E$.
+The gap on all index subsets just proved suffices
+for the window comparison under any subset of
+reserve restorations, by the second half of Lemma 34
+of~\cite{depth}. Its counting proof applies since $m$
+is fixed. Thus Lemmas 36 and 37 and the unitary
+telescope in that appendix return all the reserved
+sites. This yields the claimed depth on the physical
+spins. In assigning weights use the exact positive
+coefficients of~\eqref{eq:ensemble} and the input
+resolutions, multiplied by the squared norms after
+the full product of scale changes and the final
+reserve filters on each branch. Include all scalar
+factors from the plaquette normalizations. The ensemble
+before unitary approximation is the one of the
+right Gram calculation in Lemma 33 and Appendix F
+of~\cite{depth}, since $A A^\dagg$ is exactly the
+required base density up to normalization.
+Averaging the unitary errors and using the right
+Gram estimate proves the weak bound.
+\end{proof}
+
+\section{An equivalent finite convex problem and a mixed test}
+\subsection{The data that matter on the corridor}
+Let $P_L,P_R$ now be the strips \emph{inside} $X_e$
+used by the two factors of $K_e$, and set $P=P_L\cup P_R$.
+On any density $\sigma$ of the corridor the relevant matrix
+is the linear function
+\[
+ W_e(\sigma)=\tr_{X_e}
+       \left[(\sigma\otimes\one)
+        (K_{e,L}^\dagg K_{e,L})(K_{e,R}^\dagg K_{e,R})\right].
+\]
+It depends only on $\sigma_P$, and a product reduction
+on $P_L,P_R$ suffices for exact factorization. For
+$\kappa_e=\|K_e\|\|K_e^{-1}\|$, every density satisfies
+\[
+ \|K_e^{-1}\|^{-2}\one\preceq W_e(\sigma)\preceq\|K_e\|^2\one,
+ \qquad \|W_e(\sigma)-W_e(\sigma')\|
+                   \le\|K_e\|^2\|\sigma_P-\sigma'_P\|_1.
+\]
+The latter follows by testing a unit vector on the two
+ports. The surviving base gates along the interfaces have
+total log cost $O(m)$ by their count $O(1+m/b)$.
+Thus $\kappa_e\le e^{C m}$.
+
+For a check of~\eqref{eq:weak} one may, with a constant
+change in threshold, use the two normalized compressions
+of $W$ itself. Fix any unit vectors $a,d$ on the left
+and right ports and put
+\[
+  X_0=\langle d|W|d\rangle_R,\qquad
+  Y_0=\langle a|W|a\rangle_L/\langle ad|W|ad\rangle .
+\]
+If~\eqref{eq:weak} holds at parameter $\eta<1/10$,
+compression puts $X_0\otimes Y_0$ between
+$(1-\eta)^2/(1+\eta)$ and $(1+\eta)^2/(1-\eta)$
+times $X\otimes Y$. Thus the same test with $X_0,Y_0$
+holds at $6\eta$. The converse with no change of
+threshold is immediate. This supplies an explicit
+test independent of any choice of normalization.
+
+Let $\mathcal S_e$ be the compact set of unit vectors
+passing~\eqref{eq:weak}. To see compactness one can
+normalize $\tr X=1$ and use the uniform upper and lower
+bounds on $W$ to bound the two factors and their
+inverses at this fixed dimension. The exact condition is
+equivalent by separation to
+\[
+           \tr(H\gamma_e)\le
+            \max_{\phi\in\mathcal S_e}
+                   \langle\phi|H|\phi\rangle
+             \quad\text{for every Hermitian }H\text{ on }X_e .
+\]
+The passing set is nonempty since any site-product vector
+passes. A finite resolution needs at most $(\dim\cH_{X_e})^2$
+terms by Carath\'eodory. The test is a single finite-dimensional
+convex hull membership problem with uniformity still needed
+over the allowed local data.
+
+\subsection{Preserving the average under purification}
+We may take all reserve sites off the corridors and
+their interface neighborhoods. Fix before any label
+choice a small square about the center of each original
+plaquette. These squares are strictly inside the
+plaquettes for all allowed displacements and avoid all
+candidate neighborhoods. Around an intended reserve
+center take $k=\lceil k_*\log E\rceil$ sites from these
+safe squares, within radius $C_m\sqrt{k}$, using the
+positive density in each mesh rectangle. For large
+$E$ this radius is $o(h)$ and $o(S_*)$ for the $h,S_*$
+of Appendix D of~\cite{depth}. Even if only one reserve
+is used, there is room since $L\ge10\lceil A\log E\rceil$.
+This makes each corridor have area between $c m^2$ and
+$C m^2$, and $|P|\le C b m$. The constants in the late
+restoration permit these changes of reserve placement,
+since the total strength restored per group is still
+$O(k)$ and all its neighborhoods lie within $O(h)$.
+Thus no condition on how to measure a corridor with
+a large portion removed is necessary.
+
+\begin{corollary}[A mixed corridor test]\label{cor:mixed}
+There is a sufficiently small fixed $\nu>0$ such that
+the hypothesis of Theorem~\ref{thm:criterion} follows
+if each $\gamma_e$ is an average of densities $\sigma$
+with $\|\sigma\|\le e^{-\nu m^2}$, each satisfying
+\eqref{eq:weak} at $\delta/2$ for $W_e(\sigma)$.
+It suffices to use POVM effects $M$ of condition number
+at most $e^{\nu m^2}$ in
+\[
+                  \sigma=
+       \frac{\sqrt{\gamma_e}M\sqrt{\gamma_e}}{\tr(\gamma_e M)}
+\]
+provided the same matrix inequalities hold.
+\end{corollary}
+\begin{proof}
+The argument in Appendix G of~\cite{depth} uses the
+minimum output entropy bound for depolarization and
+the Gibbs variational principle to give
+$\|e^{-K_C}/\tr e^{-K_C}\|\le e^{-c |C|}$
+in every isolated base cell. Take their product in
+the corridor. Conjugating by $V_{X_e}^\dagg$ and
+normalizing increases this upper bound by at most
+$\kappa(V_{X_e})^2\le e^{C m^2/b}$, since the
+total strength of all base seams inside is $O(m^2/b)$.
+For large $b$ this gives $\|\gamma_e\|\le e^{-2\nu m^2}$.
+It proves the norm hypothesis for the stated effects.
+
+For each $\sigma$ the Haar refinement of Appendix G
+of~\cite{depth} gives an exact pure ensemble in which
+every reduction on $P$ differs from $\sigma_P$ in
+trace norm by at most $e^{-c_\nu m^2}$. Indeed
+$|P|\log q\le C b m\le\nu m^2/8$ for large $b$.
+The preceding comparison of $W_e$ gives relative
+error at most $e^{C m-c_\nu m^2}$, which fits between
+the two thresholds. The full ensemble mean is exact.
+\end{proof}
+
+\key{A stronger sufficient condition.}
+If each mixed reduction is within trace norm
+$\delta/(4\kappa_e^2)$ of a product on $P_L,P_R$,
+the same proof gives the mixed matrix condition,
+since the product gives an exact product on the ports.
+A general trace estimate decaying just with the
+\emph{minimum} distance between the two strips need
+not beat this sufficient threshold. The condition in
+Theorem~\ref{thm:criterion} tests the actual matrices
+and avoids this large explicit loss.
+
+\input{defects}
+\input{average}
+\input{tiles}
+\input{loss}
+\input{transpose}
+\input{mixing}
+\section{Checks on the proposed test}
+For diagonal interactions in one product basis the
+test holds with zero error, using the corresponding
+computational words. A second case uses a long
+one-dimensional chain across an isolated corridor.
+Suppose its two interior strips can be placed in the
+opposite end sections of a chain of disjoint regions,
+each meeting only consecutive regions by invertible
+operators of bounded condition number. If the corridor
+vectors are obtained from a product over the regions
+by gates on disjoint links, and the two end operators
+$K_{e,L},K_{e,R}$ also act as disjoint links on
+terminal ports of this chain, the product estimate
+of Lemma 14 of~\cite{depth} applies. In this case the
+test holds for sufficiently many intervening links,
+uniformly in the region dimensions. One may include
+overall scalar normalizations in $X$.
+The hypothesis in this second example concerns the
+vectors in the ensemble, so a long geometric distance
+alone does not justify it.
+
+\subsection*{A small obstruction to using trace norm alone}
+Take two inner and two outer qubits. Use identical diagonal
+link operators $\operatorname{diag}(\sqrt t,1,1,1)$ on
+the two pairs, $0<t<1$. Take the two inner spins in
+the diagonal state of $(00,11)$ with probabilities
+$(1-t,t)$. Its trace norm difference from the product
+of its marginals is $4t(1-t)$. Yet the diagonal of the
+port Gram is
+\[
+ \left(t+(1-t)t^2,\ t+(1-t)t,\ t+(1-t)t,\ 1\right).
+\]
+If it satisfies~\eqref{eq:weak}, testing the four
+computational words gives
+\[
+        \frac{W_{00}W_{11}}{W_{01}W_{10}}
+                    \le \left(\frac{1+\delta}{1-\delta}\right)^2
+\]
+where the $W_{ij}$ denote diagonal values. The left
+side is asymptotic to $1/(4t)$, forcing $\delta$
+toward one. At $t=10^{-8}$ the required tolerance
+exceeds $0.9996$. This is only a matrix example
+with growing link condition number. Its two classical
+components pass separately at $\delta=0$. It illustrates
+the need for control of the resolution, and gives no
+counterexample to the preparation conjecture.
+
+\subsection*{Why even trace distance to separability needs care}
+Let each of two local systems consist of a flag qubit
+and a $d$-dimensional system. Give the joint flag $11$
+probability $t$, and each of $00,01,10$ probability
+$(1-t)/3$. On the latter three blocks use $\one/d^2$.
+In the $11$ block use
+\[
+        W_\mu=(1-\mu)\Phi+\mu\,\one/d^2,
+                 \qquad 0<\mu<1 ,
+\]
+where $\Phi$ projects onto a maximally entangled vector.
+The resulting full-rank density is at trace distance at
+most $t$ from the separable cone of normalized states,
+by changing only the $11$ block. Nevertheless its best
+order factor $p$ is exactly
+\[
+            \min\left\{1,\frac{(d+1)\mu/d^2}
+                                      {1-\mu+\mu/d^2}\right\}.
+\]
+Indeed local compression to flag $11$ proves the upper
+bound by testing with the block-positive operator
+$\one-d\Phi$. For the lower bound put $w_0=1-\mu+\mu/d^2$
+and $w_1=\mu/d^2$. The other eigenvalues are $w_1$.
+The operator $w_1[(d+1)\Phi+\one-\Phi]$ is
+separable, since it is proportional to the Haar average
+of the products of $|x\rangle$ and its conjugate.
+When $w_0\ge(d+1)w_1$ it gives the asserted sandwich.
+Otherwise the density itself is a convex combination
+of the maximally mixed state and the normalized Haar
+average. Retain the other flag blocks unchanged.
+Taking $\mu,t$ small shows why an average trace
+estimate alone cannot prove Theorem~\ref{thm:fixedloss}.
+This is an unrestricted matrix example. No realization
+by a bounded-strength two-dimensional Gibbs state
+at growing separation is asserted.
+
+\key{The unresolved estimate.}
+Two facts are useful in assessing an attempted proof.
+First, the operators outside each open strip in
+\eqref{eq:gram} can test very unlikely directions
+through the relative inequalities. Second, the
+corridor input can have long-range classical correlations
+and the resolution is allowed to record them. The
+criterion does not require that the single \emph{average}
+$W_e(\gamma_e)$ factorize. Theorem~\ref{thm:average}
+asks for a separable sum instead of product structure
+for the average, at the cost of a separate change of
+coordinates. The unresolved step is to prove one of
+these estimates for arbitrary interaction data.
+
+\input{finite}
+
+\begin{thebibliography}{9}
+\small
+\bibitem{depth} Accompanying draft,
+\emph{Nearest-neighbor circuits for Gibbs states in two dimensions},
+Appendices D, F and G and the chain estimate in Section 7.
+\bibitem{chain} S. Pilatowsky-Cameo, G. Styliaris, A. Bakshi
+and D. Malz, \href{https://arxiv.org/abs/2609.35973}{One-dimensional quantum Gibbs states in constant circuit depth}, arXiv:2609.35973.
+\bibitem{comm} Project draft,
+\emph{Local circuit decompositions of two-dimensional thermal states},
+the positive expansion in the section on separating interfaces.
+\bibitem{stability} Accompanying draft,
+\emph{Honeycomb and line-graph Gibbs states under local perturbations}, Section 2.
+\bibitem{FR} O. Fawzi and R. Renner,
+\href{https://arxiv.org/abs/1410.0664}{Quantum conditional mutual information and approximate Markov chains},
+Commun. Math. Phys. 340, 575--611 (2015).
+\bibitem{JWX} F. Granha Jeronimo, P. Wu and H. Xu,
+\href{https://arxiv.org/abs/2612.22902}{A quantum de Finetti theorem for full LOCC}, arXiv:2612.22902.
+\bibitem{CMSTW} \'A. Capel, M. Moscolari, S. Teufel and T. Wessel, \href{https://arxiv.org/abs/2310.09182}{From decay of correlations to locality and stability of the Gibbs state}, arXiv:2310.09182.
+\bibitem{FV} S. Friedli and Y. Velenik,
+\href{https://unige.ch/math/folks/velenik/smbook/Ising_Model.pdf}{The Ising model},
+in \emph{Statistical Mechanics of Lattice Systems}, Chapter 3.
+\bibitem{width} Project draft,
+\emph{A puncture argument for polylogarithmic gate diameter in
+two-dimensional Gibbs states}, Sections 2--6 and Appendices B--F.
+\end{thebibliography}
+\end{document}

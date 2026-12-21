@@ -1,0 +1,654 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Keeping the local comparison on the physical spins}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Physical realizations of the labels}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\qp}{\mathcal{S}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ker}{\operatorname{ker}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Keeping the local comparison\\[4pt]on the physical spins\par}
+\medskip
+\noindent
+We give a physical version of the local changes in
+\cite{RL}. It uses a density with sufficiently small operator
+norm in each initial square. Instead of retaining several
+registers on every site, we put a limited set of labels
+in nearly orthogonal states of the original square. It
+suffices to reproduce the moments of a specified list
+of observables. The Gram comparison for the entire
+open input follows from a sparse operator estimate.
+All errors in that comparison become small invertible
+gates, so the ensemble identity on the physical spins
+remains exact.
+
+\section{Statement}
+
+Consider a large square lattice of fixed spin dimension
+$q$. Tile it by squares or rectangles $B$ of sides between
+$X$ and $2X$. The parameter $X$ is sufficiently large.
+Let $G$ be as in the global assertion of~\cite{RL},
+Corollary 3, with the smallness, support and geometric
+sum hypotheses of~\cite{ST}, Section 1. In particular
+a change at a scale $u\ge X^{1/8}$ has norm at most
+$e^{-\nu u\log X}$, and each smaller change has norm
+at most $X^{-100}$. A restriction here can omit
+arbitrary gates but must keep their original order
+and the full support of every retained gate.
+
+On one spin fix a unitary tensor basis, for example
+the shift and clock matrices, orthonormal for
+normalized trace and including identity. A word
+is a tensor product of these matrices. Set
+\[
+     k=\lfloor X^{3/2}\rfloor,\qquad
+     v=\lfloor X^{4/3}\rfloor,\qquad H_0=X^{19/10}.
+\]
+On any of the fixed-multiple enlargements in the
+local changes suppose that for each restricted circuit
+$G_1$ supported there one has
+\begin{equation}\label{eq:dict}
+   \|G_1^\dagg G_1-F_1\|\le e^{-c X\log X},
+   \qquad F_1\in\operatorname{span}
+       \{W:\ W\text{ a word on at most }v\text{ sites}\}.
+\end{equation}
+The constant $c$ is fixed. We call these words
+the test list. Its size in a fixed-multiple
+enlargement is at most $\exp(C v\log X)$.
+In particular it is much smaller than $e^k$.
+There is no restriction on the tensor rank
+of an arbitrary inserted input state on the open
+registers.
+
+\begin{theorem}[A physical circuit with small residual gates]\label{thm:main}
+Let $\tau_i$ be input densities with
+\begin{equation}\label{eq:entropy}
+      \tau_i\succeq e^{-X^{1/12}}\one,\qquad
+      \left\|\bigotimes_{i\in B}\tau_i\right\|
+                         \le e^{-H_0}
+                               \quad\text{on each tile}.
+\end{equation}
+Under~\eqref{eq:dict}, the normalized state proportional
+to $G(\bigotimes_i\tau_i)G^\dagg$ has an exact
+positive resolution into normalized pure outputs
+on the original spins. Each preparation starts
+at a product word and uses a bounded number of
+layers of diameter $C X$. The gates are unitaries
+or invertibles within $e^{-c' X\log X}$ of
+identity, with a fixed $c'>0$. The same estimate
+holds for the inverse changes after decreasing
+$c'$. The classical weights can be chosen after
+normalizing the rays.
+\end{theorem}
+
+Here exactness concerns a resolution by weak invertible
+circuits. It does not mean that all gates in this
+particular resolution are unitary. Both bounds
+in~\eqref{eq:entropy} are used. The first provides
+a range of input variations. The second provides
+room for sets of vectors realizing the required
+moments. Neither implies the other for a general
+family of input states.
+
+\section{A simultaneous moment calculation}
+
+\begin{lemma}[Families of vectors]\label{lem:vec}
+Let $\omega_j$ be positive matrices on a common
+finite-dimensional space, with $\tr\omega_j\le2$,
+$\|\omega_j\|\le e^{-h}$. Take at most $e^{h/100}$
+indices $j$ and at most $e^{h/100}$ matrices $W$
+of norm at most one, including identity, for
+sufficiently large $h$. There is a finite distribution
+on lists of vectors $x_j$ such that
+\[
+       \|x_j\|^2=\tr\omega_j,\qquad
+       \av\, x_j x_j^\dagg=\omega_j
+\]
+and every list used satisfies
+\begin{equation}\label{eq:mom}
+   \big|\langle x_j,W x_l\rangle
+                     -\one_{\{j=l\}}\tr W\omega_j\big|
+                                     \le e^{-h/8}
+\end{equation}
+for every pair and every selected $W$.
+\end{lemma}
+\begin{proof}
+In a separate eigenbasis for each $\omega_j$,
+take the coordinates of $x_j$ to be independent
+fair signs times the square roots of its eigenvalues.
+The first two requirements hold for the original
+product law. For different $j,l$ the expected square
+of the off-diagonal quantity is
+$\tr(W\omega_l W^\dagg\omega_j)\le 2e^{-h}$.
+For $j=l$, the nonconstant part is an off-diagonal
+quadratic in the signs with expected square modulus
+at most $2\tr(W\omega_j W^\dagg\omega_j)\le4e^{-h}$.
+The two possible orders of a paired pair of signs
+give the factor two. By Markov's inequality and
+a union bound the probability of any violation
+is at most $4e^{3h/100-3h/4}$.
+
+We need exact second moments on the good lists.
+Every real linear combination of the entries of
+the individual $x_j x_j^\dagg$ and a constant
+is a polynomial $f$ of degree at most two
+on the sign cube. It satisfies $\|f\|_4\le3\|f\|_2$.
+For completeness a multilinear polynomial with
+coefficients $a_S$ satisfies
+$\|f\|_4^2\le\sum_S 3^{|S|}a_S^2$.
+Write $f=g+s h_1$ in its last sign. The fourth
+moment is the expectation of $g^4+6g^2h_1^2+h_1^4$,
+at most $(\|g\|_4^2+3\|h_1\|_4^2)^2$ by
+Cauchy--Schwarz. Induction proves the estimate.
+Interpolation now gives $\|f\|_2\le9\|f\|_1$.
+For any centered nonzero such real $f$, each
+sign part has integral $\|f\|_1/2$. Its integral
+in absolute value on all bad lists is smaller
+than this by Cauchy--Schwarz and the probability
+bound. Thus no real linear test separates the
+desired tuple of second moments from the convex
+hull of the tuples for good lists. The cube is
+finite. Choose a distribution on the good lists
+realizing the tuple exactly.
+\end{proof}
+
+This proof needs no dimension factor for the
+space in which the vectors live. When using the
+lemma on each tile, one good list suffices for
+an input code. When using it on the output of
+a whole interior, the distribution and its exact
+covariance are essential.
+
+\section{An invariant on the original tiles}
+
+Use the following description at each round.
+There is an ideal physical one-site density
+$\tau_i$ at every site, and for each whole
+tile $B$ there is a linear Hermiticity-preserving
+map $\mathcal L_B$ from matrices on its spins
+to matrices on the same space. Write
+$\tau_B=\bigotimes_{i\in B}\tau_i$ and let
+$\omega_B=\mathcal L_B(\tau_B)$ be a
+\emph{normalized} density with
+$\|\omega_B\|\le e^{-H_j}$, where $j$
+is the number of preceding rounds. The
+actual input is the product over tiles of
+the $\omega_B$. The ideal densities have
+minimum eigenvalue at least $2e^{-K}$.
+Use $K=X^{1/12}+O(1)$ at the start, increasing
+it by at most $C_q\log X$ per round. We
+will have $K\le X^{1/10}$.
+
+We state the required local bounds explicitly.
+They apply to one tile and to the tensor
+product $\mathcal L_I$ on any bounded union
+of tiles in one local calculation, with
+$\omega_I=\bigotimes_{B\subseteq I}\omega_B$.
+Let $\xi_i$ be densities with
+$\|\xi_i-\tau_i\|\le e^{-K}X^{-30}$ and
+$\xi=\bigotimes_i\xi_i$. For $S\subseteq I$,
+let $V$ be an arbitrary matrix on $S$ and set
+$Y=V\otimes\xi_{I\setminus S}$. Write
+$\delta_X=e^{-X^{29/20}}$.
+The bounds we use are
+\begin{align}
+  (1-X^{-12})\omega_I
+       &\preceq\mathcal L_I(\xi)
+                     \preceq(1+X^{-12})\omega_I,           \label{eq:near}\\
+ \left\|\omega_I^{-1/2}\mathcal L_I(Y)
+                              \omega_I^{-1/2}\right\|
+       &\le 2 e^{K|S|}\|V\|,                              \label{eq:norm}\\
+  \left|\tr W(\mathcal L_I(Y)-Y)\right|
+       &\le \delta_X e^{K|S|}\|V\|                        \label{eq:test}
+\end{align}
+for every test word in~\eqref{eq:dict} on $I$.
+In~\eqref{eq:norm} use inverses on the support
+and require the output to be supported there.
+We will verify the estimates directly for
+bounded unions, avoiding multiplication of a
+fixed error bound across the full lattice.
+
+Initially use $\mathcal L_B=\mathrm{id}$.
+Then~\eqref{eq:norm} follows from the
+minimum eigenvalue on $S$ and order on
+the complement. The one-site relative error
+outside $S$ is $O(X^{-30})$, with only
+$O(X^2)$ sites. This gives~\eqref{eq:near}
+as well, and~\eqref{eq:test} is exact.
+
+\section{The desired local outputs}
+
+Take a tile as core, and $I$ a union of
+boundedly many full tiles containing its
+$X$-neighborhood. Use the restrictions of
+$G,G_-$ to the forward cone as in~\cite{RL}.
+The number of tiles needed is bounded by a
+fixed $N_0$ in every calculation. Denote
+the open sites by $O$.
+
+Use the simplex of $\mathbb Z/q^2\mathbb Z$
+labels from~\cite{RL}, Section 2, and write
+\[
+     \xi_i(z_i)=\tau_i+s H_{z_i},\qquad
+        s=e^{-K}X^{-30},\qquad
+        \xi(z)=\bigotimes_i\xi_i(z_i).
+\]
+These densities satisfy~\cite{ST}, Eq.~(2).
+Let $\Omega(z)$ be its transported density on
+the ideal inputs and put
+\begin{equation}\label{eq:Xi}
+                    \Xi_z=\mathcal L_I(\Omega(z)).
+\end{equation}
+By~\eqref{eq:near},~\eqref{eq:norm} and the
+weighted estimate of~\cite{ST}, this lies
+between $(1-3 X^{-10})\omega_I$ and
+$(1+3 X^{-10})\omega_I$. In particular it has
+trace at most two and norm at most $2e^{-H_j}$
+when every current tile has the stated
+entropy bound. By~\eqref{eq:test}, applied
+also at $S=\varnothing$,
+\begin{equation}\label{eq:momentXi}
+        |\tr W(\Xi_z-\Omega(z))|\le 2\delta_X
+\end{equation}
+on the test list. Thus with $F=G^\dagg G$
+and $F_-=G_-^\dagg G_-$ in this restriction,
+\begin{equation}\label{eq:gram}
+ \big\|\tr_I[\Xi_z F]-\tr_I[\xi(z)F_-]\big\|
+                                         \le e^{-c' X\log X}.
+\end{equation}
+Indeed the coefficient of each word in the
+approximant to $F$ has modulus at most three
+by normalized trace, since $\|F\|\le2$.
+The count $\exp(C v\log X)$ times~\eqref{eq:momentXi}
+is absorbed. For the remainder in~\eqref{eq:dict}
+use the bounded trace norms of the two
+interior densities. Now use~\cite{ST},
+Theorem 1. The resulting norm in~\eqref{eq:gram}
+is on all of $O$.
+
+Apply the reweighting lemma~\cite{RL}, Lemma 2,
+with the \emph{identity} lifting on the ideal
+input matrices, and then apply $\mathcal L_I$
+by linearity. This proves an exact identity
+\begin{equation}\label{eq:law}
+                  \sum_z f_z\Xi_z=\omega_I
+\end{equation}
+with $f_z$ a positive combination of product
+probability laws $p(z)=\prod_i p_i(z_i)$ and
+$p_i(z_i)\ge1/(2q^2)$. We do not require
+trace preservation of $\mathcal L_I$. In
+particular~\eqref{eq:momentXi} is used only
+for the Gram, never to justify~\eqref{eq:law}.
+
+\section{Encoding a product law by short lists}
+
+Fix one of the product laws in~\eqref{eq:law}.
+Choose preferred labels $a_i$ independently with
+probabilities $p_i$. On tile $B$ draw independent
+bits $b_i$ of probability $\theta=X^{-30}$,
+conditioned on $\sum_{i\in B} b_i\le k$.
+If $b_i=0$ retain $z_i=a_i$. If $b_i=1$ draw
+$z_i$ independently from $p_i$. Keep the bit
+in the label. Conditional on the bits, averaging
+over the preferred labels and the redraws still
+gives the exact law $p$ on $z$. Hence conditioning
+the bits has made no change to~\eqref{eq:law}.
+For each fixed $a$ the choices on different
+tiles are independent. Denote the allowed
+label strings on a tile by $l=(b,z)$ and
+their probabilities by $w_{B,l}$.
+There are at most
+\[
+          \sum_{j=0}^k\binom{|B|}{j}q^{2j}
+                                      \le e^{C k\log X}
+\]
+such strings. The mass $p_B^*$ of the unconditioned
+allowed bit event is at least
+$1-\exp(-c k\log X)$ by the binomial tail.
+
+Let $H_{j+1}=H_j/(10^5 N_0)$ and
+$r=\lceil 2e^{H_{j+1}}\rceil$. There are only
+boundedly many rounds, so for large $X$
+all $H_{j+1}$ are much larger than $k\log X$.
+On each tile invoke Lemma~\ref{lem:vec} for
+the matrices
+\[
+              \xi_B(z)=\bigotimes_{i\in B}\xi_i(z_i)
+                  \quad\text{indexed by }(l,d),\quad
+                        1\le d\le r .
+\]
+The extra index $d$ repeats a matrix. The
+test list comprises all words of support at
+most $v$ in that tile. The norm hypothesis
+holds at $h=H_0/2$. Initially this follows
+by~\eqref{eq:entropy}. At a subsequent
+step the ideal one-site centers are convex
+combinations of previous $\xi_i(z_i)$,
+as shown just below. Thus every such product
+is bounded in order by the original product
+times $(1+C X^{-30})^{C X^2}$ per round,
+and the initial entropy still suffices.
+Untouched tiles retain their preceding
+bounds. Fix a single good list
+$u_{B,l,d}$ per tile. Its members are unit
+vectors. The matrix with these columns has
+Gram within $e^{-c H_0}$ of identity by
+\eqref{eq:mom} for the identity word and
+the list size. Define
+\begin{equation}\label{eq:new}
+       \omega'_B=\sum_l w_{B,l}\,
+             \frac1r\sum_{d=1}^r
+                   |u_{B,l,d}\rangle\langle u_{B,l,d}|.
+\end{equation}
+It has trace one and norm at most
+$(1+e^{-cH_0})/r$. This gives the next entropy bound with slack.
+
+\subsection{The next lifting}
+
+Let $l_{i,z}(M)$ be the coordinates of a
+matrix in the basis $\xi_i(z)$, with
+$|l_{i,z}(M)|\le C_q e^K X^{30}\|M\|$.
+The new ideal center and the two kinds
+of coordinate functionals are
+\begin{align}
+ \tau'_i&=(1-\theta)\xi_i(a_i)
+                       +\theta\sum_z p_i(z)\xi_i(z),\nonumber\\
+ t_{i,0,a_i}(M)&=(1-\theta)\tr M,\nonumber\\
+ t_{i,1,z}(M)&=l_{i,z}(M)
+                      -(1-\theta)\tr M\,\one_{\{z=a_i\}} .
+                                                       \label{eq:coordinates}
+\end{align}
+In particular $\tau_i'$ is defined by the
+\emph{unconditioned} bit. The coordinates at
+$\tau'_i$ are $1-\theta$ and $\theta p_i(z)$.
+Generally the sum over the bit at each fixed
+$z$ returns $l_{i,z}$. Thus
+$\sum_{b,z} t_{i,b,z}(M)\xi_i(z)=M$.
+Write $t_{B,l}$ for the tensor product of
+the specified functionals. Define the new
+map on the actual tile by
+\begin{equation}\label{eq:map}
+ \mathcal L'_B(Y)=
+       \frac1{p_B^*}
+          \sum_{\text{allowed }l} t_{B,l}(Y)
+              \frac1r\sum_d
+                  |u_{B,l,d}\rangle\langle u_{B,l,d}|.
+\end{equation}
+It sends $\bigotimes_{i\in B}\tau'_i$ to
+$\omega'_B$ exactly. The denominator is a
+constant of the chosen tile, independent of $Y$.
+
+\begin{lemma}\label{lem:ind}
+After increasing $K$ to $K'=K+C_q'\log X$
+the new inputs and liftings satisfy
+\eqref{eq:near}--\eqref{eq:test} on any
+allowed union of tiles, with the same stated
+bounds. This includes unions of tiles last
+changed in different rounds.
+\end{lemma}
+\begin{proof}
+All ideal centers retain the minimum eigenvalue
+bound at the increased $K'$ by the one-site
+order comparison. For every allowed one-site
+coordinate, write $p_{i,b,z}=t_{i,b,z}(\tau'_i)$.
+By~\eqref{eq:coordinates} and the lower bound
+on $p_i(z)$,
+\[
+       \frac{|t_{i,b,z}(M)|}{p_{i,b,z}}
+                          \le C_q e^K X^{60}\|M\|.
+\]
+Increase $C_q'$ so the right side is at most
+$e^{K'}\|M\|/(10q^2)$ with slack.
+For a new nearby input on one site
+the coordinate ratio to the ideal weight
+is within $X^{-30}$ of one. For an arbitrary
+matrix $V$ on $S$, the ratio cost of the
+tensor functional is at most $e^{K'|S|}\|V\|$,
+with slack for the $q^{2|S|}$ matrix units
+in the expansion. These statements hold
+also before conditioning on the bits.
+For $Y=V\otimes\xi_{I\setminus S}$ the product
+of all remaining ratios is at most
+$(1+X^{-30})^{C X^2}$. This proves
+\eqref{eq:near} by positive comparison of
+the individual summands. The norm estimate
+\eqref{eq:norm} follows from the same coefficient
+bounds. Indeed for a positive list $A_l$ summing
+to $\omega$, the map
+$(c_l)_l\mapsto\sum_l c_l\omega^{-1/2} A_l
+\omega^{-1/2}$ is a compression of a diagonal
+matrix on the support, with norm at most
+$\max_l|c_l|$. This works for complex
+coefficients. The positive summands have
+range in the support.
+
+For~\eqref{eq:test} first replace the expectation
+of each test at $u_{B,l,d}$ by that on $\xi_B(z)$.
+The error per term is at most $e^{-H_0/16}$
+by~\eqref{eq:mom}. Next remove the bit
+restrictions and their normalizations. In
+the unrestricted weights the forbidden set
+on each tile has probability at most
+$e^{-c k\log X}$. By the same absolute
+coefficient ratio estimate, the total cost
+of both changes on a bounded union is at most
+\[
+        C\big(e^{-H_0/16}+e^{-c k\log X}\big)
+                                 e^{K'|S|}\|V\| .
+\]
+The unrestricted expression equals the original
+test exactly by~\eqref{eq:coordinates}. Since
+$k=\lfloor X^{3/2}\rfloor$, this gives the
+claimed estimate. On unchanged tiles use
+their stored representation~\eqref{eq:map}
+or the initial identity. The proof uses the
+same factorwise ratio bound with the largest
+$K'$ and the same union bound for the
+forbidden sets. For an identity tile the
+unrestricted matrix is used directly, with
+one-site relative norm bounded by $e^{K'}/2$.
+Equivalently keep the identity tiles as
+matrix-valued coefficients in the preceding
+calculation, expanding the arbitrary $V$
+on $S$ once in matrix units. The initial
+and updated power choices have the indicated
+slack for these constants. The errors need
+only be added over a bounded number of
+tiles in a given comparison.
+\end{proof}
+
+\section{One unitary on the entire incoming subspace}
+
+For a fixed product law and fixed preferred labels
+let $j'$ index the joint choices $(l_B,d_B)$
+over $B\subseteq I$. Write $z(j')$ for its full
+letter string, $u_{j'}=\bigotimes_B u_{B,l_B,d_B}$
+and $w_{j'}=\prod_B (w_{B,l_B}/r)$ with division
+by $r$ in each factor. The list length is at
+most $\exp(H_j/1000)$ by the choice of the
+next entropy and $N_0$. Apply
+Lemma~\ref{lem:vec} on the full interior to
+the positive family
+$\Xi_{z(j')}$ with $h=H_j/2$.
+Use all test words on $I$. This gives a
+distribution of lists $v_{j'}$, for which
+\begin{equation}\label{eq:cov}
+           \av |v_{j'}\rangle\langle v_{j'}|
+                                      =\Xi_{z(j')}
+\end{equation}
+exactly, including at repeated inputs.
+All lists used have the simultaneous bounds
+of that lemma.
+
+Let $U$ and $V$ be the column matrices of
+the $u_{j'}$ and $v_{j'}$ for one such list.
+On the formal direct sum of open inputs
+form the matrices
+\[
+      L=G_-(U\otimes\one_O),\qquad
+                      M=G(V\otimes\one_O).
+\]
+The formal index is never supplied as a
+physical register. It specifies a subspace
+for defining an operation on $I O$.
+We claim
+\begin{equation}\label{eq:all}
+       \|M^\dagg M-L^\dagg L\|\le e^{-c''X\log X},
+              \qquad \tfrac12\one\preceq L^\dagg L,
+                         M^\dagg M\preceq 2\one ,
+\end{equation}
+where both Grams have both bounds.
+
+For $M$, the identity test shows $\|V\|\le2$
+by the list size and the bound on the traces.
+In $V^\dagg W V$ for a test word on $I$,
+the operator-norm difference from the diagonal
+of the desired expectations is at most
+the list length times $e^{-H_j/16}$.
+For $U$ the analogous statement follows from
+the one-tile estimates and a tensor telescoping
+sum over at most $N_0$ tiles. Its diagonal
+targets are the expectations on $\xi(z(j'))$.
+The norm is again bounded by two for the
+column matrix, using the Gram on each tile.
+For a tensor word including open sites
+multiply these estimates by the corresponding
+unitary on $O$. Sum the resulting bounds
+over the two approximants in~\eqref{eq:dict}.
+Their coefficients have modulus at most
+three, and $v\log X=o(H_j)$. For the omitted
+operator of norm $e^{-cX\log X}$ use the
+\emph{whole} column norm bound of two on
+each side, and the bounded trace of the
+individual diagonal target densities. There
+is no factor equal to the number of columns
+on this remainder. Equation~\eqref{eq:gram}
+then gives the first estimate in~\eqref{eq:all}.
+The second follows since the pre-input
+diagonal is within $X^{-90}$ of identity.
+In particular the total formal input
+dimension does fit the physical space.
+
+Use the polar extension calculation of
+\cite{RL}, Section 4, on $L,M$ together.
+It gives a physical unitary $U_*$ and a
+physical invertible $B_*$ on $I O$ such that
+\begin{equation}\label{eq:allcol}
+              M=B_* U_* L,\qquad
+                 \|B_*-\one\|\le e^{-c'''X\log X}.
+\end{equation}
+For clarity if $L=U_L A$ and $M=U_M D$
+are the polar decompositions, extend
+$U_M U_L^\dagg$ from $\Ran L$ to $U_*$ and
+take $B_*=\one+U_M(DA^{-1}-\one)U_M^\dagg$.
+The positive parts differ by at most a constant
+times the Gram difference since their spectra
+are bounded below. This proves the exact
+identity on every column including arbitrary
+superpositions and references. No projective
+measurement of an unknown input label is used.
+
+\clearpage
+\section{Removing the tiles}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For fixed $a,p$ and list $V$,
+apply~\eqref{eq:allcol} to the input
+$\bigotimes_B\omega'_B$ on $I$ and arbitrary
+$Y$ on $O$. By~\eqref{eq:new} the result
+is the sum of the columns $M$ applied to $Y$
+with weights $w_{j'}$. Average first over the
+outer choice of the list $V$ and use~\eqref{eq:cov}.
+The new interior input on the $G$ side is
+$\sum_{j'}w_{j'}\Xi_{z(j')}$. Average over
+$a$ and the positive combinations of $p$
+in~\eqref{eq:law}. The exact product-law
+identity of Section 5 yields $\omega_I$.
+Thus the action of $G$ on the current
+interior input is reproduced exactly by a
+positive sum of actions of $B_* U_* G_-$
+on the new product over physical tiles.
+This holds on every exterior including
+states correlated with further spectators.
+
+Remove the gates by a bounded coloring of
+tiles with disjoint fixed enlargements
+as in~\cite{RL}, Corollary 3. The same
+forward-cone restriction and ordering proof
+applies. The liftings of Lemma~\ref{lem:ind}
+and the entropy bound on~\eqref{eq:new}
+supply the next round, and a bounded number
+of decreases of $H_j$ preserve all the
+strict power separations used in the proof.
+After all removals we have a product of
+physical tile states. Resolve each into
+pure vectors by any spectral decomposition,
+prepared by one unitary per tile. Apply the
+recorded $B_* U_*$ in reverse order of
+the removals. Retain the squared norms of
+the completed vectors in the final weights.
+All the operations of~\eqref{eq:allcol}
+are on the original lattice, proving the
+claim.
+\end{proof}
+
+\key{Limits of the construction.}
+The low support condition~\eqref{eq:dict}
+is an operator norm approximation of a
+Gram, uniform on its entire input.
+An approximation of a few reduced states
+would not justify the simultaneous-column
+argument. The vectors and local unitaries
+here can have arbitrary cost of elementary
+synthesis. This note does not assume a
+short circuit for a general matrix on a
+tile.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{ST} Companion manuscript, \emph{Moving a change
+of a Gram matrix to a small set of inputs} (2026).
+\bibitem{RL} Companion manuscript, \emph{A local change
+of circuits with retained classical labels} (2026).
+\end{thebibliography}
+\end{document}

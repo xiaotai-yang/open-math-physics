@@ -1,0 +1,457 @@
+\input{ckgdefs}
+\newcommand{\running}{Propagation of entropy production}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\KL}{\mathsf D}
+\begin{document}
+\startnote{DIAGONAL INTERACTIONS \quad / \quad A DYNAMICAL OBSTRUCTION}
+{How fast can entropy production reach\\the interior of a Gibbs region?}
+{For reversible single-spin dynamics with bounded local log odds
+and rates, we give a Gaussian estimate for entropy production
+inside a region initially at conditional equilibrium.
+The error depends on the initial entropy. In three dimensions
+at a uniform gap, a persistent boundary signal through distance
+$r$ forces a lower bound $c r^2$ on the worst-case mixing time.
+For the particular thermal input used in the proof the time is
+also at most $C r^2$ at fixed accuracy. The argument uses the
+Markov property of the reference and does not need a gap in
+a box with new boundary conditions.}
+
+\section{A finite-time estimate}
+
+Let $\mu$ be a strictly positive binary Gibbs law on a finite cube
+in $\ZZ^d$ with bounded range and incident strengths. Write $P_t$
+for a continuous-time reversible single-spin chain. Conditional
+on the spins other than $x$, its term there is the conditional
+resampling generator multiplied by a rate $r_x$ between two
+fixed positive constants. This includes the exact diagonal CKG
+rates of [T]. Allow the rate to depend on a fixed neighborhood
+of $x$, and take the integer $R\ge1$ large enough for both the
+rates and the reference conditionals to be determined on $x[R]$.
+All reference conditional probabilities are in
+$[\eps,1-\eps]$ for some fixed $\eps>0$.
+
+Write $\eta_t=\eta_0P_t$, $D_A(t)=\KL((\eta_t)_A\Vert\mu_A)$,
+$D(t)=D_\Lambda(t)$ and
+\[
+     \cI_x(t)=-\eta_t\cL_x\log(\eta_t/\mu),\qquad
+                       D'(t)=-\sum_x\cI_x(t)
+\]
+with $\cL_x$ the observable term. All norms on measures below
+are unhalved $\ell^1$ norms. Use maximum-distance neighborhoods
+$I[l]$ clipped to the sample. Fix a nonempty $I$ of diameter at
+most $a r$, with $r$ a large integer.
+
+\begin{theorem}\label{prop}
+If $\eta_0/\mu$ depends only on sites off $I[r]$, set
+$H_t=r^2/(r+t)$. For all $t>0$,
+\begin{align}
+ \int_0^t\sum_{x\in I[\lfloor r/2\rfloor]}\cI_x(u)\,\dd u
+                     &\le C e^{-c H_t}D(0),                 \label{budget}\\
+ D_I(0)&\le D_{I[\lfloor r/2\rfloor]}(t)+C e^{-c H_t}D(0),\label{entropy}\\
+ \|(\eta_t)_I-(\eta_0)_I\|_1
+                   &\le C\sqrt{|I|\,t\, D(0)}\,e^{-c H_t}.\label{trace}
+\end{align}
+Constants only use the fixed local and aspect bounds. The original
+volume can be arbitrarily large at fixed $r$.
+\end{theorem}
+
+The hypotheses mean that the input can have an arbitrary law
+on the outer spins, and uses the original conditional Gibbs law
+in the interior. In particular the result is not an operator-norm
+bound for propagation from arbitrary nonequilibrium inputs.
+
+\section{The current through a subset}
+
+Fix a time with a strictly positive law $\eta$ and a subset $S$.
+Put $T_x=x[R]$ and
+\[
+  \delta_x(S)=D_{S\cup T_x}-D_{S\setminus T_x},\qquad
+  B_x(S)=\one_{\{T_x\cap S\ne\varnothing,\ T_x\not\subseteq S\}}.
+\]
+Write $L_x(S)=-\eta\cL_x\log(\eta_S/\mu_S)$, so
+$-\dot D_S=\sum_x L_x(S)$.
+\begin{lemma}\label{current}
+One has $L_x(S)=0$ when $x\notin S$, and otherwise
+\[
+          L_x(S)\le\cI_x+
+                 C B_x(S)\sqrt{\cI_x\delta_x(S)} .
+\]
+In particular the coefficient of $\cI_x$ here is one.
+\end{lemma}
+\begin{proof}
+The first assertion follows by support. When $T_x\subseteq S$,
+updating $x$ induces the same kernel on $S$, preserving its reference.
+The full entropy loss is at least the marginal loss by the chain
+rule or convexity of the conditional two-spin production as a
+function of the input probability. Here a direct verification
+uses Jensen on $(p-b)(\operatorname{logit}p-\operatorname{logit}b)$
+at fixed reference $b$, since this is the sum of the two binary
+relative entropies.
+
+For the crossing case condition on $S\setminus x$ under $\eta$.
+In the remaining average write $p,b$ for the full plus probabilities
+under $\eta,\mu$ given all other sites, $a=\EE p$ and $B$ for the
+reference plus probability given $S\setminus x$. Write
+$l(z)=\log(z/(1-z))$. At this conditioning the two terms are
+\[
+         L=\EE[r_x(p-b)](l(a)-l(B)),\qquad
+         I_*=\EE[r_x(p-b)(l(p)-l(b))].
+\]
+Here $b,B\in[\eps,1-\eps]$ and
+$I_*\ge c\EE(p-b)^2$. If $a\in[\eps/2,1-\eps/2]$ then
+$|L|\le C\sqrt{I_*}|a-B|$. In all cases
+\[
+                             L-I_*\le C .
+\]
+Indeed $l(b)-l(B)$ is bounded. In the part
+$(p-b)(l(a)-l(p))$, when $p>b$ its positive part is
+bounded by $C+\log^+((1-p)/(1-a))$.
+When $p<b$ it is bounded by $C+\log^+(p/a)$.
+Both logarithms have mean at most one by $\log^+ z\le z$.
+Outside the central interval $|a-B|$ and $\sqrt{I_*}$ are both
+bounded below. Thus in all cases
+$L\le I_*+C\sqrt{I_*}|a-B|$.
+Average the conditioning and apply Cauchy--Schwarz. The mean
+squared difference is at most half of $D_S-D_{S\setminus x}$
+by binary Pinsker and the chain rule. This proves the claim.
+\end{proof}
+
+\section{A smooth random boundary}
+
+Here is a finite-range version of the random partition of [RL].
+For any one-Lipschitz real coordinate $d_x$ on the sites choose
+a random set $S_s$ depending on $s\in\RR$ as follows.
+Independently open each $T_x$ with a small fixed probability
+$p_0$. Merge sites in every open ball into one part, taking
+the transitive closure. Singletons are allowed. Give each part
+$V$ a deterministic representative $z_V$ and include it
+independently with probability
+\[
+        f_V(s)=\frac{1}{1+\exp(\kappa(s-d_{z_V}))},
+                 \qquad a_V(s)=\kappa f_V(s)(1-f_V(s)).
+\]
+Take $\kappa>0$ sufficiently small. Denote expectation over
+both choices by $\EE_s$, and put
+\[
+    F_s=D-\EE_s D_{S_s},\quad p_x(s)=\Pr(x\in S_s),\quad
+                   u_x(s)=\EE_s B_x(S_s)\sqrt{\delta_x(S_s)}.
+\]
+All these quantities can depend on the physical time, except the
+inclusion probabilities and the randomization law.
+
+\begin{lemma}\label{mask}
+For constants uniform in the coordinate and the sample,
+\begin{align}
+ \Pr(x\in S_s)&\le C e^{-c(s-d_x)_+},&
+ 1-p_x(s)&\le C e^{-c(d_x-s)_+},                             \label{tails}\\
+ 1-p_x(s)&\ge c\quad\text{if }s\ge d_x,\qquad&
+ \sum_x e^{c|s-d_x|}u_x(s)^2&\le C\partial_s F_s .          \label{charge}
+\end{align}
+\end{lemma}
+\begin{proof}
+The diameter of the part containing a fixed site has an
+exponential tail, also if its own ball is forced open. A chain
+of $j$ distinct intersecting balls has at most $C_R^j$ choices
+from that site and probability at most $p_0^{j-1}$, and to
+reach distance $m$ it needs at least $m/(2R)$ balls.
+This proves the first two bounds with $\kappa$ small. The lower
+bound in \eqref{charge} follows by keeping the site isolated,
+an event with probability bounded below.
+
+For each part $V$ let
+$\Delta_V=D_{S_s\cup V}-D_{S_s\setminus V}$.
+It is nonnegative and does not depend on its own color.
+Independent differentiation gives
+$\partial_s F_s=\EE_s\sum_V a_V(s)\Delta_V$.
+Fix $x$ and condition on all flags except that of $T_x$.
+In the partition with that flag forced open write $V$ for the
+part of $x$. Without this flag it splits into at most $|T_x|$
+parts and the exterior colors can be shared in the two choices.
+Conditional on those exterior colors, $\delta_x(S_s)\le\Delta_V$.
+Before merging, the probability of a crossing is at most
+\[
+      C_R \exp\big(\kappa\diam V-\kappa|s-d_x|\big)
+\]
+by the union bound on the less likely color relative to $d_x$.
+With the flag already open the crossing is impossible.
+Moreover
+$a_V(s)\ge c_\kappa e^{-\kappa\diam V-\kappa|s-d_x|}$.
+Write $\EE^\#$ for the forced law. Cauchy--Schwarz gives,
+with $m_*=2d+2$,
+\[
+ u_x(s)^2\le C e^{-\kappa|s-d_x|}
+     \EE^\#[(1+\diam V)^{m_*}e^{3\kappa\diam V}]
+     \,\EE^\#[(1+\diam V)^{-m_*}a_V(s)\Delta_V].
+\]
+The first factor in expectation is bounded. In the other,
+forcing the flag costs a factor at most $1/p_0$ in the
+unconditional expectation. Each part is charged at most
+$|V|$ times, absorbed by $(1+\diam V)^{m_*}$ up to a constant.
+This proves \eqref{charge}.
+\end{proof}
+
+\section{A differential inequality with an exponential weight}
+
+Use $d_x=\dist(x,I)$ and for small $0<\theta\le\theta_0$
+define
+\[
+                F_\theta^{\rm w}
+                   =\int_\RR \theta e^{-\theta s} F_s\,\dd s .
+\]
+The weight has infinite total mass on the negative half-line.
+The integral is finite since $F_s$ vanishes exponentially as
+$s\to-\infty$ by \eqref{tails}, at fixed volume. In particular
+$\int\theta e^{-\theta s}\partial_s F_s\,\dd s
+=\theta F_\theta^{\rm w}$. Differentiations can be made for
+strictly positive inputs first. At fixed finite size the random
+set has finitely many possible values, and the probability
+of a non-full set is integrable against the weight on
+$(-\infty,0]$.
+
+Put $J_\theta=\sum_x e^{-\theta d_x}\cI_x$. Lemma~\ref{current}
+and the lower bound in Lemma~\ref{mask} give
+\[
+ \frac{\dd}{\dd t} F_\theta^{\rm w}
+    \le -c J_\theta+
+      C\sum_x \sqrt{\cI_x}\int_\RR\theta e^{-\theta s}u_x(s)\dd s .
+\]
+For each $x$ the square of the last integral is at most
+\[
+ C\theta e^{-\theta d_x}
+      \int_\RR\theta e^{-\theta s} e^{c|s-d_x|} u_x(s)^2\,\dd s
+\]
+by Cauchy--Schwarz and $\theta_0<c/2$.
+Sum with \eqref{charge} and use the integration by parts.
+Consequently
+\[
+      \frac{\dd}{\dd t} F_\theta^{\rm w}
+            \le -cJ_\theta+C\theta\sqrt{J_\theta F_\theta^{\rm w}},
+ \qquad
+    F_\theta^{\rm w}(t)+c'\int_0^t J_\theta(u)\dd u
+              \le C e^{C\theta^2 t} F_\theta^{\rm w}(0).
+\]
+
+For the prescribed initial density, $F_s(0)=0$ if the retained
+set surely contains every site off $I[r]$. More generally
+$F_s(0)$ is bounded by $D(0)$ times the probability of missing
+one such site, since the entire likelihood is preserved on all
+other outcomes. By \eqref{tails} and polynomial growth this
+probability for $s\le r$ is at most
+$\min(1,C(1+r)^d e^{-c(r-s)})$. Split the integral at
+$r-C_1\log(2+r)$ with $C_1$ large. It follows that
+\[
+           F_\theta^{\rm w}(0)\le C e^{-3\theta r/4}D(0)
+\]
+for large $r$, uniformly in $\theta$. Thus the left side of
+\eqref{budget} is bounded by
+$C e^{C\theta^2 t-\theta r/4}D(0)$.
+Choose $\theta=c_2 r/(r+t)$ with $c_2$ sufficiently small.
+This proves \eqref{budget}. Exactly the same proof gives that
+bound for any fixed smaller-than-one fraction of $r$, by
+starting the last split sufficiently close to $r$.
+
+\section{Interior retention}
+
+For \eqref{entropy} use the reflected coordinate $d'_x=-d_x$
+in the mask construction, choosing $s$ uniformly in
+$[-3r/8,-r/4]$. Let $G(t)$ be the average of $D_{S_s}(t)$
+over this choice and the mask. Up to probability $Ce^{-cr}$
+the resulting set contains $I$ and is contained in
+$I[\lfloor r/2\rfloor]$. This follows by the tail bounds and
+polynomial growth even when the ambient volume is arbitrarily
+large. Thus $G(0)\ge D_I(0)-Ce^{-cr}D(0)$ and
+$G(t)\le D_{I[\lfloor r/2\rfloor]}(t)+Ce^{-cr}D(0)$.
+
+For clarity, \eqref{charge} and Cauchy--Schwarz in $s$ now
+give
+\[
+     \sum_x (\EE_{s\ {\rm uniform}}u_x(s))^2\le C D(t)/r^2 .
+\]
+Over sites beyond $I[\lfloor r/2\rfloor]$ there is an extra
+$C e^{-cr}$ factor by the same weighted inequality.
+Use Lemma~\ref{current}, the negligible inclusion probabilities
+of those distant sites, and put
+$J_{\rm in}=\sum_{x\in I[\lfloor r/2\rfloor]}\cI_x$,
+$J=\sum_x\cI_x$. Then
+\[
+      -\dot G\le J_{\rm in}+Ce^{-cr}J+
+         C r^{-1}\sqrt{D(t)}\left(\sqrt{J_{\rm in}}+
+                                                 e^{-cr}\sqrt J\right).
+\]
+Integrate using \eqref{budget}, $\int_0^t J\le D(0)$ and
+$D(t)\le D(0)$. For $t\le r^2$ this proves
+\eqref{entropy} after decreasing the exponent. For larger $t$
+the assertion holds by increasing the constant.
+
+For the last bound in Theorem~\ref{prop} pair the dynamics with
+a contraction on $I$. The absolute derivative is at most
+$C\sum_{x\in I}\sqrt{\cI_x}$ by the conditional binary formula
+in Lemma~\ref{current}. Cauchy--Schwarz and \eqref{budget}
+prove \eqref{trace}. Inputs with zero probabilities follow
+by initial mixture with $\mu$ and continuity, using Fatou's
+lemma for the production integrals. This finishes the proof.
+\hfill$\square$
+
+\section{Consequences for a boundary signal}
+
+Let $\nu$ be the law under any exterior change off $I[r]$,
+so on this neighborhood its single-site conditionals agree
+with $\mu$. Equivalently one can start with an exterior tilt.
+Assume
+\[
+                     \|\nu_I-\mu_I\|_1\ge\delta>0 .
+\]
+Denote the chain gap by $g$ and the ordinary entropy decay
+rate by $\alpha$. For $0\le v\le r$ write
+$D_v^\nu=\KL(\nu_{I[v]}\Vert\mu_{I[v]})$.
+On the full sample let $\sigma_v$ have density
+$\nu_{I[v]}/\mu_{I[v]}$ against $\mu$.
+This density depends only on the outermost $R$ layers of $I[v]$
+by the Markov property. In particular
+\begin{equation}\label{cap}
+      \log(\sigma_v/\mu)\le C_a r^{d-1},\qquad
+      \KL(\sigma_v\Vert\mu)=D_v^\nu\le C_a r^{d-1}
+                  \quad (r/4\le v\le r).
+\end{equation}
+Indeed each shell site has probability at least $\eps$ for
+either value conditionally on previously read sites. The
+outer layer has $O_a(r^{d-1})$ sites: on each coordinate line
+the thickening before clipping is a union of intervals of
+length at least $2v+1$, so there are boundedly many components
+in the relevant span. Count the boundary edges and thicken by
+a fixed amount. If the original diagonal Hamiltonian has a
+quantum perturbation and bath outside this neighborhood, its
+physical interior marginal is diagonal. Tracing the exterior
+gives a classical likelihood on the outermost $R$ layers.
+The same discussion applies after losing a fixed margin.
+
+\begin{theorem}\label{conseq}
+With $T=\max(1,t_{\rm mix}(1/4))$ at full $\ell^1$ accuracy,
+a fixed signal implies $T\ge c_\delta r^2/\log(2+r)$.
+At a uniform gap $g\ge g_0>0$ one also has
+\[
+       D_{r/3}^\nu\ge c_\delta r^2,\qquad
+       \min(T,\alpha^{-1})\ge
+           c_\delta\,\frac{r^2}{(1+(d-3)\log(2+r))^2}
+                                      \quad(d\ge3).
+\]
+Thus $T\ge c_\delta r^2$ and $\alpha\le C_\delta/r^2$ in
+dimension three at a uniform gap. In that case there is a
+fixed $\delta'>0$ such that the time to reach distance $\delta'$
+starting from $\sigma_r$ is between $c r^2$ and $C r^2$.
+For diagonal CKG, the mixing lower bounds and the upper
+bounds on the rate apply also to the quantum sampler.
+\end{theorem}
+Radii in this section are rounded inward by at most a constant.
+
+\begin{proof}
+Use \eqref{trace} on $\sigma_r$ at
+$t=c_1 r^2/\log(2+r)$ with $c_1$ small. Equation \eqref{cap}
+absorbs all polynomial factors into the exponential in
+\eqref{trace}. The evolved law has distance at least $\delta/2$
+from $\mu$. The kernel at time $T$ contracts total variation
+by at least a factor four by the triangle inequality and
+the Jordan decomposition. Thus a fixed multiple of $T$ suffices
+for accuracy $\delta/4$, proving the first assertion.
+
+\paragraph{Quadratic cost.}
+The earlier [B] proves this for a fixed signal using a variational
+problem. We give a dynamical argument from \eqref{entropy}.
+The latter estimate with an interior set of diameter $O(r)$
+and width $w\le r$ holds with error
+$C e^{-c w^2/(w+t)}D(0)$ whenever $w\ge C_1\log(2+r)$.
+Indeed the only use of the aspect bound was to absorb a
+polynomial in $r$ times $e^{-cw}$ in the two tail estimates.
+Increase $C_1$ there.
+
+For any density $f$ of entropy $D$ and $b\ge2$ replace it by
+$\min(C_b f,e^b)$ of mean one, with $C_b\ge1$. For positive
+$f$ this constant exists by continuity. The removed probability
+is at most $D/(b-1)$, since $x\log x-x+1\ge(b-1)x$
+on $x\ge e^b$. The same total mass is added at smaller values.
+The entropy cannot increase: subtract from $x\log x$ the
+linear function of slope $1+b$ and use monotonicity on each
+side of $e^b$. The change of the law in $\ell^1$ is at most
+$2D/(b-1)$. This operation preserves the support of the
+likelihood as a function of the sites.
+
+For a density bounded above by $e^b$ that bound persists
+under the dynamics, and
+\[
+                D(t)\le e^{-c g t/b}D(0).
+\]
+In fact $x\log x-x+1\le C b(\sqrt x-1)^2$ on the stated
+range, and production dominates four times the energy
+of the square root. Combining with \eqref{entropy}, after
+one trimming, an inward step through width
+$w=C_2(\sqrt b+\log(2+r))$ reduces the entropy on the smaller
+region by a factor $1/16$ compared with the input before
+trimming. More explicitly, previously the likelihood was on
+the outermost $R$ layers of $I[v]$. Apply \eqref{entropy} with
+the smaller set $I[v-w]$, buffer $\lfloor w/2\rfloor$ and
+$t=C_3 b/g_0$. Choose $C_3$ large, then $C_2$ sufficiently
+large. The estimate controls the \emph{initial} entropy
+on that smaller set. No time evolution is retained for
+the next step. Project the trimmed law to that set and
+extend by the original conditionals. Its likelihood is
+again on the outermost $R$ layers by separation. This
+last operation leaves the marginal on $I$ unchanged.
+
+Start at $\sigma_{r/3}$ with $D_0=D_{r/3}^\nu$. Take $b_j=
+c_4 r^2\,2^{-j}$, using all steps with $b_j\ge2$.
+There are $O(\log(2+r))$ steps and their total width is at
+most $C\sqrt{c_4}\,r+C\log^2(2+r)$, less than $r/4$
+for $c_4$ small and $r$ large. The accumulated $\ell^1$
+error on $I$ is at most
+$C\sum_j16^{-j}D_0/b_j\le C' D_0/r^2$.
+The final divergence is at most $C r^{-8}D_0$.
+By Pinsker the signal is at most
+$C D_0/r^2+C r^{-4}\sqrt{D_0}$, giving the claimed cost.
+If any density vanishes first mix $\nu$ with a tiny fraction
+of $\mu$ and pass to the bound by continuity.
+
+\paragraph{Using the cost in time.}
+An inward step as above, without trimming, with $t=T$
+and $w=C(\sqrt T+\log(2+r))$ gives
+\[
+                       D_{v-w}^\nu\le \tfrac12 D_v^\nu
+\]
+when the step fits. This uses the relative entropy contraction
+coefficient at time $T$, at most $1/4$ by [HT]. The same
+statement holds for $t=(\log4)/\alpha$ and the corresponding
+$w$. A step larger than $r/4$ already gives the desired lower
+bound on $t$. Otherwise take all steps fitting between $r$
+and $r/3$. Their number is at most $C+(d-3)\log_2 r$ by
+the upper and lower costs. This proves the rate and time bounds.
+If $\alpha^{-1}$ is interpreted through the physical dynamics,
+restriction of the input to diagonal states can only give an
+upper bound on the full quantum coefficient.
+
+Finally for $d=3$, apply \eqref{entropy} to $\sigma_r$ with
+inner set $I[\lfloor r/3\rfloor]$, buffer $\lfloor r/2\rfloor$
+and time $c_5 r^2$. The cost just proved and \eqref{cap} show
+that the full remaining divergence is at least $c r^2$ for
+$c_5$ sufficiently small. The likelihood is still bounded by
+$e^{C r^2}$. The scalar bound
+$x\log x-x+1\le(1+C r^2)|x-1|$ in this range gives a
+fixed lower bound on $\ell^1$ distance. Conversely the
+initial density has $L^2(\mu)$ norm at most $e^{C r^2/2}$.
+The gap gives the matching upper bound on time on this input.
+\end{proof}
+
+\paragraph{Inputs and open point.}
+[RL] is \path{research/open1-quantum/random-layers.tex}.
+[B] is the earlier \path{quadratic.tex} under
+\path{notebooks/2026-12-14/given-the-result-we-have-for/work/}.
+[T] is the companion \path{tuning.tex}.
+[HT] is Hirche and Tomamichel,
+\href{https://arxiv.org/abs/2306.12343}{\emph{Quantum R\'enyi
+and $f$-divergences from integral representations}}, Lemma 4.1;
+only its classical case is used here. These necessary dynamical
+consequences do not establish a uniform gap in a system with a
+boundary signal. The argument is a draft for review.
+\end{document}

@@ -1,0 +1,816 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{accent}{HTML}{075B63}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={Physical bands and thin erasures at polylogarithmic distances}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\cp}{\succeq_{\rm cp}}
+\newcommand{\ve}[1]{|#1\rangle}
+\newcommand{\pair}[1]{\widehat{#1}}
+\newcommand{\caK}{\mathcal K}
+\newcommand{\caN}{\mathcal N}
+\newcommand{\caR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\td}{D_{\rm tr}}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\title{Physical bands and thin erasures\\at polylogarithmic distances}
+\author{Analytical continuation of the 2D Gibbs project $\cdot$ Unreviewed}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A comparison in completely positive order survives an invertible operation
+on the continuing memory, with an explicit cost in its condition number.
+Applying this fact on small patches of the marked reference gives a
+polylogarithmic recovery radius for a class of missing-cell patterns.
+In particular the missing cells can form a grid of lines of thickness
+$O(\log\log L)$, or many closely spaced parallel strips.
+The estimates concern a common ensemble before a fixed unitary.
+They reduce preparation to the corresponding retained marginals.
+A second ensemble satisfies both ordinary product estimates and full-band conditional information estimates at polylogarithmic distances. These statements leave general face erasures open. We use the earlier project's
+analytical estimates, without the quantum-history conjecture.
+These results are supplementary to the preparation argument of~\cite{P},
+which does not depend on the thin-erasure estimates here.
+\end{abstract}
+
+\section{Objects and claims}
+
+Fix the site dimension $q$, range, local interaction strength and inverse
+temperature $0<\beta<\infty$ of the square-torus problem in~\cite{R}.
+We allow arbitrary noncommuting interactions and arbitrary classical
+sampling. All distances below use the maximum norm, with cell boundaries
+between sites, and all logarithms are natural. Set
+\[
+ E=\log L,\qquad s=\lceil K\log E\rceil,\qquad m=\lceil e^{D s}\rceil .
+\]
+Here $D,K$ are sufficiently large fixed constants. A cell has side lengths
+in $[s,2s]$. Diameter bounds refer to sites. A cell channel acts on one
+physical cell and may trace out its whole input. Its outputs are assigned
+to that cell. The location of the original cell is used even if there is
+no output.
+
+\begin{theorem}\label{thm:main}
+Fix an error exponent $a>0$ and an integer $k\ge1$. Using the project
+estimates in Sections~\ref{sec:patch} and~\ref{sec:narrow}, one can choose
+a mesh, a fixed bounded-layer unitary $U$ of diameter $O(E)$ and one
+ensemble of physical densities $\nu_z$ such that
+\begin{equation}\label{eq:average}
+   \td\big(\rho, U\,\mathbb E_z\nu_z\,U^\dagger\big)\le L^{-a}.
+\end{equation}
+For every retained label the following applies to any of the masks below,
+with any product of cell channels on that mask. The choice may depend on
+the label.
+\begin{enumerate}
+\item A union of vertical and horizontal strips of at most $k$ consecutive
+cell columns or rows, with parallel strips separated by at least $100m$.
+\item A union of parallel strips of at most $k$ cell columns or rows,
+at spacing at least $W s$ between their supports for a sufficiently
+large constant $W$.
+\end{enumerate}
+For any one cell $i$, let $X_i$ consist of any of its output registers,
+optionally retaining its channel environment. Include any subset of
+other environments in their outputs. Let $Q$ contain the outputs from
+cells at distance at least $4m$ from $i$ and $B$ the remaining registers
+other than $X_i,Q$. Then
+\begin{equation}\label{eq:cell}
+ I(X_i:Q\mid B)\le L^{-a}.
+\end{equation}
+In particular, for physical erasures there are a bounded number of
+layers of disjoint local channels of diameter $O(m)$ taking the
+joint unerased marginal with blanks back to $\nu_z$ to trace
+distance $L^{-a}$, using just one spin per site between layers.
+The exponents for the information and recovery claims can be
+increased independently by the initial choices of constants.
+\end{theorem}
+The first assertion about a sparse grid is proved directly in
+Section~\ref{sec:grid}. The close parallel strips require one additional
+estimate. The input in~\eqref{eq:average} is an ensemble of joint states.
+A small recovery error on that input does not give a preparation
+from a product input.
+
+\section{A comparison on a filtered subspace}\label{sec:filter}
+
+Write $\Phi\cp\Psi$ when the difference of the two maps is completely
+positive. If $V:K\to D T G$ is an isometry, put
+$\caN=\tr_G\Ad_V$ and $\caN_D=\tr_T\caN$, where
+$\Ad_M(X)=M X M^\dagger$. We will use a completely positive map
+$S:D\to D T$ and parameters $0\le p,\epsilon\le1$ satisfying
+\begin{equation}\label{eq:cp}
+    \caN\cp p S\caN_D,\qquad
+    (1-\epsilon)\one\preceq S^*(\one)\preceq\one .
+\end{equation}
+By the flag argument of Lemma~44 of~\cite{R}, the conditional information
+obeys, on any input on $A H K$,
+\begin{equation}\label{eq:dec}
+     I(A:T\mid H D)\le(1-p(1-\epsilon))I(A:K\mid H).
+\end{equation}
+In particular $H$ need not be classical.
+For completeness, complete $S$ to a channel by adding a failure flag.
+The other completely positive component $Y=\caN-pS\caN_D$ has
+$Y^*(\one)\preceq b\one$ with $b=1-p(1-\epsilon)$. Complete $Y/b$
+likewise, omitting the component at $b=0$. Choose the two channels with
+probabilities proportional to $p,b$, using the first after $\caN_D$.
+Revealing that independent choice bounds the information with $A$ given
+$H$ above by $[p I(A:D\mid H)+b I(A:K\mid H)]/(p+b)$. Forgetting
+it and retaining the success flag bounds the same quantity below by
+$I(A:D T\mid H)/(p+b)$, since the unnormalized success map is
+$\caN/(p+b)$. Subtraction proves~\eqref{eq:dec}.
+
+\begin{lemma}[Changing the memory support]\label{lem:condition}
+Let $F$ be invertible on $T$, $u\one\preceq F^\dagger F\preceq v\one$,
+$u>0$. Replace the isometry by an isometric parametrization of the image
+of $(\one\otimes F\otimes\one)V$. In~\eqref{eq:dec} one may replace
+$p(1-\epsilon)$ by $p(1-\epsilon)u/v$ for this new step.
+\end{lemma}
+\begin{proof}
+Take $C=(V^*(\one\otimes F^\dagger F\otimes\one)V)^{-1/2}$, so the
+new isometry is $(\one\otimes F\otimes\one)V C$ up to an input unitary.
+With $\mathcal F=\id_D\otimes\Ad_F$, we have
+$\caN'=\mathcal F\caN\Ad_C$ and
+$\caN_D'\preceq_{\rm cp} v\caN_D\Ad_C$, by testing the partial
+trace with an arbitrary reference. Thus
+\[
+ \caN'\cp p\mathcal F S\caN_D\Ad_C
+        \cp p(\mathcal F S/v)\caN_D'.
+\]
+The effect of $\mathcal F S/v$ is between $(1-\epsilon)u/v$
+and one. Apply~\eqref{eq:dec}. This argument uses the actual filtered
+input space, so it incurs no additive trace error.
+\end{proof}
+
+\begin{lemma}[Loss of part of a physical output]\label{lem:partial}
+Suppose $D=J R$ and $\caN_D\cp t\,\mathcal W\mathcal V\caN_D$,
+where $\mathcal V$ is a channel on $D$, $\mathcal W$ a channel
+back to $D$ and $0<t\le1$. Then emitting $\mathcal V(D)$ in place of
+$D$ costs the factor $t$ in $p$ in~\eqref{eq:cp}. If the Choi state
+of $\caN_D$ satisfies
+\[
+ e^{-u_0}\,\gamma_R\otimes\chi\preceq J(\caN_D)
+              \preceq e^{u_0}\,\gamma_R\otimes\chi
+\]
+for a state $\gamma_R$ and positive $\chi$ on $J$ and the input reference,
+one can take $t=e^{-2u_0}$ for an arbitrary channel on $R$
+leaving $J$ untouched.
+\end{lemma}
+\begin{proof}
+Compose the comparison with $\mathcal V\otimes\id_T$ and use
+$S'=(\mathcal V\otimes\id_T)S\mathcal W$.
+For the last claim take $\mathcal W$ to discard the processed $R$
+and append $\gamma_R$. Trace out $R$ in the upper comparison and use
+the lower one.
+\end{proof}
+
+\section{The patch scale}\label{sec:patch}
+We detail the parameter changes because an additive $e^{-cs}$ error
+per step would be much too large.
+
+\paragraph{The marked vector.}
+Use Lemma~\texttt{lem:marks} of \texttt{marks.tex} in~\cite{R}
+with $h=\lceil K_h E\rceil$, $h_0=\lceil K_0s\rceil$.
+In cell coordinates the vector for a label is proportional to
+\[
+   \ve{L_c F_z},\quad L_c=S_{\rm cells} V_0,\quad
+   F_z=\prod_{P\in z}\sqrt{N_P}.
+\]
+The reference in ordinary coordinates has matrix $L_0=U_0^\dagger L_c$.
+Here $S_{\rm cells}$ is a product of isolated cell roots and $U_0,V_0$
+are the bounded-layer left and right products using ball restrictions
+of radius $\lfloor s/100\rfloor$. The physical densities of the displayed
+vectors are $\nu_z$. Thus $U=U_h^\dagger$ in the notation of that lemma.
+No vacancy trials are needed for Theorem~\ref{thm:main}.
+Use the mark construction with $\|N_P-\one\|\le e^{-s |P|}$,
+where $|P|$ counts cells of the footprint. This is the choice
+$N_P=\one+e^{-d_P}H_P$, $d_P\ge s|P|$, in its proof.
+
+The disjoint, connected footprints have the factorial moment bound of
+that lemma with an arbitrarily large fixed weight $N$.
+For any fixed patch of side $O(m)$ let $Z$ count the total number of cells
+in marks meeting the patch, including the parts beyond it. Then
+\begin{equation}\label{eq:mark}
+ \mathbb E e^{NsZ}\le\exp(Cm^2e^{-Ns})\le2
+\end{equation}
+by expanding the product over marks, with $N>2D+3$.
+Take a patch around every cell, large enough to include all regions
+below for its tests. By the exponential Markov inequality and a union bound
+we may condition on every patch having $Z\le C_a E/s$, at trace cost
+$L^{-a-2}$. The original precision may be increased in advance.
+We keep only these labels. If a working band misses all marks, each
+mark lies entirely on one of its sides, provided the band separates
+the two sides by more than a cell diagonal. In the interior, the product
+of the factors satisfies
+\begin{equation}\label{eq:kappa}
+ \|F_{\rm int}\|^2\|F_{\rm int}^{-1}\|^2
+                \le \exp(C E e^{-s})=1+O(e^{-s/2})
+\end{equation}
+for $K\ge4$. The constant in the $O$ notation can depend on $a$.
+
+\paragraph{Supports.}
+A paired site includes a physical site and its copy. Denote the
+support of the reduced density on $\pair S$ by $\caK_z(S)$.
+For nested sets the inclusion of the larger support has its image in
+the full space of the difference tensored with the smaller support,
+by taking the expectation of the complementary projection.
+For a region inside the patch with a margin $\gg s$, the unmarked
+paired support is exactly the same as in the isolated, padded patch.
+Indeed the two comparison ratios at the patch boundary are invertible
+on the paired complement. Such a map preserves the span of all coefficient
+vectors of a purification on the region. This is the support argument of
+\texttt{radius/patches.tex}. Round the isolation boundary to whole
+$h_0$ boxes. An invertible exterior mark likewise preserves the support.
+A mark wholly inside instead multiplies the support by its transpose
+on the copies. The distinction is why Lemma~\ref{lem:condition} is needed.
+
+\paragraph{Unmarked belt input.}
+The following use of the earlier belt proof is local. Use a rectangle
+with at most a fixed number of distinguished points $T$ on its perimeter
+and the two-sided width
+\begin{equation}\label{eq:width}
+ j(x)=\min\{b_1s,\ b_0s+\eta\dist(x,T)\}
+\end{equation}
+at the tested site, rounded to cells. Here $0<\eta<1/20$,
+and use constant width $b_1s$ if $T$ is empty.
+For any fixed $a_0>0$, $b_0$ can be fixed before $D$, and $b_1$
+after $D$. For the unmarked paired support in ordinary coordinates of
+a patch of side $O(m)$, inclusion followed by emitting the physical belt
+$B$ and the remaining paired interior satisfies~\eqref{eq:cp} with
+$p(1-\epsilon)\ge1-e^{-a_0s}$. This is the CP comparison in
+\texttt{radius/taperbelt.tex} with the flag argument, using only the
+estimates up to the first display labelled \texttt{eq:longstart}
+in \texttt{radius/longbelt.tex}. Trace defect $e^{-a_0s}$ suffices,
+so no normalization iteration is used.
+
+Here are the scale checks for that application of the project inputs.
+\begin{itemize}
+\item The logarithm of the side of the isolated torus is $O_D(s)$. The
+patch argument in \texttt{marks.tex} shows that the last two stages
+subdivide the rounds across $h_0$ boundaries, of strength $O(h_0)$
+per box. Terms in the isolated patch never propagate into the padding.
+The right errors in a small box have the bound
+$C m^C\exp(C h_0^2/s+C h_0-cs\log s)$ after the indicated conjugations.
+For the estimates on $l$ coarse boxes the multiple-collar bound
+$e^{-A h_0 l}$ at any fixed required rate absorbs $(C m^2)^l$
+and the $e^{C h_0 l}$ conjugations, by taking $K_0$ large.
+These are the bounds of \texttt{lem:longgate}, part 1, including
+a bounded number of added boundary products. The conditions are that
+$h_0/\log m$ is large, $s/h_0$ small and $s\log s/h_0$ large.
+They hold in this order. No use is made of the approximation of
+this isolated vector to the true large-torus root.
+\item The short-time estimates of \texttt{taperbelt.tex} at
+$|t|\le s^{2/3}$ use the exponent $c s\log s$ to pay for any
+fixed multiple of $\log m$. The localized polar comparisons on
+boxes of side a fixed multiple of $s$ hold with error
+$C e^{-c b_0 s}$ near the distinguished points, where only
+$O_{D,b_1,\eta}(s^2)$ sites are charged. Away from them use a
+sufficiently large multiple of $s$ to absorb the full patch count.
+In the intermediate time range up to $(D+4)s$ the normalized
+matrices have the crude bound $e^{O_D(s)}$ around the finitely
+many exceptional portions, using the large mesh of the same proof.
+The kernel tail $C\exp(-c\exp(s^{2/3}))$ pays for it.
+Beyond $(D+4)s$ the tail pays even for $e^{O(m)}$.
+These estimates give arbitrarily prescribed fixed rates in $s$.
+They explain the independence of the small width coefficient $b_0$
+from the exponential rate $D$ of the patch diameter.
+\item In the notation of \texttt{paired.tex}, the resulting two
+matrices are supported in the belt. The output on the comparison
+vector is $L_0D_{\rm f}$ with $D_{\rm f}$ acting on the discarded
+copies and $D_{\rm f}D_{\rm f}^\dagger=\one+O(e^{-2a_0s})$.
+The physical map has effect $\one+O(e^{-2a_0s})$. Filtering the
+purifying exterior to a maximally entangled reference on the input
+support gives the same two-sided inequalities in CP order. Divide
+the recovery by its upper effect bound, allowing the indicated
+slack in the exponents, to obtain~\eqref{eq:cp}.
+\end{itemize}
+These scale checks rely on the specified analytical estimates of
+the earlier drafts. In particular they do not follow from a trace
+approximation on a patch alone.
+
+\paragraph{Cell coordinates.}
+We give the support detail for using the comparison after the rotation
+$U_0$. Use a belt enlarged by a fixed collar $c_*s$ on both sides,
+larger than the cone for $U_0$ and its inverse. On the outer input
+$S$ of the enlarged step undo the subcircuit of $U_0$ internal to $S$.
+The residual rotation outside $S$ acts only in its exterior and the
+outer collar by cancellation. Thus the smaller input has the unrotated
+paired support, as in the proof of \texttt{eq:rectinput} of~\cite{R}.
+Emit the physical outer collar, then use the old step to recover its
+whole paired inner output from the old physical belt. Prepending the
+outer extraction and tensoring the comparison with the physical outer
+collar preserves CP order. In restoring the internal rotation, first
+perform the gates in the backward cone of the final inner region, all
+within the old inner region, then drop the unused inner copies and move
+the excess physical sites to the belt. The remaining rotation is on
+the physical belt alone.
+
+In particular the CP comparison also has the form~\eqref{eq:cp} for
+the enlarged step. To define its recovery undo the last belt-only
+unitary on the actual belt, trace the excess physical sites just
+moved there, apply the old recovery with the outer collar unchanged,
+and repeat the indicated output operations. Tracing the excess sites
+after the inner unitary leaves the old belt marginal unchanged.
+The effect bounds are preserved. Finally include the interior marks
+by Lemma~\ref{lem:condition} and~\eqref{eq:kappa}. This gives, on
+every mark-free enlarged belt,
+\begin{equation}\label{eq:clean}
+           p(1-\epsilon)\ge1-Ce^{-s/2}
+\end{equation}
+with $a_0\ge1$. Without interior marks we can retain any prescribed
+fixed rate $a_0$.
+
+\section{A bounded number of contacts per cut}\label{sec:grid}
+
+\begin{proposition}\label{prop:grid}
+For the masks in part 1 of Theorem~\ref{thm:main}, one can transmit across
+a square annulus of radial thickness $m$ within a patch of side $O(m)$
+with contraction factor at most $e^{-A E}$ for any fixed $A$.
+More precisely, the annular outputs are all untouched physical sites of the band,
+the chosen channel outputs and the remaining paired inner support.
+Conditional information of an arbitrary reference with this last
+support, given all emitted outputs and an old quantum history, is at
+most $e^{-A E}$ times its initial value. Here the outer radius is
+between $2m$ and $3m$.
+\end{proposition}
+\begin{proof}
+Use successive concentric squares in the annulus, at spacings $C_*s$
+larger than twice the maximum enlarged belt width plus cell rounding.
+Within the patch there is at most one selected strip in each direction.
+Skip levels within $(3b_1+3k+10c_*+20)s$ of either horizontal or
+vertical offset of a selected strip from the center, taking absolute
+values. Thus every strip meeting a remaining belt crosses transversally,
+away from a corner. Use its intersections with the central square as
+the distinguished points, at most four, using the center line of the
+strip. For a point of the strip at normal distance $t$ from that side,
+its distance to the corresponding distinguished point is at most
+$t+2ks+O(s)$. Thus membership in the enlarged belt implies
+\[
+ t\le (b_0+c_*+C)s+\eta(t+2ks+Cs).
+\]
+Consequently at most $k_0=O_k(1+b_0+c_*+k)$ cells per crossing
+are processed in the enlarged belt, with an implicit constant depending
+on $k$. This count is independent of $D,b_1$. Omit every enlarged
+belt touching a mark. By~\eqref{eq:mark} and disjointness of belts,
+at most $C_a E/s$ further levels are lost.
+
+We justify the CP comparison, including the cells near the ends of
+a belt. First work on the unmarked support. Let $D$ now denote
+the belt output in cell coordinates, including the enlargement
+needed for rotation. Use additional exterior and interior pads
+of width $C s$ on both sides. Count these too in choosing the
+spacing and testing for marks. Emit the physical outer pad $J_o$
+and apply the comparison for the belt. The recovery acts on $D$
+and produces the paired interior, including the inner pad.
+
+Let $R$ consist of the processed cells of $D$ alone. In the
+Choi test for the marginal $J_o D$ on the padded input we can
+use the paired exterior of the padded region as reference.
+Omit the gates of $V_0$ meeting $R$ in $L_c=S_{\rm cells}V_0$.
+The right ratio and its inverse have norms bounded by
+$e^{C k_0s}$ by cancellation through the bounded number of
+layers of gates with norms and inverse norms at most $e^{Cs}$.
+This ratio acts on copies of the pads and the belt, all traced
+out in this test. It cannot reach the reference. Without those
+gates the density factors on $R$ with the isolated cell densities.
+The squared norm bounds on the ratio therefore give the two
+product comparisons of Lemma~\ref{lem:partial} with
+$u_0\le Ck_0s$, increasing $C$ to allow all four crossings.
+They pass by congruence to a maximally entangled reference on
+the input support.
+
+The outer pad can be processed first, since it is a spectator
+for the recovery. The same order comparisons hold after its
+channel. Reset $R$ by Lemma~\ref{lem:partial}, recover the inside
+and process the inner pad. For the recovery from the final set
+of emitted systems, discard any inner pad outputs before this
+procedure and regenerate them at its end. The marginal after this
+discard is precisely the one just compared. Thus the cost is
+$e^{-C k_0s}$, regardless of the channels in the pads.
+All interior marks are on the final paired register. Apply
+Lemma~\ref{lem:condition} there using~\eqref{eq:kappa}.
+Exterior marks have no effect on the input subspace.
+In particular the contraction at each retained step is at most
+$1-e^{-C_1s}$ with $C_1$ independent of $D$. Take
+$D>C_1+3$ and $K\ge4$. For large $L$ there are at least
+$c m/s$ retained steps even after skipping. Their intervening
+gaps cost a factor at most one by data processing and the
+chain rule, since whole cells are processed once. Iterating gives
+\[
+   (1-e^{-C_1s})^{c m/s}
+        \le\exp[-c e^{(D-C_1)s}/s]\le e^{-A E}.
+\]
+This proves the assertion.
+\end{proof}
+
+\section{Closely spaced parallel strips}\label{sec:narrow}
+
+For many parallel crossings it is important to bound the environment of
+a single processed cell before filling the whole belt. Otherwise the
+exponent in the previous proof would grow with the number of crossings.
+We use the local tube estimate of \texttt{radius/tubes.tex}. The
+two different logarithmic scales in this application require care.
+
+\begin{lemma}\label{lem:tube}
+For a fixed $k$ there is a $D_1$ depending on the local parameters
+and $k$. Put $u=\lceil e^{D_1s}\rceil$.
+In a mark-free rectangular region $T$ of height $[u,2u]$ and
+width $[W_0s,2W_0s]$, with a mark-free margin on all sides of at
+least $Cs$, process at most $k$ central columns by cell channels.
+Take the distance to either lateral side at least $W_0s/4$.
+Let $D_T$ consist of the physical outputs and untouched physical sites.
+For a cell in the middle third of the tube let $Y$ be its environment.
+For any input on $A H\caK_z(T)$ with $A$ a qubit,
+\begin{equation}\label{eq:tube}
+ I(A:Y\mid H D_T)
+ \le e^{-a_1s} I(A:\caK_z(T)\mid H)+e^{-M E}.
+\end{equation}
+Here $a_1,M$ are arbitrary fixed constants, $W_0$ can be chosen
+after them, and the patch diameter exponent $D>D_1+3$ can be fixed
+before $a_1,M$. Other environments may be retained as outputs.
+\end{lemma}
+\begin{proof}
+The support on $T$ is exactly that of the unmarked isolated
+patch, including with an arbitrary old history, so interior marks do
+not enter this lemma. We record which estimates in the proof of
+\texttt{lem:onetube} of~\cite{R} are used at which scales.
+
+\paragraph{Full physical rectangles.}
+On this patch the estimate \texttt{eq:rectinput} with factor
+$e^{-a_0s}$ follows from Section~\ref{sec:patch} without short
+portions or marks, for any fixed $a_0$ by increasing the collar
+constant. This includes the long narrow rectangles in the tube.
+Any exterior outputs can be generated before the step by tracing
+or processing the paired exterior and adding them to $H$.
+Writing $x=I(A:\caK_z(T)\mid H)$, the information charged to
+the smaller region is then at most $x$ by data processing and the
+chain rule.
+
+\paragraph{The positive test comparisons.}
+For a density $\mu$ and a Hermitian test $H_*$ put
+$p_\mu(H_*)=\tr(\sqrt\mu H_*\sqrt\mu)_+$.
+Use \texttt{eq:twoclear} of~\cite{R} for the two pairs of sets in
+its tube proof. With the onset of the long clearance chosen
+sufficiently large in units of $s$, the number of short-clearance
+cells near the two fronts is bounded independently of $E$. In
+detail one can use a long clearance $b_1' s$ and a short one
+$b_0' s$, with $b_0'$ independent of $D,D_1$.
+In \texttt{positive.tex} and \texttt{sign.tex} of~\cite{N},
+discard cells at the long clearance first. The total error
+is bounded by
+\[
+ C m^C e^{C s-c b_1' s}+C m^C e^{C s-c h_0}.
+\]
+For the remaining cells use their common separating seam. Only
+$O_{b_1',k}(s^2)$ edges near the fronts can have small clearance.
+The extra error is bounded by $C_{b_1',k}s^C e^{C s-c b_0' s}$.
+The local proof of the sign estimate uses the same isolated-box
+accuracy $e^{-c s\log s+O(h_0)}$, which absorbs every required
+fixed multiple of $s$ at this scale. The sign comparison is uniform
+in the left operation and the spectrum of $H_*$. Taking $b_0'$
+first, then $b_1'$ and $K_0$ proves the factor two in that test.
+All histories still occur as left operations by the finite cone
+of $L_c$, as in \texttt{tubes.tex}. For unbounded finite spectator
+dimensions, one may equivalently first purify the input on a system
+of dimension at most the input dimension, then generate $A H$ on
+the outside. The positive-test comparison allows an arbitrary such
+operation and auxiliary registers.
+
+\paragraph{The global precision.}
+We recall the remaining inequalities to distinguish the accuracy
+of the local inputs from that of the final estimate. Group the
+processed cells by successive intervals of depth $K' s$ from the
+nearer horizontal end, leaving the first interval as a margin and
+using the intervals up to one quarter of the tube height.
+Let $x_{i-1}=I(A:H_i Q\mid B)$, $x_i=I(A:Q\mid B K_i)$,
+where $H_i$ is the next group, $K_i$ its output, $Q$ all later
+strip cells and $B$ all other available systems, including $H$.
+Set $z_i=x_{i-1}-x_i\ge0$. In the integral for relative entropy
+of $\tau$ against $\sigma=\one_A/2\otimes\tau_{A^c}$ use the
+optimizer of
+\[
+ \sup_X\left(2\Re\tr\tau X-\tr\tau XX^\dagger
+                                      -t\tr\sigma X^\dagger X\right).
+\]
+The loss of the optimizer under the channel has squared integral
+at most $z_i$. The first restriction in \texttt{eq:tubeloss}
+uses only the full rectangle estimate just checked. Thus the
+modified squared errors $r_t^2$ of that proof obey
+\[
+             \int_0^\infty r_t^2\,dt/t\le 2 z_i+2e^{-a_0s}x .
+\]
+The exact two projections use the bounded conjugation cone
+of $L_c L_c^\dagger$, and cost $e^{C s}$ for the bounded
+number of cells in the middle group. This number depends on
+$k,b_0'$ and the cone, independently of the long clearance,
+$K'$ and $D$. The two positive tests just checked give the
+clipping and joint minimization of \texttt{joint.tex} of~\cite{N}.
+Their bound for squared distance to the algebra off $Q$ is
+\[
+ e^{Cs}\left[(1+K_3 E)r_t^2+
+              C e^{-K_3 E/2}(1+t)/t\right].
+\]
+Here we use $K_3 E$, with the \emph{global} $E$, in the
+spectral cutoff. This step is an algebraic inequality on matrices,
+independent of the patch size. Likewise on integrating restrict to
+$e^{-K_2 E}\le t\le e^{K_2 E}$. The two tails cost at most
+$5e^{-K_2 E}$ for a qubit. Choose $K_2$ large for the desired
+$M_0$ and $K_3>4K_2+4M_0+10$. Since $1+K_3 E\le e^s$
+for large $E$, we get with a fixed $C_0$
+\[
+          x_i\le e^{C_0s}(z_i+e^{-a_0s}x+e^{-M_0E}).
+\]
+The constants multiplying the logarithmic cutoffs are fixed
+before letting $E$ grow. Only an additive constant in $C_0$
+is needed to absorb the linear factor, so $C_0$ is independent
+of $D_1,D,a_0,M_0$. Choose $D_1>C_0+2$.
+Iteration for at least $u/(10K' s)$ steps, with $x_0\le x$,
+gives~\eqref{eq:tube} after increasing $a_0,M_0$ and then
+the fixed widths. The final processing of the remaining cells
+uses just the chain rule. This proves the lemma using the
+cited tube calculation.
+\end{proof}
+
+\paragraph{Putting the tubes in a band.}
+Fix $D>D_1+4$. Divide a square annulus as in
+Proposition~\ref{prop:grid} into successive bands of thickness
+$20u$ up to cell rounding. Skip bands meeting marks and use a
+fixed $Cs$ margin, reducing the number by at most $O_a(E/s)$.
+In a retained band let $B'$ be its physical outputs after the
+strip channels, $T'$ the continuing paired interior, $H$ the old
+history, and $x$ the conditional information at entry.
+Choose a full physical belt of width $b_1s$ about a square
+in its middle. Write $Y$ for all strip environments in this belt.
+Then
+\[
+ I(A:T'\mid H B')\le I(A:Y\mid H B')+
+                              I(A:T'\mid H B'Y).
+\]
+The second term is at most $C e^{-s/2}x$ by~\eqref{eq:clean},
+since including all those environments makes the central
+operations isometric. The parts of the band outside the belt
+are processed before or after the full physical step.
+Expand the first term one cell at a time. Around each tested
+cell inscribe a tube of Lemma~\ref{lem:tube} parallel to its
+strip. A sufficiently large $W$ ensures it meets only that
+strip. All other conditioned outputs enter the history from
+the exterior of this tube, and the charge is at most $x$ as
+above. This applies with the already included environments
+retained. There are at most $C m^2$ terms. Taking
+$a_1>2D+4$ and $M$ sufficiently large gives
+\[
+          I(A:T'\mid H B')\le e^{-s/3} x+e^{-(M-1)E}
+\]
+for large $E$. At least $c m/u$ bands are available, more
+than needed to obtain any fixed rate in $E$ by iteration.
+Skipped bands cannot increase the conditional information.
+This proves the corresponding annulus estimate with a qubit
+reference and an arbitrarily small inverse polynomial additive
+error.
+
+\section{Consequences for preparation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Equation~\eqref{eq:average} follows from Section~\ref{sec:patch}.
+For~\eqref{eq:cell} use a square annulus centered at $i$ with
+inner and outer radii $m,2m$, allowing $O(s)$ rounding.
+One can instead use radii $3m/2,5m/2$ to leave room for rounding.
+Include the physical cells at distance at least $4m$ as the
+outer reference before any processing there. They can be embedded
+in $O(L^2\log q)$ qubits. In the chain rule over these qubits,
+keep the preceding qubits and all conditioned outputs exterior to
+the annulus in the old history. At entry each term is at most
+$2\log 2$. Apply Proposition~\ref{prop:grid} or the estimate
+following Lemma~\ref{lem:tube}. The outputs of the inner region
+come from the final paired memory. Move the extra conditioned
+systems there to the history by the chain rule. Sum over qubits
+and then process the far end. The same proof works if only a subset
+of the distant outputs is used as $Q$ and the rest join the
+conditioner. Choosing initial rates larger than $a+10$ suffices.
+
+For erasures, partition into boxes of side between $m$ and $2m$
+up to rounding and color them with a bounded number of colors so
+that boxes of one color have disjoint $5m$ neighborhoods.
+Restore the erased cells in this order. At a given restoration
+use~\eqref{eq:cell} on the ideal state with previously restored
+cells present and the chosen cell retained, with its output
+regarded as $X_i$. The recovery theorem~\cite{FR} gives a channel
+on the available cells in its $4m$ neighborhood adding the cell,
+at trace distance at most the square root of the information
+bound. Process cells inside a box in any fixed order, composing
+all its operations into a single channel. At intermediate times
+the only stored systems required are the present spins, with
+product blanks elsewhere. Contractivity and telescoping cost at
+most $L^2$ times the single-cell error. Choose the exponent
+in~\eqref{eq:cell} greater than $2a+6$ to finish.
+One may select finite ensembles throughout by convex compactness
+after retaining the closed mark constraints, or approximate the
+average of the density matrices by a finite average of retained
+labels at still smaller trace cost.
+\end{proof}
+
+\begin{corollary}[A reduction to a retained marginal]\label{cor:reduction}
+Suppose the unerased marginals for any of the masks in
+Theorem~\ref{thm:main} admit a preparation with mean error $\xi$
+by channel circuits with at most $k'$ spins per site between
+layers and sum of maximum diameters $R$. The unitaries and
+channels may depend on the classical label. Then the target
+Gibbs state can be approximated to error $\xi+3 L^{-a}$ by a
+mixture of a numerical constant number of layers of physical
+unitaries with gate diameter
+\[
+                O_a\big(E+k'(R+m)\big).
+\]
+\end{corollary}
+\begin{proof}
+Compose the preparations, the recoveries of Theorem~\ref{thm:main}
+and $U$, and apply the channel conversion theorem in
+\texttt{channelconvert.tex} of~\cite{N} at error $L^{-a}$.
+\end{proof}
+
+\paragraph{Remaining issue.}
+The grid in part 1 is the set of \emph{erased} sites.
+In the edge reconstruction step of \texttt{radius/gates.tex}
+the grid is retained and its faces are erased. That geometry
+does not meet either hypothesis. For instance, a transverse
+cut through a face of width $m$ can hit order $m/s$ erased
+cells even in a band of thickness $O(s)$. The product comparison
+would then cost $e^{O(m)}$ and would not yield the required
+contraction. The channel estimate ruled out in~\cite{O} cannot
+be substituted here.
+
+\section{One ensemble with product bounds and physical bands}
+\label{sec:common}
+
+This section applies the filtered-subspace comparison to a second
+ensemble. It moves the full-band conclusion of \texttt{recordbelts.tex}
+to the polylogarithmic mesh used for the product estimates.
+We can reserve separate simple cycles for that purpose.
+All branch estimates in this section refer to the state \emph{before}
+the final correction unitaries. They are in the unrotated coordinates
+of the regular root.
+
+\begin{theorem}\label{thm:common}
+For any fixed $a>0$, there are $b=(\log L)^{O(1)}$, a classical
+label $z$ for the marks and trials, a further measurement record $x$,
+and physical states $\xi_{z,x}$ with the following properties.
+Write $U_z$ for a bounded number of unitary layers of diameter $O(E)$.
+Then
+\begin{align}
+ \td(\rho,\mathbb E_{z,x} U_z\xi_{z,x} U_z^\dagger)&\le L^{-a},\label{eq:state}\\
+ \max_{X,Y}
+   \|(\xi_{z,x})_{XY}-(\xi_{z,x})_X\otimes(\xi_{z,x})_Y\|_1
+             &\le L^{-a},\label{eq:product}\\
+ \max_{X,Y}
+    I(X:Y\mid (XY)^c)_{\xi_{z,x}} &\le L^{-a} .\label{eq:full}
+\end{align}
+The last two inequalities hold for every retained pair $z,x$.
+The tests have $\operatorname{diam} X\le b$ and
+$\dist(X,Y)\ge20 b$. The two types of grid tests in
+\texttt{grid.tex} at scale $b$ can be included as well.
+In~\eqref{eq:full} every physical site outside the ends is retained.
+For each of the reserved stacks in the proof the estimate through the stack
+is multiplicative, for every input on the paired support, with an arbitrary
+old quantum history. The other stacks need only emit their prescribed
+individual segment records.
+\end{theorem}
+
+\begin{proof}
+Use the construction of Theorem~75 of~\cite{R}. In particular take
+\[
+ s=\lceil K\log E\rceil,\quad w=\lceil A s\rceil,\quad
+ u=\lceil e^{D_0 w}\rceil,\qquad E^4u\le b\le 2 E^4u.
+\]
+Constants in this section are chosen anew. In the mesh for the vertex,
+rod and box tests give each stack a second stack in the same
+overhang range. Use a different pair of residues of mesh lines for each
+color of overlapping boxes and for each family, as in
+\texttt{patches.tex}. Thus each new stack has $\Omega(E^4)$ disjoint
+nested rectangular boundaries. The number of families and colors is
+bounded. The second stacks will not have measurements of their own.
+
+Use the mark exclusion and the disconnection trials of
+\texttt{marks.tex}, including all vertices used in these stacks.
+Skip any cycle coming within $c_1u$ of a mark, before deformation.
+Each marked cell eliminates a bounded number of levels of a stack.
+By~\eqref{eq:mark}, with patch diameter $O(b)$ and $N$ increased,
+only $O_a(E/s)$ levels are lost. The total cost of dropping exceptional
+labels and exhausted lists can be required to be $L^{-a-10}$.
+The successful squares are isolated, with the comparison unitaries
+set aside. Take the physical state of each isolated square independently.
+On occupied sites denote the vector after these trials by $\Phi_z$.
+Its matrix is $L_{0,\rm cut}F_z F_{\rm fail}$ up to normalization.
+Failed trials have supports of diameter $O(w)$ and the filters have
+spectra in $[1/2,2]$. Their mutual distances and distances to the
+retained mesh segments are at least $c e^{D_0w/4}$ by the diagonal
+list spacing and the angles after deformation. They are also off
+the marks. This uses trials only for vertices required by retained
+cycles. Use the same coin and copy measurement rule as before on
+the first stacks. The additional vacancies and failures obey all
+the same clearance estimates for those stacks. Hence the proof of
+Theorem~75 gives~\eqref{eq:state} and the mean version of
+\eqref{eq:product} with any required extra power of accuracy. In fact the
+product tests used there are between the paired regions beyond the
+two ends of the stack. As there, the test boxes have fixed margins,
+so both the original grid tests and tests before the last correction
+are covered.
+
+\paragraph{A reserved cycle.}
+Take its larger band as in \texttt{crossed.tex}, with half width
+$6\lambda(w+d(x))$ along each mesh segment, where $d(x)$ is distance
+to the nearer endpoint, capped at a sufficiently large multiple of $u$.
+The band can be chosen with the fixed small aperture used there.
+The input and output regions are $T_+$ and $A_-$ of that construction.
+Every operation on another segment is in a gap between these
+bands or beyond an end. Indeed an incident segment leaves at an
+angle bounded away from zero and the common endpoint is vacant
+to radius $w$. Nonincident segments have clearance of order $u$.
+The $o(u)$ displacement has Lipschitz distortion $1+o(1)$.
+All marks are on one of the two ends, by connectedness and
+the skipped levels.
+
+Isolate the $O(b)$ patch on the $h_0$ grid as in Section~\ref{sec:patch}.
+Condition on \emph{all} first-stack records, representing each
+specified measurement by the positive square root of its effect.
+The operators acting on the copies are products across the two
+ends of each reserved cycle. This follows because an individual
+measurement is confined to a single open mesh segment, and the
+only crossings are at vacancies. Exterior factors can shrink
+the support. Retain all interior factors, including singular
+ones, in the comparison of Section~4 of~\cite{P}.
+
+Take every mesh vertex on this boundary as a distinguished point
+in~\eqref{eq:width}. There are $O(E^4)$ such points. Put
+$b_0$ large for a fixed error $e^{-2s}$, then take $A$ large
+so $b_0s\ll\lambda w$, and $\eta\ll\lambda$. Take $b_1$
+large after $D_0,A$. The resulting physical belt fits within
+the larger band on the occupied lattice. For example if $y$
+is a closest point on a segment and $x$ belongs to the minimal
+belt, then
+$\dist(x,y)\le b_0s+\eta\dist(x,T)+O(s)$ with $T$ the vertices.
+This is within the larger width after increasing $A$.
+Vacant sites may be added as independent pairs and assigned to
+the belt where necessary, then dropped. No operation on an
+occupied site requires access to a vacant site in the information
+estimate.
+
+The patch diameter is at most $e^{D's}$ for some fixed
+$D'>D_0 A+1$ for $K$ sufficiently large. This is the geometry
+of the clean-belt theorem of~\cite{P} with $O(E^4)$ exceptional
+points. The number of segments in each box of side a fixed
+multiple of $s$ is bounded, because the mesh spacing is of order
+$u$. The theorem therefore gives contraction at most $e^{-s}$
+for every input on the actual paired support, uniformly for the
+interior mark and failure factors and every specified record.
+No likelihood ratio for the chosen outcomes appears.
+
+\paragraph{Iteration and selection.}
+For each fixed branch, traverse the $\Omega(E^4)$ reserved
+levels from the outside in. Emit all physical sites in the
+gaps. Only the unconsumed paired sites remain as the next
+input. We obtain contraction $\exp(-c s E^4)$ with arbitrary
+old quantum history. Take the paired exterior as reference,
+of log dimension at most $2L^2\log q$. Retain the tested
+$X,Y$ and move the extra physical sites on the ends to the
+conditioner by the chain rule. This costs at most the initial
+factor $4L^2\log q$. Independent interiors of vacancies
+can be included since none meets both ends of a stack.
+Thus~\eqref{eq:full} holds for every retained branch and all
+the indicated tests.
+
+Finally use the mean maximum in the product estimate at
+accuracy $L^{-2a-10}$. Markov's inequality excludes at most
+weight $L^{-a-10}$ to get~\eqref{eq:product} on the remaining
+branches. Renormalizing has at most that cost in trace
+distance, allowed by choosing slack in~\eqref{eq:state}.
+We can take a finite approximation by realized good branches
+at additional arbitrarily small trace cost.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{R} 2D Gibbs project, \emph{Smaller gate radii for two-dimensional
+Gibbs states}, \texttt{thermal-sre/radius}, revision \texttt{b49f4f6}.
+References in typewriter font identify source files or LaTeX labels.
+\bibitem{N} 2D Gibbs project, \emph{Local recovery and preparation
+bounds in two-dimensional Gibbs states}, \texttt{2d-gibbs/noncommuting},
+same revision.
+\bibitem{O} Companion note, \emph{A qubit obstruction to amplifying
+conditional information}, \texttt{quantum-history-obstruction.tex}.
+\bibitem{P} Companion research draft, \emph{A puncture argument for
+polylogarithmic gate diameter in two-dimensional Gibbs states},
+\texttt{width-proof/main.tex}, 18 December 2026.
+\bibitem{FR} O. Fawzi and R. Renner,
+\href{https://arxiv.org/abs/1410.0664}{Quantum conditional mutual information
+and approximate Markov chains}, Commun. Math. Phys. 340 (2015), 575--611.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,176 @@
+% Standalone reading companion to planar-gibbs.tex. Run pdflatex twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,geometry,tikz,xcolor,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\usepackage{hyperref}
+\geometry{hmargin=0.96in,top=1.00in,bottom=0.91in,headheight=15pt,headsep=14pt}
+\hypersetup{pdftitle={Two routes to rapid Gibbs sampling | A reading guide},
+ pdfauthor={},colorlinks=true,linkcolor=ink}
+\definecolor{ink}{HTML}{103B49}
+\definecolor{teal}{HTML}{176B77}
+\definecolor{rust}{HTML}{994323}
+\definecolor{shade}{HTML}{ECF5F5}
+\definecolor{pale}{HTML}{D2E8E9}
+\definecolor{paper}{HTML}{F4F1EB}
+\color{black!94}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}PLANAR QUANTUM GIBBS SAMPLING}
+\fancyhead[R]{\sffamily\small\color{ink}Reading guide \hspace{8pt}\thepage\ / 2}
+\fancyfoot[L]{\sffamily\small\color{ink}Quantum Gibbs sampling in two dimensions and the unfrustrated Heisenberg model}
+\renewcommand{\headrulewidth}{.55pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{ink}\fontsize{20}{23}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\topic}[2]{\par\addvspace{9pt}{\sffamily\bfseries\large\color{ink}#1\hfill{\small\color{teal}#2}\par}\nobreak\vspace{-2pt}}
+\newcommand{\lead}[1]{\textbf{\color{ink}#1}}
+\newcommand{\keypoint}[1]{\par\addvspace{6pt}\begingroup\setlength{\fboxsep}{9pt}%
+\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup}
+\begin{document}
+\pdfbookmark[1]{What a distant boundary can change}{cost}
+\titleline{Can a boundary effect hide from local tests?}
+
+Choose a string of bits uniformly among those with an even number of ones,
+or among those with an odd number. Reading any proper subset tells you nothing about which rule was
+used. Reading the whole string tells you with certainty.
+
+Could a boundary change hide the same way in a square lattice of qubits?
+At fixed positive temperature, change the Hamiltonian outside a buffer
+of width $r$ around a region of comparable size.
+
+\keypoint{\lead{The planar claim.} Suppose the original Gibbs state has exponentially
+decaying correlations. If a measurement on the whole region detects a fixed
+change, then a positive fraction of small patches in and around it must
+also detect a change. The patch size stays fixed as the region grows.}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small\sffamily,>=Stealth]
+\fill[paper] (0,0) rectangle (4.65,2.55);
+\draw[rust,thick] (0,0) rectangle (4.65,2.55);
+\fill[white] (.22,.22) rectangle (4.43,2.33);
+\fill[pale] (.57,.53) rectangle (4.08,2.02);
+\fill[white] (1,.86) rectangle (3.65,1.69);
+\draw[teal] (.57,.53) rectangle (4.08,2.02) (1,.86) rectangle (3.65,1.69);
+\node[ink] at (2.32,1.285) {Interior};
+\draw[->,teal] (4.02,1.26)--(5.75,1.26);
+\node[teal,anchor=south] at (2.32,2.57) {Buffer layer in blue};
+\node[rust,anchor=north] at (2.32,-.04) {Change outside this edge};
+\node[draw=teal,fill=shade,align=center,inner sep=6pt] (one) at (7.15,1.26) {Recover\\the inside};
+\node[draw=teal,fill=shade,align=center,inner sep=6pt] (two) at (11.12,1.26) {Measure\\one bit};
+\draw[->,teal] (one)--(two);
+\draw[->,teal] (two.north)--(11.12,2.43)--node[above,ink] {Return the layer}(7.15,2.43)--(one.north);
+\draw[->,rust] (two.south)--(11.12,.10);
+\node[rust,anchor=north] at (11.12,.06) {Keep the answer};
+\end{tikzpicture}
+\end{center}
+\vspace{-9pt}
+\topic{Why a detectable change costs at least order $r$}{Paper, p.~5}
+Use relative entropy to measure how easy it is to tell two states apart.
+From a layer in the buffer, reconstruct the interior, ask one yes-or-no
+question, and return the layer. The same operation works for either
+boundary. Its error is exponentially small, so it can be repeated $r$ times.
+
+At equilibrium the answers are nearly independent. A fixed shift of their
+average is exponentially unlikely. Under the changed boundary the average
+has a different expectation if the test sees the change. Making that shift
+likely costs at least order $r$ in relative entropy. Only the equilibrium
+answers need to be nearly independent.
+
+\topic{Why local agreement would cost less}{Paper, p.~6}
+Cut around the layer. The cut has length of order $r$, so simply dropping
+the crossing interactions gives no contradiction. Instead, exchange the
+two interior states. Their internal energies cancel in the sum. Their
+entropies trade places. Only the interactions crossing the cut can cost us.
+
+Move the cut until most crossing patches share little extra information
+with the distant interior. When nearly all small patches agree, one can
+preserve almost all the crossing energy during the exchange. The cost
+per unit length then vanishes. That contradicts the lower bound above.
+
+\topic{How the six conditions connect}{Paper, pp.~2--4}
+For the exact CKG sampler, boundary insensitivity gives complete MLSI
+(the modified logarithmic Sobolev inequality with memory). Dropping the
+memory gives ordinary MLSI, hence rapid mixing and a uniform gap. The gap
+leads back to boundary insensitivity as shown on page two. Stability under
+weak perturbations brings robust clustering into this equivalence.
+
+\newpage
+\pdfbookmark[1]{The gap and the magnet}{routes}
+\titleline{Two ways to rule out a visible change}
+
+In both proofs, distant observables must have small correlations and
+small patches must change little on average. The planar claim then
+controls every measurement on the entire interior.
+
+\topic{Start with a spectral gap}{Paper, pp.~7--8}
+The gap gives clustering and local tests that rarely fire at equilibrium.
+If many patches changed, a large number of these tests would fire.
+A direct sum fluctuates too much. Instead, divide the sample into squares
+and count the area where the average test exceeds a small threshold.
+Repeat at several resolutions and average the counts.
+
+If the boundary changed many patches, a weak field rewarding this count
+would change the state noticeably. A field of strength proportional to
+$1/r$ acts on order $r^2$ sites, enough to pay the order-$r$ entropy cost.
+
+\begin{center}
+\begin{tikzpicture}[x=.92cm,y=.92cm,font=\small\sffamily,>=Stealth]
+\begin{scope}[x=.21cm,y=.21cm]
+\fill[pale] (6,3) rectangle (9,6);
+\draw[step=1,black!20] (0,0) grid (12,12);
+\draw[step=3,black!70] (0,0) grid (12,12);
+\draw[teal,very thick] (6,3) rectangle (9,6);
+\end{scope}
+\draw[teal,dotted,thick] (1.89,1.26)--(3.85,2.52) (1.89,.63)--(3.85,0);
+\begin{scope}[shift={(3.85,0)},x=.84cm,y=.84cm]
+\fill[pale] (0,0) rectangle (3,3);
+\fill[rust!21] (1,1) rectangle (2,2);
+\draw[step=.84cm,ink] (0,0) grid (3,3);
+\draw[rust,very thick] (1,1) rectangle (2,2);
+\end{scope}
+\draw[->,teal,thick] (7.1,2.1)--(6.02,2.1);
+\node[anchor=west,align=left,text width=6.5cm,ink] at (7.15,2.1)
+ {The nine averages nearly agree\\ with the parent.};
+\draw[->,rust,thick] (7.1,.56)--(5.12,1.26);
+\node[anchor=west,align=left,text width=6.5cm,rust] at (7.15,.56)
+ {The middle square has enough\\ room to apply the planar claim.};
+\end{tikzpicture}
+\end{center}
+\vspace{-8pt}
+\lead{Why nine squares suffice.}
+The gap bounds the response by how often a square is near the threshold.
+Yet the parent and child averages cannot differ much at many scales.
+Expand their squared differences and add over the levels. Each intermediate
+mean square appears once with each sign, leaving only the two end levels.
+So if the field has a visible effect, some parent near the threshold has
+a three-by-three block of children whose averages nearly match it.
+
+Condition on that parent being near the threshold. Its middle child
+should then be near the threshold too. Yet the nine children make up
+so little of the parent that the conditioning can be moved outside
+their block. The threshold is small enough for the planar claim to apply
+there. It says the middle must look like equilibrium, where the tests
+almost never fire. These two predictions conflict.
+
+\topic{Start with an unfrustrated Heisenberg magnet}{Paper, pp.~9--11}
+Assign a sign to each site so that ferromagnetic bonds join like signs and
+antiferromagnetic bonds join opposite signs. A gradual rotation across
+a ring limits how much a distant boundary can polarize one spin. Cut the bonds around a spin and restore them one
+at a time. The exchange signs bound how quickly each bond can rebuild
+a correlation. At one sufficiently large distance this reduces the
+remaining signal by a fixed factor. Repetition gives exponential decay.
+
+Measuring other spins while preserving one expectation extends the
+estimate to joint measurements. A swap between two copies of a patch,
+after centering, measures its entire squared error. The signs control
+products of these tests. The available entropy cannot support large
+errors on a positive fraction of patches.
+
+\keypoint{\lead{Where the routes meet.} One sufficiently accurate boundary test
+gives entropy decay even with an untouched quantum memory. For the magnet it gives the
+$O(\log N)$ mixing bound. Comparison with independent squares gives the
+matching lower bound on p.~11.}
+
+\end{document}

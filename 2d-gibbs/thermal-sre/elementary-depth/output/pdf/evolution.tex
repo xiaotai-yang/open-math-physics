@@ -1,0 +1,170 @@
+\section{Thermal comparison by unitary evolutions}\label{sec:evolution}
+
+We give the precision estimates used in both constructions. A
+polynomial in the precision parameter means a polynomial in the
+\emph{logarithm} of the inverse error. All gate angles may be chosen
+nonuniformly.
+
+\begin{lemma}[Real-time compilation]\label{lem:real}
+Consider $n$ spins and a Hamiltonian $K(t)=K_0+tW$, $0\le t\le1$,
+whose terms have bounded support size. Suppose there are polynomially
+many terms and their summed norms are polynomial in $n$. A unitary
+propagator with generator a sum of terms of the form
+\[
+      i\int e^{ivK(t)}P e^{-ivK(t)}\,d\mu(v)
+\]
+can be implemented with error $\xi$ in operator norm by
+$\poly(n,\log(2/\xi))$ elementary gates if the number of terms is
+polynomial, $P$ is a bounded-support Hermitian term of polynomial norm,
+and the real signed measures have polynomial total variations and
+exponentially decaying tails with polynomial prefactor. Different
+terms may use different restrictions of $K(t)$. Polynomial overall
+prefactors in $\log(2/\xi)$ are also allowed. The spin region is
+connected and no extra spins are used.
+\end{lemma}
+
+Here and below an exponentially decaying tail means a bound
+$C'e^{-cT}$ beyond $|v|>T$ with $c>0$ fixed. We include the analytic
+argument used in the project's earlier compilation estimate~\cite{local},
+based on the cancellation formula of Murota, Dai and Koczor~\cite{MDK}.
+
+\begin{proof}
+First let $A(z)=\sum_{j=1}^m A_j(z)$ be an analytic generator on a
+neighborhood of $|z-1|\le2$, each summand anti-Hermitian on the
+real interval, and $\sum_j\sup\|A_j(z)\|\le1$. Consider $V'=VA$,
+$V(0)=\one$. We show that $V(1)$ costs $O(m\log^5(2/\xi))$ factors
+of the form $\exp(a A_j(t))$ with real $|a|\le1$, $0\le t\le1$.
+Reversal of the time schedule also gives the left-ordered version
+when the same analytic bounds hold for the reversed schedule.
+
+Use the symmetric product $P(z,d)$ of the factors
+$e^{d A_j(z+d/2)/2}$ in forward and reverse order. Set
+$d=(1-z)(1-e^{-h})$ and
+\[
+ L_h F(z)=P(z,d)F(z+d),\qquad
+ D_h F(z)=\frac{L_h F(z)-F(z)}{h(1-z)}
+          =\sum_{i\ge0}h^i D_i F(z).
+\]
+The singularities are removable. The identity $L_{-h}=L_h^{-1}$
+holds locally. Solve $L_h F=F$ formally with $F(1,h)=\one$ by
+\[
+ D_0=\partial_z+A,\quad D_0F_0=0,\quad F_0(1)=\one,\quad
+ D_0F_j=-\sum_{i=1}^j D_i F_{j-i},\quad F_j(1)=0\quad(j>0).
+\]
+Uniqueness and inversion imply that the odd coefficients vanish.
+Write $\|\cdot\|_r$ for the sup norm on $|z-1|\le r$. For
+$1\le r<r'\le2$,
+\[
+               \|D_i F\|_r\le
+                     \left(\frac{C}{r'-r}\right)^{i+1}\|F\|_{r'} .
+\]
+Indeed use the circle $|z-1|=r$, take $|h|=c(r'-r)$ sufficiently
+small and apply Cauchy's estimate using $\|P(z,d)\|\le e^{|d|}$.
+Inversion of $D_0$ with zero terminal value costs at most $2e^2$
+on each disk by the straight line integral.
+
+For even $N=2p$, $p\ge2$, use $r_j=2-j/N$. Induction gives
+$\|F_j\|_{r_j}\le e^2(C_1N^2)^j$ for $j<N$, since
+$2e^2\sum_{i\ge1}(CN)^{i+1}(C_1N^2)^{-i}\le1$ for large $C_1$.
+The truncation $F_{<N}$ is bounded on $|z-1|\le1+1/N$ for
+$|h|\le h_0=c_0/N^2$. The same estimates give
+$\|D_h F_{<N}\|_1\le CN$ in this disk of $h$, where subscript
+one here denotes the radius. The first $N$ coefficients vanish,
+so the bound improves to $CN(|h|/h_0)^N$.
+
+For $0<h\le h_0$ let $Q(h)$ be the product of the steps $P$
+along $z_j=1-e^{-jh}$ for $j=0,1,\ldots$. It converges since the
+step lengths sum to one. Unitarity and the residual estimate give
+$\|Q(h)-F_{<N}(0,h)\|\le CN(h/h_0)^N$ by telescoping since
+$\sum_j h(1-z_j)\le2$. Put $B(h)=F_{<N}(0,h)V(1)^\dagger$.
+This is even, $B(0)=\one$ and $\|B-\one\|\le1/2$ on
+$|h|\le h_1=c_1 h_0$ for a sufficiently small absolute $c_1$.
+
+The cancellation identity of~\cite{MDK} in this notation is
+\[
+             \prod_{j=1}^{2p-1}
+ B\left(h\sin\frac{\pi j}{2p}\right)^{(-1)^{j+1}}=\one+O(h^{2p}).
+\]
+Indeed include $j=0$ and replace the squared sine in each even
+power series by $(1-\cos(\phi+\pi j/p))/2$. At
+$\phi=(2l+1)\pi/(2p)$ reflection pairs indices of opposite parity
+in reverse cyclic order, with no fixed points. The product cancels
+after cyclic permutation, hence also in the original order.
+There are $2p$ such angles modulo $2\pi$ and the coefficient of
+$h^{2k}$ has trigonometric degree at most $k$, giving the identity
+for $1\le k<p$ at $\phi=0$. The product norm is at most $2^{2p}$
+on the disk of radius $h_1$, so $h=h_1/16$ gives exponentially
+small error in $p$. Replacing $B$ by $Q V(1)^\dagger$ keeps this
+accuracy by the residual bound and telescoping (decrease $c_1$
+if needed). The adjacent exact evolutions cancel, leaving the
+alternating product of $Q$ and $Q^\dagger$ as an approximation
+of $V(1)$. Each grid can stop at $1-z_j\le e^{-C p}$ with
+$O(p^4)$ steps since the smallest step parameter is $\Omega(p^{-3})$.
+Take $p=O(\log(2/\xi))$.
+
+For the stated integral generators, truncate at a polynomial time
+and replace the measures by moment-matching positive quadratures for
+each sign. Polynomial degree suffices by the exponential series
+tail uniformly in real $t$. Convexity bounds the number of nodes
+for each sign by one more than the degree. The total
+variation bound is preserved. The generator error can thus be
+made $\xi/3$. On rescaling a subinterval of length $\Delta$ to
+unit length, the summed analytic norm is bounded by
+$\Delta M\exp(4T\Delta M)$, where $M$ is a polynomial upper bound
+for the absolute generator weights and Hamiltonian norms, and $T$
+the time cutoff. This follows by the real and imaginary parts of
+the complex-time parameter in the affine Hamiltonian, using
+$\|e^{i v(D+iE)}\|\le e^{|v|\|E\|}$ for Hermitian $D,E$.
+Take polynomially many subintervals. Every elementary generator
+exponential is now a conjugate of a bounded-support unitary by a
+real-time evolution. The constant-generator case of the same
+argument implements the conjugations by polynomially many
+bounded-support gates. Allocate the remaining error among these
+unitaries by telescoping and route by swaps.
+\end{proof}
+
+\subsection{Two gauges for the square root}
+Take $K(t)=K_0+tW$, $\|W\|\le g$, $S(t)=e^{-K(t)/2}$. For a real
+even Fourier transform $\varphi$ with $\varphi(0)=1$ set
+\[
+ a(x)=\frac{1-\varphi(x)}x,\qquad
+ f(x)=\frac{1-e^{x/2}\varphi(x)}x,\qquad
+ A=a(\operatorname{ad}_{K(t)})W,\qquad
+ F=f(\operatorname{ad}_{K(t)})W.
+\]
+Here $\operatorname{ad}_K(X)=[K,X]$ and removable values are used.
+The divided differences of the exponential give
+\begin{equation}\label{eq:flow}
+ S'=-AS+S F,\qquad U S=S(0)V,\qquad
+ U'=U A,\quad V'=V F,\quad U(0)=V(0)=\one.
+\end{equation}
+$A$ is anti-Hermitian. We use two choices.
+
+\key{Hermitian right generator.}
+For $\varphi(x)=\operatorname{sech}(x/2)$,
+$f(x)=-\tanh(x/2)/x$. Under the convention
+$\varphi(x)=\int e^{iux}\,d\mu(u)$, $\mu$ has density
+$\operatorname{sech}(\pi u)$. Integrating
+$\operatorname{sech}^2(tx/2)$ on $0\le t\le1$ gives
+$-2f(x)$, so $F$ is a Hermitian signed average of real-time
+conjugates with total measure norm $1/2$ and exponential tails.
+Thus $\|F\|\le g/2$. Taking right Gram matrices in~\eqref{eq:flow}
+shows that $B(t)=V(t)^\dagger$ obeys
+\begin{equation}\label{eq:merge}
+ B'=FB,\qquad e^{-K(t)}=B(t)e^{-K_0} B(t)^\dagger,
+ \qquad \|B(t)^{\pm1}\|\le e^{g/2}.
+\end{equation}
+
+\key{Rapid time decay.}
+For the strip construction choose $d\mu(u)=c_*\exp(-\cosh u)\,du$
+normalized to mass one. Write $\mu_j(u)=c_*\exp[-\cosh(u+ij/2)]$,
+$j=0,1$. Contour translation gives
+\[
+ (a,f)_j(x)=-i\int_{\mathbb R}\mu_j(u)
+                        \int_0^u e^{ivx}\,dv\,du .
+\]
+Indeed the shifted Fourier transform is $e^{jx/2}\varphi(x)$.
+Both kernels have modulus at most $C e^{-c\cosh u}$. The expression
+with $j=0$ is an imaginary multiple of a real signed integral,
+as required by Lemma~\ref{lem:real}. The second expression need
+not give a Hermitian generator.

@@ -1,0 +1,275 @@
+\section{Selecting a list on a square array}\label{sec:compiler}
+We give details of the circuit accounting used in the proof.
+There is no operation that reads a distant memory entry
+in one elementary step. We pay for distributing the
+instructions in space and for producing them coherently.
+
+\subsection{Description of a series}
+Represent an operator as
+\begin{equation}\label{eq:program}
+         X=\sum_\omega \pi_\omega z_\omega W_\omega .
+\end{equation}
+Here $\omega$ is a finite description drawn according to a
+specified rule from independent fair bits, and
+$\pi_\omega$ is its probability. In particular this
+can be a sum over more than one bit string giving the
+same term. We specify when their probabilities are combined.
+Some strings can be invalid and contribute zero.
+The $W_\omega$ are unitary words, or contractions furnished
+by blocks at scale one. In applications to ordinary
+thermal terms all words are unitary. For a weighted sum with
+original coefficients $a_\omega$, the multiplier
+$z_\omega$ includes division by $\pi_\omega$.
+
+We use an integer degree $d_\omega\ge 0$ and numbers
+$B,\lambda>0$ such that on \emph{every} valid choice,
+\begin{equation}\label{eq:price}
+                      |z_\omega| \le B e^{-\lambda d_\omega}.
+\end{equation}
+When we take products, degrees add, the bounds $B$
+multiply, and independent choices can be used. For a sum
+one may first choose a summand and divide by its probability.
+A count $n\ge0$ can be selected by a unary string of
+$n$ ones and one zero at cost $2^{n+1}$. A choice from
+a list of size $m$ can be made with $\lceil\log_2 m\rceil$
+bits and unused values invalid, at cost at most $2m$.
+We account for these costs in the bounds. Non-dyadic
+probabilities are also possible using a fixed rotation.
+Deleting all terms of degree larger than $M$ costs at
+most $B e^{-\lambda M}$ in operator norm. This follows
+by taking the expectation, with no factor for the
+number of choices.
+
+The following convention is useful for exact scalar
+weights. Express the multiplier as a product of
+elementary tabulated complex numbers, or their conjugates,
+and integral powers of two. For each nonzero factor $z$
+store $l=\lceil\log_2|z|\rceil$ and the complex number
+$2^{-l} z$. In applying~\eqref{eq:price} to a circuit,
+bound also the product of the powers of two alone
+after this rounding. A factor of at most two per rounded
+number suffices. A zero factor gives a zero contribution.
+Upper bounds on known very small numbers can be used
+in place of the individual rounded exponents. Exact
+values of the remaining factors of modulus at most one
+are used in the circuit. All required exponents will fit
+in $\plog E$ bits. We give the count of rounding losses
+in the estimates below.
+
+\subsection{Allowed decoding operations}
+Set $M=C_0 E$ up to rounding for any fixed $C_0$.
+The following conditions refer just to the descriptions
+of total degree at most $M$. We also allow a fixed
+$O(E)$ allowance for instructions independent of that
+degree.
+\begin{enumerate}
+\item A tape of $E\plog E$ bits suffices to generate
+every retained description, with the remaining bit
+values ignored. Malformed descriptions and overflows
+may be set to zero, with every retained description
+having its intended probability.
+\item The list of instructions and scalar factors
+can be formed in $\plog E$ rounds on $E\plog E$
+records, each of $\plog E$ bits. In a round we allow
+Boolean circuits of $\plog E$ size per record,
+permutations, sorting by such keys, parallel prefix
+sums and maxima, and lookups in records or fixed
+tables with $O(E^2\plog E)$ entries of $\plog E$
+bits. Repeated reads of one entry are allowed.
+\item The resulting $E\plog E$ instructions consist
+of elementary operations on specified sites or
+of parallel layers of operations in neighborhoods
+of diameter $\plog E$. One operation in a neighborhood
+has size and storage $\plog E$. For the parallel
+case, neighborhoods active in the same instruction
+are disjoint, with work included. There are at
+most $\plog E$ gate types per location in such a
+layer, including all possible parameters that
+depend on the instruction. The choice and whether
+to act at that location are computable there from
+the record and fixed local data in $\plog E$ gates.
+The other possible instructions are scalar factors
+from the tables described above, with a phase
+allowed to be an arbitrary exact constant per table
+entry.
+\end{enumerate}
+In item 3 for a single-site address there can be
+$O(E^2)$ possible addresses. The restriction concerns
+the number of local choices \emph{after} fixing the
+address. For a parallel computation using working
+spins we also require that all neighborhoods and
+their work can be laid out on an $O(E)$ square.
+We check this below for the test layers.
+
+\begin{lemma}[Circuit for a series]\label{lem:compiler}
+Under these conditions \eqref{eq:program} through the
+cutoff has a block at any prescribed power of two
+bounding the rounded scalar products. Its depth
+is $E\plog E$ on a square of side $O(E)$, using
+$O(E^2)$ clean work sites. The classical choices
+are made coherently. For a description on
+$\plog E$ sites with only $\plog E$ records,
+instructions and accessible table entries, the cost
+and workspace are $\plog E$.
+\end{lemma}
+\begin{proof}
+We detail the spatial implementation. A prescribed
+permutation of a square of side $s$ takes $O(s)$
+depth. Indeed match the source and destination
+rows by a decomposition of their regular bipartite
+multigraph into perfect matchings. Use the matching
+as an intermediate column and route successively
+on rows, columns and rows. A fixed permutation of
+a line is routed by the odd-even sorting network
+with the swaps determined in advance.
+
+\key{Producing records.}
+Prepare independent uniform control bits. Compute
+the decoder reversibly, keeping its Boolean
+intermediate results. On $E\plog E$ records a
+sorting network with $O(\log^2 E)$ stages suffices.
+For example merge two sorted halves by reversing
+the second half and comparing the two halves
+pairwise, then doing the two half-size merges
+in parallel. This is the bitonic merge network.
+Record the exchange bits. Prefix operations use
+binary trees with a reverse pass for distributing
+answers. To read records, sort requests with their
+addressed values, propagate the latest applicable
+value by a segmented prefix, and sort the responses
+by request number. All wires between parallel stages
+are fixed permutations. Through $\plog E$ such
+rounds the retained history fits in $E\plog E$
+sites, hence in $O(E^2)$ sites. Use the square routing
+bound for each stage, with local Boolean gates
+on adjacent registers after routing.
+
+Fixed tables of size $E^2\plog E$ can be divided
+into $\plog E$ pages each with at most $E^2/D^p$
+entries. Choose $p$ large enough for record sizes,
+sorting and all history for one lookup. Use a page,
+copy out the answers for the addresses it contains,
+and reverse the lookup before the next page.
+There are only $E\plog E$ queries in a round,
+including all queries over the pages. This proves
+the stated space and depth for the discrete data,
+including the integer exponents. No approximation
+of a real number by a Boolean register is required.
+
+Unary strings with a fixed total length bound can
+be read by prefix counts of terminators, followed
+by differences of successive positions. For fields
+of variable lengths known from previous rounds,
+compute offsets by prefix sums. A request needing
+more bits than the allocated tape is invalid.
+One can use independent tapes for each of a
+bounded or $\plog E$ number of rounds. In particular
+one need not stop a sequential computation and
+move a distant register to its head at each
+variable-length read.
+
+\key{Applying many instructions.}
+Group the array into square tiles of side $D^p$
+up to integer rounding, with $p$ increased to cover
+control widths and neighborhood radii. Constant
+densities of extra tracks are allowed by enlarging
+the square by a fixed factor. Each neighborhood
+lies in a bounded number of neighboring tiles.
+At a tile allow $\plog E$ elementary steps for a
+record, using local routing, fixed lists of
+controlled gates and a bounded coloring of the
+tiles if adjacent operations share routing space.
+There are only $\plog E$ sites per tile. For an
+instruction with several operations per tile one
+can serialize these within the tile at this cost.
+Assign a neighborhood to the tile of its specified
+center.
+
+A sequence of $N=E\plog E$ records can be brought
+to every tile in depth $E\plog E$. Here are
+details to bound storage and to preserve the order
+of overlapping operations. In units of one tile
+step, move a stream down a column at the left
+edge. At each row copy every passing record into
+a fresh row track by controlled bit additions,
+and move it horizontally across the row, one tile
+per step. On the far side merge the equal records
+from different rows by running a second stream
+down that side. Take its first record from the
+top row. Each later row's copy arrives at the
+same time as the identical record from the
+preceding row. Erase the copy by addition from
+that record, keeping the descending stream.
+Use the same delay per row and column, with
+idle tracks at the ends if needed. Thus the
+arrival at tile $(x,y)$ of record $i$ is
+\[
+                       b i+x+y
+\]
+up to a common delay in tile units. Use a fixed
+integer $b$ larger than the largest change of
+$x+y$ between centers of overlapping neighborhoods,
+including routing tracks. The corresponding
+operations then have the required order. Others
+can be interchanged because they are disjoint.
+When carrying out a local controlled gate the
+tile has the full record on its track. If it is
+absent a separate occupancy bit suppresses the
+operation. Neighbor transfers can use alternating
+buffers and swaps. In particular each record is
+stored only along the moving rows and the two
+edge streams, with bounded storage per tile at
+any time. Initial and final queues of $N$ records
+fit in $E\plog E$ sites each, laid on paths folded
+into spare squares. Moving the queues uses the
+same alternation of buffers. The entire movement
+can be reversed without the data operations.
+
+This is a reversible circuit on basis control
+words. The additions, movement and erasures
+also have the stated action in superposition.
+Multiple tracks have disjoint registers. Choose
+the tile step long enough for the bounded-color
+routing and for local operations, still
+$\plog E$ elementary layers.
+
+\key{Exact coefficients.}
+A factor $z$ of modulus at most one is the
+average of two phases
+$\exp(\ii\arg z\pm\ii\arccos |z|)$ with any
+choice of argument at zero. Use one independent
+uniform bit per factor, include it in the
+instruction and apply the corresponding phase
+on the matching address. With the phases
+preassigned, even a table of $E^2\plog E$ possible
+addresses is allowed. Assign $\plog E$ table
+entries to each tile and use the same stream.
+The single factor left by the sum of the integer
+exponents and the overall block scale is a
+nonpositive power of two. It can be implemented
+by one such phase average per nonzero binary
+digit of the absolute exponent, with a fixed
+phase for each digit. Use a zero contribution
+on invalid descriptions.
+
+Reverse all control movements and decoding,
+and unprepare the uniform bits. Taking the
+zero matrix element gives the intended sum,
+including its normalization. When a contraction
+uses its own block, its indicated work matrix
+element must likewise be imposed. Section~\ref{sec:tests}
+specifies the simultaneous implementation when
+such work is reused. With the smaller bounds in
+the last assertion of the lemma one can serialize
+the computation, lookup and routing with only
+$\plog E$ cost. All Boolean wires can be embedded
+in a two-level subspace of the physical alphabet.
+\end{proof}
+
+We will use $\lambda$ sufficiently small throughout.
+A decrease in $\lambda$ permits extra factors
+exponential in a sufficiently small fraction
+of the degree. The bound on circuits in the
+lemma concerns the selected operator at its
+\emph{stated} scale. We will keep that scale
+bounded in the final uses.

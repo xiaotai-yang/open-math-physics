@@ -1,0 +1,152 @@
+\section{A tree of cuts}\label{sec:tree}
+
+We first synthesize the matrix $B=B(1)$ of~\eqref{eq:merge} to
+high precision. We use a special case of the linear combination
+of Hamiltonian simulations of An, Liu and Lin and of An, Childs and
+Lin~\cite{LCHS,LCHS2}.
+
+\begin{lemma}\label{lem:lchs}
+For $n$ spins as in Lemma~\ref{lem:real}, $0<\delta<1/2$, and
+$0\le g\le C n$, there is a sum $B_*=\sum_{j=1}^m a_j V_j$ with
+\[
+        \|B-B_*\|\le\delta,\qquad
+        \sum_{j=1}^m|a_j|\le C' e^{g/2}.
+\]
+Each $V_j$ is an elementary unitary circuit without extra spins.
+Both $m$ and the maximum circuit size are polynomial in
+$n$ and $\log(2/\delta)$.
+\end{lemma}
+\begin{proof}
+Put $D(t)=g\one/2-F(t)$, so $0\le D(t)\le g\one$.
+For complex $z$ let $T_z$ be the final propagator for
+$X'=-zD X$, $X(0)=\one$. This entire function is contractive
+for $\Re z\ge0$ and unitary on the imaginary axis. With the principal
+square root let $h(z)=\exp(\sqrt2-\sqrt{1+z})$. Integrate
+$h(z)T_z/(1-z^2)$ up the imaginary axis and close to the right.
+The semicircle vanishes at infinity, and the residue at one gives
+\[
+             B=e^{g/2}T_1=e^{g/2}\int_{\mathbb R}
+                        \frac{h(iu)}{\pi(1+u^2)}T_{iu}\,du.
+\]
+The density before the outside scalar has bounded absolute integral
+and tail $O(\exp(-c\sqrt{T}))$ beyond $|u|>T$. Take
+$T=C(1+g+\log(2/\delta))^2$. Match moments through degree
+$C'(1+Tg+g+\log(2/\delta))$ on the truncated interval, separately
+for the positive and negative real and imaginary parts. The ordered
+series terms of degree $k$ have norms bounded by $(Tg)^k/k!$,
+so this suffices within error $\delta/2$ including truncation.
+Lemma~\ref{lem:real} and the representation of $F$ give unitary
+circuits to precision $c\delta e^{-g/2}$ per node, with the scalar
+phase included. Their exact matrices define $B_*$.
+\end{proof}
+
+\subsection{Preparation with a reusable register}
+Write $n$ for the total size of the component. For the moment allow
+$k$ additional work spins returned exactly to zero at completion
+of each node. The same $k$ spins are reused throughout the tree.
+They will be supplied from the original lattice below.
+
+For a leaf use a spectral ensemble of its single-site state.
+At a parent use the two child Hamiltonians in $K_0$ and let
+$W$ be the sum of the terms assigned to the parent. Write $g$ for
+its cut strength. By~\eqref{eq:merge}, if the tensor product of
+the child ensembles has vectors $v_j$ and probabilities $p_j$,
+the exact parent ensemble is
+\[
+                  v_j'=\frac{Bv_j}{\|Bv_j\|},\qquad
+          p_j'=\frac{p_j\|Bv_j\|^2}{\sum_l p_l\|Bv_l\|^2}.
+\]
+Use these ideal probabilities at every node. They are classical
+data and do not need to be computed by the circuit.
+
+For an actual unit input $u$ prepared by the two child circuits,
+we implement the normalized $B_*u$ exactly. Put
+$\alpha=\sum_j|a_j|$ in Lemma~\ref{lem:lchs}. Prepare index
+amplitudes $\sqrt{|a_j|/\alpha}$, apply the controlled $V_j$ and
+phases $a_j/|a_j|$ for the nonzero coefficients and undo the index
+preparation. The zero block is $B_*/\alpha$. A register of
+$O(\log(n+\log(2/\delta)))$ sites, including a flag, suffices.
+The number of gates outside the child calls is polynomial in
+$n,\log(2/\delta)$, including routing, since each controlled elementary
+gate requires only the index and a bounded number of other spins.
+
+For $\delta\le e^{-g/2}/2$ the success amplitude
+$\|B_*u\|/\alpha$ is at least $c e^{-g}$. Choose an integer
+$r=O(e^g)$ so the sine of $\pi/(4r+2)$ is no larger than this
+amplitude. A flag rotation reduces the amplitude to precisely that
+sine, using the known scalar $\|B_*u\|$. In the plane spanned by
+the normalized good and bad components, the usual two reflections
+through the prepared state and off the success space increase the
+angle from the bad axis by twice the initial angle. After $r$
+iterations the state is entirely successful. The success space
+has every work spin zero. To reflect through the prepared state,
+reverse the whole preparation of the vector before amplification,
+phase the all-zero word and run it forward. This calls both child
+preparations and their inverses as ordinary circuits, with no
+new work or controls on the children. The definition of the
+success space also handles $r=0$ when the amplitude is already one.
+
+If $S_v$ is the circuit size for a parent and $d_v$ the worst
+Euclidean error up to phase for its vectors compared to the ideal
+vectors, these constructions give
+\begin{align}
+ S_v&\le C e^{C g_v}\left[S_l+S_r+
+                    \poly(n,\log(2/\delta))\right],\label{eq:sizeparent}\\
+ d_v&\le C e^{C g_v}(d_l+d_r+\delta).\label{eq:errparent}
+\end{align}
+Indeed the product input error is bounded by the sum, and normalization
+of nonzero vectors costs at most twice the unnormalized error divided
+by the norm of the ideal output. Equation~\eqref{eq:merge} applies in
+both directions. In particular the multiplier of the child costs in
+\eqref{eq:sizeparent} is independent of precision. Along any path the
+product of multipliers is $e^{O(\mathcal W)}$. There are at most
+$2n-1$ nodes.
+
+\subsection{Removing the work register}
+\begin{proof}[Proof of Theorem~\ref{thm:tree}]
+The path weight $\mathcal W$ is bounded by $C n$ since each
+interaction is added only once and the height is at most $n$.
+Fix $\delta=\exp[-C'(n+\log(2/\eps))]$ with $C'$ sufficiently large.
+Take $k=\lceil C_0\log(2+n+\log(2/\delta))\rceil$, large enough
+for the above index and flag work. If $n\le k$ use a spectral
+ensemble and direct synthesis, which costs $\poly(n,\log(2/\eps))$
+in this regime.
+
+Otherwise choose $k$ physical sites and omit all terms meeting them.
+Prune the tree to the remaining leaves and discard nodes with one
+child. Any retained interaction is assigned to its original branching
+node, so the path weight cannot increase. The omitted spins supply
+the common work register, and may be used in routing. The preceding
+construction thus prepares the remaining ensemble with the reserved
+spins blank. Fill them with a uniformly random computational word,
+as the omitted Hamiltonian is zero on those spins. For the last
+merge add all removed terms at once with $g\le\theta k$. Use the
+ideal probabilities of this last merge as well.
+
+The final $B_*$ acts on all $n$ sites. On the actual supplied
+vector $u$ we now use Theorem~\ref{thm:phase} on the states
+$V_j u$ of Lemma~\ref{lem:lchs}. The sum of the normalized coefficients
+is at most $C e^g\le\poly(n,\log(2/\eps))$. Thus the final cost
+is polynomial in the preceding size, $n$ and $\log(2/\eps)$.
+This use of Theorem~\ref{thm:phase} occurs only once. The whole
+size is therefore at most $e^{O(\mathcal W)}\poly(n,\log(2/\eps))$.
+The extra normalization still satisfies~\eqref{eq:errparent},
+so all vector errors are at most $n e^{C n}\delta$ after adjustment
+of constants. Increase $C'$ to make this at most $\eps$.
+The chosen $k$ need only dominate the logarithm of a polynomial
+in $n,\log(2/\delta)$, with fixed degree and prefactor, so this
+choice is consistent. Trace distance for pure states is at most
+their vector error up to phase. Averaging with the unchanged probabilities
+proves the bound.
+\end{proof}
+
+On an $l\times w$ rectangle with $l\ge w$, cut the longest side
+approximately in half at each node. A crossing term must meet a
+fixed-width collar of the cut, so its group's total strength is
+at most $C$ times the shorter side, also for a periodic seam.
+Until the aspect ratio is at most two, the total along a path
+is $O(w(1+\log(l/w)))$. Thereafter the larger side decreases
+by a fixed factor every two levels down to bounded size, at an
+additional cost $O(w)$. The same bounds cover the number of levels.
+For squares of side $O(\log E)$ the construction therefore has
+polynomial size in $E$ even for errors $\exp(-C E)$.

@@ -1,0 +1,175 @@
+\section{Work from sets of linear growth}\label{sec:area}
+The new gates obey $e^{-c t}$ decay on
+diameter $O(t)$. The compression in Section 1
+of~\cite{work} used a dilution bound on sets
+of size $O(r\log(2+r))$ in balls of radius $r$.
+Here is a variant using only linear growth.
+
+\begin{lemma}\label{lem:pack}
+In a square of side $N$ suppose, for large
+enough fixed $C_0,A$, that
+\[
+       \Pr(\text{all letters in }S\text{ are nonzero})
+                 \le e^{-A|S|}\qquad
+       \text{if } |S\cap B(x,r)|\le C_0(1+r)
+                      \quad\text{for all }x,r .
+\]
+Then a reversible permutation circuit of
+depth $O(N)$ acting on the square alone makes
+a fixed positive fraction of its letters jointly
+zero with probability at least $1-C e^{-cN}$.
+The positions of the output letters are fixed.
+\end{lemma}
+\begin{proof}
+Use the in-place code of Section 1 of~\cite{work}
+on $h^2$ letters, now for weight strictly below
+$2h$. The preliminary fixed-arity construction
+there gives more than $(h^2)^{0.85}$ blank
+positions on weights below $(h^2)^{0.7}$
+for large $h$. Its final list now stores at
+most $2h$ pairs of indices and values. This
+takes $O(h\log h)$ positions and the same
+polynomial depth in $h$. No assumption is
+needed on the action on inputs of weight at
+least $2h$.
+
+Take an even number $2J$ of levels, bottom
+first, with even factors
+\[
+             h_i=h_0\min(i,2J+1-i)^2,\qquad
+             s_i=\prod_{j\le i} h_j,\qquad s_0=1 ,
+\]
+where $h_0$ is a sufficiently large fixed
+even integer. Choose the largest $J$ with
+$s_{2J}\le N$. If the largest even integer
+$h\le\sqrt{N/s_{2J}}$ is at least $h_0$,
+insert two equal factors $h$ in the middle
+and increase $J$ by one. Otherwise keep
+the initial list. In either case the final
+side $s_{2J}$ is at least $c N$. The factors
+obey the displayed upper bounds and are
+symmetric, with at most two exceptional
+central ones. Bounded $N$ can be covered
+by adjusting constants.
+
+Use $h_i^2$ child squares per square at
+level $i$. For each matching retained
+coordinate among the children apply the
+code described above. Retain the positions
+where a zero is guaranteed on a good input.
+The final fraction retained is at least
+\[
+                   \prod_i(1-C\log(2+h_i)/h_i)
+                         \ge c'>0 ,
+\]
+by summability on the two halves and the
+fixed lower bound on the middle factors.
+Parallel implementation uses depth at
+most $C s_i+\poly(h_i)$ per level by
+permuting the wires in each square to
+disjoint contiguous code squares and back.
+The sum is $O(N)$, since $s_i$ grows at
+least geometrically and $h_i\le h_0 i^2$.
+
+Call a square bad if at least one retained
+position is nonzero. It can be bad only
+if at least $2h_i$ of its children were bad.
+A bad top square therefore has a witness
+tree choosing the following numbers of
+bad children at each level:
+\[
+              a_i=\begin{cases}
+                         h_i/2,&1\le i\le J,\\
+                         2h_i,&J<i\le2J .
+                    \end{cases}
+\]
+All choices are feasible. The number of leaves
+beneath a chosen level-$i$ node is
+\begin{equation}\label{eq:leaves}
+            n_i=\prod_{j\le i}a_j
+                    =s_i\,2^{-\min(i,2J-i)} .
+\end{equation}
+In particular there are $s_{2J}$ original
+nonzero positions. The logarithm of the
+number of witnesses is at most
+\[
+          \sum_i\frac{n_{2J}}{n_i}
+                             \log\binom{h_i^2}{a_i}
+             \le C n_{2J}\sum_i\frac{\log(2+h_i)}{n_{i-1}}
+             \le C' n_{2J}.
+\]
+Here $n_0=1$ and $n_{i-1}$ grows at least
+geometrically.
+
+For $s_{i-1}\le r\le s_i$, a ball can meet
+boundedly many level-$i$ squares. In each,
+its intersections with chosen children are
+at most $C\min(h_i,(r/s_{i-1})^2)$. By
+\eqref{eq:leaves} its number of leaves is
+bounded by
+\[
+       C\sqrt{h_i}\,r\,
+                    2^{-\min(i-1,2J-i+1)}
+                                    \le C_0 r .
+\]
+The two exceptional middle factors obey
+the same upper bound. Smaller and larger
+radii are immediate. Thus each witness
+has the required linear growth. The union
+bound proves the claim for sufficiently large
+$A$. Since the circuit is a permutation,
+the argument applies to the original
+computational probabilities of a coherent
+state as well.
+\end{proof}
+
+\subsection{Application to the present branches}
+Undo the fixed unitary layers on the markers,
+as in Section 2 of~\cite{work}. Put the
+markers on a sublattice of sufficiently large
+fixed spacing $D_b$. For a specified thin
+set $S$ in marker units push the exponential
+of $\lambda$ times the sum of the nonzero
+projections through the preparation.
+At a weak gate meeting $k$ marked bare
+supports the norm deviation of the inserted
+multiplicative commutator is at most
+$C e^{\lambda k}\|R-\one\|$. Moving that
+deviation through its original suffix costs
+a bounded factor by the same cone count as
+in~\eqref{eq:gapcost}. The first fixed links
+touch boundedly many ports per marked plaquette.
+The later fixed changes meet at most
+$C m^{26}$ gates of size $C m^{-100}$ each,
+with $m=\lceil e^{\alpha b}\rceil$ from the
+fixed construction. Each meets at most one
+marked support at sufficiently large spacing.
+
+In the growing part the bare marked supports
+are now fixed. Linear growth gives
+$k\le C(1+t/D_b)$ after taking $D_b$ larger
+than their radii. Thus
+$e^{\lambda k}e^{-c t}\le C_\lambda e^{-c t/2}$
+for large enough fixed $D_b$. Take $\lambda$
+first for the desired exponent $A$, and $b$
+and the spacing sufficiently large. Summing
+per mark gives an arbitrarily small total
+in the logarithm of the norm of these extra
+factors per mark. The input word has zero
+excitations. The exponential moment argument
+of Proposition 2 of~\cite{work} therefore
+gives the hypothesis of Lemma~\ref{lem:pack}.
+All subsets of the indicated list admit
+the same estimates. The conclusion of
+Corollary 3 there follows with this modified
+code. In particular the physical preparation
+can borrow $C E^2$ clean work spins on a
+large enough adjacent patch of side $O(E)$
+and restore them with vector error $e^{-a E}$
+on the specified ideal input. This holds
+with all correlations with other spins.
+The projection onto the joint clean word
+is only in the norm estimate, and changes
+the state in vector norm by at most a
+constant times the square root of the
+failure probability.

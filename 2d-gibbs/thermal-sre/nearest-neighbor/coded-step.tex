@@ -1,0 +1,834 @@
+\draftsec{A constructive physical scale change}{app:coded}
+
+The scale argument in Appendix~\ref{app:iteration} supplies
+large isometries by existence. Its direct synthesis cost is
+exponential in the area. We describe a more structured choice
+with the same local Gram calculation. The idea is to use
+a code that gives the required moments on every input message
+simultaneously. Only conditional identities on the specified
+message spaces will be used. In particular no large table
+of amplitudes is read by an oracle.
+
+\subsection{Access convention}
+
+Write $x$ for the first physical scale and $y$ for the old
+length at a later change. The new length is $X$. A matrix
+is \emph{available at scale $s$} in this appendix if for
+every required fixed $a$ and integer $1\le N\le X^a$
+it has a block at scale $s$ with error at most $e^{-N}$
+before scaling, using $\poly(X,N)$ symbols and temporary
+spins. Only a finite list of such powers is needed.
+Constants and fixed polynomial degrees can be chosen for
+that list. A symbol can be an elementary gate or an arbitrary
+unitary on $O(x^2)$ spins, including a one-bit control.
+The cost of these symbols in elementary gates is charged in
+Appendix~\ref{app:optimal}. Temporary registers can be
+external to the patch for a block. They will be supplied
+within the array in the actual preparation.
+
+Sums and products of blocks use the sum of absolute weighted
+scales and the product of scales, respectively. A normalized
+partial expectation uses a purification and its reverse.
+For a one-site matrix $a_i$ the operation $\tr_i(a_i M)$
+on a given block costs a factor at most $\|a_i\|_1$,
+by its singular-value decomposition. If the scale of $D$
+is below $1/2$, the inverse, square root and inverse square
+root of $\one+D$ are available at bounded scale, and their
+changes at a constant times the scale of $D$, by the series
+at zero. Use the same data block at every occurrence of a
+power in a finite truncation. All these rules follow by
+preparing index amplitudes from the absolute coefficients,
+applying controlled matrices and reversing the index
+preparation. Blocks close to an isometry at constant scale
+can be amplified on the indicated domain by
+Proposition~\ref{pr:phase}. These conventions refer
+to the scale of an available circuit. A small operator
+norm by itself does not provide that scale.
+
+Use
+\begin{equation}\label{eq:jumprange}
+          X\ge y^{p_1},\qquad
+         200\log X\le c_0 y\log y,\qquad L\ge C X .
+\end{equation}
+Here $p_1$ is a sufficiently large fixed power. The middle
+inequality replaces the upper bound in~\eqref{eq:ladder}
+when the old weak changes already have scale
+$e^{-c_0 y\log y}$. The latter are then smaller than
+$X^{-100}$ with slack. We need only a bounded number of
+such changes of length.
+
+\begin{proposition}[A controlled scale change]\label{pr:coded}
+Suppose the old resolution has one maximally mixed
+input per $y$-tile and pure basis inputs elsewhere.
+The bounded-depth list at $y$ uses unitary gates
+available at scale one and weak gates with both
+changes available at scale $e^{-c_0 y\log y}$,
+all within radii $O(y)$. At the starting length
+$y=x$ these blocks may use the original symbols.
+For the subsequent length change we use the finite
+description of Appendix~\ref{app:compiled}.
+Under~\eqref{eq:jumprange} the scale step can be
+performed on the physical data with the following
+additional conclusions.
+\begin{enumerate}
+\item Each new weak factor has forward and inverse
+changes available at scale $e^{-c_1 X\log X}$,
+with $c_1>0$ independent of $y,X$.
+\item Each new unitary can be chosen as a bounded
+product of $\exp(\ii A)$ with $A$ Hermitian and
+available at a bounded scale. The old unitary frame
+can be retained.
+\item After stripping off the old unitary frame
+and dropping the new weak changes, the new unitary
+part has probability at most $X^{-8}$ of a wrong
+letter at any old pure position. This holds on
+the entire subspace with the new pure input
+letters specified and the new mixed digits free.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Exact compression of a list of observables}
+
+In one new tile use $n$ uniform positions and the remaining
+positions with their prescribed pure letters. After the
+noise of Lemma~\ref{lem:reserve} the product density is
+$\tau^0$. It is exactly maximally mixed on the uniform
+positions and diagonal in the original basis on the others.
+There are at least $X^{19/10}$ uniform positions with
+slack for a fixed factor by~\eqref{eq:jumprange}.
+Their fraction tends to zero. At any one scale the
+ideal centers used in the previous appendix differ
+from $\tau_i^0$ by one-site relative perturbations
+$O(X^{-30})$. We take the initial noise $e^{-y^A}$
+with $A>2$, hence $e^{-y^A}\ll X^{-100}$.
+Put $k=\lfloor X^{3/2}\rfloor$.
+
+\begin{lemma}\label{lem:code}
+For an input of at most $c X^{19/10}$ message
+digits, $c>0$ sufficiently small, there is an isometry
+$J$ into the tile with
+\begin{equation}\label{eq:code}
+             J^\dagger W J=(\tr\tau^0 W)\one
+                        \quad\text{whenever }|\supp W|\le k .
+\end{equation}
+There is a finite distribution on such isometries with
+$\av J|l\rangle\langle l|J^\dagger=\tau^0$
+for each computational message $l$. Each is implementable
+in polynomial size and work in $X$. Its projection onto
+a wrong letter at a fixed old pure site has a block
+at scale $e^{-y^A/2}$.
+\end{lemma}
+\begin{proof}
+On the uniform positions first use a prime alphabet of
+size $p$. Take nested linear spaces $D\subset C\subset
+\mathbb F_p^n$ of dimensions $\lfloor n/3\rfloor$
+and $\lfloor2n/3\rfloor$ with no nonzero word of weight
+at most $k$ in $C$ or $D^\perp$. For a uniform nested
+pair the probability for a specified nonzero string
+is at most $C_p p^{-n/3}$, whereas the number of
+short strings is $\exp(O(k\log n))=e^{o(n)}$.
+Encode a message as the uniform superposition on
+its coset of $D$ in $C$. Every nonzero shift on
+at most $k$ positions takes $C$ to a disjoint
+translate. A nonconstant phase word of that
+weight sums to zero on every coset. Thus Weyl
+expansion proves~\eqref{eq:code} for the uniform
+reference. The code uses Fourier transforms
+on individual sites and an invertible linear
+map, hence polynomial size. For composite
+$q$ split each spin into its prime factors and
+use the construction in each factor. All
+basis operations at one site have fixed cost.
+
+On the nonuniform positions take a product
+basis with probabilities $p_a$. Choose a
+syndrome $s(a)$ which differs for any two
+strings at Hamming distance between one and
+$k$. A binary embedding of the letters and
+$O(k\log X)$ random binary parity checks suffice
+by a union bound on differences of these strings.
+Use the map
+\[
+       J|l\rangle=\sum_a\sqrt{p_a}\,|a\rangle
+                                  \otimes{\rm Enc}|l,s(a)\rangle .
+\]
+There is room for the syndrome because $k\log X=o(n)$.
+Prepare the product amplitudes, compute the syndrome
+into the uniform registers and use the encoding above.
+In a test of weight at most $k$ the uniform code
+compresses the operator on its sites to a scalar
+times message identity. Off-diagonal strings on the
+other sites must have equal syndromes and distance at
+most $k$, so they coincide. This proves~\eqref{eq:code}.
+To obtain the projected block at a specified site,
+fix that input to the wrong letter before computing
+the syndrome and retain its scalar amplitude.
+Finally average independent diagonal Weyl phases on
+the nonuniform sites and full Weyl matrices on the
+uniform ones. Each choice preserves the compression
+identity. Their average removes all off-diagonal strings
+and gives the uniform state on the remaining positions.
+\end{proof}
+
+On a previous message space with classical label $l$
+of probabilities $p_l$ and a uniform index $d$ of size
+$r$, we need only tests diagonal on $l$ and identity
+on $d$. If $r$ exceeds the product of the old label
+count and new message size, the isometry
+\begin{equation}\label{eq:secondcode}
+          |\lambda\rangle\longmapsto
+           \sum_l\sqrt{p_l}\,|l\rangle|{\rm index}(l,\lambda)\rangle_d
+\end{equation}
+with injective indexing gives their exact expectation.
+Weyl averaging on $d$ gives the required covariance.
+For the label laws in~\eqref{eq:omega}, prepare bits
+conditioned on the sum bound by sequential rotations
+using the remaining count and binomial tail probabilities,
+then the corresponding one-site redraws. Indexing and
+its inverse use counts of completions after each
+prefix. The integer and angle tables are polynomial
+in $X$, including when the label is in superposition.
+Unused addresses can be assigned zero choice weight.
+
+\subsection{Selecting local transport}\label{sec:finiteaccess}
+
+A selected sum may carry both a declared operator support
+and a character $\chi(z)$ in the site labels. Its block
+scale is bounded by the sum of the scales of its terms,
+including the absolute coefficients. One can select a
+term by sampling a choice tree with explicit upper
+bounds for the successive scales. A predicate on the
+history, such as a tail threshold, can be evaluated
+before applying the last scalar. The term
+$A_\chi J\operatorname{diag}(\chi(z))$ uses the diagonal
+phase on the message before encoding. This construction
+keeps coherence over all labels without supplying
+the label as a second output. Products of characters
+are computed by addition of their local indices.
+The weight $2^{|\supp\chi|}$ in Appendix~\ref{app:iteration}
+can be paid by the product of the individual weights.
+Probabilities and their normalizations in the finite
+selections below have polynomial length descriptions
+or are specified by polynomially many nonuniform angles.
+We may approximate the corresponding arithmetic to
+$N+\poly(X)$ bits with further polynomial slack.
+
+For the common amplitude through length $y$, take the
+original matrices through the first length $x$ exactly.
+They use only $O(x^2)$ spins per symbol, with log scale
+polynomial in $x$ in both directions. For later thermal
+factors through $y$ use~\eqref{eq:word} at polynomial
+precision, with geometric powers for the inverse.
+Every local numerical table has polynomial size in
+$X,N$ and may be scanned if necessary. The total log
+scale on a local cone is a fixed polynomial in $y$.
+For the grouped one-site changes of
+Lemma~\ref{lem:reserve} telescope the one-site product,
+then place the two restricted common amplitudes around
+the change. Its scale, and that for the inverse
+change, are smaller than $e^{-y^2}$ by the choice of
+$t$. All these circuits are confined as matrices to
+the original cones. The number of accuracy bits
+needed to control a large log scale remains polynomial.
+
+For the weak circuit $G$ in the input frame, every
+local product in an $O(X)$ chart differs from identity
+at scale $O(X^{-90})$, and so does its inverse.
+The estimate~\eqref{eq:dictionary} holds at the level
+of selected block scales. In fact take the thermal
+series with accuracy a sufficiently high fixed power
+of $X$. Then $\log N=O(\log X)$ at every required
+precision. Charge one event to each small gate and
+the selected degree to every larger thermal term.
+The declared support at total degree below $X\log X$
+has size at most $C X^{5/4}\log X<v_*$ including
+the conjugations by the preceding frame. Terms
+above that threshold have total weighted block
+scale $e^{-c X\log X}$. The power is fixed for one
+scale. We will make the matrix description finite
+before asking for higher accuracy at the next scale.
+
+\begin{lemma}[Selected transport]\label{lem:seltr}
+In Lemma~\ref{lem:transport} the correction in~\eqref{eq:weight}
+can be selected by terms with a declared set $S$, a label character
+and a block for the matrix on $S$. The weight
+$e^{X^{1/8}|S|}$ may be kept, with total scale at most $X^{-10}$.
+The error on the left of~\eqref{eq:gram} is available as a
+label-dependent block at scale $e^{-cX\log X}$. The same statements
+hold if we replace the leading $\xi(z)$ in the decomposition of
+$\Omega(z)$ by the ideal product of the current centers, and charge
+the resulting extra terms with a smaller support weight
+$e^{c|S|}$ after multiplying each difference by its local inverse
+center. More precise bounds for the latter use are given below.
+\end{lemma}
+
+\begin{proof}
+We detail the selection with the original $\xi(z)$.
+The ratio $F_-F^{-1}$ can be kept as a product of local
+one-gate replacement ratios. For such a replacement the
+change is a single deviation conjugated by the current
+prefix. Use the inverse block if the replacement removes
+a gate. For $D_i-\one$ use the same telescope at the
+gates meeting $i$. At the small cutoff the sums have
+scale at most $C X^4 X^{-100}$. In differences between
+successive length cutoffs, expand differences of the
+two product expressions by inserting the new factors
+one at a time. Each term contains a new-length change
+with scale $e^{-c v\log X}$. Even charging a fixed
+polynomial in $X$ for this telescope is absorbed at
+$v\ge X^{1/8}$. Use only the cones that survive the
+exact cancellations. A truncated block approximates
+the resulting local expression and is not used to
+justify the cancellations themselves.
+
+The expectation $\mathcal E_i$ in~\eqref{eq:move}
+can be selected as the sum of its constant density
+part and at most $q^2$ character parts. Their total
+weighted cost is at most $1+X^{-20}$. A partial
+matrix element can replace an affected site by a
+fresh input and preserve its original register
+by swaps. Thus the operation on the previous
+operator costs one use of its block. The two
+terms of $A-\mathcal E_i(A)$ are selected by a
+choice, with the same earlier block called on
+one of two routings. The inverse of $M_i$ uses
+a geometric series in the small change from identity.
+For a difference use $A^{-1}-B^{-1}=A^{-1}(B-A)B^{-1}$.
+It follows that the second summand of~\eqref{eq:move}
+has the scale bounds of that proof \emph{before}
+averaging, with a factor $2^{|\supp\chi|}$ on
+the output character. Here one can pay the
+product of the individual character weights.
+No matrices on exponentially many different
+label strings have to be tabulated.
+
+For explicit sampling, overcount the starting list
+by $X^4$ slots with total event cost $X^{-65}$ per
+slot after the weight in that proof. Use the product
+of the corresponding two choices, conditioned on at
+least one occupied slot. This is a binomial count
+and a uniform subset, followed by choices of event
+type. For each subsequent run one can choose a
+terminal ordinary deletion sequence of cost at
+most two or one of at most $C X^2$ positions
+of the next event, each of cost at most $2X^{-65}$.
+An equivalent implementation draws the total
+number of additional events by a geometric law,
+and selects each position with padding and each
+type by its upper bound. Enforce the deterministic
+tie and stopping rules on the resulting history,
+giving zero for invalid descriptions.
+Truncating the trial count for the geometric law
+is unnecessary for the true histories. Every
+event increases the cost by at least one up to
+the error threshold, and every run of ordinary
+deletions has polynomial length. Pad by a final
+unused outcome. Bounds for all stages can be put
+on one probability tree by multiplying the
+individual majorants. Its total weighted scale
+is at most $X^{-40}$ as in~\eqref{eq:weight}.
+
+For each accepted history evaluate the recorded
+formula with its partial matrix elements in
+reverse nesting order. At every move the input
+matrix occurs only once on a chosen path. Thus
+nesting costs the sum of the lengths of the
+individual instructions. The degree of a
+truncated inverse of $M_i$ can be taken polynomial
+in $N,X$. These calls contain only the original
+products, not earlier transport moves. There
+are polynomially many possible centers and
+cutoffs to scan per move. For a history ending
+as a correction, multiply its matrix by the
+product densities on its declared support
+and take the Hermitian part. The Fourier cost
+of those densities is at most two.
+The stopping rule~\eqref{eq:stop} pays the
+indicated support weight. For a discarded
+history, take the final partial expectation
+against $F$ including all the remaining
+interior sites, at bounded extra scale, and
+use its charged cost of at least $aX$.
+This gives a block for the actual Gram error
+at scale $e^{-c X\log X}$.
+
+If some leading $\xi_i(z_i)$ must also be
+expanded about a center, use the elementary
+product expansion in their one-site differences.
+The center inverse on a site costs at most
+$e^K$. Thus a single additional difference from
+the current center costs $O(X^{-30})$ after
+this inverse, and carries bounded character
+weight. At most $O(X^2)$ such sites are available.
+A fixed positive exponential in their count can
+be paid while keeping total nonempty scale
+$O(X^{-27})$. This proves the last assertion.
+\end{proof}
+
+\subsection{Physical input lists}
+
+At a given tile let $l=(b,z)$ be the allowed tag from
+Appendix~\ref{app:iteration}, with weight $w_{B,l}$.
+Use $q$-powers
+\[
+     r_j=q^{s_j},\qquad
+       s_0=\lfloor X^{19/10}/100\rfloor,\qquad
+       s_{j+1}=\lfloor s_j/(100N_0)\rfloor
+\]
+for the uniform indices. The number of colors is fixed.
+At a replacement use a fresh input isometry $J_B$
+of Lemma~\ref{lem:code} on the label $(l,d)$ with
+$d$ of size $r_{j+1}$. The basis and syndrome can
+be fixed by nonuniform computation. Put
+\begin{equation}\label{eq:newcode}
+ A_B|l,d\rangle =
+          \prod_{i\in B} \left(\xi_i(z_i)^{1/2}
+                            (\tau_i^0)^{-1/2}\right) J_B|l,d\rangle .
+\end{equation}
+All matrices outside $J_B$ act on the physical spins.
+Every factor is identity plus a one-site change of scale
+$O(X^{-30})$. Indeed the current centers change by
+$O(e^{-K}X^{-30})$ per round with $K$ starting above the
+log inverse of each initial one-site density. For the square
+root difference use the integral solution of the Sylvester
+equation between the two square roots, then multiply by
+$(\tau_i^0)^{-1/2}$. The total loss is at most a constant
+times $\|(\tau_i^0)^{-1}\|$ before the difference.
+Any label dependence on one $z_i$ can be resolved into a
+constant number of terms using the corresponding input
+coordinate projections before $J_B$. Thus $A_B-J_B$
+is available at scale $O(X^{-26})$, even with a fixed
+exponential weight on the number of selected sites.
+The same calculation applies to any bounded union of
+tiles. We keep the columns unnormalized.
+
+For each test $W$ supported on at most $v_*$
+physical sites, the desired identity is
+\begin{equation}\label{eq:codetest}
+       A_B^\dagger W A_B
+         =\operatorname{diag}_{l,d}\tr\!\left(W\xi_B(z)\right)
+                    +\mathcal R_B(W).
+\end{equation}
+It holds with the open data treated as spectators, using
+partial expectation in the diagonal term. More precisely
+if $W$ is a block of scale one on the specified support
+the remainder has scale $e^{-c k}$.
+To see this, expand the two products in~\eqref{eq:newcode}
+with the label projections retained at the two ends.
+When the total number of selected sites on both sides
+is at most $k-v_*$, compression by $J_B$ gives exactly
+the scalar expectation on that tile, tensored with
+identity on its input. The retained label projections
+then multiply as diagonal matrices. This cancels
+the matching expansion of the right side termwise.
+For the omitted products use the exponential weight
+to select just their tails, on the two sides of
+the equality separately. The trace on the right uses
+the fixed purification of $\tau_B^0$. There is no
+loss proportional to the number of Weyl words on
+$v_*$ sites. This argument is valid for a matrix
+supported also on other tiles since the compression
+identity is an equality of linear maps on operators
+on the specified sites.
+
+At each visited tile the actual new density is
+\[
+            \omega'_B=A_B\Sigma'_B A_B^\dagger,\qquad
+          \Sigma'_B=\operatorname{diag}_{l,d}(w_{B,l}/r_{j+1}).
+\]
+Its trace is close to one by~\eqref{eq:codetest}.
+There is no need to normalize it between steps.
+For its new lifting use the coordinate formula of
+Appendix~\ref{app:iteration} with the vectors
+$A_B|l,d\rangle$ in place of $u_{B,l,d}$.
+In particular its ideal center is still the
+unconditioned $\tau'_i$, and the coordinate
+sums give the exact identity of the required
+positive combinations after applying this
+linear map. The weight $w_{B,l}$, without
+any dependence on the data, is still the
+product of the one-site probabilities
+conditioned on the mask cutoff.
+
+\subsection{The output lists and the open input}
+
+Fix one comparison. For a tile already changed, write $A_B$
+for its stored physical column operator, and $\Sigma_B$
+for its stored classical density on the earlier $(l,d)$.
+Its current linear map has the form
+$\mathcal L_B(Y)=A_B\Lambda_B(Y) A_B^\dagger$, where
+$\Lambda_B$ is diagonal on $l$ with the uniform density on $d$.
+For an untouched tile use $A_B=\one$, $\Lambda_B=\id$ and
+$\Sigma_B=\tau_B^0$. Denote the tensor products on the interior
+by $A,\Lambda,\Sigma$. Thus
+\[
+     \Lambda(\tau_I)=\Sigma,\qquad
+          \Xi_z=A\Lambda(\Omega(z))A^\dagger .
+\]
+The domain of a visited tile consists of the allowed label space
+and the uniform index. $\Sigma$ is faithful on this domain.
+The following matrix is useful because the very small classical
+probabilities divide out locally:
+\begin{equation}\label{eq:RR}
+            D(z)=\Lambda(\Omega(z))\Sigma^{-1}-\one .
+\end{equation}
+
+\begin{lemma}\label{lem:relativeprogram}
+There is a selected expansion of $D(z)$ at scale at most
+$X^{-6}$ with characters of $z$ on the input and a fixed
+positive exponential weight on the number of affected sites
+on untouched tiles. On visited tiles its operators are diagonal
+in $l$ and multiply the identity on $d$. In particular
+\[
+        B(z)=(\one+D(z))^{1/2},\qquad
+             B(z)\Sigma B(z)^\dagger=\Lambda(\Omega(z))
+\]
+has the same type of expansion for its difference from identity
+with scale $O(X^{-6})$ and a fixed positive support exponent.
+\end{lemma}
+\begin{proof}
+For a visited site and one matrix $M$, the diagonal rule
+is the coordinate $t_{i,b,z'}(M)$ of the stored map
+divided by $t_{i,b,z'}(\tau_i)$. Here $z'$ is the stored
+letter, and $z$ in~\eqref{eq:RR} is the new string.
+The scalar conditioning denominator and the uniform
+factor for $d$ cancel. For an untouched site use
+$M(\tau_i^0)^{-1}$. Each of these maps on a matrix
+unit has scale at most $e^K$ with the slack for
+the basis size from~\eqref{eq:invariant}.
+At $\xi_i(z_i)$ the result is identity plus a
+character expansion of scale $O(X^{-30})$.
+The constant in the increase of $K$ can be taken
+larger to cover all one-site Fourier factors.
+
+For a correction on a declared set $S$ of Lemma~\ref{lem:seltr}
+select a tensor matrix unit on $S$. There are at most
+$q^{2|S|}$ choices, and the corresponding scalar is a
+matrix element of the selected block. Taking a matrix
+element on one selected word of input and output is a
+block operation with no dimension factor. On $S$
+pay at most $e^{(K+C_q)|S|}$ for the coordinate
+operations and their selection. The coordinates of a
+compressed label can be read and reversed by the indexing
+calculation following~\eqref{eq:secondcode}. The penalty
+in~\eqref{eq:weight} covers this cost with room for
+$e^{|S|}$, since $K\le X^{1/10}$. On the remaining
+sites use the identity plus the one-site changes just
+estimated, retaining an exponential in their count.
+The total nonempty contribution from the leading product
+of $\xi_i(z_i)$ is $O(X^{-27})$. This proves the claimed
+bound. Although the number of matrix units on a selected
+set can be large, their addresses use only $O(|S|)$
+letters and the sum of their charged costs has already
+been included.
+
+For the square root use its binomial series, multiplying
+the characters and adding the site counts. The exact
+identity follows from $D(z)\Sigma=\Sigma D(z)^\dagger$.
+The square root uses real coefficients and satisfies
+$B(z)\Sigma=\Sigma B(z)^\dagger$, so the product is
+$B(z)^2\Sigma$. Equivalently the middle density is
+obtained by a similarity and the positive square root.
+No lower bound on a joint label probability has been used.
+\end{proof}
+
+Let $\lambda$ be the joint new message of the input list
+in this comparison. To build the output choose a product
+$J'$ of the following isometries on its constituent tiles.
+On an untouched tile use Lemma~\ref{lem:code} with the
+new message of that tile. On a visited one use
+\eqref{eq:secondcode} with the old distribution and
+uniform index. The joint input dimensions fit even on a
+tile visited at the immediately preceding color, since
+the index exponent decreases by a fixed factor while
+the two mask labels together use $O(k\log X)$ digits.
+Use independent twirls as in the two code constructions.
+Write the actual matrix of output columns as
+\begin{equation}\label{eq:outcode}
+          V|\lambda\rangle
+              =A B(z(\lambda))J'|\lambda\rangle .
+\end{equation}
+The twirls give $\av V|\lambda\rangle\langle\lambda|V^\dagger
+=\Xi_{z(\lambda)}$ exactly. All matrix functions of $z$
+in the expansion can be implemented by terminal phases
+on the input labels, as described above. In particular
+there is no diagonal lookup of $B(z)$ as a whole.
+
+Write $U$ for the joint new columns~\eqref{eq:newcode} on
+the input side, and $L=G_-U$, $M=GV$, leaving all columns
+tensored with identity on the open spins. The following is
+the bound needed at subsequent scales.
+\begin{lemma}[Small block of the Gram difference]\label{lem:smgram}
+The differences $L^\dagger L-\one$ and $M^\dagger M-\one$
+are available at scale $O(X^{-5})$. The difference
+$M^\dagger M-L^\dagger L$ is available at
+scale $e^{-c_2 X\log X}$. These are bounds on the
+entire formal message and open space.
+\end{lemma}
+\begin{proof}
+For the first estimates compare to the ideal isometries
+obtained by using the identity in place of every weak
+change in $G,G_-$, every deviation of~\eqref{eq:newcode}
+and $B(z)-\one$. Each whole list has total perturbation
+scale $O(X^{-6})$ by the preceding estimates. Its
+unperturbed matrix is an isometry, so a telescope gives
+the first bounds.
+
+For the smaller difference we specify the cancellations
+at the level of selected terms. In each comparison of two
+lists, write a common expansion for their difference.
+The terms which agree identically will be deleted from
+both sides. We always compute any remaining part by
+selecting a tail with a bound on the \emph{sum of block scales}.
+We do not apply amplitude amplification at an exponentially
+small input scale.
+
+\term{Input columns.}
+For $F_-=G_-^\dagger G_-$,
+\[
+        U^\dagger F_- U
+             =\operatorname{diag}_{\lambda}
+                  \tr_I[\xi(z(\lambda)) F_-]+\mathcal R_- .
+\]
+The large-support part of $F_-$ costs $e^{-cX\log X}$ by
+Section~\ref{sec:finiteaccess}, and both the column and
+trace operations on it cost a bounded scale.
+For each smaller term use~\eqref{eq:codetest}, tensoring
+the identities on its open wires. This costs only the
+exponential tail above $k-v_*$. Equivalently expand
+the products of the two tilts and discard a term on
+both sides whenever the union of the declared supports
+has size at most $k$. The two label coordinates agree
+then by~\eqref{eq:code}. This proves the claimed small
+scale for $\mathcal R_-$.
+
+\term{Output columns.}
+First replace $A^\dagger F A$ by the expectation of $F$
+over the earlier $\xi_B(l)$ on every visited tile,
+diagonal on those labels with identity on their
+uniform indices. Here $\xi_B(l)$ means the product
+of the densities used in~\eqref{eq:newcode} at that
+earlier round. The same cutoff proves the small scale
+of the difference. The operation leaves the untouched
+physical factors and open registers unchanged. For
+the retained operator on this logical space, multiply
+on both sides by the expansions of $B(z)$ in
+\eqref{eq:outcode}. For each selected term the two
+characters act on the two ends of the message.
+On the visited tiles the middle is diagonal on $l$
+and identity on $d$. On the untouched tiles it acts
+on at most $k$ positions except for a tail of scale
+$e^{-c(k-v_*)}$ by Lemma~\ref{lem:relativeprogram}.
+Compression by $J'$ therefore agrees with expectation
+against $\Sigma$ tensored with identity on the message.
+The label phases multiply to give the diagonal evaluation
+at the same $\lambda$. Undoing the first replacement inside
+that expectation incurs the same small scale. This yields
+\[
+        V^\dagger F V
+           =\operatorname{diag}_{\lambda}
+                       \tr_I[\Xi_{z(\lambda)}F]+\mathcal R_+ ,
+\]
+where the remainder is available at $e^{-c X\log X}$.
+The case of an incoming reference uses the operator
+identity on the untouched open factors throughout.
+For the diagonal calculations, purifications of $\Sigma$
+and the one-site centers are explicit as in
+\eqref{eq:secondcode}. In particular all products in
+each difference use the same term and coefficient before
+the support cutoff.
+
+\term{Undoing the logical lift.}
+It remains to compare $\tr_I[\Xi_z F]$ with
+$\tr_I[\Omega(z)F]$ at small block scale.
+After the replacement of $A^\dagger F A$ by its diagonal
+expectation the expression is the test against the restricted
+coordinate sum in the lifting. Use~\eqref{eq:RR} directly
+for the relative density. This avoids any large scalar
+in computing an expectation against unnormalized coordinates.
+Removing the bit restrictions on the earlier labels and
+their normalization recovers the original expression exactly,
+by $\sum_{b,z'} t_{i,b,z'}(M)\xi_i(z')=M$ on each
+visited spin. The notation $\xi_i(z')$ here refers to its
+stored basis.
+
+To implement the error from removing the restrictions,
+expand a correction on $S$ in its chosen matrix units as
+in Lemma~\ref{lem:relativeprogram}. Use the relative
+coefficients even on forbidden masks. The total scale
+bound is unchanged before averaging in the masks.
+For a forbidden tile one can draw the bit count from
+its binomial law conditioned to exceed $k$, draw
+uniform locations and the corresponding local tags,
+and multiply by the tail probability. All the associated
+integer and real tables have polynomial sizes. There
+are boundedly many tiles, so a telescope pays at most
+$C e^{-c k\log X}$, including the factor
+$1/p_B^*-1$ at each tile. On an untouched site the
+trace is performed against $\tau_i^0$ with the relative
+factor on the left of this density. This gives a small
+block for the error without testing exponentially many
+independent scalar matrix entries.
+
+Finally apply the last assertion about~\eqref{eq:gram}
+in Lemma~\ref{lem:seltr}. All the discarded expressions
+have the stated small scales, after a fixed decrease in
+the rate. The changes of density and the trace tests are
+linear in the recorded operators. Truncations and rounded
+scalars can be evaluated with increased polynomial
+precision at each occurrence. This completes the proof.
+\end{proof}
+
+\subsection{Implementing the extension}
+
+A common spare direction makes it possible to choose the extension
+of the polar isometry without a general-purpose unitary completion
+on the square.
+
+\begin{lemma}[A choice of extension]\label{lem:extend}
+Let $A,B$ be isometries on a common input into the same larger
+space with blocks at bounded scales. Suppose a third isometry $C$
+has such a block and $A^\dagger C,B^\dagger C$ have blocks at scale
+$\eta\ll1$. One can map $A$ to $B$ exactly by a product of three
+exponentials of bounded anti-Hermitian operators with blocks at
+bounded scales. The access costs are polynomial in the original
+costs and the requested logarithmic accuracy.
+\end{lemma}
+\begin{proof}
+Put $C_A=(\one-AA^\dagger)C(\one-C^\dagger AA^\dagger C)^{-1/2}$
+and define $C_B$ similarly. These are isometries, orthogonal to
+$A,B$ respectively, with differences from $C$ available at scale
+$O(\eta)$. The rotation
+\[
+                \exp\big(\tfrac{\pi}{2}(C_A A^\dagger-A C_A^\dagger)\big)
+\]
+carries $A$ to $C_A$. Use the opposite rotation on $C_B,B$
+at the end. To map $C_A$ to $C_B$, let
+\[
+     D=C_B C_A^\dagger+
+              (\one-C_B C_B^\dagger)(\one-C_A C_A^\dagger).
+\]
+Here $D-\one=(C_B-C_A)C_A^\dagger
+-C_B(C_B-C_A)^\dagger(\one-C_A C_A^\dagger)$
+has a block of scale $O(\eta)$. Its polar unitary is
+$\one+O(\eta)$ with the same type of block by the inverse square
+root series. It carries $C_A$ to $C_B$ since $D C_A=C_B$
+and $D^\dagger C_B=C_A$. The logarithm series of that unitary
+gives the middle anti-Hermitian generator. Symmetrize any
+approximants to have exact anti-Hermitian symmetry.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{pr:coded}]
+In each local comparison take the polars $L=U_L A_1$,
+$M=U_M A_2$. Lemma~\ref{lem:smgram} gives bounded-scale
+access to both polars. Moreover $A_2-A_1$ has a block
+of scale $e^{-cX\log X}$. Indeed in the two square root
+series about identity telescope the difference of the
+powers before selection. Every summand contains the
+small Gram difference, and the remaining powers have
+a geometric majorant. The positive factors and their
+inverse deviations at this step refer to the single
+correction
+\[
+    B_*=\one+U_M(A_2 A_1^{-1}-\one)U_M^\dagger ,
+      \qquad B_*^{-1}=\one+U_M(A_1 A_2^{-1}-\one)U_M^\dagger .
+\]
+Both changes are available at the stated small scale.
+The correction need not be Hermitian.
+
+For the extension in Lemma~\ref{lem:extend}, embed the message
+in computational words with one specified old pure site in a
+different letter, acting as identity on open registers. The
+number of message letters is a sufficiently small fraction of
+the tile size, and the indexing is elementary. Both overlaps
+with this embedding have small blocks. In the unperturbed
+lists this follows from the last assertion of
+Lemma~\ref{lem:code}. For the output on a visited tile the
+original code is on the physical side of the earlier label
+space, so use that same assertion at the outermost encoding.
+All the other changes, including the normalization of the
+isometries, cost $O(X^{-5})$ in block scale. Thus the
+extension carrying $U_L$ to $U_M$ has the required
+representation. The identities with the actual Gram
+correction are exact on the joint input.
+
+The averaging argument of Appendix~\ref{app:iteration}
+now applies with the explicit lists. The output family
+has the required exact covariance for every message.
+The input law, after a choice of preferred labels,
+is the product on the tiles of the unnormalized matrices
+$A_B\Sigma'_B A_B^\dagger$. The retained register bits
+are just indices of a basis in the argument.
+No external register is present in the identity of
+physical states. Linearity allows the unnormalized
+positive combinations throughout. Repeat for the fixed
+number of colors, using a new encoding~\eqref{eq:newcode}
+on each visited tile. The variation of each one-site
+center continues to have the bound used in that equation.
+
+After every gate is removed, choose $l$ and all but one
+of the digits of $d$ classically, leaving one digit
+maximally mixed. Alternatively one can keep all digits
+of $d$ uniform. The corresponding columns of $A_B$
+have Gram difference from identity available at scale
+$e^{-c k}$ by~\eqref{eq:codetest}. Use the same polar
+calculation to implement these columns on input words.
+The input isometry is now the ordinary inclusion with
+the other sites blank. Choose the spare direction on
+a nonuniform site where that inclusion has a fixed
+letter, after a known placement of the message.
+This gives the tile preparation followed by a weak
+factor with both changes available as required.
+All unused ancillas in these descriptions belong to
+the blocks for the matrices, not to the data
+preparation they describe.
+
+It remains to verify the letter estimate for the
+unitary part. At one comparison, suppress every
+weak change in the two column lists and replace their
+normalizations and tilts by identity, retaining the
+unperturbed code isometries. In operator norm the
+change of the columns is $O(X^{-5})$. Hence the
+chosen unitary on these input code spaces acts
+within $O(X^{-5})$ of the output code inclusion,
+tensored with identity on the open registers.
+In this ideal inclusion a visited tile is in the
+span of its preceding unperturbed code. A tile
+whose earlier map is the identity has squared
+wrong-letter norm at most $e^{-y^A}$ at an old
+pure position, by~\eqref{eq:code}. At that point
+any subsequent application using it only as an
+open site acts as identity there in the ideal
+description. Start with the unperturbed codes
+on the final tile inputs. To test a site telescope
+these comparisons in its backward cone through
+the fixed colors. Each cone meets only boundedly
+many enlarged tiles because all have comparable
+side $X$. Comparisons outside it cancel between
+the two sides of the site expectation. More
+explicitly one may extend each ideal inclusion
+to a unitary on the same patch. In a hybrid
+of these unitaries the prefix on the input
+side is ideal, so the error estimate on its
+code space suffices. The replacement outside
+the backward cone does not affect the test.
+The wrong-letter \emph{amplitude} is therefore
+at most $e^{-y^A/2}+C X^{-5}$ for all vectors
+in the designated input space. This proves the
+probability bound for large $X$.
+
+All polynomial accuracy choices are compatible.
+Within each comparison the unbounded series used
+above are geometric or analytic series with a uniform
+convergence margin. The support cutoffs are applied
+to selected terms before their numerical truncation.
+In each partial expectation update a chosen term
+calls the preceding term once. Products with polynomial
+length use a telescoping error allowance, and a loss
+of $\exp(\poly(X))$ from a specified local scale
+uses only a polynomial number of additional accuracy
+bits. The constructions nest a bounded number of
+such procedures, including the fixed number of colors.
+This gives the claimed costs for every required fixed
+power of the accuracy and completes the proof.
+\end{proof}

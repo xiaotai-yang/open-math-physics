@@ -1,0 +1,861 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={An efficient physical replacement for erasing temporary disks}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Restoring mixed spins}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}An efficient physical replacement for\\[4pt]erasing temporary disks\par}
+\medskip
+\noindent
+We replace the arbitrary unitary extension on a disk
+and a neighboring pocket in the improved temperature
+bound~\cite{I}. The replacement uses the ordinary
+spins of a plaquette. Some of them carry maximally
+mixed states that are independent of the rest.
+An old disk can be swapped into those positions
+and erased exactly by averaging product rotations.
+We give the cost of restoring the original interactions
+at those positions. A second supply of positions
+can hold the purifying copies of the inside states
+used in the physical transfers. This removes the
+Haar refinements in both applications. The cost of
+preparing a normalized transfer isometry itself
+is a separate question.
+
+\section{Statement}
+Write $\Delta=1+\beta J$ with fixed local dimension
+$q$ and fixed range. Use $s=\lceil e^{B\Delta}\rceil$
+and the opening scale $u$ in~\cite{I}. We change
+the ratio of the mesh pitch $m$ to the disk radius
+$R_d$ to
+\begin{equation}\label{eq:ratio}
+        B_0=s^6,\qquad m=\lceil B_0 s^{30}u\rceil,
+                  \qquad R_d=m/B_0,\qquad r=R_d/2 .
+\end{equation}
+As before $\log m=O(\Delta^4)$ and
+$\log m\le s^{1/20}$. All estimates are for
+the same general noncommuting Hamiltonians as
+in~\cite{I}. We use $m$ as a local cost parameter.
+In this note a weak operation has an exact block
+for each of its two differences from identity,
+the forward one and that of its exact inverse,
+at scale smaller than every fixed inverse power
+of $m$. The blocks require $\poly(m)$ elementary
+operations and workspace for each fixed set of
+accuracy powers used to define them. They enter
+the constrained circuit construction in the
+same way as in~\cite{Y}. The actual samples
+use no outside workspace or postselection.
+
+\begin{theorem}\label{thm:slots}
+In the initial ensemble construction of~\cite{I},
+using~\eqref{eq:ratio} and the local correction
+theorem~\cite{Y}, the following replacements are possible.
+\begin{enumerate}
+\item Reserve at least $c m^2/s^3$ independent
+maximally mixed $q$-level positions per plaquette
+before a final return of the center interactions.
+Their locations may depend on the classical label.
+The remaining sites of a plaquette are part of
+the original joint-source problem.
+\item The arbitrary map from a temporary disk
+and an encoded pocket to a filled pocket with
+a blank disk can be omitted. The return uses
+swaps, product rotations, bounded-size unitaries,
+and operations on isolated cells with polynomial
+elementary cost in $m$, including weak blocks
+as just defined.
+\item There is room to retain one copy of the
+entire inside in every good corridor and fresh
+disk transfer. One may use the normalized
+matrix vector as input to a single column isometry
+there, including its usual weak polar factor.
+No choice of a Haar vector on the inside is necessary.
+\end{enumerate}
+The positive identity for the starting density
+is exact, including when the disk is entangled
+with arbitrary outside systems. The result
+does not bound the elementary cost of the
+remaining joint vectors, normalized column
+isometries, or the other unspecified operations
+of~\cite{I}.
+\end{theorem}
+
+There are two issues behind item 2.
+The center spins must be available before
+the temporary disk is returned, and restoring
+them must not reintroduce an arbitrary synthesis
+on an exponentially large cell. We address
+the second issue first.
+
+\section{Small changes with an exact inverse}
+A block for $D$ at scale $\alpha$ is a unitary
+with matrix element $D/\alpha$ on blank work
+input and output. We use the finite sums and
+products of such blocks in~\cite{J}. The next
+observation allows a small block for a generator
+to be used in both directions of the finite
+approximation.
+
+\begin{lemma}[Nilpotent summands]\label{lem:shear}
+An operator $X$ on $n$ fixed-dimensional
+spins given by a block at scale $\alpha$ is
+a scalar identity plus $O_q(n)$ matrices of
+square zero. Each summand has an exact block
+at scale $C_q\alpha$, with overhead polynomial
+in $n$ and in the block description. The scalar
+has magnitude at most $\alpha$.
+\end{lemma}
+\begin{proof}
+Let $E_j$ be normalized partial trace over
+the first $j$ sites with identities reinserted.
+Telescope $X$ as $E_n X$ and the differences
+$E_{j-1}X-E_j X$. Each difference has partial
+trace zero at site $j$. The traceless matrices
+at one site have a fixed basis of matrices
+of square zero. Use the off-diagonal units
+and $q-1$ independent diagonal differences,
+the latter replaced by
+\[
+             (|a\rangle+|b\rangle)
+                          (\langle a|-\langle b|)
+\]
+for a chain of pairs $a,b$. The off-diagonal
+units already span the other terms in these
+differences. Expand at site $j$ in this basis.
+Each coefficient on the remaining sites
+is given by a fixed linear combination of
+matrix elements after normalized partial
+traces. A block for a normalized trace is
+obtained with a maximally entangled pair for
+each traced site, using its expectation on
+the corresponding input and output while
+leaving the original data there unchanged.
+Single-site matrix elements work with fixed
+input and output letters. Thus the coefficient
+has the claimed scale and the full summand
+squares to zero. The scalar is the normalized
+trace and can be used as classical data.
+\end{proof}
+
+\begin{lemma}[A weak propagator]\label{lem:weak}
+Suppose a generator on $[0,1]$ on $\poly(m)$
+sites is approximated in operator norm, at
+accuracy $e^{-N'}$, by
+\[
+                A(x)=\sum_{j=1}^l f_j(x) X_j .
+\]
+Here $N=m^p$ with $p$ a prescribed fixed power,
+$N'\ge 4N$ can be chosen with slack, $l$ and
+the polynomial degrees are polynomial in $m$,
+and $\sum_j\sup_{[0,1]}|f_j|\le\poly(m)$.
+The fixed $X_j$ have exact blocks at scales
+$\le\delta=e^{-c s\log s}$ with polynomial
+resources. There is an invertible approximation
+to the propagator and its inverse with errors
+$\le e^{-N}$, given by the same finite product
+and its inverse. The differences of both from
+identity have exact blocks at scales
+$\le e^{-c' s\log s}$ with polynomial resources.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:shear} once to the
+fixed $X_j$. On an inverse-polynomial complex
+neighborhood the polynomial coefficients still
+have a polynomial sum of absolute suprema,
+by the Chebyshev estimate in Section 2 of~\cite{J}.
+Use the finite alternating product in Section 3
+there at order polynomial in $N,m$. Its proof
+only needs the bounds on the analytic generator
+summands, symmetry of the step and a bounded
+product norm. These hold since the sum of
+the norms on this neighborhood is bounded by
+$\poly(m)\delta$. In particular the factors
+need not be Hermitian. Each exponential of
+a nilpotent $Y$ in a step is exactly
+$\one+zY$ with inverse $\one-zY$.
+Use the same observation for either sign of
+a step. The scalar exponentials can be
+included exactly. Thus each elementary matrix
+factor has a block for its change and its
+inverse change at scale at most $\poly(m)\delta$.
+There are polynomially many factors. Telescoping
+either product from identity gives an exact
+block for its difference with scale
+$\poly(m)\delta\le e^{-c's\log s}$.
+The finite product has the desired accuracy
+by the alternating cancellation estimate,
+using any additional fixed precision slack
+in the input. The propagator of the unapproximated
+generator has negligible difference by Duhamel.
+This proves the lemma with no requirement that
+the inverse of a supplied small block itself
+be available.
+\end{proof}
+
+\section{Returning a single spin through the boundary comparison}
+Use an isolated ordinary base cell of side
+between $s-O(1)$ and a fixed multiple of $s$.
+Choose a center spin $i$. Write $K_0$ for
+the cell Hamiltonian with terms at $i$
+removed and $p_i$ for those terms. For
+$K(x)=K_0+x p_i$, write $U,V$ for the
+exact rapid comparison
+\begin{equation}\label{eq:cell}
+        U e^{-K(1)/2}= e^{-K_0/2} V,\qquad
+          U'=U a,\qquad V'=V F .
+\end{equation}
+Here $a,F$ are given by~\cite{J}, Eq.~(1),
+with $j=0,1$ respectively. In particular
+$U$ is unitary. Write $U_c$ for the
+comparison restricted to a ball of radius
+$s/6$ at the center. In the original
+base orientation $G_b=V_s^\dagg$ the gates
+are supported near cell seams, and
+$G_b$ commutes with $U_c$. Only a bounded
+number of its gates are encountered in
+the cone of the cell. We prove the following
+local implementation claim.
+
+\begin{proposition}\label{prop:return}
+For any fixed $p$ the operator
+\[
+                 G_b U^\dagg G_b^{-1}
+\]
+admits an approximation with operator error
+$e^{-m^p}$ on its cone. Its inverse has the
+same accuracy. The approximant is a polynomial-size
+unitary circuit on the center ball times
+a weak invertible with both change scales
+$\le e^{-c s\log s}$. The same statement
+holds for their simultaneous product at disjoint
+cells in the sense of local perturbations in
+Theorem 1 of~\cite{Y}.
+\end{proposition}
+
+\subsection{The small block needed at the center}
+We show that for any real $x\in[0,1]$ the
+difference of the two $a$ generators has
+an approximating block of scale
+$e^{-c_1 s\log s}$ with error $e^{-m^{p'}}$
+for any fixed $p'$. The scale exponent may
+be chosen independently of $p'$ for
+sufficiently large $B$. We give the details
+of selection because a small operator norm
+alone would not establish this claim.
+
+Truncate $|u'|$ in the defining integral
+at $T=C_{p'}\log m$ with sufficient slack
+for the double exponential tail. Write the
+inner time as $v$. Use an ordinary ball about
+$i$, with the interactions across its boundary
+removed. Duhamel for the difference of the
+two evolutions of a local summand of $p_i$
+uses a commutator with a term $Q$ at that
+boundary. The sum of the norms of these
+$Q$ is $O(\Delta s)$. Let $D$ denote the
+disconnected Hamiltonian and
+$\alpha_t^D(O)=e^{\ii t D}Oe^{-\ii tD}$.
+For a local term $P_X$ and $J_X$ the sum
+of terms of $D$ meeting its support $X$,
+set $L_X(t)=[P_X,\alpha_{-t}^D(Q)]$. Then
+\[
+ L_X'(t)=-\ii[D-J_X,L_X(t)]
+                -\ii[P_X,[J_X,\alpha_{-t}^D(Q)]] .
+\]
+This follows since $D-J_X$ commutes with $P_X$.
+Solve by variation of constants and expand
+$J_X$ into individual terms in the second
+commutator. Each new support meets the last
+one. Iterate $k=\lfloor c_2 s\rfloor$ times,
+with $c_2$ small enough that all initial
+commutators before the stopping point vanish
+by the range. Conjugating back and including
+the first Duhamel integral gives an ordered
+simplex. The remaining unequal-time propagators
+have norm one on real times. All the local
+contractions can be written as averages of
+two unitaries by singular value decomposition.
+
+For one sign of time, the resulting absolute
+coefficient sum, including the kernel integral
+and summing over the initial terms, is at most
+\begin{equation}\label{eq:mass}
+          C s^C (1+T)^C
+               \frac{(C\Delta T)^k}{k!}
+                            \le e^{-c_3 s\log s}.
+\end{equation}
+This is the shell estimate in~\cite{D} with
+ordinary unitaries as the factors. More
+explicitly, each choice of a neighbor term
+has total norm at most $C\Delta$ for a fixed
+current support, and expanding the commutator
+costs a factor two. One may even use a fixed
+number of possible neighbor slots with a common
+norm allowance $C\Delta$ and pad unused choices
+by zero. There are a fixed number of shapes
+per site after collecting terms. The outer
+time at most $T$ is $o(s^{1/10})$, and
+$\Delta=O(\log s)$. Thus an additional factor
+$C^k$ in the mass is harmless.
+
+For a finite block, use independent coordinates
+on the ordered simplex by taking the successive
+ratios of the decreasing times to the preceding
+one. The first denominator is the absolute
+outer time. After normalization and extraction
+of the simplex volume these coordinates have
+probability densities of the form $(l+1)t^l$
+on $[0,1]$. Include the bounded number of
+outer integrals the same way, taking out
+the sign and using $\mu$ with the appropriate
+power of the absolute outer time. For each
+variable replace the measure by a signed
+quadrature on a dyadic grid exact for
+polynomials up to degree $d=\poly(m)$,
+of total variation at most two times
+the original mass. To see existence, take
+mesh below $1/(8d^2)$ on $[0,1]$. Markov's
+polynomial derivative inequality shows that
+the interval supremum of a polynomial of
+degree at most $d$ is at most twice the
+grid supremum. Extend the integration functional
+on these grid values to all grid values with
+the same norm bound by finite-dimensional
+duality. The outer time interval can first
+be rescaled, choosing integer $T$ rounded
+up. These signed weights use at most
+$2^{k+O(1)}$ extra absolute mass in
+\eqref{eq:mass}.
+
+The finite quadrature has the required accuracy.
+After the change of variables every duration
+is a difference of products of at most $k+O(1)$
+variables, times $T$. The words contain
+$O(k+1)$ real-time operations with
+$\|D\|+\|K(x)\|\le C\Delta s^2$. Taylor
+approximation of every exponential to degree
+a sufficiently large fixed polynomial in $m$
+gives the desired absolute accuracy, with
+slack for the other factors and the total
+variation. The resulting products are
+polynomials of degree at most a fixed polynomial
+in $m$ in each variable, so one can take $d$
+accordingly. The polynomial approximation
+is for the quadrature proof only.
+
+To implement the finite sum, use a register
+per ratio, per term choice and per commutator
+sign. A weight table for one ratio has
+polynomial size and can be prepared by ordinary
+two-level operations. Fixed phases handle the
+signed weights. The local term choices can
+be selected with a padded list controlled on
+the current support, with an extra rotation
+for its norm divided by its allowance. The
+initial boundary choice has at most polynomial
+size. Local matrix and Hamiltonian choices
+can be made by scanning the polynomial set
+of supports. All sampled durations now have
+polynomially many binary digits, since they
+are differences of products of dyadic numbers.
+Classical reversible arithmetic computes them
+with polynomial resources. For a duration
+given by its binary digits, condition on the
+individual digits to apply real-time evolutions
+for the corresponding fixed dyadic times.
+Each of these uses the real-time compilation
+in~\cite{J} to the required accuracy.
+There are polynomially many controlled
+operations along the chosen word and their
+errors telescope. Computing and reversing
+the labels, with the stated matrix elements
+selected, gives an exact block for the
+finite approximating matrix at the small
+scale in~\eqref{eq:mass}, with a decreased
+constant. No table of every length-$k$
+path is required.
+
+\subsection{Retaining short blocks under conjugation}
+\begin{proof}[Proof of Proposition~\ref{prop:return}]
+Put $W=U U_c^\dagg$, so
+\[
+ W'=W\, U_c(a-a_c)U_c^\dagg,\qquad
+       G_b U^\dagg G_b^{-1}
+            =U_c^\dagg G_b W^\dagg G_b^{-1}.
+\]
+Use polynomially many Chebyshev sample points
+in $x$ to approximate the generator of $W$.
+The exact generator is analytic on an
+inverse-polynomial neighborhood of $[0,1]$
+with norm bounded by $\exp(\poly(m))$ there.
+For example a complex change in the affine
+Hamiltonian costs $e^{2|v||\operatorname{Im}x|\|p_i\|}$
+in the real-time integrand. The double
+exponential kernel is integrable against this
+bound when the change is sufficiently small.
+Continuation of $U_c$ and $U_c^{-1}$ uses
+the integral equation on the resulting
+neighborhood. Polynomial-degree approximation
+to error $e^{-m^{p'}}$ follows from the
+Chebyshev coefficient bound on an ellipse of
+inverse-polynomial width, or by using short
+affine intervals and Taylor approximation there
+as in~\cite{J}. Use the trigonometric interpolation
+of~\cite{J}, Section 2, for a bounded real
+coefficient sum. At each sample the unitary
+$U_c$ can be approximated to the same accuracy
+by a polynomial circuit on its ball, since
+its anti-Hermitian generator is an integral
+of real-time conjugations of local Hermitians.
+In particular the product formula in the
+anti-Hermitian case has only unitary
+exponentials. Use that circuit and its actual
+inverse with the preceding small block.
+Lemma~\ref{lem:weak} therefore gives a finite
+approximation of $W^\dagg$ with an exact
+inverse and small change blocks in both
+directions.
+
+Replace each relevant gate of $G_b$ by the
+finite invertible product of~\cite{J} to
+error $e^{-m^{p'}}$. Use its exact inverse.
+We need the sharper cost of that proof here.
+Each such gate has total restored strength
+$O(\Delta s)$, so both log scales are
+$O(\Delta s)$. Indeed in the quadrature of
+Section 2 there the sum of absolute weights
+is at most a fixed multiple of the integrated
+anchor strength by the variation bound and
+the interpolation with absolute weight at
+most three. The single unpaired sweep charges
+this sum on the rescaled intervals. The
+paired sweeps cost $O(1)$ in total by taking
+the grid parameter smaller by the number
+of subdivisions. If several successive
+intervals occur in the gate, use this latter
+choice for the total number throughout the
+gate. The same bounds hold in reverse order.
+
+It follows that the new local similarity
+has exact blocks of both changes at scales
+\[
+               \exp(C\Delta s-c_4 s\log s)
+                                     \le e^{-c_5 s\log s}
+\]
+by increasing $B$. The inverse uses precisely
+the reversed product. The approximation
+loss in norm uses the same finite cone and
+is below $e^{-m^p}$ on choosing $p'$ larger
+at the start. The final $U_c^\dagg$ is also
+approximated by a physical unitary circuit
+to this precision without ancillary spins.
+
+For several successes the original similarities
+commute, as their unconjugated factors are
+on different cells. The central unitaries
+commute through $G_b$ and past the factors
+on other cells. Use common approximants for
+$G_b$ in all the similarities. The weak
+products can be grouped in a fixed coloring
+by their bounded cell cones. Individual local
+errors transported through a bounded number
+of subsequent layers therefore have the
+form required for~\cite{Y}, extending the
+precision power for those local costs.
+\end{proof}
+
+\section{Exact maximally mixed positions inside a plaquette}
+\subsection{Keeping the original orientation in the interior}
+Reserve a square of side $c m$ in each plaquette,
+with fixed small $c$. It is well inside the
+plaquette, disjoint from every disk, corridor
+and their enlarged operations. Use only a
+smaller concentric square for the centers.
+We describe a choice of the regular amplitude
+in the proof of~\cite{I}.
+
+The starting density is the normalized Gram
+of $V_s^\dagg S_{\rm cells}U_s$.
+The oriented-step identity of~\cite{D},
+Appendix I, rewrites individual updates
+\[
+         V_j^\dagg L_- U_j=P_j L_- B_j
+\]
+with $P_j$ near $U_j^\dagg$ and $B_j$ near
+$V_j$. In the reserved inner region leave
+the original updates $V_j^\dagg L_- U_j$
+unchanged. Use the oriented identity on all
+other updates in their original order. This is
+an exact hybrid factorization as long as the small left corrections
+are retained. Indeed the previous amplitude at
+each step is still the original one by induction
+using the identity at that step. When replacing $P_j$ by
+$U_j^\dagg$ and moving the discrepancy to the
+output, the cone may meet a bounded number
+of unchanged left gates of log condition cost
+$O(\Delta s)$. Their total cost is absorbed by
+$e^{-c s\log s}$ as in~\cite{T}. Keep the
+orientation transition far enough from the
+center square for every data cone. It also
+lies far from the cuts of~\cite{I}. The
+isolated disk and corridor amplitudes and
+both ratios used at their boundaries are
+unchanged. On the outside, the cut, column
+and correction identities there need only
+the original orientation near the active
+boundaries. A distant left product factors
+into the decoupled outside in those identities.
+
+In the center square the right gates are now
+ordinary unitaries $U_j$. They cancel before
+the product density on every selected cell.
+For precision on this cancellation, for
+a positive input on distant copy strips move
+from the right toward the isolated roots,
+absorbing the ordinary right gates by unitary
+congruence. Outside their backward cones
+the input is identity. All nonunitary right
+gates, including those in the transition
+zone, have cones missing the chosen cells.
+Hence the remaining input is identity on the
+\emph{whole} of each such cell. Its left
+initial density before the ordinary $G_b$
+factors is exactly $e^{-K_{\rm cell}}$ up to
+scalar, independently over the chosen cells.
+One may also make this observation in the
+isolated joint groups before resolving them
+into vectors. The two-copy substitutions
+have not yet been made there.
+
+\subsection{A list on whole cells}
+Put one candidate at the center of each
+selected ordinary cell. We recall a shorter
+use of the exact list of~\cite{P}, Sections 3
+and 5. For a candidate $i$ let $U_i,V_i$
+be the cell comparison of~\eqref{eq:cell}.
+After removing the center interactions the
+cell root is identity at its center.
+Put $M_i=V_i V_i^\dagg/\|V_i\|^2$. By the
+constant incident strength in thermal units,
+\[
+             e^{-C\Delta}\one\preceq M_i\preceq\one .
+\]
+Use $\pi=e^{-C_6\Delta}$ with $4\pi\one\preceq M_i$
+and $\gamma>0$ a sufficiently small numerical
+constant depending only on $q$. Write
+$N_i=M_i-\pi\one$, $\lambda=1-\gamma\pi$,
+$D_i=N_i/\lambda$. Then $0\preceq N_i\preceq
+D_i\preceq M_i$. On a list of $n_0$ cells
+numbered from zero, use
+\begin{align*}
+ \prod_{i\ge0}M_i
+   ={}&N_0\Big(\prod_{i>0} M_i-\prod_{i>0} N_i\Big)
+         +\pi\one_0\Big(\prod_{i>0} M_i-\prod_{i>0} D_i\Big)\\
+       &+\Big(\pi\one_0+\lambda^{n_0-1}N_0\Big)
+                                            \prod_{i>0}D_i .
+\end{align*}
+In the first difference telescope into positive
+products with an exact identity up to scalar
+at one position. In the second term designate
+the exact identity at zero. The other factors
+can be left arbitrary positive. In the last
+term take $n_0\le e^{C_7\Delta}$ sufficiently
+large for $\lambda^{n_0-1}/\pi\le\gamma$.
+The designated factor, up to scalar, is then
+$\one+Y$ with $\|Y\|\le\gamma$.
+
+To obtain a product at the designated center
+write $Y=\sum_{j=1}^{q^2} H_j\otimes Y_j$
+in a fixed Hermitian basis of contractions
+on that site, with $\|Y_j\|\le C_q\gamma$.
+For fixed small $\alpha>0$ use the identity
+\[
+      \one+Y=\frac1{2q^2}\sum_{j,\pm}
+           (\one\pm\alpha H_j)\otimes
+                        (\one\pm q^2Y_j/\alpha).
+\]
+Choose $\alpha$ small enough for each normalized
+first factor to have norm $\le3/4$, and then
+$\gamma$ for positivity of the second factors.
+The exact identity case already has normalized
+norm $1/q$. After the cell roots this still
+leaves a product at the center. No further
+condition number estimate on the other factor
+is necessary. All nondesignated cell returns
+and all noncentral positive densities can be
+retained inside their original joint sources.
+
+In the actual cell density~\eqref{eq:cell}
+there is a final $U_i^\dagg$ on each designated
+cell. Pass this return through $G_b$ by the
+similarity in Proposition~\ref{prop:return},
+setting it aside until all the required uses
+of the mixed positions are complete. Before
+that return the left base gates themselves
+do not meet the chosen center spins. Thus
+these spins carry independent one-site
+densities, tensor separated also from the
+rest of the source, at the appropriate point
+in the positive decomposition. This is an
+identity for the aggregate density before
+normalizing individual pure branches.
+
+\subsection{Making the slots exactly uniform}
+Fix $g$ large enough that $(3/4)^g\le1/q$.
+Group $g$ successes together. A product of
+their densities, in its product eigenbasis,
+has every probability at most $1/q$.
+The polytope
+\[
+                    \sum_i p_i=1,\qquad 0\le p_i\le1/q
+\]
+has vertices uniform on $q$ letters. Indeed
+two strictly interior coordinates can be
+varied oppositely and a single such coordinate
+is impossible because the total is one.
+Thus the product is an exact mixture of
+rank-$q$ normalized projections. Each is
+obtained by putting $\one/q$ at one site,
+blank words at the other $g-1$ sites and
+applying a fixed-size unitary. Defer that
+unitary until after the mixed site has been
+used. It only needs to map the $q$ input
+words to the prescribed distinct eigenwords.
+Subsequent center returns work for all the
+terms in this decomposition.
+
+There are at least $c m^2/s^2$ candidate
+cells in the chosen square. Increase $B$
+in $s$ for $n_0\le s$, and use disjoint
+lists, with arbitrary rounding at the edge.
+This gives at least $c' m^2/s^3$ uniform
+positions after grouping. Label dependence
+of their locations is harmless because the
+assignments precede the choice of actions
+on an individual pure input. They can be
+routed by swaps in polynomial cost.
+
+\section{Returning the physical sites}
+\begin{proof}[Proof of Theorem~\ref{thm:slots}]
+Use the preceding construction at the step
+of~\cite{I} before resolving the positive
+sources into pure vectors. For a good disk
+the assigned plaquette has more slots than
+the $O(m^2/s^{12})$ spins of that disk.
+Every plaquette has only a bounded number of
+incident corridors, each with $O(m^2/s^6)$
+spins including its sectors inside the
+temporary disks. Assign every good corridor
+to one adjacent plaquette. Reserve three
+disjoint collections of positions for the
+old disks, the copies of fresh disks and
+the copies of good corridors, with the
+obvious count reduced in the absence of
+a good region. Use as many independent
+zero inputs instead of the uniform slots as
+are needed at the beginning. At that stage
+they are disjoint from the open ports. The
+joint-source and two-copy argument of~\cite{I}
+can omit these registers entirely until
+they are used. Actual supports of the
+two-copy unitaries occupy only the other
+registers and their ports.
+
+For a good corridor take its normalized
+amplitude $M$ and use a vectorization
+$|M\rangle$ on the corridor and the
+assigned copy slots. For an arbitrary outside
+port input $x$ the map
+\begin{equation}\label{eq:col}
+            x\ \longmapsto\
+                (T_{\rm phys}\otimes\one_{\rm copy})
+                             (x\otimes |M\rangle)
+\end{equation}
+has exactly the Gram in Proposition 7 of~\cite{S}
+because the partial trace of $|M\rangle\langle M|$
+is $M M^\dagg$. Its polar isometry is preceded
+by a positive operator within $m^{-A_*}$ of
+identity at any required fixed power by that
+proposition. There is no step of choosing
+a nearly representative input vector out of
+a mixed ensemble. As before, use the isometry
+on the given input subspace extended to a
+unitary on the available sites. This latter
+synthesis may have large cost.
+
+On any selected positions $R$ of dimension
+$d=q^{|R|}$ use independent one-site shift
+and clock unitaries. Their product average is
+\[
+ \frac1{d^2}\sum_{P}(\one\otimes P)X(\one\otimes P)^\dagg
+                    =\tr_R X\otimes\one_R/d .
+\]
+The formula follows on matrix units by first
+averaging the phases and then the translations.
+It holds with arbitrary spectators. Apply it
+to the corridor copies. This realizes their
+partial trace with an exactly uniform product
+left on the corresponding slots. One can
+defer every such average until the last
+operation using those copies, retaining the
+choices as classical labels. It is not a
+physical discard.
+
+Finish the corridor transfers and rotate
+at good temporary disk boundaries in the
+direction giving their outside weights.
+For the old disk exchange each of its spins
+with an assigned blank slot by swaps.
+On those slots use the same product average.
+This realizes the intended trace of the
+temporary disk, leaves its original lattice
+sites blank, and supplies their corresponding
+uniform slots. In particular correlations
+with the other plaquettes do not affect
+the identity. Fill each fresh original disk
+using~\eqref{eq:col} with the next collection
+of copy slots and average on those copies.
+The remaining pending corrections can be
+ordered as in~\cite{I}. The uniform registers
+are transformed to their specified center
+states by the grouped unitaries and by
+Proposition~\ref{prop:return}. Unused uniform
+slots can simply start from independently
+sampled basis words. All rotations and swaps
+are unitary on the original physical spins.
+The total number and the routing diameter
+per mesh square are polynomial in $m$.
+In the model counting gates only by diameter,
+each of the disjoint assignments uses a
+bounded coloring on neighboring mesh squares.
+
+The only new approximation in these exact
+identities is in implementing the center
+return. For fixed labels first consider its
+ideal unitary and weak factors. At those
+returns the surrounding exact product is
+invertible. Place them last among the
+operations at the centers, away from the
+transition of the orientation rule. In
+particular no Haar refinement, joint input
+preparation or full inverse of an isometry
+is used to transport an error from a center.
+Replacing the returns by the indicated finite
+approximants makes only local changes on the
+ideal output rays. The errors can be made
+$e^{-m^p}$ for any prescribed fixed $p$.
+Apply Theorem 1 of~\cite{Y} to the original
+full starting density $G G^\dagg$,
+$G=V_s^\dagg S_{\rm cells}$. It gives an
+\emph{exact} positive resolution with
+additional weak blocks at polynomial cost.
+One may include the two tiny deleted layers
+described in that paper at the same time,
+with the larger tolerance exponents chosen
+as there.
+
+Finally the geometry of~\cite{I} still fits.
+The pitch ratio changes the density of slots
+needed but keeps $r=s^{30}u/2$ up to rounding.
+The number of marks, the crossing margins
+and the sizes of the intervening strips are
+unchanged. The original area comparisons
+also have sufficient slack since
+$m s^8u/(m^2/B_0)=O(s^{-22})$, and the
+fresh disk band fits well inside radius $R_d$.
+There is no use of a lower bound on the
+entropy of the whole pocket in this version.
+The new center corrections have total cost
+per row bounded by a fixed polynomial in
+$m$ times $e^{-c s\log s}$, using the
+same ordering and smallness check as
+Section 7 of~\cite{I}. This proves the
+claimed replacements.
+\end{proof}
+
+\section{What remains expensive}
+In this version there are no auxiliary physical
+spins beyond the specified array. The slots are
+available because we make an exact choice of
+ensemble \emph{before} using the independent
+maximally mixed factors. Swapping into an
+unrelated region of large entropy would not
+justify the product average.
+
+There is also no claim of preparing $|M\rangle$
+by direct application of an unnormalized thermal
+matrix. Equation~\eqref{eq:col} is used as a
+single near-isometric map. A short block for
+the unnormalized matrix may have an exponentially
+large scale, and a classical description of a
+pure input does not implement the isometry
+on unknown port data. The joint plaquette
+vectors, this normalized map and its preceding
+positive factor remain the main circuit tasks.
+The replacement proves polynomial cost in
+$m$ for the storage, erasure and center
+return steps alone, together with removal of
+the separate Haar refinements. It does not
+establish a single exponential for the
+whole nearest-neighbor depth.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{I} Companion manuscript, \emph{Reducing the temperature
+prefactors for two-dimensional Gibbs states} (2026).
+\bibitem{Y} Companion manuscript, \emph{Exact correction
+of local errors in a thermal ensemble} (2026).
+\bibitem{J} Companion manuscript, \emph{An invertible approximation
+with exact blocks in both directions} (2026).
+\bibitem{D} Project manuscript, \emph{Nearest-neighbor
+circuits for Gibbs states in two dimensions}, shell comparison
+and Appendix I (2026).
+\bibitem{T} Companion manuscript, \emph{An explicit temperature
+prefactor for the logarithmic-depth construction} (2026).
+\bibitem{P} Companion manuscript, \emph{Isolating one spin
+in every large square of a general quantum Gibbs state},
+Sections 3 and 5 (2026).
+\bibitem{S} Companion manuscript, \emph{Thermal comparison
+across separated boundary terms}, Proposition 7 (2026).
+\end{thebibliography}
+\end{document}

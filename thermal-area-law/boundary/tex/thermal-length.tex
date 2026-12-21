@@ -1,0 +1,323 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.89in,right=0.89in,top=0.92in,bottom=0.88in,headheight=23pt,headsep=12pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,fancyhdr}
+\usepackage[hypertexnames=false,bookmarks=false,pdfauthor={},pdftitle={Thermal separation with a boundary prefactor}]{hyperref}
+\definecolor{teal}{HTML}{006963}
+\definecolor{navy}{HTML}{172E49}
+\definecolor{rulegray}{HTML}{BCCDCB}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{teal}Quantum Gibbs states}
+\fancyhead[R]{\sffamily\small\color{navy}Trace distance to separability}
+\fancyfoot[L]{\sffamily\footnotesize\color{teal}Proof note for discussion}
+\fancyfoot[R]{\color{navy}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height 0.5pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\hd}[1]{\par\noindent{\Large\bfseries\color{navy}#1}\par\vspace{2pt}}
+\newcommand{\subh}[1]{\par\smallskip\textbf{\color{teal}#1}\enspace}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\dsep}{\mathsf d}
+\newcommand{\pt}{\mathrm{PPT}}
+\newcommand{\sep}{\mathrm{SEP}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\op}[1]{\lVert#1\rVert}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\p}{\partial}
+\newcommand{\T}{\mathsf T}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\SX}{\textup{[S]}}
+\newcommand{\AX}{\textup{[A]}}
+\begin{document}
+{\LARGE\bfseries\color{navy}Thermal separation with a boundary prefactor\par}
+\vspace{3pt}
+Write $b=\beta J\ge1$, $a=\min(|\partial A|,|\partial C|)$ and $r=\operatorname{dist}(A,C)$ as in \SX.
+The distance $\dsep(A:C)$ is the full trace norm distance from $\rho_{AC}$ to separable states
+with exactly the given marginals. Constants $K,c>0$ may change from line to line.
+
+\subh{Question}Is $\dsep(A:C)\le K a\,\e^{-cr/b}$ for general finite-range spin systems?
+The issue is uniformity when $a$ grows slowly or stays fixed and the ends can grow. Here are two partial results,
+using the lemmas of the supplied drafts.
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\topsep}{0pt}
+\item For the general lattice setting, the two drafts together give
+\begin{equation}
+\dsep(A:C)\le \min\{2,K\sqrt a\, b^{D/2-1/4}\e^{-cr/b}\}.
+\tag{1}
+\end{equation}
+For a flat slab with parallel buffer faces of area $O(a)$, the power of $b$ is $1/4$ in every dimension.
+\item For an open, possibly inhomogeneous, nearest-neighbor XX chain with arbitrary longitudinal fields and arbitrary disjoint sets $A,C$, the argument on pages 3--5 gives
+\begin{equation}
+\boxed{\quad \dsep(A:C)\le\min\{2,K\sqrt a\,\e^{-cr/b}\}.\quad}
+\tag{2}
+\end{equation}
+The weak-end chain of \SX, Theorem 2, already forces length $\Omega(b)$ at constant error for $a=1$.
+\end{itemize}
+Only the presence of a temperature factor is at issue here. With a cap of two one can lower any positive power of $a$ by decreasing $c$.
+
+\subh{A refinement of the extension argument}
+Let $\tau_{RBY}$ be any state. Put $h=1+I(R:B)$ and $\delta=I(R:Y\mid B)$.
+There is a separable state with the same marginals as $\tau_{RY}$ such that
+\begin{equation}
+\op{\tau_{RY}-\zeta_{RY}}_{\pt}\le K h^{1/3}\delta^{1/6}.
+\tag{3}
+\end{equation}
+The PPT norm tests Hermitian contractions whose partial transposes are also contractions.
+As in \SX, Lemma 4, emit $Y$ repeatedly from $B$ by a recovery channel fixing the memory marginal.
+After $n$ emissions and symmetrization, each pair has trace error at most $Kn\sqrt\delta$ and the correct marginals.
+The entire output $Y^n$ was made by a channel on $B$, so $I(R:Y^n)\le I(R:B)$.
+
+In the doubling proof of \SX, Lemma 9, the chain rule now gives a block length $j<\lfloor n/4\rfloor$
+with $I(R:Y_{j+1}\mid Y_1\cdots Y_j)\le h/\lfloor n/4\rfloor$.
+Every doubling, including the final symmetrization, acts only on the nonreference side.
+Thus the same $h$ works at all stages. Partial transposes enter only in comparing the pair marginals. Summing the errors over even numbers of doublings gives
+$K\sqrt{h/n}$. Taking $n=\lceil 8(h/\delta)^{1/3}\rceil$ for $0<\delta\le1$ proves (3).
+For $\delta=0$ let $n$ grow. For $\delta>1$ use the cap.
+
+\vfill
+{\footnotesize\color{navy}
+\textbf{Inputs.} [S] \emph{Trace-norm separation of distant regions in quantum Gibbs states}, 18 December 2026.
+\quad[A] \emph{Thermal area laws with excess free energy}, revised draft. References to their internal equation and lemma numbers use these labels. The additional arguments here are proposed deductions for review.\par}
+\newpage
+\hd{1\quad Applying the real-power bound twice}
+In \SX, Lemma 7, write $X,Y,Z$ for a full partition, $\ell=\operatorname{dist}(X,Z)$ and
+$\mathcal M=\sum_i O_i\otimes Q_i$ for a contraction on $XZ$. Set
+\[
+ f(z)=\sum_i\Tr \rho^{1-z}Q_i\rho^z O_i,\qquad
+ L(t)=\log\pi_{X:Z\mid Y}(\rho^{it}).
+\]
+The two vertical edges satisfy $\log|f(it)|,\log|f(1+it)|\le L(t)$.
+Let $\pi_p$ be the Schatten product norm of \AX, Eq. (13), across $X:YZ$.
+For $0<x<1$ the horizontal bound is
+\begin{equation}
+ \log|f(x+it)|\le L(t)+\log\pi_{1/x}(\rho^x)
+                      +\log\pi_{1/(1-x)}(\rho^{1-x}).
+\tag{4}
+\end{equation}
+
+\subh{Proof of (4)}
+Fix $U=\rho^{it}$. Take a product $D\otimes E$ from the expansion of $\rho^x$ and
+$D'\otimes E'$ from $\rho^{1-x}$. Normalize their respective Schatten norms to one,
+using $1/x$ for the first pair and $1/(1-x)$ for the second.
+In polar form replace the absolute parts by their powers $z/x$ and $(1-z)/(1-x)$,
+respectively, on their supports. Denote the resulting products by $P_z,P'_z$.
+Interpolate
+\[
+  g(z)=\sum_i\Tr P'_z U^* Q_i U P_z O_i .
+\]
+On $\Re z=0$, $\op{P'_z}_1=1$. For $U=\sum_j L_jR_j$ in the ordered norm,
+$UP_z$ has the ordered factors $L_jD_z$ and $R_jE_z$. Thus $\sum_i Q_i UP_z O_i$
+has norm at most $\sum_j\op{L_j}\op{R_j}$ by inserting $\mathcal M$ between these factors.
+On $\Re z=1$, $\op{P_z}_1=1$. Cycle the trace and use the reverse order
+$P'_z U^*=\sum_j(E'_zR_j^*)(D'_zL_j^*)$ in $\sum_i O_i P'_z U^* Q_i$.
+Both edge bounds are $\e^{L(t)}$ after taking the infimum. Three-lines interpolation,
+restoring the four norms and summing the decompositions prove (4).
+
+\subh{The reflected marginal}
+Take $T=c_0\ell/b\ge2$, with $c_0$ small.
+On the vertical edges for $|t|\le T$, \AX, Proposition 2 gives $L(t)\le K|\p X|\e^{-c\ell}$.
+On the horizontal edges (4) and \AX, Proposition 1 give $K|\p X|\sqrt b$ as an upper bound on $\log|f|$.
+At $1/2+iu$, $|u|\le1$, the harmonic measure of the horizontal edges is at most $K\e^{-\pi(T-1)}$
+by the strip barrier of \AX, Section 3.4. Taking the supremum over $\mathcal M$ yields
+\[
+ \sup_{|u|\le1}\log\op{\big[(\ket{\rho^{1/2+iu}}\langle\rho^{1/2+iu}\rvert)_{\bar X Z}\big]^{\Gamma_{\bar X}}}_1
+ \le K|\p X|\sqrt b\,\e^{-c\ell/b}.
+\]
+
+\subh{Conclusion}
+Use the buffers $A,B,F,G$ of \SX, p.~5, with $|\p A|=a$ after exchanging the ends.
+For the first step of Proposition 3 use (3) with $R=A$, memory $B$, and emitted system $FG$, then discard $G$.
+By \AX, Theorems 1 and 2, $h\le K a\sqrt b$ and $\delta_1\le K a\sqrt b\,\e^{-cr/b}$.
+Both $\delta_2$ and the reflected term $\mu$ are at most $K a r^{D-1}\sqrt b\,\e^{-cr/b}$.
+Substitution in \SX, Eq. (6), and absorption of $(r/b)^{(D-1)/2}$ into the exponential give (1).
+For $r\le K_0 b$ enlarge $K$ and use the cap. For slab cuts drop $r^{D-1}$.
+
+\subh{What the lower bounds decide}
+In \AX, Theorem 3, $a\asymp\sqrt b$, so at that boundary size even $a\sqrt b$ is of order $a^2$.
+Also $I(A:C\mid B)$ can be large with a separable marginal. For instance two independent fair bits $A,C$ with $B=A\oplus C$ have $I(A:C\mid B)=\log 2$ and a product marginal. This example concerns the information measures alone.
+In \SX, Theorem 10, the direct witness on $AC$ gives order-one distance for $a\le K\e^{Kr/b}$ in the stated two-dimensional range. This makes $b\log a$ a genuine scale there.
+Whether a temperature factor is needed at fixed $a$ remains open for interacting chains.
+\newpage
+\hd{2\quad Uniform estimates for an open XX chain}
+Consider
+\[
+ H=\sum_j t_j (X_jX_{j+1}+Y_jY_{j+1})/2+\sum_j v_j Z_j
+\]
+with real coefficients and the incident strength bound of \SX. By Jordan--Wigner, the one-particle Hamiltonian $h_0$ is tridiagonal with $\op{h_0}\le K J$. Scale it to $h=h_0/(KJ)$ so that $\op{h}\le1$, and write $t=Kb\ge1$.
+The correlation matrix is $G=(1+\e^{th})^{-1}$. We prove, for a partition into successive intervals $X,B,Z$ with $\ell=\operatorname{dist}(X,Z)\ge\max(3,t)$,
+\begin{equation}
+ I_{\rm spin}(X:Z\mid B)\le K\e^{-c\ell/t},\qquad
+ I_{\rm ferm}(X:Z)\le K\e^{-c\ell/t}.
+ \tag{5}
+\end{equation}
+The second bound concerns the Gaussian reduction to the modes in the two intervals.
+This estimate for modes applies to smaller subintervals by restriction. Spin correlations may remain large.
+
+\subh{Rank across one bond}
+For $q_\lambda=(1+\e^{th-\lambda})^{-1}$ and either sign of $h$ we have, uniformly in $\lambda\in\RR$,
+\begin{equation}
+ \Tr |(q_\lambda)_{X,Z}|^{1/2}\le K\e^{-c\ell/t}.
+ \tag{6}
+\end{equation}
+Indeed the partial fractions of $\tanh$ in \AX, Eq. (187), express the off-diagonal block
+as a sum of resolvent blocks at $\lambda/t\pm i\omega_j$, $\omega_j=(2j+1)\pi/t$, $j\ge0$, with coefficients of modulus $1/t$.
+Each block has rank at most one by the block inverse formula at any intervening bond.
+For $0<\omega\le2$ its norm is at most $2\omega^{-1}\e^{-c\omega\ell}$.
+To see this, conjugate $h$ by the diagonal weights $\e^{-c\omega j}$.
+The perturbation has norm at most $2(\e^{c\omega}-1)\le\omega/2$
+for sufficiently small $c$. Undoing the weights gives the stated decay.
+For $\omega>2$ the resolvent series starts at degree $\ell$ in the indicated block, giving
+$2\omega^{-1-\ell}$. The Schatten $1/2$ power sum is subadditive, so it suffices to sum
+\[
+ K\sum_{\omega_j\le2}\frac{\e^{-c\omega_j\ell/2}}{\sqrt{t\omega_j}}
+ +K\sum_{\omega_j>2}\frac{\omega_j^{-(1+\ell)/2}}{\sqrt t}.
+\]
+For $\ell\ge\max(3,t)$ the first sum decays exponentially in $\ell/t$ and the second is
+$O((1+\sqrt t)2^{-\ell/2})$. This proves (6).
+\subh{Entropy integral}
+The entropy of an interval of spins, or of a Gaussian reduction to any set of modes $J'$, is $\Tr H_2(G_{J'})$, where $H_2$ is binary entropy.
+Use \AX, Eqs. (184)--(185), with $s>0$ and $M=s\I+G$ or $s\I+\I-G$.
+For the two quantities in (5), respectively, use
+\[
+ R=s M^{-1}\quad\text{or}\quad R=M/(1+s),\qquad
+ W=R_X^{-1/2}R_{X,Z}R_Z^{-1/2}.
+\]
+For each quantity, sum over the two choices of $M$ and integrate $-\log\det(\I-W^*W)$
+over $ds$. In the conditional case this follows by taking the Schur complement of $B$.
+In the ordinary case it follows by taking the determinant of $M_{X\cup Z}$ directly.
+
+Put $\epsilon=s/(1+s)$. Then $\epsilon\I\le R\le\I$ and $\op W\le 1-\epsilon$,
+by normalizing the diagonal blocks of $R_{X\cup Z}$ to identities.
+In both cases $R_{X,Z}$ is, up to sign, a block in (6) divided by $1+s$. Indeed
+\[
+ s(s\I+G)^{-1}=\I-(1+s)^{-1}q_{\log((1+s)/s)},
+\]
+and replacing $G$ by $\I-G$ changes the sign of $h$.
+The singular values $w_i$ of $W$ thus satisfy
+$\sum_i \sqrt{w_i}\le K s^{-1/2}\e^{-c\ell/t}$.
+For $s\le1$ use $-\log(1-w^2)\le K(1+|\log s|)\sqrt w$ for $0\le w\le1-\epsilon$.
+For $s\ge1$ use $-\log(1-w^2)\le 2w^2\le2(1+s)^{-3/2}\sqrt w$.
+Both bounds integrate to (5).
+
+\newpage
+\hd{3\quad From fermionic correlations to spin channels}
+\subh{The parity issue}
+For intervals $X,Z$ with the separation in (5), write $\eta=\rho_{XZ}$ for the spin state, and
+$\mathcal D_X$ for averaging with conjugation by $\prod_{j\in X}Z_j$.
+The state commutes with the joint parity. The dephased spin state agrees with the
+correspondingly dephased Gaussian reduction. Indeed both keep only terms even in each interval.
+For these terms the exterior Jordan--Wigner strings cancel separately in each interval.
+Both states have the same individual marginals. Thus (5), data processing and Pinsker give
+\begin{align}
+ I_{\rm spin}(X:Z)&\le \log 2 + K\e^{-c\ell/t}, \nonumber\\
+ \op{\mathcal D_X(\eta)-\rho_X\otimes\rho_Z}_1&\le K\e^{-c\ell/t}.
+ \tag{7}
+\end{align}
+In the first line dephasing raises entropy by at most $\log 2$.
+
+\subh{A useful adjustment}
+Set $D_0=\mathcal D_X(\eta)$ and $R_0=\rho_X\otimes\rho_Z$.
+For $\eta$ or its full transpose, replace it by
+\[
+ \widetilde\eta=R_0^{1/2}D_0^{-1/2}\eta D_0^{-1/2}R_0^{1/2}.
+\]
+Here $D_0,R_0$ are transposed too if needed. Its dephasing is $R_0$ and the remaining terms
+are odd on both sides, so its marginals are exact. Pinching gives $\widetilde\eta\le2R_0$.
+The trace cost is at most $2\sqrt{\op{D_0-R_0}_1}$.
+Indeed, apply the left filter to a purification of $\eta$.
+The squared vector change is $\op{\sqrt{D_0}-\sqrt{R_0}}_2^2$ by parity,
+bounded by $\op{D_0-R_0}_1$ by the Powers--St{\o}rmer inequality.
+
+\subh{Why product domination is enough}
+Suppose a channel $\mathcal S:F\to X$ on one half of the canonical purification of full-rank
+$\sigma_F$ produces a state bounded above by $2\sigma_F^{\T}\otimes\rho_X$
+on the reference and output, in the canonical basis.
+Undoing the reference weight gives a Choi matrix bounded above by $2\I\otimes\rho_X$.
+Consequently $Y=(\id\otimes\mathcal S)(\xi)$ obeys $Y\le2R$ with
+$R=\xi_{\rm ref}\otimes\rho_X$ for every input state $\xi$. In particular
+\[
+ \op{Y^{\Gamma_X}}_1\le\op{R^{-1/4}YR^{-1/4}}_2\le\sqrt2 .
+\]
+The first inequality follows from Schatten H\"older and Hilbert--Schmidt invariance under partial transpose,
+since $R$ is a product. For the second, square the norm and insert
+$R^{-1/2}YR^{-1/2}\le2\I$ on the support.
+For any Hermitian output contraction $M$, set $N=(\id\otimes\mathcal S^*)M$.
+Then $\op N\le1$ and
+$\left|\Tr \xi N^{\Gamma_{\rm ref}}\right|=\left|\Tr M Y^{\Gamma_{\rm ref}}\right|\le\sqrt2$
+since either partial transpose gives the same trace norm. Hence $\op{N^{\Gamma_{\rm ref}}}\le\sqrt2$.
+Thus for Hermitian $Z'$,
+\begin{equation}
+ \op{(\id\otimes\mathcal S)(Z')}_1\le\sqrt2\,\op{Z'}_{\pt}.
+ \tag{8}
+\end{equation}
+
+\subh{Changing a channel}
+As in \SX, write $\ket M=\sum_{ij} M_{ij}\ket i\ket{\bar j}$, with the second register the reference. Any state on a reference and output with reference marginal $\sigma_F^\T$ specifies
+a channel on the other half of $\ket{\sigma_F^\alpha}$, $\alpha=1/2+iu$.
+Conjugate away the reference unitary, which commutes with $\sigma_F^\T$, and normalize the Choi matrix.
+If two such states differ by $\varepsilon$ in trace norm, their channels on any extension of $\sigma_F$ give outputs differing by at most $\varepsilon$.
+Indeed, every such extension is obtained by a channel on the reference.
+A separable state here yields a measure-and-prepare channel, since its normalized Choi matrix is separable.
+\newpage
+\hd{4\quad Cutting the chain without changing the marginals}
+Take successive intervals in the order
+\[
+  L\quad|\quad W\quad|\quad U\quad|\quad F\quad|\quad V\quad|\quad Z\quad|\quad T .
+\]
+Each of $W,U,F,V,Z$ has length at least $m\ge\max(3,t)$. Write
+$\varepsilon$ for any bound $K\e^{-cm/t}$, allowing changes of $K,c$ under a fixed number of sums
+and positive powers. We construct a measure-and-prepare channel $\mathcal E:W\to T$ with
+\begin{equation}
+ \mathcal E(\rho_W)=\rho_T,\qquad
+ \op{(\id_L\otimes\mathcal E)(\rho_{LW})-\rho_{LT}}_1\le\varepsilon .
+ \tag{9}
+\end{equation}
+
+\subh{Two uses of recovery}
+Apply (5) with middle interval $W$, and again with middle interval $F$.
+By \SX, Eq. (19), choose a common $u\in[-1,1]$ for both orders at both cuts by summing the four nonnegative integrands against their common weight.
+Write $\alpha=1/2+iu$ and $\nu=(\ket{\rho^\alpha}\langle\rho^\alpha\rvert)_{\bar W T}$.
+At the $W$ cut, \SX, Eqs. (10)--(11), give a channel $\mathcal T:W\to T$ with
+\[
+ \op{(\id_L\otimes\mathcal T)(\rho_{LW})-\rho_{LT}}_1\le\varepsilon,\quad
+ \op{(\mathcal T\otimes\id_{\bar W})(\ket{\rho_W^\alpha}\langle\rho_W^\alpha\rvert)-\nu}_1\le\varepsilon .
+\]
+
+At the $F$ cut put $P=LWU$, $G=VZT$. Apply $V_P$ of \SX, Section 2.1, to the physical $F$ of $\ket{\rho_{FG}^\alpha}$, keeping $\bar W$ from the isometry and $T$ from $G$.
+Denote the resulting channel on $F$ by $\mathcal R:F\to\bar W$.
+By \SX, Eq. (9), $(\mathcal R\otimes\id_T)(\rho_{FT})$ is within $\varepsilon$ of $\nu$.
+On $\ket{\rho_F^\alpha}$ the same isometry gives exactly $\ket{\rho_{PF}^\alpha}$.
+Consequently the channel state on $\bar F\bar W$ is precisely $\rho_{FW}^\T$.
+
+\subh{A separable channel state}
+Apply (7) and the parity adjustment to $\rho_{FW}^\T$ across $U$.
+This replaces $\mathcal R$ by a channel $\mathcal S$ satisfying (8) with the same output marginal and at most $\varepsilon$ error on $\rho_{FT}$.
+Use (3) with reference $F$, memory $Z$ and emitted system $T$.
+Here $I(F:Z)=O(1)$ by (7) across $V$, and
+$I(F:T\mid Z)\le I(LWUFV:T\mid Z)\le\varepsilon$ by (5).
+There is therefore a separable $\zeta_{FT}$ with exact marginals and PPT error $\varepsilon$.
+By (8), $(\mathcal S\otimes\id_T)(\zeta_{FT})$ is separable and within $\varepsilon$ of $\nu$ in trace norm.
+Its marginals are $\rho_W^\T,\rho_T$. Use it as the channel state in place of the one for $\mathcal T$.
+This proves (9).
+
+\subh{Arbitrary regions}
+Group the retained sites $A\cup C$ from left to right into maximal runs of a single label, ignoring unretained sites. There are at most $2a$ changes of label, since each interval of the smaller-boundary set has at least one boundary site.
+Split each intervening gap into five parts with $m=\lfloor(r-1)/5\rfloor$.
+Apply (9) successively from the left, retaining earlier runs and the whole suffix needed for the next step.
+At a gap, discard everything to the right of $W$ and regenerate $T$ from $W$ by $\mathcal E$.
+This separates the preceding run from the future conditional on a classical outcome and preserves the exact suffix marginal.
+On the ideal state after deleting earlier gaps, (9) still applies by tracing those gaps out of $L$.
+On the actual state the accumulated error increases by at most $\varepsilon$ by contractivity.
+Thus the final state is fully separable across runs and has error $\Delta\le 2a\varepsilon$.
+
+To repair a marginal $\lambda$ to $\sigma$, put $D=\lambda+(\sigma-\lambda)_+$ and use the contraction
+$\sqrt\sigma D^{-1/2}$ on its support, filling the missing trace with the normalized residual.
+Since $D\ge\lambda,\sigma$, the squared change of a purification under this filter is at most
+$\op{\sqrt D-\sqrt\sigma}_2^2\le\op{\lambda-\sigma}_1/2$.
+The filter output is at most $\sigma$ and its trace deficit is bounded by the trace error of the filtered state. Each of the two local repairs costs $O(\sqrt\Delta)$ and preserves separability.
+This gives (2), with the cap covering shorter gaps. \hfill$\square$
+\end{document}

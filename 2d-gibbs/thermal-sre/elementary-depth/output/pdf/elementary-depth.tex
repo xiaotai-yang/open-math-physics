@@ -1,0 +1,216 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Elementary unitary depth for 2D Gibbs states}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Elementary unitary depth}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\mathT}{\mathsf{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}RESEARCH DRAFT \quad / \quad 18 DECEMBER 2026 \quad / \quad PARTIAL RESULTS}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Nearest-neighbor circuits for Gibbs states\\[3pt]in two dimensions\par}
+\medskip
+\noindent
+We study the elementary gate cost of preparing a Gibbs state as a
+mixture of pure circuit outputs. The main results concern strips with
+growing width, two-dimensional networks of narrow corridors and
+Hamiltonians that admit inexpensive recursive cuts. The general
+polylogarithmic-depth conjecture for a strongly coupled square
+remains open. For general interactions, Theorem~\ref{thm:source}
+reduces the problem to a single layer of disjoint thermal filters.
+The arguments do not assume the proposed polylogarithmic
+block-diameter theorem of the project.
+
+\section{Model and results}
+On a connected portion of the square lattice, possibly with periodic
+directions, let $K=\beta H=\sum_X k_X$ with Hermitian terms of
+diameter at most $R$ and $\max_x\sum_{X\ni x}\|k_X\|\le\theta$
+in operator norm. Fix $R,\theta$ and site dimension $q\ge2$.
+Write $\rho=e^{-K}/\tr(e^{-K})$.
+A classical label selects a circuit of single-site and nearest-neighbor
+two-site unitaries acting on an all-zero product state.
+There are no extra sites, discards or measurements. Gates can be
+arbitrary fixed-dimensional unitaries. We bound the maximum depth
+over the ensemble at trace distance $\frac12\|\cdot\|_1$ at most
+$\eps$ after averaging, denoted by $D_\eps$. Size counts all elementary
+gates. The classical choices can use exact state data. Write $T(\mu,\nu)=\tfrac12\|\mu-\nu\|_1$. All logarithms
+are natural, $0<\eps<1/2$ unless exact preparation is specified, and
+constants can depend on the fixed parameters.
+
+\begin{theorem}[Strips]\label{thm:strip}
+On an $l\times w$ rectangle, $l\ge w$, with either boundary condition
+in each direction, there is a constant $C$ such that
+\[
+                  D_\eps(\rho)\le
+            C\,e^{Cw}[\log(2lw/\eps)]^{C}.
+\]
+\end{theorem}
+In particular this is polynomial in $E=\log(L/\eps)$ for
+$L\times w$ strips of width $w=O(\log E)$. The same holds
+on an $L$ by $L$ torus consisting of disjoint uncoupled strips of
+such widths, by running in parallel and assigning error $\eps/L$
+to each. The width dependence is explicit. The constant-depth
+result in~\cite{PSBM} addresses fixed one-dimensional local data.
+
+\key{Networks.}Theorem~\ref{thm:network} on page~\pageref{thm:network}
+allows entire grids of strongly interacting junctions linked by sufficiently
+long corridors of bounded width, and in addition a sufficiently weak
+interaction everywhere on the lattice. Its conclusion is exact
+preparation at constant depth. The termwise couplings on the
+network can be noncommuting.
+
+\subsection{A cost for assembling an arbitrary finite region}
+Choose a binary tree partition of the $n$ sites with single-site leaves.
+At an internal node $v$ let $g_v$ be the sum of the norms of terms
+contained in $v$ and meeting both children. Put
+\[
+                 \mathcal W=\max_{\text{root to leaf path }P}
+                                 \sum_{v\in P\text{ internal}}(1+g_v).
+\]
+Children need not be connected. Routing is charged on the ambient
+connected region with no sites outside it.
+
+\begin{theorem}[A tree of cuts]\label{thm:tree}
+There is a mixture with trace distance at most $\eps$ whose elementary
+circuit size on the original sites is bounded by
+\[
+                          e^{O(\mathcal W)}\poly(n,\log(2/\eps)).
+\]
+In particular on a square of side $l$ this bound is
+$e^{O(l)}\poly(\log(2/\eps))$.
+\end{theorem}
+
+\key{Why an extra proof is needed.}
+A generic unitary on a square of side $l$ has a number of real
+parameters exponential in $l^2$. Theorem~\ref{thm:tree} uses the
+thermal ensemble and the small total interaction at a cut.
+It does not compile an arbitrary unitary, nor does it show that
+the intermediate states in a preparation by large gates are
+themselves Gibbs states of isolated squares.
+
+\key{Proof map.}
+Section~\ref{sec:phase} gives a way to add known vectors without
+an extra index register. Section~\ref{sec:evolution} supplies the
+real-time circuit estimates for the two thermal comparisons.
+Section~\ref{sec:tree} proves Theorem~\ref{thm:tree}, using exactly
+one application of the vector addition theorem at the final merge.
+Section~\ref{sec:strip} gives a first strip bound with a factor $e^{C w^2}$. In a rotated
+basis the thermal operator has a positive decomposition over
+alternating blocks. An expansion in an operator projective norm
+keeps track of width. Section~\ref{sec:networks} uses
+imaginary-time localization in the long corridors to obtain an
+exact version with no final comparison unitary. Appendices~\ref{app:prefix}--\ref{app:sharp} prove the sharper strip estimate of Theorem~\ref{thm:strip}.
+
+\key{Reduction for all interactions.}
+Theorem~\ref{thm:source} on page~\pageref{thm:source} shows that
+the inputs to one remaining layer of disjoint thermal filters can
+be prepared by physical circuits of depth $\poly(E)$, where
+$E=\log(L/\eps)$. Each filter has support in a square of side
+$O(\sqrt{\log E})$ and polynomial condition number in $E$. The reduction uses a weakly coupled grid of quantum
+registers (Section~\ref{sec:ports}) and a sparse expansion into
+unitary words (Section~\ref{sec:marks}). The joint normalization
+of the filters remains a mathematical operation.
+
+\key{A test and a further special case.}
+Theorem~\ref{thm:certificate} in Appendix~\ref{app:test} reduces
+the full square problem to a local gap estimate for an auxiliary
+operator and a suitable ensemble. Theorem~\ref{thm:contacts}
+in Appendix~\ref{app:contacts} gives an unconditional depth bound
+for arbitrary contact positions with sufficiently few contacts per
+column on the tested scale. Theorem~\ref{thm:fixed} and
+Corollary~\ref{cor:initial} in Appendix~\ref{app:fixed} give
+two sufficient conditions at a fixed initial scale. Appendix~\ref{app:mixedangle} uses mixed ensembles on cells.
+Appendix~\ref{app:repair} allows rare failures under a local
+probability law, with an exact correction of the average.
+Theorem~\ref{thm:weakgrid} in Appendix~\ref{app:interfaces}
+allows an entire grid of weak boundaries around growing
+squares, with a threshold independent of their size.
+The corridor and honeycomb notes give further results.
+
+\key{Limits of these proofs.}
+On a homogeneous square, a balanced cut can meet order $L$
+strong terms. The tree estimate then permits exponential cost.
+The strip argument relies on the one-dimensional order of the
+separating seams. On a full square, splitting one point of a seam
+leaves interactions around it. The proof of the network result
+requires the transverse background to be weak or the corridors
+to be isolated. Section~\ref{sec:example} shows why a label-by-label
+normalization routine cannot work for every decomposition.
+
+\input{phase}
+\input{evolution}
+\input{tree}
+\input{strip}
+\input{network}
+\input{ports}
+\input{square}
+\input{balance}
+\input{marks}
+\input{example}
+\appendix
+\input{toolbox}
+\input{thin}
+\input{stripfinish}
+\input{test}
+\input{sparsecolumns}
+\input{fixedscale}
+\input{mixedangle}
+\input{repair}
+\input{interfaces}
+\clearpage
+
+\begin{thebibliography}{99}
+\small
+\bibitem{PSBM} S. Pilatowsky-Cameo, G. Styliaris, A. Bakshi and D. Malz,
+\href{https://arxiv.org/abs/2609.35973}{One-dimensional quantum Gibbs states in constant circuit depth}, arXiv:2609.35973.
+\bibitem{MDK} K. Murota, J. W. Dai and B. Koczor,
+\href{https://arxiv.org/abs/2611.37887}{Product formulae with exponentially improved overhead}, arXiv:2611.37887.
+\bibitem{LCHS} D. An, J.-P. Liu and L. Lin,
+\href{https://arxiv.org/abs/2303.01029}{Linear combination of Hamiltonian simulation for nonunitary dynamics with optimal state preparation cost}, Phys. Rev. Lett. 131, 150603 (2023).
+\bibitem{LCHS2} D. An, A. M. Childs and L. Lin,
+\href{https://arxiv.org/abs/2312.03916}{Quantum algorithm for linear non-unitary dynamics with near-optimal dependence on all parameters},
+Commun. Math. Phys. 407, 19 (2026).
+\bibitem{qudits} G. K. Brennen, S. S. Bullock and D. P. O'Leary,
+\href{https://arxiv.org/abs/quant-ph/0509161}{Efficient circuits for exact-universal computations with qudits}, Quantum Inf. Comput. 6, 436 (2006).
+\bibitem{LR} B. Nachtergaele and R. Sims,
+\href{https://arxiv.org/abs/math-ph/0506030}{Lieb--Robinson bounds and the exponential clustering theorem}, Commun. Math. Phys. 265, 119 (2006).
+\bibitem{Araki} H. Araki, Gibbs states of a one dimensional quantum lattice, Commun. Math. Phys. 14, 120--157 (1969).
+\bibitem{HW} M. B. Hastings and X.-G. Wen,
+\href{https://arxiv.org/abs/cond-mat/0503554}{Quasi-adiabatic continuation of quantum states}, Phys. Rev. B 72, 045141 (2005).
+\bibitem{width} 2D Gibbs project draft, \emph{A puncture argument for polylogarithmic gate diameter in two-dimensional Gibbs states}, Appendix A, 18 December 2026.
+\bibitem{King} C. King, \href{https://arxiv.org/abs/quant-ph/0204172}{The capacity of the quantum depolarizing channel}, arXiv:quant-ph/0204172.
+\bibitem{GLMT} S. Gharibian, F. Le Gall, R. Mataraarachchi and S. Tamaki,
+\href{https://arxiv.org/abs/2609.34532}{Near-optimal bounds on the density of low-energy states of $k$-local Hamiltonians and faster quantum algorithms}, arXiv:2609.34532.
+\bibitem{ground} Project draft, \emph{Ancilla-free circuits for gapped ground states}, Section 3, 18 December 2026.
+\bibitem{local} Project draft, \emph{Local recovery and preparation bounds in two-dimensional Gibbs states}, especially its root comparison and analytic evolution estimates.
+\bibitem{corridor} Companion draft, \emph{Reducing the square problem to a single corridor}, the whole-cell trace calculation.
+\bibitem{comm} Project draft, \emph{Local circuit decompositions of two-dimensional thermal states}, positive regrouping and junction identities.
+\end{thebibliography}
+\end{document}

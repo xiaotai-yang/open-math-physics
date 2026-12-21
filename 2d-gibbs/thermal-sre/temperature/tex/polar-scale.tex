@@ -1,0 +1,456 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={A polar calculation with logarithmic spectral cost}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Spectrum and normalization}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}A polar calculation with logarithmic\\[4pt]spectral cost\par}
+\medskip
+\noindent
+In a thermal amplitude the smallest eigenvalue can be
+exponentially small in the number of spins. If the
+Hamiltonian is available, one side of a polar decomposition
+can nevertheless have a cost polynomial in the log of
+that spectral range. We prove a block construction using a
+rescaled resolvent. We also give a recursion for a rectangular
+map under successive bounded changes. It makes a single
+call to the preceding isometry at each step. It requires
+access to a family of regularized logarithms which we
+specify explicitly.
+
+\section{An asymmetric polar decomposition}
+Write $\mathop{\rm pol}(X)=X(X^\dagg X)^{-1/2}$
+for a full column rank matrix. Work in finite
+dimensions, with elementary one-site and two-site
+unitaries. An $\alpha$-scale block of a matrix $X$
+has matrix element $X/\alpha$ on the designated
+blank inputs and outputs. As in~\cite{D}, the
+data may be part of a larger entangled input and
+all errors are in operator norm. No minimum
+over phases is used. Logarithms are natural.
+
+\begin{theorem}\label{thm:polar}
+Let $H=H^\dagg$ and let $D$ be a matrix
+on the same data register with
+\[
+          \|H\|\le W,\qquad
+          a\one\preceq D^\dagg D\preceq b\one ,
+                  \qquad 0<a\le1\le b .
+\]
+Suppose $H,D$ have blocks at scales bounded by
+$P$, where $P\ge 2+W+b+a^{-1}$. For error
+$e^{-N}$, $N\ge2$, one can implement
+\begin{equation}\label{eq:goal}
+                \mathop{\rm pol}(D e^{-H/2})
+\end{equation}
+by a unitary circuit with work returned to the
+same accuracy. The number of block calls and
+additional gates is polynomial in $P,N$ and
+the number of data and work spins of the input
+blocks, including routing. Apart from the data,
+a fixed number of copies of the work registers
+and $O(\log(P+N))$ other spins suffice.
+The input blocks need accuracy only $e^{-N'}$
+with $N'$ polynomial in $N,P$. The gate count
+does not contain an exponential in $W$.
+\end{theorem}
+
+This is a statement about a specific form of
+access. A block for the \emph{Hamiltonian} is
+different from a block of the density at a
+single normalization. Quantum polar transformations
+and their use in recovery are discussed, for
+example, in~\cite{ZX,UN}. Direct singular value
+amplification of a thermal root at its largest
+eigenvalue can incur an inverse smallest singular
+value. The theorem uses the extra information
+in $H$. The other factor must still have
+controlled scale and inverse norm.
+
+\subsection{Resolvent identity}
+For $S=e^{-H/2}$ and real $t$, set
+\[
+ f_t=(\one+e^{H+t})^{-1/2},\qquad
+ g_t=(\one+e^{-H-t})^{-1/2},\qquad
+ B_t=\one+ f_t(D^\dagg D-\one)f_t .
+\]
+The identity for the normalized matrix is
+\begin{equation}\label{eq:int}
+      \mathop{\rm pol}(D S)
+                  =\frac1\pi\int_{\mathbb R}
+                       D f_t B_t^{-1}g_t\,dt .
+\end{equation}
+Indeed for positive scalar $x$,
+$x^{-1/2}=\pi^{-1}\int_0^\infty
+\lambda^{-1/2}(x+\lambda)^{-1}\,d\lambda$,
+by substituting $\lambda=x v^2$.
+Apply the spectral theorem to $S D^\dagg D S$.
+Factor the resolvent denominator using
+\[
+       S D^\dagg D S+\lambda\one
+        =(S^2+\lambda\one)^{1/2}
+              B_{\log\lambda}(S^2+\lambda\one)^{1/2}.
+\]
+Multiplying on the left by $DS$ and setting
+$\lambda=e^t$ gives~\eqref{eq:int}, with
+the indicated order even when $D^\dagg D$
+and $H$ do not commute. Since $f_t^2+g_t^2=\one$,
+\begin{equation}\label{eq:mid}
+        B_t=g_t^2+f_t D^\dagg D f_t,\qquad
+                      a\one\preceq B_t\preceq b\one .
+\end{equation}
+No operator in this inverse problem has the
+original thermal spectral range.
+
+\subsection{A finite approximation with short blocks}
+\begin{proof}[Proof of Theorem~\ref{thm:polar}]
+On $t>W$ one has $\|f_t\|\le e^{-(t-W)/2}$
+and on $t<-W$ one has $\|g_t\|\le e^{-(-t-W)/2}$.
+Hence keep $|t|\le T=W+C(N+\log P)$,
+with slack for all final errors. In this
+interval the integrand has norm at most
+$\sqrt b/a$. In a fixed strip $|\Im t|\le1/2$
+the scalar functions of $H$ are analytic
+and bounded with bounded derivatives. This
+follows by diagonalizing $H$ and using
+$|1+e^{x+\ii y}|\ge c(1+e^x)$ there with the
+analytic root positive on the real axis.
+Consequently on a strip of width $c a/b$
+the inverse $B_t^{-1}$ remains bounded by
+$2/a$ by the Neumann series from a real point.
+On intervals of length a sufficiently small
+fraction of this width Taylor truncation at
+degree $C'(N+\log(P+T))$ has exponentially
+small error with a polynomial prefactor.
+Use a positive quadrature matching these
+moments on each interval, with a number of
+points at most the degree plus two by
+convexity. It suffices to implement the
+true integrand at those real nodes. The
+sum of absolute quadrature weights is $2T$.
+
+For each node approximate $f_t$ and $g_t$
+as polynomials in $H/P$, taking a larger
+$P$ by a numerical factor for the block
+if necessary. On $[-1,1]$ their scalar
+functions of the rescaled variable extend
+to a strip of width $c/P$ with bounded
+norm. Thus Chebyshev polynomials of degree
+$O(P(N+\log(P+T)))$ suffice, with coefficient
+sum polynomial. For detail, substitute
+$x=(w+w^{-1})/2$ and integrate the Laurent
+coefficients on $|w|=1+c'/P$ and its reciprocal.
+The bound on coefficient $k$ is $C e^{-c'' |k|/P}$.
+One may increase the degree by any fixed factor
+for the required internal accuracy.
+
+Here are the block details. A Hermitian
+compression $X$ of a unitary can be made
+the compression of a Hermitian involution
+by using the unitary and its adjoint as the
+off-diagonal blocks on a flag and taking
+the plus flag state. With $R=2\Pi-\one$
+for the selected space and that involution $U$,
+the compression of $(RU)^k$ is $T_k(X)$,
+where $T_k(\cos\theta)=\cos(k\theta)$.
+Indeed the plane of a compressed eigenvector
+and its image under $U$ has rotation angle
+$\theta$ with cosine the corresponding
+eigenvalue. Eigenvalues $\pm1$ follow directly.
+This gives the polynomial blocks at scales
+bounded by their coefficient sums. One can
+make the represented matrices Hermitian by
+averaging with the adjoint.
+
+Build $B_t$ from these blocks and
+\eqref{eq:mid} using a fixed number of
+sums and products. Here is one way to
+invert it without losing an exponential
+in the polynomial degree. Take a Hermitian
+block at scale $\alpha\ge 2b$ polynomial
+in $P,N$, set $X=B_t/\alpha$, and use
+\[
+                 B_t^{-1}=\alpha^{-1}
+                     \sum_{j\ge0}(\one-X^\dagg X)^j X^\dagg .
+\]
+The contraction $\one-X^\dagg X$ has a
+unit-scale block by testing failure after
+the block, then reversing it. The spectral
+lower bound gives polynomial truncation
+length and the sum of scales of the finite
+series is polynomial. Approximate matrices
+can be used throughout, taking the internal
+errors small for $a/2$ to remain a lower
+bound. Products of contractions telescope
+linearly in the number of factors. Alternatively,
+for the dependence on the input $H$, a contour
+enclosing $[-W,W]$ within the fixed analytic
+strip gives a polynomial Lipschitz estimate
+for each of the two functions by the resolvent
+identity. With~\eqref{eq:mid} this gives a
+polynomial stability bound for the whole
+truncated integral.
+
+The resulting map has a block at polynomial
+scale and approximates the target isometry.
+Use amplitude amplification with scale
+padding to $1/\sin(\pi/(4k+2))$ above the
+obtained scale, for polynomial $k$, as in
+Section 3.3 of~\cite{C}. This returns work
+up to the required error on all inputs.
+The selection index, counter for repeated
+products and flags in a fixed nesting of
+these constructions use logarithmic extra
+space. The unitary block calls use their
+specified work plus constant factors for
+the nested constructions, and all elementary
+routing costs are polynomial. This proves
+the theorem.
+\end{proof}
+
+\subsection{Changing the logarithm}
+A related consequence uses the same $B_t$.
+For $A=S D^\dagg D S$,
+\begin{equation}\label{eq:logformula}
+         \log A+H
+                =\int_{\mathbb R}g_t(\one-B_t^{-1})g_t\,dt .
+\end{equation}
+Subtract the two resolvent formulas for
+$\log A$ and $\log S^2$. On the positive
+tail $\|\one-B_t^{-1}\|\le C (b/a)\|f_t\|^2$,
+and on the negative tail use $g_t$.
+Thus~\eqref{eq:logformula} has a block
+of polynomial scale to the same precisions
+and under the same hypotheses as
+Theorem~\ref{thm:polar}. A logarithm of
+a full thermal matrix can be updated in
+this way for one bounded change even if
+the original spectrum is exponentially
+ill-conditioned. Repeated oracle substitution
+in~\eqref{eq:logformula} requires separate
+cost accounting.
+
+\section{A single use of the previous isometry}
+The recursion in Section 6 of OpenAI's
+Boolean-oracle construction~\cite{OA} is designed
+to use its smaller controlled unitary only once.
+Here the reduction parameter is the number
+of bounded left factors. We give a different
+single-use identity for this problem. Access
+to a separate family of Hermitian matrices
+replaces the need for a target-dependent
+Boolean lookup. Establishing efficient access
+to that family is a substantive requirement.
+
+Let $J_0$ be an isometry with a given preparation
+on the input subspace. For invertible square
+matrices $D_j$ on its output space put
+\[
+      L_j=D_j\cdots D_1 J_0,\qquad
+      V_j=\mathop{\rm pol}(L_j),\qquad \Omega_j=L_j L_j^\dagg ,
+      \qquad L_0=V_0=J_0.
+\]
+We allow $\Omega_j$ to have a large null
+space. Only the positive initial spectrum
+of the column Gram will matter. At step $j$
+suppose the singular values of $D_j$ are
+in $[P^{-1},P]$. Let $r$ be the total
+number of steps and take
+\[
+         K=2r\log P,\quad
+         H_j=-\log(\Omega_j+e^{-\Lambda}\one),
+      \quad \Lambda=C(N+K+\log(2r+2)).
+\]
+The operator norm of $H_j$ is bounded by
+$\Lambda+K+1$. The norm bound by itself
+is not a block construction.
+
+\begin{theorem}\label{thm:rect}
+With these assumptions, blocks for all $D_j$
+and $H_{j-1}$ at polynomial scales and the
+preparation of $J_0$ suffice for a clean
+implementation of $V_r$ to error $e^{-N}$.
+The number of block calls and other gates
+is polynomial in the register lengths, block
+scales, $P,r,N$. Their individual input
+precisions need negative log errors at most
+polynomial in these parameters. The work
+of consecutive steps can be reused. This
+conclusion counts each block by its actual
+implementation cost and uses no recursive
+call to an earlier $V_i$ within a step.
+\end{theorem}
+\begin{proof}
+The exact relation on the input space is
+\begin{equation}\label{eq:polarrec}
+             V_j=\mathop{\rm pol}
+           (D_j\sqrt{\Omega_{j-1}})\,V_{j-1},
+\end{equation}
+where the partial isometry in the polar
+decomposition on the right is used on its
+initial support. In fact
+$L_{j-1}=\sqrt{\Omega_{j-1}}V_{j-1}$
+and $V_{j-1}$ maps its input unitarily onto
+that support. Multiply by $D_j$ and use
+uniqueness of the polar decomposition there.
+
+Write $X=D_j\sqrt{\Omega_{j-1}}$,
+$Y=D_j e^{-H_{j-1}/2}$. Then
+$\|X-Y\|\le P e^{-\Lambda/2}$ and both
+norms are at most $P e^{K/2}+P$.
+The smallest nonzero singular value of
+$X$ is at least $P^{-j}$ using the product
+of inverse bounds. For the square unitary
+$U=\mathop{\rm pol}(Y)$,
+\[
+    \|(U-\mathop{\rm pol}(X))|X|\|
+        \le\|Y-X\|+\||Y|-|X|\|
+        \le\|Y-X\|+
+           [(\|X\|+\|Y\|)\|Y-X\|]^{1/2}.
+\]
+For the last bound use the square-root
+inequality in operator norm, which follows
+from monotonicity and
+$\sqrt{A+\delta\one}\preceq\sqrt A+\sqrt\delta\one$.
+Divide by the smallest nonzero singular
+value on the initial support. For a sufficiently
+large numerical $C$ the resulting error on
+$V_{j-1}$ is at most $e^{-N}/(3r)$.
+This proof pays for the conditioning only
+inside $\Lambda$.
+
+Implement each of these square unitaries by
+Theorem~\ref{thm:polar} with polynomial parameters.
+The result is their product applied to $J_0$.
+Telescope the errors on the ideal intermediate
+ranges, with the actual subsequent factors
+unitary. Thus each preceding isometry occurs
+only once and the errors add. The total count
+is a sum over steps, using the individual
+$H_j$ blocks as input. Attempting to construct
+each $H_j$ from its predecessor by expanding
+all the calls would be a different algorithm.
+\end{proof}
+
+\section{A diagnostic for a thermal column}
+In a finite region a right restoration product
+has $\poly(m)$ local increments at bounded
+scales if its elementary generators are
+available at polynomial scales. Indeed one
+may use sufficiently short time intervals
+with bounded integrated generator norm,
+as in~\cite{J}. For an ordinary cell root
+of an accessible Hamiltonian with norm
+at most $\poly(m)$ one can divide its
+exponential into at most $\poly(m)$ factors
+of norm and inverse norm bounded by two.
+Each has a block at a constant scale by
+an ordinary short Taylor expansion. The
+same holds for real-time evolutions, and
+one may pad their blocks with work. For
+a time-dependent finite product of bounded
+local exponentials use the finite matrix
+before taking the polar, with precision
+increased to absorb finite-dimensional
+condition losses. Thus Theorem~\ref{thm:rect}
+applies to many natural representations of
+a boundary column \emph{if} its regularized
+output logarithms are available.
+
+A state vector is included as a one-column
+isometry. In this case $H_j$ contains, up to
+scalars and normalization, the projector onto
+the intermediate normalized ray. This shows
+why the log-block input is a genuine obstacle.
+Even when the operator $H_j$ has only two
+eigenvalues, an efficient circuit for it
+is not implied by that count. The exponential
+overhead of a small success probability has
+been replaced by an explicit access problem.
+The resolvent result for the square case
+requires no such new input when $H$ is the
+given physical Hamiltonian.
+
+\subsection{Why a generic norm bound cannot complete the argument}
+Even for a single column, a norm-one promise permits
+states of exponential gate complexity at fixed
+error. To see this take a uniform random ray in
+dimension $D=2^n$. For a fixed unit vector the
+probability of squared overlap above $3/4$ is
+$4^{-(D-1)}$, by the normalized Gaussian
+description of the sphere. Circuits of $g$
+one- and two-qubit gates on the data and
+polynomially many extra qubits have a fixed
+norm-accuracy net of size at most
+$\exp[Cg\log(2+ng)]$ with a constant depending
+on the workspace degree. Use a net at accuracy
+$c/g$ in each fixed-dimensional unitary group,
+count the gate locations and telescope.
+The same cap estimate applies to the component
+of a fixed output with the specified work returned,
+whose norm is at most one. A union bound shows
+that $g$ polynomial in $n$ cannot cover the
+sphere even for a small fixed vector error.
+The ray count
+is a warning about relying only on normalization,
+and gives no lower bound on a thermal family.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{D} Project manuscript, \emph{Nearest-neighbor
+circuits for Gibbs states in two dimensions}, block
+operations in the appendix on prefix estimates (2026).
+\bibitem{ZX} H. Zhao and S. Xu,
+\href{https://arxiv.org/abs/2610.20515}{Petz recovery
+through a single polar transformation for approximate
+quantum error correction} (2026).
+\bibitem{UN} T. Utsumi, Y. Nakata, Q. Wang and
+R. Takagi, \href{https://www.alphaxiv.org/abs/2509.03619}{Quantum
+algorithms for Uhlmann transformation}.
+\bibitem{C} Companion manuscript, \emph{Two finite circuit
+estimates for a single-exponential depth bound} (2026).
+\bibitem{OA} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Polynomial-Time-Unitary-Synthesis-from-a-Boolean-Oracle-October-5-2026/paper.pdf}{Polynomial-time
+unitary synthesis from a Boolean oracle}, Section 6 (2026).
+\bibitem{J} Companion manuscript, \emph{An invertible
+approximation with exact blocks in both directions} (2026).
+\end{thebibliography}
+\end{document}

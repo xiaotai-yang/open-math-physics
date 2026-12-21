@@ -1,0 +1,522 @@
+\section{A selection estimate for thermal generators}\label{sec:atoms}
+All constants in this section are uniform in the size
+of the region. We prove a stronger property than the
+weighted word length in~\cite{words}. The extra part
+concerns the probabilities, scalar data and addresses
+in a coherent sum. It uses the product-formula residual
+method of~\cite{shen}. We apply the method to a local
+observable and keep track of the propagation path in
+a difference of restrictions.
+
+Let $P$ be one restored interaction, of bounded norm
+and bounded support, with a specified anchor. A Hamiltonian
+$K(w)$ is affine in $w\in[0,1]$, with the interactions
+and the slopes having bounded local strength and
+fixed range. We use restrictions to a specified region
+and to balls centered at the anchor, with arbitrary
+terms consistently omitted. In our application the
+individual matrices are fixed multiples $0,1,w$
+or $1-w$ of the interaction data, with the choice
+fixed on each restoration round. Write
+$\tau^K_t(P)=e^{\ii tK}P e^{-\ii tK}$.
+
+The rapid kernel used for the physical comparison is
+$\mu_1(u)=c_0\exp[-\cosh(u+\ii/2)]$ where
+$c_0\int e^{-\cosh u}\,du=1$. We use
+\[
+    F(w)=-\ii\int_{\mathbb R}\mu_1(u)
+                   \int_0^u \tau^{K(w)}_t(P)\,dt\,du .
+\]
+Changing variables gives a sum over $\sigma=\pm1$ of
+integrals on $t\ge0$ with weights
+\[
+ g_\sigma(t)=-\ii\sigma\int_t^\infty \mu_1(\sigma v)\,dv,
+                \qquad |g_\sigma(t)|\le C e^{-c e^t}
+\]
+multiplying $\tau^{K(w)}_{\sigma t}(P)$.
+The adjoints are covered by conjugation and reversing words.
+
+Use first a ball of fixed radius containing $P$ and
+then successive balls at unit increments. Index the
+first contribution by $s=0$ and a difference of
+successive radii by $s\ge1$. Intersect the balls
+with the given restriction. All applications below
+use $s\le C E$. Each difference is called a shell.
+
+\begin{lemma}[Thermal term]\label{lem:atom}
+Use a common dyadic division of $[0,1]$ into
+$B_w=\plog E$ equal subintervals, chosen sufficiently
+fine in the proof. On each subinterval write
+$w=w_0+v/B_w$, $0\le v\le1$. The contribution of
+shell $s$, up to operator norm error $e^{-E^3}$,
+has a representation of the form~\eqref{eq:program},
+with an additional factor $v^{a_\omega}$ in every
+term. The rounded scalar bound of~\eqref{eq:price}
+can be taken to be
+\[
+         C\exp[-c s\log(2+s)-\lambda d_\omega],
+          \qquad d_\omega\ge 1+s\log(2+s),\qquad
+                            0\le a_\omega\le C d_\omega .
+\]
+The degrees are integers with rounding upwards.
+The decoding conditions of Lemma~\ref{lem:compiler}
+hold jointly for any list with total degree $O(E)$,
+on the patches and schedules in Section~\ref{sec:ratios}.
+A list of degree $\plog E$ in a specified
+$\plog E$ patch needs only the small version of that
+lemma. The only approximation in the representation
+before degree truncation is a real-time cutoff.
+\end{lemma}
+
+\subsection{Extracting the distance factorial}
+For a difference denote the two Hamiltonians by
+$D_0$ and $D_1$, with $D_1$ using the larger ball.
+We suppress the dependence on $w$. Duhamel's formula
+gives the contribution as
+\begin{equation}\label{eq:duhamel}
+ -\ii\sigma\sum_Q\int_{x,y\ge0}g_\sigma(x+y)
+       \tau_{\sigma y}^{D_1}
+       \tau_{\sigma x}^{D_0}
+                 [P,\tau_{-\sigma x}^{D_0}(Q)]\,dx\,dy ,
+\end{equation}
+summed over signs, with $Q$ running over the terms
+of $D_1-D_0$. There are at most $C(1+s)^2$ choices,
+all at distance $s-O(1)$ from $P$. For a local
+matrix $P_X$ let $J_X$ be the sum of the terms of
+$D_0$ meeting its support $X$ and put
+$G_X(t)=[P_X,\tau^{D_0}_{-\sigma t}(Q)]$.
+Then
+\begin{equation}\label{eq:rec}
+     G_X'=-\ii\sigma[D_0-J_X,G_X]
+             -\ii\sigma[P_X,[J_X,\tau_{-\sigma t}^{D_0}(Q)]] .
+\end{equation}
+This follows because $P_X$ commutes with $D_0-J_X$.
+
+Starting from $P$, iterate variation of constants
+$k=\lfloor c_1 s\rfloor$ times, with $c_1$ small
+enough that all initial commutators before the last
+step vanish. One may reduce $k$ to zero for any
+fixed initial set of shells. In the second term
+of~\eqref{eq:rec} choose a single term of $J_X$
+as the next $P_X$. This gives a path of $k$ steps,
+each with boundedly many choices because the current
+support at this recursion is just one interaction
+support. The local matrices here need no division
+by their norms.
+
+For a fixed such path the negative-time part of
+\eqref{eq:duhamel} starts at $Q$ and evolves over
+$[0,x]$. It has $k$ ordered integration times.
+At these times insert the indicated commutators.
+In detail the innermost unexpanded commutator
+with the last path term is evaluated at the
+first of these times, together with the commutator
+with its predecessor. The remaining predecessors
+are applied in reverse path order. The evolution
+before the first time is by $D_0$ and on the other
+intervals by $D_0-J_X$ with the corresponding
+predecessor $X$. When $k=0$ insert the single
+commutator with $P$ at the end. This description
+follows by substituting the ordered integrals of
+\eqref{eq:rec} from the inside out. In particular
+there is only \emph{one} negative leg of duration $x$.
+
+Expand each omission of $J_X$ by the ordered series
+relative to $D_0$. This gives $l\ge0$ further
+commutators on the negative leg, with boundedly
+many choices per event, determined by the current
+path term. We call the $k+l$ timed commutators
+special events. Their time order determines the
+applicable $J_X$ and there are no omissions before
+the first forced event. Invalid interleavings give
+zero. After this leg there are just the positive
+legs of durations $x$ and $y$ in~\eqref{eq:duhamel}.
+The case $s=0$ uses only a single positive leg
+starting at $P$ and the weight $g_\sigma(x)$.
+
+\subsection{Residual events in each time interval}
+Partition $x,y$ into unit intervals starting at
+integers $j,j'$ and set $T=2+j+j'$.
+For a single leg set $j'=0$. On this rectangle
+the weight is bounded by $C e^{-c e^T}$ after
+a change in constants. Omit $T>C_T\log(2+E)$
+with a fixed sufficiently large $C_T$.
+In the original formula~\eqref{eq:duhamel}
+the commutator is bounded by $2\|P\|\|Q\|$.
+Together with the polynomial count of boundary
+terms this costs at most $e^{-E^3}$, also
+for the initial ball. The cutoff uses the
+same rule for a common shell in two restrictions.
+
+Choose a fixed even order $p\ge16$ and a dyadic
+step $h$ in $[c_2 T^{-4}/2,c_2 T^{-4}]$.
+Put $m=\lceil 10(T/h+1)\rceil$. Choose a
+smaller dyadic length $\chi$ in
+$[c_3 m^{-5}/2,c_3 m^{-5}]$, with $c_2,c_3$
+sufficiently small. Divide each unit interval
+into bins of length $\chi$. At a given bin write
+\[
+                   x=x_0+\chi u,\qquad y=y_0+\chi u',
+                         \qquad 0\le u,u'\le1 .
+\]
+Split each fixed length $x_0$ or $y_0$ into
+steps of length $h$ and at most one shorter step.
+Append a final interval of variable length
+$\chi u$ or $\chi u'$. There are at most $m$
+intervals in all. Choose $B_w$ a power of two
+with $B_w^{-1}\le h^p$ for all retained $T$,
+and minimal under this constraint. All discrete
+choices of these lengths over the retained
+range have cardinality $\plog E$.
+
+In a fixed step of length $a\le h$, use a
+product formula $C(t)$ of order $p$ for
+$e^{\ii t H_0}$ where $H_0$ is the signed
+Hamiltonian on that leg at $w_0$. The sign
+includes $\sigma$. The formula consists of a
+fixed number of layers of disjoint exponentials
+of local terms with fixed real coefficients.
+For completeness, use a symmetric second-order
+product over a bounded coloring of the terms.
+A symmetric formula of even order $d$ is raised
+to order $d+2$ by the composition at lengths
+$\alpha t,(1-2\alpha)t,\alpha t$ with
+$\alpha=(2-2^{1/(d+1)})^{-1}$. Indeed the formal
+logarithm is odd by symmetry, the linear terms
+add, and the first error at degree $d+1$ cancels.
+Only a fixed number of these steps is needed.
+This argument is in finite-dimensional formal
+series and does not require volume-independent
+estimates of the full error in operator norm.
+
+In the picture defined by $C(t)$, for signed
+Hamiltonian $H_0+B_w^{-1}v W$, the generator
+on vectors is
+\begin{equation}\label{eq:resid}
+        F(t)=\ii C(t)^\dagg H_0 C(t)-C(t)^\dagg C'(t)
+                 +\ii B_w^{-1}v\,C(t)^\dagg W C(t).
+\end{equation}
+On operators it acts by commutator. In the first
+two terms together the Taylor coefficients below
+degree $p$ vanish by the order of the formula.
+Discard them in each local summand after using
+this cancellation in the sum. Each summand has
+a fixed support neighborhood by the constant
+number of layers. For a differentiated exponential
+the product rule leaves that local generator
+conjugated by a fixed cone of gates. The same
+support statement holds for all $t$. A special
+event has its matrix conjugated by $C(t)$ within
+a fixed neighborhood. At the end of the step
+conjugate by the actual $C(a)$.
+
+Here are elementary scalar and label bounds
+for using this series. For a fixed center there
+are boundedly many local templates in~\eqref{eq:resid}.
+In each, expand a fixed number of local
+exponentials into power series and multiply the
+results, using a fixed tensor Weyl basis for
+each local coefficient matrix. A degree-$d$
+coefficient is specified by distributing $d$
+powers among a fixed number of positions and
+choosing one of boundedly many Weyl products
+per power and undifferentiated local factor.
+The multinomial choices can be made by unary
+separators and the local choices by fixed-size
+integer codes. An inverse factorial is a product
+of reciprocals. Thus, including all selection
+and dyadic rounding costs, the scalar bound at
+degree $d$ is at most $C^{1+d}$. The implementation
+of a commutator uses a left or right multiplication
+and a sign. A factor affine in $v$ is expanded
+into its constant and linear contributions.
+The linear contribution from the variation in
+\eqref{eq:resid} has its factor $B_w^{-1}$.
+Special matrices and the initial matrix can
+also have affine dependence, with bounded local
+coefficients.
+
+For an ordinary insertion from the first part of
+\eqref{eq:resid} in a fixed step, choose
+$d=p+e$ with $e\ge0$ by a unary code. From the
+variation part take $d=e$ and use $B_w^{-1}\le h^p$.
+For special events take $d=e$. Including the
+step length raised to the Taylor power, the
+respective bounds per ordinary and special
+insertion, before integration of its time, are
+\begin{equation}\label{eq:per}
+                C h^p(Ch)^e,\qquad C(Ch)^e .
+\end{equation}
+The integration measure will contribute a
+further factor $a$. On each final variable interval
+use the bare Hamiltonian and the bare special
+matrices, with no product formula. The ordinary
+and special bounds there are constants with
+a time factor $\chi$ each. This use of very short
+last intervals avoids having to expand a whole
+layer of nonlocal support in a variable end time.
+
+\subsection{Locations and order of the ordinary events}
+Let $n$ count all ordinary insertions.
+Choose $n,l$ by unary codes. Choose the sign,
+the time rectangle, bins and boundary term,
+with at most $C(1+s)^2$ boundary choices.
+The time data can be selected by a unary code
+for $T$ and bounded integer codes of polynomial
+size in $T$. Choose the path with a constant
+number of bits per step, retaining zero on
+missing interactions. Specify counts of each
+kind of insertion per interval and their
+interleaving by separator and type strings.
+The extra loss from this part, excluding the
+boundary and the Taylor choices already counted,
+is bounded by
+\[
+                       \exp(C(m+k+l+n)).
+\]
+Indeed a weak composition of a total $n$ into
+at most $m$ counts has a separator string of
+length at most $n+m$, and interleaving the
+three kinds uses at most two bits per slot.
+If desired set the canonical lengths of all
+such fields before assigning the remaining
+tape. The integrations are on ordered simplexes
+in each interval with a specified merged order.
+Changing to this order partitions the ordered
+products of the original variation-of-constants
+integrals and the residual evolution integrals,
+up to null boundaries.
+
+A separate selection of any site of the ball
+for each ordinary event would be costly.
+Instead supply a center for the initial matrix
+and for each special matrix, including any
+extra commutator. For an ordinary event to be
+nonzero its support must meet the current
+operator. The support at that time is contained
+in the union of radius-$C m$ balls about the
+initial center and the \emph{earlier} event centers.
+Indeed every ordinary or special insertion
+enlarges the union by its own bounded support.
+The fixed product formulas can enlarge all of
+these balls by at most a constant per interval.
+This also holds termwise when the two sides
+of a commutator are later expanded, provided
+we first set the identically vanishing commutators
+outside this bound to zero.
+
+For each ordinary center give a predecessor
+index among all centers and a displacement of
+size at most $C m$. Check that the index is
+earlier and is the first earlier center in
+this radius. This convention encodes each
+allowed center exactly once. Additional zero
+commutators inside the bound can be kept with
+both signs. The cost for the $n$ addresses is
+at most
+\begin{equation}\label{eq:address}
+                 \big[C m^2(2+k+l+n)\big]^n .
+\end{equation}
+Local template choices at the selected center
+are already included in~\eqref{eq:per}.
+For each fixed step, the actual product formula
+at its end can be executed on all gates in
+cones from these centers. Starting from the
+initial and all preceding centers, retain gates
+in the corresponding growing neighborhoods,
+allowing a constant per layer. Gates outside
+them commute past every current operator and
+cancel against their adjoints. Equivalently use
+the cones determined by the full supports before
+expanding the two commutator sides, and use the
+same list on both sides. The count of deterministic
+local gates over the complete word is at most
+$C m^3(2+k+l+n)$. These are exact unitaries and
+have no coefficient loss.
+
+\subsection{Scalar accounting and cutoff}
+For the merged times in a given interval of length
+$a$ with $N$ slots of Taylor powers $d_1,\ldots,d_N$,
+integration gives
+\begin{equation}\label{eq:ordered}
+       \int_{0<t_1<\cdots<t_N<a}
+                  \prod_{j=1}^N t_j^{d_j}\,dt_1\cdots dt_N
+        =a^{N+\sum_jd_j}\prod_{j=1}^N
+                            \frac{1}{j+\sum_{i\le j}d_i}.
+\end{equation}
+This is successive integration of monomials.
+If there are $f_i$ special and $n_i$ ordinary
+events in interval $i$, the product of denominators
+there is at least $(f_i+n_i)!\ge f_i!n_i!$.
+When $a=\chi u$ or $\chi u'$, retain the powers of
+$u,u'$ for the outer integral. They occur together
+for the repeated $x$ endpoint. All remaining time
+dependence is integrated by the scalar table
+\begin{equation}\label{eq:moment}
+       \chi^2\int_0^1\!\!\int_0^1
+               u^{a_1}(u')^{a_2}
+              g_\sigma(x_0+y_0+\chi(u+u'))\,du\,du'.
+\end{equation}
+Use the single-variable version when appropriate.
+An upper bound $C e^{-c e^T}$ suffices for its
+dyadic exponent. Thus the nonuniform data need
+no inverse bound on a nearly zero moment.
+
+Let $w_i=h^{p+1}$ for a fixed interval and
+$w_i=\chi$ for a variable one. For a special
+event take the actual fixed interval length or
+$\chi$ in the variable interval, denoted $a_i^*$.
+The special events occur only on the negative leg.
+The multinomial theorem gives
+\[
+    \prod_i\frac{w_i^{n_i}}{n_i!}
+          \le\frac{(m h^{p+1}+3\chi)^n}{n!},
+     \qquad
+    \prod_{i\text{ negative}}\frac{(a_i^*)^{f_i}}{f_i!}
+          \le\frac{(C T)^{k+l}}{(k+l)!}.
+\]
+These are bounds for \emph{each} allocation of
+the counts. In particular the choices of the
+addresses~\eqref{eq:address} are affordable, since
+\[
+                   \frac{(2+k+l+n)^n}{n!}\le e^{2+k+l+n}.
+\]
+
+Let $d'$ be the sum of the excess degrees $e$
+in~\eqref{eq:per}. The resulting rounded
+multiplier is bounded by
+\begin{align}
+ &C(1+s)^2\exp(Cm-c e^T)
+       \frac{(C T)^{k+l}}{(k+l)!}
+       \left[C m^2(m h^{p+1}+3\chi)\right]^n
+                                  (C h)^{d'} .\label{eq:allatom}
+\end{align}
+All constants here are fixed before choosing the
+small step prefactors $c_2,c_3$. In detail the
+factors from the path and all event types, the
+unary strings and the dyadic rounding of every
+local factor and individual reciprocal are bounded
+by $C^{1+m+k+l+n+d'}$. Constant powers have
+been absorbed in~\eqref{eq:allatom}. Step lengths
+and the variation width are dyadic or can be
+rounded upwards at a cost of two per occurrence.
+For $p\ge16$ the bracket raised to power $n$
+can be made at most $1/4$, uniformly in $T$,
+by taking $c_2,c_3$ small. Also $Ch\le1/4$.
+
+Use $(k+l)!\ge k!l!$ and
+$(C T)^l/l!\le e^{4CT}4^{-l}$.
+Since $m=O(T^5)$, for each fixed $b'>0$
+we have $\exp(Cm+4CT-c e^T)\le C_{b'}e^{-T^{b'}}$.
+For $T\le\sqrt{s}$ the factor
+$(C T)^k/k!$ is at most $C e^{-c' s\log(2+s)}$
+by the definition of $k$. For $T>\sqrt s$
+use $(C T)^k/k!\le e^{CT}$ and the tail in $T$.
+Consequently, with
+\begin{equation}\label{eq:degatom}
+        d_\omega=\lceil 1+s\log(2+s)\rceil+
+                                      m+n+l+d'
+\end{equation}
+we have the asserted bound for some $\lambda>0$.
+The number of powers of $v$ is at most a fixed
+multiple of this degree, since each insertion
+has only boundedly many affine choices.
+All termwise expansions used above can first
+be taken on bounded time rectangles on fixed
+finite lattices. They converge absolutely by
+the ordered series and the local Taylor series.
+The displayed estimates also give an absolute
+bound after regrouping.
+
+\subsection{Decoding the labels}
+We verify explicitly the parallel operations for
+Lemma~\ref{lem:compiler}. All the following bounds
+are for the retained descriptions. For a small
+description they apply with the local ranges of
+its indices.
+\begin{enumerate}
+\item Read the counts and time rectangles first.
+Unary counts and the separator strings supply
+the lengths of all variable fields. One can
+reserve a separate stream for each field type
+and compute the offsets in it by prefix operations.
+For an excess degree the powers of the fixed
+number of local factors are read by the same
+rule. All labels, signs and remaining bounded
+choices together use $O(d_\omega\plog E)$ bits.
+While $s\log(2+s)$ occurs in the analysis, one
+may use an integer upper rounding of it within
+a constant factor, prescribed in a table.
+\item For the forced path choose potential
+interaction supports by offsets on the fixed-range
+lattice. For example, starting from an anchor
+choose a displacement to the next anchor and
+a support shape relative to it. Verify adjacency
+and the presence of the indicated term separately.
+The anchor positions are obtained by prefix sums,
+including in the reverse path order. A choice
+of a special omission reads the current path
+member by prefix counts of forced steps.
+\item The ordinary addresses form a directed
+forest pointing to earlier indices, once the
+earlier-index tests have passed. Compute displacements
+to roots by doubling the length of each stored
+pointer and adding both displacements, using
+the addressed-record operations. After $O(\log E)$
+rounds every center is known. To check the
+canonical predecessor generate the $O(m^2)$
+possible target sites of each earlier center,
+sort by target and time, and take prefix minima
+of the indices at each queried site. Query
+before inserting the same-time index. A fixed
+order of the two coincident forced commutators
+can be used throughout. There is no ambiguity
+in distances on the patches on taking $C_*$
+large or using local periodic coordinates with
+a unique displacement convention.
+\item To emit product-formula gates, generate
+the candidate constant-range gates in the
+indicated neighborhoods for each center and
+interval. Remove duplicates by sorting.
+Use the fixed layer order. One may for example
+at step $j$ take the union of balls of radius
+$C(j+1)$ about all centers present at that step,
+including the margin for the complete step.
+A gate retained in excess of the exact cone has
+no adverse effect, since it occurs in the full
+conjugation with its adjoint. The commutator
+and conjugation lists require just two ordered
+lists of factors, since successive left factors
+are prepended and successive right factors
+are appended. Their orientation is given by the
+chosen left or right slots. The action is on the
+original spins. A matrix supported in a bounded
+neighborhood has constant elementary synthesis
+cost by finite-dimensional elimination and
+bounded-distance swaps.
+\item For~\eqref{eq:ordered} all integer
+denominators are obtained by segmented prefix
+sums. Index~\eqref{eq:moment} by the two powers,
+each $O(E)$, and $\plog E$ other possibilities.
+This uses $O(E^2\plog E)$ tabulated constants.
+The local coefficient data consist of the fixed
+Hamiltonian terms and their bounded-dimensional
+Weyl coefficients, the step and subinterval
+choices and a finite set of formula coefficients.
+There are only $\plog E$ entries per site of
+the patch. In particular a high Taylor degree
+uses repeated elementary coefficients and
+reciprocals, without a separate table indexed
+by both site and high degree. The same holds
+for the choice of an actual local exponential
+at the end of a fixed step. For the elementary
+interaction data one may round a common bound
+from the physical strength assumption, even
+for coefficients arbitrarily close to zero.
+\end{enumerate}
+Each step uses $d_\omega\plog E$ records,
+since $m=\plog E$ at the time cutoff. The
+schedule information for selecting terms in
+the restricted Hamiltonians is given in the
+next section. Together these facts prove
+Lemma~\ref{lem:atom}.

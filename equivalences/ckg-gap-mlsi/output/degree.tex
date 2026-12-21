@@ -1,0 +1,507 @@
+\input{ckgdefs}
+\newcommand{\running}{Pauli degree and thermal energy}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\startnote{A SPECTRAL TEST \quad / \quad LOW AND HIGH PAULI DEGREE}
+{What high Pauli degree would have to cost\\ for inverse polylogarithmic entropy decay}
+{We bound entropy by the expected Pauli degree in the KMS
+inner product, with a logarithmic weight. This works for bounded
+interaction arity and incident norm without a geometric restriction.
+It separates the operator-norm estimate from the main high-degree
+question in the spectral approach of Chen and Ding. For general
+noncommuting interactions the rare projection estimate also
+allows a direct high-degree test, with no bandwidth assumption.
+For attractive classical systems on a lattice we prove the converse at the level
+of polylogarithmic rates. The proof uses a stationary trajectory,
+its expansion over independent blocks of update randomness and
+locality of the reversed trajectory.}
+
+\section{A sufficient estimate in any dimension}
+
+Let $\rho=e^{-D}/\tr e^{-D}$ be a Gibbs state on $N$ qubits
+with bounded interaction arity and incident norm. The Hamiltonian
+may be noncommuting. For $\cM X=\rho^{1/4}X\rho^{1/4}$ write
+$U_k$ for the span of $\cM P$ over Pauli strings $P$ with at most
+$k$ nonidentity letters. Let $Q_k$ be orthogonal projection in
+matrix Hilbert space onto $U_k$, $Q_{-1}=0$, $D_k=Q_k-Q_{k-1}$.
+These projections preserve Hermiticity. Define
+\[
+ \cW(Y)=\sum_{k=1}^N k\|D_kY\|_2^2
+           =\sum_{s=0}^{N-1}\|(1-Q_s)Y\|_2^2,
+ \qquad b_k=k\log(eN/k),\quad b_0=0 .
+\]
+Write $\mathcal S(Y)=\|Y\|_2^2\DD(Y^2/\|Y\|_2^2\Vert\rho)$
+on Hermitian amplitudes, with value zero at zero. Use the exact
+onsite Gaussian CKG conventions and parent form $\cE$ of [Q].
+
+\begin{theorem}\label{degree}
+With constants depending only on arity and incident norm,
+\begin{align}
+  \|X\|&\le e^{C b_k}\|\cM X\|_2
+                       &&(\cM X\in U_k),                \label{low}\\
+  \mathcal S(Y)&\le C\sum_{k=1}^N b_k\|D_k Y\|_2^2
+                       &&(Y=Y^\dagger).                 \label{entropy}
+\end{align}
+Consequently a bound $\cW(Y)\le A_N\cE(Y)$ implies ordinary
+MLSI with coefficient at least $c/(A_N\log(2+N))$.
+\end{theorem}
+
+This result leaves a concrete question. On the original gapped
+cubes, does the energy control $\cW$ up to a polylogarithm?
+The spectral gap alone immediately gives the unweighted sum
+$\sum_{k\ge1}\|D_kY\|_2^2\le\cE(Y)/g$. For a counterexample
+to inverse polylogarithmic MLSI, the weighted estimate must fail.
+
+\subsection{The operator-norm estimate}
+
+Choose a small fixed $a>0$, $a<1/4$. For each onsite Pauli
+the operators $\rho^{\pm a}P\rho^{\mp a}$ have norm at most a
+constant, by the nested commutator bound
+$\|(\ad_D)^jP\|\le C^j j!$. Thus the same norms for a contraction
+on $m$ sites are at most $e^{C m}$, by expansion in Pauli words.
+Both signs are allowed. For any state $\omega_S$ on a set $S$
+of $m$ sites the replacement map
+$\rho\mapsto\omega_S\otimes\rho_{S^c}$ has at most $4^m$
+Kraus operators, each a contraction on $S$. Apply the bound
+to each Kraus operator and use $\|\rho^{1-2a}\|_{1/(1-2a)}=1$.
+We obtain
+\[
+ \|\rho^{-a}(\omega_S\otimes\rho_{S^c})\rho^{-a}\|_{1/(1-2a)}
+                                                        \le e^{C m}.
+\]
+By H\"older and interpolation of
+$\rho^{z/4}X\rho^{z/4}$ from operator to Hilbert--Schmidt norm,
+\begin{equation}\label{pair}
+  \left|\tr(\omega_S\otimes\rho_{S^c})X\right|
+       \le e^{C m}\|\rho^a X\rho^a\|_{1/(2a)}
+       \le e^{Cm}\|\cM X\|_2^{4a}\|X\|^{1-4a}.
+\end{equation}
+
+Fix any state $\omega$ and define a polynomial on $[0,1]$
+by choosing a Bernoulli-$p$ subset $S$ and taking
+\[
+                    f(p)=\EE_S\tr(\omega_S\otimes\rho_{S^c})X .
+\]
+For a string with $k'$ letters the summand depends only on which
+of those letters were selected, even when both states have
+correlations. Thus $\deg f\le k$. By \eqref{pair},
+\[
+      |f(p)|\le e^{C' pN}\|\cM X\|_2^{4a}\|X\|^{1-4a}.
+\]
+Interpolate at the $k+1$ points $j/N$, $0\le j\le k$.
+At $p=1$ the sum of the absolute Lagrange coefficients is at
+most $N^k 2^k/k!\le(2eN/k)^k$. For Hermitian $X$ choose a norming
+state $\omega$ and rearrange to prove \eqref{low}. For general
+$X$ use both Hermitian parts, absorbing a factor two for $k\ge1$.
+At $k=0$ the statement holds exactly for scalar multiples of the
+identity.
+
+\subsection{Summing the degree costs}
+
+For a matrix amplitude $V$ consider the analytic function
+\[
+       B_z=\rho^{-z/4}
+              \left(\sum_{k=0}^N e^{-C_1 b_k z}D_k V\right)
+                                                      \rho^{-z/4}.
+\]
+On the imaginary axis the Hilbert--Schmidt norm equals $\|V\|_2$
+by orthogonality. On $\Re z=1$ the operator norm is at most
+$C_2\|V\|_2$ by \eqref{low}, taking $C_1>C+1$ and using $b_k\ge k$.
+For $0\le t<1$ the Schatten norm with $p=2/(1-t)$ is at most
+$C_2^t\|V\|_2$ by three lines. At $t=0$ there is equality.
+Differentiate the squared bound there for Hermitian $V$.
+The derivative from the weights and varying exponent is
+$\mathcal S(V)$, since $p'(0)=2$ and the derivative at $p=2$
+in [Q, centering argument] is $\mathcal S(V)/2$.
+The contribution of the degree multiplier is
+$-2C_1\sum_k b_k\|D_k V\|_2^2$. We conclude
+\[
+             \mathcal S(V)\le 2C_1\sum_k b_k\|D_k V\|_2^2+
+                                         2\log(C_2)\|V\|_2^2 .
+\]
+Apply this to $V=Y-Q_0Y$ and use the centering inequality of
+[Q]. Since $b_k\ge1$ for $k\ge1$ the additive terms are
+absorbed. The parent comparison $\mathcal I(\eta)\ge\pi\cE(\sqrt\eta)$
+proves the last claim of Theorem~\ref{degree}.
+
+\section{Testing a purely high-degree subspace}\label{high}
+
+Suppose now that the interaction terms commute and the
+interaction graph has bounded degree. The relation to test can
+be put in a simpler Rayleigh-quotient form. On the classical
+diagonal subspace it applies to all finite-range binary spin
+laws. Write
+\[
+     A_*=\max_{1\le s\le N}\ \sup_{0\ne Y\perp U_{s-1}}
+                       \frac{s\|Y\|_2^2}{\cE(Y)} .
+\]
+\begin{proposition}\label{pure}
+With a constant depending on the local data,
+\begin{equation}\label{purebound}
+         \cW(Y)\le C A_*\left(\cE(Y)
+                      +\|(1-Q_0)Y\|_2^2\right).
+\end{equation}
+Conversely any coefficient in $\cW(Y)\le A\cE(Y)$ is at least
+$A_*$. The statements also hold with all the spaces and forms
+restricted to the classical diagonal algebra in the diagonal
+case, and with the heat-bath form there.
+\end{proposition}
+\begin{proof}
+Two features are needed. The observable action at a site is
+supported in a bounded neighborhood, because real rotations
+of its seed only use terms meeting the site when terms commute.
+The parent action is supported in another bounded neighborhood:
+in the row formula of [Q] the two reflected jumps have the same
+support bound. Consequently, for fixed $b$ and $C$,
+\begin{equation}\label{bandwidth}
+       D_j K D_k=0\quad (|j-k|>b),\qquad
+        \|Q_k K Q_k\|\le C k .
+\end{equation}
+The first assertion follows by conjugating to the observable
+picture, where the map increases Pauli support by at most $b$,
+and using self-adjointness for the other direction.
+
+For the second assertion color the centers in boundedly many
+classes, with disjoint enlarged neighborhoods in each class.
+Within one class the positive parents $K_i$ commute and have
+norm at most a fixed constant. Any product of $k+1$ of them
+at distinct centers kills $U_k$. Indeed for each generating
+word, one neighborhood misses its support, and one can apply
+that term first. In a common eigenbasis this places $U_k$ in
+the span of vectors with at most $k$ nonzero eigenvalues in
+the class. Sum the bounds over classes. For the classical heat
+bath use the commuting separated conditional projections,
+with the same observable support rule.
+
+Let $P_j$ be a smooth
+quadratic partition in degree, indexed by dyadic scales $2^j$.
+More explicitly take $P_j=\sum_{k\ge1}\chi_j(k)D_k$, where
+$\chi_j(k)=\varphi(\log_2 k-j)$ and
+$\varphi(u)=\cos(\pi u/2)$ for $|u|\le1$ and zero otherwise.
+Use $j\ge0$. Then $\sum_j P_j^2=1-Q_0$. The squared
+differences satisfy
+\[
+       \sum_j(\chi_j(k)-\chi_j(l))^2
+                   \le C_b/(1+k)^2\quad
+                        (k,l\ge1,\ |k-l|\le b).
+\]
+On the centered space, expanding $\sum_j\cE(P_jY)$ inserts
+the coefficient $1-\frac12\sum_j(\chi_j(k)-\chi_j(l))^2$
+into the $(k,l)$ term of $\cE(Y)$. By \eqref{bandwidth}
+and positivity,
+$\|D_kKD_l\|\le C\sqrt{kl}$, so summing the error over
+the bounded band gives
+\[
+       \sum_j\cE(P_jY)\le\cE(Y)+C\|(1-Q_0)Y\|_2^2 .
+\]
+There are no cross terms with $Q_0$. Every $P_jY$ has
+degree at least $\max(1,\lceil 2^{j-1}\rceil)$, so its
+energy is at least $2^{j-1}\|P_jY\|_2^2/A_*$. Summation
+proves \eqref{purebound}. The converse follows directly from
+the definition of $\cW$.
+\end{proof}
+
+It follows that a gapped commuting counterexample to inverse
+polylogarithmic MLSI must admit, for arbitrarily large $p$, a
+degree threshold $s$ and a unit amplitude orthogonal to all
+words below $s$ with energy at most $s/(\log N)^p$.
+The gap forces $s$ itself to be large. For attractive classical
+systems the high-degree spectral estimate is also necessary for
+inverse polylogarithmic MLSI, by the result below.
+
+\section{The pure high-degree test without commutation}\label{all}
+
+The band argument used the commuting assumption to control
+$\cW$ itself. The entropy application of the high-degree
+test can dispense with that assumption by using the rare
+projection test of [R]. In particular no locality of the
+parent after a large imaginary shift has to be imposed.
+
+For a general exact CKG system with bounded arity and incident
+norm, use the same $U_k$ of Section 1 and put
+\[
+    H_*=\max_{1\le k\le N}
+       \sup_{0\ne Y\perp U_{k-1}}\frac{k\|Y\|_2^2}{\cE(Y)} .
+\]
+Real Hermitian tests suffice by taking Hermitian parts.
+In particular $H_*\ge 1/g$. Let $n(E)$ be the dimension
+of the spectral subspace of $K$ of energies at most $E$,
+including the thermal line. Put
+$\ell=\log(2+N/\min(1,g))$.
+
+\begin{theorem}\label{force}
+For arbitrary noncommuting interactions in this class,
+\begin{equation}\label{forceb}
+       \beta_2\ge \frac{c}{\ell H_*},\qquad
+       n(E)\le\exp(C H_* E\log(2+N))\quad(E\ge g).
+\end{equation}
+The completely positive order mixing time at error $1/2$ is
+at most $C \ell^2 H_*$. In particular if a gapped sequence
+violates every inverse polylogarithmic ordinary MLSI bound,
+then the pure high-degree test must fail faster than every
+power of the logarithm on a subsequence.
+\end{theorem}
+\begin{proof}
+Consider a unit Hilbert--Schmidt amplitude $Z=ZP$ with
+$\tr\rho P\le e^{-s}$, $P$ an arbitrary orthogonal projection.
+If $B=\cM X$ lies in $U_k$ and is a unit vector, then
+\begin{align*}
+     |\langle B,Z\rangle|&\le\|BP\|_2\\
+       &\le\|\rho^{1/4}\|_4\,\|X\|\,\|\rho^{1/4}P\|_4
+                           \le \exp(C b_k-s/4).
+\end{align*}
+Here $\tr(P\sqrt\rho P)^2\le\tr P\rho P$ by compression,
+and the operator norm bound is \eqref{low}. This controls
+the norm of the whole orthogonal projection $Q_k Z$ with
+no factor from the dimension of $U_k$.
+
+We can assume $s\le C_0 N$ by the smallest eigenvalue
+bound. For $s\ge C_1\ell$ take
+$k=\lfloor c_1 s/\log(2+N)\rfloor$, with $c_1$ small
+enough to have $k<N$ and $C b_k\le s/8$.
+Consequently $Z'=(1-Q_k)Z$ has squared norm at least
+$1-e^{-s/4}$, and
+\[
+ \frac{(k+1)(1-e^{-s/4})}{H_*}
+      \le\cE(Z')\le2\cE(Z)+C N e^{-s/4}.
+\]
+On the other hand $\cE(Z)\ge g(1-e^{-s})$ by testing the
+overlap with $\sqrt\rho$. Thus the last term is absorbed
+in a constant multiple of $\cE(Z)$ by choosing $C_1$ large.
+Below this threshold and for $s\ge8$, use the gap directly
+to obtain $\cE(Z)\ge c s/(\ell H_*)$. The exact-support
+estimate of [R, Theorem 1] proves the first part of
+\eqref{forceb}, since the additional iterated logarithm
+multiplying $1/g$ is bounded by $C\ell$.
+
+For the second bound take $k=\lfloor H_* E\rfloor$.
+When $k<N$ the spectral subspace projects injectively into
+$U_k$, by the defining inequality at $k+1$. The dimension
+is therefore at most $\sum_{i=0}^k\binom Ni 3^i$.
+For $k\ge N$ the bound $4^N$ suffices. This proves the
+claimed count. By [O, Sections 2 and 4] the positive
+time in its hypercontractive estimate is at most
+$C\log(2+N)/\beta_2$, and the count bounds the additional
+time for the parent heat trace by $C H_*\log(2+N)$.
+The Choi comparison there gives the claimed completely
+positive order time.
+\end{proof}
+
+The count also supplies a concrete criterion for a failure of
+the degree estimate. The converse from ordinary MLSI to this
+particular degree estimate is proved below only in the attractive
+classical setting. One can use the first proof above with any
+subspace for which the same operator-norm bound as
+\eqref{low} is available. Spatial locality is not used there.
+\section{Converse for attractive classical systems}
+
+Here $\mu$ is a binary Gibbs law with finite-range, bounded
+interactions on an open cube in fixed dimension $d$. Assume
+the conditional probability of a plus spin increases in all
+other spins. On functions let $\Pi_k$ denote $L^2(\mu)$
+projection onto products of at most $k$ coordinates and their
+linear span. Write
+\[
+    W_\mu(f)=\sum_{k=0}^{N-1}\|f-\Pi_k f\|_{2,\mu}^2,\qquad
+    E_\mu(f)=\sum_i\mu\Var(f\mid X_{\ne i}).
+\]
+In this notation $\mu\Var(f\mid X_{\ne i})$ means the expectation
+of the conditional variance. It is the rate-one heat-bath form.
+Write $\beta$ for the infimum of $E_\mu(f)/\Ent_\mu(f^2)$
+at $\mu f^2=1$ and positive entropy.
+
+\begin{theorem}\label{converse}
+For the attractive systems above, with
+$L=C(1+\beta^{-1})\log(2+N)$ and $C$ sufficiently large,
+\[
+                       W_\mu(f)\le C' L^{d+1} E_\mu(f).
+\]
+In particular inverse polylogarithmic ordinary CKG MLSI on
+these diagonal families is equivalent to
+$W_\mu(f)\le C\log^p(2+N)E_\mu(f)$ for some fixed $C,p$.
+\end{theorem}
+
+The restriction of Theorem~\ref{degree} to diagonal amplitudes
+$Y=f\sqrt\rho$ gives sufficiency, since different bit-flip
+patterns of Pauli strings are orthogonal to the diagonal and
+$Q_k$ on it corresponds to $\Pi_k$. The classical heat-bath and
+CKG rates are comparable and the dephasing comparison of [T]
+controls all coherences. Conversely the one-sweep estimate of
+[T] applied to a diagonal state shows
+$\beta\ge c\min\{\alpha_{\mathrm{CKG}},1\}$: explicitly
+$\Ent_\mu(f^2)\le C E_\mu(f)+C E_\mu(f)/\alpha_{\mathrm{CKG}}$.
+Thus it remains to prove the displayed weight estimate.
+
+\subsection{A stationary trajectory}
+
+Let $P_t$ be the heat-bath semigroup. We use the elementary
+hypercontractive consequence of $\beta$: by time $L/2$ one has
+\begin{equation}\label{inf}
+          \left|\frac{P_{L/2}(x,y)}{\mu(y)}-1\right|
+                   \le (2+N)^{-10}
+                         \qquad\text{for all } x,y .
+\end{equation}
+Here are details. At $p\ge2$, for $u=P_tf\ge0$,
+\[
+ \mu[u^{p-1}(-Lu)]\ge \frac{4(p-1)}{p^2}E_\mu(u^{p/2})
+\]
+where $L$ in this formula alone denotes the generator.
+This follows by integrating powers between two positive values
+and using Cauchy--Schwarz on every edge. Differentiating
+$\log\|u\|_{p(t),\mu}$ with $p'=4\beta(p-1)$ and $p(0)=2$
+then gives a nonpositive derivative by the definition of $\beta$.
+Here entropy on an unnormalized square is homogeneous.
+By time $C\beta^{-1}\log(2+N)$ the exponent reaches
+$p\ge 1+\log(1/\min\mu)$, since $\log(1/\min\mu)\le CN$.
+Thus the $2\to\infty$ norm is at most $e$.
+Use duality for $1\to2$, and between the two evolutions use
+the $2\to2$ decay on centered functions at rate at least
+$2\beta$ by linearization. This proves \eqref{inf} with the
+constant in $L$ large. Signs of $f$ are handled by positivity
+of $P_t$.
+
+Start at $X_0$ of law $\mu$. Use independent Poisson clocks
+of rate one at the sites and independent uniform numbers for
+the conditional updates. Let $\omega$ be the full list of
+clocks and uniforms. Couple all initial conditions using the
+same numbers, setting a spin to plus below its conditional
+probability. The top and bottom paths bound all paths by
+attractiveness. At $L/2$, the probability that they differ
+somewhere is at most $N(2+N)^{-10}$ by \eqref{inf} and the
+union bound over the single-site disagreements. Let $B_0$
+be this failure event. Conditional on the path through $L/2$,
+the second half gives
+$\EE[f(X_L)^2\mid \text{first half},X_0]\le 2\mu f^2$.
+The second use of mixing matters for unbounded test functions.
+
+Set $F=f(X_L)$ and $F_0=\EE[F\mid\omega]$. The conditional
+variance vanishes off $B_0$ because on success $X_L$ is fixed
+by $\omega$. Hence
+\begin{equation}\label{forget}
+       \|F-F_0\|_2^2\le\EE[F^2\one_{B_0}]
+                       \le 2N(2+N)^{-10}\mu f^2 .
+\end{equation}
+All norms of random variables henceforth include the initial law
+and the updates.
+
+\subsection{How many blocks of randomness are relevant?}
+
+Partition the cube into tiles of side $\lceil L\rceil$ clipped
+at the edges, and group $\omega$ by its independent lists
+$\omega_B$ on those tiles. Orthogonally decompose
+$F_0=\sum_A F_A$ by subsets $A$ of tile labels. For each $A$
+apply the averaging operator in every variable outside $A$
+and identity minus averaging in every variable in $A$.
+Independence gives the identity
+\begin{equation}\label{count}
+        \sum_A |A|\|F_A\|_2^2
+              =\frac12\sum_B\EE(F_0(\omega)-F_0(\omega^{(B)}))^2 ,
+\end{equation}
+where $\omega^{(B)}$ replaces a tile list independently.
+The same differences of $F$ with the same $X_0$ bound the
+right side from above by Jensen.
+
+For a fixed tile keep all marks in it and also all outside marks
+reachable from that tile by time-increasing chains of neighboring
+or equal sites. Start the chains at any neighboring site at any
+time. Membership of the outside marks can be determined from
+the outside clocks alone. The retained marks can be placed
+\emph{last}, since an earlier retained and a later unretained
+mark act at distinct nonneighbors. Thus for both paths the
+preceding word is identical, and its output has law $\mu$
+conditionally on the clock times. The uniforms of all retained
+marks are fresh at this point on each path. Their two lists may
+be correlated with one another.
+
+For either retained word, if $x$ is the configuration just
+before it and $y$ the configuration at the end,
+\[
+       \EE[(f(y)-f(x))^2\mid\text{clocks}]
+                   \le4\sum_i m_i E_i(f),
+\]
+where $m_i$ counts the retained marks at $i$ and
+$E_i(f)=\mu\Var(f\mid X_{\ne i})$.
+Indeed the left side is twice the overlap deficit for the
+word started at stationarity, bounded by the telescoping
+argument of [D, Lemma 2]. Compare the two paths through
+the common $f(x)$. The sum over $B$ of the expected counts at
+each site is at most $C L$, by the same Poisson path bound
+as [D, Section 4], now in forward time. Explicitly, a reach
+of $s\ge C_0 L$ has probability at most
+$C|B|\sum_{k\ge s/R}((1+\Delta)L)^k/k!\le C'e^{-cs}$.
+Cauchy--Schwarz with the second moment of a site's clock count
+and the tile count give the assertion. We obtain
+\begin{equation}\label{Wcost}
+                  \sum_A |A|\|F_A\|_2^2\le C L E_\mu(f).
+\end{equation}
+
+\subsection{Returning to the final spins}
+
+Take the event $G$ that every chain of marks at equal or
+neighboring sites with strictly ordered times has at most
+$C_0 L$ occurrences. For $C_0$ large, a union bound over
+starting sites as in the preceding paragraph gives
+$\Pr(G^c)\le (2+N)^{-9}$.
+This event is determined by the clocks alone. The final
+configuration $X_L$ is independent of those clocks, since
+every fixed word preserves $\mu$.
+
+For any $A$,
+$\EE[\one_G F_A\mid X_L=y]$ depends only on the coordinates of
+$y$ within distance $C_2 L$ of its tiles. To see this, condition on
+the clocks and run the reversed heat baths from $y$.
+At each reversed step the old value is sampled by the same
+conditional law. Given the pair of values and the neighbors,
+sample the original uniform number conditionally on producing
+the forward output. This is uniform on the corresponding
+subinterval of $[0,1]$, independently at the marks given
+the spin trajectory. Thus the joint conditional law of all
+the uniforms needed for $F_A$ is determined by the reverse
+chains from those marks and their neighbors. On $G$ they
+stay in the claimed neighborhood. Averaging over clocks
+preserves this property by independence from $X_L$.
+There are at most $C_3 L^d|A|$ sites in the neighborhood.
+Any function of these binary spins has degree at most that
+number.
+
+Let $m=\lceil C_3 L^d\rceil$. For an integer $k\ge0$,
+use $\EE[\one_G\sum_{|A|\le k}F_A\mid X_L]$ as a
+degree-$mk$ approximation. Its squared error is at most
+\[
+   C\left((2+N)^{-8}\mu f^2+\sum_{|A|>k}\|F_A\|_2^2\right)
+\]
+by contraction of conditional expectation, orthogonality,
+\eqref{forget} and independence of $G$ from $X_L$ when
+bounding $\EE[\one_{G^c}F^2]$. Sum this bound using
+$k=\lfloor s/m\rfloor$ for $s=0,\ldots,N-1$. By \eqref{Wcost},
+\[
+          W_\mu(f)\le C L^{d+1} E_\mu(f)
+                           +C N(2+N)^{-8}\mu f^2 .
+\]
+Subtract the mean of $f$ and use $\Var_\mu f\le E_\mu(f)/(2\beta)$
+to absorb the error, proving Theorem~\ref{converse}.
+\hfill$\square$
+
+\paragraph{Scope.}
+The return from the update records to a low-degree observable
+used attractiveness to eliminate the initial configuration in
+\eqref{forget}. The low-degree and entropy estimates of the first
+section have no monotonicity or geometric assumption. This note
+does not prove the high-degree inequality from a gap.
+
+\paragraph{Related work and inputs.}
+The spectral strategy and the low-weight and high-weight
+distinction are from Hongrui Chen and Zhiyan Ding,
+\href{https://arxiv.org/abs/2610.05848}{\emph{Spectral Analysis
+Beyond the Spectral Gap: Rapid Mixing of Quantum Gibbs Samplers
+in One Dimension}}, especially Lemmas 5 and 6.
+[R] is \path{rare-tests.tex} and [O] is \path{order-mixing.tex}.
+[Q] denotes \path{quadratic-test.tex}, [T] is \path{tuning.tex}
+and [D] is \path{diagonal-mixing.tex} in this notebook.
+This is an analytical research draft.
+\end{document}

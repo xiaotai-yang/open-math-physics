@@ -1,0 +1,563 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={A large kernel test with bounded work per site}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Bounded work per site}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\qp}{\mathcal{S}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ker}{\operatorname{ker}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}A large kernel test\\[4pt]with bounded work per site\par}
+\medskip
+\noindent
+We refine the time and space overheads in the finite
+test of~\cite{AT}. The length of the square in this note
+is very large, even compared with the cost of compiling
+one arbitrary matrix of the initial library. Its use is
+to reduce the \emph{coefficient} of the accuracy
+logarithm. A separate term covers smaller sizes.
+All matrix elements below are exact except for the
+explicit truncation of the failure polynomial.
+
+\section{Parameters and assertion}
+
+Use $x\ge2$ for the physical base length of~\cite{SI}
+and set $\log Y\asymp x^8$. It is immaterial to round
+$Y$ to a nearby dyadic level. Work in a square of side
+$C Y$, with fixed spin dimension, on a fixed sublist.
+Use $P$ for a product of letter tests. The subspace
+is $H^{-1}T^{-1}\Ran P$ as in~\cite{AT}. We allow
+an initial unitary frame of boundedly many layers
+of diameter at most $C x$ and arbitrary gates on
+at most $C x^2$ spins. Write $\Delta\ge1$ for the
+physical temperature parameter, with
+$\Delta\le C\log x$. Put
+\[
+            S=\exp((1+\log x)^{O(1)})=Y^{o(1)} .
+\]
+Here $S$ may grow by fixed powers at subsequent
+steps. In contrast, the overheads in the conclusion
+are only $\poly(\Delta)$. We use the following
+bounds.
+\begin{enumerate}
+\item The low product $T$ has layers, radii,
+densities, initial block descriptions and
+initial work bounded by fixed polynomials
+in $x$. Each deviation has scale at most
+$e^{-c x}$, and each arbitrary library
+unitary acts on at most $C x^2$ spins.
+The polynomial powers are fixed before
+choosing the larger boxes in Section 2.
+\item The high product $H$ has the properties
+of~\cite{AT}, Section 1, at length $Y$.
+Its factors have lengths $t\ge C_0\log Y$
+and at most $Y$. We require the single
+whole high product block, of scale
+$1+Y^{-200}$ after padding, in time
+$\poly(\Delta)Y$ with work $\poly(\Delta)Y^2$.
+We verify this accounting for the thermal
+application in Section 4 below.
+\item For the sparse expansion of~\cite{AT},
+Section 3, through degree $Y$, the discrete
+instructions use $S Y$ records of $S$ bits
+and $S$ rounds of the operations in~\cite{SC},
+Section 2. These estimates include the
+interleaved intervals of letter tests in
+their \emph{compressed} form. A table using
+up to $S Y^2$ entries can be used in the
+final execution. Its answers are numerical
+scalars, symbols or $S$-length local
+instruction lists. Indices needed during
+the preceding discrete calculations come
+from the $S Y$ records or are computed
+there directly. A zero test of validity
+can be deferred to the final table access.
+The letter tests are in a fixed wire order,
+or boundedly many such orders. Private
+work in a selected instruction can be
+provided inside its piece.
+\end{enumerate}
+
+\begin{theorem}\label{thm:time}
+For a bounded number of data spins per site
+there is a scale-one contraction fixing the
+subspace projection $\Pi$ on both sides,
+with complementary norm at most $e^{-c'Y}$,
+in nearest-neighbor depth $\poly(\Delta)Y$
+with $\poly(\Delta)Y^2$ work in the square
+with $\poly(\Delta)$ tracks per site. The
+rate $c'>0$ can be chosen independently of
+$x,\Delta,Y$. The same bounds apply to
+a bounded list of coherently enabled tests.
+\end{theorem}
+
+There are two separate space issues. The
+triangular changes in~\cite{LT} introduce
+registers which are data in the next stage.
+There may also be a large library associated
+with each original site. Storing every
+classical entry as work, or supplying a
+separate long program per physical spin,
+would not give this theorem.
+
+\section{Sharing the live registers}
+
+Use the construction of~\cite{LT}, Theorem 1,
+with $N=O(1+\log Y)$ the dyadic degree cutoff.
+We now specify a space-efficient evaluation
+of its coefficients. In particular we never
+make every intermediate coefficient label a
+simultaneously retained record.
+
+\subsection{One Fourier register}
+
+Let $A(z)$ be a product or a sum of finite
+polynomials as in that construction, possibly
+including truncated inverses of factors. Use
+the radius $\rho$ and the positive scale
+majorant $M$ of the expression. Suppose we
+can implement $A(\rho e^{\ii t})/M$ as a block
+at every $t$ in a prescribed list. If $D$
+is an integer exceeding the degree, then
+\begin{equation}\label{eq:fft}
+    \frac{\rho^d}{M}[z^d]A(z)
+       =\frac1D\sum_{j=0}^{D-1}
+                 e^{-2\pi\ii jd/D} A(\rho e^{2\pi\ii j/D})/M .
+\end{equation}
+Take a power of two for $D$. Prepare and
+erase the uniform index in a matrix element.
+This uses $O(\log D)$ bits and the work
+of one evaluation. One can enumerate all
+values of the index with controls, with a
+linear factor $D$ in the number of calls
+but no data-sized work per value.
+
+For a product evaluate one factor at a time.
+The zero-work matrix element of a product
+uses the maximum of the working registers
+and a reversible failure counter with
+logarithmic length in the number of factors.
+When the counter is zero apply the next
+unitary block, incrementing the counter on
+nonblank work. Once positive it cannot
+return to zero in the selected sequence
+if the modulus is larger than its length.
+Inverse polynomials through degree $N-1$
+can use the finite sum of the first $N$
+powers of a negative deviation, with their
+geometric majorant as in~\cite{LT}. The
+powers can have higher degrees internally.
+At low order the formula~\eqref{eq:fft}
+on the entire expression selects exactly
+the desired inverse coefficient. All factors
+have degree at most $N$ before this finite
+inverse construction.
+
+One may use the same procedure for the
+last tail of~\cite{LT}, Section 6, without
+an exponentially large subtraction.
+Let $A_1(z)$ be the inverse product with
+powers cut at $N-1$ separately in each
+factor, and $A_2(z)$ the original product.
+Use independent Fourier indices for the
+two degrees $d_1,d_2$ in $A_1 Q_i A_2$.
+Retain $d_1<N$ and $d_1+d_2\ge N$ in a
+sum over those degrees. By~\eqref{eq:fft}
+at radius two the cost of the selected
+coefficient is at most $C2^{-d_1-d_2}$.
+The sum is at most $C(N+1)2^{-N}$.
+Choose $N$ for this slightly larger bound
+to be at most $Y^{-200}$. This modification
+only increases the constant in $N=O(\log Y)$.
+No high-order inverse of a physical matrix
+is requested as a new library unitary.
+
+\subsection{Boxes larger than the work of one evaluation}
+
+Begin the grouping of insertions in~\cite{LT},
+Section 3, at side $B=x^a$ with $a$ a sufficiently
+large fixed constant. At stage $j$ use side
+comparable to $C_1^j B$ so it contains the
+previous full conjugation radius. Take the
+first side larger than the initial low cone.
+Each color still uses disjoint enlarged boxes.
+There are $O(\log x)$ stages. Each region
+and each coefficient calculation uses
+$\poly(B,x)$ polynomial factors, since the
+number per box added in a stage is $O(N)$
+and the initial site count is polynomial.
+The total degree in~\eqref{eq:fft} including
+the power sums is therefore $\poly(B,x)$.
+The upper bound $M_0$ called $M$ in~\cite{LT},
+Section 5, can be increased to a fixed
+polynomial in $B,x$. The required initial
+smallness is an inverse fixed power of this
+number, covered by $e^{-c x}$. The coefficient
+costs for the stage operations are unchanged
+by~\eqref{eq:fft}. In particular there is
+no factor $D$ in the block scale.
+
+For clarity we give the register recurrence.
+A sum of $\poly(B,x)$ known blocks uses
+$O(\log(Bx))$ index bits by a tree of
+conditional rotations, with the gates for
+its individual entries enumerated. Its
+controlled block calls reuse the maximum
+work at the preceding step. A conditioned
+letter test or reflection about a specified
+word of any length up to $\poly(B,x)$
+can be performed with $O(\log(Bx))$
+additional bits and polynomial circuit size.
+For instance use the controlled-special-unitary
+commutator recursion and the scalar recursion
+in~\cite{F}, Lemma 2, with no clean
+auxiliary bit required for the word phase.
+A product projection can use the controlled
+phase and a single selection bit. The one-site
+rotations and transpositions in these
+recursions count as elementary instructions.
+No linear supply of clean wires in the
+length of the tested data is necessary.
+
+In forming the next live block for the rotations
+of~\cite{LT}, Eq.~(8), the earlier live bits
+are \emph{data} at their old sites. A call
+to a previously formed rotation on these
+bits uses that rotation as a unitary on
+its full space. It does not allocate a
+second copy of them. Other calls to blocks
+for scalar coefficients, powers, and
+derivatives use the Fourier and counter
+procedure. There is a bounded number of
+nesting steps at a given order doubling,
+and a common enable bit for a nested call
+can be computed by a reversible conjunction.
+Thus if $b_j$ bounds additional live work
+for a new box at stage $j$ and the work
+needed for any one old coefficient call,
+one may take
+\begin{equation}\label{eq:space}
+    b_{j+1}\le C_2 b_j+
+             C_2\big(1+\log(Bx)\big)^{C_2},
+             \qquad b_0\le x^{C_3}.
+\end{equation}
+A constant number of work pools suffices
+also for a sum of products involving an
+inverse and its prefix. In particular a
+factor count enters only through a counter
+or an address in~\eqref{eq:space}. The
+constants $C_2,C_3$ are independent of
+$a$, since the dependence on $B$ has been
+displayed. A control on a whole previous
+unitary can be made by controlling its
+successive elementary gates, leaving
+the enable bit unchanged. The number
+of elementary symbols or library calls
+can increase by $\poly(B,x)$ at each
+doubling, hence stays within $S$.
+
+With $O(\log x)$ stages the bound on
+$b_j$ is a fixed polynomial in $x$ times
+a fixed polynomial in $\log(Bx)$. Choose
+$a$ larger than the resulting powers.
+Place all this live work of a stage in its
+assigned box, using disjoint positions
+for successive stages. More explicitly
+each first box can reserve one set of
+$b_j$ positions for each stage, since
+the sum fits inside $B^2$. Each larger
+box can select a contained first box for
+its positions, with a fixed rounding
+margin. Different boxes of one stage
+use different first boxes. Positions
+refer to an extra fixed number of tracks.
+Temporary work for the subsequent row
+products can also be shared. Group the
+rows by boxes larger than their polynomial
+radius and the space for one call, color
+fixed enlargements, and serialize all
+rows within one box using a failure
+counter. Choose the row order by this
+grouping. There are only $S$ symbols per
+box and a fixed number of colors. After
+the full list of these local calculations
+has been expanded, insert routing inside
+the polynomial boxes. The exact elementary
+cost of one library call and its controls
+is at most $\exp(C x^2)\poly(x)$ in time
+and polynomial in $x$ in work. Thus the
+one-pass calculations take $Y^{o(1)}$
+depth in total, with a bounded number
+of tracks per site. The low-order rows
+still have scale at most $Y^{-200}$ for
+their differences from the product tests.
+
+\section{Sparse selections with bounded work per site}
+
+We confine the growing overhead in~\cite{SC}
+to smaller squares. In this section $Y^{o(1)}$
+overheads can all be bounded by a fixed power
+of $S$ times $\exp(C x^2)$. In particular a
+fixed positive power saving in $Y$ is enough
+for every such loss.
+
+\subsection{Central calculation and distribution}
+
+Use a central square of side $\lceil Y^{9/10}\rceil$.
+The $SY$ sparse program records and their
+processing rounds fit there in depth
+$Y^{9/10+o(1)}$ using the reversible sorts,
+prefix operations and permutations of~\cite{SC},
+Section 2. This includes the history and the
+classical records of all possible small pieces
+in its wire-cut argument. For interval tests
+at wires with uses, the binary tree queries
+in~\cite{SC}, Section 6, require only $SY$
+records with an increase in the power in $S$.
+We treat untouched wires separately.
+
+Partition the whole square into regions
+of side comparable to $R=\lceil Y^{3/4}\rceil$.
+There are $O(Y^{1/2})$ of them. One can send
+the \emph{entire sparse program} to every
+region at depth $O(Y)$ on the original
+square. Indeed all copies occupy at most
+$Y^{3/2+o(1)}$ bits. Make the copies of basis
+information by binary doubling at the center,
+using fixed permutations in that smaller
+square, in depth $Y^{9/10+o(1)}$. Deliver
+all the separate bits in one fixed permutation
+of the whole layout by the row and column
+matching argument of~\cite{SC}. Each region
+can likewise return a separate $Y^{1+o(1)}$-bit
+answer array by one fixed permutation.
+A bounded number of such exchanges, including
+their reversals, is allowed. A growing number
+of full-square exchanges would not give the
+asserted coefficient. No quantum input needs
+to be copied.
+
+Inside a region one can use long records
+without storing one for every site at the
+same time. Partition all fixed entries into
+$Y^{o(1)}$ batches so that one batch, including
+all work and reversible history, fits in
+$O(R^2)$ positions. For example if $S_1=Y^{o(1)}$
+is a bound for the wires per record use at
+most $\lfloor R^2/(100S_1)\rfloor$ entries per
+batch. All sparse request and answer arrays
+still fit since $Y^{1+o(1)}\ll R^2$. Use
+fixed routing to pack the current batch,
+compute its answers, copy the requested
+basis bits and undo the temporary computation.
+Each pass costs $Y^{3/4+o(1)}$ depth, so
+$Y^{o(1)}$ passes in these regions are allowed.
+
+\subsection{Library data}
+
+The first broadcast may contain the sites,
+cone types and orientations before expansion
+of the assigned local lists. Each regional
+table has at most $R^2 Y^{o(1)}$ entries by
+a fixed division, with the region determined
+by the address. Repeated reads use sorted
+addresses and a prefix copy, exactly as
+in~\cite{SC}. Return the answers indexed
+by region and request. Collect them by
+sorting at the center. A row instruction
+or a restriction of the earlier frame around
+a selected local symbol uses a preexpanded
+list with length and radius bounded by a
+fixed power of $S$. Its wire incidences
+and the needed cuts can be computed at
+the center after receiving the lists.
+One further exchange suffices for the
+numbered unitary entries called by these
+lists. The nested constructions of Section 2
+are already expanded to symbols with their
+addresses. A separate exchange at every
+level of nesting is unnecessary.
+
+Use the numerical digit strings and the
+exact Weyl correction of~\cite{SC}, Sections
+4--5. The number of digits and possible
+residual coefficients per symbol is bounded
+by $K=\exp(Cx^2)S^{C'}=Y^{o(1)}$.
+Produce digits and apply counted scalar
+powers at their assigned regions. For a
+batch, scalar return bits can be aggregated
+by a reversible OR into one protected bit.
+Those work sites are reusable since requiring
+the protected bit to return zero imposes
+every earlier blank selection. Alternatively
+count failures on each reused temporary
+record, including the logarithmic counter
+in its batch space. The same rule covers
+tables of up to $S Y^2$ scalars, including
+the two-index moment tables.
+Return the digit answers to the center
+by separate addressed bits. Even all regions
+together contribute at most $Y^{3/2+o(1)}$
+slots. Execution of the independent pieces,
+including private work as in~\cite{SC},
+Corollary 2, occupies $Y^{1+o(1)}$ sites
+at the center. Each piece has time cost
+$Y^{o(1)}$ by the polynomial bounds in $S,K$.
+The norm scaling of the exact numerical
+correction and of the Bell contractions
+is the same as in that paper.
+
+\subsection{Data routing}
+
+After the wire incidences have been broadcast,
+each region determines which data must be
+moved to the center. Each used wire has one
+first and one last use. Supply an array of
+$Y^{1+o(1)}$ slots per region indexed by
+requests. Within a batch of source positions,
+route the requested quantum data to their
+assigned slots by a permutation controlled
+by the addresses. Sort by destination and
+request type, move the payload, and return
+the classical routing controls by reversal.
+Slots for different source wires are disjoint
+throughout this procedure. A fixed permutation
+takes the arrays to the central square,
+where a smaller address-controlled permutation
+gathers the active slots for their first
+uses. Return last outputs by the reverse
+routing to the original data positions.
+All exchange controls are calculated from
+the program, including for superposed
+addresses. All fixed permutations of the
+whole layout move individual wires with
+bounded multiplicity.
+
+The interval records for untouched wires can
+be sent with the broadcast to every region.
+There compute the interval membership of
+each batch of wires locally. A surviving
+letter projection needs just one additional
+selection bit on that wire, since repeated
+occurrences have been combined. For touched
+wires the interval tests in the central
+calculation already include every relevant
+gap. This proves the selection estimate
+of~\cite{SC}, Theorem 1 and Corollary 2,
+here with time $O(Y)$ and space $O(Y^2)$.
+The scale allowance $e^{\eta d}$ on one
+degree $d$ is unchanged.
+
+\section{Whole high passes and the failure test}
+
+For the thermal application use inverse
+levels $t\ge C_0\log Y$ through $Y$ in
+\cite{U}. The direct block at $t$ takes
+$\poly(\Delta)t$ depth and $\poly(\Delta)t^2$
+work by~\cite{L}, Sections 2--3. A bounded number
+of colors per dyadic length gives total depth
+$\poly(\Delta)Y$ for one high product.
+Work can be reused between layers. For each
+gate of a color, gather one protected bit
+for failure of its work return by a local
+tree. Over all levels these bits fit on
+$O(Y^2)$ slots by the local count per
+$t$-square and geometric summation.
+For example, in each dyadic tile use a
+designated row of dyadic valuation corresponding
+to its scale, with padding and a bounded
+coloring for nearby requests. Transferring
+to this slot costs $O(t)$ depth locally.
+A final zero test on the protected bits
+imposes the whole product even if scratch
+registers are reused on rejected branches.
+Thus no factor $\log Y$ is needed in the
+work density. The two strong frame passes
+take $Y^{o(1)}$ elementary depth.
+
+\clearpage
+\begin{proof}[Proof of Theorem~\ref{thm:time}]
+Use Sections 2 and 4 for the individual
+whole passes of~\cite{AT}, Section 2.
+The first positive contraction there is
+$S_0=\one-F^\dagg F$ where $F$ selects
+a successful high return and failed low
+test. The small series in $S_0-S_0^2$
+uses the sparse word description
+of~\cite{AT}, Section 3. Only one such
+series is required between two factors
+annihilating the target. Section 3 here
+implements that selection at its indicated
+scale. Every $Y^{o(1)}$ loss that exceeds
+a polynomial in $\Delta$ occurs only in
+a smaller calculation with fixed power
+slack. Every full mesh operation takes
+at most $\poly(\Delta)Y$ time, with
+$\poly(\Delta)$ tracks. The algebraic
+contraction, exact acceptance and error
+are unchanged. Conjugate out the live
+basis changes, selecting the initial
+blank words. A bounded list of sublist
+choices can be enabled by sending their
+controls through mesh trees within
+the same time bound.
+\end{proof}
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{AT} Companion manuscript, \emph{An exact kernel
+test with exponential rejection} (2026).
+\bibitem{SI} Companion manuscript, \emph{Iterating the
+physical circuit at increasing lengths} (2026).
+\bibitem{SC} Companion manuscript, \emph{Parallel evaluation
+of sparse ordered circuits} (2026).
+\bibitem{LT} Companion manuscript, \emph{Local triangular
+reduction of a weak circuit} (2026).
+\bibitem{F} Companion manuscript, \emph{Exact ensemble
+repair on the original spins} (2026).
+\bibitem{U} Project manuscript, \emph{Logarithmic elementary
+depth for two-dimensional Gibbs states} (19 December 2026).
+\bibitem{L} Companion manuscript, \emph{Temperature accounting
+for the logarithmic-depth argument} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,119 @@
+\section{Moving a weak perturbation through a product}\label{sec:balance}
+
+Here we prove a positive decomposition that avoids paying the
+condition number of a tensor product. The input perturbation can
+couple all the factors. The cost of the construction depends on
+the logarithm of their joint condition number. Write
+$\operatorname{Re}U=(U+U^\dagger)/2$.
+
+\begin{lemma}[Balanced perturbation]\label{lem:balance}
+Take $V$ invertible on a polynomial number of spins in $E$,
+a product on disjoint sets of at most $C\log E$ spins each.
+Let $W=VV^\dagger$, $K=\log W$, with a scalar subtracted from $K$
+if desired, and assume $\|K\|\le\poly(E)$. Let $U$ be a specified
+unitary with polynomial-size elementary approximations to
+$e^{-E^d}$ for any fixed $d>0$. For $0\le\eta$ with
+$\eta H_*^2\le1/2$, where $H_*=C_1\log(2+\|K\|)$ for a numerical
+constant $C_1$, consider
+\[
+                     V(\one+\eta\operatorname{Re}U)V^\dagger .
+\]
+At any fixed $d$ this is within relative positive order
+$1\pm e^{-E^d}$ of a positive mixture of matrices
+\[
+             (\one+tD)W(\one+tD)^\dagger,
+                 \qquad 0\le t\le\eta,\qquad \|D\|\le1 .
+\]
+Each $D$ has a linear combination of $\poly(E)$ elementary
+unitary circuits of polynomial size to error $e^{-E^{d'}}$ for any
+fixed $d'>0$, with total absolute coefficient sum at most one.
+All bounds are uniform in the labels of the mixture.
+\end{lemma}
+\begin{proof}
+Write $V=\sqrt W\,Y$. Initially take $X=\operatorname{Re}(Y U Y^\dagger)$.
+At a general step $X$ is the Hermitian part of a unitary.
+Define
+\[
+ D=\operatorname{sech}(\operatorname{ad}_K/2)X,\qquad
+ P=W^{-1/2}D W^{1/2}
+      =(\one-\tanh(\operatorname{ad}_K/2))X ,
+\]
+where $\one$ in the last multiplier denotes the identity map.
+The identities follow entrywise in the eigenbasis of $W$.
+Using $P+P^\dagger=2X$ gives the exact identity
+\begin{equation}\label{eq:balanced}
+       \one+tX=
+        \tfrac12(\one+tP)(\one+tP)^\dagger
+          +\tfrac12(\one-t^2 P P^\dagger).
+\end{equation}
+After congruence by $\sqrt W$, the first term gives the desired
+form, including its factor $1/2$. For $D$ use
+\[
+                D=\int_{\mathbb R}\operatorname{sech}(\pi v)
+                        e^{ivK} X e^{-ivK}\,dv .
+\]
+The weight is positive of mass one. Truncate at a polynomial time
+and match polynomially many moments as in Lemma~\ref{lem:real}.
+The $K$ unitaries are products on the original small factors and
+have exact polynomial synthesis even at arbitrary real times.
+
+To treat the second term, the multiplier $f(x)=1-\tanh(x/2)$
+has a Fourier representation of absolute mass at most $H_*$
+on $|x|\le 2\|K\|$. Indeed take $A=2+2\|K\|$ and extend from
+$[-A,A]$ by reflection at $A$ and periodicity with period $4A$.
+The total variation of the function and that of its derivative
+on a period are bounded numerically, including the derivative
+jumps. Integration by parts gives coefficient bounds
+$C\min(1/|j|,A/j^2)$ for $j\ne0$, and the constant coefficient
+is bounded. This proves the claim by absolute convergence.
+Consequently $P$ is a countable sum of unitaries with absolute
+weights summing to at most $H_*$. Each summand uses at most one
+instance of the preceding unitary or its inverse, conjugated by
+two $K$ unitaries. Phases can be included in the unitaries.
+
+Thus $-PP^\dagger/H_*^2$ is a convex combination of Hermitian
+parts of unitary words using at most two instances of the
+preceding unitary. Take the Hermitian part of the product expansion
+and fill unused weight by a unitary with zero Hermitian part.
+The residual parenthesis in~\eqref{eq:balanced} is a mixture
+of new matrices $\one+t'X'$ with $t'=t^2 H_*^2$. In particular
+the residual is positive. Start with $t=\eta$ and repeat.
+After $k$ steps $t H_*^2\le 2^{-2^k}$. For $k=O_d(\log E)$
+replace any remaining parenthesis by identity with relative
+error at most $e^{-E^d}$. This comparison is preserved by positive
+sums and congruences. Each final unitary word has polynomial
+length, since the length at most doubles plus a fixed number
+of product unitaries at each step. The factors of $Y$ are also
+available by exact synthesis on $O(\log E)$ spins. The Fourier
+series was used for classical choices of individual words. No
+circuit has to enumerate that series. This proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{cor:balance}
+Suppose a further congruence by $C=\bigotimes_j C_j$ is applied
+to the result of Lemma~\ref{lem:balance}, with disjoint supports
+of size $O(\log E)$, and only $s$ factors meeting the support of
+$D$. Assume $\|C_j\|\,\|C_j^{-1}\|\le K_*$ and
+$\eta K_*^s\le1/4$. Then each output is of the form
+\[
+          A C W C^\dagger A^\dagger,\qquad
+          A=\one+t C D C^{-1}.
+\]
+The new $A$ is within $1/4$ of identity and has polynomial-length
+unitary approximations as a linear combination at total absolute
+weight bounded by a constant, to every stated precision.
+\end{corollary}
+\begin{proof}
+Cancel all unused factors. A product of the remaining matrices
+divided by the product of their norms is a product unitary times
+the exponential of a sum of commuting negative semidefinite
+terms on the disjoint supports. The negative logarithms of the
+normalized positive factors have norms at most $\log K_*$.
+The damped integral of Lemma~\ref{lem:lchs} for the whole sum
+gives a polynomial list at constant total absolute weight,
+since the real-time unitaries are exact products of the local
+ones. The same holds for the inverse after its own scaling.
+Paying both normalizations costs at most $K_*^s$, absorbed by $t$.
+Multiply the three polynomial lists and add identity. Errors in the
+normalized lists can use any fixed larger precision exponent.
+\end{proof}

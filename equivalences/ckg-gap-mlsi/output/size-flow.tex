@@ -1,0 +1,520 @@
+\input{ckgdefs}
+\newcommand{\running}{Changing the size along a gapped path}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\lip}{\operatorname{Lip}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\Gmin}{g_{\min}}
+\newcommand{\amin}{\alpha_{\min}}
+\newcommand{\Astar}{A_*}
+\newcommand{\grad}{\nabla}
+\begin{document}
+\startnote{ALL FIXED DIMENSIONS \quad / \quad GENERAL NONCOMMUTING INTERACTIONS}
+{A size reduction along a gapped path\\ and equivalence of two entropy conjectures}
+{Suppose the original samples can be reached from zero
+interaction by uniformly gapped paths with bounded local
+velocities and accelerations. Within this class the
+universal implications to constant MLSI and to inverse
+polylogarithmic MLSI are equivalent. In fact, failure of the
+constant conclusion supplies gapped paths with endpoint
+entropy rates at most $C N^{-\eta}$ for some $\eta>0$.
+The key step turns a gap estimate on a path into a gap
+estimate for a spatially tapered copy on a smaller cube,
+with an additive loss that can be summed over sizes.
+The path can consist of temperature changes only.
+We assume no gap after cutting. A gap at the endpoint
+alone is a weaker hypothesis, to which this equivalence
+has not been extended.}
+
+\section{The quantified assertions}
+
+Use open qubit cubes in any fixed dimension $d$.
+Consider paths of dimensionless interactions
+$D(u)=\sum_X D_X(u)$, $0\le u\le1$, starting
+at zero term by term. Assume common finite range
+and a common bound on
+\[
+       \sup_i\sum_{X\ni i}
+              \max_{0\le u\le1}\sum_{j=0}^2
+                                  \|\partial_u^j D_X(u)\|.
+\]
+The paths are twice continuously differentiable.
+There is no restriction on commutators or on
+spatial inhomogeneity. Use the exact Gaussian CKG
+sampler with unit width for $D$, shifted Metropolis
+acceptance and the three onsite Paulis at unit rate.
+Write $g$ for its KMS gap and $\alpha$ for its ordinary
+relative entropy exponent. A gapped path here means
+$\Gmin=\min_u g(D(u))\ge g_0>0$.
+All properties are uniform over a family of such paths.
+Let $N$ denote volume, and $L$ the side of a cube.
+
+\begin{theorem}\label{dichotomy}
+Fix $d$. Consider the following universal assertions
+over families of gapped paths with the above bounds.
+\begin{enumerate}
+ \item At the endpoints $\alpha$ is bounded below by a
+ common positive constant.
+ \item At the endpoints $\alpha$ is bounded below by
+ $c/\log^p(2+N)$ for some fixed $c,p>0$.
+\end{enumerate}
+These assertions are equivalent. They are also equivalent
+when both quantifiers are restricted to the temperature
+paths $D(u)=uD$. One can replace ordinary MLSI by complete
+MLSI in the first assertion.
+
+More quantitatively, from a failure of the first assertion
+at gap bound $g_0$ one obtains a sequence of endpoint
+samples with paths of gap at least $g_0/2$, satisfying
+\begin{equation}\label{sol}
+                    \alpha\le C N^{-\eta}
+\end{equation}
+for a fixed $\eta>0$. The range and local bounds do not
+increase. In the temperature version the output paths
+are again temperature paths.
+\end{theorem}
+
+The families on the two sides of this last construction
+may differ. In particular this theorem does not conclude
+a constant rate for a particular family just from a
+relaxed rate at its endpoints. The equivalence uses
+the universal quantifier over the specified class, as
+well as all its path prefixes and smaller tapered samples.
+
+\paragraph{The comparison of gaps.}
+For each nonempty support $X$ choose an anchor
+$i(X)\in X$. Let $f$ take values in $[0,1]$ on the
+sample, and put
+\[
+      D_f(u)=\sum_X D_X(u f(i(X))),\qquad
+            \lip(f)=\max_{i\ne j}\frac{|f(i)-f(j)|}{\dist(i,j)} .
+\]
+Use the maximum metric. Write
+\[
+     \amin=\min_{0\le u\le1}\alpha(D(u)),\qquad
+             A_*=C(2+1/\amin)^p.
+\]
+An infimum may be used in place of the minimum.
+This quantity involves only the original path.
+
+\begin{theorem}\label{taper}
+For any fixed lower bound on $\Gmin$ there are
+$C,p,\delta>0$ depending only on that bound and the
+local data such that, if $\lip(f)\le1/R$ with $R$
+sufficiently large and $A_*R^{-\delta}\le1/4$, then
+\begin{equation}\label{gapcomp}
+          \min_{u\in[0,1]} g(D_f(u))
+                   \ge (1-A_*R^{-\delta})\,\Gmin .
+\end{equation}
+\end{theorem}
+
+This lets one choose $f=1$ on any inner region and
+$f=0$ outside its $R$-collar. The zero portion gives
+idle spins once the range margin has been included.
+The gap comparison has no multiplicative constant
+independent of $R$ lost at every change of size.
+Such a constant loss would invalidate the iteration
+in Section~\ref{application}.
+
+\section{A common product frame}
+
+For the instantaneous Hamiltonian write
+\[
+ \rho=e^{-D}/\tr e^{-D},\quad
+ \cM X=\rho^{1/4}X\rho^{1/4},\quad
+ \psi=\sqrt\rho,\quad
+ K=-\cM\LL\cM^{-1}=\sum_x K_x .
+\]
+Use the doubled-site convention of [Vd].
+Each $K_x$ is positive, kills $\psi$ and has uniform
+exponential tails. Denote by $\Omega$ the product of
+the onsite Bell vectors, by $p_i$ the projections
+onto their respective orthogonal complements, and
+write $\cN=\sum_i p_i$.
+
+We need a choice of the transport of $\psi$ using
+the same frequency filter on all paths. Here are
+details including how the transport depends on the
+local values of the path. Choose a common lower bound
+$\Delta>0$ on the gaps of the original paths, and
+use the construction even at parameters where the
+inhomogeneous gap has not yet been estimated.
+Let $h$ be a real even function with $\int h=1$,
+Fourier transform supported on $[-\Delta/3,\Delta/3]$
+and $|h(v)|\le C e^{-c\sqrt{|v|}}$.
+Use the smooth compact bump in the proof of the
+downward filter [C] in the frequency variable, with
+nonzero value at zero normalized to one. Put
+\[
+   k(t)=\operatorname{sgn}(t)\int_{|t|}^\infty h(v)\dd v,\qquad
+   S_x(u)=\ii\int_\RR k(t)e^{\ii tK(u)}
+                  \dot K_x(u)e^{-\ii tK(u)}\dd t,
+   \qquad S=\sum_x S_x .
+\]
+Only a real-time Hamiltonian evolution on doubled sites
+appears in these integrals. Solve
+$\partial_u W=S W$ starting at identity.
+The formula is the usual quasi-adiabatic spectral
+transport, here applied to the CKG parent.
+
+Since $k'=\delta_0-h$ as a distribution, in the
+positive-exponential Fourier convention
+$\int e^{\ii\omega t}k(t)\dd t=\ii/\omega$
+for $|\omega|\ge\Delta/2$.
+Consequently wherever the path has stayed gapped by
+$\Delta/2$ from the start,
+\[
+                         W(u)\Omega=\psi(u).
+\]
+Indeed $S^\dagger=-S$ and
+$S\psi=-K_{\psi^\perp}^{-1}(\one-P_\psi)\dot K\psi$
+by the formula and oddness. The latter is $\dot\psi$
+by differentiating $K\psi=0$, since the positive
+normalized square root has zero inner product with
+its derivative. Along a constant rescaling of
+the parameter by $b\in[0,1]$ this same prescription
+gives exactly $W(bu)$. This property is needed when
+freezing a spatial profile at one position.
+
+\subsection{Uniform locality estimates}\label{qa}
+
+We verify three facts. No lower gap bound is used for
+the construction in a subbox in these estimates.
+\begin{enumerate}
+ \item The parent components and their first parameter
+ derivatives are uniformly bounded and exponentially
+ localized. They can be approximated by evaluating the
+ same formulas on open balls of radius $l$ at error
+ $C e^{-c l}$.
+ \item Both directions of $W$ obey the stretched
+ exponential locality bound [Vd, equation labeled
+ \texttt{prep}], with exponent $\nu>0$ and uniform
+ constants.
+ \item Write $L_x(u)=W(u)^\dagger K_x(u)W(u)$. If one
+ recomputes $L_x$ from the very beginning in an open
+ ball $x[l]$, the error is at most $C e^{-c l^\nu}$.
+ For two paths on that ball with interactions and first
+ derivatives differing in incident norm by at most
+ $\delta_1$ throughout, the two recomputations differ by
+ at most $C(1+l)^C\delta_1$.
+\end{enumerate}
+
+For the first assertion use [E, Appendix I] for $K_x$
+and its open evaluations. In a ball of radius $l$ the
+norms of the Hamiltonian and both derivatives are at
+most $C(1+l)^d$. The first two derivatives of the
+Gaussian row representation of $K_x$ there have
+polynomial bounds in $1+l$. To see this use Duhamel
+on the real-time letters in the Fourier integral,
+differentiate at most twice, apply Plancherel to
+the frequency after removing acceptance, and use
+the reflected label first on the right side. Polynomial
+powers of the time are integrable with the Gaussian
+and $\sech(2\pi v)$ weights. The same argument for
+the difference of two finite-ball formulas bounds
+their value and first derivative differences by
+$C(1+l)^C\delta_1$. One can interpolate between
+the two paths for this estimate and take a mixed
+derivative by the same calculation.
+
+For successive radii the operator difference is
+$O(e^{-cl})$ uniformly on the parameter interval,
+with second derivative at most a fixed polynomial
+in $1+l$. A one-sided difference quotient with step
+$e^{-c l/2}$, directed into the interval, gives a
+first derivative difference $O(e^{-c'l})$.
+Summing these differences proves the first assertion,
+uniformly also for balls clipped at the sample boundary.
+This step avoids differentiating an asymptotic tail
+estimate without controlling its derivative.
+
+For the second and third assertions use real-time
+Lieb--Robinson propagation. We give the estimates needed
+to clarify the dependence on the cutoff. The integral
+defining $S_x$ can be restricted to $|t|\le c_1 l$
+at norm error $C e^{-c\sqrt l}$. On these times
+$\dot K_x$ can be restricted to $x[l/8]$ with
+exponential error, and the evolution can be
+replaced by that of the open ball of radius $l$
+at error $C e^{C |t|-c' l}$. Indeed, for centers
+in $x[l/2]$ use the first assertion and comparison
+to common open balls, and for farther centers
+sum the propagation bound against exponentially
+localized terms. Duhamel's formula integrates these
+errors. Choose $c_1$ sufficiently small. It follows
+that $S_x$ has open approximants of error
+$C e^{-c\sqrt l}$ and a decomposition by successive
+balls of the same decay type.
+
+An interaction with bounded weighted norm
+$\sup_i\sum_{Z\ni i}|Z|\|H_Z\|e^{\mu(\diam Z)^\nu}$
+propagates a test on a region $A$ with
+ordinary operator-norm tail at distance $l$ bounded
+by $C |A|e^{C|t|-c l^\nu}\|O\|$. One proof
+propagates the sum of the one-site variations,
+with weight $e^{c\dist(i,A)^\nu}$. The variation
+is identity minus tracial twirling at that site.
+In its commutator equation cancel the full
+commutator evolution. The rest is bounded by
+$C\sum_{Z\ni i}\|H_Z\|\sum_{j\in Z}\|\delta_j O\|$
+by averaging off $Z$. Ratios of weights cost
+$e^{c(\diam Z)^\nu}$ by subadditivity. Gronwall
+and twirling all sites past distance $l$ give
+the bound, with either time direction. The
+ball decompositions for $K$ and $S$ have these
+weighted incident norms for a smaller exponent
+constant. For $S$ use duration at most one.
+This proves the second assertion.
+The same Duhamel comparison of the near centers and
+the far terms proves the open approximation for $L_x$
+using the just-proved open estimates for $S_x$.
+In a finite ball the total $\|K-\widetilde K\|$ and
+$\|\dot K-\dot{\widetilde K}\|$ are bounded by
+$C(1+l)^C\delta_1$ as above. Comparing the real
+evolutions in the definition of $S_x$ costs at most
+$2|t|\|K-\widetilde K\|$ times the norm of its input.
+The first moment of $k$ is finite. Sum the polynomial
+number of centers in the ball and compare the two
+unitaries by Duhamel on $[0,1]$. This proves the
+third assertion. All exponential tails here allow
+a decrease of the positive decay constant to absorb
+fixed polynomial factors.
+
+\section{Proof of the tapered comparison}
+
+Run the transport for $D_f(u)$ as long as its gap
+has stayed at least $\Gmin/2$. On this interval set
+\[
+ L_x^f=W_f^\dagger K_x^f W_f,\qquad L^f=\sum_x L_x^f .
+\]
+All $L_x^f$ annihilate the same product vector $\Omega$.
+The same holds for $L_x^b$ from a spatially constant
+profile $b\in[0,1]$, now at all times.
+We omit $u$ in the notation. Use the decomposition
+of [Vd, equation labeled \texttt{ann}] into terms
+on $x[j]$ annihilating the vacuum there in both
+directions. We may take the supported approximants
+before telescoping to be the normalized tracial
+localizations of $L_x$, compressed by the projection
+onto at least one failure in $x[j]$. Tracial
+localization loses at most a factor two in the
+tail error. In particular the decomposition is linear
+in $L_x$ and has terms bounded by $C e^{-c j^\nu}$.
+The estimates are uniform also for the inhomogeneous
+profiles.
+
+Consider a grid of side $m=\lfloor R^{1/3}\rfloor$
+with uniform translate, as in [Vd, Lemma 2].
+In each clipped tile $B$ fix an anchor $i_B$
+and use the frozen profile $b_B=f(i_B)$.
+Let $\sigma$ be any doubled state and $\sigma^B$
+its reduction to that tile with vacuum appended
+elsewhere. Write $n=\tr\sigma\cN$. We claim
+\begin{equation}\label{freeze}
+     \EE\sum_B\tr\sigma^B L^{b_B}
+                \le\tr\sigma L^f+C R^{-\delta} n
+\end{equation}
+for some fixed $\delta>0$.
+
+In fact replacing every $L^{b_B}$ by $L^f$ gives
+the claim with cost $(C/m)n$ by the upper half of
+[Vd, Lemma 2]. To pay for the replacement, let
+$l=\lceil C_1\log(2+R)^{1/\nu}\rceil$. For centers
+$x$ within $l$ of $B$, use the third assertion of
+Section~\ref{qa} on $x[l]$ to obtain
+\[
+       \|L_x^f-L_x^{b_B}\|
+            \le C e^{-c l^\nu}
+                   +C(1+l)^C(m+2l+1)/R .
+\]
+The original paths agree up to the indicated Lipschitz
+variation on that ball, including the first derivatives,
+by the second derivative hypothesis. This use of
+locality compares both evolutions from the start,
+not two choices of basis made independently at the end.
+
+For levels $j\le l$ only such centers matter. Each
+component difference is bounded by twice the norm
+difference just displayed. The expectation in
+$\sigma^B$ costs that bound times
+$\sum_{i\in x[j]\cap B}\tr\sigma p_i$ since the
+terms kill the product vacuum. On summing over
+$x,j,B$ the multiplicity for each $i$ is
+$O((1+l)^{d+1})$, with no volume factor.
+For larger $j$ use the stretched tails of the
+individual components, giving
+$C e^{-c' l^\nu} n$. Choose $C_1$ large.
+The total error in \eqref{freeze} is at most
+$C R^{-\delta} n$, for instance with $\delta=1/4$
+at large $R$.
+
+On the other hand, [Vd, Theorem 1] on the original
+path gives
+\[
+        L^{b_B}\ge\kappa_* \cN,\qquad
+        \kappa_*=C^{-1}(2+1/\amin)^{-p}.
+\]
+The frozen operator is unitarily conjugate to the
+parent at $u b_B$, on the \emph{entire original cube}.
+Thus $L^{b_B}\ge\Gmin(\one-|\Omega\rangle\langle\Omega|)$.
+Using these lower bounds separately yields
+\begin{align}
+ \sum_B\tr\sigma^B L^{b_B}&\ge \kappa_* n,\nonumber\\
+ \sum_B\tr\sigma^B L^{b_B}&\ge \Gmin\sum_B\tr\sigma F_B
+         \ge \Gmin\big(1-\langle\Omega,\sigma\Omega\rangle\big).
+                                                        \label{two}
+\end{align}
+Here $F_B$ is the projection onto at least one
+failure in $B$, and the last inequality uses the
+commuting union bound.
+In \eqref{freeze} absorb the error using the first
+line of \eqref{two}, then apply the second. This gives
+\[
+      L^f\ge (1-C R^{-\delta}/\kappa_*)\,
+                  \Gmin(\one-|\Omega\rangle\langle\Omega|).
+\]
+The constants in $A_*$ can include $C/\kappa_*$.
+Initially the two paths have the same product Hamiltonian.
+By continuity the first crossing of $\Gmin/2$ cannot
+occur if $A_*R^{-\delta}\le1/4$. This proves
+Theorem~\ref{taper}.\hfill$\square$
+
+\section{Compressing a bad patch}\label{application}
+
+\begin{proof}[Proof of Theorem~\ref{dichotomy}]
+Use the universal quantifier also for the lower gap
+bound $g_0/2$, with the fixed local data. Suppose that
+the constant conclusion fails at $g_0$. By the
+one-radius theorem [E] there are fixed $a_0,\epsilon_0>0$
+and arbitrarily large integers $r$ with an endpoint
+sample on which a region $I$ of diameter at most
+$a_0 r$ has the following property. The original
+Gibbs state and a Gibbs state changed only off $I[r]$,
+possibly using a bath, differ by at least
+$\epsilon_0$ in trace norm on $I$. This follows
+also from failure of a uniform complete coefficient.
+Indeed any one sufficiently large commonly successful
+scale would have given uniform complete MLSI.
+
+Choose $p\ge1$ in the definition of $A_*$ for
+Theorem~\ref{taper} at the lower gap bound $g_0/2$.
+Fix $0<\eta_0<\min\{1,\delta/(2p)\}$.
+Throughout the argument any path on side $L$
+having
+\begin{equation}\label{enough}
+                    \amin\ge L^{-\eta_0}
+\end{equation}
+satisfies $A_*\le C L^{\delta/2}$ as $L\to\infty$.
+This follows by inserting \eqref{enough} into
+its formula. The estimate is uniform over all paths
+with the indicated local bounds.
+
+Starting at one of the bad endpoints keep the patch
+unchanged, including all terms meeting $I[r]$.
+For a path on a side $L$ satisfying \eqref{enough}
+and $L>C_2 r$, taper its endpoint to zero outside
+a smaller subcube as follows. Fix a range margin $R_0$
+at least twice the interaction range plus two.
+Use
+\[
+       f(i)=\left(1-\frac{\dist(i,I[r+R_0])}
+                                    {\lfloor L/16\rfloor}\right)_+ .
+\]
+With $C_2$ fixed large, the region where $f>0$,
+including an interaction range margin and $I[r+R_0]$,
+fits in a subcube of side $\lceil L/2\rceil$ in
+the current sample. Indeed each coordinate span is
+at most $(a_0+2)r+2R_0+L/8$ plus fixed range
+and rounding costs. Extend the containing intervals
+inside the current cube, retaining any originally
+clipped faces. Each nonzero term of $D_f$ is supported
+inside that subcube because $D_X(0)=0$.
+The terms near the patch are unchanged, as are its
+clipped neighborhoods through the required margin.
+
+Use Theorem~\ref{taper} with $R=\lfloor L/16\rfloor$.
+After removing the independent idle sites the smaller
+path, say $\widetilde D$, has
+\[
+              \Gmin(\widetilde D)
+                    \ge(1-C L^{-\delta/2})\Gmin(D).
+\]
+Removal of idle sites can only raise the gap since
+the sampler on the product is a tensor sum.
+The new path has the same bounds on terms and
+derivatives since the factor $f(i(X))$ or its square
+in front of the derivatives is at most one.
+This is why the initial local bounds were stated
+with the maximum inside the sum. A scaled temperature
+path remains a scaled temperature path.
+The original two Gibbs states are still two possible
+exterior changes of the smaller endpoint, using the
+discarded sites as a bath. Their marginal discrepancy
+is unchanged.
+
+If \eqref{enough} fails on any path encountered, take
+a parameter where the coefficient is strictly smaller
+than its right side, and take the path prefix up to
+that point, linearly reparametrized on $[0,1]$.
+We have obtained the required witness.
+Otherwise iterate until $L\le C_2 r$.
+The sum of $C L^{-\delta/2}$ over the geometric list
+of cuts is $O(r^{-\delta/2})$, so the entire construction
+uses paths of gap at least $g_0/2$ for large $r$.
+The sample side throughout tends to infinity since
+a change outside the patch must have a nonempty
+exterior in the initial sample, and the last cut
+starts above $C_2 r$.
+
+At the last size apply the comparison of [P, Theorem 2]
+with exact agreement through the patch, independently
+to the two exterior states. Its endpoint coefficient
+must be at most $C\log(2+r)/r$. For clarity, evolving
+for time a small fixed multiple of $r$ in this sample
+preserves the two initial marginals on $I$ up to
+exponentially small errors by real-time locality and
+stationarity in the respective larger systems.
+If the entropy coefficient exceeded the indicated
+bound then both evolved states would be close to the
+same endpoint Gibbs state, since the initial marginal
+divergences are at most $C L^d$. This contradicts the
+fixed discrepancy. Thus \eqref{enough} fails also
+in this last alternative for large $r$.
+Converting side to volume gives \eqref{sol}
+with $\eta=\eta_0/d$. This proves the quantitative
+assertion and hence the equivalence. Uniform complete
+and ordinary assertions agree here by [E].
+\end{proof}
+
+\section{Limits of the argument}
+
+The hypothesis is on an entire path with the original
+boundary conditions. It is satisfied, for example, if
+the gap is uniform throughout a temperature interval
+from infinite temperature to the endpoint. We have
+not deduced such an interval from a gap given at only
+one positive temperature. Nor have we obtained an
+unconditional entropy lower bound on gapped paths.
+The conclusion distinguishes the logical issue of
+whether the two universal targets differ from the
+question of proving either target.
+
+\paragraph{Inputs.}
+[Vd], [C] and [P] are \path{vacuum-density.tex},
+\path{cooling.tex} and \path{patches.tex} in this notebook.
+[E] is the repository's proof edition
+\path{gibbs-two-tables-proofs.tex}, in particular
+the earlier one-radius theorem. For background on
+quasi-adiabatic spectral transport see
+\href{https://arxiv.org/abs/1102.0842}{Bachmann, Michalakis,
+Nachtergaele and Sims}. The estimates here concern the
+particular CKG parent and are analytical drafts.
+\end{document}

@@ -1,0 +1,330 @@
+\input{ckgdefs}
+\newcommand{\running}{Two gapped references and joint equilibrium tests}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\tv}{\mathsf t}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Prb}{\mathbf P}
+\newcommand{\out}{\mathrm{out}}
+\begin{document}
+\startnote{A COMPARISON USING TWO GAPS \quad / \quad EQUILIBRIUM}
+{Exponential amplification from overlapping marginals}
+{If two gapped samples agree through a buffer, a discrepancy
+in a local test must either be exponentially small or make the
+two states nearly perfectly distinguishable on the enlarged set.
+For a single equilibrium state we apply this to two copies,
+swapping one side in one of the Hamiltonians. This compares
+joint trace distance with a product of marginals. In three
+dimensions it upgrades the earlier qualitative or stretched
+exponential joint estimates to exponential decay in the
+commuting and weakly noncommuting class. There is no inference
+of a gap for an arbitrary exterior change.}
+
+\section{Two references}
+
+Write $\tv(\omega,\eta)=\|\omega-\eta\|_1/2$ for states,
+$\tv_\rho(X:Y)=\tv(\rho_{XY},\rho_X\otimes\rho_Y)$ and
+$X[r]$ for the closed lattice neighborhood in maximum distance.
+We work on qubit cubes with bounded incident strengths and range
+in fixed dimension, using the exact Gaussian CKG generator with
+unit width for $D=\beta H$, shifted Metropolis acceptance
+and three Pauli seeds of unit rate at each site. A bounded number
+of layers of qubits at the same sites is allowed. Use the
+sample's own KMS gap.
+
+\begin{theorem}\label{compare}
+Consider two such systems with reference states $\rho,\sigma$
+and common gap lower bound $g_0>0$. Suppose their local terms
+agree on $I[r]$, including terms meeting its interior.
+Let $C_0\subseteq\Lambda$ be a set containing the supports
+of all changed terms, with $\dist(I,C_0)\ge r$.
+Then
+\begin{equation}\label{two}
+ \boxed{\quad
+      \tv(\rho_I,\sigma_I)^2\,
+           [1-\tv(\rho_{I[r/3]},\sigma_{I[r/3]})]
+                      \le C(1+|I|)^C e^{-c r}.
+       \quad}
+\end{equation}
+An alternative with a prefactor polynomial in the number of
+sites in a separating strip holds independently of $|I|$.
+More precisely one may take a strip of fixed thickness inside
+$I[r/3]\setminus I[r/5]$ and replace $|I|$ by its size,
+enlarging the strip by a fixed number of lattice layers.
+\end{theorem}
+
+It suffices that the agreement conditions hold after adjoining
+independent spectator samples with the same lower gap bound.
+For example, one can compare two matching windows by adjoining
+an independent copy of each system to the other and exchanging
+the windows, with any changed terms on the collar. In the
+statement distances and prefactors tolerate fixed range
+adjustments, and fractional radii are rounded down.
+
+\begin{proof}
+Use the observable evolution of the averaged generator
+\[
+          \cA=\int 2\sech(2\pi v)\cU_v\LL\cU_{-v}\dd v,
+       \qquad \cU_v(B)=\rho^{\ii v}B\rho^{-\ii v}.
+\]
+With $K$ the original parent, the rotation formula in
+[R, Section 2] or [G, Section 2] gives
+\[
+        -\Re\tr\rho B^\dagger\cA B
+           =\langle B\sqrt\rho,K(B\sqrt\rho)\rangle
+                 \ge g_0(\tr\rho B^\dagger B-|\tr\rho B|^2).
+\]
+Thus the ordinary variance of every evolved Hermitian
+contraction decreases at least as fast as $e^{-2g_0t}$.
+Use the corresponding average at $\sigma$ as well.
+
+For any Hermitian contraction $B$ on $I$, there is a single
+Hermitian contraction $B'$ supported on $I[r/3]$ with
+\begin{equation}\label{common}
+     \|B'-e^{t\cA}B\|+
+        \|B'-e^{t\cA'}B\|\le C (1+|I|)^C e^{-c r},
+                    \qquad t=c_1 r
+\end{equation}
+for $c_1>0$ sufficiently small. This is ordinary dissipative
+propagation and dependence on the Hamiltonian in [E, Appendix I]
+and [G, Sections 2--3]. We explain the alternative prefactor
+to address possibly very large regions. Cut the Hamiltonian
+across a strip as in the statement, retaining the common
+inside generator constructed with the open inside Hamiltonian.
+Both evolutions on the cut, including their own exteriors,
+give this same inside observable. The norm difference of an
+individual generator term, with center $z$, under cutting
+is bounded by
+$C\sum_{y\in S} e^{-c\,\dist(z,y)}$ for $S$ the enlarged
+strip. This follows by the real-time Duhamel commutator
+bound against the cut terms inside the Gaussian integrals
+and the modular average. The drift kernel uses a difference
+at the origin as in [E]. On an evolved input initially in
+$I$, either the cut or uncut individual term is bounded
+by $C e^{Ct-c\,\dist(z,I)}$ independently of $|I|$.
+For this form of the propagation estimate propagate the
+single-center influence backwards and sum over terminal
+sites in $I$. The sum of an exponential tail from a single
+center is bounded by a smaller exponential of distance
+on a lattice of polynomial growth. Equivalently truncate
+the single-center term in successive balls and apply the
+local influence form of the dissipative bound to each.
+Take the geometric mean of the change-of-term estimate and
+the two action estimates, sum over $z$, and integrate the
+Duhamel formula. This gives
+$C(1+|S|) e^{C't-c' r}$, since $\dist(I,S)\ge r/5-O(1)$.
+For the first prefactor one can always use a strip of size
+at most $C|I|(1+r)^d$.
+
+Let $m_1,m_2$ be the expectations of $B$ in the two states.
+Stationarity, the two variance estimates and \eqref{common}
+give
+\[
+       \tr\rho (B'-m_1)^2+\tr\sigma(B'-m_2)^2
+                           \le C (1+|I|)^C e^{-c r}
+\]
+with the same alternatives. If $m_1\ne m_2$, the spectral
+threshold between them gives a binary decision whose sum of
+errors is at most four times the last bound divided by
+$(m_1-m_2)^2$. The minimum sum is
+$1-\tv(\rho_{I[r/3]},\sigma_{I[r/3]})$. Choose a maximizing
+$B$ for the original distance to prove \eqref{two}.
+\end{proof}
+
+\section{Joint tests on one equilibrium}
+
+\begin{theorem}\label{joint}
+At a common original gap, in any fixed dimension and without
+a commutation assumption, for $\dist(X,Y)>r$ one has
+\begin{equation}\label{jointb}
+       \tv_\rho(X:Y)^2 \left[1-
+          \tv_\rho(X[r/8]:\Lambda\setminus X[3r/4])\right]
+                     \le C(1+|X|)^C e^{-c r}.
+\end{equation}
+The prefactor does not depend on the size of $Y$.
+With $C(1+|X|+|Y|)^C$ on the right one can use the
+smaller second endpoint $Y[r/8]$ inside the brackets.
+\end{theorem}
+\begin{proof}
+Take two independent copies of $\rho$. Use this product for
+one reference and conjugate its Hamiltonian by the exchange
+of the two copies at all sites outside $X[r/2]$ for the
+second reference. Both have exactly the original gap,
+by tensorization of the eigenvalues and relabeling of
+single-qubit seeds. All changed terms are within fixed range
+of the interface. On the first layer the marginals on
+$X\cup Y$ in the two references are exactly the joint state
+and the product of its marginals.
+
+Apply the proof of Theorem~\ref{compare} to a contraction on
+$X\cup Y$ of the first layer. Take the common open region
+to be the disjoint union of $X[r/8]$ and
+$\Lambda\setminus X[3r/4]$ on that layer. The inside
+rules see no other layer in that region, and both cuts
+are a distance at least $r/8-O(1)$ from the initial support.
+Both strips have size at most $C|X|(1+r)^d$.
+After cutting, the observable used for the decision remains
+on the first layer. Its two laws there are exactly the
+joint state and the product on these enlarged sets.
+The same argument cutting around $Y[r/8]$ gives the variant.
+\end{proof}
+
+\begin{corollary}\label{three}
+Consider dimension three with a bounded commuting part
+plus sufficiently weak unrestricted noncommuting interactions,
+as in [S]. At a common original gap,
+\[
+         \tv_\rho(X:Y)+ I_\rho(X:Y)\le C e^{-cr},
+                    \qquad \dist(X,Y)>r ,
+\]
+for every fixed aspect $\diam X\le ar$, uniformly in $|Y|$.
+The same estimate holds for any fixed $\epsilon>0$ sufficiently
+small in either of the following two regimes:
+\begin{enumerate}
+\item $X$ is a union of at most $M$ boxes and
+$\diam X\le r^{2-\epsilon}$, with $M$ fixed.
+\item $X$ is arbitrary and $\diam X\le r^{3/2-\epsilon}$.
+\end{enumerate}
+The fixed-aspect assertion for diagonal interactions in
+dimension three needs only the qualitative estimate of
+[P, Section 3] in the present notebook.
+\end{corollary}
+\begin{proof}
+The endpoints inside the brackets of \eqref{jointb}
+have separation at least $r/2$ for large $r$.
+The enlarged first endpoint still has fixed aspect in the
+first assertion. In the two other regimes, enlarge the
+diameter exponent by replacing $\epsilon$ with
+$\epsilon/2$. Enlargement preserves the box count in the
+first regime. The previous trace estimates [S, Theorems
+1--2] give $\tv\le1/2$ on these endpoints for all
+sufficiently large $r$. In the diagonal fixed-aspect case
+[P] gives this directly. Apply \eqref{jointb} and absorb
+the polynomial prefactor. Conditional entropy continuity
+on $X$ bounds the mutual information by
+$C|X|\tv+C h_2(\tv)$ when the trace error is small,
+where $h_2$ is the binary entropy and $\tv=\tv_\rho(X:Y)$.
+This yields the claim with a smaller exponent.
+\end{proof}
+
+This use of the earlier analytic drafts should be distinguished
+from the two-reference comparison itself. For instance, an
+estimate only on the number of sites in $X$ will not
+necessarily persist after thickening by order $r$.
+In higher dimensions no fixed-aspect bound strictly below
+one on the enlarged trace distance is assumed here.
+
+\section{Classical version with likelihood ratios}
+
+For classical bounded-degree binary systems there is a
+more quantitative comparison at every binary prior. It
+also illuminates the role of a second equilibrium gap.
+
+For strictly positive laws $p,q$ on the same space set
+$m_s=(1-s)q+s p$ for $0<s<1$, and
+\[
+        \eta_s(p,q)=s(1-s)\sum_x\frac{(p(x)-q(x))^2}{m_s(x)}
+                   =1-\sum_x\frac{p(x)q(x)}{m_s(x)} .
+\]
+This is the explained fraction of the variance of a
+Bernoulli label with prior $s$ when the two conditional
+laws are $p,q$. In particular it belongs to $[0,1)$.
+
+\begin{lemma}\label{odds}
+Let a common Markov kernel $Q$ map $p,q$ to $p',q'$.
+Suppose for every output function $f$ and both priors
+$r=p,q$ one has
+\[
+                \Var_r Qf\le a\,\Var_{rQ} f
+                        \qquad(0\le a\le1).
+\]
+Then
+\begin{equation}\label{oddsb}
+          \frac{\eta_s(p',q')}{1-\eta_s(p',q')}
+             \le a\,\frac{\eta_s(p,q)}{1-\eta_s(p,q)}.
+\end{equation}
+If $a<1$ and $\tv(p,q)\le1-\delta$, then
+\begin{equation}\label{contract}
+            \DD(p'\Vert q')\le
+               \frac{a}{a+(1-a)\delta}\DD(p\Vert q).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The odds on the right of \eqref{oddsb} before the
+factor $a$ equal
+\[
+        \sup_F \frac{s(1-s)(pF-qF)^2}
+                     {s\Var_p F+(1-s)\Var_q F}.
+\]
+Indeed the variance at $m_s$ is the denominator plus the
+numerator. Maximizing the ratio with this larger denominator
+gives $\eta_s$ by Cauchy--Schwarz, attained at
+$F=(p-q)/m_s$ when the laws differ.
+Use $F=Q f$ and the two variance contractions.
+As $1-\eta_s(p,q)\ge\sum\min(p,q)=1-\tv(p,q)$, the
+odds estimate implies
+$\eta_s(p',q')\le a\eta_s(p,q)/(a+(1-a)\delta)$.
+Finally
+\[
+                  \DD(p\Vert q)=\int_0^1\eta_s(p,q)\frac{\dd s}{s}.
+\]
+This is Taylor's formula with integral remainder for
+$\sum_x m_s(x)\log m_s(x)$ at $s=0$. Integration proves
+\eqref{contract}.
+\end{proof}
+
+In a classical system use a deterministic heat-bath sweep in
+a bounded number of independent colors, on the original law
+or on both copies. It shrinks the variance of observables by a
+common factor $a<1$ at a common gap. For completeness,
+each single update is a conditional projection. The variance
+drop over the sweep is the sum of the squared changes.
+Each final residual of a conditional projection was zero
+at its own visit. It cannot increase under a nonneighbor
+update and increases by at most the norm of a change at
+a neighbor. The sum of its final squared residuals is
+bounded by a degree constant times the variance drop,
+so the gap gives the assertion. Use any fixed positive
+factor below one when the output is already constant.
+
+The sweep has deterministic propagation $h=O(1)$ in both
+orders. Starting with a joint law and the corresponding
+product of marginals on separated enlarged regions
+$X[mh],Y[mh]$, apply the common channels to the successively
+smaller regions. Take $\dist(X,Y)>2mh+2R$ so all neighborhoods
+used by the two ends are disjoint. The two priors at each
+step are the true joint and the product because the sweeps
+preserve the stationary laws in the one- and two-copy
+systems, respectively. The input variances of the pulled
+back test functions equal their variances in those full
+systems. Hence \eqref{oddsb} applies with factor $a^m$.
+In particular, if the enlarged joint and product have
+overlap at least $\delta$, then
+\[
+        I_\mu(X:Y)\le
+              \frac{a^m}{a^m+(1-a^m)\delta}
+                              I_\mu(X[mh]:Y[mh]).
+\]
+No minimum atom bound enters this likelihood comparison.
+One can also include two different stationary measures
+sharing the update rules through the specified buffer.
+
+\paragraph{Limit.}
+For a new exterior without any gap hypothesis, the argument
+gives exponential variance decay in the original state only.
+The evolved observable may remain spread out in the changed
+state. A small equilibrium joint trace error can also exceed
+a rare conditioning probability. Neither comparison proves
+boundary insensitivity against arbitrary changes.
+
+\paragraph{Inputs.}
+[E] is the proof edition of the equivalence tables in
+\path{open-math-physics/equivalences/}.
+[G] is \path{gap-probe.tex} in the December 14 notebook
+\path{given-the-result-we-have-for/work/}.
+[R] and [P] are the companion \path{rare-tests.tex} and
+\path{periodic.tex}. [S] is
+\path{research/open1-quantum/surfaces.tex}. The use of [S] in
+Corollary~\ref{three} relies on its earlier analytical
+layer estimates. This note has not been independently verified.
+\end{document}

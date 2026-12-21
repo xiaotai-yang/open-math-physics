@@ -1,0 +1,315 @@
+\section{The selection cost of a connected word}\label{sec:labels}
+It remains to bound the number and addresses of
+choices in~\eqref{eq:K}. This is needed even when
+every original term already has a small norm.
+We describe a code with an upper bound on its
+length for every word. The code is additional
+to the original choices in~\eqref{eq:series}.
+All logarithms in bit counts can be taken to
+base two.
+
+A new component at level $u$ is a node whose
+children are its occurrences in types 1--3.
+An original occurrence is a leaf. A child of
+type 2 or 3 is itself a previous node. Retain
+a node even for a surviving singleton.
+At a node of degree $m$ every child has
+degree at least $u$ and their degrees sum to
+$m$. At a fixed level $u$ in a tree of degree
+$d$ the node degrees sum to at most $d$.
+
+\begin{lemma}[Address lengths]\label{lem:code}
+A component of degree $m$ at level $u$, given its
+anchor, can specify its immediate children, their
+degrees and anchors in at most
+\[
+                        C m\,\frac{\log(2+u)}{u}
+\]
+bits in addition to their own descriptions.
+The constants are uniform as $b$ grows.
+\end{lemma}
+\begin{proof}
+Use a grid of $u$-boxes with sides from $u$ to
+$2u$. We first show that the anchors of the
+node and its children belong to a connected
+set of at most
+\begin{equation}\label{eq:tour}
+                     C m\,\frac{1+\log(2+u)}{u}
+\end{equation}
+grid cells. Connectivity here can use a side
+or corner contact. The statement concerns a
+deterministic covering set for encoding. It
+does not enlarge the footprints of the gas.
+
+Take all the original squares in the subtree
+and its single-site marks. For each node
+and leaf connect its reference anchor to a
+prescribed point of its footprint by a shortest
+coordinate path in a prescribed axis order.
+Connect each added mark to a point of the
+corresponding earlier footprint in the same
+way. For example use the first footprint site
+from the reference corner in coordinate order.
+These added paths have length at most a constant
+times the corresponding degree by the span
+estimate. The resulting union is connected.
+This follows inductively since the component
+intersections were intersections of the actual
+squares and marks. It contains every required
+anchor. The sum of lengths of the paths plus
+the sum of side lengths of the original squares,
+and a unit cost for each piece, is at most
+$C m(1+\log(2+u))$, by the degree count at
+each of the dyadic levels.
+
+For clarity, the number of cells hit by this
+union can be estimated without charging for
+the areas of the original squares. Subdivide
+the paths into pieces of diameter at most $u$.
+Every remaining piece has diameter $\le C' u$.
+Select a maximal set of points of the union
+mutually separated by $10(C'+1)u$ in maximum
+distance. If there is more than one such point,
+a path in the union from each to a different
+one travels at least $u$ before leaving its
+radius-$u$ ball. The sum of the diameters plus
+unit costs of the pieces meeting that ball
+is at least $c u$, by a chain along the path.
+No piece meets two such balls. The size of
+the separated set is therefore bounded
+by~\eqref{eq:tour}. The same bound covers
+one point since $m\ge u$. By maximality
+each selected point accounts for only boundedly
+many grid cells needed in the cover. Use all
+cells hit by the union as the canonical set.
+
+Encode this cell set rooted at the cell of
+the supplied anchor by an ordered spanning
+tree, with a bounded number of bits per edge
+for directions, and parentheses for the traversal.
+To make the code unique use a minimum spanning
+tree with distinct edge ranks determined by the
+coordinates and order the children by directions.
+For the short charts all ranks may use relative
+coordinates. For long images on the torus fix
+a tie rule once and for all. Encode the numbers
+of children of the component node in the
+visited cells by unary separators. Order these
+children by the visited cell of their anchor,
+then by local coordinates and type. Ties
+can be resolved by the gate position for type 1,
+by the first old footprint point for type 2
+and by the box for type 3. These keys distinguish
+the children because of the selection restrictions.
+This enumeration sets an encoding order only.
+The matrix order in~\eqref{eq:Z} is unchanged.
+
+Give each child its anchor displacement within
+the cell, its type, its degree $m_i$, and
+for an original gate its position among the
+possible gates there. There are at most
+$C D(u)^2$ such positions per cell, allowing
+also the fixed enlargement. This needs
+$C\log(2+u)+C\log(2+m_i)$ bits, using a binary
+integer preceded by its length in unary for
+the degree. If there are $k$ children,
+$k\le m/u$ and
+\[
+      \sum_i\log(2+m_i)\le k\log(2+m/k)
+                         \le C(m/u)\log(2+u).
+\]
+The last inequality follows from monotonicity
+of $x\log(2+m/x)$ in $x>0$.
+Include lengths or separators for the cell
+tree. Its count and these bounds prove the lemma.
+\end{proof}
+
+\subsection{Weight, including the price of the code}
+For a degree $d$ tree the extra code length
+over all its nodes is at most
+\begin{equation}\label{eq:sumcode}
+        C d\sum_{u=t_0,2t_0,\ldots}
+                       \frac{\log(2+u)}{u}
+               \le C' d\,\frac{\log(2+t_0)}{t_0}.
+\end{equation}
+Use the additional bits as unbiased choices
+and reject noncanonical or invalid strings.
+Given a complete code, make the original
+choices~\eqref{eq:series} independently at
+each leaf. Require the declared leaf degree,
+including all monomial choices and orders.
+No conditioning or renormalization is used
+when imposing this equality. Each prescribed
+leaf still has its original probability
+before paying for the code. For a degree
+$d$ term the ratio of the desired coefficient
+to the drawing probability is thus bounded
+after dyadic rounding by
+\[
+                  2^{C'd\log(2+t_0)/t_0}e^{-\lambda d} .
+\]
+The sign for a type 3 child is a prescribed
+phase. At a gate~\eqref{eq:K}, draw also the
+initial anchor in $Q$ and a degree from $t$
+to $2t-1$ with $O(\log(2+t))$ bits. Take $b$
+large enough, so the total bound for a gate
+is $e^{-c d}$ for some fixed $c>0$. This
+argument relies on the sum of costs over
+the scale hierarchy in~\eqref{eq:sumcode}.
+An unrestricted choice of each child from
+the whole square of its parent would give
+a different estimate.
+
+For the sum of absolute weights of a gas at
+a fixed degree $d$, simply fix an anchor and
+that degree, and use the bound on the ratio
+and the sum of the probabilities at most one.
+There are $L^2$ anchors. This gives
+$L^2 e^{-c d}$ uniformly, including degrees
+too high for a single short chart. A gas
+with minimum degree $2t$ is absolutely
+convergent, with deviation from identity
+at most
+\[
+                    \exp\left(L^2\sum_{d\ge2t}
+                                             e^{-c d}\right)-1 .
+\]
+Indeed an unordered compatible collection of
+size $k$ is counted $k!$ times in the
+unrestricted ordered power. These estimates
+justify the product identities at the level
+of matrices, and give the asserted final
+bound on $Z_J$. Taking $C_1$ sufficiently
+large makes the error negligible at any
+required fixed exponential rate in $E$.
+
+\subsection{Checking and emitting a code in parallel}
+We supply details since a count of possible
+codes is insufficient to implement their
+superposition. Here degrees sum to at most
+$C n$ for a selection on an $O(n)$ square.
+The side condition on $L$ gives short charts
+for every contributing node. Use
+$D(n)^{O(1)}$ parallel rounds on
+$nD(n)^{O(1)}$ records, as in
+Section~\ref{sec:primitives}.
+\begin{enumerate}
+\item Read all nodes at a given level in
+parallel. Headers, unary strings and binary
+payloads can use separate bit tapes for each
+level. For instance, the lengths of cell
+tours are read first, their variable fields
+have offsets given by prefix sums, and a
+string of unary child counts gives the slot
+locations for the fixed-width fields. In
+a tour give a forward step its direction
+and the matching backward step the opposite
+direction. Parentheses are matched by depth
+and position and verified by prefix heights.
+Another prefix sum gives the absolute cell
+coordinates. Distinct visited vertices and
+the ordering convention are verified by
+sorting. All claimed degrees are checked
+bottom up and the total lengths can be
+capped by the bounds just proved. On
+overflow return a zero contribution.
+A level introduces at most a polynomial
+in $D(n)$ number of extra field types.
+There are $O(D(n))$ levels.
+\item With all addresses specified, a footprint
+is a union of original squares and single-site
+marks. Its extremes, including the first
+footprint point of a given previous label,
+can be obtained by sorting corners and points.
+The choices of contact and canonical reference
+sites can use these same extrema. The extra
+coordinate paths for the code are horizontal
+and vertical intervals. At a node of level
+$u$, enumerate the $u$-cells they traverse,
+not their individual sites. Each ancestral
+square in this subtree has side $O(u)$ and
+needs only boundedly many cell labels.
+Remove duplicates and verify the exact
+cell set. The number of records even before
+deduplication is within $nD(n)^{O(1)}$ by
+the sum of lengths and the tree sizes, allowing
+a copy for every ancestor. For a dishonest
+description, reject if these bounds are exceeded.
+\item To check intersections, the old type 2
+footprints must first be disjoint before
+adding the new marks. Intersecting axis-aligned
+squares have a corner of the smaller contained
+in the larger, also for singleton squares.
+Place all corner queries in a dictionary
+of covering squares. One implementation
+uses the decomposition of the integer
+coordinates of each square into products of
+dyadic intervals. There are $O(D(n)^2)$
+products per square, by splitting each axis
+at dyadic endpoints. A point reads the
+pairs of its dyadic ancestors. Sort by
+these keys and deduplicate occurrences of
+the same child at a key. One can detect
+a second distinct type 2 child containing
+the point by the extreme child indices,
+rejecting any old incompatibility.
+
+After that check, at any point there is at
+most one such child before new marks. Type 3
+footprints are confined to $O(u)$ neighborhoods
+of distinct $u$-boxes, so only boundedly many
+can cover a point. The original terms of
+type 1 have at most $C D(u)^2$ possible
+positions there. Check the gate and box
+exclusions first. Thus the dictionary can
+return all distinct children containing any
+queried corner in $D(n)^{O(1)}$ records.
+The new marks can have high multiplicity.
+Group equal new marks by sorting, join the
+children there in a star and query the old
+footprints once at that point. This gives
+the connected components of the true
+intersection graph, without listing every
+pair at a high-multiplicity mark.
+\item For completeness, connectivity and
+the prescribed spanning tree of a cell
+set can both be checked by the same parallel
+forest construction. Rank the edges distinctly.
+Each current component with outgoing edges
+selects its smallest one using sorting and
+segmented minima. Contract all the selected
+edges. In the directed choice graph every
+cycle has length two, since otherwise the
+ranks must decrease strictly around it.
+Turn one endpoint of each mutual pair into
+a root and compute the new components by
+repeated pointer doubling. Isolated vertices
+are retained. Each unfinished connected
+component loses at least half its current
+vertices in a round, hence $O(D(n))$ rounds
+suffice. The chosen edges lie in the unique
+minimum spanning forest by the cut property.
+Use this for the cell tour check, with fixed
+edge order, and the graph connectivity test.
+\item The order of the scalar signs and the
+elementary words can be generated by sorting
+the children of each node into the matrix
+order. The sizes of the subtrees give offsets
+by prefix sums. The words of the original
+leaves are those of Section~\ref{sec:primitives},
+with no new operations at a component node
+other than its prescribed order and signs.
+A complete product can be emitted in the
+correct circuit order by reversing the list
+of matrix factors. This takes the same record
+bounds. In particular, no part of this
+decoder invokes a lower-level block as
+a subroutine for a single term.
+\end{enumerate}
+Thus the short version at $n=t$ uses $O(t)$
+depth and $O(t^2)$ work by the linear selection
+argument. It gives the inverse blocks in
+Proposition~\ref{prop:layers}. At a larger
+budget $n$ the same decoding covers any
+selected list of total degree $O(n)$.
+This completes the proof of the proposition.

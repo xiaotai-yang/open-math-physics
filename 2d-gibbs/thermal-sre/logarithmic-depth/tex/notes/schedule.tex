@@ -1,0 +1,449 @@
+\section{Space, controls and the time schedule}\label{sec:time}
+We give details of the parallel circuit realization.
+All comparisons of scales in this section have
+constant slack. A \emph{track} means a specified
+set of ancillary spin positions for carrying bits
+or letters. A fixed number of tracks per lattice
+position can be placed in a constant enlargement
+of the layout. A simultaneous nearest-neighbor
+step on such a layout is implementable in
+constant elementary depth by local swaps,
+two-register gates, and fixed coloring.
+Wires intersecting on separate tracks represent
+different physical degrees of freedom. We will
+bound the maximum number of tracks, including
+the registers used in the background, uniformly
+in the number of levels.
+
+\subsection{Time intervals and the two kinds of steps}
+Assign an interval of $C_6 t$ regular steps to
+one call at level $t$. We take all lengths
+and the time multiple integral, with $C_6$
+large. Each pair of smaller calls uses the
+first and second halves of this interval.
+The bounded number of colors that wrap the
+pair all use the \emph{same} interval.
+Each correction selected in choice 1
+of Section~\ref{sec:algebra} has its full
+interval available. A bounded sequence of
+conjugations at smaller lengths, with
+durations $O(u)$ per color at $u\le t$,
+fits into $C_6 t$ by geometric summation.
+This sequence for a correction uses the
+$U$'s, not the smaller recursive tests.
+Its schedule is fixed for a given level
+and color. It processes the union of the
+designated earlier cones, controlled by
+the choice bits as specified below.
+Where the smaller tests are permitted they
+run in this same regular time. At a given
+point on any assignment of the controls,
+only one of the alternative computations
+uses the data and shared working area.
+The clearances of Section~\ref{sec:tower}
+include the full routing areas of these
+computations.
+
+We distinguish two kinds of physical steps.
+\begin{enumerate}
+\item Regular steps are common to all possible
+levels. They include local translations on
+fixed tracks, an instruction at each crossing
+of two data control tracks, and operations
+on the separate sparse tracks described below.
+The data in a moving control record determine
+whether a gate is applied. Empty records act
+as identity. No level index is read at a site
+in order to choose among a growing number of
+different gates. Section~\ref{sec:common} proves
+this assertion for the actual computations.
+\item At preassigned boundaries of the regular
+steps, pause \emph{all} regular operations,
+including the background work. Insert
+additional elementary layers for the particular
+level and call that requests them. If several
+requests coincide, perform them in a prescribed
+order, finishing any operation before a new
+one that uses its output. These additional
+layers can depend on the level and the masks.
+For some fixed $\eta>0$ the total requested
+per call at length $t$ will be
+$O_b(t^{1-\eta})$ including its own corrections
+and their local conjugations. Smaller recursive
+calls are counted separately.
+\end{enumerate}
+For a test at largest length $T=t_*$, the
+number of such calls at $t$ is at most
+$C T/t$ in time, with their spatial positions
+computed in parallel. Thus the additional
+layers cost
+\begin{equation}\label{eq:sumtime}
+         C_b T\sum_{t=t_0,2t_0,\ldots,T}t^{-\eta}
+                                            =O_b(T).
+\end{equation}
+We may include all fixed-base tests as
+additional layers. Their entire contribution
+is $O_b(T)$. At a shared endpoint the order
+of control computation is from outer to inner
+on entry and from inner to outer on return.
+A start, stop or crossing time specified
+below is a time in \emph{regular} steps.
+In particular the insertion of extra layers
+does not change a signaling phase or the
+interpretation of an instruction.
+
+\subsection{Storing and reading flags}
+Use the following fixed arrangement. At length
+$t$ choose a pitch
+$\rho(t)=\Theta(t^{1/8})$ which is a power
+of two. A dedicated array of horizontal and
+vertical tracks of that pitch is available
+for each length. For example use rows and
+columns whose index has dyadic valuation
+$\lfloor(\log_2 t)/8\rfloor$, taking consecutive
+positive coordinates on a padded chart and
+including the necessary boundary margins.
+Their spacings are within a constant of
+$\rho(t)$. Each line is assigned to at most
+a fixed number of lengths because the
+lengths double. Use a fixed number of tracks
+along these lines for each assigned length.
+Overlaps of the enlarged neighborhoods of
+one length have bounded multiplicity and
+can use separate tracks by bounded coloring.
+The same arrangement gives space for
+operations of the different colors within
+a level. There is no fanout from a single
+site to an entire distant array in one step.
+
+Store the program bits of a block in a
+square of side $O(t^{3/4})$ near its center.
+On the dedicated rows alone such a square
+has $\Omega(t^{3/2}/\rho(t))$ positions,
+which suffices for $t D(t)^{O(1)}$. Use a
+sufficient fixed enlargement for the bounded
+initial sizes. The stored registers are
+separate from the communication wires.
+A fixed permutation of this small square
+and a reversible tree, followed by their
+reversals, compute its nonzero bit $f$
+near the center in $O(t^{3/4})$ depth.
+We can likewise load or return its contents
+for the short parts of a block computation.
+Such operations on the shared workspace
+are counted in the additional layers.
+
+We maintain a redundant representation of
+the logical program basis. Its nonzero bit
+$f$ is also present at the intersections of
+the assigned sparse tracks in a neighborhood
+of the patch. This represents an isometry
+on the program space by copying a basis
+function, even for entangled programs.
+The copies are created on initial encoding
+and removed on final decoding. A logical
+operation changing a program removes its
+old copies on the part being changed and
+creates the corresponding copies of its
+output. This is required also in a restricted
+conjugation using earlier $U$'s. There are
+separate tracks for status copies, selection
+bits, inherited masks and protected results.
+Only a bounded number per intersection
+of a given level and per overlapping patch
+is needed.
+
+We specify the ranges of these copies. The
+data support and the shared-area clearances
+were fixed before the range of redundant
+copies. At a layer at length $t$, the
+decision at a center can be needed up to
+distance $C_7 t$ for its own work and the
+omission of lower checks, for a fixed $C_7$.
+A lower controller in that region may itself
+need this decision at all of its control
+copies. Allocate the copy radii in increasing
+order of the layers, starting at the smallest
+one. Increase the radius at each layer by
+$C_8 t$ beyond the preceding radius, where
+$C_8$ includes the offsets between tiles
+and the preceding bound $C_7$. Use this rule
+also between two colors at the same length.
+The resulting radii are $O_b(t)$ by the
+bounded number of colors and geometric sum.
+An earlier controller's whole array of copies
+therefore has access to every later decision
+needed to set its inherited mask. These
+larger radii affect only dedicated tracks.
+
+A broadcast to or from the sparse intersections
+in this neighborhood takes $O_b(t)$ regular
+steps. One can send a bit along a row of the
+grid and then along its columns, using
+nearest-neighbor bit additions along the
+lines and reversing the temporary copies.
+One use is to add a computed value to all
+the stored status bits. Retain the source,
+make the distributed copies, add into the
+target sites, and reverse the distribution.
+Consequently the operation can be disabled
+by using a zero source. No change of an
+inactive program's stored status is necessary.
+Source computations on the small central
+square can be controlled by the job's
+local enable bit.
+
+The following scheduling detail permits these
+broadcasts even for a small register used in
+a larger correction. For each length $u$ make
+a fixed periodic service on its own status
+tracks, with cycles of $C_9 u$ regular steps.
+Use each cycle for a source-to-array addition
+and its cleanup at each patch of length $u$,
+including waiting for the return at the source.
+A bounded coloring or separate tracks handle
+all its neighboring patches. A request waits
+at most one cycle for a start. A correction
+at $t$ can reserve a bounded number of cycles
+at every $u\le t$ to remove or restore the
+relevant status bits, since
+$\sum_{u\le t} u=O(t)$. For each possible
+caller use a preassigned controlled injection
+at the source in the additional layers.
+Different callers needing the same register
+at the same time are mutually exclusive on
+each valid assignment of their enable bits.
+An inactive injection adds zero. Thus there
+is one ordinary broadcast service at $u$,
+irrespective of how many possible ancestor
+levels can request it. The source value is
+cleared using the unchanged program before
+that program is acted on. The same protocol
+adds the new value after the change. The
+small central computations for these uses
+take at most
+$O(\sum_{u\le t} u^{3/4}D(u)^{O(1)})$
+additional layers per call of length $t$.
+The constant $C_6$ can be chosen after
+the service periods. Neither the time
+of a regular step nor the number of tracks
+per position depends on the number of levels.
+
+\subsection{Which decisions must be communicated before a call?}
+Prepare, for every potential inverse block
+at a call, a fresh selection bit $|\chi\rangle$
+and basis copies at the same sparse grid
+points as its status. The preparation depends
+only on the specified length. It can start
+$O(t)$ regular steps \emph{before} that call.
+This is a separate distribution from the
+status updates. At a fixed length the calls
+are spaced $C_6 t$ regular steps apart, so
+a fixed number of buffers suffices, even
+including the return operations below. Include
+an initial interval of $O(T)$ steps before
+the first call. All lengths can do this
+distribution concurrently on their dedicated
+lines. Copies of a selection correspond to
+a single quantum bit in the indicated basis
+encoding, not independent samples.
+
+At entry compute the three-valued choice
+of Section~\ref{sec:algebra} from the local
+copies of $f$ and of the selection bit.
+Include a fourth inactive value for an
+excluded flag. Retain this choice, but no
+separate record of which of $01,10$ was the
+source of the middle value. In that middle
+space erase the selection copies by adding
+the complement of the corresponding $f$
+copies. The selection is now redundant and
+can be replaced by the complement of the
+new $f$ after $B$. Perform this procedure
+also at the source of the selection bit.
+The preparation can be implemented to leave
+only the specified copies, including the
+source, by clearing intermediate distribution
+wires using a second set of tracks. No
+other copy of the initial selection survives.
+The stored choice is unchanged during
+the test, including while the program and
+its status are being altered. Recompute the
+outgoing selection in the middle space
+and reverse the choice calculation using
+the outgoing $f$. The other two choices
+leave their flags and their selection bits
+unchanged. This implements exactly the
+middle-space identification in the table.
+
+The inherited mask is two bits per tile,
+one for earlier flags, one for physical
+indices. A child tile takes the parent
+mask and additionally disables the appropriate
+component if there is a choice 1 or 2 in
+the specified neighborhood. The geometry
+of Section~\ref{sec:tower} uses whole
+tiles. Thus the bits are constant on
+the child tile, and the fixed input sublist
+can be imposed at its own positions. Compute
+specified copies of these bits on the child
+grid by local Boolean operations from the
+parent masks and the nearby decisions.
+All needed source values have copies within
+$O_b(\rho(t))$ of the points at which they
+are needed by the range convention above.
+Adjacent levels have comparable pitches.
+The number of sources and destinations in
+each such small neighborhood is bounded
+for a given transfer. Copy, compute and
+reverse the temporary copies in
+$O_b(\rho(t))$ depth by bounded coloring.
+This computation is done on entry and
+reversed after the calls. The masks for
+earlier flag tests depend only on the
+unchanged choices, so the two half intervals
+use the same exclusions.
+
+For a restricted conjugation of earlier
+programs in an active correction, the
+decision to use a given earlier block
+is the OR of the eligible correction
+centers whose padded cones include that
+block. Only boundedly many such centers at
+the \emph{calling} length $t$ can be relevant.
+The bit can likewise be computed near the
+affected positions from the copies at
+spacing $O(\rho(t))$. When a whole square
+requires controlled special operations,
+fill local control tracks from these sparse
+copies by broadcasting within cells of
+diameter $O_b(\rho(t))$ and reverse the
+copies when the operation is over. The
+necessary radius for the calling bit, even
+at an earlier status copy, was included in
+the sum defining the copy radii. At a given
+boundary a bounded coloring suffices for
+all positions at that calling layer. These
+preparations and reversals are additional
+layers. There are $D(t)^{O(1)}$ boundaries
+in the execution described in
+Section~\ref{sec:common}, so the resulting
+charge is $O_b(t^{1/8}D(t)^{O(1)})$.
+The amount of shared temporary space for
+these controlled steps is a fixed density.
+In particular, one does not maintain a
+separate dense enable track for every
+possible level.
+
+\subsection{Returning the work and delaying selected tests}
+We describe how to take the needed matrix
+elements. They cannot be imposed as physical
+measurements. For a local $B$ computation
+the nontrivial work controls of its block
+are local to its program region. Record a
+nonzero return of those controls into a
+protected bit. The other execution scratch
+of a selected word is reversed on arbitrary
+program inputs. There is no need to test
+a full new $t^2$ sites at every primitive
+inside a word. Fixed-size base tests may
+use distinct workspace inside each fixed
+base call and mark failures when those
+computations return. Within the accepted
+component such scratch is blank and can
+be used again. Rejected components can
+retain arbitrary data there.
+
+After a choice is uncomputed, the selection
+register is no longer used in the data
+computation. Reverse its distributed encoding
+and its initial rotation on its own tracks,
+and record any nonzero return as a failure.
+This costs $O(t)$ regular steps on the dedicated
+grid. It can be done after the end of the
+corresponding test interval, even while other
+computations proceed. Include every wire of
+the selection encoding in its return
+condition. A tree along the grid gathers an
+OR in the same depth and can reverse the
+computation after copying the result.
+The status delivery and return of the choice
+labels themselves have the specified action
+on the components passing the local $B$
+work checks. A failure of a $B$ block is
+kept independently of the choice uncomputation.
+
+Here are details to bound the storage of
+failure records. Use a separate grid service
+carrying a bounded number of protected
+return bits per tile per call. Within a
+parent tile, the two half intervals of
+each of the four child tiles give a bounded
+list of bits. Add to this list the local
+returns of the bounded number of colors
+and inverse blocks assigned to the tile.
+Combine them by their OR into a new blank
+protected bit. Travel from child storage
+to the parent and back is over distances
+$O(t)$ in fixed grids at this and the
+adjacent length. Use spare tracks to move
+copies along horizontal and vertical lines,
+choosing storage points within the tiles
+at grid intersections. Neighboring grids
+can communicate at a crossing or by an
+$O(\rho(t))$ local transfer. A bounded
+number of copies and routes per tile require
+only a bounded number of tracks. For transfers
+at different lengths use those lengths'
+dedicated tracks and a fixed number of
+substeps for adjacent-level communication.
+The delay $d(t)$ from the end of a call
+until this bit is ready is bounded by
+$d(t/2)+C_b t$, since the latest child
+ends by the end of that call. Hence
+$d(t)=O_b(t)$. At a given length only
+boundedly many calls have records in
+transit. Keep the result of each OR
+protected until its parent has copied it.
+Then the old registers may be reused.
+After the largest interval allow $O_b(T)$
+regular steps for the last returns.
+
+To verify this use of dirty registers,
+condition in the matrix element on the
+new OR bit being zero. It projects all its
+input bits onto zero. They too are therefore
+blank at the time they can be reused.
+The nonzero sector cannot enter that matrix
+element, even if the old registers are used
+arbitrarily afterwards, because the protected
+bit is not acted on before its incorporation
+into a higher OR. Induction on the return
+tree makes this equivalent to requiring
+every return at its own boundary. Projection
+on an unused selection register can be
+moved back in time through operations on
+other registers, including when they are
+entangled. Thus the delayed projections
+give exactly the matrix products assumed
+in~\eqref{eq:M}. This is also why the circuit
+need only have the prescribed program
+behavior on the passing components at
+earlier boundaries. All the underlying gates
+are unitary on every component.
+
+The initial and final status passes and
+the final zero test of the persistent
+programs at the outer boundary cost $O_b(T)$
+by dyadic summation, using local trees and
+the same tile storage. Combine their return
+bits with the top return bits. When many
+top calls are used, a counter per $T$-tile
+with modulus larger than the total number
+of calls can be incremented upon a nonzero
+return. It costs $O(\log E)=O(T)$ depth
+and sites per tile at $T=\Theta(\log E)$.
+Selecting zero at the final boundary then
+imposes every top return. All of these
+selections will be used only as unitary
+block matrix elements.

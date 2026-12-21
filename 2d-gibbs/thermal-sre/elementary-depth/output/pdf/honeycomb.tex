@@ -1,0 +1,812 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Shallow unitary ensembles for Kitaev honeycomb Gibbs states}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Honeycomb bond algebra}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}RESEARCH DRAFT \quad / \quad 18 DECEMBER 2026 \quad / \quad FOR REVIEW}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Shallow unitary ensembles for\\[3pt]Kitaev honeycomb Gibbs states\par}
+\medskip
+\noindent
+We give a proposed proof of polylogarithmic nearest-neighbor
+unitary depth for the finite-temperature honeycomb model, with
+arbitrary inhomogeneous bounded couplings. It also covers
+bounded local hopping paths and interactions of the conserved
+plaquette signs. The construction uses a paired Majorana
+reference in each gauge sector. A single spin unitary rotates
+all sectors for a prescribed classical dimer label. The initial
+state has a classical weight depending on loop signs. We
+leave some of those signs unresolved and use others as known
+local work bits, returning them to the physical state.
+Classical preprocessing is unrestricted. No assumption of
+a spectral gap or of correlation decay in the spin system is
+made. Interactions that do not have the specified bond
+structure remain outside the argument.
+
+\section{Statement}
+Take the periodic $L$ by $L$ square array of cells with two
+qubits $A_r,B_r$ per cell, $L\ge3$. Write $x,y$ for the two
+positive coordinate vectors. Use the three types of bonds
+\[
+      B_{r,0}=Z_{A_r}Z_{B_r},\qquad
+      B_{r,1}=X_{A_r}X_{B_{r+x}},\qquad
+      B_{r,2}=Y_{A_r}Y_{B_{r+y}} .
+\]
+This is the honeycomb with the cells taken along the $Z$ dimers.
+Bonds sharing a single vertex anticommute, disjoint bonds
+commute, and $B_e^2=\one$. The same $B_e$ is used in either
+orientation. For a path $p$ of $d$ bonds with distinct endpoints
+set $B(p)=\ii^{1-d}B_{e_1}\cdots B_{e_d}$ in path order.
+For a closed walk use $W(p)=\ii^{-d}B_{e_1}\cdots B_{e_d}$.
+The elementary plaquette $W_r$ uses the loop
+\[
+      A_r,\ B_{r+x},\ A_{r+x},\ B_{r+x+y},\
+      A_{r+y},\ B_{r+y},\ A_r .
+\]
+These phase conventions give Hermitian operators. Closed walks
+are central in the bond algebra, as checked below.
+
+Let the dimensionless Hamiltonian have form
+\begin{equation}\label{eq:K}
+             K=\beta H=F(W)+\sum_p J_p(W)B(p).
+\end{equation}
+Here $F$ is a sum of real functions of plaquette signs of bounded
+range. The paths have bounded length and each real coefficient
+depends on plaquettes within bounded distance of the path.
+Assume a fixed bound on the sum of sup norms of all terms through
+any cell, counting the paths and all data used by the functions.
+Bounds are on formal sign assignments. Constant coefficients are
+allowed. All size-independent constants below may depend on these
+bounds.
+
+\begin{theorem}\label{thm:main}
+With the preceding fixed bounds, there are constants $C,k$ such
+that for $0<\eps<1/2$ the Gibbs state is within trace distance
+$\eps$ of a finite convex combination of outputs of unitary
+circuits of depth
+\[
+                         C[\log(2L/\eps)]^k .
+\]
+Each circuit starts from the same product state and acts only on
+the original spins, with one-cell and neighboring two-cell gates.
+Equivalently one may use single-qubit and honeycomb nearest-neighbor
+two-qubit gates up to a constant factor in depth. There are no
+measurements, extra qubits, postselection or discards in a branch.
+\end{theorem}
+The result includes the fully interacting model with all three
+bond types present, at any fixed finite inverse temperature.
+A general magnetic field is not covered. The proof works also
+with a finite number of exceptional small sizes by direct synthesis.
+Every pair of adjacent cells has a connecting bond, so exact
+synthesis on two cells and a bounded scheduling overhead give
+the second gate convention.
+
+\key{Relation to existing work.}
+The use of Majoranas in a static sign field is the solution of
+Kitaev~\cite{Kitaev}. The difficulty for this circuit question
+is that preparing every individual loop sector could retain
+long-distance quantum order. The proof treats the loop weights
+as functions of commuting Pauli checks before resolving the
+sectors. It uses the positive holes method for commuting
+thermal states~\cite{Hastings,comm} and the high-precision
+unitary simulation approach of~\cite{MDK,local}. The
+ground-state preparation problem, for example~\cite{YG},
+has different accuracy and sector requirements.
+
+\section{An identity in the spin algebra}
+Let $N=L^2$, and write $c_v$ for $2N$ Majorana generators in
+their $2^N$-dimensional Fock representation, with
+$\{c_v,c_w\}=2\delta_{vw}\one$. Orient each edge from $A$ to $B$.
+Choose independent formal signs $u_{vw}=\pm1$ on the oriented
+edges and put $u_{wv}=-u_{vw}$. In the sign representation send
+each bond to
+\[
+                         \ii u_{vw}c_v c_w .
+\]
+The path operators go to $\ii u_p c_v c_w$ and the loop operators
+to $u_p\one$, with $u_p$ the ordered product of the directed
+signs. The bond commutations and squares are respected.
+
+\begin{lemma}\label{lem:faith}
+Equality of two bond expressions in every formal sign
+representation implies equality on the original spins.
+A bound on the maximum of their difference norms also holds on
+the spins. Both assertions apply to matrices with bond entries.
+\end{lemma}
+\begin{proof}
+In the abstract algebra of Hermitian generators subject to just
+the given squares and commutations, ordered square-free words
+span. Their images as functions of $u$ are distinct sign characters
+times nonzero fixed Majorana monomials. Orthogonality of characters
+proves linear independence in the direct sum of the sign representations.
+This realizes the abstract algebra as a finite-dimensional
+$*$-algebra of matrices. Every spin representation satisfying
+these relations is a $*$-homomorphism out of it and is contractive,
+also after adjoining matrix indices. For example positivity
+is preserved because a positive square root belongs to the
+algebra by spectral calculus. This proves both conclusions
+and the claims about paths and loops. No assertion about
+equal multiplicities of the sign sectors on the physical spins
+is needed.
+\end{proof}
+
+\subsection{Dimer reference and the imaginary-time ray}
+For $s=(s_r)_r\in\{\pm1\}^N$ let
+$\Pi_s=\prod_r(\one+s_r B_{r,0})/2$.
+In a sign representation $\Pi_s$ has rank one, with unit
+vector denoted by $|s;u\rangle$. Indeed the dimer pairs are
+disjoint and the trace of any nonempty product of the corresponding
+even Majorana monomials is zero by conjugation by one of the
+selected Majoranas. The $2^N$ joint projectors have equal trace
+and sum to identity.
+
+Suppress the scalar $F$. In a sign representation the remaining
+Hamiltonian is
+\[
+          H_u=\tfrac12\sum_{v,w} D_{vw}c_v c_w,
+    \qquad D_{vw}=\ii\sum_{p:v\to w}J_p(u)u_p
+                            -\ii\sum_{p:w\to v}J_p(u)u_p .
+\]
+Each term of the Hamiltonian has its own chosen path orientation.
+Thus $D=D^\dagger=-D^{\mathsf T}$ and
+$\|D\|\le c_0$ uniformly in $L,u$ by the absolute row sums.
+We write $J_p(u)$ for evaluation at the induced fluxes.
+
+Define a one-particle projection $Q_0$ with one $2$ by $2$ block
+on each dimer in $(A_r,B_r)$ order,
+\[
+        \frac12
+        \begin{pmatrix}1&-\ii s_r u_{A_r B_r}\\
+                       \ii s_r u_{A_r B_r}&1\end{pmatrix}.
+\]
+For $0\le t\le1$ set
+\begin{align}
+    Z(t)&=\one-Q_0+Q_0 e^{2tD}Q_0,\nonumber\\
+    Q(t)&=e^{tD} Q_0 Z(t)^{-1} Q_0 e^{tD},
+       &\Omega(t)&=[D,Q(t)] .                         \label{eq:q}
+\end{align}
+The spectra of $Z(t)$ lie in $[e^{-2c_0},e^{2c_0}]$.
+These formulas have no singularity when the one-particle
+spectrum crosses zero.
+
+\begin{lemma}\label{lem:gauss}
+For the normalization $\psi_t$ of $e^{-tH_u/2}|s;u\rangle$,
+\[
+              \langle c_v c_w\rangle_{\psi_t}=2 Q(t)_{vw}.
+\]
+The unitary solution $U_s(t;u)$ with initial identity and
+left generator
+\[
+               X_s(t;u)=\tfrac14\sum_{v,w}
+                                      \Omega(t)_{vw}c_v c_w
+\]
+carries $|s;u\rangle$ to this ray. Moreover
+\begin{equation}\label{eq:weight}
+     f_s(u)=\log\|e^{-H_u/2}|s;u\rangle\|^2
+           =-\int_0^1\sum_{v,w}D_{vw}Q(t)_{vw}\,dt .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The annihilators of the dimer state are
+$(c_{A_r}-\ii s_r u_{A_rB_r}c_{B_r})/2$ as checked by
+multiplying by their adjoints. The projection onto the
+conjugate transposes of their coefficient rows is $Q_0$.
+Using $[c_v c_w,c_j]=2(\delta_{wj}c_v-\delta_{vj}c_w)$
+gives $e^{-tH_u/2}c e^{tH_u/2}=e^{tD}c$ for the generator
+column $c$. Hence the transformed annihilator columns span
+$e^{tD}\operatorname{ran}Q_0$, with orthogonal projection
+exactly~\eqref{eq:q}. This is an isotropic subspace for
+the bilinear form $v^{\mathsf T}w$ since $e^{tD}$ is complex
+orthogonal. Its dimension is half the whole space, and
+$\overline Q=\one-Q$. For an orthonormal column frame $V$
+of this subspace, the modes $V^\dagger c/\sqrt2$ have the
+canonical anticommutators and annihilate $\psi_t$. Expanding
+$c$ in those modes and their adjoints gives
+$\langle c c^{\mathsf T}\rangle=2 V V^\dagger$. This also
+characterizes the ray by the joint vacuum constraints.
+
+Differentiating the projection onto $e^{tD}\operatorname{ran}Q_0$
+gives
+$\dot Q=(\one-Q)D Q+Q D(\one-Q)=[\Omega,Q]$.
+Since $\overline D=-D$, $\Omega$ is real skew-symmetric.
+The commutator calculation above shows that
+$U_s(t;u)^\dagger c\,U_s(t;u)=O(t)c$ where
+$\dot O=\Omega O$, $O(0)=\one$. The transformed covariance
+therefore obeys exactly the same equation and initial value.
+Finally the derivative of the logarithm of the squared norm
+equals $-\langle H_u\rangle_{\psi_t}$, giving~\eqref{eq:weight}.
+\end{proof}
+
+\subsection{Lifting the one-particle formulas}
+For matrices $A(u)$ define a block matrix of operators in each
+representation by
+\[
+                      \mathcal L(A)_{vw}=A(u)_{vw}\,c_v c_w .
+\]
+This lift preserves multiplication and adjoints. Equivalently it
+is conjugation of $A(u)\otimes\one$ by the block diagonal unitary
+with entries $c_v$. Its norm equals the one-particle norm.
+For $D$ each path contributes the spin operator $J_p(W)B(p)$
+to both transposed positions in the lift. The off-diagonal
+entries of the lift of $Q_0$ on a dimer are
+$-s_r B_{r,0}/2$. All entries therefore lie in the abstract
+bond algebra, and the operations in~\eqref{eq:q} lift by
+ordinary block matrix arithmetic. In particular the spin
+generator
+\begin{equation}\label{eq:spinX}
+                X_s(t)=\tfrac14\sum_{v,w}\mathcal L(\Omega(t))_{vw}
+\end{equation}
+is well defined, is anti-Hermitian by Lemma~\ref{lem:faith}
+and commutes with every loop. Write $U_s$ for the endpoint
+spin unitary.
+
+Changing signs by $u_{vw}\mapsto g_v u_{vw}g_w$,
+$g_v\in\{\pm1\}$, conjugates the one-particle matrices by
+$\operatorname{diag}(g_v)$. The function $f_s$ is therefore
+gauge invariant. Two sign assignments agreeing on all loops are
+related by this change. Fix the signs on a spanning tree from a
+chosen vertex, and use the fundamental cycles for the other edges.
+Consequently $f_s$ is a real function of the full list of loop
+signs, including periods. It gives a central element of the
+bond algebra using the joint spectral projections of these
+loops. Define
+\[
+                    w_s=\exp(f_s-F).
+\]
+In a sign representation
+$e^{-K/2}\Pi_s e^{-K/2}=w_s U_s\Pi_s U_s^\dagger$ by
+Lemma~\ref{lem:gauss}. Summation and Lemma~\ref{lem:faith}
+give the exact spin identity
+\begin{equation}\label{eq:thermal}
+                     e^{-K}=\sum_s U_s(w_s\Pi_s)U_s^\dagger.
+\end{equation}
+All weights and operators in this identity are unnormalized.
+In the spin system some loop and dimer assignments can be
+incompatible. The associated terms already have zero weight
+as operators.
+
+\section{Locality of the classical and unitary data}\label{sec:locality}
+We use the maximum-coordinate metric on cells, with bounded
+multiplicity from the two types of vertices. The following
+bounds hold in every sign representation with the same constants.
+On a restricted set of cells retain whole dimers and omit any
+hopping path whose data extend outside that set. Use the same
+formula for $Q_0$ there. If desired, add back the other dimers as
+spectators with $D=0$. In comparing matrices, extend by these
+spectators.
+
+\begin{lemma}\label{lem:local}
+The entries of $Q(t)$ and $\Omega(t)$ decay as
+$C e^{-c\,\dist(v,w)}$. For the row at $v$, restricting to a box
+of radius $r$ about $v$ changes the entire row in absolute sum
+by at most $C e^{-cr}$. The same estimates hold for every
+$0\le t\le1$ and for all restrictions.
+\end{lemma}
+\begin{proof}
+For a real 1-Lipschitz function $d$ on cells let $R$ be diagonal
+with entries $e^{\alpha d(v)}$. By finite range, row and
+column sum bounds give $\|R D R^{-1}-D\|\le C|\alpha|$ for
+$|\alpha|\le1$, and $Q_0$ commutes with $R$. Duhamel gives
+the same type of estimate for $e^{tD}$ and $Z(t)$.
+For sufficiently small fixed $|\alpha|$, the lower bound in
+\eqref{eq:q} implies $\|R Z(t)^{-1} R^{-1}\|\le C$ by the
+inverse perturbation formula. Thus every factor of the expressions
+and all bounded products of them have exponentially decreasing
+matrix entries, using either sign and a distance function.
+This also proves the bounds for $Q,\Omega$ directly.
+
+For the difference of two expressions expand by telescoping,
+use $Z^{-1}-(Z')^{-1}=Z^{-1}(Z'-Z)(Z')^{-1}$ and Duhamel for
+each exponential. Each summand or integrand then contains
+one $D-D'$ between products already estimated. Its rows and
+columns vanish at distance less than $r-O(1)$ from the center.
+The product on the left therefore gives an exponentially small
+absolute row sum at $v$ by the polynomial growth of the lattice.
+The product on the right and $D-D'$ have bounded absolute row
+sums. This proves the assertion.
+\end{proof}
+
+\subsection{A finite-range classical weight}
+Put $E=\log(2L/\eps)$ and $r=\lceil C_1 E\rceil$. We first
+treat $L$ larger than a sufficiently large constant times $E^2$.
+The small-size case is given at the end. In~\eqref{eq:weight}
+group summands by the cell of $v$. Approximate each by using
+a box of radius $r$ about this cell. The resulting sum is a
+function of plaquette signs only. Indeed contract the $Z$
+dimers in a rectangular box to obtain the ordinary square
+grid. Cycles supported there are generated modulo two by the
+unit faces, with the extra dimer edges fixed by the condition
+of being a cycle in the original graph. One way to see the
+last claim is that a cycle supported only on the dimers is
+empty. The orientation signs in products of loops are fixed
+scalars. The finite rectangle has no winding cycles. All
+formal plaquette assignments in a box can be extended to
+edge signs, since the face cycles there are independent.
+The local approximation is thus defined also for formal
+plaquette signs inconsistent on the whole torus.
+
+Telescope the local approximations in radius from a fixed initial
+radius containing the data of the central terms. By
+Lemma~\ref{lem:local} and the bounded row strength of $D$, we obtain
+a real function $f_s^{(r)}-F$ of the form
+\begin{align}
+    f_s^{(r)}-F&=\sum_{a,j}h_{a,j},&
+    \|h_{a,j}\|_\infty&\le C e^{-cj},&
+    \supp h_{a,j}&\subseteq a[j+C],\quad 0\le j\le r .
+                                                       \label{eq:class}
+\end{align}
+Here $a$ ranges over cells, $a[j]$ is its coordinate box,
+and a bounded shift in radius is absorbed in $C$. The estimate
+is in sup norm on \emph{all} formal signs, by extending from the
+larger box when comparing two nested radii. The contribution
+of $F$ has fixed range. In particular
+\begin{equation}\label{eq:touch}
+       \sup_p\sum_{a,j:\,p\in\supp h_{a,j}}\|h_{a,j}\|_\infty
+                    \le C'\sum_{j\ge0}(j+C')^2 e^{-cj}\le C'' .
+\end{equation}
+On actual loop signs the log-weight error is at most
+$C L^2 e^{-c r}\le e^{-10E}$ by increasing $C_1$.
+With $w_s^{(r)}=\exp(f_s^{(r)}-F)$ this is a multiplicative
+comparison $e^{\pm e^{-10E}}$ in positive order. That order
+survives projection by the dimers, unitary conjugation,
+summation over labels and normalization up to a factor two
+in the log error. Thus we may use $w_s^{(r)}$ in~\eqref{eq:thermal}
+at trace-distance cost at most $C e^{-10E}$.
+
+\subsection{The spin generator is local}
+For each row $v$ of~\eqref{eq:spinX} make the same radius
+restriction. Each lifted term is supported inside the relevant
+box by the functional calculus in its bond algebra. The
+operator norm of the difference of row sums is at most the
+supremum over signs of the absolute one-particle row difference,
+times $1/4$, by Lemma~\ref{lem:faith}. Each individual row
+sum is anti-Hermitian since $\Omega$ is real and skew and
+$c_v c_w$ is anti-Hermitian for distinct sites. Successive
+radius differences thus give an expansion of $X_s(t)$
+into anti-Hermitian interactions with a uniform exponential
+tail per anchor. These terms, including each truncation,
+commute with every plaquette and period.
+
+For the implementation, the matrices restricted to $O(r^2)$
+vertices are analytic in a fixed complex neighborhood of
+$[0,1]$ with uniformly bounded one-particle norms by
+\eqref{eq:q}. Indeed $Z(t)$ remains invertible on a small
+neighborhood by continuity in norm and its real-axis spectral
+bound. Therefore the spin row expressions at the selected
+radius also have polynomial analytic bounds in $E$ by
+Lemma~\ref{lem:faith}, without dependence on the dimension
+of the spin Hilbert space.
+
+\section{Preparing the commuting input}\label{sec:classical}
+Fix $s$ throughout this step. We need the normalized density
+proportional to $\Pi_s w_s^{(r)}$, before applying $U_s$.
+All $Z$ dimers and plaquettes commute. We use no assumption
+that their eigenvalues are independent.
+
+\subsection{Leaving small regions of checks free}
+Take a coarse square grid on the torus of interval lengths in
+$[m,2m]$ with $m=\lceil C_2 E^2\rceil$, allowing integer rounding
+at cell midpoints. Assume $L\ge10m$. At each grid vertex use a
+horizontal list of candidate centers within $m/30$ of that vertex
+at mutual spacings $10(r+C+R_*)$, rounded up. Here $R_*$
+is a sufficiently large fixed integer, for example $1000$
+for the above plaquettes. The cluster of a candidate consists
+of all plaquette indices within $R_*$ of its center.
+Choose the lists in the horizontal grid lines and take the
+centers at half-integer coordinates. All clusters on distinct
+lists are far apart and no term of~\eqref{eq:class} meets
+two clusters. There are at least $C_3 E$ candidates per list,
+for an arbitrarily large fixed $C_3$ by increasing $C_2$
+after $C_1$.
+
+First fix the signs on all plaquettes outside the clusters
+by expanding in their commuting projections. At that assignment
+the positive scalar weight factors into a constant times
+a product of functions $g_i$ of individual clusters. By
+\eqref{eq:touch}, $\max g_i/\min g_i$ is bounded by a constant
+depending on $R_*$ and the physical parameters only. Take
+$a_i=\frac12\min g_i$ over the formal cluster signs and expand
+\[
+                           g_i=a_i+(g_i-a_i).
+\]
+Both terms are positive. The first is independent of the signs
+there. Test in a fixed order up to the first such choice on each
+list, keeping all later functions intact. The weight of exhausting
+a list of length $n$ is pointwise at most $(1-p)^n$ times
+the original weight, for a uniform $p>0$, since $a_i/g_i\ge p$
+at every formal sign assignment. This holds after multiplication
+by $\Pi_s$, applying the positive trace and summing assignments.
+Thus the total normalized weight lost by rejecting lists with
+no such choice is at most $L^2e^{-p C_3 E}\le e^{-8E}$.
+We use the same comparison after averaging over $s$.
+
+Resolve all remaining factors by fixing every plaquette other
+than those in the chosen cluster at each vertex. Each positive
+summand now has form
+\begin{equation}\label{eq:projected}
+                  \Pi_s\prod_{p\notin\mathcal H}
+                                 \frac{\one+\omega_p W_p}{2}
+\end{equation}
+times a nonnegative scalar, where $\mathcal H$ is the union
+of chosen clusters and $\omega_p=\pm1$. Omit zero summands.
+A missing check in~\eqref{eq:projected} means that no projection
+onto it is imposed. Relations may still determine some of its
+possible signs. In particular no independent choice of winding
+eigenvalues is imposed in this formula.
+
+\subsection{A Clifford implementation of a summand}
+Shift the coarse vertices to their chosen centers, keeping the
+horizontal lines straight and using linear interpolation for the
+vertical sides. The displacement differences have slope bounded
+by $1/10$ and the piecewise bilinear map of the torus and its
+inverse have bounded Lipschitz constants. Assign sites on
+boundaries to one adjacent coarse cell. Each remaining plaquette
+is either internal to one cell or straddles a single edge.
+Indeed to meet two different edge strips at one junction,
+a connected set of bounded diameter would have to lie within
+a bounded distance of that junction by pulling back to the
+undeformed grid. The deleted radius $R_*$ exceeds that distance
+for a plaquette and a neighboring plaquette. Thus crossing
+supports for different coarse edges are disjoint. Dimers are
+within one original site, so they are internal even at a junction.
+Every coarse cell or associated strip fits in a box of side $O(m)$.
+
+Here is the interface argument for these commuting Pauli projections,
+as in~\cite{comm}. On each edge strip consider the generating
+restrictions of its crossing Pauli checks to either half.
+A Clifford on that half transforms the span modulo phases to
+full Pauli generators on some qubits and $Z$ generators on a
+disjoint set. To see this, in the binary symplectic description
+split off anticommuting pairs and clear their pairings with the
+others, then extend the isotropic remainder to a symplectic basis.
+Pauli elimination uses polynomially many elementary Clifford
+gates~\cite{AG}. An internal check commutes with every restriction
+on its own side of the edge. Hence in the new coordinates it acts
+as identity on the full factors and uses only $Z$'s or identity
+on the distinguished commuting factors. The crossing checks
+are Pauli products on the two full factors times these commuting
+$Z$'s. The products on the full factors commute, and can be
+diagonalized together by a Clifford there.
+
+Conjugating that last Clifford back to the original coordinates
+gives a strip unitary commuting with every internal check.
+It converts the joint crossing projector to a diagonal one in
+a product of two half-strip bases, each a stabilizer basis.
+On different edge strips these operations are disjoint.
+Expand the diagonal projection as a positive sum of products
+of its half-strip basis projectors, and resolve unused sites
+in a product basis. Apply all remaining internal projections
+within cells separately. Each pure summand becomes zero or an
+unnormalized stabilizer vector on each cell, by the Pauli
+measurement update rule. Unitary state preparation for the
+surviving normalized vectors and the inverse interface change
+therefore suffice. There are polynomially many gates in $m$
+per cell or strip by Clifford elimination. Swaps, reversed at
+completion, and a bounded coloring of enlarged neighborhoods
+give depth $\poly(E)$. The projections have been used only in
+specifying the classical mixture. Every pure circuit output
+so obtained is a simultaneous eigenstate with the prescribed
+values for all checks in~\eqref{eq:projected}.
+
+\section{Implementing the rotation on the physical spins}\label{sec:implement}
+\subsection{A local circuit for a block of the generator}
+We give details of why the cost depends polynomially on the
+patch size despite coherent superpositions of loop signs.
+Put $r=\lceil C_1 E\rceil$ as above. In a neighborhood of
+$O(r^2)$ cells use the lifted matrices for~\eqref{eq:q}.
+Their row and column index is a quantum register of
+$O(\log E)$ qubits. There are polynomially many entries
+in $\mathcal L(D)$ and $\mathcal L(Q_0)$. Each is a bounded
+linear combination of Pauli operators on a bounded number
+of sites. Expand the bounded local functions on their fixed
+number of signs and use the formulas after Lemma~\ref{lem:gauss}.
+A matrix unit on the index is a contraction and can be placed
+in a unitary block by one more qubit. Thus the lifted matrices
+have polynomial-scale blocks with $\poly(E)$ gates, by a controlled
+sum. The norms of the lifted matrices themselves are bounded
+by constants. Unused index states, if any, can be decoupled
+with zero $D$ and zero $Q_0$.
+
+For clarity the following elementary operations are meant
+by the block convention. A matrix $A$ at scale $\alpha$ is
+the selected block of a unitary multiplied by $\alpha$,
+with the selection made by blank bits on the input and output.
+A sum uses an index with square-root absolute weights and a
+controlled phase. A product can reuse one workspace if a
+counter initially zero disables subsequent calls after a
+nonblank result. Advance the counter on every nonblank result,
+with modulus greater than the number of calls, so no unselected
+path returns to zero. In a polynomial-length product the counter
+uses $O(\log E)$ bits. These constructions are unitary and
+the selected blocks are intermediate algebraic objects.
+
+For a matrix $A$ with available block and $\|A\|\le C$, a block
+at constant scale can be obtained as follows. Form the isometric
+column with entries $A/(2C)$ and
+$(\one-A^\dagger A/(4C^2))^{1/2}$. A positive square root or
+inverse square root of a matrix $M$ with spectrum in
+$[c,C']$, $c>0$, is available at polynomial scale. Indeed,
+given a block of $M/\alpha$, the complementary output test of
+this block gives $\one-M^\dagger M/\alpha^2$ at unit scale.
+For $x=M^\dagger M/\alpha^2$ use the series
+$x^{-\nu}=\sum_{j\ge0}(\nu)_j(1-x)^j/j!$ for $\nu=1/4$ or
+$1/2$, with $(\nu)_j=\nu(\nu+1)\cdots(\nu+j-1)$.
+Its coefficients are at most one and the tail is below
+$e^{-E^2}$ with polynomial degree since $x$ is bounded below
+by an inverse polynomial. Rescale and multiply by $M$ as
+needed. The column, once built at polynomial scale, is
+implemented by the two-reflection amplification for an
+isometry. Specifically increase the scale to
+$1/\sin(\pi/(4p+2))$ by a rotation with $p$ polynomial,
+then alternate reflections in the selected input and output
+using the block and its inverse. In every singular plane this
+rotates through $2p+1$ times the initial angle. For an
+isometry the result is deterministic. With scale at least
+two, a represented operator error $\zeta$ changes the
+singular angles by $O(\zeta/\text{scale})$ and the final
+isometry by $O(\zeta)$ including the work error. The polar
+factor of a near isometry changes by $O(\zeta)$ by its
+Gram inverse square root. Selecting the first part of the
+implemented column gives the constant-scale block of $A$.
+
+Apply this observation first to the lift of $D$. Taylor series
+for its real exponentials of bounded arguments now have bounded
+total weighted scale and polynomial length. The lift of $Z$
+has bounded condition number, so its inverse follows by the
+same series method. This yields blocks for the projection,
+the commutator and the row sums of~\eqref{eq:spinX}.
+Products and sums here have bounded nesting, hence require
+only $O(\log E)$ work qubits. Exponentials of the resulting
+anti-Hermitian matrices for polynomially bounded time are
+implemented by dividing into steps of length at most the
+inverse block scale, Taylor expansion to polynomial degree
+and isometry amplification on each step. Symmetrize a numerical
+block to its desired adjoint symmetry before using it.
+All errors can be made $e^{-cE}$ for any prescribed $c$ by
+taking the subroutine precisions sufficiently high. Every
+controlled elementary operation can be synthesized with
+polynomial overhead in $E$, since the additional controls
+occupy $O(\log E)$ qubits.
+
+\subsection{Time evolution and location of the work qubits}
+Use an exponential-accuracy simulation for the time-dependent
+generator in a patch. For completeness the analytic product
+formula is included in the appendix. The restricted one-particle
+bounds after~\eqref{eq:spinX} imply polynomial analytic bounds
+for the sum of a polynomial number of spin rows.
+Rescale sufficiently short inverse-polynomial pieces of the
+time interval to the unit interval, so that the analytic norm
+required by that formula is at most one. This gives $\poly(E)$
+block exponential calls to achieve error $e^{-cE}$ on a patch.
+
+To pass to the whole lattice, first drop row contributions
+outside radius $r$ for generator error $C L^2 e^{-cr}$.
+The exponential expansion in radius proved in
+Section~\ref{sec:locality} gives a uniform exponential interaction
+norm per site, also after a restriction of anchor terms. Hence
+the usual finite-time Lieb--Robinson bound~\cite{LR} controls
+propagation beyond distance $d$ by a polynomial in the initial
+support size and $e^{-c'd}$. In the ordered commutator proof
+weight a step on $S$ by $e^{c'\diam S}$, and sum
+$|S|\|X_S\|e^{c'\diam S}$ over terms through any site. This is
+bounded for small fixed $c'$ since the ball sizes are polynomial.
+A boundary comparison follows by Duhamel, using the same
+estimate for the omitted long-radius terms.
+
+Here is the localization schedule in more detail. Reverse time
+for the right-ordered description, divide the lattice into boxes
+of sides $r$ to $2r$ and use a bounded number of colors so
+the $5r$ enlargements of boxes of the same color are disjoint.
+Insert the truncated rows one anchor color at a time.
+The ratio between successive evolutions is generated by the
+new rows conjugated by the previous evolution, by differentiating
+the product of the two propagators in opposite directions.
+For each new box restrict the previous evolution to rows whose
+whole radius-$r$ neighborhoods lie in the $5r$ enlargement.
+The propagation bound changes this generator by a total of at most
+$C L^C e^{-c'r}$. The localized ratios are products of disjoint
+unitaries each computed as two ordinary evolutions inside the
+enlarged box. Taking $C_1$ sufficiently large, telescoping the
+bounded number of colors and summing the numerical patch errors
+costs at most $\eps/4$ on an ideal input. All exact patch
+operators are generated inside the bond algebra and preserve
+all the prescribed plaquette signs.
+
+In a given pure input of~\eqref{eq:projected}, at most one
+constant-radius missing cluster meets a $5r$ enlargement for
+large $E$, since their spacing is of order $E^2$. Thus the
+enlarged box contains $\Omega(r^2)$ disjoint plaquettes with
+known signs and supports entirely inside it. Choose $O(\log E)$
+of them for work. On each support a constant-size Clifford
+maps its signed plaquette Pauli to $Z$ on one qubit. In the new
+basis these qubits are exactly zero on the ideal branch.
+Every physical bond commutes with all the selected plaquettes.
+Consequently, after this Clifford change, a Pauli product in
+the generators has only identity or $Z$ on the chosen qubits.
+Replace those factors by their known eigenvalues in the
+block calculations. All matrix sums, products and analytic
+functions are then evaluated on the remaining data, with the
+chosen qubits free for reversible work. Undo the Clifford after
+the work is returned. A constant enlargement of the routing
+boxes and a bounded recoloring suffice if needed. In a sequence
+of approximate calls one telescopes against the ideal circuit,
+which exactly preserves the signs. No assertion of exact
+preservation by a numerical approximation on arbitrary inputs is
+needed. All gate sites are original physical spins.
+
+\section{Small tori and the final mixture}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $L\ge10m$ use the positive expansion of Section~\ref{sec:classical}
+for each $s$. Draw $s$, the selected clusters, the fixed
+plaquette signs and the pure stabilizer input using the
+normalized traces of their positive summands in the full sum
+over $s$. All choices are classical and precede the circuit.
+Use the rotation for that $s$, with the available stabilizer signs
+for its work sites. The changes of classical weights, excluded
+mass and unitary error add in trace distance. The estimates above
+give total error at most $\eps$ and depth $\poly(E)$.
+
+For $L<10m$ the number of spins is already $\poly(E)$.
+Use the exact formula~\eqref{eq:thermal}. Resolve every loop
+sign, including the two periods, together with all dimers,
+retaining only nonzero projectors. Each resulting projector
+has a pure stabilizer ensemble prepared with polynomial size
+in the total number of spins, now allowing unrestricted routing
+within this small torus. For a fixed loop sector choose any
+representative $u$ of the edge signs. There is one for any
+nonzero projector, by Lemma~\ref{lem:faith}.
+The endpoint $O(1)$ from Lemma~\ref{lem:gauss} is in the special
+orthogonal group. Elimination by two-coordinate rotations
+requires $O(N^2)$ plane rotations. Each is lifted, with the
+appropriate half-angle, by an exponential of $c_v c_w$, and
+in this sector this exponential is a Pauli rotation along
+any chosen path between $v,w$ by the path formula. The word
+has length polynomial in $N$. The phase of the lift is irrelevant because
+two lifts that agree on the Majorana generators differ in the
+full Fock representation by a scalar. These generators
+span the full matrix algebra under products. On changing to a
+gauge-equivalent representative the coordinate rotations are
+conjugated by the corresponding diagonal signs, exactly as
+the path products are. The induced conjugations on the sector
+therefore agree on the spins by Lemma~\ref{lem:faith}.
+Thus the whole sector rotation has polynomial size in $E$.
+This case does not require work qubits or any approximation.
+\end{proof}
+
+\key{Scope.}
+The bounded one-particle norm and the conserved commuting loop
+operators are used separately. The former yields a local
+rotation with controlled numerical precision. The latter allow
+classical regrouping and a supply of qubits in known states.
+This proof gives no bound for a general nonquadratic term
+breaking the loop representation.
+
+\appendix
+\section{Analytic product formula}
+We include the analytic
+argument used in the project's earlier compilation estimate~\cite{local},
+based on the cancellation formula of Murota, Dai and Koczor~\cite{MDK}.
+
+Let $A(z)=\sum_{j=1}^m A_j(z)$ be an analytic generator on a
+neighborhood of $|z-1|\le2$, each summand anti-Hermitian on the
+real interval, and $\sum_j\sup\|A_j(z)\|\le1$. Consider $V'=VA$,
+$V(0)=\one$. We show that $V(1)$ costs $O(m\log^5(2/\xi))$ factors
+of the form $\exp(a A_j(t))$ with real $|a|\le1$, $0\le t\le1$.
+Reversal of the time schedule also gives the left-ordered version
+when the same analytic bounds hold for the reversed schedule.
+
+Use the symmetric product $P(z,d)$ of the factors
+$e^{d A_j(z+d/2)/2}$ in forward and reverse order. Set
+$d=(1-z)(1-e^{-h})$ and
+\[
+ L_h F(z)=P(z,d)F(z+d),\qquad
+ D_h F(z)=\frac{L_h F(z)-F(z)}{h(1-z)}
+          =\sum_{i\ge0}h^i D_i F(z).
+\]
+The singularities are removable. The identity $L_{-h}=L_h^{-1}$
+holds locally. Solve $L_h F=F$ formally with $F(1,h)=\one$ by
+\[
+ D_0=\partial_z+A,\quad D_0F_0=0,\quad F_0(1)=\one,\quad
+ D_0F_j=-\sum_{i=1}^j D_i F_{j-i},\quad F_j(1)=0\quad(j>0).
+\]
+Uniqueness and inversion imply that the odd coefficients vanish.
+Write $\|\cdot\|_r$ for the sup norm on $|z-1|\le r$. For
+$1\le r<r'\le2$,
+\[
+               \|D_i F\|_r\le
+                     \left(\frac{C}{r'-r}\right)^{i+1}\|F\|_{r'} .
+\]
+Indeed use the circle $|z-1|=r$, take $|h|=c(r'-r)$ sufficiently
+small and apply Cauchy's estimate using $\|P(z,d)\|\le e^{|d|}$.
+Inversion of $D_0$ with zero terminal value costs at most $2e^2$
+on each disk by the straight line integral.
+
+For even $N=2p$, $p\ge2$, use $r_j=2-j/N$. Induction gives
+$\|F_j\|_{r_j}\le e^2(C_1N^2)^j$ for $j<N$, since
+$2e^2\sum_{i\ge1}(CN)^{i+1}(C_1N^2)^{-i}\le1$ for large $C_1$.
+The truncation $F_{<N}$ is bounded on $|z-1|\le1+1/N$ for
+$|h|\le h_0=c_0/N^2$. The same estimates give
+$\|D_h F_{<N}\|_1\le CN$ in this disk of $h$, where subscript
+one here denotes the radius. The first $N$ coefficients vanish,
+so the bound improves to $CN(|h|/h_0)^N$.
+
+For $0<h\le h_0$ let $Q(h)$ be the product of the steps $P$
+along $z_j=1-e^{-jh}$ for $j=0,1,\ldots$. It converges since the
+step lengths sum to one. Unitarity and the residual estimate give
+$\|Q(h)-F_{<N}(0,h)\|\le CN(h/h_0)^N$ by telescoping since
+$\sum_j h(1-z_j)\le2$. Put $B(h)=F_{<N}(0,h)V(1)^\dagger$.
+This is even, $B(0)=\one$ and $\|B-\one\|\le1/2$ on
+$|h|\le h_1=c_1 h_0$ for a sufficiently small absolute $c_1$.
+
+The cancellation identity of~\cite{MDK} in this notation is
+\[
+             \prod_{j=1}^{2p-1}
+ B\left(h\sin\frac{\pi j}{2p}\right)^{(-1)^{j+1}}=\one+O(h^{2p}).
+\]
+Indeed include $j=0$ and replace the squared sine in each even
+power series by $(1-\cos(\phi+\pi j/p))/2$. At
+$\phi=(2l+1)\pi/(2p)$ reflection pairs indices of opposite parity
+in reverse cyclic order, with no fixed points. The product cancels
+after cyclic permutation, hence also in the original order.
+There are $2p$ such angles modulo $2\pi$ and the coefficient of
+$h^{2k}$ has trigonometric degree at most $k$, giving the identity
+for $1\le k<p$ at $\phi=0$. The product norm is at most $2^{2p}$
+on the disk of radius $h_1$, so $h=h_1/16$ gives exponentially
+small error in $p$. Replacing $B$ by $Q V(1)^\dagger$ keeps this
+accuracy by the residual bound and telescoping (decrease $c_1$
+if needed). The adjacent exact evolutions cancel, leaving the
+alternating product of $Q$ and $Q^\dagger$ as an approximation
+of $V(1)$. Each grid can stop at $1-z_j\le e^{-C p}$ with
+$O(p^4)$ steps since the smallest step parameter is $\Omega(p^{-3})$.
+Take $p=O(\log(2/\xi))$.
+
+
+This proof also works for a left-ordered evolution by using the
+reversed schedule with the corresponding disk bound. In
+Section~\ref{sec:implement} one uses either one generator or its
+decomposition into row terms. The analytic neighborhood is uniform
+so both orientations are available after subdivision.
+
+\begin{thebibliography}{99}
+\small
+\bibitem{Kitaev} A. Kitaev, \href{https://arxiv.org/abs/cond-mat/0506438}{Anyons in an exactly solved model and beyond}, Ann. Phys. 321, 2--111 (2006).
+\bibitem{Hastings} M. B. Hastings, \href{https://arxiv.org/abs/1106.6026}{Topological order at nonzero temperature}, Phys. Rev. Lett. 107, 210501 (2011).
+\bibitem{AG} S. Aaronson and D. Gottesman,
+\href{https://arxiv.org/abs/quant-ph/0406196}{Improved simulation of stabilizer circuits}, Phys. Rev. A 70, 052328 (2004).
+\bibitem{LR} B. Nachtergaele and R. Sims,
+\href{https://arxiv.org/abs/math-ph/0506030}{Lieb--Robinson bounds and the exponential clustering theorem}, Commun. Math. Phys. 265, 119 (2006).
+\bibitem{MDK} K. Murota, J. W. Dai and B. Koczor,
+\href{https://arxiv.org/abs/2611.37887}{Product formulae with exponentially improved overhead}, arXiv:2611.37887.
+\bibitem{YG} X.-H. Yu and X. Gao,
+\href{https://arxiv.org/abs/2611.38459}{Optimal local preparation of two-dimensional topological states across the tenfold way}, arXiv:2611.38459.
+\bibitem{comm} Project draft, \emph{Local circuit decompositions of two-dimensional thermal states}, interface diagonalization and positive junction choices.
+\bibitem{local} Project draft, \emph{Local recovery and preparation bounds in two-dimensional Gibbs states}, analytic evolution estimate.
+\end{thebibliography}
+\end{document}

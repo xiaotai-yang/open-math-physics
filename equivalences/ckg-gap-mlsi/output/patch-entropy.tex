@@ -1,0 +1,332 @@
+\input{ckgdefs}
+\newcommand{\running}{Entropy cost of local discrepancies}
+\newcommand{\cost}{\mathsf C}
+\newcommand{\pcost}{\mathsf P}
+\newcommand{\Dq}{\mathsf D}
+\newcommand{\Ups}{\Upsilon}
+\newcommand{\err}{\varepsilon_{\rm rem}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\startnote{GENERAL NONCOMMUTING INTERACTIONS \quad / \quad ORIGINAL GAP}
+{Relative entropy and the sum of squared\\ discrepancies on local patches}
+{A uniform gap on the original samples implies a relative-entropy
+lower bound for a macroscopic change of local observables.
+At linear size $L$ the cost is at least $cL^2$ up to logarithms,
+even for arbitrary trial states. For a sufficiently weak
+noncommuting perturbation of bounded commuting interactions
+the estimate has no logarithmic loss. We use the layer
+inequalities of the earlier drafts to compare a capped pressure
+and a distant unrestricted pressure. A recursion then controls
+all local tests at once.}
+
+\section{Statement}
+
+Consider qubits in a fixed dimension $d\ge3$ with bounded finite
+range and incident norm for $D=\beta H$. Use the exact onsite
+Gaussian Chen--Kastoryano--Gily\'en sampler, unit width for $D$,
+shifted Metropolis acceptance and three unit-rate Pauli proposals
+per site. Assume a common KMS gap $g_0>0$ on the original samples.
+Let $\rho=e^{-D}/\tr e^{-D}$ and
+\[
+ \Ups(L)=\log^{d-1}(2+L)
+          (1+\log\log(2+L))^{d+3}.
+\]
+For $D=D_0+W$ with uniformly bounded commuting terms in $D_0$
+and sufficiently small incident norm of $W$ at fixed range as in
+[Q0], take instead $\Ups(L)=1$. This includes classical
+finite-range interactions. The constants below may depend on
+the fixed local data and on $g_0$.
+
+\begin{theorem}\label{main}
+For any state $\xi$ on the sample, any spatial box $B$ of side
+$L\ge 1$ and any fixed patch radius $u$,
+\begin{equation}\label{mainb}
+   \boxed{\quad
+     \sum_{x\in B}
+        \|(\xi-\rho)_{x[u]}\|_1^2
+          \le C_u L^{d-2}\Ups(L)\Dq(\xi\Vert\rho).
+      \quad}
+\end{equation}
+All neighborhoods are clipped at the sample boundary.
+Only the box side enters the coefficient, independently of
+the ambient volume.
+\end{theorem}
+
+In particular, for $F=\sum_{x\in B} A_x$ with Hermitian
+$A_x$ supported on $x[u]$,
+\begin{equation}\label{pressure}
+ \log\tr e^{\log\rho+t(F-\tr\rho F)}
+    \le C_u t^2 L^{d-2}\Ups(L)\sum_x\|A_x\|^2 .
+\end{equation}
+This follows by Cauchy--Schwarz in \eqref{mainb} and maximizing
+$t\tr(\xi-\rho)F-\Dq(\xi\Vert\rho)$. The left side is
+the quantum Gibbs pressure. No exchange of the logarithm
+and exponential is used for noncommuting terms.
+
+\paragraph{Geometry.}
+The proof applies on open cubes. It also applies on cubic tori
+when the earlier layer estimates are used in the periodic
+metric. All boxes of radii smaller than a fixed fraction of the
+side are ordinary grid boxes in a lift. A bounded number of
+such boxes covers the whole torus. In applying the layer
+arguments below take their outer radii within such a lift,
+choosing the initial subdivision fine enough. Real-time locality
+and summation of exponential tails use the periodic distance
+and uniform polynomial ball growth. The open approximants of
+logarithmic or polylogarithmic size lie in lifted boxes.
+The separating layers are complete boundaries of neighborhoods.
+
+\section{Two variational quantities}
+
+For a set $A$ put
+\begin{align}
+ \pcost_A(\xi)&=\min_{\sigma_A=\xi_A}\Dq(\sigma\Vert\rho),\\
+ \cost_A^b(\xi)&=\sup\{ \tr\xi H:\ H=H^\dagger\text{ on }A,\
+        H\le b\one,\ \log\tr e^{\log\rho+H}\le0\}.
+\end{align}
+Operators on a subset are extended by identity. Without the cap
+$b$ the supremum is $\pcost_A$ by convex duality. The cap has
+the following useful equivalent form [J, Section 5]:
+\begin{equation}\label{split}
+ \cost_A^b(\xi)=
+ \min_{0\le t\sigma_A\le\xi_A}
+       \big[t\pcost_A(\sigma)+b(1-t)\big],
+\end{equation}
+where $\sigma_A$ is a normalized state when $t>0$ and the
+first term is zero at $t=0$. Indeed extend the homogeneous
+version of $\pcost_A$ by $+\infty$ off the positive cone.
+Its convex conjugate is the indicator of nonpositive pressure.
+The conjugate of $b\tr$ on the cone imposes $H\le b\one$.
+Their infimal convolution in the state variable is closed by
+compactness of the allowed decompositions on bounded inputs.
+This proves \eqref{split} by taking conjugates.
+
+\section{A capped and an unrestricted region}
+
+\begin{theorem}\label{pair}
+Fix $\epsilon>0$, $k>0$ and $a>0$. For sufficiently large $r$
+take $\diam A\le ar$ and $\dist(A,Y)>r$, with $Y$ otherwise
+arbitrary. There is a constant $c>0$ such that, for
+$b=c r^2/\Ups(r)$, every state obeys
+\begin{equation}\label{two}
+         \cost_A^b(\xi)+\pcost_Y(\xi)
+              \le(1+\epsilon)\pcost_{A\cup Y}(\xi)+r^{-k}.
+\end{equation}
+\end{theorem}
+
+We specify the two analytical inputs before proving this result.
+They concern auxiliary Gibbs states with potentially large
+changes on $A$ and $Y$ separately. Use $\err$ for any
+fixed inverse-polynomial precision in $r$, increasing
+preliminary powers before polynomial losses.
+
+\paragraph{First input, an average of separating costs.}
+Fix any $M>0$. Between the radii $r/4$ and $3r/4$ from $A$
+take $m\asymp r/\ell$ full annuli $S_i$, where $\ell=\log(2+r)$.
+Use the logarithmic collars and gaps of [LS, Sections 4 and 7]
+or [Q0, Sections 2--4]. Choose sufficiently large fixed constants
+in the widths and then $c$ small. Write $\gamma$ for the Gibbs
+state under changes on $A$ and $Y$ separately. For
+$b=c r^2/\Ups(r)$ the earlier estimates give
+\begin{equation}\label{layers}
+        \frac1m\sum_{i=1}^m\cost_{S_i}^b(\gamma)
+                    \le M^{-1}\Dq(\gamma\Vert\rho)+\err.
+\end{equation}
+We detail how the needed form follows from the intermediate
+pressure estimates in those papers.
+
+For the weak perturbation class this is the full-slot
+pressure estimate [Q0, equation labeled \texttt{zero}] with
+coefficient $C_2/m$, using $C_2>2M$, and the transfer
+inequality labeled \texttt{lower} there. Take $S_i$ inside
+the deterministic cores with one more ordinary margin.
+The cap in the pressure estimate can be taken to be
+$b+C'\log(2+r)$ to cover the loss at transfer. Its required
+$m\ge C_{g_0,C_2}\sqrt b/\ell$ holds by small $c$.
+
+For the general case use the proof of the pressure estimate
+in [LS, Section 7] with the first cutoffs of [T]. In its notation
+$w\asymp\ell$, $H=w^{d-1}$ and
+$\tau\asymp w^2/(1+\log w)^{d+3}$, so
+$w^2H/\tau\asymp\Ups(r)$. The displayed coefficient $2/m$
+there can be replaced by $C_2/m$ for any fixed $C_2>2M$.
+For clarity, take $\lambda_0=C_2/m$ and
+$\lambda_1=\lambda_0(1+C\ell/b)/(1-2\lambda_0)$.
+The comparison across parities gives
+$\Pi(0,\lambda_0)\le(1-2\lambda_0)\Pi(2/3,\lambda_1)+\err$
+by [T, Section 5], which takes $\lambda_0\asymp 1/m$.
+The derivative on the interpolating segment has upper bound
+\[
+    -\lambda\left[1-C_{g_0,C_2}
+                  (H/\tau)(b/m^2+\ell/m)\right]\mathcal A+\err
+\]
+with $\mathcal A\ge0$, by the instantaneous production
+bound in [LS] and the gap. The bracket is positive by
+$m\asymp r/w$ and small $c$. Integrating as there proves
+$\Pi(0,\lambda_0)\le\err$. The smoothed scores dominate
+the inner deterministic scores up to $\err$ by the transfer
+estimate in [LS]. The capped collar transfer in [W2,
+Theorem 2.1] applies since $\gamma$ is thermal at every
+chosen layer. This gives \eqref{layers}. One may use one
+parity only. In both cases the $S_i$ still have room for
+three-strip separators and additional logarithmic margins.
+
+\paragraph{Second input, the cost at one cut.}
+Take a thick full separator $B_i$ strictly inside $S_i$.
+For each $i<m$ there is a channel taking $\gamma$ to
+$\lambda_i$ while acting identically on $A B_i$ on every
+input such that
+\begin{equation}\label{leave}
+ \Dq(\lambda_i\Vert\rho)+\pcost_Y(\gamma)
+       \le\Dq(\gamma\Vert\rho)+\pcost_{B_{i+1}}(\gamma)+\err .
+\end{equation}
+This is the single-cut construction of [J, Sections 2--4].
+It retains the inner side through $B_i$ and fills the exterior
+using the separator $B_{i+1}$. In more detail, partition the
+system into the two sides and $B_{i+1}$. Use the state of
+$\gamma$ on the inner side and separator and append the
+minimizing exterior extension by the channel on the middle
+and outer strips in [J]. This gives the stated identity action.
+The analogous state on the other side agrees with $\gamma$ on
+$Y$. The sum of the two free energies is at most the original
+one plus the cost of the prescribed separator by strong
+subadditivity and the two extension estimates of [J]. Only
+the inner region and separator sizes enter the error.
+The Gibbs recovery hypothesis of [J] holds in the ordinary
+collar since neither change joins its sides.
+
+Apply the binary lifting lemma of [J, Section 5] at $S_i,B_i$
+with this channel. It gives
+\begin{equation}\label{lift}
+ \cost_A^b(\gamma)
+       \le \Dq(\lambda_i\Vert\rho)-\pcost_{B_i}(\gamma)
+                         +(1+C\ell/b)\cost_{S_i}^b(\gamma)+\err .
+\end{equation}
+Indeed the split of the prescribed $S_i$ marginal is lifted
+to a binary split of the full Gibbs state with the same weights
+and negligible mean marginal error on $B_i$. The retained part
+of the split supplies a competitor for the capped cost at $A$.
+The average of the two output divergences exceeds the mixture
+divergence by at most the binary entropy. If $z$ is the removed
+weight, $b z\le\cost_{S_i}^b$ and
+$h_2(z)\le C\ell z+\log(1+e^{-C\ell})$. This yields the
+coefficient in \eqref{lift}. In particular one does not need
+an additive constant for every cut.
+
+\begin{proof}[Proof of Theorem \ref{pair}]
+Add \eqref{leave} and \eqref{lift}, eliminating the divergence
+at $\lambda_i$, and average over $i<m$. The differences of
+the unrestricted costs telescope:
+\[
+ \cost_A^b(\gamma)+\pcost_Y(\gamma)
+   \le \left(1+\frac1{m-1}\right)\Dq(\gamma\Vert\rho)
+            +\frac{1+C\ell/b}{m-1}\sum_{i=1}^m\cost_{S_i}^b(\gamma)
+            +\err .
+\]
+Here the last unrestricted separator cost is at most the
+full divergence. Choose $M>4/\epsilon$, and take $r$ large.
+Use \eqref{layers}. This proves the desired estimate with
+right side $(1+\epsilon)\Dq(\gamma\Vert\rho)+\err$
+for Gibbs states with separate changes.
+
+For arbitrary $\xi$, fix admissible tests $H_A,H_Y$, the
+latter with unrestricted upper bound. Use
+$\gamma\propto\exp(\log\rho+(H_A+H_Y)/(1+\epsilon))$.
+The just-proved inequality gives
+\[
+       (1+\epsilon)\log\tr e^{\log\rho+(H_A+H_Y)/(1+\epsilon)}
+                 \le\err .
+\]
+The variational principle bounds the sum of the two means
+at $\xi$ by $(1+\epsilon)\Dq(\xi\Vert\rho)+\err$. Optimize,
+then minimize the divergence at fixed joint marginal on
+$A\cup Y$. This proves \eqref{two}. In particular no thermal
+condition on the final $\xi$ was used.
+\end{proof}
+
+\section{Subdivision and removal of the cap}
+
+We first handle very small divergences. For $D_*=\Dq(\xi\Vert\rho)$,
+\begin{equation}\label{tiny}
+     \sum_{x\in B}\|(\xi-\rho)_{x[u]}\|_1^2\le C_u D_*
+                              \qquad(D_*\le L^{-d}).
+\end{equation}
+Indeed write the square root of the left side as the
+mean difference of $F=\sum_x c_x A_x$ with
+$\|A_x\|\le1$, $A_x$ on $x[u]$, and $\sum_x c_x^2=1$.
+The ordinary covariance estimate at a gap [E, Appendix I]
+gives $\Var_\rho F\le C_u$ by summation. With
+$G=F-\tr\rho F$, $\|G\|\le2L^{d/2}$. For $t=\sqrt{D_*}>0$,
+Golden--Thompson and scalar Taylor expansion on $[-2,2]$ give
+$\log\tr e^{\log\rho+tG}\le\log\tr\rho e^{tG}\le C_u t^2$.
+The variational bound gives \eqref{tiny}, with the zero case
+immediate.
+
+For all larger divergences split the box into at most $K^d$
+children $B_i$ of sides at most $l=\lceil L/K\rceil$.
+Use almost equal lengths along each axis, or $K$ pieces
+after padding a shorter box. All may be clipped at the
+physical boundary. Set $A_i=B_i[u]$. For fixed $K$, at all
+large $L$ color these sets in $C_d$ classes such that within
+a class the $A_i$ are at distances greater than $l/3$.
+For instance use greedy coloring on the padded grid,
+since only boundedly many neighbors are within the indicated
+distance, including on a torus. Here $C_d$ is independent of
+$K$. In each class apply \eqref{two} successively, with $A$
+the next set and $Y$ the union of all remaining ones. Take
+$r=\lfloor l/3\rfloor$, $\epsilon=1/(2K^d)$ and $k=2d+2$.
+Choose the same cap $b=c_K l^2/\Ups(l)$ by monotonicity.
+Since $(1+\epsilon)^{K^d}<2$, telescoping and summation give
+\begin{equation}\label{sum}
+                    \sum_i\cost_{A_i}^b(\xi)\le C_* D_*
+\end{equation}
+with $C_*$ independent of $K$ at sufficiently large $L$
+depending on $K$. This uses $D_*>L^{-d}$ to absorb all
+inverse powers. On a full torus one can start by covering
+by a bounded number of small chart boxes instead, as explained
+in Section 1.
+
+For each child take the split \eqref{split}, with weight
+$t_i$, and a minimizing extension $\sigma_i$ of its retained
+state. Thus $\xi_{A_i}=t_i(\sigma_i)_{A_i}+(1-t_i)\tau_i$ and
+\[
+     \sum_i\big[t_i\Dq(\sigma_i\Vert\rho)+b(1-t_i)\big]\le C_*D_* .
+\]
+The squared trace norm is convex. If the inductive constant
+in \eqref{mainb} is $C_0$, then summing the bounds on the
+children yields
+\begin{align*}
+ \sum_{x\in B}\|(\xi-\rho)_{x[u]}\|_1^2
+ &\le C_0 l^{d-2}\Ups(l)
+                       \sum_i t_i\Dq(\sigma_i\Vert\rho)
+                          +4l^d\sum_i(1-t_i)\\
+ &\le C_* (C_0+4/c_K)l^{d-2}\Ups(l) D_* .
+\end{align*}
+Choose $K$ large with $C_*(2/K)^{d-2}<1/2$, then $C_0$
+large relative to $1/c_K$. This closes the induction since
+$\Ups(l)\le\Ups(L)$. For the bounded starting scales use
+Pinsker on each patch and enlarge $C_0$ once. This proves
+Theorem~\ref{main}.\hfill$\square$
+
+\paragraph{An immediate consequence.}
+In dimension three in the weak perturbation class, if
+$\Dq(\xi_L\Vert\rho_L)=o(L^2)$, the mean discrepancy of
+every fixed patch on an $L$-cube tends to zero, for arbitrary
+states $\xi_L$. In the unrestricted case it suffices that
+the cost be $o(L^2/\Ups(L))$. For a macroscopic change in
+spatial dimension $d$ the exponent two is independent of $d$.
+A surface-order budget in dimension three is still compatible
+with the result. We do not infer the gap-to-MLSI implication
+here.
+
+\raggedright\paragraph{Inputs.}
+[J] and [W2] are \path{overlap.tex} and
+\path{collar-transfer.tex} in
+\path{notebooks/2026-12-14/given-the-result-we-have-for/work/}.
+[Q0], [LS] and [T] are \path{quadratic.tex},
+\path{long-smoothing.tex} and \path{transport.tex} in
+\path{research/open1-quantum/}. [E] is the full proof edition
+of the equivalence tables. The conclusion depends on the
+analytical estimates from these earlier drafts, especially
+\eqref{layers}. It is not a formal verification.
+\end{document}

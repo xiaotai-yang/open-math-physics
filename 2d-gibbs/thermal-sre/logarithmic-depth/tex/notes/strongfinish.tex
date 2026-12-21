@@ -1,0 +1,151 @@
+\section{Consequence for the Gibbs preparation}
+\label{sec:conclude}
+\begin{theorem}[Linear time for the short test]\label{thm:short}
+The contraction in~\eqref{eq:goal} has an
+exact block at scale one in depth $O(t_*)$,
+with $O(E^2)$ total work in a square of side
+$O(E)$. Up to $O(E/t_*)$ calls, interleaved
+with unitary words, can use the same area
+in the selected matrix element with this
+same depth per call.
+\end{theorem}
+\begin{proof}
+Use the contraction of Section~\ref{sec:tower}
+on the encoded registers. At a layer of
+length $t$, the main correction jobs fit in
+the same regular interval as the two
+half-length tests by Lemma~\ref{lem:hardware}.
+The masks are computed at their designated
+boundaries, and the returns through the
+protected bits are the matrix elements in
+Theorem~\ref{thm:parallel}. Sections
+\ref{sec:time}--\ref{sec:common} give
+$O_b(t_*)$ regular steps, including the
+initial and final delays. The additional
+layers have total cost $O_b(t_*)$ by
+\eqref{eq:sumtime}. Encoding and undoing
+the encoding at the two boundaries also
+cost $O_b(t_*)$. Their zero matrix element
+compresses~\eqref{eq:target} to $P$.
+The bound~\eqref{eq:rate} therefore proves
+\eqref{eq:goal}. The counter calculation at
+the end of Section~\ref{sec:time} proves
+the statement on joint uses.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:log}]
+We spell out the substitution in~\cite{dyadic}.
+Take $t_*$ a sufficiently large constant
+times $\log E$ up to dyadic rounding. In
+the short part of a box update use
+Theorem~\ref{thm:short}. In the rest of the
+update one needs a phase of the joint kernel
+in a square of indices of side $O(E)$.
+Let $R$ now denote the selected product
+of forward gates above $t_*$ in the relevant
+enlarged chart. This product conjugates
+the short idempotents to the new ones.
+The changed kernel projection is
+\[
+            \Pi=R\,P\sum_{k\ge0}
+                          [(\one-R^\dagg R)P]^k R^\dagg .
+\]
+The selection estimates of Section 7
+of~\cite{dyadic} give a bounded scale
+for each end factor and a scale at most
+$E^{-50}$ for $\one-R^\dagg R$ even with
+an exponential weight on degree. The
+leading term uses $O(E/t_*)$ powers of
+$A_*$. In every other term expand $P$ by
+identity and the differences $A_*^n-A_*^{n-1}$
+for $n\ge1$. With the same cutoff as there,
+\[
+           t_*\sum n+\sum_{\text{remaining words}}d
+                                               \le C E ,
+\]
+the error is $e^{-a_0 E}$ for any prescribed
+fixed $a_0$ after increasing $C$. The
+differences decay as $2e^{-a(n-1)t_*}$.
+The small scale of each intervening
+$\one-R^\dagg R$ pays for the independent
+choices of $n$ and the signs, including
+the first choice in terms with $k\ge1$.
+Thus the block for $\Pi$ has bounded scale.
+
+Every selected term uses $O(E/t_*)$ calls
+of duration $O(t_*)$ and $O(E)$ additional
+logical times in unitary words. One can
+reserve a power-of-two epoch of length
+$O(t_*)$ for a short call, waiting at most
+one epoch at each such instruction.
+The whole timetable has length $O(E)$.
+Each short call is now a \emph{fixed}
+elementary circuit on the chosen sublist,
+including the clocks and the transfers of
+the preceding sections. Its implementation
+as an instruction between high words uses
+a single enable value across its epoch.
+The scheduling argument in Section 7.1 of
+\cite{dyadic} applies to those elementary
+layers unchanged. In particular one can
+stagger the elementary gates of this fixed
+circuit by the row and column delay and
+keep their original order on every shared
+wire. The internal regular steps specify
+an ordered list of gates, without a
+requirement on their absolute physical
+times after this last rescheduling.
+The counters enforce the intended products
+also when the number of calls varies
+coherently. The total space stays $O(E^2)$.
+
+Combine the block with identity and use
+the constant number of padded rotations
+of Theorem 8 of~\cite{near} to implement
+a phase of the projection on clean work,
+with return error $e^{-a_0 E}$. Full
+zero-word phases use a tree and its
+reversal of depth $O(E)$ in the chart.
+The preliminary overlap, obtained by
+the small-patch continuation in Section 7
+of~\cite{dyadic}, requires $D(E)^{O(1)}$
+depth. The two phases in Section 3
+of~\cite{work} turn the overlap into a
+normalized vector update to the required
+accuracy. All their angular choices may
+use the actual overlap. The marker
+compression and return in Section 6 of
+\cite{dyadic} cost $O(E)$ and use only
+physical sites in a sufficiently large
+adjacent patch. This is where $C_*$
+enters.
+
+Use the bounded number of lists and
+box colors, the ideal norm weights and
+the trace-distance comparison of
+Section 7.2 of~\cite{dyadic}. Their
+error argument uses the spatial supports
+of the physical box operations and is
+unchanged. With sufficiently large fixed
+rates all vector and comparison errors sum
+to the requested tolerance. This yields
+\eqref{eq:result}.
+\end{proof}
+
+\key{Scope of verification.}
+The supplementary script \texttt{parallel.py}
+tests the weighted local rejection, including
+the small block for the flag-changing part,
+against dense matrix multiplication. It checks
+the three-way choice with a direct selection
+bit and tests two simultaneous patches with
+coupled nonorthogonal constraints and several
+old-test powers. These checks are consistent
+with~\eqref{eq:Mbound}. They do not certify
+the uniform estimates. The points requiring
+the most scrutiny in the new proof are the
+sublist closure in the encoded frame, the
+reversible reuse of conditional work and
+the common control schedule. The localization,
+fixed-scale decomposition and degree estimates
+used as inputs remain separate dependencies.

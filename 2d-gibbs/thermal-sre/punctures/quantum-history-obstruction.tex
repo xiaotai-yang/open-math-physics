@@ -1,0 +1,290 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,xcolor}
+\definecolor{accent}{HTML}{065B66}
+\usepackage[colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent]{hyperref}
+\hypersetup{pdftitle={A qubit obstruction to amplifying conditional information}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\proj}[1]{\ket{#1}\!\langle #1|}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\hin}{h_2}
+\title{A qubit obstruction to amplifying conditional information\\[2pt]
+\large A counterexample to the general channel estimate in the 2D Gibbs project}
+\author{Research note $\cdot$ Unreviewed}
+\date{18 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a fixed qubit channel whose one-step conditional information
+is arbitrarily small on all inputs, but whose optimal residual
+conditional information after $n$ steps is of order $p/n^2$.
+Here $p$ sets the noise strength. We calculate the asymptotic
+constant even allowing an arbitrary initial quantum history.
+The construction uses a zero in the occupation spectrum, inspired
+by Newsom and Levin~\cite{NL}. This is a counterexample to the
+general composition estimate in the Gibbs project. It does not
+give a lower bound for preparing Gibbs states.
+\end{abstract}
+
+\paragraph{Setting.}
+An isometry $V:T_{j-1}\to D_jE_jT_j$ emits $D_j$, discards $E_j$,
+and passes only $T_j$. Use the same isometry at every step.
+Put $D^n=D_1\cdots D_n$ and, with natural logarithms, define
+\[
+       M_n=\sup_{\rho_{A B_0 T_0}} I(A:T_n\mid B_0D^n).
+\]
+The reference $A$ and initial history $B_0$ have unrestricted
+finite dimension. Conjecture~1 of~\cite{H}, also Conjecture~102
+of~\cite{R}, would imply $I(A:T_n\mid B_0D^n)\le e^{-F}\log\dim A$
+if on all purified inputs $I(A:T_1\mid D_1)\le c_3^2/(4F^2)$
+and $n\ge C_3 F^3(1+\log F)^2$. Write $\hin$ for binary entropy.
+
+\begin{theorem}\label{prop:main}
+For every $0<p\le1$ there is an isometry with $D_j,T_j$ qubits
+and $\dim E_j=4$ for which, for every $n\ge1$,
+\[
+ \frac{7\zeta(3)}{16}\frac{p}{(n+1)^2}
+        \ \le\ I(A:T_n\mid D^n)_{\rm stat}
+        \ \le\ M_n\ \le\ \frac{7\zeta(3)}6\frac{p}{n^2}.
+\]
+The stationary experiment uses a fixed two-qubit pure input
+$A T_0$. Moreover
+\[
+ \lim_{n\to\infty} n^2 I(A:T_n\mid D^n)_{\rm stat}
+   =\lim_{n\to\infty} n^2 M_n=
+ \begin{cases}
+      7p\zeta(3)/16,&0<p<1,\\
+      7\zeta(3)/8,&p=1 .
+ \end{cases}
+\]
+Every finite stationary block of emitted qubits has full rank.
+\end{theorem}
+
+\paragraph{The channel.}
+At step $j$ prepare a fresh pair $L_j T_j$ in the state
+\[
+ (1-p)\proj{00}+p\proj{-},\qquad
+ \ket{\pm}=(\ket{10}\pm\ket{01})/\sqrt{2}.
+\]
+Purify this mixture with a qubit flag. On the incoming qubit $T_{j-1}$
+and $L_j$ apply the unitary defined below. Its outputs, in order,
+are $D_j,G_j$.
+\[
+ \ket{00}\mapsto\ket{00},\quad \ket{+}\mapsto\ket{10},
+ \quad \ket{-}\mapsto\ket{01},\quad \ket{11}\mapsto-\ket{11}.
+\]
+Apply a controlled sign $(-1)^{g t}$ on $G_j T_j$, then discard $G_j$
+and the flag as $E_j$. These are ordinary spin operations.
+The new memory has populations $1-p/2,p/2$ on every input. In particular
+$S(T_j)\le\hin(p/2)$ by dephasing. This already gives the coarse estimate
+$I(R:T_j\mid D_j)\le2\hin(p/2)$, also with any history in the conditioner.
+The sharper bound linear in $p$ follows below.
+
+
+\paragraph{Optimizing over the initial history.}
+The chain rule bounds the objective by $I(A B_0:T_n\mid D^n)$.
+Purifying the input and including the purifying system in the
+reference can only increase this last expression. Conversely
+the pure experiment with $B_0$ trivial is allowed. Thus it
+suffices to optimize
+\[
+ f(\omega)= I(A:T_n\mid D^n)
+          = S(T_n\mid D^n)+S(T_n\mid E_1\cdots E_n)
+\]
+on a purification of the memory density $\omega$. The equality
+is by purity of the complete evolution. Each term on the right
+is concave in $\omega$ since its state is a channel output.
+The emitted and retained channel is covariant under simultaneous
+occupation phase rotations. Indeed the fresh mixed pair is
+phase invariant, both gates conserve occupation, and discarded
+outputs can be traced after rotating them. Thus $f$ is invariant
+under a phase on the input. By averaging the phase and using
+concavity one may take $\omega=\operatorname{diag}(1-x,x)$,
+$0\le x\le1$, purified as
+\[
+          \sqrt{1-x}\ket{10}_{A T_0}+\sqrt x\ket{01}_{A T_0}.
+\]
+Write $a=p/2$, $b=a/2$. The stationary value is $x=a$, since
+the new qubit has these populations and a diagonal input gives
+a diagonal output by occupation symmetry.
+
+\paragraph{A one-particle computation for ordinary spins.}
+Identify ordered qubits with the occupation basis of the
+exterior algebra of the ordered one-particle space. For
+a positive contraction $C$ occupy its eigenmodes independently
+with probabilities their eigenvalues and use exterior products
+as basis. The convention is $C_{ij}=\tr(\rho a_j^\dagger a_i)$.
+An exterior lift of a one-particle unitary $U$ replaces $C$
+by $U C U^\dagger$. Independent adjacent blocks give a direct
+sum of covariance matrices.
+
+Restriction to a consecutive interval of the ordered spins
+compresses $C$ to that interval. To verify this, a normally
+ordered monomial with equal numbers of creations and
+annihilations, with the latter in reverse order, has expectation
+the corresponding minor of $C$. This holds by independence
+in a diagonalizing basis and by multilinearity in any basis.
+For a consecutive interval the parity strings from preceding
+spins cancel in these balanced products. Unbalanced products
+have zero expectation by phase symmetry. These operators span
+the interval matrix algebra, as is seen by inserting the vacuum
+projector $\prod_i(1-a_i^\dagger a_i)$ between creations and
+annihilations within the interval. Thus the restriction is
+indeed the state of the compressed covariance. Its entropy
+is the trace of $\hin$ on that covariance.
+
+The fresh pair has covariance $a\left(\begin{smallmatrix}1&-1\\-1&1\end{smallmatrix}\right)$.
+The mixing gate is the exterior lift with one-particle rows
+$(1,1)/\sqrt2,(1,-1)/\sqrt2$. The minus sign on double
+occupancy is its determinant. Exchanging $G_j,T_j$ by an
+exterior swap is an ordinary swap times precisely the controlled
+sign in the channel. The ordinary swap merely reorders the labels,
+allowing the discarded mode to be compressed as the final mode.
+One may discard the flag before doing this calculation.
+The ordered spins left over are $A,D_1,\ldots,D_n,T_n$.
+
+Their covariance $C$ is real tridiagonal. Its diagonal and
+upper off-diagonal, respectively, are
+\begin{align*}
+ &1-x,\quad (x+a)/2,\quad
+                 \underbrace{a,\ldots,a}_{n-1},\quad a,\\
+ &\sqrt{x(1-x)/2},\quad
+                  \underbrace{-b,\ldots,-b}_{n-1},\quad -a/\sqrt2 .
+\end{align*}
+Indeed the new emission has covariance $-a/\sqrt2$ with
+the new memory. Earlier emissions have zero covariance with
+that memory. On the next mixing the former entry becomes
+$-a/2$. The first two entries follow from the displayed
+purification. At stationarity any consecutive block of $m$
+emissions thus has one-particle eigenvalues
+$p\sin^2(k\pi/(2(m+1)))$, $1\le k\le m$, by the discrete sine
+basis. All are strictly between zero and one, proving full rank.
+
+\paragraph{Two boundary conditions in a determinant.}
+For $0\le y\le1$ use
+\[
+    \hin(y)=\int_0^\infty\log\frac{(t+y)(t+1-y)}{t(t+1)}\,dt ,
+\]
+by differentiation and the value at zero. In
+$S(A D^n)+S(D^n T_n)-S(D^n)-S(A D^n T_n)$ the normalizing
+terms cancel. For each $t>0$ there are two determinant families
+from $tI+C$ and $(1+t)I-C$, denoted $+$ and $-$.
+
+In the central block $D^n$ the common diagonal is
+$2b\cosh u$ except for a shift $b\delta$ at its first site,
+and the off-diagonal has magnitude $b$. Eliminate $A$ by
+Schur complement when present, changing the shift to
+$b\delta'$. Its scalar determinant cancels. The parameters are
+\[
+\begin{array}{c|ccc}
+   &\cosh u &\delta &\delta'\\ \hline
+ + &(t+a)/a & x/a-1 & -1+xt/[a(t+1-x)]\\
+ - &(t+1-a)/a & 1-x/a & 1-x(1+t)/[a(t+x)] .
+\end{array}
+\]
+For instance the subtracted diagonal is $x(1-x)/(2(t+1-x))$
+in the first family and $x(1-x)/(2(t+x))$ in the second.
+In both cases $\delta'\le\delta$.
+
+Define
+\[
+ Q_n(y)=\sinh((n+1)u)+y\sinh(nu),\qquad
+ P_n(y)=\cosh((n+1)u)+y\cosh(nu).
+\]
+With shift $by$, the determinant without the right endpoint is
+$b^n Q_n(y)/\sinh u$ by the tridiagonal recursion. Appending
+$T_n$ with diagonal $2b\cosh u$ and squared coupling $2b^2$
+gives $2 b^{n+1}P_n(y)$ by the same recursion. Thus the
+integrand of each family equals
+\begin{equation}\label{eq:ratio}
+        \log\frac{Q_n(\delta')/P_n(\delta')}
+                       {Q_n(\delta)/P_n(\delta)} .
+\end{equation}
+
+Put $c_y=\cosh u+y$. Both $c_\delta,c_{\delta'}$ are positive.
+For the plus sign this is immediate from $\delta'\ge-1$.
+For the minus sign $c_{\delta'}=t(1+t)/[a(t+x)]$.
+Consequently
+\[
+ \frac{Q_n(y)}{P_n(y)}
+   =\frac{c_y\sinh(nu)+\sinh u\cosh(nu)}
+          {c_y\cosh(nu)+\sinh u\sinh(nu)}
+   \ \in\ [\tanh(nu),\coth(nu)] .
+\]
+This ratio decreases with $y$, so~\eqref{eq:ratio} is between
+zero and $2\log\coth(nu)$ uniformly in $x$.
+
+At $x=a$ we have $\delta=0$, hence the denominator in
+\eqref{eq:ratio} before taking the logarithm is
+$\tanh((n+1)u)$. We also have
+$-\delta'\ge1/\cosh u$ for both signs. Indeed
+$-\delta'=(1-a)/(t+1-a)$ for the plus sign and
+$(1-a)/(t+a)$ for the minus sign, and $a\le1/2$.
+Thus $c_{\delta'}\le\sinh u\tanh u$, implying
+$Q_n(\delta')/P_n(\delta')\ge\coth((n+1)u)$.
+This lower bounds the stationary integrand by
+$2\log\coth((n+1)u)$, with equality at $p=1$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{prop:main}]
+In each family $dt=a\sinh u\,du$. The two ranges begin at
+zero and $u_-=\operatorname{arcosh}((1-a)/a)$ respectively.
+Put
+\[
+       J_m(v)=\int_v^\infty 2\sinh u\log\coth(mu)\,du .
+\]
+We have proved, including arbitrary initial histories,
+\[
+ a[J_{n+1}(0)+J_{n+1}(u_-)]\le I(A:T_n\mid D^n)_{\rm stat}
+       \le M_n\le a[J_n(0)+J_n(u_-)] .
+\]
+Expanding the logarithm into positive terms yields
+\[
+ J_m(0)=4\sum_{j\ge1,\ j\ {\rm odd}}
+                    \frac{1}{j(4m^2j^2-1)},\qquad
+ \frac{7\zeta(3)}{8m^2}\le J_m(0)\le\frac{7\zeta(3)}{6m^2}.
+\]
+In fact $m^2J_m(0)\to7\zeta(3)/8$ by dominated convergence.
+At fixed $p<1$ the term $J_m(u_-)$ decays exponentially,
+since $u_->0$. For $p=1$ the two terms coincide.
+This proves both the finite bounds and the limits.
+\end{proof}
+
+\paragraph{Consequence for the proposed amplification.}
+For $F$ large take $p=c_3^2/(8 F^2)$ and
+$n=\lceil C_3 F^3(1+\log F)^2\rceil$. The one-step bound
+$M_1\le7\zeta(3)p/6<2p$ meets the local threshold.
+The stationary lower bound is inverse polynomial up to
+logarithms and exceeds $e^{-F}\log 2$ for all sufficiently
+large $F$. The same contradiction holds for any polynomial
+number of steps and inverse polynomial local threshold after
+decreasing $p$ by a fixed power. More generally if
+$\log(1/p)=o(\log L)$ and $\log n=o(\log L)$, the lower
+bound is $L^{-o(1)}$. A general implication of this form
+cannot give inverse polynomial global accuracy at the
+subpolynomial scale. The thermal proof uses a stronger
+comparison in completely positive order on full belts.
+
+\paragraph{Reproducibility.}
+The companion \texttt{check\_obstruction.py} constructs the
+four Kraus matrices as spin operations and compares the density
+matrices' entropies to the covariance and determinant formulas
+at both stationary and nonstationary inputs. It also checks
+the older lower bound from three consecutive blocks of emissions.
+The calculations play no role in the analytical proof.
+\begin{thebibliography}{9}
+\bibitem{NL} D. C. Newsom and M. Levin,
+\href{https://arxiv.org/abs/2610.12929}{An Instability of the Quantum Markov Length}
+(2026). The present channel and finite-size calculation are different.
+\bibitem{H} Research project, \emph{Loss of conditional information along a
+sequence of quantum channels}, Conjecture~1, \texttt{history/composition.tex},
+public revision \texttt{b49f4f6}.
+\bibitem{R} Research project, \emph{Smaller gate radii for two-dimensional
+Gibbs states}, Conjecture~102 and the argument in \texttt{radius/gates.tex},
+same revision.
+\end{thebibliography}
+\end{document}

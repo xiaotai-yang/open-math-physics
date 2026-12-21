@@ -1,0 +1,480 @@
+\input{ckgdefs}
+\newcommand{\running}{A reduction to fully interacting quantum samples}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\CG}{\mathrm{CKG}}
+\newcommand{\enc}{\mathrm{enc}}
+\newcommand{\prodq}{\mathrm{prod}}
+\newcommand{\pp}{\partial}
+\newcommand{\lgo}{\ell}
+\newcommand{\trc}{\mathrm{traceless}}
+\newcommand{\bn}{\mathsf B}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\ep}{\varepsilon}
+\begin{document}
+\startnote{THE NEGATIVE DIRECTION \quad / \quad GENERAL NONCOMMUTING INPUTS}
+{A reduction to CKG samples with no conserved
+observable on a proper box}
+{We give a bounded-range encoding of an arbitrary gapped
+qubit family into cubes in the same dimension. A separation
+from either constant or inverse polylogarithmic MLSI, if
+present, survives. On the resulting samples there is no
+nonscalar Hamiltonian integral of motion on any proper
+axis-aligned box, and no decomposition into commuting
+interactions of uniformly bounded range. This also holds
+against approximation by such commuting interactions to
+vanishing incident error. A fixed two-qubit encoding and
+interacting auxiliary chains supply the quantum dynamics.
+A final, vanishing perturbation removes exact local
+conservation laws. The central comparison is a weighted
+Fourier estimate for the original Gaussian CKG rows.
+The result is conditional on a starting separation.}
+
+\section{Statement}
+
+Let $D$ be any Hermitian bounded-range interaction of
+bounded incident norm on an open qubit cube of side $L$
+in fixed dimension $d$. Include inverse temperature in
+$D$. No commutation or translation assumptions apply.
+Take the exact onsite CKG generator with Gaussian width
+one, shifted Metropolis acceptance and the three Pauli
+seeds at rate one. As in the companion [Q], write
+\[
+  \rho=e^{-D}/\tr e^{-D},\quad
+  \cM X=\rho^{1/4}X\rho^{1/4},\quad
+  K=-\cM\LL\cM^{-1},\quad g=\gap K,\quad
+                 \cE(Y)=\langle Y,KY\rangle_{\HS}.
+\]
+Use the ordinary entropy exponent $\alpha$ and
+\[
+ \beta_2=\inf_{Y=Y^\dagger,\ \|Y\|_2=1}
+                    \frac{\cE(Y)}{\DD(Y^2\Vert\rho)}
+\]
+with positive denominators. Write $N=L^d$.
+
+\begin{theorem}\label{main}
+Suppose $L\to\infty$ and $g(D)\ge g_0>0$.
+There are interactions $\widehat D$ on open qubit
+cubes of side $2L$, with fixed range and incident
+bounds, for which
+\begin{equation}\label{goal}
+    g(\widehat D)\ge c>0,\qquad
+      \beta_2(\widehat D)\le C\beta_2(D),\qquad
+       \alpha(\widehat D)\le C\log(2+N)\,\alpha(D).
+\end{equation}
+They have the following additional properties.
+\begin{enumerate}
+ \item Every observable commuting with $\widehat D$
+ and supported in a proper axis-aligned box is scalar.
+ In particular a conserved quantity on a fixed group of
+ sites cannot explain the comparison.
+ \item On every site $i$, for every traceless Hermitian
+ one-qubit $F_i$,
+ $\|[\widehat D,F_i]\|\ge c_1\|F_i\|$.
+ \item For any fixed range $r$, there is a constant
+ $\delta_r>0$ such that $\widehat D$ cannot be written
+ as a commuting interaction of range at most $r$ plus
+ a perturbation of any specified fixed range with
+ incident strength below $\delta_r$, for sufficiently
+ large $L$. The constant may also depend on the specified
+ perturbation range.
+\end{enumerate}
+\end{theorem}
+
+Consequently the two universal conjectures are each
+equivalent to their restriction to families satisfying
+these additional properties. For the relaxed assertion
+use \eqref{goal} directly. For the constant assertion,
+if $\alpha(D)$ tends to zero on a subsequence then
+$\beta_2(D)$ does too by $\pi\beta_2\le\alpha$.
+The same holds for $\beta_2(\widehat D)$, excluding
+uniform ordinary MLSI by [U]. This last implication
+uses the uniform entropy-coordinate comparison in [E].
+There is also a direct argument by the boundary test
+in Section~\ref{boundary}.
+
+We emphasize the role of the extra conditions. The final
+perturbation is small in incident norm. The construction
+does not rule out \emph{approximate} conserved operators
+of bounded support on several spins. It does rule out
+an approximation by a sum of uniformly bounded-range
+commuting terms. It preserves the dimension of the
+lattice, though it changes the range and strength bounds.
+
+\section{A multiplication rule for the Gaussian rows}
+
+For any Hamiltonian $G$ write
+\[
+  \tau_s(X)=e^{\ii s G}X e^{-\ii s G},\qquad
+  \theta X=e^{G/2} X e^{-G/2},\qquad
+  \pp_X Y=XY-Y\theta X .
+\]
+The subscript $G$ will be clear from the factor on
+which $X$ acts. For a matrix-valued real-time function $X$
+set
+\[
+ \begin{split}
+ \|X\|_{\cW}^2&=\int_\RR w(v)\int_\RR a(u)
+      \left\|\int_\RR e^{-s^2-\ii u s} X(v+s)\dd s\right\|_2^2
+                                                  \dd u\dd v,\\
+      w(v)&=\sech(2\pi v),\qquad a(u)=\min(1,e^{-u-1/2}).
+ \end{split}
+\]
+All inputs below are finite exponential sums or their
+products with Gaussians. By the Gaussian row formula
+of [Q], up to a single numerical factor the parent
+energy for any Hermitian seed $P$ is
+\begin{equation}\label{ST}
+             e_P(Y)=\|s\mapsto\pp_{\tau_s(P)}Y\|_{\cW}^2 .
+\end{equation}
+Use $e_P$ with this fixed rescaling through the comparison.
+A spectator system anywhere in $Y$ is allowed.
+
+\begin{lemma}\label{mult}
+Suppose $F(s)$ is an operator on the matrix Hilbert
+space given by a finite exponential sum and
+$\sup_{s\in\RR}\max\{\|F(s)\|,\|F(s+\ii/2)\|\}\le C_0$.
+Then $\|FX\|_{\cW}\le C C_0\|X\|_{\cW}$.
+\end{lemma}
+\begin{proof}
+At each $v$ write $B(s)=e^{-s^2}X(v+s)$ and split
+$B=B_-+B_+$ at Fourier frequency zero, with the
+nonnegative part denoted by $B_+$. The convention in
+$\cW$ means a shift $s\mapsto s+\ii/2$ multiplies the
+Fourier coefficient by $e^{-u/2}$. The squared input
+norm at $v$, up to numerical constants, is the sum of
+the ordinary squared $L^2$ norm of $B_-$ and the
+squared $L^2$ norm of $B_+(\cdot+\ii/2)$.
+For $F(v+s)B_-$ use $a\le1$ and Plancherel on
+the real line. For $F(v+s)B_+$ use $a(u)\le e^{-u}$
+and Plancherel on the shifted line. These operations
+are justified by the Gaussian Fourier tails and finite
+frequency translations from $F$. Add the two bounds
+and integrate in $v$.
+\end{proof}
+
+We use a second elementary estimate. Write
+$|X|_w^2=\int w(v)\|X(v)\|_2^2\dd v$.
+Plancherel and convolution with the time Gaussian give
+\begin{equation}\label{tail}
+ \|X\|_{\cW}^2\le C |X|_w^2,\qquad
+ |X|_w^2\le C e^{M}\|X\|_{\cW}^2+
+             \frac{C}{M^2}\left(|X|_w^2+|X'|_w^2\right),
+                         \quad M\ge1 .
+\end{equation}
+In the second inequality split the unweighted frequency
+integral at $|u|=M$ and use a single derivative on the
+tail. It falls on the Gaussian or on $X$. The convolution
+of $w$ with the squared Gaussian is comparable to $w$,
+and inserting $s^2$ in that convolution retains the
+upper bound.
+
+\section{An auxiliary quantum interaction}
+
+Use two disjoint copies of a rectangular array of
+cells. Call the factors data and auxiliary. The data
+Hamiltonian $D_0$ is $D$ with extra idle sites. On
+the auxiliary array put
+\begin{equation}\label{chain}
+           G=-J\sum_{j\sim j+1} Z_j Z_{j+1}
+                          -h\sum_j X_j
+\end{equation}
+where the bonds are along the first coordinate only,
+on disjoint open chains. Use any fixed $J,h>0$.
+For this section set $D_{\prodq}=D_0+G$.
+At a given cell write $P$ for a data Pauli,
+$U$ for an auxiliary Pauli, and allow either to be
+identity. The time evolutions $P_s$ and $U_s$ are
+separate because the Hamiltonian is a sum on
+different factors. In particular $P_s$ is unitary and
+$\|P'_s\|=\|[D_0,P]\|\le C$ at every real $s$.
+
+The two bounds
+\begin{equation}\label{A}
+                    \|\theta U_s\|\le C,\qquad
+                     \|U'_s\|\le C
+\end{equation}
+hold on the auxiliary system. For the first it
+suffices to take $s=0$. A short proof in one dimension
+is as follows. Starting on one site, expand
+$e^{u\ad_G}U$ in ordered commutators on an interval,
+summing the internal evolution exactly until a bond
+leaves the interval. The Duhamel formula yields one
+of at most two crossing bonds at each enlargement.
+With $k$ enlargements the product of internal
+evolution norms is at most $e^{C(k+1)|u|}$, by
+the uniform incident bound, and the time simplex
+has volume $|u|^k/k!$. More explicitly, for a current
+interval $B$ use the evolution on $B$ for the first
+time segment and insert $\ad_{G-G_B}$ at its end
+in Duhamel's formula with unrestricted evolution on
+the left. Only the two outward bonds act. Repeat
+on the new interval. This terminates at the ends
+of the chain. The majorant
+$\sum_{k\ge0} e^{C(k+1)|u|}(C|u|)^k/k!$
+is finite at $u=1/2$ uniformly in the chain length.
+
+Put $R_U(s)=\pp_{U_s}Y$ and $B_*=\sum_U|R_U|_w^2$
+over all single-site auxiliary Paulis. Then
+\begin{equation}\label{aux}
+    \sum_U |R_U'|_w^2\le C B_*,\qquad
+                     \sum_U e_U(Y)\asymp B_* .
+\end{equation}
+Indeed $R_U'=\pp_{\tau_s(\ii[G,U])}Y$. Expand
+the commutator in Pauli words of length at most two,
+use $\pp_{AB}Y=A\pp_B Y+(\pp_A Y)\theta B$
+and \eqref{A}, and sum with bounded multiplicity.
+Apply \eqref{tail} and take $M$ large and fixed
+to get the second claim. All constants may depend
+on the chosen $J,h$. This argument uses the average
+over real-time rotations throughout.
+
+\section{The comparison on all amplitudes}
+
+First use the on-cell controlled-NOT with data as
+control and auxiliary as target. In the original
+coordinates of $D_{\prodq}$ the six physical seeds
+after conjugation are, up to signs,
+\[
+        X_D X_A,\quad Y_D X_A,\quad Z_D,\qquad
+          X_A,\quad Z_D Y_A,\quad Z_D Z_A .
+\]
+The subscripts refer to the two factors at a cell.
+Write $\cE_{\rm list}$ for the parent energy of this
+list, summed over cells. We claim
+\begin{equation}\label{compare}
+        c\cE_{\prodq}(Y)\le\cE_{\rm list}(Y)
+                                      \le C\cE_{\prodq}(Y).
+\end{equation}
+The exact identity for any of the products is
+\begin{equation}\label{multrow}
+ \pp_{P_s U_s}Y=P_s R_U(s)+(\pp_{P_s}Y)\theta U_s .
+\end{equation}
+Multiplication on the right by $\theta U_s$ and by
+its inverse is bounded on $\cW$ by Lemma~\ref{mult}.
+In fact it squares to identity and at $s+\ii/2$
+it reduces to $U_s$. The first term in \eqref{multrow}
+has $\cW$ norm at most $C|R_U|_w$ by \eqref{tail}.
+Consequently
+\begin{align}
+      e_{PU}(Y)&\le C(e_P(Y)+|R_U|_w^2),\nonumber\\
+      e_P(Y)&\le C(e_{PU}(Y)+|R_U|_w^2).            \label{pair}
+\end{align}
+The first gives the upper bound in \eqref{compare}.
+We never use $\theta P_s$ as a bounded multiplier.
+
+To obtain the lower bound we first recover $B_*$.
+For the auxiliary letters $X_A,Y_A,Z_A$, respectively,
+choose $P=\one,Z_D,Z_D$. By \eqref{multrow} the sum
+of the squared $\cW$ norms of $P_s R_U(s)$ is
+bounded by $C\cE_{\rm list}(Y)$, since $Z_D$
+appears unpaired. The unweighted-frequency quantities
+$|P_s R_U|_w^2$ sum to $B_*$ by unitarity and those of
+their derivatives are bounded by $C B_*$ by \eqref{aux}
+and $\|P'_s\|\le C$. Apply \eqref{tail} to this
+list and choose $M$ sufficiently large to absorb
+$C B_*/M^2$. Thus $B_*\le C\cE_{\rm list}(Y)$.
+The second bound of \eqref{pair} recovers the remaining
+two data letters. This proves \eqref{compare}.
+
+The comparison persists under every sufficiently small
+fixed change of the two-qubit unitary at the cells.
+Indeed any new seed expands on the sixteen Pauli
+products with bounded coefficients, and the change
+has coefficients of order the operator-norm change
+of the unitary. The first inequality of \eqref{pair}
+and \eqref{aux} bound the change of the entire stacked
+row map on $Y$ by $C\epsilon\sqrt{\cE_{\prodq}(Y)}$
+for a change of size $\epsilon$. Use the triangle
+inequality in the row space and fix a small neighborhood
+of the controlled-NOT independently of the volume.
+
+\section{Returning to one qubit per lattice site}
+
+Take the cell array to have length $L$ along the first
+coordinate and length $2L$ along the others. Put the
+given data cube at the first $L$ positions along the
+other axes and leave the extra data qubits idle.
+Place each cell at two consecutive first-axis sites.
+This gives the open cube of side $2L$.
+After a fixed on-cell unitary $U$ in the neighborhood
+above, let $D_{\enc}$ denote the physical conjugate of
+$D_{\prodq}$. The interaction has uniformly bounded
+range and incident norm.
+
+Choose $U$ so that the following two real linear maps
+are invertible on traceless Hermitian one-qubit matrices:
+\[
+   F\longmapsto\tfrac12\tr_D U^\dagger(F\otimes\one)U,
+       \qquad
+   F\longmapsto\tfrac12\tr_D U^\dagger(\one\otimes F)U .
+\]
+Such a choice exists in any open neighborhood of the
+controlled-NOT. The product of the two determinants
+is real analytic on the connected unitary group and is
+nonzero at a partial swap
+$U=(\one+\ii\,\mathrm{SWAP})/\sqrt2$.
+The two maps there both send $F$ to $F/2$,
+since the normalized partial trace of the cross
+commutator vanishes. Fix this $U$ once. After
+conjugation and normalized partial trace over all
+data spins, the evolution of a physical one-qubit
+test is the auxiliary evolution of the corresponding
+one-qubit image, because the data and auxiliary
+dynamics under $D_{\prodq}$ are separate Hamiltonian
+evolutions. This is also true of every nested commutator.
+
+It follows that $\|[D_{\enc},F]\|\ge c_1\|F\|$ on each
+traceless Hermitian one-site test, for $L\ge2$.
+Indeed the commutator with the field $hX$ and with
+one incident $JZZ$ bond on the auxiliary chain occupy
+orthogonal Pauli components in normalized trace.
+The sum of their squared norms bounds the squared
+norm of the traceless image from below, since only
+scalars commute with both $X$ and $Z$.
+
+To see the longer-range obstruction, choose an interior
+site $i$ and a one-site $F$ mapping to $Z_i$ by this
+partial trace, with uniformly bounded norm.
+For fixed $l$ the order-$2l$ nested commutator
+$(\ad_G)^{2l} Z_i$ has a nonzero coefficient of
+$X_i X_{i+1}\cdots X_{i+l-1} Z_{i+l}$, of absolute
+value $(4Jh)^l$. Indeed at each site newly reached
+with a $Z$ one must commute first with its transverse
+field and then the outgoing bond. Each advance takes
+at least two steps and the displayed word at minimal
+length has this unique sequence. The result holds also
+from a chain end where there is room in one direction.
+Thus testing the commutator of $(\ad_{D_{\enc}})^{2l}F$
+against the encoded $X$ on the remote auxiliary site
+gives a norm bounded away from zero, by taking the
+same normalized partial trace. For a sum of commuting
+terms of range $r$, every order of this nested
+commutator is supported within distance $r$ of $F$.
+Terms disjoint from the original support commute
+through all of the others and give zero. Take $l$
+large relative to $r$. For a perturbation of fixed
+range with incident norm $\delta\le1$, the change of
+this fixed-order nested commutator is $O_l(\delta)$.
+Expand the difference successively, observing that each
+commutation can enlarge the support by only a fixed
+distance and meets a bounded total incident strength.
+This proves the quantitative obstruction to a commuting
+decomposition, including after any further perturbation
+of vanishing incident norm and fixed range.
+
+\paragraph{Gap and entropy.}
+The auxiliary chains have a uniform KMS gap. We can
+for example invoke the one-dimensional CKG result of
+\href{https://arxiv.org/abs/2610.28600}{Gao, Guo and Wang,
+Theorem 1.1}, using their shifted-Metropolis choice
+and linearization. With qubit Pauli proposals divided
+by the local dimension the change is just a fixed
+factor in the generator. Alternatively for the construction
+it suffices to take any small positive $h,J$, using
+the weak-interaction gap estimate in [E]. The chain
+argument in Sections 2--4 does not require either
+strength to be small.
+
+The product parent is a tensor sum, including the
+independent idle sites, so its gap is at least a
+positive constant. The exact CKG prescription is
+equivariant when one conjugates both the Hamiltonian
+and the list of seeds. Thus \eqref{compare} for the
+chosen $U$ proves $g(D_{\enc})\ge c$.
+Test the upper comparison with a Hermitian amplitude
+on the original data tensored with the thermal roots
+on the auxiliary and idle sites. Its divergence and
+product energy are exactly the original ones. This gives
+$\beta_2(D_{\enc})\le C\beta_2(D)$.
+
+\paragraph{Removing local Hamiltonian symmetries.}
+On the resulting single-qubit cube take the interaction
+\[
+      H_*=\sum_{\langle i,j\rangle}
+                       (X_iX_j+Y_iY_j+Z_iZ_j)
+\]
+over nearest-neighbor lattice bonds. For each proper
+nonempty axis-aligned box $B$, the commutator with
+$H_*$ is injective on traceless matrices supported in
+$B$. Choose an exposed face in a direction in which
+the box does not fill the cube. Each neighbor just
+outside this face has exactly one neighbor in $B$.
+Project the commutator onto its three single-site
+Pauli coordinates, tracing out the other exterior
+sites with normalized trace. Vanishing forces the
+test to commute with all three Paulis at the adjacent
+face site. Thus it acts trivially on the whole face.
+Repeat until the box is empty.
+
+On this finite-dimensional traceless subspace a maximal
+square minor of $[\cdot,D_{\enc}+v H_*]$ is a polynomial
+with nonzero leading coefficient by choosing a nonzero
+minor of the $H_*$ commutator. Only finitely many $v$
+can fail the injectivity test. Take the union over the
+finitely many boxes and choose
+\[
+       c_2/\sqrt{(2L)^d}\le v\le 2c_2/\sqrt{(2L)^d}
+\]
+outside that union, with $c_2>0$ sufficiently small.
+For $\widehat D=D_{\enc}+vH_*$ the Euclidean
+perturbation theorem of [Q] preserves a positive
+uniform gap and changes $\beta_2$ by at most fixed
+factors. It applies since the sum of squared incident
+norms is at most $C_d c_2^2$ and the range stays
+bounded. The incident perturbation tends to zero, so
+both fixed commutator conclusions above persist.
+Finally $\alpha(\widehat D)\le C\log(2+N)
+\beta_2(\widehat D)$ by [Q] and $\pi\beta_2(D)\le
+\alpha(D)$. This proves Theorem~\ref{main}.
+\hfill$\square$
+
+\section{An alternative for the uniform implication}\label{boundary}
+
+Suppose uniform MLSI fails on the original samples.
+By [E] the qualitative boundary-insensitivity test
+fails at some fixed aspect and some fixed accuracy.
+Choose radii $r_j\to\infty$ and samples with a change
+of the exterior giving that discrepancy on the indicated
+set. Pass to a subsequence and decrease the tested
+radius if necessary only when the aspect remains fixed.
+There is no need to relate $r_j$ to the volume
+if we choose the final nonzero perturbation smaller
+for this argument. In each sample we can choose
+$0<v<c_2/(2L)^{2d}$ off the finite exceptional set.
+The commutator, gap and coefficient conclusions are
+unchanged. The difference in operator norm of the
+two Hamiltonians is then $o(1)$.
+On the encoded samples perform the same exterior
+change on data in the original coordinates and
+conjugate. The auxiliary terms need not be changed.
+The two systems on which the boundary signal is
+tested now have exactly the same discrepancy on
+the unions of the corresponding cells, since the
+unitary acts separately on each cell.
+Distances and diameters change by bounded factors.
+The final perturbation changes each of the two Gibbs
+states by $o(1)$ in trace norm, even in the presence
+of the same exterior change with a bath, by symmetric
+relative entropy and Pinsker. Thus the discrepancy
+persists. This alternative gives the universal reduction
+using only the ordinary MLSI and boundary equivalence
+from the previous manuscript.
+
+\paragraph{Scope and references.}
+The argument is an embedding, not an example with
+a proven separation. It gives no way to embed a
+nongeometric bounded-degree graph as a bounded-range
+cube. The original $D$ can itself be arbitrary and
+noncommuting. A related earlier construction with
+sign sectors is in
+\path{research/open1-quantum/wire-comparison.tex}.
+The present comparison acts on all amplitudes and
+uses no sector decomposition. [Q] and [U] are the
+companion \path{quadratic-test.tex} and
+\path{uniform-test.tex}, and [E] is the proof edition
+\path{open-math-physics/equivalences/gibbs-two-tables-proofs.tex}.
+These are analytical drafts for review.
+\end{document}

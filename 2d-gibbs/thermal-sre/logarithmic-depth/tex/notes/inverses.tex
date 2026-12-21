@@ -1,0 +1,332 @@
+\section{Short blocks for both directions}\label{sec:inverse}
+Truncating a series for an invertible matrix need
+not give an equally short series for its \emph{exact}
+inverse. In the short part of our construction
+the common kernel of the local tests matters.
+An approximate inverse in a repeated test could
+destroy that kernel. We solve the problem by
+truncating in square-zero coordinates.
+
+\begin{lemma}[Square-zero coordinates]\label{lem:shear}
+For $B=\widehat D_i-\one$ as in
+Proposition~\ref{prop:ratio}, there is an exact
+factorization
+\begin{equation}\label{eq:shear}
+     \one+B=(1+\xi)\prod_{a=1}^{J}(\one+N_a),
+             \qquad J\le C r^2,\qquad N_a^2=0 ,
+\end{equation}
+with $1+\xi\ne0$. Each $N_a$ has a series
+with bound~\eqref{eq:ratio-price}, possibly with
+smaller positive constants. Truncation through
+any degree $t$ gives $N_a^{[t]}$ with
+$(N_a^{[t]})^2=0$. At lengths $r=O(\log E)$
+the decoding conclusions of the proposition
+apply to these coordinates, both for a total
+degree $O(E)$ and for the smaller cutoff.
+\end{lemma}
+\begin{proof}
+On the local matrix space of $d$ spins,
+$d\le C r^2$, take the normalized identity
+projection on each site, acting on operators by
+partial trace and tensoring with $\one/q$.
+Write $\mathcal E_j$ for their product through
+site $j$, $\mathcal E_0=\id$. Decompose
+\[
+           X=\mathcal E_d X+
+                       \sum_{j=1}^d
+                  (\mathcal E_{j-1}X-\mathcal E_j X).
+\]
+Each difference is traceless on site $j$.
+Choose a fixed basis of the traceless matrices
+on one spin consisting of square-zero matrices.
+Indeed all off-diagonal matrix units can be
+included, and the $q-1$ matrices
+$(|i\rangle+|q\rangle)(\langle i|-\langle q|)$,
+$i<q$, supply the missing diagonal directions.
+The matrices need not be Hermitian.
+This gives $J+1$ linear maps $h_a$, $0\le a\le J$,
+summing to the identity map. The range of $h_0$
+is scalar. For $a\ne0$ the range has a fixed
+square-zero tensor factor.
+
+Each $h_a$ has a representation as a sum or
+average of maps $X\mapsto U X V$ with $U,V$
+product unitaries and total absolute coefficients
+bounded by a constant independent of $d$.
+Use a Weyl twirl for $\mathcal E_{j-1}$ and a
+fixed basis expansion of the one-site map
+in left and right Weyl multiplications. These
+maps on a single matrix algebra span all its
+linear maps by vectorization. The normalized
+trace projection uses only the twirl.
+Uniform Weyl choices on all the preceding sites
+can be made by independent uniform $q$-letter
+registers. They are used as exact averages,
+with no dimension factor. Equivalently use
+fixed local rotations for their probabilities.
+The scalar ceiling from a map is at most a
+fixed constant, since only the one-site
+expansion has variable scalar coefficients.
+
+Let
+\[
+       \mathcal T(X)=
+       \sum_{\ell\ge2}\ \sum_{0\le a_1<\cdots<a_\ell\le J}
+                             h_{a_1}(X)\cdots h_{a_\ell}(X).
+\]
+Solve $X=B-\mathcal T(X)$ by the sum over ordered
+rooted trees. A leaf stands for $B$, and an
+internal vertex of arity $\ell\ge2$ for a minus
+sign and an increasing list of the indicated
+maps on its children followed by their product.
+A tree with $p$ leaves has at most $p-1$ internal
+vertices. The number of shapes is at most $C^p$
+by the balanced-parentheses encoding, and all
+map choices and scalar costs together are at
+most $(C(1+J)^2)^p$. These bounds also apply
+as selection bounds by first choosing $p$ and
+the vertex count by unary codes, reading a
+parenthesis string of the prescribed length,
+and selecting all indices by bounded integer
+codes, invalidating non-increasing lists.
+Use an opening parenthesis on entry to each
+vertex and a closing one on exit. This gives
+one canonical encoding per shape.
+
+Substitute the series of $B$ independently at
+the leaves. By~\eqref{eq:ratio-price}, the
+bound per leaf beats any prescribed power of
+$1+J$ at sufficiently large fixed $b$. This
+proves absolute convergence and
+$\|X\|\le e^{-c r\log(2+r)}$. It also proves
+the weighted bound for the generated series
+by summing leaf degrees and adding the vertex
+count, at a reduced $\lambda$. Substitution
+in the equation for $X$ is justified by
+absolute convergence. Therefore
+\[
+               \prod_{a=0}^{J}(\one+h_a(X))
+                     =\one+X+\mathcal T(X)=\one+B .
+\]
+Use $h_0(X)=\xi\one$, $N_a=h_a(X)$ otherwise.
+The top map is applied to the whole retained
+expression. The degree cutoff is independent
+of the choices inside the top map. In
+particular the range condition holds exactly
+after cutoff.
+
+For decoding, a tree need not be evaluated
+recursively in time proportional to its height
+times a global communication cost. The ordered
+matrix word consists of the entry and exit
+unitaries of each edge, with the leaf words
+in between. A prefix count gives the parenthesis
+depth. Matching parentheses at each depth and
+finding parents is done by sorting the positions
+by depth and taking neighboring entries and
+prefix indices. One verifies the nesting, arities
+and sibling order, and computes subtree degrees
+from prefix sums. A product twirl has $O(r^2)$
+one-site factors. Thus at the lengths in the
+lemma all additional data and work per vertex
+are $\plog E$. The output is one ordered list
+with the selection bounds just proved.
+\end{proof}
+
+\subsection{Choosing the short part}
+Fix a large exponent $p_0$, for example $p_0=100$.
+The estimates below may use a larger fixed exponent
+in the intermediate cutoffs. For large $E$ take
+\begin{equation}\label{eq:scales}
+       s=A_0\frac{\log E}{\log\log E},
+                    \qquad t=\lceil A_1\log E\rceil .
+\end{equation}
+Use the levels $r\le s$ in the short part.
+Take $A_0$ so large that at $r>s$ the bound
+in~\eqref{eq:ratio-price}, reserving half of
+each exponent, is at most $E^{-4p_0}$.
+For $r\le s$ write
+\[
+        S_i=\prod_a(\one+N_{i,a}),\qquad
+        T_i=\prod_a(\one+N_{i,a}^{[t]}).
+\]
+The scalar multiplying $S_i$ in~\eqref{eq:shear}
+does not affect a normalized ray. It is common
+to the ideal complete product, so it can also be
+accounted for before assigning the probabilities.
+The modified short circuit uses $T_i$ in the same
+support as the original $D_i$, combined as one
+gate for the geometry. Use the fixed-scale part
+unchanged. Increase $A_1$ so that each tail above
+$t$ has bound $E^{-4p_0}e^{-\lambda' d_\omega}$
+after reducing the weight exponent. This is
+possible uniformly for these levels.
+
+We give exact blocks for $T_i^{\pm1}$ at
+scale at most $1+e^{-c r\log(2+r)}$.
+By Lemmas~\ref{lem:compiler} and~\ref{lem:shear}
+a single truncated $N$ has a block of scale
+$\eta_r\le C e^{-c r\log(2+r)}$ with
+$\plog E$ cost and work. Use the identity and
+the block with relative weights $1,\eta_r$
+for $\one\pm N$. The scale is $1+\eta_r$
+by a single coherent choice and its inverse.
+The inverse is exactly $\one-N$. Multiply
+the blocks using separate clean registers for
+each at this stage. The product scale is
+$(1+\eta_r)^{C r^2}$ or smaller, giving the
+claimed form with decreased $c$. The same
+estimates, including operator norm deviations,
+hold for replacing each factor by $\one+uN$,
+$0\le u\le1$, with inverse $\one-uN$.
+The first two derivatives of each combined
+gate and inverse are bounded by
+$C e^{-c r\log(2+r)}$ by product differentiation.
+The estimates extend with changed constants
+to $|u|\le2$.
+
+A single conjugated idempotent~\eqref{eq:parent}
+in this short circuit therefore has an
+\emph{exact} block at uniformly bounded scale
+and cost and work $\plog E$. To see the scale
+bound, first synthesize the fixed factors on
+their fixed supports, allowing arbitrary fixed
+scales. A forward cone of one constraint meets
+at most $C(1+R_b)^2$ gates per later level.
+After inserting the inverse blocks in reverse
+order the added scale is at most
+\[
+                 \prod_r(1+e^{-c r\log(2+r)})^{C(1+R_b)^2},
+\]
+which is bounded. The total support is of
+diameter $O(R_b+s)$ and the number of levels
+is $O(1+\log s)$. This proves the assertions
+for subsets too. The small-block conclusion
+uses the actual restricted tables in the
+proof of Proposition~\ref{prop:ratio}.
+
+\subsection{Restoring the tails inside the short part}
+One must also show that the omitted tails can
+be placed \emph{after} the short circuit while
+keeping small selectable weights and bounded
+geometric incidence. We state the result including
+the levels above $s$.
+
+\begin{proposition}[The remaining list]\label{prop:remain}
+Up to the scalar and the negligible errors in
+Proposition~\ref{prop:ratio}, the exact action
+after the short circuit consists of layers of
+gates $\one+X_i$ with the following properties.
+\begin{enumerate}
+\item There are boundedly many layers at length
+$s$, then the original layers at lengths $r>s$.
+Supports and incidence obey the same bounds as
+in Section~\ref{sec:inputs}. At length $s$
+one uses $\|X_i\|\le E^{-p_0}$, which implies
+\eqref{eq:small} with a suitable positive
+exponent.
+\item Each $X_i$ has a series as in
+Lemma~\ref{lem:compiler} with rounded multiplier
+at most $E^{-p_0}e^{-\lambda' d_\omega}$ for
+some fixed $\lambda'>0$. Degrees are positive.
+The decoding conditions hold for any combined
+list of degree $O(E)$ in a patch of diameter
+$O(E)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The gates above $s$ follow from
+Proposition~\ref{prop:ratio}. Consider just
+the lower levels $r\le s$. Write $U_F$ for
+the ordered product using $S_i$ on a chosen
+set $F$ and $T_i$ elsewhere, with $U_\varnothing$
+the fully short product. The fixed layers
+precede these and cancel in a relative change.
+Partition the anchors into boxes of side
+comparable to $s$, with a bounded coloring
+separating equal colors by a sufficiently
+large multiple of $s$. Toggle all gates with
+anchors of one color at a time from $T_i$
+to $S_i$.
+
+The left ratio for a box is $U_{F'} U_F^{-1}$
+for the new and old choices. In computing it
+one need only keep the changed gates and
+their later overlapping cones in both products.
+This follows by canceling identical gates
+from the input end outwards. The union of
+these cones has diameter $O(s)$, since
+$\sum_{r\le s}r=O(s)$ and there are boundedly
+many layers per length. Thus the ratio is a
+product on disjoint neighborhoods for boxes
+of the same color. In what follows use only
+this restricted list, of length $\plog E$.
+The restricted $U_\varnothing$ uses identity
+at all omitted positions.
+
+Factor the ratio as
+\[
+       (U_{F'}U_\varnothing^{-1})
+                      (U_F U_\varnothing^{-1})^{-1}.
+\]
+Each parenthesis, before any inverse, is an
+ordered product of terms $\one+Y_i$, where
+\begin{equation}\label{eq:y}
+       Y_i=C_i(S_i-T_i)T_i^{-1}C_i^{-1}
+\end{equation}
+at the specified exact gates. Here $C_i$ is the
+all-short suffix after $i$. This is the product
+identity after Proposition~\ref{prop:ratio}.
+Only the short forward cone is needed in
+the conjugation.
+
+For detail, in a single shear product select
+the nonidentity factors by choosing a count
+$u$ by unary code and $u$ labels from its
+$J$ possibilities by padded integer codes.
+Keep only strictly increasing labels in the
+prescribed order. Each selected label costs
+at most $C(1+J)$ before its expansion, absorbed
+by its own factor $e^{-c r\log(2+r)}$.
+Use Lemma~\ref{lem:shear} and the appropriate
+degree restrictions for $T_i$ or its inverse.
+In $S_i-T_i$ keep precisely the terms with at
+least one label above degree $t$ in that
+label's series. This gives the factor $E^{-4p_0}$
+even with positive degree weight, on taking
+$A_1$ sufficiently large. Empty products may
+cost a constant from the count field. At most
+$C(1+\log s)$ whole short gates occur in the
+conjugations of~\eqref{eq:y} by the cone count.
+The extra constants are at most a fixed power
+of $1+s$. It follows that a $Y_i$ has bound
+$E^{-3p_0}e^{-\lambda' d_\omega}$ at a reduced
+exponent. One can include one unit of degree
+per occurrence of $Y_i$.
+
+Finally expand $(\one+Y_i)^{-1}=\sum_{j\ge0}(-Y_i)^j$.
+For the two products together, a nonconstant
+term can be described by its positive total
+number $j$ of $Y$'s and an ordered list of
+$j$ position indices in the concatenated
+products. The indices must be increasing in
+product order, with repetitions allowed just
+in the inverse factors. Signs are prescribed.
+The count and the addresses cost at most
+$(C\plog E)^j$ up to a constant, absorbed by
+the bounds already obtained. In particular
+we have charged nothing exponential in the
+number of unused positions. Omitting the
+constant term gives $X_i$ for the entire
+box update, with the asserted bound.
+All lists at these levels are local with
+$\plog E$ possible positions per single box.
+The suffix, inverse and label conditions are
+computable by the operations of
+Section~\ref{sec:compiler}, using fixed
+lists of the relevant cones. There are a
+bounded number of nested count selections
+outside the explicit tree encoding. A total
+degree $O(E)$ therefore requires only
+$E\plog E$ records. This proves both items.
+\end{proof}

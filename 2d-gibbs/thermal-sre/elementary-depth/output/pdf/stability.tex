@@ -1,0 +1,1319 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Honeycomb and line-graph Gibbs states under perturbations}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Perturbations and the preparation gap}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\dagg}{\dagger}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}RESEARCH DRAFT \quad / \quad 18 DECEMBER 2026 \quad / \quad FOR REVIEW}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Honeycomb and line-graph Gibbs states\\[3pt]under local perturbations\par}
+\medskip
+\noindent
+This note proposes a stability argument for the polylogarithmic
+unitary depth bound. The perturbation can have an extensive norm,
+can act everywhere and can break all the local conservation laws
+used in the unperturbed calculation. Its strength per site has
+to be sufficiently small. We prove a gap estimate for an auxiliary
+family of pure states, without assuming a physical gap, free energy
+regularity, or exponential decay of spin correlations at temperature
+$1/\beta$. The argument uses the two accompanying drafts on
+elementary circuits and the honeycomb bond algebra.
+Theorem~\ref{thm:line} on page~\pageref{thm:line} extends
+the conclusion to Pauli interactions whose anticommutation
+graph is a line graph.
+
+\section{Statement and strategy}
+Use the $L$ by $L$ periodic array with two qubits per cell and
+the honeycomb bonds $ZZ,XX,YY$ of~\cite{free}. Let $K_*$
+be as in equation (1) there. Thus $K_*$ is a sum of local
+functions of plaquette signs and hopping terms along paths,
+each optionally multiplied by a real local function of nearby
+plaquette signs. Keep all range and strength bounds fixed,
+including a bound on the sums of the norms over formal signs
+at each cell of the declared supports. A support includes
+the paths and all coefficient data, even if cancellations
+make the actual support smaller. Write
+\[
+             K=K_*+V,\qquad V=\sum_X V_X,\qquad
+             \|V\|_{\loc}=\sup_a\sum_{X\ni a}\|V_X\| .
+\]
+Here $a$ is a cell, $V_X=V_X^\dagg$ and $\diam X\le R$ for a
+fixed $R$. The temperature is included in $K=\beta H$.
+
+\begin{theorem}\label{thm:pert}
+There exist $\eta>0$ and $C,d<\infty$ depending only on these
+fixed bounds such that, for $\|V\|_{\loc}\le\eta$ and
+$0<\eps<1/2$, the Gibbs state of $K$ is within trace distance
+$\eps$ of a convex combination of outputs of unitary circuits
+of depth at most $C[\log(2L/\eps)]^d$. A branch uses only the
+physical spins, starting in the same zero product state, with
+one-qubit and honeycomb nearest-neighbor two-qubit gates.
+\end{theorem}
+An example is the Kitaev honeycomb interaction~\cite{Kit}
+with arbitrary bounded anisotropies and a sufficiently weak
+field in arbitrary directions. No sampling or uniform compilation
+bound is asserted. The smallness threshold may deteriorate rapidly
+with the fixed bounds. In particular the conclusion at each fixed
+finite $\beta$ does not give a temperature-independent interval
+for a physical field in $H$.
+
+\key{Division of the argument.}
+We use the scale comparison of Appendix F of~\cite{depth} to
+reduce the strong part of the preparation to a fixed mesh.
+On that mesh the amplitude for the reference interaction is a
+product of invertible Gaussian operations in static sign sectors.
+It is possible to use a different unitary for each dimer label
+while keeping the superposition of fluxes coherent. A positive
+identity leaves one hole per list of candidate holes. We keep
+its small error as an exact central weight, including all
+long paths in the log weight. This gives stabilizer input
+states and a path of uniformly gapped parent operators.
+
+The main difficulty is that a product of weak, local, nonunitary
+gates can have exponentially large condition number. Conjugating
+a small error on an entire disk of radius $r$ can cost
+$\exp(c r^2)$. An exponential decrease in $r$ would not pay
+this cost. We instead conjugate the individual entries of
+one-particle matrices \emph{before} taking their inverses and
+evolutions. A separate expansion by path length allows sparse
+strong changes when returning the temporary work spins.
+
+\section{Thermal reduction and the base amplitude}\label{sec:base}
+Put $E=\log(2L/\eps)$. Take $E$ sufficiently large. All
+thresholds below are fixed independently of $L,\eps$.
+Use the following construction from Appendices D and F
+of~\cite{depth}. We spell out which results are used since
+the sufficient gap assumption of those appendices is not
+an assumption here.
+
+\subsection{What the scale comparison supplies}
+Reserve square sets of whole cells of area between $k$ and
+$4k$, $k=\lceil k_*\log E\rceil$, on a periodic mesh of
+spacing between $S=\lceil E^s\rceil$ and $2S$. Use one set
+if $L<4S$. Remove all terms of $K$ meeting the reserved
+cells, obtaining $K'$. A prime on the reference interaction
+denotes the same deletion. For $L<10\lceil A\log E\rceil$
+the tree bound of Theorem 2 of~\cite{depth} already suffices,
+so the deletion is feasible in all cases below.
+
+With $b$ a large fixed integer, use lengths $a_0=b$,
+$a_J=\lceil A\log E\rceil$ and $a_{J+1}=h=\lceil K_h E\rceil$.
+The intermediate lengths at least square and at most take the
+fourth power at each step, as in~\cite{depth}. We take $K_h$
+large, then $A$ large, with $b$ fixed after these choices.
+Use the same schedules, declared supports, and deletions for
+the two interactions. Zero terms may be included.
+
+Denote by $K'_{\rm in}$ the restriction to terms internal to
+individual base boxes and by $G_j(K')$ the adjoints of the
+right evolutions of Appendix F of~\cite{depth}. Set
+\[
+          A_j(K')=G_j(K')e^{-K'_{\rm in}/2}.
+\]
+In each restoration round, before restriction the right evolution
+obeys $V_{\rm r}'=V_{\rm r} F$. Its generator is a sum of
+contributions of varying terms $P$ of the form
+\[
+       -\ii\int_{\mathbb R}\mu_1(u)\int_0^u
+                  e^{ivK(t)}P e^{-ivK(t)}\,dv\,du,\qquad
+                  |\mu_1(u)|\le C e^{-c\cosh u}.
+\]
+The function is the shifted rapid kernel of Section 3
+of~\cite{depth}. Here $K(t)$ is the current Hamiltonian
+on the undeleted system. For $G_j$ the data are exact
+through restoration at scale $a_j$, then restricted to
+distances $\lfloor a_j/100\rfloor$ from each anchor.
+Each term already internal at the base scale is included
+in the initial root.
+
+We use three conclusions, with the gate conventions of
+Theorem~\ref{thm:pert}.
+\begin{enumerate}
+\item The right Gram estimate of Lemma 33 and Appendix F
+of~\cite{depth} gives the target to error $e^{-20E}$ by
+normalizing
+\begin{equation}\label{eq:target}
+       \Bcal\big(A_{J+1}(K')A_{J+1}(K')^\dagg\otimes\one_{\rm res}\big)
+                 \Bcal^\dagg,\qquad \Bcal=\prod_j B_j .
+\end{equation}
+The $B_j$ are disjoint gates restoring interactions near
+the respective reserves. Their supports have radius $O(h)$,
+their norms and inverse norms are $\poly(E)$, and they
+have approximations at precision $e^{-E^2}$ by polynomial
+lists of ancilla-free physical unitaries with polynomial
+total absolute coefficients. These powers may depend on
+$k_*$. The proof uses only the $O(\log E)$ total restored
+strength per reserve and the indicated separations.
+\item By Lemma 44 of~\cite{depth} one has
+\begin{equation}\label{eq:hier}
+        A_{J+1}(K')=R_{J+1}\cdots R_1 A_0(K').
+\end{equation}
+Each $R_j$ has a bounded number of layers at length $a_j$,
+with gate diameters $O(a_j)$ and a bounded number of gates
+meeting a ball of radius $a_j$ in a layer. Each gate $D$
+satisfies
+\[
+           \|D-\one\|\le\delta_j
+             =\exp(-c a_{j-1}\log a_{j-1}).
+\]
+The proof gives unitary blocks at polynomial scale for each
+gate, its linear interpolation from identity and the inverse
+of that interpolation, to precision $e^{-E^2}$ with $\poly(E)$
+gates and $O(\log E)$ work spins.
+\item The base $A_0$ has a bounded number of layers of
+invertible matrices of diameter $O(b)$ by Lemma 41 of~\cite{depth}
+and the isolated cell roots. A radius-$b$ ball meets boundedly
+many of their declared supports in each layer. The number
+of layers and these geometric constants are independent of
+$b$. Each base box contributes only boundedly many gate
+groups. At the base, one group for one stage and one box
+uses a single round since the box determines its complete
+tuple of colors. The Hamiltonian data used for that round
+are always its original prescribed data, even after sorting
+disjoint gates.
+\end{enumerate}
+All bounds in the last two items are uniform over the
+deletions. Constants from work restoration in the first
+item will only be used after the computation on the
+undeleted spins.
+
+\subsection{A local comparison at a fixed length}
+Write $A=A_0(K_*')$. For each prescribed $\delta_0>0$
+one can choose $\eta=\eta(b,\delta_0)>0$ such that
+\begin{equation}\label{eq:base}
+                  A_0(K')=R_0 A
+\end{equation}
+with $R_0$ a bounded number of layers as in item 2 at
+length $b$ and with bound $\delta_0$. Indeed each gate
+of the two base products is a continuous function of the
+local data on a compact set of fixed dimension, with
+bounded inverse. For the integrals use unitarity at real
+times and dominated convergence. Only boundedly many
+patterns of earlier, simultaneous and later terms occur
+on a given patch. Combine terms of the same declared
+type if needed. One may also bound the difference directly
+by Duhamel with a constant depending on $b$.
+Replace the gates layer by layer from the input end,
+conjugating each local ratio by its still unchanged
+suffix. Only boundedly many gates of the suffix survive.
+Ratios from the same layer commute after this common
+similarity. A bounded coloring makes their enlarged supports
+disjoint within each new layer. This gives the assertion
+with an arbitrarily small prescribed bound. All operations at
+this fixed scale have fixed-size implementations.
+
+Thus it suffices initially to decompose $A A^\dagg$.
+The later pure vectors will be acted on by
+$R_{J+1}\cdots R_0$ and finally by the reserve gates.
+No approximation in trace norm to $A A^\dagg$ is made in
+this reduction.
+
+\section{The exact Gaussian identity at the base}\label{sec:gauss}
+Work in the bond representation of Section 2 of~\cite{free}.
+Use the graph of undeleted cells with their whole dimers
+and surviving edges. The same formal sign representations
+are faithful in direct sum even on a disconnected graph,
+by the distinct edge characters in Lemma 2 there. Write
+$c_v$ for its Majoranas and $u_{vw}$ for the oriented signs,
+so a bond is $\ii u_{vw}c_vc_w$. For a matrix $M(u)$ put
+\[
+                 \cL(M)_{vw}=M(u)_{vw}c_vc_w .
+\]
+The lift is isometric in each representation and preserves
+products and adjoints. Whenever its entries are bond
+expressions they descend to the physical spins, with norm
+at most the supremum norm over formal signs. This holds
+also for matrices of entries. In particular inverse and
+analytic operations within the algebra commute with passage
+to the physical representation.
+
+\subsection{An invertible Gaussian path}
+Run the isolated root on a unit interval, then one unit
+interval for each layer of the base schedule of
+Section~\ref{sec:base}. The product $A(t)$ starts at identity
+and ends at $A$. On each such interval in a formal sign
+representation its left generator is
+\begin{equation}\label{eq:B}
+      A'(t)A(t)^{-1}=\zeta(t)\one+
+                         \tfrac14\sum_{v,w}B(t)_{vw}c_v c_w ,
+                       \qquad B^{\trans}=-B .
+\end{equation}
+The scalar $\zeta$ depends on loop signs. In fact the
+conjugation of a quadratic expression by the exponential
+of another quadratic expression stays quadratic. Each real-time
+Hamiltonian used in the rapid kernel has this form plus
+a central scalar. The scalar of the varying term is unchanged
+by conjugation. Taking adjoints of the right generators
+preserves the form. Each entry of $\cL(B)$ is a spin bond
+expression, by expanding the one-particle conjugations as
+matrix products of lifted hopping matrices. Complex conjugation
+of the skew one-particle matrix is implemented by taking
+its negative adjoint. These rules do not require a choice
+of the sign representation in a physical circuit.
+
+Fix the dimer signs $s$ and the corresponding product of
+commuting dimer projections $\Pi_s$. Let $Q_0$ on each
+dimer have diagonal entries $1/2$ and upper entry
+$-\ii s_r u_{A_rB_r}/2$ in the notation of~\cite{free}.
+Solve the following equations, always using the entire
+path up to the current time,
+\begin{align}
+     \dot T&=\overline B T,\qquad T(0)=\one ,
+       & Z&=\one-Q_0+Q_0T^\dagg T Q_0,\nonumber\\
+     Q&=TQ_0 Z^{-1}Q_0T^\dagg ,
+       & \dot Q&=(\one-Q)\overline B Q-Q B(\one-Q),\nonumber\\
+     \Omega&=[\dot Q,Q],
+       & \dot O&=\Omega O,\qquad O(0)=\one .          \label{eq:proj}
+\end{align}
+Here $\Omega$ is real skew and $O$ is real orthogonal.
+Use the spin unitary $U_s(t)$ generated on the left by
+$\tfrac14\sum_{v,w}\cL(\Omega)_{vw}$ with initial identity.
+Write $U_s$ for its final value. Also define
+\begin{equation}\label{eq:f}
+          f_s=\int\big(2\Rea\zeta-\Rea\tr(BQ)\big)\,dt
+\end{equation}
+with the trace on the one-particle indices. It is understood
+as a central spin operator via the lift of the diagonal
+entries, taking the real part before any further change
+of coordinates.
+
+\begin{lemma}\label{lem:gauss}
+We have the positive decomposition
+\[
+                  A A^\dagg=\sum_s U_s e^{f_s}\Pi_s U_s^\dagg .
+\]
+\end{lemma}
+\begin{proof}
+With $c$ a column, the commutator in~\eqref{eq:B} gives
+$A(t)cA(t)^{-1}=T^\dagg c$. Indeed the coefficient matrix
+on the right has derivative $-T^\dagg B$.
+The annihilator columns of the image of the dimer vacuum
+span $T\operatorname{ran}Q_0$, of orthogonal projection $Q$.
+They are maximal isotropic since $T$ is complex orthogonal.
+As in Lemma 3 of~\cite{free}, the covariance
+$\langle c c^\trans\rangle$ on the ray is $2Q$ and
+$\overline Q=\one-Q$. Differentiating the orthogonal
+projection gives the displayed formula for $\dot Q$, since
+$(\overline B)^\dagg=-B$. Then $[\Omega,Q]=\dot Q$,
+$\Omega^\dagg=-\Omega$ and $\overline\Omega=\Omega$.
+The unitary obeys $U_s(t)^\dagg c U_s(t)=O(t)c$, so
+it produces the same vacuum ray. Its scalar phase need
+not be chosen consistently across loop sectors. The squared
+norm of the original image has logarithmic derivative
+$2\Rea\zeta+\Rea\sum_{v,w}B_{vw}Q_{vw}$, which yields
+\eqref{eq:f} since $B$ is skew. Each diagonal lifted product
+is a scalar in every sign representation, hence is central.
+The equality follows first with $\Pi_s$ inserted between
+$A,A^\dagg$ in each representation, where it has rank one,
+then on the physical spins by faithfulness. Sum over $s$.
+\end{proof}
+
+\subsection{Uniform estimates before choosing the base length}
+For a matrix with operator entries use the norm
+\[
+ \|M\|_\mu=\max\left\{
+    \sup_v\sum_w e^{\mu d(v,w)}\|M_{vw}\|,\,
+    \sup_w\sum_v e^{\mu d(v,w)}\|M_{vw}\|\right\}.
+\]
+Here $d$ uses the original maximum-coordinate cell metric.
+This norm is submultiplicative and bounds the operator norm.
+For scalar entries depending on $u$ take the supremum over
+signs \emph{inside} the sums. The same estimates then hold for
+the lifted spin entries.
+
+\begin{lemma}\label{lem:uniform}
+There are $c,C>0$ independent of $b,E$ with the following
+properties.
+\begin{enumerate}
+\item The lifted $B,T,T^{-1},Z,Z^{-1},Q,\dot Q,\Omega,O,O^{-1}$
+have $\|\cdot\|_c\le C$. These estimates hold also for
+their adjoints and on fixed complex neighborhoods of
+each real-time parameter interval in the preparation path.
+For the latter statement each conjugated function is continued
+by reflection of its Taylor coefficients.
+\item $B,T,Z$ and their adjoints have bandwidth $C b$ and
+lifted entries supported within $Cb$ of their row cell.
+Every entry is a sum of terms in the bond algebra on that
+region. The same holds for the input $Q_0$.
+\item Write $f_s$ as a sum over cells of the corresponding
+rows in~\eqref{eq:f}, including the local scalar terms at
+their anchors. Each summand is bounded by $C$ and changes
+by at most $C e^{-c r}$ on restricting all data to the
+radius-$r$ box about its anchor, at the same schedule.
+The analogous change bound holds for the absolute sum
+of entries on a specified central row of the matrices
+in item 1.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A real-time one-particle generator at any fixed anchor and
+restriction is of fixed range and has bounded sums of
+absolute rows and columns, also for complex interpolation
+parameter in a fixed neighborhood. At frequency $v$ its
+exponential thus has norm $\|\cdot\|_\mu$ at most
+$\exp(C_\mu |v|)$ for fixed $\mu$ by its power series.
+A single varying hopping term at $a$ inserts a fixed
+matrix near $a$ between two such factors. Consequently
+each resulting coefficient at $(i,j)$ is bounded by
+\[
+       C_\mu \|P\|_*\, e^{C_\mu |v|}
+                   e^{-\mu(d(i,a)+d(j,a))},
+\]
+using the declared formal strength $\|P\|_*$.
+This bound also holds before taking the supremum over
+formal signs. Integrate against the rapid kernel and
+sum over the anchors, decreasing $\mu$ by a fixed factor.
+This proves the norm bound for $B$. The isolated root
+has the same bound directly. A bounded number of unit
+intervals now gives the estimates on $T,T^{-1},Z$.
+In every layer the one-particle matrices are block
+diagonal on disjoint gate patches, so their propagators
+within that layer have the same exact patch support.
+Multiplying the bounded number of layers proves item 2.
+
+On the real axis $c_1\one\preceq Z\preceq C_1\one$ uniformly
+over signs. Conjugation of $Z$ by the weights $e^{\alpha d(i,i_0)}$
+changes its operator norm by at most $C|\alpha|$ in the sense
+that the norm of the difference is so bounded, by the preceding
+weighted sums. Take $\alpha>0$ sufficiently small for
+the inverse perturbation estimate. This proves exponential
+decay of each entry of $Z^{-1}$, uniformly over signs.
+Summing with a smaller exponent proves its weighted estimate.
+Small complex changes of the time parameter preserve that
+estimate by the same perturbation argument in the weighted
+norm. The other expressions follow from products and the
+bounded-time differential equations.
+
+For item 3 compare with the dynamics dropping all terms
+whose data extend beyond the box and extending missing
+coordinates by idle dimer pairs. For $B$, a removed anchor
+has the displayed exponential estimate. For a retained
+anchor the real-time difference contains an insertion
+outside the box up to a fixed margin by Duhamel. Its
+coefficient bound has the same exponential factors along
+the successive matrix indices, one visiting the removed
+data. The extra duration factor is integrable against the
+kernel. In particular at a row $i$ in the box this gives
+$C e^{-c\,\dist(i,\mathrm{outside})}$ in absolute row sum,
+with the analogous column estimate. This estimate propagates
+through products by telescoping, through each evolution by
+Duhamel and through the inverse by the resolvent identity.
+One may sum the intervening exponential factors with a smaller
+exponent since the lattice has polynomial growth.
+The local scalar and diagonal product terms then give the
+last assertion. All time intervals here have bounded combined
+length independently of $b$.
+\end{proof}
+
+\section{An exact ensemble with a weak central factor}\label{sec:exact}
+Fix $r_0$ large, independent of $E$, before choosing $b$.
+Let $f_s^{[r_0]}$ be the sum obtained by the local restrictions
+in Lemma~\ref{lem:uniform}. It is a sum of functions of
+\emph{intact} plaquettes of the undeleted graph.
+Indeed each contracted dimer is a square-grid vertex. A cycle
+supported in a box of radius at most $r_0$ has a filling
+by unit faces within the box over $\mathbb F_2$. At a
+missing vertex none of the four adjacent edges occurs,
+so the four incident face coefficients are equal. Each
+connected deleted square has diameter larger than $4r_0$
+for sufficiently large $E$. These equalities connect the
+incident faces to one outside the filling, so all their
+coefficients vanish. All faces that occur are intact.
+As in Section 3 of~\cite{free}, the cycle before contraction
+is determined by its nondimer edges, and formal face
+assignments on a box extend to edge signs. This proves the
+claim even near the deletions. An idle dimer used to compare
+matrices contributes zero to the logarithmic derivative.
+
+Telescope the row restrictions from a fixed initial radius
+up to $r_0$. Their successive increments have norms
+$C e^{-c r}$ on all formal plaquettes in their support,
+using extension from the larger box. Hence the sum of norms
+over terms meeting a given plaquette is bounded by
+$C\sum_{r\ge0}(1+r)^2 e^{-cr}$, independent of $r_0,b$.
+For the exact central tail $f_s-f_s^{[r_0]}$ continue
+telescoping on the physical spins, eventually using the
+whole torus. The uniform exponential bound still holds,
+since the difference from the full row was bounded on
+all edge signs. Here the individual functions can include
+noncontractible loops.
+
+\subsection{Keeping every outcome of the list identity}
+Use the candidate centers and the deformed coarse tiling
+of Section 4 of~\cite{free} with the truncation radius fixed at $r_0$. Use $n_0=\lceil r_0^2\rceil$ candidates
+on each list, and pitch $m=C_*n_0(r_0+R_*+1)$ with a
+sufficiently large constant $C_*$. The missing checks in a
+candidate cluster are simply left out of its list of variables.
+For a fixed assignment of all intact plaquette signs outside
+the candidates, $e^{f_s^{[r_0]}}$ factors as a positive scalar
+times functions $g_i$ of the separate candidate clusters.
+After scalar rescaling
+\[
+                         4p\le g_i\le1
+\]
+for fixed $0<p\le1/8$ independent of $r_0,b$. This uses the
+preceding uniform variation bound on the fixed number of
+plaquettes in one candidate. Empty clusters can be used as well.
+
+Apply the list identity from Section 5 of~\cite{depth} after
+\cite{chain}, now pointwise on these commuting functions.
+For the first entry use index zero and write
+$\Delta_i=g_i-p$, $d_i=\Delta_i/(1-p/2)$, $\lambda=1-p/2$.
+All products on the right range over $i>0$. Then
+\[
+ \prod_{i\ge0} g_i
+    =\Delta_0\left(\prod g_i-\prod\Delta_i\right)
+       +p\left(\prod g_i-\prod d_i\right)
+       +(p+\lambda^{n_0-1}\Delta_0)\prod d_i .
+\]
+Each difference telescopes into positive products.
+Each term has a free cluster, except in the last term where
+the selected cluster has a residual factor $1+X$ with
+$\|X\|_\infty\le p^{-1}e^{-p(n_0-1)/2}$. Use $X=0$ at
+a free cluster. Fix all other signs. For every retained
+label the selected clusters now carry a multiplication
+operator
+\[
+                    H_{\rm hole}=\tfrac12\sum_i \log(\one+X_i)
+\]
+in the central spin algebra. All other data in $X_i$ have
+become parameters. In particular $X_i$ is supported on a
+fixed-radius set of spins even though its numerical entries
+may depend on the classical outcomes elsewhere.
+
+\subsection{The input constraints}
+The product of $\Pi_s$ and the specified plaquette projections
+is a positive sum of rank-one stabilizer projections onto
+vectors $z$, by the interface Clifford construction in
+Section 4 of~\cite{free}. That construction still works
+with any subsets of the checks absent. Missing sites are
+omitted from the half-strip and cell algebras. All the
+geometric separation conditions used there persist since
+each selected cluster imposes no projection. A residual
+central weight is handled separately. In this application
+$L\ge10\lceil A\log E\rceil$ is eventually much larger
+than the fixed mesh pitch $m$.
+
+Each $z$ can therefore be prepared on the undeleted spins
+by a Clifford circuit of bounded depth and range depending
+only polynomially on $r_0$. In particular it has a complete
+set of independent commuting Pauli stabilizers $P_i$,
+one per original input qubit on these spins, supported
+within $r_s=\poly(r_0)$ of their index cells. Obtain them
+by conjugating the signed single-qubit $Z$ tests through
+the circuit. On the active system the joint kernel of
+$h_i=(\one-P_i)/2$ is the line through $z$.
+
+Define the central operator
+\begin{equation}\label{eq:central}
+            C_s=\tfrac12(f_s-f_s^{[r_0]})+H_{\rm hole}.
+\end{equation}
+It can also depend on the remaining classical labels,
+left implicit. Lemma~\ref{lem:gauss} and the preceding positive
+expansions express $A A^\dagg$ as an \emph{exact} positive
+sum of outer products of the vectors
+\[
+                               e^{C_s}U_s z .
+\]
+Indeed $C_s$ commutes with $U_s$, with every imposed check
+and with $\Pi_s$. We do not require that $C_s$ commute with
+the individual stabilizers of $z$ after the pure refinement.
+Every exponential in~\eqref{eq:central} is retained, without
+discarding unlikely signs or long loops.
+
+\section{The preparation gap}\label{sec:gap}
+Consider successively the following invertible maps from the
+input $z$. First run $U_s(t)$, then $e^{u C_s}U_s$ with $u$
+from zero to one. Finally append the layers of $R_0,\ldots,R_{J+1}$,
+each by simultaneous linear interpolation from identity.
+Write $M$ for the current product of these latter layers,
+including any partial layer. Denote the entire current map
+by $G$ and put
+\[
+      q_i=G h_i G^{-1},\qquad H_I=\sum_{i\in I} q_i^\dagg q_i .
+\]
+Here and below the subset $I$ refers to indices only and
+does not truncate the operators.
+
+\begin{lemma}[A commutator bound for a common similarity]\label{lem:comm}
+For commuting idempotents $q_i$ put
+$\chi=\sup_i\sum_{j\ne i}\|[q_i,q_j^\dagg]\|$.
+Then $H_I^2\succeq(1-\chi)H_I$ for every subset $I$.
+\end{lemma}
+\begin{proof}
+Write $H_i=q_i^\dagg q_i$. Since $q_i^2=q_i$,
+$\|q_i x\|^2=\langle q_i^\dagg q_i x,q_i x\rangle$
+in the convention linear in the second argument, so
+$H_i^2\succeq H_i$ by Cauchy--Schwarz. Also
+\begin{equation}\label{eq:comm}
+ H_iH_j=(q_iq_j)^\dagg(q_iq_j)+q_i^\dagg [q_i,q_j^\dagg]q_j .
+\end{equation}
+The two terms of the commutator error in the anticommutator
+are bounded below in sum by
+$-\|[q_i,q_j^\dagg]\|(H_i+H_j)$. Sum over the pairs.
+\end{proof}
+
+\subsection{Unitary and central steps}
+During the unitary path $\chi=0$.
+In the next step fix a Pauli $P=P_i$ and write
+\[
+       \Gamma_P=C_s-P C_s P,\qquad
+       \Ad_G(P)=U_s e^{u\Gamma_P}P U_s^\dagg ,
+       \qquad \Ad_G(X)=G X G^{-1}.
+\]
+Conjugation by $P$ just changes signs of bonds, preserving
+the center, so the two central exponents commute. Only
+summands of~\eqref{eq:central} meeting the support of $P$
+contribute to $\Gamma_P$. By the telescoping estimate of
+Section~\ref{sec:exact},
+\[
+       \|\Gamma_P\|\le \poly(r_s)e^{-c r_0}.
+\]
+Omitting terms outside the distance-$l$ neighborhood of
+the support gives an error $\poly(r_s)e^{-c' l}$,
+with constants adjusted for small $l$.
+The spin generator of $U_s$ has an exponential interaction
+bound per site independent of $b$. This follows by telescoping
+the rows of $\cL(\Omega)$ with Lemma~\ref{lem:uniform}, exactly
+as in Section 3 of~\cite{free}. The finite-time propagation
+bound~\cite{LR} therefore gives approximants for each $q_i$
+on balls of radius $r_s+l$ to error $\poly(r_s)e^{-c'' l}$,
+uniformly on both steps. The estimate follows by restricting
+$\Gamma_P$ first to an enlargement of size $l/3$ and then
+applying propagation for $U_s$, absorbing factors polynomial
+in $l$ in the exponent.
+
+Each $q_i$ in the central step differs from its value after
+the unitary by at most $\poly(r_s)e^{-c r_0}$. For index
+distances up to $4r_s+4r_0$ use this difference in
+$[q_i,q_j^\dagg]$ and the previous exact commutation.
+For larger distances use the disjoint approximants just
+obtained. The sum over any row is at most
+$\poly(r_s+r_0)e^{-c' r_0}$. Choose $r_0$ sufficiently large
+to make this less than $1/8$. It remains fixed hereafter.
+
+\subsection{A formula for the response to one stabilizer}\label{sec:localresponse}
+We next conjugate by $M$. Giving a path of matrices with
+only operator-norm tails in the support radius would be
+inadequate for this step. Instead we use a formula whose
+inputs all have support on the base scale.
+
+A superscript $P$ on a lifted object will mean conjugation
+of all its entries by $P$. In the one-particle formulas
+this is evaluation with each edge sign changed by its
+Pauli commutation sign with $P$. The dimer label $s$
+is held fixed, so the sign changes act on $Q_0$ as well.
+Set
+\[
+      V_P(t)=U_s(t)(U_s(t)^P)^\dagg,\qquad
+      D(t)=O(t)(O(t)^P)^{-1},\qquad
+      \mathcal J(N)=\tfrac14\sum_{v,w}\cL(N)_{vw} .
+\]
+Then
+\begin{align}
+   \dot V_P&=\mathcal J(\Omega-D\Omega^P D^{-1}) V_P,
+                              &V_P(0)&=\one ,        \label{eq:V}\\
+   G P G^{-1}&=\Ad_M(V_P)\,e^{\Ad_M(\Gamma_P)}\,\Ad_M(P)
+                                                         \label{eq:conj}
+\end{align}
+in the later layers, with the endpoint in~\eqref{eq:conj}.
+For~\eqref{eq:V}, in each formal representation
+$V_P^\dagg c V_P=Dc$. Differentiate the two factors in $V_P$
+and conjugate the second quadratic generator by $V_P$.
+The matrix becomes $D\Omega^P D^{-1}$ by orthogonality.
+All formulas are in the lifted algebra, so the result holds
+on the spins. The second identity follows by centrality.
+At an earlier time one can use the same expression with
+the current $U_s(t)$, no central factor until that step,
+and $M=\one$.
+
+We specify the \emph{primitive entries} used below.
+They are the entries of the lifts of $B,\overline B,T,T^\dagg,Z,Q_0$
+and their versions with flipped signs, the local scalar
+terms in $\zeta$, the local terms of $f_s^{[r_0]}$ and
+$H_{\rm hole}$, the stabilizer $P$ itself, and adjoints
+needed in the real part of~\eqref{eq:f}. They have support
+and bandwidth at most $C b$ by Lemma~\ref{lem:uniform} and
+the choice $b\gg r_s$. The adjoints in these definitions
+are taken \emph{before} applying $\Ad_M$. Apply $\Ad_M$
+to the individual primitive entries, including in the
+formulas for $Z^P$ and the sign differences. All remaining
+operations consist of products, sums, integrals, linear
+differential equations, exponentials and inverses.
+Similarity commutes exactly with each of them, entrywise
+on the lifted matrices. For example the transformed inverse
+is the inverse of the transformed $Z$, even though the latter
+need not be Hermitian. All estimates below use this prescription.
+
+\begin{lemma}[Uniform response under weak layers]\label{lem:weak}
+For $b$ sufficiently large and $\sum_{j\ge0}\delta_j$
+sufficiently small, every $q_i$ in the later layers has
+norm at most $C_{r_0}$. Appending a layer or partial layer
+at length $l=a_j$ changes $q_i$ by at most $C_{r_0}\delta_j$.
+Throughout this layer there are approximants on balls of
+radius $C l+R$ about the index with error $C_{r_0}e^{-cR}$
+for every $R\ge0$. Here $c>0$ and $C_{r_0}$ are independent
+of $b,j,E$ after taking $b$ sufficiently large.
+\end{lemma}
+\begin{proof}
+\emph{Primitive entries.}
+The forward cone of each primitive after any number of these
+layers is contained within $C l$ of its original anchor.
+At scale $a_j$ it encounters only a bounded number of gates
+per layer, since $\sum_{t<j}a_t\le C a_{j-1}$.
+For a gate within $\delta$ of identity, conjugation costs
+at most $1+C\delta$ and changes any input $X$ by
+$C\delta\|X\|$ in norm. Thus each primitive after applying
+$\Ad_M$ is bounded by a constant times its initial norm,
+its total change is at most $C\sum_j\delta_j$ times that
+norm and its change in one layer is at most $C\delta_j$
+times that norm. These assertions hold for differences
+of flipped and unflipped primitive entries too, since
+the same gates act on both versions. Hence the corresponding
+matrix estimates hold in $\|\cdot\|_\mu$ for a fixed
+small $\mu>0$.
+
+\emph{Unanchored matrices.}
+In this norm the inverse of $Z$ was bounded before the
+similarities, also for the flipped version and the adjoints.
+By the Neumann series the transformed inverses are bounded,
+with changes in one layer at most $C\delta_j$ by the
+resolvent identity. All the products of~\eqref{eq:proj}
+and the propagators $O,O^{-1}$ have the same type of bound
+by Duhamel. This applies in the weighted norm on a fixed
+complex neighborhood of each Gaussian interval. In
+particular it holds for $D,D^{-1}$.
+
+\emph{Anchored differences.}
+Use $d_i(v)$ for the distance from $v$ to the support
+cells of $P_i$ and put
+\[
+            |N|_{i,\mu}=\sum_{v,w}
+                e^{\mu(d_i(v)+d_i(w))}\|N_{vw}\| .
+\]
+Multiplication on either side by a matrix of bounded
+$\|\cdot\|_\mu$ costs at most that bound in this norm,
+by the triangle inequality for distances. The difference
+$Q_0-Q_0^P$ has bounded $|\cdot|_{i,\mu}$ depending only
+on $r_s$. So does $B-B^P$. To verify this directly, a
+changed varying term at an anchor near $P$ uses the two
+exponential legs of Lemma~\ref{lem:uniform}. A change of
+a real-time Hamiltonian inserts a difference on fixed-range
+terms meeting the support of $P$. For each such insertion
+one now has exponential legs between the row, the anchor,
+the insertion and the column, in the order of multiplication.
+The product of the absolute bounds is summable over all
+intermediate positions with a smaller $\mu$, even after
+the two weights measuring distance to $P$. Indeed the path
+through the insertion reaches the support within a fixed
+margin, so its total length dominates the sum of the two
+distances up to that margin. Duhamel adds a factor $C|v|$
+to the previous integrable bound in the frequency. This
+proves the assertion with constants independent of $b$.
+It also holds for $T-T^P$ and $Z-Z^P$ by products and
+Duhamel, and for all adjoints.
+
+After the similarities the preceding primitive bounds and
+their changes by $C_{r_0}\delta_j$ hold in this anchored
+norm. For the inverses use the exact factorization with
+$Z-Z^P$ in the middle. Telescope through products and
+use the difference formula for the evolution of $O$,
+with an insertion of $\Omega-\Omega^P$. This bounds each
+resulting anchored difference by $C_{r_0}$ and its change
+through one layer by $C_{r_0}\delta_j$. For the latter
+claim take the difference of the two insertion formulas
+and telescope again, so every summand still contains
+an anchored factor and one factor gaining $\delta_j$,
+possibly the same one. In particular $D-\one$ and
+$D^{-1}-\one$ obey those bounds. Write
+\[
+   \Omega-D\Omega^P D^{-1}
+    =(\Omega-\Omega^P)- (D-\one)\Omega^P D^{-1}
+                               -\Omega^P(D^{-1}-\one) .
+\]
+This proves them for the generator summed in~\eqref{eq:V}.
+The sum of entries costs at most the anchored norm, with
+no system volume. For $\Gamma_P$ take the diagonal trace
+of the difference in the lifted $BQ$ in~\eqref{eq:f},
+with the adjoint term handled separately. The scalar,
+short-weight and hole differences have only boundedly
+many surviving terms near $P$ at fixed $r_0$. All assertions
+follow also for the transformed $\Gamma_P$ and the spin
+generator of $V_P$. Their exponentials or propagators
+cost at most $\exp(C_{r_0})$, absorbed in $C_{r_0}$. Equation
+\eqref{eq:conj} proves both the norm and variation estimates.
+
+\emph{Spatial truncation.}
+Restrict the one-particle indices to a box of radius
+$R+r_s$ about the index cell, by compressing primitive
+matrices, using the principal submatrix of $Z$ and its
+versions before inversion. Do not compress the spin
+Hilbert space of each retained entry. The resulting
+spin support lies in the stated enlargement. All
+unanchored bounds hold uniformly for the restricted
+formulas. Indeed the untransformed principal submatrices
+of $Z$ have the same lower bound, the weighted inverse
+proof works on any subset, and the simultaneous
+perturbation bound is unchanged. For comparing inside
+and outside one can replace each primitive by its
+block diagonal part for this partition, keeping both
+parts through the operations. In the unanchored products
+the difference is a sum with one off-block insertion.
+For the inverse use the resolvent identity, and for
+the evolution use Duhamel. In any anchored expression
+these insertions occur in matrix paths that visit both
+the outside and an anchored factor. The change of an
+anchored primitive itself has an outside index.
+Keeping half of the exponential decay along the path
+from the anchored factor to the outside bounds the
+total absolute error by $C_{r_0}e^{-cR}$. More explicitly
+for a term $X N Y$ with $N$ anchored, a path from either
+endpoint of $N$ to an outside index must have length
+plus that endpoint's distance to the support at least
+$R$. Weight that side of the product and $N$ by
+$e^{\mu d}$ in the preceding sums and extract $e^{-\mu R}$
+in the unweighted sum. Each difference formula has a
+bounded number of factors, allowing already bounded
+propagators as single factors. The all-outside anchored
+blocks obey the same estimate. Summing the entries or
+the diagonal and then solving~\eqref{eq:V} preserves it.
+The local scalar, short and hole differences are retained
+in full. This proves the last assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:gap}
+Choosing $r_0,b,\eta$ in that order, every nonzero $H_I$
+on the entire path has positive gap at least $1/2$ off
+its kernel. The kernel of the full sum is the line
+through $Gz$.
+\end{proposition}
+\begin{proof}
+During one layer at length $l=a_j$ the sum in a row
+of absolute changes of the commutators is at most
+\[
+              C_{r_0}\big((1+l)^2\delta_j+e^{-c l}\big).
+\]
+At distances below a sufficiently large constant times
+$l$, use the variation estimate of Lemma~\ref{lem:weak}.
+At larger distances use disjoint approximants with
+$R$ a small fraction of the distance, both before
+and after the change, and sum the exponential tail.
+There are boundedly many layers per scale. For $j>0$
+the sum over scales is arbitrarily small with $b$
+large, since $a_j\le a_{j-1}^4+C e^{a_{j-1}/A}$
+and $\delta_j=e^{-c a_{j-1}\log a_{j-1}}$. This also
+ensures the smallness required for the inverse perturbation
+bound. Fix such a $b$, then choose $\delta_0$ small
+enough for the base layer contribution and take $\eta$
+from~\eqref{eq:base}. Including the central step gives
+$\chi\le1/2$ throughout. Lemma~\ref{lem:comm} gives the
+gap, and common similarity gives the kernel.
+\end{proof}
+
+\section{Sparse restoration without a volume loss}\label{sec:sparse}
+At the endpoint add the reserve qubits in any specified
+computational word and the corresponding single-qubit
+projections testing that word. For a subset $P'$ of the
+reserve indices write $\Bcal_{P'}=\prod_{j\in P'}B_j$.
+The constraints after restoration are the similarities
+of all the endpoint $q_i$, including the word tests, by
+$\Bcal_{P'}$. Write $q_i^{P'}$ for these similarities,
+with the subset indicated by a prime to distinguish it
+from a Pauli sign change. Their common kernel is always
+one-dimensional. To control their gap we will need more
+than the radial tail of Lemma~\ref{lem:weak}.
+
+\begin{lemma}[Expansion by connected paths]\label{lem:path}
+At the unfilled endpoint each $q_i$ is a norm convergent
+sum $\sum_{p\ge0} X_{i,p}$ with
+$\|X_{i,p}\|\le C_b e^{-c_b p}$. Each coefficient belongs to
+the span of operators supported on unions of at most
+$C_b(p+1)$ balls of radius $C_b h$ which can be connected
+to the index cell by a walk of length at most $C_b(p+1)h$.
+Constants may depend on all the preceding fixed choices but
+are independent of $E,k_*,s$. This includes the point tests
+on reserve sites.
+\end{lemma}
+\begin{proof}
+Work in the formulas of Section~\ref{sec:localresponse}
+with the final weak similarities already applied. We will
+use convergence in operator norm of whole coefficients.
+An absolute sum of the individual matrix paths is not
+required.
+
+With $\lambda$ a sufficiently large fixed scalar put
+$W=\one-Z/\lambda$ for the transformed lifted $Z$, and
+likewise for each version. Before similarity the spectral
+bounds give $\|W\|\le1-\gamma$ for some fixed $\gamma>0$.
+By the smallness condition of Lemma~\ref{lem:weak} this
+remains at most $1-\gamma/2$ after similarity, decreasing
+the allowed perturbations if needed. Introduce a complex
+parameter $z_*$ and replace each inverse $Z^{-1}$ by
+\[
+                   \lambda^{-1}(\one-z_* W)^{-1}.
+\]
+The inverse has uniformly bounded operator norm on
+$|z_*|\le1+\gamma/4$. The same diagonal conjugation
+estimate as for Lemma~\ref{lem:uniform}, now with
+operator entries, gives bounded weighted sums there
+with a smaller exponent. Indeed the changes from diagonal
+weights are small in operator norm by the row and column
+bounds, and the inverse bound then implies entrywise
+decay.
+
+Use the algebraic formula on the right of~\eqref{eq:proj}
+for $\dot Q$ in the definition of $\Omega$. Multiply
+the generators of $O$ and $O^P$ by $z_*$, using the
+inverse evolutions for their inverses, and multiply
+the generator of~\eqref{eq:V} by $z_*$. Multiply the
+exponent $\Ad_M(\Gamma_P)$ in~\eqref{eq:conj} by $z_*$
+as well. In $\Gamma_P$ all adjoint formulas for the
+real part are continued with the \emph{same} variable,
+using separate adjoint primitives. The result is analytic
+on a disk of radius strictly greater than one and equals
+the desired expression at one. At other arguments the
+matrices need not be orthogonal. Use the inverse in
+$D=O(O^P)^{-1}$ and its inverse in~\eqref{eq:V}.
+In particular $D-\one=(O-O^P)(O^P)^{-1}$ still has
+an anchored difference. The anchored estimates in
+Lemma~\ref{lem:weak} use products and inverse identities
+that remain valid on this disk. They bound the spin-valued
+analytic expression by $C_b$ independently of the total
+number of spins. Cauchy's estimate gives the asserted
+coefficient bound.
+
+To verify the support statement, expand
+$(\one-z_* W)^{-1}$ into powers and the evolutions in
+ordered integrals. A degree-$j$ inverse coefficient is
+a path of $j$ matrix factors $W$. Each matrix product
+concatenates paths at a common index. Each occurrence of
+an evolution generator uses one power of $z_*$, so a
+degree-$p$ coefficient of a matrix in these formulas
+is a sum of paths of at most $C_b(p+1)$ primitive factors.
+This follows by induction through the fixed number of
+nested formulas. A product at a fixed level adds the
+lengths, and in an evolution the number of inserted
+generators plus their total internal degree is at most
+the degree of the term. The bound uses the finite bandwidth
+of the primitives, including the exact $T$, which comes
+from the bounded number of base layers.
+
+For each spin sum first write the anchored differences
+as in Lemma~\ref{lem:weak}. The difference between a primitive and its version
+with flipped signs can be nonzero only
+within $Cb$ of the stabilizer support before the weak
+similarities. Hence every path summed in the generator
+of $V_P$ or in the trace difference of $\Gamma_P$ comes
+within $C b+r_s$ of the index. A short, hole or scalar
+difference already has this property. This assertion for
+the inverses follows also by telescoping the individual
+powers, and for $D-\one$ by the preceding identity.
+After the weak similarities each primitive entry has
+spin support in a $C h$ ball at its row, with matrix
+steps of length at most $Cb$. A product of anchored
+spin sums is a union of their paths. They may be
+connected through the index with only $O(h)$ extra length
+per occurrence. The factors of $z_*$ in the spin evolution
+and the central exponential pay for the number of such
+occurrences. Traversing each path out and back and including
+the stabilizer gives the stated walk. Integrals and limits
+preserve membership in this span in finite dimension.
+\end{proof}
+
+\begin{lemma}\label{lem:after}
+For every $P'$ and sufficiently large fixed $s$ the
+constraints $q_i^{P'}$ have norm at most $\poly(E)$.
+They have approximants within radius $R$ of their indices
+to error
+\[
+                       \poly(E)e^{-c_b R/h}.
+\]
+The positive gap of the full sum of their squares is
+at least $1/\poly(E)$. These statements are uniform in
+$P'$ and the computational word. Their polynomial exponents
+can be chosen independently of $s$ once $k_*$ is fixed.
+\end{lemma}
+\begin{proof}
+Let $\mathcal D_j=\Ad_{B_j}-\mathrm{id}$. Then
+$\|\mathcal D_j\|\le 1+\kappa(B_j)\le\poly(E)$ and
+$\mathcal D_j$ kills operators supported off the
+corresponding neighborhood. Expand
+$\prod_{j\in P'}(\mathrm{id}+\mathcal D_j)$ on one
+coefficient $X_{i,p}$. Since the neighborhoods are
+disjoint, a subset in this expansion contributes only
+if a \emph{single} walk of Lemma~\ref{lem:path} can
+visit all its neighborhoods up to a margin of $C_bh$.
+Indeed the product of differences kills each spanning
+operator for which any one visit is absent.
+
+At most $C_b(1+p h/S)$ distinct centers can be visited.
+There are at most $\exp(C_b(1+p h/S))$ possible subsets.
+To see this, place an auxiliary mesh of pitch between
+$S/10$ and $S/5$ and sample the walk at steps in arc
+length at most $S/10$, using at most $2+C_b(p+1)h/S$
+samples. The first mesh box is fixed and each successive
+sample is in one of a bounded number of neighboring boxes.
+A bounded enlargement of each sampled box contains all
+centers visited along its portion of the walk, since
+$C_b h\ll S$ for large $E$. The separation gives a bounded
+number of such centers. This counts possible subsets
+even for a walk going around the torus. With one reserve
+the bounds hold directly. Thus, taking norms only after
+the differences have been grouped by subset,
+\[
+ \|\Ad_{\Bcal_{P'}} X_{i,p}\|
+       \le C_b e^{-c_b p}
+                  \exp\big(C_{b,k_*}\log E\,(1+p h/S)\big)
+       \le \poly(E)e^{-c_b p/2}.
+\]
+In the last inequality choose $s>1$ and take $E$
+sufficiently large. Every contribution is supported within
+$C'_b(p+1)h$ of the index, including the extra reserve
+supports. Truncating the sum proves the asserted locality.
+Also, if two subsets agree within distance $R$ of an
+index, their constraints there differ by at most
+$\poly(E)e^{-c'_b R/h}$, by keeping the identical short
+walks.
+
+Before applying the reserve gates, Proposition~\ref{prop:gap}
+gives gap $1/2$ on every subset of indices, still true
+with the point tests appended. Take a window of side
+$r=\lceil E^d\rceil$ with $d$ sufficiently large and
+$s>d+2$. Use the whole system if $L<2r$. There is at
+most one selected reserve within $S/4$ of the window.
+Here and below a fixed decrease of $1/4$ is allowed if
+needed for mesh rounding. Applying just that gate to
+all constraints of the window gives a gap at least
+$1/(2\kappa(B_j)^2)$ by the distance-to-kernel inequality
+in Lemma 34 of~\cite{depth}, or at least $1/2$ if there
+is none. Replacing this similarity by the whole subset
+changes the window sum by at most
+$r^2\poly(E)e^{-c_b S/h}$, by the preceding comparison.
+The kernel dimension is unchanged by the common
+similarity, so the true window gap is at least $E^{-d_0}$
+for a fixed $d_0$ independent of $d,s$ at large $E$.
+
+For the step to the full torus use the translate count
+of equation (25) of~\cite{depth} with~\eqref{eq:comm}.
+The omitted fraction of each anticommutator is at most
+$C d(i,j)/r$ for the cell distance, an upper bound even
+for distant pairs. By disjoint approximants the commutator
+norm is at most $\poly(E)e^{-c'_b d(i,j)/h}$.
+Thus the total loss in the coefficient of a single
+$H_i$ is at most $\poly(E)(1+h)^3/r$. There are only
+two qubits per cell. Choose $d$ after $d_0$ and these
+norm exponents, and then $s$, to make the loss at most
+$E^{-d_0}/2$. The global claim follows.
+\end{proof}
+
+\section{From the gap to physical gates}\label{sec:compile}
+We verify the precision and work assumptions of the unitary
+construction in Appendix D of~\cite{depth}. In particular,
+none of the weak similarities is itself a physical
+postselection.
+
+\subsection{Implementing the local matrix formulas}
+\begin{lemma}\label{lem:localblock}
+Before filling the reserves there are local approximations
+to $q_i(t)$ and their first time derivatives of error at
+most $e^{-100E}$ on balls of radius $\poly(E)$. On
+each interval of the preparation these approximants have
+polynomial analytic bounds on complex neighborhoods of
+inverse-polynomial width. On real inputs they have
+polynomial-scale unitary blocks to error $e^{-100E}$,
+with $\poly(E)$ elementary gates and $O(\log E)$ work spins.
+The work coefficient and the polynomial exponents can
+be fixed independently of $k_*,s$. The constant 100 can
+be increased to any fixed value.
+\end{lemma}
+\begin{proof}
+Use the index restriction in Lemma~\ref{lem:weak}, taking
+$R$ a sufficiently large multiple of $E$ with the extra
+$C h$ support included. It applies equally during the
+unitary step with the current $V_P(t)$ and during the
+central step with $u\Gamma_P$. The estimates extend
+to small fixed complex neighborhoods on each piece.
+For the Gaussian interval apply Lemma~\ref{lem:uniform}
+and complex continuation of the anchored formulas,
+over paths of bounded length. For the central interval
+only the scalar parameter in an operator exponential
+changes. For a weak layer use the complex linear
+interpolation and its inverse. Each gate is still
+within $2\delta_j$ of identity and the same argument
+in Lemma~\ref{lem:weak} applies with slack in all
+smallness thresholds. Cauchy's estimate gives the
+truncation bound for the derivatives on the real
+interval. All claims concern piecewise derivatives with
+the endpoint value taken from the current interval.
+
+For block implementation, the one-particle index uses
+$O(\log E)$ qubits. Bounded-size primitive entries
+are available by direct synthesis since $b$ is fixed
+and classical computations of angles are unrestricted.
+They include all finite-layer $T$ entries, the local
+functions in $f_s^{[r_0]}$ and the hole terms.
+Sign-flipped entries are conjugates by a known Pauli.
+A transformed primitive requires only the weak gates
+in its cone and their inverses, with a bounded number
+of calls per scale. Use the blocks of Section~\ref{sec:base}
+and reduce their scales to constants by the isometric
+column construction of Section 5 of~\cite{free}. Their
+operator norms are bounded by two. A product of
+$O(J+1)$ constant scales is polynomial. Its block uses
+one reusable register with a failure counter as in
+Lemma 25 of~\cite{depth}. Access to the scale changes
+uses the original terms directly, without a recursive
+expansion of calls at preceding levels.
+
+Combine the polynomial number of entries by controlled
+sums with matrix units to obtain the restricted lifted
+matrices. Their weighted bounds in particular give
+constant operator norms. For the possibly non-Hermitian
+transformed compression $Z_c$ compute its inverse as
+$(Z_c^\dagg Z_c)^{-1}Z_c^\dagg$. The smallest singular
+value is bounded below by a constant from the proof
+of Lemma~\ref{lem:weak}. The positive inverse series
+and block rescaling therefore apply. Here the dagger
+acts on the actual transformed compression in this
+algorithm for the inverse. This is distinct from
+transforming the primitive $T^\dagg$, for instance.
+All fixed products, differences, diagonal sums and
+entry sums have polynomial-scale blocks.
+
+For $O$, the sign-flipped matrix and their inverses,
+use the bounded-time propagator construction of
+Lemma 26 of~\cite{depth}. The lifted generators after
+similarity have bounded operator norms and analytic
+bounds by Lemma~\ref{lem:weak}. For~\eqref{eq:V} one
+more such construction suffices. Its summed generator
+has bounded norm on a fixed time interval even on the
+compressed indices by the anchored estimates. Compute
+the diagonal difference integral for $\Gamma_P$ by
+polynomially many quadrature nodes on each of the
+boundedly many Gaussian intervals. For example divide
+into fixed pieces inside the analytic disks and use
+moment matching on each with a Taylor remainder.
+Exponentiating the bounded $\Gamma_P$ after transformation
+uses the same propagator construction. The remaining
+operations of~\eqref{eq:conj} have bounded nesting.
+At each level a fixed number of additional logarithmic
+registers suffices. Numerical errors as small as
+$e^{-cE}$ for arbitrary fixed $c$ suffice after
+polynomial losses, and all scale-change blocks are
+available to $e^{-E^2}$.
+
+For the derivative, an alternative to differentiating
+these algorithms is interpolation on small intervals
+of the real parameter. The exact restricted formula is
+bounded on a complex neighborhood as proved above.
+Choose real subintervals so that a fixed Bernstein
+ellipse is contained in that neighborhood after
+rescaling. The degree-$p$ Chebyshev interpolant at
+the cosine nodes approximates the derivative to
+$O(\poly(E,p)e^{-c p})$. Indeed its exact series
+coefficients decay geometrically by contour integration
+in the ellipse, and sampling aliases higher modes into
+lower ones. Derivatives of the degree-$j$ Chebyshev
+polynomials on $[-1,1]$ have norm at most $j^2$.
+Thus the sum of absolute weights on the real matrix
+values is polynomial, including the rescaling of the
+interval. This gives the same block bound, using
+$p=O(E+\log E)$ with a sufficiently large constant.
+For the analytic propagation estimates one may use
+the exact derivative of the restricted expression,
+with this algorithm for its real evaluations.
+\end{proof}
+
+\subsection{Unitary evolution on the unfilled system}
+Use the ground-state continuation of Lemma 35 of~\cite{depth}
+on $\sum_i q_i^\dagg q_i$, starting from the Clifford
+preparation of $z$. Proposition~\ref{prop:gap} applies.
+The range assumption in that lemma can be obtained by
+truncating both the exact parent and its derivative as
+in Lemma~\ref{lem:localblock} for the simulation only.
+In particular no gap of a truncated parent is needed.
+
+For precision, the exact continuation uses the frequency
+filter $(1-e^{-\chi_0^2 x^2})/x$, with
+$\chi_0=\poly(E)$, and a real-time cutoff $\poly(E)$.
+The true global derivative has norm at most $L^2\poly(E)$.
+Thus the spectral and cutoff errors are at most $e^{-80E}$
+for sufficiently large polynomials as in Lemma 35.
+The finite-range approximation of each term and derivative
+changes the Hamiltonian and derivative by at most
+$L^2\poly(E)e^{-100E}$. In a conjugation of the derivative
+by a real-time evolution the change due to the Hamiltonian
+is at most twice the duration times its change times
+the derivative norm. The filter has polynomial absolute
+integral, so the total cost, even including the polynomial
+number of intervals, is below $e^{-80E}$ with the stated
+precision or a fixed increase. The restricted sum stays
+Hermitian by taking the indicated squares and their
+derivatives.
+
+All ranges and norms used for propagation are now
+polynomial. The localization, color decomposition and
+analytic simulation of Lemma 35 apply with the blocks
+of Lemma~\ref{lem:localblock}. Use one color sequence
+for the whole piecewise evolution. We obtain an ideal
+unitary $U_z^{\rm prep}$, a bounded number of layers
+of disjoint patch gates of diameter $\poly(E)$, preparing
+the normalized final vector of the unfilled system to
+$e^{-50E}$ in norm up to phase. Each patch gate has a
+physical implementation to $e^{-60E}$ on the subspace
+of blank work spins, returning those spins, using
+$\poly(E)$ gates and $O(\log E)$ work. The work coefficient
+is independent of $k_*,s$. Choose $k_*$ to supply it.
+
+\subsection{Filling all the reserves}
+\begin{proof}[Proof of Theorem~\ref{thm:pert}]
+Denote by $\lambda_z$ the nonnegative coefficients for
+the unnormalized vectors of Section~\ref{sec:exact},
+including all their classical labels. For a reserve word
+$x$ set
+\[
+      w_{zx}=\Bcal\big((R_{J+1}\cdots R_0 e^{C_s}U_s z)
+                                      \otimes |x\rangle\big).
+\]
+Use probability proportional to $\lambda_z\|w_{zx}\|^2$.
+The exact normalized outputs $w_{zx}/\|w_{zx}\|$ give
+\eqref{eq:target} after normalization by the identities
+proved above. All choices, including this reweighting,
+are made before the circuit.
+
+For any subset of restored sites taken as whole reserve
+sets the normalized output is a unique ground state
+by common similarity. Lemma~\ref{lem:after} gives its
+inverse-polynomial gap and an exponential interaction
+bound at rate $c_b/h$ with polynomial strength. To see
+the latter explicitly, take successive differences
+of the radius approximants on integer multiples of
+$h$ in that lemma, and use the same differences for the
+squares. An index at distance at most $(n+1)h$ costs
+at most $\poly(E)e^{-c_b n}$ in shell $n$. The number
+of such indices through any site and the support size
+cost polynomial factors in $n,h$, absorbed at a smaller
+rate. Thus the weighted commutator proof of propagation
+gives an exponent $\poly(E)|t|-c'_b d/h$ at distance
+$d$. The spectral clustering argument of Lemma 36
+of~\cite{depth} or~\cite{LR} applies with precisely
+these bounds. Taking $s$ sufficiently large after all
+the preceding choices, the marginal in the working
+patch of any one reserve changes by at most $e^{-60E}$
+under any subset of the \emph{other} restorations.
+Indeed add those gates one at a time, bounding the
+change by the covariance with $B_j^\dagg B_j$ divided
+by its expectation, at cost at most a polynomial by
+the inverse bound. The distance is at least $S/2$
+and there are at most $L^2$ additions.
+
+Now apply Lemma 37 and the last unitary telescope of
+Appendix D of~\cite{depth}. To recall the essential
+point, the unitary list for $B_j$ is conjugated into
+the frame of $U_z^{\rm prep}$, where its action on
+the input is supported on a common polynomial-size
+backward cone. The normalized sum has polynomial
+coefficient mass since $\|B_j^{-1}\|$ is polynomial.
+The phases adding those known vectors use just the
+projection fixing that input cone, including the
+reserve word. Its conjugate can be implemented by
+the forward patch of $U_z^{\rm prep}$ even with dirty
+work qubits at the time the phase is called. For
+a projection $P_0$ fixing the work word,
+\[
+ \|\wt U P_0\wt U^\dagg-U P_0 U^\dagg\|
+              \le 2\|(\wt U-U)P_0\| .
+\]
+The right side needs correctness only on that word.
+This gives a physical unitary at each reserve on a
+patch of radius $\poly(E)$, with no blank work needed
+for these final calls. The preceding marginal bound
+makes the error at each call at most $e^{-25E}$ up
+to phase even against an exactly normalized state
+with any previous subset of restorations. Telescoping
+the unitaries, then averaging the prescribed probabilities
+and using~\eqref{eq:target}, costs less than $\eps$.
+
+The final patches are disjoint for our choice of $s$.
+The earlier implementation on the unfilled system may
+borrow the nearest reserve sequentially inside each
+mesh box, using bounded coloring and reversed swap
+routes. This costs $\poly(E)$ depth since $S$ itself
+is a fixed power of $E$. All routing takes place on the
+original honeycomb. For $E$ below the fixed thresholds
+there are only bounded system sizes, covered by exact
+unitary synthesis on the original spins. This completes
+the construction.
+\end{proof}
+
+\key{Where the argument uses the reference family.}
+The gap calculation for commuting idempotents and the
+sparse restoration step apply more widely. The special
+inputs here are the exact stabilizer resolution with
+central residual weight and the local matrix representation
+of the response~\eqref{eq:conj}. The proof does not iterate
+by simply changing the reference Hamiltonian to the perturbed
+one. Such a change would require establishing those inputs
+again. We obtain no bound for arbitrary field strength or
+for general two-dimensional interactions from this result.
+
+\input{linegraph}
+\begin{thebibliography}{99}
+\small
+\bibitem{depth} Accompanying research draft,
+\emph{Nearest-neighbor circuits for Gibbs states in two dimensions},
+especially Appendices A, D and F.
+\bibitem{free} Accompanying research draft,
+\emph{Shallow unitary ensembles for Kitaev honeycomb Gibbs states},
+Sections 2--5.
+\bibitem{CF} A. Chapman and S. T. Flammia,
+\href{https://arxiv.org/abs/2003.05465}{Characterization of solvable spin models via graph invariants}, Quantum 4, 278 (2020).
+\bibitem{comm} Project draft, \emph{Local circuit decompositions of two-dimensional thermal states}, interface diagonalization.
+\bibitem{Kit} A. Kitaev, \href{https://arxiv.org/abs/cond-mat/0506438}{Anyons in an exactly solved model and beyond}, Ann. Phys. 321, 2--111 (2006).
+\bibitem{chain} S. Pilatowsky-Cameo, G. Styliaris, A. Bakshi
+and D. Malz, \href{https://arxiv.org/abs/2609.35973}{One-dimensional quantum Gibbs states in constant circuit depth}, arXiv:2609.35973.
+\bibitem{LR} B. Nachtergaele and R. Sims,
+\href{https://arxiv.org/abs/math-ph/0506030}{Lieb--Robinson bounds and the exponential clustering theorem}, Commun. Math. Phys. 265, 119 (2006).
+\end{thebibliography}
+\end{document}

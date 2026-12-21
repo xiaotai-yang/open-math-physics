@@ -1,0 +1,810 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Local work space in a thermal ensemble}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Work space from thermal columns}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Local work space in a thermal ensemble\par}
+\medskip
+\noindent
+We give an in-place circuit for exposing temporary
+blank spins in an exact ensemble of any finite-range Gibbs
+state. This uses a classical prediction from the input
+column of the thermal square root. The prediction advantage
+is at least $c e^{-\beta J}$ even under suitable changes of
+weight on distant pairs of spins and copies. The square
+of this advantage controls the rate of extraction.
+The argument does not presume classical correlation
+decay, preparation of the input columns, or any auxiliary
+physical spins.
+
+\section{What is supplied}
+Use the fixed local dimension $q\ge2$ and range $R_0$
+on a two-dimensional square, with either boundary convention
+of~\cite{points}. Take the dimensionless Hamiltonian
+$K=\beta H$, $b=\beta J$, $\Delta=1+b$ and
+$\rho=e^{-K}/\tr e^{-K}$, with $J$ an incident strength
+bound. For any on-site product basis the vectors
+\[
+              v_x=\sqrt\rho\,|x\rangle/\sqrt{p_x},
+                    \qquad p_x=\langle x|\rho|x\rangle
+\]
+are an exact ensemble with average $\rho$.
+One can sample a classical circuit label together with
+$x$, with no efficient sampling assumption.
+
+\begin{theorem}\label{thm:work}
+Fix $A\ge1$ and a precision parameter $E\ge1$.
+Consider a square of side
+\begin{equation}\label{eq:size}
+                l=\left\lceil
+            C_A e^b \Delta^{C} \sqrt E\log(2+E)\right\rceil
+\end{equation}
+in the physical system. There are unitaries $W_x$ on
+this square made of one-site and nearest-neighbor
+two-site gates, with depth at most $C_A(l+e^{C b})$.
+For a prescribed common set of at least
+$c e^{-2b}l^2$ sites of the square, let $\Pi_0$ impose
+the zero word there. Then
+\begin{equation}\label{eq:blank}
+          \sum_x p_x\|(\one-\Pi_0)W_x v_x\|^2
+                                      \le e^{-A E}.
+\end{equation}
+The same conclusion with the same depth estimate
+holds for side $\lceil C_A e^b\Delta^C E\rceil$
+after a change of constants. It suffices that the
+strength and range assumptions hold on a neighborhood
+of the square of thickness $l$, including all terms
+meeting that neighborhood. Arbitrary additional
+terms disjoint from the neighborhood are allowed.
+\end{theorem}
+
+The specified positions can be chosen before $x$
+and permuted to any common layout in the square.
+Constants depend on $q,R_0$ and the desired fixed
+precision rate. For $E=\log(2L/\eps)$ the second
+side fits an exponential-in-$b$ multiple of $E$.
+The extracted space can hold order $E^2$ temporary
+spins. To use this supply, compare to the
+normalized projection in~\eqref{eq:blank} and
+return the work before applying $W_x^\dagg$.
+The comparison costs at most $4e^{-A E/2}$
+in mean vector distance, by the triangle
+inequality and Cauchy--Schwarz. There is no physical
+projection. A computation on disjoint data must
+return those blanks on an ideal blank input,
+including when the input is entangled with
+spectators. A zero projection for one label
+may be charged at the trivial distance two.
+
+\key{Limit of the statement.}
+The circuit presupposes the indicated branch as
+input. A thermal column can have long-distance
+correlations which its mixture does not require
+one to prepare. Thus exposing work space is a
+different operation from making those columns out
+of products. We give an application to the
+unitaries in~\cite{thermal} in Section~\ref{sec:apply}.
+
+\section{A conditional correlation of one spin with its copy}
+Vectorize operators with inner product
+$\langle B,C\rangle=\tr B^\dagg C$.
+Left multiplication acts on the physical system
+and right multiplication by $O$ acts by
+$O^{\mathsf T}$ on the copies. Define $\tau_t(O)
+=e^{\ii tK}Oe^{-\ii tK}$ and
+$\mathcal D=\mathrm{ad}_K$. Let $S=e^{-K/2}$.
+We do not normalize $S$ until taking an expectation.
+
+\begin{lemma}\label{lem:bias}
+Consider $m$ sites separated by at least $12r$, where
+\begin{equation}\label{eq:sep}
+         r=\lceil C\Delta(\Delta^3+\log(2+m))\rceil.
+\end{equation}
+Assume the Hamiltonian bounds on their radius-$4r$
+neighborhoods as in the theorem. Fix one of the sites
+$i$, and take an arbitrary product $\mathcal M$ of
+invertibles on the other site-copy pairs, with condition
+number at most $e$ per pair. In vectorization set
+$L_0=\mathcal M(S)/\|\mathcal M(S)\|_2$.
+For every one-site unitary $O$ at $i$ we have
+\begin{equation}\label{eq:bias}
+                \Re\tr(L_0^\dagg O^\dagg L_0 O)
+                                      \ge c e^{-b}.
+\end{equation}
+The constants are independent of the weights
+and the exterior volume.
+\end{lemma}
+
+For the unweighted thermal square root the lower bound
+with constant one follows immediately by Jensen's
+inequality in the energy basis. The energy increase of
+a one-site unitary is at most $2J$. A weighted $L_0$
+may have no positivity or energy stationarity.
+The following proof gives the transfer of analytic
+operators needed at $i$.
+
+\subsection{Real-time estimates at the chosen site}
+Write $\mathcal L_X$ and $\mathcal R_X$ for left
+and right multiplication on the Hilbert--Schmidt
+space. Use $\mathcal T_X$ for either one,
+with norm $\|X\|$. For each fixed $C_2,C_3$ the
+constant in~\eqref{eq:sep} can be made large enough
+that for $|t|\le C_2(\Delta^3+\log(2+m))$,
+\begin{equation}\label{eq:local}
+   \|\mathcal M\mathcal T_{\tau_t(O)}\mathcal M^{-1}
+                        -\mathcal T_{\tau_t(O)}\|
+                         \le e^{-C_3\Delta^3}(2+m)^{-2}.
+\end{equation}
+Use the many-region argument of Section 2.1
+of~\cite{points} on the doubled lattice, with generator
+$K$ on the physical spins or $-K^{\mathsf T}$ on
+the copies. For clarity, disconnect the balls
+of radius $3r$ at the other weighted sites.
+The alternating sum over conjugations by a subset
+of $k$ arbitrary on-site pair unitaries gives
+norm at most $e^{-c r k}$. Indeed in the interaction
+picture of the disconnected system each changed
+boundary generator differs by at most
+$C\Delta r e^{C\Delta|t|-c r}$, by the path
+estimate from that boundary into its own ball.
+An exterior factor in a boundary term evolves
+unitarily, so the exterior can be arbitrary.
+In the interaction picture of the unchanged
+boundary evolution every surviving word of the
+alternating sum meets all $k$ differences. The
+ordered integral sum is bounded by the product
+of $\exp(2\int\|\mathrm{difference}\|)-1$ for
+the $k$ boundaries. Twirling on the paired sites
+and using that $\operatorname{Ad}_{\mathcal M_j}
+-\one$ vanishes on identity there gives a total
+extra norm at most
+$\exp(Cm e^{-cr})-1$. This proves~\eqref{eq:local}.
+For all real times the trivial bound is $1+e^m$.
+Balls hitting a physical edge are clipped to the
+lattice. A singleton list needs no estimate.
+
+\subsection{An analytic observable}
+We use an analytic regularization $B$ of $O$ with
+the two properties
+\begin{align}
+ \|B-O\|+\|\mathcal D(B-O)\|&\le e^{-10\Delta},
+                                                        \label{eq:b0}\\
+ B_s=e^{-s\mathcal D}B
+      &=\int_{\mathbb R}k(t-\ii s)\tau_t(O)\,dt
+                                             \qquad(|s|\le1),\nonumber\\
+ |k(t-\ii s)|&\le e^{C\Delta^3}
+                  \exp[-e^{-C\Delta^3}\cosh t] .        \label{eq:kernel}
+\end{align}
+The integral here is for real $s$. An ordinary
+norm bound $e^{C\Delta^3}$ is available on
+$|s|\le1$ complex as well by an additional
+real-time shift for its imaginary part.
+The constants in this construction are fixed
+before those of~\eqref{eq:local}.
+
+To verify this, paths of overlapping local terms
+give
+$\|\mathcal D^j O\|\le(C b)^j j!$
+for $j\le2k_0+1$, where
+$k_0=\lceil C_4\Delta\rceil$. At step $j$ the
+support of one summand has size $O(j)$,
+so its incident strength is $O(j b)$.
+Choose the constant in~\eqref{eq:sep} large
+enough for these paths to stay in the local
+neighborhood. Put $\Lambda_0=C_5\Delta^2 k_0$ and
+\[
+       g(x)= e^{-x^2/\Lambda_0}
+              \sum_{j=0}^{k_0-1}\frac{(x^2/\Lambda_0)^j}{j!}.
+\]
+For $l=0,1$ the norm
+$\|(\one-g(\mathcal D))\mathcal D^l O\|$
+is bounded by
+\[
+      \frac{\|\mathcal D^{2k_0+l} O\|}
+                           {k_0!\Lambda_0^{k_0}} .
+\]
+Indeed integrate $t^{k_0-1}e^{-t\mathcal D^2}$
+from zero to $1/\Lambda_0$, multiplying by
+$\mathcal D^{2k_0}/(k_0-1)!$, and use that the
+Gaussian multiplier is an average of unitary
+conjugations. The factorial estimate makes these
+bounds at most $e^{-10\Delta}/4$ by the fixed
+choices of $C_4,C_5$.
+
+The inverse Fourier kernel of $g$ is
+\[
+ k_1(t)=\sum_{j=0}^{k_0-1}
+     \frac{(-\partial_t^2)^j}{\Lambda_0^j j!}
+       \frac{\sqrt{\Lambda_0}}{2\sqrt\pi}
+                                       e^{-\Lambda_0 t^2/4}.
+\]
+On $|\operatorname{Im}t|\le1$ it is bounded by
+$e^{C_6\Delta^3} e^{-\Lambda_0(\Re t)^2/8}$
+by Cauchy estimates on disks of radius one.
+Here $\log((2k_0)!)\le C\Delta^3$. Take
+$k(t)=k_1(t)\exp[-e^{-C_7\Delta^3}\cosh t]$
+with $C_7$ sufficiently large after $C_6$.
+On the real line this changes the integrated
+operator and its commutator by at most
+$e^{-10\Delta}/2$ together, using
+$\|\mathcal D O\|\le2b$ and the integral of
+the Gaussian times $\cosh t$. Let
+$B=\int k(t)\tau_t(O)\,dt$.
+The new kernel decays as in~\eqref{eq:kernel}
+on the full strip since $\cos(1)>0$.
+Contour translation by $-\ii s$ proves the
+formula including its sign, by evaluation
+between energy eigenvectors.
+The $L^1$ norm of the kernel throughout the
+strip is at most $e^{C\Delta^3}$.
+
+It follows from~\eqref{eq:local} and~\eqref{eq:kernel}
+that the commutation estimate
+\begin{equation}\label{eq:comm}
+ \|\mathcal M\mathcal T_C\mathcal M^{-1}
+                                -\mathcal T_C\|\le\delta
+\end{equation}
+holds with $\delta=e^{-C_8\Delta^3}$ for
+$C=\tau_w(B_s)$, $|s|\le1$ real and
+$|w|\le C_9\Delta^3$, for any fixed $C_8,C_9$.
+It also holds for the adjoints and for products
+of two such operators. Indeed choose $C_2$ large
+after $C_9,C_8$ for the kernel tail to beat
+$e^m$, and use $C_3$ sufficiently large on
+the retained interval. Products cost at most
+two more factors $e^{C\Delta^3}$ by telescoping.
+One may integrate against measures of bounded
+absolute mass. All required constants are chosen
+before the last enlargement of $r$.
+
+\subsection{Approximate stationarity}
+For operators of the preceding kind we will
+use the relation
+\begin{equation}\label{eq:mirror}
+             \|L_0 C-(e^{-\mathcal D/2} C)L_0\|_2
+                                                \le 2\delta
+\end{equation}
+whenever both operators satisfy~\eqref{eq:comm}.
+It is just $SC=(e^{-\mathcal D/2}C)S$ followed
+by $\mathcal M$, division by the norm, and the
+two commutation estimates. In particular, writing
+$\langle X\rangle=\tr(L_0^\dagg X L_0)$,
+\begin{equation}\label{eq:kms}
+   \left|\left\langle
+     (e^{\mathcal D/2}-e^{-\mathcal D/2}) C
+                                      \right\rangle\right|
+                                         \le4\delta
+\end{equation}
+when the analogous hypotheses hold for
+$C^\dagg$ as well. Indeed one evaluation uses the
+right action of $C$, and the other uses the
+adjoint of the right action of $C^\dagg$.
+
+For $0\le s,h\le1/4$ let
+$A_{s,h}=e^{-h\mathcal D}(B_s^\dagg B_s)
+                       =B_{s-h}^\dagg B_{s+h}$.
+For any prescribed fixed $C_{10}$ we claim
+\begin{equation}\label{eq:stat}
+    \big|\langle A_{s,h}\rangle-\langle A_{s,0}\rangle\big|
+                                        \le e^{-C_{10}\Delta^3}.
+\end{equation}
+Use the multiplier identity
+\[
+       (e^{x/2}-e^{-x/2})\frac{x}{2\sinh(x/2)}=x,\qquad
+       \frac{x}{2\sinh(x/2)}
+         =\int_{\mathbb R}\frac{\pi e^{\ii tx}}{2\cosh^2(\pi t)}\,dt .
+\]
+For example the second equality follows by shifting
+the contour up by $\ii$ and taking the double pole
+at $\ii/2$, with continuity at zero.
+Integrate $\tau_t(A_{s,h})$ against this kernel
+only on $|t|\le C_9\Delta^3$ to form $C$
+in~\eqref{eq:kms}. Both imaginary translates
+are products with individual shifts in $[-1,1]$,
+so~\eqref{eq:comm} applies. In comparing to the
+full integral \emph{after} the two translates,
+the error in ordinary norm is at most
+$C e^{C\Delta^3-2\pi C_9\Delta^3}$ by the kernel
+tail and the bounds on the translates. Thus
+$|\langle\mathcal D A_{s,h}\rangle|$ can be
+made at most $e^{-C_{10}\Delta^3}$ by choosing
+$C_9,C_8$ large and then $r$. Integrate the
+derivative with respect to $h$ to get~\eqref{eq:stat}.
+In the tail comparison we did not commute the
+long-time part through the other weights.
+
+\subsection{A dyadic lower bound}
+Put $F(s)=\|B_s L_0\|_2^2$. For $0\le s\le1/4$,
+equation~\eqref{eq:stat} at $h=s$ gives
+\[
+              F(s)\le\sqrt{F(0)F(2s)}+\delta',
+                  \qquad\delta'= e^{-C_{10}\Delta^3}.
+\]
+Moreover $F(0)\ge(1-e^{-10\Delta})^2$,
+and $F'(0)/F(0)\ge-4b-1/4$ by~\eqref{eq:b0},
+Cauchy--Schwarz and $\|[K,O]\|\le2b$.
+The second derivative on $[0,1/4]$ is bounded by
+$e^{C_{11}\Delta^3}$ by Cauchy estimates on
+$B_s$ in disks of radius $1/2$ and the product
+rule. For $n=\lceil C_{12}\Delta^3\rceil$
+large enough, put $h=2^{-n}/4$. Taylor's
+formula gives
+\[
+                    F(h)/F(0)\ge e^{-(4b+1)h}.
+\]
+Indeed the second-order errors on both sides
+are bounded by $h^2 e^{C\Delta^3}$, less than
+$h/2$ by the choice of $C_{12}$.
+
+Iterate the dyadic inequality $n$ times. On
+dividing by $F(0)$ the right step is bounded
+below by $(\max\{0,F(s)/F(0)-2\delta'\})^2$.
+The ideal lower bounds are at most one, so a
+deficit from these lower bounds at most doubles
+plus $4\delta'$ per step. It follows that
+\[
+       F(1/4)/F(0)\ge e^{-b-1/4}-4\cdot2^n\delta'.
+\]
+Choose $C_{10}$ large after $C_{12}$. By
+\eqref{eq:mirror} with $C=B$ and~\eqref{eq:stat}
+with $s=h=1/4$,
+\[
+       \Re\tr(L_0^\dagg B^\dagg L_0 B)
+            \ge F(1/4)-\delta'-2\delta\|B\|.
+\]
+Replacing $B$ by $O$ here costs at most
+$3e^{-10\Delta}$. This proves Lemma~\ref{lem:bias},
+for example with $c=1/4$ after the stated choices.
+
+\section{Concentrating the prediction advantage}
+Measure both halves of the vectorized normalized
+thermal root in the chosen word coordinates for
+the purpose of this estimate. The joint law is
+\[
+                      \Pr(x,y)=|\langle y|\sqrt\rho|x\rangle|^2 .
+\]
+Given the copy label $x$, the physical distribution
+is that of $v_x$. At site $i$ write $M_i$ for
+the indicator of $x_i=y_i$, also viewed as a
+diagonal paired projection. Let $Z$ be the
+one-site diagonal unitary with the $q$th roots
+of unity on its diagonal in order. Then
+\[
+      M_i=\frac1q\sum_{k=0}^{q-1}
+                     (Z^{-k})_i\otimes (Z^k)_i^{\mathsf T}
+\]
+in these coordinates. For a separated group of $m$
+sites, weight any preceding indicators by
+$e^{-tM_j}$ with $0\le t\le1$. The normalized
+new expectation of the next $M_i$ is at least
+$1/q+\eta$ with $\eta=c_2 e^{-b}$, by
+Lemma~\ref{lem:bias} using
+$\mathcal M=\prod_j e^{-tM_j/2}$ and all
+nonidentity powers of $Z$. We may take
+$c_2$ smaller than $1/(20q)$.
+Induction over the sites yields
+\[
+   \av\exp\left(-t\sum_{j=1}^m M_j\right)
+      \le [1-(1/q+\eta)(1-e^{-t})]^m .
+\]
+Using $1-e^{-t}\ge t-t^2/2$ and $t=\eta/2$
+in Markov's inequality gives
+\begin{equation}\label{eq:tail}
+ \Pr\left\{\sum_j M_j<(1/q+\eta/2)m\right\}
+                                        \le e^{-c\eta^2 m}.
+\end{equation}
+
+Use a spacing $12r$ with $r=\lceil
+C'\Delta^4(1+\log(2+E))\rceil$ in the square.
+Divide into the coordinate residue classes at
+that spacing. On a periodic square we use a
+subsquare of side at most half the torus side,
+costing at most a constant in each dimension.
+All classes then obey~\eqref{eq:sep}, since
+$\log(2+l^2)\le C''(\Delta+\log(2+E))$
+at both proposed sizes.
+The smallest class has at least $c(l/r)^2$
+members. Take the power of $\Delta$ in
+\eqref{eq:size} large, and the constant $C_A$
+sufficient for $c\eta^2(l/r)^2$ to exceed
+$2A E+2\log(12r)+10$. These choices are
+consistent even with the logarithmic dependence
+of the required spacing on $l$, since one can
+increase $r$ by an additional factor
+$C(1+\log(2+C_A))$. For the second size use
+$\sqrt E\log(2+E)\le C E$.
+The union bound in~\eqref{eq:tail} proves that
+the total match frequency on the chosen square
+is at least $1/q+\eta/2$ except with probability
+at most $e^{-2A E}/4$. This statement is on
+the joint distribution. There is no lower bound
+on the probability of each label $x$ separately.
+
+\section{Reversible extraction}
+We need a circuit acting on the physical letters,
+knowing $x$. It must begin with no other clean
+letter. The proof uses an averaging over permutations
+as well as a deterministic compression for a
+fixed small fraction of nonzero symbols. All
+permutations can be up to phases since we will
+use their inverses.
+
+\subsection{One output per small block}
+Subtract the known symbol $x_i$ modulo $q$ at
+each site to make a match zero. Give the other
+$q-1$ symbols at each site an independent uniform
+permutation. Also choose a uniform random permutation
+of the sites in the square. The permutations will
+ultimately be fixed by averaging.
+Partition the permuted data into disjoint groups
+of size $m_0=\lceil C_0\eta^{-2}\rceil$,
+leaving at most $m_0-1$ unused. Let $M$ be the
+number of groups, comparable to $l^2/m_0$.
+Use a large fixed $C_0$, and then take $C_A$
+in the theorem large enough for these groups.
+
+Given any word with match frequency at least
+$1/q+\eta/2$, all except a small fixed fraction
+of the groups have zero as the strict plurality
+with a lead of at least two letters, except with
+probability $e^{-c M}$. Here is a direct count.
+Fix a small fraction $\alpha>0$. If at least
+$\alpha M/2$ groups have zero frequency below
+$1/q+\eta/4$, choose that many groups (rounded
+up). The union of their positions is a uniform
+sample without replacement. Its lower-tail
+probability is at most
+$\exp(-c\alpha M m_0\eta^2)$ by the usual
+sampling bound. This bound follows also by
+bounding the expectation of a product of weights
+$e^{-t M_i}$ in a sample by the corresponding
+power of their arithmetic mean. That inequality
+is the elementary symmetric-mean inequality,
+seen by equalizing two entries of fixed sum
+at a time. A union bound costs at most $2^M$.
+For the remaining groups the nonzero letters
+are independently uniform off zero conditional
+on the zero positions. The probability of any
+nonzero symbol coming within one of the zero
+count is at most $q e^{-c m_0\eta^2}$ by
+the binary Chernoff bound, since the mean gap
+is at least $m_0\eta/4$. Again a union bound
+over subsets of $\alpha M/2$ groups suffices
+by independent relabelings. Choose $C_0$
+large for $\alpha,q$.
+
+In each group subtract the value of its first
+letter $v$ from all the others. If the original
+zero plurality had lead at least two, the new
+suffix has strict plurality $-v$. Add its strict
+plurality to $v$ when it exists, leaving $v$
+unchanged for a tie. This makes $v=0$ on all
+good groups. It is reversible on all inputs.
+It uses $\poly_q(m_0)$ gates with no scratch
+letters. To justify the latter, each plurality
+test is a bounded-fan-in Boolean formula of
+depth $O(\log m_0)$. Sum indicator bits by
+parallel carry-save triples, followed by a
+binary addition and comparison of $O(\log m_0)$
+bits. Unfolding the circuit at its output
+preserves logarithmic depth and gives polynomial
+size. Such a formula controls a specified
+one-letter special unitary in polynomial gates.
+For AND realize the target as a commutator of
+two special unitaries and control the two parts
+on the two children. A unitary of determinant
+one is a commutator by diagonalizing it and
+writing the eigenvalues as consecutive ratios
+of phases around a cyclic shift. The two
+factors can be given determinant one by scalar
+phases. Negation uses an unconditional gate and
+the controlled inverse. Recursing over logarithmic
+depth has polynomial cost. A shift on the
+target can be made special unitary up to a phase.
+This proves the asserted reversible operation.
+
+\subsection{A fixed-rate in-place code}
+We recall the argument of~\cite{linear}, Section 18,
+for the last compression. For a sufficiently
+small fixed $\alpha_0>0$ on $m_1$ letters, a
+word with at most $\alpha_0 m_1$ nonzeros is
+sent by a fixed polynomial-size circuit to a
+word with at least its first $\lfloor m_1/3\rfloor$
+letters zero. First obtain one guaranteed zero
+by the preceding plurality operation. The suffix
+then has one symbol of multiplicity at least
+$m_1-1-\alpha_0 m_1$.
+Group suffix words into intervals of their symbol
+count vectors in their numerical base-$q$ order
+after a permutation. One can do this in polynomial
+gates using the obtained zero. Induct on the
+number of trailing digits already grouped. Adding
+a leading digit gives $q$ copies of the earlier
+grouping. Each subinterval has a known new count
+vector. There are only $\poly_q(m_1)$ such
+subintervals, so reorder by adjacent interval
+exchanges. An exchange is three reversals.
+For a reversal of $[a,b]$ on $k$ digits add
+the membership indicator into the known zero,
+perform $v\mapsto a+b-v\bmod q^k$ controlled
+on that letter being one, and subtract the
+indicator. The interval is invariant under
+the reflection. Comparisons with a fixed
+threshold have logarithmic-depth formulas by
+a balanced first-different-digit test. Digit
+complement and addition of a constant implement
+the reflection, visiting digits from most
+significant down to use the unchanged lower
+digits for each carry comparison. The preceding
+formula construction handles each control. All
+gates remain unitary on inputs outside the promise.
+Put the high-multiplicity vectors first in the
+final grouping. Their combined number of words is
+at most $q\sum_{j\le\alpha_0 m_1}\binom{m_1-1}{j}
+(q-1)^j\le q^{(m_1-1)/2}$ for large $m_1$ and
+small fixed $\alpha_0$. This proves the claim.
+
+On a square of side $N$ of these letters, the
+last code can be concatenated to have linear
+depth. Bound the depth of one $h$ by $h$ code,
+including routing, by $h^k$ with fixed $k$.
+Choose a fixed $J_0>k+2$ and
+$h=\lfloor N^{1/J_0}\rfloor$. Use a subsquare
+of side $h^{J_0}\ge N/2$ for large $N$.
+At each stage group $h^2$ child squares and
+apply independent codes to the corresponding
+retained positions of those children, one
+code per position. Retain the new positions
+promised to vanish. Any nonzero output at
+the final stage requires at least
+$(\alpha_0 h^2)^{J_0}$ nonzero inputs, by
+induction on the disjoint child squares.
+A fixed positive fraction of all positions
+has been retained, since each stage keeps
+at least a quarter of its inputs. The code
+placements use a fixed number of permutations
+of the large square. Each such permutation costs
+$O(N)$ nearest-neighbor layers by routing in rows,
+columns and rows, using a perfect-matching
+decomposition of the regular bipartite graph
+of source and target rows for the intermediate
+columns. Each line permutation uses the
+odd-even transposition schedule with its swaps
+fixed beforehand. The inner depth
+$J_0 h^k$ is $O(N)$. This gives the desired
+constant output fraction whenever the fraction
+of nonzero inputs is sufficiently small.
+
+\begin{proof}[Proof of Theorem~\ref{thm:work}]
+Pack the $M$ first letters in a square, using
+a fixed fraction of them for rounding. Choose
+$\alpha$ in the random grouping small enough for
+the final code, even after the rounding.
+Gathering the letters and arranging the
+$m_0$-letter computations on disjoint local
+rectangles costs $O(l)$ for permutations and
+$\poly_q(m_0)$ for the local computations.
+One may use consecutive segments of a snake
+path in the square for those disjoint groups.
+The last code has depth $O(l)$ and leaves
+at least $cM\ge c' e^{-2b}l^2$ blank positions.
+The failure estimate on the good global words
+is $e^{-c M}$, made smaller than $e^{-A E}/2$
+by increasing $C_A$. Include the global match
+tail. Average over the chosen permutations and
+fix a choice giving at most this mean error.
+Because the circuit is a basis permutation up
+to phases, the classical failure probability is
+exactly the left side of~\eqref{eq:blank}.
+The phase information is restored by its inverse.
+This proves the theorem.
+\end{proof}
+
+\section{Application after isolating mixed points}\label{sec:apply}
+In the construction of~\cite{thermal}, let
+$E=\log(2L/\eps)$ and keep the candidate points
+in a central portion of each rectangle. After increasing
+the fixed power of $\Delta$ and constants in its
+side, there is also space in each rectangle for
+two squares of side
+\[
+                        l=\lceil C_A e^b\Delta^C E\rceil
+\]
+together with their $l$-neighborhoods, missing
+all candidate balls. The counting still works
+because the grid of candidates and the reserved
+squares can occupy disjoint fixed fractions of
+the rectangle. The remaining Hamiltonian has
+only the original bounded interactions there.
+The additional $Y_i$ in Theorem 1 of~\cite{thermal}
+miss those neighborhoods.
+
+Take the canonical columns of that remaining Gibbs
+state and independent pure resolutions of the
+mixed centers. On these inputs, the two squares
+can supply $\Delta^p E^2$ blank work spins each,
+for any fixed $p$ chosen before $C$, with mean
+error $e^{-A'E}$ for arbitrary fixed $A'$.
+A fixed permutation can bring data and work
+together for one operation per point, with at
+most two such operations per rectangle, then
+return them. The work comparison is valid
+simultaneously. Indeed the square projections
+after compression commute and the probability
+that some square fails is bounded by the sum of
+the individual bounds. There are at most $L^2$
+of them. Choose $A$ first large enough for
+the square root of the total to meet the
+desired error. The comparison to a normalized
+projection in the proof is on the full state,
+so no independence of the squares is needed.
+
+\begin{corollary}[Workspace conversion]\label{cor:work}
+On these labeled inputs, any prescribed unitaries
+on the indicated data balls admitting depth
+$e^{C'(1+b)} E$ implementations with
+$\Delta^p E^2$ returned blank spins per ball
+can be applied to mean vector error $e^{-A'E}$
+using only the original physical spins at depth
+$e^{C''(1+b)} E$. The implementation precision
+with blanks must have sufficient fixed exponential
+rate for the requested output accuracy. The
+initial square constants can be increased accordingly.
+\end{corollary}
+
+\subsection{Using the earlier controlled-word construction}
+For completeness we explain a conditional application
+to the actual thermal comparison unitaries. The
+following part uses the control and schedule results
+of Sections 3--8 of~\cite{linear} as inputs, in the
+form stated in~\cite{uniform}. It does not need the
+recursive projection schedule of that manuscript.
+Theorem~\ref{thm:work} and Corollary~\ref{cor:work}
+do not require those results.
+
+At one candidate the unitary satisfies $U'=UA(w)$
+for a single local change of incident strength $b$.
+The generator is the real-time formula (3) of
+\cite{points} with the unshifted modified density
+$\mu_\delta$, $\delta=1/(10\Delta)$.
+All Hamiltonian dependence on the restoration
+parameter is affine. The absolute weight in its
+one-time integral beyond $t$ is bounded by
+$C\exp[-c e^t/\Delta]$ for $t\ge0$, by the
+exponential denominator and the double exponential
+numerator. We may use a budget parameter
+$E'=C_A(E+\Delta^{C_0})$ with a sufficiently large
+fixed power for all the polynomial factors in
+the local formula.
+
+The atom construction of Section 2 of~\cite{uniform}
+applies with the single change that the time
+rectangle tail is $C\exp[-c e^T/\Delta]$.
+Here $T$ denotes the integer time label in that
+construction. The product-formula choices, discrete
+locations and ordered integrals are unchanged.
+For clarity about the coefficient bound, the first
+ball uses the direct choice of an interval for
+every residual insertion and no label for an
+empty interval. The deterministic step count is
+polynomial in $\Delta,T$. After charging fixed
+powers of $T$ and $e^{T/2}$ in the degree, the
+remaining multiplier is at most $e^{C\Delta}$,
+since
+\[
+         C T+C T^{p'}+C e^{T/2}-c e^T/\Delta
+                                                     \le C'\Delta
+\]
+for every fixed $p'$ by increasing $C'$.
+For larger shells the extra logarithm of cost
+from the step count is $O(\Delta^4 T^5)$.
+After retaining part of the time tail, this
+is bounded by $C\Delta^9$ by completing a square
+in $e^{T/2}$. The shell factorial for radii
+above $B_0\Delta^{12}$ absorbs this loss,
+as in~\cite{uniform}. A cutoff $C\log(2+E')$
+in $T$ leaves error below $e^{-(E')^2}$ for
+large fixed $C$. The effective per-occurrence
+bound, including selection costs, is thus
+$e^{C\Delta-c d}$ for integer degree $d$ with
+fixed $c>0$.
+
+Divide the unit restoration interval into
+$N=\lceil e^{C_1\Delta}\rceil$ equal intervals
+using a sufficiently large $C_1$. At each
+interval use its rescaled parameter and regard
+its fixed starting Hamiltonian as local data.
+The slope has decreased and every occurrence
+has the additional scalar $1/N$. The ordered
+series of each propagator therefore has a
+bounded block scale, with a fixed exponential
+tail in the total degree. In detail the unary
+order cost and the dyadic ceilings per occurrence
+are covered by increasing $C_1$. Choosing
+the ordered bins by stable sorting gives the
+inverse order factorial of Section 6 of~\cite{linear}.
+Truncation to degree $C_A E'$ gives the desired
+exponent, including the sum over $N$ intervals.
+The controlled-word input gives depth
+$\Delta^{O(1)}E'$ and $\Delta^{O(1)}(E')^2$
+work per interval. The data ball of radius
+$O(\Delta^2(E+\Delta))$ is within a polynomial
+enlargement of this layout. A fixed number of
+two-reflection rotations amplifies the bounded
+block of the unitary, as in Section 17 of
+\cite{linear}, and the work can be reused
+between intervals. A bounded constant scale
+may also be padded to two before one rotation
+by increasing $N$ for the nonconstant terms.
+Consequently the time over all intervals is
+$e^{C_2\Delta} E$ and the needed work remains
+$\Delta^{O(1)}E^2$, up to fixed coefficients.
+Corollary~\ref{cor:work} removes that work.
+Thus under this circuit input the local rotations
+can be executed in the proposed time on the
+given columns.
+
+\key{Outstanding preparation problem.}
+The inputs to the last operation are canonical
+columns of a Gibbs state with point deletions
+and small local changes. The argument neither
+prepares those columns nor says that they are
+the best ensemble for the next step. The
+remaining question for the original model is
+the preparation from product inputs on that
+connected lattice, with the correct uniform
+dependence on temperature.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{points} Companion draft, \emph{Isolating one spin in
+every large square of a general quantum Gibbs state},
+Section 2 (2026).
+\bibitem{thermal} Companion draft, \emph{A decomposition
+into Gibbs states with isolated points}, Section 1 (2026).
+\bibitem{linear} Project manuscript, \emph{Logarithmic elementary
+depth for two-dimensional Gibbs states}, 19 December 2026.
+See Sections 3--8, 17 and 18.
+\bibitem{uniform} Companion draft, \emph{Temperature accounting
+for the logarithmic-depth argument}, Sections 1--2 (2026).
+\end{thebibliography}
+\end{document}

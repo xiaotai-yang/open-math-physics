@@ -1,0 +1,560 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Parallel evaluation of sparse ordered circuits}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Sparse ordered circuits}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\qp}{\mathcal{S}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ker}{\operatorname{ker}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Parallel evaluation of sparse\\[4pt]ordered circuits\par}
+\medskip
+\noindent
+A selected term of degree $d$ may call a large fixed gate
+repeatedly on a short list of wires. Paying its synthesis
+time for each successive call would introduce another
+exponential into the coefficient of the precision. We give
+a different implementation when a scale loss $e^{\eta d}$
+is available in a unitary block. Two ingredients are a
+partition of the selected circuit into short pieces and
+a spatial arrangement of the nonuniform numerical data.
+The proof counts the gates for coherently accessing these
+data, even when every position has a different matrix.
+
+\section{Statement and parameters}
+
+All registers have a fixed dimension $q\ge 2$ or are
+obtained from a bounded number of them. We can encode a
+bit in two specified levels. A block of $Y$ at scale
+$\alpha$ has matrix element $Y/\alpha$ on a given zero
+word of work. Intermediate blank matrix elements will
+always be implemented by unitary gates and a final
+blank selection, with no intermediate measurements.
+
+Let $X$ be large. We write $S$ for an overhead parameter,
+at least $2+\log X$, with $S=X^{o(1)}$. A fixed power
+of $S$ in a bound is allowed. For application take
+$\log X\asymp m^p$ and
+$S=\exp((1+\log m)^{O(1)})$ with $p>0$ fixed.
+The matrix library may contain arbitrary unitaries on
+up to $h$ spins each. With $H=q^h$ assume
+\begin{equation}\label{eq:h}
+                 H^{10}\le X^{1/200}.
+\end{equation}
+This convenient slack can be obtained with any fixed
+$h\le m^{p_0}$ by choosing $p>p_0$. The bound on
+$H$ is independent of the number of uses.
+
+\begin{theorem}[Sparse selection]\label{thm:sp}
+Use a square of side $O(SX)$, at most $S$ data wires
+per site, and at most $S^{O(1)}X^2$ named entries in a
+nonuniform library. A program in a computational basis
+specifies a list of $n\le S d$ unitary symbols, with
+$1\le d\le X$. A symbol gives its library entry and
+the ordered data wires, of spatial diameter at most $S$.
+The symbol size is at most $\min(S,h)$.
+Blank input and selected blank output wires may be used
+as well. For any $\eta>0$ with $1/\eta\le S$, one
+can implement, coherently in the program, the ordered
+product as a block at scale $e^{\eta d}$ with
+\[
+       \text{nearest-neighbor depth }XS^{O(1)},\qquad
+                  \text{work area }X^2S^{O(1)} .
+\]
+All products can be padded to the same time bound.
+The sparse input consists of ordinary binary records
+of length $S^{O(1)}$ with the names, times and wire
+addresses. Unused entries are marked. It is sufficient
+to produce them by $S^{O(1)}$ rounds of record operations
+as specified in Section 2. An empty list can use identity.
+A common constant times $X$ in the maximum degree only
+changes constants.
+
+One may interleave product projections onto prescribed
+letters on arbitrary intervals of a fixed list of wires.
+There must be at most $Sd$ such interval records, with
+the same prescribed letter at a given wire. The statement
+also holds with a constant number of fixed lists after
+taking their common wire order into account as explained
+in Section 6.
+\end{theorem}
+
+The scale in this statement depends on $d$, including
+for programs using only a small part of the available
+budget. In particular it is not a factor $e^{\eta X}$
+on all terms of a sum. The theorem is useful when the
+program already carries a sufficiently small multiplier.
+It is not a scale-one implementation of an arbitrary
+sequence of large unitaries.
+
+\section{Manipulating the records on a square}
+
+A record holds $S^{O(1)}$ bits and, when necessary, data
+registers. We use ordinary reversible Boolean operations of
+size $S^{O(1)}$ per record, fixed permutations, sorting by
+classical keys, prefix operations of that size, and indexed
+reads with repetitions. Here and below a classical bit can
+be in superposition. All decisions are made reversibly on
+the computational basis. A circuit controlled by those bits
+acts linearly on the entire program space.
+
+On a square of side $b$ with $S^{O(1)}$ tracks per
+position, a fixed permutation of positions costs
+$b S^{O(1)}$ depth. To see this, join source rows
+to destination rows by their individual transfers.
+The resulting regular bipartite multigraph has a
+decomposition into matchings, by Hall's theorem and
+successive removal. Use the matching index as an
+intermediate column. Three passes, by rows, columns
+and rows, suffice. A fixed permutation on a line is
+routed by adjacent odd-even sorting with precomputed
+swaps in $O(b)$ layers. For a fixed polynomial number
+of tracks one can enlarge the square by a factor
+$S^{O(1)}$ and lay out the tracks as ordinary sites.
+
+Sorting $O(b^2)$ records by a reversible comparison
+network costs $bS^{O(1)}$ depth for $b\le XS^{O(1)}$.
+For example use the bitonic network with
+$O(\log^2(2+b))$ stages, padding the array. Its fixed
+pairs can be routed by permutations and each exchange
+bit retained for reversal. Likewise prefix products
+for associative operations of the stated size can
+use a balanced tree and fixed routing in each round.
+Repeated reads use a sort with a source preceding its
+requests, a segmented prefix copy of the basis data,
+and reversal. Costs for the computation and its
+reversal fit the same bounds. These reads apply
+to ordinary finite strings. They do not copy a
+quantum input.
+
+For controlled delivery of a quantum register use a
+permutation on the requested slots, padding the
+unused ones by a bijection on the remaining slots.
+For example one can sort the source and destination
+lists into corresponding orders, transfer the quantum
+payload, and undo the sorts of the classical records.
+The two copies of an exchange decision needed for
+routing are controls computed from the program.
+No quantum payload is used to determine an address.
+Disjoint destination wires and fresh positions for
+unused slots make this a unitary routing procedure.
+All operations just described have space bound
+$b^2 S^{O(1)}$, retaining the reversible history for
+$S^{O(1)}$ rounds.
+
+\section{Cutting only a small number of wires}
+
+First suppose the list has just unitary symbols.
+Choose a square mesh of side $D$, an integer at most
+$S^{O(1)}$ specified below. A symbol straddles its
+mesh if it touches two or more tiles. For a uniform
+translation modulo $D$ in the two coordinates, the
+expected number of straddling symbols is at most
+$2Sn/D$ by the coordinate spans. There is a translation
+with at most that count. Evaluate all $D^2$ choices
+and select the first minimum. This uses the record
+operations of Section 2 even on a superposition of
+lists. Truncating the tiles at the edges of the array
+does not introduce a new internal cut.
+
+Each straddling symbol forms a piece of its own. For
+the other symbols at each tile, retain the time order
+and break their subsequence into pieces of length $B$
+and a possible shorter last piece. Each piece uses
+at most $O(SD^2)$ distinct wires. Within a given
+wire join successive uses in the same piece. Cut the
+edge to a successor in another piece. An interruption
+by a straddling symbol is charged to that symbol.
+The number $b$ of cuts satisfies
+\begin{equation}\label{eq:cuts}
+          b\le 4S^2 n/D + C S D^2 n/B .
+\end{equation}
+Indeed the first term charges both incident edges
+at each of its wires to every straddling symbol.
+For all other transitions across a division of a
+tile's subsequence, there is at most one consecutive
+pair crossing that division per wire. There are at
+most $n/B$ such divisions, summing over the tiles.
+There is no cost for the first input or last output
+of a wire. Pick $D$ large enough for the first term
+times $\log q$ to be at most $\eta d/4$, then $B$
+large enough for the second term times $\log q$
+to be at most $\eta d/4$. Both choices are polynomial
+in $S$ by the bounds on $n$ and $\eta$. The counting
+remains valid if a wire visits one piece several
+times, entering it on fresh slots after interruptions.
+
+Each cut can be implemented as a matrix element.
+Write $|\Phi\rangle=q^{-1/2}\sum_{a=0}^{q-1}|aa\rangle$.
+Use the receiving input of the cut as the second
+qudit of a fresh $|\Phi\rangle$, and take
+$\langle\Phi|$ on the sending output and the first
+qudit. The identity
+\begin{equation}\label{eq:tel}
+       (\langle\Phi|_{12}\otimes\one_3)
+         (|v\rangle_1\otimes|\Phi\rangle_{23})
+                        =q^{-1}|v\rangle_3
+\end{equation}
+holds also with a reference. Prepare all pairs,
+route initial inputs to their first uses, run all
+pieces in parallel, return last outputs to the
+original data positions and undo the appropriate
+Bell preparations on the selected pairs. Unused
+data wires stay in place. Matrix multiplication on
+the wire indices, or repeated use of~\eqref{eq:tel}
+in the original time order, gives the ordered
+product times $q^{-b}$. Grouping time intervals
+into pieces need not give an acyclic graph on the
+pieces. The underlying indices still contract
+exactly as in the original word.
+
+The classical instructions for this operation are
+obtained by sorting the symbol incidences by tile
+and time, and then the wire uses by name and time.
+These sorts also give ranks for the pieces, the cuts
+and the contiguous intervals within a wire. Use a
+fresh slot on entry to a new interval, and include
+all the Bell references. Allocate space for at most
+$S X$ pieces each with $S^{O(1)}$ slots before
+accounting for the numerical instructions. Each
+piece can serialize its own symbols. At no step is
+a previously used data wire required as the input
+to two different pieces.
+
+\section{Encoding numerical data without an oracle}
+
+We first separate finite strings from arbitrary real
+parameters. Choose $\delta>0$ with $S\delta\le\eta/2$,
+for instance $\delta=\min(1,\eta)/(4S)$.
+For a library unitary $U$ acting on $k\le h$ spins
+of total dimension $D'=q^k$, choose a unitary $V$
+given by a finite instruction string with
+\begin{equation}\label{eq:u}
+           \|U-V\|\le\delta/(D')^2 .
+\end{equation}
+A string of length $K\le X^{1/100}$ suffices,
+allowing the same upper bound on its elementary
+execution time up to factors $S^{O(1)}$, and
+$K\ge H^2$ can be used for all entries. Here are
+explicit reasons for the slack in this estimate.
+
+By successive two-level eliminations and diagonal
+phases there are at most $2(D')^2$ two-level steps.
+A change of basis along a path of strings differing
+in one letter maps each pair to neighbors in at most
+$2k$ controlled transpositions, including the return.
+Tests of the remaining string can be computed with
+prefix conjunctions, used on the last spin and
+reversed. Two-dimensional rotations and phases
+have a fixed decomposition into scalar phases and
+coordinate rotations. Round the angles on binary
+grids of step at most $c\delta/(D')^4$ and implement
+the rounded rotations by the products for their
+binary digits. Telescoping gives~\eqref{eq:u}.
+All comparisons, basis changes and controlled
+transpositions can be exact. Elementary gates on a
+fixed number of spins have bounded cost using fixed
+dimension unitary elimination. Temporary word-test
+registers are returned to zero. Hence a bound
+$C H^2 \poly(S,\log(2+H),\log(2+1/\delta))$
+on the number of digits and steps is enough, well
+within the stated $K$ by~\eqref{eq:h}. Local routing
+within a piece can also use a fixed polynomial in
+$K$ and $S$. The strings are classical descriptions
+in a common finite set of instructions.
+
+Use a tensor Weyl basis $P_\lambda$ on these spins,
+orthonormal for normalized trace. The exact identity
+\begin{equation}\label{eq:res}
+ U=V+\frac{\delta}{(D')^2}\sum_{\lambda=1}^{(D')^2}
+       a_{U,\lambda}P_\lambda,\qquad
+ a_{U,\lambda}=\frac{(D')^2}{\delta}\,
+             \frac{\tr P_\lambda^\dagg(U-V)}{D'}
+\end{equation}
+has $|a_{U,\lambda}|\le1$ by~\eqref{eq:u}. No rounding
+of these last numbers is needed. Choose $V$ with
+probability $1/(1+\delta)$ and the Weyl branch
+with the other probability, drawing its index
+uniformly and multiplying by $a_{U,\lambda}$.
+Here and throughout a choice in a block uses
+coherent preparation and its inverse, on a
+register that is retained. A uniform index in
+this case uses two letters per spin. This gives
+an exact matrix element $U/(1+\delta)$ per
+symbol. The resulting scale over a whole word
+obeys $(1+\delta)^n\le e^{\eta d/2}$.
+The split uses an exact unitary approximation
+in~\eqref{eq:u} so that its main branch can be
+executed deterministically, with no small rotations
+needing an extra normalization.
+
+\section{Distributing the library to the pieces}
+
+The library can have $S^{O(1)}X^2$ entries. Storing
+or broadcasting all their instruction strings
+simultaneously could exceed the allowed workspace.
+The following procedure uses $K$ passes on \emph{smaller}
+squares, and only a polynomial in $S$ number of passes
+on the full square.
+
+Assign one position per library entry on the
+enlarged layout. Partition these positions spatially
+into squares of side $R=\lceil X^{3/4}\rceil$, with
+padding. Each of these squares can hold $R^2$
+entries and the requests for them. Even all the
+requests in one program, including an entire
+$K$-letter answer to each, occupy only
+\begin{equation}\label{eq:cap}
+                   S^{O(1)} K X=o(R^2)
+\end{equation}
+positions. Oversupply each square with space for
+the global maximum number of answers. The total
+is bounded by the full layout with a fixed
+polynomial increase in tracks.
+Sort requests by square and local address, compute
+the rank within the square by prefix operations,
+and send them to their assigned spare positions.
+Keep the original request indices in the records.
+
+\key{Finite strings.}
+In pass $\ell\le K$ write just digit $\ell$ of each
+local library entry into its fixed position by
+nonuniform classical gates. Use a sort and prefix
+copy in the $R$-square to send it to every requesting
+record there. Save the copies at their designated
+positions by~\eqref{eq:cap}. Reverse the temporary
+calculation including the writing of that digit.
+These passes take $K R S^{O(1)}$ depth, including
+all simultaneous entries in all squares. A global
+permutation controlled by program records sends
+the completed digit records, as separate addressed
+letters, to the pieces. This costs $XS^{O(1)}$
+by Section 2. Include all possible payload slots
+and labels in the bound on the size of the layout.
+
+\key{Exact residual scalars.}
+In another set of at most $K$ local passes process
+the possible Weyl indices $\lambda$. Count for
+each entry the requests taking that residual
+branch and index, by sorting and prefix sums
+within the same square. For count $u$ at a
+fixed entry one needs the scalar $a_{U,\lambda}^{u}$.
+For each nonzero binary digit $u_j$, apply a
+two-level unitary with zero-to-zero element
+$a_{U,\lambda}^{2^j}$. All these are ordinary local
+nonuniform rotations at a specified position and
+time, controlled by count bits. Use a zero element
+when the scalar vanishes and a nonzero power is
+requested. The empty product is one. One may reuse
+the rotation work with a failure counter at each
+position. Increment the counter on nonblank work
+and enable the next rotation only on zero count.
+With modulus greater than the number of rotations
+per position, selecting the blank word at the end
+selects exactly the product of the desired scalars.
+The counter needs $O(\log(KX S))$ bits. The
+classical count calculations can be reversed
+after the controlled rotations. Their reversal
+acts on different registers from those carrying
+the failures. This avoids $K$ copies of return
+work per library entry.
+
+\key{Execution and reversal.}
+Place the pieces in disjoint subarrays. Each has
+at most $S^{O(1)}$ symbols and $K S^{O(1)}$ digits
+and slots. A sequential interpreter can read
+the digits, move the specified local wires by swaps,
+apply the prescribed controlled basis gates or
+angle digits, and return each scratch register.
+For a crude bound, each digit can scan a line
+of all local positions to find a bounded number
+of operands, apply a gate and reverse the scan.
+A fixed reversible circuit, padded for all strings,
+of depth at most $K^4 S^{O(1)}$ suffices for a
+piece. The operands are determined by the string,
+including the wire labels supplied in Section 3.
+All pieces run simultaneously. The space can use
+even $K^4 S^{O(1)}$ slots per piece since
+$K^4 X S^{O(1)}\ll X^2$. Routing inputs and outputs
+uses the permutations of Section 2. Return the
+digit records and erase them by reversing their
+delivery and local production. Erase the choice
+registers by the inverses of their preparations,
+taking the specified matrix elements. The scalar
+rotations encoding~\eqref{eq:res} are not reversed
+in this erasure.
+
+The costs $K R S^{O(1)}$ and $K^4 S^{O(1)}$ are at most
+$X S^{O(1)}$. The $K$ passes do not traverse the
+full square. This distinction also allows many
+repetitions of the same address without supplying
+a separate copy of the library at each use.
+
+Finally multiply by the two scalars
+\[
+        q^b e^{-\eta d/2},\qquad
+                 (1+\delta)^n e^{-\eta d/2},
+\]
+each of modulus at most one by~\eqref{eq:cuts} and
+the choice of $\delta$. Two tables addressed by
+$(b,d)$ and $(n,d)$ have at most $X^2 S^{O(1)}$
+positions. With just one request to each, a
+single addressed control at each position and
+a blank selection suffice. The resulting matrix
+element on the program is exactly the desired
+ordered product times $e^{-\eta d}$. Every
+operation of the construction, including on an
+invalid program, can be specified by a unitary
+on the full array. One may use a validity bit
+selecting zero for invalid descriptions.
+
+\section{Products of letter tests}
+
+For each data wire, separate its uses by the listed
+unitary symbols. Between any two successive uses
+a prescribed letter test on that wire can be moved
+freely through all operations on other wires.
+Repeated tests reduce to a single one by idempotence.
+The same applies before the first use and after
+the last. On wires never touched there is at most
+one surviving test per wire, which can be made
+in parallel at the beginning by a local unitary
+and a blank matrix element. On touched wires
+there are at most twice the number of incidences
+in surviving tests. Each can be represented by
+a local unitary with an additional blank input
+and selected blank output wire. The new symbol
+count is at most $S^{O(1)}d$, which is accommodated
+by enlarging the polynomial overhead in the
+preceding proof. Choose the cut lengths and
+the scalar allowance using this enlarged bound.
+The additional clean wires for these tests can
+be assigned to the pieces at the test itself.
+No cut of a fresh wire used only once is needed.
+
+For clarity, the locations of the surviving
+tests can be found without expanding a long
+interval once per use. Use a binary tree on
+the wire order. Write each interval as a
+disjoint union of maximal tree nodes, at most
+$O(\log(2+X S))$ of them. Store its time at
+each of these nodes. A question about a given
+wire and a time gap is answered by inspecting
+the root path of its leaf. At each node use
+the difference of prefix counts at the two
+endpoints of the gap. A sort by node and time
+with a fixed tie order implements all such
+queries simultaneously. Include one query for
+each untouched wire. There are $X^2 S^{O(1)}$
+records, and all operations and their reversal
+fit Section 2. A bounded number of orders can
+be used by taking a union of the positive
+answers about the same wire. Tests on one
+wire always refer to its same prescribed letter.
+This proves the remaining assertion of
+Theorem~\ref{thm:sp}.
+
+\begin{corollary}[Private work for a local instruction]\label{cor:priv}
+A list may instead contain $S d$ local instructions, each
+touching at most $S$ persistent wires of diameter at most
+$S$. An instruction can be a block using $S^{O(1)}$ private
+blank input and output slots and $S^{O(1)}$ library
+symbols on these and the indicated wires. The same
+conclusion holds with a polynomial adjustment of the
+overhead.
+\end{corollary}
+\begin{proof}
+Perform Section 3 on the instructions, cutting only
+edges on persistent wires. The private slots begin and
+end inside one instruction, so they are provided inside
+its piece, even if many instructions at the same position
+use different private slots. The full list of library
+calls inside all pieces now has length $S^{O(1)}d$.
+Use this enlarged bound for the digit and scalar
+procedure and for the choice of $\delta$. The factor
+$e^{\eta d/2}$ on this part still suffices. The final
+blank matrix element on the private slots gives the
+ordered product of the specified blocks.
+\end{proof}
+
+\section{Using a weighted expansion}
+
+Suppose an outside choice has probability $\pi_\omega$
+and specifies a signed or complex multiplier $z_\omega$
+and a word $V_\omega$ of degree $d_\omega$.
+Assume the coefficient calculation is available
+as scalar factors of modulus at most one and a
+known power of two, with the size bound holding
+also for that power of two. If
+\[
+       |z_\omega|\le B e^{-2\eta d_\omega},
+\]
+then the selected block of Theorem~\ref{thm:sp}
+can be used at total scale $B$ for the truncated
+sum $\sum_\omega\pi_\omega z_\omega V_\omega$.
+Indeed the remaining scalar to select is
+$z_\omega e^{\eta d_\omega}/B$. For a power
+of two this adjustment can also be made by
+subtracting an integral number of bits and
+using a scalar tabulated by degree. All
+ordinary indexed scalar factors in a list
+of length $XS^{O(1)}$ may be applied by
+the count procedure of Section 5, with one
+global sort when the table already fits
+$X^2 S^{O(1)}$. The result follows by
+projecting the outside choice back onto
+its original preparation. No classical data
+are sampled or measured. This use explains
+why the allowance for internal wire cuts
+is charged to the degree of each word.
+
+\key{Limitation.}
+The size requirement~\eqref{eq:h} is essential
+to the stated resource accounting. When an
+input symbol is an arbitrary unitary on many
+spins, the length threshold for this construction
+can be exponential in their number. This argument
+does not supply a short ordinary circuit for that
+one gate at small $X$.
+\end{document}

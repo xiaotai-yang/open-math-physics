@@ -1,0 +1,185 @@
+\section{Selecting a return word with no spare clean spin}
+\label{sec:transfer}
+In this section the desired temporary controls
+are not required to be clean. They can be
+arbitrary occupied data and must be restored
+exactly, including entanglement with a reference.
+The operations described as additions below
+are reversible modulo $q$, with comparisons
+producing values zero or one. All fixed-size
+controlled permutations and rotations have
+constant elementary synthesis. We take
+$\kappa$ small so that a sufficient fixed
+multiple of $m$ positions can be allocated
+for temporary use and routing. All prescribed
+rearrangements of the torus can be made
+in $O(L)$ depth.
+
+\begin{lemma}[Occupied temporary registers]\label{lem:dirty}
+The following operations have depth $O(L)$
+on the given lattice.
+\begin{enumerate}
+\item Add one to a target letter if a word
+of $m$ specified other letters is zero.
+\item On two disjoint words $x,y$ of $m$
+letters each, perform
+$y\gets y+r\,\mathbf 1_{\{x\ne0\}}$ for a
+prescribed $q$-ary word $r$.
+\item Apply a prescribed phase $z$ on the
+zero word of $m$ letters and its inverse
+on a word with first letter one and arbitrary
+prescribed remaining letters, acting trivially
+on other words.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For a line of $k$ Boolean predicates on control
+letters one can add their product to a target
+using $k-2$ arbitrary temporary letters in
+linear depth. For $k\ge3$, add $c_1 c_2$ to
+the first temporary $a_1$, then add
+$c_{i+1}a_{i-1}$ to $a_i$ through $i=k-2$.
+Add $c_k a_{k-2}$ to the target and reverse
+the temporary changes. Repeat without the first
+addition and with opposite sign on the target.
+The difference is exactly $\prod_i c_i$ and
+all other letters are restored. The last
+target addition can also have an extra
+multiplier on an adjacent letter. With the
+line arranged in interleaved order all these
+operations have bounded range. Shorter cases
+are immediate.
+
+For the full zero test group the controls
+in a rectangle of $O(\sqrt m)$ rows and
+columns. Designate one actual control $a_i$
+per row in a first column. An incomplete row
+can be shorter and one can adjust the
+lengths to avoid empty rows. Use an arbitrary
+letter $d$ and the line calculation to
+increment $d$ if that first column is zero.
+There is a second operation adding
+$d\,g$ to the target without changing any
+other letters. To implement it, for each
+row in parallel add the zero indicator of
+its remaining controls to its $a_i$. Use
+the column procedure to add $d$ times the
+indicator that all these updated letters
+equal one. Reverse the row calculations.
+This defines $g$ even away from an initially
+blank column, and on a blank column $g$
+is exactly the indicator that all remaining
+controls are zero. Perform the increment of
+$d$, the second operation, the inverse
+increment and the inverse second operation.
+The net addition is the required global
+indicator. A bounded set of line layouts
+for both orientations fits with $O(m)$
+temporary letters and at worst a fixed
+number of global permutations. This proves
+item 1.
+
+A scalar can be added to all the letters
+of an arbitrary word in linear mesh diameter
+even with occupied wires. Use a rooted
+bounded-degree tree of depth $O(L)$ with
+the given scalar at its root. Apply additions
+from each parent to its children in increasing
+depth order. The action on the other positions
+is an invertible linear map of their input
+plus the scalar at every site. The linear
+map alone is the same calculation without
+the additions from the root. Apply its
+inverse first. For arbitrary multipliers
+$r_i$, do this broadcast to occupied
+temporary letters, add $r_i$ times the
+updated temporary at each target, reverse
+the broadcast and subtract the corresponding
+original contribution. This gives the
+desired vector addition. To make the scalar
+a nonzero indicator use a dirty $d$ as
+above, increment by $1-\mathbf 1_{\{x=0\}}$,
+use the vector addition, undo the increment
+and subtract the original vector contribution.
+This proves item 2.
+
+For item 3 use the first letter as a target
+of a cyclic shift controlled on all the
+other letters being zero. The commutator
+with a single-site diagonal phase can give
+any diagonal of determinant one on that
+controlled subspace. Indeed choose successive
+diagonal ratios to be the desired entries.
+Take them to be $z,z^{-1},1,\ldots,1$.
+A vector addition controlled by the first
+letter and its inverse move the second
+distinguished word to the prescribed position
+while fixing the zero word. This completes
+the proof.
+\end{proof}
+
+For a fixed list of $k$ unit vectors, with
+a possible reference, choose the remaining
+letters of the second word uniformly.
+The expected sum of squared projection norms
+onto it is at most $k q^{-(m-1)}$.
+Thus a phase on the zero word alone can
+be approximated on that list with vector
+error at most $2\sqrt{k q^{-(m-1)}}$ by
+a single choice in Lemma~\ref{lem:dirty}.
+This use is state specific. It does not
+approximate a word phase in operator norm.
+Conjugating by the corresponding compression
+gives the same statement for $Z_A$ or $Z_B$.
+
+\subsection{A guarded transfer for a test}
+Use, say, the last $\lfloor m/3\rfloor$
+designated letters in a working region
+as a guard. A computation using this
+region as work may use the other letters
+but must leave the guard untouched in
+the compressed frame.
+
+To transfer from $B$ to $A$, compress both
+regions and write $x$ for the word in $A$,
+$y$ for the word in $B$. Use independent
+uniform fixed choices $r,s$ in the following
+permutation, and then undo both compressions:
+\begin{equation}\label{eq:hash}
+               y\gets y+r\,\mathbf 1_{\{x\ne0\}},
+        \qquad x\gets x+s\,\mathbf 1_{\{y\ne0\}} .
+\end{equation}
+Denote this physical unitary by $D_{BA}$.
+It has depth $O(L)$ by Lemma~\ref{lem:dirty}.
+It fixes the joint blank subspace. For any
+other pair, after the first addition the
+word $y$ is nonzero with probability
+at least $1-q^{-m}$. Conditional on that
+event, the new guard of $x$ is zero with
+probability $q^{-\lfloor m/3\rfloor}$.
+Both steps are necessary for this assertion
+on arbitrary starting words.
+
+Let $U_A$ be any unitary independent of
+$r,s$ that preserves the guard projection
+in this frame. Then for every fixed vector
+$v$ of norm at most one,
+\begin{equation}\label{eq:hashbound}
+ \av_{r,s}
+  \big\| Z_A U_A D_{BA}v
+          -Z_A U_A Z_A Z_B v\big\|^2
+                      \le q^{-m}+q^{-\lfloor m/3\rfloor}.
+\end{equation}
+Indeed the joint good component cancels.
+On its complement project just the guard
+immediately after the permutation, which
+upper bounds the final acceptance since
+$U_A$ preserves that projection. The pullback
+of this computational test under each
+permutation is diagonal, so the wordwise
+bound applies to arbitrary coherences and
+external references. The same construction
+works in the reverse direction. In particular
+a computation can modify the work it is
+given on a rejected branch. It cannot by
+its own action restore a failed guard.

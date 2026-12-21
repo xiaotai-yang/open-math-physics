@@ -1,0 +1,250 @@
+\section{From finite segments to strips of arbitrary length}\label{app:sharp}
+\label{thm:sharpstrip}\noindent\textbf{Target from Theorem~\ref{thm:strip}.}
+For fixed $q,R,\theta$ there is a constant $C$ such that for
+all $l\ge w\ge1$ and $0<\eps<1/2$,
+\[
+               D_\eps(\rho_{l\times w})\ \le\
+                     C\,e^{Cw}\,[\log(2lw/\eps)]^C .
+\]
+Both axes may be open or periodic.
+The only work spins in the final construction are part of the
+physical output. We first prove the required change of polar
+orientation.
+
+\subsection{Polar implementation and locality}
+Let $K$ be the dimensionless Hamiltonian on polynomially many
+sites, $S=e^{-K/2}$ and $T>0$ a product of disjoint seam filters.
+Set $\sigma=S^2$, $\mu=ST^2S$ and $ST=\sqrt\mu\,Y$ with $Y$
+unitary. In particular
+\[
+                            \mu=Y(T\sigma T)Y^\dagger.
+\]
+We give the argument from the real-time polar construction
+of~\cite{local} in the size range required here.
+
+\begin{lemma}\label{lem:polar}
+If $T$ has polynomial norm and inverse norm with polynomial-scale
+blocks for both and $\|K\|\le\poly(P_0)$ with ordinary real-time
+simulation as above, $Y$ has a unitary implementation to accuracy
+$e^{-P_0^d}$ with polynomial gates and $O(\log P_0)$ returned
+work sites.
+
+More generally, let $T$ be a product of $m$ such filters, each
+rescaled to norm one and inverse norm $\le e^{Cw}$.
+Suppose $K$ is a bounded-strength finite-range Hamiltonian.
+Disconnect disjoint neighborhoods around the filters by omitting
+terms at distance at least $r$ from their supports. If $Y_{\rm loc}$
+is computed with the disconnected Hamiltonian, then
+\[
+              \|Y-Y_{\rm loc}\|\le
+                         \poly(P_0)e^{C' m w-c r}.
+\]
+It is a product of separate polar unitaries when each neighborhood
+contains only its own filter.
+\end{lemma}
+\begin{proof}
+Use $Z(z)=\mu^{-iz}\sigma^{iz}$. At the edges of the strip
+$|\operatorname{Im}z|\le1/2$ one has
+\[
+ Z(i/2)=YT,\quad Z(-i/2)=Y T^{-1},\qquad
+ Z(x+i/2)=Z(x-i/2)W(x),\quad W(x)=\sigma^{-ix}T^2\sigma^{ix}.
+\]
+These follow by direct multiplication. Rescale $T$ to norm one.
+Then $Z,Z^{-1}$ have norms at most $\|T^{-1}\|$ throughout
+the strip, by the two edge bounds and three-lines.
+For the first assertion take $p=\|T^{-1}\|^{-2}$.
+Write $F(x)=Z(x-i/2)/\cosh(\pi x)$, $D(x)=F(x)(\one-W(x))$
+and $\widehat F(s)=\int F(x)e^{-isx}\,dx$.
+Integrate $e^{-isz}Z(z)/\sinh(\pi z)$ around the strip, with
+the lower side traversed from left to right. The pole at zero
+and the jump give
+\[
+                  \widehat F(s)=\operatorname{sech}(s/2)\one
+                            +(1+e^{-s})^{-1}\widehat D(s).
+\]
+The real-axis multiplication by $\one-W(x)$ has norm at most
+$1-p$, and the Fourier multiplier has norm at most one.
+
+Here are details of the discrete inversion. Choose a period $P$
+and an odd number $N$ of grid points, both sufficiently large
+polynomials in $P_0$, $x_j=jP/N$, $s_k=2\pi k/P$ with centered
+indices. Form the block row $\mathbf F=[F(x_j)]_j$,
+the row $\mathbf g=[P^{-1}\sum_k\operatorname{sech}(s_k/2)
+e^{is_k x_j}]_j$, the block diagonal $\mathbf B$ with entries
+$\one-W(x_j)$, and $\mathbf Q$ the discrete Fourier multiplier
+on rows with values $(1+e^{-s_k})^{-1}$. Then
+\[
+      \|\mathbf F-\mathbf g\otimes\one-\mathbf F\mathbf B\mathbf Q\|
+                                                \le e^{-P_0^{d+1}} .
+\]
+Indeed $p\sigma\preceq\mu\preceq\sigma$ gives
+$\|\log\mu\|\le\|K\|+\log(1/p)$ by operator monotonicity of
+the logarithm. The functions $F,D$ extend analytically to a strip
+of inverse-polynomial width $\delta$ about the real line with
+norms bounded by $\poly(P_0)e^{-\pi|\Re z|}$ there, by shifting
+their matrix powers from the real argument. The Fourier transforms
+are bounded by $\poly(P_0)e^{-\delta|s|}$ by a contour shift.
+Periodizing and truncating the Fourier series to the centered
+indices therefore incurs at most polynomial multiples of
+$e^{-\pi P/2}+e^{-c\delta N/P}$ at all grid points. The scalar
+forcing term obeys the same truncation estimate. Discrete Fourier
+inversion and the row norm cost only polynomial factors.
+
+The middle column of
+$(\mathbf g\otimes\one)\sum_{j=0}^{N_1}(\mathbf B\mathbf Q)^j$
+thus gives $F(0)$ to the required precision with $N_1$
+polynomial, by the norm bound $1-p$. Each matrix is available as
+a block. For the unit-scale complementary block of
+$\one-W(x_j)$, if $T$ is supplied only at a polynomial scale,
+increase its scalar normalization denominator to the block scale.
+This still gives inverse-polynomial $p$ and does not change $Y$.
+Use the complementary test of Lemma~\ref{lem:blocks} with the
+controlled conjugations by $\sigma^{ix_j}$. Select the polynomial
+number of frequencies with logarithmic workspace. The discrete
+multiplier is a contraction on the same small register and
+$\|\mathbf g\|$ is polynomial. Lemma~\ref{lem:blocks} implements
+$Y=F(0)T$ as an isometry. In this construction use the actual
+known scaled block, allowing an exponentially accurate approximation
+to $T$ in each call. Its effect on the finite sum is at most
+polynomial times that error by telescoping. The normalization can
+be fixed before choosing numerical precision by a polynomial
+upper bound on the scale.
+
+For locality write $Z_0$ for the disconnected version and
+$D_*(z)=Z(z) Z_0(z)^{-1}$. Its norm is at most $e^{C m w}$
+on the strip and $D_*(0)=\one$. The jump is
+\[
+ D_*(x+i/2)-D_*(x-i/2)=
+      Z(x-i/2)(W(x)W_0(x)^{-1}-\one)Z_0(x-i/2)^{-1}.
+\]
+For $|x|\le c' r$, Duhamel's formula at the removed boundary
+and real-time propagation bound the jump by
+$\poly(P_0)e^{Cmw-c r}|x|$. At other times use twice the strip bound.
+To see the resulting estimate on $D_*(i/2)-\one$, integrate
+$D_*(z)[\coth\pi(z-z_0)-\coth\pi z]$ around the strip for
+$z_0=i(1/2-\delta)$ with $0<\delta<1/4$. Periodicity combines
+the two horizontal integrals against the jump. The kernel is at
+most $C/|x|$ for $0<|x|\le1$ and $Ce^{-2\pi|x|}$ elsewhere.
+The jump's factor $|x|$ cancels the singularity. Let $\delta$
+decrease to zero. The resulting bound is the asserted one,
+since $D_*(i/2)=Y Y_{\rm loc}^\dagger$.
+\end{proof}
+
+\subsection{Cutting and keeping work sites at an end}
+\begin{proof}[Proof of Theorem~\ref{thm:strip}]
+Choose
+\[
+         m=\left\lceil C_1 E e^{C_1 w}\right\rceil,\qquad
+         h=\left\lceil C_2 (m+1)^2(E+w+1)^2\right\rceil .
+\]
+These are polynomials in $P_0$ with the exponent for $m$ chosen
+first. If $l\le 10mh$, use one finite component with $T=\one$ and
+apply the work-site removal below. Otherwise divide the long
+direction into cells of length $h$ to $2h$.
+Use~\eqref{eq:stripgram} and restrict all real-time conjugations
+in $V$ to distance $h/100$ from their seams to obtain a product
+$\prod_i M_i$. The normalized left density before $U^\dagger$
+can be replaced by the normalization of
+\[
+                    S_c\left(\prod_i G_i\right)S_c,
+       \qquad G_i=M_iM_i^\dagger,\qquad S_c=e^{-K_c/2},
+\]
+where $K_c$ omits the crossing terms.
+Indeed $\|V_0^{-1}V-\one\|\le e^{-30E}$ for this coarse restriction.
+Use the single-shell estimate of Lemma~\ref{lem:shell} and the proof
+of Lemma~\ref{lem:stripactivity} starting at $h/100$, now with
+cell length $h$. A shell of radius $r$ in the right generator has
+cost $C\|P\|e^{-c r\log r}$ after integrating the kernel and
+paying $e^{Cw(1+r/h)}$ for the suffix. Summation over anchors and
+radii still gives the claimed bound, since $lw\le e^E$.
+Comparing Grams in positive order justifies the replacement.
+
+Scale each $G_i$ to norm one. Its minimum eigenvalue is at least
+$e^{-Cw}$ by the seam strength. Write $G_i=p\one+(G_i-p\one)$
+with $p=\frac12 e^{-Cw}$. Expand the product positively, calling
+the identity choice a cut. Under the trace normalization after
+$S_c$, the probability of $m$ specified failures is at most
+$(1-p)^m$, since $G_i-p\one\preceq(1-p)G_i$ on disjoint
+factors. A union bound over runs, including the periodic seam,
+costs at most $l e^{-pm}\le e^{-20E}$ for sufficiently large
+$C_1$. Discard such runs and renormalize.
+
+Each remaining component consists of at most $m$ consecutive
+coarse cells and has the normalized state proportional to
+\begin{equation}\label{eq:striptarget}
+ S_c T^2 S_c,\qquad T=\prod_{i\ {\rm internal}}
+                         (G_i-p\one)^{1/2},
+\end{equation}
+where $S_c$ is restricted to this component. There is a free
+interval end because of the cuts or an open boundary. Each
+factor $T_i$ and inverse has norm at most $e^{Cw}$ and
+polynomial-scale blocks by Lemma~\ref{lem:blocks}. Indeed $M_i$
+itself is generated at total strength $O(w)$ on the restricted
+strip, so the integral representation of Section~\ref{sec:square}
+gives polynomial-scale blocks. No other factor enters this cost.
+
+Reserve $k=\lceil C_3\log P_0\rceil$ physical sites near a free
+end as temporary work. Form $K_d$ from $K_c$ by dropping terms
+meeting them. Denote $S_d=e^{-K_d/2}$. Prepare first the
+normalized $S_d T^2 S_d$ on the remaining sites. To do so,
+use Proposition~\ref{prop:finite} for the product of the
+remaining cell Gibbs states and $T$, then apply the polar
+unitary of $S_d T$. Lemma~\ref{lem:polar} with disjoint
+$h/5$ neighborhoods of the seams approximates this unitary by
+a product of local ones with error
+$\poly(P_0)e^{Cmw-c h}\le e^{-25E}$. Each local one is
+implemented using the same lemma and the work sites, with any
+prescribed exponential precision. The periodic or short case
+treated as a single component has no $T_i$ and needs no polar
+unitary. There use any $k$ reserved sites or direct synthesis
+if the entire volume is at most $k$.
+
+We check separately the release of the last sites. Suppress
+the returned zero work systems, fill these sites by uniform
+computational words and use~\eqref{eq:merge} for the terms
+meeting them, of total strength at most $\theta k$.
+By the adjoint of~\eqref{eq:flow} we have $S_c=B S_d U_r$
+for the Hermitian right generator. The right unitary $U_r$
+is within $\poly(P_0)e^{-c h}$ of a unitary supported off
+all $T_i$. Indeed every added term is near the free end, and
+the earliest $T_i$ is at distance $\Omega(h)$. Restrict the
+real-time conjugations defining $A$ to that end neighborhood.
+The kernel of $a$ is the integral of real-time conjugations
+against $-i\int \operatorname{sech}(\pi u)\int_0^u dv\,du$
+in the sense of~\eqref{eq:flow}. Its exponential tail and ordinary
+propagation give the bound by Duhamel and unitarity.
+If $T=\one$, no localization is required.
+
+It follows that $U_r T^2 U_r^\dagger$ is within relative order
+$1\pm \poly(P_0)e^{Cmw-ch}$ of $T^2$. This comparison survives
+the remaining congruence. Thus applying the one final $B$ to the
+decoupled ensemble and normalizing, reweighting each vector by
+the actual squared norm, prepares~\eqref{eq:striptarget}
+within the indicated accuracy. As in Theorem~\ref{thm:tree} this
+last step uses Lemma~\ref{lem:lchs} and Theorem~\ref{thm:phase}.
+Its coefficient and precision overhead is polynomial in $P_0$
+since $\theta k=O(\log P_0)$. Trace error already present in the
+input increases by at most $2\kappa(B)^2$ under this normalized
+congruence, by subtracting the two unnormalized outputs and
+bounding both trace denominators. In particular the local polar
+error remains exponentially small after this polynomial loss.
+
+For the choices of constants, fix $C_1,C_2$ first so $h$
+dominates $mw$ and $E$ as stated. All component sizes are now
+bounded by a fixed power of $P_0$. Use numerical errors at most
+$e^{-P_0^d}$ for a fixed sufficiently large $d$, allowing the
+extra fixed precision exponents in the subroutines. The fine
+constant $A$ in Lemma~\ref{lem:thinR} is then fixed, and all
+indices, counters and success tests require $O(\log P_0)$
+sites before the last merge. Fix $C_3$ accordingly. Removing
+the $k$ sites only deletes terms, so these resource choices do
+not need to be repeated with a larger exponent. The last merge
+uses no extra sites. All estimates hold for sufficiently large
+$P_0$. The bounded range is absorbed in the constant by direct
+synthesis. Since $\log P_0=O(E)$ and $h/(mw+E)$ diverges,
+the comparison losses after polynomial factors and the
+$\le l$ component sum are smaller than $\eps/2$ at large $E$.
+Run the components in parallel and use Lemma~\ref{lem:globalU}
+on the original coarse comparison at cost $\eps/4$.
+The depth is $\poly(P_0)$, yielding the stated bound.
+\end{proof}

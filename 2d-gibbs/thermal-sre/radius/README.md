@@ -2,9 +2,11 @@
 
 [Extended draft, 165 pages](radius.pdf) · [Source](main.tex) · [Original preparation bound](../README.md) · [Quantum history estimates](../history/)
 
-**The full preparation bound remains $O(L^{1-\delta})$ in gate diameter.** For fixed site dimension, interaction range, local strength and finite positive inverse temperature on the square torus, the draft gives a classical mixture of constant-layer circuits on the physical spins with global trace distance $O(L^{-c})$. The constants $\delta,c>0$ are uniform over the Hamiltonians. Each gate may be an arbitrary unitary on its support. The gates in a layer have disjoint supports.
+**The full preparation bound in this version is $O(L^{1-\delta})$ in gate diameter.** For fixed site dimension, interaction range, local strength and finite positive inverse temperature on the square torus, the draft gives a classical mixture of constant-layer circuits on the physical spins with global trace distance $O(L^{-c})$. The constants $\delta,c>0$ are uniform over the Hamiltonians. Each gate may be an arbitrary unitary on its support. The gates in a layer have disjoint supports.
 
 The short paper's [Corollary 20](../thermal-sre.pdf#page=25) is [Corollary 61](radius.pdf#page=97) in this longer draft. Both use the [noncommuting manuscript](../../noncommuting/). The links below use the numbering of the longer draft.
+
+**Subsequent work.** The [qubit note](../punctures/quantum-history-obstruction.pdf) gives a counterexample to Conjecture 102. The [puncture argument](../punctures/) proposes a three-layer polylogarithmic diameter bound by working on full physical bands on a modified system. It leaves the erased-face estimate of this earlier proof separate. Both new arguments await independent review.
 
 ## Smaller scales
 
@@ -17,7 +19,7 @@ The short paper's [Corollary 20](../thermal-sre.pdf#page=25) is [Corollary 61](r
 
 The proofs of the full-band estimate use [Lemma 44](longbelt.tex) to turn a comparison of completely positive maps into a multiplicative bound, then [Theorem 79](filteredbelt.tex) to handle separated filters left by unsuccessful trials. The single-tile estimate keeps the far paired end in the conditioning system when adding the middle records.
 
-## Where the preparation proof stops
+## Where the original preparation proof stops
 
 For each grid edge, let $Y_e$ be its middle, $B_e$ its two ends and $C_e$ the other retained grid sites. Write $\xi_x$ for the normalized branch given the classical records. The [grid argument](gates.tex) needs the following estimate on the same ensemble used to prepare the vertices, with primes indicating its deformed grid.
 

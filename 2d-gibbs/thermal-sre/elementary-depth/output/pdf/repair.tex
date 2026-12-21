@@ -1,0 +1,158 @@
+\section{Repairing rare failures of local tests}\label{app:repair}
+
+One can weaken the all-label requirement in the fixed-size tests.
+The failure probability below uses independent cell ensembles
+before reweighting and need not decay with $L$. A union bound
+over the torus would generally be insufficient.
+
+\begin{lemma}[Local repair preserving the exact average]\label{lem:repair}
+At each site $i$ of a finite index set let a finite probability
+space of labels specify unit vectors $v_i(x)$ with average density
+$\gamma_i$. Start with independent labels. Let each of a finite
+family of bad events involve at most $k$ sites, with every site
+in at most $d$ events. Suppose $\Pr(B)\le r^k$ for each event,
+$0<r<1$, $dr\le1/16$. There is a joint ensemble of product
+vectors $\bigotimes_i u_i$ with exact average $\bigotimes_i\gamma_i$.
+For each output some assignment of nominal labels avoids every
+bad event and satisfies
+\[
+               \|u_i-v_i(x_i)\|\le 4\sqrt{dr}\qquad
+                              \text{for every } i .
+\]
+\end{lemma}
+
+\begin{proof}
+Process the sites in a fixed order. For each event with $j$
+sites still unassigned, maintain conditional failure probability
+at most $r^j$, using the original independent law on the remaining
+variables. This holds initially. Upon assigning one of its sites,
+forbid any choice making the updated conditional probability exceed
+$r^{j-1}$ for $j>1$, or realizing the event for $j=1$.
+By Markov's inequality and induction, the forbidden mass for
+this event is at most $r$ in either case. The total forbidden
+mass $p$ at this step is at most $dr$. Thus there are allowed
+nominal choices.
+
+For each fixed past let $v$ be drawn from the allowed conditional
+law and $w$ from the forbidden conditional law on this site.
+If $p=0$ use just the original ensemble. Otherwise take both
+signs of
+\[
+                         a_\pm=\sqrt{1-p}\,v\ \pm\sqrt p\,w
+\]
+with the product probability of $v,w$ multiplied by
+$\|a_\pm\|^2/2$. Output the normalized vector with the label of
+$v$ as the nominal choice. The two sign weights sum to the
+product probability. The averaged density at the site is exactly
+$\gamma_i$ for \emph{every} past because the cross terms cancel.
+Neither vector vanishes. Its distance after normalization from
+$v$ is at most $2\|a_\pm-v\|\le4\sqrt p$.
+Earlier output vectors do not depend on later choices.
+Averaging from the last site back proves the product density
+identity. The nominal assignment avoids all events by the
+invariant.
+\end{proof}
+
+\begin{corollary}[A probabilistic cell test]\label{cor:repair}
+Use the base geometry of Theorem~\ref{thm:fixed} with fixed $m$.
+For a sufficiently large fixed $C_m$ and sufficiently large fixed
+$b$, the weak depth bound follows from the following condition.
+Take independent pure ensembles of the isolated cell Gibbs states.
+For each neighboring pair of clipped or unclipped tiles the
+probability of
+\[
+    \sup_t\|P_I^z(t)P_{I'}^z(t)-P_{I\cup I'}^z(t)\|>1/32
+\]
+is at most $e^{-C_m b}$. The probability here includes only
+the labels in $I\cup I'$ and uses their independent initial law.
+\end{corollary}
+\begin{proof}
+The projection $P_I^z$ depends on the labels inside $I$ only.
+There are finitely many clips in a local index chart. Each test
+uses at most $k_m=O(m^2)$ cells and any one cell occurs in at most
+$d_m$ distinct events for a number $d_m$ independent of
+$b,E,L$. The supremum over time is taken inside the event so
+no extra event count for times is needed. Take
+$r=\exp(-C_m b/k_m)$ in Lemma~\ref{lem:repair}.
+Changing the product vector on the tile changes its initial
+projection by at most $8 k_m\sqrt{d_m r}$. The forward cone
+argument in Appendix~\ref{app:mixedangle} costs a factor at most
+$e^{C m^2 b}$ in projector distance, also for the union.
+The norm in the test changes by at most the sum of the three
+projector errors. Choose $C_m$ so the change is below $1/32$.
+The repaired ensemble is admissible in Theorem~\ref{thm:fixed}.
+Its mean is exact before any subsequent nonunitary comparison.
+\end{proof}
+
+The corollary removes a global all-outcomes requirement from
+a possible proof. It still requires a genuinely small failure
+probability at a fixed scale and a compatible choice of cell
+ensembles. An estimate on mean ordinary correlation at two
+distant sites alone would not establish this hypothesis.
+
+\subsection{A variant using only boundary marginals}
+The small probability in Corollary~\ref{cor:repair} pays for
+arbitrary local changes under a poorly conditioned comparison.
+One can remove that cost if bad labels can be absorbed into
+nearby favorable labels in \emph{relative order on the active sites}.
+We state a check allowing arbitrary probability spaces with
+finite support at every site.
+
+Use cell densities $\sigma_i(x_i)$ with average $\gamma_i$
+and let $\tau_i(x_i)$ be the reduction to the active set $P_i$
+of Appendix~\ref{app:mixedangle}. For this paragraph test
+\eqref{eq:oneangle} using one purification per cell of $\sigma_i$,
+on paired cells as in the proof of Theorem~\ref{thm:mixedtest}.
+Choices of purification have no effect on the test. Assume
+$\|\sigma_i(x_i)\|\le e^{-\nu b^2}$ and take $M_*$ as there.
+
+\begin{proposition}\label{prop:weightedrepair}
+Suppose the probability of a local test failing at threshold
+$1/32$ is at most $r^{k_m}$ under the independent cell laws,
+where $d_m r\le1/16$. In the greedy construction of
+Lemma~\ref{lem:repair}, suppose at each step with forbidden
+mass $p>0$ it is possible to couple allowed and forbidden
+labels $v,w$ with their respective conditional laws so that
+\[
+                      p\,\tau_i(w)\preceq \eta\,\tau_i(v)
+\]
+for every pair of positive coupling probability, with
+$k_m(\eta+d_m r)$ sufficiently small numerically.
+Then the weak bound follows. In particular it suffices that
+$\tau_i(w)\preceq C_*\tau_i(v)$ for all labels on one cell
+and that $k_m(1+C_*)d_m r$ be sufficiently small.
+\end{proposition}
+\begin{proof}
+Keep the nominal choice $v$. For each pair output the mixed
+state $(1-p)\sigma_i(v)+p\sigma_i(w)$ with the coupling
+probabilities. Its mean given the past is exactly $\gamma_i$
+and the same norm bound holds. Its port marginal $\tau'$ lies
+between $(1-p)\tau_i(v)$ and $(1+\eta)\tau_i(v)$. The change
+of purification on those ports can be realized, up to unitaries
+off the ports, by an invertible filter on the purifying system
+with singular values in $[\sqrt{1-p},\sqrt{1+\eta}]$.
+Indeed in a Schmidt basis multiply on the right of the square
+root matrix by the positive square root of
+$\tau_i(v)^{-1/2}\tau'\tau_i(v)^{-1/2}$ on its support.
+Extend by identity on the unused subspace. Thus the change
+from identity is at most $C(\eta+p)$. These filters commute
+with $G_0(t)$ since it acts only on the ports. All other
+unconstrained factors are unchanged as subspaces. On at most
+$k_m$ cells the joint transformation is within
+$C'k_m(\eta+d_m r)$ of identity. Applying it to a subspace
+changes the orthogonal projection by at most twice that
+distance divided by the smallest singular value, by comparing
+distances of unit vectors in both directions. The resulting
+three projection errors together can be kept below $1/64$.
+Notice that no condition number of $G_0(t)$ appears here.
+
+Now perform the pure refinement~\eqref{eq:refine} on the new
+cell densities, with small enough total error in the three
+projectors to cost at most another $1/64$. As in
+Lemma~\ref{lem:repair}, the final average is exact by conditional
+expectation, and all nominal tests have been passed. Apply
+Theorem~\ref{thm:fixed}.
+\end{proof}
+
+This is a sufficient condition only. In particular, well separated
+classical sectors can have poorly comparable boundary marginals.

@@ -1,0 +1,267 @@
+\section{A gap estimate from cuts and a simulation toolbox}\label{app:prefix}
+This appendix and the next two give a second strip argument, improving
+the factor $e^{Cw^2}$ to $e^{Cw}$. In addition to improving the width
+dependence, the method gives a criterion for using local filters that
+can be checked at the level of linear operators.
+
+\subsection{A bound using projections onto prefixes}
+Let $u=u_1\otimes\cdots\otimes u_s$ be a product of unit vectors in
+arbitrary spaces, and $G$ an invertible linear map on their joint
+space. Set $P_i=|u_i\rangle\langle u_i|$ with identity on other
+factors. Consider
+\[
+             Q_i=G(\one-P_i)G^{-1},\qquad H_G=\sum_i Q_i^\dagger Q_i.
+\]
+For each $0\le j\le s$ assume
+$G=B_j(L_j\otimes R_j)$ across the first $j$ factors versus
+the remainder, where the matrices are invertible and
+$\kappa(B_j)\le K_*$. In general the $B_j$ can be different.
+
+\begin{lemma}[Prefix estimate]\label{lem:prefix}
+The null space of $H_G$ is the line through $G u$ and
+\[
+            H_G\succeq \frac{1}{4sK_*^4}\,
+            \left(\one-\frac{G u u^\dagger G^\dagger}{\|G u\|^2}\right).
+\]
+\end{lemma}
+\begin{proof}
+The kernel follows by the common similarity. Write
+$u_{\le j},u_{>j}$ for the two parts of the product. Define the
+linear functional
+\[
+ \ell_j(v)=
+       \frac{\langle G u,G(v\otimes u_{>j})\rangle}{\|G u\|^2}
+\]
+on the prefix, and set $A_j=(u_{\le j}\ell_j)\otimes\one_{>j}$.
+Then $A_0=\one$ and $G A_s G^{-1}$ is the orthogonal projection
+onto $G u$. The choice of the same future product in every functional
+gives $\ell_j(v\otimes u_j)=\ell_{j-1}(v)$. It follows that
+$(A_{j-1}-A_j)P_j=0$.
+
+In the norm $\|v\|_{(j)}=\|G(v\otimes u_{>j})\|$ the prefix projection
+$u_{\le j}\ell_j$ is orthogonal. This norm lies between
+$\|L_j v\|\|R_j u_{>j}\|/\|B_j^{-1}\|$ and
+$\|L_j v\|\|R_j u_{>j}\|\|B_j\|$. Thus
+$\|L_j(u_{\le j}\ell_j)L_j^{-1}\|\le K_*$. Tensoring with
+identity and conjugating by $B_j$ proves
+$\|G A_j G^{-1}\|\le K_*^2$.
+Now for any $x$,
+\[
+  \|(\one-G A_s G^{-1})x\|
+    \le\sum_{j=1}^s\|G(A_{j-1}-A_j)G^{-1} Q_j x\|
+    \le 2K_*^2\sqrt{s}\,\langle x,H_G x\rangle^{1/2}.
+\]
+This proves the assertion.
+\end{proof}
+
+A circuit with a bounded number of layers of invertible gates has the
+required form if the product of the condition numbers of the gates
+crossing each prefix and their forward successors is bounded by $K_*$.
+Move those gates to the output side, commuting only disjoint gates.
+All remaining gates act on one side or the other. A useful example
+is a chain of $s$ nodes with disjoint links of condition number
+$\kappa$, including the case of two crossing links on a circle.
+Here $K_*\le\kappa^2$. For a short chain this avoids a power of
+$\kappa$ for every bisection level.
+
+\subsection{Gate costs with temporary physical sites}
+We detail the circuit accounting used below. Write $P_0\ge2$ for
+a size and precision parameter. Throughout this subsection the
+number of spins and the logarithm of the inverse accuracy are
+bounded by fixed polynomials in $P_0$. All circuits may use a
+common supply of $O(\log P_0)$ sites initialized to zero and
+returned to zero to the requested vector accuracy. The sites
+will be explicitly allocated inside the original lattice.
+A block at scale $\alpha$ for $M$ means a unitary whose selected
+matrix element between fixed blank registers is $M/\alpha$.
+For an isometry the output uses the appropriate part of the
+blank register as data. Precision for a block is operator norm
+on the represented matrix, before division by the scale.
+
+\begin{lemma}\label{lem:blocks}
+The following operations preserve polynomial gate count and
+polynomial scales, with $O(\log P_0)$ work sites, at error
+$e^{-P_0^d}$ for any required fixed $d>0$.
+\begin{enumerate}
+\item A sum of polynomially many available blocks with polynomial
+sum of absolute weighted scales. A product of polynomially many
+blocks with polynomial product of scales.
+\item The positive square root or inverse square root of an
+available positive matrix with norm and inverse norm bounded by
+a polynomial. A full-rank inverse with the analogous bounds.
+An isometry given as a block may be implemented deterministically
+on its prescribed input space.
+\item Real-time evolution of an available Hermitian block for
+polynomial time. A normalized vector obtained by applying a block
+to a known, efficiently prepared input with output norm at least
+inverse polynomial.
+\end{enumerate}
+A bounded number of nested uses is allowed. In the last assertion
+the input can be prepared using the same work region, provided
+the corresponding zero conditions in the block are enforced.
+\end{lemma}
+\begin{proof}
+For sums use an index and controlled unitaries as in
+Section~\ref{sec:tree}. For products one can reuse a single block
+workspace. Keep a counter initially zero, execute the next unitary
+only when the counter is zero, and increment the counter when the
+workspace is nonblank. Use modulus larger than the product length.
+No path that leaves the selected space can later reach counter
+zero. At the end select both zero. All controls can be implemented
+with polynomial overhead by the construction in Section~\ref{sec:phase}.
+Except for adding blank data at a final isometry, products can be
+taken on fixed-size registers, padding maps or using a separate
+fixed input or output subspace as necessary.
+
+For $M$ positive choose its block scale $\alpha\ge1$ with a constant
+safety factor. Symmetrize the block by averaging with its adjoint.
+For $D=M/\alpha$, $\one-D^\dagger D$ has a unit-scale block obtained by
+applying the block unitary, testing the complement of its selected
+output by one flag bit and undoing the unitary. Use the series
+\[
+              (D^\dagger D)^{-1/2}
+             =\sum_{k\ge0}4^{-k}\binom{2k}{k}
+                              (\one-D^\dagger D)^k .
+\]
+The tail after polynomially many terms is exponentially small
+to any required precision, since $D^\dagger D\succeq p\one$
+for inverse-polynomial $p$. The coefficient sum of the truncation
+is at most its length. This implements $M^{-1}$ after rescaling.
+For fractional powers there is a direct variant. For $0<\nu<1$, the series
+\[
+        x^{-\nu}=\sum_{k\ge0}\frac{(\nu)_k}{k!}(1-x)^k,
+       \qquad (\nu)_k=\nu(\nu+1)\cdots(\nu+k-1)
+\]
+has coefficients at most one. Apply it to $D^\dagger D$ with
+$\nu=1/4$, and rescale. Multiplication by $M$ gives $M^{1/2}$.
+The inverse of a general nonsingular block uses
+$(M^\dagger M)^{-1}M^\dagger$. All uses can take place on the
+actual approximate blocks with a safety factor in precision.
+For example powers of a positive contraction accumulate error
+at most linearly in the number of factors by telescoping. For an
+almost Hermitian input use the symmetrized version first.
+
+For an isometry at scale $\alpha$ pad the scale upwards by
+one rotation to $1/\sin(\pi/(4r+2))$, with $r=O(\alpha+1)$.
+Alternate reflections on the designated input and output
+subspaces using the block unitary and its inverse. On each
+singular plane this multiplies the initial angle by $2r+1$.
+For an exact isometry the output is correct on the whole
+input. For a perturbation of norm $\zeta$ before scaling, take
+the padded scale at least two. Singular angles then change by
+$O(\zeta/\alpha)$, the final angle error is $O(\zeta)$ and
+the polar isometry changes by $O(\zeta)$ using the inverse square
+root of its Gram matrix near identity. This proves a vector-norm
+bound including the returned workspace. The vector version follows
+by restricting the input to the state prepared from zero.
+
+For $e^{itH}$ split time into polynomially many intervals so that
+the block scale times interval length is at most $1/2$. On each,
+the Taylor series has total absolute weighted scale at most two,
+and polynomial degree suffices. Apply the isometry construction
+and telescope the resulting unitaries. With constant nesting,
+the numbers of label and counter registers are bounded by a
+constant times $\log P_0$. All polynomial factors in the per-call
+errors are absorbed by increasing the internal precision.
+\end{proof}
+
+\subsection{Small nonunitary evolutions with block access}
+In this appendix $P_0$ is the cost parameter. We assume the
+implementation bounds are available for every fixed required
+precision exponent, with size polynomial in $P_0$. The constants
+in these polynomials may depend on the exponents. A logarithmic
+number of clean sites will still suffice.
+
+\begin{lemma}\label{lem:smallprop}
+Consider an evolution on $[0,1]$ with generator $M(t)$ of polynomial
+norm on the real interval, with polynomial-scale blocks for each real
+parameter. Suppose $M$ has an analytic extension to an inverse-polynomial
+neighborhood with norm at most $\exp(\poly(P_0))$. Suppose also
+$\|(M(t)+M(t)^\dagger)/2\|\le c\log P_0$ on the real axis.
+Then its propagator and inverse have polynomial-scale blocks and
+polynomial gate count at error $e^{-P_0^d}$ for each fixed $d$,
+using $O(\log P_0)$ work spins. Either ordering of the equation
+is allowed.
+\end{lemma}
+
+\begin{proof}
+First the complex norm can be reduced to a polynomial on a thinner
+inverse-polynomial neighborhood. On an interval of inverse-polynomial
+length take a Taylor polynomial at its midpoint, using a disk of
+four times that length. By the given bound, polynomial degree
+suffices for error below one on the disk of twice the interval length.
+On the real interval the polynomial therefore has polynomial norm.
+After rescaling to $[-1,1]$ its Chebyshev coefficients have norms
+at most twice that bound by the cosine integral. The first $k$
+Chebyshev polynomials have bounded modulus on the complex
+$c'/k^2$-neighborhood of $[-1,1]$, by
+$T_j((z+z^{-1})/2)=(z^j+z^{-j})/2$.
+For example the ellipse $|z|=1+1/k$ in this parametrization
+encloses such a neighborhood for a sufficiently small constant
+$c'$. This gives the asserted bound, including near endpoints.
+
+Use the damped integral of Lemma~\ref{lem:lchs} with the
+anti-Hermitian part unchanged and the Hermitian part shifted
+by $-c\log P_0$ before scaling by the complex variable. Restoring
+the scalar costs at most $P_0^c$. For a polynomial frequency cutoff
+the imaginary-axis unitary generators have the required polynomial
+analytic bounds on smaller disks. Thus polynomial moment quadrature
+and the time-dependent formula of Lemma~\ref{lem:real} reduce all
+unitary calls to exponentials at real time points. Use
+Lemma~\ref{lem:blocks} on their Hermitian blocks. This works for the
+inverse by reversing and negating the generator, and the same
+bounds handle right ordering. This proof uses a constant number
+of nested block constructions.
+\end{proof}
+
+\begin{lemma}[Normalized output with a well-conditioned cut]\label{lem:cutprepare}
+Suppose the product input and $G$ depend on a size parameter $P_0$,
+and there are polynomially many spins. Assume $G$ is a circuit
+of a fixed number of layers. Every gate and inverse has a
+polynomial-scale block with the preceding implementation bounds,
+after a common choice of scalar for that gate. Assume each
+individual input block and each prefix cut meets at most a fixed
+number of gates in the following sense.
+\begin{enumerate}
+\item For one input block, count the gates meeting it in the first
+layer and all gates hit when its support is propagated forwards,
+including by identity wires.
+\item For a prefix, count the gates crossing its boundary in any
+layer and their forward successors.
+\end{enumerate}
+Suppose the individual input vectors have polynomial-size preparations
+at all stipulated precisions. Then the normalized $G u$ has such
+a preparation, using $O(\log P_0)$ temporary work sites.
+\end{lemma}
+
+\begin{proof}
+Apply the layers in order. In one layer write a gate as $J D$ with
+$D>0$ and $J$ unitary. Use Lemma~\ref{lem:blocks} for $D,D^{-1}$ and
+$J$, from the gate and its Gram. With earlier layers fixed, interpolate
+the positive factors from identity by $\one+t(D-\one)$, then apply
+the unitaries. At every time the two counts in the statement bound
+the number of factors in $Q_i$ and the number needed in $B_j$ of
+Lemma~\ref{lem:prefix}. Thus $Q_i,\dot Q_i$ have polynomial-scale
+blocks by localized cancellation in the similarity. The initial
+product projector on a single block has a block using its preparation
+and inverse and a zero-word test. All the matrices $Q_i$ are analytic
+with polynomial norms on inverse-polynomial complex neighborhoods,
+since only a bounded number of inverses of polynomially conditioned
+linear interpolants occur. The same bounds hold for the continued
+adjoints, and the sum defining $H_G$ has polynomial norm.
+Lemma~\ref{lem:prefix} gives an inverse-polynomial gap on the
+entire interpolation.
+
+Repeat the continuation proof of Lemma~\ref{lem:compileweak} with
+$\chi$ increased by an inverse gap factor. For a gap $\Delta$, the
+error on the ground vector at a time point is at most
+$\|\dot H_G\|e^{-\chi^2\Delta^2}/\Delta$. All times, quadrature
+orders and analytic bounds stay polynomial. Use the real-time block
+construction for $H_G,\dot H_G$ in place of local exponentials
+on small nodes. The selected circuit at a particular real parameter
+uses only the fixed data for $G(t)$ and the initial product. It never
+calls a preparation of an earlier intermediate ground vector.
+Consequently the nesting of block operations remains bounded.
+Ideal isometries return work to zero, and the errors of unitary
+implementations on their prescribed input subspaces telescope.
+\end{proof}

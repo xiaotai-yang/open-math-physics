@@ -1,0 +1,3282 @@
+% Standalone manuscript. Run pdflatex planar-gibbs.tex three times.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.5in,textheight=9.18in,centering,headheight=15pt]{geometry}
+\usepackage{xcolor,tikz,fancyhdr}
+\usetikzlibrary{arrows.meta}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{hyperref}
+\definecolor{link}{HTML}{155267}
+\definecolor{warm}{HTML}{995026}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+ pdftitle={Quantum Gibbs sampling in two dimensions and the unfrustrated Heisenberg model},
+ bookmarksnumbered=true,bookmarksopen=true,bookmarksopenlevel=1,pdfdisplaydoctitle=true}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\hyperref[sec:road]{\color{black}Quantum Gibbs sampling in two dimensions}}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{2}
+\allowdisplaybreaks[1]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\tn}[1]{\lVert#1\rVert_1}
+\newcommand{\hs}[1]{\lVert#1\rVert_2}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\rel}[2]{\mathrm D(#1\Vert #2)}
+\newcommand{\row}[1]{\partial_{#1}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\mix}{\mathrm{mix}}
+\newcommand{\swap}{\mathrm{SWAP}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\pauli}{\boldsymbol{\sigma}}
+\newcommand{\sect}[1]{Section~\ref{#1}}
+\newcommand{\lem}[1]{Lemma~\ref{#1}}
+\newcommand{\thm}[1]{Theorem~\ref{#1}}
+\newcommand{\prp}[1]{Proposition~\ref{#1}}
+\newcommand{\app}[1]{Appendix~\ref{#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\makeatletter
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+ {1.8ex \@plus .5ex \@minus .2ex}{-0.75em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\begin{document}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 1pt}
+\setlength{\belowdisplayshortskip}{5pt plus 2pt}
+\setlength{\jot}{3pt}
+\widowpenalty=7500
+\clubpenalty=7500
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Quantum Gibbs sampling in two dimensions\\[4pt]
+and the unfrustrated Heisenberg model\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+For the exact Chen--Kastoryano--Gily\'en sampler on open squares of qubits, a uniform spectral
+gap implies a complete modified logarithmic Sobolev inequality. At fixed positive temperature
+both conditions are equivalent to rapid mixing, the ordinary modified logarithmic Sobolev
+inequality, insensitivity to arbitrary distant boundary changes, and exponential clustering
+stable under weak local perturbations. We allow inhomogeneous, noncommuting interactions of
+uniformly bounded range and strength. A hypothesis on the original squares suffices for all six
+conclusions on every open subsquare.
+
+If a distant change is detectable on a growing region, it must also be detectable on many
+fixed-size patches. We prove this by comparing the entropy cost of exchanging two interiors
+with that of repeating a binary measurement. Under a gap, a variance identity for nested
+squares rules out such a density of discrepancies. For spin-$\tfrac12$ Heisenberg magnets with unfrustrated exchange signs, spin
+rotations and a signed Lee--Yang inequality supply the spatial estimates. At any fixed positive
+temperature the worst-case mixing time at trace distance $1/4$ is $\Theta(\log N)$, uniformly
+over the allowed bonds on $N$ sites.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+A spectral gap controls relaxation in a norm weighted by equilibrium.
+Rapid mixing must also account for states with exponentially small
+equilibrium weight. We connect these two requirements by asking how
+far a change of the environment can be felt inside a sample.
+
+For a Heisenberg magnet, the absence of conventional magnetic order
+\cite{mw} leaves open both the decay rate of correlations and the relaxation
+of rotation-invariant observables. We address both questions for exchange
+strengths and signs that can vary from bond to bond.
+
+\subsection{Setting and statements}
+Consider a family of finite open squares $\Lambda\subset\Z^2$ with one qubit per site. Use
+$\dist(x,y)=|x-y|_\infty$, put $N=|\Lambda|$, and write $I[r]$ for the closed $r$-neighborhood
+of $I$ in $\Lambda$, $B_r(x)=\{x\}[r]$. At fixed $0<\beta<\infty$ write
+\begin{equation}\label{model}
+ D=\beta H=\sum_Z D_Z,\quad \rho=\rho_D=\frac{e^{-D}}{\tr e^{-D}},
+ \qquad \diam Z\le R,\qquad
+ \|D\|_{\loc}=\sup_x\sum_{Z\ni x}\|D_Z\|\le J .
+\end{equation}
+Each Hermitian term $D_Z$ acts on $Z$. The bounds $R,J$ are common to the family. Scalars are
+immaterial. Different squares need have no relation. An open restriction keeps precisely the
+specified terms with $Z$ inside the new square and recomputes the state and dynamics.
+
+Use the exact on-site sampler of Chen, Kastoryano and Gily\'en (CKG) \cite{ckg}, with shifted
+Metropolis acceptance and unit rate for each of the three Pauli proposals at each site. Its
+observable semigroup is $T_t=e^{t\LL}$ and its state semigroup is $\Phi_t=T_t^*$.
+Equation~\eqref{sampler} fixes the clock. All logarithms are natural, $\mathrm
+D(\cdot\Vert\cdot)$ denotes quantum relative entropy, and $\|\cdot\|_p$ denotes the Schatten
+norm with unnormalized trace.
+
+\paragraph{Two equilibrium properties.}
+For an aspect ratio $a>0$ and an integer $r\ge1$ let
+\begin{equation}\label{bdef}
+ b_a(r)=\sup_{\diam I\le ar}\ \sup_{V\ {\rm off}\ I[r]}
+        \tn{(\rho_{D+V}-\rho)_I}.
+\end{equation}
+The supremum includes the family. The Hermitian operator $V$ may act jointly on
+$\Lambda\setminus I[r]$ and any finite bath. Its strength and range are unrestricted. We take
+the difference after tracing out the bath and all sites off $I$, even for disconnected $I$.
+\begin{description}
+\item[Boundary insensitivity.] For every fixed $a$, $b_a(r)\le C_a e^{-c_a r}$.
+\item[Robust clustering.] For every finite range $R'$ there exist $\delta,C,c>0$ such that for
+every Hermitian perturbation $W$ of range at most $R'$ and $\|W\|_{\loc}\le\delta$,
+\begin{equation}\label{clustering}
+ |\cov_{\rho_{D+W}}(A,B)|\le C|X||Y|e^{-c\dist(X,Y)}
+\end{equation}
+for contractions on arbitrary disjoint supports $X,Y$. Here
+$\cov_\rho(A,B)=\rho(AB)-\rho(A)\rho(B)$ and $\rho(A)=\tr\rho A$. We call the estimate at $W=0$
+ordinary clustering.
+\end{description}
+
+\paragraph{Four dynamical properties.}
+All constants are uniform over the family.
+\begin{description}
+\item[Spectral gap.] The smallest positive eigenvalue of $-\LL$ is bounded below by a positive
+constant.
+\item[Rapid mixing.] For $0<\eps<1/2$,
+\[
+ t_{\mix}(\eps):=\inf\{t:\sup_S\tfrac12\tn{\Phi_t(S)-\rho}\le\eps\}
+ \le A\log(2+N)+B\log(1/\eps),
+\]
+where $S$ runs over all states. The accuracy term is part of the hypothesis.
+\item[Complete MLSI.] For some $\alpha>0$, every finite memory $E$, every state $S$ of spins and
+memory and every $t\ge0$,
+\begin{equation}\label{mlsi}
+ \rel{(\Phi_t\otimes\id_E)(S)}{\rho\otimes S_E}
+ \le e^{-\alpha t}\rel{S}{\rho\otimes S_E}.
+\end{equation}
+\item[MLSI.] The modified logarithmic Sobolev inequality \eqref{mlsi} holds with trivial memory.
+\end{description}
+
+\begin{theorem}[Planar equivalence]\label{main}
+For any family satisfying \eqref{model}, the six properties above are equivalent,
+\[
+ \begin{gathered}
+ \text{boundary insensitivity}\iff\text{robust clustering}\iff\text{uniform CKG gap}\\[-2pt]
+ \iff\text{rapid mixing}\iff\text{MLSI}\iff\text{complete MLSI}.
+ \end{gathered}
+\]
+If one holds on the original squares, all six hold uniformly on the family enlarged by all open
+subsquares.
+\end{theorem}
+
+\begin{theorem}[Unfrustrated exchange]\label{magnets}
+On open squares consider
+\begin{equation}\label{heis}
+ H=-\tfrac14\sum_{\{x,y\}} s_xs_y a_{xy}\,
+       \pauli_x\cdot\pauli_y,\qquad s_x\in\{-1,1\},\quad
+       0\le a_{xy}\le J_0,\quad \dist(x,y)\le R ,
+\end{equation}
+where each pair occurs once and $\pauli=(X,Y,Z)$ is the Pauli triple. Fix a finite range $R$, a
+bound $J_0>0$ and $0<\beta<\infty$. This family satisfies all six properties. There are
+constants $c,C>0$ depending only on these parameters such that for every sample with $N\ge2$,
+\[
+                    c\log N\le t_{\mix}(1/4)\le C\log N .
+\]
+\end{theorem}
+
+The signs in \eqref{heis} exist exactly when every cycle of nonzero bonds has an even number of
+antiferromagnetic edges. Propagate a sign from one root per component,
+reversing it at each antiferromagnetic bond. This includes ferromagnets
+and the nearest-neighbor square-lattice antiferromagnet. Missing bonds
+and isolated spins are allowed.
+
+\subsection{A local test for both theorems}\label{sec:road}
+
+Could the boundary change a joint measurement on a large region while
+leaving almost every small patch unchanged? In the plane, ordinary
+clustering rules this out. Write $\nu=\rho_{D+V}$ for a change off $I[r]$.
+
+\begin{prop}[A visible change affects many patches]\label{criterion}
+Assume ordinary clustering. For every aspect ratio $a$ and accuracy
+$\eps>0$ there are a fixed patch radius $\ell$ and $c>0$ such that,
+for $\diam I\le ar$ and all sufficiently large $r$,
+\begin{equation}\label{threshold}
+ \tn{(\nu-\rho)_I}\ge\eps
+ \quad\Longrightarrow\quad
+ \sum_{x\in I[\lfloor r/2\rfloor]}\tn{(\nu-\rho)_{B_\ell(x)}}^2\ge c r^2 .
+\end{equation}
+\end{prop}
+
+Thus it suffices to prove \emph{mean agreement}, the estimate
+\begin{equation}\label{mean}
+ \sum_{x\in I[\lfloor r/2\rfloor]}\tn{(\nu-\rho)_{B_\ell(x)}}^2=o(r^2)
+\end{equation}
+for each fixed $a,\ell$, uniformly in the sample and exterior. This
+allows order-one errors along a whole line. It gives $b_a(r)\to0$,
+and the following result turns that limit into a uniform entropy bound.
+
+\begin{prop}[One length suffices]\label{radius}
+There are $a_*,r_*,\eps_*>0$ depending only on $R,J$ such that $b_{a_*}(r)\le\eps_*$ at one
+common integer $r\ge r_*$ implies complete MLSI. The rate may also depend on the chosen length.
+\end{prop}
+
+The three starting points supply the same pair of spatial estimates.
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,edge/.style={->,draw=link,semithick},
+  box/.style={align=center,inner sep=4pt}]
+\node[box] (b) at (-5.15,0) {Robust clustering\\\hyperref[robust]{pressure bound, \S\ref*{sec:planar}}};
+\node[box] (g) at (0,0) {Uniform gap\\\hyperref[sec:gap]{nested squares, \S\ref*{sec:gap}}};
+\node[box] (h) at (5.15,0) {Unfrustrated exchange\\\hyperref[sec:heis]{spin estimates, \S\ref*{sec:heis}}};
+\node[box,draw=link!70,fill=link!4] (m) at (0,-1.6) {Ordinary clustering and mean agreement};
+\node[box] (q) at (0,-2.85) {Vanishing boundary influence};
+\node[box] (e) at (0,-4.1) {Complete MLSI};
+\draw[edge] (b.south) -- ([xshift=-2.55cm]m.north);
+\draw[edge] (g.south)--(m.north);
+\draw[edge] (h.south) -- ([xshift=2.55cm]m.north);
+\draw[edge] (m)-- node[right=4pt,font=\footnotesize]{\prp{criterion} (\S\ref{sec:planar})} (q);
+\draw[edge] (q)-- node[right=4pt,font=\footnotesize]{\prp{radius} (\app{sec:prep})} (e);
+\end{tikzpicture}
+\end{center}
+
+\paragraph{Where the plane enters.}
+One can reproduce a boundary change inside a buffer of width $r$
+at an entropy cost of order the perimeter, $O(r)$. A visible effect
+costs at least order $r$. The proof of
+\prp{criterion} breaks this tie by saving a factor on the perimeter.
+For the gap argument the key equality is that a field of strength
+$1/r$ on $r^2$ sites has bounded quadratic cost. Averaging the field
+over nested squares makes that cost vanish.
+
+\paragraph{Reading the proof.}
+For the equivalence follow Sections~\ref{sec:ckg}--\ref{sec:gap}.
+For the magnet go from \sect{sec:planar} directly to \sect{sec:heis}.
+The running title returns to the diagram.
+
+\paragraph{Relation to previous work.}
+Kastoryano and Brand\~ao related a gap to strong clustering for commuting
+Hamiltonians \cite{kb}. For noncommuting interactions see the block and
+entropy methods of \cite{ds,cdl} and the one-dimensional complete MLSI
+of Gao, Guo and Wang \cite{ggw}. We use recovery through a full buffer,
+related to \cite{cr,yang,nk}, allowing arbitrary interactions at its ends.
+The spin proof draws on annular rotations in classical $O(n)$ models
+\cite{on,dhy} and on Lee--Yang tensors \cite{bglw}. The underlying manuscripts
+and formal statements are in \cite{tables,four,mixed}.
+
+\section{How the implications fit together}\label{sec:ckg}
+\begin{proof}[Proof of \thm{main}, using the propositions below]
+The short implications run in one direction,
+\[
+ \text{complete MLSI}\ \Longrightarrow\ \text{MLSI}\
+ \Longrightarrow\ \text{rapid mixing}\ \Longrightarrow\ \text{gap}\
+ \Longrightarrow\ \text{ordinary clustering}.
+\]
+Drop the memory, use Pinsker's inequality, and test the slowest mode.
+For the last step, two distant observables hardly interact before a
+time proportional to their separation. By then the gap has suppressed
+their equilibrium correlation. The same finite speed gives another
+implication, MLSI $\Rightarrow$ boundary insensitivity. Start the original
+sampler in a state that agrees with the changed equilibrium throughout
+the buffer. Before the exterior can matter, entropy decay has already
+brought the interior close to the original equilibrium.
+Lemma~\ref{elementary} in \app{sec:ckgproof} gives the estimates.
+
+\paragraph{Closing the cycle.}
+A gap gives mean agreement by \prp{gapmean}. Robust clustering gives
+it by Corollary~\ref{robust}, and includes ordinary clustering. From
+either starting point, \prp{criterion} gives vanishing boundary
+influence. Proposition~\ref{radius} then gives complete MLSI.
+
+\paragraph{Why this also gives robustness.}
+If $b_a(r)\to0$, fix a range $R'$ and use \prp{radius} with bounds
+$\max(R,R'),J+1$. Choose one large $r$ with $b_{a_*}(r)\le\eps_*/4$.
+In the boundary test for $D+W$, delete from both states the terms of
+$W$ meeting $I[r]$. All remaining terms of $W$ count as exterior
+changes. By the triangle inequality the test error is at most
+\[
+            2b_{a_*}(r)+2C_r\|W\|_{\loc}.
+\]
+Here we used $\tn{\rho_{D+F}-\rho_D}\le\|F\|$, obtained by adding
+the two relative entropies and applying Pinsker. For small enough
+$\|W\|_{\loc}$ the test succeeds, so complete MLSI and hence clustering
+hold uniformly for the perturbed family. This closes the equivalence.
+Appendix~\ref{sec:strip} passes it to open subsquares.
+\end{proof}
+
+\paragraph{Why one length suffices.}
+Here is how \prp{radius} converts a spatial estimate into entropy decay.
+The detailed argument starts in \hyperref[sec:bridge]{Appendix~\ref*{sec:prep}}.
+First prepare the purified Gibbs state locally, starting from a product
+of Bell pairs. At each larger length a correction removes the leading
+local error. The remaining error is bounded by a constant times the
+square of the old one. This is why a single sufficiently accurate
+starting length suffices.
+
+Undo this preparation on an arbitrary input. In the resulting product
+coordinates the entropy decreases under single-site resets. The cost
+of comparing these resets with the physical evolution is bounded by
+the expected number of failed Bell tests. Both the comparison cost and
+the physical entropy loss over one unit of time are controlled by the
+initial entropy production. Together they give, for a fixed $\theta<1$,
+\[
+ (1-\theta)\,\text{initial relative entropy}
+      \le C\,\text{initial entropy production}.
+\]
+The estimates are uniform in the untouched memory, giving the complete inequality.
+
+\paragraph{Conditioning on a distant observation.}
+We use the following rule for the gap and the magnet. Let $\omega$ be
+a Gibbs change off $I[3s]$ and $P$ a measurement effect ($0\le P\le1$)
+supported there. There is a \emph{single} Gibbs change $\xi$ off $I[s]$
+such that, for every contraction $O$ on $I$,
+\begin{equation}\label{cond}
+ |\omega(OP)-\omega(P)\xi(O)|\le C(1+|I[4s]|)^C e^{-cs}.
+\end{equation}
+Keeping the probability on the left allows rare outcomes. For outcomes
+of probability bounded below one may divide by it. Appendix~\ref{sec:window}
+proves the rule by localizing the change of the logarithm of the state.
+
+\clearpage
+\section{From local agreement to a joint marginal}\label{sec:planar}
+\subsection{The cost of a boundary change}
+We compare two costs. Cutting the sample costs at most order $r$.
+Detecting a change through the buffer costs at least order $r$.
+We will see how local agreement lowers the first cost to $o(r)$.
+
+\paragraph{A first bound.}
+We can reproduce $\nu$ on the inner half of the buffer without paying
+for the exterior change. Cover $I[\lfloor r/2\rfloor]$ by the cells of a grid of mesh
+$\lfloor r/4\rfloor$ that meet it, and enlarge their union by half a mesh width.
+The resulting region $U$ lies in $I[r]$ for large $r$. Its crossing
+norm $g$ is $O_a(r)$ since only boundedly many cells occur.
+Deleting these crossings from
+$D+V$ costs at most $2g$ in relative entropy, at most $g$ each from
+the energy and log partition function. Trace out the exterior. This
+bounds $\rel{\nu_U}{\rho_{D|_U}}$ by $2g$. Attach the original open
+exterior and restore its crossings, paying at most another $2g$. Thus
+\begin{equation}\label{cheap}
+ \sigma=\nu_U\otimes\rho_{D|_{U^c}},\qquad \rel\sigma\rho\le4g\le C_a r .
+\end{equation}
+
+\paragraph{Reading the same bit many times.}
+For a change $\nu$ off $I[r]$ take a layer $T$ around $I$ with thickness
+and both margins proportional to $r$. Suppose $\diam I=O(r)$ and $\rho$
+clusters. We claim that
+\begin{equation}\label{binary}
+      \rel{\nu_T}{\rho_T}=o(r)
+             \quad\Longrightarrow\quad \tn{(\nu-\rho)_I}=o(1).
+\end{equation}
+Choose any Hermitian contraction $O$ on $I$. We construct one channel
+on $T$ that returns $T$ and a bit $X=\pm1$. First recover the inside
+from $T$, then measure $(1\pm O)/2$ and discard everything
+but the bit and $T$. The recovery theorem in \app{sec:window}
+(\lem{window}) reconstructs either end of a buffer from the buffer alone,
+preserving correlations with the other end. Its error here is $O(e^{-cr})$
+since the crossing norm grows at most polynomially.
+
+Crucially, the channel need not know which state it is given. Put a
+fair classical flag at the outer end selecting $D$ or $D+V$. This is
+itself a Gibbs state, by a direct sum with scalar shifts to balance the
+partition functions. Recover the inside while retaining the flag. On
+each branch the error is at most twice the joint error.
+
+For input $\nu_T$ the returned marginal is exponentially close to $\nu_T$
+and the bit has mean $\nu(O)$ up to that error. For input $\rho_T$ we know
+more. The bit and the returned layer are exponentially close to a product,
+because testing either outcome against any contraction on $T$ gives a
+covariance bounded by \eqref{clustering}. Thus the output is close to
+an independent bit of mean $\rho(O)$ together with a fresh $\rho_T$.
+
+Repeat the channel $r$ times, always using the returned layer. By
+contractivity the errors add. Starting from $\rho_T$ the empirical mean
+is exponentially concentrated about $\rho(O)$ by the classical bound for
+independent bits. Starting from $\nu_T$ its expectation is $\nu(O)+o(1)$.
+Independence in this second experiment is unnecessary. For any fixed
+tolerance the same deviation event has probability tending to zero in the
+second experiment, since binary data processing gives
+\[
+ \Pr_\nu(\mathrm{deviation})\log\frac1{\Pr_\rho(\mathrm{deviation})}
+                  \le\rel{\nu_T}{\rho_T}+\log2 .
+\]
+Boundedness of the mean and trace duality prove \eqref{binary}.
+Only the layer $T$ is reused.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\node (in) at (0,0) {Layer $T$};
+\foreach \x/\i in {2.65/1,6.2/2,10.65/r}{
+  \node[draw=link!80,fill=link!4,inner sep=5pt] (n\i) at (\x,0) {Recover and test};
+  \draw[->,warm] (n\i.south)--++(0,-.53) node[below,black] {$X_{\i}$};
+}
+\draw[->,link] (in)--(n1);
+\draw[->,link] (n1)--node[above,black]{$T$}(n2);
+\draw[->,link] (n2)--node[above,black]{$T$}(8.05,0);
+\node at (8.45,0) {$\cdots$};
+\draw[->,link] (8.85,0)--(nr);
+\end{tikzpicture}
+\caption{Each step returns the layer for the next test. Only the reference
+state needs to produce nearly independent bits.}\label{fig:bits}
+\end{figure}
+
+\subsection{Why exchanging the two interiors saves a factor}
+\begin{proof}[Proof of \prp{criterion}]
+If \eqref{threshold} fails at some fixed $a,\eps$, take counterexamples
+with $r\to\infty$, patch radius tending to infinity and the sum divided
+by $r^2$ tending to zero. Trace norm contractivity gives \eqref{mean}
+along this sequence for every fixed patch radius. We will contradict
+the discrepancy on $I$ by proving the premise of \eqref{binary}.
+
+Choose the thickness and inner margin of $T$ to be small fixed
+fractions of $r$, so the cuts in \app{sec:exchangeproof} enclose $T$
+and $I$ inside $I[r/2]$. We need the following fact, proved in \app{sec:exchangeproof}.
+
+\begin{lemma}[Exchange across a cut]\label{cutfact}
+Under ordinary clustering and \eqref{mean} along this sequence, one
+can choose the cut and apply channels on its interior that exchange
+the interior marginals exactly. The total change in crossing energy
+summed over the two states is $o(r)$.
+\end{lemma}
+
+Let $\rho',\nu'$ be the outputs. The interior energies cancel in the sum
+because the Hamiltonians agree there. The exterior marginals are fixed.
+The two interior entropies trade places and each mutual information
+across the cut can only decrease. Thus the sum of the full entropies
+can only increase. Writing $D_{\rm cross}$ for the common crossing
+terms, the Gibbs identity now gives
+\[
+ \rel{\nu_T}{\rho_T}
+ \le \rel{\rho'}{\rho}+\rel{\nu'}{\nu}
+ \le \tr D_{\rm cross}(\rho'+\nu'-\rho-\nu)=o(r).
+\]
+The first inequality uses $\rho'_T=\nu_T$. Equation~\eqref{binary}
+completes the proof.
+\end{proof}
+
+\paragraph{How to find the cut.}
+The issue is preserving correlations across it. A crossing term only
+sees a bounded patch on the inside. To exchange that patch gently, we
+want the rest of the interior to reveal little about it once we know
+its immediate surroundings.
+
+Tile the plane by squares of side $w$ and add up the information each
+square shares with the rest of the interior, for both states. Each
+square contributes at most order $w$ by the Gibbs variational principle.
+The sum can thus increase by at most order $r^2/w$ as we move the cut
+out through order $r$ parallel layers. One layer costs only order $r/w$.
+
+At that layer, whenever a crossing patch still shares too much
+information with the distant interior, remove the patch. By the chain
+rule the information sum drops by at least that much. There is only
+enough information to remove a small fraction of the patches.
+Local agreement handles the remaining ones. Appendix~\ref{sec:exchangeproof}
+makes this argument precise and explains how to process the patches
+without accumulating an error proportional to their number.
+
+\subsection{The short argument from robust clustering}
+\begin{cor}\label{robust}
+Robust clustering implies mean agreement.
+\end{cor}
+\begin{proof}
+It suffices to bound the sum of the trace norms, since each is at most
+two. Let $A$ sum the Hermitian contractions attaining these norms with
+positive sign. Each site meets at most $(2\ell+1)^2$ such tests. For $0\le t\le t_\ell$
+with $t_\ell>0$ small, \eqref{clustering} gives $\var_{\rho_{D-tA}}A=O_{a,\ell}(r^2)$ by
+summation. The second derivative of $\log\tr e^{-D+tA}$ is bounded by this variance. Indeed the
+Duhamel formula replaces the arithmetic mean of two eigenvalues by their logarithmic mean. Gibbs
+variation with \eqref{cheap} therefore gives
+\[
+ \tr(\sigma-\rho)A\le \rel\sigma\rho/t+C_{a,\ell}\,t r^2 .
+\]
+At $t=r^{-1/2}$ this is $O_{a,\ell}(r^{3/2})$. The left side is exactly
+the desired sum by the margin in \eqref{cheap}.
+\end{proof}
+
+\clearpage
+\section{Why a gap rules out a boundary bias}\label{sec:gap}
+\begin{prop}\label{gapmean}
+A uniform gap on the original squares implies mean agreement.
+\end{prop}
+
+A sum of local tests can fluctuate by order $r$ even for independent
+spins. A field of strength $1/r$ can therefore have a visible effect.
+Instead we count the area of squares with unusually large averages.
+Changing one site has little effect unless the square is near the threshold.
+
+\subsection{One test at several resolutions}
+Fix $\ell$ in \eqref{mean}, increasing it if needed to apply
+\eqref{threshold} at accuracy $1/4$ to the central half of a square
+with the outer quarter on each side as buffer.
+
+For small fixed $\delta>0$ the gap gives a positive contraction $f_x$
+near each site $x$ with
+\begin{equation}\label{detect}
+ \rho(f_x)\le \delta^2,\qquad
+ \tn{(\xi-\rho)_{B_\ell(x)}}^2\le C_\ell\big(\delta^2+\xi(f_x)\big).
+\end{equation}
+for Gibbs changes $\xi$ outside a fixed ball about $x$. Its radius may
+depend on $\delta$, with $C_\ell$ uniform. To get $f_x$, evolve centered
+patch tests and square them. The gap suppresses equilibrium fluctuations while finite speed
+preserves the mean in $\xi$. See \hyperref[sec:detectors]{Appendix~\ref*{sec:ckgproof}}
+for the smoothing and truncation.
+
+Set $f_x=0$ outside the sample and $A_P=|P|^{-1}\sum_{x\in P}f_x$ on
+a square $P$. Take a smooth nondecreasing cutoff $\chi$ from zero to one whose
+derivative is supported in $[\delta-\delta/4,\delta+\delta/4]$.
+Tile the region of interest by large squares and repeatedly divide
+each into $k$ by $k$ children. Count every level except the finest,
+weighting each square by its area,
+\begin{equation}\label{field}
+ F=\frac1k\sum_{\rm levels}\ \sum_{P\ {\rm in\ level}} |P|\chi(A_P).
+\end{equation}
+Take side lengths
+$k,k^2,\ldots,k^{k+1}$, where $k$ is a multiple of three increasing so
+slowly with $r$ that even the largest area is $o(r)$. Keep the largest
+tiles meeting $I[\lfloor r/2\rfloor]$ and all their descendants.
+Each counted level covers the same $O_a(r^2)$ sites.
+
+\subsection{Why a weak field suffices}
+Fix $M>0$ and set $b=M/r$, $\omega=\rho_{D-bF}$. The gap at $D$ gives
+the response estimate \eqref{tiltfield} in \app{sec:ckgproof},
+\[
+ \tn{\omega-\rho}^2\le
+ \frac{C_{\delta,M}}{kr^2}\sum_{\rm levels}\sum_P
+             |P|\,\omega(\chi'(A_P)^2)+o(1).
+\]
+The remainder vanishes as the smallest square grows. The sum measures
+how often the cutoff is changing. We claim that
+\begin{equation}\label{weakfield}
+                         \tn{\omega-\rho}=o(1).
+\end{equation}
+To see why this suffices, Gibbs variation gives
+$b\,\tr(\sigma-\omega)F\le\rel{\sigma}{\rho}\le C_a r$ for the state
+$\sigma$ in \eqref{cheap}.
+Since $\|F\|\le C_a r^2$, \eqref{weakfield} gives
+$\sigma(F)/r^2\le \rho(F)/r^2+C_a/M+o(1)$.
+In equilibrium $\rho(F)/r^2=O_a(\delta)$ by
+$\chi(v)\le 2v/\delta$ and \eqref{detect}. Conversely $v\le 2\delta+\chi(v)$.
+Each desired site is counted once per level and $\sigma$ agrees with
+$\nu$ on its test. Hence
+\[
+ \frac1{r^2}\sum_{x\in I[\lfloor r/2\rfloor]}\nu(f_x)
+                  \le C_a(\delta+1/M)+o(1).
+\]
+We may fix $M$ arbitrarily large and $\delta$ arbitrarily small before
+letting $r$ grow. Equation~\eqref{detect} gives mean agreement.
+
+
+\subsection{A parent whose children agree}
+\begin{proof}[Proof of \eqref{weakfield}]
+If the claim fails, then along a subsequence a positive fraction
+of the area averaged over levels lies in squares with
+$\omega(\chi'(A_P)^2)$ bounded away from zero. We show that one
+such square forces conflicting predictions for a smaller one.
+
+For each parent $P$, expansion gives
+\begin{equation}\label{variance}
+ \sum_{B\ {\rm child\ of}\ P}|B|\,\omega((A_B-A_P)^2)
+   =\sum_{B\ {\rm child\ of}\ P}|B|\,\omega(A_B^2)-|P|\,\omega(A_P^2)
+\end{equation}
+even for noncommuting tests. Sum over the levels. All intermediate
+terms cancel, leaving at most $O_a(r^2)$ from the finest level.
+As the counted area is of order $kr^2$, some parent satisfies
+\[
+ p=\omega(G^2)\ \text{bounded below},\qquad G=\chi'(A_P),
+ \qquad \frac1{k^2}\sum_{B\ {\rm child\ of}\ P}
+                 \omega((A_B-A_P)^2)=o(1).
+\]
+Group its children into disjoint three-by-three blocks. In a block
+$Q$ with the smallest sum, all nine errors are $o(1)$. Call the middle
+child $B$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm,scale=.9,>=Stealth]
+\begin{scope}[x=.25cm,y=.25cm]
+ \fill[link!18] (6,3) rectangle (9,6);
+ \draw[step=1,black!24,thin] (0,0) grid (12,12);
+ \draw[step=3,black!72] (0,0) grid (12,12);
+ \draw[thick] (0,0) rectangle (12,12);
+ \draw[link,very thick] (6,3) rectangle (9,6);
+\end{scope}
+\node[below] at (1.5,-.08) {Parent $P$};
+\draw[densely dotted,link] (2.25,1.50)--(4.65,3) (2.25,.75)--(4.65,0);
+\begin{scope}[shift={(4.65,0)}]
+ \fill[link!9] (0,0) rectangle (3,3);
+ \fill[link!25] (.75,.75) rectangle (2.25,2.25);
+ \fill[warm!24] (1,1) rectangle (2,2);
+ \draw[step=1,black!75] (0,0) grid (3,3);
+ \draw[link,very thick] (0,0) rectangle (3,3);
+ \draw[warm,thick] (1,1) rectangle (2,2);
+ \draw[link,dashed,thick] (.75,.75) rectangle (2.25,2.25);
+ \node at (1.5,1.5) {$B$};
+ \node[below] at (1.5,-.08) {Selected block $Q$};
+ \draw[link,<-] (2.25,2.14)--(3.55,2.45) node[right,black] {Central half of $Q$};
+ \draw[warm,<-] (2,1.4)--(3.55,1.2) node[right,black] {Middle child};
+\end{scope}
+\end{tikzpicture}
+\caption{The central half of $Q$ contains the supports of all tests centered in $B$ for large $k$.}\label{fig:nested}
+\end{figure}
+
+\paragraph{Condition on the parent being near the threshold.}
+In $\tau=G\omega G/p$, $A_P$ lies within $\delta/4$ of $\delta$
+with certainty. For each of the nine children let $E$ be its
+average minus $A_P$. Since each probe meets only boundedly many
+others, $\|[E,G]\|=O_\delta(1/|P|)$ by smoothness. Thus
+\[
+ \sqrt{p\,\tau(E^2)}=\hs{EG\sqrt\omega}
+        \le \|G\|\sqrt{\omega(E^2)}+\|[E,G]\|=o(1).
+\]
+The triangle inequality now gives two predictions,
+\begin{equation}\label{nearparent}
+ \tau(A_Q)\le 5\delta/4+o(1),\qquad
+ \sqrt{\tau((A_B-\delta)^2)}\le\delta/4+o(1).
+\end{equation}
+
+\paragraph{The conditioning can be moved outside the block.}
+Enlarge $Q$ on each side by twice its side length. Erase all probes
+meeting this enlargement, keeping the averaging denominators. This removes $O(|Q|)$ probes, so
+\[
+ \|G-G_{\rm out}\|\le C_\delta |Q|/|P|=o(1),\qquad
+ b\|F-F_{\rm out}\|\le C_\delta b|Q|=o(1).
+\]
+Indeed the area weights in \eqref{field} cancel the denominators,
+and $\chi,\chi'$ are operator Lipschitz by Fourier inversion.
+By Gibbs continuity we can replace $\omega$ by $\rho_{D-bF_{\rm out}}$.
+Now the field and the effect proportional to $G_{\rm out}^2$ are
+both far from $Q$ and its probes. Apply \eqref{cond} there with $s$
+one third of the side of $Q$. Restoring the erased probes and dividing
+by $p$, bounded below, shows that on $Q$ and its probes $\tau$ is
+$o(1)$ in trace norm from a Gibbs change $\xi$ off $Q$.
+
+\paragraph{The two predictions conflict.}
+By the first, $\xi(A_Q)\le2\delta$. Equation~\eqref{detect} bounds
+the sum of squared patch errors in $Q$ by $C_\ell\delta|Q|+o(|Q|)$,
+allowing a fixed-width rim. For small fixed $\delta$, \eqref{threshold}
+therefore puts the central half of $Q$ within trace norm $1/4$ of
+$\rho$, after clipping to the sample. There $A_B\le\delta/2$ has
+probability at least $1-2\delta$ in $\rho$ by Markov's inequality,
+hence at least $1/2$ in $\tau$. This gives
+$\sqrt{\tau((A_B-\delta)^2)}\ge\delta/\sqrt8$, contradicting the
+second prediction.
+\end{proof}
+
+\section{Unfrustrated Heisenberg magnets}\label{sec:heis}
+We use the same planar criterion, this time without assuming a gap.
+Rotation symmetry controls a single spin. The exchange signs let us
+turn this into exponential decay for two spins, then for arbitrary
+observables. To prove mean agreement we will measure a swap on two
+copies. All sign estimates concern the unmodified magnet. The
+exterior change need have no symmetry.
+
+\subsection{How far can a boundary polarize one spin?}
+Write $m(r)$ for the supremum of $|\nu(Z_o)|$ over all sites $o$,
+samples and changes off $B_r(o)$, including baths. The unmodified
+expectation is zero. By simultaneous rotation of the spins and the
+exterior change, the supremum is the same for any spin direction.
+
+\begin{lemma}[Annular rotation]\label{annular}
+For all sufficiently large $r$,
+\begin{equation}\label{influence}
+              m(6r)\le\frac{C}{\log r}\,m(r)+C e^{-cr}.
+\end{equation}
+\end{lemma}
+
+The proof in \app{sec:ward} rotates the central spin through the annulus
+between radii $3r$ and $6r$. Conditioning on an outcome in this annulus
+can bias the spin by at most $m(r)$ times the probability of the outcome,
+up to an exponentially small error. A commutator of rotations about two
+axes supplies a rotation about the third. Summing this identity at
+$\asymp\log r$ lengths produces the gain in \eqref{influence}.
+
+For any fixed $k$, eventually $C/\log r<6^{-k}/2$. Induction on geometric
+scales and monotonicity give $m(r)=O_k(r^{-k})$. By \eqref{cond} applied
+to an effect $Q$ outside $B_{3r}(o)$,
+\[
+       |\rho(Z_o Q)|\le m(r)\rho(Q)+Ce^{-cr}.
+\]
+Decomposing a contraction into four positive parts gives the same power
+decay for any distant test.
+
+It holds also at imaginary time,
+\begin{equation}\label{imag}
+ \sup_{0\le t\le1}|\tr\rho^{1-t}\sigma_x^a\rho^t\sigma_y^b|
+                \le C_k(1+\dist(x,y))^{-k}.
+\end{equation}
+Indeed replace $t$ by a complex variable $z$. On each edge of the strip
+this is a correlation with a real-time translate, in opposite orders
+on the two edges. For $|\im z|$ below a small multiple of the separation
+use real-time locality to truncate the translate on a ball of half that
+separation. For other times use the bound one by Schatten H\"older.
+Multiply by $e^{z^2}$ and apply the maximum principle.
+
+\subsection{Restoring the bonds across one square}
+Define the signed pair function and its tail by
+\[
+ g_{ij}(t)=\tfrac12 s_i s_j\tr\rho^{1-t}Y_i\rho^tY_j,\qquad
+ g(n)=\sup_{\dist(i,j)>n,\ 0\le t\le1}|g_{ij}(t)|,
+\]
+including all allowed samples in the supremum. We claim
+\begin{equation}\label{bondstep}
+                    g(n+m+2R)\le C(1+m)^2\sqrt{g(m)}\,g(n).
+\end{equation}
+Take $x,y$ farther apart than $n+m+2R$. Delete the bonds crossing
+$B_{m+R}(x)$. The pair function vanishes by separate rotations of the
+two components. Restore the deleted bonds linearly. At every stage
+the signs are unchanged, and each restored bond is farther than $m$
+from $x$ and farther than $n$ from $y$.
+
+Differentiating in one bond gives a connected four-spin correlation.
+The sign inequality in \app{sec:signs}, proved by a quadratic
+discriminant, bounds its contribution by
+$C\sqrt{g(m)}\,g(n)$. Summing over at most $C(1+m)^2$ bonds proves
+\eqref{bondstep}. By \eqref{imag} we can fix $m$ so that the multiplier
+of $g(n)$ is below $1/2$. Iteration gives exponential decay.
+
+\subsection{From spin pairs to joint measurements}\label{sec:measure}
+Use the real purification $\ket{\sqrt\rho}=\sum_{i,j}(\sqrt\rho)_{ij}
+\ket i\ket j$ in the spin basis. Give each copy qubit the sign opposite to its original. We measure qubits one at a time in real
+orthonormal bases, possibly chosen using previous outcomes.
+On any resulting branch write
+\[
+                       h_{ij}=s_i s_j\langle Y_iY_j\rangle
+\]
+for unmeasured qubits. Averaging over a measurement elsewhere leaves
+$h_{ij}$ unchanged.
+
+\paragraph{Reduce a pair of tests to a pure state.}
+For Hermitian contractions $A_S,B_T$ on disjoint sets, measure all
+other qubits while preserving the conditional mean of $A_S$
+\cite{popp}. Indeed a real spin direction $P$ in the $X,Z$ plane
+gives
+\begin{equation}\label{bitidentity}
+ p_\pm(\langle A_S\rangle_\pm-\langle A_S\rangle)
+       =\pm\tfrac12\cov(A_S,P).
+\end{equation}
+Choose the direction perpendicular to
+$(\cov(A_S,X),\cov(A_S,Z))$. The initial covariance is then the
+average of the final covariances, each on a pure bipartition $S,T$.
+
+For two individual qubits the final state has a real coefficient
+matrix $L$. The signs give $s_i s_j\det L\le0$ by
+\app{sec:signs}. Thus $h_{ij}=2|\det L|$ bounds every two-qubit
+covariance. Indeed for Schmidt coefficients $u,v$ the three spin
+covariances in Schmidt axes are $2uv,-2uv,4u^2v^2$, with all
+off-diagonal entries zero. Averaging gives on every branch
+\begin{equation}\label{branch}
+                      |\cov(A_i,B_j)|\le h_{ij}.
+\end{equation}
+
+\paragraph{Enlarge one side at a time.}
+On a pure bipartition measure $S$ one qubit at a time in real bases.
+By \eqref{bitidentity} the expected trace norm change of the marginal
+on $T$ at a step is $\sup_{\|B_T\|\le1}|\cov(P_i,B_T)|$ on that branch.
+The sum of the expected changes bounds the expected distance from
+the initial marginal to the final pure state. This distance is at
+least $2(1-p_{\max})$ by testing the final projector, where $p_{\max}$
+is the largest eigenvalue of the initial marginal. The joint state
+is within $2\sqrt{1-p_{\max}}$ in trace norm of its leading Schmidt
+product. Thus any covariance across the partition is bounded by a
+constant times the square root of the sum of expected changes.
+
+First take $T=\{j\}$. Apply \eqref{branch} at each step and average,
+using concavity of the square root and preservation of $h_{ij}$.
+This gives $C(\sum_{i\in S}h_{ij})^{1/2}$ for a joint test against
+one spin. Now measure the other side and apply this bound at each
+step. The result is
+\[
+ |\cov(A_S,B_T)|\le C
+   \left(\sum_{j\in T}\Big(\sum_{i\in S}h_{ij}\Big)^{1/2}\right)^{1/2}.
+\]
+On physical spins $h_{ij}=2g_{ij}(0)$. Taking real and imaginary
+parts of general tests now gives ordinary clustering.
+
+\subsection{One swap detects the entire patch error}\label{sec:pulses}
+Use the comparison state $\sigma$ from \eqref{cheap}. On two copies
+of a patch $X=B_\ell(x)$ center the swap $W_x$ by setting
+\[
+ A_x=W_x-\rho_X\otimes\one-\one\otimes\rho_X+\tr(\rho_X^2)\one .
+\]
+Since $\tr W_x(S\otimes T)=\tr ST$, for $\omega=\rho\otimes\rho$ we have
+\[
+      \omega(A_x)=0,\qquad
+      (\sigma\otimes\sigma)(A_x)=\hs{(\sigma-\rho)_X}^2 .
+\]
+The observable is real even when the changed state has complex entries.
+
+\paragraph{Controlling a sum of swaps.}
+The last consequence of the signs is an estimate on products of weak
+local tests. For small fixed $t>0$ and any collection $L$ of patches
+separated by more than $n$, \app{sec:signs} gives
+\begin{equation}\label{weakproduct}
+ \log\omega\left(\prod_{x\in L}(\one+t A_x)\right)
+                      \le C_\ell |L| e^{-cn}.
+\end{equation}
+Choose $n$ so the right side is at most $|L|t^2$. The factors are
+positive and commute. Measure them jointly and use the classical
+entropy inequality $\lambda(\log f)\le\rel\lambda\omega+\log\omega(f)$.
+Since $\log(\one+tA_x)\ge t A_x-Ct^2\one$, this gives
+\[
+ t\sum_{x\in L}\hs{(\sigma-\rho)_{B_\ell(x)}}^2
+                     \le 2\rel\sigma\rho+C|L|t^2 .
+\]
+Color the centers in \eqref{mean} into finitely many such classes.
+The entropy term is $O(r)$ per class. Divide by $tr^2$, let $r\to\infty$
+and then $t\downarrow0$. The patch dimension is fixed and $\sigma$
+agrees with $\nu$ on these patches, proving \eqref{mean}.
+
+\subsection{The mixing time}
+\begin{proof}[Proof of \thm{magnets}]
+Each site meets at most $(2R+1)^2-1$ bonds of norm at most $3J_0/4$, so
+\eqref{model} holds. Sections~\ref{sec:measure} and~\ref{sec:pulses}
+supply the two inputs of \prp{criterion}. Proposition~\ref{radius} and
+\thm{main} give all six properties and the upper mixing bound.
+
+\paragraph{One spin retains a signal.}
+On any open square, $\rho(Z_x)=0$ by rotation symmetry. In the
+equilibrium inner product $\ip AB_\rho=\tr\sqrt\rho A^\dagger\sqrt\rho B$
+we have $\ip{Z_x}{Z_x}_\rho\ge e^{-J}$. Indeed this is the mean of
+$e^{(D_i-D_j)/2}$ with weights $\rho_i|(Z_x)_{ij}|^2$ in the energy
+basis. Use Jensen and $\|D-Z_x D Z_x\|\le2J$. The numerator
+$-\ip{Z_x}{\LL Z_x}_\rho$ is bounded by \eqref{propag} summed over sites.
+Jensen for the spectral measure of $-\LL$ now gives
+\[
+       \|T_t Z_x\|\ge\ip{Z_x}{T_t Z_x}_\rho\ge c e^{-Ct}.
+\]
+
+\paragraph{Compare with independent squares.}
+For large $N$ consider $t\le\log N$. Pack $m\ge cN/(\log N)^2$
+disjoint squares of side $\lceil K\log N\rceil$ into the sample.
+Temporarily delete all bonds crossing their boundaries. In each
+square choose a sign and an input maximizing the mean of its signed
+central spin at time $t$. Use the product of these inputs and any
+independent exterior. In the cut system the sum of the signed spins
+has mean at least $cm e^{-Ct}$ and variance at most $m$.
+
+Restoring the bonds changes any one- or two-center expectation by
+at most $N^{-3}$ for $K$ large. Indeed Duhamel's formula sums the
+generator differences. For a seed within a quarter side of a tested center,
+\eqref{seedcompare} gives an exponentially small difference since
+the nearest cut is at least a quarter side away up to rounding.
+For any other seed, in either sampler, truncate its generator to
+a ball of radius one eighth of the side. The tail is exponentially
+small by \app{sec:ckgproof}. The truncated generator kills constants
+on that ball, where the evolved test has oscillation at most
+$C e^{vt-cK\log N}$ by \eqref{propag} and Pauli averaging. The total
+error is at most $CN e^{vt-cK\log N}$.
+
+The first two moments thus change by $o(1)$. At equilibrium the same
+sum has mean zero and variance $O(m)$ by clustering. If the output
+is within trace distance $1/4$ of equilibrium, Chebyshev's inequality
+at the midpoint of the means forces $cm e^{-Ct}\le C\sqrt m$. Hence
+$t\ge c'\log N$ for all large $N$. For the remaining sizes the
+single-spin Rayleigh bound gives an eigenmode of rate at most $C$,
+so $t\ge(\log 2)/C$ at mixing. This proves the lower bound.
+\end{proof}
+
+\clearpage
+\phantomsection
+\pdfbookmark[1]{Sources and verification}{formal}
+\section*{Sources and verification}
+Theorem~\ref{main} isolates the planar equivalence in \cite{tables}. Theorem~\ref{magnets}
+combines that equivalence with the first mixing law of \cite{four} and the spin argument of
+\cite{mixed}. The corresponding formal statements are
+\href{https://github.com/xiaotai-yang/open-math-physics/blob/e6d786ba197cd50af4a1ebb81da741231389b355/equivalences/lean/Gibbs/Tables/Planar.lean}{\texttt{Gibbs.Verified.planar\_full}}
+and
+\href{https://github.com/xiaotai-yang/open-math-physics/blob/e6d786ba197cd50af4a1ebb81da741231389b355/mixing-times/lean/Magnets/Pressure/Theorem.lean}{\texttt{Magnets.planar\_heisenberg}}.
+The formal statements concern the qubit models above. Several proofs here differ from the formal derivations. In particular,
+the repeated measurement, the exchange construction, the nested squares,
+the comparison \eqref{compare} and the spin estimates require independent
+mathematical review.
+
+\paragraph{Guide to the technical proofs.}
+The letters link to the relevant appendices. The last column gives
+the page on which each begins.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}llr@{}}
+\textbf{Question}&\textbf{Appendix}&\textbf{Page}\\
+How fast does a change propagate? &
+\hyperref[sec:ckgproof]{A. The sampler and local tests} & \pageref{sec:ckgproof}\\
+Can a layer recover the inside? &
+\hyperref[sec:window]{B. Recovery and conditioning} & \pageref{sec:window}\\
+What does an exchange cost? &
+\hyperref[sec:exchangeproof]{C. Crossing energy} & \pageref{sec:exchangeproof}\\
+What does small local energy imply? &
+\hyperref[sec:eq]{D. Local equilibrium} & \pageref{sec:eq}\\
+Why does one length suffice? &
+\hyperref[sec:prep]{E. Preparation by a circuit} & \pageref{sec:prep}\\
+How do the jumps detect failures? &
+\hyperref[sec:expand]{F. Local expansion} & \pageref{sec:expand}\\
+How does a change of coordinates affect entropy? &
+\hyperref[sec:entropy]{G. Entropy comparison} & \pageref{sec:entropy}\\
+What controls the initial entropy loss? &
+\hyperref[sec:evolution]{H. Decay with a memory} & \pageref{sec:evolution}\\
+How large can one spin's bias be? &
+\hyperref[sec:ward]{I. Annular rotations} & \pageref{sec:ward}\\
+Where are the exchange signs used? &
+\hyperref[sec:signs]{J. Three sign estimates} & \pageref{sec:signs}\\
+How do we pass to open subsquares? &
+\hyperref[sec:strip]{K. Changing a strip} & \pageref{sec:strip}
+\end{tabular}
+\end{center}
+
+\paragraph{Two uses of locality.}
+Section~\ref{sec:gap} studies a specific state obtained by weighting
+a square average. Erasing nearby probes reduces that case to the
+conditioning rule in \app{sec:window}. The stronger local equilibrium
+statement for general low-energy vectors in \app{sec:eq} enters only
+when \app{sec:expand} compares Bell tests with the physical jumps.
+
+\clearpage
+\appendix
+\section{The quadratic form and finite propagation}\label{sec:ckgproof}
+Write $AB$ for the union of disjoint regions and extend operators by identities.
+The unit vector $\ket Y=\sum_{ij}Y_{ij}\ket i\ket j$ has marginals
+$YY^\dagger,(Y^\dagger Y)^{\mathsf T}$, with primed sites denoting the second
+copy. We identify vectors with matrices and use $\ip YZ=\tr Y^\dagger Z$.
+In particular $\ket{\sqrt\rho}$ purifies $\rho$.
+We use $\hs{\sqrt S-\sqrt T}^2\le\tn{S-T}$ \cite{ps}, hence trace norm distance
+at most $2\sqrt{\tn{S-T}}$ for canonical purifications or, by Uhlmann's
+theorem \cite{uhl}, for arbitrary purifications after aligning the purifying
+spaces. Write $H(S)=-\tr S\log S$, $I(A:B)=H(A)+H(B)-H(AB)$ and
+$I(A:C\mid B)=I(A:BC)-I(A:B)$.
+
+\subsection{The clock and the quadratic form}
+Write $\psi=\sqrt\rho$, $\theta(A)=\psi^{-1}A\psi$ and
+$\tau_t(A)=e^{\ii tD}Ae^{-\ii tD}$. For a single-site Pauli $P$ take its frequency decomposition
+$P=\sum_\nu P_\nu$ with $[D,P_\nu]=\nu P_\nu$. Put
+\[
+ \phi(u)=(2\pi)^{-1/4}e^{-u^2/4},\quad
+ \gamma(u)=e^{-\max(u+1/2,0)},\quad
+ A_u=\sum_\nu\phi(u-\nu)P_\nu,\quad J_u=\sqrt{\gamma(u)}A_u .
+\]
+We call $P$ a seed and suppress it in $A_u,J_u$. In all integrals with no endpoints the variable
+ranges over $\R$. The generator and drift are
+\begin{equation}\label{sampler}
+ \begin{split}
+ \LL&=\sum_P\LL_P,\qquad
+ \LL_P(O)=\int J_u^\dagger OJ_u\dd u-B_P^\dagger O-OB_P,\\
+ B_P+B_P^\dagger&=\int J_u^\dagger J_u\dd u,\qquad
+ B_P\psi=\psi B_P^\dagger .
+ \end{split}
+\end{equation}
+In a basis diagonalizing $\psi$, the drift is explicit,
+$(B_P)_{ij}=\frac{\psi_i}{\psi_i+\psi_j}(\int J_u^\dagger J_u\dd u)_{ij}$. These formulas give a
+unital Lindblad semigroup. The reflection
+$\theta(J_u)=J_{-1-u}^\dagger$ follows by completing the square. It implies that each $\LL_P$
+separately preserves $\rho$ and is self-adjoint in
+\[
+ \ip AB_\rho=\tr\psi A^\dagger\psi B .
+\]
+These facts remain true for a seed $P$ on a system with an arbitrary exterior Hamiltonian.
+
+On the doubled space the operator
+$K_P=-\MM\LL_P\MM^{-1}$, with $\MM(O)=\rho^{1/4}O\rho^{1/4}$,
+is positive. Its quadratic form is a sum of squared errors in
+$C\psi=\psi\theta(C)$. Explicitly, write $\row C Y=CY-Y\theta(C)$.
+Then
+\begin{equation}\label{parent}
+ e_U(Y):=\sum_{P\ {\rm in}\ U}\ip Y{K_PY}
+ =\sum_{P\ {\rm in}\ U}\iint\frac{\gamma(u)}{\cosh(2\pi t)}
+                 \hs{\row{\tau_t(A_u)}Y}^2\dd u\dd t .
+\end{equation}
+As proved below, the only common zero is proportional to $\psi$.
+Thus a gap $\lambda$ gives $e_\Lambda(Y)\ge\lambda(\hs Y^2-|\ip\psi Y|^2)$.
+
+\subsection{Locality, also for an unbounded exterior}\label{sec:speed}
+Constants $C,c,v$ may change and are uniform in the volume, bath and input.
+Write $E_i$ for the normalized Pauli average at site $i$ and
+$d_i(O)=\|O-E_iO\|$. Averaging successively over a set $U$ removes it at cost at most
+$\sum_{i\in U}d_i(O)$.
+
+\begin{lemma}[Propagation]\label{speed}
+For a contraction $O$ on $I$ and a seed $P$ at $i$,
+\begin{align}
+ d_i(T_tO)+\|\LL_P T_tO\|&\le Ce^{vt-c\dist(i,I)},\label{propag}\\
+ |\sigma(T_tO)-\nu(O)|&\le C|I|e^{vt-cr}\label{track}
+\end{align}
+if $\nu$ is a Gibbs change off $I[r]$ and $\sigma_{I[r]}=\nu_{I[r]}$. The filtered jumps $J_u$,
+their partners $\theta(J_u)$ and the drifts admit expansions on balls of radii $k$ about $i$
+with term norms bounded by $Ce^{-c(k+|u|)}$ for jumps and partners, and $Ce^{-ck}$ for drifts.
+\end{lemma}
+
+In \eqref{track} we run only the
+original sampler. Its input need agree with the changed Gibbs state only
+inside the buffer.
+
+\paragraph{Proof of \eqref{parent}.}
+Put $g(t)=\sech(2\pi t)$ and $b_{\nu\mu}=\int\gamma(u)\phi(u-\nu)\phi(u-\mu)\dd u$.
+The Fourier transform $\widehat g(w)=\int g(t)e^{\ii wt}\dd t=(2\cosh(w/4))^{-1}$
+gives the coefficient $b_{\nu\mu}\widehat g(\nu-\mu)$ in either square term after reflection.
+These are the two transformed drifts, since the coefficient of $P_\nu^\dagger P_\mu$ in $B_P$ is
+$b_{\nu\mu}\widehat g(\nu-\mu)e^{(\nu-\mu)/4}$. The cross terms on $P_\nu^\dagger YP_\mu$ add to
+$-b_{\nu\mu}\widehat g(\nu-\mu)(e^{\nu/2}+e^{\mu/2})=-b_{\nu\mu}e^{(\nu+\mu)/4}$, as required.
+In particular $K=\sum_P K_P\ge0$. At zero energy all rows vanish by continuity. Integrating
+$A_u$ at $t=0$ shows that $Y\psi^{-1}$ commutes with every Pauli. Hence $\ker K=\C\psi$.
+
+\begin{proof}[Proof of \lem{speed}]
+For a contractive evolution generated by $L=\sum_Z L_Z$ with $L_Z$ supported on $Z$ and killing
+constants, suppose
+$\sup_i\sum_{Z\ni i}|Z|e^{a\diam Z}\|L_Z\|_{\rm cb}<\infty$ for some $a>0$.
+Then
+\[
+ \|[(1-E_i),L_Z]F\|\le
+ 4\one_{i\in Z}\|L_Z\|_{\rm cb}\sum_{j\in Z}d_j(F).
+\]
+Indeed the commutator kills the test with $Z$ averaged out. Differentiate
+$e^{(t-s)L}(1-E_i)e^{sL}O$ and integrate. Multiplying by $e^{a\dist(i,I)}$, maximizing over $i$
+and applying Gronwall gives
+$d_i(e^{tL}O)\le 2e^{vt-a\dist(i,I)}$. This is a convenient finite-volume form of the
+Lieb--Robinson estimate \cite{lr}.
+
+First apply it to real time, $L=\pm\ii[D,\cdot]$. If two Hamiltonians agree through radius $k$
+about $i$, compare each to the open ball of radius $k-R$. Duhamel's formula inserts only the
+crossing terms against the open-ball evolution. There are at most polynomially many in the norm
+sum, and their distance to $i$ is at least $k-2R$. Terms beyond the ball commute with this
+evolution. Thus the two translates of $P$ differ by at most $C e^{v|t|-ck}$, regardless of the
+outside terms. By interpolation with the bound two one can replace $v$ by any smaller positive
+number, decreasing $c$.
+
+For the filter use the two Gaussian identities
+\begin{align}
+ \int A_u^\dagger A_u\dd u&=\int p(s)\tau_s(P)^\dagger\tau_s(P)\dd s=\one,
+ \qquad p(s)=\sqrt{2/\pi}\,e^{-2s^2},\label{planch}\\
+ B_P&=e^{1/8}\iint g(t)\gamma(u)
+        \tau_t(A_{u+1/2}^\dagger A_{u-1/2})\dd u\dd t .\label{drift}
+\end{align}
+The overlap of the filters at $\nu,\mu$ is $e^{-(\nu-\mu)^2/8}$, the Fourier transform of $p$.
+Shifting the two centers in \eqref{drift} supplies $e^{(\nu-\mu)/4}$ after the prefactor. The
+first identity works also for differences of two evolutions, for time translates and after any
+fixed linear map of $P$ and its filtered versions. In particular the column norm $(\|\int
+F_u^\dagger F_u\dd u\|)^{1/2}$ of the filter difference at time $t$ is at most $Ce^{-ck+|t|}$.
+Changing one factor at a time and applying column Cauchy--Schwarz to the gain and \eqref{drift}
+gives
+\begin{equation}\label{seedcompare}
+                       \|\LL_P-\LL'_P\|_{\rm cb}\le Ce^{-ck}.
+\end{equation}
+All operators can be extended by identities before comparison. The bound uses no norm of an
+exterior interaction.
+
+For the individual jumps, $\|\ad_D^j P\|\le C^{j+1}j!$ by summing over terms meeting the
+previous support, of size at most $1+j(2R+1)^2$. Thus $\|e^{s\ad_D}P\|\le C$ for small $|s|$. A
+Gaussian shift gives
+$A_u(P)=e^{-su+s^2}A_{u-2s}(e^{s\ad_D}P)$. Fourier inversion bounds the filter map uniformly by
+the $L^1$ norm of its Gaussian time kernel. Taking $s$ of the sign of $u$ gives $\|A_u\|\le
+Ce^{-c|u|}$ on every open ball. The same time kernel gives error $Ce^{-ck}$ for the ball
+approximation. Take the geometric mean of the two estimates on consecutive differences and use
+reflection for the partner. The drift follows from \eqref{drift} by the column estimate.
+
+Finally, telescope \eqref{seedcompare} over open balls. The resulting local summands kill
+constants and meet the exponential summability hypothesis above. This proves the first part of
+\eqref{propag}. For the second apply each ball summand to the difference from its Pauli average
+over that ball and sum. To prove \eqref{track}, averaging outside $I[r]$ first replaces $\sigma$
+by $\nu$ at the stated cost. In the derivative of $\nu(T_tO)$ subtract, for each seed within
+$r/2$ of $I$, its version in the changed Hamiltonian, whose expectation vanishes. Use
+\eqref{seedcompare} there and \eqref{propag} elsewhere. Summing and integrating proves the
+claim, since $|I[l]|\le |I|(2l+1)^2$.
+\end{proof}
+
+We record one other use of real-time locality. If $\omega$ is Gibbs and $A,B$ have separated
+supports, then
+\begin{equation}\label{pair}
+ |\omega(AB)-\tr\sqrt\omega A\sqrt\omega B|
+       \le C(1+|X|)^C e^{-cr}
+\end{equation}
+for contractions, where $A$ is on $X$ and $B$ off $X[r]$, allowing changes there. Indeed set
+$Y=\log\omega$. On frequency $\lambda$ of $\ad_Y$ the difference is
+$\omega([A_\lambda,B])/(1+e^{-\lambda/2})$. The constant half cancels. Use
+$\tanh(\lambda/4)=(\lambda/4)\int_0^1\sech^2(s\lambda/4)\dd s$.
+The two factors $\sech$ are Fourier transforms of $2g$, so this averages commutators with real
+translates of $[Y,A]$, supported on $X[R]$ and of norm at most $2J|X|$ for $r\ge R$. Cut inside
+the buffer as above for times up to a small multiple of $r$ and use the exponential tail
+thereafter. We absorb polynomial factors in a separation by decreasing the exponential rate.
+
+\subsection{Consequences for mixing and correlations}
+
+\begin{lemma}\label{elementary}
+MLSI implies rapid mixing and boundary insensitivity.
+Rapid mixing implies a gap, and a gap implies ordinary clustering.
+\end{lemma}
+\begin{proof}
+Since $\rel S\rho\le(2J+\log 2)N$, MLSI and Pinsker give rapid mixing.
+For a change $\nu$ off $I[r]$ start instead at
+$\sigma=\nu_{I[r]}\otimes\rho_{D|_{I[r]^c}}$.
+Deleting the terms meeting $I[r]$ costs at most $J|I[r]|$ each in energy
+and log partition function. Thus $\rel\sigma\rho\le(2J+\log2)|I[r]|$.
+At $t$ a small multiple of $r$, MLSI and Pinsker give exponential accuracy
+to $\rho$ for $\diam I=O(r)$, since $|I[r]|=O(r^2)$.
+By \eqref{track} the same output agrees on $I$ with $\nu$ to exponential accuracy.
+
+A centered Hermitian eigenmode of norm one at rate $\lambda$ gives a worst-case distance at
+least $e^{-\lambda t}/2$. Sending $\eps\downarrow0$ at fixed volume in the rapid mixing estimate
+gives $\lambda\ge1/B$.
+
+A gap $\lambda>0$ bounds $|\tr\psi A\psi T_t B-\rho(A)\rho(B)|$ by $4e^{-\lambda t}$.
+For $X,Y$ at distance $r$ differentiate the pairing from time zero. Move each reversible seed to
+the farther of $A$ and $T_t B$. Its contribution is at most
+$Ce^{vt-c\max(\dist(i,X),\dist(i,Y))}$ by \eqref{propag}. Sum using $\max\ge(r+\dist(i,X))/4$
+and integrate to $\kappa r$. Apply \eqref{pair} at time zero. Interpolating the resulting
+polynomial in $|X|$ with the trivial bound two gives \eqref{clustering} at $W=0$.
+\end{proof}
+
+\subsection{Local tests for the gap argument}\label{sec:detectors}
+We construct the positive contractions $f_x$ in \eqref{detect}.
+Evolve each Pauli word $P$ on the patch and smooth the result,
+\[
+ A=T_t(P-\rho(P)),\qquad
+ L=\int\sech(\pi v)\tau_v(A)\dd v .
+\]
+Fourier transformation gives $(\rho L+L\rho)/2=\psi A\psi$, so the gap
+$\lambda$ implies $\rho(L^2)=\ip LA_\rho\le4e^{-\lambda t}$.
+Choose $t$ large. Truncate $A$ on a ball and smooth using twice that ball.
+By \lem{speed} and the integrable time tail we can approximate $L$ in norm
+as accurately as desired. By \eqref{track} the expectation of this local
+approximation in $\xi$ differs from $\xi(P)-\rho(P)$ by at most $\delta$ if
+the ball is sufficiently large. Indeed the same smoothing computed with
+the changed Hamiltonian preserves its Gibbs expectation.
+Take the average of the squares of the local approximations, divided by
+a common bound on their squared norms. The Pauli expansion on the fixed
+patch and Cauchy--Schwarz give \eqref{detect}.
+
+\subsection{Response to a field on squares}\label{sec:field}
+Here is the precise form of the response bound used in \sect{sec:gap},
+\begin{equation}\label{tiltfield}
+ \tn{\omega-\rho}^2\le
+      \frac{C_\delta b^2}{k}\sum_{\rm levels}\sum_P
+           \big(|P|\omega(\chi'(A_P)^2)+|P|^{-1}\big).
+\end{equation}
+Write $Y=\sqrt{\rho_{D-bF}}$ and measure the
+sensitivity of $F$ to a spin rotation by
+\[
+ d_i(F,Y)=\max_{\alpha}\sup_{t\in\R}e^{-|t|}
+       \hs{[F,\tau_t(\sigma_i^\alpha)]Y}.
+\]
+Duhamel's formula for a Pauli $P$ at $i$ gives
+$\hs{(\tau_t^D(P)-\tau_t^{D-bF}(P))Y}\le b e^{|t|}d_i(F,Y)$,
+since the outer evolution by $D-bF$ preserves this norm. In \eqref{parent}
+subtract the zero row at $D-bF$. The left error is the filtered difference
+times $Y$. The right error is its adjoint at $-1-u$ by reflection.
+Integrating by \eqref{planch} on the two lists together yields
+\[
+ \tn{\omega-\rho}^2\le4(1-|\ip\psi Y|^2)
+         \le 4e_\Lambda(Y)/\lambda
+         \le C b^2\sum_i d_i(F,Y)^2
+\]
+using only the gap $\lambda$ of the original generator.
+
+By convexity it suffices to bound this sum on one partition.
+For a square $P$ put $K_{iP}=\sum_{z\in P}e^{-c|i-z|_\infty}$.
+The single and double commutators of a translated Pauli at $i$ with
+$A_P$ have norms bounded by $C_\delta e^{|t|}$ times, respectively,
+$K_{iP}/|P|$ and $(K_{iP}/|P|)^2$. For one probe this is real-time
+locality. For two disjoint probes use Jacobi to interchange them and take
+the geometric mean of the two single bounds. Overlapping probes are
+a bounded distance apart. Decrease $c$ as necessary.
+
+By Fourier inversion and Duhamel,
+$\|[\chi(A),B]-[A,B]\chi'(A)\|\le C_\chi\|[A,[A,B]]\|$.
+Consequently
+\[
+ |P|d_i(\chi(A_P),Y)\le C_\delta K_{iP}
+             \big(\sqrt{\omega(\chi'(A_P)^2)}+|P|^{-1}\big).
+\]
+The row sums of $K$ are bounded and its column sums are $O(|P|)$.
+Weighted Cauchy--Schwarz gives \eqref{tiltfield}.
+
+\section{Recovery with arbitrary interactions at the ends}\label{sec:window}
+
+The ends $A,C$ of a buffer $T$ may include extra registers and arbitrary
+internal Hamiltonians. Only terms touching $T$ must satisfy the local
+bounds. No term may join $A$ directly to $C$.
+
+\begin{lemma}[A window in the canonical purification]\label{window}
+Let $A,T,C$ partition a sample, with $\dist(A,C)=h$ and total interaction norm $g$ across $A\mid
+TC$. Write $\omega$ for its Gibbs state, $\sigma=\omega_{AT}$ and $\ket{\sqrt\omega}$ for its
+canonical purification. Then
+\begin{equation}\label{windoweq}
+ \tn{(\proj{\sqrt\omega})_{ATA'}-(\proj{\sqrt\sigma})_{ATA'}}
+              \le C_0(1+g)e^{-ch}.
+\end{equation}
+There is a channel $T\to TC$ recovering $\omega$ from $\sigma$ with trace norm error at most
+twice the square root of the right side.
+\end{lemma}
+Given \eqref{windoweq}, Uhlmann's theorem aligns the
+purifications by an isometry $T'\to T'CC'$. Trace out $ATC$ and conjugate
+in the defining bases to obtain the claimed recovery.
+
+\begin{proof}[Proof of \eqref{windoweq}]
+We use the strip argument of \cite{windowdraft,tables}. Put $D_0=AT$, $\sigma=\omega_{D_0}$, and
+let $P=\sum_{ij}|i\rangle\langle j|_A\otimes|i\rangle\langle j|_{A'}$. Suppress identity
+factors. In the strip $0\le\re z\le1$ set
+\[
+ F(z)=\sigma^{1/2-z}\tr_C(\omega^z P\omega^{1-z})\sigma^{z-1/2}.
+\]
+The two marginals in \eqref{windoweq} are $F(1/2)$ and $F(0)=F(1)$. For a Hermitian contraction
+$V$ write $f(z)=\tr VF(z)$. Its two edge values at equal heights are conjugates since $F(1-\bar
+z)=F(z)^\dagger$. We need a bound on their imaginary parts independent of the dimension of $A$.
+
+\paragraph{A column estimate.}
+For columns $X=(X_i)$ put $c(X)=\|\sum X_i^\dagger X_i\|^{1/2}$ and let $n(X)$ be the infimum of
+$\sum_\alpha\|U_\alpha\|c(Z_\alpha)$ over representations $X_i=\sum_\alpha U_\alpha Z_{\alpha
+i}$ with $Z_\alpha$ supported on $D_0$. Thus $c\le n$, with equality on $D_0$. Common left
+multiplication by a contraction does not increase $n$. For the block matrix
+\[
+ B(X,Y)_{ij}=\sqrt\sigma\,\tr_C(X_i^\dagger Y_j\omega)\sigma^{-1/2}
+                 \quad\text{we have}\quad \tn{B(X,Y)}\le n(X)c(Y).
+\]
+Indeed take $X=UZ$, $\|U\|,c(Z)\le1$ and pair with a block contraction $W$. For $N_j=\sum_i
+W_{ji}\sqrt\sigma Z_i^\dagger$ one has $\sum_j\hs{N_j}^2\le1$. The pairing equals
+$\sum_j\tr\sqrt\omega\,\sigma^{-1/2}N_j U^\dagger Y_j\sqrt\omega$.
+Apply Hilbert--Schmidt Cauchy--Schwarz, using $\tr_C\omega=\sigma$ for the first factors.
+
+For $K_i=|0\rangle\langle i|_A$ put $L(t)=\omega^{\ii t}K\omega^{-\ii t}$. Then $c(L)=1$ and
+$F(\ii t)=\sigma^{-\ii t} B(L,L)\sigma^{\ii t}$. For a $D_0$-supported comparison column $L_0$
+of column norm one, $B(L_0,L_0)$ is Hermitian. Subtract it one argument at a time to get
+\begin{equation}\label{edge}
+          |f(\ii t)|\le n(L(t)),\qquad
+          |\im f(\ii t)|\le2 n(L(t)-L_0(t)).
+\end{equation}
+
+\paragraph{Propagation in the column norm.}
+Expand the bounded interactions touching $T$ into real multiples of Pauli words $P_i$ on their
+assigned supports. Their coefficient bounds $c_i$ have uniformly bounded incident sum. Let $N$
+be the labels touching $A$, $E$ those touching $C$, and $m=\sum_{i\in N}c_i\le Cg$. Work at
+$h>2R+1$. Allow piecewise constant coefficients of either sign within these bounds, arbitrary
+Hamiltonians inside the ends and instantaneous Pauli conjugations. Write $M_s$ for the supremum
+of $n$ for evolutions of duration at most $s$ starting with an $A$-supported column of $c$-norm
+at most one. It is finite at fixed volume, since $n(X)\le\sum_i\|X_i\|$.
+
+Compare with evolution by the $A$ end alone, retaining the pulses. Duhamel inserts only labels
+in $N$. Writing $\Delta_i X=P_iXP_i-X$, the identity $[P_i,X]=-P_i\Delta_i X$ turns an insertion
+into the difference of two allowed paths with a common left unitary, which stays unitary under
+subsequent conjugations. Thus $M_s\le1+2m\int_0^s M_t\dd t$, so $M_s\le e^{2ms}$.
+
+For short times compare with the cut dynamics on $AT$, deleting $C$ and
+the labels in $E$ but keeping the pulses. Let $D_i(t)$ be the supremum of
+$n(\UU\Delta_i X(t))$ over cut paths $X(t)$ as above followed by any
+allowed full evolution $\UU$ of duration at most $s-t$. For $i\in N$ this is at
+most $2M_s$. For other labels the difference starts at zero. Evolve it by
+$P_i H_{\rm cut}P_i$, which only changes coefficient signs. The source is
+a commutator with $P_i H_{\rm cut}P_i-H_{\rm cut}$, and Pauli conjugations
+commute as maps. The same insertion rule therefore gives
+\[
+ D_i(t)\le 2M_s\one_{i\in N}
+       +4\sum_{j:\,P_iP_j\ne P_jP_i}c_j\int_0^t D_j(u)\dd u .
+\]
+Iterate and sum with weights $c_i$ over $i\in E$. Every surviving path
+joins the two ends by overlapping supports, so it has at least $h/R-1$ steps.
+Count paths backwards starting in $N$. The initial cost is $m$ and each
+next step has bounded cost by the incident bound. Thus
+\[
+ \sum_{i\in E} c_iD_i(t)
+    \le 2M_s m \sum_{k\ge h/R-1}\frac{(Ct)^k}{k!}
+    \le C M_s m e^{vt-ch}.
+\]
+The iterated remainder tends to zero by the factorial, at fixed volume.
+Duhamel now bounds $n(L(t)-L_0(t))$ by $CM_s m |t| e^{vs-ch}$ for
+$|t|\le s$, where $L_0$ uses the cut dynamics.
+The same comparison for every allowed path gives
+$M_s\le1+CM_s m s e^{vs-ch}$.
+Take $s$ a small fixed multiple of $h$. We can assume $s\ge1$
+and $M_s\le2$, since if $Cm s e^{vs-ch}>1/2$ the trivial trace bound
+two already gives \eqref{windoweq} after adjusting constants.
+
+\paragraph{Returning to the midpoint.}
+Set $a=4(1+2m)(1+s)e^{-s}$ and $G(z)=e^{-a\cos(z-1/2)}f(z)$.
+Apply the maximum principle to the real part of
+$(G(z)-G(0))/\sin(\pi z)$, whose two apparent poles are removable.
+On each vertical edge its absolute real part is $|\im G|/|\sinh(\pi t)|$.
+Up to height $s$, \eqref{edge} bounds this ratio by $C(m e^{vs-ch}+a)$.
+Above $s$ the damping dominates $e^{2m|t|}$, giving $O(e^{-\pi s})$.
+The quotient vanishes at infinity by boundedness of $f$ at fixed volume.
+Evaluate at the midpoint and remove the damping there and at zero at
+cost $O(a)$. This proves \eqref{windoweq} by trace duality.
+\end{proof}
+
+\subsection{Conditioning and contraction}\label{sec:condition}
+We will also need a quantitative way of combining two boundary estimates. Write $d(I,s)$ for
+half the trace norm diameter on $I$ among all changes off $I[s]$ for a given sample. It is at
+most one and at most $b_a(s)$ if $\diam I\le as$. Put $T=I[4s]\setminus I[3s]$. For two changes
+off $I[4s]$,
+\begin{equation}\label{contract}
+ \tn{(\nu-\rho)_I}\le d(I,s)\tn{(\nu-\rho)_T}
+                +C(1+|I[4s]|)^C e^{-cs}.
+\end{equation}
+Here both $\nu$ and $\rho$ may be changed states.
+
+\paragraph{Proof of the conditioning rule \eqref{cond}.}
+By \eqref{pair} we can replace $\omega(OP)$ by
+$\tr O\sqrt\omega P\sqrt\omega$ within the stated error.
+Put $B=P+\delta\one$, $Y=\log\omega$, $X=\log(\sqrt\omega B\sqrt\omega)$,
+$U=e^{-X/2}\sqrt\omega$. A useful identity is
+\begin{equation}\label{condformula}
+ [X-Y,A]=\int \frac{\pi}{2\cosh^2(\pi t)}
+   e^{\ii tX}U[B,e^{-\ii tY}Ae^{\ii tY}]U^\dagger e^{-\ii tX}\dd t .
+\end{equation}
+Resolve first a frequency $y$ of $\ad_Y$ on $A$ and then a frequency $x$ of $\ad_X$. Since
+$UB=e^{X/2}e^{-Y/2}$, the inner expression before the rotations contributes $2\sinh((x-y)/2)$
+times the corresponding component of $A$. The Fourier transform of the density is
+$P_0(w)=w/(2\sinh(w/2))$, by the beta integral with $z=(1+e^{-2\pi t})^{-1}$. Their product is $x-y$.
+
+For any one-site Pauli in $I[s]$, real-time locality bounds the commutator in
+\eqref{condformula} by $Ce^{v|t|-cs}$ up to a polynomial prefactor. Split the integral at a
+small multiple of $s$. Since $UBU^\dagger=\one$, we lose at most $\delta^{-1}$. Choose
+$\delta=e^{-c's}$ with $c'$ sufficiently small. Averaging $X-Y$ over $I[s]$ now changes it only
+by the error in \eqref{cond}. Gibbs continuity, multiplication by $\omega(P)+\delta$ and removal
+of $\delta$ give \eqref{cond}.
+
+\paragraph{From conditioning to contraction.}
+Use the repeated bit experiment of \sect{sec:planar} on the two changes
+in \eqref{contract}. For either initial layer and the corresponding state
+$\omega$, the joint law of the next bit and the returned layer agrees
+with measuring $O$ in $\omega$ and keeping $T$, up to trace norm
+$\eta=C(1+|I[4s]|)^C e^{-cs}$. Enlarge this error to cover \eqref{cond}.
+Let $[a,b]$ be the smallest closed interval containing the means
+of $O$ over changes off $I[s]$. Then $b-a\le2d(I,s)$.
+
+After $m$ uses the empirical mean has expectation $\omega(O)+O(m\eta)$.
+Moreover for any $0\le f\le1$ of the bits after step $j$,
+\[
+             \mathbb E[(X_j-b)f]\le C m\eta .
+\]
+Indeed the first $j-1$ uses change the layer marginal by at most
+$(j-1)\eta$. Pull $f$ back to an effect on the layer returned at step $j$
+and apply \eqref{cond} to the joint test. The same bound holds for $a-X_j$.
+
+Clipping the empirical mean to $[a,b]$ now costs
+$O(m^{-1/2}+\sqrt{m\eta})$ in expectation. To see this let
+$S_j=\sum_{l\ge j}(X_l-b)$ and use
+\[
+       (S_j)_+^2\le(S_{j+1})_+^2+2(X_j-b)(S_{j+1})_++4 .
+\]
+Apply the preceding test bound to $(S_{j+1})_+/(2m)$ and sum. This gives
+$\mathbb E(S_1)_+^2\le4m+O(m^3\eta)$, and likewise at the lower endpoint.
+Take $m$ of order $\eta^{-1/2}$ for $\eta<1$. The difference of the clipped
+expectations is at most $(b-a)\tn{\nu_T-\rho_T}/2$ by trace duality on
+the initial layer. Absorb the errors by decreasing the exponential rate
+and take the supremum over $O$. This proves \eqref{contract}.
+
+\section{Preserving the crossing energy}\label{sec:exchangeproof}
+\subsection{A channel for separated pieces}
+\begin{lemma}[Exchanging interiors]\label{exchange}
+Let $\omega,\xi$ be faithful states of a region $U$. Order disjoint pieces $P_j\subset U$ and
+let $R_j$ be the union of later pieces. For each test of interest let $X$ be a Hermitian
+contraction on $x\subset F\subset P_j$. Suppose for both $\lambda=\omega,\xi$ that
+\begin{equation}\label{exchangehyp}
+ \tn{\lambda_{P_jR_j}-\xi_{P_j}\otimes\lambda_{R_j}}\le\eta,\qquad
+ I_\lambda(x:U\setminus F\mid F\setminus x)\le\eta .
+\end{equation}
+There are channels on $U$ taking $\omega$ to $\xi$ and conversely, each changing the expectation
+of $X\otimes Y$ by $o_{\eta\to0}(1)$ for every extension of its input and every exterior
+Hermitian contraction $Y$. The same channels work for all the tests, with a bound independent of
+the number of pieces.
+\end{lemma}
+
+The pieces are nearly independent in the specified order, and the rest
+of $U$ carries little additional information about $x$ given $F\setminus x$.
+We replace one piece at a time and bound the total loss by telescoping.
+
+For a faithful weight $A$ let
+\[
+ m_A(Y,X)=\re\tr Y^\dagger\sqrt A X\sqrt A,\qquad m_A(X)=m_A(X,X).
+\]
+A unital completely positive map $T$ on tests sends $A$ to $B$ when $T_*(A)=B$. Its adjoint for
+these real inner products is the unital completely positive reverse
+$S(Y)=B^{-1/2}T_*(\sqrt A Y\sqrt A)B^{-1/2}$.
+Both maps contract the corresponding $m$ norms. Indeed $ST$ is positive self-adjoint in $m_B$
+and an operator-norm contraction, so its spectrum lies in $[0,1]$. The argument applies also to
+direct sums. In particular
+\[
+             D_0(X):=m_{A+B}(X)-m_A(X)-m_B(X)\ge0
+\]
+by applying it to the diagonal inclusion. We use the same notation with two arguments for the
+polarized form.
+
+\begin{proof}[Proof of \lem{exchange}]
+The recovery theorem of Fawzi and Renner \cite{fr} applied to \eqref{exchangehyp}
+recovers $U$ from $F$ without touching $x$, with trace norm error $O(\sqrt\eta)$.
+The adjoint therefore fixes $X$. Contractivity of $m$ under restriction and under
+this recovery, followed by square-root continuity, gives
+\begin{equation}\label{deficit}
+ 0\le m_{\lambda_F}(X)-m_\lambda(X)\le C\eta^{1/4}.
+\end{equation}
+Here $|m_A(X)-m_B(X)|\le 2\sqrt{\tn{A-B}}$ for states by Cauchy--Schwarz.
+If the recovered state is singular, first mix the recovery on $F\setminus x$
+with an arbitrarily small full reset on its output and take a limit.
+
+\paragraph{One reset as an averaging problem.}
+A reset $T_0$ takes $A$ to $B$ and fixes $B$ in the state picture.
+We want the same transfer with less disturbance when $A$ and $B$
+are close. Let $S_0$ be the reverse. For a test $Y_n=Y$ use the
+following averaging rule at $0\le j<n$, with $C=A+B$,
+\[
+ \sqrt C\,Y_j\sqrt C=\sqrt A\,Y_{j+1}\sqrt A+\sqrt B\,Y_{j-1}\sqrt B,
+ \qquad Y_{-1}=S_0Y_0 .
+\]
+Set $SY=Y_{n-1}$. This is a unital completely positive map. Indeed,
+iterate the rule from zero with $Y_n$ fixed. The homogeneous iteration
+contracts after $n$ steps, since from each position the path going
+only to the right reaches the fixed endpoint with a strictly positive
+weight by faithfulness. The constant identity solves the identity
+boundary problem. Taking traces shows that
+$\tr A Y_{j+1}-\tr B Y_j$ is constant, equal to zero at the left
+end. Thus $S$ takes $B$ to $A$ and its reverse $T$ takes $A$ to $B$.
+
+For a Hermitian contraction $Y$, define
+\[
+ l_j=m_A(Y_j)-m_B(Y_{j-1}),\qquad
+ d_j=m_A(Y_j,X)-m_B(Y_{j-1},X).
+\]
+Pair the rule with $X$ and $Y_j$, respectively, and complete squares,
+\[
+ d_{j+1}-d_j=D_0(Y_j,X),\qquad
+ l_{j+1}-l_j=m_A(Y_{j+1}-Y_j)+m_B(Y_{j-1}-Y_j)+2D_0(Y_j).
+\]
+As $l_0\ge0$, Cauchy--Schwarz gives
+$|d_n-d_j|\le\sqrt{n l_n D_0(X)}$. If $T_0X=X$, then $d_0=0$ and
+$D_0(X)\le m_B(X)-m_A(X)$ by applying $T_0$ from $C$ to $2B$.
+For the one reset that may move $X$ we have $\tn{A-B}\le\eta$.
+Then $D_0(X)=O(\sqrt\eta)$, and the average of $d_1,\ldots,d_n$
+is at most $2/n+2\sqrt\eta$ in modulus. Indeed replace $m_B$ by
+$m_A$ by square-root continuity and telescope.
+
+\paragraph{Composing the resets.} Starting at either $\lambda$, reset the unused region to a
+fixed faithful state, then reset each $P_j$ to $\xi_{P_j}$. Use the same averaging
+length $n$ for every reset. The states along this path are unchanged, ending at the same product $\pi$ for
+both paths. Follow $X$ by the successive reverse maps. The $d_n$ terms telescope and the losses
+sum to at most one. Only the reset of $P_j$ need move $X$ at level zero, and its two states
+differ by at most $\eta$. The sum of all $D_0(X)$ is at most
+$m_\pi(X)-m_\lambda(X)+O(\sqrt\eta)=O(\eta^{1/4})$ by \eqref{deficit} and restriction to $F$.
+Hence for the composite pair $T,S$,
+\[
+ |m_\lambda(X)-m_\pi(SX,X)|
+             \le C\sqrt{n\eta^{1/4}}+2/n+2\sqrt\eta .
+\]
+Here we used Cauchy--Schwarz over the resets. Expanding squares and using contraction bounds
+both $m_\lambda(TX-X)$ and $m_\pi(SX-X)$ by twice this error plus $m_\pi(X)-m_\lambda(X)$.
+Choose $n$ large, then $\eta$ small. Compose one path with the reverse of the other.
+
+Finally an exterior test paired with an extension of $\lambda$ defines a functional on $U$ of
+the form $\tr HG$ with $-\lambda\le H\le\lambda$. Writing $H=\sqrt\lambda Z\sqrt\lambda$ gives
+$\|Z\|\le1$, so the error on a Hermitian difference $G$ is at most $\sqrt{m_\lambda(G)}$.
+\end{proof}
+
+\subsection{Choosing the cut}\label{sec:cut}
+\begin{proof}[Proof of \lem{cutfact}]
+First fix the cell width $w$, take $r\to\infty$, then let $w\to\infty$.
+Our goal is to apply \lem{exchange} to all but a vanishing fraction of
+the crossings. We arrange its information bound by moving the cut
+and its product bound by subdividing the sides.
+
+\paragraph{Replace an irregular boundary by straight sides.}
+Tile the plane by cells of side $s=\lfloor r/4\rfloor$. Let $H$ be the union of
+the cells meeting $I$, clipped to the sample. There are only $O_a(1)$ such cells.
+Consider the parallel neighborhoods
+\[
+ U_t=H[t],\qquad s/4\le t\le s/3.
+\]
+Their boundaries inside the sample lie on a bounded number of horizontal and
+vertical lines, of total relevant length $O_a(r)$. Distinct parallel lines are
+separated by order $s$, since their coordinates are grid coordinates shifted
+by $\pm t$ up to rounding. Each line also stays a distance of order $s$ from
+the parallel grid lines. These facts follow by enlarging each cell separately
+and then clipping. They hold even when $I$ has holes or several components.
+All $U_t$ lie well inside $I[r/2]$.
+
+\paragraph{Choose a strip with little information gain.}
+Tile the plane by squares of side $w\gg R$. For $U\subset I[r/2]$
+sum over the cells meeting $I[r/2]$,
+\[
+ \Phi(U)=\sum_{B}\sum_{\lambda=\rho,\nu}
+          I_\lambda(U\cap B:U\setminus B).
+\]
+It increases under inclusion by data processing. Each summand is $O(w)$.
+Indeed replacing the full state by the product across $B$ gains the mutual
+information in entropy, and Gibbs minimality bounds this gain by twice the
+crossing norm. For fixed $w$ and large $r$ the change lies outside every
+such cell. There are $O_a(r^2/w^2)$ cells, so $\Phi(U)=O_a(r^2/w)$.
+
+Separate successive cuts by $2R+1$, giving order $r$ disjoint strips.
+By \eqref{mean} one can take $L\to\infty$ sufficiently slowly, with
+$L=o(r)$, so that $o(r^2)$ sites have discrepancy larger than $w^{-1/2}$
+on $B_L(x)$. Also set aside centers within $R$ of a grid line,
+at most $O_a(r^2/w)$ sites. Choose a strip minimizing the rise of
+$\Phi$ plus the number of these two kinds of exceptional sites.
+By averaging, the strip between its inner and outer regions $U_-,U_+$
+has both costs bounded by $O_a(r/w)+o(r)$.
+
+Start with $U=U_+$. For each nonexceptional $x\in U$ within $R$ of
+$U_+^c$, its cell $B$ contains $B_R(x)$. Put $X=U\cap B_R(x)$ and
+$F=U\cap B$. Whenever either state violates
+\begin{equation}\label{potential}
+            I_\lambda(X:U\setminus F\mid F\setminus X)\le w^{-1/2},
+\end{equation}
+delete $X$ from $U$ and check again. These deletions miss $U_-$. By
+the chain rule the left side is exactly the drop in the summand for
+$B$ and $\lambda$. All other summands are nonincreasing. Hence at
+most $O_a(r/\sqrt w)+o(r)$ deletions are possible, each of bounded size.
+
+Set aside terms meeting deleted or exceptional sites. Every remaining crossing
+has an interior site $x$ within $R$ of $U_+^c$. Its interior support
+lies in $X$, and \eqref{potential} is the conditional information
+bound of \eqref{exchangehyp}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,x=1cm,y=1cm]
+\fill[black!9] (0,0) rectangle (3.7,2.5);
+\fill[link!25] (.36,.32) rectangle (3.34,2.18);
+\fill[white] (.75,.68) rectangle (2.95,1.82);
+\draw[link] (.36,.32) rectangle (3.34,2.18) (.75,.68) rectangle (2.95,1.82);
+\fill[black!20] (1.15,.95) rectangle (2.55,1.55);
+\node at (1.85,1.25) {$I$};
+\node at (1.85,.5) {$T$};
+\draw[thick] (0,0) rectangle (3.7,2.5);
+\draw[warm,very thick] (3.7,.45)--(3.7,2.05);
+\node[below] at (1.85,0) {A side of the cut};
+\draw[warm!70,densely dotted] (3.7,2.05)--(5,2.05) (3.7,.45)--(5,.45);
+\begin{scope}[shift={(5,0)}]
+\draw[gray] (0,2.05)--(9,2.05) (0,1.25)--(9,1.25) (0,.45)--(9,.45);
+\foreach \y in {.45,1.25,2.05}{
+ \fill[warm] (3.6,\y-.12) rectangle (5.4,\y+.12);
+}
+\foreach \x in {1.8,7.2}{
+ \foreach \y in {.45,1.25}{\fill[link] (\x-.36,\y-.12) rectangle (\x+.36,\y+.12);}
+}
+\foreach \x in {.72,2.88,6.12,8.28}{
+ \fill[link!50] (\x-.144,.33) rectangle (\x+.144,.57);
+}
+\draw[{Stealth}-{Stealth},thin] (0,2.42)--node[above]{gap}(3.6,2.42);
+\draw[{Stealth}-{Stealth},thin] (3.6,2.42)--node[above]{keep}(5.4,2.42);
+\draw[{Stealth}-{Stealth},thin] (5.4,2.42)--node[above]{gap}(9,2.42);
+\node[below] at (4.5,0) {Keep the middle, then repeat in the gaps};
+\end{scope}
+\end{tikzpicture}
+\caption{Choose the longest intervals first. Exchange them in the reverse order.
+When a piece is processed, its remaining neighbors are still far away.}\label{fig:sweep}
+\end{figure}
+
+\paragraph{Separate pieces along each straight side.}
+We need pieces containing the cells $F$ of the retained crossings. The subdivision in Figure~\ref{fig:sweep}
+leaves only $o(r)$ further exceptional sites.
+Discard crossings within distance $L$
+of each intersection of side lines. Partition the remaining lines into intervals
+of length $L$, ignoring a last partial interval on each line. In each interval
+keep the middle subinterval, leaving on either side a gap $b$ times as long
+as the kept part. Repeat inside each gap until the parent length falls below
+$\sqrt L$. Here $b$ is a large constant depending only on $w$ and the local
+bounds. At each round the remaining fraction is $2b/(2b+1)<1$. The number
+of rounds tends to infinity and the shortest kept interval tends to infinity.
+
+Assign each crossing site to a nearest side, and for each kept interval take the
+union $P$ of its assigned cells $F$. Order the nonempty pieces from shortest
+interval to longest. For an interval of length $l$ we have
+\[
+ |P|\le C_w l,\qquad
+ \dist(P,\text{later pieces})\ge bl-O(w).
+\]
+Indeed the interval is separated from the endpoints of its parent by $bl$.
+Other pieces of the same or larger length lie outside that parent.
+Thickening by the cell width costs only $O(w)$. The corner omissions separate
+different lines. Rounding the intervals costs $o(r)$ sites since the minimum
+length diverges.
+
+Use a collar $T'$ around $P$ with thickness and inner margin $bl/3$.
+It misses every later piece for large $r$. By clustering,
+\[
+ \tn{\rho_{PT'}-\rho_P\otimes\rho_{T'}}
+       \le C4^{|P|}|P||T'|e^{-cbl/3}.
+\]
+Indeed expand a joint test in Pauli words on $P$. Each coefficient on $T'$
+is a contraction by normalized partial trace. Since a piece grows only
+linearly with $l$, choosing $b$ large makes this error $o(1)$ uniformly.
+The piece and its collar fit within $B_L(x)$ at any of its assigned sites,
+since $(1+2b)l\le L$. Thus replacing the joint state by either $\lambda$ and
+the product by $\nu_P\otimes\lambda_{T'}$ costs at most $3/\sqrt w$.
+Recover the exterior from $T'$ by \lem{window} and trace down to the later pieces.
+The crossing norm is polynomial in $l$ at fixed $w$, so the additional error
+is $o(1)$. This proves the first requirement in \eqref{exchangehyp}.
+
+\paragraph{Total cost.}
+Use \lem{exchange} with $\omega=\rho_U$, $\xi=\nu_U$ and
+$\eta=O_R(w^{-1/2})+o(1)$. The two channels exchange the interior
+marginals. Each retained crossing is a sum of a bounded number of
+Pauli products, with coefficients bounded in modulus by its norm.
+Their total norm is $O_a(r)$. Exceptional terms have total norm
+$O_a(r/\sqrt w)+o(r)$ by the incident bound. Thus the error divided
+by $r$ vanishes, first taking the upper limit in $r$ and then sending
+$w$ to infinity. Choosing $w$ increasing sufficiently slowly proves
+the assertion.
+\end{proof}
+
+\section{Local equilibrium}\label{sec:eq}
+\begin{lemma}[Local equilibrium]\label{equilibrium}
+There is a fixed $K_{\rm loc}$ such that for $|B|\le n$, $\hs Y=1$ and large $n$,
+\begin{equation}\label{eq}
+ e_B(Y)\le e^{-K_{\rm loc} n^2}
+ \quad\Longrightarrow\quad
+ \tn{(\proj Y)_{\Lambda B'}-(\proj{\sqrt{\rho_{D+V}}})_{\Lambda B'}}
+       \le e^{-n}
+\end{equation}
+for some Hermitian $V$ off $B$. Here $Y$ is a matrix on the spins.
+\end{lemma}
+
+\subsection{Two consequences of small row errors}\label{sec:spectra}
+Write $S=YY^\dagger>0$, $T=Y^\dagger Y$. We allow extra column indices.
+Let $L_S,R_T$ denote left and right multiplication.
+For a spin operator $C$ suppose that every translate
+$F=e^{(v+\ii t)\ad_D}C$ with $|v|\le1$ satisfies
+\[
+             \hs{\row F Y}+\hs{\row F(Y^\dagger)}\le M e^{\pi|t|}.
+\]
+We claim
+\begin{equation}\label{twospec}
+ \begin{aligned}
+ \tn{\sqrt S C\sqrt S-YCY^\dagger}&\lesssim M,\\
+ \hs{[\log S+D,C]Y+\log(1+L_S^{-1}R_T)\row C Y}&\lesssim M .
+ \end{aligned}
+\end{equation}
+Here $\lesssim$ hides a universal factor. The first estimate compares
+purifications on the copy of the support of $C$. The second estimates
+a logarithmic commutator and will be used again in \app{sec:entropy}.
+
+To prove both, take the polar decomposition $Y=\sqrt S\,U$. Resolve $C$
+into frequencies $[D,C_y]=yC_y$. Use eigenbases of $S,T$ and let $x$ be
+the log ratio of the row to the column eigenvalue.
+For one frequency and one entry let $p,q$ be the entries of
+$C_yY,UC_yY^\dagger U$, respectively. Since $Y^\dagger U=\sqrt T$, the two
+errors $\row{C_y}Y$ and $U\row{C_y}(Y^\dagger)U$ have entries
+$z=p-e^{(x+y)/2}q$ and $w=q-e^{(x+y)/2}p$.
+Solving gives, with $f(u)=(1+e^{u/2})^{-1}$,
+\[
+ p-q=f(x+y)(z-w),\qquad
+ (x+y)p=(x+y)f(x+y)z-P_0(x+y)(z+w),
+\]
+where $P_0$ is the multiplier in \eqref{condformula}.
+The first left side, summed and multiplied by $\sqrt S$ on the left
+and $U^\dagger$ on the right, gives $\sqrt S C\sqrt S-YCY^\dagger$.
+Use $\hs{\sqrt S}=1$ to pass to trace norm. The second left side sums
+to $[\log S+D,C]Y$.
+
+The bounds are taken after summing the frequencies. Multiplication by
+$P_0(x+y)$ or $\widehat g(x+y)$ amounts to averaging the translates in
+the hypothesis against the kernels of \eqref{condformula} or \eqref{parent}.
+The output phase $e^{\ii tx}$ is isometric and both kernels integrate against
+$e^{\pi|t|}$. A factor $y$ is allowed for $|v|\le1/2$ by Cauchy's formula.
+Now
+\[
+ f(x+y)=
+ \begin{cases}
+ e^{-x/4}\widehat g(x+y)e^{-y/4},&x\ge0,\\
+ 1-e^{x/4}\widehat g(x+y)e^{y/4},&x<0 .
+ \end{cases}
+\]
+Both $e^{-|x|/4}$ and $xe^{-|x|/4}$ are bounded. For $x<0$ the remaining
+$x$ combines with $\log(1+e^{-x})$ in \eqref{twospec} to give the bounded
+$\log(1+e^x)$. Zero columns of $T$ give zero in both conclusions, by the
+final multiplication in the first and the vanishing logarithmic weight in the second.
+
+\subsection{Filtered words and a regularized state}
+\begin{proof}[Proof of \lem{equilibrium}]
+We need a pointwise estimate from \eqref{parent}. The Gaussian reproducing formula
+\[
+ \tau_t(A_u)=(2\pi)^{-1/4}\iint \phi(v-u)p(b)e^{-\ii ub}
+                         \tau_{t+b}(A_v)\dd v\dd b
+\]
+holds because the two Gaussian overlaps each give $e^{-(u-\nu)^2/8}$ at frequency $\nu$.
+Cauchy--Schwarz, $\gamma(u)/\gamma(v)\le e^{|u-v|}$ and $1/g(t+b)\le e^{2\pi|t|+2\pi|b|}$ imply
+\begin{equation}\label{reproduce}
+ \gamma(u)\hs{\row{\tau_t(A_u)}Y}^2
+ \le C e^{2\pi|t|}\iint e^{-(v-u)^2/8}g(b)\gamma(v)
+                      \hs{\row{\tau_b(A_v)}Y}^2\dd v\dd b .
+\end{equation}
+In particular, setting $t=0$ and integrating over $u$ gives $\sum_{P\ {\rm in}\ B}\int\hs{\row{J_u}Y}^2\dd u\le C e_B(Y)$.
+
+For each Pauli word $P$ on $B$ form $C$ by replacing every nontrivial letter by its filtered
+integral over $[-kn,kn]$ divided by $\int\phi$. Given $p_*>0$, choose $k$ large so
+\[
+               \|C-P\|+\|[D,C-P]\|\le e^{-p_*n}.
+\]
+Indeed the tails decay exponentially by \lem{speed}, also after a commutator with $D$ by summing
+the ball expansions against their volumes. Telescope the product. For $F=e^{(v+\ii b)\ad_D}C$,
+$|v|\le2$, the Gaussian shift and \eqref{reproduce} give
+\begin{equation}\label{word}
+ \|F\|+\|\theta(F)\|\le e^{C_*n^2},\qquad
+ \hs{\row F Y}\le e^{C_*n^2+\pi|b|}\sqrt{e_B(Y)} .
+\end{equation}
+Each translated letter costs at most $e^{O(kn)}$ in norm. In
+$\row{FG}Y=F\row G Y+(\row F Y)\theta(G)$ only one residual occurs in each term, so there is
+only one time factor. The same bounds hold for the reversed word $C^\dagger$.
+
+To handle a singular $Y$, let $\tau$ be the equal mixture of the tracial state
+and the Pauli average of $YY^\dagger$ on $B[R]$. For $\delta=e^{-K_{\rm loc} n^2}$ use
+the rectangular amplitude
+\[
+ \widetilde Y=[\sqrt{1-\delta}\,Y\ \ \sqrt\delta\,\sqrt\tau],\qquad
+ S=\widetilde Y\widetilde Y^\dagger,\qquad
+ \delta\tau\le S\le e^{O(n)}\tau .
+\]
+The upper bound follows by retaining the identity word in the average.
+By \eqref{word} the hypothesis of \eqref{twospec} holds for $\widetilde Y$
+with $M\le e^{-n^2}$ if $K_{\rm loc}$ in \eqref{eq} is large enough. For the adjoint
+use $\row F(Y^\dagger)=-(\row{\theta(F)^\dagger}Y)^\dagger$.
+
+Consequently, for every Pauli word $P$ on $B$,
+\begin{equation}\label{modapprox}
+ \tn{\sqrt S P\sqrt S-YPY^\dagger}
+       +\hs{[\log S+D,P]\sqrt S}\lesssim e^{-p_*n/2}.
+\end{equation}
+The first bound follows by replacing the filtered word by $P$ and removing
+the added block. For the second, on $|x|\le n^3$ the logarithmic weight
+in \eqref{twospec} is $O(1+n^3)$ and replacing the word costs
+$O((1+n^3)e^{-p_*n})$. Right multiplication by the polar isometry's adjoint
+identifies these columns with those of $\sqrt S$. Outside the band use
+$A=P,[D,P]$. Both commute with $\tau$, so $ASA^\dagger\le e^{O(n^2)}\|A\|^2 S$.
+In an eigenbasis of $S$,
+\[
+ \sum_{i,j} e^{|\log(s_i/s_j)|}|(A\sqrt S)_{ij}|^2
+ \le\hs{\sqrt S A}^2+\hs{S^{-1/2}AS}^2\le e^{O(n^2)}\|A\|^2 .
+\]
+This absorbs the extra factor $x^2$ on the tail.
+
+\paragraph{Producing the exterior term.}
+Let $L=\log S+D$, let $\bar L$ be its Pauli average on $B$ and put
+$V_*=\sum_P(PLP-\bar L)^2$. Both $\bar L$ and $V_*$ act off $B$,
+since Pauli conjugations permute the summands. The identity word gives
+$(L-\bar L)^2\le V_*$, and
+\[
+ \tr SV_*\le\sum_P\hs{[L,P]\sqrt S}^2\le t^2,\qquad t=O(2^n e^{-p_*n/2}).
+\]
+Take $\xi=\rho_{D-\bar L+V_*/(2t)}$ with $t>0$ as above. Completing the square gives
+\[
+ -t/2\le L-\bar L+V_*/(2t)\le t/2+V_*/t .
+\]
+Pair with $S-\xi$. The sum of the two divergences is at most $2t$, so the
+canonical purifications differ by $O(t^{1/4})$ in trace norm.
+The first term of \eqref{modapprox} compares the blocks on $\Lambda B'$ of
+$Y$ and $\sqrt S$. Expanding each matrix unit on $B'$ in Paulis and summing
+the block errors costs at most $16^n$. Choose $p_*$ large enough to absorb
+both exponential factors and then fix the constant in \eqref{eq}.
+\end{proof}
+
+\section{From the boundary test to a product of Bell pairs}\label{sec:prep}
+\subsection{From one length to entropy decay}\label{sec:bridge}
+
+We prove \prp{radius} by comparing the interacting equilibrium with a
+product of Bell pairs $\Omega$, one per doubled spin, including auxiliaries.
+Write $\psi$ for the pure state of $\ket{\sqrt\rho}$ when taking marginals.
+A circuit has propagation $l$ if conjugation in either direction enlarges
+supports by at most $l$.
+
+\begin{prop}\label{prep}
+Under the test of \prp{radius}, a bounded number of auxiliary qubits per
+site suffices for a pure auxiliary vector $\varphi$ and a unitary $W$ satisfying
+\[
+ W\Omega=\ket{\sqrt\rho}\otimes\varphi .
+\]
+For a contraction on a ball of radius $l$, conjugation by $W$ or $W^\dagger$ admits an
+approximation on the ball enlarged by $r$ with error $C(1+l)^2 e^{-cr^\nu}$ for some $\nu>0$.
+The construction also gives $b_4(r)\le C e^{-cr^\nu}$.
+\end{prop}
+
+The rest of this appendix constructs $W$ by squaring the local error at
+successive lengths. To use it, let $Y$ be a unit amplitude with row state
+$S=YY^\dagger$ on the spins and a memory of marginal $\eta$. Its columns
+contain the spin copies and any other purifying labels. Undo $W$, splitting
+each doubled auxiliary into row and column, and count the expected number
+of failed Bell tests,
+\[
+ X=W^\dagger(Y\otimes\varphi),\qquad
+ \EE(Y)=\sum_i\hs{(1-\proj{\Omega_i})X}^2 .
+\]
+By the expansion in sampler jumps proved in \app{sec:expand},
+\begin{equation}\label{failurebound}
+                      \EE(Y)\le C e_\Lambda(Y).
+\end{equation}
+
+\paragraph{Entropy comparison.}
+With $\pi_0$ tracial on the augmented row spins, compare
+\[
+ F_D(Y)=\rel S{\rho\otimes\eta},\qquad
+ F_0(X)=\rel{XX^\dagger}{\pi_0\otimes\eta}.
+\]
+A rotation exchanging the two sets of coordinates (\app{sec:entropy}) gives
+\begin{equation}\label{change}
+                         |F_D(Y)-F_0(X)|\le C\EE .
+\end{equation}
+Appendix~\ref{sec:evolution} lifts the sampler to doubled spins starting
+from $Y_0=\sqrt{S_0}$. At time $t$ its amplitude $Y_t$ satisfies
+$Y_tY_t^\dagger=(\Phi_t\otimes\id)(S_0)$. Write $X_t$ and $\EE_t$ for
+the corresponding product coordinates and failure count. The lift gives
+\begin{align}
+ \EE_t&\le e^{Ct}\EE_0,\qquad
+ -\frac{\mathrm d}{\mathrm d t} F_0(X_t)\ge c F_0(X_t)-C\EE_t,\label{drop}\\
+ F_D(Y_0)-F_D(Y_1)&\le C I(S_0),\qquad
+ I(S)=-\tr\LL_*(S)(\log S-\log(\rho\otimes\eta)).\label{loss}
+\end{align}
+The distinction between the two lines matters. The first gives a decrease
+over one unit of time up to $O(\EE_0)$. The second controls that decrease
+by the initial slope without assuming that entropy production is monotone.
+
+\paragraph{The initial slope.}
+For faithful $S$ we need only the following weak form of Wang's bound
+\cite{wang},
+\begin{equation}\label{endpoint}
+                         e_\Lambda(\sqrt S)\le I(S).
+\end{equation}
+For $B=\rho\otimes\eta$ consider
+\[
+ A_z=B^{-z/2}S^z B^{-z/2},\qquad
+ f(z)=-\tr\sqrt B\,A_{1-z}\sqrt B\,\LL(A_z).
+\]
+KMS symmetry gives $f(z)=f(1-z)$. On the imaginary axis $A_z$ is unitary,
+$\sqrt B A_{1-z}\sqrt B A_z$ is a state and
+$-\re(A_z^\dagger\LL(A_z))\ge0$ by unital contractivity.
+Thus $\re f\ge0$ on both edges and throughout the strip by boundedness.
+Harnack's inequality on the disk of diameter $[0,1]$ gives
+$\re f(x)\ge x f(1/2)/(1-x)$ for $0<x<1/2$. Now $f(0)=0$,
+$f'(0)=I(S)$ and $f(1/2)=e_\Lambda(\sqrt S)$ by cancellation of the
+memory factors. Divide by $x$ and send $x$ to zero.
+
+\begin{proof}[Conclusion of \prp{radius}]
+Integrate \eqref{drop} up to time one and use \eqref{change} at both ends. For some $\theta<1$
+this gives
+$F_D(Y_1)\le\theta F_D(Y_0)+C\EE_0$. Hence
+\[
+ (1-\theta)\rel{S_0}{\rho\otimes\eta}
+ \le F_D(Y_0)-F_D(Y_1)+C\EE_0
+ \le C' I(S_0)
+\]
+by \eqref{loss}, \eqref{failurebound} and \eqref{endpoint}. Apply this inequality afresh at each
+time on the physical trajectory. Faithful inputs stay faithful since they dominate a positive
+multiple of the invariant product. Integration gives \eqref{mlsi}. For singular inputs use
+continuity of $-H(S)-\tr S\log\rho+H(\eta)$ with the spin logarithm extended by identity.
+\end{proof}
+
+\paragraph{Preparing the canonical vector.} We prove \prp{prep} by preparing a fixed number of layers once, then
+correcting the same circuit on larger boxes. No correction adds registers.
+
+\subsection{A single induction}
+We use the same grid at every length. At scale $s$ it has cells of side $s$,
+cores of radius $s$ about the cell centers, and gate regions of radius $3s/2$.
+Clip at the sample boundary. Coloring by the two cell indices modulo four makes
+the gate regions disjoint within a color. One pass through the colors has
+propagation $O(s)$.
+
+For a circuit $U$ let $\xi_G$ be the auxiliary marginal of $U\Omega$.
+To test the circuit, replace its output data by the desired state $\psi$,
+leave the auxiliaries in $\xi_G$, and run the circuit backwards. Write
+\[
+ \tau=U^\dagger(\psi\otimes\xi_G)U,\qquad
+ R_D=\proj{\Omega_D},\qquad P_D=1-R_D .
+\]
+Here $P_D$ tests a region $D$ of doubled sites. We propagate two
+estimates from $s$ to $Ls$,
+\begin{equation}\label{induction}
+ \begin{aligned}
+ \text{boundary}\quad&
+ \tn{(\rho_{D+V}-\rho)_I}\le\eps
+   &&\text{for }\diam I\le As,\quad V\text{ off }I[\lambda s],\\
+ \text{circuit}\quad&
+ \tau(P_Q)\le\eps^4
+   &&\text{for each grid cell }Q.
+ \end{aligned}
+\end{equation}
+The propagation bound is a fixed multiple of $s$, enough for two passes.
+The aim is to replace $\eps$ by $C\eps^2$. We use the fourth power in
+the second line because a failure probability $\eps^4$ gives trace norm
+error $O(\eps^2)$ against the pure vacuum.
+
+The geometry fixes the constants in this order. All collars in one grid pass
+have widths that are fixed positive fractions of $s$. Choose $\lambda$ small
+enough for the repeated contractions below to fit in the narrowest collar.
+Next choose $L$ large enough that $\lambda Ls$ exceeds the diameter of a
+cell enlarged by four propagation distances. Finally choose $A$ large enough
+for all regions of diameter $O(Ls)$ used in a correction, including their
+propagation margins. These choices do not depend on the error or the sample.
+The first line of \eqref{induction} is the test of \prp{radius}
+with $s=r/\lambda$ and $a_*=A/\lambda$. We may use reciprocal integer
+$\lambda$ and integer $L$ and round all lengths within the fixed margins.
+
+\paragraph{Consequences of the boundary estimate.}
+In this proof absorb exponential errors into $\eps^{16}$ by taking $s$
+large enough, as justified at the end. For a region with one of the above
+collars, apply \eqref{contract} sixteen times at width parameter $\lambda s$.
+At each step enlarge the observation to the full neighborhood in that
+inequality. The half diameter is at most $\eps$ at every step. The resulting error is $O(\eps^{16})$.
+The exponent covers two square roots, one for purification and one for
+aligning the replicas, leaving the fourth power needed in \eqref{induction}.
+
+We use the following consequences. Whenever we split a collar into smaller
+collars we use fixed fractions of its width.
+\begin{enumerate}
+\item A region $I$ is within $O(\eps^{16})$ in trace norm of being in state
+$\rho_I$ and independent of everything beyond its collar, even after changes
+there. Indeed test $I$ jointly with a middle layer, first comparing with $\rho$
+and then cutting the interactions halfway between $I$ and the layer to obtain
+a product. Recover the exterior from the layer by \lem{window}.
+\item On doubled sites the error is $O(\eps^8)$. In particular the changed
+canonical vector agrees locally with $\psi$, and in $\psi$ the doubled $I$
+is independent of the doubled exterior to this accuracy. For agreement use
+\eqref{windoweq} on $I$ inside its half collar and square-root continuity.
+For independence enlarge both sets into the collar, leaving a middle gap.
+Their physical marginal is close to a product by item 1. Its canonical
+purification is close to the product purification. Apply \eqref{windoweq}
+to the union of the original two sets and restrict to their doubled sites.
+The crossing norm is polynomial in $s$ even when the exterior is large.
+\end{enumerate}
+
+\paragraph{A collar in two replicas.}\label{collar}
+Suppose two Hamiltonians on two replicas differ inside a region of diameter
+$O(s)$ surrounded by a collar. In the collar and its margins both replicas
+have the original interactions, with no coupling between them. Arbitrary
+terms may act within either end, with no term joining the ends.
+The two physical states agree on the entire far side to $O(\eps^{16})$.
+Indeed the joint state of a middle layer is close to the product of the
+two original marginals by item 1, treating the other replica as a bath.
+Put a flag in the inner region selecting the two Hamiltonians and recover
+the far side from that layer by a common channel. The claim follows by
+contractivity. On doubled sites \eqref{windoweq} across the remaining margin
+and square-root continuity give error $O(\eps^8)$. We may also conjugate
+the background by any on-site swaps of replicas, undoing them before the
+comparison. With exponential boundary insensitivity all errors in this
+paragraph are exponentially small in the collar width.
+
+\subsection{Starting the circuit}
+\paragraph{Filling a box with an incomplete collar.}
+Write $C$ for the core, $A_0$ for the exterior of the gate region, and split
+the intervening collar into $B,D_0,E$ as in Figure~\ref{fig:fill}. Assume $B$
+and $D_0$ are separated by a fixed fraction of $s$. We claim there is a
+channel $BE\to BC$ on doubled sites with
+\begin{equation}\label{fill}
+ \tn{(\id_{A_0}\otimes\RR)\psi_{A_0BE}-\psi_{A_0BC}}=O(\eps^4).
+\end{equation}
+In two replicas let $S$ swap a neighborhood of $C$ ending halfway across the
+collar, acting on both legs for canonical vectors. Compare the independent
+Hamiltonian to its conjugate by $S$. Only terms crossing the swap boundary
+differ. Use the original terms near $B$ and the swapped terms elsewhere
+on that boundary. More precisely, keep the original pair if its support
+meets a small fixed enlargement of $A_0BC$. The two enlargements of $A_0BC$
+and $A_0CD_0$ cannot meet the same crossing term, by the separations and
+finite range.
+
+Write $\chi$ for the canonical vector of this intermediate Hamiltonian.
+By the two-replica comparison, $\chi$ agrees with $\psi\otimes\psi$ on both
+copies of $A_0BC$, and $S\chi$ agrees with it on both copies of $A_0CD_0$,
+to $O(\eps^8)$. By Uhlmann a unitary on both copies of $BE$ takes
+$\psi\otimes\psi$ within $O(\eps^4)$ of $S\chi$. Apply it and then $S$.
+The first output on $A_0BC$ never needs the first input on $CD_0$, since $S$
+exchanges all of $C$ and fixes $A_0$. Supply the second replica only on
+$A_0^c$ in its exact marginal and discard the unused outputs. This proves
+\eqref{fill}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\small,x=.86cm,y=.74cm]
+\foreach \x/\labeltext in {0/Input,8/Output}{
+ \begin{scope}[xshift=\x cm]
+ \fill[black!4] (-.6,-.5) rectangle (5.6,3.7);
+ \fill[white] (0,0) rectangle (5,3.2);
+ \draw[black!55] (0,0) rectangle (5,3.2);
+ \node at (-.3,1.6) {$A_0$};
+ \node at (2.5,-.88) {\labeltext};
+ \end{scope}
+}
+\foreach \x in {0,8}{
+ \begin{scope}[xshift=\x cm]
+ \fill[link!24] (0,0) rectangle (1.65,3.2);
+ \node at (.52,1.6) {$B$};
+ \end{scope}
+}
+\fill[warm!23] (1.65,0) rectangle (2.6,3.2);
+\node at (2.12,2.82) {$E$};
+\node at (4.48,1.6) {$D_0$};
+\draw[fill=white,dashed] (1,.75) rectangle (4,2.45);
+\node at (2.5,1.6) {missing $C$};
+\draw[-{Stealth},thick,link] (5.9,1.6)--node[above]{$\RR$}(7.4,1.6);
+\begin{scope}[xshift=8cm]
+\draw[link,fill=link!9] (1,.75) rectangle (4,2.45);
+\node at (2.5,1.6) {filled $C$};
+\end{scope}
+\end{tikzpicture}
+\caption{One grid update. The exterior $A_0$ is untouched. The old region supplies $B$ and a
+margin $E$ that can be used up. The output on $A_0BC$ must have the correct joint state. The
+channel never reads the unavailable part $D_0$.}
+\label{fig:fill}
+\end{figure}
+
+\paragraph{One pass.}
+For the already prepared region $X$, let $X^-$ be $X$ with a thin inner
+margin removed. In each box of the next color use $B$ for the part of the
+collar in $X^-$, $D_0$ for the part outside $X$, and $E$ for the rest.
+Equation~\eqref{fill} prepares $X^-$ together with all the new cores. Start
+from the empty set. Each new cell has margin $s/2$ inside its core, so we
+can afford to spend a fixed fraction of $s$ per color with the total less
+than $s/2$.
+
+To check the error, pull any test on a bounded group of cells back through
+the pass. Each box it meets costs $O(\eps^4)$ by \eqref{fill}, and inside
+the box the new support lies in the old region $X$. Only boundedly many
+boxes occur and the final test is scalar. Purify the supplied marginals
+on fresh doubled registers and retain unused outputs. This gives a unitary
+$U$ on a bounded number of qubits per site whose data agree with $\psi$ on
+such groups up to $O(\eps^4)$, as in the local preparation method of \cite{kkr}.
+
+\begin{lemma}[Testing a replacement]\label{purity}
+Let $\psi$ be pure on $IBC$ and $\tn{\psi_{IC}-\psi_I\otimes\psi_C}\le e$.
+There is an effect $A$ on $IB$ with $\psi(A)\le e$ such that for every state
+$\xi$ on $IB$ and a register $G$, and every effect $Y$ on $IG$,
+\[
+              \xi(Y)=0\quad\Longrightarrow\quad
+               (\psi_I\otimes\xi_G)(Y)\le 2\xi(A).
+\]
+\end{lemma}
+\begin{proof}
+By Uhlmann an isometry on $B$, with spare registers if needed, aligns $\psi$
+with a product of purifications of $\psi_I,\psi_C$ with squared overlap at
+least $1-e$. In the enlarged space let $P$ project onto the chosen purification
+of $\psi_I$ and take $A$ to be the pullback of $1-P$. Compression to $P$
+replaces $I$ by $\psi_I$. Hence
+$\xi(P(1-Y)P)\le(\psi_I\otimes\xi_G)(1-Y)$ after the isometry.
+Expand $P=1-(1-P)$. Since $\xi(Y)=0$, the left side is at least $1-2\xi(A)$.
+\end{proof}
+
+For a cell $D$, use the lemma with $I$ the propagation neighborhood of $D$,
+$B$ a surrounding collar and $G$ all the auxiliaries. Item 2 gives $e=O(\eps^8)$.
+Writing $\xi$ for the first circuit's output, we have $\xi(A)=O(\eps^4)$ and $\xi(UP_DU^\dagger)=0$.
+Thus $\tau(P_D)=O(\eps^4)$, starting \eqref{induction} after increasing the
+initial error by a constant factor.
+
+\subsection{Squaring the error}
+\paragraph{Boundary estimate at the next scale.}
+Retain the cells meeting the propagation neighborhood of an observation of
+diameter at most $ALs$. There are boundedly many. For a change beyond its
+$\lambda Ls$ neighborhood, replace the data in the definition of $\tau$ by
+the changed doubled marginal. Each retained failure probability changes by
+$O(\eps^8)$ by item 2. The vacuum projections commute. By a union bound the
+retained input in either case is within $O(\eps^2)$ of the pure vacuum.
+Conjugating forward proves the next boundary estimate.
+
+\paragraph{Circuit estimate at the next scale.}
+Keep the same registers. Use the grid at scale $Ls$, with cores $X_j$
+and gate regions $W_j$. Every region $D$ of diameter $O(Ls)$ has
+$\tau(P_D)=O(\eps^4)$ by the cell bound. If $E$ is such a region outside
+$W_j$, then
+\begin{equation}\label{jointfail}
+                   \tau(P_{X_j}P_E)=O(\eps^8).
+\end{equation}
+Indeed after conjugation by $U$ the two tests are still well separated.
+The auxiliary marginal factors there by disjoint backward supports, and
+the data factor to error $O(\eps^8)$ by item 2.
+
+Order cores by color. Write $q_D^j$ for the projection that the first
+failure in $D$ occurs in core $j$. Explicitly, with $T_j$ the earlier cores'
+union,
+\[
+ q_D^j=R_{D\cap T_j}P_{D\cap X_j},\quad \sum_j q_D^j=P_D,\qquad
+ B_j=q_{W_j}^j\tau_{W_j}R_{W_j}-R_{W_j}\tau_{W_j}q_{W_j}^j.
+\]
+The skew matrix $B_j$ extracts the part of the vacuum column of $\tau_{W_j}$
+assigned to this core. Its norm is $O(\eps^2)$ by Cauchy--Schwarz.
+Append the correction $V=\prod_j e^{B_j}$ on the input side of $U$.
+The circuit $UV$ still satisfies the propagation bound at the new scale.
+
+For $\sigma'=V^\dagger\tau V$ we claim
+\begin{equation}\label{cancel}
+ \sigma'(P_D)=O(\eps^2),\qquad |\sigma'(Y)|=O(\eps^4)
+       \quad\text{for }Y=R_DYP_D,\quad\|Y\|\le1 ,
+\end{equation}
+on any such $D$. Only boundedly many gates enter the support, giving
+the first bound. Expand the second expectation to first order. The input
+on the enlarged support is $O(\eps^2)$ from vacuum, so in the linear terms
+use vacuum expectation $\omega_0$ at cost $O(\eps^4)$. Since $Y$ kills the vacuum,
+\[
+             \sigma'(Y)=\tau(Y)-\sum_j\omega_0(YB_j)+O(\eps^4).
+\]
+Each summand cancels $\tau(Yq_D^j)$ up to $O(\eps^4)$. To check this for a
+touching gate write $W=W_j$, $E=D\setminus W$, $H=W\setminus D$ and omit
+the superscript $j$. Compress $Y$ against the vacuum on $E$ to obtain $Z$.
+Then $\omega_0(YB_j)=\tau(R_W Z q_W)$. In this expectation insert $R_E$ on
+both sides and in $\tau(Yq_D)$ insert $R_H$ on both sides. These projections
+commute with the respective tests, so the errors are failure probabilities,
+$O(\eps^4)$. The resulting operators are $R_H Yq_{D\cup W}R_E$ and
+$R_H Yq_{D\cup W}$. Their expectations differ by at most
+$\sqrt{\tau(P_{X_j}P_E)}$ by Cauchy--Schwarz. This proves \eqref{cancel}.
+
+\paragraph{Update the auxiliaries.}
+Use \lem{purity} for a new cell, its propagation neighborhood under $UV$
+and an additional collar of width $s$. Pull its effect back to the input
+by $UV$, and call the result $A$. Write $f=\omega_0(A)$.
+Its support $D$ has diameter $O(Ls)$, and $\|R_D A P_D\|\le\sqrt f$.
+Since the data of $(UV)\sigma'(UV)^\dagger$ are exactly $\psi$,
+$\sigma'(A)=O(\eps^8)$. Drop the positive block $P_D A P_D$ and use
+\eqref{cancel} on the other blocks to get
+\[
+                \sigma'(A)
+                      \ge (1-O(\eps^2))f-O(\eps^4)\sqrt f .
+\]
+Thus $f=O(\eps^8)$. The new output has zero expectation on the conjugated
+cell failure projection, so \lem{purity} bounds the new failure probability
+after replacement by $2f$. This is the circuit line of \eqref{induction}
+at error $C\eps^2$.
+
+\begin{proof}[Conclusion of \prp{prep}]
+Take $C$ large enough for both estimates and iterate
+$\eps_{n+1}=C\eps_n^2$, starting with a fixed small $\eps_0$.
+Thus $\eps_n=C^{-1}(C\eps_0)^{2^n}$. The scale $s_n=L^n s_0$ grows
+with $L>2$, so if $s_0$ is sufficiently large every exponential remainder
+absorbed above is at most $\eps_n^{16}$. For $\lambda s_n\le r<\lambda s_{n+1}$ we have $4r\le As_n$
+by choosing $A\ge4\lambda L$. Thus $b_4(r)\le\eps_n$, giving
+exponent $\log 2/\log L$.
+
+In finite volume the unitary increments are $O(N\eps_n^2)$, so the circuits
+converge in norm to a unitary $W$. By the cell estimate the backwards state
+converges to vacuum. Thus $W\Omega$ has pure data marginal $\psi$ and factors
+as claimed. For conjugation in either direction a test of radius $l$ changes
+at step $n$ by at most $C(1+l)^2\eps_n^2$. Indeed only gates meeting the
+propagation neighborhood need be counted. Stop at the last scale whose
+propagation is at most $r$ and sum the tail. This also allows spectator
+registers.
+\end{proof}
+
+\section{Expanding local errors in the physical jumps}\label{sec:expand}
+For an amplitude $Y$, with arbitrary spectator indices, set
+\[
+     Y^\sharp=Y\otimes\varphi,\qquad X=W^\dagger Y^\sharp,\qquad
+     p_i=1-\proj{\Omega_i},\qquad Q_i=Wp_iW^\dagger .
+\]
+The projection $p_i$ detects a departure from the product of Bell pairs at $i$. We need to
+express $p_iX$ as a sum of errors $\row{J_u}Y$ with coefficients localized near $i$. A
+comparison of squared norms alone would discard the logarithmic weight in the entropy.
+
+\paragraph{Quantifying locality.}
+An operator centered at $i$ has moment $p$ bounded
+by $C$ if it is a sum of operators on $B_r(i)$ with $\sum_r(1+r)^p\|A_r\|\le C$. We call it
+rapidly localized if all fixed moments are uniformly bounded. Telescoping normalized partial
+traces converts any faster-than-power approximation into such a sum. Products, adjoints and
+conjugation in either direction by $W$ preserve rapid localization by \prp{prep}. Each target
+moment uses only finitely many input moments. In a commutator of operators at $i,j$ only radii
+with $r+s\ge\dist(i,j)$ contribute. Thus it has any fixed moment at $i$ with an additional
+factor $(1+\dist(i,j))^{-k}$ for any fixed $k$, by using higher input moments. All spatial
+operators act trivially on the memory and the extra purification labels. All estimates hold
+uniformly in these spectator dimensions.
+
+For an operator array $M_{ij}$, use only terms on balls about $i$ with $r\ge\dist(i,j)$ and put
+\begin{equation}\label{array}
+               \|M\|_p=\inf\sup_i\sum_{j,r}(1+r)^p\|M_{ij,r}\| .
+\end{equation}
+The infimum is over ball expansions. This norm is submultiplicative, since a product of
+successive terms fits in radius $r+s$ and $1+r+s\le(1+r)(1+s)$. For a last index also
+carrying a Pauli and $u$ in a bounded interval, sum the three Pauli labels and take the supremum
+in $u$ inside the sum.
+
+\begin{lemma}[Local expansion]\label{expansion}
+Given any fixed $p$ there is $b<\infty$ and an array bounded in \eqref{array} such that
+\begin{equation}\label{expand}
+       p_i X=\sum_{P}\int_{-b}^b M_{iP}(u) W^\dagger\row{J_u} W X\dd u ,
+\end{equation}
+where $P$ is centered at the array's input site and the rows act on the original data.
+\end{lemma}
+
+\begin{proof}
+We first obtain a local quadratic inequality, then use a resolvent to turn it into an identity.
+The positive contraction $L_i=\bra\varphi Q_i\ket\varphi$ on the data is rapidly localized and
+kills $\psi$. Put $B=B_m(i)$. For any $q$,
+\begin{equation}\label{patchenergy}
+                   L_i\le C_q m^{-q}\one+e^{C(1+m)^4}\sum_{P\ {\rm in}\ B} K_P .
+\end{equation}
+Indeed take $n$ a fixed multiple of $(1+m)^2$ in \lem{equilibrium}. Below its energy threshold a
+unit vector agrees in the inner quarter with an allowed changed canonical vector, which there
+agrees with $\psi$ to stretched exponential accuracy by \prp{prep}, \eqref{windoweq} and
+square-root continuity. Truncate $L_i$ to this quarter. Above the threshold the bound follows
+from $\|L_i\|\le1$.
+
+The operators $K_P$ involve a time average that does not appear in the physical jumps. To remove it put
+$H(t)=\int\gamma(u)\hs{\row{\tau_t(A_u)}Y}^2\dd u$ for a unit vector $Y$. By reflection and
+\eqref{planch}, $H(t)\le4$. Continue its finite frequency sum analytically. Completing the
+Gaussian squares in each pair shows
+\[
+ H(t+\ii y)=e^{2y^2}\int\gamma(u)
+ \ip{\row{\tau_t(A_{u+2y})}Y}{\row{\tau_t(A_{u-2y})}Y}\dd u .
+\]
+By Cauchy--Schwarz, $|H(t+\ii y)|\le e^{3y^2+1}H(t)$ since
+$\log\gamma$ is Lipschitz with constant one. Apply three lines to
+$e^{3z^2}H(z)$ between real parts $0$ and $2t$ to get
+$H(t)\le C e^{12t^2}\sqrt{H(0)}$. Split the time integral at a large
+multiple of $(1+m)^4$. Its tail absorbs the exponential in
+\eqref{patchenergy}. Inside, use $2ab\le a^2+b^2$ with an exponentially
+small first square. This yields
+\begin{equation}\label{formbound}
+ L_i\le a_m(1+t_m K_B^0),\qquad
+ K_B^0=\sum_{P\ {\rm in}\ B}\int\row{J_u}^\dagger\row{J_u}\dd u ,
+\end{equation}
+where $a_m$ decays faster than every inverse power and $\log t_m=O((1+m)^8)$.
+One may add $e^{-m}$ to the additive error before factoring it out.
+
+\paragraph{A resolvent with a product input.}
+Adjoin a fresh augmented register in its vacuum. Let
+\[
+ Z=W_{\rm fresh}^\dagger\swap_{\rm data,fresh\ data} W_{\rm fresh},
+ \qquad T=Z(\one\otimes p_i)Z.
+\]
+The involution $Z$ sends $Y\otimes\Omega$ to $\psi\otimes X$ and fixes $\psi\otimes\Omega$. Thus
+$T$ is a rapidly localized projection whose expectation in the fresh vacuum is $L_i$. Take $P_0$
+to be the fresh vacuum projection on $B_{2m}(i)$ and set
+\[
+ R_m=(1+t_m K_B^0)^{-1},\qquad E=T(R_m\otimes P_0).
+\]
+By \eqref{formbound}, $R_m L_i R_m\le a_m\one$. Compressing a truncation of $T$ on $B_{2m}(i)$
+by $P_0$ evaluates it exactly in the fresh vacuum. Hence $\|E\|^2\le a_m+O_q(m^{-q})$ for every
+$q$. In fact $E$ tends to zero in every fixed moment. The tails of $K_B^0$ beyond $B$ are
+exponentially small with a polynomial volume factor by \lem{speed}. A positive local approximant
+is obtained by adding the norm error times the identity. The resolvent identity multiplies its
+error by at most $t_m$. Beyond radius $(1+m)^9$ this is still exponentially small, and up to
+that radius we may approximate $E$ by zero. Combine with the tails of $T$.
+
+Use the exact identity
+\[
+ T(Y\otimes\Omega)=E\big((1+t_m K_B^0)Y\otimes\Omega\big).
+\]
+Apply $Z$ and compress against $\psi$ on the old data. The first term on the right becomes $E_i
+X$ with $E_i=\bra\psi Z E Z\ket\psi$ small in the required moments and $E_i\Omega=0$. Each
+integrand in the second term has the desired form, since $Z(\row{J_u}Y\otimes\Omega)=\psi\otimes
+W^\dagger\row{J_u}W X$. The left factor includes the adjoint row and $t_m$, which is now fixed.
+Truncate the integrals to $[-b,b]$, absorbing the tails into $E_i$. They kill the vacuum and are
+arbitrarily small in any prescribed moment by \lem{speed}. The retained coefficients have
+bounded moments uniformly on this interval.
+
+\paragraph{Removing the remainder.}
+If $A\Omega=0$ is localized at $i$, order the sites by distance from $i$ and let $P_{<j}$
+project onto success at all earlier sites. Then
+\[
+               A=\sum_j A P_{<j}p_j .
+\]
+The coefficients have array norm of order $p$ bounded by a constant times the $(p+2)$-moment of
+$A$. To see this, decompose $A$ into ball terms killing the vacuum individually. For a partial
+approximation on a ball subtract its value on the local vacuum times the vacuum bra there, at
+cost no greater than the tail. Equivalently telescope the maps $A_{\le r}\mapsto A_{\le
+r}(1-R_{B_r(i)})$ along the partial sums. A corrected term of radius $r$ contributes only to the
+$O((1+r)^2)$ sites within that radius, with $P_{<j}$ still supported there. For the stated
+moment bound one can telescope at dyadic radii, grouping the original terms accordingly.
+
+Apply this to $E_i$ and first choose $m$, then $b$, so the resulting array has norm less than
+$1/2$. Move it to the left and use its Neumann series in \eqref{array}. This proves
+\eqref{expand}.
+\end{proof}
+
+\paragraph{Consequences.}
+Write $f_i=\hs{p_iX}^2$ for the failure probability at $i$ and $\EE=\sum_i f_i$
+for their sum. We use just one averaging kernel,
+\[
+ w_{ij}=(1+\dist(i,j))^{-4},\qquad \bar f_i=\sum_j w_{ij} f_j .
+\]
+It has bounded row and column sums, and $\sum_k w_{ik}w_{kj}\le C w_{ij}$
+since one of the two distances is at least half of $\dist(i,j)$.
+In particular $\sum_i\bar f_i\le C\EE$ and
+$\sum_jw_{ij}\bar f_j\le C\bar f_i$.
+Cauchy--Schwarz in \eqref{expand} gives
+\begin{equation}\label{unweighted}
+           \EE\le C\sum_P\int\hs{\row{J_u}Y}^2\dd u\le C'e_\Lambda(Y).
+\end{equation}
+The second bound is \eqref{reproduce}. A rapidly localized operator $A$ at $i$ killing
+$\psi\otimes\varphi$ satisfies
+\begin{equation}\label{annihilate}
+ \hs{A Y^\sharp}\le C\sqrt{\bar f_i},\qquad
+ A Y^\sharp=\sum_P\int_{-b}^b M_{iP}(u)\row{J_u}Y^\sharp\dd u
+\end{equation}
+with possibly different coefficients of any prescribed finite moment. Indeed conjugate by $W$,
+expand at the first failure, and for the second assertion insert \eqref{expand} and conjugate
+back. The first assertion uses only the first-failure expansion and weighted Cauchy--Schwarz.
+For a data operator killing $\psi$ compress the coefficients against $\varphi$ to obtain an
+operator identity on all data amplitudes. Bounds scale linearly with a sufficiently high moment
+of $A$.
+
+If also $A^\dagger$ kills the reference, write $A=\sum_j L_j^\dagger Q_j$ by the same
+first-failure expansion. Both $L_j$ and $Q_j$ kill the reference. The moments of $L_j$ about $i$
+decrease faster than any power of $\dist(i,j)$, and $Q_j$ is rapidly localized at $j$. Thus
+\begin{equation}\label{quadratic}
+                      |\ip{Y^\sharp}{A Y^\sharp}|\le C \bar f_i.
+\end{equation}
+All these conclusions hold in product coordinates with $W=1$, no auxiliary vector, and $D=0$. In
+place of the jump expansion use the Pauli twirl
+$p_i=(2q_i^2)^{-1}\sum_P (L_P-R_P)^\dagger(L_P-R_P)$
+over the Pauli words of the augmented site of row dimension $q_i$, where $L_P,R_P$ are left and
+right multiplication. For additional tracial layers count failures separately, breaking ties by layer.
+Use the twirl on each tracial layer and the physical expansion with the others
+as spectators.
+
+\section{Comparing entropy in two coordinates}\label{sec:entropy}
+We prove \eqref{change}. A local rotation preserving the reference
+changes entropy at a rate controlled by the nearby failure probabilities.
+We estimate the entropy gradient first, then construct the rotation.
+
+\subsection{Local bounds for logarithms}\label{sec:log}
+Write $S=YY^\dagger>0$ and $T=Y^\dagger Y$, allowing $T$ to be singular.
+In physical coordinates $D$ acts only on the spins. In product coordinates
+use $D=0$. In either case put
+\[
+             \nabla F(Y)=(\log S+D)Y.
+\]
+For a path of unit amplitudes with fixed memory marginal,
+$\dot F=2\re\ip{\dot Y}{\nabla F(Y)}$. The scalar log partition function
+and the memory logarithm disappear on differentiation.
+
+At each site $j$ use three Hermitian filtered Paulis $C=\int_{-b_0}^{b_0} A_u\dd u/\int\phi$
+with $b_0$ large and fixed, or bare Paulis on tracial spins. Our goal is to replace $S,T$ in the
+logarithms by slightly larger matrices on which these operators act with bounded relative norm.
+The increase in trace must be proportional to the local failure probability. We collect the
+squared errors at $j$ in the positive matrix
+\[
+ \begin{split}
+ D_j(Y)={}&\sum_{C\ {\rm at}\ j}(\row C Y)(\row C Y)^\dagger\\
+ &+\sum_{P\ {\rm at}\ j}\int_{\R}\left[
+   (\row{J_u}Y)(\row{J_u}Y)^\dagger+
+   (\row{J'_u}Y)(\row{J'_u}Y)^\dagger\right]\dd u .
+ \end{split}
+\]
+On tracial layers use only the first line. The frequency derivative $J'_u$ exists off $-1/2$ and
+has the same exponential bounds as $J_u$ with possibly smaller exponents. Indeed differentiating
+the Gaussian time kernel adds a linear time factor, and the frequency shift in \lem{speed} adds
+only a bounded multiple of the undifferentiated filter. The bounded logarithmic derivative of
+$\sqrt\gamma$ and reflection give the claim on both legs. The derivative term will allow
+pointwise bounds on a continuous interval.
+
+\paragraph{One correction for all sites.}
+We want the logarithms at neighboring sites to be comparable. To arrange
+this, let the corrections at the sites enter one another's defining equations.
+For a family of matrices $G$ set
+\[
+ (\TT G)_i=\lambda\left(\sum_{C\ {\rm at}\ i} C G_i C^\dagger
+                                +\sum_j w_{ij}G_j\right).
+\]
+Choose $\lambda>0$ small, uniformly in the filter cutoff, and define
+\begin{equation}\label{levels}
+ \Sigma_i=S+G_i,\qquad
+       G_i=D_i(Y)+(\TT G)_i .
+\end{equation}
+Use the same rule on the copied spins with $Y^\dagger$ to obtain
+$\Sigma'_i=T+G'_i$. The fixed point is a positive geometric series.
+Indeed the filtered Paulis are uniformly bounded and $w$ is summable,
+so $\TT$ contracts the maximum trace norm. Moreover
+\[
+ \tr G_i+\tr G'_i\le C\bar f_i .
+\]
+To see this, \eqref{annihilate} gives the bound on the initial terms,
+using $\row C(Y^\dagger)=-(\row{\theta(C)^\dagger}Y)^\dagger$ on the
+copied spins. Then $\sum_jw_{ij}\bar f_j\le C\bar f_i$ lets us sum the
+series with the same bound for sufficiently small $\lambda$.
+
+Two simple consequences of positivity are
+\begin{equation}\label{compare}
+ \Sigma_j\le(\lambda w_{ij})^{-1}\Sigma_i,\qquad
+ C\Sigma_i C^\dagger\le C_0\Sigma_i
+       \quad(C\text{ a filtered Pauli at }i).
+\end{equation}
+The first uses $G_i\ge\lambda w_{ij}G_j$. For the second, square
+$CY=Y\theta(C)+\row C Y$ and use $G_i\ge D_i(Y)$ and
+$G_i\ge\lambda C G_i C^\dagger$. The constant $C_0$ may depend on the
+fixed cutoff. Both inequalities hold on the column side too.
+
+\paragraph{The logarithmic weights.}
+On amplitudes define
+\begin{equation}\label{logweights}
+ H_i=\log(L_{\Sigma_i}+R_{\Sigma'_i})+L_D,\qquad
+ N_i^2=1+\log(1+L_{\Sigma_i}^{-1}R_{\Sigma'_i}),\qquad N_i\ge1 .
+\end{equation}
+The first operator approximates the entropy gradient on a local error.
+The second has squared weight $1+\log(1+t/s)$ on a pair of corrected
+row and column eigenvalues $s,t$.
+By \eqref{compare} in both directions and operator monotonicity of the logarithm,
+\begin{equation}\label{displace}
+ \|H_i-H_j\|+\|N_i^2-N_j^2\|\le C\log(2+\dist(i,j)).
+\end{equation}
+Indeed the logarithm in $N_i^2$ is the difference of the logarithms of
+$L_{\Sigma_i}+R_{\Sigma'_i}$ and $L_{\Sigma_i}$.
+
+We need two bounds for an operator $A$ rapidly localized at $i$,
+\begin{align}
+ \|[N_i,A]\|+\|[H_i,A]\|&\le C,\label{logcomm}\\
+ \hs{A\nabla F(Y)-H_i A Y}&\le C\sqrt{\bar f_i}
+                         \qquad(A\psi=0).\label{first}
+\end{align}
+Constants scale linearly with a sufficiently high fixed moment of $A$.
+For joint operators in \eqref{first} append $\varphi$ to both amplitudes
+and require $A(\psi\otimes\varphi)=0$. The weights act trivially on this factor.
+
+\paragraph{Proof of \eqref{logcomm}.}
+For $B>0$, $U=U^\dagger$ and $UBU\le K^2B$, expanding
+$(K\one\pm\ii U)B(K\one\mp\ii U)$ gives $\pm\ii[B,U]\le2KB$.
+Apply the positive derivative of $\log$ at $B$ to obtain
+$\|[\log B,U]\|\le2K$. Thus \eqref{compare} bounds the commutators of
+both logarithms at $i$ with the filtered Paulis at $i$ on either leg.
+
+Let $M$ be the largest commutator norm of either logarithm with a bare
+Pauli at its own site, over this finite volume. By \eqref{compare} the
+commutator at distance $r$ is at most $M+C\log(2+r)$. Averaging over
+Paulis in a radius-$r$ ball therefore bounds the commutator with any
+contraction there by $C(1+M)(1+r)^3$. A filtered Pauli approaches the
+bare one in moment three by \lem{speed}. Choose the cutoff large enough
+that the replacement costs at most $(1+M)/2$. This bounds $M$ uniformly.
+Use the incident bound for $L_D$. For $N_i$ solve
+$N_i Z+Z N_i=[N_i^2,A]$ by integrating
+$e^{-tN_i}[N_i^2,A]e^{-tN_i}$ over $t\ge0$.
+
+\paragraph{Changing the logarithm on one row.}
+Let $H$ denote the uncorrected $H_i$, obtained by setting $G_i=G'_i=0$.
+For $Z=AY-YA'$,
+\begin{equation}\label{shift}
+ \hs{(H_i-H)Z}\le C(\|A\|+\|A'\|)\sqrt{\bar f_i}.
+\end{equation}
+Indeed let $W_t=(t+L_S+R_T)^{-1}Z$. Test its equation between a pair of top singular vectors
+$u,v$. With $r^2=\|Y^\dagger u\|^2+\|Yv\|^2$ this gives
+$(t+r^2)\|W_t\|\le(\|A\|+\|A'\|)r$. Thus $\|W_t\|\le(\|A\|+\|A'\|)/(2\sqrt t)$. The resolvent
+formula for the difference is
+\[
+ \int_0^\infty(t+L_{\Sigma_i}+R_{\Sigma'_i})^{-1}
+                         (G_i W_t+W_tG'_i)\dd t .
+\]
+In a row of eigenvalue $d$ of $\Sigma_i$, the first term uses $\int_0^\infty
+t^{-1/2}(t+d)^{-1}\dd t=\pi/\sqrt d$. Sum the squared row bounds using $\tr
+G_i\Sigma_i^{-1}G_i\le\tr G_i$. Repeat for columns with the inverse on the support of
+$\Sigma'_i$ (the zero columns of $G'_i$ contribute nothing).
+
+\paragraph{Proof of \eqref{first}.}
+For $A=\row C$ with $C$ a jump at $i$ in the interval of \eqref{expand},
+the error with the uncorrected $H$ is
+\[
+          -[\log S+D,C]Y-\log(1+L_S^{-1}R_T)\row C Y .
+\]
+This is precisely the second expression of \eqref{twospec} up to sign.
+Its hypothesis holds with $M=C_b\sqrt{\bar f_i}$ by \eqref{annihilate}.
+Indeed the Gaussian shift localizes $e^{(v+\ii t)\ad_D}C$ and its partner
+for bounded $v$ and frequency, with polynomial growth of each moment in $|t|$
+by real-time locality. Apply \eqref{shift} to restore $H_i$.
+The tracial case uses just frequency zero.
+
+For a general $A$ insert \eqref{annihilate} on both amplitudes.
+A term $MB$ with row $B$ at $j$ contributes
+\[
+       M(B\nabla F-H_jBY)+M(H_j-H_i)BY+[M,H_i]BY .
+\]
+Use the row estimate, \eqref{displace}, \eqref{logcomm} and
+$\bar f_j\le C\bar f_i/w_{ij}$. The polynomial losses are absorbed by
+choosing sufficiently many moments in \eqref{array}.
+
+\subsection{An entropy bound for rotations}
+For a rapidly localized skew operator $A$ at $i$ killing the reference,
+\begin{equation}\label{skew}
+                    |\re\ip{AY}{\nabla F(Y)}|\le C \bar f_i.
+\end{equation}
+Indeed write $A=\sum_j L_j^\dagger Q_j$ as before \eqref{quadratic}, suppressing the fixed
+auxiliary vector. Subtract the adjoint. In the real part the terms with $H_i$ cancel by
+self-adjointness. With $R(B)=B\nabla F-H_i BY$ this gives
+\[
+ 2\re\ip{AY}{\nabla F}=\sum_j\re\left(
+           \ip{Q_jY}{R(L_j)}-\ip{L_jY}{R(Q_j)}\right).
+\]
+Use \eqref{annihilate} and \eqref{first}, moving $H_i$ to $H_j$ for $Q_j$
+by \eqref{displace}. The moments of $L_j$ decay faster than any power of
+the distance.
+
+To prove \eqref{change}, denote the physical layer by $A$ and take two tracial layers $B,C$ each
+as large as the augmented system. Use the involution $Z$ of \app{sec:expand} with $B$ as the
+fresh register. Put $b_i=\ii(1-\swap_{B_i,C_i})$. The path
+\begin{equation}\label{rotatepath}
+ e^{t\sum_i Zb_iZ}(Y\otimes\Omega\otimes\Omega)
+     =Z e^{t\sum_i b_i}(\psi\otimes X\otimes\Omega),
+                   \qquad 0\le t\le\pi/2
+\end{equation}
+ends at $\psi\otimes\Omega\otimes X$. Each $Zb_iZ$ is rapidly localized, skew, and kills the
+reference. Before the outer $Z$ the total number of failures in expectation is exactly $\EE$,
+since $b_i$ commutes with $p_{i,B}+p_{i,C}$. After $Z$ it is at most $C\EE$, because each
+failure projection pulled back by $Z$ is localized and kills the reference. Apply the first
+bound of \eqref{annihilate} and sum.
+
+The memory marginal is fixed. Hence \eqref{skew} bounds the entropy
+derivative by $C\EE$, and all unchanged reference factors contribute zero
+at both endpoints. Integration proves \eqref{change}.
+
+For this path and the evolution below, one may mix the doubled state with a fraction $\delta$ of
+the reference vector state times tracial memory, storing the mixture in an extra column label.
+Both evolutions fix the added state, so the row is faithful throughout and failure counts scale
+by $1-\delta$. Entropy continuity at fixed volume and memory removes this regularization after
+integration.
+
+\section{Entropy decay with a memory}\label{sec:evolution}
+\subsection{Lifting the exact evolution}
+For one seed write $\mathsf J=\row{J_u}$ and define $Z_P$ on doubled spins by $Z_P(X\psi)=-(\LL_P
+X)\psi$. Thus
+\[
+ Z_P=L_{B_P^\dagger}+R_{B_P^\dagger}-\int L_{J_u^\dagger}R_{\theta(J_u)}\dd u,
+ \qquad \mathsf J(X\psi)=[J_u,X]\psi .
+\]
+Expanding $\LL_P(F)X+F\LL_P(X)-\LL_P(FX)=\int[J_u^\dagger,F][J_u,X]\dd u$ gives
+\begin{equation}\label{liftid}
+ [Z_P,L_F]+L_{\LL_P F}=\int L_{[J_u^\dagger,F]}\mathsf J\dd u,\qquad
+ Z_P+Z_P^\dagger=\int \mathsf J^\dagger \mathsf J\dd u .
+\end{equation}
+For the second identity take the stationary expectation of the product rule with $F$ replaced by
+$F^\dagger$. Both $Z_P$ and its adjoint kill $\psi$. The lifted state equation is
+\begin{equation}\label{lift}
+ \dot\mu=\sum_P\left(\int \mathsf J\mu \mathsf J^\dagger\dd u-Z_P^\dagger\mu-\mu Z_P\right).
+\end{equation}
+It is a Lindblad evolution fixing the vector state of $\psi$. By \eqref{liftid} and
+$[\mathsf J^\dagger,L_F]=L_{[J_u^\dagger,F]}$, its adjoint sends $L_F$ to $L_{\LL F}$, so its row marginal
+evolves exactly by the prescribed sampler. All identities allow a passive memory.
+
+Start at the amplitude $Y_0=\sqrt{S_0}$, tracing out the memory copy only. At each time take any
+amplitude $Y$ of $\mu$ with extra column labels. Thus $S=YY^\dagger$ is the physical row
+including the memory. Typically $Y_t$ differs from the square root of its row state. In the
+product coordinates $X$ the jumps and drifts are $W^\dagger \mathsf J W$ and $W^\dagger Z_P^\dagger W$.
+In either description they are rapidly localized operators killing the reference, the jump
+moments bounded by $C e^{-c|u|}$. For the count of failures differentiate the expectation of
+$L_i=\bra\varphi Q_i\ket\varphi$ from \app{sec:expand}. The result is the expectation of
+\[
+            \sum_P\left(\int \mathsf J^\dagger[L_i,\mathsf J]\dd u+[Z_P^\dagger,L_i]\right).
+\]
+It is Hermitian, kills $\psi$ and is rapidly localized at $i$ by the commutator estimate of
+\app{sec:expand}. Equation~\eqref{quadratic} and summation give $\dot\EE\le C\EE$.
+
+\subsection{One identity for both entropy rates}
+In either coordinate system write $Y$ for the current amplitude and
+$B,A$ for the jump and drift of a seed at $i$. Its contribution to the
+negative entropy derivative is
+\[
+        2\re\ip{AY}{\nabla F}-\int\ip{BY}{(\log S+D)BY}\dd u .
+\]
+Indeed the gain adds $(BY)(BY)^\dagger$ to the row derivative and the
+left loss subtracts $(AY)Y^\dagger$. This calculation only differentiates
+the state, not a choice of purifying amplitudes.
+
+The skew part of $A$ contributes $O(\bar f_i)$ by \eqref{skew}.
+Use $A+A^\dagger=\int B^\dagger B\dd u$ for the symmetric part and
+replace $B\nabla F$ by $H_i BY$ by \eqref{first}. Paired with $BY$ the
+error integrates to $O(\bar f_i)$ by \eqref{annihilate} and exponential
+frequency decay. By \eqref{logweights} the terms in $D$ cancel. Summing,
+\begin{equation}\label{rates}
+ -\dot F=\sum_{i,P\ {\rm at}\ i}\int\left(
+     \hs{N_i BY}^2+\tr (BY)(BY)^\dagger(\log\Sigma_i-\log S)
+                       \right)\dd u+O(\EE).
+\end{equation}
+The ordinary squared norms in the expansion have been absorbed by
+\eqref{annihilate}. Both displayed terms are nonnegative.
+
+\paragraph{Using the local expansion with a weight.}
+In either system, suppose $Z_i$ is a linear combination of the jumps
+$BY$ on $[-b,b]$ with coefficients as in \eqref{array}. Then
+\begin{equation}\label{weighted}
+       \sum_i\hs{N_i Z_i}^2
+       \le C\sum_{j,P\ {\rm at}\ j}\int_{-b}^b\hs{N_j BY}^2\dd u .
+\end{equation}
+Indeed commute $N_i$ through each coefficient and use \eqref{displace}
+to change the weight to $N_j$. For a coefficient $M$ of radius $r$ this
+gives $\hs{N_i M BY}\le C(1+r)^k\|M\|\hs{N_j BY}$ for some fixed $k$,
+since $N_j\ge1$. Use $k+4$ moments in \eqref{array}, then Cauchy--Schwarz
+in $u$ and the bounded row and column sums of $w$. The power $k$ comes
+from the commutator bound, independently of the choice of $b$.
+
+\subsection{Resetting one product site}
+For positive definite $D_1,S$ define the quadratic form
+\begin{equation}\label{metric}
+ \begin{split}
+ q_{D_1,S}(A)&=\int_0^1\ip A{((1-t)L_{D_1}+t R_S)^{-1}A}\dd t\\
+ &=\int_0^\infty \tr A^\dagger(D_1+t)^{-1} A(S+t)^{-1}\dd t .
+ \end{split}
+\end{equation}
+Both integrals give $(\log d-\log s)/(d-s)$ at a pair of eigenvalues, with diagonal value $1/d$.
+Write $q_{D_1}=q_{D_1,D_1}$. The first formula gives monotonic decrease in either denominator,
+the second gives $q_{D_1}(A)=\ip A{\dd\log_{D_1}(A)}$. For $D_1\ge\Sigma_i$, singular value
+decomposition gives
+\begin{equation}\label{metricupper}
+ q_{D_1}(ZY^\dagger)\le q_{\Sigma_i,S}(ZY^\dagger)
+ =\ip Z{\kappa(L_{\Sigma_i}^{-1}R_T)Z}
+ \le \hs{N_i Z}^2 .
+\end{equation}
+Here $T=Y^\dagger Y$ and $\kappa(t)=t\log t/(t-1)$ with continuous limits. We used
+$0\le\kappa(t)-\log(1+t)\le1$ (check $t\le1$ and invert $t$) and $T\le\Sigma'_i$ inside the
+logarithm.
+
+For $D_*(P\Vert L)=\tr P(\log P-\log L)-\tr P+\tr L$ the upper tangent
+to the logarithm gives
+\[
+ D_*(P\Vert L)\le q_L(P-L),\qquad q_L(R)\le\tr R\quad(0\le R\le L),
+\]
+using positivity of $\dd\log_L$ and $\dd\log_L(L)=1$.
+
+Return to $X$ in product coordinates and let $S=XX^\dagger$.
+For each Pauli word $U$ at $i$, take the amplitude $UXU^\dagger=X+Z_U$.
+The average of the row states $S_U=USU^\dagger$ is the state $E_i S$
+with site $i$ reset to tracial. Set $L=\Sigma_i+\sum_U Z_U Z_U^\dagger$.
+Dropping the divergence of the mean,
+\[
+ H(E_i S)-H(S)\le\operatorname*{avg}_U D_*(S_U\Vert L)
+             \le C\left(\bar f_i+\sum_U\hs{N_i Z_U}^2\right).
+\]
+For the second bound expand $S_U-L$ as
+$Z_U X^\dagger+XZ_U^\dagger$ minus the positive matrix
+$G_i+\sum_{V\ne U}Z_VZ_V^\dagger\le L$. Use \eqref{metricupper}
+and the preceding two inequalities.
+
+The gain $H(E_iS)-H(S)=\rel S{E_iS}$ decreases under other resets by
+data processing and commutation. Thus the sum of the gains dominates $F_0$
+by telescoping. Since $Z_U=(L_U R_{U^\dagger}-1)p_i X$, \eqref{expand}
+gives precisely the expansion in \eqref{weighted} for the transformed jumps.
+Summing and using \eqref{rates} gives $F_0\le C(-\dot F_0+C'\EE)$,
+proving \eqref{drop}.
+
+\subsection{Controlling the loss by the initial slope}\label{sec:transport}
+Return to physical coordinates. The correction $\Sigma_i-S$ already
+used for the logarithm also regularizes the metric. Its trace and its
+derivative relative to the physical evolution are both controlled by
+$\bar f_i$.
+
+For doubled operators $B,C$ set $S_{B,C}=(BY)(CY)^\dagger$ and $S_B=S_{B,1}$. These depend only
+on $\mu$, since $S_{B,C}$ is the row marginal of $B\mu C^\dagger$. Recall that ${\mathsf J}=\row{J_u}$ acts on amplitudes. For the interval in \eqref{expand}
+take
+\begin{equation}\label{transportdefs}
+ \QQ=\sum_{i,P\ {\rm at}\ i}\int_{-b}^b q_{\Sigma_i,S}(S_{\mathsf J})\dd u .
+\end{equation}
+By \eqref{metricupper} and \eqref{rates},
+\begin{equation}\label{start}
+                \QQ\le I(S)+C\EE,\qquad \QQ_0\le C I(S_0).
+\end{equation}
+Conversely $\QQ$ controls the weighted squares in \eqref{rates}.
+For $Z={\mathsf J}Y$ in the compact interval, \eqref{shift} gives
+\[
+ \hs{N_i Z}^2\le
+ \ip Z{[\log(L_S+R_T)-\log L_{\Sigma_i}]Z}+C_b\bar f_i
+ \le q_{\Sigma_i,S}(ZY^\dagger)+C_b\bar f_i .
+\]
+In the last step increase $S$ to $\Sigma_i$ inside the first logarithm
+and use $\log(1+t)\le\kappa(t)$ in \eqref{metricupper}.
+Now \eqref{annihilate} and \eqref{weighted} give
+\begin{equation}\label{allweighted}
+           \sum_i\hs{N_i B_iY}^2\le C(\QQ+\EE)
+\end{equation}
+for any uniformly rapidly localized $B_i$ killing $\psi$. The bound is
+quadratic in their moments, so it applies also after integrating over the
+full jumps with their exponential tails.
+
+\paragraph{Differentiating the corrected quantity.}
+We first record a short estimate for the metric. If $A=W_1Y^\dagger$, $W_1W_1^\dagger\le C D_1$
+and $S=YY^\dagger$, then along
+\[
+ \dot S=\LL_* S,\qquad
+ \dot D_1=\LL_*D_1+F,\qquad
+ \dot A=\LL_*A+Z+E
+\]
+we have
+\begin{equation}\label{derivative}
+ \frac{\mathrm d}{\mathrm d t}q_{D_1,S}(A)
+ \le q_{D_1,S}(A)+q_{D_1,S}(Z)+C'(\|E\|_1+\|F\|_1).
+\end{equation}
+The common flow contracts the metric. Indeed the first integrand of \eqref{metric} is the
+supremum over $f$ of
+$2\re\ip A f-(1-t)\tr D_1ff^\dagger-t\tr Sf^\dagger f$.
+Pull back $f$ by the unital adjoint and use Schwarz. For $Z$ use Cauchy--Schwarz in the metric.
+For $E,F$ differentiate the second integral of \eqref{metric}. Write $U_t=(D_1+t)^{-1}W_1$,
+$V_t=(S+t)^{-1}Y$. The test against $E$ is twice $\int_0^\infty U_tV_t^\dagger\dd t$, bounded in
+norm by $2\sqrt C$ since $\int U_tU_t^\dagger\le C\one$ and $\int V_tV_t^\dagger=\one$. The
+positive test against $-F$ is bounded by $\int U_t U_t^\dagger$ since
+$Y^\dagger(S+t)^{-1}Y\le\one$. This proves \eqref{derivative}.
+
+Write $\partial=\partial_t-\LL_*$ and $\PP_B=-\sum_P[B,Z_P^\dagger]$. Commute the two operators
+through \eqref{lift}. The induced row evolution on $B\mu C^\dagger$ gives
+\[
+ \partial S_{B,C}=S_{\PP_B,C}+S_{B,\PP_C}
+       +\sum_P\int\big(S_{[B,{\mathsf J}],C{\mathsf J}}+S_{{\mathsf J}B,[C,{\mathsf J}]}\big)\dd u .
+\]
+If $B$ is rapidly localized at $i$ and kills $\psi$, then
+\begin{equation}\label{moving}
+ \tn{\partial S_{B,B}}\le C \bar f_i,\qquad
+            \tn{\partial S_B-S_{\PP_B}}\le C \bar f_i.
+\end{equation}
+Indeed for a jump at $j$, $\hs{[B,{\mathsf J}]Y}\le C_k e^{-c|u|}(1+\dist(i,j))^{-k}\sqrt{\bar f_i}$ for any fixed
+$k$ by locality and \eqref{annihilate}. The norms of $C{\mathsf J}Y,{\mathsf J}BY$ for $C=B$ or $\one$ are at most
+$Ce^{-c|u|}(\sqrt{\bar f_i}+\sqrt{\bar f_j})$. Apply trace H\"older and sum. The first bound is
+quadratic in the moments of $B$. This lets us integrate over the jumps and their derivatives in
+$D_j(Y)$, giving $\tn{\partial D_j(Y)}\le C\bar f_j$.
+
+Differentiate \eqref{levels} using $\partial S=0$,
+\begin{equation}\label{transportlevel}
+       ((1-\TT)\partial\Sigma)_i
+           =\partial D_i(Y)+([\TT,\LL_*]G)_i,
+      \qquad \tn{\partial\Sigma_i}\le C\bar f_i .
+\end{equation}
+Here $\LL_*$ acts componentwise. The averaging part of $\TT$ commutes
+with it exactly. For the other part expand $\LL_*$ and the map
+$A\mapsto CAC^\dagger$ at $i$ into successive ball differences by
+\lem{speed}. Disjoint terms commute. At radii $r,s$ only $O((1+r+s)^2)$
+seed centers contribute, with exponentially decreasing norms even with
+the memory. Thus the commutator term is $O(\tn{G_i})$ in trace norm.
+The same geometric series as in \eqref{levels} gives the stated bound.
+
+To apply \eqref{derivative} we need $S_{{\mathsf J},{\mathsf J}}\le C_b\Sigma_i$ at each frequency in $[-b,b]$ for
+seeds at $i$. For $f(u)=({\mathsf J}Y)^\dagger v$,
+\[
+ \sup_{[-b,b]}\|f\|^2\le b^{-1}\int_{-b}^b\|f\|^2\dd u
+                       +4b\int_{-b}^b\|f'\|^2\dd u
+\]
+by averaging $f(u)=f(v_0)+\int_{v_0}^u f'$ over $v_0$. The right side is bounded by $C_b\ip
+v{D_i(Y)v}$. This is the purpose of the derivative term.
+
+Apply \eqref{derivative} directly to $q_{\Sigma_i,S}(S_{\mathsf J})$.
+The denominator error is $\partial\Sigma_i$ and the drift term is
+$S_{\PP_{\mathsf J}}$. The
+error $E$ is controlled by \eqref{moving}. By \eqref{metricupper} the extra metric
+$q_{\Sigma_i,S}(S_{\PP_{\mathsf J}})$ is at most $\hs{N_i\PP_{\mathsf J}Y}^2$. The drift commutator $\PP_{\mathsf J}$ kills
+$\psi$ and is uniformly localized on the interval, so \eqref{allweighted} bounds the sum of
+these integrals by $C(\QQ+\EE)$. This proves
+\begin{equation}\label{qgrowth}
+                            \dot\QQ\le C(\QQ+\EE).
+\end{equation}
+
+\paragraph{The remaining logarithmic term.}
+The other term in \eqref{rates} has a useful sign. Let $\JJ_P(S,\Sigma_i)$ be minus the
+derivative of $D_*(S\Vert\Sigma_i)$ under the common action of seed $P$, and $\JJ_{\rm
+tot}=\sum_P\JJ_P$. These quantities are nonnegative by data processing. The same holds for the
+drift alone, a trace-nonincreasing congruence. Indeed append a scalar failure output to make the
+map trace preserving and drop the nonnegative scalar divergence.
+
+For a seed at $i$ let $O(S)=\int J_u S J_u^\dagger\dd u$ be its gain and $E=\int S_{{\mathsf J},{\mathsf J}}\dd u\le
+G_i$. The derivatives of $D_*(S\Vert\Sigma_i)$ in the first and second entries are $-A$ and
+$K_0$, respectively, where
+\[
+       A=\log\Sigma_i-\log S\ge0,\qquad
+       K_0=1-\dd\log_{\Sigma_i}(S),\qquad 0\le K_0\le1 .
+\]
+They satisfy $\tr\Sigma_i K_0=\tr G_i$ and $\tr SA\le\tr G_i$. Keeping the gain gives
+$\JJ_P(S,\Sigma_i)\ge \tr O(S)A-\tr O(\Sigma_i)K_0$.
+Reflection and \eqref{planch} give $\int\theta(J_u)\theta(J_u)^\dagger\dd u=\int J_u^\dagger
+J_u\dd u\le1$. Thus $E\le2O(S)+2S$ and $O(S)\le2E+2S$. Since $E\le G_i$ and $\tr O(G_i)\le\tr
+G_i$,
+\[
+ \tr O(\Sigma_i)K_0\le5\tr G_i,\qquad
+ \tr E A\le2\JJ_P(S,\Sigma_i)+12\tr G_i .
+\]
+Sum over the three seeds at $i$ and include the other nonnegative contributions to $\JJ_{\rm
+tot}$. By \eqref{rates}, \eqref{allweighted} and \eqref{transportlevel}, for $\mathcal A=\sum_i
+D_*(S\Vert\Sigma_i)$ we have
+\begin{align*}
+             -\dot F_D&\le2\sum_i\JJ_{\rm tot}(S,\Sigma_i)+C(\QQ+\EE),\\
+       \dot{\mathcal A}&\le-\sum_i\JJ_{\rm tot}(S,\Sigma_i)+C\EE .
+\end{align*}
+In the second line the extra derivative $\partial\Sigma_i$ pairs with a positive contraction.
+Add twice the second line to the first and integrate.
+By \eqref{drop} and \eqref{qgrowth}, $\QQ_t+\EE_t\le C I(S_0)$ up to time one.
+Since $0\le\mathcal A_0\le\sum_i\tr G_i(0)\le C\EE_0$, this gives
+\eqref{loss}.
+
+\section{An annular rotation estimate}\label{sec:ward}
+We prove \lem{annular} by the fourth-variation method of \cite{on,mixed}.
+Fix $\nu=\rho_{D+V}$ with $V$ arbitrary outside $B_{6r}(o)$.
+We use only rotation invariance of the individual
+bonds inside this ball.
+
+\subsection{Turning the boundary bias into a positive functional}
+Put $P=m(r)\one\pm Z_o$. On the annulus $3r<\dist(o,x)<6r$,
+the functional $A\mapsto\nu(PA)$ is positive up to an exponentially
+small error. Indeed \eqref{cond} applied to any effect $A$ in the annulus
+gives $|\nu(Z_o A)|\le m(r)\nu(A)+Ce^{-cr}$.
+Discarding the negative part costs at most $Ce^{-cr}$ in trace norm.
+The resulting positive functional $\mu$ satisfies
+\begin{equation}\label{mass}
+                \mu(1)\le 2m(r)+Ce^{-cr},
+\end{equation}
+by monotonicity of $m$. We write $\simeq$ for equality up to $Ce^{-cr}$
+and allow $c$ to decrease when summing polynomially many terms.
+
+Orient the bonds and twist them by real skew three-by-three matrices $B_e$.
+Only bonds in the annulus will be varied. Define
+\[
+ K(B)=\tfrac{\beta}{4}\sum_{e=(x,y)}s_xs_y a_{xy}\,
+              \pauli_x^t e^{B_e}\pauli_y-V,\qquad
+ W_P(B)=\frac{\tr P e^{K(B)}}{\tr e^{K(0)}} .
+\]
+All derivatives are taken at zero and extended by complex multilinearity.
+Write $(df)_{xy}=f_y-f_x$. Choose axial generators $L_1,L_2,L_3$ with
+$[L_1,L_2]=L_3$, normalized so $e^{tL_j}$ rotates by $t$, with the third
+axis perpendicular to the $Z$ direction. Set $n=3r$ and choose a Lipschitz radial
+profile $h_x=h(\dist(o,x)/n)$ equal to one on the inner ball and zero
+beyond the annulus, with its transition strictly inside the annulus.
+A site rotation by $t h_x$ fixes $V$ and gives, for
+$\mathcal R(u,v)=-D^2W_P(0)[uL_3,vL_3]$,
+\begin{equation}\label{curv}
+       \mathcal R(dh,dh)=\pm\nu(Z_o),\qquad \mathcal R(u,df)=0
+\end{equation}
+whenever $f$ is supported in the annulus. The second identity holds
+because rotations about the same axis add on each bond. It suffices
+to show $\mathcal R(dh,dh)\le C\mu(1)/\log n+Ce^{-cn}$ for each sign.
+
+\subsection{The geometry of the rotations}
+Use the dyadic lengths $\sqrt n\le t\le n$, in number $L\asymp\log n$.
+Take a Lipschitz cutoff $\chi_x=\chi(\dist(o,x)/n)$ supported strictly
+inside the annulus and equal to one in a neighborhood of the transition of $h$.
+Normalize the translates
+of a tent on the full lattice,
+\[
+ q_{t,z}(x)=\frac{(1-\dist(x,z)/t)_+}
+           {\big(\sum_{v\in\Z^2}(1-\dist(x,v)/t)_+^2\big)^{1/2}},
+ \qquad f_{t,z}(x)=\sqrt{t/n}\,\chi_x q_{t,z}(x)e^{\ii n h_x/t}.
+\]
+Only finitely many centers contribute. Index these functions by $i=(t,z)$ and let $u_i=df_i$,
+$M=\sum_i u_i u_i^\dagger$. For $S(f,g)_{xy}=(f_xg_y-g_xf_y)/2$, we need
+\begin{align}
+  \sum_i S(f_i,\bar f_i)&=-\ii L\tilde h,\qquad
+       \|\tilde h-dh\|_1\le C/L,\quad \|dh\|_2\le C,\label{profiles}\\
+  \hs M^2+\sum_{i,j}\|v_{ij}\|_2^2&\le CL,\label{waves}
+\end{align}
+where the edge form $v_{ij}$ equals $S(f_i,f_j)$ modulo the gradient of a function supported in the annulus. Here
+vector norms are on edges. The two sums explain the logarithmic gain. The first identity adds
+the signal $L$ times before squaring, whereas the quadratic error in \eqref{waves} is only of
+order $L$.
+
+Indeed the unit vector $q_t(x)=(q_{t,z}(x))_z$ varies by $O(1/t)$ across a bond since the
+denominator is of order $t$ and $O(t^2)$ tents meet the endpoints. Its scalar product at nearby
+sites is $1-O(t^{-2})$. Summing $S$ over the centers thus gives on a bond
+\[
+ -\ii(t/n)\chi_x\chi_y\ip{q_t(x)}{q_t(y)}\sin(n(h_y-h_x)/t)
+              =-\ii(dh)_{xy}+O(1/(nt^2)).
+\]
+When $h$ varies both cutoffs are one. Summing the errors over $O(n^2)$
+bonds and over lengths costs $O(\sum_t n/t^2)=O(1)$ before division
+by $L$. This proves \eqref{profiles}.
+On any edge the sum over centers of $|u_i(e)|^2$ at scale $t$ is $O(1/(nt))$. Thus the scale-$t$
+part of $M$ is entrywise $O(1/(nt))$ and vanishes for edges farther apart than $2t+2R$. Its
+Hilbert--Schmidt inner product in absolute value with the scale-$s$ part for $s\le t$ is at most
+$Cn^2s^2/(n^2st)=Cs/t$. For $i$ at $s$ and $j$ at $t$ take $v_{ij}=S(f_i,f_j)+d(f_i f_j)/2$,
+equal on each edge to the endpoint average of $f_i$ times $df_j$. For the reverse order use the
+other sign. The sum of $|f_i(x)|^2$ over centers at $s$ is at most $s/n$, giving the same $Cs/t$
+bound after summing edges. Geometric summation proves \eqref{waves}. Restriction of the profiles
+to an open sample preserves these bounds.
+
+\subsection{The fourth derivative and its sign}
+Take the ordered list of directions
+\[
+           1=u_i L_1,\quad 2=\bar u_i L_2,\quad
+           3=\bar u_j L_1,\quad 4=u_j L_2 .
+\]
+Differentiating a scalar function keeps the quantum insertions in their original order. We claim
+\begin{equation}\label{gauge}
+ L^2\mathcal R(\tilde h,\tilde h)
+    =\sum_{i,j}\mathcal R(v_{ij},\bar v_{ij})
+        -\sum_{i,j}D^4W_P(0)[1,2,3,4].
+\end{equation}
+For a skew matrix field $F$ supported in the annulus, conjugate by the corresponding site
+rotations. This gives $W_P(dF)=W_P(B)$ with
+\[
+                  B_{xy}=\log(e^{F_x}e^{F_y-F_x}e^{-F_y}).
+\]
+Its linear term vanishes and its quadratic term is $[F_x,F_y]/2$. The mixed derivative on
+$fL_1,gL_2$ is $S(f,g)L_3$. Its mixed fourth derivative with two directions of each axis is
+fixed by conjugation by both axial half turns, hence vanishes in the skew algebra. The chain
+rule leaves just the three Hessian pairings. The $(13)(24)$ pairing vanishes. The $(12)(34)$
+pairing sums to $-L^2\mathcal R(\tilde h,\tilde h)$, while $(14)(23)$ has the opposite sign
+since $[L_2,L_1]=-L_3$. Use \eqref{curv} to replace $S$ by $v$. This proves \eqref{gauge}.
+
+\paragraph{Local differentiation.}
+For any direction $j$, the derivative of $e^K$ is $X_j\circ e^K$, where $\circ$ denotes the
+Jordan product $(AB+BA)/2$ and
+\[
+     X_j=\int k(t)e^{\ii tK}(\partial_jK)e^{-\ii tK}\dd t,\qquad
+     \widehat k(w)=\frac{2\tanh(w/2)}{w}
+                     =\int_0^1\sech^2(sw/2)\dd s .
+\]
+The divided difference of the exponential proves the identity in an eigenbasis. The last
+integral expresses $k$ as a probability density with exponential tail, by the Fourier transform
+of $\sech$. This is the real-time form of quantum belief propagation \cite{capel}.
+
+We need locality after differentiation, uniformly in the exterior $V$.
+All differentiated bonds have a margin of order $n$ to both edges of the
+annulus. In the following bounds use radii $l$ up to a small fixed multiple
+of $n$. A coefficient of $X_j$ or its first three derivatives on specified edges $e_1,\ldots,e_p$ has norm
+at most $Ce^{-c\diam(\cup e_i)}$ and admits an approximation on their
+$l$-neighborhood of error $Ce^{-cl}$. Indeed differentiating the real-time
+evolution produces at most three nested commutators of translates of
+local derivatives of $K$. Higher bond derivatives require coincident
+labels. Time integration costs at most $C(1+|t|)^3$. Up to a small
+multiple of $l$ truncate each translate using the open-ball comparison
+of \app{sec:ckgproof}, which is uniform in $V$. The kernel tail covers
+longer times. For the diameter bound split the at most four labels into
+two groups separated by a fixed fraction of the diameter, up to $O(R)$,
+by cutting a longest edge of a minimum spanning tree. Truncate at a
+sufficiently small fraction of that diameter. The groups commute and the
+nested commutator vanishes. This works because the diameter is $O(n)$.
+The same argument applies to commutators of such coefficients.
+
+Replace each coefficient by its normalized partial trace onto the annulus,
+extended by identity. Exponentially small errors remain exponentially
+small after all the polynomially many products and sums below. The
+truncated factors commute with $P$ and obey the same diameter bounds.
+Their products can therefore be tested by $\mu$ up to $\simeq$.
+
+For directions $1,2$ write $B_{12}=X_1\circ X_2+\partial_1X_2$. Twice differentiating gives
+$D^2W_P[1,2]\simeq\mu(B_{12})$. In particular the two-edge estimate by summation gives
+$\|\partial_u X_v\|\le C\|u\|_2\|v\|_2$. Hence
+\begin{equation}\label{wardgrad}
+ \mathcal R(v,\bar v)\le C\mu(1)\|v\|_2^2+\text{error},\qquad
+ \mu(X_u^\dagger X_u+X_u X_u^\dagger)\le C\mu(1)+\text{error}
+\end{equation}
+for the second bound whenever $u$ is a unit gradient with potential supported in the annulus, on any
+one axis. The first bound drops a nonpositive square. The second uses exact invariance for the
+real and imaginary gradients separately. These errors are of the size specified by $\simeq$,
+uniformly for unit directions.
+
+\paragraph{A square and its remainder.}
+Keep the first two directions paired and differentiate twice more. The product rule gives
+\begin{align}
+ D^4 W_P[1,2,3,4]\simeq \mu\big(&B_{34}\circ B_{12}
+      +\partial_3\partial_4 B_{12}
+      +X_3\circ\partial_4 B_{12}+X_4\circ\partial_3 B_{12}\notag\\
+      &+\tfrac14[X_4,[B_{12},X_3]]\big).\label{fourth}
+\end{align}
+Indeed the two Jordan multiplications yield $X_3\circ(X_4\circ B_{12})$. Subtracting $(X_3\circ
+X_4)\circ B_{12}$ gives the displayed double commutator. One can differentiate before truncating
+by transferring the Jordan products through the trace onto $P$. After truncation $P$ commutes
+with every factor, which gives exactly \eqref{fourth}. The first term summed over $i,j$ is
+nonnegative since it is $\mu(B^\dagger\circ B)$ for $B=\sum_i B_{12}$.
+
+We bound the sum of all other terms by $C\mu(1)\hs M^2$ up to the same error. Group labels whose joint coefficient has the exponential
+diameter bound just proved. Expanding the
+derivatives and the commutators by the product rule leaves only the following cases. The pairs
+of labels are $(1,2)$ and $(3,4)$, and a crossed pair takes one label from each. Each original
+pair contracts, on summing the centers and scales, to $M$ or $\bar M$. Put
+$b_e=\|M_{e,\cdot}\|_2$.
+\begin{itemize}
+\item A crossed pair and two free currents. Move the pair between the currents, keeping any
+three-label commutator. Fix its two edges $e,f$. The free currents then have directions given by
+rows of $M$ or their conjugates, hence gradients of potentials supported in the annulus. Normalize the nonzero
+rows and apply Cauchy--Schwarz in $\mu$ and \eqref{wardgrad}. The bound is $C\mu(1)b_e b_f
+e^{-c\dist(e,f)}$ up to error.
+\item Three labels in one group $e,f,g$ and one free current. Two labels, say $e,f$, belong to one
+original pair. The same argument with one current gives $C\mu(1)e^{-c\diam(e\cup f\cup
+g)}|M_{ef}| b_g$.
+\item Two crossed pairs or one group of four labels. Bound by norms. Up to permutation the weight
+multiplying $C\mu(1)|M_{ef}M_{gh}|$ is $e^{-c(\dist(e,g)+\dist(f,h))}$ or $e^{-c\diam(e\cup
+f\cup g\cup h)}$.
+\end{itemize}
+These exhaust the list because differentiating a current attaches the new edge to that current,
+and each commutator joins the labels of its factors. In particular a single differentiated pair
+with two free currents must be crossed. Every displayed kernel has bounded row and column sums
+between the indicated groups, by finite range and lattice counting. Cauchy--Schwarz proves the
+asserted $C\mu(1)\hs M^2$ bound.
+
+By \eqref{gauge}, \eqref{waves} and \eqref{wardgrad}, $\mathcal R(\tilde h,\tilde h)\le
+C\mu(1)/L$ up to error. It remains to return to $dh$. If $\mathcal R(dh,dh)\le0$ the desired
+upper bound already holds. Otherwise the second derivative formula and $\|dh\|_2\le C$ give
+$\mu(X_{dh}^2)\le C\mu(1)$ up to error. By \eqref{profiles} the difference of the two currents has norm $O(1/L)$.
+Cauchy--Schwarz in $\mu$ and the two-edge estimate change the upper bound
+by at most $C\mu(1)/L$ up to error. Use \eqref{mass} and the two signs in \eqref{curv}, then take the supremum
+over exterior changes. This proves \eqref{influence}.
+
+\section{Three consequences of the exchange signs}\label{sec:signs}
+\subsection{A two-variable inequality}
+Write $R_0=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$,
+$a(x)=\im(\bar x_1x_2)$, $H_s=\{x:s a(x)>0\}$. A tensor with assigned signs is stable if
+contraction against a vector in the assigned half-plane on each leg never vanishes. Contractions
+of tensor indices are bilinear. Assign output legs the site signs and input legs the opposite
+signs.
+
+\paragraph{Two closure rules.}
+A real vector on one leg preserves stability or gives the zero tensor, by taking limits and
+Hurwitz's theorem. One may also join legs of opposite signs. Indeed put $q_s=(1,\ii
+s)^t/\sqrt2$. Up to a scalar the vectors in $H_s$ are $q_s+zq_{-s}$ with $|z|<1$. In the two
+disk variables the contraction is $A+Bz+Cw+Dzw$. Setting $z=w$ gives $|D|\le |A|$ by the product
+of the roots. Joining the legs gives $A+D$ since $\one=q_s q_{-s}^t+q_{-s}q_s^t$. Take the limit
+of $A+tD$ as $t\uparrow1$. As above the only alternative is the identically zero tensor.
+
+\paragraph{Heat factors and pulses.}
+For one bond put $B_{ij}=(1+s_i s_j\pauli_i\cdot\pauli_j)/2$. The factor $\one+tB_{ij}$ is
+stable for $t\ge0$. For equal signs $B_{ij}$ is the swap, giving
+\[
+      (y^t x)(k^t h)+t(y^t h)(k^t x),\quad
+          y,k\in H_s,\quad x,h\in H_{-s}.
+\]
+Perpendicular vectors to $y$ are multiples of $R_0y$, so we can normalize $y^t x=y^t h=1$. Then
+$s a(h-x)\ge0$, and
+$a(h+t x)=(1+t)(a(h)+t a(x))-t a(h-x)$ puts $h+t x$ in $H_{-s}$. For opposite signs
+$B_{ij}=\one-\swap$, and replacing $(h,k)$ by $(R_0k,R_0h)$ in the last contraction gives
+exactly the required expression. Since $-D$ differs from $\sum_{\{i,j\}}(\beta a_{ij}/2) B_{ij}$
+by a scalar, products and the Trotter limit prove stability for $e^{-tD}$ at $t\ge0$. In
+particular $\ket{\sqrt\rho}$ has signs $s_i$ on the spins and $-s_i$ on their copies.
+
+For real $v$ the nilpotent $K=s(R_0 v)v^t$ gives a stable factor $\one+zK$ for $\im z\ge0$,
+since $a((\one+zK)x)=a(x)-s\im z\,|v^tx|^2$. In a cyclic trace of heat factors and real pulses,
+let $z_0,z_1,z_2,z_{12}$ be the values for neither, either and both of two marked insertions of
+this form (inserting $K$). The closure rules imply
+\begin{equation}\label{rayleigh}
+                         z_0 z_{12}\le z_1 z_2 .
+\end{equation}
+Indeed the two-variable polynomial with these coefficients is stable or identically zero. A
+strict reverse inequality would give a root in the upper half-plane of the second variable when
+the first is $\ii$.
+
+\paragraph{The sign of a measured pair.}
+Real projective measurements preserve stability on every nonzero
+branch by the first closure rule. If only qubits $i,j$ remain, their
+real coefficient matrix $L$ satisfies $y^tLx\ne0$ for $y\in H_{s_i}$
+and $x\in H_{s_j}$. Taking $y=R_0Lx$ would give zero. Thus $Lx$
+cannot lie in $H_{s_i}$, since $R_0$ preserves $a$. As
+$a(Lx)=(\det L)a(x)$, we get $s_i s_j\det L\le0$.
+
+\subsection{The response to one restored bond}
+Use the two marks $P_i=s_i(X_i+\ii Y_i)/2$ and $M_i=-s_i(X_i-\ii Y_i)/2$. These are the two
+coordinate choices for $v$. Rotation symmetry gives
+$g_{ij}(t)=-\tr\rho^{1-t}P_i\rho^t M_j$. A global rotation exchanges the two types up to sign,
+and single insertions vanish. Hence $0\le g_{ij}\le1$ by \eqref{rayleigh} and H\"older.
+
+Consider a bond $ij$ being restored in \eqref{bondstep}, with the
+times of all insertions fixed. We estimate its connected response
+before integrating in the insertion time.
+
+Write $H_{rs}$ for the normalized four-slot trace with plus marks at
+$r,s$ and minus marks at the two remaining slots $t,w$. Apply
+\eqref{rayleigh} to the plus slots, putting pulses of strengths $u,v$
+at the minus slots. Rotation about the third axis kills terms with unequal
+numbers of plus and minus marks. Thus for all real $u,v$,
+\[
+ uvH_{rs}\le(ug_{rt}+vg_{rw})(ug_{st}+vg_{sw}),
+\quad
+ |H_{rs}-g_{rt}g_{sw}-g_{rw}g_{st}|
+       \le2\sqrt{g_{rt}g_{sw}g_{rw}g_{st}} .
+\]
+The second bound is the discriminant condition. In particular
+$|H_{xy}|\le4 g(m)g(n)$ and
+$|H_{xi}-g_{xy}g_{ij}|\le3\sqrt{g(m)}\,g(n)$, likewise for $H_{xj}$.
+
+The connected response of $P_xM_y$ to the signed spin
+dot product on $ij$ is
+\[
+ H_{xy}-3(H_{xi}-g_{xy}g_{ij})-3(H_{xj}-g_{xy}g_{ij}).
+\]
+Indeed the signed dot product is
+$(s_iZ_i)(s_j Z_j)-2(P_iM_j+M_iP_j)$. To contract the first term, commute
+the total raising operator through the trace with insertions
+$P_x,M_y,M_i,s_jZ_j$. It commutes with the heat factors and sends
+$M$ to $-sZ$ and $sZ$ to $-2P$ under commutation. The two traces with one
+minus at $y$ or $i$ and two signed $Z$'s therefore sum to $-2H_{xj}$.
+Combining the three choices of this pair gives $H_{xy}-H_{xi}-H_{xj}$
+for the trace with the minus at $y$. The disconnected term is
+$-6g_{xy}g_{ij}$ by rotation invariance. No slots were reordered.
+Duhamel's formula integrates this response over unit total time with
+coefficient $\beta a_{ij}/4$. This gives the claimed bound
+$C\sqrt{g(m)}\,g(n)$ per bond.
+
+\subsection{The product estimate for distant patches}
+Use just the
+three real marks $s(R_0v)v^t$ with $v=(1,0)^t,(0,1)^t,(1,1)^t$. For a partial product $U$ of
+real pulses $\one+tK$ at distinct sites, let $m(A)=\rho(UA)/\rho(U)$. All pulses in this
+subsection are at equal time. For marks on unused sites put
+\[
+        G(P,Q)=m(P)m(Q)-m(PQ)\ge0,\qquad G(P,P)=m(P)^2 .
+\]
+The first inequality follows from \eqref{rayleigh}, and the second identity from nilpotence.
+Only identical marks are paired on one site.
+
+Insert $\one+tK$ at a new site $k$. With $z=1+tm(K)>0$,
+\begin{align*}
+ m'(P)&=m(P)-tG(K,P)/z,\\
+ \sqrt{G'(P,Q)}&\le\sqrt{G(P,Q)}
+                  +|t|\sqrt{G(K,P)G(K,Q)}/z .
+\end{align*}
+Indeed $z^2 G'=z^2G+ztb+t^2G(K,P)G(K,Q)$ for some $b$ independent of $t$. This polynomial is
+nonnegative for every real $t$ by \eqref{rayleigh}, even without normalizing. Its discriminant
+gives the claim, also for identical marks.
+
+On unused sites bound $e^{a\dist(i,j)}\sqrt{G(P_i,P_j)}$ by a symmetric matrix $B_{ij}$ with row
+sums at most $C$. This is possible initially by ordinary clustering for small $a>0$. Choose
+$|t|\le\delta$ with $\delta C\le1/4$. The diagonal bounds give $z\ge1/2$. After deleting row and
+column $k$ take
+\[
+                       B'_{ij}=B_{ij}+2\delta B_{ik}B_{kj}.
+\]
+Each remaining row sum drops by at least $B_{ik}/2$. If $\dist(i,k)>n$, then
+$e^{an}|m'(P_i)-m(P_i)|\le2\delta C B_{ik}$, so the accumulated change from any number of such
+insertions is at most $Ce^{-an}$. For two pulse products $G,H$ on sets $S,T$ separated by more
+than $n$, introduce $H$ last. Compare each log trace increment with and without $G$, inserting
+$G$ just before the comparison since different sites commute. This gives
+\begin{equation}\label{pulses}
+         0<\rho(GH)\le\rho(G)\rho(H)\exp(C|T|e^{-an}).
+\end{equation}
+
+\paragraph{From real pulses to centered tests.}
+Every $\one+t A_x$ in \eqref{weakproduct} is a positive combination
+of products of weak pulses on the two copies for $t$ sufficiently small.
+Indeed the identity and the three marks span the real two-by-two matrices. For a
+product $P_1\cdots P_k$ of nonidentity marks on different legs and $\eta=\pm1$,
+\[
+ \one+\eta\delta^k P_1\cdots P_k=
+ 2^{-k}\sum_{\epsilon_i=\pm1}\left(1+\eta\prod_i\epsilon_i\right)
+                      \prod_i(\one+\delta\epsilon_iP_i).
+\]
+Expand $A_x$ in this real basis. It has bounded coefficients
+and a bounded number of terms at fixed $\ell$. The identity coefficient
+of $\one+tA_x$ therefore covers the costs of all other terms for
+small enough $t$, uniformly over patches and site signs.
+
+Now add one patch at a time. Apply \eqref{pulses} to each product
+in each copy and sum with the positive coefficients. The cost at each
+step is a factor $\exp(C_\ell e^{-an})$ times the expectation of the
+new test, which is one by centering. This proves \eqref{weakproduct}.
+
+\section{Passing to open subsquares}\label{sec:strip}
+
+We show that boundary insensitivity survives a bounded finite-range change
+in a strip of fixed width. Four applications delete the crossing terms at the
+sides of any subsquare. The Gibbs state then factors across its boundary, also
+after a change on the subsquare with its own bath. The equivalence already
+proved gives the remaining five properties.
+
+\paragraph{What a single cut must do.}
+For the modified Hamiltonian take two changes outside $I[r]$, with
+$\diam I\le ar$. Use the grid of \sect{sec:cut}, aligned so that the center
+of the strip is a grid line. The cuts $U_t$ stay far from parallel portions
+of the strip. Put $h=\lfloor\sqrt r\rfloor$. We claim a uniform overlap
+\begin{equation}\label{overlap}
+                        d(U_t,h)\le1-\delta_a,\qquad \delta_a>0 ,
+\end{equation}
+where $d$ is the half diameter of \app{sec:window} in the modified background.
+This suffices. The available range of $t$ has length of order $r$, and
+$U_t[4h]=U_{t+4h}$. Apply \eqref{contract} in steps of $4h$, bounding the
+shell distance by that on the whole next region. The initial difference on $I$
+is at most
+\[
+         2(1-\delta_a)^{c\sqrt r}+C_a r^{C}e^{-c\sqrt r}=o(1).
+\]
+Proposition~\ref{radius} and \lem{elementary} then give boundary insensitivity.
+
+\paragraph{Exchange along a line.}
+For \eqref{overlap} take arbitrary exterior choices off $U_t[h]$ and form
+their product $\mu$ on two replicas. Swap the replicas on $U_t[\lfloor h/2\rfloor]$.
+The resulting state $\sigma$ exchanges their marginals on $U_t$. Its Hamiltonian
+differs only in pairs of interactions crossing the swap boundary. Assign each
+crossing to a nearest side line, projecting onto the line. Every site of the
+term lies within a bounded distance of the projection. Mark the intersections
+with perpendicular side lines and with the perpendicular strip, and the ends
+of the relevant spans. There are $O_a(1)$ marks.
+
+Near a mark use short intervals, far away use long ones. More precisely, take
+maximal dyadic intervals of length at most $h$ whose distance to the marks
+is at least their length. Neighbors have comparable lengths. Indeed, unless
+an interval is already largest, its parent failed the distance test, so each
+endpoint is within four interval lengths of a mark. For the same reason
+there are only $O_a(1)$ intervals per length below the largest.
+
+Leave intervals shorter than a large fixed $\ell$ untreated. On each remaining
+run switch the assigned pairs in alternate intervals first, then in the intervening
+intervals having both neighbors switched. The omitted ends have total length
+$O_a(\ell)$ including the short intervals. Each switch on length $l$ changes
+the joint marginal on the two interiors by at most $Ce^{-cl}$. Indeed, in the
+first pass the neighboring intervals are unchanged. In the second, conjugate
+both states by the full swap, so both neighbors are again unchanged. This
+conjugation preserves the trace distance on the two interiors. In either
+description the interval is surrounded by a collar of width a small fixed
+fraction of $l$ where the two replicas have the original interactions.
+The marks exclude corners and the strip, and both the observation and the
+arbitrary exterior are at distance at least $h/2-O(R)$. Apply the two-replica
+collar comparison of \app{sec:prep}.
+
+\paragraph{Closing the gaps.}
+Let $\lambda$ denote the state after the two passes. Summing the errors over
+lengths gives
+\[
+ \tn{(\lambda-\mu)_{\text{both copies of }U_t}}
+           \le C_a\big(r e^{-ch}+e^{-c\ell}\big)\le\tfrac14
+\]
+for fixed large $\ell$ and then large $r$. The remaining changes have bounded
+total norm $O_a(\ell)$, so $\rel\lambda\sigma=O_a(\ell)$.
+For any effect $E$ on the first interior with $\mu(E)>3/4$, we have
+$\lambda(E)\ge1/2$. Binary data processing gives
+$\sigma(E)\ge\exp[-2(\rel\lambda\sigma+\log 2)]$, uniformly positive.
+Taking the supremum of $\mu(E)-\sigma(E)$ proves \eqref{overlap}.
+
+\phantomsection
+\pdfbookmark[1]{References}{refs}
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength\itemsep{2pt}
+\setlength\parsep{1pt}
+\bibitem{ckg} C.-F. Chen, M. J. Kastoryano and A. Gily\'en,
+\emph{An efficient and exact noncommutative quantum Gibbs sampler}, \arxiv{2311.09207}.
+\bibitem{mw} N. D. Mermin and H. Wagner,
+\emph{Absence of ferromagnetism or antiferromagnetism in one- or two-dimensional isotropic
+Heisenberg models},
+\href{https://doi.org/10.1103/PhysRevLett.17.1133}{Phys. Rev. Lett. \textbf{17}, 1133--1136 (1966)}.
+\bibitem{kb} M. J. Kastoryano and F. G. S. L. Brand\~ao,
+\emph{Quantum Gibbs samplers: the commuting case}, \arxiv{1409.3435}.
+\bibitem{ds} C. Rouz\'e and D. Stilck Fran\c ca, \emph{Rapid mixing of Gibbs samplers via
+quantum Dobrushin--Shlosman conditions}, \arxiv{2610.03578}.
+\bibitem{cdl} H. Chen, Z. Ding and J. Lu, \emph{Size-independent logarithmic Sobolev
+inequalities for quantum Gibbs samplers}, \arxiv{2610.31571}.
+\bibitem{ggw} L. Gao, J. Guo and S. Wang, \emph{Complete modified logarithmic Sobolev
+inequalities for one-dimensional quantum spin chain}, \arxiv{2610.28600}.
+\bibitem{cr} C.-F. Chen and C. Rouz\'e, \emph{Quantum Gibbs states are locally Markovian},
+\arxiv{2504.02208}.
+\bibitem{yang} T. H. Yang, \emph{Improved estimate of local Markovianity for quantum Gibbs
+states}, \arxiv{2609.38007}.
+\bibitem{nk} H. Nishikawa and T. Kuwahara, \emph{Quantum thermal states are globally Markov at
+any temperature}, \arxiv{2612.29166}.
+\bibitem{on} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/Exponential-decay-in-two-dimensional-classical-On-models-September-23-2026}{\emph{Exponential
+decay in two-dimensional classical $O(n)$ models}}, preprint (2026).
+\bibitem{dhy} J. Ding, F. Huang and P. Yang, \emph{Exponential decay for the two-dimensional
+Heisenberg model}, \arxiv{2611.04908}.
+\bibitem{bglw} S. Bravyi, D. Gosset, Y. Liu and B. Wong, \emph{Efficient quantum algorithm for
+Heisenberg spin systems}, \arxiv{2607.14401}.
+\bibitem{tables} Open Mathematical Physics,
+\href{https://github.com/xiaotai-yang/open-math-physics/tree/e6d786ba197cd50af4a1ebb81da741231389b355/equivalences}{\emph{Gibbs
+sampling and thermalization}}, proof edition and accompanying Lean sources (2026). Includes
+arguments from the research manuscripts \emph{Boundary influence and quantum thermalization on
+open cubes} and \emph{Planar Gibbs sampling and complete entropy decay}.
+\bibitem{four} Open Mathematical Physics,
+\href{https://github.com/xiaotai-yang/open-math-physics/tree/e6d786ba197cd50af4a1ebb81da741231389b355/mixing-times}{\emph{Four
+mixing laws for exact quantum Gibbs sampling}}, proof guide and accompanying Lean sources
+(2026).
+\bibitem{mixed}
+\href{https://github.com/xiaotai-yang/open-math-physics/blob/e6d786ba197cd50af4a1ebb81da741231389b355/mixing-times/proofs/Earlier-inputs/Mixed-sign-Heisenberg.pdf}{\emph{Thermalization
+of two-dimensional Heisenberg systems with unfrustrated exchange signs}}, research manuscript
+(2026).
+\bibitem{ps} R. T. Powers and E. St{\o}rmer, \emph{Free states of the canonical anticommutation
+relations}, Commun. Math. Phys. \textbf{16}, 1--33 (1970).
+\bibitem{uhl} A. Uhlmann, \emph{The transition probability in the state space of a $*$-algebra},
+\href{https://doi.org/10.1016/0034-4877(76)90060-4}{Rep. Math. Phys. \textbf{9}, 273--279
+(1976)}.
+\bibitem{lr} B. Nachtergaele, R. Sims and A. Young, \emph{Quasi-locality bounds for quantum
+lattice systems. Part I. Lieb--Robinson bounds, quasi-local maps, and spectral flow
+automorphisms}, \arxiv{1810.02428}.
+\bibitem{fr} O. Fawzi and R. Renner, \emph{Quantum conditional mutual information and
+approximate Markov chains}, \arxiv{1410.0664}.
+\bibitem{popp} M. Popp, F. Verstraete, M. A. Mart\'in-Delgado and J. I. Cirac, \emph{Localizable
+entanglement}, \arxiv{quant-ph/0411123}.
+\bibitem{kkr} H.-S. Kim, I. H. Kim and D. Ranard, \emph{Learning state preparation circuits for
+quantum phases of matter}, \arxiv{2410.23544}.
+\bibitem{wang} L. Wang, \emph{Sharp $L_p$-regularity for quantum Markov semigroups},
+\arxiv{2611.21411}.
+\bibitem{windowdraft} T. H. Yang, \emph{A global approximate Markov property for quantum Gibbs
+states at arbitrary positive temperature}, research manuscript (2026).
+\bibitem{capel} \'A. Capel, M. Moscolari, S. Teufel and T. Wessel, \emph{From decay of
+correlations to locality and stability of the Gibbs state}, \arxiv{2310.09182}.
+\end{thebibliography}
+\end{document}

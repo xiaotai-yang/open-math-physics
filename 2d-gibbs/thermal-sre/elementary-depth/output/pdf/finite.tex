@@ -1,0 +1,140 @@
+\section{Finite certificates for two-column marginals}\label{sec:finite}
+Here we give small tests of the actual separability question,
+independent of the scale comparisons above. They illustrate
+the distinction between a product and a separable matrix.
+They do not test the large mesh constants or settle the
+uniform estimate.
+
+Consider the open ladder with two rows and $n$ columns,
+and keep both spins in the first and last columns. Use
+all ladder edges, with a rung within each column. The
+two Hamiltonians tested are
+\begin{align*}
+  H_{\rm I}&=-\sum_{i\sim j} Z_i Z_j
+                                    -\tfrac{78}{100}\sum_i X_i ,\\
+  H_{\rm XYZ}&=\sum_{i\sim j}
+       \left(\tfrac{82}{100} X_iX_j+
+             \tfrac{91}{100} Y_iY_j+Z_iZ_j\right)
+          +\sum_i\left(\tfrac{23}{100}(-1)^i X_i-
+                                      \tfrac{31}{100}Z_i\right).
+\end{align*}
+The site indices start at zero, going down the two
+rows before passing to the next column. Denote the
+normalized two-column marginal of $e^{-\beta H}$
+by $W$. The table gives the classifications by the
+accompanying integer certificates. Each entry lists
+the values of $n$ in the indicated class.
+
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Model & $\beta$ & Negative partial transpose & Separable\\
+\midrule
+Transverse-field Ising & $13/20$ & none & $2,3,4,5$\\
+ & $25/20$ & $2$ & $3,4,5$\\
+ & $40/20$ & $2,3$ & $4,5$\\
+\addlinespace
+XYZ with fields & $13/20$ & $2$ & $3,4,5$\\
+ & $25/20$ & $2,3$ & $4,5$\\
+ & $40/20$ & $2,3$ & $4,5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For instance at $\beta=2$, $n=5$ in the first model
+the trace distance to the product of the two marginals
+is approximately $0.4684$, even though $W$ is separable.
+This decimal comes from diagonalization. The classifications
+use separate calculations, avoiding reliance on a numerical
+threshold for a small eigenvalue. A positive partial
+transpose is not used as a sufficient condition for
+separability on two four-dimensional systems.
+
+\subsection{Enclosing the exact thermal matrix}
+The verifier \texttt{checks/ladder\_exact.py} uses the integer
+matrix $B=-100H$. Let $R$ be the least power of two
+dominating the maximum absolute row sum of $B$.
+Set $Q=2^{220}$ and form
+\[
+       U_0=Q\one,\qquad U_{j+1}=
+                   \left\lfloor B U_j/R\right\rfloor
+\]
+entrywise with the floor toward negative infinity.
+Then $U_j-Q(B/R)^j$ has maximum absolute entry at
+most $j$ by induction. To perform these operations
+on a row in one integer, encode the coefficients in
+base $2^l$ with $l$ sufficiently large. Before
+division add the same positive bias to each field,
+chosen so every numerator is between zero and
+$2^l-1$. This is possible by the entry bound $Q+j$
+and the row sum $R$. Right shift by $\log_2 R$ and
+mask the low $l-\log_2 R$ bits of each field, then
+subtract the divided bias. This computes the floors
+including those of the negative entries exactly.
+The trace over the middle columns similarly uses
+integer shifts, with space for the sum of $u=4^{n-2}$
+entries.
+
+For $t=20\beta$ use coefficients
+$c_j=\lfloor Q x^j/j!\rfloor$ with $x=tR/2000$.
+Take the truncation degree $k$ so that $k+2>2x$
+and $2x^{k+1}/(k+1)!\le2^{-72}$ even for $t=40$.
+Let $A$ be the partial trace of $\sum_{j=0}^k c_j U_j$.
+Each entry of the exact unnormalized marginal times
+$Q^2$ is within
+\[
+                \Delta=u\left[Q^2 2^{-72}
+                              +(k+1)Q+\sum_{j=0}^k j c_j\right]
+\]
+of $A$. The three terms pay for the series tail,
+coefficient floors and power errors. With $z=\tr A$
+the verifier checks $z>16\Delta$ and uses
+\[
+       |W_{ij}-A_{ij}/z|\le
+       \tau=\frac{\Delta(z+16\max_{ij}|A_{ij}|)}
+                          {z(z-16\Delta)} .
+\]
+This bound also holds after symmetrizing the real
+approximation. The script computes the rational
+$\tau$ for each row of data.
+
+\subsection{Verifying the two alternatives}
+The candidate real vectors and complex product factors
+in \texttt{checks/ladder\_data.json} use integer
+coordinates divided by $2^{44}$. For a negative
+partial transpose witness $v$ test
+\[
+     v^\trans(A/z)^{\Gamma_R}v
+                         +\tau\left(\sum_i|v_i|\right)^2<0 .
+\]
+The partial transpose of a separable matrix is
+positive, giving the first classification.
+
+For a separable certificate verify by determinants
+that the supplied real four-dimensional matrices
+$D_1,D_2$ are invertible. Write $D=D_1\otimes D_2$
+and let $a_j,b_j$ be the listed complex vectors.
+Expand in Pauli words the residual
+\[
+      \tfrac12 D W D^\trans -
+          \sum_j |a_j\otimes b_j\rangle
+                       \langle a_j\otimes b_j| .
+\]
+Using the symmetrized approximation $A/z$ changes
+any Pauli coefficient by at most $\tau\|D\|_{\infty
+\to\infty}^2/2$, where this matrix norm is maximum
+absolute row sum. Indeed a Pauli word is a signed
+permutation with unit-modulus phases and the trace
+is divided by 16. Including that error on all 256
+coefficients, verify that the identity coefficient
+exceeds the sum of absolute values of the nonidentity
+coefficients. The residual is then a positive sum
+of identity and operators $\one\pm P$ for Pauli
+products $P$. Each is diagonal in a product basis.
+This proves separability, which survives the inverse
+product congruence.
+
+The generation of candidates in \texttt{checks/ladder.py}
+uses floating point optimization. Verification requires
+only the rounded data and Python's integer and rational
+arithmetic. These finite computations are not a formal
+verification of the asymptotic arguments.

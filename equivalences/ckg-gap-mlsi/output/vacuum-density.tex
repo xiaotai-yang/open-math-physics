@@ -1,0 +1,519 @@
+\input{ckgdefs}
+\newcommand{\running}{From a local test to a relative form bound}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\bR}{\mathsf R}
+\newcommand{\weight}{\mathsf n}
+\newcommand{\Ebar}{\overline{\mathcal E}}
+\begin{document}
+\startnote{NONCOMMUTING LATTICE SYSTEMS \quad / \quad UNIFORM LOCAL PREPARATION}
+{Counting excitations from a local test\\ and one global spectral gap}
+{Suppose a unitary on the doubled sites carries a product
+vacuum to the canonical Gibbs vector, with uniform stretched
+exponential locality in both directions. Under a uniform
+original KMS gap, we prove a lower bound on the coefficient
+of the total number of vacuum failures in the parent Hamiltonian.
+Its inverse grows at most polynomially in the inverse
+ordinary entropy rate. The proof separates isolated failures
+from failures with another one in a prescribed annulus.
+This converts a local estimate with an additive error into a
+relative form inequality. We also show why a lower bound by
+the number of excitations on moderately small configurations
+already gives such a bound on all configurations in polynomial
+lattice geometry.}
+
+\section{The relative coefficient}
+
+Use a finite open qubit cube $\Lambda$ in fixed dimension $d$,
+a bounded-range bounded-incident interaction $D$ including
+inverse temperature, and the exact Gaussian CKG sampler
+with the three onsite Pauli seeds at unit rate, width one
+and shifted Metropolis acceptance. Set
+\[
+  \rho=e^{-D}/\tr e^{-D},\;\psi=\sqrt\rho,\;
+  \cM X=\rho^{1/4}X\rho^{1/4},\;
+  K=-\cM\LL\cM^{-1}=\sum_x K_x,\;
+  \cE(Y)=\langle Y,KY\rangle_{\HS}.
+\]
+Assume $g=\gap K\ge g_0>0$. Write $\alpha$ for the
+ordinary entropy exponent. Neighborhoods are clipped
+to the sample and use maximum distance.
+Matrix Hilbert space is identified with the doubled sites.
+
+Let $\Omega$ be the product of onsite Bell vectors.
+Assume a unitary $W$ on this space satisfies
+\begin{equation}\label{prep}
+ W\Omega=\psi,\qquad
+ \dist\big(W^{\pm1}O W^{\mp1},\mathcal B(S[r])\big)
+      \le C(1+|S|)^C e^{-c r^\nu}\|O\|
+\end{equation}
+for every operator on doubled sites $S$, with
+$0<\nu\le1$. Here $\mathcal B$ denotes the full
+operator algebra on the indicated set, and distance
+uses operator norm. Constants are independent of the
+volume. The preparation does not use additional
+registers. Section~\ref{scope} explains this hypothesis.
+Put
+\[
+   p_i=\one-|\Omega_i\rangle\langle\Omega_i|,\qquad
+   \cN=\sum_i p_i,\qquad
+   L_x=W^\dagger K_x W,\quad L=\sum_x L_x,\qquad
+   \kappa=\inf_{X\perp\Omega,\ X\ne0}
+                 \frac{\langle X,LX\rangle}{\langle X,\cN X\rangle}.
+\]
+The $p_i$ are commuting projections. Write
+$F_S=\one-\prod_{i\in S}(\one-p_i)$, the projection
+onto at least one failure in $S$.
+
+\begin{theorem}\label{main}
+For some fixed $C,p>0$ depending only on the gap,
+the local data and \eqref{prep},
+\begin{equation}\label{bound}
+  \boxed{\qquad c\cN\ \le\ L\ \le\ C\cN,\qquad
+      c=C^{-1}(2+1/\alpha)^{-p} .\qquad}
+\end{equation}
+In particular inverse polylogarithmic ordinary MLSI
+implies an inverse polylogarithmic lower bound on
+$\kappa$, allowing a change of the exponent.
+\end{theorem}
+The dependence in \eqref{bound} is independent of the
+number of sites $N=|\Lambda|$. Even with a uniform
+preparation we do not assume the stronger estimate
+$L\ge c\cN$ with a uniform $c$.
+
+\section{A geometric estimate for occupied boxes}
+
+The $L_x$ are positive, annihilate $\Omega$, are
+uniformly bounded, and have approximants on $x[j]$
+with error $C e^{-c j^\nu}$. This follows from the
+exponential tails of $K_x$ by [E, Appendix I] and
+\eqref{prep} on its successive approximants.
+We use an exact decomposition
+\begin{equation}\label{ann}
+            L_x=\sum_{j\ge0} L_{x,j},\qquad
+   L_{x,j}=F_{x[j]}L_{x,j}F_{x[j]},\qquad
+   \|L_{x,j}\|\le C e^{-c j^\nu}
+\end{equation}
+with Hermitian terms supported on $x[j]$.
+Indeed take Hermitian approximants, compress each
+by $F_{x[j]}$ and then telescope. If $A$ is a supported
+approximant to $L_x$ with error $\delta$, then
+$\|A(\one-F_{x[j]})\|=\|A\Omega\|\le\delta$ by
+the product vacuum. Thus the compression has error
+at most $3\delta$. The components need not be positive.
+The bound $L\le C\cN$ follows by summing
+$\pm L_{x,j}\le C e^{-c j^\nu}\sum_{i\in x[j]}p_i$.
+
+Tile the lattice by boxes of side $b$ with uniform
+random translate modulo $b$ and clip the boxes at
+the sample. For a doubled state $\sigma$ put
+$n=\tr\sigma\cN$ and $E=\tr\sigma L$. For a box $B$
+write $\sigma^B=\sigma_B\otimes
+|\Omega_{B^c}\rangle\langle\Omega_{B^c}|$.
+
+\begin{lemma}\label{grid}
+One has
+\begin{equation}\label{box}
+   g_0\EE\sum_B\tr\sigma F_B
+       \le \EE\sum_B\tr\sigma^B L
+       \le E+(C/b)n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the global gap on each $\sigma^B$ for the first
+inequality. A term of \eqref{ann} with support $S=x[j]$
+contained in one tile gives the same contribution in
+the sum as in $\sigma$. It gives zero in every disjoint
+tile. For a support split between tiles, the absolute
+change is bounded by
+\[
+   C e^{-c j^\nu}\left(\tr\sigma F_S+
+                 \sum_B\tr\sigma F_{S\cap B}\right)
+      \le C' e^{-c j^\nu}\sum_{i\in S}\tr\sigma p_i .
+\]
+Here use the compression in \eqref{ann}, before
+summing the resulting linear upper bounds. The
+probability of a split is at most $C_d j/b$.
+Each site belongs to at most $(2j+1)^d$ of the balls.
+This gives the claim.
+\end{proof}
+
+\begin{corollary}[Sparse configurations]\label{sparse}
+If $L\ge a\cN$ as a form on
+$\one_{\{\cN\le b^d\}}$, then $L\ge(a-C/b)\cN$
+as a form on the entire space.
+\end{corollary}
+\begin{proof}
+Every $\sigma^B$ in Lemma~\ref{grid} lies on
+that subspace and $\sum_B\tr\sigma^B\cN=n$.
+Apply the upper estimate of the lemma.
+\end{proof}
+This corollary does not require the gap hypothesis.
+In particular, a uniform lower bound by the number
+of excitations on a sector whose cutoff tends to
+infinity suffices in this geometry. In the graph
+example [T], a fixed sparse fraction admits that
+bound while the gap eigenvector has macroscopic
+occupation. The box estimate \eqref{box} explains
+why the same proof cannot work in a uniformly local
+product frame on a fixed-dimensional lattice.
+
+\section{Two radii for the local test}\label{tworadii}
+
+Fix $D_1>d^2+3$. Put $a=2+1/\alpha$,
+$r=\lceil C_1 a^3\rceil$ and $h=\lceil(\log r)^{p_1}\rceil$
+with $p_1>2/\nu+2$. Choose $C_1$ sufficiently large.
+We will prove, for fixed $D_2>d+3$,
+\begin{equation}\label{local}
+  p_i\le h^{-D_2}F_{i[h]}+r^{-D_1}\one+
+                   C r^{C}\sum_{x\in i[r]}L_x .
+\end{equation}
+The two error terms have different roles. We need
+high absolute precision only in a physical measurement.
+The passage to a doubled test will take place on a
+component with a nearby failure, at much lower precision.
+
+\subsection{An averaged generator with a variance gap}
+
+Let $w(v)=\sech(2\pi v)$ and
+$p_0(v)=\pi^{-1/2}e^{-v^2}$. Use the average
+$\cA$ of $\LL$ under $\cU_v=\rho^{\ii v}(\cdot)\rho^{-\ii v}$
+with probability density $2w*p_0$. This density is bounded
+above and below by fixed multiples of $w$.
+Its entropy rate is at least $\alpha$ by averaging
+production. For a centered Hermitian $Q$,
+\begin{equation}\label{gns}
+              \|(e^{u\cA}Q)\psi\|_2
+                           \le e^{-c g_0u}\|Q\| .
+\end{equation}
+Indeed $-\Re\tr\rho O^\dagger\cA O$ is half the
+integrated squared commutator on $O\psi$ by
+stationarity and the Lindblad product rule. The
+comparison to $w$ and the parent rows bound this
+below by $c\cE(O\psi)$, giving the estimate by the gap.
+
+We need the local stationarity estimate
+\begin{equation}\label{current}
+           \|\cA_{x,*}(YY^\dagger)\|_1
+                    \le C\|Y\|_2\sqrt{\cE_x(Y)}
+\end{equation}
+for every matrix $Y$. To check it first use the
+Gaussian average $p_0$ on a single center.
+By [V, Section 2] and [M, Section 2] its doubled
+lift has jumps $d_V$ and drift $Z^\dagger$ with
+\[
+    Z=\int z(v)d_V^\dagger d_V,\qquad
+    |z(v)|\le Cw(v),\qquad
+             \int w(v)\|d_VY\|_2^2=\cE_x(Y) .
+\]
+The integral includes the rotation, seed and frequency
+labels. Specifically $Z(B\psi)=-(\LL_{p_0,x} B)\psi$
+and $z=p_0/2+\ii(p_0*{\rm pv}\,\operatorname{csch}
+(2\pi\,\cdot))$ in the orientation of [V].
+Cauchy--Schwarz and boundedness of $K_x$ give
+$\|Z^\dagger Y\|_2\le C\sqrt{\cE_x(Y)}$.
+The gain in the lifted state derivative on
+$|Y\rangle\langle Y|$ has trace at most $C\cE_x(Y)$.
+Take the trace norm of this derivative and then
+the row marginal. This gives \eqref{current} for
+the Gaussian average, since $\cE_x(Y)\le C\|Y\|_2^2$.
+For an extra rotation by $v$ the square-root energy
+on the right costs at most $e^{\pi|v|}$ by translating
+the row weight. Integrate against $2w$.
+All generator terms still have exponential localization,
+by real-time propagation and the exponential time tails.
+
+\subsection{A physical test in the original state}
+
+Fix a unit vector $X$, take $Y=WX$ and set
+\[
+      e=\sum_{x\in i[r]}\langle X,L_x X\rangle .
+\]
+Below we can impose $e\le r^{-D_3}$ for any
+sufficiently large fixed $D_3$. Otherwise the last
+term of \eqref{local} proves that inequality directly.
+Call an error negligible if it is bounded by $r^{-K}$
+for any one required fixed exponent $K$, increasing
+$D_3$ and fixed constants before the estimates.
+We will need only finitely many such precisions.
+
+Let $Q$ be any centered Hermitian physical test of
+norm at most two on $i[h/8]$. For
+$0\le u\le c_2 r$,
+\begin{equation}\label{near}
+  |\tr YY^\dagger(e^{u\cA}Q-Q)|
+        \le C u(1+r)^{d/2}\sqrt e+
+                        C(1+r)^C e^{C u-c r}.
+\end{equation}
+To see this restrict the evolution to the centers
+$i[r]$ by dissipative propagation [E, Appendix I].
+The time derivative of the restricted state has
+trace norm bounded by that at time zero by
+contractivity, which gives the first term by
+\eqref{current}. At $u=C_3 a\log r\le c_2 r$,
+\[
+                   |\tr YY^\dagger e^{u\cA}Q|
+                      \le C(1+r)^C(e^{-\alpha u/2}+e^{C u-c r}).
+\]
+In fact one may test on a state matching $YY^\dagger$
+on $i[\lfloor r/2\rfloor]$ with divergence at most
+$C(1+r)^d$ to $\rho$. Take the prescribed marginal
+tensored with the open exterior Gibbs state. Deleting
+the terms meeting the ball costs at most twice
+their summed norm in comparing divergences, and
+the tracial reference on the ball costs at most
+its log dimension. The change of input has the
+indicated propagation error. Apply Pinsker and the
+entropy rate of $\cA$. Choosing $C_3$ and $D_3$
+large, this proves that $|\tr YY^\dagger Q|$
+is negligible uniformly over those tests.
+In particular the same holds for
+$|\tr YY^\dagger e^{u_0\cA}Q|$ at
+$u_0=C_4\log r$ by \eqref{near}.
+
+\subsection{Conditioning on a failure in the smaller ball}
+
+Set $P=F_{i[h]}$, $m=\|PX\|^2$ and $Y_1=W P X$.
+For $x\in i[h/2]$, every term of \eqref{ann} at
+radius less than $h/3$ commutes with $P$: it
+annihilates the all-vacuum component of the ball
+on either side. By positivity of $L_x$ and the
+norm tail,
+\[
+   \sum_{x\in i[h/2]}\cE_x(Y_1)
+                      \le e+C(1+h)^C e^{-c h^\nu}.
+\]
+For example, the off-diagonal blocks of $L_x$ across
+$P$ have norm at most the tail, and the other diagonal
+block is positive. The last error is negligible.
+The estimate \eqref{near} therefore applies to
+$Y_1$ at time $u_0$, with radius $h/2$ and test
+support $i[h/8]$, with negligible right side.
+Normalization is unnecessary by \eqref{current}.
+
+Let $O=W^\dagger L_{e^{u_0\cA}Q} W$, using $L_F$
+here only for left multiplication by a physical test
+$F$. This operator has an approximant on $i[h]$
+to negligible error by dissipative propagation
+and \eqref{prep}. Also
+$\|O\Omega\|\le 2 e^{-c g_0 u_0}$ by \eqref{gns}.
+For any supported approximant $O_0$ we have
+$\|O_0(\one-P)\|=\|O_0\Omega\|$. Taking $C_4$
+large yields
+\[
+        \|O(\one-P)\|+\|(\one-P)O\|\le r^{-K}.
+\]
+Use Hermiticity for the second term. It follows that
+$\langle PX,O PX\rangle$ differs negligibly from
+$\langle X,O X\rangle$. The two time comparisons give
+\begin{equation}\label{conditional}
+              |\tr Y_1Y_1^\dagger Q|\le r^{-K}
+\end{equation}
+for all required $Q$. The short time $u_0$ uses
+the gap, and the longer time uses the entropy rate.
+This separation of times is what permits the smaller
+ball in the conditioning.
+
+If $m\le r^{-D_1}$, then
+$\langle X,p_i X\rangle\le m$ suffices.
+Otherwise divide by $m$ and take $K$ sufficiently
+large in \eqref{conditional}. The normalized row
+marginal of $Y_1$ agrees with $\rho$ throughout
+$i[h/8]$ in trace norm up to an arbitrarily
+prescribed inverse power of $r$. The normalized
+local energy through $i[h/2]$ has the same type
+of bound by the choice of $D_3$.
+
+\subsection{Returning to the doubled sites}
+
+Take $l=\lceil C_5(\log h)^{1/\nu}\rceil$ so that
+$Wp_iW^\dagger$ has approximation error at most
+$h^{-D_2}/16$ on $i[l]$. Use $B=i[3l]$,
+inside $i[h/8]$ for large $r$. Two previous estimates
+of [E] apply:
+\begin{enumerate}
+ \item Appendix K, equation labeled \texttt{eqtest}.
+ For at most $k$ sites in $B$, energy in $B$ at most
+ $e^{-C k^2}$ yields a Gibbs state $\omega$ changed
+ only on the complement of $B$, whose canonical vector
+ agrees with the normalized amplitude on the whole
+ physical system and the copy of $B$ up to trace
+ norm $2e^{-k}$. The factor two allows an infimum.
+ \item Appendix J, equation labeled \texttt{window}.
+ For either thermal state $\xi=\omega,\rho$ the
+ reduction of its canonical vector to $B$ and the
+ copy of $i[l]$ differs by at most
+ $C(1+l)^C e^{-c l}$ from the corresponding
+ reduction of the canonical vector of $\xi_B$.
+ This holds also with the arbitrary exterior
+ Hamiltonian change.
+\end{enumerate}
+Apply the first estimate with $Y_1/\sqrt m$
+and $k=\lceil(6l+1)^d\rceil$.
+Here $k^2\le C(1+\log\log r)^{2d/\nu}$, so
+the inverse polynomial energy precision already
+obtained is sufficient. The triangle inequality
+and \eqref{conditional} compare $\omega_B$ and
+$\rho_B$ with error $2e^{-k}+r^{-K+D_1}$.
+Square-root continuity compares their canonical
+vectors on $B$ with trace cost at most twice the
+square root of this number. Together with the
+two previous inputs this gives agreement between
+$Y_1/\sqrt m$ and $\psi$ on the doubled $i[l]$
+to accuracy $h^{-D_2}/4$ by increasing $C_5$.
+Since $Wp_iW^\dagger$ kills $\psi$, its expectation
+on $Y_1/\sqrt m$ is at most $h^{-D_2}$. Multiplication
+by $m$ proves \eqref{local} since $p_iP=p_i$.
+All choices use fixed exponents and a sufficiently
+large minimum value of $r$. In particular $A=C r^C$
+can be used for the coefficient of the energy in
+\eqref{local}.
+
+
+\section{Removing the additive error}
+
+Here is where the original gap and the geometry enter
+together. Choose
+\[
+ b=\lceil C_6 r^d\rceil,\qquad
+ T_i=\{j:3r\le\dist(i,j)\le 2b\},\qquad U_i=F_{T_i}.
+\]
+A configuration of vacuum failures is measured by the
+commuting $p_i$. In each tile, if an occupied site has
+no other occupied site in $T_i$, then every occupied
+site of that tile lies within distance $3r$ of it.
+Thus, pointwise and as a commuting operator inequality,
+\[
+     \cN\le C_d r^d\sum_B F_B+\sum_i p_i U_i .
+\]
+For an arbitrary state $\sigma$ use the notation of
+Lemma~\ref{grid}. By the random grid and a large fixed
+$C_6$,
+\begin{equation}\label{isolated}
+      n\le C r^d E+\tfrac14 n+\sum_i\tr\sigma p_i U_i .
+\end{equation}
+To control the remaining sum multiply \eqref{local}
+on both sides by $U_i$. Since the two indicators commute, the
+first term costs at most $C h^{d-D_2}n$ after summing
+by $F_{i[h]}\le\sum_{j\in i[h]}p_j$. The scalar error
+now costs at most $C r^{-D_1}b^d n$ by the same bound
+on the larger set. For the
+energy part observe that for $x\in i[r]$
+the terms of \eqref{ann} through radius $r$ commute
+with $U_i$. Their sum has an error in both signs
+bounded by
+\[
+          B_x=C\sum_{j>r} e^{-c j^\nu} F_{x[j]} .
+\]
+The operators in this positive bound commute with $U_i$.
+Since $L_x\ge0$, it follows that
+\begin{equation}\label{comp}
+                         U_i L_x U_i\le L_x+2B_x .
+\end{equation}
+Indeed add $B_x$ to the truncated operator to get a
+positive commuting majorant, compress and then drop
+the projection. Summing gives
+\[
+  \sum_i\tr\sigma p_i U_i\le
+    C(h^{d-D_2}+r^{-D_1} b^d)n+C A r^d E+
+                       C A r^d e^{-c' r^\nu} n .
+\]
+The exponents were chosen with $D_1>d^2+3$
+and $D_2>d+3$. The coefficient $A$ grows as
+a fixed power of $r$.
+For sufficiently large $C_1$ the two coefficients
+of $n$ on the right sum to less than $1/4$.
+Use \eqref{isolated} to conclude
+$n\le C A r^d E$. This is \eqref{bound}.
+\hfill$\square$
+
+This proof only tests small reduced states after
+conditioning on another failure far away. It avoids
+summing a fixed additive error over all sites and uses only
+one global gap. Sparse and crowded configurations
+are handled by \eqref{box} and \eqref{comp},
+respectively.
+
+\section{The converse at a uniform coefficient}\label{scope}
+
+With a uniform preparation \eqref{prep}, a common
+positive $\kappa$ implies uniform complete MLSI.
+We give the localization step for this direction,
+which invokes the one-radius theorem only at its end.
+Suppose $\xi$ is an arbitrary doubled state, possibly
+a reduction from a larger system, and $n(S)=\tr\xi
+\sum_{j\in S}p_j$. For $l\ge1$ integer and any $S$,
+\begin{equation}\label{localrec}
+  \kappa n(S)\le
+  \tr\xi\sum_{x\in S[2l]}L_x
+     +\frac{C}{l}n(S[4l])+C(1+|S|)^C e^{-c l^\nu}.
+\end{equation}
+Indeed consider $\xi^B$ with $B=S[u]$ at an integer
+$u$ chosen uniformly in $[l,2l]$, and use
+$\kappa n(S)\le\tr\xi^B L$. For $j\le l$, if a
+support $x[j]$ lies inside $B$ its contribution is
+unchanged, and if it misses $B$ the contribution is
+zero. Compare with the sum in $\xi$ over $x\in B$.
+For a split support the cost is bounded by
+$C e^{-c j^\nu}\sum_{y\in x[j]}\tr\xi p_y$ as in
+Lemma~\ref{grid}. It can split for at most $2j+1$
+choices of $u$ and is contained in $S[4l]$ when
+$j\le l$. For $j>l$, the total norm of relevant
+terms is bounded by the last error in \eqref{localrec}
+since each center must lie in $S[2l+j]$. Use positivity
+of each full $L_x$ to enlarge $B$ to $S[2l]$ in the
+comparison sum. This proves \eqref{localrec}.
+
+Take a physical region $I$ of diameter at most $a_0 r$
+and a Gibbs system agreeing with $D$ through $I[r]$,
+including any exterior bath. Let $\xi$ be its doubled
+canonical state pulled back by $W^\dagger$ on the
+sample and then restricted, with the bath discarded.
+Uniformly for $x\in I[r/2]$,
+$\tr\xi L_x\le C e^{-c r}$. Indeed $K_x$ has a row
+approximation by the same open Hamiltonian on an inner
+ball for both systems, and the corresponding changed
+term annihilates its canonical vector. The arbitrary
+exterior has no effect on this estimate by the
+real-time comparison of [E, Appendix I]. Take
+$l=\lceil\sqrt r\rceil$, start with $S=I[l]$,
+and iterate \eqref{localrec} through
+$\lfloor r/(16l)\rfloor$ steps. At fixed $\kappa>0$
+the recursion coefficient $C/(\kappa l)$ is at most
+$1/2$ for large $r$. All relevant sets have
+polynomial size in $r$, so $n(I[l])=o(1)$ uniformly.
+Projecting onto the vacuum on that set changes the
+expectation of a contraction there by at most
+$C\sqrt{n(I[l])}$. Use \eqref{prep} to transfer
+a physical test on $I$ and conclude boundary
+insensitivity. The one-radius result in [E] gives
+uniform complete MLSI.
+
+Thus a uniform positive $\kappa$ and uniform ordinary
+MLSI are equivalent with the stated preparation and
+original gap. A gapped path from zero interaction
+with bounded local velocities supplies such a
+preparation by spectral transport, as detailed in
+the companion on changing the size of a sample.
+The gap at a single endpoint is not assumed to
+supply the preparation.
+
+\raggedright\paragraph{Dependencies.}
+[E] is the repository proof edition
+\path{open-math-physics/equivalences/gibbs-two-tables-proofs.tex},
+including its local equilibrium, full window and
+one-radius estimates. The lifted evolution and Gaussian
+drift formulas are given in \path{mixing.tex} [M] and
+\path{quantum-flow.tex} [V]. The graph example [T] is
+\path{transverse-network.tex}. These are analytical
+arguments for review.
+\end{document}

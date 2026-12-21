@@ -1,0 +1,676 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Exact separability of finite thermal regions at a distance}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Separated thermal marginals}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Exact separability of finite thermal regions\\[4pt]at a distance\par}
+\medskip
+\noindent
+For separated sets of spins we prove an exact
+positive decomposition of their joint marginal.
+The distance is polynomial in inverse temperature
+and linear in the total number of observed spins.
+There is no count of the sites in the unobserved
+environment. We use the global Markov entropy
+bound, a measurement on an annulus of the canonical
+purification and a lower bound on the spectrum
+of each local factor. The lower bound is imposed
+on the components of the comparison, where it
+gives a quantitative interior of the separable
+cone.
+
+\section{Result and inputs}
+Let $K=\beta H$ be a finite-range quantum spin
+Hamiltonian on a finite square with open or
+periodic boundary, $\rho=e^{-K}/\tr e^{-K}$.
+Assume site dimension $q\ge2$ and range $R_0$
+fixed, with incident sum of term norms for
+$H$ at most $J$. Put $b=\beta J$,
+$\Delta=1+b$. All logs are natural.
+We use the full trace norm in error estimates.
+
+\begin{theorem}\label{thm:main}
+Let $T_1,\ldots,T_k$ be disjoint nonempty
+sets with $a=\sum_i|T_i|$. If
+\begin{equation}\label{eq:sep}
+             \dist(T_i,T_j)\ge C\Delta^2 a\qquad(i\ne j),
+\end{equation}
+then
+\begin{equation}\label{eq:exact}
+         \rho_{T_1\cdots T_k}
+          =\sum_h p_h\,\rho_{1,h}\otimes\cdots\otimes\rho_{k,h}
+\end{equation}
+for a finite probability distribution and densities
+on the indicated regions. The constant depends
+only on $q,R_0$. The factors can retain a
+maximally mixed product contribution as specified
+in Section 4. No commutativity, translation
+invariance, or global clustering assumption is used.
+\end{theorem}
+
+For two single sites the sufficient distance is
+$O((1+\beta J)^2)$, uniformly in the system size.
+Classical correlations may persist past that distance.
+The theorem allows each component to have arbitrary
+internal entanglement. It says nothing about
+entanglement localizable by measuring the rest of
+the system. In particular it is not a preparation
+of the entire lattice. The linear dependence on
+$a$ is important in interpreting the result.
+
+\key{Context.}
+Goel's preprints~\cite{G1,G3} study approximate
+separability for large regions and a joint weighted
+test needed for a different circuit reduction.
+Here we ask for an exact statement with a cost
+depending on the sizes of the observed systems.
+For this task a simple measurement in dimension
+$q^{|T_i|}$ is sufficient. We need no circuit
+claim or unproved corner estimate from those
+preprints. The step from approximate to exact
+separability uses the entropy variational
+inequality below. Trace closeness to a general
+separable density alone would not justify it.
+
+\subsection{The Markov input}
+For a full partition $A,B,C$ with buffer
+distance $r>R_0$ between $A,C$, write
+$K=P_{AB}+Q_{BC}$. For any densities $X_{AB}$,
+$Y_{BC}$ agreeing on $B$ we use
+\begin{align}
+  S(X)+S(Y)-S(X_B)-\tr P X-\tr Q Y
+                  &\le\log\tr e^{-K}+\eta(A,r), \nonumber\\
+   \eta(A,r)&\le C(1+|A|+\Delta)^C e^{-c r/\Delta}.
+                                                      \label{eq:med}
+\end{align}
+This follows from Kim~\cite{Kim}, Theorem 3, or
+Nishikawa and Kuwahara~\cite{NK}, Proposition
+S23. The actual pair gives $I(A:C\mid B)\le\eta$.
+We can allow arbitrary additional terms confined
+to a distant exterior if all the buffers in the
+argument separate them. To see this, use the
+ordered transport bound of~\cite{NK}, Theorem S4,
+before the spatial estimate. In a product formula
+alternate ordinary intervals and arbitrary unitary
+intervals within the exterior end. At fixed finite
+dimension such unitaries can be compiled inside
+the end. The transport on the buffer and its
+boundary charge are zero in the latter intervals.
+For an ordinary crossing the path weight until
+it reaches the other end is bounded by
+$\sum_{n\ge c r}(C\Delta |t|)^n/n!$ up to fixed
+rounding and a cap at one. Its integrated weight
+vanishes quadratically at zero. Split the
+ordered integral at a small multiple of
+$r/\Delta$ and use the exponential Poisson
+tail afterwards. This gives~\eqref{eq:med}
+by counting the crossings incident to $A$,
+as in Section 4.3 of~\cite{T}. The stronger
+arbitrary-end form is also discussed in
+Appendix A of~\cite{G1}. We never bound the
+conditional information after arbitrarily
+discarding parts of a physical conditioner.
+
+Write $\Phi=|\sqrt{\rho}\rangle$ in product
+coordinates and $\widehat A=AA'$ for a set
+and its copy. Two consequences of the
+unrotated estimate, Theorem 1 of~\cite{K},
+will be used. For \emph{any} positive definite
+tripartite state $\omega$ let
+\[
+  e(\omega;A,B,C)=
+       \|\sqrt\omega-\sqrt{\omega_{AB}}\,
+                   \omega_B^{-1/2}\sqrt{\omega_{BC}}\|_2 .
+\]
+If $D=I(A:C\mid B)_\omega$ then
+\begin{align}
+       e(\omega;A,B,C)&\le
+             C\sqrt{D\log(2d_A+2d_A/D)},                 \label{eq:vec}\\
+ I(\widehat A:\widehat C\mid B)_{|\sqrt\omega\rangle}
+        &\le C(1+\log d_A)\sqrt{e(\omega;A,B,C)} .       \label{eq:pair}
+\end{align}
+Here $d_A=\dim\mathcal H_A$, the value at
+$D=0$ is zero, and the subscript $2$ is
+Hilbert--Schmidt norm. The second bound
+uses conditional entropy continuity and
+purity. In detail the product of roots in
+\eqref{eq:vec} extends the canonical $AB$
+vector isometrically on the copy of $B$.
+It preserves the marginal on $\widehat A B$
+and gives $S(\widehat A\mid B)=0$ there.
+The actual paired information is twice
+$S(\widehat A\mid B)$ by purity and copy
+symmetry. This proves~\eqref{eq:pair}.
+The adjoint has the same vector bound.
+In all uses of these formulas the logarithm
+of the small-side dimension is at most
+polynomial in the observed size and $r$.
+
+\section{A measurement supported beyond a separate buffer}
+We give the construction for one region $T$
+of $a_0$ spins. Use $r\ge2R_0+1$ and define
+\[
+ \begin{array}{ll}
+     X=T\cup B_0,        &B_0=T[r]\setminus T,\\
+     B_1=T[2r]\setminus X,&B_2=T[3r]\setminus T[2r],\\
+     B=B_1 B_2,\qquad &C=(X B)^c .
+ \end{array}
+\]
+Brackets denote neighborhoods intersected with
+the lattice. Each of $X,B$ has size at most
+$C a_0(1+r)^2$. Clipping at a physical edge
+causes no change in the argument. The measurement
+will be on $B'$ only. In particular it avoids
+$B_0'$.
+
+\begin{lemma}\label{lem:measurement}
+There is a finite measurement with outcome $h$
+on the copies of $B$ in $\Phi$ such that
+\begin{equation}\label{eq:private}
+  \av_h\|\Phi^h_{T\widehat C}
+             -\Phi^h_T\otimes\Phi^h_{\widehat C}\|_1
+       \le C q^{C a_0}(1+a_0+r+\Delta)^C e^{-c r/\Delta}.
+\end{equation}
+Also the postmeasurement state with classical
+$h$ satisfies
+\begin{equation}\label{eq:hcost}
+                I(T:h\mid B_0)
+          \le C(1+a_0+r+\Delta)^C e^{-c r/\Delta}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\omega=\rho_{XB}$ and $\lambda=\rho_B$.
+The memory will be $B$ and one emission consists
+of $\widehat X$. Define the isometry
+\[
+ V:\mathcal H_B\longrightarrow\mathcal H_{XB X'},
+ \qquad V|v\rangle=
+   (\sqrt\omega\otimes\one_{X'})
+          (|I_X\rangle\otimes\lambda^{-1/2}|v\rangle)
+\]
+with tensor factors reordered as indicated.
+Here $|I_X\rangle$ is the unnormalized vector
+of the identity on $X$. Tracing $X$ shows that
+$V^\dagg V=\one$. On the canonical input vector
+for $\lambda$, with $B'$ untouched, $V$ gives
+the canonical vector of $\omega$. In particular
+the memory after discarding the emission is
+again $\lambda$, exactly.
+
+The isometry defined the same way for the
+marginal on $X B_1$ with identity on $B_2$
+will be denoted $V_0$. Its error on the
+canonical input is
+\[
+    \|(V-V_0)\sqrt\lambda\|_2
+             = e(\omega;X,B_1,B_2)
+             \le C(1+a_0+r+\Delta)^C e^{-c r/\Delta}=:e_1 .
+\]
+In fact $I(X:B_2\mid B_1)_\omega$ is bounded
+by $I(X:B_2 C\mid B_1)_\rho$ on a full
+partition, and we used~\eqref{eq:med}
+and~\eqref{eq:vec}. The same norm bound
+applies to any purified input with this
+memory marginal since the squared difference
+depends only on that marginal.
+
+\paragraph{Chronological selection.}
+We use the stationary-emission idea from the
+project's earlier diameter proof~\cite{W},
+here with a finite-dimensional test on the
+small target. Let $d=q^{a_0}$ and choose a
+finite rank-one POVM $\mathcal M$ on $T$
+whose classical output can be linearly inverted
+at trace-norm cost at most $2d$, including
+a quantum reference. For example choose a
+finite convex combination of pure projectors
+$\pi_j$ with weights $w_j$ having the uniform
+second moment
+\[
+            \sum_j w_j \pi_j\otimes\pi_j
+                     =\frac{\one+\mathrm{Swap}}{d(d+1)} .
+\]
+This moment follows by unitary invariance on
+the symmetric subspace and normalization.
+A finite combination exists by convexity in
+the real vector space of Hermitian matrices.
+Use effects $d w_j\pi_j$. The inverse sends
+output letter $j$ to $(d+1)\pi_j-\one$,
+as follows by contracting the displayed
+identity. This matrix has trace norm
+$2d-1$. The triangle inequality on the
+classical blocks proves the assertion.
+
+Starting in $\lambda$, repeat $V$ for $n$
+emissions. Measure the physical $T$ of each
+emission by $\mathcal M$, calling the records
+$Y_1,\ldots,Y_n$. For the final memory subset
+$B_2$ we have
+\[
+ \sum_{i=1}^n I(B_2:Y_i\mid Y_{<i})
+          = I(B_2:Y_1\cdots Y_n)\le 2\log d_{B_2}.
+\]
+Choose one fixed $i$ with term at most the
+average, and keep only the earlier record
+$h=Y_{<i}$. Leave the $i$th physical target
+unmeasured. Measuring it would give the same
+marginal used above since no later operation
+acts on that target. Conditional Pinsker, the
+inverse of $\mathcal M$ and Cauchy--Schwarz
+give mean product defect between that target
+and the final $B_2$ at most
+$4d\sqrt{(1+\log d_{B_2})/n}$.
+
+Replace the last emissions strictly after $i$
+by $V_0$ in reverse order. Each step costs
+at most $2e_1$ in trace norm since its
+unconditioned input still has memory density
+$\lambda$. The earlier records can be retained.
+The replacements do not affect $B_2$, so we
+may now stop at $i$. For states with a
+classical label, a trace norm change $t$
+in the joint state changes the mean product
+defect by at most $6t$. Indeed in each
+subnormalized block match traces by scaling
+one block to the other weight, then apply
+contractivity to the two marginals, with
+the mass discrepancy charged separately.
+Thus the new mean defect is bounded by
+\[
+                C d\sqrt{(1+\log d_{B_2})/n}+C n e_1 .
+\]
+The input to emission $i$ conditioned on
+the preceding outcomes is an ensemble of
+$\lambda$, say $\sum_h p_h\lambda^h$.
+Realize it by effects
+$(p_h\lambda^{-1/2}\lambda^h\lambda^{-1/2})^{\mathsf T}$
+on the copy $B'$ of the canonical input.
+They commute with $V$. We have obtained
+one measurement on $B'$ in the canonical
+vector of $\omega$. If $e_1<1$, take for
+instance $n=\lceil e_1^{-1/2}\rceil$.
+Otherwise use the trivial defect bound two.
+A vanishing error parameter can be replaced
+by a positive upper bound throughout.
+
+\paragraph{Reattaching the exterior.}
+Use the adjoint form of~\eqref{eq:vec} on the
+full partition $X B_1,B_2,C$. It approximates
+$\Phi$ by applying the isometry adjoining
+$\widehat C$ on \emph{physical} $B_2$ to
+the canonical vector of $\omega$:
+\[
+       \sqrt\rho\ \simeq\
+                \sqrt{\rho_{B_2 C}}\,\rho_{B_2}^{-1/2}
+                                                  \sqrt{\rho_{XB}} .
+\]
+The error has the same polynomial-exponential
+form as $e_1$, by~\eqref{eq:med}. In particular
+this isometry commutes with the prescribed
+measurement on $B'$, even over the same
+spatial sites. A channel from $B_2$ to
+$\widehat C$ cannot increase the product
+defect. Transferring the estimate back to
+the actual vector proves~\eqref{eq:private}
+with a decreased exponent. For~\eqref{eq:hcost}
+simply put $B'$ in the exterior end of the
+paired estimate with the physical $B_0$
+as conditioner. This is valid since the
+measurement did not touch any copy inside
+$X$. Apply~\eqref{eq:med}--\eqref{eq:pair}
+and data processing.
+\end{proof}
+
+\section{A local lower bound on the conditional states}
+We need a lower bound on the components
+of a separable comparison. It is enough to
+change the actual conditional states by a
+small amount in mean.
+
+\begin{lemma}\label{lem:floor}
+For the cut $T,B_0,F=(T B_0)^c$, let a classical
+extension on $T B_0 h$ have unconditioned
+marginal $\rho_{T B_0}$. Denote its conditional
+states by $\omega^h$. Then there are densities
+$\nu_h$ on $T$ with
+\begin{align}
+         \nu_h&\succeq e^{-2b|T|}\frac{\one_T}{d_T},
+                                                       \label{eq:floor}\\
+       \av_h\|\nu_h-\omega_T^h\|_1
+          &\le \sqrt{2\big[\eta(T,r)+I(T:h\mid B_0)\big]} .
+                                                       \label{eq:floorerr}
+\end{align}
+\end{lemma}
+\begin{proof}
+Assign to $P$ just the terms meeting $T$,
+so $\|P\|\le b|T|$, and let $Q=K-P$.
+Define for a prescribed density $z$ on
+$B_0$ the maximum
+\[
+      f(z)=\max_{\theta_{B_0}=z}
+                     \{S(T\mid B_0)_\theta-\tr P\theta\}.
+\]
+It is concave by concavity of conditional
+entropy. The maximizer $\theta_z$ exists.
+In the following all variables can be
+restricted to $T\otimes\supp z$ since
+positivity forces every extension to lie
+there. On this space the maximizer is
+faithful: mixing with $\one_T/d_T\otimes z$
+would otherwise have unbounded positive
+right derivative of entropy at zero, whereas
+the energy derivative is bounded.
+The multiplier for the prescribed marginal
+then gives
+\[
+              \theta_z=\frac{\exp(-P_z-\one_T\otimes H_z)}
+                     {\tr\exp(-P_z-\one_T\otimes H_z)} ,
+\]
+with $P_z$ the compression of $P$ and $H_z$
+some Hermitian matrix on $\supp z$.
+Indeed the derivative of $S-\tr P\theta$
+must vanish along all Hermitian directions
+with zero partial trace. Their orthogonal
+complement consists precisely of the
+operators on $B_0$. The same identity shows
+that for any such extension $\omega$
+\[
+    f(z)-S(T\mid B_0)_\omega+\tr P\omega
+                                 =D_{\rm rel}(\omega\Vert\theta_z).
+\]
+
+For every unit vector $v$ on $T$, evaluate
+the numerator of the reduced state at $v$
+by summing diagonal entries in an eigenbasis
+of $H_z$. Scalar Jensen in the spectral
+resolution of the exponent bounds this sum
+below by $e^{-\|P_z\|}\tr e^{-H_z}$.
+The denominator is at most
+$d_T e^{\|P_z\|}\tr e^{-H_z}$ by the
+variational principle. This proves
+\eqref{eq:floor} for
+$\nu_h=(\theta_{z_h})_T$,
+$z_h=\omega^h_{B_0}$, independently of
+the spectrum of $z_h$.
+
+Finally apply~\eqref{eq:med} with the
+maximizer at $z=\rho_{B_0}$ and the
+unchanged marginal on $B_0 F$. Subtract the
+true Gibbs value. This gives
+\[
+ f(\rho_{B_0})-S(T\mid B_0)_\rho+\tr P\rho
+                 \le \eta(T,r)-I(T:F\mid B_0)_\rho .
+\]
+By concavity $\sum_h p_h f(z_h)\le f(\rho_{B_0})$.
+Averaging the relative entropy identity,
+the difference of the two conditional entropies
+adds exactly $I(T:h\mid B_0)$ and the energy
+terms cancel. Discard the nonpositive term.
+Pinsker, partial trace and Cauchy--Schwarz
+prove~\eqref{eq:floorerr}.
+\end{proof}
+
+\section{Passing to an exact positive sum}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The case of a single region is immediate.
+Take $r$ a large fixed multiple of $\Delta^2 a$
+and use separation greater than $8r$ by
+adjusting the stated constant. Apply the
+measurement lemma to each $T_i$ on the
+same original vector. Their copy supports
+are disjoint. Every other measurement lies
+in $\widehat C_i$, the exterior of the
+$i$th construction. Thus the estimate on
+$T_i$ against the joint exterior can be
+used before processing the other regions,
+including their records. Let $h_i$ be the
+individual labels, $h$ their tuple, and
+choose $\nu_{i,h_i}$ by Lemma~\ref{lem:floor}
+using only $h_i$.
+
+For precision on this point, the state of
+$T_i$, the other target systems and all
+classical records differs from the state
+with $T_i$ replaced by $\nu_{i,h_i}$ while
+retaining the rest by at most the sum of
+\eqref{eq:private} and~\eqref{eq:floorerr}
+for that individual measurement. This follows
+by applying the other measurements and
+partial traces to the product comparison
+on $\widehat C_i$. Detach the target systems
+successively, using trace-norm contractivity
+for the operations that replace earlier
+targets by their selected states. Their
+records are retained. No assertion of
+uniform error at fixed $h$ is made.
+After forgetting the records the target
+state $\rho_*$ is the original marginal,
+and the comparison is
+\begin{align}
+       \sigma_*&=\sum_h p_h \bigotimes_i \nu_{i,h_i},\nonumber\\
+       \|\rho_*-\sigma_*\|_1
+           &\le C k q^{C\max_i|T_i|}
+                   (1+a+r+\Delta)^C e^{-c r/\Delta}.
+                                                        \label{eq:approx}
+\end{align}
+
+Write $d=q^a$. Subtracting
+$\lambda\one/d$, where $\lambda=e^{-2ba}$,
+from $\sigma_*$ leaves a separable positive
+matrix. Indeed expand each factor as the
+floor in~\eqref{eq:floor} plus a positive
+matrix, and take the term with all the floors.
+To complete the proof we record an elementary
+ball in the separable cone. A Hermitian matrix
+$Y$ on $a$ sites can be expressed in products
+of Hermitian one-site involutions with real
+coefficient sum in absolute value at most
+$(2q^2)^a\|Y\|$. Expand matrix units on each
+site, using the two-level $X$ and $Y$ matrices
+off the diagonal, filling their zero complement
+by an average of opposite signs. Use differences
+of reflections on the diagonal and take the
+Hermitian part. For an involution product $P$,
+$\one\pm P$ is diagonal and nonnegative in a
+product basis. Consequently $\one+Y$ is
+fully separable if $(2q^2)^a\|Y\|\le1$.
+
+Apply this ball estimate to
+$2d(\rho_*-\sigma_*)/\lambda$. The condition
+is satisfied since $k\le a$ and the right
+side of~\eqref{eq:approx} is at most
+$\lambda/(2d(2q^2)^a)$ for our sufficiently
+large multiple of $\Delta^2 a$. In checking
+this inequality the exponent $r/\Delta$
+pays $C(1+b)a$ and the logarithms of the
+polynomial factors. We have proved that
+\[
+            \rho_*-\frac{e^{-2ba}}{2}\,
+                    \frac{\one}{q^a}
+\]
+is separable as an unnormalized positive
+operator. Normalization and convexity give
+\eqref{eq:exact}.
+\end{proof}
+
+\section{A version with an arbitrary reference}
+In the argument for one $T$ the entire
+unobserved end may include a system $R$
+of arbitrary dimension interacting in any
+way with the remote spins. Keep it rather
+than tracing it out when applying
+Lemma~\ref{lem:measurement}. For any
+$r$ as there, one obtains
+\begin{equation}\label{eq:one}
+ \left\|\rho_{TR}-\sum_h p_h\nu_h\otimes\rho_R^h\right\|_1
+            \le C q^{C|T|}(1+|T|+r+\Delta)^C e^{-cr/\Delta},
+        \qquad \sum_h p_h\rho_R^h=\rho_R ,
+\end{equation}
+where each $\nu_h$ has~\eqref{eq:floor}.
+The arbitrary field must be confined to
+$C$ in all three cuts. In this case use the
+ordinary bounded-size end in~\eqref{eq:vec},
+including when applying its adjoint form.
+There is no log dimension of $R$.
+Equation~\eqref{eq:one} is a statement in
+ordinary trace norm. If $R$ is arbitrarily
+large, the floor this produces is proportional
+to $\one_T\otimes\rho_R$, which can be
+arbitrarily small in some directions. Thus
+the same final ball argument cannot simply
+be applied with $a=|T|$ to deduce exact
+separability from an arbitrary $R$.
+
+There is an important exception when the
+test can be made uniformly on \emph{all}
+inputs of a channel, with the same error.
+The following finite-dimensional observation
+will be useful for local thermal amplitudes.
+
+\begin{proposition}[From uniform tests to an exact channel]\label{prop:eb}
+Let $\mathcal N$ be a trace preserving completely
+positive map with output dimension $d$. Suppose
+for every purified input on the input and a
+reference $R$, the output admits an approximation
+as in~\eqref{eq:one} of trace-norm error at most
+$\delta$, keeping its exact reference marginal
+and with each prepared state at least
+$\lambda\one/d$. Assume $0<\lambda\le1$.
+If $\delta\le c\lambda/d^3$, then $\mathcal N$
+is exactly a measure-and-prepare channel.
+Its unnormalized Choi matrix remains separable
+and positive after subtracting
+$\lambda\one/(2d)$ on the joint output and input.
+\end{proposition}
+\begin{proof}
+Let $\mathcal K$ be the compact convex set
+of channels of the form
+$\lambda\mathcal D+(1-\lambda)\mathcal E$,
+where $\mathcal D$ replaces its input by
+normalized identity and $\mathcal E$ is
+measure-and-prepare. Each approximation
+in the hypothesis is the action of some
+member of $\mathcal K$ on that purification.
+Indeed the subnormalized reference states
+sum to the correct marginal, so are
+obtainable by a POVM on the purifying input,
+using inverse square roots on the support.
+Split off the indicated floor in the output.
+This also covers $\lambda=1$.
+
+For a fixed channel from $\mathcal K$ the
+trace-norm error on a purification is concave
+in the input density. Purify a mixture using
+coherent orthogonal flags on the reference,
+then dephase the flags and use trace-norm
+contractivity. Purification independence
+follows from isometries on the reference.
+The objective is continuous, using canonical
+purifications, and convex in the channel.
+Finite-dimensional minimax gives one member
+$\mathcal E_0$ within $\delta$ on all purified
+inputs.
+
+Use the Choi convention with the unnormalized
+identity vector. For every matrix unit $E_{ij}$
+on the output the coefficient
+$(\mathcal N-\mathcal E_0)^*(E_{ij})$
+has norm at most $2\delta$ by decomposing into
+two Hermitian contractions. Its transpose
+has the same norm. Hence the Choi difference
+has an expansion $\sum_\ell H_\ell\otimes R_\ell$
+in Hermitian factors with $\|H_\ell\|\le1$
+and $\sum_\ell\|R_\ell\|\le C d^2\delta$.
+This follows by joining the two off-diagonal
+adjoint entries for each pair. Each
+$\one\pm H\otimes R$ with both factors
+Hermitian contractions is separable by
+diagonalization on the two sides.
+The stated smallness condition therefore
+allows adding the Choi difference to
+$\lambda\one/(2d)$ while remaining in the
+separable cone. The remaining part of the
+Choi matrix is already separable with
+another such floor. A separable Choi matrix
+of a channel gives the required POVM by
+partial trace and transposition of the
+input factors.
+\end{proof}
+
+\key{Scope.}
+Theorem~\ref{thm:main} does not use the
+proposition or any local circuit synthesis.
+Conversely the proposition needs a uniform
+input statement. In particular the ordinary
+Gibbs marginal estimate alone cannot be
+reinterpreted as an estimate after arbitrary
+filtering on the remote system.
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{Kim} I. H. Kim,
+\href{https://hexagonmath.org/2612.03328v1}{Global Markov
+property of quantum Gibbs states}, Theorems 1--3 (2026).
+\bibitem{NK} H. Nishikawa and T. Kuwahara,
+\href{https://arxiv.org/abs/2612.29166}{Quantum Thermal
+States Are Globally Markov at Any Temperature},
+Theorem S4 and Proposition S23 (2026).
+\bibitem{G1} D. Goel,
+\href{https://hexagonmath.org/2612.04109v1}{Hastings's
+(2011) 2D Thermal Triviality Question Reduces to a
+Single Corner Inequality}, Section 4 and Appendix A
+(2026).
+\bibitem{G3} D. Goel,
+\href{https://hexagonmath.org/2612.04111v1}{Gibbs States
+Pass Structured Joint Separability Tests}, Section 9
+(2026).
+\bibitem{K} Companion manuscript, \emph{Global Markov estimates
+for a thermal square root}, Theorem 1 (2026).
+\bibitem{T} Companion manuscript, \emph{An explicit temperature
+prefactor for the logarithmic-depth construction},
+Section 4.3 (2026).
+\bibitem{W} Project manuscript, \emph{A puncture argument for
+polylogarithmic gate diameter in two-dimensional
+Gibbs states}, Appendices C and F (2026).
+\end{thebibliography}
+\end{document}

@@ -4,7 +4,7 @@
 
 The initial memory of a sequence of quantum channels can have correlations with both a reference and an old quantum record. Each channel produces more records and passes only the new memory to the next channel. We seek a dimension-independent rate for the loss of the information about the reference remaining in the memory conditional on all records.
 
-**[Conjecture 1, p. 3](history.pdf#page=3) remains open.** It is Conjecture 102 of the [thermal draft](../radius/openquestion.tex). In particular, the proposed gate radius in the conditional [Theorem 104](../radius/secondmesh.tex) still requires an additional estimate.
+**December 18, 2026 update.** The [qubit counterexample](../punctures/quantum-history-obstruction.pdf) refutes [Conjecture 1, p. 3](history.pdf#page=3), also Conjecture 102 of the [thermal draft](../radius/openquestion.tex). For every $0<p\le 1$ a fixed channel has one-step information $O(p)$ on all inputs and maximum residual information $\Theta(p/n^2)$ after $n$ steps. The [new preparation draft](../punctures/) uses a stronger completely positive comparison on full physical bands. These arguments are unreviewed.
 
 ## Quantitative progress
 

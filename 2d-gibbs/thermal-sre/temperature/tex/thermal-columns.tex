@@ -1,0 +1,825 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Isolating the rectangular polar in a thermal transfer}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Circuit cost of the thermal return}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Isolating the rectangular polar\\[4pt]in a thermal transfer\par}
+\medskip
+\noindent
+The interface formula in the improved temperature
+bound involves a Gibbs root, several invertible products
+and the inverse of an operator on a full strip.
+Here we combine the normalization with the inside
+vector. Only one rectangular polar map then has
+to be supplied. We show that the remaining operations,
+including the square polar rotation, have polynomial
+cost in the patch size on ordinary disks. On corridors
+the same calculation requires polynomial-scale blocks
+of the separate fields. This gives a more specific
+synthesis problem for the general noncommuting case.
+The required rectangular polar has not been implemented
+at that cost in general.
+
+\section{The reduction}
+Use the notation of S~\cite{S}, Section 5.
+The exterior port is $D$, the inside is $C$,
+and $C'$ is a copy of $C$. Write $M=L_C/\|L_C\|_2$
+for the normalized inside amplitude. Use vectorization
+$|X\rangle=\sum X_{ij}|i\rangle|j\rangle$.
+The central right ratio is $G$. All unmarked
+tensors are extended by identity on unused sites,
+including $C'$ for operations on $D C$. The
+two exact split roots on $P_0$ together are
+$S_0=S_{0,D}\otimes S_{0,C}$ and those on the
+larger band are $S_P$. Put
+\begin{align}
+  Q&=\tr_C[(\one_D\otimes M^\dagg M)G G^\dagg],
+                  &Y_0&=\mathop{\rm pol}(G^\dagg S_0),\nonumber\\
+  F x&=(G^\dagg\otimes\one_{C'})
+                (S_{0,D}x\otimes |M^\dagg\rangle),
+                  &J&=\mathop{\rm pol}(F).
+                                                   \label{eq:F}
+\end{align}
+Here $\mathop{\rm pol}(F)=F(F^\dagg F)^{-1/2}$.
+By definition
+\[
+          F^\dagg F=S_{0,D} Q S_{0,D}.
+\]
+In particular the $M^\dagg$ in~\eqref{eq:F}
+matters. An inside vector $|M\rangle$ gives
+a different Gram in general.
+
+The column in the finite input problem~\cite{B}
+is
+\begin{equation}\label{eq:main}
+       \mathcal A x=(U_\partial^\dagg T_{\rm phys}
+                        \otimes\one_{C'})(x\otimes|M\rangle).
+\end{equation}
+All physical angles and positive corrections
+are those proposed in S and in~\cite{I,Z}.
+We retain the scales of those papers. In
+particular $s=\lceil e^{B_*\Delta}\rceil$,
+$\Delta=1+\beta J_{\rm loc}$,
+$\log m=O(\Delta^4)\le s^{1/20}$ after increasing
+$B_*$. Constants in powers of $m$ are fixed.
+A short block below is a unitary block at
+$\poly(m)$ scale with $\poly(m)$ elementary
+gates, to error $e^{-m^p}$ before scaling for
+any prescribed fixed $p$. The polynomial for
+size can depend on $p$. For the implementation
+using~\cite{B} keep the number of work sites
+bounded by a fixed power independent of $p$,
+as discussed in Section 5. In intermediate
+estimates we will also specify larger or smaller
+scales for the same circuit convention.
+
+\begin{theorem}\label{thm:column}
+For a fresh ordinary disk, a short block for
+the single isometry $J$ in~\eqref{eq:F}
+suffices for a short block for $\mathcal A$.
+The remaining blocks can be constructed from
+the finite-range interactions. In particular
+$Y_0$ has a polynomial-size unitary
+implementation to the prescribed accuracy,
+regardless of the smallest eigenvalues of
+the two isolated thermal roots.
+
+For an isolated corridor with the separated
+terms of S, the same conclusion holds if
+each additional term used in the relevant
+restrictions has a short block, with the
+corresponding polynomial workspace bound.
+For example a polynomial number of polynomial
+norm terms can be given by explicitly local
+matrices on $O(\log m)$ sites apiece or by
+individually specified short unitary blocks.
+No such general block claim is made for the
+long arc fields of the pressure argument.
+\end{theorem}
+
+\subsection{An exact algebraic cancellation}
+Recall from S the notation
+\[
+ W(t)=S_P^{-\ii t}(S'_0)^{\ii t}
+                =W_D(t)\otimes W_C(t),\qquad
+ V=U_o^\dagg Z_P=V_D\otimes V_C.
+\]
+The prime on $S'_0$ adds the isolated remaining
+parts of the larger band. In the cut frame use
+\[
+   T_0=Y_0^\dagg G^\dagg S_{0,D}
+                     (S_{0,D}Q S_{0,D})^{-1/2},
+  \quad T_{\rm phys}=V
+     \left(\int_{\mathbb R}\mu(t) W(t)T_0 W(t)^\dagg\,dt\right)
+                                                        V^\dagg .
+\]
+Here $\mu$ is the normalized $e^{-\cosh t}$ density.
+The factorization in S, Eq.~(5), on the whole isolated inside gives
+\[
+             M=Z_C S_C E_C/c,\qquad
+        S_C=e^{-K_C/2},\qquad c=\|L_C\|_2 .
+\]
+$S_C$ denotes the root on that whole inside in
+this formula. Define
+\begin{align}
+       B_C&=V_C^\dagg Z_C E_C^{-\dagg},\qquad
+                B'_C=(Z_C E_C)^{\mathsf T},\nonumber\\
+       D(t)&=G^\dagg(\one_D\otimes W_C(t)^\dagg B_C)G^{-\dagg}.
+                                                         \label{eq:D}
+\end{align}
+Since $V_C^\dagg M=B_C M^\dagg Z_C E_C$,
+we have exactly
+\begin{equation}\label{eq:collapse}
+ \mathcal A=U_\partial^\dagg V
+    \int_{\mathbb R}\!\mu(t)\,
+       W(t)Y_0^\dagg\big(D(t)\otimes B'_C\big)
+                            J W_D(t)^\dagg\,dt \ V_D^\dagg .
+\end{equation}
+The notation for the tensor factors in this
+display is $D C$ and $C'$. For verification,
+start with $J W_D(t)^\dagg V_D^\dagg x$,
+cancel $G^{-\dagg}G^\dagg$ and apply the
+two inside factors of~\eqref{eq:D} to
+$|M^\dagg\rangle$. The result before $G^\dagg$
+is the desired $W_C(t)^\dagg V_C^\dagg |M\rangle$
+together with the indicated exterior matrix
+on $W_D(t)^\dagg V_D^\dagg x$. No inversion
+of the small eigenvalues of $M$ occurred.
+All of the inverse square root of the strip
+weight is inside $J$.
+
+\section{The square polar}
+On $P_0$ denote the two regular comparisons
+with the central line split and joined by
+subscripts $d,a$, respectively. Choose its
+outer edges on the sector and cell boundaries
+as in~\cite{I}. Then their initial product
+$S_{\rm cell}$ is common, and their right
+ratio is exactly $G$ because the data
+cones fit. With exact propagators $U_j,V_j$,
+regular right products $\widehat V_j$ and
+errors $E_j=V_j^{-1}\widehat V_j$, write
+\[
+   S_j=U_j^\dagg S_{\rm cell}V_j,\quad
+       S_d=S_0,\quad G=\widehat V_d^{-1}\widehat V_a .
+\]
+These are finite-region comparisons with no
+input weights. It follows directly that
+\begin{equation}\label{eq:Y}
+       S_0 G=U_d^\dagg U_a S_a R,\qquad
+                 R=E_a G^{-1}E_d^{-1}G .
+\end{equation}
+Indeed the right product in the middle before
+substitution of $R$ is $V_a^{-1}V_dG$.
+In particular
+\[
+               Y_0=\mathop{\rm pol}(R^\dagg S_a)
+                                             U_a^\dagg U_d .
+\]
+We give the block-strength version of the
+weighted comparison in Section 3. It supplies
+a small block for $R-\one$ of scale
+$e^{-c s\log s}$ before adding identity.
+Hence $R^\dagg$ has a short block and
+both its norm and its inverse norm are
+bounded by two. Theorem 1 of~\cite{L}
+applied with $H=K_a$ and $D=R^\dagg$
+now gives the square polar in polynomial
+cost in $m$. This is the rescaled resolvent
+step. Naively taking the polar by its smallest
+thermal singular value would charge an
+exponential in the volume of the band.
+The two exact unitary propagators are computed
+to the same precision by the real-time
+operations below.
+
+\section{Weighted comparisons as circuit blocks}
+We give the needed implementation details.
+An estimate only in operator norm on a
+matrix with many entries would not be
+a bound on its circuit cost.
+
+\subsection{Ordinary operations}
+A short real-time evolution of a polynomial
+norm Hamiltonian given by short blocks has
+a short implementation for times polynomial
+in $m$. Use a Taylor series on intervals of
+bounded block scale times duration and the
+amplification and counter rules of~\cite{B},
+Section 3. This applies to Hamiltonians with
+fixed terms removed and to controlled finite
+choices of restrictions. For an anchor of
+a rapid comparison, use a time cutoff
+$T=C_p\log m$ with sufficient slack in $C_p$.
+The discarded tail $\exp(-c e^T)$ can pay
+also for the norm of every unexpanded product
+here, at most $\exp(m^{C_1})$. Real quadratures
+of polynomial length and bounded total mass
+suffice for its generator. Real-time blocks
+on the retained interval have unitary
+implementations as just described.
+
+Every restricted propagator gate on an ordinary
+box or its enlarged end has restoration strength
+$O(\Delta s)$. It and its inverse admit
+polynomial-size blocks of scale at most
+$e^{C\Delta s}$. One way to check the exponent
+is to use the fixed generator approximations
+of~\cite{J}, Section 2, with summed real scales
+bounded by a constant times the restored
+strength. For additional field blocks, the
+exponentials used for conjugations of each
+ordinary restored term are actual unitary
+approximations to real-time evolutions. If
+work is used, take the selected data element
+after conjugation, with precision enlarged
+for the subsequent costs. Hence these
+generators are linear combinations of block
+matrices of norm and scale at most one times
+their individual coefficients. Use short
+analytic intervals with coefficient variation
+cost at most one. Truncate the ordered
+exponential to polynomial order, sampling
+times by the finite quadrature below. Its
+absolute scale can be bounded by
+$\exp(C\int\sum |a_j|)$ with a fixed
+constant, since a positive quadrature on
+each ordered simplex has exactly its volume.
+Equivalently use the short product construction
+of~\cite{J} on explicitly conjugated local
+terms when no work is needed. Even an
+overall factor $e^{O(\Delta s)}$ in the error
+is absorbed by a larger precision power.
+The number of nonempty intervals and of
+terms is polynomial in $m$.
+For the small orientation changes outside
+the large cells use Section 4.1 of~\cite{B}.
+The same formula there for the right factor
+uses the middle trace of $U_+ C_{\rm patch}
+U_-^\dagg$ in place of that for the left
+factor. Here $C_{\rm patch}=Z_+ V_*^{-1}
+Z_-^\dagg$ in the notation of the oriented
+step of~\cite{D}. Its difference from
+$V_i^{-1}$ has the identical small block
+estimate. Invert identity plus that change
+by a Neumann series at the small scale.
+Consequently the regular right factors
+have the same $e^{C\Delta s}$ scale bounds,
+including their orientation corrections.
+
+For clarity on workspace in the ordered
+exponential construction, one can also use
+the following discrete rule on a short
+interval. Approximate the analytic generator
+by the polynomial interpolation in~\cite{J}
+using real samples, with constant loss in
+summed real scales. Take a positive quadrature
+in each of the ordered time ratios, exact to
+polynomial degree. A direct implementation
+that stores a full polynomial-length sequence
+of times would have a space exponent depending
+on precision. Instead use the product formula
+of~\cite{J}, Section 3, on a polynomial list
+of fixed matrices. For a single exponential
+of a small multiple $cX$ of a unit-scale
+block, truncate the Taylor series and reuse
+work by the counter rule. Its scale is at
+most $e^{|c|}$. For a difference from identity
+use scale $|c|e^{|c|}$ and for a difference
+of two exponentials of the same $X$ with
+parameters $c,c'$ use the telescoping
+power differences or integrate the derivative.
+The scale is at most
+$|c-c'|e^{|c|+|c'|}$ with arbitrary extra
+precision. The adjacent transposition and
+paired-sweep proof of~\cite{J}, Section 4,
+therefore applies to sufficient numerical
+precision, in either direction.
+The Taylor truncations here need not be
+mutual exact inverses because we only use
+these blocks as finite approximations of
+individual matrices. The number of factors
+in a telescope affects the size and a
+logarithmic counter. This variant proves
+the required log scale $C\Delta s$ with
+the stated workspace. For anti-Hermitian
+propagators, use unitary implementations by
+subdivision at bounded integrated block scale
+and amplification of each such short
+approximation. All additional nested uses
+in this paragraph have bounded depth of
+composition in the sense of block constructions.
+
+\subsection{Suppression after conjugating a local difference}
+Let $P$ be a restored local term and use
+$\alpha_v(P)$ for the real-time evolution
+under an ordinary or separated Hamiltonian
+of S. Let $\alpha_v^0(P)$ be the evolution
+restricted to the prescribed ball or enlarged
+end region. Use $|v|\le C_p\log m$. Let $B$
+be a product as in Lemma 2 of S, including
+a fixed number of additional boundary
+products. All the following estimates are
+for polynomial-size blocks with arbitrary
+prescribed error $e^{-m^p}$. They concern
+the actual represented matrices before
+division by the stated scales.
+
+\begin{lemma}\label{lem:weighted}
+There is a block of scale
+$\|P\|e^{-c s\log s}$ for
+\begin{equation}\label{eq:weight}
+                 B^{-1}\big(\alpha_v(P)-\alpha_v^0(P)\big)B .
+\end{equation}
+If the restricted operation misses $B$ this
+also gives such a block for
+$B^{-1}\alpha_v(P)B-\alpha_v(P)$. In these
+formulas an initial ordinary local contraction
+times a nonminimal norm allowance can use
+the allowance in place of $\|P\|$.
+\end{lemma}
+
+\begin{proof}
+First take the difference without $B$.
+For the ordinary ball use the ordered
+commutator expansion of~\cite{Z}, Section 3.1.
+The number of steps is $k_1=\lfloor c_1 s\rfloor$.
+Its mass is bounded by
+\[
+       \|P\|\poly(m)
+           \frac{(C\Delta T)^{k_1}}{k_1!}
+          \le\|P\|e^{-c_2 s\log s} .
+\]
+This holds for real-time commutators with
+a unitary on a distant set as well, by
+stopping after $k_1$ steps and bounding
+the remaining commutator by the two
+ordered terms. At an enlarged end, apply
+the integral proof of S, Lemma 1. On the
+outer radial boundary use ordinary commutators
+running backwards. At the angular sides
+use $k=\lceil s^4\rceil$ successive cuts.
+Each step is a commutator with a sum of
+ordinary crossings of total norm
+$O(\Delta s)$, interleaved with unitary
+evolutions of actual restrictions. The
+integral mass on continuing through $k-1$
+cuts is bounded by a polynomial factor times
+$(C\Delta s T)^{k-1}/(k-1)!$. The stopped
+terms vanish in the last commutator exactly.
+Even constant factors per integration
+variable are absorbed by these factorials.
+Section 3.3 below spells out the finite selection
+of the words. No time discretization
+exponential in the desired accuracy is used.
+
+For the additional conjugations use a core
+covering each gate as in Lemma 2 of S, and
+write $E_i$ for its normalized partial trace
+with identity reinserted. On the difference
+$\mathcal D$ in parentheses in~\eqref{eq:weight}
+expand
+\[
+     \mathcal D_{S'}=
+        \prod_{i\in S'}(1-E_i)\prod_{i\notin S'} E_i\mathcal D .
+\]
+The $E_i$ can be implemented by uniform
+one-site Weyl conjugations on the core,
+using a product of label registers. The
+average is exact for every fixed site
+dimension. Every term after averaging is
+the identity on the unselected cores, in
+the sense that the represented matrix acts
+trivially there. Conjugate that matrix by
+only the gates in the bounded overlap cones
+of the selected cores. They suffice by exact
+cancellation for the ideal matrix. It is
+permitted to omit those cancelled gates
+\emph{before} approximating the retained
+expression. For $j=|S'|$ the remaining
+conjugation and all subset labels cost at
+most $e^{C\Delta s j}(C m^{C'})^j$ in scale,
+using the individual gate bounds above.
+At bounded $j$ use the preceding difference
+bound with the extra factor $2^j$.
+
+At larger $j$ choose $l\ge c_3 j$ ordinary
+selected cores with disjoint enlargements
+avoiding the original support and the bounded
+number of exceptional cores. Use an ordered
+greedy packing in the bounded-degree graph.
+At fixed Weyl unitaries the mixed difference
+over these $l$ cores is the alternating
+sum of evolutions with the Hamiltonian
+changed by conjugating at those cores.
+In the disconnected picture omitting their
+perimeters, the evolution of $P$ does not
+depend on the choices. The restored
+interaction-picture generator is a sum of
+perimeter evolutions. Each summand depends
+on at most one choice. Its difference
+has the ordinary commutator expansion from
+the first paragraph and thus has a block
+of scale $e^{-c_4s\log s}$, including the
+perimeter count. The commutator compares
+with the unitary on that core since the
+perimeter itself is unchanged.
+
+For the selection bound one needs only
+$l$ insertions. Use the Duhamel difference
+in the first variable, then the exact product
+rule for a difference in each other variable.
+Each new difference can hit only one of the
+intervening propagators, since the preceding
+insertions are independent of its variable.
+This gives a time simplex for each order of
+the $l$ insertions. In between, each
+interaction-picture propagator is taken
+at an actual binary choice and can be
+written using the full and the disconnected
+evolutions at the two endpoints of the
+interval. This is the finite-difference
+argument of~\cite{D}, appendix on sparse
+corrections. It bounds the total scale by
+\[
+          \|P\|\,2^{O(j)}
+               (C T e^{-c_4 s\log s})^l .
+\]
+One may even overpay a polynomial in $m$
+per insertion for the orders. The same
+calculation holds in the restricted
+Hamiltonian for $\alpha_v^0$. This small
+scale pays the conjugations and subset
+labels above by increasing $B_*$. Summing
+over $j$ gives the assertion. The final
+claim of the lemma uses commutation of the
+restricted term and subtraction of the
+unconjugated difference.
+\end{proof}
+
+\subsection{Selection and precision}
+Here are finite implementation details for
+the large sums in the lemma. They also
+specify the meaning of the polynomial
+cost there.
+\begin{enumerate}
+\item The Hamiltonians have a fixed polynomial
+number of terms in a patch. The block
+assumption on extra fields is on those
+terms individually. The choice of the
+ordinary terms and the support of each
+field can be recorded in a polynomial
+table of bits. At a restriction test the
+support for containment, or omit the
+designated crossing terms. A conjugation
+by fixed Weyl choices at several cores is
+implemented by their product. A real-time
+call with the chosen Hamiltonian uses the
+sum of the controlled term blocks and the
+unitary simulation in Section 3.1. Different
+individual choices do not require independent
+copies of the entire data or separate
+descriptions at every global mask.
+\item A size-$j$ selection uses $j$ addresses
+in a polynomial list, flags to check order
+and validity, and the reversible greedy
+packing. Pay the number of possible ordered
+lists $(C m^{C'})^j$ as above, retaining
+only the prescribed ordering. Factors
+$1-E_i$ are selected by a binary choice
+and a phase. For the mixed differences
+on the packed subset keep the fixed
+unitaries, the ordered insertion list and
+the binary choices before and after each
+Duhamel difference. These choices can
+be updated by the discrete product rule.
+When taking a difference on one propagator, set
+the other propagators on one side to the
+new choice and those on the other to the
+old choice. A polynomial-size list of
+binary masks records the result. No
+table indexed by all masks is used.
+\item For the ordered integrals use the
+decreasing time ratios and the dyadic
+moment grids of~\cite{Z}, Section 3.1.
+The simplex of $r'$ times over length $v'$
+has volume $|v'|^{r'}/r'!$. Its normalized
+ratio measures have densities
+$(k'+1)x^{k'}$ on $[0,1]$. In nested
+integrals keep the extra powers from
+the inner volumes as factors of the upper
+times, bounded using $T$, and retain
+their actual ratios in $[0,1]$ as scalar
+multipliers. Binary-controlled rotations
+or a single extra flag per ratio suffice.
+For example a nonnegative dyadic parameter
+in $[0,1]$ is the fraction of uniformly
+selected words below its binary numerator.
+Products can use separate flags. There are
+only polynomially many variables, with
+degree bounds fixed by the number of
+insertions and by $s^4$, independently of
+the desired precision exponent. The
+quadrature variation cost of at most two
+per variable was allowed in the commutator
+estimates. A dyadic grid of polynomial
+size in $m$ requires $O_p(\log m)$ bits.
+Multiplying the dyadic ratios to get
+durations and subtracting endpoints uses
+a polynomial number of such bits, with
+fixed workspace power. Individual real-time
+evolutions at each selected dyadic duration
+can be performed by binary-controlled
+evolutions at fixed dyadic times.
+\item For a rigorous error estimate use a
+Taylor polynomial for each true exponential
+in the integrands for the purpose of
+choosing the quadratures. Every generator
+has polynomial norm and the sum of the
+numbers of operations in a word is bounded
+by a fixed polynomial. Taylor degrees a
+sufficiently large polynomial in $m$ give
+errors $e^{-m^{p'}}$ for any prescribed
+$p'$ even with the crudest product bounds
+$e^{m^{C_0}}$ for these true operators and
+unnormalized weights. The polynomial degree
+in each ratio remains polynomial since
+each duration is a sum or product of
+polynomially many dyadics. Increase
+the moment degree accordingly. Then use
+the actual real-time implementations at
+the selected nodes with the enlarged
+precision, rather than their Taylor
+polynomials on the data. All block sums
+and products have sufficient accuracy
+by telescoping with the preceding scale
+bounds. Polynomial wire counts in the
+number of addressing bits can be increased
+by fixed powers of $m$, independent of
+$p$, since $(\log m)^c$ at fixed $c$
+is bounded by $m$ eventually. For isolated
+polynomial-size tables use exact two-level
+selection with a logarithmic index.
+\end{enumerate}
+
+\subsection{Consequences for the regular products}
+We need the errors $E,Z$ in S, Eq.~(5),
+as well as their inverses and adjoints,
+both on their own and conjugated by a
+fixed number of separated boundary
+products. Each of their differences from
+identity admits a block at scale
+$e^{-c s\log s}$. To verify this from
+Lemma~\ref{lem:weighted}, vary the junction
+of an exact prefix and a restricted suffix.
+The right logarithmic derivative is a
+difference of the two rapid generators
+conjugated by the restricted suffix.
+The suffix is an allowed additional
+product in the lemma, including partial gates. Use the preceding block
+bound under all extra conjugations
+\emph{before} integrating. Every time
+tail at $C_p\log m$ pays for the entire
+unexpanded product as in Section 3.1.
+Use the same argument on the left unitary
+propagators. In an oriented right product
+also telescope the individual orientation
+changes. The latter errors have the small
+scale already proved locally, and their
+transport uses only a bounded number of
+adjacent gates. Use adjoint inverse
+conjugators to get the adjoint statements.
+
+For the resulting differential equation
+in restoration time, the exact generator
+has an analytic extension to an inverse
+polynomial neighborhood of each affine
+interval with bound $\exp(\poly(m))$.
+Indeed the restricted time integrals gain
+at most $e^{C|\operatorname{Im}x||v| m^C}$
+and the rapid kernel is integrable there.
+The products of propagators and inverses
+have the asserted larger bound on a
+smaller such neighborhood. Interpolate
+the small-block values at real samples,
+using the bounded interpolation of~\cite{J}.
+This gives an exponentially accurate
+polynomial generator with total block
+scale at most a polynomial in $m$ times
+$e^{-c s\log s}$. Apply the weak-propagator
+lemma of~\cite{Z}, Section 2, to compute
+the change and its inverse change.
+For inverses of products use reversed
+ordering. This proves the assertion also
+for a fixed polynomial number of intervals.
+
+For the other time-dependent matrix in
+\eqref{eq:D}, we need specifically
+$G^\dagg W_C(t)^\dagg G^{-\dagg}$.
+The right generator of $W(t)$ is the
+evolution under the cut Hamiltonian of
+a sum of ordinary crossings at the edges
+of $P_0$, up to the fixed time and sign
+conventions in S. The restricted
+neighborhood of each such crossing
+misses all of $G$, including its end
+operations. Therefore its conjugated
+generator has a block as the original
+anti-Hermitian generator plus a difference
+of small scale by Lemma~\ref{lem:weighted}.
+Pass to the interaction picture of the
+original unitary. Both that unitary and
+its inverse are products of real-time
+operations with short blocks, so this
+is again a small generator for which
+the preceding interpolation works.
+This gives a polynomial-scale block for
+the required conjugated unitary, with
+scale at most $1+e^{-c' s\log s}$ up to
+the numerical accuracy. This argument
+uses the cut dynamics for the generator,
+and does not charge the product of the
+norms of all gates along $G$.
+
+\section{Implementing the column}
+\begin{proof}[Proof of Theorem~\ref{thm:column}]
+Equation~\eqref{eq:Y} and Section 3 give the
+square polar at polynomial cost. The
+uncut roots in this use are ordinary
+Hamiltonians on the finite band, with
+the additional term blocks stipulated
+in the corridor version. In~\eqref{eq:D}
+use $V_C^\dagg=Z_{P,C}^\dagg U_{o,C}$.
+The boundary unitary $U_{o,C}$ commutes
+with $G$. Thus $G^\dagg B_C G^{-\dagg}$
+is a product of this unitary and the
+weighted factors controlled in Section 3.
+The other part of $D(t)$ uses the last
+estimate there. $B'_C$ has a short block
+by the ordinary errors $Z_C,E_C$: the
+transpose of a block is obtained by
+transposing the elementary gates in
+reverse order. All remaining unitaries
+apart from $J$ in~\eqref{eq:collapse}
+use real-time comparisons or those same
+regular errors. All have short implementations.
+
+For the integral take $|t|\le C_p\log m$,
+choosing $C_p$ large for the required
+precision and the polynomial log norm of
+the unexpanded terms. The kernel tail
+bounds the omitted part by the prescribed
+accuracy. On this interval the ideal
+integrand without $\mu(t)$ is a product
+of a fixed number of real-time exponentials
+with fixed matrices between them. The
+latter have log norms polynomially bounded
+in $m$, and the real-time generators have
+polynomial norms. Approximate those
+exponentials by their Taylor polynomials
+for the quadrature error estimate, with
+degree a sufficiently large polynomial
+in $m$. Use positive moment quadrature
+for $\mu(t)$ there. The number of nodes
+is polynomial and their total weight at
+most one. At each real node implement the
+blocks just obtained at precision with
+slack for every product and the final
+sum. Their combined scale is polynomial.
+Thus the resulting block implements the
+specified column, with all appearances of
+the large strip normalization incorporated
+into~\eqref{eq:F}.
+\end{proof}
+
+\section{Access requirements and scope}
+The counter rules used here concern repeated
+products and polynomial sums, not an exponential
+table of controlled angles. All term and
+quadrature tables have polynomial size in
+$m$ at the prescribed precision. The length
+of the simultaneously stored locality paths,
+including all their masks, is bounded by a
+fixed polynomial in the volume and $s$,
+apart from logarithmic address factors.
+The gate and block products in the analytic
+approximation can reuse workspace as in
+Section 3 of~\cite{B}. These observations
+preserve its precision-independent workspace
+power when that convention holds for the
+input blocks. Polynomial initial gate costs
+can depend on the requested precision power.
+The physical work for their use is the
+reserve of~\cite{Z} enlarged to neighboring
+mesh squares as in~\cite{B}.
+
+There is a further sufficient condition
+for the remaining isometry $J$. Ignore
+the scalar normalization of $M$, which
+does not affect its polar. Start with the
+trivial isometry adjoining normalized
+maximally entangled pairs on $C C'$.
+Multiply on $C$ by the successive factors
+of $L_C^\dagg$, on $D$ by $S_{0,D}$, then
+on $DC$ by $G^\dagg$. This gives $F$ up
+to a positive scalar. For cell roots or
+short Hamiltonian updates subdivide into
+a polynomial list with each singular value
+and its reciprocal at most polynomial.
+At the regular orientation steps separate
+a near-identity error as in Section 3.1.
+A time-dependent comparison can use its
+actual short-interval propagators, with
+polynomial-scale blocks by the bounded
+strength per interval. This gives the
+factorization used by Theorem 2 of~\cite{L}.
+If the logs of the regularized output Grams
+of those prefixes have independent short
+blocks, the theorem gives $J$ in polynomial
+cost. In applying this additional sufficient
+condition one should use a fixed polynomial
+number of intervals independent of precision,
+as is possible by subdividing according to
+the generator norm. It is the negative log of the cutoff which can vary
+as a polynomial in the requested precision
+parameter.
+
+\key{What is known about this input.}
+The isometry $J$ has norm one, but preparing
+it includes normalizing the inside amplitude
+and an arbitrary input strip simultaneously.
+The regularized Grams in the last paragraph
+are generally singular before regularization.
+Their logarithms are not the given local
+Hamiltonian, even if it is ordinary. The
+existence of short blocks for them, or a
+direct short implementation of $J$, is
+open here. For a corridor there is also
+the problem of efficient descriptions of
+the selected arc terms. The present calculation
+removes the square polar and the other
+ordinary factors from that list. It gives no
+claim of an efficient procedure based only
+on knowing the entries of the target
+isometry classically.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{S} Companion manuscript, \emph{Thermal comparison across
+separated boundary terms}, Sections 1--2 and 5 (2026).
+\bibitem{B} Companion manuscript, \emph{Two finite circuit
+estimates for a single-exponential depth bound} (2026).
+\bibitem{I} Companion manuscript, \emph{Reducing the temperature
+prefactors for two-dimensional Gibbs states} (2026).
+\bibitem{Z} Companion manuscript, \emph{An efficient physical
+replacement for erasing temporary disks} (2026).
+\bibitem{L} Companion manuscript, \emph{A polar calculation
+with logarithmic spectral cost} (2026).
+\bibitem{D} Project manuscript, \emph{Nearest-neighbor
+circuits for Gibbs states in two dimensions}, appendices
+on sparse corrections and on orientation (2026).
+\bibitem{J} Companion manuscript, \emph{An invertible
+approximation with exact blocks in both directions}
+(2026).
+\end{thebibliography}
+\end{document}

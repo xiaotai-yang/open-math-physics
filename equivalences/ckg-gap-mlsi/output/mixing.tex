@@ -1,0 +1,355 @@
+\input{ckgdefs}
+\newcommand{\running}{Mixing and inverse polylogarithmic MLSI}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\mix}{\mathrm{mix}}
+\newcommand{\adp}{\mathfrak B}
+\begin{document}
+\startnote{ORIGINAL CUBES \quad / \quad GENERAL NONCOMMUTING INTERACTIONS}
+{Polylogarithmic mixing and inverse polylogarithmic\\entropy decay for the exact CKG sampler}
+{We derive an ordinary MLSI lower bound from worst-case trace mixing
+at a single fixed accuracy. In any fixed dimension, polylogarithmic
+mixing time and inverse polylogarithmic MLSI are equivalent as rate
+classes. In particular the rapid mixing condition in the equivalence
+tables gives a lower bound of order $(\log(2+N))^{-d-3}$.
+We use a spatially truncated evolution on doubled spins and average
+the no-jump overlap over a common modular rotation. This average is
+the matrix element of the Hermitian parent semigroup. The rotation
+is held fixed along each physical trajectory. We do not assume
+mixing, MLSI or a gap on any smaller cube.}
+
+\section{Statement}
+
+Let $D=\beta H$ be any bounded-incident-strength, bounded-range
+interaction on a finite open cube of $N$ qubits in $\ZZ^d$.
+Use maximum distance and the Gaussian Chen--Kastoryano--Gily\'en
+sampler of [E] with width one for $D$, shifted Metropolis acceptance
+and the three onsite Paulis at unit rate each. Let
+$\rho=e^{-D}/\tr e^{-D}$ and $\Phi_t=e^{t\LL_*}$. Set
+\[
+  T=\max\{1,t_{\mix}(1/4)\},\qquad
+  t_{\mix}(\delta)=\inf\{t\ge0:\sup_\sigma
+                          \|\Phi_t\sigma-\rho\|_1\le\delta\}.
+\]
+We use the full trace norm. Write $\alpha$ for the largest exponent
+of relative entropy decay with prefactor one and $g$ for the KMS
+gap. Put $\cM(A)=\rho^{1/4}A\rho^{1/4}$,
+$K=-\cM\LL\cM^{-1}$ and $\cE(Y)=\langle Y,KY\rangle_{\HS}$.
+For Hermitian $Y$ use
+$\mathcal S(Y)=\|Y\|_2^2\DD(Y^2/\|Y\|_2^2\Vert\rho)$
+with value zero at zero, and write $\beta_2$ for the infimum
+of $\cE(Y)/\mathcal S(Y)$ when the denominator is positive.
+All constants depend only on $d$, the range and the incident bound.
+
+\begin{theorem}\label{main}
+With $\ell=\log(2+NT)$ one has
+\begin{equation}\label{goal}
+   \boxed{\qquad
+        \frac{c}{\ell T^2(T+\ell)^d}
+                       \le\beta_2\le\alpha/\pi ,
+        \qquad
+        t_{\mix}(\delta)\le\frac{C}{\alpha}
+                          \log\frac{2+N}{\delta}
+             \quad(0<\delta<1/2).
+       \qquad}
+\end{equation}
+Consequently if $T=O((\log(2+N))^p)$ for $p\ge1$, then
+$\alpha\ge c'(\log(2+N))^{-1-(d+2)p}$. A superpolylogarithmic
+inverse MLSI coefficient on a sequence requires
+superpolylogarithmic worst-case mixing time at fixed accuracy on
+the same sequence, passing to a subsequence if necessary.
+\end{theorem}
+
+The easy direction uses $\DD(\sigma\Vert\rho)\le CN$ and Pinsker.
+The comparison $\pi\beta_2\le\alpha$ follows from the strip inequality
+in [E, Appendix I], also derived in [Q]. We prove the other direction.
+The factor $(T+\ell)^d$ counts centers in a dynamical neighborhood.
+The argument applies unchanged to uniform polynomial ball growth with
+the same locality estimates.
+
+\paragraph{Implication for the gap problem.}
+The universal assertion that a uniform gap implies an inverse
+polylogarithmic MLSI is equivalent to the assertion that a uniform
+gap implies a polylogarithmic mixing time. The two assertions use
+the \emph{same} samples. In contrast, padding an $n$-site system
+to size $N$ with $\log N$ proportional to $n$ converts an inverse
+polylogarithm in $N$ to an inverse power of $n$. The padding
+argument for the two constant-coefficient conjectures cannot
+by itself prove this result.
+
+\section{A finite-time identity on doubled spins}
+
+Write $\mathcal U_v(A)=\rho^{\ii v}A\rho^{-\ii v}$ and set
+$\LL_v=\mathcal U_v\LL\mathcal U_{-v}$. These superoperators are
+unitarily equivalent and the physical state maps are
+$\Phi_{t,v}=\mathcal U_v\Phi_t\mathcal U_{-v}$.
+The variable $v$ is a single real number throughout a trajectory.
+For any subset $J$ of centers let $\LL_J$ be the sum of their
+original terms and $K_J$ the corresponding positive parent.
+They always use the same $D$. Subscripts $J,v$ indicate both
+operations. Define the matrix-space drift by
+\[
+   Z_{J,v}(A\sqrt\rho)=-\LL_{J,v}(A)\sqrt\rho .
+\]
+Writing $\mathcal B=\ad_{\log\rho}$ gives
+$Z_{J,v}=e^{-\mathcal B/4} K_{J,v}e^{\mathcal B/4}$.
+
+For clarity we give the lift used below. For each rotated seed write
+\[
+ \LL' A=\sum_j V_j^\dagger A V_j-B^\dagger A-A B,\qquad
+ V_j\sqrt\rho=\sqrt\rho V_{\bar j}^\dagger,\quad
+ B\sqrt\rho=\sqrt\rho B^\dagger,\quad
+ B+B^\dagger=\sum_j V_j^\dagger V_j.
+\]
+The label involution preserves measure and the sums include
+integrals. These are the CKG reflection and drift identities.
+On matrix amplitudes $Y$ take $d_jY=V_jY-YV_{\bar j}^\dagger$.
+The corresponding summand of $Z$ is
+$Y\mapsto B^\dagger Y+YB^\dagger-\sum_j V_j^\dagger Y
+V_{\bar j}^\dagger$. Thus $Z+Z^\dagger=\sum_j d_j^\dagger d_j$
+after summing all terms. On doubled states the generator
+\begin{equation}\label{lift}
+  \mathfrak L_{J,v,*}(Q)=
+        \sum_j d_j Q d_j^\dagger-Z_{J,v}^\dagger Q-QZ_{J,v}
+\end{equation}
+is trace preserving and completely positive at the semigroup
+level. Its row marginal evolves by $\LL_{J,v,*}$ for every doubled
+input. Indeed on $|Y\rangle\langle Y|$ the cross terms cancel
+and the two right-multiplication losses cancel the right gain
+by $B+B^\dagger=\sum V_j^\dagger V_j$.
+Write $\mathfrak T_{J,t,v}$ for the resulting doubled state
+channel. This is the lift of [S, Section 4] without averaging
+the generator.
+
+\begin{lemma}[Averaged overlap]\label{avg}
+Let $Y$ be a unit matrix amplitude and $Q_Y=|Y\rangle\langle Y|$.
+For $w(v)=2\sech(2\pi v)$ and every $t\ge0$,
+\begin{align}
+ \int_\RR w(v)\,\operatorname{Re}\langle Y,e^{-tZ_{J,v}^\dagger}Y\rangle\,\dd v
+      &=\langle Y,e^{-tK_J}Y\rangle,\label{avmid}\\
+ \int_\RR w(v)\big(1-\langle Y,\mathfrak T_{J,t,v}(Q_Y)Y\rangle\big)
+                                             \,\dd v
+      &\le 2t\,\langle Y,K_JY\rangle .\label{avg2}
+\end{align}
+
+\end{lemma}
+\begin{proof}
+Let $A=e^{-tK_J}$. For an entry between eigenvalues of $\mathcal B$
+with difference $b$, the average of
+$e^{-t Z_{J,v}^\dagger}$ multiplies that entry of $A$ by
+$e^{b/4}\sech(b/4)$, since $\widehat w(b)=\sech(b/4)$.
+Taking the Hermitian part replaces $e^{b/4}$ by $\cosh(b/4)$.
+This proves \eqref{avmid}. In \eqref{lift} the no-jump term
+gives a positive lower bound
+$|e^{-t Z_{J,v}^\dagger}Y\rangle\langle e^{-t Z_{J,v}^\dagger}Y|$
+on the output by the Dyson series. Use $1-|z|^2\le
+2(1-\Re z)$, then $1-e^{-tu}\le tu$ on the positive spectrum.
+\end{proof}
+
+\section{Growth of the parent energy}
+
+We use the finite-range Lieb--Robinson estimate for the physical
+and doubled CKG generators as in [E, Appendix I] and [S, Sections
+2 and 4]. For $|v|\le1$ the terms of \eqref{lift} are uniformly
+bounded with exponential localization in completely bounded norm.
+Indeed rotate the Pauli seed in the Gaussian Fourier integral,
+compare to the real-time evolution in a ball and use Plancherel
+on the frequency label. The reflected column has the same
+estimate. The drift uses the exponentially decreasing kernel for
+the hyperbolic tangent with a subtraction at the pole. All
+additional rotations here have bounded duration. The observable
+$K_x$ on the doubled space is also uniformly bounded and
+exponentially localized about $x$, by the row formula in [Q]
+with an exponentially decreasing average over the rotation time.
+Consequently, for $J=x[r]$, the two doubled evolutions in the
+observable picture satisfy
+\begin{equation}\label{LR}
+ \|\mathfrak T_{\Lambda,t,v}^*(K_x)
+       -\mathfrak T_{J,t,v}^*(K_x)\|
+                         \le C e^{C t-c r},\qquad |v|\le1 .
+\end{equation}
+For example first truncate $K_x$ at radius $r/4$, use the
+dissipative propagation estimate there and absorb the polynomial
+support and tail factors in the smaller exponent. This step
+uses only complete positivity of each center evolution and
+exponential localization. It is valid for a single fixed rotation.
+
+\begin{lemma}[Local growth]\label{grow}
+For any state $\sigma$, with $Y=\sqrt\sigma$,
+\begin{equation}\label{growth}
+ \int_{-1}^1 \cE\!\left(\sqrt{\Phi_{t,v}\sigma}\right)\dd v
+       \le C(1+t)(1+r)^d\cE(Y)+CN e^{Ct-cr}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $Q$ is a doubled state with row marginal $\xi$, then
+\begin{equation}\label{abs}
+        \langle\sqrt\xi,K_x\sqrt\xi\rangle\le 2\tr K_x Q.
+\end{equation}
+To see this write $Q=\sum |Y_i\rangle\langle Y_i|$ and form the
+rectangular matrix $U$ with columns grouped as $Y_i$. Thus
+$UU^\dagger=\xi$. Hermitian dilation of $U$ into one row and a
+list of column labels has energy $2\tr K_x Q$, the labels being
+spectators. Taking absolute value does not increase this energy.
+For the positive and negative parts of a Hermitian matrix the
+cross form is nonpositive, by differentiating the positivity
+preserving semigroup $e^{-sK_x}$ tensored with identity. The
+first diagonal block of the absolute value is $\sqrt\xi$,
+proving \eqref{abs}.
+
+For $Q=\mathfrak T_{J,t,v}(Q_Y)$ split each vector of its
+decomposition into its projection along $Y$ and the orthogonal
+remainder. The squared triangle inequality gives
+\[
+     \tr K_x Q\le 2\langle Y,K_xY\rangle+
+            2\|K_x\|(1-\langle Y,QY\rangle).
+\]
+Integrate on $[-1,1]$, where $w$ is bounded below, and use
+\eqref{avg2}. This bounds the integral by
+$C(\langle Y,K_xY\rangle+t\langle Y,K_{x[r]}Y\rangle)$.
+Pass to the full channel using \eqref{LR}, then apply \eqref{abs}
+to the \emph{full} doubled state. Summing over centers proves
+\eqref{growth} by the ball volume bound.
+\end{proof}
+
+\section{Controlling the entropy lost along a trajectory}
+
+For the rotated physical generator let
+$\cI_v(a)=-\tr(\LL_{v,*}a)(\log a-\log\rho)$.
+We record the small technical point that the logarithm of an
+evolving input need not have a uniform bound. We therefore
+differentiate the entropy of a regularized trajectory.
+
+Use the construction of [Q, Lemma 5 and Proposition 6, the
+regularization and production bounds] with the indicated rotation.
+For precision we specify the properties that are used. For
+$0<\eps<1/4$ there is a differentiable map $R_v$ on states with
+\begin{align}
+ R_v(a)&\ge(1-\eps)\eps 2^{-N}\one,\qquad
+                  \|R_v(a)-a\|_1\le4\eps,\label{reg1}\\
+ \|(\dd R_v)_a(u)-u\|_1&\le C\eps\|u\|_1
+                 \quad(u=u^\dagger,\ \tr u=0),\label{reg2}\\
+ \cI_v(R_v(a))&\le C\log(2+N/\eps^2)
+       \left(\cE(\sqrt a)+N\sqrt\eps\right),\qquad |v|\le1 .
+                                                        \label{reg3}
+\end{align}
+In fact take $R_v=\mathcal U_v R_0\mathcal U_{-v}$. In [Q],
+$R_0$ normalizes the output of
+$(1-\eps\mathcal N)^{-1}((1-\eps)a+\eps 2^{-N}\one)$,
+with $\mathcal N$ completely positive and trace-nonincreasing.
+Its resolvent differs from the identity by at most
+$\eps/(1-\eps)$ on Hermitian inputs in trace norm. The normalizing
+denominator belongs to $[1,1/(1-\eps)]$ and its derivative on
+traceless inputs is at most $C\eps\|u\|_1$. This proves the first
+two estimates. For the third use [Q] with its secondary tolerance
+$\delta=\eps$. By square-root continuity and $\|K\|\le CN$,
+the energy of a square root changes by at most $CN\sqrt\eps$
+under this regularization. Moreover
+\[
+        \langle A,K_v A\rangle\le e^{2\pi|v|}\cE(A).
+\]
+This follows by translating the rotation weight
+$\sech(2\pi s)$ in the parent row formula [Q, equation (2)]
+by $v$ and bounding its ratio. Thus all constants in
+\eqref{reg3} are uniform.
+
+Let $a_t=\Phi_{t,v}\sigma$, $\widetilde a_t=R_v(a_t)$.
+The induced norm of $\LL_{v,*}$ on Hermitian trace-class matrices
+is at most $CN$ by the bounded center norms. It follows that
+\[
+  \|\dot{\widetilde a}_t-\LL_{v,*}\widetilde a_t\|_1
+                                                        \le CN\eps .
+\]
+The logarithms of $\widetilde a_t$ and $\rho$ have norm bounded by
+$C(N+\log(1/\eps))$. Differentiation gives
+\[
+  -\frac{\dd}{\dd t}\DD(\widetilde a_t\Vert\rho)
+       \le \cI_v(\widetilde a_t)+CN\eps(N+\log(1/\eps)).
+\]
+At either endpoint, replacing the regularized state by the
+actual one costs $C\eps(N+\log(1/\eps))$ by entropy continuity.
+
+Choose $\eps=(2+NT)^{-12}$ and
+$r=\lceil C_1(T+\ell)\rceil$ with $C_1$ large. If this exceeds
+the diameter, \eqref{LR} has zero error. Apply \eqref{reg3},
+integrate over $t\in[0,T]$, then average over $v\in[-1,1]$.
+By Lemma~\ref{grow} we obtain
+\begin{equation}\label{drop}
+ \begin{split}
+ \DD(\sigma\Vert\rho)-\tfrac12\int_{-1}^1
+              \DD(\Phi_{T,v}\sigma\Vert\rho)\dd v
+   &\le C\ell\,T^2(T+\ell)^d\cE(\sqrt\sigma)+C .
+ \end{split}
+\end{equation}
+Indeed the integrated energy error is bounded by
+$C\ell TN(\sqrt\eps+e^{CT-cr})$ and the derivative error by
+$CTN\eps(N+\log(1/\eps))$. Both are bounded uniformly. The
+estimate holds for any horizon $T\ge1$, even without the mixing
+hypothesis.
+
+\section{Proof of Theorem \ref{main}}
+
+At the chosen mixing time, the diameter of the channel output
+on states in trace norm is at most $1/2$, for every real $v$,
+by unitary conjugation. Its trace contraction coefficient is
+at most $1/4$. Indeed a traceless Hermitian difference is the
+difference of two states multiplied by half its trace norm.
+We use the quantum relative entropy contraction inequality of
+Hirche and Tomamichel [HT, Lemma 4.1, equation (4.10)] to get
+\[
+        \DD(\Phi_{T,v}\sigma\Vert\rho)
+                        \le \tfrac14\DD(\sigma\Vert\rho).
+\]
+For the content of this step, the integral representation of
+quantum relative entropy uses nonnegative weights on
+$\tr(a-\gamma b)_+$ and $\tr(b-\gamma a)_+$ for $\gamma\ge1$.
+The Jordan decomposition of $a-\gamma b$ has positive mass
+at most its negative mass. After applying a channel, its positive
+mass is therefore bounded by the original positive mass times
+the trace contraction coefficient, by retaining only equal
+masses of the two parts. This gives the cited comparison by
+integration.
+
+Apply \eqref{drop} to $\sigma=Y^2$ where $Y$ is a centered
+Hermitian unit amplitude, meaning $\tr Y\sqrt\rho=0$. Since
+$\cE(|Y|)\le\cE(Y)$,
+\[
+            \mathcal S(Y)
+                \le C\ell\,T^2(T+\ell)^d\cE(Y)+C.
+\]
+Also $g\ge(\log4)/T$ by applying trace contraction to a
+traceless Hermitian state-generator eigenmatrix at the gap.
+Thus the additive constant is at most $C T\cE(Y)$.
+For any Hermitian $A$ use the centering inequality of [Q],
+\[
+         \mathcal S(A)\le \mathcal S(X)+C\|X\|_2^2,
+         \qquad X=A-\sqrt\rho\,\tr(A\sqrt\rho).
+\]
+Homogeneity and $\cE(X)=\cE(A)$ now give the claimed lower
+bound on $\beta_2$. This finishes the proof.\hfill$\square$
+
+\paragraph{What is open.}
+The proof does not give a polylogarithmic $T$ from $g\ge g_0$
+alone. It gives a rate for rapid mixing on the original systems
+without imposing it on their restrictions. It also does not
+upgrade rapid mixing to constant MLSI on general inhomogeneous
+families. Such an upgrade would resolve the original gap question
+for the constant rate by the padding argument of [E].
+
+\paragraph{Inputs.}
+[Q] is the companion \path{quadratic-test.tex}, in particular
+the estimate labeled \texttt{log} and the centering argument.
+[E] is \path{open-math-physics/equivalences/gibbs-two-tables-proofs.tex}.
+[S] is \path{research/open1-quantum/local-smoothing.tex}.
+[HT] is C. Hirche and M. Tomamichel,
+\href{https://arxiv.org/abs/2306.12343}{\emph{Quantum R\'enyi and
+$f$-divergences from integral representations}}.
+This is an analytical draft. Independent verification of the
+operator comparisons is invited.
+\end{document}

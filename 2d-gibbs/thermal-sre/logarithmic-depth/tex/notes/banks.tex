@@ -1,0 +1,232 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Logarithmic depth to inverse stretched exponential accuracy in the volume}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}High precision on the original lattice}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\trans}{\mathsf T}
+\newcommand{\dagg}{\dagger}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\e}{\mathrm e}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\av}{\mathbb E}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\hs}{\mathrm{HS}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\sgnset}{\{+,-\}}
+\newcommand{\pair}[1]{#1\overline{#1}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Err}{\mathcal{E}_{b}}
+\newcommand{\Var}{\mathcal{P}}
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cHaar}{\mathrm{Haar}}
+\newcommand{\cPst}{\mathrm{PS}}
+\newcommand{\vv}[1]{|#1\rangle}
+\newcommand{\bd}{\partial}
+\newcommand{\Poly}{\operatorname{poly}}
+\newcommand{\sk}{\smallskip}
+\newcommand{\tfracd}{\tfrac12}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vect}{\operatorname{vec}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\suppx}{\operatorname{supp}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Adv}{\operatorname{Ad}}
+\newcommand{\phase}{\operatorname{phase}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\U}{\mathcal U}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\plog}{\operatorname{polylog}}
+\newcommand{\Scale}{\operatorname{scale}}
+\newcommand{\Size}{\operatorname{size}}
+\newcommand{\wid}{\operatorname{wid}}
+\newcommand{\gray}{\mathcal{R}}
+\newcommand{\cAph}{\mathcal{A}}
+\newcommand{\ct}{\mathcal{T}}
+\newcommand{\net}{\mathsf{net}}
+\newcommand{\clk}{\mathsf{cl}}
+\newcommand{\idn}{\mathsf{I}}
+\newcommand{\wtg}{\mathfrak{w}}
+\newcommand{\cPcal}{\mathcal{P}}
+\newcommand{\proj}{\mathsf{P}}
+\newcommand{\eexp}{\operatorname{exp}}
+\newcommand{\kerx}{\operatorname{ker}}
+\newcommand{\rank}{\operatorname{rank}}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}RESEARCH DRAFT \quad / \quad 19 DECEMBER 2026 \quad / \quad FOR REVIEW}\par
+\vspace{10pt}
+\noindent{\LARGE\bfseries\color{ink}Logarithmic depth at high precision\\[4pt]on the original two-dimensional lattice\par}
+\medskip
+\noindent
+Write $E=\log(2L/\eps)$ and $n=L^2$. The
+preceding proposed logarithmic bound used a work
+patch of side $O(E)$ in a lattice with sufficient
+space. Here we give a way of alternating between
+two working regions \emph{inside} the data and of
+applying the remaining unitary series in windows.
+For any fixed $\xi>0$ the resulting proposed depth
+is $O_\xi(E)$ when $E\le n^{1-\xi}$.
+This includes all fixed powers below the volume
+in the logarithm of the inverse tolerance.
+The result uses the earlier research drafts
+and remains subject to verification.
+
+\section{Result and inputs}
+Consider the $L\times L$ square torus of spins
+of fixed dimension $q\ge2$, with
+\[
+        K=\beta H=\sum_X k_X,\qquad
+        k_X=k_X^\dagg,\qquad \diam X\le R_0,\qquad
+        \sup_x\sum_{X\ni x}\|k_X\|\le\theta .
+\]
+Fix $q,R_0,\theta$. The circuit may use arbitrary
+nonuniform probabilities and angles. Each layer
+uses only single-spin and nearest-neighbor two-spin
+unitaries on the given lattice.
+
+\begin{theorem}[Proposed high-precision extension]\label{thm:main}
+Take $0<\eps<1/2$, $E=\log(2L/\eps)$ and fix
+$0<\zeta<1$. Given the earlier inputs below,
+if $E\le L^{2-\zeta}$ then some distribution of
+circuits has
+\begin{equation}\label{eq:goal}
+    \max_z\operatorname{depth}(U_z)\le C_\zeta E,\qquad
+    \frac12\left\|\frac{e^{-K}}{\tr e^{-K}}
+                 -\sum_z p_z U_z|0\rangle\langle0|U_z^\dagg
+                                         \right\|_1\le\eps.
+\end{equation}
+There are no external ancillas, discarded registers,
+postselection or physical measurements.
+\end{theorem}
+Taking $\zeta=2\xi$ for $0<\xi<1/2$ gives
+the stated volume form. For larger $\xi$ one
+may use any sufficiently small positive $\zeta$.
+Constants depend on $\zeta$. There is no
+claim of uniformity as $\zeta$ tends to zero.
+The result does not cover arbitrary errors
+of the form $e^{-C L^2}$.
+
+We use Theorem 1 of~\cite{strong} when
+$L\ge C_* E$. In the rest of this draft assume
+\[
+                   L/C_*\le E\le L^{2-\zeta}.
+\]
+We may suppose $L$ arbitrarily large with
+all other constants fixed, since bounded $L$
+can be handled by direct synthesis. Write
+$D=1+\log(2+E)$, which is of order $\log L$
+in this regime.
+
+\subsection{Earlier inputs}
+Use the fixed-scale ensemble for the general
+noncommuting problem in~\cite{prior}, as
+described in Section 1 of~\cite{near}.
+Use its thermal comparison, the weighted
+unitary-word representation of Sections 3--4
+of~\cite{near}, the linear selection on a square
+of~\cite{linear} and the inverse layers of
+Sections 2--4 of~\cite{dyadic}. We specify in
+Section~\ref{sec:split} the spatial and degree
+cutoffs used here. At the last retained short
+length $t_*=\Theta(\log E)$ use the parent
+and local short test in~\cite{strong}.
+In particular a short sublist test at this
+length has an exact scale-one block with
+depth $O(t_*)$, an exact passing space and
+complementary contraction at most $e^{-c t_*}$.
+The physical gap and the spatial moment bounds
+used for the proof are those of the auxiliary
+parent only. The local circuit implementation
+in~\cite{strong} for such a test uses clean
+work proportional to its chart area.
+We will supply this work differently.
+
+\key{Idea of the extension.}
+On the short branch, suitable regions of
+physical data are highly compressible to an
+accuracy much better than $e^{-E}$. The local
+parent tests can act anywhere outside one such
+region. For a global projection, including
+on inputs that cannot be compressed reliably,
+we alternate the two regions and randomize
+the transfer of a failed return. For a
+different operation, the remaining small
+thermal correction, we need to store the
+coherent choice itself. Each individual word
+acts on few enough sites to preserve the
+availability of either region at the times
+when the work is moved. Thus the second
+kind of transfer can be an ordinary swap
+between compressed regions.
+
+\input{bankbranch}
+\input{bankalgebra}
+\input{bankphase}
+\input{bankwords}
+\input{bankfinish}
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{prior} Project draft, \emph{An entropy comparison for polylogarithmic depth in two dimensions}, Sections 7--8 and dependencies.
+\bibitem{work} Accompanying draft, \emph{Physical work registers and local tests in the two-dimensional Gibbs problem}.
+\bibitem{near} Accompanying draft, \emph{Near-logarithmic elementary depth for two-dimensional Gibbs states}.
+\bibitem{linear} Accompanying draft, \emph{Linear-depth selection of thermal terms and a bound for simultaneous checks}.
+\bibitem{dyadic} Accompanying draft, \emph{An elementary depth bound within one iterated logarithm of the target}.
+\bibitem{strong} Accompanying draft, \emph{Logarithmic elementary depth for two-dimensional Gibbs states on sufficiently large lattices}.
+\end{thebibliography}
+\end{document}

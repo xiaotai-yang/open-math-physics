@@ -1,0 +1,360 @@
+\input{ckgdefs}
+\newcommand{\running}{Guide to the noncommuting problem}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\linkto}[2]{\href{#1.pdf}{\sffamily\bfseries #2}}
+\newcommand{\guidehead}[2]{\noindent
+{\color{sea}\sffamily\small #1\par}\vspace{.65em}
+{\color{navy}\Large\bfseries #2\par}\vspace{.65em}}
+\begin{document}
+\guidehead{01\quad QUESTION AND MAIN RESULT}{What rapid mixing gives on the original samples}
+
+Fix a spatial dimension $d$, range $R$ and bound $J$.
+On each open qubit cube with $N=L^d$ sites, take
+\[
+    D=\beta H=\sum_X D_X,\quad D_X=D_X^\dagger,\quad
+    \diam X\le R,\quad\sup_x\sum_{X\ni x}\|D_X\|\le J,\quad
+    \rho=e^{-D}/\tr e^{-D}.
+\]
+The interactions may vary arbitrarily with position and
+volume. They may be strongly noncommuting. We study the
+KMS-symmetric Chen--Kastoryano--Gily\'en
+\href{https://arxiv.org/abs/2311.09207}{Gibbs sampler}
+with the three onsite Paulis at rate one each, Gaussian
+width one for $D$ and shifted Metropolis acceptance.
+All logarithms are natural.
+
+Let $\cT_t=e^{t\LL}$ be the observable evolution and
+$\Phi_t=\cT_t^*$ the state evolution. Put
+$\cM X=\rho^{1/4}X\rho^{1/4}$ and $K=-\cM\LL\cM^{-1}$.
+The KMS gap $g$ is the smallest positive eigenvalue of $K$.
+The ordinary modified logarithmic Sobolev coefficient $\alpha$
+is the largest $a$ such that
+\[
+       \DD(\Phi_t\sigma\Vert\rho)
+                  \le e^{-at}\DD(\sigma\Vert\rho)
+                 \quad\text{for all states }\sigma,\ t\ge0 .
+\]
+The question is whether $g\ge g_0>0$ forces either a
+uniform $\alpha>0$ or $\alpha\ge c/\log^p(2+N)$.
+For the general higher-dimensional problem, neither
+conclusion nor a counterexample on the required cubes
+is established here.
+
+\paragraph{The implication from mixing.}
+Use full trace norm and put
+$T=\max\{1,\inf\{t:\sup_\sigma\|\Phi_t\sigma-\rho\|_1\le1/4\}\}$
+and $\ell=\log(2+NT)$. The proof in
+\linkto{mixing}{Mixing and entropy} gives
+\[
+   \boxed{\qquad
+      \alpha\ge\frac{c}{\ell\, T^2(T+\ell)^d},\qquad
+      T\le C\,\alpha^{-1}\log(2+N).
+         \qquad}
+\]
+In particular rapid mixing implies
+$\alpha\ge c\log^{-d-3}(2+N)$.
+The two polylogarithmic rate classes are equivalent
+on the same samples. This result uses neither mixing
+nor a gap after cutting. It leaves the question of
+polylogarithmic $T$ from $g$.
+
+\paragraph{Why padding cannot answer the relaxed question.}
+Padding to $N$ exponential in the active volume $n$
+can turn a gap-based $O(n)$ trace mixing estimate into
+rapid mixing. It also turns a power of $\log N$ into a
+power of $n$. The earlier equivalence of universal
+constant-rate conjectures in the repository therefore
+has a different role.
+
+\newpage
+\guidehead{02\quad ONE EXPERIMENT}{Where the gap estimate loses information}
+
+For a nontrivial orthogonal projection $P$, put
+$p=\tr\rho P$. Prepare $\sqrt\rho P\sqrt\rho/p$,
+evolve for time one and measure $P$. Let $q(P)$ be the
+probability of yes. Its initial value may be smaller than
+one because $P$ need not commute with $\rho$. Equivalently,
+$ p\, q(P)$ is the joint yes probability when measuring
+$P$ and its complex conjugate on the vector of $\sqrt\rho$
+after evolving only the first leg.
+The quantity to estimate is
+\[
+  \eta(1)=\inf_P\frac{-\log q(P)}{\log(1/p)},\qquad
+       q(P)=\frac{\tr\sqrt\rho P\sqrt\rho\,\cT_1(P)}{p}.
+\]
+The gap gives $q(P)\le p+e^{-g}(1-p)$.
+For $p=e^{-s}$ and $s\gg1$, this permits $q(P)$
+of constant order. At a uniform gap the
+\linkto{one-time}{one-time theorem} gives
+\[
+ \beta_2\asymp\eta(1),\qquad
+ c\eta(1)\le\alpha\le C\log(2+N)\eta(1),\qquad
+ \beta_2=\inf_{\substack{Z=Z^\dagger\\\|Z\|_2=1}}
+       \frac{\langle Z,KZ\rangle_{\HS}}{\DD(Z^2\Vert\rho)} .
+\]
+The infimum for $\beta_2$ omits zero denominators.
+For arbitrary finite primitive KMS-symmetric samplers
+the numerical comparison is at one relaxation time,
+$\beta_2\asymp g\,\eta(1/g)$.
+
+\paragraph{What would suffice in either direction.}
+On any one gapped CKG family the relaxed claim is
+equivalent to finding $c,p'>0$ such that
+\[
+      q(P)\le \exp\{-c\,s/\log^{p'}(2+N)\}
+             \quad\text{whenever }\tr\rho P=e^{-s}.
+\]
+A fixed exponent, $q(P)\le e^{-c s}$, is equivalent
+to uniform ordinary MLSI by the
+\linkto{uniform-test}{uniform test}, which uses
+the earlier entropy-coordinate argument.
+To disprove the relaxed claim it suffices to exhibit
+projections on gapped cubes for which
+$s/(-\log q(P))$ grows faster than every polylogarithm.
+Their $s$ must then grow faster than every polylogarithm.
+
+\paragraph{How the converse works.}
+The \linkto{rare-tests}{rare-projection test} converts
+a small quadratic coefficient to an amplitude concentrated
+in a subspace of tiny Gibbs probability. The
+\linkto{effects}{bounded-effect argument} replaces this
+by one positive observable between zero and identity,
+without losing a dimension factor. It uses a modular
+average and a rational truncation with a weighted
+square-function estimate. Jensen on the semigroup
+and one spectral threshold give the binary experiment.
+
+\newpage
+\guidehead{03\quad THE SPECTRAL ALTERNATIVE}{What a counterexample must contain}
+
+The same question can be tested on short intervals
+of the spectrum of $K$. Fix a width $0<w\le g_0$.
+Take the supremum of
+$\DD(Z^2\Vert\rho)/u$ over all Hermitian unit
+amplitudes supported in the interval $[u,u+w]$,
+$u\ge g$. Boundedness of this statistic on a family
+is equivalent to uniform ordinary MLSI. A polylogarithmic
+upper bound is equivalent to the relaxed claim.
+
+\paragraph{Sharp localization.}
+In fact, if $b=\beta_2$ is small compared with $g$,
+\linkto{narrow-bands}{narrow spectral intervals}
+gives a state of a special form. There are
+$u\ge g$, a projection $P$ on the physical spins
+and a Hermitian unit amplitude $Z$ with
+\[
+        Z=\one_{[u,u+Cb]}(K)Z,\quad
+                   \tr Z^2P\ge9/10,\quad
+                         \tr\rho P\le e^{-cu/b}.
+\]
+Thus the whole obstruction can fit in a width proportional
+to $b$. Coherent superpositions in a band matter.
+
+\paragraph{Local transitions.}
+Suppose $b$ is smaller than every inverse polylogarithm
+on a subsequence. Fix an inverse polylogarithmic $\epsilon$
+below $g_0/8$. There is then a
+\linkto{joint-witness}{joint witness} in
+$[u-\epsilon,u+\epsilon]$ which is extremely rare and
+very hard to move into $[0,u-3\epsilon]$ by local
+operations. More precisely, the sum over sites of the
+best squared transition norms, divided by its energy,
+is smaller than every inverse polylogarithm.
+The operations can be any contractions on a fixed
+ball in the doubled Hilbert space. A lower bound on
+this quantity for the rare states would give a
+positive result. The question concerns the spectrum
+of the original parent. Its real-time evolution is
+not the dissipative evolution $\Phi_t$.
+
+\paragraph{Independence of symmetries.}
+The \linkto{quantum-encoding}{encoding theorem}
+shows that any counterexample could be replaced in the
+same dimension by a noncommuting family with no
+nonscalar Hamiltonian integral on a proper box. The
+added chain dynamics also rules out approximation by
+commuting interactions of fixed range. The perturbation
+which removes exact symmetries can leave approximate
+ones. No starting separation on the required cubes
+is supplied by this argument.
+
+\paragraph{What fails without lattice geometry.}
+The \linkto{transverse-network}{bounded-degree graph example}
+uses one qubit per vertex and a fixed transverse field.
+It gives a uniform CKG gap with $\alpha\le C\log(2+N)/N$
+by tuning the longitudinal field. The graph has expanding
+small sets, precluding a bounded-range placement on any
+fixed-dimensional lattice. Its proof uses expansion to
+control sparse excitations and a rare escape event.
+
+\newpage
+\guidehead{04\quad CHANGING THE VOLUME}{When the two targets stand or fall together}
+
+There is one class in which we can compare the two
+\emph{universal} conjectures even for strongly
+noncommuting interactions in any fixed dimension.
+Suppose the samples are endpoints of paths from zero
+Hamiltonian with a common positive CKG gap throughout.
+Use uniformly bounded finite range, incident strengths
+and first two parameter derivatives of the terms.
+Then the following alternative holds.
+\begin{itemize}
+\item Either every such family has uniform complete MLSI,
+\item or some such family has ordinary coefficients
+$\alpha\le C N^{-\eta}$ for a fixed $\eta>0$.
+\end{itemize}
+This alternative also holds within the smaller class
+of paths $D(u)=uD$. The
+\linkto{size-flow}{size reduction} changes the Hamiltonian
+smoothly across a collar and leaves a smaller sample
+with a controlled gap. The losses add to a vanishing
+quantity on a geometric list of decreasing side lengths.
+The starting hypothesis uses all temperatures on the path
+in the temperature case. The proof does not give the same
+reduction for a gap known only at the final temperature.
+
+\paragraph{How geometry enters.}
+The \linkto{vacuum-density}{excitation comparison} uses
+a unitary on doubled sites carrying onsite Bell vectors
+to the canonical Gibbs vector. Spectral transport gives
+this unitary with uniform locality along the gapped path.
+In its product coordinates the parent energy must control
+the sum of local failures with a coefficient at least a
+fixed power of the entropy rate. A random grid controls
+isolated failures by the gap. A second argument conditions
+on a failure in another region to control the others.
+
+\paragraph{Perturbations.}
+The \linkto{vacuum-entropy}{converse using resets}
+shows stability of an inverse polylogarithmic rate
+under arbitrary inverse polylogarithmic changes of
+incident strength, with the powers specified by the
+starting rate and the local data, when this uniform
+preparation is available. Without such a preparation
+the \linkto{field-stability}{finite-range field bound}
+uses an $\ell^q$ norm of the incident strengths for
+some $q>2$. It still allows perturbations at every
+site of strength $N^{-1/2+\eta'}$ divided by a
+polylogarithm, for some $\eta'>0$.
+
+\newpage
+\guidehead{05\quad PRESSURE AND PERTURBATIONS}{A criterion using the gap at nearby Hamiltonians}
+
+Suppose as before that a uniformly local unitary on
+the doubled spins prepares $\sqrt\rho$ from the product
+of Bell vectors. Write $p_i$ for failure of the Bell
+state at site $i$ before preparation. In those coordinates
+compare
+\[
+  W^\dagger K W\ \ge\ \kappa\sum_i p_i,\qquad
+  W^\dagger K W\ \ge\ g(\one-|\Omega\rangle\langle\Omega|).
+\]
+The first inequality charges for every failure. The
+second charges only for having at least one.
+At a common gap the
+\linkto{local-count}{localized form comparison} and
+the excitation comparison give
+\[
+       \alpha\ge\pi\beta_2\ge c\kappa^p,\qquad
+                  \kappa\ge c(2+\alpha^{-1})^{-p'}
+\]
+with uniform constants for the best $\kappa$ capped at
+one. This removes the volume dependence in the earlier
+reset estimate. For the exact sampler with an arbitrary
+memory the lower bound obtained in this way is
+$\exp[-C\log^2(2+\kappa^{-1})]$.
+
+\paragraph{A nearby closing of the gap.}
+Under the same assumptions, the
+\linkto{pressure-stability}{gap stability criterion}
+shows that if uniform MLSI fails, then for every large
+$r$ some sample admits a perturbation supported on
+a region of diameter $O(r)$. It has one term per site
+of range $O(\log r)$ and norm at most
+$C\log^q(2+r)/r$. The gap after recomputing the
+sampler is also at most $C\log^q(2+r)/r$.
+The original volume can be very large compared with
+$r$. The \linkto{shell-reset}{shell comparison}
+controls the free energy needed to transfer the
+interior after changing faraway interactions.
+
+\paragraph{A positive result with reflection symmetry.}
+Take one fixed, real, translation-invariant interaction
+on periodic cubes. Assume nearest-neighbor bonds
+$-\sum_a B_a\otimes\overline{B_a}$ with Hermitian
+$B_a$, possibly different for each direction.
+The \linkto{reflection-path}{periodic test} yields
+uniform complete MLSI on all its periodic cubes if
+one sufficiently large even cube has the specified
+gap along a common translation-invariant path from
+zero. Only the endpoint requires the bond formula.
+The size threshold depends on the path bounds and
+the proposed gap lower bound. This result allows
+arbitrarily strong noncommutation.
+
+\newpage
+\guidehead{06\quad THE STABLE-GAP QUESTION}{What is left if the gap is stable?}
+
+Let $V=\sum_Z V_Z$ consist of arbitrary Hermitian
+perturbations. The proposed stable-gap hypothesis
+is that for every fixed finite $R$ there are
+$\epsilon_R,g_R>0$, uniform over the family, with
+\[
+   \diam Z\le R,\quad
+   \max_i\sum_{Z\ni i}\|V_Z\|\le\epsilon_R
+                  \quad\Longrightarrow\quad g(D+V)\ge g_R .
+\]
+The gap belongs to the sampler recomputed at $D+V$.
+This tests weak changes throughout the sample.
+It neither removes a boundary nor requires stability
+against every perturbation of the doubled operator $K$.
+The original implication from a gap alone remains a
+separate question.
+
+\paragraph{A local test.}
+Assume this stability. There are fixed $M,\epsilon_*>0$
+and $s_*$ such that the following statement is equivalent
+to uniform ordinary and complete MLSI.
+At one common $s\ge s_*$, for each ball of radius $Ms$
+in each sample, there is a circuit from a product input
+whose output on that ball is within $\epsilon_*$ of the
+doubled Gibbs vector's marginal in trace norm. Each
+circuit has the sum over layers of the largest gate
+diameter at most $s$. It may use auxiliary registers.
+Different balls may use different circuits.
+
+The \linkto{one-scale}{one-scale argument}
+combines the circuits and improves their accuracy using
+the original gap. The \linkto{fixed-fields}{fixed-range theorem}
+then uses stability only to bound correlations at one
+fixed perturbation range. Conversely, the existing
+one-radius theorem gives both the preparation and
+stability from uniform MLSI. The unresolved step is
+to establish the local test from the stable gap itself,
+or exhibit a stable family failing it at all large scales.
+
+\paragraph{A consequence for temperature paths.}
+A uniformly gapped path from zero with the regularity
+described in this guide supplies the preparation.
+For such a family, a stable gap at its endpoints
+therefore gives constant complete MLSI in any fixed
+dimension. If the constant coefficient fails along
+such endpoints, the fixed-range argument forces nearby
+gaps at most $r^{-\delta}$ for any $\delta<1/d$,
+with perturbation strength $\log^{O(1)}(2+r)/r$.
+The \linkto{cover-circuit}{periodic circuit test}
+also provides an alternative to a path for a single
+reflection-positive interaction.
+
+\paragraph{Reading the proofs.}
+Each study has its own numbering and lists the manuscripts
+it uses at the end. The accompanying files include LaTeX
+sources and finite matrix checks. These support inspection
+of the identities. The uniform estimates are research
+arguments awaiting independent verification.
+\end{document}

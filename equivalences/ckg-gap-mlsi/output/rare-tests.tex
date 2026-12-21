@@ -1,0 +1,427 @@
+\input{ckgdefs}
+\newcommand{\running}{A spectral test on rare projections}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\anc}{\mathrm{c}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spec}{\mathrm{sp}}
+\begin{document}
+\startnote{A SPECTRAL PROFILE \quad / \quad NONCOMMUTING GIBBS SAMPLERS}
+{Entropy from escape out of rare subspaces}
+{We reduce the quadratic entropy inequality to a spectral
+test on amplitudes concentrated in subspaces of small Gibbs
+probability. With exponentially small leakage the comparison
+has numerical constants. For exact support one loses at most
+an iterated logarithm of the ratio of the largest and smallest
+positive parent energies. This gives a test for inverse
+polylogarithmic MLSI of the noncommuting CKG sampler.
+The proof localizes amplitudes in the spectrum of the relative
+modular operator. A second version works uniformly over quantum
+memories and yields a defective quadratic entropy inequality
+from complete positivity order at one time.}
+
+\section{The two tests}
+
+Use a primitive KMS-symmetric quantum Markov semigroup on a
+finite system $A$ with faithful state $\rho$. Write $\LL$ for
+its observable generator, $\Phi_t=\exp(t\LL_*)$,
+$\cM(X)=\rho^{1/4}X\rho^{1/4}$ and
+\[
+   K=-\cM\LL\cM^{-1},\qquad
+   \cE(Z)=\langle Z,KZ\rangle_{\HS},\qquad
+   \psi=\sqrt\rho,\qquad g=\gap K .
+\]
+The Hilbert--Schmidt inner product is unnormalized.
+The parent $K$ is positive semidefinite and self-adjoint,
+and $\ker K=\mathbb C\psi$. Assume $\dim A\ge2$.
+Extend these operators by identities on matrix indices of
+an untouched finite memory $M$ when specified. Use
+\[
+ \beta_2=\inf_{Y=Y^\dagger,\ \|Y\|_2=1}
+                  \frac{\cE(Y)}{\DD(Y^2\Vert\rho)}
+\]
+with positive denominator and no memory. The convention for
+ordinary MLSI is relative entropy decay at rate $\alpha$ with
+prefactor one. For exact onsite Gaussian CKG with the three
+Pauli seeds at rate one, dimensionless Hamiltonian of bounded
+incident strength and arity, [Q] gives
+\begin{equation}\label{ckg}
+          \pi\beta_2\le\alpha\le C\ell\beta_2,\qquad
+          \ell=\log(2+N/\min(1,g)).
+\end{equation}
+
+Define $b_{\spec}$ as the infimum of $\cE(Z)/s$ over
+\begin{equation}\label{test}
+  \begin{split}
+       &s\ge 8,\qquad P=P^\dagger=P^2,\qquad
+                   \tr\rho P\le e^{-s},\\
+       &\|Z\|_2=1,\qquad\|Z(\one-P)\|_2^2\le e^{-s}.
+  \end{split}
+\end{equation}
+The infimum of an empty set is $+\infty$.
+Here $Z$ is an arbitrary matrix. Its right marginal
+$Z^\dagger Z$ has probability at least $1-e^{-s}$
+on the rare event. Write $b_{\rm exact}$ for the test
+with the last inequality replaced by $Z=ZP$.
+This is a minimum eigenvalue problem for the compression
+of $K$ to the right support, divided by $s$, followed
+by an infimum over $s,P$. In particular $P$ need not
+commute with $\rho$.
+
+\begin{theorem}\label{main}
+With numerical constants,
+\begin{align}
+            \beta_2 &\asymp \min\{g,b_{\spec}\},\label{soft}\\
+ c\min\{g/L_*,b_{\rm exact}\}\le\beta_2
+                   &\le C\min\{g,b_{\rm exact}\},\qquad
+ L_*=1+\log\log(e^e+\|K\|/g).                           \label{exact}
+\end{align}
+In particular, for CKG at a uniform gap, inverse polylogarithmic
+ordinary MLSI is equivalent to the following assertion. For
+some $c,p>0$, every projection $P$ of probability at most
+$e^{-s}$, $s\ge8$, satisfies
+\begin{equation}\label{dir}
+     Z=ZP\quad\Longrightarrow\quad
+     \cE(Z)\ge c\,s\,(\log(2+N))^{-p}\|Z\|_2^2 .
+\end{equation}
+\end{theorem}
+
+At $g\ge g_0$ the part $s\le\mathrm{polylog}(N)$ for any
+fixed power is immediate with a power-dependent exponent,
+since the squared overlap with $\psi$ is at most $e^{-s}$
+under exact support. Thus the unknown part of the relaxed
+implication can be confined to exceedingly rare projections.
+This theorem does not assert \eqref{dir} under a gap alone.
+
+\section{Relative modular localization}
+
+For this section allow a memory. Let $a$ be a faithful state
+on $AM$, put $R=\rho\otimes a_M$, and define the self-adjoint
+operator on matrix space
+\[
+        \cD Z=(\log a)Z-Z\log R,\qquad X=\sqrt a .
+\]
+Then
+\begin{equation}\label{spec}
+    \langle X,\cD X\rangle=\DD(a\Vert R),\qquad
+        e^{\ii t\cD}X=a^{\ii t}X R^{-\ii t}.
+\end{equation}
+The following form bound has no dependence on either dimension.
+
+\begin{lemma}\label{rotate}
+For all real $t$,
+\begin{equation}\label{flow}
+        \cE(e^{\ii t\cD}X)\le C e^{2\pi|t|}\cE(X).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We provide the row representation also for a general KMS
+semigroup. First use $Q-\id$ for a KMS-symmetric unital
+completely positive channel $Q$. It has a Kraus column with
+$V_j\sqrt\rho=\sqrt\rho V_j^\dagger$ and
+$\sum_j V_j^\dagger V_j=\one$. In fact the KMS adjoint
+uses the column $\sqrt\rho V_j^\dagger\rho^{-1/2}$.
+Take the sum and difference of the two columns with factors
+$1/2$ and $1/(2\ii)$, respectively, to realize their
+average by self-reflected entries. Write
+$V_j(v)=R^{-\ii v}V_jR^{\ii v}$ on $AM$, where the memory
+factor cancels. Then
+\begin{equation}\label{rows}
+   \cE(Y)=\int_\RR w(v)\sum_j
+            \|V_j(v)Y-Y V_j(v)^\dagger\|_2^2\dd v,\quad
+                        w(v)=\sech(2\pi v).
+\end{equation}
+Indeed the matrix map $\mathfrak Z(B\sqrt R)=(B-Q(B))\sqrt R$
+is $e^{-\ad_{\log R}/4} K e^{\ad_{\log R}/4}$.
+Its sum with its adjoint is the row square at $v=0$.
+Conjugate by the real rotations and integrate, using
+$\int w(v)e^{\ii vu}\dd v=1/(2\cosh(u/4))$.
+The factor from the sum of the two similarities is
+$2\cosh(u/4)$ on pairs of modular frequencies of difference
+$u$. This proves \eqref{rows}.
+
+In the column Hilbert space put
+\[
+       q(v)_j=a^{\ii v}V_j(v)a^{-\ii v}X,\qquad
+       d(v)=q(v)-q(v-\ii/2).
+\]
+Analytic continuation and reflection give
+$q(v-\ii/2)_j=q(v)_j^\dagger$.
+Up to multiplication on both sides by unitaries the rows
+at $X$ are $d(v)$. The rows at $e^{\ii t\cD}X$ are
+$q(v)-q(v+t-\ii/2)$. For the latter equality multiply
+on the left by $a^{\ii v}$ and on the right by
+$R^{\ii t}a^{-\ii(v+t)}$. It suffices to control
+$q(v+t)-q(v)$ by $d$ in $L^2(w\dd v)$.
+
+Here is the multiplier argument of [M, Q] in this setting.
+For $|t|\le1$ use the Fourier multiplier
+\[
+                    \frac{e^{\ii t u}-1}{1-e^{u/2}},
+\]
+with its removable value at zero. It is bounded and
+analytic on $|\Im u|\le3\pi/2$, uniformly in that interval
+of $t$. Between unit intervals $i,j$ the unweighted
+operator norm on $L^2$ is at most $C e^{-b|i-j|}$ for
+$\pi<b<3\pi/2$. This follows by shifting the Fourier
+contour on smooth compactly supported inputs and using
+Plancherel. The ratio of the square roots of the weights
+costs at most $C e^{\pi|i-j|}$, so the sum over intervals
+is bounded. Apply the multiplier to the finite exponential
+sum $d$ by first adding a broad Gaussian cutoff and using
+the Gaussian approximate identity to remove it. The result
+is the desired shift difference.
+
+For a general shift, telescope unit shifts and a remainder.
+Translation by $s$ has norm at most $e^{\pi|s|}$ on
+$L^2(w\dd v)$. The resulting geometric sum is at most
+$C e^{\pi|t|}$. This also bounds the shifted $d(v+t)$.
+The triangle inequality proves \eqref{flow}. Finally use
+$Q=e^{h\LL}$ and pass to the limit after dividing both
+energies by $h$. The estimates were uniform in the channel.
+\end{proof}
+
+Choose the real, even function
+\[
+    f(x)=c_0\exp[-\cosh(x/8)],\qquad
+        \int f(x)^2\dd x=1,\qquad
+                      Z_u=f(\cD-u)X .
+\]
+The Fourier transform of $f$ is bounded by $C e^{-2\pi|t|}$
+by shifting to either of the two lines at imaginary height
+$\pm 2\pi$. In particular it is integrable. Plancherel,
+Lemma~\ref{rotate} and the spectral theorem give
+\begin{align}
+     \int_\RR \|Z_u\|_2^2\dd u&=1,&
+     \int_\RR u\|Z_u\|_2^2\dd u&=\DD(a\Vert R),\label{mass}\\
+     \int_\RR\cE(Z_u)\dd u&\le C\cE(X).                 \label{energy}
+\end{align}
+For the last estimate apply Plancherel to $K^{1/2}Z_u$.
+Also, Fourier inversion and Cauchy--Schwarz for the
+integrable coefficients give
+\begin{equation}\label{memory}
+             \Tr_A Z_u^\dagger Z_u\le C a_M .
+\end{equation}
+Indeed the right marginal of $e^{\ii t\cD}X$ has
+memory marginal $a_M$ for every $t$.
+
+
+\section{Projecting to small thermal probability}
+
+For $u>0$ let $Z'_u$ be the part of $Z_u$ with relative
+modular frequency at least $u/2$. We claim
+\begin{equation}\label{hard}
+    Z'_u=Z'_u P_u,\qquad
+    \tr R P_u\le e^{-u/2},\qquad
+    \|Z'_u-Z_u\|_2^2\le C\exp[-c e^{u/16}].
+\end{equation}
+The last assertion follows immediately by the bound on
+$f(s-u)^2$ for $s<u/2$. Use the eigenbasis of $a$ on
+the left, with eigenvalues $a_i$, and that of $R$ on the
+right. Row $i$ of $Z'_u$ has support only on eigenvalues
+of $R$ at most $e^{-u/2}a_i$. Order rows by increasing
+$a_i$. The allowed right spaces are nested, so applying
+Gram--Schmidt to their adjoint row vectors, omitting zeros
+and dependencies, produces an orthonormal basis in which
+the contribution of a retained row to the trace of $R$
+on their span is at most $e^{-u/2}a_i$. Sum over $i$
+and use $\sum a_i=1$. This constructs $P_u$ without any
+factor counting the number of eigenvalues.
+
+\paragraph{Uniform rarity with a memory.}
+There is a projection $\widetilde P_u$ with
+\begin{equation}\label{hardM}
+ \Tr_A[(\rho\otimes\one)\widetilde P_u]\le
+           2e^{-u/4}\one_M,\qquad
+ \|Z_u(\one-\widetilde P_u)\|_2^2\le C e^{-u/4}.
+\end{equation}
+Indeed put $B=\Tr_A[(\rho\otimes\one)P_u]$ and
+$Q=\one_{\{B\le e^{-u/4}\}}$, extended by identity on $A$.
+Then $\tr a_M(\one-Q)\le e^{-u/4}$ by \eqref{hard}.
+Equation \eqref{memory} gives
+$\|Z_u(\one-Q)\|_2^2\le Ce^{-u/4}$. With $G=QP_uQ$ use
+$\one-G=(\one-Q)+Q(\one-P_u)Q$ and \eqref{hard} to
+obtain $\|Z_u(\one-G)\|_2^2\le C e^{-u/4}$.
+Set $\widetilde P_u=\one_{\{G\ge1/2\}}$ and use
+$\widetilde P_u\le2G$,
+$\one-\widetilde P_u\le4(\one-G)^2$.
+This proves \eqref{hardM}. In particular the event is rare
+for every possible input memory state.
+
+Define $b_{\anc}$ by taking the same infimum as in
+\eqref{test}, allowing all memories, replacing the probability
+bound by
+\[
+          \Tr_A[(\rho\otimes\one)P]\le e^{-s}\one_M .
+\]
+Write $\cS_M(a)=\DD(a\Vert\rho\otimes a_M)$ for states,
+so the trivial memory gives ordinary relative entropy.
+For both choices of memory the following estimates hold:
+\begin{equation}\label{def}
+        \cS_M(a)\le C + \frac{C}{b}\cE(\sqrt a),\qquad
+               b=b_{\anc}\text{ or }b_{\spec}
+\end{equation}
+with $b_{\spec}$ used only in the absence of a memory.
+To prove this, set $s=u/8$ for $u$ above a fixed large
+threshold. If $\|Z_u\|_2^2\ge C_1 e^{-u/8}$ with $C_1$
+sufficiently large, \eqref{hardM} gives an admissible pair
+for $Z_u/\|Z_u\|_2$. Then
+$u\|Z_u\|_2^2\le8\cE(Z_u)/b$. If the mass is smaller its
+contribution to \eqref{mass} has a bounded integral. Use
+\eqref{mass}--\eqref{energy} and the trivial upper bound by
+a constant times total mass below the threshold. This proves
+\eqref{def}. Singular states follow by continuity at fixed
+finite dimension.
+
+With no memory one may use the exact projection in \eqref{hard}
+instead. For $u\ge16$ we get
+\[
+   \begin{split}
+    u\|Z_u\|_2^2
+       &\le \frac{2}{b_{\rm exact}}\cE(Z'_u)
+                             +C u \exp[-c e^{u/16}]\\
+       &\le \frac{4}{b_{\rm exact}}\cE(Z_u)
+          + C\big(u+\|K\|/b_{\rm exact}\big)\exp[-c e^{u/16}].
+   \end{split}
+\]
+Start this bound at $u=C_2 L_*$ with $C_2$ a large numerical
+constant. The integral of the last exponential above that point
+is at most $g/\|K\|$. It follows that
+\begin{equation}\label{defexact}
+     \DD(a\Vert\rho)\le C L_*+
+                         \frac C{b_{\rm exact}}(\cE(\sqrt a)+g).
+\end{equation}
+Our estimates also permit the value $b=+\infty$, since then
+the corresponding normalized test never occurs.
+
+\section{Centering and the reverse comparison}
+
+For Hermitian amplitudes write
+$\cS(Y)=\|Y\|_2^2\DD(Y^2/\|Y\|_2^2\Vert\rho)$, with value
+zero at zero. The centering inequality proved in [Q] gives
+\[
+    \cS(Y)\le\cS(Z)+C\|Z\|_2^2,\qquad
+    Z=Y-\psi\langle\psi,Y\rangle .
+\]
+Also $\cE(|Z|)\le\cE(Z)$ for Hermitian $Z$, by applying
+positivity of $e^{-tK}$ to its two Jordan parts and
+differentiating at zero. Apply \eqref{def} or \eqref{defexact}
+to $a=Z^2/\|Z\|_2^2$ when $Z\ne0$. Use
+$g\|Z\|_2^2\le\cE(Z)=\cE(Y)$. This proves the lower
+bounds in Theorem~\ref{main}.
+
+For the reverse, a general matrix $Z$ satisfies
+\begin{equation}\label{abs}
+                 \cE(|Z|)\le 2\cE(Z).
+\end{equation}
+Apply the Hermitian absolute-value estimate to a two-by-two
+block dilation with zero diagonal and off-diagonals $Z,Z^\dagger$,
+using positivity after adjoining the two-dimensional register.
+Indeed $e^{-tK}=\cM e^{t\LL}\cM^{-1}$ is completely positive.
+For a unit $Z$ in \eqref{test}, data processing by the binary
+measurement gives
+$\DD(Z^\dagger Z\Vert\rho)\ge(1-e^{-s})s-\log2\ge s/2$.
+Use \eqref{abs} and the definition of $\beta_2$.
+Finally $\beta_2\le 2g/\pi$ follows from the endpoint strip
+inequality $\pi\beta_2\le\alpha$ and linearization
+$\alpha\le 2g$. Both hold for arbitrary KMS generators:
+the proof of [Q, Section 2] through its two Poisson kernels
+uses only KMS symmetry, stationarity and the Lindblad product
+rule. Alternatively the harmonic argument in [H, Section 2]
+of this notebook gives the same endpoint inequality.
+This completes the proof of Theorem~\ref{main}, since
+$\|K\|\le CN$ in \eqref{ckg}.\hfill$\square$
+
+\paragraph{What is gained by using arbitrary matrices?}
+The spectral projections of the relative modular operator need
+not carry Hermitian amplitudes to Hermitian ones. Right support
+can nonetheless be tested using positive amplitudes alone
+within a factor two, because $|Z|$ has the same right marginal
+and obeys \eqref{abs}. The same observation applies with any
+memory.
+
+\section{A consequence for complete entropy decay}
+
+Write $\cR(\xi)=\rho\tr\xi$ for the replacement channel on
+states and use $\le_{\cp}$ for completely positive order.
+Suppose for a time $t>0$,
+\begin{equation}\label{cp}
+                      \Phi_t\le_{\cp} 2\cR .
+\end{equation}
+No lower comparison is assumed.
+
+\begin{theorem}\label{return}
+Under \eqref{cp}, uniformly over finite memories,
+\[
+           \DD(a\Vert\rho\otimes a_M)\le
+                            C+C t\cE(\sqrt a).
+\]
+In particular, with $h$ twice the real GNS gap as in [C],
+\begin{equation}\label{complete}
+      \frac{c}{t+g^{-1}+h^{-1}}\le\alpha_{\anc}\le h .
+\end{equation}
+The last display invokes the defective-to-complete theorem
+of [C]. Under the two-sided bound
+$\frac12\cR\le_{\cp}\Phi_t\le_{\cp}\frac32\cR$
+one can omit $g^{-1}$.
+\end{theorem}
+
+\begin{proof}
+For a unit matrix $Z$ and an event $P$ in the definition of
+$b_{\anc}$ put $B=|Z|$. Then $\|B(\one-P)\|_2\le e^{-s/2}$.
+The orthogonal projection onto the thermal subspace is
+$\Pi(V)=\psi\otimes\Tr_A[(\psi\otimes\one)V]$, with the
+system trace understood. Its norm on $B$ is the supremum
+of $|\langle\psi\otimes W,B\rangle|$ over unit
+Hilbert--Schmidt $W$. Since
+$\|(\psi\otimes W)P\|_2^2\le e^{-s}$, we have
+$\|\Pi B\|_2\le 2e^{-s/2}$. Conjugating \eqref{cp} by the
+two completely positive sandwich maps in the definition of
+the parent gives $e^{-tK}\le_{\cp}2\Pi$ on the matrix
+amplitudes. It follows from positivity of $B$ and Jensen
+in the spectral resolution of $K$ that
+\[
+          \exp(-t\cE(B))\le \langle B,e^{-tK}B\rangle
+                         \le 2\|\Pi B\|_2^2\le 8e^{-s}.
+\]
+Thus \eqref{abs} gives $b_{\anc}\ge c/t$.
+Use \eqref{def}. For \eqref{complete} apply [C, Theorem 1]
+to the displayed defective estimate, with
+\[
+ h=\inf_{\tr\rho F=0}
+       \frac{-2\Re\tr\rho F^\dagger\LL F}{\tr\rho F^\dagger F}
+\]
+over nonzero matrices, without a Hermitian requirement.
+The complete coefficient uses unit-prefactor contraction
+of divergence to $\rho\otimes a_M$. Under the final two-sided
+hypothesis the state channel after removal of
+$\frac12\cR$ is half a channel. Its contraction on traceless
+Hermitian inputs gives $g\ge(\log2)/t$.
+\end{proof}
+
+In the case of a trivial memory it suffices in the proof to
+use positive order, so the analogous positive upper bound
+on states gives $\beta_2\ge c/(t+g^{-1})$.
+
+\paragraph{References and limitations.}
+[Q] is the companion \path{quadratic-test.tex}. [M] is
+\path{research/open1-quantum/modular.tex}. [C] is
+\path{research/open1-quantum/complete-bound.tex}. [H] is
+the companion \path{order-mixing.tex}. For the connection
+between complete positivity order and entropy decay under
+GNS symmetry see
+\href{https://arxiv.org/abs/2209.11684}{Gao, Junge,
+LaRacuente and Li, \emph{Relative entropy decay and complete
+positivity mixing time}}. The distinction between KMS
+symmetry and the real GNS gap in \eqref{complete} matters.
+The criterion \eqref{dir} does not require this additional
+gap. This is a research draft, without formal verification.
+\end{document}

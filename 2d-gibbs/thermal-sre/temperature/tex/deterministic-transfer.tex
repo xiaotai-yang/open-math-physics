@@ -1,0 +1,408 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={A deterministic two-region test on the original spins}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Deterministic transfer}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}A deterministic two-region test\\[4pt]on the original spins\par}
+\medskip
+\noindent
+The small-lattice schedule uses a phase about
+a known short-branch vector. Its implementation
+alternates between two work regions in the
+data. We give an alternative which uses one
+transfer between the regions in a basic test,
+then takes odd powers of its singular values
+by unitary multiplication. A spare register
+at the first region supplies a flag at the
+second one even on a rejected input. A
+compensating phase is confined to a single
+vector which can be made orthogonal to any
+prescribed finite test list. There is no
+error from a random choice of a return word.
+
+\section{Algebra of a single transfer}
+Let $A,B$ be disjoint work regions, in their
+compressed coordinates. We use tensor-product
+coordinates locally in either region, so
+the compressed frames can be undone after
+each operation. In region $A$ reserve a work
+word $a$, one extra letter $a_f$,
+and a small label register $a_*$.
+In $B$ reserve $b,b_f,b_*$ with the same
+label size. A word can be of any length
+that fits. Write $P,Q$ for the all-zero tests
+on these designated words and letters in
+$A,B$, respectively. Let $U_A$ use $a$
+as work, with no action in the rest of $A$,
+and define $U_B$ symmetrically. Their
+selected contractions obey
+\[
+      P U_A P=T_A P,\qquad Q U_B Q=T_B Q ,
+\]
+where $T_i$ acts outside its own region.
+No properties on a failed return are
+needed except that the extra letters and
+label of the working side are left untouched.
+
+\begin{lemma}\label{lem:transfer}
+There is a reversible operation $S$ such that
+for $V=U_B S U_A$
+\begin{equation}\label{eq:transfer}
+              Q V P=T_B Q P T_A .
+\end{equation}
+In addition $V$ sends the initial value of
+$a_*$ to $b_*$ exactly. A vector with
+$a_*$ in the orthogonal complement of zero
+goes to a vector with $b_*$ in that same
+complement. These statements allow arbitrary
+data and an external reference.
+\end{lemma}
+\begin{proof}
+In the two compressed frames, swap
+$a_*,b_*$ and $a_f,b_f$.
+Add one modulo the letter dimension to
+$b_f$ if \emph{any} of
+\[
+                       a,\ b,\ a_*,\ a_f
+\]
+is nonzero after the swaps. Here $a_f$
+holds the incoming $b_f$. The target of
+the addition is not a control. Undo the
+compressions if working in the physical
+frame.
+
+On the input selected by $P$, the incoming
+$a_f$ is zero even just after $U_A$, so
+$b_f$ was zero immediately before the
+addition. Thus a rejected $a$ or a
+nonzero initial $B$ word at the transition
+sets $b_f$ to one. It is preserved through
+$U_B$ and rejected by $Q$. On the
+remaining terms the swap of zeros and
+the conditional addition both do nothing.
+The intermediate state is projected onto
+$P Q$. This gives~\eqref{eq:transfer}.
+All computations are linear on the
+computational basis expansion of the
+compressed words. The label is merely
+swapped, since it is used as a control
+only. The working circuits have no action
+on the label that they must preserve.
+\end{proof}
+
+One must not use the conclusion of this
+lemma on an arbitrary sequence of transfers
+without imposing the initial projection.
+Below the entire $V$ is a unitary whose
+\emph{one} compressed matrix element
+is~\eqref{eq:transfer}. The rest of the
+proof never needs another transfer starting
+from a conjecturally clean work space.
+
+\section{Contractions and their phases}
+Let $g$ be a unit vector and let
+$P_g=|g\rangle\langle g|$. For now suppose
+\begin{equation}\label{eq:exact}
+      P g=Q g=g,\qquad G=Q V P,\qquad
+      G g=G^\dagg g=g,\qquad \|G-P_g\|\le\delta<1 .
+\end{equation}
+The letters are physical degrees of freedom.
+For a unit vector $f$ of the label register
+orthogonal to its zero word, define $P_f$
+by replacing that label in $P$ with $f$.
+At $B$ use a different label $f'$ orthogonal
+to both $f$ and zero, and write $Q_{f'}$
+for its corresponding test. Define
+\begin{equation}\label{eq:phase}
+       Z_P(z)=\one+(z-1)P+(\bar z-1)P_f,\qquad
+             |z|=1 ,
+\end{equation}
+and use $Z_Q(z)$ with $Q_{f'}$ at the other end. We also
+use a rotation $S_P$ taking the zero label
+to $f$ and $f$ to minus the zero label when
+all the other designated letters in $A$ are
+zero, and identity on the orthogonal complement.
+
+\begin{theorem}[Deterministic phase]\label{thm:phase}
+Given a list of $k\ge1$ specified vectors in
+the physical space, allow the label dimension
+to be at least $k+2$. Under~\eqref{eq:exact},
+for each $M=3^j$, $j\ge0$, a unitary with
+$O(M)$ uses of $V,V^\dagg$ and of the
+operations~\eqref{eq:phase} and $S_P$ or
+their inverses implements
+$\one+(z-1)P_g$ on the list with error at
+most $C\delta^M$ times the input norm.
+On the whole space it is within this error
+in operator norm of
+\[
+            \one+(z-1)P_g+(\bar z-1)P_{S_P g}.
+\]
+The label size is independent of the
+desired accuracy. No additional clean
+ancillary site is required.
+\end{theorem}
+\begin{proof}
+Put $\omega=\exp(\ii\pi/3)$, $V_0=V$ and
+use the fixed-point search recursion
+\begin{equation}\label{eq:pi3}
+     V_{j+1}=V_j Z_P(\omega)V_j^\dagg
+                              Z_Q(\bar\omega)V_j .
+\end{equation}
+Its cubic action is the phase choice of
+Grover~\cite{Grover}, used here to suppress
+a small accepted amplitude. Every $V_j$
+preserves the distinction between zero
+and nonzero labels from $A$ to $B$.
+On the zero-label sector the compensating
+phases vanish. Thus for $G_j=Q V_j P$,
+\begin{align}
+ G_{j+1}
+    &= \bar\omega G_j+(\omega-1)G_j
+        [P+(\bar\omega-1)G_j^\dagg G_j]
+      =G_j G_j^\dagg G_j ,
+                                                 \label{eq:cube}\\
+ G_j&=G(G^\dagg G)^{(3^j-1)/2}.\nonumber
+\end{align}
+We used $\bar\omega+\omega=1$ and
+$|\omega-1|=1$. On the other label sectors we use the two
+distinct choices of the compensation. The
+labels at $A$ and $B$ use the same coordinates
+under the swap, and every $V_j$ preserves
+each of the three label subspaces. Thus
+\[
+             H=V_j^\dagg Z_Q(z)V_j
+\]
+acts exactly as identity on $P_f$, where
+now $Z_Q$ uses $f'$. On $P$, $H$ agrees
+with $H_0=\one+(z-1)P_g$ up to $2\delta^M$.
+Indeed $V_j g=g$ by~\eqref{eq:exact} and
+\eqref{eq:cube}, while
+$\|Q V_j(P-P_g)\|\le\delta^M$.
+Equivalently $\|(H-H_0)(P+P_f)\|\le2\delta^M$.
+No action on the remaining input space
+has been specified.
+
+Use the commutator
+\begin{equation}\label{eq:comm}
+                      H S_P H^\dagg S_P^\dagg .
+\end{equation}
+Since $S_P-\one$ is supported on $P+P_f$,
+replacing $H$ by $H_0$ here costs at most
+$8\delta^M$ on the \emph{whole} space.
+Indeed expand $H S_P H^\dagg$ as
+$\one+H(S_P-\one)H^\dagg$.
+The ideal commutator is the claimed pair
+of opposite phases. For a fixed list take
+$f$ such that $S_P g$ is orthogonal to
+all $k$ vectors. In compressed coordinates
+$g$ has the fixed zero label, so the map
+$f\mapsto S_P g$ is an isometry on the
+nonzero label space. Its dimension exceeds
+$k$. A second nonzero direction $f'$ can
+then be chosen, using label dimension at
+least three. The number of calls
+is $O(3^j)$ by~\eqref{eq:pi3}.
+\end{proof}
+
+\section{Imperfect work and a finite error target}
+We spell out the stability needed if the compression
+is not exact. Assume that for a unit vector $g$
+and small $\epsilon_0>0$ one has
+\begin{align}
+ \|(\one-P)g\|+\|(\one-Q)g\| &\le \epsilon_0,\nonumber\\
+ \|G-P_g\|&\le\delta,\qquad \delta\le1/4, \nonumber\\
+ \|(G-P_g)g\|+\|(G^\dagg-P_g)g\| &\le\epsilon_0 .
+                                                       \label{eq:ap}
+\end{align}
+Then the conclusion on the fixed list in
+Theorem~\ref{thm:phase} holds at error
+\begin{equation}\label{eq:error}
+                 C(\delta^M+\sqrt{M\epsilon_0}).
+\end{equation}
+Indeed the recursion~\eqref{eq:cube} is
+still exact. Set
+\[
+   D=P_g+(\one-P_g)G(\one-P_g).
+\]
+It is a contraction and $\|G-D\|\le3\epsilon_0$.
+Replacing every one of the $M$ factors in
+\eqref{eq:cube} by its version for $D$
+therefore gives
+$\|G_j-P_g\|\le\delta^M+3M\epsilon_0$.
+For $\hat g=P g/\|P g\|$, the bad
+component of $V_j\hat g$ has norm at most
+$C\sqrt{M\epsilon_0}$ because
+$D(D^\dagg D)^{(M-1)/2}g=g$ exactly.
+For every $x\in\operatorname{ran} P$ orthogonal
+to $\hat g$ one has $x\perp g$ and
+$\|Q V_j x\|\le(\delta^M+3M\epsilon_0)\|x\|$.
+Thus $H$ on $P+P_f$ is close to the desired
+phase of $\hat g$ at the rate~\eqref{eq:error}.
+Use $f$ selected for $\hat g$, then
+\eqref{eq:comm}, and replace $\hat g$ by
+$g$ in the final phase at cost $O(\epsilon_0)$.
+Trivial error bounds cover $M\epsilon_0\ge1$.
+
+\subsection{Physical implementation}
+Suppose the words are small enough constant
+fractions of the lattice that a fixed multiple
+of their size in occupied temporary letters
+can be used. Local basis changes on the label
+register suffice to move between $f,f'$ and
+standard words while fixing zero. For fixed
+$k$ this costs a constant number of gates
+up to routing. For a diagonal pair of opposite
+phases on two standard words differing on
+one site, use the commutator of a conditional
+cyclic shift with a diagonal gate on that site.
+Its consecutive diagonal ratios give any
+prescribed phases of product one. A fixed
+permutation of the label makes the distinguished
+words adjacent in this sense. A basis change
+on the two-dimensional plane also implements
+$S_P$ since its determinant there is one.
+The controls on the remaining letters use
+the occupied-register construction of U~\cite{U},
+Section 22. It adds a zero indicator to a
+target with the temporary letters restored,
+in depth $O(L)$ on the square of side $L$.
+The same construction gives the conditional
+addition in $S$. The operations on
+designated letters are conjugated by the
+actual compression circuits. Thus each
+step takes $O(L)$ plus the compression and
+sublist test costs.
+
+\section{Use in the short-branch calculation}
+We give the parameters so the statement
+can also be used independently of the long
+program. Let $P_A,P_B$ denote the kernel
+projections of the short sublists missing
+the corresponding working region. In the
+notation of~\cite{UA}, Section 3, take
+$0<\delta_0\ll1$ and suppose
+\begin{align*}
+     &\|T_i-P_i\|\le\delta_0,\qquad
+                   T_i P_i=P_i T_i=P_i\quad(i=A,B),\\
+     &\|P_B P_A-P_g\|\le\delta_0,\\
+     &\|(\one-P)P_B\|+\|(\one-Q)P_A\|
+                                               \le\epsilon_1 .
+\end{align*}
+The two $T_i$ are contractions acting off
+their own working regions, and $g$ belongs
+to both sublist kernels. Include the few
+extra letters and the label among the
+compressed positions. This is possible by
+reserving them before assigning work.
+
+From~\eqref{eq:transfer}, $\|G-P_g\|\le
+3\delta_0+2\epsilon_1$. In fact replace
+$T_i$ by $P_i$, then use the two blank
+conditions in
+$P_B Q P P_A=P_B P Q P_A$.
+On $g$ and in the adjoint on $g$ the
+error uses only the two blank conditions
+because $T_i$ fix $g$ on both sides.
+Thus~\eqref{eq:ap} holds with
+$\epsilon_0=C\epsilon_1$.
+For the exact compression of~\cite{EC}
+we have $\epsilon_1=0$. For the
+probabilistic estimate of~\cite{UA}
+we have $\epsilon_1\le e^{-a'E}$ at
+every required fixed rate within its
+stated precision range.
+
+For $\delta_0\le e^{-L/m^c}$ with
+the fixed mesh $m$, choose the first
+power of three at least
+$C'(1+E m^c/L)$. In the regime of
+\cite{UA}, $L\le m^{c'} E$.
+Hence the total intermediate depth is
+$m^{O(1)}E$ if the cost of a basic call
+is $m^{O(1)} L$. The corresponding time
+including arbitrary fixed synthesis is
+$\exp(m^{O(1)}) E$. In the intermediate
+range of~\cite{EC} a polynomial in $L$
+is absorbed in the same prefactor.
+When the blank conditions are exact,
+arbitrary additional precision can be
+requested in the phase by increasing the
+number of calls without increasing
+the space. The two-sublists argument
+alone does not control the space for
+the separate long-operation program.
+
+\key{The last return phase.}
+When the compression is exact and the
+chosen words preserve enough blank sites
+at every switch, keep one additional
+letter idle throughout the selected
+computation, moving it with the rest of
+the program. Just before the final return
+it is still zero on the particular vector
+being tested. The phase of the all-zero
+word can then be compensated on a word with
+that letter nonzero, at zero error on this
+vector. The same argument works on an
+arbitrary list for which the extra letter
+is known to be blank at that time.
+This avoids an independent error floor
+for that application. No claim of a
+one-word phase in operator norm with
+the same circuit is needed.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{Grover} L. K. Grover,
+\href{https://arxiv.org/abs/quant-ph/0503205}{A different
+kind of quantum search} (2005), fixed-point phase recursion.
+\bibitem{U} Project manuscript, \emph{Logarithmic elementary
+depth for two-dimensional Gibbs states}, Sections 22--23
+(19 December 2026).
+\bibitem{UA} Companion manuscript, \emph{A larger range of
+precision with uniform temperature costs} (2026).
+\bibitem{EC} Companion manuscript, \emph{Exact work space on
+the short branch and a uniform precision range} (2026).
+\end{thebibliography}
+\end{document}

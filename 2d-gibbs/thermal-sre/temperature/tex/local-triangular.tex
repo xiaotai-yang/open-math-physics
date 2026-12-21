@@ -1,0 +1,501 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Local triangular reduction of a weak circuit}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Local triangular reduction}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\qp}{\mathcal{S}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ker}{\operatorname{ker}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Local triangular reduction\\[4pt]of a weak circuit\par}
+\medskip
+\noindent
+We give an algebraic step for speeding up repeated kernel tests
+on a finite square. A unitary change of basis and invertible
+row operations reduce a weak perturbation of product constraints
+to an arbitrarily small inverse power of the side length.
+The kernel is transported exactly. The smallness holds in the
+scale of a unitary block, so it survives expansion into circuit
+instructions. The construction needs blocks of the inverse
+preparation gates in just one direction. The claim about cost
+below counts calls to a fixed library. Elementary implementation
+of its large matrices is a separate question.
+
+\section{The finite problem}
+
+Let $m$ be a large parameter, $X\ge 2$ an integer with
+$\log X\le m^p$ for fixed $p$, and use fixed-dimensional spins
+on a finite square. Extra registers can be assigned to sites.
+We use the size convention
+\[
+             \qp=\exp\big((1+\log m)^{O(1)}\big).
+\]
+Different uses can have different fixed powers and constants.
+In particular products of $O(\log m)$ factors polynomial in $m$
+are covered. In the application $\log X\asymp m^p$, so
+$\qp=X^{o(1)}$. All counts below are local and do not depend
+on the total area.
+
+A block for a matrix $D$ at scale $\mu$ means a unitary with
+blank-to-blank matrix element $D/\mu$. All blocks in this
+note are exact. A symbol is an elementary gate or a call
+to a specified matrix on at most $m^h$ spins, including
+its adjoint. We allow control by a bit. Repeated controls
+can be combined into a single bit using ordinary gates.
+The exponent $h$ of the supplied matrices will be carried
+unchanged through the construction, up to an additive
+constant in the number of spins of a gate. In particular
+we never ask for a new general unitary on $\qp$ spins as
+a single symbol.
+
+Let $P$ specify blank letters on any fixed set of data
+spins, with identity on the rest. Write $Q_i$ for the
+one-site projections onto violations of the individual
+letters. Let $T$ be invertible and suppose the subspace of
+interest is
+\begin{equation}\label{eq:target}
+                  T^{-1}\Ran P .
+\end{equation}
+The following hypotheses describe the input.
+\begin{enumerate}
+\item There are at most $m^{c_0}$ data spins per site.
+The product $T$ has at most $m^{c_0}$ layers of disjoint
+factors $F=\one+D$ of spatial diameter at most $m^{c_0}$.
+Empty positions are allowed.
+\item Each $D$ has a block at scale at most $m^{-a}$
+using at most $m^{c_0}$ symbols and work spins in the
+same enlargement. All work can be assigned within
+the indicated polynomial radius. Here $a$ can be taken
+sufficiently large after $p,c_0$ are fixed.
+\end{enumerate}
+A fixed circuit of large unitaries can first be removed by a
+change of coordinates. For example commute all unitary factors
+of a product to the right by conjugating its remaining
+deviations. For boundedly many unitary layers with polynomial
+radii and incidence, each deviation retains its scale and its
+new block uses a polynomial number of symbols.
+
+\begin{theorem}[Reduction on a fixed sublist]\label{thm:tri}
+For any fixed $A>0$, with $a$ sufficiently large as above,
+one can introduce blank work $B$ and construct a unitary $W$
+on the data and $B$. Extend $P$ by all these blank letters,
+obtaining $P_0$, and include their violations in the list
+$Q_i$. There are matrices $r_i$ with
+\begin{align}
+      \bigcap_i\Ker r_i
+         &= W^\dagg\big[(T^{-1}\Ran P)\otimes |0_B\rangle\big],
+                                                        \label{eq:ker}\\
+             r_i &= Q_i+Y_i,\qquad
+                  Y_i\ \text{has a block at scale }X^{-A}.
+                                                        \label{eq:row}
+\end{align}
+The radius of each row, the number of added spins per site
+and the symbol and storage counts of each row block are
+bounded by $\qp$. The circuit for $W$ is a product of
+$O(\log m)$ groups of boundedly many disjoint layers with
+polynomial spatial radius per layer. A gate in these layers
+uses $\qp$ symbols. The forward and backward cones of a
+one-site operator use $\qp$ symbols and have polynomial
+spatial radius. These statements hold for each choice of
+the specified letters, including free sites in their midst.
+No claim of simultaneous triangularization for different
+sublists is intended.
+\end{theorem}
+
+The extension in~\eqref{eq:ker} is useful when testing
+a subspace with a large degeneracy. A contraction that
+fixes this enlarged kernel and its adjoint can be conjugated
+by $W$ and compressed on the original blank work. On the
+original subspace the action remains exact. On its orthogonal
+complement the norm cannot increase. All blank projections
+here specify matrix elements, with no measurements required.
+
+\section{Tracking coefficients by positive scales}
+
+Use a formal variable $z$ with physical evaluation at $z=1$.
+Choose $N$ a power of two just above
+$C_A(1+\log X)$, with $2^{-N}\le X^{-A}/8$.
+In particular $N\le m^{p+2}$ for all sufficiently large $m$.
+For a polynomial in $z$ with matrix coefficients use bounds
+\[
+    D(z)=\sum_d z^d D_d,\qquad
+    |D|_\rho=\sum_d \mu_d\rho^d,\qquad \rho\ge2,
+\]
+where a given block of $D_d$ has scale $\mu_d$.
+A zero coefficient may be omitted. These are costs of
+particular representations. A coefficient may be padded
+to any larger scale by a single rotation. Formal adjoints
+act on coefficients, leaving $z$ unchanged.
+
+Sums and products are bounded by the corresponding sums
+and products of costs. Here are implementation details
+for the degree restrictions used below. For a factor with
+admissible range of degrees prepare a choice of degree
+with probability $\mu_d\rho^d/|D|_\rho$, use the corresponding
+block and undo the preparation. In a product retain the
+choices until testing the sum of the degrees. Selecting total
+$d$ gives a block for that coefficient at scale the product
+cost times $\rho^{-d}$. To select the sum of degrees at least
+$N$ at $z=1$, include a scalar $\rho^{N-d}$ there and take
+scale the product cost times $\rho^{-N}$. This last test
+is on the \emph{total} degree of a monomial. It gives the
+tail of a finite product even if internal coefficients
+can cancel. Controls, counters and degree registers are
+polynomial in the factor count and the degrees. A
+polynomial list of probabilities uses a polynomial number
+of elementary rotations by successive splitting on a binary
+tree. No list of all monomials is required.
+
+When intermediate blocks share work, keep a counter with
+modulus larger than the number of uses. Apply a block
+only on counter zero, then increment the counter when
+the shared work is nonblank. At the selected zero return
+no earlier failure was possible. The same construction
+implements the adjoint by reversing the circuit.
+For a factor $\one+D(z)$ with zero constant deviation
+and $|D|_\rho<1/2$, an inverse through degree $N-1$
+uses powers $0$ through $N-1$ of $-D$ and has total
+majorant at most $(1-|D|_\rho)^{-1}$ before degree
+selection. One can choose the power by its geometric
+weight and test the total degree only at the outside.
+In particular, intermediate products below will use
+products of these majorants, with the powers chosen
+independently for different factors.
+
+\section{A local expression for each order}
+
+Initialize $T(z)$ by replacing each $F$ by $\one+zD$.
+We will have products $T_j(z)$ of local polynomials, all
+with constant term identity. At stage $j$, with $r=2^j$,
+we have
+\begin{equation}\label{eq:order}
+                       T_j(z)=\one+O(z^r)
+\end{equation}
+as a formal polynomial on the full enlarged space.
+At $j=0$ this holds by construction. We will only use
+stages with $r<N$.
+
+\begin{lemma}[Localized coefficient]\label{lem:der}
+Suppose $T_j=F_1\cdots F_k$ obeys~\eqref{eq:order}.
+For $r\le d<2r$, the coefficient $[z^d]T_j$ is
+the sum over $u$ of
+\begin{equation}\label{eq:der}
+ \frac1d [z^{d-1}]
+    \big( F_{<u} F'_u F_u^{-1} F_{<u}^{-1} \big),
+             \qquad F_{<u}=F_1\cdots F_{u-1}.
+\end{equation}
+The expression for $u$ uses only the factors in
+the conjugation cone of $F_u$ through its prefix.
+\end{lemma}
+\begin{proof}
+The sum before taking coefficients is $T'_j T_j^{-1}$.
+Its difference from $T'_j$ begins in degree $2r-1$.
+Cancellation of factors missing the current support in
+each successive conjugation proves the last claim.
+All inverses for this identity are formal at zero.
+\end{proof}
+
+We group these insertions by spatial boxes. Assign each
+factor a location in its support. For each box $C$, let
+$L_{C,d}$ be the sum of~\eqref{eq:der} with location in
+$C$. The physical boxes used at a stage are large enough
+that the cones of all these insertions are contained
+in fixed enlargements. In particular
+\begin{equation}\label{eq:l}
+          T_j=\one+\sum_C L_C(z)+O(z^{2r}),
+                \qquad L_C(z)=\sum_{d=r}^{2r-1}z^d L_{C,d}.
+\end{equation}
+The whole system need not be close to identity at
+physical evaluation. Local estimates on the cones
+will suffice.
+
+\section{Unitary and triangular operations}
+
+For a given enlarged box let $P_C$ specify the old
+constrained letters in it, leaving the other local data
+free. For this paragraph write $L=L_{C,d}$, taken at block
+scale $\mu$. Let $U$ be a block unitary with designated
+element $LP_C/\mu$. The extra projection needs only
+a test of a product word. Use a new bit and set
+\[
+         J=|1\rangle\langle0|\otimes U
+                  -|0\rangle\langle1|\otimes U^\dagg .
+\]
+Thus $J^\dagg=-J$ and $J^2=-\one$. Use the plus state
+of the bit and the zero word of the block as a common
+blank state, denoting its projection by $Q$ with identity
+on the old data. Conjugating by a one-site unitary
+lets us take the usual zero word throughout. The same
+work can serve all $d$ of this box by padding.
+Write $R=2Q-\one$ and
+\begin{equation}\label{eq:S}
+           S_{C,d}=-\mu(J+RJR),\qquad
+          S_C(z)=\sum_{d=r}^{2r-1} z^d S_{C,d}.
+\end{equation}
+The sum has zero mixed blocks between $Q$ and $\one-Q$.
+In the blank block,
+\[
+                Q S_{C,d} Q
+                       =-L P_C+P_C L^\dagg
+\]
+with the common blank suppressed. Consequently
+$L\otimes\one+S_{C,d}$ maps $\Ran(P_C Q)$ into itself.
+This is why the new block work is included as live
+data at later stages. One cannot assume that a rotation
+made from an arbitrary unitary block returns the work
+exactly.
+
+For each $d$ use the two rotations
+\begin{equation}\label{eq:rot}
+              \exp(-z^d\mu J),\qquad
+              \exp(-z^d\mu RJR).
+\end{equation}
+In the formal description of each rotation, keep the
+coefficients of degrees below $N$ and put at degree $N$
+the difference between its exact value at $1$ and their
+sum. Since $J^2=-\one$, this last coefficient is
+a linear combination of identity and $J$ with known
+scalars, and likewise for $RJR$. The absolute coefficient
+majorant at $\rho\ge1$ for the deviation is bounded by
+$e^{\mu\rho^d}-1$, by the scalar Taylor series. On
+evaluation these are exact unitaries. Explicitly,
+$\exp(-\mu J)$ is the real two-dimensional rotation on
+the extra bit conjugated by
+$\mathrm{diag}(\one,U)$. A reflection about the work
+word is an ordinary reversible computation. One can also
+reflect with no additional clean work by a polynomial
+size multiple-control gate. Temporary work for elementary
+controls, when used, is exactly returned on all inputs
+of these rotations.
+
+Let $W_j$ be the product of~\eqref{eq:rot} over boxes
+and degrees in a prescribed ordering by a bounded
+coloring of the enlarged boxes. Define
+\begin{equation}\label{eq:step}
+     B_j=\prod_C \big[\one-(L_C\otimes\one+S_C)\big],
+              \qquad
+     T_{j+1}=B_j (T_j\otimes\one) W_j .
+\end{equation}
+New work is disjoint between boxes. The $L_C$ act as
+identity on new spectator registers in this formula.
+Every evaluated factor of $B_j$ is invertible by
+the bounds below. It preserves the enlarged specified
+subspace, and hence maps that subspace onto itself
+in finite dimension. This also holds for the product
+if the old data in the boxes overlap.
+To order below $2r$ only the linear terms from the
+two sides of~\eqref{eq:step} appear. Their sum with
+\eqref{eq:l} vanishes. This proves~\eqref{eq:order}
+at $2r$ on the \emph{entire} new space. The construction
+makes no assertion of unitarity at intermediate formal
+values of $z$.
+
+\section{Bounds through the last stage}
+
+We detail the dependence of the bounds so that the high
+accuracy requirement does not feed back into a large
+matrix in the library.
+
+\key{Geometry.}
+Initially the sum of layer diameters, with a unit allowance
+per layer, is polynomial in $m$. Let $b_j$ bound the
+radius reached in the entire list at stage $j$.
+Use a partition into squares of side $b_j$ rounded up,
+and enlarge by $3b_j$ on all sides for the insertions.
+Truncations at a boundary are harmless. Each new box
+uses only its enlarged set. On each of the left and
+right of~\eqref{eq:step}, all its factors can be treated
+as one geometric operation. A bounded coloring suffices.
+Consequently one may take $b_{j+1}\le C(1+b_j)$, charging
+one enlarged box per color. There are $O(\log m)$ stages,
+so every radius is polynomial. The number of polynomial
+factors meeting any whole cone is also polynomial.
+Indeed the initial count is bounded by sites times
+data density times layer count, and subsequently
+there are at most $O(N)$ factors per box in each
+stage. This last count is independent of the amount
+of work inside a block. Grouping a box in space does
+not require fusing its gates for synthesis.
+
+\key{Scales.}
+Let $M=m^u$ be large enough to bound $N$, the number
+of polynomial factors and the number of locations
+in any cone used above, including a constant enlargement
+for the last step below. The power $u$ depends only
+on the polynomial input bounds and $p$, increasing
+$m$ for fixed constants if needed. At a radius $\rho_j$
+suppose each factor deviation has total coefficient
+cost at most $M^{-10}$. Then all relevant local products
+of these factors and their formal inverses through order
+$N-1$ use total majorant at most two, even with two
+passes through a prefix. Using a derivative in one
+factor costs at most $N/\rho_j$ times its deviation cost.
+Summing~\eqref{eq:der} therefore gives blocks with
+\begin{equation}\label{eq:cost}
+                      \mu_{C,d}\le M^4\rho_j^{-d}.
+\end{equation}
+The bound includes all choices of the differentiated
+factor. We may pad to the right side. A coefficient
+restriction uses one test of the total degree as in
+Section 2, avoiding a product of losses from testing
+separate partial sums.
+
+Take $\rho_{j+1}=\rho_j M^{-30/r}$ and
+$\rho_0=4 M^{60}$. Then $\rho_j\ge4$ since
+$\sum_{r=1,2,4,\ldots}1/r=2$.
+At the new radius the sum of the right sides
+of~\eqref{eq:cost} weighted by $\rho_{j+1}^d$ is
+at most $M^{-25}$. This covers the factors of
+$B_j$ by~\eqref{eq:S} and the rotations by the
+exponential majorant. Previously formed factors
+only decrease in cost. The initial bound follows
+by taking $m^{-a}\rho_0\le M^{-10}$. In particular
+one needs only a fixed inverse power of $m$ on the
+input deviations.
+
+\key{Registers and symbols.}
+At one stage each prescribed coefficient is obtained
+by at most $\poly(m)$ calls to earlier coefficient
+blocks, including their controlled versions and
+adjoints. In the inverse expansion one can simply
+serialize $N$ possible copies, with a control on
+the chosen power. Degree labels, addition, the list
+of insertion positions and the local term choices
+use $\poly(m)$ further bits and gates. A control on a
+previous block can be implemented with constant
+overhead per symbol given a computed enable bit.
+For counting nested invocations one can accumulate
+the enable bits in a stack with reversible conjunctions,
+so a bottom symbol still uses just one external control.
+Word tests, blank reflections and copying their
+results require at most a linear number of clean
+temporary bits and elementary gates in the length
+of the word. For example a chain of prefix conjunctions
+can be computed and reversed. Those bits are outside
+the matrix being reflected on, and their return is
+exact on its full input space.
+
+Thus, if $s_j$ bounds the symbol and register counts
+per location for all preceding factors, we may use
+\[
+                      s_{j+1}\le m^{C}(1+s_j).
+\]
+Here one includes the previous work sites in an
+enlarged box by multiplying by its polynomial area.
+Routing swaps are not part of this recurrence. They
+can be inserted once into the fully expanded circuit
+when it is used in a box. There is no nested cost of
+synthesizing an arbitrary unitary on the new work.
+This proves the $\qp$ bound. The new physical
+unitaries at each stage are the rotations and their
+products. The polynomials and row factors used for
+algebraic cancellation need only their indicated blocks.
+
+\section{Exact rows from a finite polynomial}
+
+\begin{proof}[Completion of Theorem~\ref{thm:tri}]
+Write $T_{\rm f}(z)$ for the last product. On evaluation it
+has the form
+\[
+            T_{\rm f}(1)=B(T\otimes\one_B)W .
+\]
+Here the letter $B$ on the right of the tensor symbol
+indexes work, and the left multiplier is the product
+of the row operations extended by identity on later
+registers. It maps $\Ran P_0$ onto itself. The unitary
+$W$ is the ordered product of the constructed rotations.
+In formal degree $T_{\rm f}(z)=\one+O(z^N)$.
+
+For a violation $Q_i$ use only the successive factors
+in the cone for conjugating it by $T_{\rm f}$, starting
+with the leftmost factor. Denote their product in the
+original order by $C_i(z)$. We have
+\[
+     C_i^{-1} Q_i C_i
+              = T_{\rm f}^{-1} Q_i T_{\rm f}
+              = Q_i+O(z^N).
+\]
+The first equality holds formally and also at $1$,
+using exact inverses in the identity. The second
+is a formal equality. Define
+\begin{equation}\label{eq:finalrow}
+        D_i(z)=[C_i(z)^{-1}]_{<N},
+              \qquad r_i=D_i(1)Q_i C_i(1).
+\end{equation}
+The truncated inverse $D_i(1)$ is invertible. Indeed
+the sum of its nonconstant block costs at radius $2$
+is at most $(1-M^{-10})^{-M}-1<1/2$ by the local
+count. Thus $\Ker r_i=\Ker(Q_i C_i(1))$, which is
+the kernel of the actual conjugated row. Intersecting
+over $i$ proves~\eqref{eq:ker}. This argument only
+uses invertibility of the truncation. The error in
+an inverse never enters the statement about the kernel.
+
+To implement $Y_i$, retain just the terms of total
+degree at least $N$ in $D_i(z)Q_i C_i(z)$ and evaluate
+at $1$. All omitted positive degrees sum to zero,
+and the constant is $Q_i$. The block scale is at most
+$4\cdot 2^{-N}$ by the product majorants at radius $2$.
+In this selection first require degree below $N$
+for the inverse part, then degree at least $N$ for
+the whole product. Both tests are finite. Padding the
+block to the desired scale proves~\eqref{eq:row}.
+The circuit counts of Section 5 apply to this final
+convolution as well.
+\end{proof}
+
+\key{Scope.}
+The change of basis depends on the constraints that
+are actually being tested. In an application using
+large tiles one may prescribe several neighboring
+tiles in each test. A bounded number of such binary
+choices gives a bounded list of subproblems. The
+construction above can be made separately for each
+of them and controlled by the choice. An independent
+arbitrary bit per physical site would require additional
+work to justify the same use of nonuniform coefficients.
+The companion analysis of the large-scale tests uses
+only the bounded list.
+
+\end{document}

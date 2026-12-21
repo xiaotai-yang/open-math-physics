@@ -1,0 +1,127 @@
+\section{Adding known vectors on the original spins}\label{sec:phase}
+
+A thermal comparison acts by a nonunitary matrix on an input vector.
+For the final step of a preparation all the physical spins can already
+be in use. We give a way to apply a short linear combination in this
+situation. The phases can depend on the input vector and all its
+overlaps. The construction extends the phase subtraction argument
+for nearby states in the ground-state project~\cite{ground}.
+
+Write $R_v(z)=\one+(z-1)vv^\dagger$ for $|z|=1$ and a unit vector $v$.
+On $n$ connected sites, a size-$S$ preparation of $v$ gives this phase
+with $2S+\poly(n)$ gates. Indeed, unprepare, phase the zero word and
+prepare again. To see the polynomial cost on qudits, an $m$-controlled
+single-site $SU(q)$ gate uses a commutator of two gates controlled
+by halves of the list. Any element of $SU(q)$ is a commutator in
+$SU(q)$, as one sees after diagonalization by taking a cyclic shift
+and diagonal entries with the prescribed consecutive ratios, then
+adjusting scalar phases. The recursion costs $O((m+1)^2)$ gates before
+routing. For a zero-word phase of angle $t$ on $m+1$ sites use the
+controlled $\exp[it(|0\rangle\langle0|-\one/q)]$ on the final site
+and a phase of angle $t/q$ on the first $m$ zeroes. Swaps and their
+inverses give polynomial overhead. We also use the resulting $q^{O(m)}$
+cost for any unitary on $m$ sites before routing, by two-level
+elimination, or by~\cite{qudits}.
+
+\begin{theorem}[Ancilla-free addition]\label{thm:phase}
+Suppose the unit vector $\psi$ is $\sum_{j=1}^m c_j v_j$, where each
+$v_j$ is a unit vector prepared on the same $n$ connected spins by
+at most $S$ elementary gates. Put $B=\sum_j|c_j|$. There is an exact
+preparation of the ray of $\psi$ using $\poly(n,S,m,B)$ elementary
+gates on those spins. The polynomial is independent of the smallest
+nonzero overlap and the smallest Gram eigenvalue of the list.
+\end{theorem}
+
+The statement uses the coefficient sum \emph{after} normalizing the
+target vector. It does not implement a linear map on unspecified
+inputs. We give the argument since a sum of known state vectors may
+contain mutually orthogonal states.
+
+\begin{lemma}[A pivot]\label{lem:pivot}
+Let $s$ be a unit vector with $p=|\langle s,\psi\rangle|>0$ and
+$P=\one-ss^\dagger$. Suppose
+\[
+                 P\psi=\sum_i c_i P b_i,\qquad
+          |\langle b_i,s\rangle|\ge d>0
+\]
+for $m$ unit vectors $b_i$. It suffices to prepare $s$ once and apply
+$O(m(1+\sum_i |c_i|/(p^2d)))$ phases about $s$ or the $b_i$.
+\end{lemma}
+\begin{proof}
+Choose $z$ of unit modulus with $|z-1|=p/8$. Define
+\[
+ u_i=R_{b_i}(z)s,\qquad
+ \gamma_i=\frac{c_i}{(z-1)\langle b_i,s\rangle},\qquad
+ D=\sum_i|\gamma_i|.
+\]
+Here inner products are linear in the second argument. Then
+$\|P u_i\|\le p/8$, $P\psi=\sum_i\gamma_i P u_i$ and
+$D\le 8\sum_i|c_i|/(pd)$. Use $N=\max(1,\lceil 8D/p\rceil)$ rounds
+of the list of coefficients $\gamma_i/N$.
+
+Work backwards from $\psi$. After subtracting the required
+perpendicular components for any initial portion of the rounds, the
+perpendicular vector $y$ lies within $p^2/64$ of the segment
+$[0,P\psi]$. In fact each full round subtracts $P\psi/N$ and all
+terms in a partial round cost at most $pD/(8N)$. Hence for the
+current unit vector $\alpha s+y$ one has
+\[
+ |\alpha|\ge\sqrt{1-(\sqrt{1-p^2}+p^2/64)^2}\ge0.9p.
+\]
+To subtract $hP u_i$, $h=\gamma_i/N\ne0$, first vary the phase of
+$\alpha$ so that $\lambda=\langle u_i,\alpha s+y\rangle$ obeys
+$\Re(\overline h\lambda)=|h|^2/2$. After dividing by $|h|$, the
+needed adjustment is at most $p/16+p/8$, and the available radius
+is at least $0.9p\sqrt{1-p^2/64}$. Now $|1-h/\lambda|=1$ and
+$R_{u_i}(1-h/\lambda)$ subtracts $h u_i$ exactly. Terms with $h=0$
+can be skipped. The vector ends on the ray of $s$. Invert the
+sequence, using $R_{u_i}(w)=R_{b_i}(z)R_s(w)R_{b_i}(\bar z)$.
+\end{proof}
+
+\begin{lemma}[An intermediate vector]\label{lem:bridge}
+If $a,b$ have size-$S$ preparations, there is a vector $h$ of
+preparation size $\poly(n,S)$ with both $|\langle a,h\rangle|$ and
+$|\langle b,h\rangle|$ at least $1/2$.
+\end{lemma}
+\begin{proof}
+Use a path of vectors from $a$ back to zero and forward to $b$.
+Split every gate into three equal roots with eigenangles of magnitude
+at most $\pi/3$. Consecutive vectors have overlap at least $1/2$ in
+modulus. For a path of at most one step take either endpoint.
+Otherwise bisect the list at $u$. Let $x,y$ solve the two shorter
+problems, for $(a,u)$ and $(u,b)$ respectively.
+
+For two affine functions $A+Bz$ there is a single phase $z$ at
+which both have modulus at least their respective $\max(|A|,|B|)$.
+The nonnegative cross term condition for each holds on a closed
+semicircle. Thus $v=R_u(z)y$ can be chosen to have overlaps of
+magnitude at least $1/4$ with $x$ and $b$. Use the coefficient of $z$
+for $x$ and half the modulus at $1$ for $b$. Likewise $h_0=R_x(z')v$
+can be chosen with both endpoint overlaps at least $1/8$.
+
+For any such $h_0$, one of $b'=R_{h_0}(\sigma)b$ with
+$\sigma\in\{1,-1\}$ has $a$-overlap at least $1/64$, by half the
+difference of the two scalar products. Write
+\[
+          b=b'-(\sigma-1)\langle h_0,b\rangle h_0 .
+\]
+Choose $\phi$ so $\Re\langle a,e^{i\phi}b\rangle\ge0$.
+The normalized sum $a+e^{i\phi}b$ has both overlaps at least
+$1/\sqrt{2}$ in modulus, as follows by squaring. Prepare it by
+Lemma~\ref{lem:pivot} with pivot $a$, using the displayed expression
+for $b$. All parameters here are bounded by numerical constants
+or bounded away from zero. Each parent uses at most a constant
+number of calls to the child preparations and their inverses
+plus $\poly(n,S)$ gates, since each path vector has size $O(S)$.
+There are $O(\log(2+S))$ levels. This proves polynomial size.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase}]
+Some $s=v_j$ has overlap at least $1/B$ with $\psi$, by taking the
+inner product with $\psi$ in its expansion. For each $b=v_i$ apply
+Lemma~\ref{lem:bridge} with $a=s$, and use its output in place of
+$h_0$ in the last display. The two replacement vectors have
+$s$-overlaps at least $1/4$ in modulus, with total coefficient
+cost at most three. Apply Lemma~\ref{lem:pivot} to the resulting list.
+Phases of known states may be absorbed in their scalar coefficients.
+\end{proof}

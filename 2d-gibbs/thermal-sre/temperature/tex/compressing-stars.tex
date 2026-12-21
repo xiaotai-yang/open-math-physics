@@ -1,0 +1,520 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Three layers using the Schmidt supports of intermediate states}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Compression on triangles}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\qp}{\mathcal{S}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ker}{\operatorname{ker}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Three layers using the Schmidt supports\\[4pt]of intermediate states\par}
+\medskip
+\noindent
+We give a version of the triangular conversion from
+the earlier diameter manuscript~\cite{W}. It uses the
+Schmidt spaces of a list of four states, even when
+the unitaries taking one state to the next have a
+much larger operator Schmidt rank. For the final
+thermal recovery we truncate the Schmidt expansion
+of the square root across the interior of a tile.
+This gives a uniform output norm estimate with a
+fixed fractional collar at every temperature.
+
+\section{Setting and result}
+
+Use physical spins of fixed dimension $q\ge2$ on a
+square torus of side $L$. The interactions have
+fixed finite range, $\sup_x\sum_{Z\ni x}\|h_Z\|\le J$,
+and $\rho=e^{-\beta H}/\tr e^{-\beta H}$. Write
+$b=\beta J$, $\Delta=1+b$, $E=\log(2L/\eps)$ and
+$0<\eps<1/2$. We use the global Markov bound for
+a full physical tripartition~\cite{Kim,NK}. In the
+form needed below it says
+\begin{equation}\label{eq:cmi}
+     I(A:C\mid B)_\rho
+         \le C_1\Delta^{C_1} L^{C_1}
+                        e^{-c_1\dist(A,C)/\Delta}.
+\end{equation}
+Order-one changes in distance for the range of the
+terms are allowed. No conditioning region has been
+discarded in this estimate.
+
+For $L\ge12\ell$, partition the torus into squares
+of real pitch between $\ell$ and $2\ell$, dividing
+each along the positive diagonal into triangles.
+Take $3\lfloor L/(3\ell)\rfloor$ periods. Use a
+fixed assignment of sites on tile boundaries.
+The vertex color is $i+j$ modulo three on grid
+indices. A vertex star consists of the six incident
+tiles. The stars of one color form a partition,
+since each triangle has all three colors.
+
+Allow a larger system of fixed dimension per site
+in the hypotheses only. At the end the extra
+registers at each site are traced. Consider
+ensembles of pure vectors $\psi_0,\ldots,\psi_3$
+on this space, on a common list of classical labels.
+All the following requirements on individual vectors
+are per label.
+\begin{enumerate}
+\item $\psi_0$ is a product over tiles. For
+$j=1,2,3$ there is a product $U_j$ of unitaries
+on the stars of color $j$ (using the three residues
+in any fixed order) with
+$\|U_j\psi_{j-1}-\psi_j\|\le e^{-40E}$.
+\item For every tile and $j$, the vector
+$\psi_j$ has a vector approximant across that
+cut of norm error at most $e^{-40E}$ and
+Schmidt rank at most $r$. The approximants
+may depend on the cut.
+\item The mixture of the reductions of the
+last vectors is within trace distance $\eps/4$
+of $\rho$.
+\end{enumerate}
+
+\begin{theorem}[Compression to physical spins]\label{thm:three}
+For suitable fixed constants, assume
+\begin{equation}\label{eq:scale}
+       \ell\ge e^{C\Delta}+C\Delta E,\qquad
+                      \log r\le e^{-C'\Delta}\ell^2 .
+\end{equation}
+Then a mixture of three unitary layers of diameter
+at most $C''\ell$ on the original physical spins
+prepares $\rho$ within trace distance $\eps$.
+The inputs are pure products. If $L<12\ell$,
+a spectral ensemble and one gate suffice without
+the hypotheses on the four vectors.
+\end{theorem}
+
+We first give the recovery estimate. We include the
+entropy and Schmidt bounds to make clear where the
+temperature dependence enters.
+
+\section{A recovery with a fixed fractional collar}
+
+For a tile $Q$ let $A$ be its interior at distance
+at least $\ell/50$ from the geometric perimeter,
+$B=Q\setminus A$ and $C=Q^c$. Thus $|A|\ge c\ell^2$,
+the cut around $A$ has $O(\ell)$ edges and
+$\dist(A,C)\ge c\ell$ for large $\ell$.
+Denote $a=|\partial A|$.
+
+\subsection{Two spectral estimates}
+
+\begin{lemma}\label{lem:spec}
+For $\ell\ge e^{C\Delta}$ the following bounds hold.
+\begin{enumerate}
+\item $\|\rho_A\|\le e^{-e^{-C_2\Delta}\ell^2}$.
+\item For $x\ge1$ the vectorization of $\sqrt\rho$
+with each copy spin assigned to its own site has
+a Schmidt approximation across $A:A^c$ of rank
+at most $\exp(C_3(1+a b+x))$ and vector error
+at most $e^{-x}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion we recall the argument
+from~\cite{W}, Appendix on the three-layer
+conversion. Write $K=\beta H=K_0+D$, deleting
+the terms crossing $A$ in $K_0$. In the isolated
+system depolarize a ground state independently
+at each spin with probability $p$. The trial
+energy increases by at most $2pb |A|$. The
+entropy is at least
+$|A|(1-1/q)p\log(1/p)$ by additivity of
+minimum output entropy for depolarizing
+channels~\cite{King}, using the spectrum
+for one pure input. With $p=e^{-C_4\Delta}$
+and $C_4$ sufficiently large, the variational
+principle gives isolated Gibbs norm at most
+$\exp(-e^{-C_5\Delta}|A|)$.
+
+Let $\sigma=e^{-K_0}/\tr e^{-K_0}$ and take
+$u=c_2/\Delta<1$ with sufficiently small $c_2$.
+Then
+\[
+                 \|\rho^{u/2}\sigma^{-u/2}\|
+                                     \le e^{C_6\ell}.
+\]
+Indeed the $j$-fold commutators of a crossing
+term $v$ with $K$ have norm at most
+$\|v\|(C\Delta)^j j!$. Each step adds at most
+a fixed number of sites to a word, and the
+next term must meet its support. Sum the
+absolute Taylor series up to imaginary time
+$u/2$ and sum the crossing norms $O(b\ell)$.
+The generator of $e^{-tK}e^{tK_0}$ on the left
+is $-e^{-tK}D e^{tK}$. Integrate the preceding
+bound and include the partition function
+ratio using $|\log\tr e^{-K}-\log\tr e^{-K_0}|
+\le\|D\|$. This proves the comparison. For any
+rank-one test $P$ on $A$ extended by identity,
+Schatten H\"older gives
+\[
+ \tr(\rho P)
+ \le \|\rho^{(1-u)/2}\|_{2/(1-u)}^2
+        \|\rho^{u/2}\sigma^{-u/2}\|^2
+        \|\sigma^{u/2}P\|_{2/u}^2
+ \le e^{2C_6\ell}\|\sigma_A\|^u .
+\]
+The isolated bound and the lower threshold
+on $\ell$ prove the claim.
+
+For the second estimate consider the projective
+norm with Hilbert--Schmidt factors across the cut.
+It is the sum of the Schmidt coefficients.
+Expand $e^{-K/2}$ in the interaction $D$ on
+the ordered simplex of total time $1/2$.
+Write $D$ as a sum of products with total
+product of operator norms summed over the terms
+at most $C b a$. This follows by local matrix
+units and the incident bound. At any order
+the intervals of free evolution have lengths
+$v_j\ge0$ with $\sum_j v_j=1/2$. The product
+of the two Hilbert--Schmidt norms of the word
+on the two sides is at most
+$(\tr e^{-K_0})^{1/2}$ times the inserted
+operator norms, by H\"older with exponents
+$1/v_j$ for the free factors. Sum the
+simplex volumes, divide by $(\tr e^{-K})^{1/2}$
+and again use the log partition bound.
+Thus $\sum_j s_j\le e^{C b a}$ for the
+Schmidt coefficients of $\sqrt\rho$.
+Since they are ordered, $\sum_{j>r}s_j^2\le
+(\sum_j s_j)^2/r$. This suffices for the
+second claim. Only the elementary linear
+cut bound is needed here.
+\end{proof}
+
+\subsection{Smoothing in a partial order}
+
+\begin{lemma}\label{lem:sm}
+Let $x\ge1$. There is a positive $\rho'_{AB}$,
+possibly subnormalized, with
+\begin{align}
+ \rho'_B&\preceq \rho_B,\qquad
+       \|\rho'_{AB}-\rho_{AB}\|_1\le 4 e^{-x},\nonumber\\
+ \rho'_{AB}&\preceq
+    \exp[C(1+b\ell+x)]\,\|\rho_A\|\,
+                                   \one_A\otimes\rho_B .
+                                                       \label{eq:order}
+\end{align}
+\end{lemma}
+\begin{proof}
+Use $\sqrt\rho=\sum_j s_j L_j\otimes R_j$
+across $A:A^c$, with Hilbert--Schmidt
+orthonormal lists. By Lemma~\ref{lem:spec}
+take the first $k\le\exp[C(1+b\ell+x)]$
+terms for squared tail at most $e^{-2x}$.
+Keep among these only the terms with
+$s_j^2\ge e^{-2x}/k$. The vector error is
+at most $\sqrt2 e^{-x}$. Trace the copies
+and the physical $C$ from this truncated
+pure vector to obtain $\rho'_{AB}$. The
+trace norm error follows by comparing the
+two outer products. Tracing all of $A$
+and the copies removes every cross term,
+so $\rho'_B\preceq\rho_B$ exactly.
+
+For a retained term, $s_j^2 L_jL_j^\dagg
+\preceq\rho_A$, by the other Schmidt
+orthogonality. Thus
+$\|L_j\|^2\le k e^{2x}\|\rho_A\|$.
+The outer product of the truncated vector
+is bounded by $k$ times the sum of the
+individual outer products by Cauchy--Schwarz.
+After partial traces this gives
+\[
+       \rho'_{AB}\preceq
+         k^2 e^{2x}\|\rho_A\|\,\one_A\otimes\rho'_B .
+\]
+This proves~\eqref{eq:order}. In particular
+the exponent paid for smoothing is linear
+in the perimeter and the accuracy logarithm.
+No lower bound on the smallest eigenvalue
+of the entire collar has been used.
+\end{proof}
+
+\begin{proposition}[Diffuse recovery]\label{prop:rec}
+At $\ell\ge e^{C\Delta}+C\Delta E$ with
+sufficiently large constants, there is a
+channel $\mathcal R:B\to AB$ such that
+\begin{align}
+   \|(\mathcal R\otimes\mathrm{id}_C)(\rho_{BC})
+                                -\rho\|_1&\le e^{-30E},\nonumber\\
+    \|\mathcal R(\nu)\|&\le e^{-e^{-C_7\Delta}\ell^2}
+               \quad\text{for every input density }\nu .
+                                                        \label{eq:recovery}
+\end{align}
+\end{proposition}
+\begin{proof}
+Use the rotated Petz recovery bound~\cite{JR}
+and~\eqref{eq:cmi}. Before smoothing we may use
+a mixture of the channels
+\[
+  \mathcal R_t(Y)=
+   \rho_{AB}^{\ii t}\sqrt{\rho_{AB}}
+    (\one_A\otimes \rho_B^{-1/2-\ii t}Y
+                          \rho_B^{-1/2+\ii t})
+      \sqrt{\rho_{AB}}\rho_{AB}^{-\ii t}.
+\]
+The recovery error is at most a constant
+times the square root of the conditional
+information in trace norm. This is obtained
+by applying the relative entropy recovery
+theorem to the comparison with
+$\rho_{AB}\otimes\rho_C$ under erasure of $A$.
+The $C$ factors cancel in the rotated maps.
+Increase the constants in the lower bound on
+$\ell$ to make this error at most $e^{-50E}$.
+
+Take $x=120E$ in Lemma~\ref{lem:sm} and
+replace only the two square roots of $\rho_{AB}$
+by those of $\rho'_{AB}$. Keep the two rotations
+and the inverse powers of $\rho_B$ unchanged.
+The modified map is completely positive and
+trace nonincreasing because $\rho'_B\preceq\rho_B$.
+Complete it to a channel by preparing the
+maximally mixed state on $AB$ on the missing
+trace. On $\rho_{BC}$ the squared norm of the
+difference of the two dilated vectors before
+completion is
+\[
+      \|\sqrt{\rho_{AB}}-\sqrt{\rho'_{AB}}\|_2^2
+                           \le\|\rho_{AB}-\rho'_{AB}\|_1.
+\]
+Indeed append an unnormalized maximally entangled
+pair on $A$ and a copy and use the displayed
+Kraus column on a purification of $\rho_{BC}$.
+The two powers of $\rho_B$ cancel its marginal.
+The inequality is the trace square-root
+inequality. The missing trace is at most
+$4e^{-x}$. These bounds imply the first
+estimate, uniformly for the smoothing cost
+before taking the mixture.
+
+For any density $\nu$ use $\nu\preceq\one$.
+The operator norm before completion is at most
+\[
+  \left\|(\one_A\otimes\rho_B^{-1/2})
+      \rho'_{AB}(\one_A\otimes\rho_B^{-1/2})\right\|
+                   \le e^{C(1+b\ell+x)}\|\rho_A\|.
+\]
+Here we exchanged the two Grams, whose positive
+norms agree. By Lemma~\ref{lem:spec} the right
+side is at most $\exp(-e^{-C_8\Delta}\ell^2)$.
+Indeed $\ell$ exceeds a sufficiently large
+exponential in $\Delta$ and $x=O(\ell)$.
+The completion adds at most $q^{-|AB|}$.
+This proves~\eqref{eq:recovery} with a larger
+fixed $C_7$.
+\end{proof}
+
+\section{Compressing the actual intermediate states}
+
+For clarity, Schmidt rank on a tile refers to that
+tile versus the whole remaining system, with all
+enlarged registers included. Use subspaces of
+dimension $r$ in each tile at each step. We
+can round $r$ up to an integer, and take fixed
+slack in~\eqref{eq:scale} so that all these
+subspaces fit in the physical tile. The
+hypotheses give projections $P_{j,Q}$ onto
+such subspaces with
+$\|(\one-P_{j,Q})\psi_j\|\le e^{-40E}$.
+Pad smaller subspaces to size $r$.
+At $j=0$ include the exact tile factor of
+the initial product. With
+$P_j=\prod_Q P_{j,Q}$ and $N_t$ the number
+of tiles, put
+\[
+       \phi_j=P_j\psi_j/\|P_j\psi_j\|.
+\]
+The projections on different tiles commute,
+so $\|\phi_j-\psi_j\|\le2\sqrt{N_t} e^{-40E}$.
+The $\phi_j$ now have simultaneous tile supports.
+
+For a star $s$ of color $j$ compress its
+unitary to the map $A_s$ from the product of
+its six preceding subspaces to the product
+of its six new ones. These dimensions agree.
+Extend the polar of $A_s$ on its null space
+to a unitary $V_s$ between those spaces.
+Put $A=\bigotimes_s A_s$ and $V=\bigotimes_s V_s$.
+We have $A=V|A|$ because the positive parts
+tensor exactly. Thus
+\begin{equation}\label{eq:compress}
+   \|(A-V)\phi_{j-1}\|^2
+      \le 1-\|A\phi_{j-1}\|^2
+      = \|(\one-P_j) U_j\phi_{j-1}\|^2 .
+\end{equation}
+The inequality uses $(1-t)^2\le1-t^2$ for
+$0\le t\le1$. The last norm is bounded by
+$(1+4\sqrt{N_t})e^{-40E}$ by comparing to
+$\phi_j$. Also
+$\|A\phi_{j-1}-\phi_j\|$ has the same bound.
+This proves the required approximation
+between the encoded spaces on the actual
+vectors. A uniform estimate on arbitrary
+input vectors of the tensor product
+of the six subspaces would be stronger.
+Equation~\eqref{eq:compress} avoids it.
+
+Encode each tile at each time by $r$
+orthogonal words on its physical spins,
+assigning its initial product factor to the
+blank word. Extend the first two star
+unitaries to whole physical star unitaries.
+They act correctly on the assigned input
+subspaces. For the third color keep the
+encoded result for now. Decoding the last
+tile isometry into the enlarged space and
+discarding its ancillary spins is a channel
+$\mathcal N_Q$ from the $r$-dimensional code
+to the physical tile. We will absorb the
+final channel into the last layer.
+
+\section{The last isometries}
+
+\begin{lemma}\label{lem:iso}
+If a channel $\Phi$ has input dimension $r$ no
+larger than its output dimension, there is a
+mixture of isometries with trace distance from
+$\Phi$ at most $\sqrt{\|\Phi(\one)\|}$ on every
+input including a reference.
+\end{lemma}
+\begin{proof}
+Take Kraus matrices $K_i$ and set $M=\sum_i z_i K_i$
+with independent uniform fourth roots of unity.
+Then $\av\,\mathcal A_M=\Phi$, where
+$\mathcal A_M(Y)=MYM^\dagg$. Moreover
+\[
+   \av (M^\dagg M-\one)^2
+      =\sum_{i\ne j} K_i^\dagg K_j K_j^\dagg K_i
+      \preceq\Phi^*(\Phi(\one))
+      \preceq\|\Phi(\one)\|\one .
+\]
+Take an isometric polar extension $U$ of $M$.
+Then $(M-U)^\dagg(M-U)\preceq(M^\dagg M-\one)^2$
+by the scalar inequality for each singular value.
+Stack the Kraus columns $M$ and $U$ separately
+with the square roots of the probabilities on
+an orthogonal label space. Both stacks are
+isometries at the input. Their distance on any
+purified input is at most $\sqrt{\|\Phi(\one)\|}$.
+Tracing the label and the purification gives
+the stated estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:three}]
+At each output tile follow $\mathcal N_Q$ by
+erasure of $A$ and the recovery of
+Proposition~\ref{prop:rec}. These last two
+operations are common to all branch labels.
+On $\rho$ their product changes the state
+in trace norm by at most $N_t e^{-30E}$
+by telescoping with contractivity. The
+compressed branch calculation costs at most
+$C\sqrt{N_t}e^{-40E}$ in addition to the
+initial mixture error. For a fixed branch
+the composite channel $\Phi_Q$ satisfies
+\[
+              \|\Phi_Q(\one)\|
+                    \le r\,e^{-e^{-C_7\Delta}\ell^2}.
+\]
+Choose $C'$ sufficiently large in~\eqref{eq:scale}
+and enlarge the lower threshold constant so
+the bound is below $e^{-60E}$. Apply
+Lemma~\ref{lem:iso} independently on all tiles.
+A telescope with arbitrary references gives
+an additional error at most $N_t e^{-30E}$.
+All errors sum to less than $\eps$, since
+$N_t\le L^2$.
+
+For each isometry choice, compose the six final
+tile isometries with the third star isometry
+on each star. Complete the resulting map on
+the preceding code subspace to a unitary
+on the physical star. The three colors thus
+use precisely the original spins and gates
+of diameter at most $C''\ell$. The choice
+of all isometries and earlier labels can be
+made before the circuit. This proves the claim.
+\end{proof}
+
+\key{Why the two changes matter.}
+The output rank requirement in~\eqref{eq:scale}
+comes from thermal entropy. Bounding the
+transient Schmidt spaces by the operator rank
+of every unitary in a full star could lose
+that entire entropy margin. The actual-vector
+estimate allows a separate rank argument on
+the original nonunitary branches. Smoothing
+the recovery avoids requiring an exponentially
+thin fractional collar when $b$ is large.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{W} Earlier project manuscript on punctured
+grids, Appendix on three layers on the original
+spins (18 December 2026).
+\bibitem{Kim} I. H. Kim,
+\href{https://hexagonmath.org/2612.03328v1}
+{Global Markov property of quantum Gibbs states},
+Theorem 1 (2026).
+\bibitem{NK} H. Nishikawa and T. Kuwahara,
+\href{https://arxiv.org/abs/2612.29166}
+{Quantum thermal states are globally Markov at any temperature}
+(2026).
+\bibitem{King} C. King,
+\href{https://arxiv.org/abs/quant-ph/0204172}
+{The capacity of the quantum depolarizing channel},
+IEEE Trans.\ Inf.\ Theory \textbf{49}, 221--229 (2003).
+\bibitem{JR} M. Junge, R. Renner, D. Sutter, M. M. Wilde
+and A. Winter,
+\href{https://arxiv.org/abs/1509.07127}
+{Universal recovery maps and approximate sufficiency of
+quantum relative entropy}, Ann.\ Henri Poincar\'e
+\textbf{19}, 2955--2978 (2018).
+\end{thebibliography}
+\end{document}

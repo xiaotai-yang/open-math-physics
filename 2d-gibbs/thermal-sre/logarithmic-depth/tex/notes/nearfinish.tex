@@ -1,0 +1,425 @@
+\section{Assembling physical circuits}\label{sec:finish}
+We give additional details of the low-precision
+unitary and of the final use of the projection.
+All spatial estimates in this section are for the
+\emph{auxiliary} parents of pure vectors. No physical
+ground-state hypothesis enters them.
+
+\subsection{Obtaining overlap in one box}
+Build the fixed part one weak layer at a time,
+performing prescribed unitaries directly. Then
+build all modified short gates as one list in
+their inherited order. For a further list use
+Proposition~\ref{prop:remain}. For each of
+the lists apply the box method of~\cite{work}.
+Choose boxes of side comparable to $E$.
+Write $\psi_0,\psi_1$ for the ideal input and
+the normalized output after adding the gates
+of one such box to the chosen subset.
+
+For the further list, identity suffices for
+overlap. In fact the relative change is a
+product of small deviations conjugated by
+suffixes in a patch of diameter $O(E)$, with
+at most $E^3$ relevant gates. Each has
+deviation at most $E^{-p_0}$ before a uniformly
+bounded condition-number loss. Thus the two
+normalized vectors have overlap tending to
+one.
+
+For a box of short gates interpolate the selected
+shears by $\one+uN$, $0\le u\le1$. For a fixed
+weak layer use its linear interpolation.
+The gap and interaction estimates of
+Section~\ref{sec:inputs} hold throughout. The
+assertion about the gap there uses only the
+small norm bounds of each combined gate and
+its inverse, which were checked in
+Section~\ref{sec:inverse}. The additional
+scale $s$ for restoring the tails lies
+between two successive geometric lengths.
+It raises the number of layers in that range
+by a constant and can be included in the
+bounds at the larger length. The same applies
+in the sparse-marker estimate of~\cite{work}
+by decreasing its spatial density by a fixed
+factor. Indeed $s\log(2+s)\le C A_0\log E$ and
+the new error is $E^{-p_0}$.
+
+Here is a direct overlap estimate with explicit
+local simulation costs. Let $H(u)$ be the full
+parent of the short path. The changing terms
+have anchors in a box of side $O(E)$ and number
+$O(E^2)$. The ranges and local bounds, including
+the first derivatives, are $\plog E$.
+For the normalized ground vector in the parallel
+phase convention, differentiation gives
+\[
+           \psi'=-H_{\perp}^{-1}H'\psi ,
+\]
+where the inverse vanishes on the zero space.
+For $\gamma>0$ let $\nu_\gamma$ be the centered
+Gaussian of variance $2\gamma$. Use the
+anti-Hermitian generator
+\begin{equation}\label{eq:qac}
+      J(u)=\ii \int \nu_\gamma(dt)\int_0^t
+           e^{\ii v H(u)}H'(u)e^{-\ii v H(u)}\,dv .
+\end{equation}
+On $\psi$ the spectral multiplier is
+$(e^{-\gamma x^2}-1)/x$, with continuous
+value zero at the origin. The vector error
+in the derivative is at most
+$\|H'\|e^{-\gamma\Delta^2}/\Delta$.
+Take $\gamma=C\log E$ and truncate $|t|\le C'\log E$
+so that the full error integrated along the
+path is inverse-polynomially small at any
+prescribed fixed power. This uses
+$\|H'\|\le E^2\plog E$ and unitarity of the
+real-parameter flow.
+
+Each derivative term in~\eqref{eq:qac} can be
+evolved inside a neighborhood of radius
+$\plog E$ to error $E^{-p_1}$ for an arbitrarily
+large fixed $p_1$. In detail the finite-range
+ordered commutator bound for a term of
+radius $\ell=\plog E$ and polynomial-in-$D$
+strength and incidence has an exponential
+factor
+\[
+            \exp\big(\plog E\cdot |v|-c d/\ell\big)
+\]
+at separation $d$. This follows by paying
+a constant exponential per overlap step and
+summing the resulting time simplexes. For
+comparison to a restriction only its crossing
+terms are needed, by Duhamel's formula with
+the decoupled inside and outside evolution.
+The boundary count is polynomial in the radius.
+Choosing a sufficiently large power of $D$
+gives the claim, including the time integration.
+The resulting generator $J_{\rm loc}$ has
+range, norm per term and incidence $\plog E$.
+There are still only $O(E^2)$ active indices.
+
+The unit-parameter evolution of $J_{\rm loc}$
+is, to error $o(1)$, a bounded number of layers
+of patch evolutions of radius $\plog E$.
+For detail, group anchors into squares at a
+further sufficiently large polynomial in $D$,
+and add such boxes by a bounded coloring with
+disjoint enlargements in a color. The ratio of
+the evolutions before and after adding a box
+can be confined to its enlargement. To see
+this in the interaction picture, if $U,V$
+are generated on the left by $J_0$ and
+$J_0+J_1$, then $V(1)U(1)^\dagg$ is the
+ordered exponential of
+\[
+            U(1)U(t)^\dagg J_1(t)U(t)U(1)^\dagg .
+\]
+Apply the same commutator and boundary estimate
+to replace these suffixes on each added term by
+the suffixes of the old generator in its enlarged
+box. This works simultaneously for all boxes of
+a color and gives the product of the restricted
+ratios there. Each is two patch evolutions.
+Take the new radius large enough to sum errors
+over $O(E^2)$ indices. This argument uses a
+constant number of colors and does not propagate
+over the size of the lattice.
+
+\key{Elementary implementation on small patches.}
+We include one way to justify the $\plog E$
+cost here. It is a lower precision use of the
+analytic simulation argument of~\cite{depth}.
+On any indicated patch, all matrices $H,H'$
+needed in a conjugation are restricted sums
+with $\plog E$ terms and scales, from the exact
+short blocks. Derivatives of a product can be
+formed by a sum over the differentiated positions.
+The fixed matrices and their inverses can be
+compiled directly at each prescribed parameter.
+At a short growing-scale shear the inverse is
+linear in $u$. For complex $u$ extend the
+adjoints by taking the adjoint at $\bar u$.
+By the same product estimates and the inverse
+rule, the terms are analytic with $\plog E$
+norm on disks of inverse-polynomial radius
+in $D$. For real $v$ the two exponentials
+in~\eqref{eq:qac} continue with bounded norm
+on possibly smaller such disks. Indeed perturbing
+a Hermitian matrix by $Z$ changes the norm bound
+for its real-time evolution by at most the
+factor $e^{|v|\|Z\|}$. The local time-generator
+sums remain analytic there with $\plog E$ bounds.
+
+At a fixed real $u$, the truncated integral in
+\eqref{eq:qac} has a $\plog E$-scale block to
+error $E^{-p_1}$ at $\plog E$ cost. Split the two
+orientations of the time integral. For each,
+match the moments in $v$ to a sufficiently high
+polynomial in $D$ by a positive quadrature on
+the compact time interval. This follows by
+taking the convex hull of the vector of monomials
+and needs only one more node than its dimension.
+The summed absolute mass is at most $C\log E$.
+The Taylor series of both restricted real-time
+exponentials have a tail below $E^{-p_1}$ for
+a sufficiently large polynomial degree, since
+the product of time and norm is $\plog E$.
+Use this fact for the quadrature error. To
+implement a real-time exponential with bounded
+scale, first divide it into $\plog E$ pieces
+with product of piece length and block scale
+at most one. On a piece the Taylor series
+at polynomial-in-$D$ order has scale at most
+$e$ by the sum of absolute coefficient times
+block scales. Use the constant amplification
+at the end of Theorem~\ref{thm:projector} for
+each unitary, then multiply. Internal work
+can be kept separate since the number and
+size of these operations are $\plog E$.
+Take any larger fixed precision power inside
+the construction to absorb losses.
+
+For the analytic patch evolution in $u$ take
+a common disk radius $\rho$ as above, and put
+$m_0=\lceil C\log E\rceil$. Interpolate on each
+step using $m_0$ Chebyshev nodes in a larger
+interval of radius $\delta_0\le\rho/4$ around
+the step's left endpoint. Their cardinal
+polynomials are
+\[
+      L_j(x)=\frac{1}{m_0}\left(1+
+            2\sum_{a=1}^{m_0-1}\cos(a\theta_j)T_a(x)\right),
+                 \quad
+        \theta_j=(j-\tfrac12)\pi/m_0 ,
+\]
+in coordinates $-1\le x\le1$, where
+$T_a(\cos t)=\cos(at)$. Discrete cosine
+orthogonality follows from the geometric sum.
+Thus $\sum_j|L_j(x)|\le2m_0$. Taylor's bound
+on the disk, followed by this interpolation
+bound, gives error at most
+$C m_0\plog E\,(\delta_0/\rho)^{m_0}$.
+Real nodes just outside $[0,1]$ are permitted
+by the same formulas and bounds.
+Take the actual step length
+$\delta\le\delta_0/(10m_0^2)$ and expand the
+interpolant in powers of $(u-u_{\rm left})/\delta$.
+The coefficient of degree $a$ of each $L_j$
+on $[-1,1]$ has size at most $2m_0^{2a}$
+by the elementary derivative bound for a
+Chebyshev polynomial, or by iterating the
+polynomial Markov bound on $[-1,1]$.
+Thus in the rescaled interval the coefficients
+are at most $2\cdot 10^{-a}$. Select a node
+and a power per ordered slot. Formula
+\eqref{eq:ordered} gives each scalar integral
+as a product of reciprocals of cumulative
+integer degrees plus slot numbers. These
+are implemented by finite tables of
+$\plog E$ entries. The total scale at order
+$h$ is bounded by $(C m_0 \delta B_*)^h/h!$
+where $B_*$ bounds the node block scales.
+Shrink $\delta$ further so $C m_0 \delta B_*\le1$
+and truncate at order $O(\log E)$. This implementation
+uses only $\plog E$ registers and gates
+by coherent independent choices of the slots,
+including the cumulative denominators and
+a choice of order with padded scale.
+Amplify each near-unitary piece as before,
+with an arbitrary fixed extra precision margin.
+The products still use $\plog E$ cost. The number of steps is still $\plog E$
+by taking the indicated inverse-polynomial
+lengths in $D$.
+
+The small evolutions meeting a tile can be
+serialized by increasing the tile side to
+a larger polynomial in $D$ after the cost of
+a single one has been fixed. This uses $O(E^2)$
+aggregate work. We obtain an actual local
+unitary $V$ for which
+$|\langle\psi_1,0|V|\psi_0,0\rangle|\ge 1/2$.
+In fact the construction permits a fixed lower
+bound close to one. This estimate is used only
+for the overlap.
+
+\subsection{From the phase to a normalized output}
+We finish the proof, recalling the input from
+Section 3 of~\cite{work}. We write $\psi_j$
+also for the states with the prescribed clean
+work of $V$. Define
+\[
+       v=V\psi_0,\qquad c=|\langle\psi_1|v\rangle|,
+          \qquad \Rea z=1-\frac1{2c^2},\quad |z|=1,
+          \qquad w=1-\frac1{1+(z-1)c^2}.
+\]
+The last denominator has real part $1/2$, hence
+$|w|=1$. For $R_P(z)=\one+(z-1)P$ the identity
+\[
+      R_{|v\rangle\langle v|}(w)
+       R_{|\psi_1\rangle\langle\psi_1|}(z)v
+                  =(z-1)\langle\psi_1|v\rangle\psi_1
+\]
+follows by expansion. The scalar on the right
+has modulus one. The phase angles use the
+\emph{actual} overlap, a permissible nonuniform
+choice. Thus the preliminary low precision
+does not remain as an output error.
+
+Take a sufficiently enlarged square of indices
+for each endpoint and let $\Pi_j$ be the
+corresponding kernel projections, including
+the work-word test for $V$. By the local
+projection estimate of~\cite{work} the circuit
+\begin{equation}\label{eq:two}
+              V R_{\Pi_0}(w)V^\dagg R_{\Pi_1}(z)V
+\end{equation}
+has the same action on $\psi_0$ to exponentially
+small error at the chosen rate. To recall why
+that estimate applies, a single insertion
+changes the expectation on the \emph{whole}
+far complement by a covariance with a bounded
+local positive operator divided by its expectation.
+Uniform clustering and the bounded inverse
+give an exponentially small trace-norm change.
+Purification overlap gives some unitary on an
+$O(E)$ enlargement mapping the endpoints of
+the insertion to this accuracy. Multiplying
+over the box gives a unitary $W$ with the same
+locality for the box. This is an existence
+statement, independent of the circuit for $V$.
+On a vector $X\psi_j$ with $X$ local to the
+smaller patch, the restricted and full parent
+projections agree to this accuracy. Indeed
+approximate both by $\exp(-c E H^2)$ with
+a sufficiently large constant using the gap.
+In the Fourier integral, at times up to $C E$
+both evolutions on this vector are just the
+real-time evolutions of $X$ acting on $\psi_j$.
+The interaction moment and a further $O(E)$
+margin give the comparison. The remaining
+Gaussian tail can have any fixed exponential
+rate. Use $X=VW^\dagg$ at the first phase
+and $X=V^\dagg W$ and identity at the second,
+including the zero-to-zero work component
+where appropriate. This justifies~\eqref{eq:two}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Theorem~\ref{thm:projector} inside
+\eqref{eq:two} with separate work for the phase
+calculation. By the preceding arguments this
+uses $E\plog E$ depth and $O(E^2)$ clean work,
+returned on the specified input, all in a
+square of side $O(E)$. Borrow this space once
+for the whole box by Corollary 3 of~\cite{work}.
+That argument uses the complete ideal input
+including any reference. It incurs an additional
+vector error $e^{-a E}$, with $a$ chosen in
+advance, and an additional depth $O(E)$.
+The enlarged physical operation is a unitary
+on the original spins.
+
+Choose the spacing of equal-color boxes after
+fixing all patch radii and work budgets. It is
+a sufficiently large constant times $E$. Then
+fix $C_*$ for these choices. A constant number
+of colors is enough. Within one color use
+the circuits calculated on the ideal input
+at the start of the color. We recall the parallel
+argument of~\cite{work}. For
+a single insertion its comparison with the
+purification unitary involves just expectations
+of bounded local operators divided by a
+denominator bounded away from zero. Prior
+insertions of this color in other boxes do
+not change the inserted matrix and change
+those expectations only by exponentially small
+amounts by clustering. The product $W$ therefore
+remains a valid comparison. The agreement
+of the physical circuit with $W$ can likewise
+be tested by an expectation on the whole
+enlarged patch, including all borrowed spins.
+This expectation is stable by the same argument.
+The exponentially small bounds may lose a
+square root in vector norm and polynomial
+factors in $L$, all absorbed by the choice
+of rates and margins. This is why the physical
+support of the circuit, rather than a bound on
+its diameter obtained by counting all elementary
+layers, was used.
+
+Telescope the errors of the unitaries on the
+ideal normalized inputs for at most polynomially
+many boxes in $L$. There are boundedly many
+lists and colors. The base scalars, the
+norms and the top comparison are accounted for
+by taking the original ideal weights. The
+replacement error from Section~\ref{sec:ratios}
+is negligible on every normalized output.
+For pure vectors the trace distance of the
+rank-one states is at most the vector distance
+after alignment of phases. Convexity of trace
+distance completes the argument.
+\end{proof}
+
+\newpage
+\section*{Resource check}
+Put $D=1+\log(2+E)$. The exponents in this table
+can be different. They are fixed independently of
+the error and the system size.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{.43\linewidth}p{.23\linewidth}p{.25\linewidth}@{}}
+\toprule
+Operation & Depth & Working spins\\
+\midrule
+One short idempotent and its inverse factors
+   & $D^{O(1)}$ & $D^{O(1)}$\\
+One full grouped sweep $A$ on the patch
+   & $D^{O(1)}$ & $O(E^2)$\\
+Control data and ordered words at total degree $O(E)$
+   & $E D^{O(1)}$ & $O(E^2)$\\
+A local kernel phase to error $e^{-aE}$
+   & $E D^{O(1)}$ & $O(E^2)$\\
+Compression and return of the borrowed spins
+   & $O(E)$ & physical patch only\\
+Complete update for one box and its margins
+   & $E D^{O(1)}$ & physical patch only\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program selection for a whole box is one stream
+of operations. In particular the cost for a complete
+kernel phase includes at most $O(E)$ grouped sweeps
+and a bounded number of full amplifications.
+The estimate on the amount of work space includes
+the reversible decoder. Area overheads polynomial
+in $D$ for the control list fit in $O(E^2)$ because
+that list has only $E D^{O(1)}$ entries.
+
+\key{What is left for the logarithmic bound.}
+The implementation above serializes local decoding
+and repeated tests inside tiles of growing side,
+and uses polynomial factors in $\log E$ in the
+coherent control and residual expansion. The
+resulting overhead is not a constant. There
+is also a volume requirement for the adjacent
+working patch. The latter matters for sufficiently
+high accuracy at a given lattice size.
+
+\key{Finite checks.}
+The accompanying scripts check the nested commutator
+formula with both time signs on four noncommuting spins,
+the stable-sort factors in 825 exact rational examples,
+the vanishing residual coefficients through several
+orders, and the repeated endpoint moments. Further
+tests compare the zero-count matrix element with
+products of contractions and the total-degree
+projector with the direct range projection on
+small matrices. They also check the shear coordinates,
+Gaussian sign and phase rotations. These examples
+test identities. They do not verify the uniform
+estimates or the dependencies in Section~\ref{sec:inputs}.

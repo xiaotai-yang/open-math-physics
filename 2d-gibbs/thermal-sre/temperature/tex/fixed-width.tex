@@ -1,0 +1,361 @@
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{xcolor,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{142C43}
+\definecolor{teal}{HTML}{006760}
+\definecolor{blue}{HTML}{185887}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=teal,citecolor=teal,pdftitle={Fixed gate width at logarithmic depth}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}2D Gibbs states}
+\fancyhead[R]{\small\sffamily\color{teal}Fixed gate width}
+\fancyfoot[L]{\footnotesize\color{ink}Analytical draft \enspace\textperiodcentered\enspace For independent review}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\key}[1]{\par\smallskip\noindent\textbf{\color{teal}#1}\enspace}
+\newcommand{\dagg}{\dagger}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\newcommand{\HH}{\mathrm{h}_2}
+\newtheorem{corollary}[theorem]{Corollary}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\SN}{\operatorname{SN}}
+\newcommand{\TrD}{\operatorname{dist}_{\rm tr}}
+\newcommand{\LN}{E_{\rm N}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\av}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\qp}{\mathcal{S}}
+\newcommand{\Ran}{\operatorname{ran}}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\Ker}{\operatorname{ker}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\sffamily\bfseries\small\color{teal}MATHEMATICAL PHYSICS \quad / \quad 20 DECEMBER 2026 \quad / \quad RESEARCH DRAFT}\par
+\vspace{10pt}
+
+\noindent{\LARGE\bfseries\color{ink}Fixed gate width at logarithmic depth\par}
+\medskip
+\noindent
+There are two natural ways to keep a resource constant
+as the side of the lattice increases. The first fixes the
+number of circuit layers and measures gate diameter.
+The second allows a gate diameter depending on temperature
+alone and measures depth. In the second model the additional
+exponential from compiling large gates can be removed
+uniformly. We also record the distinct estimate for
+nearest-neighbor gates.
+
+\section{Bounds}
+
+Use the same square torus, spin dimension, interaction range
+and trace-distance convention as in~\cite{AW,PC}. In
+particular the incident interaction strength is bounded by $J$.
+Set
+\[
+   b=\beta J,\qquad \Delta=1+b,\qquad E=\log(2L/\eps),
+               \qquad 0<\eps<1/2.
+\]
+All preparations are classical mixtures of pure product
+inputs followed by unitary circuits on the original spins.
+Width is the maximum diameter of a gate support. For
+bounded-width blocks we charge an arbitrary unitary on
+the block as one gate. In the last row of the table
+only one-site and nearest-neighbor two-site gates are
+allowed.
+
+\begin{theorem}\label{thm:main}
+Under the thermal and circuit inputs specified in
+\cite{AW,PC}, the following are simultaneous alternatives
+for general noncommuting interactions. Put
+$W=\lceil\exp(C\Delta^3)\rceil$ and
+$S=\exp(C\Delta^k)$ with a sufficiently large fixed
+$C,k$. Different rows can use different circuits.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Model & Maximum width & Maximum depth \\
+\midrule
+Three layers & $W+C\Delta E$ & $3$ \\
+Fixed width at each temperature & $W$ & $C E$ \\
+Nearest neighbors & $1$ & $S E+\exp(W)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row holds for every accuracy. The other
+rows use $E\le L^2/[1+\log(2+L)]^p$ for a fixed
+sufficiently large $p$. The second row has a
+depth coefficient independent of $b$. In that
+row the total of the layer diameters is at most
+$C W E$. In particular there is only one exponential
+in the temperature dependence of that total.
+\end{theorem}
+
+The first and third rows are~\cite{AW}, Theorem 1,
+and~\cite{PC}, Theorem 1. We prove the middle
+statement, keeping the width visible when
+converting the earlier schedules. No assumption
+on the two finite synthesis problems of~\cite{DI}
+is needed. Throughout, a sufficiently large
+power in $W$'s constant absorbs every fixed
+power of the mesh $m=\exp(O(\Delta^3))$.
+
+\section{Combining successive layers}
+
+\begin{lemma}\label{lem:combine}
+Suppose a unitary circuit on the physical square
+has layers of disjoint gates of diameters bounded
+by $r_j$ in layer $j$. Let $r_j\le R$ with $R\ge1$,
+and let $T=\sum_j\max(1,r_j)$.
+For every $u\ge R$ the same unitary has
+an implementation of width at most $C u$ and
+depth at most $C(1+T/u)$, without ancillary spins.
+\end{lemma}
+\begin{proof}
+Divide the consecutive layers greedily into runs,
+closing a run as soon as its sum of charges
+$\max(1,r_j)$ reaches $u$. A run has total
+charge at most $2u$, and there are at most
+$1+T/u$ runs. For one run tile the torus
+by squares of side between $100u$ and $200u$
+using a common pitch and a number of intervals
+divisible by three. When that tiling does not
+fit, a whole-system gate already has the
+required diameter. Bisect each square along
+the positive diagonal. Color vertices by the
+sum of their grid indices modulo three.
+
+First take just the gates of the run contained
+in one triangle. Their product is one layer
+of arbitrary tile unitaries. Assign each
+crossing gate to a vertex having barycentric
+coordinate at least $1/3$ at a point of the
+gate. For one color at a time, insert these
+gates in their original positions. The left
+ratio for each insertion is exactly the
+inserted unitary conjugated through the
+remaining suffix of the current subcircuit.
+Its support is inside distance $4u$ of the
+chosen point by the charge bound. This is
+inside the six-tile star of the assigned
+vertex since the barycentric function has
+Lipschitz constant at most $2/(100u)$.
+Stars of one color are disjoint. Combine all
+ratios for each vertex into one unitary.
+This is an exact operator calculation,
+including on inputs entangled with the rest
+of the lattice. The tile layer can be absorbed
+into the first color. Multiplying the runs
+gives the claim.
+\end{proof}
+
+\section{The cost of the unresolved local gates}
+
+We check the use of the earlier accounting
+\emph{before} elementary synthesis. A fixed
+operation of~\cite{T}, Section 6.2, is on at
+most $\poly(m)$ spins within diameter
+$\poly(m)$, including elementary routing
+and one control bit. Controlled choice among
+operations uses ordinary reversible logic.
+These are legitimate arbitrary block gates of
+the same polynomial width. The number of
+work tracks per physical position is bounded
+by a fixed polynomial in $m$, implemented by
+the work supply on the actual lattice. Any
+disjoint local layout after this expansion
+still has physical diameter at most $\poly(m)$
+per operation, with any prescribed large
+permutations counted by their local swap
+layers. No unitary on a square of side
+growing with $E$ is treated as a single
+fixed operation in this calculation.
+
+The large-lattice schedule of~\cite{T}, Section 6,
+with~\cite{CB}, therefore gives a circuit with
+at most $\poly(m) E$ such layers, before
+synthesis, and with the same width bound
+$\poly(m)$ on each layer. This also covers
+the smaller logarithmic budget there. If
+$L$ is below any prescribed fixed polynomial
+threshold in $m$, use a spectral ensemble
+with one gate of that polynomial width.
+
+For completeness, the treatment of higher
+accuracy in~\cite{UA} gives the same pre-synthesis
+bounds provided $L\ge m^{a_0}$ and
+\begin{equation}\label{eq:ua}
+                E m^{a_0} d^{p_0}\ll L^2,
+                    \qquad d=1+\log(2+L)
+\end{equation}
+for suitable fixed powers. For
+$E\le L^{2-\xi}$ with any fixed $\xi>0$
+one can enlarge the polynomial small-size
+threshold for~\eqref{eq:ua}. To obtain the
+full stated range we include the following
+detail about the intermediate sizes in
+\cite{EC}. Its alternative polynomial-in-$L$
+scan would be too expensive for this use.
+We instead keep the window schedule in
+\cite{UA}, Section 4.
+
+\subsection{Intermediate sizes}
+
+It remains to consider $L\ge m^{a_1}$,
+$L\le m^{a_2}E$, $d<m^{a_0}$, with $a_1$
+sufficiently large after $a_0,a_2$. Thus
+$\Delta\le d$ with a fixed factor and
+$d\asymp1+\log(2+E)$. Use the short part
+of~\cite{UA} through the length of order
+$\log(2+E)$, or just the fixed operations
+when the first length is larger.
+The sum of short radii is at most $\poly(m)$.
+The local subspace maps of~\cite{EC},
+Proposition 3, act within squares of side
+a fixed multiple of that sum. They can
+be used as single block gates of width
+$\poly(m)$ on disjoint patches. The
+remaining compression permutations cost
+$O(L)$ local depth. Thus the two working
+regions supply a \emph{constant} fraction
+of the area as exact work under the sparse
+errors of~\cite{EC}. The short tests and
+phases of~\cite{UA}, Section 3, take
+$\poly(m)L$ steps per pair and
+$\poly(m)(1+E/L)$ pairs. Their local charts
+can be subdivided to pay for the $\poly(m)$
+track multiplicity before choosing $a_1$.
+
+For the long words the fixed gates, including
+their tables, are absent. The record and net
+support counts of~\cite{EC}, Section 3.2,
+are at most $C E d^{p_1}$ for fixed $p_1$
+independent of $m$. The estimates below
+use precisely the window and spatial
+cancellation inputs of~\cite{U}, Section 24,
+as in~\cite{UA}.
+\begin{enumerate}
+\item Work per logical site for the remaining
+thermal menus is at most a fixed polynomial
+in $d$, since the only local dependence is
+polynomial in $\Delta$ and the time-rectangle
+indices. One can use a window of length
+$\alpha L$ with $\alpha^{-1}=\poly(d)$
+large enough for the dense control tracks
+and the neighborhood of a spatial box.
+The fixed-length lower bounds required
+for these choices hold by $L\gg d^{C'}$.
+The space for all programs, including the
+sparse window records, is at most
+$C E d^{p_2}$ after increasing the fixed power.
+This uses $L\le E\poly(d)$ in the case with
+more than one window. When $L>E\poly(d)$,
+allocate just one window of logical time
+$E\poly(d)$, without filling an $L$-length
+record tape. Its command bound is smaller,
+and a possible $O(L)$ routing cost is already
+allowed by $L\le m^{a_2}E$.
+\item In the period bound of~\cite{UA},
+Section 4, the table size $h$ is at most
+$C E$. For $h>L$ the extra page term is
+at most $h\,d^{C'} E/L^2$, up to a fixed
+polynomial in $\Delta$, which can also be
+absorbed into $d^{C'}$. Choose $p$ larger
+than the resulting fixed power. For $h\le L$
+the ordinary degree allowance in that
+section is unchanged. Fixed powers of $d$
+in elapsed time are permitted here because
+$d<m^{a_0}$. In particular one can allow
+a polynomial in $d$ slowdown of the
+calendar of operations without increasing
+the record volume by more than a polynomial
+in $d$.
+\item The switched words and their restrictions
+have net support $C E d^{p_1}$ including at
+the changes of working region. By increasing
+$p$ once more this is smaller than the
+constant area fraction in the exact
+compression statement. There are at most
+$\poly(d)(1+E/L)$ windows, each with a
+polynomial in $d$ number of spatial boxes.
+A switch uses the preceding width bound
+and at most $\poly(m)L$ depth including
+the two compression maps. The reversible
+decoding and routing in a window likewise
+cost at most $\poly(m)L$. The total is
+$\poly(m)(E+L)\le\poly(m)E$.
+\end{enumerate}
+Thus \eqref{eq:ua} is only needed directly
+when $d\ge m^{a_0}$, where a larger fixed $p$
+absorbs $m^{a_0}$. In the other cases the
+argument above or the one-gate ensemble
+suffices. This verification concerns the
+conditional schedule used throughout the
+project. It does not establish a circuit
+for accuracies on the scale $E\asymp L^2$
+in the fixed-width model.
+
+\section{Tradeoff and limitation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The preceding bounds give $R\le m^{C_1}$
+and $T\le m^{C_2}E$ in Lemma~\ref{lem:combine},
+for fixed exponents. Apply it at
+$u=m^{\max(C_1,C_2)}$. This gives width at
+most $\exp(C\Delta^3)$ and depth at most
+$C E$, with constants independent of
+temperature. The other two rows were given
+in~\cite{AW,PC}.
+\end{proof}
+
+More generally, for $u$ above this fixed
+polynomial threshold one has width $C u$
+and depth $C(1+m^{C_2}E/u)$. At fixed $b$
+the middle row has width independent of $L$
+and $\eps$. If the width is required to be
+a fixed microscopic constant also independent
+of $b$, that row alone gives no such
+implementation. The third row records exactly
+the still larger cost in the current argument.
+At $L\asymp e^{b/35000}$ and fixed small
+error the example of~\cite{Q} requires
+$w\,D\ge cL$ in the same light-cone convention.
+Consequently no simultaneous subexponential
+temperature prefactors for $w$ and $D/E$
+can hold uniformly over sizes.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{AW} Companion manuscript, \emph{An additive temperature
+cost in the three-layer diameter} (2026).
+\bibitem{PC} Companion manuscript, \emph{A single exponential
+in the logarithmic depth coefficient} (2026).
+\bibitem{DI} Companion manuscript, \emph{Two finite circuit
+estimates for a single-exponential depth bound} (2026).
+\bibitem{T} Companion manuscript, \emph{An explicit temperature
+prefactor for the logarithmic-depth construction} (2026).
+\bibitem{CB} Companion manuscript, \emph{Improved bounds
+from two stages of openings} (2026).
+\bibitem{UA} Companion manuscript, \emph{Uniform precision
+with explicit temperature costs} (2026).
+\bibitem{EC} Companion manuscript, \emph{Exact compression
+of the short branch and a uniform precision range} (2026).
+\bibitem{U} Project manuscript, \emph{Logarithmic elementary
+depth for two-dimensional Gibbs states} (19 December 2026).
+\bibitem{Q} Companion manuscript, \emph{An exponential
+obstruction on the nearest-neighbor qubit square} (2026).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,214 @@
+\def\notetitle{Classical communication and the asymptotic distillation rate across a thermal buffer}
+\def\righttitle{The cost of communication}
+\input{tex/preamble.tex}
+\newcommand{\TT}{\mathsf T}
+\newcommand{\ord}{\mathrm{ord}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ddt}{\operatorname{d}\!t}
+\begin{document}\startnote
+\bigname{Classical communication and the\\distillation rate across a thermal buffer}
+Consider the marginal on $A,C$ of a finite spin Gibbs density $\rho$. Write $a=\min(|\partial A|,|\partial C|)$, $r=\dist(A,C)$ and $b=\beta J\ge1$. The lattice dimension, spin dimension and interaction range $R$ are fixed, and $J$ bounds the total incident strength per site. Assume $r>R$. For $n$ copies let an LOCC protocol with classical transcript $J_n$ output a state of Bell fidelity tending to one in dimension $d_n$. Measure entropy, communication and entanglement in nats. Write
+\[
+       h=\limsup_{n\to\infty}\frac{H(J_n)}n,\quad
+       E=\limsup_{n\to\infty}\frac{\log d_n}{n},\quad
+                  k=\lceil r/R\rceil .
+\]
+Free shared randomness, if used, can be conditioned on in the definition of $h$. All local private records can be kept private.
+
+\claimbox{\step{Theorem 1.}For finite $h$, set $\Lambda(t)=K a\sum_{j\ge k}(K b|t|)^j/j!$. Uniformly over all geometries, all numbers of copies in the protocols and both directions of classical communication, the asymptotic rates obey
+\begin{equation}\label{capacity}
+           E\ \le\ \frac{\pi}{2}\int_{\mathbb R}
+                    \frac{\min(\Lambda(t),h/2)}{\sinh^2(\pi t)}\,\dd t .
+\end{equation}
+Here $K$ depends only on the local bounds. In particular, a sublinear transcript entropy permits zero asymptotic rate at any fixed $r>R$.}
+
+For example, for any fixed $\alpha>0$, if $0<h<\infty$, $h\ge a\ee^{-\alpha k}$ and $r/b\ge1$, there are constants $c_\alpha,K_\alpha>0$ such that
+\[
+                          E\le K_\alpha h\,\ee^{-c_\alpha r/b}.
+\]
+A version covering every finite $h$ is proved below. Thus an exponential loss in the number of ebits per classical bit persists for growing separation, even after allowing arbitrarily large joint blocks of inputs. Very small $h$ requires the more precise tradeoff. The unrestricted $\ED$ does not charge for communication, so \eqref{capacity} must not be minimized over $h$ when bounding $\ED$.
+
+\newpage
+\section{Two norms of a transcript test}
+We prove the result for any trace-preserving sum of product completely positive maps with a classical branch label $j$. In an LOCC protocol each public transcript specifies one map in each laboratory, by composing the locally conditioned maps along that history. Different private records with the same public messages can be summed into the local maps. If a protocol may abort, include those branches and supply fixed product outputs there when discussing fidelity. The proof uses unconditional fidelity.
+
+For fixed $n$ abbreviate $d=d_n$ and let $\theta=\rho^{\otimes n}$ on the full lattice copies. Pull the normalized Bell projection $\Phi_d$ back through the $j$th product map to obtain
+\[
+   M_j=(\cA_j^*\otimes\cC_j^*)(\Phi_d),\qquad
+   E_j=\cA_j^*(\I),\qquad F_j=\cC_j^*(\I).
+\]
+All operators are extended by identity as needed. We have
+\[
+  0\le M_j\le E_j\otimes F_j,\quad
+          \sum_j E_j\otimes F_j=\I,\quad
+         p_j=\Tr\theta(E_j\otimes F_j).
+\]
+Branches of zero probability can be omitted since $\theta$ is faithful. Write $\Gamma$ for transpose on the second laboratory in a fixed basis. For any complex scalars $|\lambda_j|\le1$,
+\begin{equation}\label{op}
+       \left\|\sum_j\lambda_j M_j\right\|\le1,\qquad
+       \left\|\left(\sum_j\lambda_j M_j\right)^\Gamma\right\|\le 1/d .
+\end{equation}
+Indeed for the first assertion use positivity and the sum of the effects, or the unital adjoint of the channel with classical flag. After transposing at both input and output of the second local map we again have completely positive branches summing to a channel with the flag. The transposed Bell test on its output is a swap divided by $d$, of norm $1/d$. Keeping the complex phases on the classical flag preserves these norm bounds.
+
+\step{A second probability distribution.}Define
+\[
+   p_j^0=(\Tr\theta_A E_j)(\Tr\theta_C F_j) .
+\]
+This is the branch law for the product of the two actual input marginals. In particular $\sum_j p_j^0=1$. The two distributions can be very different, even for a Gibbs state with well-separated laboratories, because classical correlations can persist.
+
+\newpage
+\section{A thermal test with outcome weights}
+For any tensor expansion $M=\sum_\nu X_\nu\otimes Y_\nu$ across the two laboratories, define the scalar analytic function on $0\le\Re z\le1/2$
+\[
+         f_M(z)=\sum_\nu\Tr\theta^{1-z}X_\nu\theta^z Y_\nu .
+\]
+The definition is linear and independent of the expansion. We use three properties.
+
+\step{The mirror edge.}Vectorizing $\theta^{1/2+\ii t}$ gives
+\[
+                |f_M(1/2+\ii t)|\le\|M^\Gamma\|.
+\]
+
+\step{The real-time edge near the origin.}Let $\alpha(t)$ be the infimum coefficient sum for expanding $\rho^{\ii t}$ into products $U V$ of contractions on $BC$ and $AB$, in written order, where $B$ denotes the complement of $AC$. The real-time path estimate of [1] gives $\log\alpha(t)\le\Lambda(t)$. This is also the argument of Part W, Section 2.2, with no arbitrary exterior term, counting the last link of a path from the smaller boundary. Explicitly, the last crossing term there has summed strength $O(a b)$, and each predecessor meeting its bounded support adds a factor $K b$. The ordered integral gives $|t|^j/j!$ and a connecting path needs $jR\ge r$. Taking adjoints permits the opposite order. Tensor the decompositions on $n$ copies. Commuting $U$ past $X_\nu$ and $V$ past $Y_\nu$ shows that
+\[
+                    |f_M(\ii t)|\le\|M\|\exp[n\Lambda(t)] .
+\]
+
+\step{The real-time edge far from the origin.}For every $t$ we have
+\begin{equation}\label{each}
+                         |f_{M_j}(\ii t)|\le\sqrt{p_j^0}.
+\end{equation}
+Expand $\Phi_d=d^{-2}\sum_\nu U_\nu\otimes\bar U_\nu$ over a unitary error basis of size $d^2$. For each term Cauchy--Schwarz in the state $\theta$, and its invariance under the rotation $\theta^{\ii t}$, bound the score by
+\[
+    \sqrt{\Tr\theta_A X X^\dagger}
+                  \sqrt{\Tr\theta_C Y^\dagger Y},
+       \qquad X=\cA_j^*(U_\nu),\quad
+                     Y=\cC_j^*(\bar U_\nu).
+\]
+For local trace-nonincreasing maps the two products are bounded by $E_j,F_j$, respectively, by the subunital Schwarz inequality. More generally the same calculation for a product branch may first rescale the two local maps inversely to make both trace-nonincreasing, since $\|E_j\|\|F_j\|\le1$. Average the $d^2$ bounds.
+
+\newpage
+\section{Introducing the entropy of the transcript}
+Fix $T>0$. Let $w$ be the analytic function on the strip $0<\Re z<1/2$ whose real part is the bounded harmonic extension of the left boundary value $\frac12\mathbf1_{|t|>T}$ and the right boundary value zero, normalized to be real on the real segment. The imaginary constant can be so chosen by reflection symmetry, and the harmonic function has a conjugate on the simply connected strip. This function extends analytically near zero by reflection since the boundary value there is zero. In particular
+\[
+        w(0)=0,\qquad
+          w'(0)=\frac{\pi}{2}\int_{|t|>T}\frac{\dd t}{\sinh^2(\pi t)} .
+\]
+The derivative follows from the Poisson kernel for the left side,
+$\sin(2\pi x)/(\cosh(2\pi t)-\cos(2\pi x))$ at real $x$.
+
+For the given protocol form
+\[
+                      g_n(z)=\sum_j p_j^{\,w(z)} f_{M_j}(z).
+\]
+Its weights have modulus at most one. On the short part of the left edge, \eqref{op} and the ordered estimate give $\log|g_n(\ii t)|\le n\Lambda(t)$. On the remaining part the modulus of the weight is $\sqrt{p_j}$. Thus by \eqref{each} the whole modulus is at most $\sum_j\sqrt{p_jp_j^0}\le1$. The right-edge bound is $1/d_n$ by \eqref{op}. This is where the transcript entropy will replace a count of the possible transcripts.
+
+The functions are bounded for each fixed finite-dimensional problem. Countable sums also follow by approximation: the positive matrices $M_j$ sum to at most identity and so their operator norms have finite sum by the trace bound. For free shared randomness, average the analytic function constructed with the conditional $p_j$ at each seed. All edge bounds persist, and the sums of matrix norms are bounded uniformly in the seed for each fixed $n$. Integration defines an analytic function with the stated bounds. Boundary values at the two endpoints of the indicator are immaterial to harmonic measure.
+
+The strip Poisson upper bound for the log modulus now gives
+\begin{equation}\label{poisson}
+      \log|g_n(x)|\le -2x\log d_n+
+       n\int_{|t|\le T}
+         \frac{\sin(2\pi x)\Lambda(t)}
+              {\cosh(2\pi t)-\cos(2\pi x)}\,\dd t ,
+                    \qquad 0<x<1/2 .
+\end{equation}
+All integrals divided by $x$ have finite limits at zero because $k\ge2$.
+
+
+\newpage
+\section{The asymptotic comparison at zero}
+There is a constant $C_\rho$ depending on the fixed physical problem such that for every Hermitian contraction $M$, uniformly in $n$,
+\begin{equation}\label{taylor}
+     \Re f_M(v/n)\ge f_M(0)-C_\rho v^2\qquad(0\le v\le1/4).
+\end{equation}
+Indeed $\Re f_M'(0)=0$. Write $M$ with Hermitian tensor factors. The derivative for each term inserts a commutator of the first factor with $\log\theta$, times the second factor. The commutator is skew Hermitian and commutes with the second factor because no interaction touches both ends. This holds also when the first factor acts jointly on all its copies.
+
+For uniformity, decompose the one-copy $\log\rho$ in elementary tensor products across $A:BC$ with finite operator-norm coefficient cost $D_\rho$. The power series of $\theta^{z/n}$ has cost at most $\exp(|z| D_\rho)$ in such products. Each is an ordered product in the required order, so inserting $M$ as in the real-time estimate costs at most its norm. Also $\|\theta^{1-z/n}\|_1\le\exp(|z|\,\|\log\rho\|)$. Cauchy's estimate on $|z|\le1/2$ proves \eqref{taylor}. This volume-dependent constant disappears in the limit.
+
+\step{Freezing the weights.}At $x=v/n$ apply \eqref{taylor} to the single positive contraction $\sum_j p_j^{w(x)} M_j$, averaged over shared seeds if present. No derivative of a sequence of small probabilities is required. With $\delta_n$ the infidelity we have
+\[
+ \Re g_n(v/n)
+      \ge 1-\delta_n-w(v/n)H(J_n)-C_\rho v^2 .
+\]
+Here $1-p^w\le -w\log p$ and $0\le\Tr\theta M_j\le p_j$. Use the conditional entropy if conditioning on a shared seed.
+
+Take a subsequence attaining $E$ in \eqref{poisson}, then let $v$ decrease to zero. More explicitly the positive lower bound tends in the lower limit to at least $1-v w'(0)h-C_\rho v^2$ for small $v$. Take its log and divide both bounds by $v$. We get
+\[
+       2 E\le \pi\int_{|t|\le T}\frac{\Lambda(t)}{\sinh^2(\pi t)}\,\dd t
+            +\frac{\pi h}{2}\int_{|t|>T}\frac{\dd t}{\sinh^2(\pi t)} .
+\]
+For $h>0$ take $\Lambda(T)=h/2$. For $h=0$ let $T$ go to zero. This proves Theorem 1.\hfill$\square$
+
+\newpage
+\section{An explicit rate bound}
+For all $h>0$ define
+\[
+              T_*=\frac{\epsilon k}{b}\min\{1,(h/a)^{1/k}\}
+\]
+with $\epsilon$ a sufficiently small fixed constant. We claim
+\begin{equation}\label{simple}
+          E\le K_2 h\begin{cases}
+                    1/T_* & T_*\le1,\\
+                    \ee^{-c T_*} & T_*>1.
+                       \end{cases}
+\end{equation}
+Indeed $\Lambda(T_*)\le C h\ee^{-k}$ by the factorial bound, and $\Lambda(t)\le(t/T_*)^k\Lambda(T_*)$ on $[0,T_*]$. The integral there is at most $C h\ee^{-k}/((k-1)T_*)$ using $\sinh(\pi t)\ge\pi t$. The remaining positive half-line costs $C h/(\ee^{2\pi T_*}-1)$. Since $T_*\le k$, these estimates prove \eqref{simple}. If $h\ge a\ee^{-\alpha k}$, then $T_*\ge c_\alpha r/b$. This gives the estimate on page one for $r/b\ge1$. For smaller positive communication rates the first line gives a power $h^{1-1/k}$ as $h$ tends to zero at fixed $a,b,r$.
+
+\step{Communication conventions.}For a protocol using at most $m_n$ transmitted binary symbols with termination determined by the public transcript, the transcript entropy is at most $m_n\log 2$. For expected lengths the same bound with expectation holds for a prefix-free protocol by the source coding inequality. The entropy formulation is also valid when a large alphabet is used or the branch probabilities are very uneven. The proof in fact allows any classical decomposition of a channel into product branches. It concerns the distribution of those branches on the actual input.
+
+For no communication, with shared randomness specified independently of the input, there is only one branch at each fixed seed. The result also excludes positive asymptotic distillation at $o(n)$ bits. A fixed success branch of a filter can have nonzero probability in a single copy, as in Part X. Comparing successes across many copies and extracting a positive rate are separate operational steps.
+
+
+\newpage
+\section{A refinement using the branch effects}
+For a specified product expansion define
+\[
+       w_j^0=\sqrt{p_j^0\|E_j\|\|F_j\|},\qquad
+                  c_n=\sum_j p_j\log(w_j^0/p_j) .
+\]
+Take a conditional average over any shared seed. Then $0\le c_n\le H(J_n)/2$. The first inequality follows from Cauchy--Schwarz applied to $E_j,F_j$ in the actual state using $E_j^2\preceq\|E_j\|E_j$ and likewise for $F_j$. For a fixed seed we have the identity
+\[
+       2c_n=H(p)-D(p\Vert p^0)+
+                    \sum_j p_j\log(\|E_j\|\|F_j\|).
+\]
+For countably many terms with finite entropy the same upper bound follows by pointwise $p_j\le w_j^0\le\sqrt{p_j^0}$ and nonnegativity of relative entropy.
+
+\step{Sharper statement.}The right side of \eqref{capacity} is valid with $h/2$ replaced by $\limsup_n c_n/n$. Indeed \eqref{each} holds with $w_j^0$ on the right by applying the Schwarz inequality after separately normalizing both local maps by their effect norms. Use the weights $(p_j/w_j^0)^{2 w(z)}$ in the definition of $g_n$. Their moduli are at most one and the long-time cost is at most $\sum_j p_j=1$. At $x=v/n$ the weighted loss is at most $2w(v/n)c_n$. The rest of the proof does not change.
+
+This refinement is invariant under splitting a transcript into extra input-independent sublabels by proportional product maps. In such a split both $p_j$ and $w_j^0$ are multiplied by the same branching probability. Noise in the transcript need not help the protocol.
+
+\step{A hypothesis involving only one branch.}The integral bound also applies to deterministic sums of product operations without a physical order of messages. For a single trace-preserving product operation there is exactly one term, with $p_j=w_j^0=1$. The vanishing rate in this special case concerns the production of Bell pairs by local channels alone. It says nothing about how many classical messages are needed to describe a measurement basis or to perform local compression.
+
+\newpage
+\section{How efficiently the packet protocol uses communication}
+Here we show that the single exponential in the number of nats distilled per nat communicated has the correct order in an interval of growing thermal distances. This conclusion uses Part A only for the examples.
+
+\claimbox{\step{Example.}There are fixed constants $c_0,s_0>0$ such that for all sufficiently large $b$ and $s_0\le s=r/b\le c_0\log(2+b)$ the four-row spin example admits a protocol of positive rate $E$ with transcript entropy rate $h$ satisfying
+\[
+        h\le C E\exp(C s),\qquad h\ge a\ee^{-k}.
+\]
+Thus in this regime $\exp(-C' s)\le E/h\le K'\exp(-c' s)$. The claim is about efficiency, not the magnitude of the absolute rate.}
+
+Let $p$ be the probability of joint success on one input copy in Part A, Section 6. Let $p_A$ be the probability of success on the first side alone, before any comparisons. With the notation $m_*,M_L$ of that proof, in the positive flux sector the local probability is at most $2.1/m_*^2$ since it requires occupation of one of two modes. The joint probability is at least $2(0.97)^2/m_*^2$ from the squared cross entry. The omitted sector weight is $o(M_L^{-2})$ and $m_*\le M_L$. Consequently
+\[
+     p\le p_A\le C p,\qquad
+     p\ge c\exp[-C\exp(C s)] .
+\]
+The conditional Bell fidelity exceeds $0.99$. By Part X with one copy $p$ can be taken below $1/(2C)$ in this range by increasing $s_0$.
+
+Run the filters on independent copies. Alice communicates her entire local success string. Bob replies on the positions received. This costs entropy at most $h_2(p_A)+p_A\log 2$ per copy. The successes have a fixed positive hashing yield by the two-qubit hashing protocol [2]. Keep a deterministic number close to $p n$ on typical outcomes, aborting on an event of vanishing probability. Twirling can use shared randomness. Hashing uses $O(1)$ classical bits per retained qubit pair, since the binary error string has length twice the number of pairs. Thus $E\ge c p$ and
+\[
+           h\le h_2(p_A)+C p_A\le C p\log(2/p).
+\]
+The first announced string also gives $h\ge h_2(p_A)\ge c p$. Choose $c_0$ small enough that $\exp(C s)\le\sqrt b$. Then $k\ge r/R$ absorbs this last loss, giving $h\ge a\ee^{-k}$ since $a=4$. The efficiency lower bound follows from the upper bound on $\log(2/p)$, and the opposite one is \eqref{simple} with $\alpha=1$.
+
+
+
+\heading{Inputs and limits}
+{\small
+[1] \emph{Optimal scaling of thermal area laws and global Markov property for quantum Gibbs states}, supplied manuscript, ordered real-time estimate. The full-proof arguments in Parts I and W explain the orientation and the use of the smaller boundary. This proof does not use the thermal real-power estimate or a circuit construction. The unrestricted bound on ordinary $\ED$ is still the one in Part I, or the squashed-entanglement upper bound together with the supplied conditional information theorem.\par
+[2] C. H. Bennett et al., \href{https://arxiv.org/abs/quant-ph/9604024}{Mixed-state entanglement and quantum error correction}. See also the packet calculation in Parts A and D.\par}
+\end{document}

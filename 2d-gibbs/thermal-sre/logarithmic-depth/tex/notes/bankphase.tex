@@ -1,0 +1,256 @@
+\section{A global short-branch phase at arbitrary local precision}
+\label{sec:phase}
+Let $G$ be the short circuit including the
+fixed preparation, and use the physical parent
+\[
+          H_I=\sum_{i\in I} q_i^\dagg q_i,\qquad
+                      q_i=G(\one-P_i^0)G^{-1}
+\]
+from~\cite{dyadic}. Here $P_i^0$ prescribes
+the input product component. All supports
+are kept intact when taking a sublist. Denote
+its kernel projection by $P_I$ and the full
+projection by $P=|g\rangle\langle g|$.
+The support radii are $O_b(1+t_*)=O_b(D)$,
+there is a gap above the kernel for every
+sublist, and all sublists have uniform
+exponential interaction moments on decomposing
+the terms by length. These facts hold at
+arbitrary fixed input bounds by the earlier
+branch arguments.
+
+\begin{lemma}[Product of projections]\label{lem:overlap}
+Suppose $I=I_1\cup I_2$, with the two exclusive
+index sets at distance at least $c_0 L$ for
+a fixed $c_0>0$. Then
+\[
+                 \|P_{I_2}P_{I_1}-P_I\|\le C e^{-c L}.
+\]
+\end{lemma}
+\begin{proof}
+Write $H_0=H_{I_1\cap I_2}$ and denote the
+sums on the exclusive sets by $D_1,D_2$.
+The real-time product
+\[
+             U(t)=e^{\ii t(H_0+D_2)}
+                     e^{-\ii tH_0} e^{\ii t(H_0+D_1)}
+\]
+approximates $e^{\ii tH_I}$ in operator norm
+to $C e^{-cL}$ for $|t|\le c_1 L$ with
+$c_1$ sufficiently small. To verify this,
+differentiate $U$ on the left. Apart from
+$\ii(H_0+D_2)$ its generator is $\ii D_1$
+conjugated by the first two factors. The
+difference from $\ii D_1$ is bounded by
+the time integral of the commutator between
+$D_2$ and the $H_0$ evolution of $D_1$.
+The support separation is still a fixed
+fraction of $L$ after the $O_b(D)$ margins.
+The interaction moment gives the bound
+$C L^p e^{v|t|-c_2 L}$ for that commutator
+for a fixed $p$, by the real-time estimate
+of~\cite{work}. Integrate again for the
+evolution error. All other factors are
+unitary.
+
+Now $P_{I_2}U(t)P_{I_1}=P_{I_2}P_{I_1}$
+exactly, including the middle exponential
+since $H_0$ is a common sublist. Integrate
+against a centered Gaussian of variance
+$2L$. The omitted tail at $c_1 L$ is
+exponentially small. The full integral of
+the other evolution is $e^{-L H_I^2}$,
+within $e^{-L\Delta^2}$ of $P_I$ by the gap.
+Projection on both sides fixes $P_I$.
+This proves the lemma.
+\end{proof}
+
+Choose $I_A$ to omit exactly a fixed-fraction
+neighborhood of $A$, and $I_B$ likewise
+for $B$. Leave a buffer of order $L$ between
+the omitted neighborhoods. The retained
+terms in each are disjoint from the
+corresponding working region. We have
+$I_A\cup I_B$ equal to all indices. In
+the remainder of this section put
+$P_A=P_{I_A}$ and $P_B=P_{I_B}$.
+Lemma~\ref{lem:blank} gives, with any
+fixed desired $a$,
+\begin{equation}\label{eq:redundant}
+   \|(\one-Z_A)P_B\|+\|(\one-Z_B)P_A\|
+                                               \le e^{-a E}.
+\end{equation}
+
+\subsection{Local patches with one region open}
+For $I_A$ there is a contraction $T_A$
+with
+\[
+          \|T_A-P_A\|\le Ce^{-c L},\qquad
+                    T_A P_A=P_A T_A=P_A ,
+\]
+having a physical implementation $U_A$
+satisfying
+\begin{equation}\label{eq:TA}
+                   Z_A U_A Z_A=T_A Z_A
+\end{equation}
+and preserving the guard of $A$.
+Its depth is $O(L)$. Here $T_A$ is supported
+away from the whole of $A$ and commutes
+with $Z_A$. The same assertions hold on
+interchanging $A,B$.
+
+To see this, recursively divide the index
+chart into overlapping rectangles of side
+at most $c_3 L$, always intersecting
+with $I_A$. Use two overlapping arcs with
+two separated overlap strips for each
+periodic coordinate at the first split,
+and then ordinary splits with a fixed
+fractional overlap. Each split has exclusive
+index sets separated by a constant times
+$L$, since the final length is a fixed
+fraction. There are a fixed number of
+pieces after $c_3$ is chosen. Apply
+Lemma~\ref{lem:overlap} down this tree.
+For a final piece use the scale-one
+short test of~\cite{strong} and repeat it
+$\lceil C L/t_*\rceil$ times. It fixes
+its kernel exactly and approximates its
+projection in norm by $e^{-cL}$. The
+test permits the arbitrary active sublist
+in the chart. By taking $L$ sufficiently
+large all its short cones fit in a small
+enlargement, disjoint from $A$. Empty
+pieces may be omitted. The product of
+the final piece contractions is the desired
+$T_A$. In particular the approximation
+errors are \emph{zero} on the whole common
+kernel on both sides.
+
+Each piece uses $O((c_3 L)^2)$ work for
+large enough $L$, which fits in the
+nonguard letters of $A$ on taking $c_3$
+sufficiently small after $\kappa$.
+Use $C_A$ before this computation and
+$C_A^\dagg$ after it. Move work to the
+layout for a piece and back by fixed
+permutations. The number of such moves
+outside the calls within a piece is
+bounded. The repeated calls use the
+counters of~\cite{strong} with modulus
+larger than their count. Between pieces
+reuse the area by the counter rule of
+Section 6 of~\cite{near}, recording any
+nonzero return before reuse. A fixed list
+of protected bits also suffices for that
+bounded number of pieces. A zero test and
+the copying of its result can use fresh
+nonguard scratch and a Boolean tree with
+depth $O(L)$. A previous rejection stays
+in a sector with at least one protected
+bit nonzero, regardless of the later use
+of the work. This proves~\eqref{eq:TA}.
+All routings even on an unclean input
+return the guard exactly to its positions
+unchanged.
+
+\subsection{Taking the phase}
+\begin{proposition}\label{prop:gphase}
+For each fixed finite list of input vectors
+and phase $z$ on the unit circle, the phase
+$\one+(z-1)P$ can be implemented on that
+list up to error $e^{-aE}$ for any fixed
+$a>0$, in depth $O_{\zeta,a}(E)$ on the
+original lattice.
+\end{proposition}
+\begin{proof}
+Use $k$ alternating calls with transfer before
+each call, $k$ even. Write $j_1=A,j_2=B,\ldots$
+and $j_0=B$. The actual unitary $W$ is the
+product, in time order, of the operations
+$U_{j_i}D_{j_{i-1}j_i}$. Use independent
+transfer choices. The final wave function
+is tested by the projection $Z_{j_k}$.
+For any fixed norm-one initial vector $x$,
+the projection of the unitary product agrees
+in mean norm, up to
+$k(q^{-m}+q^{-\lfloor m/3\rfloor})^{1/2}$,
+with the application to $x$ of
+\begin{equation}\label{eq:success}
+     (T_{j_k} Z_{j_k} Z_{j_{k-1}})\cdots
+                       (T_{j_1} Z_{j_1} Z_{j_0}).
+\end{equation}
+In fact~\eqref{eq:hashbound} and~\eqref{eq:TA}
+give the claim for the last transfer, retaining
+its preceding $Z_{j_{k-1}}$. Iterate backwards
+with contractions on the left. Each earlier
+vector can be the actual output of all its
+previous calls because the next hash is
+independent of it. This proof does not
+assume an initially clean word on $x$.
+
+Call one pair of factors of~\eqref{eq:success}
+$T$. We have
+\[
+          \|T-P\|\le C e^{-cL}+C e^{-a' E},\qquad
+          \|(T-P)P\|+\|P(T-P)\|\le C e^{-a'E}
+\]
+with arbitrarily large fixed $a'$.
+For the first estimate replace $T_A,T_B$
+by $P_A,P_B$, and use~\eqref{eq:redundant}
+to remove intervening work projections
+when adjacent to the opposite sublist.
+The same-region ones commute with their
+sublist. More explicitly the product with
+the replacements is
+\[
+        P_B Z_B Z_A P_A Z_A Z_B
+              = P_B Z_A Z_B P_A Z_A Z_B .
+\]
+The first $Z_A,Z_B$ can now be removed
+by~\eqref{eq:redundant}. Use
+$P_B P_A=P+O(e^{-cL})$ and remove the
+two remaining projections against $P$.
+For the second estimate use $T_j P=P T_j=P$
+exactly before any replacements and the
+accuracy of the two work projections on $P$.
+Thus with $P^\perp=\one-P$, $T$ differs
+from $P+P^\perp T P^\perp$ by $C e^{-a'E}$.
+A telescope of powers of contractions gives
+\[
+       \|T^{k/2}-P\|\le C k e^{-a'E}+
+                                    (C'e^{-c'L})^{k/2}.
+\]
+Take $k$ a sufficiently large even integer
+of order $1+E/L$. Both this error and the
+transfer error are at most $e^{-a''E}$ for
+any prescribed $a''$, by increasing the
+constants. In the latter estimate use
+$m=\Theta(L^2)$ and $E=o(L^2)$.
+
+Choose one realization with the required
+acceptance accuracy simultaneously on $g$
+and the perpendicular parts of the specified
+list, by bounding the sum of their mean
+errors. On $g$ the rejected norm is bounded
+by the square root of twice the accepted
+vector error, since $W$ is unitary. On
+each perpendicular component the accepted
+norm is exponentially small. Consequently
+\[
+          W^\dagg\big(\one+(z-1)Z_{j_k}\big)W
+\]
+has the asserted action after taking
+$a''$ sufficiently large. Use the
+state-specific phase in
+Section~\ref{sec:transfer} on the actual
+images of the list. The cost is
+$O(kL)=O(E)$, as required.
+\end{proof}
+
+The same proof for the all-zero product
+input has single-site constraints. One can
+use the ordinary blank positions and the
+same two working regions. In particular no
+extra clean bit is required for a product-state
+phase on a prescribed list.

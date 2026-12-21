@@ -1,0 +1,384 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.91in,bottom=.88in,left=.96in,right=.96in,headheight=22pt,headsep=17pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,graphicx,fancyhdr,titlesec}
+\usepackage{enumitem}
+\setlist{nosep,topsep=4pt,leftmargin=1.6em}
+\titleformat{\section}{\large\sffamily\bfseries\color{teal}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsection}{.6em}{}
+\titleformat{\paragraph}[runin]{\normalfont\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+\titlespacing*{\subsection}{0pt}{8pt}{2pt}
+\titlespacing*{\paragraph}{0pt}{5pt}{.45em}
+\newcommand{\id}{\mathbf1}
+\newcommand{\one}{\mathbf1}
+\newcommand{\F}{\mathcal F}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\E}{\mathbb E}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\usepackage[hypertexnames=false,pdfauthor={},pdftitle={Upper bounds across a thermal buffer}]{hyperref}
+\definecolor{ink}{HTML}{183347}
+\definecolor{teal}{HTML}{00685F}
+\definecolor{blue}{HTML}{2C5485}
+\definecolor{muted}{HTML}{536674}
+\definecolor{ice}{HTML}{EAF5F3}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=teal}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{teal}Quantum Gibbs states}
+\fancyhead[R]{\small\sffamily\color{muted}Formation and negativity}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal!38}\leaders\hrule height .5pt\hfill}}
+\fancyfoot[L]{\small\sffamily\color{muted}Research note \enspace / \enspace Analytical draft for independent review}
+\fancyfoot[R]{\small\bfseries\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.0pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\heading}[1]{\par\medskip{\sffamily\large\bfseries\color{teal}#1}\par\nobreak}
+\newcommand{\step}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\sep}{\mathrm{SEP}}
+\newcommand{\EF}{E_{\mathrm F}}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ED}{E_{\mathrm D}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\claimbox}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{ice}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\EN}{E_{\mathrm N}}
+\newcommand{\TC}{^{\mathsf T}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Ord}{\mathrm{ord}}
+\newcommand{\teq}{\mathcal T}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\shade}[1]{\par\smallskip{\color{teal}\sffamily\bfseries #1}\par}
+\begin{document}
+\fontsize{11}{14.0}\selectfont
+\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+{\fontsize{21}{25}\selectfont\sffamily\bfseries\color{ink}Entanglement of formation and\\[1pt]logarithmic negativity at a distance\par}
+\smallskip
+Let $\rho=\ee^{-\beta H}/\Tr\ee^{-\beta H}$ in a finite rectangular box in $\mathbb Z^D$ with graph distance, site dimension at most $d$, interaction range $R$ and incident strength $\sup_x\sum_{Z\ni x}\norm{h_Z}\le J$. Set $b=\beta J$, $r=\dist(A,C)$ and $a=\min(|\partial A|,|\partial C|)$, counting crossing edges in the box. The ends are nonempty and disjoint. Constants below depend only on $D,d,R$. Logarithms are natural.
+
+\claimbox{\step{Proposed estimates for $b\ge1$.}With the thermal inputs below, the argument gives
+\begin{align}
+ \EF(A:C)_\rho &\le K a\sqrt b\,\min\{1,\sqrt a\,\ee^{-c r/b}\},\label{ef}\\
+ \EN(A:C)_\rho &\le K a\sqrt b\,\exp[-c(r-K_0 a^2)_+/b].\label{en}
+\end{align}
+In particular, if $a\le L\sqrt b$ for a fixed $L$, then $\EN\le K_L a\sqrt b\,\ee^{-c r/b}$. For any two specified ends whose boundaries and an intervening cut all have size $O(a)$ and whose three cuts are separated by fixed fractions of $r$, the proof also gives the unshifted exponential for $r\ge K a\sqrt b$.}
+
+\step{What is established by this argument.}The lower-bound companion [3] attains $a\sqrt b$ up to logarithms for $a\asymp\sqrt b$ and $1\le r\le c_0 b$. For larger distances the estimates are one-sided. In particular \eqref{ef} has a delay of order $b\log(2a)$ and \eqref{en} has a delay of order $a^2$. Neither delay is shown necessary. No unrestricted matching theorem in the far tail is claimed.
+
+\heading{Thermal inputs and scope of the proof}
+From [1, Proposition 1] we use, with unnormalized Schatten norms, the real-power estimate
+\begin{equation}\label{proj}
+ \pi_{1/x}^{P:Q}(\rho^x)=
+ \inf_{\rho^x=\sum M_j\otimes N_j}\sum_j\norm{M_j}_{1/x}\norm{N_j}_{1/x}
+ \le \exp(K|\partial P|\sqrt{bx}),\quad 0<x\le1.
+\end{equation}
+In particular $S_{1/2}(\tau_{A\bar A})=2\log\pi_2^{A:A^c}(\sqrt\rho)$ for the canonical purification $\tau=\ket{\sqrt\rho}\bra{\sqrt\rho}$. On that pure state the same expression is the logarithmic negativity across the doubled cut. Local discarding therefore bounds both measures by $K a\sqrt b$.
+
+Formation also uses the trace-separation and canonical recovery estimates [1, Theorem 4 and Lemma 6] and [2]. For negativity we use \eqref{proj}, the real-time path argument of [1, Section 4] and a contour adapted from [2, Section 3]. The new estimates below concern the actual partial transpose. The trace norm of a separable approximation cannot by itself control that transpose.
+
+\newpage
+\section{Formation from a separable approximation}
+Write $\delta(\omega)=\inf_{\gamma\in\sep}\norm{\omega-\gamma}_1$, with the full trace norm, and $S_{1/2}(\lambda)=2\log\Tr\sqrt\lambda$. For any state $\omega_{XY}$ we claim that some $0\le u\le \min(1,\delta(\omega))$ satisfies
+\begin{equation}\label{tail}
+ \EF(X:Y)_\omega\le h_2(u)+u\log(1/u)+u S_{1/2}(\omega_X).
+\end{equation}
+Here $\EF$ is the infimum of the average marginal entropy over pure ensembles. By the geometric entanglement identity [4], some ensemble $\{p_i,\psi_i\}$ has marginal states $\lambda_i$ on $X$ with
+\[
+ u=\sum_i p_i(1-\norm{\lambda_i})=1-\max_{\gamma\in\sep}\norm{\sqrt\omega\sqrt\gamma}_1^2\le\delta(\omega).
+\]
+Remove the largest eigenvalue from each $\lambda_i$, obtaining a positive remainder $Q_i$ of trace $u_i$. With $Q=\sum p_iQ_i\le\omega_X$, concavity bounds the ensemble entropy by $h_2(u)+u S(Q/u)$. The inequalities $S\le S_{1/2}$ and $\Tr\sqrt Q\le\Tr\sqrt{\omega_X}$ prove \eqref{tail}, with the usual zero-weight convention.
+
+\step{A geometric observation.}Label the ends so $|\partial A|=a$. Let $s$ be the longest axis length and $w$ the number of parallel lattice lines. If $s\le a$, join two independent uniform sites by changing one coordinate at a time. A color change for membership in $A$ in direction $j$ has probability at most $s|\partial_j A|/|\Lambda|$. Hence $2|A||A^c|/|\Lambda|\le sa$, and the smaller volume of $A,C$ is at most $a^2$. If $s,w>a$, at most $a$ axial lines and at most $a$ perpendicular slices are mixed. All monochromatic lines and slices agree by intersection, so the other color occupies at most $a^2$ sites. In the remaining case $w\le a$, every positive level of distance from $A$ lies in at most $a$ spheres centered at its inner boundary, each meeting an axial line at most twice.
+
+\step{Recovering the copy.}If the smaller volume is at most $a^2$, apply \eqref{tail} to that side of $\rho_{AC}$ with $S_{1/2}\le a^2\log d$ and $\delta\le K\sqrt a\,\ee^{-cr/b}$. Otherwise take $r\ge4$ and let $L$ be the outside collar of $A$ of thickness $\lfloor r/2\rfloor$. Then $|\partial L|\lesssim a^2$. Apply [1, Lemma 6] to the partition $(A\cup L)^c,L,A$. From the purification of $\rho_{A^c}$ an isometry on $L$ appends $X=A\bar A$ up to trace error $K a^{1/4}\ee^{-cr/b}$. After tracing the unused outputs there is a channel $\mathcal R:L\to X$ such that
+\[
+ \norm{\tau_{XC}-(\mathcal R\otimes{\rm id}_C)\rho_{LC}}_1\le K a^{1/4}\ee^{-cr/b}.
+\]
+Theorem 4 of [1] applied to $L:C$ and local monotonicity give $\delta(\tau_{XC})\le K a\,\ee^{-cr/b}$. In \eqref{tail} use $S_{1/2}(\tau_X)\lesssim a\sqrt b$ and then discard $\bar A$. In both cases, using $h_2(u)+u\log(1/u)\lesssim\sqrt u$ gives
+\[
+        \EF(A:C)_\rho\lesssim a^{5/2}\sqrt b\,\ee^{-c r/b}.
+\]
+Taking the minimum with the area bound and using $\min(1,x)\le x^{1/3}$ gives \eqref{ef}. The area bound covers $r<4$. More generally one can replace $\sqrt a$ in the minimum by $a^\eta$ for any fixed $\eta>0$ at the cost of changing the exponential rate.
+
+\newpage
+\section{Two trace estimates for a transposed test}
+Let $X,B,Y$ partition the lattice. Matrices on a subset act by the identity on unused factors. For a contraction $M=\sum_j A_j\otimes C_j$ on $X,Y$, let
+\[
+ \mathcal T_M(D,U)=\sum_j\Tr D A_j U C_j\TC .
+\]
+The transpose on the second system is in a fixed product basis. Two different product structures will control this expression and a second test with the transpose already taken.
+
+\subsection{An ordered pair of evolutions}
+Let $L,L'$ be contractions on $XB$, and $R,R'$ contractions on $BY$. For $0\le x\le1$,
+\begin{align}
+ &|\mathcal T_M(\rho^{(1-x)/2} LR\rho^{(1-x)/2},
+                      \rho^{x/2}R'L'\rho^{x/2})|\nonumber\\
+ &\qquad\le
+ \prod_{u\in\{(1-x)/2,\,x/2\}}^{\rm mult}
+ \pi_{1/u}^{XB:Y}(\rho^u)\,\pi_{1/u}^{X:BY}(\rho^u).
+ \label{mixed}
+\end{align}
+Take both entries in the product even if equal, and use cost one for exponent zero. At a cut $XB:Y$ a factor on $XB$ can absorb $L$, whereas at $X:BY$ a factor on $BY$ can absorb $R$. Both cuts are needed in this argument.
+
+\step{An endpoint estimate.}In the first argument take $(F_{XB}\otimes N_Y)(P_X\otimes G_{BY})$ with all four Hilbert--Schmidt norms at most one. In the second take $R'L'$. Commuting $R'$ through $A_j$ and $L'$ through $C_j\TC$, then using cyclicity, reduces the trace to testing
+\[
+ \Tr_B\big[((L'F)\otimes N)(P\otimes(GR'))\big]
+\]
+against $M^{\Gamma_Y}$. Its partial transpose has trace norm at most one. Indeed, with $F'=L'F$, $G'=GR'$ and block indices on $B$, that transpose is
+\[
+       \Big(\sum_{p,q} F'_{pq}\otimes (G'_{qp})\TC\Big)(P\otimes N\TC).
+\]
+Each factor has Hilbert--Schmidt norm at most one by Cauchy--Schwarz. Interchanging the arguments, cycling, and exchanging $X,Y$ gives the other endpoint. The test there is the swapped full transpose of $M$, still a contraction.
+
+\step{Interpolation.}Expand each power into simple tensors in the respective cut order $XB:Y$, $X:BY$, $X:BY$, $XB:Y$ and divide out their Schatten norms. For a normalized factor $D=V|D|$ belonging to exponent $u=x/2$ use $V|D|^{z/x}$, and for $u=(1-x)/2$ use $V|D|^{(1-z)/(1-x)}$. Zero singular values stay zero. On $\Re z=0$ the two outer factors in the first argument have Hilbert--Schmidt constituents. Absorb $L$ on the right of the $XB$ constituent and $R$ on the left of the $BY$ constituent. The second argument collapses to $R''L''$ by commuting its $X$ constituent past $R'$ and its $Y$ constituent past $L'$. On $\Re z=1$ the roles reverse. More explicitly, at the first endpoint the second argument has the form
+\[
+ (E_X\otimes H_{BY})R'L'(J_{XB}\otimes K_Y)
+       =(H R' K)(E L' J).
+\]
+All six matrices on the right are contractions. In the first argument the adjacent thermal constituents have become Hilbert--Schmidt contractions because the real part of the exponent on each singular value is $1/(1-x)$. The scalar three-lines theorem and summation prove \eqref{mixed}. At the endpoints use the direct calculation.
+
+\newpage
+\subsection{A middle operation followed by two local factors}
+Let $P,Q$ be a cut with $X\subset P$, $Y\subset Q$ and $B=(P\setminus X)(Q\setminus Y)$. For a matrix $W$ define the cost
+\begin{equation}\label{triple}
+ \nu(W)=\inf_{W=\sum_j (V_{j,P}\otimes V_{j,Q}) B_j}
+     \sum_j\norm{V_{j,P}}\norm{V_{j,Q}}\norm{B_j},
+ \qquad B_j \text{ supported on }B .
+\end{equation}
+For an arbitrary matrix $D$ we claim
+\begin{equation}\label{one}
+             |\Tr D W M^{\Gamma_Y}|\le\pi_1^{P:Q}(D)\,\nu(W).
+\end{equation}
+The order in \eqref{triple} matters. For a product term in each decomposition absorb the two $V$ factors into the two trace-class factors of $D$. Commute $B_j$ past $M^{\Gamma_Y}$. By decomposing the two trace-class factors into singular vectors, it suffices to treat a product of rank-one operators with all four vector norms one. Tracing out $X,Y$ leaves a matrix on $B$ of the form
+\[
+ (S\otimes T)\,M_0^{\Gamma_Y}\,(U\otimes V),
+ \qquad \norm S_2,\norm T_2,\norm U_2,\norm V_2\le1 ,
+\]
+where $M_0$ is $M$ or its full transpose. Indeed the four matrices are the coefficient matrices of the four vectors, with conjugation or transposition as required. For example $\Tr_X(\ket p\bra q A)=p A\TC q^\dagger$ with vector coefficients written as rows indexed by $P\setminus X$.
+
+\step{Four weights.}Absorb the unitary parts in the singular value decompositions into $M_0$ and the dual trace-norm test $Z$, padding by zeros as needed. Local basis changes through a partial transpose preserve the operator norm of the underlying untransposed test. It remains to bound
+\[
+ \sum_{i,j,k,l} s_i t_j u_k v_l\, |(M_0)_{il,kj}|\,|Z_{kl,ij}|,
+\]
+where each nonnegative weight vector has Euclidean norm at most one. Apply Cauchy--Schwarz with the same weight in each sum of squares. For the $M_0$ sum, use Cauchy--Schwarz again, splitting the weight as $(s_i v_l)(u_k t_j)$. The row and column sums of $|(M_0)_{il,kj}|^2$ are at most one. Thus the weighted sum of squares is at most one. For $Z$ split as $(u_k v_l)(s_i t_j)$ and use the same row and column bounds. This proves \eqref{one}.
+
+\shade{Why two estimates are needed}
+Equation \eqref{mixed} allows the two real-time factors between thermal powers to be expanded independently. The main term left after expanding just one of them contains a single real-time error next to a transposed test. Equation \eqref{one} controls that error with only one cut of the thermal state. Using its ordinary operator norm alone would introduce a factor exponential in the end volume.
+
+
+\newpage
+\section{Real-time locality for two product structures}\label{real}
+Measure real times in units $1/J$. A history of duration $u$ is generated by a piecewise continuous Hamiltonian with the same range and incident bound one. It may include finitely many instantaneous products of on-site unitaries. They can be pushed to one end by conjugating the local terms. Negative evolutions are allowed. A scalar phase is harmless.
+
+For $X,B,Y$ let $\alpha(W)$ be the infimum sum of products of operator norms in decompositions $W=\sum L_{XB}R_{BY}$. In this section the order is left then right in the written formula. Taking adjoints gives the reversed order. For a cut $P:Q$ as in \eqref{triple} use the cost $\nu$ of that equation. When the relevant separations are at least $\ell$ and the relevant cut size at most $p$, both costs obey
+\begin{equation}\label{lr}
+     G(u)\le\exp\!\left[Kp\sum_{m\ge \ell/K}\frac{(Ku)^m}{m!}\right],
+     \qquad G(u)=\sup_{W\text{ of duration }u}\mathrm{cost}(W).
+\end{equation}
+For $\alpha$ take separation $\dist(X,Y)$ and size $|\partial X|$. For $\nu$ take the minimum distance from the crossing edges of $P:Q$ to $X,Y$ and size $|\partial P|$. We take $\ell$ above a fixed multiple of $R$. If there are no crossing terms the corresponding approximation is exact. In particular for $u\le c_1\ell$ the exponent is at most $Kpu\ee^{-c_2\ell}$.
+
+Here we record a refinement of the proof in [1, Section 4]. Let $H_0$ be the Hamiltonian left after erasing $X$ in the ordered case and after erasing $X\cup Y$ for $\nu$. Let $D$ be the sum of terms meeting $Y$ in the ordered case, and of all crossing terms of $P:Q$ for $\nu$. These terms occur identically in $H$ and $H_0$. Write $U,U_0,U_1,U_2$ for the propagators of $H,H_0,H-D,H_0-D$. Set $V=UU_0^\dagger$ and suppress time arguments. Differentiation gives
+\begin{equation}\label{duh}
+    (U_1^\dagger V U_2)'=-\mathrm i U_1^\dagger [D,V]U_2 .
+\end{equation}
+In the ordered case $U_1$ acts on $XB$ and $U_2,U_0$ on $BY$. For $\nu$, $U_1$ factors over $P:Q$ and $U_2,U_0$ act on $B$. Multiplication on the respective sides costs one.
+
+\step{The commutator expansion.}For fixed $O$ on the unerased region, direct differentiation yields
+\[
+ [O,V(s)]=-\mathrm i\int_0^s U(s,v)
+ \left([[O,H_0(v)],V(v)]+[O,H(v)-H_0(v)]V(v)\right) U_0(s,v)^\dagger\,\dd v .
+\]
+Start with each term of $D$ and iterate the first summand. Expand every local matrix in products of on-site Weyl unitaries. The absolute coefficient sum costs at most a constant times its norm. In a commutator split a product by the Leibniz rule, retaining a single active site. The second summand terminates the path at an interaction touching the erased set.
+
+\newpage
+\subsection{Path costs and the approximation error}
+At order $m$, including the term of $D$, the total absolute weight of completed paths after time integration is at most $Kp(Ku)^m/m!$. For $\nu$ the initial term crosses the specified cut. For $\alpha$ a term of $D$ wholly inside $Y$ can be far from $\partial Y$. Count the completed paths backwards from the last interaction, which must cross $X$. This charges $|\partial X|$ independently of the size of $Y$. Taking the adjoint of an ordered expansion at reversed time gives the same error estimate for the opposite order with the same boundary charge.
+
+For the reverse count, the last interaction has a site within distance $R$ of $\partial X$. Every previous interaction overlaps the next, giving a constant factor by the incident bound and finite support size. For $\nu$ the forward count starts with the same bound at $\partial P$. Either path must cover distance $\ell$ up to a fixed additive constant, hence $m\ge\ell/K$. On the fixed finite lattice the unfinished terms tend to zero by the same factorial estimate with a volume factor permitted at the starting term. All norms in question are finite in finite dimension.
+
+For example, expanding $[P_1\cdots P_k,V]$ as
+$\sum_j P_1\cdots P_{j-1}[P_j,V]P_{j+1}\cdots P_k$ keeps just one site active. At each time the sum of the next interaction norms at that site is at most one. In the reverse count, one sums over sites in the next support first. The number of such sites and the number of Weyl coefficients per support are bounded by local constants.
+
+A completed word in $[D(s),V(s)]$ has, apart from its coefficient, a left factor which is a full history of duration $s$ with on-site pulses, and a right factor which is a history of duration $s$ on the unerased region with on-site pulses. Indeed every descent from $s'$ to $v$ appends $U(s',v)$ to the left history and $U_0(s',v)^\dagger$ to the right, ending in $U(v)U_0(v)^\dagger$. The local factors from splitting the commutator are the pulses. The right factor costs one on the right of either decomposition. Thus the left factor costs at most $G(s)$. Thus, with $m_0=\max(1,\lceil\ell/K\rceil)$ after enlarging $K$, integration of \eqref{duh} gives
+\[
+ G(u)\le 1+Kp\int_0^u
+     \sum_{m\ge m_0} \frac{K^m s^{m-1}}{(m-1)!}G(s)\,\dd s .
+\]
+Gronwall gives \eqref{lr}. The supremum is finite by finite dimension and nondecreasing by padding with zero Hamiltonian. On-site pulses alone have cost one.
+
+\step{Two estimates on the same error.}For a time-independent Hamiltonian in the ordered case put
+\[
+    U_* = U_{XB} U_B^\dagger U_{BY},\qquad E=U-U_*.
+\]
+Here the subscripts mean Hamiltonians restricted to the indicated regions. For $u\le c_1\ell$ and $p u\ee^{-c_2\ell}\le1$, we have
+\begin{equation}\label{err}
+ \alpha(E)\le Kp u\ee^{-c_2\ell},\qquad
+ E=\int W_\lambda\,\dd\mu(\lambda),\qquad
+ \|\mu\|_{\rm TV}\le Kp u\ee^{-c_2\ell}.
+\end{equation}
+Each $W_\lambda$ is a history of duration at most $5u$. The first estimate follows by retaining only the integral in \eqref{duh}. For the second keep each completed word without taking its ordered decomposition. Its two histories use $2s$ time. The outside factors $U_1(u,s),U_2(u,s)^\dagger,U_0(u)$ use $2(u-s)+u$. This is at most $5u$ in total. The expansion is absolutely summable. Taking the adjoint of the same calculation at negative time proves \eqref{err} for the opposite order, with $U_*=U_{BY}U_B^\dagger U_{XB}$.
+
+\newpage
+\section{The analytic test and its jump}
+For a Hermitian contraction $M=\sum_j A_j\otimes C_j$ on $C,A$ choose Hermitian factors, and put
+\[
+ F(z)=\sum_j\Tr \rho^{1-z} A_j\rho^z C_j\TC,\qquad
+ F_+(z)=F(z),\qquad F_-(z)=\overline{F(-\bar z)} .
+\]
+The order $C,A$ puts the smaller boundary on the transposed end $A$. We may always relabel the ends. At zero $F(0)=\Tr\rho_{AC}^{\Gamma_A}M$, with the obvious register order. At $\Re z=1/2$, $F(z)$ tests $M$ on the vectorization of a rotated square root of $\rho$. Hence $|F_\pm(\pm1/2+it)|\le1$ for all $t$. This uses $\Tr X^\dagger A X C\TC=\langle X|A\otimes C|X\rangle$.
+
+Start with nested cuts described by a real-valued 1-Lipschitz function $g$ on the lattice. For now suppose $C\subset X=\{g\ge3r/4\}$ and $A\subset Y=\{g\le r/4\}$. Define
+\[
+ Z=\{g\le5r/8\},\qquad X'=Z^c,\qquad
+ P=\{g>r/2\},\qquad Q=P^c .
+\]
+The boundaries of $X,Y,P$ have size at most $p$. Constants can accommodate fixed changes in these fractions. Take $T=c_3 r/b$ with $c_3$ small and suppose
+\begin{equation}\label{size}
+                 r\ge K_1 (b+p\sqrt b).
+\end{equation}
+All applications of \eqref{lr} and \eqref{err} below have time at most $6b|t|$ and separation a fixed fraction of $r$, so for $|t|\le T$ their costs are at most two and their error weights at most $Kpb|t|\ee^{-\kappa r}$.
+
+\step{Horizontal edges.}Let $U=\rho^{it}$, omitting the scalar phase consistently. Write
+\[
+ F(x+it)=\mathcal T_M\big(\rho^{(1-x)/2}U^\dagger\rho^{(1-x)/2},
+                         \rho^{x/2}U\rho^{x/2}\big).
+\]
+Apply \eqref{mixed} to $X,B,Y$ with $B=(XY)^c$, expanding $U^\dagger$ in $XB,BY$ order and $U$ in the opposite order. Equations \eqref{proj} and \eqref{lr} give
+\begin{equation}\label{horiz}
+      |F(x+it)|\le K\exp(Kp\sqrt b)\qquad (0\le x\le1).
+\end{equation}
+\step{Why the middle line matters.}At $z=it$ the two continuations are generally different. The outer bounds alone give no control at $z=0$. It suffices to estimate the imaginary part on the central segment. At $t=0$ it vanishes because $M$ is Hermitian. For $t\ne0$ the next two estimates supply a small error proportional to $|t|$, so it can be integrated against a simple pole.
+
+\step{Replacing one evolution.}Use the opposite-order approximation for $X,Z$,
+\[
+      U_*=U_{X^c} U_{X^c\cap Z^c}^{\dagger} U_{Z^c}=R_0 L_0,\qquad
+       L_0=U_{Z^c}.
+\]
+Thus $R_0$ misses $X$ and $L_0$ acts on $X'$. The ordered expansion of $E=U-U_*$ is also admissible for the smaller ends $X,Y$. By \eqref{mixed} at $x=0$,
+\begin{equation}\label{oneerr}
+   |F(it)-\mathcal T_M(\rho U^\dagger,U_*)|
+   \le Kpb|t|\exp[-\kappa r+Kp\sqrt b] .
+\end{equation}
+
+\newpage
+\subsection{The remaining real-time error}
+Commuting $R_0$ past the first test factor gives the exact identity
+\[
+ \mathcal T_M(\rho U^\dagger,U_*)=\Tr\rho U^\dagger U_* M_t^{\Gamma_Y},
+ \qquad M_t=(L_0^\dagger\otimes\I_Y)M(L_0\otimes\I_Y).
+\]
+This is a contraction on $X',Y$. The term obtained by replacing $U^\dagger U_*$ by identity is real. To estimate the error use the history representation in \eqref{err}, now with $-U^\dagger E$. Its total weight is at most $Kpb|t|\ee^{-\kappa r}$. Each history has duration at most $6b|t|$, and its cost \eqref{triple} at the cut $P:Q$ with ends $X',Y$ is at most two by \eqref{lr}. Equation \eqref{one} and the $x=1$ instance of \eqref{proj} give
+\[
+ |\Tr\rho(U^\dagger U_*-\I)M_t^{\Gamma_Y}|
+ \le Kpb|t|\exp[-\kappa r+Kp\sqrt b].
+\]
+In particular \eqref{size} with $K_1$ large gives an exponentially small jump on the imaginary axis,
+\begin{equation}\label{jump}
+       |F_+(it)-F_-(it)|\le K |t|\ee^{-\kappa' r}\qquad(|t|\le T).
+\end{equation}
+The first error used two powers of the thermal state and an ordered decomposition. The second used a single real-time history and a product on the two sides of the middle cut. This change of estimates allows the leading term to be real without moving a partial transpose through an uncontrolled trace error.
+
+\subsection{A contour with two half-residues}
+More generally assume \eqref{jump} and the horizontal bound $\log|F_\pm(x\pm iT)|\le H$ on their respective half-rectangles, with $H\ge1$ and $T\ge2$. On each half integrate $F_\pm(z)$ against
+\[
+                 \frac{\pi\exp[-D_0\cos z]}{\sin(\pi z)},
+              \qquad D_0=K(H+1)\ee^{-T}.
+\]
+Indent at zero and add the two formulas. The half-residues sum to $\ee^{-D_0}F(0)$. On the two outer vertical edges the total absolute weight after division by $2\pi$ is at most $\int_\mathbb R\dd t/\cosh(\pi t)=1$. The central line costs $O(\ee^{-\kappa' r})$ since the jump vanishes linearly and $|t|/|\sinh(\pi t)|$ is integrable. On the horizontal edges $\Re\cos z\ge\cos(1/2)\cosh T$, so choosing the numerical constant in $D_0$ large leaves a contribution $O(\ee^{-\pi T})$. We obtain
+\begin{equation}\label{barrier}
+ \log\max(1,|F(0)|)\le K(H+1)\ee^{-T}+K\ee^{-\kappa' r}.
+\end{equation}
+No assumption that $D_0$ is small is needed. The case of a zero value is included by the maximum with one. Taking the supremum over $M$ and using \eqref{horiz} proves $\EN\lesssim p\sqrt b\,\ee^{-c r/b}$ under \eqref{size} for these cuts.
+
+
+\newpage
+\section{Arbitrary regions in a rectangular box}
+Assume $r\ge K_2(b+a^2)$ for a sufficiently large constant. Smaller $r$ will be covered by the ordinary area bound. We first handle an end of volume at most $a^2$, then explain the adjustment for sparse sites of a larger end.
+
+\step{One small end.}Let $m=\min(|A|,|C|)\le a^2$, transposing the smaller end and rotating the other. Expand the test in matrix units on the smaller one. Its at most $d^{2m}$ coefficient blocks are contractions on the other. Schatten H\"older gives the bound $d^{2m}$ on the full strip. At imaginary time the jump is a sum of commutators of the blocks with matrix units. The ordinary Lieb--Robinson bound gives
+\[
+ |F_+(it)-F_-(it)|\le K d^{2m} m b|t|\,\ee^{-\kappa r},\qquad |t|\le T.
+\]
+The commutator estimate follows by growing paths from the $m$ sites, using the same single-site splitting and time simplex as in Section~\ref{real}. Hermitian factors can be obtained by splitting off-diagonal blocks into real and imaginary parts at a constant cost. Thus \eqref{jump} holds after increasing $K_2$, and \eqref{barrier} gives $K(1+m)\ee^{-cr/b}$.
+
+\step{A narrow box.}Otherwise the geometric observation in Section 1 gives $w\le a$. Write $F$ for the set of longest-axis coordinates whose entire perpendicular slice belongs to $A$. At most $a$ slices are mixed, so the set $S$ of sites of $A$ outside the full slices has size at most $aw\le a^2$. The assumption $|A|>a^2$ makes $F$ nonempty. Put $A_0=A\setminus S$ and take $g$ to be the axial distance from $F$. Then $g=0$ on $A_0$ and $g\ge r$ on $C$. The boundaries of the level cuts have at most $2a$ edges each, up to an absolute factor for rounding.
+
+Indeed a transition of a level cut at positive depth at least $r/4-1$ lies in a run of slices outside $F$ long enough to contain an empty slice, since there are at most $a$ mixed slices. Along each of the $w$ axial lines the interval from a neighboring full slice to an empty slice contains a crossing edge of $A$. Different runs can use disjoint intervals of edges. Each such run supplies at most two transitions to the cut, each of width $w$.
+
+\step{Removing the sparse sites from the test.}Expand on $S$ in products of Hermitian one-site matrices of norm one. For instance take diagonal units and the symmetric and antisymmetric combinations of off-diagonal units, with the corresponding dual coefficient maps. At most $\exp(K|S|)$ terms are needed, with contractions $M_j$ on $C,A_0$ and Hermitian products $S_j$ on $S$. Transpose the $S$ factors as part of the test, absorbing conjugations into $S_j$. Thus in each summand of $F(z)$ the factor $S_j$ sits at the far right. This gives
+\[
+        \sum_i\Tr \rho^{1-z} A_{ji} \rho^z C_{ji}\TC S_j,
+        \qquad M_j=\sum_i A_{ji}\otimes C_{ji}.
+\]
+
+\newpage
+\subsection{Why the sparse factors do not require an enlarged collar}
+By cyclicity put $S_j$ on the left of $\rho^{1-z}$. It is a simple tensor of contractions across every cut. It can therefore be absorbed into the first power decomposition in \eqref{mixed} without increasing any constituent Schatten norm. In \eqref{one} replace $\rho$ by $S_j\rho$ with the same justification. This gives the horizontal and two error estimates with the extra factor $\exp(K|S|)$. Here the left argument of \eqref{mixed} is modified by multiplication on the left. In its three-lines proof, even at the operator-norm endpoint, this simply multiplies the first two constituents by local contractions.
+
+The leading term for summand $j$ is now $\Tr \rho M_{j,t}^{\Gamma_{A_0}}S_j$. It can have an imaginary part. Factor $S_j=S_{j,P}\otimes S_{j,Q}$ at the middle cut. The $Q$ factor commutes with $M_{j,t}$, since $A_0$ and $S$ are disjoint. Before the transpose,
+\[
+       \norm{[M_{j,t},S_{j,P}]}\le K |S| b |t|\,\ee^{-\kappa r}.
+\]
+Indeed $L_0$ evolves only on $X'$, and the original active part of $M_j$ there is supported on $C$, at least $r$ from $S$. The $A_0$ input is a spectator, so the path estimate incurs no dimension factor for it. Use only sites of $S_{j,P}$ within $X'$ when taking the commutator. Since $M_{j,t}$ acts on $P$ and $A_0$ only, the transpose on $A_0$ in this commutator can be implemented by transposing the full $Q$ side. Move $S_{j,Q}$ to the left of $\rho$ by cyclicity. The absolute contribution to the jump is bounded by
+\[
+ \pi_1^{P:Q}(\rho)\,K |S| b|t|\ee^{-\kappa r}.
+\]
+This follows by moving the full transpose onto $S_{j,Q}\rho$ and expanding it in simple tensors. Summing over $j$ gives a cost at most $K\exp[K(a^2+a\sqrt b)]$ times the spatially small error. The factor is absorbed by the assumption $r\ge K_2(b+a^2)$.
+
+\step{Conclusion.}Both cases give \eqref{jump} and $H\lesssim a^2+a\sqrt b$ in \eqref{barrier}. In the present range $a^2\le a\sqrt r$, so
+\[
+       (a^2+a\sqrt b)\ee^{-cr/b}\lesssim a\sqrt b\,\ee^{-c' r/b}.
+\]
+If $r<K_2(b+a^2)$, the positive part in \eqref{en} is at most $K_2 b$ with $K_0=K_2$. The area bound completes the proof.
+
+\step{Higher temperatures.}For $0<b\le1$ use the incident strength bound $1/\beta$ and apply the two estimates at $b=1$. Below the constant cutoff of [2] both vanish exactly. Thus in \eqref{ef} and \eqref{en} one may replace $\sqrt b$ by $\min(b,\sqrt b)$ and $1/b$ in the exponential rates by $\log(1+1/b)$ for all $b>0$, after changing constants. At $b=0$ the Gibbs state is a product.
+
+
+\newpage
+\section{Consequences and remaining questions}
+\step{A specified middle cut.}Suppose $|\partial A|+|\partial C|+|\partial P|\le p$, where $C\subset P$, $A\subset Q=P^c$ and every crossing edge of $P:Q$ is a distance at least $\theta r$ from both ends for a fixed $\theta>0$. Set $X=C$, $Y=A$ and let $X'$ be the neighborhood of $C$ of radius $\lfloor\theta r/2\rfloor$ inside $P$, with $Z=(X')^c$. Decrease $\theta$ below $1/2$ if necessary. The ordered error for $X,Z$ can be counted from the $X$ end, as in Section~\ref{real}, so no bound on $|\partial Z|$ is needed. The proof of Section 4 therefore yields
+\[
+      \EN(A:C)\le K_\theta p\sqrt b\,\ee^{-c_\theta r/b}
+      \qquad\text{if } r\ge K_\theta p\sqrt b .
+\]
+The additional condition $r\gtrsim b$ is removed by the area bound when $r/b$ is bounded. The same conclusion applies when the two ends can first be enlarged to such sets with comparable separation, by local monotonicity.
+
+\step{Uniformity and distance.}For arbitrary rectangular boxes the estimates in this note imply
+\[
+ \begin{array}{ll}
+ \EF\le K a\sqrt b\,\ee^{-c r/b}
+      &\text{if } r\ge K b\log(2a),\\
+ \EN\le K a\sqrt b\,\ee^{-c r/b}
+      &\text{if } r\ge K a^2.
+ \end{array}
+\]
+For $a\le L\sqrt b$ the second estimate holds for every $r$, with constants depending on $L$. For formation we can trade the delay for a logarithm in the length. Indeed $\min(1,y)\le y^\delta$ with $\delta=1/\log(2+a)$ yields
+\[
+        \EF\le K a\sqrt b\,\exp[-c r/(b\log(2+a))].
+\]
+The common, still stronger target is $K a\sqrt b\,\ee^{-c r/b}$ for every boundary size and separation, for both quantities.
+
+\step{A necessary length up to a double logarithm.}Suppose a uniform bound for either measure takes the form $K a\sqrt b\,\log^q(2+b)\exp[-r/\xi(b)]$ with $q\ge0$. Comparing at $r=\lfloor c_0 b\rfloor$ to [3] gives
+\[
+ \frac{\lfloor c_0 b\rfloor}{\xi(b)}\le (p+q)\log\log(2+b)+O(1),
+ \qquad \xi(b)\gtrsim b/\log\log(2+b).
+\]
+This inference only needs one distance per $b$ and is conditional on the construction in [3].
+
+The lower-bound construction in [3] operates for $1\le r\le c_0 b$, with a family of Hamiltonians depending on $b$. Its distillation rate gives a lower bound on both quantities after the buffer is removed. To assert a match for $r/b\to\infty$ would require a different distillation argument.
+
+\heading{Inputs for independent review}
+{\small
+[1] \emph{Optimal Scaling of Thermal Area Laws and Global Markov Property for Quantum Gibbs States}. Supplied TeX manuscript. We use the real-power theorem of Section 3, the locality argument of Section 4, the separation and recovery results of Section 7 and the reflected-entropy identity of Section 8.\par
+[2] \emph{Thermal separability with a boundary prefactor}. Supplied 14-page PDF, December 20, 2026. See the small-reference contour on page 6 and the exact cutoff on page 14.\par
+[3] \emph{Distilling entanglement across a thermal buffer}. Companion proof draft, Sections 1--3 for the operational argument and Sections 4--7 for the spin implementation.\par
+[4] A. Streltsov, H. Kampermann and D. Bru\ss, \href{https://arxiv.org/abs/1006.3077}{Linking a distance measure of entanglement to its convex roof}, Theorem 1.\par}
+\end{document}
