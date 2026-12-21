@@ -16,7 +16,7 @@ $$
 | --- | --- | --- |
 | **1 · [Equivalences and restrictions](equivalences/)** | Lean checks **45 of 48** qubit table entries. There are 31 proofs, 14 refutations and [three open cells](#equivalences-in-three-or-more-dimensions). | [Two tables](equivalences/gibbs-verification-status.pdf) · [Six-page guide](equivalences/gibbs-two-tables.pdf) · [Lean statements](equivalences/lean/CheckTables.lean) |
 | **2 · [Mixing times by model](mixing-times/)** | Lean checks **four two-sided mixing laws**, including logarithmic mixing for unfrustrated planar Heisenberg exchange. | [Model table](mixing-times/Mixing-by-model-table.pdf) · [Eight bounds](mixing-times/lean/CheckMixing.lean) · [Planar proof guide](mixing-times/planar-gibbs/proof-guide.pdf) |
-| **3 · [Thermal and dynamical area laws](thermal-area-law/)** | Lean checks the information bounds, their near-matching examples and a separable approximation that preserves both marginals. | [Joint paper](thermal-area-law/joint/join-area-laws-revised-lean.pdf) · [Separability guide](thermal-area-law/thermal-separability/output/pdf/proof-guide.pdf) · [Lean proof map](thermal-area-law/joint/lean/) |
+| **3 · [Thermal and dynamical area laws](thermal-area-law/)** | Lean checks the information bounds, fixed-marginal separability and a [distillable entanglement lower bound](thermal-area-law/joint/lean/Distillation.md). | [Joint paper](thermal-area-law/joint/join-area-laws-revised-lean.pdf) · [Separability guide](thermal-area-law/thermal-separability/output/pdf/proof-guide.pdf) · [Lean proof map](thermal-area-law/joint/lean/) |
 | **4 · [Short-range entanglement in 2D](2d-gibbs/)** | Proposed **unconditional** nearest-neighbor depth $O(\log L/\log\log L)$ at fixed positive temperature and fixed error. Independent review is pending. | [Circuit paper](2d-gibbs/thermal-sre/nearest-neighbor/output/pdf/nearest-neighbor-gibbs.pdf) · [Thermal companion](2d-gibbs/thermal-sre/nearest-neighbor/output/pdf/starting-decomposition.pdf) · [Proof guide](2d-gibbs/thermal-sre/nearest-neighbor/) |
 
 > [!NOTE]
@@ -40,6 +40,14 @@ $$
 
 The second inequality assumes that $A,B,C$ partition the full lattice. For an arbitrary state $\rho$, both right-hand sides acquire the additional term $D(\rho\Vert\sigma)$. [Theorem 3](thermal-area-law/joint/lean/JointAreaLaws/Manuscript.lean) gives examples approaching the two information bounds up to logarithmic factors.
 
+**Distillation across the cut.** For every sufficiently large $b$ and in every positive spatial dimension, [the Lean construction](thermal-area-law/joint/lean/JointAreaLaws/Distillable.lean#L31-L51) gives a qubit Hamiltonian of range at most 20 and a midpoint cut. Every state $\omega$ within trace distance $1/5$ of its Gibbs state satisfies
+
+$$
+E_N(\omega)\ge E_D(\omega)\ge c |\partial A|\frac{\sqrt b}{\log^{3/2}(2+b)}.
+$$
+
+Here $E_D$ is the rate of distillation by local operations and two-way classical communication, in nats per copy, and $E_N$ is logarithmic negativity. The [proof guide](thermal-area-law/joint/lean/Distillation.md) explains the decoding protocol. This example concerns the two sides of a full cut. The [distant-region question](#entanglement-across-a-thermal-buffer) asks what survives after removing a buffer.
+
 **After discarding the buffer.** For disjoint nonempty $A,C$, put $a=\min\lbrace |\partial A|,|\partial C|\rbrace$. [Theorem 4](thermal-area-law/joint/lean/RevisedDraft.lean) gives a separable state $\gamma_{AC}$ with $\gamma_A=\sigma_A$ and $\gamma_C=\sigma_C$ satisfying the full trace-norm bound
 
 $$
@@ -47,7 +55,7 @@ $$
 \le \min\left\lbrace 2,\ K\sqrt a\left(\frac{b}{1+b}\right)^{c' r}\right\rbrace.
 $$
 
-The [separability proof guide](thermal-area-law/thermal-separability/) explains how the boundary conventions relate. The [combined kernel replay](thermal-area-law/joint/lean/verification-revised.txt) checked 22,762 declarations across 1,136 modules. See the [reproduction instructions](thermal-area-law/joint/lean/README.md#later-tex-revision) and the [separate dynamics draft](thermal-area-law/dynamics.pdf).
+The [separability proof guide](thermal-area-law/thermal-separability/) explains how the boundary conventions relate. The [combined kernel replay](thermal-area-law/joint/lean/verification-revised.txt) checked 23,806 declarations across 1,197 modules. See the [reproduction instructions](thermal-area-law/joint/lean/README.md#later-tex-revision) and the [separate dynamics draft](thermal-area-law/dynamics.pdf).
 
 ## Open questions
 

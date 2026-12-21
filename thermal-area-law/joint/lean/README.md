@@ -4,6 +4,19 @@
 
 Start with [Manuscript.lean](JointAreaLaws/Manuscript.lean) to read the numbered statements in the original variables β, J and t. [Physical.lean](JointAreaLaws/Physical.lean) spells out the correlator machine specification. [Paper.lean](JointAreaLaws/Paper.lean) packages the dimensionless results into one theorem. The proofs may follow different arguments from the drafts.
 
+## Distillable entanglement
+
+[Distillable.lean](JointAreaLaws/Distillable.lean) formalizes the unnumbered sharpness example after Corollary 1. For fixed positive spatial dimension and arbitrary transverse side lengths, it gives finite-range qubit Gibbs states with
+
+$$
+\min\lbrace E_D(\omega; A:A^c), E_N(\omega; A:A^c)\rbrace
+\ge c |\partial A| \frac{\sqrt{\beta J}}{\log^{3/2}(2+\beta J)}
+$$
+
+for every sufficiently large real $\beta J$ and every state $\omega$ at trace distance at most $1/5$ from the constructed Gibbs state. The [proof guide](Distillation.md) describes the decoder, the finite-round LOCC model, and the proof of the earlier $\log^4$ bound. The upper bound for both measures follows from the order-1/2 reflected entropy. These results are available alongside the original `JointAreaLaws.paper` theorem.
+
+Run `python3 package.py --distillation` to produce the smaller `dist/joint-area-laws-distillation.zip`. The archive contains only the modules used by this development and its verification programs. Run `python3 verify.py --fetch` from the extracted `ThermalDistillation` directory.
+
 ## Replay
 
 Run from the directory containing this README and `lakefile.toml`. The relative dependency in `lakefile.toml` imports the existing spectral, entropy, and matrix results from [Gibbs](../../../equivalences/lean/Gibbs/). Lean and Mathlib are pinned to 4.29.1.
@@ -24,6 +37,8 @@ A small Lean file can display the statements and the axiom set of the combined t
 ```lean
 import JointAreaLaws
 
+#check JointAreaLaws.distillable_entanglement
+#check JointAreaLaws.entanglement_area_law
 #check JointAreaLaws.Manuscript.theorem3
 #check JointAreaLaws.Manuscript.corollary3
 #print JointAreaLaws.Physical.Run
@@ -56,6 +71,7 @@ The original library is a dependency of the neighboring project. To avoid a circ
 | Theorem 3(ii) | [matching_lower_bounds](JointAreaLaws/Matching.lean) and [matching_from_simultaneous](JointAreaLaws/SimultaneousLaw.lean) | Proved at every positive integer distance, with a common dimension bound and prefactor for both parts |
 | Longer draft, Appendix A, Theorem 3 | [simultaneous_lower_bounds](JointAreaLaws/SimultaneousLaw.lean) | Proved for one box, one square and one nearest-neighbor Hamiltonian at all distances 1 through rMax |
 | Corollary 1 | [reflected_entropy](JointAreaLaws/Thermal.lean) | Proved, including the projective-norm identity |
+| After Corollary 1 | [distillable_entanglement and entanglement_area_law](JointAreaLaws/Distillable.lean) | Robust qubit lower bounds and upper bounds for two-way distillable entanglement and logarithmic negativity |
 | Corollary 2 | [gibbs_simulation](JointAreaLaws/SimulationLaws.lean) and [full_heat](JointAreaLaws/Input/AllHeat.lean) | Proved, including the normalized MPS, positive trace-one MPO, log Z and the bit bound |
 | Corollary 3 | [correlator_simulation](JointAreaLaws/SimulationLaws.lean) and [full_correlators](JointAreaLaws/Input/AllTimes.lean) | Proved for both time regimes, including the OTOC, two-point estimate, train outputs and bit bounds |
 | Corollary 4 | [dynamical_schmidt](JointAreaLaws/DynamicalLaw.lean) | Proved for all times, with no logarithmic correction to the thermal term |
@@ -63,7 +79,7 @@ The original library is a dependency of the neighboring project. To avoid a circ
 ## Conventions
 
 * [Geometry](JointAreaLaws/Geometry.lean) uses a nonempty rectangular grid with side lengths `side i + 1` and site dimensions `spin i + 1`. The boundary counts each crossing grid edge once. The distance is an attained minimum for nonempty outer regions. [Endpoints](JointAreaLaws/Endpoints.lean) also treats empty outer regions and lower bounds on the separation.
-* [Model](JointAreaLaws/Model.lean) uses dimensionless energy K = βH and per-site bound b = βJ. Real time s is t/β, so b|s| = J|t|. A local term is an exact identity extension. [Units](JointAreaLaws/Units.lean) constructs this model from raw local matrices, proves the Boltzmann and partition identities, and converts time and input scales. Gibbs states use an arbitrary spectral frame. `Box.Local.excess` identifies relative entropy with the energy and entropy differences.
+* [Model](JointAreaLaws/Model.lean) uses dimensionless energy K = βH and per-site bound b = βJ. Real time s is t/β, so b|s| = J|t|. A local term is an exact identity extension. [Units](JointAreaLaws/Units.lean) constructs this model from raw local matrices and converts time and input scales. [Beta](JointAreaLaws/Beta.lean) proves the Boltzmann and partition identities and converts the witness Hamiltonians to physical units. Gibbs states use an arbitrary spectral frame. `Box.Local.excess` identifies relative entropy with the energy and entropy differences.
 * [Simulation](JointAreaLaws/Simulation.lean) counts transitions of a deterministic finite-control [machine](JointAreaLaws/Machine.lean) using binary stacks. It proves existence of a single machine per choice of fixed parameters. Lean uses noncomputable definitions in the proof. No numerical simulator executable is included.
 
 ### Simulation input and output

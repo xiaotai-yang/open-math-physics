@@ -10,6 +10,8 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 PROJECT = Path(__file__).resolve().parent
 ROOT = "JointAreaLaws"
 SUPPORT = "GibbsSupport"
+DISTILL_ENTRY = b"import JointAreaLaws.Distillable\n"
+BUNDLED_DISTILLATION = (PROJECT / "JointAreaLaws.lean").read_bytes() == DISTILL_ENTRY
 BUNDLED_REVISION = (PROJECT / "ThermalSeparability").is_dir()
 IMPORTS = re.compile(
     r"^(?:public\s+)?import\s+((?:Gibbs|JointAreaLaws|ThermalSeparability|RevisedDraft)(?:\.\w+)*)",
@@ -17,7 +19,9 @@ IMPORTS = re.compile(
 )
 
 
-def source_files(revised=BUNDLED_REVISION):
+def source_files(revised=BUNDLED_REVISION, distillation=BUNDLED_DISTILLATION):
+    if revised and distillation:
+        raise ValueError("Choose one edition for each archive.")
     manifest = json.loads((PROJECT / "lake-manifest.json").read_text())
     entry, = [p for p in manifest["packages"] if p["name"] == "Gibbs"]
     local = entry["dir"]
@@ -38,11 +42,17 @@ def source_files(revised=BUNDLED_REVISION):
         src = Path(*module.split(".")).with_suffix(".lean")
         prefix = module.split(".")[0]
         name = Path(SUPPORT) / src if prefix == "Gibbs" else src
-        content = (paths.get(prefix, PROJECT) / src).read_bytes()
+        if module == ROOT and distillation:
+            content = DISTILL_ENTRY
+        else:
+            content = (paths.get(prefix, PROJECT) / src).read_bytes()
         files[name.as_posix()] = content
         pending.extend(IMPORTS.findall(content.decode("utf-8")))
 
-    for path in (PROJECT / ROOT).rglob("*.lean"):
+    scope = PROJECT / ROOT
+    if distillation and not BUNDLED_DISTILLATION:
+        scope = scope / "Distill"
+    for path in scope.rglob("*.lean"):
         if path.relative_to(PROJECT).as_posix() not in files:
             raise ValueError(f"Unimported module {path}")
 
@@ -73,8 +83,17 @@ def source_files(revised=BUNDLED_REVISION):
             raise ValueError("The revised audit must import the combined library.")
         if b'defaultTargets = ["RevisedDraft"]' not in files["lakefile.toml"]:
             raise ValueError("The revised library must be the default target.")
-    if (PROJECT / "Verification.md").is_file():
-        files["Verification.md"] = (PROJECT / "Verification.md").read_bytes()
+    if distillation:
+        if not BUNDLED_DISTILLATION:
+            files["README.md"] = (PROJECT / "Distillation.md").read_bytes()
+            files["Audit.lean"] = files["Audit.lean"].replace(
+                b"let checkPaper := true", b"let checkPaper := false", 1)
+        if b"let checkPaper := false" not in files["Audit.lean"]:
+            raise ValueError("The stand-alone theorem list is missing from the audit.")
+    else:
+        for name in ["Verification.md", "Distillation.md"]:
+            if (PROJECT / name).is_file():
+                files[name] = (PROJECT / name).read_bytes()
     return files
 
 
@@ -82,11 +101,16 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revised", action="store_true", default=BUNDLED_REVISION,
                         help="include the later thermal separability theorem and its dependencies")
-    revised = parser.parse_args().revised
+    parser.add_argument("--distillation", action="store_true", default=BUNDLED_DISTILLATION,
+                        help="only the distillation examples and the modules they require")
+    args = parser.parse_args()
+    revised = args.revised
     name = "joint-area-laws-revised.zip" if revised else "joint-area-laws-lean.zip"
     root = "JointAreaLawsRevised" if revised else ROOT
+    if args.distillation:
+        name, root = "joint-area-laws-distillation.zip", "ThermalDistillation"
     output = PROJECT / "dist" / name
-    files = source_files(revised)
+    files = source_files(revised, args.distillation)
     files["SHA256SUMS"] = "".join(
         f"{hashlib.sha256(files[name]).hexdigest()}  {name}\n"
         for name in sorted(files)

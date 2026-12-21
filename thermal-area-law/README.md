@@ -9,6 +9,8 @@ This collection investigates **how much mutual information and entanglement can 
 
 ## Recent work
 
+- [Distillable entanglement across a thermal cut](joint/lean/Distillation.md) gives the new Lean proof, including its two-way protocol and the trace-distance guarantee. [Theorem statements](joint/lean/JointAreaLaws/Distillable.lean) · [Standalone source ZIP](joint/joint-area-laws-distillation.zip) · [Kernel replay](joint/lean/verification-distillation.txt)
+
 - [Area laws and the global Markov property](joint/) gives the information bounds, their hypotheses and Lean entry points.
 - [Thermal separability](thermal-separability/) gives a trace-norm approximation preserving both marginals. See also the [short analytical proof](boundary/) and [earlier separation examples](thermal-separation/).
 - [Entanglement across a thermal buffer](distant-entanglement/) collects 26 studies and two formation supplements. The earlier [formation](thermal-formation/output/pdf/formation.pdf), [prefactor](thermal-prefactor/output/pdf/prefactor.pdf) and [distillation](thermal-distillation/) notes supply intermediate arguments.
@@ -45,7 +47,7 @@ $$
 \ge c a\frac{\sqrt b}{\log^4(2+b)}.
 $$
 
-The upper and lower bounds agree on the power of $b$. Can the logarithmic gap be closed at fixed local dimension and interaction range?
+The [winding-chain construction](joint/lean/Distillation.md) improves this denominator from $\log^4(2+b)$ to $\log^{3/2}(2+b)$ for a family of finite-range qubit examples. The lower bound survives perturbations of trace distance at most $1/5$. On the exact Gibbs state the [upper bound](joint/lean/JointAreaLaws/Distillable.lean#L88-L101) is $O(a\sqrt b)$ at low temperature. Can the remaining logarithmic gap be closed at fixed local dimension and interaction range?
 
 ---
 

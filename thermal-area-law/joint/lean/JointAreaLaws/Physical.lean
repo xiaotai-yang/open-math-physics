@@ -1,9 +1,8 @@
 import JointAreaLaws.Paper
 
 /-!
-Physical variables for applications. Any witness at dimensionless
-strength βJ can be realized by a Hamiltonian of strength at most J
-at the prescribed inverse temperature β.
+Physical variables for correlation functions and their simulation.
+The energy rescaling for Hamiltonian witnesses is in Beta.lean.
 -/
 noncomputable section
 namespace JointAreaLaws
@@ -22,19 +21,6 @@ theorem mi_congr {ρ σ : State Λ.Config} (h : ρ.mat = σ.mat) (A : Λ.Region)
       rw [left_mat,left_mat,he]),
     S_congr (show (right (Λ.onCut A ρ)).mat = (right (Λ.onCut A σ)).mat by
       rw [right_mat,right_mat,he])]
-
-def Local.withBound (H : Λ.Local R b) (h : b ≤ J) : Λ.Local R J :=
-  ⟨H.E,H.term,H.total,H.hermitian,H.support,H.range,fun x => (H.strength x).trans h⟩
-
-theorem Local.physical (H : Λ.Local R (β*J)) (hβ : 0 < β) :
-    ∃ G : Λ.Local R J,(G.atBeta hβ).σ.mat = H.σ.mat ∧
-      ∀ Z,(G.atBeta hβ).term Z = H.term Z := by
-  let G := (H.atBeta (inv_pos.mpr hβ)).withBound
-    (show β⁻¹*(β*J) ≤ J by rw [inv_mul_cancel_left₀ hβ.ne'])
-  have ht (Z) : (G.atBeta hβ).term Z = H.term Z := by
-    change (β:ℂ) • ((↑β⁻¹:ℂ) • H.term Z) = _
-    rw [Complex.ofReal_inv,smul_inv_smul₀ (Complex.ofReal_ne_zero.mpr hβ.ne')]
-  exact ⟨G,Energy.gibbs_congr (by rw [(G.atBeta hβ).total,H.total];simp only [ht]),ht⟩
 
 end Box
 
