@@ -1,0 +1,43 @@
+JointAreaLaws.distillable_entanglement :
+  ∃ c b₀,
+    0 < c ∧
+      0 < b₀ ∧
+        ∀ (D : ℕ) (w : Fin D → ℕ) (β J : ℝ) (hβ : 0 < β),
+          0 < J →
+            b₀ ≤ β * J →
+              ∃ Λ H A,
+                (∀ (x : JointAreaLaws.Site Λ.side), Λ.spin x = 1) ∧
+                  (∀ (i : Fin D), Λ.side i.succ = w i) ∧
+                    (∃ l, 0 < l ∧ 2 * l = Λ.side 0 + 1 ∧ ∀ (x : Λ.Point), x ∈ A ↔ ↑(x 0) < l) ∧
+                      Λ.boundary A = ∏ i, (w i + 1) ∧
+                        ∀ (ω : Gibbs.State Λ.Config),
+                          CkgGap.trNorm ((H.atBeta hβ).σ.mat - ω.mat) / 2 ≤ 1 / 5 →
+                            have ρ := Λ.onCut A ω;
+                            have R := c * ↑(Λ.boundary A) * √(β * J) / Real.log (2 + β * J) ^ (3 / 2);
+                            JointAreaLaws.Distill.Achieves ρ.mat R ∧
+                              ENNReal.ofReal R ≤ JointAreaLaws.Distill.ED ρ ∧
+                                R ≤ JointAreaLaws.Distill.EN ρ ∧
+                                  ENNReal.ofReal (c * ↑(Λ.boundary A) * √(β * J) / Real.log (2 + β * J) ^ 4) ≤
+                                    JointAreaLaws.Distill.ED ρ
+JointAreaLaws.entanglement_area_law (D d R : ℕ) (hR : 1 ≤ R) :
+  ∃ K,
+    0 < K ∧
+      ∀ (β J : ℝ) (hβ : 0 < β),
+        0 < J →
+          ∀ (Λ : JointAreaLaws.Box D d) (H : Λ.Local R J) (A : Λ.Region),
+            have ρ := Λ.onCut A (H.atBeta hβ).σ;
+            have cost := K * ↑(Λ.boundary A) * min (β * J) √(β * J);
+            JointAreaLaws.Distill.ED ρ ≤ ENNReal.ofReal (JointAreaLaws.Distill.EN ρ) ∧
+              JointAreaLaws.Distill.EN ρ ≤ JointAreaLaws.reflected ρ ∧
+                JointAreaLaws.reflected ρ ≤ cost ∧
+                  JointAreaLaws.Distill.ED ρ ≤ ENNReal.ofReal cost ∧ JointAreaLaws.Distill.EN ρ ≤ cost
+def JointAreaLaws.Distill.Achieves : {A B : Type} → [Fintype A] → [Fintype B] → Gibbs.Op (A × B) → ℝ → Prop :=
+fun {A B} [Fintype A] [Fintype B] ρ r =>
+  ∀ (ε : ℝ), 0 < ε → ∃ N, ∀ (n : ℕ), N ≤ n → ∃ k, ↑n * r ≤ ↑k * Real.log 2 ∧ JointAreaLaws.Distill.Distills ρ n k ε
+def JointAreaLaws.Distill.ED : {A B : Type} →
+  [inst : Fintype A] →
+    [inst_1 : Fintype B] → [inst_2 : DecidableEq A] → [inst_3 : DecidableEq B] → Gibbs.State (A × B) → ENNReal :=
+fun {A B} [Fintype A] [Fintype B] [DecidableEq A] [DecidableEq B] ρ =>
+  ⨆ r, ⨆ (_ : JointAreaLaws.Distill.Achieves ρ.mat r), ENNReal.ofReal r
+'JointAreaLaws.distillable_entanglement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'JointAreaLaws.entanglement_area_law' depends on axioms: [propext, Classical.choice, Quot.sound]

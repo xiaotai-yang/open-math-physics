@@ -4,7 +4,9 @@ import Lean.Util.CollectAxioms
 /-!
 # Dependency audit for the joint area laws
 
-Run `lake env lean Audit.lean` after `lake build`. This uses the same
+Run `lake env lean Audit.lean` after `lake build`. The stand-alone
+archive selects only the names in the distillation development. Both
+editions audit every local declaration. This uses the same
 transitive axiom collector as Lean's print command, sharing the traversal
 between roots. It includes generated declarations and the imported local
 Gibbs modules. A missing result, a new axiom or a proof placeholder fails
@@ -45,47 +47,73 @@ run_cmd do
   logInfo m!"Checked {modules} JointAreaLaws modules with {proofs} theorem constants, including generated declarations."
   logInfo m!"Included {gibbs} local Gibbs modules. Visited {st.visited.size} distinct constants from {roots.size} roots."
   logInfo m!"Transitive axiom set = {st.axioms}"
+  let checkPaper := true
   let mut required : Array Name := #[
-    `JointAreaLaws.mutual_information,
-    `JointAreaLaws.conditional_mutual_information,
-    `JointAreaLaws.conditional_separation,
-    `JointAreaLaws.matching_line,
-    `JointAreaLaws.matching_plane,
-    `JointAreaLaws.matching_lower_bounds,
-    `JointAreaLaws.simultaneous_lower_bounds,
-    `JointAreaLaws.matching_from_simultaneous,
-    `JointAreaLaws.thermal_area_law,
-    `JointAreaLaws.thermal_log,
-    `JointAreaLaws.real_time_locality,
-    `JointAreaLaws.reflected_entropy,
-    `JointAreaLaws.gibbs_simulation,
-    `JointAreaLaws.correlator_simulation,
-    `JointAreaLaws.Train.mps_eq,
-    `JointAreaLaws.Train.mpo_eq,
-    `JointAreaLaws.Input.full_heat,
-    `JointAreaLaws.Input.full_correlators,
-    `JointAreaLaws.dynamical_schmidt,
     `JointAreaLaws.Box.Local.partition_function,
     `JointAreaLaws.Box.Local.gibbs_matrix,
-    `JointAreaLaws.Box.Local.clock,
-    `JointAreaLaws.Box.Local.physical_excess,
-    `JointAreaLaws.Box.Local.centered_partition,
-    `JointAreaLaws.Box.Local.centered_otoc,
-    `JointAreaLaws.Box.Local.no_uniform_logZ,
-    `JointAreaLaws.Box.Local.no_uniform_logZ_budget,
-    `JointAreaLaws.Input.heat_with_origin,
-    `JointAreaLaws.GrowthRates.power_bound,
-    `JointAreaLaws.GrowthRates.almost_linear,
-    `JointAreaLaws.Manuscript.theorem1,
-    `JointAreaLaws.Manuscript.theorem2,
-    `JointAreaLaws.Manuscript.theorem3,
-    `JointAreaLaws.Manuscript.proposition1,
-    `JointAreaLaws.Manuscript.proposition2,
-    `JointAreaLaws.Manuscript.corollary1,
-    `JointAreaLaws.Manuscript.corollary2,
-    `JointAreaLaws.Manuscript.corollary3,
-    `JointAreaLaws.Manuscript.corollary4,
-    `JointAreaLaws.paper]
+    `JointAreaLaws.Box.Local.physical,
+    `JointAreaLaws.reflected_entropy,
+    `JointAreaLaws.Distill.LOCC.average,
+    `JointAreaLaws.Distill.Corrects.risk,
+    `JointAreaLaws.Distill.css,
+    `JointAreaLaws.Distill.Decoder.rate,
+    `JointAreaLaws.Distill.Decoder.screened_rate,
+    `JointAreaLaws.Distill.Supply.robust,
+    `JointAreaLaws.Lower.Tape.coherent_cut,
+    `JointAreaLaws.Lower.Tape.cold_decoder,
+    `JointAreaLaws.Lower.Tape.chain_supply,
+    `JointAreaLaws.Distill.Width.diameter,
+    `JointAreaLaws.Distill.Grid.boundary,
+    `JointAreaLaws.Distill.lower_bound,
+    `JointAreaLaws.distillable_chain,
+    `JointAreaLaws.distillable_rectangle,
+    `JointAreaLaws.Distill.ED_le,
+    `JointAreaLaws.Distill.ED_zero,
+    `JointAreaLaws.Distill.ED_bell,
+    `JointAreaLaws.Distill.Distills.bound,
+    `JointAreaLaws.Distill.ED_le_EN,
+    `JointAreaLaws.Distill.EN_le_reflected,
+    `JointAreaLaws.entanglement_area_law,
+    `JointAreaLaws.distillable_entanglement]
+  if checkPaper then
+    required := required ++ #[
+      `JointAreaLaws.mutual_information,
+      `JointAreaLaws.conditional_mutual_information,
+      `JointAreaLaws.conditional_separation,
+      `JointAreaLaws.matching_line,
+      `JointAreaLaws.matching_plane,
+      `JointAreaLaws.matching_lower_bounds,
+      `JointAreaLaws.simultaneous_lower_bounds,
+      `JointAreaLaws.matching_from_simultaneous,
+      `JointAreaLaws.thermal_area_law,
+      `JointAreaLaws.thermal_log,
+      `JointAreaLaws.real_time_locality,
+      `JointAreaLaws.gibbs_simulation,
+      `JointAreaLaws.correlator_simulation,
+      `JointAreaLaws.Train.mps_eq,
+      `JointAreaLaws.Train.mpo_eq,
+      `JointAreaLaws.Input.full_heat,
+      `JointAreaLaws.Input.full_correlators,
+      `JointAreaLaws.dynamical_schmidt,
+      `JointAreaLaws.Box.Local.clock,
+      `JointAreaLaws.Box.Local.physical_excess,
+      `JointAreaLaws.Box.Local.centered_partition,
+      `JointAreaLaws.Box.Local.centered_otoc,
+      `JointAreaLaws.Box.Local.no_uniform_logZ,
+      `JointAreaLaws.Box.Local.no_uniform_logZ_budget,
+      `JointAreaLaws.Input.heat_with_origin,
+      `JointAreaLaws.GrowthRates.power_bound,
+      `JointAreaLaws.GrowthRates.almost_linear,
+      `JointAreaLaws.Manuscript.theorem1,
+      `JointAreaLaws.Manuscript.theorem2,
+      `JointAreaLaws.Manuscript.theorem3,
+      `JointAreaLaws.Manuscript.proposition1,
+      `JointAreaLaws.Manuscript.proposition2,
+      `JointAreaLaws.Manuscript.corollary1,
+      `JointAreaLaws.Manuscript.corollary2,
+      `JointAreaLaws.Manuscript.corollary3,
+      `JointAreaLaws.Manuscript.corollary4,
+      `JointAreaLaws.paper]
   if supplement > 0 then
     logInfo m!"Included {supplement} additional modules for the revised draft."
     required := required ++ #[

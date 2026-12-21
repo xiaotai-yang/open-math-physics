@@ -1,14 +1,10 @@
 # Verification record
 
-The target is the numbered statements of the supplied short TeX manuscript, using the longer manuscript for the matching lower bounds. The [numbered Lean statements](JointAreaLaws/Manuscript.lean) use physical units. The [proof map](README.md) describes the mathematical conventions and the two simulation input formats.
-
-## Verification logs
-
-The [original log](verification-original.txt) covers the three-theorem edition. The [combined log](verification-revised.txt) covers the version with thermal separability, including theorem 4. A second run on 21 December 2026 compiled `RevisedDraft.lean` with the existing compiled dependencies and repeated the axiom audit and kernel replay. It reproduced the combined counts of 1,136 modules and 22,762 declarations, including 16,299 theorem constants. The checked Lean sources are unchanged. Paths to the Gibbs library have been adjusted for this repository.
+This project covers the numbered statements of the supplied short TeX manuscript, using the longer manuscript for the matching lower bounds. It also proves the [distillation example](Distillation.md) and the entanglement bounds from the discussion after Corollary 1. The [numbered Lean statements](JointAreaLaws/Manuscript.lean) use physical units. The [proof map](README.md) describes the mathematical conventions and the two simulation input formats.
 
 ## Manuscript versions
 
-The following SHA-256 digests identify the original inputs before the public edition updated links and clarified the scope of formal verification. The archives contain Lean source and build materials. They do not redistribute the drafts.
+These SHA-256 digests identify the original source documents before the public edition updated the proof links and the discussion after Corollary 1. The archives contain Lean source and build materials. They do not redistribute the drafts.
 
 | Input | SHA-256 |
 |---|---|
@@ -18,24 +14,38 @@ The following SHA-256 digests identify the original inputs before the public edi
 
 The three theorem, two proposition and four corollary environments in the initial version recur verbatim in the later TeX. The later version adds a fourth theorem. The original build has no dependency on the separability project.
 
-## Original library
+## Checks for the distillation extension
 
-Checked on 2026-12-21 UTC with Lean 4.29.1 and Mathlib v4.29.1.
+Verified on 2026-12-21 UTC using Lean 4.29.1 and Mathlib v4.29.1. The full project retains the original entry point `JointAreaLaws.paper`. The additional main theorem is [`JointAreaLaws.distillable_entanglement`](JointAreaLaws/Distillable.lean). Its protocol proof yields rates in nats per copy. The same example gives a logarithmic negativity lower bound. [The proof guide](Distillation.md) records the explicit constants, the weaker draft exponent, and the use of the winding chain.
 
-| Check | Result |
+| Check | Distillation alone | Manuscript with distillation |
+|---|---:|---:|
+| Successful Lake jobs, including dependencies | 3,252 | 3,917 |
+| JointAreaLaws modules | 241 | 901 |
+| Additional local Gibbs modules | 18 | 18 |
+| Declaration roots in the axiom audit | 6,030 | 19,454 |
+| Distinct constants in their dependency graphs | 62,438 | 77,393 |
+| Required theorem names checked | 26 | 63 |
+| Modules replayed by the kernel | 259 | 919 |
+| Declarations replayed | 6,025 | 19,425 |
+| Theorem constants replayed, including generated ones | 4,555 | 13,631 |
+| Generated implementation helpers excluded by the replay rule | 5 | 29 |
+
+The combined later edition also passed with 4,218 Lake jobs and 68 named results. It includes 262 additional modules for thermal separability and its interface, with 34 local Gibbs modules in total. The audit reached 85,964 distinct constants from 23,837 local roots. Kernel replay checked 23,806 declarations across 1,197 modules, including 17,057 theorem constants, and excluded 31 generated implementation helpers. This build reused the main project's compilation cache for unchanged modules. Every local proof was included in the replay.
+
+All three [axiom audits](Audit.lean) found exactly `propext`, `Quot.sound` and `Classical.choice`. Each traversal includes all local declaration roots and their transitive dependencies. All reject custom axioms and proof placeholders. The [kernel replay](Replay.lean) excludes only generated `._unsafe_rec` helpers of the expected kind. It rejects other unexpected partial or unsafe declarations. Replay uses Lean's kernel with external imports already loaded.
+
+The standalone archive was extracted with no project or Gibbs build artifacts. Only pinned external dependencies were cached. Every one of its local modules was rebuilt from source. All 274 file checksums matched and packaging the extracted directory reproduced the archive byte for byte. The printed theorem statements and the axiom lists for both main entanglement results were checked in this directory. The standalone and manuscript editions share the identical Lean sources for every proof they have in common.
+
+The SHA-256 digests of the sorted Lean checksum lines, including the verification programs, are
+
+| Edition | SHA-256 |
 |---|---|
-| Lake build | Passed, 3,856 jobs including external dependencies |
-| Axiom traversal | Passed for 840 JointAreaLaws modules and 18 Gibbs modules |
-| Checked declarations | 18,410 roots and 76,275 distinct constants in their dependency graphs |
-| Allowed axioms actually used | `propext`, `Quot.sound`, `Classical.choice` |
-| Named theorem checks | All 40 passed, including every numbered result, the simultaneous lower bound and `JointAreaLaws.paper` |
-| Kernel replay | Passed for 858 modules and 18,381 declarations, including 12,873 theorem constants |
+| Distillation alone | `b2cb4b1ab36731c9015c7d446b643b0e9da6b828de0976022985a4e7caf5344c` |
+| Manuscript with distillation | `fde2a8514846f65b0fad10b5f7ea4ca386f392dd94f05c99a5296c214803d9a4` |
+| Manuscript with distillation and separability | `4ef63af455286ba9d6eeaf2b18da883a885dc0b520bb3323f28943a4ff05940b` |
 
-The declaration counts include generated results. The 29 declarations excluded from kernel replay were generated `._unsafe_rec` implementation helpers. [Replay.lean](Replay.lean) checks their kind and rejects other unexpected partial or unsafe declarations. The axiom check covers all roots. It rejects custom axioms and proof placeholders.
-
-The same audit and replay passed in a directory extracted from the source archive. That check began with only the downloaded external packages cached. It compiled the area law and local Gibbs sources, then compiled the added physical statements and energy-shift result against those freshly built dependencies. All 40 named results and all axiom and replay counts agreed with the workspace run. The archive could be repacked byte for byte.
-
-The SHA-256 of the original edition's sorted Lean checksum lines is `fd55cefa382947421ffe92ce0544f40f7a32dc3686a26d85692903a8f72a85ef`. It covers the Lean sources, including both verification programs. To compare that digest, run `grep '\.lean$' SHA256SUMS | shasum -a 256` in the extracted original edition.
+Run `grep '\.lean$' SHA256SUMS | shasum -a 256` in the corresponding extracted directory to reproduce the digest.
 
 ### Why the input convention matters
 

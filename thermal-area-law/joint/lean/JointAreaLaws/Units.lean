@@ -1,3 +1,4 @@
+import JointAreaLaws.Beta
 import JointAreaLaws.Endpoints
 import JointAreaLaws.DynamicalLaw
 import JointAreaLaws.Input.AllTimes
@@ -33,31 +34,7 @@ def fromTerms (h : ∀ A : Λ.Region,Op (Λ.Basis A))
 namespace Local
 variable (H : Λ.Local R J)
 
-/-- Absorb the inverse temperature into all local terms. -/
-def atBeta (hβ : 0 < β) : Λ.Local R (β*J) where
-  E := Energy.ofHermitian ((β:ℂ) • H.E.mat) (H.E.hermitian.smul (by simp [IsSelfAdjoint]))
-  term A := (β:ℂ) • H.term A
-  total := by rw [Energy.ofHermitian_mat,H.total,Finset.smul_sum]
-  hermitian A := (H.hermitian A).smul (by simp [IsSelfAdjoint])
-  support A := (H.support A).smul _
-  range A hn := H.range A (fun he => hn (by rw [he,smul_zero]))
-  strength x := by
-    simp only [norm_smul,Complex.norm_real,Real.norm_of_nonneg hβ.le,← Finset.mul_sum]
-    exact mul_le_mul_of_nonneg_left (H.strength x) hβ.le
-
 variable (hβ : 0 < β)
-
-theorem scaled_energy : (H.atBeta hβ).E.mat = (β:ℂ) • H.E.mat :=
-  Energy.ofHermitian_mat _ _
-
-theorem partition_function : ((H.atBeta hβ).E.Z:ℂ) =
-    trace (NormedSpace.exp ((-(β:ℂ)) • H.E.mat)) := by
-  rw [← Energy.partition_mat,H.scaled_energy,Gibbs.partition,neg_smul]
-
-theorem gibbs_matrix : (H.atBeta hβ).σ.mat =
-    ((H.atBeta hβ).E.Z:ℂ)⁻¹ • NormedSpace.exp ((-(β:ℂ)) • H.E.mat) := by
-  rw [neg_smul,← H.scaled_energy hβ,← Energy.boltzmann,
-    inv_smul_smul₀ (Complex.ofReal_ne_zero.mpr (H.atBeta hβ).E.Z_pos.ne')]
 
 theorem clock (t : ℝ) (P : Op Λ.Config) : (H.atBeta hβ).evolve (t/β) P = H.evolve t P := by
   have hn := Complex.ofReal_ne_zero.mpr hβ.ne'
