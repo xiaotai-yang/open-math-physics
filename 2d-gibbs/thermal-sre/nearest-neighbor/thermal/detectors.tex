@@ -1,0 +1,508 @@
+\draftsec{A measurement on a single copy region}{sec:detectors}
+
+The result needed here concerns one given vector.
+It does not require a measurement that works on
+all vectors of a subspace. We give a proof from
+the information estimates, following the earlier
+receiver and rotation arguments~\cite{Earlier}.
+
+\subsection{Testing with a bounded partial transpose}
+
+For a Hermitian $Z$ on two registers set
+\[
+      \mathsf p(Z)=\sup_{\substack{H=H^\dagger\\
+                       \op H,\op{H^\Gamma}\le1}}|\tr HZ|.
+\]
+Here $\Gamma$ is partial transpose on either register.
+For a density $\omega$ put
+$\Def(\omega)=\|\omega-\omega_1\otimes\omega_2\|_1$
+and $P(\omega)=\mathsf p(\omega-\omega_1\otimes\omega_2)$.
+For a state on $RF$ let $J(F\to R)$ be the supremum
+of $\sum_b p_b\|\omega_R^b-\omega_R\|_1$ over finite
+measurements of $F$.
+
+\begin{lemma}\label{lem:receiver}
+For a state on $R F_1\cdots F_n$ put $F=F_1\cdots F_n$.
+Then
+\[
+       \frac1n\sum_i P(\omega_{R F_i})
+          \le J(F\to R)+C\sqrt{I(R:F)/n}.
+\]
+This also holds on average given a classical record,
+using the corresponding conditional information.
+\end{lemma}
+\begin{proof}
+We use the forging lemma for measurements with
+positive partial transpose~\cite[Lemma 6.2]{JWX}.
+For a state on $A B C$ with marginal $Y$ on $BC$
+and $s_0$ on $C$, its channel from $C$ to $B$ is
+\[
+ {\cal F}_Y(X)=\left(\tr_C
+       Y\left(\one\otimes\int_0^\infty
+      (s_0+u)^{-1}X(s_0+u)^{-1}\,du\right)\right)^{\mathsf T}
+\]
+on the input support. It sends $s_0$ to the transposed
+marginal of $B$, and restriction to a subset of $B$
+gives the channel of that marginal. Both follow from
+the formula. Applying the cited lemma and Pinsker to
+the two effects $(\one\pm H)/2$ gives
+\[
+  |\tr H\omega_{AB}-\tr H^{\Gamma_B}
+        (\id\otimes{\cal F}_Y)(\omega_{AC})|
+                                   \le \sqrt{2I(A:B\mid C)} .
+\]
+The same difference holds for centered tests because
+the product terms agree.
+
+Embed the different $F_i$ as tagged summands in a
+common space and uniformly permute. The new single
+receiver score equals the old average, by pinching
+the test onto the summands. The total information
+and $J$ cannot increase by a channel on the list.
+For the resulting exchangeable list let $k$ bound
+the total information and let $N$ denote its length.
+For $N\ge8$ some $0\le l<\lfloor N/4\rfloor$ has
+$I(R:F_{l+1}\mid F_1\cdots F_l)\le k/\lfloor N/4\rfloor$.
+Use two disjoint inputs of $l$ receivers each, and
+apply the channel above to each, using as template
+the list marginal with $l$ inputs and $N-l$ outputs.
+For $l=0$ prepare two copies of that marginal.
+Randomly permute the outputs. This gives at least
+$3N/2$ receivers. The old single score is bounded
+by the new one plus $C\sqrt{k/N}$ by the one-output
+test and exchangeability. This is a channel on the
+old list, so its $J$ and information are still
+bounded by the original ones.
+
+Iterate. The accumulated loss is $O(\sqrt{k/n})$.
+At a large length $N$ fix an informationally
+complete measurement with reconstruction matrices
+$D_j$ on the common single space. Measuring all
+outputs would give a record of total information
+at most $k$ about $R$. Choose a position with
+conditional information at most $k/N$ given
+the earlier outcomes and measure only those
+earlier positions. Inverting the measurement
+linearly on the selected site and using Pinsker
+bounds its mean trace defect by
+$\max_j\op{D_j}_1\sqrt{2k/N}$. Forgetting the
+earlier outcomes costs at most the original $J$,
+since they are a measurement on the starting
+list. Take $N\to\infty$ with this single space
+fixed. The case $n<8$ follows directly from
+Pinsker. Averaging over a record uses Jensen's
+inequality.
+\end{proof}
+
+\subsection{Passing from the bounded tests to trace norm}
+
+\begin{lemma}\label{lem:rotate}
+For a state $\omega$ on $R A B C$ let $g=1+\log\dim B$
+and suppose
+\[
+   I(R:BC\mid A)+I(A:C\mid B)\le v,\qquad 0<v\le1/4 .
+\]
+Measure $R_1$ in a split $R=R_0R_1$ to produce
+a classical record $z$. Then
+\[
+   \av_z\Def(\omega^z_{R_0 C})\le
+       \av_z P(\omega^z_{R_0 A})
+               +C v^{1/4}\sqrt{1+\log(g/v)}.
+\]
+\end{lemma}
+\begin{proof}
+For a faithful state use the notation of
+Lemma~\ref{lem:strip} on $\Omega=\omega_{ABC}$.
+In particular $s_0=\Omega_B$. Put
+\[
+ Z(t)=s_0^{\ii t}\sqrt X\,s_0^{-1/2-\ii t}\sqrt Y,\qquad
+ Z_*(t)=Y^{\ii t}\sqrt\Omega\,Y^{-\ii t}.
+\]
+Multiply the difference in~\eqref{eq:strip1}
+on the left by $s_0^{\ii t}X^{-\ii t}$ and on
+the right by $Y^{-\ii t}$. Apply~\eqref{eq:strip2}
+to its first term. Thus
+$\int w(t)\|Z(t)-Z_*(t)\|_2^2\,dt\le C v$.
+
+Write $K_i,L_j$ for the matrix blocks of
+$\sqrt X\,s_0^{-1/2}$ in the two $A$ indices
+and $\sqrt Y\,s_0^{-1/2}$ in the two $C$ indices.
+They are operators on $B$, and
+$\sum_i K_i^\dagger K_i=\one$,
+$\sum_i K_i s_0 K_i^\dagger=s_0$ by partial trace,
+with the same identities for $L_j$. With
+$K_i(z)=s_0^{\ii z}K_i s_0^{-\ii z}$ the two
+arrays of blocks of $Z(t)$ and $Z(t)^\dagger$
+are $K_i(t)L_j\sqrt{s_0}$ and
+$L_jK_i(t)\sqrt{s_0}$ respectively.
+Consider the analytic matrix
+\[
+ F(z)_{ij;kl}=\tr L_j K_i(z)s_0 L_l^\dagger
+                                      K_k(\bar z)^\dagger .
+\]
+For real $t$ it is the partial trace over
+$\widehat B$ of the outer product of the
+vectorizations of $Z(t)^\dagger$ and $Z(t)$.
+It satisfies
+\begin{align*}
+ \|F(t)\|_1&\le1,\quad
+ \|F'(t)\|_1\le C g,\quad
+ \|F(t)-F(t)^\dagger\|_1
+                         \le4\|Z(t)-Z_*(t)\|_2 .
+\end{align*}
+Both vectors have norm one. The two derivative
+terms of $Z$ have squared norms
+$\tr s_0(\log s_0)^2=O(g^2)$ by partial trace,
+using $\Pr(-\log p>u)\le(\dim B)e^{-u}$
+for an eigenvalue drawn with its spectral weight.
+The last bound uses Hermiticity of $Z_*$.
+
+On the other line $z=t-\ii/2$ put
+$K_i^\natural=\sqrt{s_0}K_i(t)^\dagger s_0^{-1/2}$.
+These matrices satisfy the same two channel
+identities. Cyclicity gives
+\[
+ F(t-\ii/2)^{\Gamma_{\widehat A}}_{ij;kl}
+        =\tr\big[(K_i^\natural L_j\sqrt{s_0})
+                    (L_l K_k^\natural\sqrt{s_0})^\dagger\big].
+\]
+Indeed partial transpose exchanges $i,k$,
+$K_i(t+\ii/2)^\dagger=K_i^\natural$ and
+$K_k(t-\ii/2)s_0=s_0(K_k^\natural)^\dagger$.
+The two arrays have Hilbert--Schmidt norm one
+again. Thus this partial transpose has trace
+norm at most one.
+
+Let $\Rea F$ denote its Hermitian part and put
+$D(t)=\Rea\int F(t+x-\ii/2)\,dx/\cosh(\pi x)$.
+This preserves the last partial transpose bound.
+Integrating $F(t+z)/\sinh(\pi z)$ in the lower
+half-strip, indenting at zero and taking Hermitian
+parts, gives
+\[
+ \Rea F(t)-D(t)=\frac{\ii}{2}\operatorname{PV}
+       \int_{\mathbb R}
+          \frac{F(t+x)-F(t+x)^\dagger}{\sinh(\pi x)}\,dx .
+\]
+The vertical sides vanish since $F$ is a finite
+sum of exponentials bounded on this strip for
+the fixed state. For $|x|<h_0=\sqrt v/g$ subtract
+the numerator at zero at cost $O(g h_0)$.
+Beyond $b_0=1+\log(1/v)$ use the exponential
+tail. On $h_0\le|x|\le1$ average in $|t|\le1$
+first and use the weighted square bound and
+the positive minimum of $w$ on $[-2,2]$.
+This costs $C\sqrt v\log(1/h_0)$. For
+$1\le |x|\le b_0$ use Cauchy--Schwarz with
+$w(t+x)$, since $1/(w(t+x)\sinh^2(\pi x))$
+is bounded there. The cost is at most
+$C\sqrt{b_0 v}$. It follows that
+\begin{equation}\label{eq:smallD}
+  \tfrac12\int_{-1}^1\|\Rea F(t)-D(t)\|_1\,dt
+          \le C u,\qquad u=\sqrt v(1+\log(g/v)).
+\end{equation}
+
+Trace out $A$ and $C'$ in these matrices.
+Up to mean error $C\sqrt v$ the restricted
+$\Rea F(t)$ is obtained from $\ve Z_*(t)$.
+By~\eqref{eq:strip2} we may replace $Z_*(t)$
+by $s_0^{\ii t}X^{-\ii t}\Omega^\gamma
+Y^{-\ii t}$ at the same cost. The extra
+unitaries on the left and right act only
+on traced indices. Thus the restriction of
+$D(t)$ is close in the mean in~\eqref{eq:smallD}
+to the $A'C$ marginal of $\ve{\Omega^\gamma}$.
+
+Let $T_t:A\to C$ use the isometry
+\[
+       x\longmapsto
+       \Omega^\gamma(\omega_A^{-\gamma}x\otimes
+                                         \ve\one_{BC})
+\]
+and keep $C$, using the unnormalized maximally
+entangled vector on the extra input and its copy.
+The isometry identity follows by tracing
+$\Omega$ over $BC$. Its Choi state weighted by
+$\omega_A$ is the preceding marginal conjugated
+on $A'$ by $(\omega_A^{-\ii t})^{\mathsf T}$.
+By~\eqref{eq:strip1} applied in adjoint order
+to $R:A:BC$, the mean of
+$\|\omega_{RC}-(\id\otimes T_t)(\omega_{RA})\|_1$
+over $|t|\le1$ is $O(\sqrt v)$. The recovered
+amplitude in this comparison is
+$\Omega^\gamma\omega_A^{-\gamma}\omega_{RA}^\gamma$.
+Choose a $t$ giving both bounds up to a fixed
+factor. Conjugate the restricted comparison
+matrix by the same copy unitary and divide it
+by the larger of one and its trace norm.
+With $T=T_t$ and $\eta$ its weighted Choi
+state this gives a Hermitian $D$ with
+\[
+       \|\eta-D\|_1\le\epsilon=C u,\qquad
+                       \|D\|_1,\ \|D^{\Gamma_C}\|_1\le1 .
+\]
+
+For $\epsilon\le1$ put $s_1=\omega_A^{\mathsf T}$
+and let
+\[
+  W=s_1+|\tr_C|D|-s_1|+|\tr_C|D^{\Gamma_C}|-s_1|.
+\]
+It dominates $s_1,\tr_C|D|,\tr_C|D^{\Gamma_C}|$
+and $\tr(W-s_1)\le4\epsilon$. Indeed the
+unsigned and signed matrices before each
+partial trace differ by a positive matrix
+of trace at most $\epsilon$, and the two
+signed partial traces agree. Define the
+Hermiticity-preserving map $\mathcal S$ by
+the unweighted Choi matrix $W^{-1/2}D W^{-1/2}$.
+Splitting $D$ into its positive and negative
+parts gives a difference of completely positive
+maps whose sum does not increase trace.
+The same applies with output transpose by
+using $D^{\Gamma_C}$ and with input transpose
+by taking a full transpose. Hence on Hermitian
+inputs with a reference one has
+\[
+             \|(\id\otimes\mathcal S)(Z)\|_1
+                                              \le\mathsf p(Z).
+\]
+Indeed pulling a Hermitian contraction back
+gives a contraction also after transposing
+the input of $\mathcal S$.
+
+The vector $(\sqrt W\otimes\one)\ve\one_A$
+gives output $D$ under this map on its outer
+product. It is within $2\sqrt\epsilon$ of
+the corresponding vector for $s_1$ by the
+square-root trace inequality. Any extension
+of $\omega_A$ is obtained by a channel on the
+purifying side. The trace contraction just
+proved therefore gives error $C\sqrt\epsilon$
+between $T$ and $\mathcal S$ on every such
+extension. Both the state with the record $z$
+and the recorded products of its conditional
+marginals have the same unconditioned $A$
+marginal. Apply the comparison to each.
+The map $T$ sends conditional products to
+products and commutes with measuring $R_1$.
+The earlier recovery error costs $O(\sqrt v)$
+for the recorded state and its product
+comparison together. This proves the lemma.
+For larger $\epsilon$ use the trivial estimate
+and increase $C$. The result extends by continuity
+to nonfaithful states for any fixed measurement.
+\end{proof}
+
+\subsection{Using only earlier outputs}
+
+Consider a chronological list of quantum systems,
+a reference $R$ and an optional initial classical
+record $x$. Let $k$ bound the mutual information
+of $R$ with the whole list given $x$. Divide the
+list into $n$ batches. For each batch, given the
+record and previous outcomes, consider a finite
+measurement attaining at least half the current
+score $J$ for the batch. By Pinsker and Jensen
+the conditional information gained is at least
+one eighth of the square of the mean $J$.
+The total gain is at most $k$. Thus there is
+a fixed batch with mean score at most
+$\sqrt{8k/n}$ given the previous record $b$.
+Measure only the earlier batches. For any $n$
+disjoint receivers in the selected batch,
+Lemma~\ref{lem:receiver} gives
+\begin{equation}\label{eq:quiet}
+       \frac1n\sum_i\av_b P(\omega^b_{R F_i})
+                                       \le C\sqrt{k/n}.
+\end{equation}
+We used the chain rule to bound the remaining
+conditional information by $k$.
+
+\begin{lemma}\label{lem:past}
+Suppose $n^{18}$ successive quantum outputs
+have the property that any consecutive group
+has log rank at most $2g_0$, with $g_0\ge1$
+and $4g_0\le n^{1/10}$. A fixed output and a
+measurement on strictly earlier ones give
+mean trace defect at most $C n^{-1/3}$ from
+any specified reference $R$.
+\end{lemma}
+\begin{proof}
+Use $n$ batches and $k=4g_0$ by the entropy
+bound on the whole list. In the selected batch
+divide into $n$ panels of length $(n^8)^2$.
+One panel has mutual information at most $4g_0$
+with $Rb$. By the chain rule among its $n^8$
+blocks of length $n^8$ there is a block $D$
+with $I(Rb:D\mid F)\le4g_0/n^8$, for $F$
+the prefix of the panel preceding it.
+Since $I(F:D)\le4g_0$, there is an individual
+output $Y$ in $D$ with $I(F:Y\mid G)\le4g_0/n^8$
+where $G$ precedes $Y$ within $D$. Also
+$I(Rb:G Y\mid F)\le4g_0/n^8$.
+These choices are made on the recorded
+density, before observing $b$. Compress the
+prefixes to their marginal supports, which
+retain the stated rank bounds since averaging
+the earlier records leaves the panel unchanged.
+Apply Lemma~\ref{lem:rotate} with $F,G,Y$
+as its successive three registers, reading
+only $b$ of $Rb$. Apply~\eqref{eq:quiet} to
+the $n$ disjoint $F$ registers. The error from
+the rotation is at most
+$C(g_0/n^8)^{1/4}\sqrt{1+\log((1+2g_0)n^8/g_0)}$.
+The average of the resulting trace defects is
+therefore $O(n^{-1/3})$, proving the assertion.
+\end{proof}
+
+\subsection{A measurement of a thermal memory}
+
+Let $Q$ be a memory and $D$ its complement.
+For the faithful density $\sigma$ on $QD$ let
+$\lambda=\sigma_Q$. The isometry
+\begin{equation}\label{eq:emit}
+    Vx=\sqrt\sigma\big(\lambda^{-1/2}x\otimes\ve\one_D\big)
+\end{equation}
+has output memory $Q$ and emission $D D'$.
+The reduced memory on input $\lambda$ is
+again $\lambda$. On its canonical purification
+the isometry gives $\Phi=\ve{\sqrt\sigma}$.
+For $R\subset Q$ define $e_R$ to be the vector
+error on that canonical input when replacing $V$
+by some isometry acting identically on $R$.
+For example take the isometry of the marginal
+on $(Q\setminus R)D$ tensored with identity
+on $R$. The error is the adjoint order of the
+unrotated product estimate~\eqref{eq:paired}
+for ends $R,D$. One may also use any smaller
+error given directly by localization of~\eqref{eq:emit}.
+
+In a sequence of repeated applications of $V$
+the marginal on the memory remains $\lambda$.
+Any consecutive group of emissions has rank
+at most $(\dim Q)^2$, by fixing its initial
+and final memory indices. To stop after a
+chosen emission when testing the final $R$
+and the earlier outputs, remove the subsequent
+isometries starting from the last one. Each
+removal costs at most $2e_R$ in trace norm by
+substitution of the comparison isometry, which
+does not affect the specified reduction.
+The bound holds with any reference, since
+any incoming extension is a channel on the
+purification of $\lambda$. In applying this
+argument earlier measurements are kept as
+records on the joint density. The input marginal
+averaged over the records is unchanged.
+
+\begin{proposition}\label{pr:detector}
+Put $G_0=1+\log\dim(QD)$ and $R=a A\subset Q$.
+For integers $p,f$ assume
+\[
+       2\le p\le f^{1/10},\quad 4G_0\le f^{1/10},
+              \qquad e_R\le p^{-100},\qquad e_A\le f^{-100}.
+\]
+For any register $B_1\subset D$ one finite measurement
+of $Q'$ in the actual canonical vector gives a record
+$h$ such that
+\begin{align}
+ \av_h P(\Phi^h_{R B_1})&
+       \le C\sqrt{(1+\log\dim a)/p}+C p^{-90},\nonumber\\
+ I(A:\widehat D\mid h)&\le C G_0 f^{-1/6}.
+                                                  \label{eq:protect}
+\end{align}
+In the second estimate the register $A$ may be
+empty. If just one scale is needed and
+$4G_0\le f^{1/10}$, $e_R\le f^{-100}$, a measurement
+can give $I(R:\widehat D\mid h)\le C G_0 f^{-1/6}$.
+\end{proposition}
+\begin{proof}
+For the single scale run $f^{18}$ emissions,
+apply Lemma~\ref{lem:past} with $R$ in the
+final memory, and stop after the selected
+emission. The mean trace defect costs at most
+$C f^{-1/3}$ including removal errors. To
+see continuity with classical records, changing
+a recorded state by trace norm $t$ changes
+the summed centered norm by at most $6t$,
+by first matching the traces and then the
+two marginals in each classical block.
+Compare with the recorded products by conditional
+entropy continuity. This proves the information
+bound for the stopped process.
+
+For the two scales run $f^{18}$ groups of
+$p^2$ emissions each. Apply the same argument
+with reference $A$ and one group as the
+selected output. Remove all subsequent groups
+at cost $O(f^{18}p^2 f^{-100})$ in trace norm.
+Write $x$ for the earlier record and $Y$
+for the selected group. Thus
+$I(A:Y\mid x)\le C G_0 f^{-1/6}$, using continuity
+on $A$. This bounds $I(R:Y\mid x)$ by
+$2\log\dim a+C$ by the chain rule.
+Divide the group into $p$ batches of length
+$p$ and use~\eqref{eq:quiet} on the physical
+$B_1$ parts of the emissions. It gives a
+position with the required mean score
+given $x$ and the earlier-batch records.
+The protected information for $A$ against
+its full emission given this same record
+is bounded by $I(A:Y\mid x)$ by data processing
+and the chain rule. Stop just after the chosen
+position. For the score on $R$ the cost is
+$O(p^2 p^{-100})$. For the second estimate
+use the removal bound on $A$ separately,
+with trace error $O(p^2 f^{-100})$.
+
+In both cases the ensemble
+at the selected emission averages to $\lambda$.
+Realize it on its canonical purification by
+the positive effects
+$(p_h\lambda^{-1/2}\lambda^h\lambda^{-1/2})^{\mathsf T}$
+on $Q'$, where $\lambda^h$ is the normalized
+conditional memory. These effects sum to
+identity. They commute with~\eqref{eq:emit},
+so this is the required measurement on the
+actual vector. No conditional estimate on a
+rare input to an isometry was assumed.
+\end{proof}
+
+Suppose now three successive ordinary physical
+belts $B_1,B_2,B_3$ outside $Q$ separate it
+from an exterior $Z$, and
+\begin{equation}\label{eq:3tests}
+ I(RQ':B_2 B_3 Z\mid B_1)
+       +I(B_1:B_3 Z\mid B_2)
+       +I(RQ':\widehat Z\mid B_3)\le v .
+\end{equation}
+Use Lemma~\ref{lem:rotate} on the first two
+terms reading the measurement of $Q'$ from
+\eqref{eq:protect}. From the last term apply
+the recovery theorem of Fawzi and Renner~\cite{FR}
+from $B_3$ to $B_3\widehat Z$ before reading
+the record, at trace error $C\sqrt v$.
+The mean trace defect for $R,\widehat Z$
+is at most
+\[
+ \delta'=C\left(\sqrt{(1+\log\dim a)/p}
+          +p^{-90}+v^{1/4}\sqrt{1+\log(G_0/v)}\right).
+\]
+Use conditional entropy continuity on $a$
+and~\eqref{eq:protect} on $A$. For this
+same measurement we conclude
+\begin{align}
+ I(R:\widehat Z\mid h)
+     &\le C(1+\log\dim a)\sqrt{\delta'}
+                            +C G_0 f^{-1/6},\nonumber\\
+ I(A:\widehat Z\mid h)&\le C G_0 f^{-1/6}.
+                                                 \label{eq:private}
+\end{align}
+For the clearances of Section~\ref{sec:markov} take $A$
+to be the long-distance part of $R$ and $\log\dim a$
+polynomial in $s$. Restrict the paired estimates at the
+two ends of each full belt for~\eqref{eq:3tests}.
+In~\eqref{eq:private} take $p,f$ sufficiently large
+powers of $s,m$ respectively and then choose the
+clearance constants. This gives arbitrary prescribed
+inverse powers of $s,m$ for the two errors.

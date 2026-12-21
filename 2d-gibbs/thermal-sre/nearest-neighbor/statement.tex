@@ -5,15 +5,14 @@
 \noindent\textbf{Abstract.}
 We study whether a thermal state of a general two-dimensional spin system
 can be approximated by a classical mixture of shallow unitary circuits.
-The gates act on single spins or nearest-neighbor pairs. We give a conditional
-reduction to a finite thermal decomposition and a weighted expansion of local
-changes. At fixed inverse temperature and fixed error
-the proposed depth is $O(\log L/\log\log L)$.
-The new step uses codes on uniformly mixed sites to control
-local matrix elements on an entire space of incoming states.
-The bound separates the cost of increasing
-accuracy from the cost of compiling the first local matrices. The latter
-remains doubly exponential in a polynomial of the inverse temperature.
+The gates act on single spins or nearest-neighbor pairs.
+We give a proposed proof of an $O(\log L/\log\log L)$ depth
+bound at fixed positive temperature and fixed error. Our
+companion paper treats the starting decomposition. Here we
+derive the weighted thermal expansion, encode local labels on
+the physical spins and implement a projection at the resulting
+spatial scale. The initial compilation cost remains doubly
+exponential in a polynomial of inverse temperature.
 
 \section{Statement}\label{sec:statement}
 Let $\Lambda=(\mathbb Z/L\mathbb Z)^2$ with one spin of dimension $q\ge2$
@@ -37,8 +36,7 @@ The circuit acts on the original spins throughout. Its label and all gate
 parameters may be chosen nonuniformly. No external ancillary spins,
 measurements, postselection or final discards are allowed.
 
-\begin{theorem}[Conditional depth bound]\label{th:main}
-Assume Inputs~\ref{in:seed} and~\ref{in:series} of Section~\ref{sec:input}.
+\begin{theorem}[Proposed depth bound]\label{th:main}
 There are constants $C,p$, independent of $\beta,J,L,\eps$, such that
 for $E\le L^2/[1+\log(2+L)]^p$,
 \begin{equation}\label{eq:result}
@@ -46,25 +44,20 @@ for $E\le L^2/[1+\log(2+L)]^p$,
           D_\eps(\rho)\le \exp\!\big(\exp(C\Delta^3)\big)
                              +C\,\frac{E}{\log(2+E)}.}
 \end{equation}
-The gate width is one. Appendix~\ref{app:optimal} gives the final argument.
+The gate width is one. No initially mixed site is needed.
 \end{theorem}
 
 \status{Status.}
-The two inputs are claims of the accompanying notes and still need
-independent verification. No gap, mixing or clustering assumption is
-imposed on $H$. Classical sampling costs are unrestricted.
+This statement combines the starting argument in~\cite{Start}
+with the circuit proof here. Both require independent verification.
+We assume no gap, mixing or clustering for $H$. Classical sampling
+costs are unrestricted.
 
 \clearpage
 \subsection{Temperature and size}
-There are two distinct questions about~\eqref{eq:result}. Fixing $b$,
-one asks how much additional depth is needed as $L$ increases or $\eps$
-decreases. Allowing $b$ to vary, one asks for an estimate uniform even
-when $L$ is comparable to an exponential in $b$. The coefficient of the growing term in
-\eqref{eq:result} is absolute. The threshold above which it dominates
-can be very large.
-
-At fixed error and fixed $b$, the growing term is of order
-$\log L/\log\log L$ for sufficiently large $L$. The precision condition
+The coefficient in~\eqref{eq:result} is uniform in $b$.
+At fixed error and temperature the growing term has order
+$\log L/\log\log L$. The precision condition
 covers every fixed inverse power of $L$ and, eventually, every
 $E\le L^{2-\eta}$ for fixed $\eta>0$. It does not cover
 $\eps=e^{-cL^2}$. The same gates and the same maximum-over-labels
@@ -73,11 +66,11 @@ depth convention apply in all these regimes.
 \begin{center}
 \begin{tabular}{@{}p{.31\linewidth}p{.61\linewidth}@{}}
 \toprule
-\textbf{Question} & \textbf{Conclusion under the stated inputs}\\
+\textbf{Question} & \textbf{Result and scope}\\
 \midrule
 Fixed temperature & Width one and $O_b(E/\log(2+E))$ depth in the stated range.\\[3pt]
-Uniform temperature & The additive cost is doubly exponential.
-Reducing it to $e^{\poly(\Delta)}$ remains open.\\[3pt]
+Uniform temperature & Theorem~\ref{th:grid} reduces $e^{\poly(\Delta)}+C E/\log(2+E)$
+to stronger finite circuit estimates.\\[3pt]
 Fixed number of layers & The same physical scale argument gives a
 separate bound on the diameter of arbitrary block gates
 (Corollary~\ref{cor:width}).\\
@@ -94,34 +87,48 @@ The question here concerns the full two-dimensional, noncommuting
 class, with the width of each gate kept microscopic.
 
 \subsection{Proof outline}
-Sections~\ref{sec:locality}--\ref{sec:conclusion} first give an
-independent, weaker estimate with growing term $O(E/(1+\log h))$.
-Appendices~\ref{app:coded}--\ref{app:optimal} replace the large-budget
-construction. They retain the stronger spatial decay through two
-changes of scale while keeping the gates elementary.
+The proof runs from Appendix~\ref{app:ordinary} to
+Appendix~\ref{app:assembly} and~\cite{Start}, then through
+Appendices~\ref{app:pure}, \ref{app:iteration}--\ref{app:optimal}.
+Sections~\ref{sec:locality}--\ref{sec:conclusion} explain the
+updates and the size split. Appendix~\ref{app:bounded} treats the smaller budgets.
 
 \begin{center}
 \small
-\renewcommand{\arraystretch}{1.12}
+\renewcommand{\arraystretch}{.87}
 \begin{tabular}{@{}p{.63\linewidth}rr@{}}
 \toprule
 \textbf{Main argument} & \textbf{Section} & \textbf{Page}\\
 \midrule
-Thermal data and the separate geometric result & \ref{sec:input} & \pageref{sec:input}\\
+Starting data and the separate geometric result & \ref{sec:input} & \pageref{sec:input}\\
 The gap and locality of the auxiliary Hamiltonian & \ref{sec:locality} & \pageref{sec:locality}\\
-A phase of a local kernel & \ref{sec:phase} & \pageref{sec:phase}\\
+From a matrix element to a unitary & \ref{sec:phase} & \pageref{sec:phase}\\
 Local updates on a large lattice & \ref{sec:prep} & \pageref{sec:prep}\\
-Full-lattice preparation at higher precision & \ref{sec:finite} & \pageref{sec:finite}\\
+A final change on the whole torus & \ref{sec:finite} & \pageref{sec:finite}\\
 Combining regimes and the temperature question & \ref{sec:conclusion} & \pageref{sec:conclusion}\\
 \midrule
 \textbf{Technical arguments} & & \\
-Local change of basis & \ref{app:basis} & \pageref{app:basis}\\
+The finite-budget argument & \ref{app:bounded} & \pageref{app:bounded}\\
 Parallel execution of a selected word & \ref{app:sparse} & \pageref{app:sparse}\\
 Workspace on the original spins & \ref{app:work} & \pageref{app:work}\\
 Iterating the physical scale step & \ref{app:iteration} & \pageref{app:iteration}\\
 Coded columns on the original sites & \ref{app:coded} & \pageref{app:coded}\\
 Finite inverse blocks and exact averaging & \ref{app:compiled} & \pageref{app:compiled}\\
 The $E/\log(2+E)$ depth estimate & \ref{app:optimal} & \pageref{app:optimal}\\
+Ordinary thermal comparison and words & \ref{app:ordinary} & \pageref{app:ordinary}\\
+The single-exponential target & \ref{app:temperature} & \pageref{app:temperature}\\
+Occupied work and return of omitted sites & \ref{app:occupied}--\ref{app:return} & \pageref{app:occupied}\\
+Creating mixed sites from pure words & \ref{app:pure} & \pageref{app:pure}\\
+A fixed local condition bound & \ref{app:conditioning} & \pageref{app:conditioning}\\
+From disk and corridor estimates to the starting sum & \ref{app:assembly} & \pageref{app:assembly}\\
+Working space inside the starting regions & \ref{app:internal} & \pageref{app:internal}\\
+The full precision range for the finite criterion & \ref{app:more} & \pageref{app:more}\\
+A coarse energy test for the smaller tori & \ref{app:energy} & \pageref{app:energy}\\
+Creating the labels with weak fields & \ref{app:fields} & \pageref{app:fields}\\
+Exact local transfer and rounded interactions & \ref{app:grid} & \pageref{app:grid}\\
+Transferring a positive matrix across the amplitude & \ref{app:positivetransfer} & \pageref{app:positivetransfer}\\
+Short input states for thermal columns & \ref{app:flat} & \pageref{app:flat}\\
+Coarse conditional logarithms and contraction completion & \ref{app:logchain} & \pageref{app:logchain}\\
 \bottomrule
 \end{tabular}
 \end{center}

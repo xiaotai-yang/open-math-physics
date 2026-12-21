@@ -1,263 +1,105 @@
-\draftsec{A phase of a local kernel}{sec:phase}
+\draftsec{Turning a matrix element into a unitary}{sec:phase}
 
-We now construct the operation used to turn the locality estimates
-into a circuit. Throughout this section $Y$ is the side of a square
-containing the required row cones, with $E^{1/3}\le Y\le CE$.
-In particular $\log Y\asymp h$. The measured subspace can have
-a large degeneracy. We use the whole kernel of the selected rows.
+We use two different rotation arguments. The first follows
+one known vector in a branch. The second implements a
+unitary on an entire input space. In both arguments the
+selection is a mathematical matrix element of a unitary
+with specified work letters.
 
-\begin{proposition}[Local phase and short test]\label{pr:phase}
-Let $\Pi$ be the physical kernel projection of any fixed sublist
-in a specified intermediate state. For $|z|=1$ define
-$\mathcal R_\Pi(z)=\one+(z-1)\Pi$.
-For $1\le M_0\le C E$ and $M_0\le C Y(1+\log x)$ the following
-operations use $O(Y^2)$ initially blank work sites, on a square of
-side $O(Y)$.
-\begin{enumerate}
-\item A unitary acts as $\mathcal R_\Pi(z)$ to error
-$C'e^{-cM_0}$ on all inputs with blank work, including the return
-of that work and an arbitrary reference.
-\item For the short product, a scale-one block of a contraction
-$A$ satisfies $A\Pi=\Pi A=\Pi$ and
-$\op{A-\Pi}\le C'e^{-cM_0}$.
-\end{enumerate}
-The depth is $O(Y)$ in the large-budget range. In the finite-budget
-range it is at most $\exp(\poly(x))\poly(E)$. All gates are elementary.
+\subsection{Two phases for one update}
+Let $\psi_0$ and $\psi_1$ be the normalized states before and after
+an update. Suppose $V$ is a unitary with
+$c=|\langle\psi_1,V\psi_0\rangle|\ge1/2$.
+For $v=V\psi_0$ and $\mathcal R_P(z)=\one+(z-1)P$ choose
+\begin{equation}\label{eq:angles}
+      |z|=1,\qquad \Re z=1-\frac1{2c^2},\qquad
+             w=1-\frac1{1+(z-1)c^2}.
+\end{equation}
+The denominator has real part $1/2$, so $|w|=1$.
+For $P_j=|\psi_j\rangle\langle\psi_j|$, direct multiplication gives
+\begin{equation}\label{eq:rotate}
+ V\mathcal R_{P_0}(w)V^\dagger\mathcal R_{P_1}(z)V\psi_0
+              =(z-1)\langle\psi_1,v\rangle\psi_1 .
+\end{equation}
+The coefficient has modulus one. The same formula gives a normalized
+projection if $P_1$ is an arbitrary projection and
+$c=\op{P_1v}$. The angle uses the actual overlap, which may be
+chosen by unrestricted classical calculation.
+
+In particular, if $P_1$ tests a work return and
+$P_1 V\psi_0$ is proportional to a desired vector with
+the work returned, only a phase on the \emph{initial}
+line and one on that work word are needed. Replacing the
+selected vector by a vector within $\delta$ changes its
+normalization by at most $4\delta$ when the selected
+norm is at least $1/2$. An implemented phase needs the
+claimed error only on the vector at which it is used.
+This follows by telescoping the actual unitaries about
+the ideal sequence. In particular no inverse error of
+a normalized state occurs at subsequent steps.
+
+\subsection{A block on all inputs}
+
+A block at scale $a>0$ for $H$ is an embedding into a
+unitary $W$ with designated matrix element $H/a$.
+For clarity, for square matrices the register convention is
+\[
+      (\langle 0|_{\rm w}\otimes\one)W
+           (|0\rangle_{\rm w}\otimes\one)=H/a .
+\]
+Rectangular matrices specify the domain of the data
+as well. A sum of blocks uses the sum of the absolute
+weighted scales. Prepare the index amplitudes from those
+weights, apply the selected circuits with coefficient
+phases and reverse the index preparation.
+A product uses the product of scales. Work can be
+reused in a product by increasing a fresh counter
+on each nonblank return before reuse. Choose its
+modulus larger than the number of calls and require
+a zero counter on the final selection. A failed
+return cannot contribute even if later operations
+change the other work. A negative control or a
+logical bit for $q>2$ uses a fixed subset of
+the computational alphabet with unitary extensions
+on the other letters. The reversible controls of
+Appendix~\ref{app:work} act on the stated physical spins.
+
+\begin{proposition}[Amplification]\label{pr:phase}
+Suppose $\|H-U\|\le\delta<1/4$ where $U$ is
+an isometry, and a block of $H$ has scale $a\ge1$.
+A unitary with $O(1+a)$ calls to the block and its
+inverse, and reflections in its specified input
+and output spaces, implements $U$ with error
+$O(\delta)$ including the return of the work.
 \end{proposition}
-
-\subsection{Separating the short product}
-
-Use the inverse order from Section~\ref{sec:locality}. Let $R_i$ be
-either $K_i$ or $L_i$, with absent factors omitted from both lists.
-Write
-\[
-       L_*=L_1\cdots L_N,\qquad R_*=R_1\cdots R_N,
-                \qquad H_{\rm rel}=L_*^{-1}R_* .
-\]
-A restriction to the row cones preserves the rows by cancellation.
-At most $E^4$ positions occur in this square. This allows choices
-among all the positions with address length $O(\log E)$.
-
-\begin{lemma}[The relative product]\label{lem:tail}
-Both $H_{\rm rel}-\one$ and $H_{\rm rel}^{-1}-\one$ have expansions
-as in Input~\ref{in:series}, with nonempty degree at least $g_0$
-and multipliers bounded by $E^{-100}e^{-c'd}$ at total degree $d$.
-The same instruction bounds and the same two-index sum bound hold,
-with fixed increases in the polynomial powers. The words contain
-only the elementary thermal symbols.
-\end{lemma}
 \begin{proof}
-Put $L_{>i}=L_{i+1}\cdots L_N$. Taking factors from left to right in
-increasing $i$, one has
-\begin{equation}\label{eq:tel}
-    H_{\rm rel}=\prod_{i=1}^N
-       \big[\one+ L_{>i}^{-1} L_i^{-1}(R_i-L_i)L_{>i}\big].
-\end{equation}
-Indeed the $i$th bracket is $L_{>i}^{-1}L_i^{-1}R_iL_{>i}$,
-so the suffixes telescope. The difference $R_i-L_i$ has degrees
-at least $g_0$. If $r\log r>Cg_0$ the suffix $L_{>i}$ is identity.
-Otherwise conjugation needs only the low cone of radius $O(g_0)$
-with $\poly(h)$ positions. The cone may be padded independently
-of the selected word.
-
-Use the finite lists for the $L_i$ and geometric series of the
-low deviations for their inverses. All nonempty terms of those
-deviations cost at least $c x\log x\gg\log h$ in degree.
-Choose only nonempty positions in a cone, by a unary count and
-a list of local addresses. Test the order and reject duplicates.
-The polynomial in $h$ cost per address and the unary power costs
-are absorbed by the degree exponent. In particular no factor is
-paid for every idle position. For the inverse of~\eqref{eq:tel}
-reverse the order and use a geometric expansion at each bracket.
-A global address costs at most $2E^4$ per occupied bracket.
-Its minimum degree $g_0$ covers this and the additional $E^{-100}$
-allowance by choosing $A_0$ sufficiently large. This proves absolute
-convergence with the stated rates. The nested lists have a bounded
-number of types. Their offsets are obtained by prefix sums of
-lengths and ranks of separators. Each occupied cone adds only
-$\poly(h)$ local data. Its internal terms have the record bounds
-of Input~\ref{in:series}. These observations also give the claimed
-instruction counts.
+Increase the scale by a single controlled rotation to
+$a'=1/\sin(\pi/(4j+2))\ge\max(2,a)$ for the first
+suitable $j\ge1$. For each right singular vector the
+unitary produces the corresponding left singular vector
+in the selected part with coefficient
+$\sin\theta=\sigma/a'$. Reflecting alternately in the
+selected output and the image of the specified input,
+with the sign for rotation towards the selected vector,
+multiplies the angle by $2j+1$ using $2j+1$ block calls.
+This is the product of the two line reflections in
+the plane of the selected and rejected components.
+Different right singular vectors give orthogonal planes
+by the singular vector identities and unitarity.
+The angles differ from $\pi/(4j+2)$ by $O(\delta/a')$.
+The final rejected norm is $O(\delta)$ on the whole
+input space and the polar isometry differs from $U$
+by at most $2\delta$. This also holds with a reference.
 \end{proof}
 
-\subsection{Rows close to product tests}
-
-Write $G_0=U_0 B_0$ for the fixed frame and its weak factors.
-For the specified sublist let $P$ be its product of input letter
-projections. The desired physical subspace is $R_*^{-1}G_0\Ran P$.
-In the frame of $U_0$ it becomes
-\begin{equation}\label{eq:target}
-       (U_0^\dagger H_{\rm rel}U_0)^{-1}T^{-1}\Ran P,
-               \qquad T=B_0^{-1}U_0^\dagger L_*U_0 .
-\end{equation}
-For an earlier prefix use only the corresponding factors.
-The deviations of $T$ have blocks at scales at most $e^{-c x\log x}$
-and supports of radius polynomial in $x$ in the large-budget range.
-At the fixed layers we may complete an arbitrary matrix on $O(x^2)$
-spins to a block using one additional spin. For a low $L_i$ all
-degrees are below $g_0=O(x^8)$. The descriptions of
-Input~\ref{in:series} can be evaluated exactly as blocks of that finite
-sum using polynomially many local operations in $x$ and a polynomial
-in $x$ amount of work. Conjugation by the fixed frame preserves their
-scales, adding only polynomially many symbols of size $O(x^2)$.
-Same-layer conjugates still commute and can be recolored when needed.
-
-Apply Lemma~\ref{lem:tri} of Appendix~\ref{app:basis}. The result
-is a unitary $W$ on the data and extra live registers $\mathcal B$.
-In its basis the joint kernel for $T^{-1}\Ran P$ with these registers
-blank is specified by rows
-\begin{equation}\label{eq:near}
-               r_i=Q_i+Y_i,\qquad
-     Y_i\text{ has an exact block at scale }\xi=Y^{-200}.
-\end{equation}
-Here $Q_i$ runs over the violations of all the specified letters,
-including the added work. There are $O(Y^2)$ rows and a bounded
-number of live registers per site. A row block and each fixed local
-cone of $W$ use at most $S=\exp((1+\log x)^{O(1)})$ symbols.
-The role of the live registers is distinct from temporary scratch
-used in computing a block.
-
-In the finite-budget range $L_*=\one$ and we may take $W=\one$
-with no live registers. Use the actual rows $B_0 Q_i B_0^{-1}$.
-Their support contains $O(x^2)$ spins by the physical fixed layers,
-and their distance from $Q_i$ is at most $C x^2 e^{-c x\log x}$
-by the preceding cone estimate. Since $h<m^{a_0}$ and
-$x\ge m^{a_0+1}$, this is smaller than $\xi$. Direct local
-completion and synthesis give~\eqref{eq:near}.
-
-\subsection{A single convergent series}
-
-On the enlarged data put $P_0=\prod_i(\one-Q_i)$ and, in a
-fixed geometric order, define
-\[
-      A_*=\prod_i A_i,\qquad
-      A_i=\one-\sigma^{-2}r_i^\dagger r_i,\qquad
-      \sigma=1+\xi,\qquad
-      H'=W^\dagger(U_0^\dagger H_{\rm rel}U_0\otimes\one_{\mathcal B})W .
-\]
-Each $A_i$ is a positive contraction. Equality of norms through
-their product requires every factor to act as identity, so
-$\Ker(\one-A_*^\dagger A_*)=\bigcap_i\Ker r_i$.
-With $\alpha=1+E^{-80}$, set
-\begin{align}
- S_0&=\one-\alpha^{-2}(H')^\dagger
-                          (\one-A_*^\dagger A_*)H',\nonumber\\
- Z&=S_0-P_0,\qquad
- D=S_0-S_0^2=Z-P_0Z-ZP_0-Z^2 .                         \label{eq:pol}
-\end{align}
-By Lemma~\ref{lem:tail}, $\op{H'}\le\alpha$. Thus $S_0$ is a
-positive contraction. The one-eigenspace is the subspace
-in~\eqref{eq:target} with the indicated frame change and blank
-registers. Write $\widehat\Pi$ for its projection. It has the
-same rank as $P_0$ by invertibility.
-
-Expanding $A_i=(\one-Q_i)+E_i$ gives
-\[
-        E_i=(1-\sigma^{-2})Q_i
-           -\sigma^{-2}(Q_i Y_i+Y_i^\dagger Q_i+Y_i^\dagger Y_i).
-\]
-These changes have blocks at scale $6\xi$. A telescope in
-\eqref{eq:pol} gives $\op{Z}\le E^{-50}$, since $Y\ge E^{1/3}$.
-By the min-max principle all eigenvalues of $S_0$ off
-$\widehat\Pi$ are at most $E^{-50}$. Define
-\[
-                  b_0(v)=\frac{1-\sqrt{1-4v}}{2}.
-\]
-On the smaller half of $[0,1]$ one has $b_0(t-t^2)=t$, and
-$b_0(0)=0$. Consequently
-\begin{equation}\label{eq:scalar}
-                       \widehat\Pi=S_0-b_0(D).
-\end{equation}
-This identity uses the complete subspace and remains valid at
-arbitrary degeneracy.
-
-\begin{lemma}\label{lem:sel}
-The terms of positive degree in~\eqref{eq:scalar} admit a selection
-with multipliers bounded by $e^{-4\eta d}$ at total degree $d$
-for some fixed $\eta>0$. The same holds for the power series of
-$f(D)$ where $f(v)=b_0(v)/(1-b_0(v))^2$.
-\end{lemma}
-\begin{proof}
-Give one row insertion $E_i$ degree $\lceil h\rceil$ and use the
-degrees of Lemma~\ref{lem:tail} for high insertions. A high word
-in $H'$ is implemented by conjugating each of its unitary symbols
-by the same frames. This uses the corresponding cones, since the
-intervening frames cancel exactly. For the unperturbed term of $Z$
-keep $(1-\alpha^{-2})(\one-P_0)$, of degree $\lceil h\rceil$
-with coefficient at most $2E^{-80}$. It can be expanded into two
-terms. All other terms of $Z$ have a row or high insertion.
-
-The two scalar series have no constant term and coefficients bounded
-by $C^j$ at power $j$, by analyticity on the circle of radius $1/8$.
-Choose a power by a unary code and give each factor one of the four
-types in~\eqref{eq:pol}. For an occurrence of $Z$ draw the counts
-of occupied positions in each pass and their addresses in order.
-Use the full intervals of unaltered letter tests between the selected
-rows. A position costs at most $C E^4$ by padding, and there are a
-bounded number of product passes per $Z$. For $k$ insertions
-including scalar ones, the power is at most $k$. The total extra
-choice and rounding cost is therefore bounded by $C^k E^{5k}$.
-Every row or scalar insertion has scale at most $C E^{-60}$ and
-each high occurrence pays $E^{-100}e^{-c'd}$. The claimed rate
-follows with slack. A prefix count locates each nested record in
-the bit streams. This construction has only a fixed number of list
-types beyond those in Lemma~\ref{lem:tail}.
-\end{proof}
-
-\subsection{An exact test and an approximate phase}
-\begin{proof}[Proof of Proposition~\ref{pr:phase}]
-Dropping degrees above $M_0$ costs $O(e^{-4\eta M_0})$ in norm.
-The positive-degree terms of the projector, together with the
-single product projection $P_0$, give a block at constant scale.
-Indeed Lemma~\ref{lem:mesh} of Appendix~\ref{app:sparse} permits
-scale $e^{\eta d}$ for one selected word, paid out of the bound
-in Lemma~\ref{lem:sel}. The program budget $M_0=O(Y(1+\log x))$
-satisfies its size assumptions. Include identity and the multiplier
-$z-1$, undo the frames and select the initial blank of $\mathcal B$.
-This is a block of the required phase to the indicated accuracy.
-
-For completeness increase the scale to $1/\sin(\pi/(4j+2))$ for
-a fixed sufficiently large $j$ by a one-site rotation. On each
-singular plane, alternating reflections about the selected input
-and output subspaces with $2j+1$ uses of the block or its inverse
-multiplies the initial angle by $2j+1$. The angles before this step
-are within $O(e^{-c M_0})$ of $\pi/(4j+2)$ since the desired
-unscaled matrix is unitary. The final amplitudes on the complement
-and the difference of the polar factors are $O(e^{-c M_0})$.
-This proves the first assertion with the work returned on clean
-input. The reflections use a tree on the mesh.
-
-For the short test take $H'=\one$ and $\alpha=1$. Each $A_i$
-has a scale-one block. Indeed use a block of $r_i/\sigma$,
-select the complement of a blank return and reverse the block.
-Implement the product with protected failure bits, sharing work
-inside fixed small boxes. Let $U$ denote this block unitary of
-$A_*$, $J$ the embedding with work blank and $D_f$ the projection
-onto failure. With $F=D_f UJ$ we have
-$\one-S_0=F^\dagger F$, since now $S_0=A_*^\dagger A_*$.
-The exact projection also satisfies
-\begin{equation}\label{eq:fail}
-               \widehat\Pi=S_0-(\one-S_0) f(D)(\one-S_0).
-\end{equation}
-For a small eigenvalue $t$ the second term subtracts exactly $t$.
-At eigenvalue one it vanishes.
-
-Let $G$ be the truncated series for $f(D)$, made as a block at
-scale one by the same selection estimate. A scale-one block for
-the right side of~\eqref{eq:fail} with $G$ in place of $f(D)$
-is
-\[
-  J^\dagger U^\dagger
-    \left[(\one-D_f)-D_f UJ G J^\dagger U^\dagger D_f\right] UJ .
-\]
-Compute the failure predicate and implement the two alternatives
-as a direct sum, using the indicated blank tests for $J^\dagger$
-and the output predicate to erase the choice bit on success.
-There is no sum-of-scales cost for orthogonal alternatives.
-The two outer factors $\one-S_0$ annihilate the target on both
-sides for every truncation. Conjugate by the frames and compress
-on $\mathcal B$ blank. This proves exact acceptance and the
-complementary norm estimate. The local row products and all
-frame passes use the space and time from
-Appendices~\ref{app:basis} and~\ref{app:sparse}.
-\end{proof}
+For a bounded Hermitian block of scale $a$, real-time
+evolution through duration $t$ uses polynomial cost
+in $a,|t|$ and the accuracy logarithm. Split the
+duration into $O(1+a|t|)$ pieces, each of scaled
+length at most $1/4$. A Taylor sum then has block
+scale at most $e^{1/4}$ and exponential tail in
+the truncation order. Use the proposition on
+each piece and add the errors on clean input.
+The work for a polynomial degree and the return
+counter use logarithmic index space in addition
+to the work of the original block.

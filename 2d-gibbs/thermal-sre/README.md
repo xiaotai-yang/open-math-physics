@@ -10,7 +10,7 @@
 
 The [punctured-grid argument](punctures/) studies three layers of arbitrary block unitaries. [Elementary depth](elementary-depth/) and [logarithmic depth](logarithmic-depth/) address the cost of realizing circuits on the original spins. The [temperature study](temperature/) separates the fixed-temperature and uniform estimates.
 
-The [December 21 draft](nearest-neighbor/) proposes a conditional bound of $O(\log L/\log\log L)$ at fixed temperature and fixed global error. It requires a finite thermal decomposition and a weighted expansion of local changes. The [earlier lower-bound draft](logarithmic-depth/output/pdf/lower.pdf) treats a worst-case family. Both arguments await independent review.
+The [December 21 circuit paper](nearest-neighbor/output/pdf/nearest-neighbor-gibbs.pdf) and [thermal companion](nearest-neighbor/output/pdf/starting-decomposition.pdf) propose an **unconditional** $O(\log L/\log\log L)$ nearest-neighbor depth bound at fixed positive temperature and fixed error. The [proof guide](nearest-neighbor/) traces both former assumptions to their derivations. The [earlier lower-bound draft](logarithmic-depth/output/pdf/lower.pdf) treats a worst-case family. These arguments await independent review.
 
 ## Claim of the original draft
 
@@ -27,7 +27,7 @@ Fix the site dimension, interaction range, local strength bound and positive fin
 
 ## Quantitative limit of this argument
 
-For an even number $k$ of tiles per side, $8\le k\le L^{1/4}$, the proof bounds the diameter by $O(L/k)$ and the global error by $O(L^{-5}+k^2 L^{-c_0})$. Taking $k$ of order $L^\delta$ for $0<\delta<\min(1/4,c_0/4)$ gives the claim. At clearance $w$, the construction trades a success probability at least $\exp(-Cw)$ against local errors at most $C\exp(-cw)$. A polylogarithmic radius would require stronger control across the many junctions. Nearest-neighbor unitary depth also remains open.
+For an even number $k$ of tiles per side, $8\le k\le L^{1/4}$, the proof bounds the diameter by $O(L/k)$ and the global error by $O(L^{-5}+k^2 L^{-c_0})$. Taking $k$ of order $L^\delta$ for $0<\delta<\min(1/4,c_0/4)$ gives the claim. At clearance $w$, the construction trades a success probability at least $\exp(-Cw)$ against local errors at most $C\exp(-cw)$. A polylogarithmic radius would require stronger control across the many junctions. The [later nearest-neighbor construction](nearest-neighbor/) addresses elementary gates separately.
 
 ## Work toward smaller radii
 

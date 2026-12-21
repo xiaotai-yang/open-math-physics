@@ -1,0 +1,256 @@
+\draftsec{Matching marginals with separate fields}{sec:variational}
+
+The next step is variational. Measurements are used
+on one Gibbs vector, with all errors averaged over
+their outcomes. Overlaps of regions will be matched
+on the physical system. The distinction is needed
+because separate marginal constraints alone need
+not match their joint density.
+
+\subsection{A comparison with an extra strip}
+
+Use a full partition $U,J,V$ and write $A=UJ$,
+$C=JV$. In this section $V$ denotes a register.
+Write $K=K_A+K_C$ and put
+$\mathcal F_K(X)=S(X)-\tr KX$ on the indicated
+register. Assume the compatible estimate
+\begin{equation}\label{eq:compatible}
+ \pre(K)\ge \mathcal F_{K_A}(X)+\mathcal F_{K_C}(Y)
+                                -S(X_J)-\eta,\quad X_J=Y_J .
+\end{equation}
+This follows in our two uses from
+Lemma~\ref{lem:resolved} or Corollary~\ref{cor:widepressure}.
+Let $T\subset V$, $M=JT$, and allow a part $T_b$ of
+$T$ to be inaccessible in the constraints. Put
+$T_g=T\setminus T_b$. Choose $D_0\subset M$
+containing $T_b$ and write $F_0=M\setminus D_0$.
+The exceptional set $D_0$ will be small.
+Assume a density $\tau$ on $C$ with
+\begin{align*}
+ \op{\log\tau+K_C+\pre(K_C)\one}&\le\gamma,\qquad
+                 \op{\log\tau_M}\le G_0,\\
+ \op{\log\tau_M-\Ecal_{D_0}\log\tau_M}&\le a_0,
+       \qquad\sup_X\td(({\cal R}X)_J,X_J)\le\kappa ,
+\end{align*}
+using the recovery~\eqref{eq:petz}.
+The last assertion tests all densities on $M$,
+so it can be used on a variational optimizer.
+For $K_A=H_U+W_A$, $K_C=H_V+W_C$ where
+$H_U,H_V$ miss $J$, put
+$g_0=1+\log\dim J+\op{W_A}+\op{W_C}$.
+
+\begin{lemma}\label{lem:complete}
+Let $\sigma$ be a density on $UJV$.
+Suppose a trial $X$ on $A$ and a density
+$D$ on $J T_g$ have $X_J=D_J$ with
+\[
+             \td(D,\sigma_{J T_g})\le d,\qquad
+             \td(D_{F_0},\sigma_{F_0})\le e\le d .
+\]
+Then
+\begin{align}
+ \pre(K)&\ge\mathcal F_{K_A}(X)
+       +\mathcal F_{K_C}(\sigma_C)-S(\sigma_J)
+       -\eta-2\gamma-C_1(g_0\kappa+\sqrt\kappa)\nonumber\\
+ &\hspace{3mm}
+    -C_1\big[(1+\log\dim D_0+a_0)d^{1/4}
+                        +(1+\log\dim M+G_0)\sqrt e\big].
+                                                   \label{eq:completion}
+\end{align}
+Here $\dim D_0$ denotes the dimension of the
+register named $D_0$.
+\end{lemma}
+\begin{proof}
+By purification and Uhlmann's theorem extend $D$ to
+$D'$ on $M$ within $\sqrt{2d}$ in trace distance
+of $\sigma_M$. Its $F_0$ marginal still has error
+at most $e$. Put $Y={\cal R}D'$.
+By relative entropy monotonicity for this channel
+and, in the other direction, for the partial trace,
+\begin{align*}
+   \mathcal F_{K_C}(Y)
+         &\ge\pre(K_C)-D_{\rm rel}(D'\Vert\tau_M)-\gamma,\\
+   \mathcal F_{K_C}(\sigma_C)
+         &\le\pre(K_C)-D_{\rm rel}(\sigma_M\Vert\tau_M)+\gamma.
+\end{align*}
+Split the entropy on $M$ into that of $F_0$
+and the conditional entropy of $D_0$.
+Their combined difference is at most
+$C(1+\log\dim D_0)d^{1/4}
+    +C(1+\log\dim M)\sqrt e$.
+For the log pairing subtract the normalized
+trace on $D_0$ and then test this trace on
+$F_0$. The loss is at most
+$2a_0\sqrt{2d}+2G_0 e$.
+The same entropy split on $J$ controls the
+difference between $S(X_J)$ and $S(\sigma_J)$.
+
+It remains to make the trial pair consistent.
+For $r=\td(Y_J,X_J)\le\kappa$ put
+\[
+       N=X_J+(Y_J-X_J)_+=Y_J+(X_J-Y_J)_+ .
+\]
+Add $N-X_J$ tensored with the Gibbs density
+of $H_U$ to $X$, and $N-Y_J$ tensored with
+that of $H_V$ to $Y$. Divide by $1+r$.
+For the first side the original free entropy
+is at most $\pre(H_U)+\log\dim J+\op{W_A}$
+by subadditivity. The normalized added piece
+when $r>0$ has value at least
+$\pre(H_U)-\op{W_A}$. Use concavity, and likewise
+for the other side. The increase in the overlap
+entropy is at most $r\log\dim J+\HH(r/(1+r))$.
+This proves a loss $C(g_0 r+\sqrt r)$ in applying
+\eqref{eq:compatible}. The matching argument also
+applies directly with $Y=\sigma_C$ whenever
+the error on $J$ already pays for all these factors.
+\end{proof}
+
+\subsection{A variational transfer}
+
+Let $K^\pm=K_A^\pm+K_C$ with the common part $K_C$.
+Take $\sigma=\sigma_{K^-}$. Partition $J$ into $J_i$
+and let $B_i\subseteq A$ be disjoint and contain
+$J_i$. Extend $A$ by the registers $F_i$,
+$\mathcal B=\bigotimes_i F_i$, including the
+parts $T_{g,i}$ of $T_g$ on their respective sides.
+Assume for every separate Hermitian field
+$P_i$ on $B_iF_i$ with norm at most $H$ that
+\begin{equation}\label{eq:separate}
+ \pre(K_A^+-\textstyle\sum_i P_i)
+          \ge\pre(K_A^--\textstyle\sum_i P_i)-\eta_0
+\end{equation}
+on $A\mathcal B$, with identities understood.
+
+Let $\omega$ be a state on $A\mathcal B$ with two
+classical records $y,h=(h_i)_i$, and
+$\omega_{A T_g}=\sigma_{A T_g}$ after averaging.
+Let $R_i=J_i T_{g,i}$ and $R_i^f=R_i\cap F_0$.
+For each record purify $\omega^{yh}_{B_iF_i}$
+using any register $N_i$. Set $d$ and $e$
+to the sums over $i$ of the mean trace defects
+of $R_i:N_i$ and $R_i^f:N_i$, respectively,
+capped at one. They do not depend on the chosen
+purifications. Define
+\begin{equation}\label{eq:info}
+ {\cal I}= I(U:y\mid J)_\omega+
+    \sum_i I\big((A\setminus B_i)\mathcal B_{-i}
+                           h_{-i}:F_i h_i\mid B_i y\big)_\omega .
+\end{equation}
+The subscript $-i$ excludes the indicated register.
+
+\begin{proposition}\label{pr:variational}
+Suppose~\eqref{eq:compatible} holds for the plus
+operator. With unrestricted fields in~\eqref{eq:separate}
+the following comparison holds.
+\begin{align}
+ \pre(K^+)&\ge\pre(K^-)-\eta_0-{\cal I}-\eta
+                  -2\gamma-C_2(g_0\kappa+\sqrt\kappa)\nonumber\\
+   &\qquad -C_2\big[(1+\log\dim D_0+a_0)d^{1/4}
+                        +(1+\log\dim M+G_0)\sqrt e\big].
+                                                \label{eq:transfer}
+\end{align}
+For polynomial volumes and operator norms in
+$m$ it suffices to use $H$ a sufficiently high
+fixed power of $m$, for an additional loss of
+any required fixed inverse power. When $d$ is
+already negligible and $g_0$ polynomial one
+can use just the matching argument of
+Lemma~\ref{lem:complete} and dispense with
+$\tau$ and $T$.
+\end{proposition}
+\begin{proof}
+For each $y,h$ maximize $\mathcal F_{K_A^+}$
+on $A\mathcal B$ with all the $\omega^{yh}_{B_iF_i}$
+specified. Let $\xi^{yh}$ maximize this and
+retain the original record probabilities.
+At a given tuple of marginals, the optimal
+free entropy is concave and upper semicontinuous
+on the attainable set, by compactness.
+Its supporting affine envelope is the infimum
+of the pressure with separate fields minus
+their pairing with these marginals. This follows
+by separation of the hypograph and the Gibbs
+variational principle, also at singular marginals.
+Apply~\eqref{eq:separate} and use the minus trial
+$\omega^{yh}$. The result is
+\[
+ S(A\mathcal B\mid yh)_\xi-\tr K_A^+\xi_A
+ \ \ge\ S(A\mathcal B\mid yh)_\omega
+                         -\tr K_A^-\sigma_A-\eta_0.
+\]
+
+Every extension of the fixed marginal on $B_iF_i$
+is obtained by a channel on $N_i$. Thus, for
+either trial, the joint reduction on the $R_i$
+is within the sum of the trace defects of the
+product of their individual marginals in trace
+norm. Detach one register at a time, applying
+the channel and tracing unused sites. Both trials
+have the same product comparison at each outcome.
+Hence the mean trace distance between the two
+joint reductions is at most $d$, and for the
+far parts it is at most $e$. This also holds
+after forgetting $h$ or both records. In
+particular $X=\xi_A$, $D=\xi_{J T_g}$ meet
+the requirements of Lemma~\ref{lem:complete}.
+
+To remove the extra registers and $h$ use
+\[
+ \begin{split}
+ S(\mathcal B\mid A y h)_\xi
+      &\le\sum_i S(F_i\mid B_i y h)_\omega,\\
+ I(A:h\mid y)_\xi
+      &\ge\sum_i I(B_i:h_i\mid y h_{<i})_\omega .
+ \end{split}
+\]
+Subtract the corresponding exact chain rules
+in $\omega$. The two losses at $i$ are
+\begin{align*}
+   I(F_i:(A\setminus B_i)\mathcal B_{<i}\mid B_i y h),\qquad
+   I(h_i:A\setminus B_i\mid B_i y h_{<i}).
+\end{align*}
+Their sum is bounded by the $i$th summand in
+\eqref{eq:info}. First bring $h_{<i}$ into the
+conditioner, then expose $h_i$, then bring
+$h_{>i}$ into the conditioner and discard the
+other unneeded registers by data processing.
+To forget $y$ use $I(A:y)_\xi\ge I(J:y)_\xi$.
+The latter differs from $I(J:y)_\omega$ by
+at most $C(1+\log\dim D_0)\sqrt d+
+C(1+\log\dim M)\sqrt e$ by splitting the
+entropy and the conditional entropy on $J$
+as before. The remaining cost for $\omega$
+is $I(U:y\mid J)$. This compares
+$\mathcal F_{K_A^+}(X)$ to
+$\mathcal F_{K_A^-}(\sigma_A)$ with the
+stated errors. Apply Lemma~\ref{lem:complete}
+and $S(\sigma_A)+S(\sigma_C)-S(\sigma_J)\ge
+S(\sigma)$.
+
+For fields with cap $H$, maximize instead the
+free entropy less $H$ times the sum of trace
+norms of marginal discrepancies. Finite-dimensional
+minimax gives precisely the field infimum with
+this cap. The penalized value still dominates
+the minus trial less $\eta_0$. Consequently
+the sum of the discrepancies at the optimizer
+is bounded, outcome by outcome, by
+\[
+    \theta=(\log\dim(A\mathcal B)+
+             \op{K_A^+}+\op{K_A^-}+\eta_0)/H .
+\]
+For each marginal use Uhlmann's theorem to
+compare extensions at trace error $O(\sqrt\theta)$,
+including the change of the detached factor.
+For the entropy comparisons use continuity on
+$F_i$ and $B_i$, respectively, never on the
+alphabets of the outcomes. These changes add
+at most $C n(1+\log\dim(A\mathcal B))\sqrt\theta$
+before the entropy split and increase $d,e$
+by at most $C n\sqrt\theta$, for $n$ fields.
+Taking $H$ large as stated proves the bounded
+version. For a negligible full error $d$ take
+$Y=\sigma_C$ and use the final paragraph of
+Lemma~\ref{lem:complete} with overlap error $d$.
+\end{proof}

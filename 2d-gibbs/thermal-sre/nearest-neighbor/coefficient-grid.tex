@@ -1,0 +1,352 @@
+\draftsec{Exact local transfer and rounded interactions}{app:grid}
+
+We give a further reduction of the circuit inputs.
+The desired accuracy in the state can be much finer
+than the grid used for the interaction coefficients.
+The transfer from the grid is exact at the level of
+densities. The main point is to avoid an accuracy
+loss equal to the condition number of a full cell
+Gibbs root.
+
+For a dimensionless Hamiltonian $K$ write
+\[
+        \Omega(K)=G_K S_K^2 G_K^\dagger,\qquad
+        G_K=(V_K^{[0]})^\dagger,\qquad
+        S_K=\bigotimes_{\text{cells }C}e^{-K_C/2},
+\]
+using~\eqref{eq:baseordinary}. Use the same cells,
+anchors and schedule for all changes of the couplings,
+with zero terms in inactive slots. The ordinary
+incident upper bound includes both endpoints.
+The block claims below concern finite circuits
+for approximating the stated matrices, with exact
+identities for the matrices themselves.
+
+\subsection{A pair of restrictions}
+
+\begin{lemma}\label{lem:pairlocalize}
+Let $S_0,S_1$ be invertible positive tensor products
+over a common partition into cells. Suppose
+$X=S_1 W S_0^{-1}$ with $W$ unitary. Let $\mathcal E$
+be normalized trace and reinsertion on some cells.
+Define
+\[
+        Y=\mathcal E(X),\qquad Y'=\mathcal E(X^{-1}).
+\]
+Whenever $\|Y'Y-\one\|<1$ the matrix
+$Z=Y(Y'Y)^{-1/2}$, with the series at identity,
+satisfies
+\begin{equation}\label{eq:pairlocalized}
+                          Z S_0^2 Z^\dagger=S_1^2 .
+\end{equation}
+Here the factors of $S_0,S_1$ on the traced cells
+must coincide. If $\bar X$ is an invertible on the
+retained cells and $\bar X,\bar X^{-1}$ have
+scales at most $a\ge1$, while $X-\bar X$ and
+$X^{-1}-\bar X^{-1}$ have scales at most $\delta$
+with $a\delta<1/20$, then $Z-\bar X$ and
+$Z^{-1}-\bar X^{-1}$ have scales $O(a^2\delta)$.
+\end{lemma}
+\begin{proof}
+By the product condition and cyclicity on the
+traced cells,
+\[
+   S_1^{-1}Y S_0=\mathcal E(W)=W_c,\qquad
+   S_0^{-1}Y' S_1=\mathcal E(W^\dagger)=W_c^\dagger .
+\]
+Thus $Y'Y$ is similar via $S_0$ to $W_c^\dagger W_c$,
+which is invertible. The series gives
+$S_1^{-1}Z S_0=W_c(W_c^\dagger W_c)^{-1/2}$,
+a unitary. This proves~\eqref{eq:pairlocalized}.
+The scale estimate follows by writing $Y,Y'$ as
+$\bar X,\bar X^{-1}$ plus the two partial expectations
+of the differences. The change $Y'Y-\one$ has
+scale at most $2a\delta+\delta^2$ after deleting
+the constant product. Use the inverse square root
+series and, for the other direction,
+$Z^{-1}=(Y'Y)^{-1/2}Y'$. The partial expectations
+use normalized maximally entangled pairs.
+The power series require only polynomially
+many calls in the accuracy logarithm and
+$\log(a/\delta)$ for these bounds. The formulas
+do not select an inverse cell root as a circuit
+operation.
+\end{proof}
+
+\subsection{One change in the ordinary amplitude}
+
+\begin{proposition}\label{pr:gridtransfer}
+Let $K_0,K_1$ differ only by terms with anchors in
+a square of side $s$ and let $g\le1$ be the sum
+of their change norms. On a sufficiently large
+torus there exists an invertible $C$ of radius
+$O(s)$ around the square with
+\begin{equation}\label{eq:gridtransfer}
+   \Omega(K_1)=C\Omega(K_0)C^\dagger,\qquad
+            \op{C-\one}+\op{C^{-1}-\one}
+                          \le C_1(g+e^{-c s\log s}).
+\end{equation}
+Both changes have blocks at this last scale,
+up to constant factors, at any required fixed
+power accuracy $e^{-m^v}$ with $\poly(m)$
+operations and temporary spins. The constants
+are uniform over the locations and over all
+changes within the incident bound, with
+$\log s\ge C_2\Delta$ sufficiently large.
+\end{proposition}
+\begin{proof}
+Take a finite patch of a fixed number of whole
+ordinary cells about the changed square. Use
+the same schedule restricted to this patch,
+omitting exterior terms. We will choose its
+margins to contain all the fixed cones below.
+Until the return to the full lattice, work
+on this patch and write $G_i,S_i$ for its
+two factors.
+
+For $i=0,1$ let $V_{i,\rm ex}$ denote the
+exact right evolution restoring all the
+seams within the patch, and put
+$F_i=V_{i,\rm ex}^{-1}V_i^{[0]}$ there.
+Then
+\[
+        G_i S_i^2 G_i^\dagger=F_i^\dagger e^{-K_i}F_i .
+\]
+The exact evolution for the direct change from
+$K_0$ to $K_1$ gives a right propagator $T$ with
+$T^\dagger e^{-K_0}T=e^{-K_1}$.
+Consequently
+\[
+        C_p=F_1^\dagger T^\dagger F_0^{-\dagger},
+        \qquad X=G_1^{-1} C_p G_0
+\]
+satisfy $X S_0^2 X^\dagger=S_1^2$ exactly.
+In particular $S_1^{-1}X S_0$ is unitary.
+
+For the direct change restrict the real-time
+generator about the changed anchors to radius
+$s/100$ and let $\bar C$ be the resulting
+adjoint propagator. Its two changes have
+block scale $O(g)$. Indeed the integrated
+generator scale is at most $C g$ by
+\eqref{eq:kernelnew}. The ordered series without
+the constant contributes at most $e^{C g}-1$
+in either direction. Finite quadrature and
+the real-time approximations are those of
+Lemmas~\ref{lem:initialamplitude} and
+\ref{lem:realtilt}. The signed slope is permitted
+since only term norms enter. For $g=0$ one
+may take identity throughout.
+
+The two differences between $C_p^{\pm1}$ and
+$\bar C^{\pm1}$ have scale $e^{-c s\log s}$.
+We give the estimate because a direct comparison
+of $S_0,S_1$ as blocks could cost $e^{C b s^2}$.
+Every exact versus restricted generator difference
+on the seams has the forced-path factor of
+\eqref{eq:forcedblock}, at distance a fixed
+multiple of $s$. This remains true with the
+common deletions at the patch boundary.
+The sum of the restored strengths on the
+patch is at most $C b s$ and the corresponding
+sum in the direct comparison is $g$.
+For a product difference insert just one
+generator difference in the Duhamel formula.
+The exact and restricted partial products
+and their inverses have scales at most
+$e^{C(1+b s)}$ by the ordered expansion at
+the sum of generator scales. The quadratures
+of Appendix~\ref{app:internal} apply separately
+at affine portions of the path. The kernel
+tail past a sufficiently large multiple of
+$(1+v)\log m$ pays the needed polynomial
+accuracy logarithm. Since $\log m\le s^{1/20}$
+in the meshes used here, the path factorial
+still gives $e^{-c' s\log s}$. These estimates
+give small blocks for the changes of $F_i$
+and of $F_i^{-1}$, and for the direct comparison
+differences. Taking $\log s\ge C_2\Delta$
+with $C_2$ sufficiently large absorbs the
+remaining $e^{C(1+b s)}$ scales. This proves
+the assertion about $C_p$.
+
+Put $\bar X=G_1^{-1}\bar C G_0$.
+It acts only on a fixed neighborhood of the
+changed square by cancellation. In fact only
+the restricted seam gates whose data meet a
+changed term can differ, and the total layer
+diameter on either side is $O(s)$. Unchanged
+gates outside the corresponding cones cancel
+exactly. Take a union of whole cells containing
+this neighborhood and every changed internal
+cell. Use $\mathcal E$ tracing out its complement
+in the patch. The two differences of $X^{\pm1}$
+from $\bar X^{\pm1}$ have scales $e^{-c' s\log s}$
+by the preceding estimates. The two scales of
+$\bar X^{\pm1}$ are at most $e^{C(1+b s)}$.
+Apply Lemma~\ref{lem:pairlocalize} and set
+\[
+                 C=G_1 Z G_0^{-1}
+                   =\bar C+G_1(Z-\bar X)G_0^{-1}.
+\]
+The change away from $\bar C$ and the inverse
+difference still have scales $e^{-c''s\log s}$
+after the fixed losses. The chosen $Z$ on
+the retained cells is an exact comparison
+of their isolated Gibbs products. It extends
+by identity to the whole torus because the
+other cell roots agree. In the last display
+only the forward cones of the retained cells
+and the changed seams survive. Choose the
+initial patch large enough to contain these
+cones and their ordinary data neighborhoods.
+The same expression then gives the same
+local matrix on the full torus, and the
+identity~\eqref{eq:gridtransfer} holds there.
+All patch sizes are fixed before raising $C_2$.
+The block products and series use at most
+polynomially many operations in $m$ at the
+stated logarithmic precisions. This proves
+the proposition.
+\end{proof}
+
+\subsection{The circuit criteria on discrete coefficients}
+
+Use a fixed Hermitian coordinate basis on each
+allowed support and remove scalar terms. The
+basis sizes and the number of supports per
+site are bounded by constants. A coefficient
+net refers to rounding these real coordinates.
+Terms that have been deleted can remain exactly
+zero. Round the incident upper bound upwards
+with fixed slack for the representation and
+all intermediate Hamiltonians, and use its
+mesh also on the net.
+
+\begin{theorem}[Two discrete sufficient tests]\label{th:grid}
+For the single-exponential estimate with the full
+precision range, the following suffice.
+\begin{enumerate}
+\item At each starting scale the normalized
+block hypothesis of Theorem~\ref{th:nolabel}
+holds for a grid of spacing $m^{-a}$ up to
+constant factors, with $a$ a sufficiently
+large fixed power. Take the small condition
+constant in~\eqref{eq:distortion} sufficiently
+small for a fixed additional number of layers.
+The radius powers are to be fixed before the
+grid power.
+\item At the remaining smaller sizes use
+Definition~\ref{def:energy} for the systems
+with the omitted sites of
+Corollary~\ref{cor:energyfinite}, just on a
+grid of spacing $c/L^2$ up to constant factors.
+Either pure-vector alternative of
+Proposition~\ref{pr:puretests} also suffices.
+Appendix~\ref{app:logchain} gives a further option
+using conditional logarithms.
+\end{enumerate}
+Then for some $C,k,p$ independent of the
+Hamiltonian and the requested accuracy,
+\[
+          D_\eps(\rho)\le
+             \exp(C\Delta^k)+C E/\log(2+E)
+                     \qquad(E\le L^2/d_L^p).
+\]
+Every interaction coefficient needed in the
+two tests can use $\poly(\Delta)$ bits at
+the corresponding incident bound. There is
+no restriction on the precision of the input
+Hamiltonian in the conclusion.
+\end{theorem}
+\begin{proof}
+For the first item take a common torus mesh
+of squares of side at most $s$ and at least
+$s/2$ up to rounding. In each square the
+total norm of the changes from its grid
+values is $O(s^2 m^{-a})$. Turn on these
+changes one square at a time, grouped by
+a bounded coloring so the supports of
+Proposition~\ref{pr:gridtransfer} are
+disjoint in each color. Work with the
+current Hamiltonian at every step.
+The exact identities telescope in the
+specified order even though the transfers
+of different colors need not commute.
+
+Enlarge $R_0$ by a fixed factor to contain
+the new supports, and retest the initial
+log condition on the larger squares by a
+bounded covering. The sum of the additional
+log conditions there is at most
+\[
+     C(1+R_0/s)^2\big(s^2m^{-a}+e^{-c s\log s}\big).
+\]
+Here $\log\kappa(C)$ is bounded by a constant
+times the two deviations in~\eqref{eq:gridtransfer}.
+The display is arbitrarily small for large
+enough $a$ and large starting scales. The
+normalizations of the new gates are bounded
+above and below by constants. Their normalized
+blocks meet the required accuracy at polynomial
+cost. This proves the hypothesis of
+Theorem~\ref{th:nolabel} on the entire uniform
+family. All grids may be dyadic. If an
+additional incident margin is needed, round
+the upper bound first and use a fixed larger
+bound for the net. The layer, radius and
+accuracy choices then work with the same
+constants for each application including
+the auxiliary fields.
+
+Theorem~\ref{th:nolabel} fixes the cutoff
+$A_b=\exp(C_0\Delta^{k_0'})$. For the
+remaining tori the second grid costs at
+most $O(1)$ in total change norm. On the
+complement of the omitted sites first use
+Theorem~\ref{th:energy} for the rounded
+Hamiltonian. Fill the omitted sites by
+independent uniform basis letters after
+the work is returned. Restore the rounding
+and every missing coupling in one use of
+Lemmas~\ref{lem:realtilt} and~\ref{lem:commoninput}
+as in Corollary~\ref{cor:spins}. Its total
+change cost is at most $C+bw$. The same
+choice of $w$ and increase of $N$ as there
+suffice. Very small tori again use direct
+synthesis. The logarithms of both input
+grid denominators are bounded by
+$O(1+\log m)$ or $O(1+\log L)$ in the
+respective uses. In the first test $\log m$
+is polynomial in its incident parameter,
+and in the second $\log L\le C_0\Delta^{k_0'}$.
+For the first test one need only increase
+the true incident parameter by a fixed factor.
+Indeed use the original two-ring pitch
+$m_0$ before any auxiliary enlargement.
+At $h\ge m_0^{a_0}$ the large-budget proof of
+Appendix~\ref{app:optimal} already gives the
+desired growing term, with a fixed adjustment
+of its threshold to absorb the pitch change in
+Appendix~\ref{app:pure}. In the rest of the
+range $\log h=O(\log m_0)=O(\Delta^3)$.
+Consequently the choice
+$D=\max(C(1+b),C'(1+\log h)^{1/3})$
+in Appendix~\ref{app:fields} costs only a fixed
+multiple of $\Delta$. One can round that upper
+bound to the next integer. In particular the
+coefficient bit bound is uniform even in the
+accuracy parameter. This proves the result.
+\end{proof}
+
+\status{Distinction between the two precisions.}
+The grid bounds concern the interactions.
+The normalized circuit blocks in the first
+test are still requested at one fixed power
+accuracy $e^{-m^v}$.
+Applying the two restriction operations to
+$X$ alone and then completing an arbitrary
+near-isometry would not give the small
+physical correction. The simultaneous use
+of $X^{-1}$ is what makes the inverse square
+root accessible after localization.

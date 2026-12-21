@@ -1,0 +1,257 @@
+\draftsec{Returning spins on a finite torus}{app:return}
+
+For the small-lattice clause of Theorem~\ref{th:tempstep},
+a supply of clean spins outside the lattice would change the
+question. We describe a way to use a small amount of internal
+space. It applies to general noncommuting interactions. The
+earlier tree construction~\cite{Tree} uses an addition theorem
+and a final restoration of omitted spins. We give a variant
+with linear dependence on the cost of one common input, and
+a direct interpolation for the oriented propagator
+of Appendix~\ref{app:ordinary}.
+
+\subsection{A common input with several continuations}
+
+\begin{lemma}\label{lem:commoninput}
+Let $a$ be a unit vector prepared with $S$ elementary gates
+on $n$ spins. Let $V_1,\ldots,V_t$ be unitary circuits of
+size at most $s$ on the same spins. Given
+\[
+       v=\sum_{j=1}^t c_j V_j a,\qquad
+                     \op v=1,\qquad \sum_j |c_j|\le B ,
+\]
+the ray of $v$ can be prepared to error $e^{-N}$ on the
+original spins with at most
+$(1+S)\poly(n,t,1+s,B,N)$ elementary gates.
+All coefficients and angles may be chosen nonuniformly.
+\end{lemma}
+\begin{proof}
+Put $P=|a\rangle\langle a|$ and $Q=\one-P$.
+For each $v_j=V_j a$ we construct an auxiliary vector
+$w_j$ which has overlap at least $1/4$ with $a$
+and for which $Qv_j=\lambda_j Qw_j$ with
+$|\lambda_j|\le2$. Its phase will cost
+$(1+S)\poly(n,1+s)$ gates. If the original overlap
+is at least $1/4$, take $w_j=v_j$.
+
+Otherwise follow the gate path from $a$ to $v_j$,
+splitting each gate into a constant number of equal
+roots so consecutive states differ by at most $1/20$.
+Use $u_0,\ldots,u_l$ for this path. Let $i$ be the
+last index with $|\langle a,u_i\rangle|\ge1/2$.
+Its overlap is between $1/2$ and $11/20$.
+From this index on put $y_k=Q u_k/\op{Qu_k}$.
+The denominators exceed $4/5$, and consecutive
+$y_k$ have overlap larger than $1/2$.
+Phases of the $u_k$ use their known preparations and
+the product-word phase of Appendix~\ref{app:work}.
+To phase $y_k$ use~\eqref{eq:rotate} with $V=\one$,
+input $u_k$ and selection $Q$. Conjugating the
+phase of $u_k$ by the resulting rotation gives
+the phase of $y_k$. The inverse of a phase of
+$P$ is a phase of $Q$ up to a scalar.
+
+Use~\eqref{eq:rotate} with consecutive lines $y_k,y_{k+1}$
+to send $y_i$ to the line of $y_l$. Each step is a
+product of phases of those two lines, so it fixes $a$.
+Apply this product to $u_i$ to give $w_j$.
+Its overlap with $a$ is unchanged and its perpendicular
+part has norm at least $4/5$ on the required line.
+This proves the claimed cost since each $y_k$ phase
+uses a fixed number of phases of $a,u_k$, independently
+of the other $y$ phases. None of the previous paths
+has to be run to implement a single such phase.
+
+Choose the phase of $v$ so $\langle a,v\rangle=\cos\theta$
+with $0\le\theta\le\pi/2$. The skew-adjoint matrix
+\[
+ D=\frac{\theta}{\sin\theta}\big(|Qv\rangle\langle a|
+                         -|a\rangle\langle Qv|\big)
+\]
+takes $a$ to $v$ under its exponential, with value one
+for the quotient at zero. Write $P_j$ for the line
+of $w_j$ and $Z=\one-2P$. Then
+$(P_j-ZP_j Z)/2=Q P_j P+P P_j Q$ and
+$Q P_j P=\langle w_j,a\rangle |Q w_j\rangle\langle a|$.
+Conjugation by a phase of $a$ adjusts the argument
+of this off-diagonal entry arbitrarily. Hence
+$\ii D$ is a real sum of at most $2t$ conjugated
+line projections with coefficient sum at most
+$C B$. Their exponentials are the phases just
+constructed. Apply the unitary product calculation
+of Lemma~\ref{lem:occupied}. Its number of calls
+is polynomial in $t,B,N$ and independent of $S$.
+This proves the linear dependence on the original
+preparation.
+\end{proof}
+
+\subsection{A real-time representation of a change}
+
+\begin{lemma}\label{lem:realtilt}
+On $n$ spins change a dimensionless Hamiltonian $K_0$
+to $K_0+D$, with bounded-range terms and total incident
+norm bounded by $b$ along the path. Let $g$ be the sum
+of the norms of the terms of $D$. There is a matrix $G$
+with
+\[
+ e^{-(K_0+D)}=G e^{-K_0}G^\dagger,\qquad
+             \op G,\ \op{G^{-1}}\le e^{C g}.
+\]
+At operator error $e^{-N}$ it is a sum of
+$\poly(n,\Delta,N)$ unitary circuits with coefficient
+sum at most $C e^{C g}$ independently of $N$.
+Each circuit has size $\poly(n,\Delta,N)$ and
+uses only the original spins. Here we take
+$g\le C n\Delta$.
+\end{lemma}
+\begin{proof}
+Use $K(w)=K_0+wD$ in~\eqref{eq:kernelnew}.
+The required $G$ is $V_{\rm ex}^\dagger$.
+Its left generator $F^\dagger$ has integrated norm
+at most $C g$. Split it as $A(w)+B(w)$ into the
+skew-adjoint and Hermitian parts. For $z\in\mathbb C$
+let $G_z$ be the terminal propagator of
+$A(w)+\ii z B(w)$. The ordered series is entire,
+$G_{-\ii}=G$, and $G_z$ is unitary for real $z$.
+The Hermitian part of the generator gives
+\[
+                     \op{G_z}\le e^{C g|\Im z|}.
+\]
+Choose $d$ a sufficiently large multiple of $N+1+g$
+and $R=c d/(1+g)\ge1$ with $c$ a sufficiently small
+fixed constant. The Taylor polynomial through order
+$d$ has error at most
+$2e^{4C g R}4^{-d}$ on $|z|\le R$ by the Cauchy
+estimate on the circle of radius $4R$.
+Use a filtered interpolation to avoid a precision
+factor in the coefficient sum. In the variable
+$z=R\cos t$ this polynomial has frequencies
+between $-d$ and $d$. Take $l=4d+1$ equally
+spaced angles $t_j=2\pi j/l$, $z_j=R\cos t_j$.
+Put
+\[
+  F_k(t)=k^{-1}
+        \left(\sum_{a=0}^{k-1}e^{\ii at}\right)
+        \left(\sum_{a=0}^{k-1}e^{-\ii at}\right),
+        \qquad V_d(t)=2F_{2d}(t)-F_d(t).
+\]
+The coefficients of $V_d$ equal one for
+$|a|\le d$ and vanish for $|a|\ge2d$.
+Consequently the polynomial is reproduced
+exactly at $t_*=\pi/2+\ii\,\mathrm{arsinh}(1/R)$
+by the weights $V_d(t_*-t_j)/l$, by discrete
+Fourier orthogonality. This is evaluation
+at $z=-\ii$. By Cauchy--Schwarz on the two
+sums in $F_k$, their squared means on these
+nodes are at most $k e^{2k/R}$ each. Hence
+the absolute weight sum is at most
+$3e^{4d/R}\le C e^{C g}$.
+Use $G_{z_j}$ in place of the sampled Taylor values.
+The error bound including the coefficient sum is
+at most $e^{-N}/2$ after the fixed choices of constants.
+
+We include the real-time cost check. For real $z_j$
+the generator is a sum of real scalar multiples of
+$\ii e^{\ii t K(w)}D_l e^{-\ii t K(w)}$ integrated
+against real measures, by~\eqref{eq:kernelnew} and
+its adjoint. Here $D_l$ is one term of $D$.
+The total variation with term norms included is
+$O((1+R)g)$ and the tail decays doubly exponentially.
+Truncate at a sufficiently large polynomial in
+$n,\Delta,N$. On this interval approximate the
+real-time exponentials by Taylor polynomials for the
+purpose of matching moments, as in
+Lemma~\ref{lem:initialamplitude}. This gives polynomially
+many real nodes with bounded total variation at the
+higher accuracy required by the coefficient sum.
+Uniformity in $w$ follows from $\op{K(w)}\le C n\Delta$
+up to an irrelevant scalar.
+
+For this finite sum use the time-dependent version of
+the symmetric sweeps~\cite{Tree,MDK}. To verify
+the modification to Lemma~\ref{lem:paired},
+subdivide the restoration interval into polynomially
+many intervals and rescale each to $[0,1]$ so the sum
+of the sup norms of the rescaled analytic generators
+is at most one on the disk of radius three about its
+right endpoint. This is possible because
+$\op{e^{\pm\ii t K(w)}}\le e^{|t|g|\Im w|}$
+for complex $w$, by separating its real and imaginary
+parts. For a right generator $A_*(u)$ use the
+palindromic product at $u+d'/2$ on an interval
+$[u,u+d']$, and apply the same proof to adjoints
+for the left equation. Now $L_{-h}=L_h^{-1}$
+still holds, the leading differential operator is
+$\partial_u+A_*(u)$, and the same Cauchy and
+straight-integration estimates hold. Thus all
+orders, step counts and errors in that proof apply.
+An individual exponential at a real sample is a
+local rotation conjugated by the two real-time
+evolutions. Use the constant-generator sweeps on
+the local terms of $K(w)$ for those evolutions,
+splitting the duration for the sum of norms.
+The real times and required accuracy logarithms
+are polynomial, and all the factors are unitaries
+on the data. Sum the approximation errors and
+absorb the interpolation coefficient sum by
+increasing the precision. This proves the lemma.
+\end{proof}
+
+\subsection{Filling omitted sites}
+
+\begin{corollary}\label{cor:spins}
+On a connected finite lattice choose a set of $k$
+sites, and omit every interaction meeting them.
+Suppose the Gibbs density on the remaining sites
+has a trace-distance $\delta$ approximation by
+a mixture with preparations of size $S$ using
+the $k$ sites as returned clean work. Each branch
+is to return them clean, allowing an additional
+vector error $\delta$ in this specification.
+Then the original full Gibbs state has a mixture
+on the original spins only at error
+\[
+                    e^{C b k}\delta+ e^{-N}
+\]
+up to a fixed factor on the first term. The sizes
+are bounded by
+\[
+                  (1+S)e^{C b k}\poly(n,\Delta,N).
+\]
+\end{corollary}
+\begin{proof}
+The missing interaction has $g\le bk$. After a clean
+return fill the $k$ sites with independent uniform
+letters chosen classically. The approximate mixed
+input has error at most $2\delta$ by convexity.
+For any density $\omega$ the trace of
+$G\omega G^\dagger$ is at least $\op{G^{-1}}^{-2}$.
+Thus applying this congruence and normalizing
+amplifies trace errors by at most
+$2\op G^2\op{G^{-1}}^2$. Use the actual input
+vectors and their probabilities, reweighted by
+their output squared norms. In
+Lemma~\ref{lem:realtilt} increase the precision
+by $O(1+bk)$ for vector normalization.
+The resulting sum on any actual input vector
+has coefficient sum at most
+$e^{C b k}\poly(n,\Delta,N)$ after normalization.
+Apply Lemma~\ref{lem:commoninput} and sum the
+errors with the chosen probabilities. All
+controls and routings fit on the original sites.
+\end{proof}
+
+In particular, the small-lattice question in
+Theorem~\ref{th:tempstep} can be tested with
+$k=\poly(\Delta)$ returned work positions, on
+a lattice with the corresponding terms omitted.
+It suffices to obtain enough accuracy for the
+displayed loss. If there are fewer sites than
+this prescribed number, direct synthesis on
+the whole lattice already costs $\exp(\poly(\Delta))$.
+The same observation applies for
+$k=\poly(1+\log n,\Delta)$ when $n\le\exp(\poly(\Delta))$.
+This removes the need to insist on zero clean
+work in the smaller input problem. The cost of
+preparing that input at the required scale remains
+an open question.

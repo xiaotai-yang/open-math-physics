@@ -1,0 +1,523 @@
+\draftsec{The physical mesh and the two weights}{sec:geom}
+
+\subsection{Sizes and placements}
+
+With~\eqref{eq:scales} take, up to cell rounding,
+\begin{equation}\label{eq:sizes}
+        R_d=s^{30}u,\qquad r=R_d/2,\qquad
+                B_0=s^6,\qquad m=B_0 R_d .
+\end{equation}
+First choose fixed target powers in the annulus
+estimate, for example $a=20$ and $d_0=40$.
+The short accuracy exponents are chosen for losses
+which are polynomial in $s$, including the number
+of sectors. The long exponents are chosen for
+polynomial losses in $m$. Increasing the cap on
+the separate fields is needed only after these
+powers are specified. Choose $C_w$ for the second
+sweep and the short clearances, $D_1,D$ for the
+trial estimates, and $B$ sufficiently large for
+the ordinary comparisons and geometry. The
+conditions
+\[
+       \log m=O(\Delta(\log s)^2\Delta+\log s)
+                    =O(\Delta^4),\qquad
+       \log m\ll s^{1/20}
+\]
+hold. In particular $s$ beats every specified
+power of $\Delta$ and $\log m$ involved in the
+clearances. The needed inverse powers for the
+later wide-line estimates can be chosen after
+the disk field cap since these estimates have
+slack beyond every fixed inverse power of $m$.
+
+Use a mesh with sides between $m$ and $2m$
+up to cell rounding, using integer subdivisions
+of both periodic axes and rounding to nearest
+level-zero boundaries. This is possible for
+$L$ above a fixed polynomial threshold. At each
+junction use a square disk of radius $R_d$,
+with an inner ring at $r$. Assign each junction
+the plaquette having it as the same prescribed
+corner. Reserve a square of radius $m/50$
+about that plaquette's center as its pocket.
+All outer disk and pocket borders and the
+ordinary parts of physical cuts use whole
+initial cells. A square cut displaced by
+$O(s)$ at its perimeter still has its required
+inner and outer margins.
+
+For a horizontal edge use longitudinal distance
+$l$ from the incident junction and transverse
+intercept $y$. The two corridor borders are at
+intercepts $\pm r/10$. Near the ring multiply
+the intercept by $l/r$ for $|l-r|\le r/20$,
+interpolate to the undistorted intercept
+at $5r/4$ and then keep it constant.
+At the other end use the corresponding
+longitudinal distance to its junction.
+For a vertical edge exchange the coordinates.
+The maps have uniformly bounded slopes and
+inverse Lipschitz constants. The corridors
+occupy the central portions of four different
+faces of a disk. The parts within a disk and
+their enlarged neighborhoods are disjoint since
+the transverse width there is at most $r/4$
+and the remaining radial position is at least
+$r-o(r)$. Nonadjacent portions of the
+construction have fixed-fraction mesh margins.
+Near an exceptional disk join all four incident
+plaquettes and do not cut its incident corridors.
+
+At the long sides use two nested transfer
+bands of half-widths $s^8u$ and $3s^8u$
+in the intercept coordinate. For the original
+outer disk cuts one can use ordinary bands of
+half-widths $s^3,3s^3$. All these are much
+smaller than $r$. Within the corridor we will
+use a fixed number of additional lines at each
+of $O(\log m)$ test levels. There is room for
+a spacing of order $r/(C'\log m)\gg s^8u$
+at those levels. Mark all prescribed intersections
+on the inner ring first and subdivide the
+remaining intervals at distances between $u$
+and $4u$ with fixed rounding slack. One may
+reserve further marks for any of the intermediate
+lines in Section~\ref{sec:lines}. The total
+number of marks is $O(s^{30})$.
+There are far more than $100\lceil s^4\rceil$
+marks even between edges of the nested transfer
+bands. Use the positions selected in
+Section~\ref{sec:rings} to fix the displaced
+radial lines through those openings. Hold
+their offsets constant for distance $c u$,
+then return them to zero over a further $O(u)$
+distance. This keeps all contributing
+neighborhoods of size $O(s)$ away from
+the earlier failures. Uniform Lipschitz bounds
+remain, and a bounded number of monotone
+pieces followed by cell rounding gives
+length $O(s)$ in an ordinary $O(s)$-square.
+All unused independent sites can be retained
+or filled by a fixed product choice with the
+corresponding scalar normalization.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.90,>=Latex,font=\scriptsize\sffamily]
+\draw[fill=blue!3,draw=link] (-2.5,-2.4) rectangle (2.5,2.4);
+\draw[fill=blue!3,draw=link] (6.9,-2.4) rectangle (11.9,2.4);
+\draw[fill=pale,draw=sea] (1.22,-.53)--(2.1,-.72)--(7.3,-.72)--(8.18,-.53)
+ --(8.18,.53)--(7.3,.72)--(2.1,.72)--(1.22,.53)--cycle;
+\foreach \x in {0,9.4}{
+ \draw[fill=white,draw=ink] (\x-1.24,-1.24) rectangle (\x+1.24,1.24);
+ \foreach \a in {-.88,-.5,0,.5,.88}{
+ \foreach \b in {-1.24,1.24}{
+  \draw[fill=rust!10,draw=rust] (\x+\a,\b) ++(-.065,-.065) rectangle ++(.13,.13);
+  \draw[fill=rust!10,draw=rust] (\x+\b,\a) ++(-.065,-.065) rectangle ++(.13,.13);
+ }}
+ \node[align=center,text=ink] at (\x,0) {Removed\\interior};
+}
+\node[anchor=south,text=ink] at (0,1.62) {Disk};
+\node[anchor=south,text=ink] at (9.4,1.62) {Disk};
+\node[text=sea] at (4.7,0) {Corridor};
+\foreach \a in {-.93,-.79,.79,.93}{
+ \draw[sea,thin,dashed] (1.65,\a)--(7.75,\a);
+}
+\node[align=center,text=ink] at (4.7,1.68) {Exterior plaquette};
+\node[align=center,text=ink] at (4.7,-1.68) {Exterior plaquette};
+\draw[->,rust] (-.4,-1.99)--(-.5,-1.36);
+\node[anchor=east,text=rust] at (-.41,-1.99) {Opening};
+\end{tikzpicture}
+\caption{One edge after opening its two disks, with transverse
+sizes exaggerated. Each end of a long side goes through a
+prescribed opening. Different transfer bands use different
+openings, with many unused intermediate ones.}
+\end{figure}
+
+\subsection{An exact convention for cuts}
+
+Start with the ordinary amplitude $\mathcal L$ of
+Appendix N of~\cite{Main}, including the corrected
+right gates of its orientation lemma. In the
+interior of a replacement disk use instead
+a collection of sectors inside radius $3r/2$
+rounded to whole cells. Strips of added copies
+are placed in their own angular interval as in
+Section~\ref{sec:rings}. Each sector has an
+exact isolated Gibbs root. Include as sector
+boundaries the two actual sides and the edges
+of both transfer bands at every incident edge,
+joined to the ordinary mesh at the outside of
+the sector region. A bounded number of extra
+sector divisions through marked openings can
+separate different faces. Every assigned field
+is contained in a single sector, since all
+dividing lines of the sectors go through
+selected gaps. Every retained failure term
+is entirely off those lines. Additional lines
+used in information tests only need to be cuts
+through the Hamiltonian. They need not be
+boundaries of the initial cells.
+
+Within a fixed multiple of $s$ of an inner
+end, each actual seam has the enlarged
+restriction prescribed in Section~\ref{sec:lines}.
+There are no other cell restorations in those
+angular neighborhoods. The enlarged gates have
+radial height $O(s)$ and reach at most
+$O(s^4)$ intervals on either side, so their
+neighborhoods do not meet another designated
+line. Only a fixed number of ordinary gates
+on the continuation of a seam meet each
+enlarged gate. Away from this end all
+restorations in the changed region have
+ordinary restrictions, with a fixed number
+of extra crossing segments per ordinary box.
+In particular the large field inside a sector
+is never a restored interaction. The restored
+strength in an ordinary box or a whole end
+is $O(\Delta s)$. The only crossing terms
+through the radial dividing lines are ordinary.
+The bounded slopes and spacings verify all
+the corresponding assumptions in
+Section~\ref{sec:lines} including those
+on a fixed collection of intermediate lines.
+
+Keep the original restoration slots and data
+outside the changed region, retaining there
+the orientation correction on the right.
+Choose a fixed mask also for its restrictions.
+For instance retain the correction wherever
+its entire ordinary data neighborhood is
+unchanged, using the plain restricted gates
+in a fixed enlargement of the changed part.
+Original terms can follow their inherited
+order, with extra seam slots grouped by
+bounded colors within the altered region and
+the end gates last. New seams along the outer
+boundary of the sectors have ordinary collars.
+A slot in a retained data neighborhood that
+coincides with an already present seam must
+retain its original ordering there. This
+can be implemented by treating the original
+anchors in their old slots, restoring any
+remaining new anchors afterwards, and omitting
+the old interior slots now contained in a single
+exact sector root. In every comparison use the
+same masks before and after closing a cut.
+For a mesh where a new seam follows ordinary
+cell edges outside the altered region, its
+terms there already have the required slots.
+
+All modifications of the initial roots, masks
+and Hamiltonian data are inside radius
+$3r/2+O(s)$ except for the bounded cones at
+that radius. They cannot reach the outer disk
+cut at $2r$. In particular \emph{both} ratios
+in~\eqref{eq:cut} at the outer boundary are
+exactly the original ones. Inside the disk the
+corresponding cancellation proves~\eqref{eq:cut}
+for the new seams. At a corridor these ratios
+split over its two long sides, since their
+ordinary neighborhoods and the enlarged end
+regions are disjoint. The roots on the sectors
+are never passed through in proving this
+support property. When several disks are
+replaced these statements hold jointly,
+with identical data in every unaltered collar.
+
+\subsection{An order criterion}
+
+For an inside amplitude $M$ in~\eqref{eq:cut}
+let
+\[
+ Q(M)=\frac{\tr_{\rm in}[(\one\otimes M^\dagger M)
+                                            GG^\dagger]}
+                              {\tr M^\dagger M}.
+\]
+For a closed convex cone $\mathcal C$ of positive
+matrices it suffices to prove for all $Z_\pm\succeq0$
+\begin{equation}\label{eq:dual}
+ \begin{split}
+  \tr S(Z_+-Z_-)\ge0\quad(S\in\mathcal C)
+       \quad\Longrightarrow\quad
+  \tr Q(M) Z_+\ge e^{-\delta}\tr Q(M)Z_- .
+ \end{split}
+\end{equation}
+Then some $S\in\mathcal C$ is between
+$(1-\delta)Q(M)$ and $(1+\delta)Q(M)$.
+Indeed, separate the cone from the compact
+order interval if disjoint. For a separating
+functional $Y$ nonnegative on the cone the
+maximum on the interval is
+$\tr QY+\delta\|\sqrt Q Y\sqrt Q\|_1<0$.
+Use the positive and negative parts of
+$\sqrt QY\sqrt Q$ conjugated back by $Q^{-1/2}$
+as $Z_+,Z_-$. This contradicts~\eqref{eq:dual}
+since $e^{-\delta}\ge(1-\delta)/(1+\delta)$.
+
+Write $z_\pm=\tr Z_\pm$. For $z_\pm>0$ the
+contractions
+\[
+ N_\pm=\tr_{\rm out}
+                   [((Z_\pm/z_\pm)\otimes\one)G G^\dagger]
+\]
+have the form in Proposition~\ref{pr:localtest}.
+In particular
+$\tr Q(M)Z_\pm=z_\pm\tr M^\dagger M N_\pm/\tr M^\dagger M$.
+All eigenvalues of $N_\pm$ and $Q(M)$ are between
+$e^{-C\Delta m}$ and $e^{C\Delta m}$ by the
+bounds on $G$ and $G^{-1}$. For $z_-=0$ the
+claim is automatic. If $z_+=0<z_-$ the hypothesis
+fails for a faithful member of either cone used
+below. In the remaining nontrivial range
+$|\log(z_+/z_-)|\le C'\Delta m$. Indeed a
+larger ratio implies the conclusion, and a
+smaller one violates the hypothesis by testing
+a replacement or the identity, respectively.
+Rescale both tests together so the individual
+logarithms are polynomial in $m$.
+
+\subsection{The disk}
+
+Fix the outside interface and let $\mathcal C$
+be generated by the weights of all prescribed
+replacements in Proposition~\ref{pr:ring}.
+The finite choices of openings, compact field
+balls, continuity of the amplitudes and the
+common spectral lower bound make this cone
+closed. Use a finite conic combination for
+each of its members. If the premise of
+\eqref{eq:dual} holds, it holds on every
+prescribed replacement with the same $N_\pm$.
+Use Proposition~\ref{pr:localtest} to choose
+$B_\pm=B(K,N_\pm)$ supported at radii larger
+than $7r/4$, up to negligible error, for the
+original disk Hamiltonian $K$. The same
+correction works for all the replacements.
+The interpolations affect only the inside
+past the ordinary annulus between $3r/2$
+and $7r/4$. A fixed number of closed intermediate
+cuts fits there. Remote fields and scalar costs
+have polynomial norms. In the test with $B_\pm$
+the fields are on the remote outside of the
+ring, beyond its ordinary neighborhood.
+
+By~\eqref{eq:transferpressure} the premise
+therefore gives the comparison for all
+replacements of the two Hamiltonians
+$K-B_\pm-(\log z_\pm)\one$ with negligible loss.
+The normalizations of a replacement amplitude
+cancel for the two signs. Apply Proposition~\ref{pr:ring}
+with $a=20$, then~\eqref{eq:transferpressure}
+to the original disk. The resulting error is
+at most $s^{-15}$ for large $s$.
+The relative criterion proves the disk assertion
+required in Appendix N of~\cite{Main}.
+The cone and its allowable supports were fixed
+before the two tests were chosen.
+
+\subsection{The corridor}
+
+After the disk choices consider one tested
+corridor. Its left and right copy interfaces
+have disjoint ratios, and we take $\mathcal C$
+to be the cone of positive sums of products
+on the two exterior strips. From the premise
+of~\eqref{eq:dual} it follows that
+\begin{equation}\label{eq:nonnegative}
+       \tr[(z_+ N_+-z_- N_-)(P_1\otimes P_2)]
+                                   \ge0\qquad(P_1,P_2\succeq0)
+\end{equation}
+on the two inside strips. In fact contracting
+$GG^\dagger$ with a positive product there
+leaves a positive product on the two outside
+strips by the tensor splitting of $G$.
+No factorization of either $Z_\pm$ was used.
+
+Let $K$ be the untested isolated corridor
+Hamiltonian. Use corrections $B_\pm$ as
+above. Parameterize the transverse coordinate
+between the two sides by $t\in[0,1]$, with
+$d=\min(t,1-t)$. The ordinary and enlarged
+end line estimates localize $B_\pm$ to
+$d<1/20$ to negligible error. They can
+act jointly at the two terminals.
+Use $K^\pm=K-B_\pm-(\log z_\pm)\one$.
+Take overlaps around $d=1/4$ on both sides,
+using $v=200(d-1/4)$ in place of $v/H$
+in the table of Section~\ref{sec:rings},
+with $U$ the two exterior parts and $V$
+the middle. All cuts used in these coordinates
+end at dividing lines through the openings.
+Place the nested belt edges and their margins
+at marked positions, within $O(u/r)$ of
+the requested relative coordinates. This
+rounding is negligible compared to the
+smallest required gap of order $1/\log m$.
+Use the full collections of lines to separate
+the relevant sets. In particular the two
+terminal regions are on the same side of
+a cut isolating the middle.
+
+We verify~\eqref{eq:separate} on the two
+arms. For any allowed two separate fields,
+omit the terminal insertions from $K_A^\pm$
+and include the negatives of the two fields
+to obtain $K'$. This is a sum on disjoint
+arms. Across the inner edges of the retained
+parts the only interactions are the ordinary
+terms on the chosen lines. Each nonlocal
+arc term stays in one interval and cannot
+join the two arms through an end. The added
+fields are supported separately even if they
+join many intervals on the same arm.
+The marginal of $e^{-K'}$ at the two terminal
+strips is a positive product. Hence
+\[
+        z_+\tr e^{-K'}N_+\ \ge\ z_-\tr e^{-K'}N_-
+\]
+by~\eqref{eq:nonnegative}. Pad the unused middle
+by independent spins for computing both traces.
+Changes from $K$ to $K'$ occur past a fixed
+margin from the two terminals. For this use
+of Proposition~\ref{pr:localtest} choose the
+intermediate lines within that margin, outside
+the new fields and past the terminal supports.
+Thus one may use the same $B_\pm$ up to
+negligible error, including for the padded
+Hamiltonian. The identity
+$\tr e^{-K'}N_\pm=\tr\exp[-K'+B(K',N_\pm)]$
+and the Lipschitz bound for pressure prove
+\eqref{eq:separate}. The polynomial cap here
+is chosen after the one on disk fields.
+Only these new variational tests need that
+larger cap.
+
+We explain the information estimate in the
+presence of the arc fields. Use~\eqref{eq:emit}
+on the actual minus Gibbs vector. On each
+side take memory $|v|\le3$, keeping copies
+through $|v|\le6$ as before. The intervening
+lines between these regions and their exteriors
+give Lemma~\ref{lem:wide}. Use the single-scale
+part of Proposition~\ref{pr:detector}, which
+even permits the entire next emission.
+This gives negligible privacy defects for
+$J_i$. The corresponding test for the copies
+$D_i$ conditioned on $B_i,T_i$ uses as physical
+conditioner $6<|v|\le10$ and paired information
+from Lemma~\ref{lem:wide}. Use $C'\log m$
+steps from $(-10,20)$ to $(-8,12)$ in
+the sweep of Section~\ref{sec:rings}, taking
+full belts on both sides of every interval
+at every step. Lemma~\ref{lem:wide} on the
+full partition with the two belts separating
+the inside gives~\eqref{eq:sweepmark} with
+negligible error at every step. At the ends
+of each belt the intervening angular spaces
+contain far more than $100 k$ openings.
+All fields remain on their respective sides
+of each actual separating line. The right
+detector uses the same single-scale estimate.
+Consequently each step reduces the information
+to at most half its old value plus a negligible
+error. Taking $C'$ sufficiently large makes
+the final information negligible. For
+$I(U:y\mid J)$ take the two overlaps jointly
+as conditioner, with the terminal joint
+operator entirely on the outside. This
+establishes~\eqref{eq:info} with negligible
+cost. These tests use the original Hamiltonian
+before any particular measurement outcome.
+The fact that $B_\pm$ can couple the terminals
+causes no connection to the other end of
+any of these full partitions.
+
+Finally assign the terms meeting $U$ to
+$K_A^\pm$ and the remainder to $K_C$. The
+contact of $K_A^+$ with $J$ has intervening
+lines before reaching the middle. It contains
+only ordinary crossings of the chosen lines.
+Corollary~\ref{cor:widepressure} gives
+\eqref{eq:compatible}. Use the last case of
+Proposition~\ref{pr:variational} since the
+entire overlap discrepancy pays all the
+polynomial losses. This proves
+$\pre(K^+)\ge\pre(K^-)-O(m^{-p})$ with any
+required fixed $p$. Return by
+\eqref{eq:transferpressure} to the relative
+criterion~\eqref{eq:dual}. In particular a
+finite positive combination of products
+achieves the required order error $m^{-100}$.
+
+\subsection{Checking the resources for the starting sum}
+
+\begin{proof}[Proof of Theorem~\ref{th:initial}]
+The two relative comparisons have been proved.
+Apply Proposition~\ref{pr:linked} on the ordinary
+whole-cell disk boundaries and on the two enlarged
+bands of each tested corridor. The active portions
+have size $O(m s^8u)$, since each end reaches
+$O(s^4 u)$ tangentially with height $O(s)$.
+Disjoint cones give the simultaneous identities
+with all remote copy operations retained. The
+arc fields are in the original isolated Hamiltonian
+for the corridor comparison.
+
+On the original disk the total unfiltered log
+cost in one cone is $O(\Delta m^2)$. At the
+second pass the sectors can have additive
+field norms at most a fixed power of $m$ per
+sector, with a polynomial count. The other
+costs are bounded by the total ordinary
+strength, the earlier failure bounds, and
+the cut and transfer bounds of
+Section~\ref{sec:lines}. Thus the log costs
+are at most $m^{h_0}$ with fixed $h_0$ before
+choosing the final column accuracy.
+The whole-sector roots enlarge the cone of
+one change through just one layer of disjoint
+roots. All other geometric layers have bounded
+count with their declared right support and
+data regions. Thus one change meets a bounded
+number of mesh squares and can be colored
+with fixed overlap constants. The test fields
+used only to prove the corridor inequality
+do not become terms in these actual matrices.
+
+A fresh original disk contains
+$\Omega(m^2/B_0^2)$ ordinary sites, and the
+part of each corridor away from its two
+incident disks contains $\Omega(m^2/B_0)$.
+The total areas are of the same orders.
+The pocket has area $\Theta(m^2)$ with the
+inner and outer seams at ordinary cells.
+All roots and boundary data there are ordinary.
+In a region of area $v$ the number of ordinary
+cell edges times their lengths is $O(v/s+m)$.
+Only a fixed number of additional cuts meet
+the sectors per incident disk. The sum of
+the log condition costs for the right product
+is therefore at most $C\Delta(v/s+m)$.
+The pocket copy strip and its cones affect
+$O(sm)$ sites by the ordinary radius bounds.
+These verify the area and entropy inputs of
+Appendix N of~\cite{Main}.
+
+At good junctions the removed center separates
+the four plaquette corners. The two cuts of each
+good edge end at gaps with every assigned field
+on one part. A retained disk joins only its
+incident plaquettes and untested edges, and
+an exceptional tested edge joins just its two
+plaquettes. Pockets miss all the bands and
+transported changes. The registers counted
+above fit on the temporary disks. These are the
+remaining hypotheses of the assembly proposition
+of Appendix N of~\cite{Main}. Choose the column
+accuracy after $h_0$ and the joint group sizes,
+then $B$ for all estimates. Assembly and the
+change of side give~\eqref{eq:main}.
+\end{proof}

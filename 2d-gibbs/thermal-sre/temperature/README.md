@@ -4,6 +4,8 @@ Research drafts for independent review, 20 December 2026. Start with the [readin
 
 Let $b=\beta J$, where $J$ bounds the sum of incident interaction norms per spin, and let $E=\log(2L/\varepsilon)$. A branch starts in a pure product state on the original spins. Elementary depth counts disjoint layers of one-site and nearest-neighbor two-site unitaries. In a block layer, arbitrary unitaries can act on disjoint sets up to the stated diameter. Error is the global trace distance after arbitrary classical averaging. All upper estimates are existence statements, with no efficient classical sampling claim.
 
+**December 21 follow-up.** The [circuit paper and thermal companion](../nearest-neighbor/) give a proposed unconditional $O(\log L/\log\log L)$ bound for fixed temperature and error. Improving the additive temperature cost to a single exponential remains open. The results below describe the earlier stages of the argument.
+
 ## Main conclusions
 
 - **Two fixed-temperature targets.** Write $\Delta=1+\beta J$, $W=\exp(C\Delta^3)$ and $P=\mathrm{poly}(\Delta)$. SI gives three layers with gate diameter $O(W+E/\log(2+E))$ for every accuracy, under the stated project inputs. Under the additional earlier coherent schedules, TR gives gate diameter $w$ and depth $O(1+P E/w)$ for every $w\ge W$. In particular one may fix $w=W$ independently of size and error. For nearest neighbors TR gives depth $\exp(W)+P E$. The depth estimates use $E\le L^2/[1+\log(2+L)]^p$ for sufficiently large fixed $p$. Start with guide pages 1, 13 and 14, then SI and TR.

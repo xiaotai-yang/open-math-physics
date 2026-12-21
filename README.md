@@ -17,7 +17,7 @@ $$
 | **1 · [Equivalences and restrictions](equivalences/)** | Lean checks **45 of 48** qubit table entries. There are 31 proofs, 14 refutations and [three open cells](#equivalences-in-three-or-more-dimensions). | [Two tables](equivalences/gibbs-verification-status.pdf) · [Six-page guide](equivalences/gibbs-two-tables.pdf) · [Lean statements](equivalences/lean/CheckTables.lean) |
 | **2 · [Mixing times by model](mixing-times/)** | Lean checks **four two-sided mixing laws**, including logarithmic mixing for unfrustrated planar Heisenberg exchange. | [Model table](mixing-times/Mixing-by-model-table.pdf) · [Eight bounds](mixing-times/lean/CheckMixing.lean) · [Planar proof guide](mixing-times/planar-gibbs/proof-guide.pdf) |
 | **3 · [Thermal and dynamical area laws](thermal-area-law/)** | Lean checks the information bounds, their near-matching examples and a separable approximation that preserves both marginals. | [Joint paper](thermal-area-law/joint/join-area-laws-revised-lean.pdf) · [Separability guide](thermal-area-law/thermal-separability/output/pdf/proof-guide.pdf) · [Lean proof map](thermal-area-law/joint/lean/) |
-| **4 · [Short-range entanglement in 2D](2d-gibbs/)** | The proposed nearest-neighbor depth is $O(\log L/\log\log L)$ at fixed temperature and error, **conditional on two inputs**. | [Circuit paper](2d-gibbs/thermal-sre/nearest-neighbor/output/pdf/nearest-neighbor-gibbs.pdf) · [Two assumptions](2d-gibbs/thermal-sre/nearest-neighbor/input.tex) · [Classical sampling](2d-gibbs/planar-sampling/) |
+| **4 · [Short-range entanglement in 2D](2d-gibbs/)** | Proposed **unconditional** nearest-neighbor depth $O(\log L/\log\log L)$ at fixed positive temperature and fixed error. Independent review is pending. | [Circuit paper](2d-gibbs/thermal-sre/nearest-neighbor/output/pdf/nearest-neighbor-gibbs.pdf) · [Thermal companion](2d-gibbs/thermal-sre/nearest-neighbor/output/pdf/starting-decomposition.pdf) · [Proof guide](2d-gibbs/thermal-sre/nearest-neighbor/) |
 
 > [!NOTE]
 > **How to read the evidence.** Lean checks the stated propositions under their formal hypotheses. Independent review is still needed to compare those hypotheses with the physical claims. Community contributions can appear before peer review. Numerical tests check finite examples.
@@ -137,7 +137,11 @@ A second question concerns [distillation](thermal-area-law/thermal-distillation/
 
 ### Are 2D Gibbs states short-range entangled?
 
-Fix the temperature, local dimension, interaction range and strength bound on an $L\times L$ square torus. Can every Gibbs state of such a Hamiltonian be approximated by a classical mixture of shallow unitary circuits, including for noncommuting interactions?
+**Fixed positive temperature.** The [revised circuit paper](2d-gibbs/thermal-sre/nearest-neighbor/output/pdf/nearest-neighbor-gibbs.pdf) and [thermal companion](2d-gibbs/thermal-sre/nearest-neighbor/output/pdf/starting-decomposition.pdf) give a proposed **unconditional depth bound** of $O(\log L/\log\log L)$ on the $L\times L$ square torus at fixed global error. The local dimension, interaction range and strength bound are fixed. The model allows noncommuting interactions and assumes no gap, mixing or clustering. Both manuscripts await independent review.
+
+[Appendix H](2d-gibbs/thermal-sre/nearest-neighbor/thermal-words.tex#L13-L24) derives the weighted expansion. The companion establishes the local estimates for the starting decomposition, and [Appendix N](2d-gibbs/thermal-sre/nearest-neighbor/assembly.tex#L596-L619) combines them to finish the proof of [Theorem 1](2d-gibbs/thermal-sre/nearest-neighbor/statement.tex#L39-L54). The precision range includes inverse-polynomial error and excludes $\varepsilon=e^{-cL^2}$ for fixed $c\gt 0$.
+
+**What remains open?** The general question below asks for all accuracies. A separate [temperature question](2d-gibbs/thermal-sre/nearest-neighbor/conclusion.tex#L84-L121) asks whether the additive double exponential in inverse temperature can be reduced to a single exponential.
 
 In the [circuit model](2d-gibbs/README.md#circuit-model-and-depth), each circuit starts from a product state and uses disjoint layers of one-site and nearest-neighbor two-site gates on the original spins. Shared classical randomness is unrestricted. Ancillas, postselection and final discards are excluded. Let $D_\varepsilon$ be the least maximum depth across branches for which the average output is within global trace distance $\varepsilon$ of the target. The question asks for constants $K,k$ independent of $L$ and $H$ such that
 
@@ -148,7 +152,7 @@ $$
 
 - **Restricted cases.** The [earlier circuit draft](2d-gibbs/thermal-circuits.pdf) gives exact decompositions of size-independent depth for almost-commuting Hamiltonians and weak noncommuting perturbations of commuting Hamiltonians.
 - **Larger gates.** The [three-layer draft](2d-gibbs/thermal-sre/punctures/) allows arbitrary block unitaries of polylogarithmic diameter. Compiling each block into nearest-neighbor gates introduces a separate depth cost.
-- **Nearest-neighbor gates.** [Theorem 1](2d-gibbs/thermal-sre/nearest-neighbor/statement.tex#L40-L57) proposes $O(\log L/\log\log L)$ depth at fixed temperature and fixed error. It assumes a [finite positive decomposition](2d-gibbs/thermal-sre/nearest-neighbor/input.tex#L16) and a [weighted expansion of local changes](2d-gibbs/thermal-sre/nearest-neighbor/input.tex#L80). Both need independent verification. The precision range includes inverse-polynomial error and excludes $\varepsilon=e^{-cL^2}$.
+- **Nearest-neighbor gates.** The [revised argument](2d-gibbs/thermal-sre/nearest-neighbor/README.md#how-the-two-proofs-fit-together) acts on the original spins. The depth counts layers of one-site and nearest-neighbor two-site gates.
 
 The [temperature study](2d-gibbs/thermal-sre/temperature/) separates the cost of increasing accuracy from the initial temperature-dependent cost. The [negativity estimate](2d-gibbs/README.md#negativity-at-a-distance) controls distant regions. A global circuit construction also has to coordinate preparations across all regions in one ensemble.
 

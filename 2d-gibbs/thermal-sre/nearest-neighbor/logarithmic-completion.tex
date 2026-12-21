@@ -1,0 +1,514 @@
+\draftsec{Preparing a density from coarse conditional logarithms}{app:logchain}
+
+There is another sufficient condition for removing the
+exponential in the finite-state problem. Here one
+inverse-polynomial accuracy in a list of ordinary
+matrix logarithms suffices for \emph{arbitrarily high}
+output precision. We keep only a triangular part of
+each transition matrix in energy coordinates. We can
+compute those entries without ever dividing by a
+small probability. A contraction completion gives
+the other entries. They need not be the entries
+of the original normalized transition. We correct
+the positive sum over the next letter exactly.
+
+\subsection{Data and statement}
+
+Use an ordering of $n$ spins of dimension $q$, and
+a positive definite unnormalized density $B$.
+For a prefix $p$ of basis letters put
+\[
+ B_p=(\langle p|\otimes\one)B(|p\rangle\otimes\one),
+       \qquad H_p=\log B_p,\qquad T=2+n+M,
+                  \quad M\ge 1+\|\log B\|.
+\]
+In particular $B_\varnothing=B$ and the full prefixes
+give positive scalars. Every $H_p$ has norm at most $M-1$
+by order. The basis for a next letter can even be
+chosen conditionally on the prefix. For a fixed $p$ write
+$J_i$ for the $q$ isometries inserting the next
+letter. The identities needed below are
+\[
+           B_{pi}=J_i^\dagger B_p J_i,\qquad
+                          \sum_i J_iJ_i^\dagger=\one .
+\]
+
+\begin{theorem}[One coarse precision]\label{th:logchain}
+Suppose $H_\varnothing$ has a block at the required
+accuracy, and for every nonempty nonfinal prefix one
+has a block at scale and cost at most $C_*$ with
+absolute error $T^{-c_*}$ for a sufficiently large
+fixed $c_*$. Each of the blocks uses at most $w$
+clean spins. Then for every $N\ge2$ there
+\emph{exists} a finite ensemble for $B/\tr B$ at
+trace distance $e^{-N}$ with gate count per branch
+$\poly(T,C_*,N)$ and returned work
+\[
+                       O(w+\log(T+C_*+N)).
+\]
+Count the scale and cost of the root block in
+$C_*$, using error $e^{-N'}$ for a sufficiently
+large polynomial $N'$ in these parameters.
+The internal prefix errors need not decrease at
+all as $N$ increases. Only $O(qn)$ specified
+prefixes enter any individual branch. A coherent
+circuit reading the whole prefix table is unnecessary.
+\end{theorem}
+
+For $B=e^{-K}$ the root is $-K$. In particular
+a local Hamiltonian supplies the root block
+directly. The internal logarithms of the positive
+compressions are the additional input. We do
+not replace them by compressions of the original
+Hamiltonian. The result is distinct from asking
+for conditioned state vectors themselves to
+exponential accuracy.
+
+\subsection{A triangular completion at bounded cost}
+
+Use direct sums of row spaces $\mathcal U_i$
+and column spaces $\mathcal V_j$, with $l$
+indices in each. Fix an integer $g\ge0$.
+Suppose a rectangular array $D$ is specified
+at all positions $i-j\le g$. Assume every
+known rectangle with row indices at most
+$\min(l,j+g)$ and column indices from $j$
+on has norm at most $1+\delta$, where
+$0<\delta<1/10$. The following lemma
+uses no conditions on the omitted positions.
+
+\begin{lemma}\label{lem:completionmatrix}
+There is a completion $D_*$ of norm at most
+$1+2\delta$. From blocks of the specified
+entries one obtains blocks of $D_*$ to
+error $e^{-N}$ at scale and cost polynomial
+in $l,\delta^{-1},N$, the block costs and
+the register lengths. The extra work
+beyond a constant multiple of the input work
+is logarithmic in these parameters.
+\end{lemma}
+\begin{proof}
+Divide the entries by $1+2\delta$.
+Consider the partially given Hermitian matrix
+on the sum of the two spaces, with identity
+on each diagonal part and the divided array
+and its adjoint off the diagonal. For $1\le j\le l$
+let $C_j$ consist of the row spaces through
+$\min(l,j+g)$ and the column spaces from $j$
+on. Its specified principal matrix $M_j$
+is between $(\delta/2)\one$ and $2\one$
+by the rectangle bound. Each index occurs
+on an interval of this list of subsets,
+and all prescribed pairs occur together at
+some position. In particular the intersection
+of the next set with the preceding union is
+$S_j=C_j\cap C_{j+1}$.
+
+Glue two positive matrices on $X Y$ and $Y Z$
+with common principal matrix $M_Y$ by taking
+the missing $XZ$ entry to be
+$M_{XY}M_Y^{-1}M_{YZ}$. Here $X,Y,Z$
+are direct summands and $M_{XY}$ denotes
+an off-diagonal block. Taking the Schur
+complement of $M_Y$ gives a direct sum
+of two positive definite Schur complements.
+The inverse quadratic form of the glued
+matrix is the sum of the two original
+inverse forms minus that of $M_Y$, all
+extended by zero. This follows by expanding
+the two completed squares about the common
+$Y$ variable. Induction gives the full
+positive matrix $M_*$ with inverse
+\begin{equation}\label{eq:cliqueinverse}
+                  M_*^{-1}=\sum_j M_j^{-1}
+                         -\sum_{j<l} M_{S_j}^{-1}.
+\end{equation}
+A repeated subset contained in the preceding
+one changes nothing. The diagonal parts of
+$M_*$ are identity, so the completed cross
+block is a contraction and $M_*\preceq2\one$.
+Multiplying that block by $1+2\delta$ gives
+$D_*$. In particular
+\[
+             \tfrac12\one\preceq M_*^{-1}
+                              \preceq (2l/\delta)\one .
+\]
+
+For the computation extend each principal
+matrix by identity on the unused indices,
+invert and then restrict the inverse, using
+zero on the complement. The projections on
+valid direct sums are address tests. For a
+positive matrix $A$ with upper block scale
+$s$ and lower bound $\alpha\one$ the identity
+\[
+    A^{-1}=s^{-1}\sum_{k\ge0}
+       \big(\one-(A/s)^\dagger(A/s)\big)^k(A/s)^\dagger
+\]
+uses a scale-one base in the powers and
+$\poly(s/\alpha,N,1/\alpha)$ terms to
+exponential precision. Use the construction
+of Section~\ref{sec:phase} for the sums and
+a return counter in the powers. First invert
+the specified matrices in~\eqref{eq:cliqueinverse},
+then invert the resulting full matrix once.
+The nesting depth of inversions is two,
+independent of the number of indices.
+These gap bounds and the difference-of-inverses
+formula allow inverse polynomial slack in
+the individual absolute accuracies.
+This proves the cost and work bounds.
+\end{proof}
+
+\subsection{Discarding large increases in the log weight}
+
+We now give a one-step construction. Suppress $p$
+and write $H,H_i$ for the \emph{actual} exact
+Hermitian matrices supplied by the blocks after
+symmetrization. They may differ by $T^{-c_*}$
+from the true logarithms $H^0,H_i^0$.
+We first take the root and final scalars exact.
+Every use of an internal matrix, at both its
+parent and its children, refers to this same
+matrix. In particular $e^H$ and $e^{H_i}$
+need not be exact compressions of one another.
+Set
+\[
+             \delta=1/(100n),\qquad
+             g=\lceil C_g\log T\rceil .
+\]
+Use integers $a$ in $[-\lceil M\rceil-2,
+\lceil M\rceil+2]$ and the functions
+\[
+ b_a(x)=\ell(x-a+1/2)-\ell(x-a-1/2),\qquad
+  f_a(x)=\left(\frac{b_a(x)}{\sum_c b_c(x)}\right)^{1/2},
+           \qquad f_a^\pm(x)=e^{\pm(x-a)/2} f_a(x),
+\]
+where $\ell(x)=(1+e^{-2x})^{-1}$. On $[-M,M]$
+the denominator is bounded away from zero
+by telescoping, and the factors $f_a,f_a^\pm$
+have uniformly bounded analytic extensions
+to a fixed strip about the interval.
+Indeed $b_a(x)=(1-e^{-2})\ell(x-a+1/2)
+\ell(-x+a+1/2)$, and the same formula with
+the two outside endpoints gives the sum.
+The tails of the square root pay the two
+exponential weights. In particular all these
+functions can be implemented to error $e^{-N'}$
+at polynomial cost and scale by the Chebyshev
+calculation of Appendix~\ref{app:energy}.
+For the computation use scale $16M$ for $H$
+and $H_i$, enlarging the window endpoints
+beyond $\pm16M$ for the polynomial construction.
+If the given block scale is larger use
+Lemma~\ref{lem:meancorrection} on $H/(128M)$,
+and similarly for $H_i$. We use this
+common enlargement from now on. The index
+count is still $O(T)$ independently of $C_*$.
+For two Hermitian arguments within $T^{-c_*}$
+the values of these functions differ by
+$O(T^{1-c_*})$ by a resolvent contour at
+constant distance from the real interval.
+We need this bound only on the actual spectra.
+
+Write $\mathcal F_H x=(f_a(H)x)_a$,
+an isometry by the normalized squares.
+For the true logarithms the matrix
+\[
+    L_i^0=e^{H^0/2}J_i e^{-H_i^0/2}
+\]
+is an isometry. In the array
+$\mathcal F_{H^0}L_i^0\mathcal F_{H_i^0}^\dagger$
+keep the positions $a-b\le g$. In row $a$
+and column $b$ they are
+\[
+   e^{(a-b)/2} f_a^+(H^0) J_i f_b^-(H_i^0).
+\]
+Use the \emph{supplied} matrices in these same
+positions, obtaining
+\begin{equation}\label{eq:retainedentry}
+            T_{ab}=e^{(a-b)/2} f_a^+(H) J_i f_b^-(H_i)
+                                  \qquad (a-b\le g).
+\end{equation}
+The coefficients are at most $e^{g/2}$,
+a fixed power of $T$. Every specified
+rectangle therefore differs from its true
+compression by at most
+$C T^3 e^{g/2} T^{-c_*}$. Choose $c_*$
+after $C_g$ so this is below $\delta$.
+Lemma~\ref{lem:completionmatrix} gives a
+completed array $T_*$ of norm at most
+$1+2\delta$. Set
+\[
+             A_i=\mathcal F_H^\dagger T_* \mathcal F_{H_i}.
+\]
+We do not claim that $A_i$ is close in
+operator norm to $L_i^0$.
+
+\term{The error in the copy coordinates.}
+Let $D_i=e^{-H/2} A_i e^{H_i/2}$ just for
+the identity. It has a short block by
+the identity
+\begin{equation}\label{eq:remainingentry}
+ D_i-J_i=\sum_{a-b>g}
+   \left[
+     e^{-(a-b)/2} f_a^-(H) (T_*)_{ab} f_b^+(H_i)
+                        - f_a(H)^2 J_i f_b(H_i)^2
+   \right].
+\end{equation}
+Indeed the retained entries give exactly
+$f_a(H)^2 J_i f_b(H_i)^2$, and summing those
+terms over \emph{all} pairs would give $J_i$.
+The first term in each bracket has norm at
+most $C e^{-g/2}$. For the second, evaluate
+first at the true logarithms. On these
+arguments it equals the first expression
+with the true full array in place of $T_*$,
+so the same small bound holds by its
+contraction property. Returning to the
+supplied arguments costs at most
+$C T^{1-c_*}$ per pair. Thus
+\[
+        \op{D_i-J_i}\le
+                C T^2(e^{-g/2}+T^{1-c_*})\le \delta/(100q)
+\]
+for the indicated order of choices, increasing
+$C_g$ initially for bounded $T$. Equation
+\eqref{eq:remainingentry} uses only polynomial
+scales. In particular the formal similarity
+defining $D_i$ is never applied to a numerical
+approximation of $A_i$.
+
+\subsection{Correcting the sum, with no lower bound on an individual map}
+
+Define the matrix on the full parent space
+\[
+                 X=\sum_i D_iD_i^\dagger .
+\]
+Because the $J_i$ give a resolution of identity,
+$\|X-\one\|\le\delta/10$. We have a block
+of $X$ at polynomial scale by~\eqref{eq:remainingentry}.
+The exact identity on these coordinates is
+\[
+          \sum_i A_i e^{H_i} A_i^\dagger
+                           = e^{H/2} X e^{H/2} .
+\]
+Put $S=e^{H/2}$ and take
+\begin{equation}\label{eq:jointrepair}
+  C=S(SXS)^{-1/2},\qquad L_i=C A_i .
+\end{equation}
+Then
+\begin{equation}\label{eq:jointidentity}
+     \boxed{\displaystyle
+          \sum_i L_i e^{H_i}L_i^\dagger=e^H,\qquad
+                            \op{L_i}\le1+3\delta .}
+\end{equation}
+In fact $C C^\dagger=X^{-1}$ by direct inversion. The correction
+is common to the children, so there is no
+inverse of $A_i^\dagger A_i$.
+
+We justify the precision cost of~\eqref{eq:jointrepair}.
+This is the square polar calculation of the
+earlier project notes~\cite{LogPolar}.
+Here its integral can be used directly for $C$.
+Set
+\[
+     F_t=(\one+e^{t-H})^{-1/2},\qquad
+     G_t=(\one+e^{H-t})^{-1/2}.
+\]
+Factoring $S X S+e^t\one$ by $S^2+e^t\one$
+on either side in the inverse square root
+integral gives
+\begin{equation}\label{eq:jointintegral}
+    C=\frac1\pi\int_{\mathbb R}
+           F_t\,[\,\one+F_t(X-\one)F_t\,]^{-1} G_t\,dt .
+\end{equation}
+For scalar $s>0$, the integral
+$\int_0^\infty \lambda^{-1/2}/(s+\lambda)\,d\lambda
+=\pi/\sqrt s$ follows by a square substitution.
+Use it on $S X S$ with $\lambda=e^t$.
+The matrix being inverted in~\eqref{eq:jointintegral}
+is between $(1-\delta/10)\one$ and
+$(1+\delta/10)\one$. The tails cost at most
+$C'\exp[-(t_{\max}-M)/2]$ outside
+$|t|\le t_{\max}\ge M$ by the factors
+$F_t$ and $G_t$. On a complex strip of
+fixed small width the two functions and
+the inverse are bounded by absolute constants,
+the inverse by a geometric series. Cut the
+integral at $M+C'(N'+1)$ and use positive
+moment quadrature of degree $O(N'+\log(2+M))$
+on intervals of sufficiently small constant
+length. This gives error $e^{-N'}$ with
+sufficient fixed multipliers by Taylor
+expansion on the strip. The two functions of
+$H$ at each real node use the same bounded
+analytic polynomial procedure as the window
+functions. The inverse uses the constant
+gap and the construction for~\eqref{eq:cliqueinverse}.
+The cost, scale and precision overheads are
+polynomial. The work is logarithmic in the
+parameters plus a fixed multiple of $w$,
+since only a fixed number of numerical
+constructions are nested. In particular
+neither endpoint of the actual spectrum
+of $S$ appears exponentially.
+
+\subsection{Composition down one path}
+
+For clarity, we describe a near-unit block scale
+conversion. Suppose $\|L\|\le1+3\delta$ and
+a block at scale $\alpha\ge 4$ is given.
+It can be used to implement a block of
+$L$ at scale $1+5\delta$ to error $e^{-N'}$
+with polynomial resources in $\alpha,\delta^{-1},N'$
+and the input costs, and a constant number of
+additional flags. First suppose the block is
+exact. For $x\in[-1,1]$ take the odd polynomial
+\[
+ p(x)=\frac{\alpha x}{1+5\delta}
+     \Pr\!\left\{\operatorname{Bin}(k,x^2)
+       \le \left\lfloor k\big((1+4\delta)/\alpha\big)^2
+                                                       \right\rfloor\right\}.
+\]
+Use $k$ a sufficiently large polynomial in the
+parameters. For $|x|\le(1+7\delta/2)/\alpha$
+the probability differs from one by at most
+$e^{-2N'}/(10\alpha)$, by the Bernoulli tail
+inequality with slack for rounding. For
+$|x|\ge(1+5\delta)/\alpha$ it is at most the
+same bound. Thus $|p|\le1$ on the whole interval
+and the rescaling error on the actual singular
+values is exponentially small. We can use
+the same statements on an accurate input
+approximation with norm at most $1+7\delta/2$.
+
+Put the normalized block and its adjoint
+off diagonal on a flag to make a Hermitian
+dilation $H_L$. Pad the spaces if necessary.
+For the unitary walk of the Chebyshev construction
+in Appendix~\ref{app:energy}, the compression of
+each positive or negative $j$th power gives
+the Chebyshev polynomial of order $|j|$ in $H_L$.
+Apply the two-component polynomial argument of
+Lemma~\ref{lem:walkpower} to the bounded Laurent
+polynomial $p((z+z^{-1})/2)$. Its proof uses
+only the bound one on the circle and the degree.
+The compressed result is $p(H_L)$ by the
+Chebyshev expansion. The desired off-diagonal
+part gives the rescaled rectangular matrix.
+This construction uses polynomially many
+calls with an accuracy allowance for the
+input block. It also proves the corresponding
+rescalings used on the logarithms above.
+
+\begin{proof}[Proof of Theorem~\ref{th:logchain}]
+Take the actual internal Hermitian block
+matrices as above and the final scalar
+logarithms exact. For each node perform the
+mathematical construction~\eqref{eq:jointidentity}.
+For a full word $x$ write $L_x$ for the
+ordered product of its $n$ maps from the
+scalar to the full data. Iteration gives
+\[
+          B=\sum_x B_x L_x L_x^\dagger,\qquad
+                    \sum_x B_x=\tr B .
+\]
+In this formula $L_x$ denotes a column and
+the second equality uses the true diagonal
+entries at the leaves. Some of the intermediate
+artificial matrices may have the wrong trace.
+They cancel in the identity, since the matrix
+in a child's own formula is exactly the one
+used in its parent's formula.
+
+For a specified word all the needed blocks
+are known on its path, including the siblings
+at a node in~\eqref{eq:jointrepair}. The
+near-unit scale conversion gives the entire
+column at scale at most
+$(1+5\delta)^n<2$, with error at most $e^{-N'}$
+at any required polynomially increased
+precision. Reuse the work by the return
+counter of Section~\ref{sec:phase}. Each
+new spin can be supplied as a blank at
+the input of its rectangular factor.
+The number of blocks on a path grows linearly
+with $n$. There is no recursive call to the
+circuit preparing a descendant in order to
+construct the parent map. If the root block
+is approximate, its actual log can be used
+as well, leaving error $O(e^{-N'})$ after
+trace normalization. For example use the
+Duhamel formula for the two exponentials,
+Schatten H\"older on the two real positive
+factors, and the pressure bound for their
+normalizations. This also keeps the final
+mean squared norm within $O(e^{-N'})$ of one.
+
+Under probabilities $B_x/\tr B$ the ideal
+columns have mean squared norm one and
+maximum norm at most two. Pair small and
+large columns by the two-vector construction
+in~\eqref{eq:framefinish}. All resulting
+norms are bounded below by a fixed constant,
+and their blocks have bounded scales. Use the
+two-reflection rotation for the one specified
+vector and reweight by squared norm. This
+only doubles the number of paths requested
+by a classical label. The numerical errors
+sum with the reweighted probabilities.
+All calculations use a polynomial increase
+in the working precision, while the supplied
+internal matrices themselves stay at the
+fixed accuracy $T^{-c_*}$. This proves
+the theorem.
+\end{proof}
+
+\subsection{Temperature consequence}
+
+On a torus of side at most $\exp(\poly(\Delta))$
+the result applies with $M=O(1+n\Delta)$
+after dropping scalar shifts. If a choice of
+prefix order and bases gives the internal
+logarithm blocks to $T^{-c_*}$ at scale and
+cost $\exp(\poly(\Delta))$ with
+$\poly(\Delta)$ clean work, then the smaller
+torus in Theorem~\ref{th:grid} is covered
+at the entire accepted range of precisions,
+with the same allowance for deleting and
+returning work sites as in
+Corollary~\ref{cor:energyfinite}.
+Indeed take $N=C(E+1+b w_*)$ with $w_*$
+the number of omitted work sites. The
+additional logarithmic work fits by taking
+$w_*$ a sufficiently large polynomial in
+$\Delta$, and Corollary~\ref{cor:spins}
+gives the return. This case uses the
+polynomial dependence on $N$ even when
+$E$ is a power of the volume.
+
+The method also applies to a finite joint
+source of Appendix~\ref{app:assembly} if
+blocks for its own logarithm and the
+indicated prefix logarithms are available.
+For a singular source one can first mix
+an $e^{-N'}$ fraction of the maximally
+mixed state into it. Its log norm is then
+at most $N'+n\log q$, and the additional
+trace error is at most $e^{-N'}$.
+Here the cost bound for the regularized
+root would itself have to be proved.
+
+\status{What the argument uses.}
+A short block for the original Hamiltonian
+does not automatically provide a coarse block
+of $\log(\langle p|e^{-K}|p\rangle)$ on
+the remaining spins. This question remains
+even though each such logarithm has polynomial
+norm. The completion avoids the exponentially
+large singular-value factors of the transition
+whenever the logarithm data are available.
+It gives a new mixture. It does not in general
+compute the action of a specified conditional
+isometry on an arbitrary incoming register.
