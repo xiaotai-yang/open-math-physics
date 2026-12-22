@@ -41,8 +41,8 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 9, channel for the bounded tests | `bounded_tests_channel` | Proved, with the constant √2 of the paper |
 | Lemma 10, averaging over receivers | `many_receivers`, `recorded_receivers` | Proved with constant 8, and the recorded version (201) |
 | Lemma 11, partial-transpose tests to trace distance | `tests_to_trace` | Proved for every state, singular ones included |
-| Lemma 12, measurement on earlier emissions | | |
-| Proposition 7, protecting two regions | | |
+| Lemma 12, measuring earlier emissions | `earlier_emissions`, `earlier_emissions_record` | Proved |
+| Proposition 7, measurement on the copies | `copy_measurement`, `copy_measurement_two_scales`, `exterior_information` | Proved, for one and for two accuracies, with the exterior version (213) |
 | Lemma 13, moving the unitary | | |
 | Lemma 14, positive regrouping | `separated_signs`, `separated_signs_edges`, `multiaffine_eq_sum` | Proved in scalar form, for vertices and edges |
 | Lemma 15, entropy on reserved regions | | |
@@ -53,7 +53,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Proposition 9, moving a pressure correction | `BoundaryTest.pressure_move`, `LogTest.log_trace_amplitude`, `LogTest.norm_correction_le` | Proved, Eqs. (269)–(271), by a direct comparison of two Hamiltonians. The locality input (247) is a hypothesis, as for Lemma 18 |
 | Lemma 19, recovery across a wide buffer | | |
 | Corollary 2, compatible pressure | | |
-| Proposition 10, linked operations | | |
+| Proposition 10, linked operations | `linked_operations`, `linked_gram`, `linked_weight`, `linked_local` | Proved from explicit locality estimates near the two bands. Checking these estimates for the concrete cuts is part of the initial ensemble |
 | Lemma 20, partially matched strip | `partially_matched_strip` | Proved, with a better power of the errors. The reference state of Eq. (285) is a hypothesis |
 | Proposition 11, separate fields to a joint pressure | `pressure_le_of_fields`, `pressure_le_of_fields_of_reference` | Proved in both forms, Eqs. (325) and (326) |
 | Proposition 12, opening the first ring | | |

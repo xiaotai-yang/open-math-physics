@@ -25,6 +25,7 @@ import GibbsDepth.StripContour
 import GibbsDepth.PolarLog
 import GibbsDepth.BoundaryTest
 import GibbsDepth.PressureMove
+import GibbsDepth.LinkedOperations
 import GibbsDepth.StripBounds
 import GibbsDepth.CorrelationTests
 import GibbsDepth.BoundedTests
@@ -35,6 +36,8 @@ import GibbsDepth.BufferDecay
 import GibbsDepth.OrderCriterion
 import GibbsDepth.PairedInformation
 import GibbsDepth.SweepStep
+import GibbsDepth.EarlierEmissions
+import GibbsDepth.CopyMeasurement
 import GibbsDepth.MarginalFix
 import GibbsDepth.FieldsToPressure
 import GibbsDepth.Registers
