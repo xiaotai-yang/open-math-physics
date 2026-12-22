@@ -121,6 +121,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Routing any permutation of an n₁ × n₂ box in depth 2(n₁ + n₂) | [Routing.lean](GibbsDepth/Routing.lean) |
 | Preparing a branch by local updates in parallel: from circuits for the phases about local kernel projections and from blank sites to an exact ensemble with approximate circuits, Eq. (23). The circuits for the phases are a hypothesis | [LocalUpdates.lean](GibbsDepth/LocalUpdates.lean), [LocalUpdatesEnsemble.lean](GibbsDepth/LocalUpdatesEnsemble.lean) |
 | The time averages in Eqs. (87) and (527) as finite sums of evolutions, with few terms and bounded coefficients | [Quadrature.lean](GibbsDepth/Quadrature.lean) |
+| The difference of two evolutions as a nested average along paths of neighboring terms, with independent exponential gaps and factorial weights | [EvolutionWords.lean](GibbsDepth/EvolutionWords.lean) |
 | Circuits in which all pairs of spins may interact: products, controlled circuits, synthesis, tests of words, and their embedding into the lattice | [FreeCircuits.lean](GibbsDepth/FreeCircuits.lean) |
 | Exact synthesis: every unitary on a connected region Λ has nearest-neighbor depth at most (144 q²)^\|Λ\| | [Synthesis.lean](GibbsDepth/Synthesis.lean) |
 

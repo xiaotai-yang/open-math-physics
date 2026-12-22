@@ -57,6 +57,7 @@ import GibbsDepth.QuantumCode
 import GibbsDepth.ParentGap
 import GibbsDepth.LocalProjection
 import GibbsDepth.Quadrature
+import GibbsDepth.EvolutionWords
 import GibbsDepth.WeightConcentration
 import GibbsDepth.Extension
 import GibbsDepth.AlternatingSum
