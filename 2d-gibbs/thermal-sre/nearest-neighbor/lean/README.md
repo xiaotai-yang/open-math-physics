@@ -45,7 +45,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Proposition 7, measurement on the copies | `copy_measurement`, `copy_measurement_two_scales`, `exterior_information` | Proved, for one and for two accuracies, with the exterior version (213) |
 | Lemma 13, moving the unitary | | |
 | Lemma 14, positive regrouping | `separated_signs`, `separated_signs_edges`, `positive_regrouping`, `positive_regrouping_edges` | Proved, for vertices and edges, with the matrix form (237)–(238) used in Section 11.4 |
-| Lemma 15, entropy on reserved regions | | |
+| Lemma 15, entropy on reserved regions | `gibbs_norm_le_on`, `exists_density_on` | Proved for the disks and corridors: only the ordinary spins of the region are counted, and the other terms are arbitrary. The version for a pocket, Eq. (229), is not needed on the route taken here |
 | Lemma 16, one mixed spin from a channel | `one_mixed_spin` | Proved, with references and the constant 32 |
 | Proposition 8, assembly | `exact_replacement_list`, `exists_insertion_gates`, `exists_insertion_row`, `exists_sources` | Partial: the algebra of Section 11.4, Eqs. (235)–(241), for disjoint cuts and patches given by their supports. The geometry of the mesh and the estimates at the cuts are not assembled yet |
 | Lemma 17, locality after a change of basis | `Interaction.wnorm_evo_sub_le`, `norm_evo_sub_le_of_walls`, `norm_conj_sub_le_of_nested` | Partial: ordinary cuts, the chain of walls at an end, and a similarity by gates along a line. The concrete ends are not assembled yet |

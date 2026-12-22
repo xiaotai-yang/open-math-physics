@@ -65,6 +65,7 @@ import GibbsDepth.GateCalculus
 import GibbsDepth.LocalStability
 import GibbsDepth.Transport
 import GibbsDepth.Insertion
+import GibbsDepth.EntropyBound
 import GibbsDepth.ProductLaws
 import GibbsDepth.ScaleForm
 import GibbsDepth.FewBodyGram
