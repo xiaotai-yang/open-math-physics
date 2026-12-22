@@ -23,8 +23,11 @@ import GibbsDepth.WeightedFlow
 import GibbsDepth.Sylvester
 import GibbsDepth.StripContour
 import GibbsDepth.PolarLog
+import GibbsDepth.BoundaryTest
 import GibbsDepth.StripBounds
 import GibbsDepth.CorrelationTests
+import GibbsDepth.Registers
+import GibbsDepth.RegisterChannels
 import GibbsDepth.ClassicalLabels
 import GibbsDepth.QuantumCode
 import GibbsDepth.ParentGap

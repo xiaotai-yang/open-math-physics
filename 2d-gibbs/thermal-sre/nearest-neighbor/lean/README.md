@@ -96,6 +96,8 @@ These are used in the paper without a number, or stated only as displayed equati
 | --- | --- |
 | Supports, partial expectation and averages over Weyl operators | [Support.lean](GibbsDepth/Support.lean), [Twirl.lean](GibbsDepth/Twirl.lean) |
 | Lieb–Robinson bound and restriction of an evolution, Eqs. (96), (245), (525), (526) | [LiebRobinson.lean](GibbsDepth/LiebRobinson.lean) |
+| Entropies of many registers: chain rules, continuity (52), records, channels, canonical vectors, pressure (54) | [Registers.lean](GibbsDepth/Registers.lean), [RegisterChannels.lean](GibbsDepth/RegisterChannels.lean) |
+| A norm that charges for the size of a support | [CellWeights.lean](GibbsDepth/CellWeights.lean), [WeightedFlow.lean](GibbsDepth/WeightedFlow.lean) |
 | Tilings and colorings of the torus | [TorusGeometry.lean](GibbsDepth/TorusGeometry.lean) |
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |
 | Comparison of an exact and a restricted schedule after a common similarity, Eq. (250) | [FlowProducts.lean](GibbsDepth/FlowProducts.lean) |
