@@ -127,7 +127,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Proposition 10 for the cuts at all disks of the mesh, and the insertion of the insides of the disks | [DiskLinked.lean](GibbsDepth/DiskLinked.lean) |
 | The first pass of the assembly on the mesh, Section 16.3, with the regularity of the opened disks, Eq. (249), for one ring | [FirstPass.lean](GibbsDepth/FirstPass.lean), [OpenedRegular.lean](GibbsDepth/OpenedRegular.lean), [MeshLists.lean](GibbsDepth/MeshLists.lean) |
 | The second pass of the assembly on the mesh, Section 16.4, and the initial ensemble with one ring | [SecondPass.lean](GibbsDepth/SecondPass.lean), [MeshTheorem.lean](GibbsDepth/MeshTheorem.lean) |
-| The choice of all lengths of the mesh as functions of βJ and the cell size, as in Eq. (338) for one ring, and of all numbers in the assembly | [MeshScales.lean](GibbsDepth/MeshScales.lean), [InitialFromPasses.lean](GibbsDepth/InitialFromPasses.lean) |
+| The choice of all lengths of the mesh as functions of βJ and the cell size, as in Eq. (338) for one ring, the inequalities that the two passes need for any choice, and all numbers in the assembly | [MeshScales.lean](GibbsDepth/MeshScales.lean), [LengthFamily.lean](GibbsDepth/LengthFamily.lean), [InitialFromPasses.lean](GibbsDepth/InitialFromPasses.lean) |
 | Tilings and colorings of the torus | [TorusGeometry.lean](GibbsDepth/TorusGeometry.lean) |
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |
 | Comparison of an exact and a restricted schedule after a common similarity, Eq. (250) | [FlowProducts.lean](GibbsDepth/FlowProducts.lean) |

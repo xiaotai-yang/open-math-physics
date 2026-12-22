@@ -124,7 +124,6 @@ import GibbsDepth.MeshGeometry
 import GibbsDepth.BandGeometry
 import GibbsDepth.CorridorChambers
 import GibbsDepth.MeshScales
-import GibbsDepth.InitialFromPasses
 import GibbsDepth.OrderFromPressure
 import GibbsDepth.OrderOnSpins
 import GibbsDepth.LinkedAmplitudeAux
@@ -147,6 +146,8 @@ import GibbsDepth.CorridorLinkedAux
 import GibbsDepth.CorridorLinked
 import GibbsDepth.CorridorOrderAux
 import GibbsDepth.CorridorOrder
+import GibbsDepth.LengthFamily
+import GibbsDepth.InitialFromPasses
 import GibbsDepth.FirstPass
 import GibbsDepth.SecondPass
 import GibbsDepth.MeshTheorem

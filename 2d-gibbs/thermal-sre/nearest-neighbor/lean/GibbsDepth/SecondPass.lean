@@ -27,11 +27,10 @@ namespace GibbsDepth
 open OrientedBase Schedule Assembly MeshData DiskData SeamScales MeshTransport
 
 /-- **The second pass exists**, over every first pass with the properties `IsFirstPass`. -/
-theorem exists_secondPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (K : LengthConsts) (Cs a p : ℕ) :
+theorem exists_secondPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (Cs a p : ℕ) :
     ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ {L : ℕ} [NeZero L] {b : ℝ} (H : Interaction L q ρ₀ b) {G : Scales L ρ₀}
-      {A : MeshData G} (t : SeamScales A) (hG : K.Good (1 + b) G.s ρ₀) (hM : G.M = 10000)
-      (hL : 100 * K.ringRadius (1 + b) G.s ≤ L), t.Tight Cs → C₀ * (1 + b) ≤ Real.log G.s →
-        A.toDiskLengths = K.diskLengths (1 + b) G hG hM hL → A.m ≤ 10 ^ 8 * K.ringRadius (1 + b) G.s →
+      {A : MeshData G} (t : SeamScales A), G.M = 10000 → C₀ * (1 + b) ≤ Real.log G.s → A.DiskScale →
+        t.OrderScales 1 b Cs →
           ∀ {δ₁ Λ₁ : ℝ} {c₁ ρ : ℕ}
             (D : DiskPass q A.sq δ₁ Λ₁ c₁ (Real.exp (-(G.s : ℝ) ^ (1 / 8 : ℝ))) ρ)
             (cfg : ∀ v, D.Ξ v → Cfg (A.dsk v) q), IsFirstPass t H ((A.r : ℝ) ^ p) D cfg → 10 * A.m ≤ ρ →
@@ -42,15 +41,14 @@ theorem exists_secondPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (K : LengthC
   obtain ⟨C₂, hC₂, h₂⟩ := exists_corridor_fresh ρ₀ 10000 Cs q hq hκ
   obtain ⟨C₃, hC₃, h₃⟩ := exists_order_corridor_band ρ₀ q Cs (a + 1) p
   obtain ⟨C₄, hC₄, h₄⟩ := exists_corridor_transport_pow ρ₀ 10000
-  obtain ⟨C₅, hC₅, h₅⟩ := K.exists_corridorScale
-  obtain ⟨C₆, hC₆, h₆⟩ := exists_orderScales K 1
   have ha₀ : (0 : ℝ) ≤ a := Nat.cast_nonneg a
-  refine ⟨C₁ + C₂ + C₃ + C₄ + C₅ + C₆ + (20 * (a + 1 : ℕ) + 1000), by push_cast; linarith, ?_⟩
-  intro L _ b H G A t hG hM hL ht hs hA hm δ₁ Λ₁ c₁ ρ D cfg hD hρ exc ξ
+  refine ⟨C₁ + C₂ + C₃ + C₄ + (20 * (a + 1 : ℕ) + 1000), by push_cast; linarith, ?_⟩
+  intro L _ b H G A t hM hs hdisk hord δ₁ Λ₁ c₁ ρ D cfg hD hρ exc ξ
+  have ht := hord.tight
   have hb := WeightedEvolution.strength_nonneg H
   have hy : 1 ≤ 1 + b := by linarith
   push_cast at hs
-  have use : ∀ {C : ℝ}, C ≤ C₁ + C₂ + C₃ + C₄ + C₅ + C₆ + (20 * (a + 1) + 1000) →
+  have use : ∀ {C : ℝ}, C ≤ C₁ + C₂ + C₃ + C₄ + (20 * (a + 1) + 1000) →
       C * (1 + b) ≤ Real.log G.s := fun h =>
     (mul_le_mul_of_nonneg_right h (by linarith)).trans hs
   have hs₀ : (0 : ℝ) < G.s := Nat.cast_pos.mpr G.s_pos
@@ -58,8 +56,7 @@ theorem exists_secondPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (K : LengthC
   have hsize := A.sizes
   have hrm : (A.r : ℝ) ≤ A.m := by exact_mod_cast (by omega : A.r ≤ A.m)
   have hm₁ : (1000 : ℝ) ≤ A.m := by exact_mod_cast hsize.2.2.2.2
-  have hscale : A.CorridorScale := h₅ hG hM hL (use (by linarith)) A hA hm
-  have hord : t.OrderScales 1 b Cs := h₆ hG hM hL (use (by linarith)) hA hm ht
+  have hscale : A.CorridorScale := ⟨hdisk.radius_ge, hord.pitch⟩
   -- the configurations
   let ξ' : ∀ v, Cfg (A.dsk v) q := fun v => cfg v (ξ v)
   have hcap : ∀ v ∉ exc, ∀ i, ‖(ξ' v).P i‖ ≤ (A.r : ℝ) ^ p := fun v _ i => hD.norm_le v (ξ v) i

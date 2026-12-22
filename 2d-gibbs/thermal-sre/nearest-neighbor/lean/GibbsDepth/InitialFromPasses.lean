@@ -1,16 +1,16 @@
 import GibbsDepth.Assembly
-import GibbsDepth.MeshScales
+import GibbsDepth.LengthFamily
 import GibbsDepth.OrientedBase
 import GibbsDepth.GeometricReduction
 
 /-!
 # Theorem 2 from the two passes on the mesh
 
-`MeshPasses q r₀` says that the oriented amplitude has the two passes of cuts of Section 11 on the mesh of
-`MeshScales.lean`: the disks with a constant accuracy, and the corridors with an accuracy that is a power
-of the pitch `m`. All exponents are fixed. `initialEnsemble_of_passes` derives the initial ensemble, with
-the bound `log m = O((1 + β J)⁴)` for the mesh. This is the exponent for one ring. The paper has the
-exponent `3`, which needs two rings.
+`MeshPasses q r₀ e` says that the oriented amplitude has the two passes of cuts of Section 11 on a mesh whose
+disks have the lengths of a `LengthFamily r₀ e`: the disks with a constant accuracy, and the corridors with an
+accuracy that is a power of the pitch `m`. All exponents are fixed. `initialEnsemble_of_passes` derives the
+initial ensemble, with the bound `log m = O((1 + β J)^(2 + e))` for the mesh. One ring gives `e = 2`, and the
+two rings of the paper give `e = 1`.
 
 The proof chooses all numbers: the cell size `s = ⌈exp (B y)⌉`, the thresholds `ζ₁ = exp (-m^(h₁+1))`
 and `ζ₂ = exp (-m^(h₂+1))` in Lemma 14, and the lengths `l₁ = 2` and `l₂ = 25 m^(h₁+1)`.
@@ -22,34 +22,36 @@ open scoped Matrix.Norms.L2Operator ComplexOrder
 
 namespace GibbsDepth
 
-/-- **The two passes on the mesh.** For cells with `log s ≥ C₀ (1 + b)` and the mesh of `MeshScales.lean`,
-the oriented amplitude `G.tiltAmp H` has a first pass at the disks, and all opened amplitudes have a second
-pass at the corridors. The accuracy of the first pass is a small constant, and that of the second pass is
-the power `m^(-(2 h₁ + 3))` of the pitch. The costs of moving a change to the output are at most `m^h₁` and
-`m^h₂`. -/
-def MeshPasses (q r₀ : ℕ) [NeZero q] : Prop :=
-  ∃ (K : LengthConsts) (h₁ h₂ c₁ c₂ : ℕ) (C₀ : ℝ), ∀ {L : ℕ} [NeZero L] {b : ℝ} (H : Interaction L q r₀ b)
-    (G : Scales L r₀) (A : MeshData G) (hG : K.Good (1 + b) G.s r₀) (hM : G.M = 10000)
-    (hL : 100 * K.ringRadius (1 + b) G.s ≤ L), C₀ * (1 + b) ≤ Real.log G.s →
-      A.toDiskLengths = K.diskLengths (1 + b) G hG hM hL → A.m ≤ 10 ^ 8 * K.ringRadius (1 + b) G.s →
-      ∀ ρ : ℕ, 10 * A.m ≤ ρ →
+/-- **The two passes on the mesh**, for a family of lengths with the exponent `e`. For cells with
+`log s ≥ C₀ (1 + b)` and a mesh of disks with these lengths, the oriented amplitude `G.tiltAmp H` has a first
+pass at the disks, and all opened amplitudes have a second pass at the corridors. The accuracy of the first
+pass is a small constant, and that of the second pass is the power `m^(-(2 h₁ + 3))` of the pitch. The costs
+of moving a change to the output are at most `m^h₁` and `m^h₂`. -/
+def MeshPasses (q r₀ e : ℕ) [NeZero q] : Prop :=
+  ∃ (F : LengthFamily r₀ e) (h₁ h₂ c₁ c₂ : ℕ) (C₀ : ℝ), ∀ {L : ℕ} [NeZero L] {b : ℝ}
+    (H : Interaction L q r₀ b) (G : Scales L r₀) (A : MeshData G) (hy : 1 ≤ 1 + b)
+    (hs : F.C₀ * (1 + b) ≤ Real.log G.s) (hM : G.M = 10000) (hL : 100 * F.radius (1 + b) G.s ≤ L),
+      C₀ * (1 + b) ≤ Real.log G.s → A.toDiskLengths = F.lengths (1 + b) G hy hs hM hL →
+      A.m ≤ 10 ^ 8 * F.radius (1 + b) G.s → ∀ ρ : ℕ, 10 * A.m ≤ ρ →
         ∃ D : DiskPass q A.sq (1 / 10 ^ 8) ((A.m : ℝ) ^ h₁) c₁ (Real.exp (-(G.s : ℝ) ^ (1 / 8 : ℝ))) ρ,
           D.A = G.tiltAmp H ∧ ∀ exc ξ,
             Nonempty (CorridorPass D (1 / (A.m : ℝ) ^ (2 * h₁ + 3)) ((A.m : ℝ) ^ h₂) c₂ exc ξ)
 
 namespace InitialFromPasses
 
-/-- Fourth powers of `x` are small compared with `exp (x / 8)`. -/
-theorem pow_four_le_exp {A c x : ℝ} (hc : 0 < c) (hx : 0 ≤ x) (h : 3932160 * A / c ≤ x) :
-    A * x ^ 4 ≤ c * Real.exp (x / 8) := by
-  have h1 : (x / 8) ^ 5 / 120 ≤ Real.exp (x / 8) := by
-    have := Real.pow_div_factorial_le_exp (x / 8) (by positivity) 5
-    simpa [Nat.factorial] using this
+/-- Powers of `x` are small compared with `exp (x / 8)`. -/
+theorem pow_le_exp {A c x : ℝ} (n : ℕ) (hc : 0 < c) (hx : 0 ≤ x)
+    (h : 8 ^ (n + 1) * (n + 1).factorial * A / c ≤ x) : A * x ^ n ≤ c * Real.exp (x / 8) := by
+  have h1 := Real.pow_div_factorial_le_exp (x / 8) (by positivity) (n + 1)
   rw [div_le_iff₀ hc] at h
-  have h2 : A * x ^ 4 ≤ c * ((x / 8) ^ 5 / 120) := by
-    have h3 : 0 ≤ x ^ 4 := by positivity
-    nlinarith
-  exact h2.trans (mul_le_mul_of_nonneg_left h1 hc.le)
+  have hf : (0 : ℝ) < 8 ^ (n + 1) * (n + 1).factorial := by positivity
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left h1 hc.le)
+  have e : c * ((x / 8) ^ (n + 1) / (n + 1).factorial) =
+      x * c * x ^ n / (8 ^ (n + 1) * (n + 1).factorial) := by
+    rw [div_pow, pow_succ x]; field_simp
+  rw [e, le_div_iff₀ hf]
+  calc A * x ^ n * (8 ^ (n + 1) * (n + 1).factorial) = 8 ^ (n + 1) * (n + 1).factorial * A * x ^ n := by ring
+    _ ≤ x * c * x ^ n := mul_le_mul_of_nonneg_right h (by positivity)
 
 /-- The numbers in the assembly theorem as functions of the pitch `M`. -/
 theorem numbers {M h₁ h₂ : ℕ} (hM : 10 ^ 10 ≤ M) :
@@ -100,27 +102,29 @@ theorem log_ten_le : 8 * Real.log 10 ≤ 19 := by
   linarith
 
 /-- **The choice of the cell size** `s = ⌈exp (B y)⌉`, with a large constant `B`. The logarithm of the pitch
-is at most a multiple of `y⁴`, and it is small compared with `s^(1/8)`. -/
-theorem exists_sizes (K : LengthConsts) (r₀ a : ℕ) (B₀ : ℝ) {c : ℝ} (hc : 0 < c) :
-    ∃ (C : ℝ) (s : ℝ → ℕ), ∀ y, 1 ≤ y → K.Good y (s y) r₀ ∧ B₀ * y ≤ Real.log (s y) ∧
-      10 ^ 12 * s y ≤ K.ringRadius y (s y) ∧
-      Real.log ((10 ^ 8 * K.ringRadius y (s y) : ℕ) : ℝ) ≤ C * y ^ 4 ∧
-      a * Real.log ((10 ^ 8 * K.ringRadius y (s y) : ℕ) : ℝ) + 3 ≤
+is at most a multiple of `y^(2 + e)`, and it is small compared with `s^(1/8)`. -/
+theorem exists_sizes {r₀ e : ℕ} (F : LengthFamily r₀ e) (a : ℕ) (B₀ : ℝ) {c : ℝ} (hc : 0 < c) :
+    ∃ (C : ℝ) (s : ℝ → ℕ), ∀ y, 1 ≤ y → F.C₀ * y ≤ Real.log (s y) ∧ B₀ * y ≤ Real.log (s y) ∧
+      10 ^ 12 * s y ≤ F.radius y (s y) ∧
+      Real.log ((10 ^ 8 * F.radius y (s y) : ℕ) : ℝ) ≤ C * y ^ (2 + e) ∧
+      a * Real.log ((10 ^ 8 * F.radius y (s y) : ℕ) : ℝ) + 3 ≤
         min c 1 * Real.exp (Real.log (s y) / 8) := by
-  obtain ⟨C₂, hC₂, good⟩ := K.exists_good r₀
-  obtain ⟨C₃, hC₃, logr⟩ := K.exists_log_ringRadius_le
+  have hC₂ := F.one_le_C₀
+  obtain ⟨C₃, hC₃, logr⟩ := F.log_radius
   set c' := min c 1 with hc'
   have hc0 : 0 < c' := lt_min hc one_pos
   set A₀ : ℝ := a * (19 + C₃) + 3 with hA₀
   have hA₀' : 0 ≤ A₀ := by positivity
-  set B : ℝ := |B₀| + C₂ + 3932160 * A₀ / c' with hB
-  have hq : 0 ≤ 3932160 * A₀ / c' := by positivity
+  set N : ℝ := 8 ^ (2 + e + 1) * (2 + e + 1).factorial with hN
+  have hN0 : 0 ≤ N := by positivity
+  set B : ℝ := |B₀| + F.C₀ + N * A₀ / c' with hB
+  have hq : 0 ≤ N * A₀ / c' := by positivity
   have hB₀ : B₀ ≤ B := by have := le_abs_self B₀; linarith
-  have hB₂ : C₂ ≤ B := by have := abs_nonneg B₀; linarith
-  have hB₆ : 3932160 * A₀ / c' ≤ B := by have := abs_nonneg B₀; linarith
+  have hB₂ : F.C₀ ≤ B := by have := abs_nonneg B₀; linarith
+  have hB₆ : N * A₀ / c' ≤ B := by have := abs_nonneg B₀; linarith
   have hB1 : 1 ≤ B := hC₂.trans hB₂
   clear_value A₀ B
-  refine ⟨19 + C₃ * (B + 1) ^ 2, fun y => ⌈Real.exp (B * y)⌉₊, fun y hy => ?_⟩
+  refine ⟨19 + C₃ * (B + 1) ^ e, fun y => ⌈Real.exp (B * y)⌉₊, fun y hy => ?_⟩
   have hs0 : Real.exp (B * y) ≤ (⌈Real.exp (B * y)⌉₊ : ℝ) := Nat.le_ceil _
   have hs1 : (⌈Real.exp (B * y)⌉₊ : ℝ) < Real.exp (B * y) + 1 := Nat.ceil_lt_add_one (Real.exp_pos _).le
   beta_reduce
@@ -135,12 +139,15 @@ theorem exists_sizes (K : LengthConsts) (r₀ a : ℕ) (B₀ : ℝ) {c : ℝ} (h
       nlinarith
     calc Real.log s ≤ B * y + 1 := (Real.log_le_iff_le_exp hspos).mpr h1
       _ ≤ (B + 1) * y := by linarith
-  have g := good hy ((mul_le_mul_of_nonneg_right hB₂ (by linarith)).trans hx)
-  obtain ⟨r0, r1⟩ := logr g
+  have g : F.C₀ * y ≤ Real.log s := (mul_le_mul_of_nonneg_right hB₂ (by linarith)).trans hx
+  have r1 := logr y s hy g
+  have hrs := F.le_radius y s hy g
+  have hspos' : 0 < s := by exact_mod_cast hspos
+  have r0 : 0 < F.radius y s := by omega
   have hyx : y ≤ Real.log s := le_trans (le_mul_of_one_le_left (by linarith) hB1) hx
-  have hm : Real.log ((10 ^ 8 * K.ringRadius y s : ℕ) : ℝ) =
-      8 * Real.log 10 + Real.log (K.ringRadius y s) := by
-    have h1 : ((K.ringRadius y s : ℕ) : ℝ) ≠ 0 := by exact_mod_cast r0.ne'
+  have hm : Real.log ((10 ^ 8 * F.radius y s : ℕ) : ℝ) =
+      8 * Real.log 10 + Real.log (F.radius y s) := by
+    have h1 : ((F.radius y s : ℕ) : ℝ) ≠ 0 := by exact_mod_cast r0.ne'
     rw [Nat.cast_mul, Real.log_mul (by positivity) h1, Nat.cast_pow, Real.log_pow]
     norm_num
   have h10 := log_ten_le
@@ -148,32 +155,27 @@ theorem exists_sizes (K : LengthConsts) (r₀ a : ℕ) (B₀ : ℝ) {c : ℝ} (h
   set x := Real.log s with hxdef
   have hx1 : 1 ≤ x := hy.trans hyx
   have hBx : B ≤ x := le_trans (le_mul_of_one_le_right (by linarith) hy) hx
-  have hrs : 10 ^ 12 * s ≤ K.ringRadius y s := by
-    have e : K.ringRadius y s = 10 ^ 12 * s * K.endWidth y s := by
-      simp only [LengthConsts.ringRadius, LengthConsts.margin]; ring
-    rw [e] at r0 ⊢
-    exact Nat.le_mul_of_pos_right _ (Nat.pos_of_mul_pos_left r0)
-  have hx4 : 1 ≤ x ^ 4 := one_le_pow₀ hx1
+  have hx4 : 1 ≤ x ^ (2 + e) := one_le_pow₀ hx1
   refine ⟨g, (mul_le_mul_of_nonneg_right hB₀ (by linarith)).trans hx, hrs, ?_, ?_⟩
-  · have h5 : y ^ 2 * x ^ 2 ≤ (B + 1) ^ 2 * y ^ 4 := by
-      have h6 : x ^ 2 ≤ ((B + 1) * y) ^ 2 := pow_le_pow_left₀ (by linarith) hx' 2
-      calc y ^ 2 * x ^ 2 ≤ y ^ 2 * ((B + 1) * y) ^ 2 := mul_le_mul_of_nonneg_left h6 (by positivity)
-        _ = _ := by ring
-    have h7 : 1 ≤ y ^ 4 := one_le_pow₀ hy
-    have h8 : C₃ * (y ^ 2 * x ^ 2) ≤ C₃ * ((B + 1) ^ 2 * y ^ 4) := mul_le_mul_of_nonneg_left h5 hC₃
-    calc _ ≤ 19 * y ^ 4 + C₃ * ((B + 1) ^ 2 * y ^ 4) := by linarith
+  · have h5 : y ^ 2 * x ^ e ≤ (B + 1) ^ e * y ^ (2 + e) := by
+      have h6 : x ^ e ≤ ((B + 1) * y) ^ e := pow_le_pow_left₀ (by linarith) hx' e
+      calc y ^ 2 * x ^ e ≤ y ^ 2 * ((B + 1) * y) ^ e := mul_le_mul_of_nonneg_left h6 (by positivity)
+        _ = _ := by rw [mul_pow, pow_add]; ring
+    have h7 : 1 ≤ y ^ (2 + e) := one_le_pow₀ hy
+    have h8 : C₃ * (y ^ 2 * x ^ e) ≤ C₃ * ((B + 1) ^ e * y ^ (2 + e)) := mul_le_mul_of_nonneg_left h5 hC₃
+    calc _ ≤ 19 * y ^ (2 + e) + C₃ * ((B + 1) ^ e * y ^ (2 + e)) := by linarith
       _ = _ := by ring
-  · have h4 : 8 * Real.log 10 + Real.log (K.ringRadius y s) ≤ (19 + C₃) * x ^ 4 := by
-      have h5 : y ^ 2 * x ^ 2 ≤ x ^ 4 := by
+  · have h4 : 8 * Real.log 10 + Real.log (F.radius y s) ≤ (19 + C₃) * x ^ (2 + e) := by
+      have h5 : y ^ 2 * x ^ e ≤ x ^ (2 + e) := by
         have h6 : y ^ 2 ≤ x ^ 2 := pow_le_pow_left₀ (by linarith) hyx 2
-        calc y ^ 2 * x ^ 2 ≤ x ^ 2 * x ^ 2 := mul_le_mul_of_nonneg_right h6 (by positivity)
-          _ = x ^ 4 := by ring
-      have h8 : C₃ * (y ^ 2 * x ^ 2) ≤ C₃ * x ^ 4 := mul_le_mul_of_nonneg_left h5 hC₃
-      calc _ ≤ 19 * x ^ 4 + C₃ * x ^ 4 := by linarith
+        calc y ^ 2 * x ^ e ≤ x ^ 2 * x ^ e := mul_le_mul_of_nonneg_right h6 (by positivity)
+          _ = x ^ (2 + e) := (pow_add _ _ _).symm
+      have h8 : C₃ * (y ^ 2 * x ^ e) ≤ C₃ * x ^ (2 + e) := mul_le_mul_of_nonneg_left h5 hC₃
+      calc _ ≤ 19 * x ^ (2 + e) + C₃ * x ^ (2 + e) := by linarith
         _ = _ := by ring
-    have h5 := pow_four_le_exp (A := A₀) hc0 (by linarith : 0 ≤ x) (hB₆.trans hBx)
+    have h5 := pow_le_exp (A := A₀) (2 + e) hc0 (by linarith : 0 ≤ x) (hB₆.trans hBx)
     have h7 := mul_le_mul_of_nonneg_left h4 (Nat.cast_nonneg (α := ℝ) a)
-    have h8 : a * ((19 + C₃) * x ^ 4) + 3 ≤ A₀ * x ^ 4 := by
+    have h8 : a * ((19 + C₃) * x ^ (2 + e)) + 3 ≤ A₀ * x ^ (2 + e) := by
       rw [hA₀, add_mul]
       linarith
     linarith
@@ -249,12 +251,13 @@ theorem branch_of_passes {L q r₀ h₁ h₂ c₁ c₂ ρ : ℕ} [NeZero L] [NeZ
 end InitialFromPasses
 
 open InitialFromPasses in
-/-- **Theorem 2 from the two passes**, with the exponent `4` for the size of the mesh. -/
-theorem initialEnsemble_of_passes {q r₀ : ℕ} [NeZero q] (h : MeshPasses q r₀) : InitialEnsemble q r₀ 4 := by
-  obtain ⟨K, h₁, h₂, c₁, c₂, C₁, hP⟩ := h
+/-- **Theorem 2 from the two passes**, with the exponent `2 + e` for the size of the mesh. -/
+theorem initialEnsemble_of_passes {q r₀ e : ℕ} [NeZero q] (h : MeshPasses q r₀ e) :
+    InitialEnsemble q r₀ (2 + e) := by
+  obtain ⟨F, h₁, h₂, c₁, c₂, C₁, hP⟩ := h
   obtain ⟨C₄, C₅, c, hC₄, hc, base⟩ := oriented_base r₀ 10000
   refine ⟨256 + (c₁ + c₂ + 8), h₁ + h₂ + 4, fun a C₀ => ?_⟩
-  obtain ⟨C, s, key⟩ := exists_sizes K r₀ a (|C₀| + |C₁| + C₄ + C₅ + a) hc
+  obtain ⟨C, s, key⟩ := exists_sizes F a (|C₀| + |C₁| + C₄ + C₅ + a) hc
   have hB : ∀ y, 1 ≤ y → ∀ D ≤ |C₀| + |C₁| + C₄ + C₅ + a, D * y ≤ Real.log (s y) := fun y hy D hD =>
     (mul_le_mul_of_nonneg_right hD (by linarith)).trans (key y hy).2.1
   have a0 := le_abs_self C₀
@@ -263,11 +266,17 @@ theorem initialEnsemble_of_passes {q r₀ : ℕ} [NeZero q] (h : MeshPasses q r�
   have a1' := abs_nonneg C₁
   have a5 : (0 : ℝ) ≤ C₅ := Nat.cast_nonneg _
   have a6 : (0 : ℝ) ≤ a := Nat.cast_nonneg _
-  refine ⟨h₁ + 4, C, fun y => 10 ^ 8 * K.ringRadius y (s y), s, fun y hy => ?_, ?_⟩
+  refine ⟨h₁ + 4, C, fun y => 10 ^ 8 * F.radius y (s y), s, fun y hy => ?_, ?_⟩
   · obtain ⟨g, -, h2, h3, h4⟩ := key y hy
-    have hs1 := g.one_lt_s
+    have hC₀ := F.one_le_C₀
+    have hlog : 1 ≤ Real.log (s y) := le_trans (by nlinarith) g
+    have hs1 : 1 < s y := by
+      by_contra h
+      have h5 : (s y : ℝ) ≤ 1 := by exact_mod_cast not_lt.mp h
+      have h6 := Real.log_nonpos (Nat.cast_nonneg _) h5
+      linarith
     have hs0 : (0 : ℝ) < s y := by exact_mod_cast zero_lt_one.trans hs1
-    have hs2 : s y ≤ 10 ^ 8 * K.ringRadius y (s y) := by omega
+    have hs2 : s y ≤ 10 ^ 8 * F.radius y (s y) := by omega
     refine ⟨hB y hy _ (by linarith), hs2, ?_, ?_, ?_⟩
     · have h5 := hB y hy a (by linarith)
       have h6 := Real.log_le_sub_one_of_pos hs0
@@ -276,7 +285,7 @@ theorem initialEnsemble_of_passes {q r₀ : ℕ} [NeZero q] (h : MeshPasses q r�
       exact (by exact_mod_cast h8 : a ≤ s y).trans hs2
     · refine (Real.log_le_iff_le_exp ?_).mp h3
       exact_mod_cast (zero_lt_one.trans hs1).trans_le hs2
-    · have h5 := g.one_le_log
+    · have h5 := hlog
       have h6 : min c 1 * Real.exp (Real.log (s y) / 8) ≤ 1 * s y := by
         refine mul_le_mul (min_le_right _ _) ?_ (Real.exp_pos _).le zero_le_one
         calc Real.exp (Real.log (s y) / 8) ≤ Real.exp (Real.log (s y)) := Real.exp_le_exp.mpr (by linarith)
@@ -294,15 +303,15 @@ theorem initialEnsemble_of_passes {q r₀ : ℕ} [NeZero q] (h : MeshPasses q r�
     rw [← hs] at g h2 h4 hB' hL ⊢
     set y := 1 + b with hy
     have hs0 : (0 : ℝ) < G.s := by exact_mod_cast G.s_pos
-    have hL1 : 10 ^ 8 * K.ringRadius y G.s ≤ L := (Nat.le_self_pow (by omega) _).trans hL
-    obtain ⟨A, hA, hA1, hA2⟩ := K.exists_meshData G g hM hL1
-    set m := 10 ^ 8 * K.ringRadius y G.s with hm
+    have hL1 : 10 ^ 8 * F.radius y G.s ≤ L := (Nat.le_self_pow (by omega) _).trans hL
+    obtain ⟨A, hA, hA1, hA2⟩ := F.exists_meshData y G hy1 g hM hL1
+    set m := 10 ^ 8 * F.radius y G.s with hm
     have hM10 : 10 ^ 10 ≤ A.m := by have := G.s_pos; omega
     have hMs : G.s ≤ A.m := by omega
     have hpow : A.m ^ 2 ≤ m ^ (h₁ + h₂ + 4) := calc
       A.m ^ 2 ≤ A.m ^ (h₁ + h₂ + 4) := Nat.pow_le_pow_right (by omega) (by omega)
       _ ≤ _ := Nat.pow_le_pow_left hA2 _
-    obtain ⟨D, hD, hC⟩ := hP H G A g hM (le_trans (Nat.mul_le_mul_right _ (by norm_num)) hL1)
+    obtain ⟨D, hD, hC⟩ := hP H G A hy1 g hM (le_trans (Nat.mul_le_mul_right _ (by norm_num)) hL1)
       (hB' _ (by linarith)) hA hA2 (m ^ (h₁ + h₂ + 4))
       (le_trans (by rw [sq]; exact Nat.mul_le_mul_right _ (by omega)) hpow)
     -- the final error
@@ -316,7 +325,7 @@ theorem initialEnsemble_of_passes {q r₀ : ℕ} [NeZero q] (h : MeshPasses q r�
       rw [e8]
       exact mul_le_of_le_one_left (Real.rpow_nonneg hs0.le _) (min_le_right _ _)
     have h9 : a * Real.log (m : ℕ) + 3 ≤ c * (G.s * Real.log G.s) := by
-      have hx1 := g.one_le_log
+      have hx1 : 1 ≤ Real.log G.s := le_trans (by nlinarith [F.one_le_C₀]) g
       have h5 : Real.exp (Real.log G.s / 8) ≤ G.s := by
         calc _ ≤ Real.exp (Real.log G.s) := Real.exp_le_exp.mpr (by linarith)
           _ = G.s := Real.exp_log hs0
@@ -348,9 +357,9 @@ theorem initialEnsemble_of_passes {q r₀ : ℕ} [NeZero q] (h : MeshPasses q r�
       exact (Nat.mul_le_mul (h12.trans hMs) hMs).trans ((sq A.m).symm.le.trans hpow)
     · exact Real.exp_le_exp.mpr (by linarith)
 
-/-- **Corollary 1 from the two passes**, with the exponent `4`. -/
-theorem blockDiameter_of_passes {q r₀ : ℕ} [NeZero q] (h : 2 ≤ q → MeshPasses q r₀) :
-    BlockDiameterTheorem q r₀ 4 :=
+/-- **Corollary 1 from the two passes**, with the exponent `2 + e`. -/
+theorem blockDiameter_of_passes {q r₀ e : ℕ} [NeZero q] (h : 2 ≤ q → MeshPasses q r₀ e) :
+    BlockDiameterTheorem q r₀ (2 + e) :=
   blockDiameter_of_initial fun hq => initialEnsemble_of_passes (h hq)
 
 end GibbsDepth

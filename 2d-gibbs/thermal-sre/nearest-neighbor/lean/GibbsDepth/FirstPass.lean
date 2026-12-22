@@ -1,16 +1,16 @@
 import GibbsDepth.DiskLinked
-import GibbsDepth.RingPressure
 import GibbsDepth.MeshTransport
 import GibbsDepth.OpenedRegular
-import GibbsDepth.InitialFromPasses
+import GibbsDepth.CorridorOrder
 
 /-!
 # The first pass: all disks of the mesh
 
-This file builds the first pass of the assembly, `DiskPass`, for the oriented amplitude `G.tiltAmp H` on the
-mesh of `MeshScales.lean`. It combines
+This file builds the first pass of the assembly, `DiskPass`, for the oriented amplitude `G.tiltAmp H` on a
+mesh. It combines
 * the exact cuts and the linked operations at all disks (`DiskLinked.lean`),
-* the comparison of pressures for a disk with one ring (`RingPressure.lean`),
+* a comparison of pressures at the disks, `RingComparison`, which is a hypothesis; for one ring it is proved
+  in `RingPressure.lean`,
 * the regularity of the amplitudes of the opened disks (`OpenedRegular.lean`),
 * the relative order at a disk (`DiskOrder.lean`), which gives the reference `S v` as a positive combination
   of the outside weights of finitely many opened disks,
@@ -19,7 +19,7 @@ mesh of `MeshScales.lean`. It combines
 **Main results**
 * `IsFirstPass t H cap D cfg`: the facts about the pass `D` that the second pass uses. Its parts are those of
   the mesh amplitude, and the replacement `ξ` at `v` is the opened disk with the configuration `cfg v ξ`.
-* `RingComparison`, `exists_ringComparison`: the choice of the constants in the lengths.
+* `RingComparison`: the comparison of pressures at all disks of a mesh, which is the input of this file.
 * `exists_firstPass`: the first pass exists, with any fixed accuracy `δ`, for `log s ≥ C₀ (1 + b)`.
 -/
 
@@ -47,28 +47,13 @@ structure IsFirstPass {L ρ₀ q : ℕ} {G : Scales L ρ₀} [NeZero L] {A : Mes
   repl : ∀ v ξ, D.M v ξ = t.M H v (cfg v ξ)
   norm_le : ∀ v ξ i, ‖(cfg v ξ).P i‖ ≤ cap
 
-/-- The comparison of pressures at all disks with the lengths `K`, with the loss `2 s^{-a}`. By
-`exists_mesh_comparison` it holds if the constants in `K` are large. -/
-def RingComparison (ρ₀ q : ℕ) (K : LengthConsts) : Prop :=
-  ∃ C : ℝ, 1 ≤ C ∧ ∀ {L : ℕ} [NeZero L] {b : ℝ} (H : Interaction L q ρ₀ b)
-    {G : Scales L ρ₀} (h : K.Good (1 + b) G.s ρ₀) (hM : G.M = 10000)
-    (hL : 100 * K.ringRadius (1 + b) G.s ≤ L) (c : Site L) (h₁ : G.IsEdge c.1) (h₂ : G.IsEdge c.2),
-    C * (1 + b) ≤ Real.log G.s →
-    let S := (K.diskLengths (1 + b) G h hM hL).disk c h₁ h₂
-    PressureComparison (S.disk \ S.deep) (S.diskHam H)
-      (fun ξ : S.Repl q ((S.r : ℝ) ^ (12 * (K.a + 9))) => S.openedHam H ξ.1.1 ξ.1.2) ((S.r : ℝ) ^ K.a)
-      (2 / (G.s : ℝ) ^ K.a)
-
-/-- Suitable constants for the lengths exist. -/
-theorem exists_ringComparison (ρ₀ q : ℕ) [NeZero q] {a : ℕ} (ha : 9 ≤ a) :
-    ∃ K : LengthConsts, K.a = a ∧ RingComparison ρ₀ q K := by
-  obtain ⟨Ch, Cw, h1, h2, h⟩ := exists_mesh_comparison ρ₀ q ha
-  have h3 : (0 : ℝ) ≤ ρ₀ := Nat.cast_nonneg _
-  obtain ⟨K, hK, e1, e2, e3⟩ : ∃ K : LengthConsts, K.a = a ∧ Ch ≤ K.Ch ∧ Cw ≤ K.Cw ∧
-      12 * ((ρ₀ : ℝ) + 1) ≤ K.Cv :=
-    ⟨⟨a, Ch, Cw, 12 * ((ρ₀ : ℝ) + 1), h1, h2, by linarith⟩, rfl, le_rfl, le_rfl, le_rfl⟩
-  subst hK
-  exact ⟨K, rfl, h K rfl e1 e2 e3⟩
+/-- **The comparison of pressures at all disks of a mesh**, with the loss `c₀`, for the replacements with
+fields of norm at most `r^p` and for operators near the boundary of the disk with norms at most `r²`. For one
+ring it follows from `exists_mesh_comparison`. -/
+def RingComparison {L ρ₀ q : ℕ} {G : Scales L ρ₀} [NeZero L] (A : MeshData G) {b : ℝ}
+    (H : Interaction L q ρ₀ b) (p : ℕ) (c₀ : ℝ) : Prop :=
+  ∀ v : Vtx A.n, PressureComparison ((A.dsk v).disk \ (A.dsk v).deep) ((A.dsk v).diskHam H)
+    (fun ξ : (A.dsk v).Repl q ((A.r : ℝ) ^ p) => (A.dsk v).openedHam H ξ.1.1 ξ.1.2) ((A.r : ℝ) ^ 2) c₀
 
 namespace MeshData
 variable {L ρ₀ q : ℕ} {G : Scales L ρ₀} [NeZero L] [NeZero q] {A : MeshData G}
@@ -107,70 +92,40 @@ end MeshData
 namespace FirstPass
 
 /-- The scalar conditions of the first pass follow from the size of `s`. -/
-theorem numbers {δ Cr κ : ℝ} (hδ : 0 < δ) (hCr : 0 ≤ Cr) (hκ : 0 ≤ κ) (a : ℕ) : ∃ C : ℝ, 1 ≤ C ∧
+theorem numbers {δ κ : ℝ} (hδ : 0 < δ) (hκ : 0 ≤ κ) (p : ℕ) : ∃ C : ℝ, 1 ≤ C ∧
     ∀ {y s r m D : ℝ}, 1 ≤ y → C * y ≤ Real.log s → 0 < s → s ≤ r → r ≤ m → s ^ 6 ≤ D →
-      Real.log r ≤ Cr * (y ^ 2 * Real.log s ^ 2) → m ≤ 10 ^ 8 * r →
-        Real.log m ≤ s ^ (1 / 8 : ℝ) ∧ r ^ a ≤ Real.exp D ∧ Real.exp (-s) ≤ δ ∧ Real.exp (-(s / 2)) ≤ δ ∧
-          2 / s ≤ δ ∧ 2 * (κ * y) ≤ s ∧ Real.exp (-(s / 4)) ≤ Real.exp (-s ^ (1 / 8 : ℝ)) := by
-  obtain ⟨B, hB⟩ : ∃ B : ℝ, B = 20 + Cr + a + 2 * κ := ⟨_, rfl⟩
-  have ha : (0 : ℝ) ≤ a := Nat.cast_nonneg a
-  have hB0 : 20 ≤ B := by linarith
+      Real.log m ≤ s ^ (1 / 8 : ℝ) → r ^ p ≤ Real.exp D ∧ Real.exp (-s) ≤ δ ∧ Real.exp (-(s / 2)) ≤ δ ∧
+        2 * (κ * y) ≤ s ∧ Real.exp (-(s / 4)) ≤ Real.exp (-s ^ (1 / 8 : ℝ)) := by
+  have hp : (0 : ℝ) ≤ p := Nat.cast_nonneg p
   have hδ' : 0 ≤ 2 / δ := by positivity
-  refine ⟨3932160 * B / 1 + 2 / δ, by rw [div_one]; linarith, ?_⟩
-  intro y s r m D hy hC hs hsr hrm hD hr hm
+  refine ⟨8 * p + 2 * κ + 2 / δ + 100, by linarith, ?_⟩
+  intro y s r m D hy hC hs hsr hrm hD hm
   set x := Real.log s with hx
   have hy0 : 0 ≤ y := by linarith
-  have h1 : 3932160 * B / 1 + 2 / δ ≤ x := (le_mul_of_one_le_right (by rw [div_one]; linarith) hy).trans hC
-  have hBx : 3932160 * B / 1 ≤ x := by linarith
-  have hx20 : 20 ≤ x := by rw [div_one] at hBx; linarith
-  have hyx : y ≤ x := le_trans (le_mul_of_one_le_left hy0 (by rw [div_one]; linarith)) hC
-  have key := InitialFromPasses.pow_four_le_exp one_pos (by linarith : 0 ≤ x) hBx
-  rw [one_mul] at key
+  have h1 : 8 * p + 2 * κ + 2 / δ + 100 ≤ x := (le_mul_of_one_le_right (by linarith) hy).trans hC
   have hex : Real.exp x = s := Real.exp_log hs
   have h8 : s ^ (1 / 8 : ℝ) = Real.exp (x / 8) := by
     rw [Real.rpow_def_of_pos hs]; congr 1; ring
-  have hx1 : 1 ≤ x ^ 4 := one_le_pow₀ (by linarith)
-  have hxx : x ≤ x ^ 4 := le_self_pow₀ (by linarith) (by norm_num)
-  have hx4 : 0 ≤ x ^ 4 := by positivity
-  have hyx4 : y ^ 2 * x ^ 2 ≤ x ^ 4 := by
-    calc y ^ 2 * x ^ 2 ≤ x ^ 2 * x ^ 2 := by gcongr
-      _ = x ^ 4 := by ring
   have hr0 : 0 < r := by linarith
-  have hm0 : 0 < m := by linarith
-  have e1 : Real.exp (x / 8) ≤ s := by rw [← hex]; exact Real.exp_le_exp.mpr (by linarith)
   have hxs : x ≤ s := by have := Real.add_one_le_exp x; rw [hex] at this; linarith
   have h2s : 2 / s ≤ δ := by
     rw [div_le_iff₀ hs]
-    have h2 : 2 / δ ≤ s := by rw [div_one] at h1; linarith
+    have h2 : 2 / δ ≤ s := by linarith
     rwa [div_le_iff₀' hδ] at h2
   have hexp : ∀ {z : ℝ}, 0 < z → Real.exp (-z) ≤ 1 / z := fun {z} hz => by
     rw [Real.exp_neg, one_div]
     exact inv_anti₀ hz (by have := Real.add_one_le_exp z; linarith)
-  have hlogr : Real.log r ≤ Cr * x ^ 4 := hr.trans (mul_le_mul_of_nonneg_left hyx4 hCr)
-  refine ⟨?_, ?_, ?_, ?_, h2s, ?_, ?_⟩
-  · have h2 : Real.log m ≤ Real.log (10 ^ 8) + Real.log r := by
-      rw [← Real.log_mul (by norm_num) hr0.ne']
-      exact Real.log_le_log hm0 hm
-    have h3 : Real.log (10 ^ 8) ≤ 20 := by
-      rw [Real.log_pow, ← Real.log_rpow (by norm_num)]
-      rw [Real.log_le_iff_le_exp (by positivity)]
-      have h4 : (2.7182818283 : ℝ) ^ 20 ≤ Real.exp 1 ^ 20 :=
-        pow_le_pow_left₀ (by norm_num) Real.exp_one_gt_d9.le 20
-      rw [← Real.exp_nat_mul] at h4
-      norm_num at h4 ⊢
-      linarith
-    rw [h8]
-    refine le_trans ?_ key
-    nlinarith
-  · have h2 : r ^ a = Real.exp (a * Real.log r) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · have h2 : r ^ p = Real.exp (p * Real.log r) := by
       rw [Real.exp_nat_mul, Real.exp_log hr0]
     rw [h2]
     refine Real.exp_le_exp.mpr (le_trans ?_ hD)
-    have h3 : (a : ℝ) ≤ Real.exp (x / 8) := le_trans (by nlinarith) key
-    have h4 : Real.log r ≤ Real.exp (x / 8) := le_trans (hlogr.trans (by nlinarith)) key
-    calc (a : ℝ) * Real.log r ≤ Real.exp (x / 8) * Real.exp (x / 8) := by
+    have h3 : (p : ℝ) ≤ Real.exp (x / 8) := by have := Real.add_one_le_exp (x / 8); linarith
+    have h4 : Real.log r ≤ Real.exp (x / 8) := by
+      rw [← h8]; exact (Real.log_le_log hr0 hrm).trans hm
+    calc (p : ℝ) * Real.log r ≤ Real.exp (x / 8) * Real.exp (x / 8) := by
           have := Real.exp_nonneg (x / 8)
-          exact (mul_le_mul_of_nonneg_left h4 ha).trans (mul_le_mul_of_nonneg_right h3 this)
+          exact (mul_le_mul_of_nonneg_left h4 hp).trans (mul_le_mul_of_nonneg_right h3 this)
       _ = Real.exp (x / 4) := by rw [← Real.exp_add]; congr 1; ring
       _ ≤ s := by rw [← hex]; exact Real.exp_le_exp.mpr (by linarith)
       _ ≤ s ^ 6 := le_self_pow₀ (by linarith) (by norm_num)
@@ -179,10 +134,9 @@ theorem numbers {δ Cr κ : ℝ} (hδ : 0 < δ) (hCr : 0 ≤ Cr) (hκ : 0 ≤ κ
     norm_num
   · refine (hexp (by positivity : 0 < s / 2)).trans (le_trans (le_of_eq ?_) h2s)
     rw [one_div_div]
-  · refine le_trans ?_ e1
-    refine le_trans ?_ key
-    have h2 : κ * y ≤ κ * x ^ 4 := mul_le_mul_of_nonneg_left (hyx.trans hxx) hκ
-    nlinarith
+  · have h2 : 2 * κ * y ≤ (8 * p + 2 * κ + 2 / δ + 100) * y :=
+      mul_le_mul_of_nonneg_right (by linarith) hy0
+    linarith
   · refine Real.exp_le_exp.mpr (neg_le_neg ?_)
     rw [h8]
     have h2 : Real.exp (x / 8) * 4 ≤ s := by
@@ -194,39 +148,31 @@ theorem numbers {δ Cr κ : ℝ} (hδ : 0 < δ) (hCr : 0 ≤ Cr) (hκ : 0 ≤ κ
 
 end FirstPass
 
-/-- **The first pass exists.** For the lengths `K` with the comparison of pressures at the rings, for seams
-with `h₀ ≤ Cs s` and `s ^ 5 ≤ Cs kw`, and for cells with `log s ≥ C₀ (1 + b)`, the oriented amplitude has a
-first pass at the disks. The accuracy `δ` is any constant, changes are moved to the output at the cost `m³`,
-and there is one color. The fields of the replacements have norm at most `r^(12 (a + 9))`. -/
-theorem exists_firstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) {K : LengthConsts} (hK : RingComparison ρ₀ q K)
-    (ha : 9 ≤ K.a) (Cs : ℕ)
-    {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) : ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ {L : ℕ} [NeZero L] {b : ℝ}
-      (H : Interaction L q ρ₀ b) {G : Scales L ρ₀} {A : MeshData G} (t : SeamScales A)
-      (hG : K.Good (1 + b) G.s ρ₀) (hM : G.M = 10000) (hL : 100 * K.ringRadius (1 + b) G.s ≤ L),
-        t.h₀ ≤ Cs * G.s → G.s ^ 5 ≤ Cs * t.kw →
-        C₀ * (1 + b) ≤ Real.log G.s → A.toDiskLengths = K.diskLengths (1 + b) G hG hM hL →
-          A.m ≤ 10 ^ 8 * K.ringRadius (1 + b) G.s → ∀ ρ : ℕ, 10 * A.m ≤ ρ →
-            ∃ (D : DiskPass q A.sq δ ((A.m : ℝ) ^ 3) 1 (Real.exp (-(G.s : ℝ) ^ (1 / 8 : ℝ))) ρ)
-              (cfg : ∀ v, D.Ξ v → Cfg (A.dsk v) q), IsFirstPass t H ((A.r : ℝ) ^ (12 * (K.a + 9))) D cfg := by
+/-- **The first pass exists.** For a mesh with the comparison of pressures at all disks, for lengths with the
+properties `DiskScale` and `OrderScales`, and for cells with `log s ≥ C₀ (1 + b)`, the oriented amplitude has
+a first pass at the disks. The accuracy `δ` is any constant, changes are moved to the output at the cost `m³`,
+and there is one color. The fields of the replacements have norm at most `r^p`. -/
+theorem exists_firstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (Cs p : ℕ) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
+    ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ {L : ℕ} [NeZero L] {b : ℝ} (H : Interaction L q ρ₀ b) {G : Scales L ρ₀}
+      {A : MeshData G} (t : SeamScales A), G.M = 10000 → C₀ * (1 + b) ≤ Real.log G.s → A.DiskScale →
+        t.OrderScales 1 b Cs → RingComparison A H p (δ / (8 * 10 ^ 4)) → ∀ ρ : ℕ, 10 * A.m ≤ ρ →
+          ∃ (D : DiskPass q A.sq δ ((A.m : ℝ) ^ 3) 1 (Real.exp (-(G.s : ℝ) ^ (1 / 8 : ℝ))) ρ)
+            (cfg : ∀ v, D.Ξ v → Cfg (A.dsk v) q), IsFirstPass t H ((A.r : ℝ) ^ p) D cfg := by
   obtain ⟨C₁, κ, hC₁, hκ, h₁⟩ := exists_disk_linked ρ₀ 10000
   obtain ⟨C₂, hC₂, h₂⟩ := exists_disk_fresh ρ₀ 10000 q hq hκ
   obtain ⟨κ₃, hκ₃, h₃⟩ := exists_order_disk ρ₀ 10000
   obtain ⟨C₃, hC₃, h₃⟩ := h₃ (δ := δ / 2) (by positivity) (by linarith)
   obtain ⟨C₄, hC₄, h₄⟩ := exists_disk_transport_pow ρ₀ 10000 (zero_le_one.trans hκ)
-  obtain ⟨C₅, hC₅, h₅⟩ := hK
-  obtain ⟨C₆, hC₆, h₆⟩ := exists_openedRegular ρ₀ q Cs (12 * (K.a + 9))
-  obtain ⟨C₇, hC₇, h₇⟩ := K.exists_diskScale
-  obtain ⟨Cr, hCr, h₈⟩ := K.exists_log_ringRadius_le
-  obtain ⟨C₉, hC₉, h₉⟩ := FirstPass.numbers (δ := δ / (8 * 10 ^ 4)) (by positivity) hCr hκ₃ (12 * (K.a + 9))
-  refine ⟨C₁ + C₂ + C₃ + C₄ + C₅ + C₆ + C₇ + C₉, by linarith, ?_⟩
-  intro L _ b H G A t hG hM hL ht₁ ht₂ hs hA hm ρ hρ
+  obtain ⟨C₆, hC₆, h₆⟩ := exists_openedRegular ρ₀ q Cs p
+  obtain ⟨C₉, hC₉, h₉⟩ := FirstPass.numbers (δ := δ / (8 * 10 ^ 4)) (by positivity) hκ₃ p
+  refine ⟨C₁ + C₂ + C₃ + C₄ + C₆ + C₉ + 100, by linarith, ?_⟩
+  intro L _ b H G A t hM hs hD ht hcomp ρ hρ
+  have ht₁ := ht.tight.h₀_le
+  have ht₂ := ht.tight.le_kw
   have hb := WeightedEvolution.strength_nonneg H
-  have use : ∀ {C : ℝ}, C ≤ C₁ + C₂ + C₃ + C₄ + C₅ + C₆ + C₇ + C₉ → C * (1 + b) ≤ Real.log G.s := fun h =>
+  have use : ∀ {C : ℝ}, C ≤ C₁ + C₂ + C₃ + C₄ + C₆ + C₉ + 100 → C * (1 + b) ≤ Real.log G.s := fun h =>
     (mul_le_mul_of_nonneg_right h (by linarith)).trans hs
   have hs₀ : (0 : ℝ) < G.s := Nat.cast_pos.mpr G.s_pos
-  have hD : A.DiskScale := h₇ hG hM hL (use (by linarith)) A hA
-  have hr : A.r = K.ringRadius (1 + b) G.s := congrArg DiskLengths.r hA
-  have hsA : A.s = G.s := congrArg DiskLengths.s hA
   have hD₀ := hD.reach_le
   have hzw : G.zw ≤ A.D := zw_le_of_margin hD₀
   have h₀ := A.toDiskLengths.scales
@@ -235,40 +181,41 @@ theorem exists_firstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) {K : LengthCo
     have h1 := hD.radius_ge
     have h2 : G.s * 1 ≤ G.s * A.D := Nat.mul_le_mul_left _ (by have := A.band_lengths; omega)
     exact_mod_cast (by omega : G.s ≤ A.r)
-  obtain ⟨n₁, n₂, n₃, n₄, n₅, n₆, n₇⟩ := h₉ (y := 1 + b) (s := G.s) (r := A.r) (m := A.m) (D := A.D)
+  have n₁ := ht.pitch
+  obtain ⟨n₂, n₃, n₄, n₆, n₇⟩ := h₉ (y := 1 + b) (s := G.s) (r := A.r) (m := A.m) (D := A.D)
     (by linarith) (use (by linarith)) hs₀ hsr (by exact_mod_cast (by omega : A.r ≤ A.m))
-    (by exact_mod_cast hD.margin_ge)
-    (by rw [hr]; exact (h₈ hG).2) (by rw [hr]; exact_mod_cast hm)
+    (by exact_mod_cast hD.margin_ge) n₁
   have hr1 : (1 : ℝ) ≤ A.r := by exact_mod_cast (by omega : 1 ≤ A.r)
   have hs1 : (1 : ℝ) ≤ G.s := by exact_mod_cast G.s_pos
   have hrm : (A.r : ℝ) ≤ A.m := by exact_mod_cast (by omega : A.r ≤ A.m)
+  -- the distance of the ring from the boundary
+  have hsD : 10 ^ 6 * 10000 ^ 2 * G.s ≤ A.D := by
+    have h1 := G.hs
+    have h2 : 1000 ≤ G.s := by omega
+    calc 10 ^ 6 * 10000 ^ 2 * G.s ≤ 1000 ^ 5 * G.s := Nat.mul_le_mul_right _ (by norm_num)
+      _ ≤ G.s ^ 5 * G.s := Nat.mul_le_mul_right _ (Nat.pow_le_pow_left h2 5)
+      _ = G.s ^ 6 := (pow_succ _ _).symm
+      _ ≤ A.D := hD.margin_ge
   -- Proposition 10
   obtain ⟨T, D, κ', hT, hTc⟩ := h₁ H A hD hM (use (by linarith))
   -- the relative order
   have hlogr : Real.log A.r ≤ (G.s : ℝ) ^ (1 / 8 : ℝ) :=
     (Real.log_le_log (by linarith) hrm).trans n₁
   have horder : ∀ v : Vtx A.n, ∃ (n : ℕ) (a : Fin n → ℝ)
-      (ξ : Fin n → (A.dsk v).Repl q ((A.r : ℝ) ^ (12 * (K.a + 9)))), (∀ j, 0 ≤ a j) ∧
+      (ξ : Fin n → (A.dsk v).Repl q ((A.r : ℝ) ^ (p))), (∀ j, 0 ≤ a j) ∧
         RelOrder (δ / 2) (∑ j, (a j : ℂ) • Transport.ptrace (A.dsk v).used
           ((t.M H v (ofRepl A v (ξ j)))ᴴ * t.M H v (ofRepl A v (ξ j)) *
             ((G.cutGate H (A.dcut v)).op * (G.cutGate H (A.dcut v)).opᴴ)))
           (cutWeight (A.dsk v).disk (G.cutGate H (A.dcut v)) ((A.dsk v).diskAmp H)) := fun v => by
-    have hcomp := h₅ H hG hM hL (A.center v) (A.isEdge_start v.1) (A.isEdge_start v.2) (use (by linarith))
-    rw [← hA] at hcomp
     have hcomp' : PressureComparison ((A.dsk v).disk \ (A.dsk v).deep) ((A.dsk v).diskHam H)
-        (fun ξ : (A.dsk v).Repl q ((A.r : ℝ) ^ (12 * (K.a + 9))) => (A.dsk v).openedHam H ξ.1.1 ξ.1.2)
+        (fun ξ : (A.dsk v).Repl q ((A.r : ℝ) ^ p) => (A.dsk v).openedHam H ξ.1.1 ξ.1.2)
         (2 * (κ₃ * (1 + b) * A.r)) (δ / (8 * 10 ^ 4)) := by
-      refine PressureComparison.mono hcomp Subset.rfl ?_ ?_
-      · calc 2 * (κ₃ * (1 + b) * A.r) = 2 * (κ₃ * (1 + b)) * A.r := by ring
-          _ ≤ A.r * A.r := mul_le_mul_of_nonneg_right (n₆.trans hsr) (by linarith)
-          _ = (A.r : ℝ) ^ 2 := (pow_two _).symm
-          _ ≤ (A.r : ℝ) ^ K.a := pow_le_pow_right₀ hr1 (by omega)
-      · refine le_trans ?_ n₅
-        exact div_le_div_of_nonneg_left (by norm_num) hs₀ (le_self_pow₀ hs1 (by omega))
-    have hsD := (A.dsk v).le_D_of_s_le hM hsA.ge
-    rw [hM] at hsD
+      refine (hcomp v).mono Subset.rfl ?_ le_rfl
+      calc 2 * (κ₃ * (1 + b) * A.r) = 2 * (κ₃ * (1 + b)) * A.r := by ring
+        _ ≤ A.r * A.r := mul_le_mul_of_nonneg_right (n₆.trans hsr) (by linarith)
+        _ = (A.r : ℝ) ^ 2 := (pow_two _).symm
     exact h₃ H (A.dsk v) hM (use (by linarith)) hsD
-      hlogr (isBoundaryCut_dcut A v) (cap := (A.r : ℝ) ^ (12 * (K.a + 9))) n₂
+      hlogr (isBoundaryCut_dcut A v) (cap := (A.r : ℝ) ^ (p)) n₂
       (ε := Real.exp (-(G.s : ℝ))) (n₃.trans (by linarith)) (c₀ := δ / (8 * 10 ^ 4)) (by linarith)
       (Mo := fun ξ => t.M H v (ofRepl A v ξ))
       (fun ξ => h₆ H t ht₁ ht₂ hM (use (by linarith)) n₁ v (ofRepl A v ξ) fun i =>
