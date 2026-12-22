@@ -56,6 +56,8 @@ import GibbsDepth.ClassicalLabels
 import GibbsDepth.QuantumCode
 import GibbsDepth.ParentGap
 import GibbsDepth.LocalProjection
+import GibbsDepth.Quadrature
+import GibbsDepth.WeightConcentration
 import GibbsDepth.Extension
 import GibbsDepth.AlternatingSum
 import GibbsDepth.TorusGeometry
@@ -107,6 +109,8 @@ import GibbsDepth.Synthesis
 import GibbsDepth.BlankSites
 import GibbsDepth.WordPhase
 import GibbsDepth.FreeCircuits
+import GibbsDepth.LocalUpdates
+import GibbsDepth.LocalUpdatesEnsemble
 import GibbsDepth.Trials
 import GibbsDepth.RingGeometry
 import GibbsDepth.DiskGeometry

@@ -86,7 +86,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 43, product word phase | `word_phase`, `word_phase_on`, `word_phase_exp`, `prepared_phase` | Proved, for every list of states, with the error C √m exp(-c L²) for m states |
 | Lemma 44, products on a restricted chart | | |
 | Lemma 45, time of the restricted calculations | | |
-| Lemma 46, borrowed sites | | |
+| Lemma 46, borrowed sites | `exists_weight_concentration`, `exists_blank_circuit` | Partial: proved for large tori and for states prepared without a unitary frame, with a simpler proof. Short tori are not included |
 
 ## Other proved ingredients
 
@@ -118,6 +118,8 @@ These are used in the paper without a number, or stated only as displayed equati
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |
 | Comparison of an exact and a restricted schedule after a common similarity, Eq. (250) | [FlowProducts.lean](GibbsDepth/FlowProducts.lean) |
 | Routing any permutation of an n₁ × n₂ box in depth 2(n₁ + n₂) | [Routing.lean](GibbsDepth/Routing.lean) |
+| Preparing a branch by local updates in parallel: from circuits for the phases about local kernel projections and from blank sites to an exact ensemble with approximate circuits, Eq. (23). The circuits for the phases are a hypothesis | [LocalUpdates.lean](GibbsDepth/LocalUpdates.lean), [LocalUpdatesEnsemble.lean](GibbsDepth/LocalUpdatesEnsemble.lean) |
+| The time averages in Eqs. (87) and (527) as finite sums of evolutions, with few terms and bounded coefficients | [Quadrature.lean](GibbsDepth/Quadrature.lean) |
 | Circuits in which all pairs of spins may interact: products, controlled circuits, synthesis, tests of words, and their embedding into the lattice | [FreeCircuits.lean](GibbsDepth/FreeCircuits.lean) |
 | Exact synthesis: every unitary on a connected region Λ has nearest-neighbor depth at most (144 q²)^\|Λ\| | [Synthesis.lean](GibbsDepth/Synthesis.lean) |
 
