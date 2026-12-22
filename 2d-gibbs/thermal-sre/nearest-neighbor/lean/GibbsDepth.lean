@@ -71,6 +71,7 @@ import GibbsDepth.OrientedBase
 import GibbsDepth.WeightedEvolution
 import GibbsDepth.LineLocalityAux
 import GibbsDepth.LineLocality
+import GibbsDepth.LineLists
 import GibbsDepth.GateCalculus
 import GibbsDepth.LocalStability
 import GibbsDepth.Transport
@@ -109,5 +110,6 @@ import GibbsDepth.Trials
 import GibbsDepth.RingGeometry
 import GibbsDepth.DiskGeometry
 import GibbsDepth.MeshGeometry
+import GibbsDepth.MeshScales
 import GibbsDepth.OrderFromPressure
 import GibbsDepth.OrderOnSpins

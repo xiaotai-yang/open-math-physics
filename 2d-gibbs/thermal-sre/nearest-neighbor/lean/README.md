@@ -101,6 +101,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Products of gates: cones, ratios after a local change, norms, layering | [GateCalculus.lean](GibbsDepth/GateCalculus.lean) |
 | Regular amplitudes and exact cuts, Section 12.2 with Eqs. (249)–(251), for any schedule and any rule of local gates | [RegularAmplitude.lean](GibbsDepth/RegularAmplitude.lean) |
 | Replaced amplitudes: a restoration with new terms and additional seams, their regular form, their cuts and their dependence on local data, Section 16.2 | [SeamAmplitude.lean](GibbsDepth/SeamAmplitude.lean) |
+| Lists of gates along lines and closed curves, with large gates at the ends of lines: a cost calculus that supplies the hypotheses of Lemma 17 and of Eq. (249) | [LineLists.lean](GibbsDepth/LineLists.lean) |
 | Paired information and the isometry of a memory, Eqs. (147)–(153) and (204) | [PairedInformation.lean](GibbsDepth/PairedInformation.lean) |
 | Correcting one marginal, Eqs. (305)–(309) | [MarginalFix.lean](GibbsDepth/MarginalFix.lean) |
 | Lemmas 8 and 22 for registers: conditional information, compatible pressures and the split of a strip, from lower bounds on distances | [GibbsMarkov.lean](GibbsDepth/GibbsMarkov.lean) |
@@ -111,6 +112,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | The geometry of a ring with openings, Section 14.3 | [RingGeometry.lean](GibbsDepth/RingGeometry.lean) |
 | The geometry of a disk with openings: pieces, designated lines, heights, walls and counts, Section 16.1 | [DiskGeometry.lean](GibbsDepth/DiskGeometry.lean) |
 | The mesh of disks and corridors: common marks at both ends of a corridor, splitting of all terms into squares and corridors, distances and counts, Section 16.1 | [MeshGeometry.lean](GibbsDepth/MeshGeometry.lean) |
+| The choice of all lengths of the mesh as functions of βJ and the cell size, as in Eq. (338) for one ring | [MeshScales.lean](GibbsDepth/MeshScales.lean) |
 | Tilings and colorings of the torus | [TorusGeometry.lean](GibbsDepth/TorusGeometry.lean) |
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |
 | Comparison of an exact and a restricted schedule after a common similarity, Eq. (250) | [FlowProducts.lean](GibbsDepth/FlowProducts.lean) |
