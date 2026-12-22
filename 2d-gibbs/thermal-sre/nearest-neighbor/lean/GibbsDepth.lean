@@ -85,4 +85,5 @@ import GibbsDepth.Circuits
 import GibbsDepth.Routing
 import GibbsDepth.Synthesis
 import GibbsDepth.BlankSites
+import GibbsDepth.WordPhase
 import GibbsDepth.Trials

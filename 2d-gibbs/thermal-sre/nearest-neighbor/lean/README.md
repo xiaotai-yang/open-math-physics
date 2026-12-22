@@ -82,8 +82,8 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 39, parallel execution of a sparse word | | |
 | Lemma 40, blank sites from low weight | `blank_sites`, `blank_sites_prescribed` | Proved, with constants α, κ that do not depend on q. The reversible code is a short recursion, see below |
 | Lemma 41, workspace for a short preparation | `short_preparation_workspace`, `short_preparation_workspace_prescribed` | Proved |
-| Lemma 42, addition using occupied helpers | | |
-| Lemma 43, product word phase | | |
+| Lemma 42, addition using occupied helpers | `occupied_additions`, `depthOn_ctl_special` | Proved, on the torus and inside boxes. Half of the sites may be controls |
+| Lemma 43, product word phase | `word_phase`, `word_phase_on`, `word_phase_exp`, `prepared_phase` | Proved, for every list of states, with the error C √m exp(-c L²) for m states |
 | Lemma 44, products on a restricted chart | | |
 | Lemma 45, time of the restricted calculations | | |
 | Lemma 46, borrowed sites | | |
@@ -117,6 +117,7 @@ These are used in the paper without a number, or stated only as displayed equati
 - **Section 18.** The code of Eqs. (455)–(464) is replaced by a hiding code: a superposition of the words of a random linear code, with a one-site matrix at every site. Operators on few sites see a prescribed product density and no matrix elements between different messages. This suffices for the geometric form of Proposition 14.
 - **Lemma 20 and Section 12.5.** The completed strip is found by a minimization over fields on the overlap. Lemma 8 bounds the minimum from below, because a field on the overlap is a term inside one end of a buffer. The reference density (285), its uniform recovery channel and the estimate (286) are not needed.
 - **Lemma 40.** The code that produces blank sites is a recursion with controlled exchanges of blocks. The majority formulas, interval reversals and histograms of the paper are not needed.
+- **Lemmas 42 and 43** use one recursion over the side of the box. A gate controlled by a set of letters is a commutator of two gates controlled by one letter in every block. The ladders of the paper are not needed.
 - **Lemma 17** compares evolutions on nested regions of growing size instead of expanding in gate cores, Eq. (248).
 - **Proposition 9** compares two Hamiltonians in one step with a contour identity. The paper differentiates the logarithm along a path.
 
