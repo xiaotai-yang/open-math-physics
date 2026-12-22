@@ -67,3 +67,4 @@ import GibbsDepth.Gates
 import GibbsDepth.Circuits
 import GibbsDepth.Routing
 import GibbsDepth.Synthesis
+import GibbsDepth.Trials

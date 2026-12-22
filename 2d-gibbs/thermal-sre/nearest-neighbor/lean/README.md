@@ -102,6 +102,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Paired information and the isometry of a memory, Eqs. (147)–(153) and (204) | [PairedInformation.lean](GibbsDepth/PairedInformation.lean) |
 | Correcting one marginal, Eqs. (305)–(309) | [MarginalFix.lean](GibbsDepth/MarginalFix.lean) |
 | Relative order from separable tests, Eqs. (365)–(367) | [OrderCriterion.lean](GibbsDepth/OrderCriterion.lean) |
+| Opening small squares by trials, Eqs. (342)–(346), and pressures from all assignments of successes, Section 14.2 | [Trials.lean](GibbsDepth/Trials.lean) |
 | Tilings and colorings of the torus | [TorusGeometry.lean](GibbsDepth/TorusGeometry.lean) |
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |
 | Comparison of an exact and a restricted schedule after a common similarity, Eq. (250) | [FlowProducts.lean](GibbsDepth/FlowProducts.lean) |
