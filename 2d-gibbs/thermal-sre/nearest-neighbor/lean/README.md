@@ -44,10 +44,10 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 12, measuring earlier emissions | `earlier_emissions`, `earlier_emissions_record` | Proved |
 | Proposition 7, measurement on the copies | `copy_measurement`, `copy_measurement_two_scales`, `exterior_information` | Proved, for one and for two accuracies, with the exterior version (213) |
 | Lemma 13, moving the unitary | | |
-| Lemma 14, positive regrouping | `separated_signs`, `separated_signs_edges`, `multiaffine_eq_sum` | Proved in scalar form, for vertices and edges |
+| Lemma 14, positive regrouping | `separated_signs`, `separated_signs_edges`, `positive_regrouping`, `positive_regrouping_edges` | Proved, for vertices and edges, with the matrix form (237)–(238) used in Section 11.4 |
 | Lemma 15, entropy on reserved regions | | |
 | Lemma 16, one mixed spin from a channel | `one_mixed_spin` | Proved, with references and the constant 32 |
-| Proposition 8, assembly | | |
+| Proposition 8, assembly | `exact_replacement_list`, `exists_insertion_gates`, `exists_insertion_row`, `exists_sources` | Partial: the algebra of Section 11.4, Eqs. (235)–(241), for disjoint cuts and patches given by their supports. The geometry of the mesh and the estimates at the cuts are not assembled yet |
 | Lemma 17, locality after a change of basis | `Interaction.wnorm_evo_sub_le`, `norm_evo_sub_le_of_walls`, `norm_conj_sub_le_of_nested` | Partial: ordinary cuts, the chain of walls at an end, and a similarity by gates along a line. The concrete ends are not assembled yet |
 | Lemma 18, polar factor and logarithm | `polar_log_local`, `norm_root_conj_le`, `norm_relative_commutator_le`, `norm_root_conj_sub_le`, `polar_stable` | Proved, with Eqs. (254)–(255) and (263)–(268); the locality input (247) is a hypothesis here and is the subject of Lemma 17 |
 | Proposition 9, moving a pressure correction | `BoundaryTest.pressure_move`, `LogTest.log_trace_amplitude`, `LogTest.norm_correction_le` | Proved, Eqs. (269)–(271), by a direct comparison of two Hamiltonians. The locality input (247) is a hypothesis, as for Lemma 18 |
@@ -59,7 +59,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Proposition 12, opening the first ring | | |
 | Lemma 21, sweep step | `sweep_step`, `SweepGeometry.cmi_sweepState_le` | Proved, with the iteration (357) |
 | Proposition 13, opening the main ring | | |
-| Lemma 22, many strips | | |
+| Lemma 22, many strips | `many_strips_decay`, `many_strips_cmi_decay` | Proved, Eq. (376) with rate 1/2 and a constant that does not depend on the number of strips. The remark on vector errors at the ends is not included |
 | Theorem 3, initial ensemble at the cubic scale | | |
 | Lemma 23, Gram estimate to an exact operation | `gram_match`, `exists_unitary_of_gram_eq` | Proved, with constant 6 |
 | Lemma 24, stability under local perturbations | `local_stability`, `noise_cancellation` | Proved, with Eqs. (416)–(417) |

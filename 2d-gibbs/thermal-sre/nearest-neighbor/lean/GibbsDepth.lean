@@ -33,6 +33,8 @@ import GibbsDepth.ManyReceivers
 import GibbsDepth.TestsToTrace
 import GibbsDepth.PressureIntegral
 import GibbsDepth.BufferDecay
+import GibbsDepth.ManyStripsAux
+import GibbsDepth.ManyStrips
 import GibbsDepth.OrderCriterion
 import GibbsDepth.PairedInformation
 import GibbsDepth.SweepStep
@@ -59,6 +61,7 @@ import GibbsDepth.WeightedEvolution
 import GibbsDepth.GateCalculus
 import GibbsDepth.LocalStability
 import GibbsDepth.Transport
+import GibbsDepth.Insertion
 import GibbsDepth.ProductLaws
 import GibbsDepth.ScaleForm
 import GibbsDepth.FewBodyGram
