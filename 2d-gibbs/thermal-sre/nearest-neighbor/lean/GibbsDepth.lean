@@ -48,6 +48,8 @@ import GibbsDepth.Separation
 import GibbsDepth.SeparationTwoScale
 import GibbsDepth.GibbsMarkov
 import GibbsDepth.MarkovShields
+import GibbsDepth.CorridorMarkov
+import GibbsDepth.CorridorPressure
 import GibbsDepth.Registers
 import GibbsDepth.RegisterChannels
 import GibbsDepth.ClassicalLabels
