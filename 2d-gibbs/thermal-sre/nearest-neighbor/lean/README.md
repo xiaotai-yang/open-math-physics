@@ -21,9 +21,9 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Paper | Lean | Status |
 | --- | --- | --- |
 | Theorem 1, depth of a Gibbs ensemble | `DepthTheorem`, `depth_of_regimes` | Partial: stated, and reduced to Propositions 2 and 3 and the mesh bound (12) |
-| Theorem 2, initial ensemble | `CubicMesh` (mesh bound only) | |
+| Theorem 2, initial ensemble | `InitialEnsemble`, `CubicMesh` | Stated only |
 | Lemma 1, weights after corrections | `transformed_ensemble`, `normalize_replace` | Proved |
-| Proposition 1, ensemble at a larger length | | |
+| Proposition 1, ensemble at a larger length | `EnsembleAtLength` | Stated only (geometric form) |
 | Lemma 2, grouping a unitary frame | `block_grouping`, `box_grouping`, `hasDepth_of_blockLayers` | Proved, with constant 24 |
 | Corollary 1, unrestricted block gates | `block_diameter`, `blockPreparable_of_branchSum` | Reduced: proved from the geometric form of Proposition 1, which is the hypothesis `EnsembleAtLength`. The choice of length (21), the error, the block grouping and the small tori are included |
 | Proposition 2, above the threshold | `AboveThreshold` | Stated only |
@@ -66,10 +66,10 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 25, making room for perturbations | `noise_restored` | Partial: the exact resolution after adding noise; not the grouping of the correction into gates |
 | Lemma 26, moving a change through a partial trace | `transport` | Proved, with the exponents of the paper |
 | Lemma 27, positive product laws | `product_laws`, `transport_product_laws` | Proved |
-| Proposition 14, one change of scale | | |
+| Proposition 14, one change of scale | `WeakFormChange`, `resolved_stages`, `branchSum_of_resolved`, `exists_cone_split` | Partial: the induction over all tiles in Section 18.6, the light cones and the count of layers are proved. The change at one tile is in progress |
 | Lemma 28, short classical labels | `short_labels` | Proved; circuit size not addressed |
 | Lemma 29, quantum compression | `quantum_compression` | Proved; circuit size not addressed |
-| Lemma 30, reusing the input | | |
+| Lemma 30, reusing the input | `exists_hiding_code`, `hides_fiberVec` | Replaced: a simpler code that hides a product density from all few-site operators, exactly on average. Circuit size not addressed |
 | Lemma 31, one operation on all columns | | |
 | Lemma 32, implementing the transport | | |
 | Lemma 33, explicit unitary extension | `exists_extension`, `exists_extension_two` | Partial: the unitary and its action; not the exponential form or block costs |
@@ -111,6 +111,7 @@ These are used in the paper without a number, or stated only as displayed equati
 ## Differences from the paper
 
 - **Lemma 8, Eqs. (140) and (142): an error in the proof, repaired here.** For a gate `G` inside `B`, Eq. (142) states `[VG, U] = [V, G U G†] G`. The two sides differ by `(G U G† - U) V G`, so this fails unless `G` and `U` commute, and with it the bound (140) with weight zero. The argument is correct for `V O - (V' O V'†) V` in place of the commutator, where `V'` is the product of the gates of `V` that do not meet `C`. The statement of the lemma is unchanged. See the header of [BufferDecay.lean](GibbsDepth/BufferDecay.lean).
+- **Section 18.** The code of Eqs. (455)–(464) is replaced by a hiding code: a superposition of the words of a random linear code, with a one-site matrix at every site. Operators on few sites see a prescribed product density and no matrix elements between different messages. This suffices for the geometric form of Proposition 14.
 - **Proposition 9** compares two Hamiltonians in one step with a contour identity. The paper differentiates the logarithm along a path.
 
 ## Build

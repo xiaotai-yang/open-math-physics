@@ -99,7 +99,7 @@ structure PreWeakForm (C c : ℝ) (X : ℕ) (l : List (WGate L q)) : Prop where
   cone_reverse_subset : ∀ w : ℕ, 1 ≤ w → ∀ l' : List (WGate L q), l'.Sublist l →
     (∀ e ∈ l', e.len ≤ w) → ∀ Z : Finset (Site L), cone (l'.map WGate.gate).reverse Z ⊆
       Transport.near Site.dist Z (C * max ((X : ℝ) ^ (1 / 8 : ℝ)) w)
-  count : ∀ A : Finset (Site L), DiamLE A (100 * ⌈C⌉₊ * X) →
+  count : ∀ A : Finset (Site L), DiamLE A (1000 * ⌈C⌉₊ ^ 2 * X) →
     (l.filter fun e => decide (¬ Disjoint e.gate.supp A)).length ≤ X ^ 4
 
 /-- All bounds of Section 17.4, including Eq. (423) for the Gram matrices of the local sublists. -/

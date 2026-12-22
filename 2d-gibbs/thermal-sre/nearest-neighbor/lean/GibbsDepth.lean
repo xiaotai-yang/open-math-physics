@@ -57,6 +57,10 @@ import GibbsDepth.Transport
 import GibbsDepth.ProductLaws
 import GibbsDepth.ScaleForm
 import GibbsDepth.FewBodyGram
+import GibbsDepth.HidingCode
+import GibbsDepth.Resolved
+import GibbsDepth.Visits
+import GibbsDepth.ScaleSteps
 import GibbsDepth.BlockEnsemble
 import GibbsDepth.Corollary1
 import GibbsDepth.Gates
