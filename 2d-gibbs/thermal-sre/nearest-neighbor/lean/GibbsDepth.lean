@@ -33,6 +33,10 @@ import GibbsDepth.TestsToTrace
 import GibbsDepth.PressureIntegral
 import GibbsDepth.BufferDecay
 import GibbsDepth.OrderCriterion
+import GibbsDepth.PairedInformation
+import GibbsDepth.SweepStep
+import GibbsDepth.MarginalFix
+import GibbsDepth.FieldsToPressure
 import GibbsDepth.Registers
 import GibbsDepth.RegisterChannels
 import GibbsDepth.ClassicalLabels

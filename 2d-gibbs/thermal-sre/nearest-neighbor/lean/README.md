@@ -54,10 +54,10 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 19, recovery across a wide buffer | | |
 | Corollary 2, compatible pressure | | |
 | Proposition 10, linked operations | | |
-| Lemma 20, partially matched strip | | |
-| Proposition 11, separate fields to a joint pressure | | |
+| Lemma 20, partially matched strip | `partially_matched_strip` | Proved, with a better power of the errors. The reference state of Eq. (285) is a hypothesis |
+| Proposition 11, separate fields to a joint pressure | `pressure_le_of_fields`, `pressure_le_of_fields_of_reference` | Proved in both forms, Eqs. (325) and (326) |
 | Proposition 12, opening the first ring | | |
-| Lemma 21, sweep step | | |
+| Lemma 21, sweep step | `sweep_step`, `SweepGeometry.cmi_sweepState_le` | Proved, with the iteration (357) |
 | Proposition 13, opening the main ring | | |
 | Lemma 22, many strips | | |
 | Theorem 3, initial ensemble at the cubic scale | | |
@@ -99,6 +99,8 @@ These are used in the paper without a number, or stated only as displayed equati
 | Entropies of many registers: chain rules, continuity (52), records, channels, canonical vectors, pressure (54) | [Registers.lean](GibbsDepth/Registers.lean), [RegisterChannels.lean](GibbsDepth/RegisterChannels.lean) |
 | A norm that charges for the size of a support, and evolutions in this norm | [CellWeights.lean](GibbsDepth/CellWeights.lean), [WeightedFlow.lean](GibbsDepth/WeightedFlow.lean), [WeightedEvolution.lean](GibbsDepth/WeightedEvolution.lean) |
 | Products of gates: cones, ratios after a local change, norms, layering | [GateCalculus.lean](GibbsDepth/GateCalculus.lean) |
+| Paired information and the isometry of a memory, Eqs. (147)–(153) and (204) | [PairedInformation.lean](GibbsDepth/PairedInformation.lean) |
+| Correcting one marginal, Eqs. (305)–(309) | [MarginalFix.lean](GibbsDepth/MarginalFix.lean) |
 | Relative order from separable tests, Eqs. (365)–(367) | [OrderCriterion.lean](GibbsDepth/OrderCriterion.lean) |
 | Tilings and colorings of the torus | [TorusGeometry.lean](GibbsDepth/TorusGeometry.lean) |
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |
