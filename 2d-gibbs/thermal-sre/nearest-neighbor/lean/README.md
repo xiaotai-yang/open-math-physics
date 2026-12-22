@@ -36,11 +36,11 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Proposition 5, thermal list | `exact_product`, `propagator_compare`, `norm_map_flowGen_sub_le` | Partial: the exact identity (87)–(91) for lists of restorations and the comparison of generators; not the spatial grouping |
 | Proposition 6, thermal words | | |
 | Lemma 6, two strip bounds | `strip_edge`, `strip_axis`, `unrotated_product` | Proved for every state, singular ones included |
-| Lemma 7, pressure integral | | |
-| Lemma 8, decay at each boundary term | | |
+| Lemma 7, pressure integral | `pressure_integral`, `integrable_log_nu` | Proved, with the constant π/4 of the paper |
+| Lemma 8, decay at each boundary term | `buffer_decay`, `buffer_decay_groups`, `buffer_cmi_decay` | Proved with explicit constants, for compatible marginals and for the Gibbs state. The proof corrects Eqs. (140) and (142), see below |
 | Lemma 9, channel for the bounded tests | | |
 | Lemma 10, averaging over receivers | | |
-| Lemma 11, partial-transpose tests to trace distance | | |
+| Lemma 11, partial-transpose tests to trace distance | `tests_to_trace` | Proved for every state, singular ones included |
 | Lemma 12, measurement on earlier emissions | | |
 | Proposition 7, protecting two regions | | |
 | Lemma 13, moving the unitary | | |
@@ -50,7 +50,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Proposition 8, assembly | | |
 | Lemma 17, locality after a change of basis | `alternating_evo`, `norm_dev_evo_le` | Partial: the bound for terms that touch many gate cores; not the assembled lemma |
 | Lemma 18, polar factor and logarithm | `polar_log_local`, `norm_root_conj_le`, `norm_relative_commutator_le`, `norm_root_conj_sub_le`, `polar_stable` | Proved, with Eqs. (254)–(255) and (263)–(268); the locality input (247) is a hypothesis here and is the subject of Lemma 17 |
-| Proposition 9, moving a pressure correction | | |
+| Proposition 9, moving a pressure correction | `BoundaryTest.pressure_move`, `LogTest.log_trace_amplitude`, `LogTest.norm_correction_le` | Proved, Eqs. (269)–(271), by a direct comparison of two Hamiltonians. The locality input (247) is a hypothesis, as for Lemma 18 |
 | Lemma 19, recovery across a wide buffer | | |
 | Corollary 2, compatible pressure | | |
 | Proposition 10, linked operations | | |
@@ -62,10 +62,10 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 22, many strips | | |
 | Theorem 3, initial ensemble at the cubic scale | | |
 | Lemma 23, Gram estimate to an exact operation | `gram_match`, `exists_unitary_of_gram_eq` | Proved, with constant 6 |
-| Lemma 24, stability under local perturbations | | |
-| Lemma 25, making room for perturbations | | |
-| Lemma 26, moving a change through a partial trace | | |
-| Lemma 27, positive product laws | | |
+| Lemma 24, stability under local perturbations | `local_stability`, `noise_cancellation` | Proved, with Eqs. (416)–(417) |
+| Lemma 25, making room for perturbations | `noise_restored` | Partial: the exact resolution after adding noise; not the grouping of the correction into gates |
+| Lemma 26, moving a change through a partial trace | `transport` | Proved, with the exponents of the paper |
+| Lemma 27, positive product laws | `product_laws`, `transport_product_laws` | Proved |
 | Proposition 14, one change of scale | | |
 | Lemma 28, short classical labels | `short_labels` | Proved; circuit size not addressed |
 | Lemma 29, quantum compression | `quantum_compression` | Proved; circuit size not addressed |
@@ -98,11 +98,18 @@ These are used in the paper without a number, or stated only as displayed equati
 | Lieb–Robinson bound and restriction of an evolution, Eqs. (96), (245), (525), (526) | [LiebRobinson.lean](GibbsDepth/LiebRobinson.lean) |
 | Entropies of many registers: chain rules, continuity (52), records, channels, canonical vectors, pressure (54) | [Registers.lean](GibbsDepth/Registers.lean), [RegisterChannels.lean](GibbsDepth/RegisterChannels.lean) |
 | A norm that charges for the size of a support | [CellWeights.lean](GibbsDepth/CellWeights.lean), [WeightedFlow.lean](GibbsDepth/WeightedFlow.lean) |
+| Products of gates: cones, ratios after a local change, norms, layering | [GateCalculus.lean](GibbsDepth/GateCalculus.lean) |
+| Relative order from separable tests, Eqs. (365)–(367) | [OrderCriterion.lean](GibbsDepth/OrderCriterion.lean) |
 | Tilings and colorings of the torus | [TorusGeometry.lean](GibbsDepth/TorusGeometry.lean) |
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |
 | Comparison of an exact and a restricted schedule after a common similarity, Eq. (250) | [FlowProducts.lean](GibbsDepth/FlowProducts.lean) |
 | Routing any permutation of an n₁ × n₂ box in depth 2(n₁ + n₂) | [Routing.lean](GibbsDepth/Routing.lean) |
 | Exact synthesis: every unitary on a connected region Λ has nearest-neighbor depth at most (144 q²)^\|Λ\| | [Synthesis.lean](GibbsDepth/Synthesis.lean) |
+
+## Differences from the paper
+
+- **Lemma 8, Eqs. (140) and (142): an error in the proof, repaired here.** For a gate `G` inside `B`, Eq. (142) states `[VG, U] = [V, G U G†] G`. The two sides differ by `(G U G† - U) V G`, so this fails unless `G` and `U` commute, and with it the bound (140) with weight zero. The argument is correct for `V O - (V' O V'†) V` in place of the commutator, where `V'` is the product of the gates of `V` that do not meet `C`. The statement of the lemma is unchanged. See the header of [BufferDecay.lean](GibbsDepth/BufferDecay.lean).
+- **Proposition 9** compares two Hamiltonians in one step with a contour identity. The paper differentiates the logarithm along a path.
 
 ## Build
 

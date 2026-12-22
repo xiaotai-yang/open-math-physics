@@ -24,8 +24,13 @@ import GibbsDepth.Sylvester
 import GibbsDepth.StripContour
 import GibbsDepth.PolarLog
 import GibbsDepth.BoundaryTest
+import GibbsDepth.PressureMove
 import GibbsDepth.StripBounds
 import GibbsDepth.CorrelationTests
+import GibbsDepth.TestsToTrace
+import GibbsDepth.PressureIntegral
+import GibbsDepth.BufferDecay
+import GibbsDepth.OrderCriterion
 import GibbsDepth.Registers
 import GibbsDepth.RegisterChannels
 import GibbsDepth.ClassicalLabels
@@ -36,6 +41,10 @@ import GibbsDepth.AlternatingSum
 import GibbsDepth.TorusGeometry
 import GibbsDepth.BlockGrouping
 import GibbsDepth.CellWeights
+import GibbsDepth.GateCalculus
+import GibbsDepth.LocalStability
+import GibbsDepth.Transport
+import GibbsDepth.ProductLaws
 import GibbsDepth.Gates
 import GibbsDepth.Circuits
 import GibbsDepth.Routing
