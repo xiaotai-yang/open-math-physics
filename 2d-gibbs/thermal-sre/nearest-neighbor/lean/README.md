@@ -116,6 +116,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Closed curves and bands around the disks, with counts of the cells near curves and lines | [BandGeometry.lean](GibbsDepth/BandGeometry.lean) |
 | The amplitude on the mesh with opened disks and fields, Section 16.2: the exact cuts at all disks and at all corridors, supports, zones, components, and the end regions of the lines | [MeshAmplitude.lean](GibbsDepth/MeshAmplitude.lean) |
 | Lemma 17 on the mesh with opened disks, for terms far from the fields, at the ends of the lines and in the middle of a corridor | [MeshLocality.lean](GibbsDepth/MeshLocality.lean) |
+| Proposition 10 for the cuts at all corridors of the replaced amplitude, for all openings and all fields with polynomially bounded norms, and the insertion of the corridors | [CorridorLinked.lean](GibbsDepth/CorridorLinked.lean), [MeshRegular.lean](GibbsDepth/MeshRegular.lean) |
 | The transport of changes to the output for both passes on the mesh, Section 11.4, with a coloring of the edges | [MeshTransport.lean](GibbsDepth/MeshTransport.lean) |
 | Proposition 10 for the cuts at all disks of the mesh, and the insertion of the insides of the disks | [DiskLinked.lean](GibbsDepth/DiskLinked.lean) |
 | The first pass of the assembly on the mesh, Section 16.3, with the regularity of the opened disks, Eq. (249), for one ring | [FirstPass.lean](GibbsDepth/FirstPass.lean), [OpenedRegular.lean](GibbsDepth/OpenedRegular.lean), [MeshLists.lean](GibbsDepth/MeshLists.lean) |

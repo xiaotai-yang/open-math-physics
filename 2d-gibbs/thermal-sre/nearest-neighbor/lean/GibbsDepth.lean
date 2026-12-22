@@ -140,6 +140,9 @@ import GibbsDepth.RingPressure
 import GibbsDepth.MeshTransport
 import GibbsDepth.MeshLists
 import GibbsDepth.OpenedRegular
+import GibbsDepth.MeshRegular
+import GibbsDepth.CorridorLinkedAux
+import GibbsDepth.CorridorLinked
 import GibbsDepth.FirstPass
 import GibbsDepth.MeshLocalityAux
 import GibbsDepth.MeshLocality

@@ -414,6 +414,104 @@ theorem norm_ker_mul_le (σ : Bool) (t : ℝ) : ‖ker σ t‖ * |t| ≤ 26 * Ke
     _ ≤ Kernel.mass⁻¹ * (26 * Real.exp (-|t|)) := mul_le_mul_of_nonneg_left h2 hm
     _ = _ := by ring
 
+/-- The length scale in the moments of the kernels. -/
+def momentLength (k : ℕ) : ℝ := 4 * Real.log (k + 2) + 4
+
+theorem four_le_momentLength (k : ℕ) : 4 ≤ momentLength k := by
+  have : 0 ≤ Real.log ((k : ℝ) + 2) := Real.log_nonneg (by linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)])
+  unfold momentLength
+  linarith
+
+/-- The powers of the time are controlled by a part of the kernel. -/
+theorem exp_cosh_mul_pow_le (k : ℕ) (t : ℝ) :
+    Real.exp (-(1 / 5) * Real.cosh t) * |t| ^ k ≤ momentLength k ^ k := by
+  have h4 := four_le_momentLength k
+  have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  rcases le_total |t| (momentLength k) with h | h
+  · refine le_trans ?_ (pow_le_pow_left₀ (abs_nonneg t) h k)
+    refine mul_le_of_le_one_left (by positivity) (Real.exp_le_one_iff.mpr ?_)
+    have := Real.cosh_pos t
+    linarith
+  · refine le_trans ?_ (one_le_pow₀ (by linarith : 1 ≤ momentLength k))
+    set τ := |t| with hτ
+    have hτ0 : 0 < τ := by linarith
+    have h1 : τ ^ k = Real.exp (k * Real.log τ) := by rw [Real.exp_nat_mul, Real.exp_log hτ0]
+    have h2 : Real.exp τ / 2 ≤ Real.cosh t := by
+      rw [← Real.cosh_abs, Real.cosh_eq]
+      have := Real.exp_pos (-|t|)
+      rw [← hτ] at this ⊢
+      linarith
+    have h3 : ((k : ℝ) + 2) ^ 2 * Real.exp 2 ≤ Real.exp (τ / 2) := by
+      have e1 : ((k : ℝ) + 2) ^ 2 * Real.exp 2 = Real.exp (2 * Real.log (k + 2) + 2) := by
+        rw [Real.exp_add, two_mul (Real.log _), Real.exp_add, Real.exp_log (by linarith)]; ring
+      rw [e1]
+      refine Real.exp_le_exp.mpr ?_
+      unfold momentLength at h
+      linarith
+    have h5 : τ / 2 ≤ Real.exp (τ / 2) := by linarith [Real.add_one_le_exp (τ / 2)]
+    have h6 : (5 : ℝ) ≤ Real.exp 2 := by
+      have h7 := Real.quadratic_le_exp_of_nonneg (x := (2 : ℝ)) (by norm_num)
+      norm_num at h7 ⊢
+      linarith
+    have h7 : (k : ℝ) * τ ≤ Real.exp τ / 10 := by
+      have e2 : Real.exp τ = Real.exp (τ / 2) * Real.exp (τ / 2) := by rw [← Real.exp_add]; congr 1; ring
+      have h8 : ((k : ℝ) + 2) ^ 2 * 5 * (τ / 2) ≤ Real.exp τ := by
+        rw [e2]
+        refine mul_le_mul (le_trans ?_ h3) h5 (by positivity) (Real.exp_pos _).le
+        exact mul_le_mul_of_nonneg_left h6 (by positivity)
+      have h10 : (4 : ℝ) * k ≤ ((k : ℝ) + 2) ^ 2 := by nlinarith
+      have h9 : (k : ℝ) * τ * 10 ≤ ((k : ℝ) + 2) ^ 2 * 5 * (τ / 2) := by
+        calc (k : ℝ) * τ * 10 = 4 * k * (5 * (τ / 2)) := by ring
+          _ ≤ ((k : ℝ) + 2) ^ 2 * (5 * (τ / 2)) := mul_le_mul_of_nonneg_right h10 (by positivity)
+          _ = _ := by ring
+      linarith
+    have h8 : Real.log τ ≤ τ := (Real.log_le_sub_one_of_pos hτ0).trans (by linarith)
+    rw [h1, ← Real.exp_add]
+    refine Real.exp_le_one_iff.mpr ?_
+    have h9 := mul_le_mul_of_nonneg_left h8 hk
+    linarith
+
+/-- The moments of a kernel decay exponentially. -/
+theorem norm_ker_mul_pow_le (σ : Bool) (k : ℕ) (t : ℝ) :
+    ‖ker σ t‖ * |t| * |t| ^ k ≤ 160 * Kernel.mass⁻¹ * momentLength k ^ k * Real.exp (-|t|) := by
+  have h0 := (rapid_ker σ).bound t
+  have hm : 0 ≤ Kernel.mass⁻¹ := inv_nonneg.mpr Kernel.mass_pos.le
+  have h1 : |t| ≤ Real.exp (|t| - 1) := by linarith [Real.add_one_le_exp (|t| - 1)]
+  have h2 : Real.exp (-(3 / 5) * Real.cosh t) * |t| ≤ 160 * Real.exp (-|t|) := by
+    have h3 : Real.exp 5.07 ≤ 160 := by
+      have h4 := Real.exp_one_lt_d9
+      have h5 : Real.exp 0.07 ≤ 1.076 := by
+        have h6 := Real.exp_bound_div_one_sub_of_interval (x := 0.07) (by norm_num) (by norm_num)
+        norm_num at h6 ⊢
+        linarith
+      have e : Real.exp 5.07 = Real.exp 1 ^ 5 * Real.exp 0.07 := by
+        rw [← Real.exp_nat_mul, ← Real.exp_add]; norm_num
+      have h7 := Real.exp_pos (1 : ℝ)
+      calc Real.exp 5.07 ≤ 2.71829 ^ 5 * 1.076 := by rw [e]; gcongr; linarith
+        _ ≤ 160 := by norm_num
+    have h8 := Kernel.one_add_sq_le_cosh t
+    calc Real.exp (-(3 / 5) * Real.cosh t) * |t| ≤ Real.exp (-(3 / 5) * Real.cosh t) * Real.exp (|t| - 1) :=
+          mul_le_mul_of_nonneg_left h1 (Real.exp_pos _).le
+      _ = Real.exp (-(3 / 5) * Real.cosh t + (|t| - 1)) := (Real.exp_add _ _).symm
+      _ ≤ Real.exp (5.07 + -|t|) := by
+          refine Real.exp_le_exp.mpr ?_
+          have h9 : t ^ 2 = |t| ^ 2 := (sq_abs t).symm
+          nlinarith [sq_nonneg (|t| - 20 / 3)]
+      _ = Real.exp 5.07 * Real.exp (-|t|) := Real.exp_add _ _
+      _ ≤ _ := mul_le_mul_of_nonneg_right h3 (Real.exp_pos _).le
+  have h3 := exp_cosh_mul_pow_le k t
+  have h4 : 0 ≤ momentLength k := by linarith [four_le_momentLength k]
+  have e : Real.exp (-(4 / 5) * Real.cosh t) =
+      Real.exp (-(3 / 5) * Real.cosh t) * Real.exp (-(1 / 5) * Real.cosh t) := by
+    rw [← Real.exp_add]; congr 1; ring
+  calc ‖ker σ t‖ * |t| * |t| ^ k ≤ Kernel.mass⁻¹ * Real.exp (-(4 / 5) * Real.cosh t) * |t| * |t| ^ k := by
+        gcongr
+    _ = Kernel.mass⁻¹ * ((Real.exp (-(3 / 5) * Real.cosh t) * |t|) *
+          (Real.exp (-(1 / 5) * Real.cosh t) * |t| ^ k)) := by rw [e]; ring
+    _ ≤ Kernel.mass⁻¹ * ((160 * Real.exp (-|t|)) * momentLength k ^ k) := by
+        gcongr
+    _ = _ := by ring
+
 /-! ### The generators of the restoration -/
 
 section Flow
@@ -515,13 +613,12 @@ theorem norm_outer_sub_le (σ : Bool) {N : ℕ} (r : Rule N) (K P : Matrix n n �
   simp only [e1, smul_smul] at h1
   exact h1
 
-/-- **The generators of Eq. (87) as finite sums of evolutions.** The times `t i` and the coefficients `c i`
-depend only on the kernel, on the cut-off time `T` and on the order `N`. The sum of the absolute coefficients
-is bounded by a constant. If `N` is a large multiple of `T ‖K‖ + log (1/ε)` and `T` of `log log (1/ε)`, the
-error is at most `ε ‖P‖`. -/
-theorem _root_.GibbsDepth.exists_flow_rule (σ : Bool) (T N : ℕ) :
+/-- **The generators of Eq. (87) as finite sums of evolutions**, with bounds for all moments of the
+coefficients: `∑ ‖c i‖ |t i|^k ≤ C (4 log (k + 2) + 4)^k`. The kernels are so small at large times that a
+factor `|t|^k` costs only a power of `log k`. See `exists_flow_rule`. -/
+theorem _root_.GibbsDepth.exists_flow_rule_moments (σ : Bool) (T N : ℕ) :
     ∃ (m : ℕ) (t : Fin m → ℝ) (c : Fin m → ℂ), m ≤ 2 * T * (N + 1) ^ 2 ∧ (∀ i, |t i| ≤ T) ∧
-      ∑ i, ‖c i‖ ≤ 234 * Kernel.mass⁻¹ ∧
+      (∀ k : ℕ, ∑ i, ‖c i‖ * |t i| ^ k ≤ 1440 * Kernel.mass⁻¹ * momentLength k ^ k) ∧
       ∀ {n : Type*} [Fintype n] [DecidableEq n] {K : Matrix n n ℂ} (P : Matrix n n ℂ) {κ : ℝ}, K.IsHermitian →
         ‖K‖ ≤ κ → ‖flowGen (ker σ) K P - ∑ i, c i • evo K (t i) P‖ ≤
           ‖P‖ * (16 * Kernel.mass⁻¹ * (T + 2) ^ 2 * Real.exp (4 * (T + 2) * κ) * (1 / 2) ^ N +
@@ -541,25 +638,38 @@ theorem _root_.GibbsDepth.exists_flow_rule (σ : Bool) (T N : ℕ) :
     simp only [ι, Fintype.card_prod, Fintype.card_fin]
     exact Nat.mul_le_mul_left _ (by rw [sq]; exact Nat.mul_le_mul r.card_le r.card_le)
   let e := (Fintype.equivFin ι).symm
-  refine ⟨Fintype.card ι, fun i => t (e i), fun i => c (e i), hcard, fun i => ?_, ?_, ?_⟩
-  · simp only [t, abs_mul]
+  have htU : ∀ a : ι, |t a| ≤ |U a.1 a.2.1| := fun a => by
+    simp only [t, abs_mul]
     rw [abs_of_nonneg (r.mem _).1]
-    exact (mul_le_of_le_one_right (abs_nonneg _) (r.mem _).2).trans (hU _ _)
-  · -- the total weight
-    rw [e.sum_comp fun a => ‖c a‖]
-    have h1 := r.sum_abs_le T (w := fun t => ‖ker σ t‖ * |t|) (D := 26 * Kernel.mass⁻¹)
-      (mul_nonneg (by norm_num) (inv_nonneg.mpr Kernel.mass_pos.le)) (norm_ker_mul_le σ)
-    refine le_trans (le_of_eq ?_) (h1.trans_eq (by ring))
+    exact mul_le_of_le_one_right (abs_nonneg _) (r.mem _).2
+  refine ⟨Fintype.card ι, fun i => t (e i), fun i => c (e i), hcard, fun i => (htU _).trans (hU _ _), ?_, ?_⟩
+  · -- the moments of the weights
+    intro l
+    rw [e.sum_comp fun a => ‖c a‖ * |t a| ^ l]
+    have h0 : 0 ≤ momentLength l := by linarith [four_le_momentLength l]
+    have h1 := r.sum_abs_le T (w := fun t => ‖ker σ t‖ * |t| * |t| ^ l)
+      (D := 160 * Kernel.mass⁻¹ * momentLength l ^ l)
+      (mul_nonneg (mul_nonneg (by norm_num) (inv_nonneg.mpr Kernel.mass_pos.le)) (pow_nonneg h0 l))
+      (norm_ker_mul_pow_le σ l)
+    refine le_trans ?_ (h1.trans_eq (by ring))
     rw [Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl fun k _ => ?_
+    refine Finset.sum_le_sum fun k _ => ?_
     rw [Fintype.sum_prod_type]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    have h2 : ∀ j, ‖c (k, i, j)‖ = r.p j * (r.p i * (‖ker σ (U k i)‖ * |U k i|)) := fun j => by
-      simp only [c]
-      rw [norm_mul, norm_neg, Complex.norm_I, one_mul, norm_mul, norm_mul, norm_mul, Complex.norm_real,
-        Complex.norm_real, Complex.norm_real, Real.norm_of_nonneg (r.pos _), Real.norm_of_nonneg (r.pos _),
-        Real.norm_eq_abs]
-    simp only [h2]
+    refine Finset.sum_le_sum fun i _ => ?_
+    have h2 : ∀ j, ‖c (k, i, j)‖ * |t (k, i, j)| ^ l ≤
+        r.p j * (r.p i * (‖ker σ (U k i)‖ * |U k i| * |U k i| ^ l)) := fun j => by
+      have e1 : ‖c (k, i, j)‖ = r.p j * (r.p i * (‖ker σ (U k i)‖ * |U k i|)) := by
+        simp only [c]
+        rw [norm_mul, norm_neg, Complex.norm_I, one_mul, norm_mul, norm_mul, norm_mul, Complex.norm_real,
+          Complex.norm_real, Complex.norm_real, Real.norm_of_nonneg (r.pos _), Real.norm_of_nonneg (r.pos _),
+          Real.norm_eq_abs]
+      have p1 := r.pos i
+      have p2 := r.pos j
+      rw [e1]
+      calc _ ≤ r.p j * (r.p i * (‖ker σ (U k i)‖ * |U k i|)) * |U k i| ^ l := by
+            refine mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (abs_nonneg _) (htU _) l) (by positivity)
+        _ = _ := by ring
+    refine (Finset.sum_le_sum fun j _ => h2 j).trans_eq ?_
     rw [← Finset.sum_mul, r.sum_eq, one_mul]
   · intro n _ _ K P κ hK hκ
     have hκ0 : 0 ≤ κ := (norm_nonneg _).trans hκ
@@ -659,6 +769,22 @@ theorem _root_.GibbsDepth.exists_flow_rule (σ : Bool) (T N : ℕ) :
           8 * Kernel.mass⁻¹ * (T + 2) ^ 2 * X * (1 / 2) ^ N * ‖P‖ :=
           (norm_add₃_le).trans (add_le_add (add_le_add h1 (h2.trans h11)) (h3.trans h12))
       _ = _ := by ring
+
+/-- **The generators of Eq. (87) as finite sums of evolutions.** The times `t i` and the coefficients `c i`
+depend only on the kernel, on the cut-off time `T` and on the order `N`. The sum of the absolute coefficients
+is bounded by a constant. If `N` is a large multiple of `T ‖K‖ + log (1/ε)` and `T` of `log log (1/ε)`, the
+error is at most `ε ‖P‖`. -/
+theorem _root_.GibbsDepth.exists_flow_rule (σ : Bool) (T N : ℕ) :
+    ∃ (m : ℕ) (t : Fin m → ℝ) (c : Fin m → ℂ), m ≤ 2 * T * (N + 1) ^ 2 ∧ (∀ i, |t i| ≤ T) ∧
+      ∑ i, ‖c i‖ ≤ 1440 * Kernel.mass⁻¹ ∧
+      ∀ {n : Type*} [Fintype n] [DecidableEq n] {K : Matrix n n ℂ} (P : Matrix n n ℂ) {κ : ℝ}, K.IsHermitian →
+        ‖K‖ ≤ κ → ‖flowGen (ker σ) K P - ∑ i, c i • evo K (t i) P‖ ≤
+          ‖P‖ * (16 * Kernel.mass⁻¹ * (T + 2) ^ 2 * Real.exp (4 * (T + 2) * κ) * (1 / 2) ^ N +
+            flowConst * Real.exp (-(1 / 5) * Real.exp T)) := by
+  obtain ⟨m, t, c, h1, h2, h3, h4⟩ := exists_flow_rule_moments σ T N
+  refine ⟨m, t, c, h1, h2, ?_, h4⟩
+  have h5 := h3 0
+  simpa only [pow_zero, mul_one] using h5
 
 end Flow
 
