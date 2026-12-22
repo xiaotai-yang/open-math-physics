@@ -49,6 +49,7 @@ import GibbsDepth.SeparationTwoScale
 import GibbsDepth.GibbsMarkov
 import GibbsDepth.MarkovShields
 import GibbsDepth.SeparationReference
+import GibbsDepth.SeparationTwoNear
 import GibbsDepth.CorridorMarkov
 import GibbsDepth.CorridorPressure
 import GibbsDepth.Registers
@@ -137,6 +138,7 @@ import GibbsDepth.OrdinaryReferenceAux
 import GibbsDepth.OrdinaryReference
 import GibbsDepth.RingMarkov
 import GibbsDepth.RingPressure
+import GibbsDepth.FirstRing
 import GibbsDepth.MeshTransport
 import GibbsDepth.MeshLists
 import GibbsDepth.OpenedRegular
