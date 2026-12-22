@@ -49,7 +49,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 16, one mixed spin from a channel | `one_mixed_spin` | Proved, with references and the constant 32 |
 | Proposition 8, assembly | | |
 | Lemma 17, locality after a change of basis | | |
-| Lemma 18, polar factor and logarithm | | |
+| Lemma 18, polar factor and logarithm | `norm_root_conj_le`, `norm_relative_commutator_le`, `norm_root_conj_sub_le`, `polar_stable` | Partial: the estimates around it, Eqs. (254)–(255) and (263)–(268); not the lemma itself |
 | Proposition 9, moving a pressure correction | | |
 | Lemma 19, recovery across a wide buffer | | |
 | Corollary 2, compatible pressure | | |
@@ -87,6 +87,18 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 44, products on a restricted chart | | |
 | Lemma 45, time of the restricted calculations | | |
 | Lemma 46, borrowed sites | | |
+
+## Other proved ingredients
+
+These are used in the paper without a number, or stated only as displayed equations.
+
+| Result | Lean |
+| --- | --- |
+| Supports, partial expectation and averages over Weyl operators | [Support.lean](GibbsDepth/Support.lean), [Twirl.lean](GibbsDepth/Twirl.lean) |
+| Lieb–Robinson bound and restriction of an evolution, Eqs. (96), (245), (525), (526) | [LiebRobinson.lean](GibbsDepth/LiebRobinson.lean) |
+| Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |
+| Routing any permutation of an n₁ × n₂ box in depth 2(n₁ + n₂) | [Routing.lean](GibbsDepth/Routing.lean) |
+| Exact synthesis: every unitary on a connected region Λ has nearest-neighbor depth at most (144 q²)^\|Λ\| | [Synthesis.lean](GibbsDepth/Synthesis.lean) |
 
 ## Build
 

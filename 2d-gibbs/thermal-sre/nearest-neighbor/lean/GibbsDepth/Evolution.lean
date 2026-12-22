@@ -224,12 +224,13 @@ theorem hasDerivAt_evo_comp {H : Matrix n n ℂ} {f : ℝ → ℝ} {f' : ℝ} {Y
     {Y' : Matrix n n ℂ} {t : ℝ} (hf : HasDerivAt f f' t) (hY : HasDerivAt Y Y' t) :
     HasDerivAt (fun s => evo H (f s) (Y s))
       (evo H (f t) (Y' + (Complex.I * f') • (H * Y t - Y t * H))) t := by
-  have h := ((hasDerivAt_exp_comp H Complex.I hf).mul hY).mul (hasDerivAt_exp_comp H (-Complex.I) hf)
+  have h := ((hasDerivAt_exp_comp H Complex.I hf).mul hY).mul
+    (hasDerivAt_exp_comp H (-Complex.I) hf)
   simp only [neg_mul] at h
   refine h.congr_deriv ?_
-  have e : H * NormedSpace.exp ((Complex.I * f t) • H) = NormedSpace.exp ((Complex.I * f t) • H) * H :=
-    ((Commute.refl H).smul_right _).exp_right.eq
-  rw [evo, e]
+  have e : Commute H (NormedSpace.exp ((Complex.I * f t) • H)) :=
+    ((Commute.refl H).smul_right _).exp_right
+  rw [evo, e.eq]
   simp only [Pi.mul_apply, Matrix.mul_add, Matrix.add_mul, Matrix.mul_sub, Matrix.sub_mul,
     Matrix.mul_smul, Matrix.smul_mul, smul_sub, Matrix.mul_assoc, neg_smul, Matrix.mul_neg]
   abel
@@ -255,7 +256,8 @@ variable {X}
 theorem continuous_evo_comp {f : ℝ → ℝ} {Y : ℝ → Matrix n n ℂ} (hf : Continuous f)
     (hY : Continuous Y) : Continuous fun s => evo H (f s) (Y s) := by
   have hc : ∀ c : ℂ, Continuous fun s : ℝ => NormedSpace.exp ((c * s) • H) := fun c =>
-    continuous_iff_continuousAt.mpr fun t => (hasDerivAt_exp_comp H c (hasDerivAt_id' t)).continuousAt
+    continuous_iff_continuousAt.mpr fun t =>
+      (hasDerivAt_exp_comp H c (hasDerivAt_id' t)).continuousAt
   have h := (((hc Complex.I).comp hf).mul hY).mul ((hc (-Complex.I)).comp hf)
   simpa only [Function.comp_def, evo, neg_mul] using h
 
@@ -275,7 +277,8 @@ variable (H H' P : Matrix n n ℂ)
 theorem hasDerivAt_duhamel (v t : ℝ) :
     HasDerivAt (fun t => evo H' (v - t) (evo H t P))
       (-(Complex.I • evo H' (v - t) ((H' - H) * evo H t P - evo H t P * (H' - H)))) t := by
-  refine (hasDerivAt_evo_comp ((hasDerivAt_id' t).const_sub v) (hasDerivAt_evo H P t)).congr_deriv ?_
+  refine (hasDerivAt_evo_comp ((hasDerivAt_id' t).const_sub v)
+    (hasDerivAt_evo H P t)).congr_deriv ?_
   rw [← evo_smul, ← evo_neg]
   congr 1
   push_cast

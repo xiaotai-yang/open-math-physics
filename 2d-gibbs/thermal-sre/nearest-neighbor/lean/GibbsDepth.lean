@@ -2,6 +2,8 @@ import GibbsDepth.Model
 import GibbsDepth.Vectors
 import GibbsDepth.Statement
 import GibbsDepth.Reduction
+import GibbsDepth.Support
+import GibbsDepth.Twirl
 import GibbsDepth.Spectral
 import GibbsDepth.GramMatch
 import GibbsDepth.Weights
@@ -13,6 +15,11 @@ import GibbsDepth.PureEnsemble
 import GibbsDepth.Propagator
 import GibbsDepth.FlowKernel
 import GibbsDepth.Evolution
+import GibbsDepth.LiebRobinson
 import GibbsDepth.ExactFlow
+import GibbsDepth.Sylvester
 import GibbsDepth.ParentGap
 import GibbsDepth.Extension
+import GibbsDepth.Circuits
+import GibbsDepth.Routing
+import GibbsDepth.Synthesis
