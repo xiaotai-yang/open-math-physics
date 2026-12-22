@@ -59,6 +59,7 @@ import GibbsDepth.CellWeights
 import GibbsDepth.Restoration
 import GibbsDepth.ThermalAux
 import GibbsDepth.ThermalList
+import GibbsDepth.RegularAmplitude
 import GibbsDepth.WeightedEvolution
 import GibbsDepth.GateCalculus
 import GibbsDepth.LocalStability

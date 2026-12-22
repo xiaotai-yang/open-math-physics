@@ -99,6 +99,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Entropies of many registers: chain rules, continuity (52), records, channels, canonical vectors, pressure (54) | [Registers.lean](GibbsDepth/Registers.lean), [RegisterChannels.lean](GibbsDepth/RegisterChannels.lean) |
 | A norm that charges for the size of a support, and evolutions in this norm | [CellWeights.lean](GibbsDepth/CellWeights.lean), [WeightedFlow.lean](GibbsDepth/WeightedFlow.lean), [WeightedEvolution.lean](GibbsDepth/WeightedEvolution.lean) |
 | Products of gates: cones, ratios after a local change, norms, layering | [GateCalculus.lean](GibbsDepth/GateCalculus.lean) |
+| Regular amplitudes and exact cuts, Section 12.2 with Eqs. (249)–(251), for any schedule and any rule of local gates | [RegularAmplitude.lean](GibbsDepth/RegularAmplitude.lean) |
 | Paired information and the isometry of a memory, Eqs. (147)–(153) and (204) | [PairedInformation.lean](GibbsDepth/PairedInformation.lean) |
 | Correcting one marginal, Eqs. (305)–(309) | [MarginalFix.lean](GibbsDepth/MarginalFix.lean) |
 | The separation theorem: a pressure comparison for separate fields gives one for the full Hamiltonians, Sections 13.3, 14.4–14.6, 15.4 and 16.4, from Markov bounds and protecting measurements as hypotheses, with one and with two length scales | [Separation.lean](GibbsDepth/Separation.lean), [SeparationTwoScale.lean](GibbsDepth/SeparationTwoScale.lean) |
