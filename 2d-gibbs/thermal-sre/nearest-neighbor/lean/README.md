@@ -21,11 +21,11 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Paper | Lean | Status |
 | --- | --- | --- |
 | Theorem 1, depth of a Gibbs ensemble | `DepthTheorem`, `depth_of_regimes` | Partial: stated, and reduced to Propositions 2 and 3 and the mesh bound (12) |
-| Theorem 2, initial ensemble | `InitialEnsemble`, `CubicMesh` | Stated only |
+| Theorem 2, initial ensemble | `InitialEnsemble`, `CubicMesh`, `initialEnsemble_of_passes` | Reduced for one ring, which gives log m = O((1 + βJ)⁴): proved from the two passes of cuts on the concrete mesh, `MeshPasses`. The exponent 3 of the paper needs two rings and is not included |
 | Lemma 1, weights after corrections | `transformed_ensemble`, `normalize_replace` | Proved |
 | Proposition 1, ensemble at a larger length | `EnsembleAtLength`, `ensembleAtLength_of_steps`, `weakFormChange` | Reduced (geometric form): proved from Theorem 2 (`InitialEnsemble`), which is an explicit hypothesis |
 | Lemma 2, grouping a unitary frame | `block_grouping`, `box_grouping`, `hasDepth_of_blockLayers` | Proved, with constant 24 |
-| Corollary 1, unrestricted block gates | `block_diameter`, `blockDiameter_of_initial` | Reduced: proved from the same hypothesis. The choice of length (21), the error, the block grouping, the small tori and the case q = 1 are included |
+| Corollary 1, unrestricted block gates | `block_diameter`, `blockDiameter_of_initial`, `blockDiameter_of_passes` | Reduced: proved from the same hypothesis, and with the exponent 4 from `MeshPasses`. The choice of length (21), the error, the block grouping, the small tori and the case q = 1 are included |
 | Proposition 2, above the threshold | `AboveThreshold` | Stated only |
 | Proposition 3, below the threshold | `BelowThreshold` | Stated only |
 | Section 4.1, one angle, Eqs. (35)–(37) | `exists_angle`, `one_angle`, `one_angle_circuit` | Proved |
@@ -112,11 +112,12 @@ These are used in the paper without a number, or stated only as displayed equati
 | The geometry of a ring with openings, Section 14.3 | [RingGeometry.lean](GibbsDepth/RingGeometry.lean) |
 | The geometry of a disk with openings: pieces, designated lines, heights, walls and counts, Section 16.1 | [DiskGeometry.lean](GibbsDepth/DiskGeometry.lean) |
 | The mesh of disks and corridors: common marks at both ends of a corridor, splitting of all terms into squares and corridors, distances and counts, Section 16.1 | [MeshGeometry.lean](GibbsDepth/MeshGeometry.lean) |
-| The choice of all lengths of the mesh as functions of βJ and the cell size, as in Eq. (338) for one ring | [MeshScales.lean](GibbsDepth/MeshScales.lean) |
+| The choice of all lengths of the mesh as functions of βJ and the cell size, as in Eq. (338) for one ring, and of all numbers in the assembly | [MeshScales.lean](GibbsDepth/MeshScales.lean), [InitialFromPasses.lean](GibbsDepth/InitialFromPasses.lean) |
 | Tilings and colorings of the torus | [TorusGeometry.lean](GibbsDepth/TorusGeometry.lean) |
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |
 | Comparison of an exact and a restricted schedule after a common similarity, Eq. (250) | [FlowProducts.lean](GibbsDepth/FlowProducts.lean) |
 | Routing any permutation of an n₁ × n₂ box in depth 2(n₁ + n₂) | [Routing.lean](GibbsDepth/Routing.lean) |
+| Circuits in which all pairs of spins may interact: products, controlled circuits, synthesis, tests of words, and their embedding into the lattice | [FreeCircuits.lean](GibbsDepth/FreeCircuits.lean) |
 | Exact synthesis: every unitary on a connected region Λ has nearest-neighbor depth at most (144 q²)^\|Λ\| | [Synthesis.lean](GibbsDepth/Synthesis.lean) |
 
 ## Differences from the paper

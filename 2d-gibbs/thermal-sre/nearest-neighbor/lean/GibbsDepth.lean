@@ -106,10 +106,12 @@ import GibbsDepth.Routing
 import GibbsDepth.Synthesis
 import GibbsDepth.BlankSites
 import GibbsDepth.WordPhase
+import GibbsDepth.FreeCircuits
 import GibbsDepth.Trials
 import GibbsDepth.RingGeometry
 import GibbsDepth.DiskGeometry
 import GibbsDepth.MeshGeometry
 import GibbsDepth.MeshScales
+import GibbsDepth.InitialFromPasses
 import GibbsDepth.OrderFromPressure
 import GibbsDepth.OrderOnSpins
