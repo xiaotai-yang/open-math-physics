@@ -47,6 +47,7 @@ import GibbsDepth.StripByFields
 import GibbsDepth.Separation
 import GibbsDepth.SeparationTwoScale
 import GibbsDepth.GibbsMarkov
+import GibbsDepth.MarkovShields
 import GibbsDepth.Registers
 import GibbsDepth.RegisterChannels
 import GibbsDepth.ClassicalLabels
@@ -72,6 +73,8 @@ import GibbsDepth.ProductLaws
 import GibbsDepth.ScaleForm
 import GibbsDepth.FewBodyGram
 import GibbsDepth.HidingCode
+import GibbsDepth.LocalReplacementAux
+import GibbsDepth.LocalReplacement
 import GibbsDepth.Resolved
 import GibbsDepth.Visits
 import GibbsDepth.ScaleSteps

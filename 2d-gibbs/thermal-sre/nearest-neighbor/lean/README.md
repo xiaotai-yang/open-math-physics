@@ -66,7 +66,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 25, making room for quantum codes | `MakingRoom.noisy_resolution`, `making_room` | Proved, with the bounds of Section 17.4 for the weak product at the new length |
 | Lemma 26, moving a change through a partial trace | `transport` | Proved, with the exponents of the paper |
 | Lemma 27, positive product laws | `product_laws`, `transport_product_laws` | Proved |
-| Proposition 14, one change of scale | `WeakFormChange`, `resolved_stages`, `branchSum_of_resolved`, `exists_cone_split` | Partial: the induction over all tiles in Section 18.6, the light cones and the count of layers are proved. The change at one tile is in progress |
+| Proposition 14, one change of scale | `WeakFormChange`, `resolved_stages`, `branchSum_of_resolved`, `exists_cone_split` | Partial: the exact replacement at one tile (Sections 17.5 and 18.2–18.5, `local_replacement_patch`), the final conversion to product inputs (`product_conversion_patch`), the induction over all tiles in Section 18.6, the light cones and the count of layers are proved. The assembly is in progress |
 | Lemma 28, short classical labels | `short_labels` | Proved; circuit size not addressed |
 | Lemma 29, quantum compression | `quantum_compression` | Proved; circuit size not addressed |
 | Lemma 30, reusing the input | `exists_hiding_code`, `hides_fiberVec` | Replaced: a simpler code that hides a product density from all few-site operators, exactly on average. Circuit size not addressed |
@@ -103,7 +103,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Paired information and the isometry of a memory, Eqs. (147)–(153) and (204) | [PairedInformation.lean](GibbsDepth/PairedInformation.lean) |
 | Correcting one marginal, Eqs. (305)–(309) | [MarginalFix.lean](GibbsDepth/MarginalFix.lean) |
 | Lemmas 8 and 22 for registers: conditional information, compatible pressures and the split of a strip, from lower bounds on distances | [GibbsMarkov.lean](GibbsDepth/GibbsMarkov.lean) |
-| The separation theorem: a pressure comparison for separate fields gives one for the full Hamiltonians, Sections 13.3, 14.4–14.6, 15.4 and 16.4, from Markov bounds and protecting measurements as hypotheses, with one and with two length scales | [Separation.lean](GibbsDepth/Separation.lean), [SeparationTwoScale.lean](GibbsDepth/SeparationTwoScale.lean) |
+| The separation theorem: a pressure comparison for separate fields gives one for the full Hamiltonians, Sections 13.3, 14.4–14.6, 15.4 and 16.4, from bounds on conditional information as the only hypotheses on correlations, with one and with two length scales | [Separation.lean](GibbsDepth/Separation.lean), [SeparationTwoScale.lean](GibbsDepth/SeparationTwoScale.lean), [MarkovShields.lean](GibbsDepth/MarkovShields.lean) |
 | Relative order from separable tests, Eqs. (365)–(367), and from comparisons of pressures, Eqs. (364)–(370) and (393)–(396) | [OrderCriterion.lean](GibbsDepth/OrderCriterion.lean), [OrderFromPressure.lean](GibbsDepth/OrderFromPressure.lean) |
 | Opening small squares by trials, Eqs. (342)–(346), and pressures from all assignments of successes, Section 14.2 | [Trials.lean](GibbsDepth/Trials.lean) |
 | The geometry of a ring with openings, Section 14.3 | [RingGeometry.lean](GibbsDepth/RingGeometry.lean) |
