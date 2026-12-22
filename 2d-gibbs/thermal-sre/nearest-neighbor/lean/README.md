@@ -105,10 +105,11 @@ These are used in the paper without a number, or stated only as displayed equati
 | Correcting one marginal, Eqs. (305)–(309) | [MarginalFix.lean](GibbsDepth/MarginalFix.lean) |
 | Lemmas 8 and 22 for registers: conditional information, compatible pressures and the split of a strip, from lower bounds on distances | [GibbsMarkov.lean](GibbsDepth/GibbsMarkov.lean) |
 | The separation theorem: a pressure comparison for separate fields gives one for the full Hamiltonians, Sections 13.3, 14.4–14.6, 15.4 and 16.4, from bounds on conditional information as the only hypotheses on correlations, with one and with two length scales | [Separation.lean](GibbsDepth/Separation.lean), [SeparationTwoScale.lean](GibbsDepth/SeparationTwoScale.lean), [MarkovShields.lean](GibbsDepth/MarkovShields.lean) |
-| Relative order from separable tests, Eqs. (365)–(367), and from comparisons of pressures, Eqs. (364)–(370) and (393)–(396) | [OrderCriterion.lean](GibbsDepth/OrderCriterion.lean), [OrderFromPressure.lean](GibbsDepth/OrderFromPressure.lean) |
+| Relative order from separable tests, Eqs. (365)–(367), and from comparisons of pressures, Eqs. (364)–(370) and (393)–(396) | [OrderCriterion.lean](GibbsDepth/OrderCriterion.lean), [OrderFromPressure.lean](GibbsDepth/OrderFromPressure.lean); for a cut around a region of spins, with Proposition 9 included, [OrderOnSpins.lean](GibbsDepth/OrderOnSpins.lean) |
 | Opening small squares by trials, Eqs. (342)–(346), and pressures from all assignments of successes, Section 14.2 | [Trials.lean](GibbsDepth/Trials.lean) |
 | The geometry of a ring with openings, Section 14.3 | [RingGeometry.lean](GibbsDepth/RingGeometry.lean) |
 | The geometry of a disk with openings: pieces, designated lines, heights, walls and counts, Section 16.1 | [DiskGeometry.lean](GibbsDepth/DiskGeometry.lean) |
+| The mesh of disks and corridors: common marks at both ends of a corridor, splitting of all terms into squares and corridors, distances and counts, Section 16.1 | [MeshGeometry.lean](GibbsDepth/MeshGeometry.lean) |
 | Tilings and colorings of the torus | [TorusGeometry.lean](GibbsDepth/TorusGeometry.lean) |
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |
 | Comparison of an exact and a restricted schedule after a common similarity, Eq. (250) | [FlowProducts.lean](GibbsDepth/FlowProducts.lean) |

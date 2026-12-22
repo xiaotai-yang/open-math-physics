@@ -106,4 +106,6 @@ import GibbsDepth.WordPhase
 import GibbsDepth.Trials
 import GibbsDepth.RingGeometry
 import GibbsDepth.DiskGeometry
+import GibbsDepth.MeshGeometry
 import GibbsDepth.OrderFromPressure
+import GibbsDepth.OrderOnSpins
