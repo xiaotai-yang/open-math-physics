@@ -35,7 +35,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 5, entropy bound for a Gibbs state | `gibbs_norm_le`, `Interaction.gibbs_norm_le` | Proved, with the exponent of the paper and constant 3 |
 | Proposition 5, thermal list | `exact_product`, `propagator_compare`, `norm_map_flowGen_sub_le` | Partial: the exact identity (87)–(91) for lists of restorations and the comparison of generators; not the spatial grouping |
 | Proposition 6, thermal words | | |
-| Lemma 6, two strip bounds | | |
+| Lemma 6, two strip bounds | `strip_edge`, `strip_axis`, `unrotated_product` | Proved for every state, singular ones included |
 | Lemma 7, pressure integral | | |
 | Lemma 8, decay at each boundary term | | |
 | Lemma 9, channel for the bounded tests | | |
@@ -49,7 +49,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 16, one mixed spin from a channel | `one_mixed_spin` | Proved, with references and the constant 32 |
 | Proposition 8, assembly | | |
 | Lemma 17, locality after a change of basis | | |
-| Lemma 18, polar factor and logarithm | `norm_root_conj_le`, `norm_relative_commutator_le`, `norm_root_conj_sub_le`, `polar_stable` | Partial: the estimates around it, Eqs. (254)–(255) and (263)–(268); not the lemma itself |
+| Lemma 18, polar factor and logarithm | `polar_log_local`, `norm_root_conj_le`, `norm_relative_commutator_le`, `norm_root_conj_sub_le`, `polar_stable` | Proved, with Eqs. (254)–(255) and (263)–(268); the locality input (247) is a hypothesis here and is the subject of Lemma 17 |
 | Proposition 9, moving a pressure correction | | |
 | Lemma 19, recovery across a wide buffer | | |
 | Corollary 2, compatible pressure | | |
@@ -67,8 +67,8 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 26, moving a change through a partial trace | | |
 | Lemma 27, positive product laws | | |
 | Proposition 14, one change of scale | | |
-| Lemma 28, short classical labels | | |
-| Lemma 29, quantum compression | | |
+| Lemma 28, short classical labels | `short_labels` | Proved; circuit size not addressed |
+| Lemma 29, quantum compression | `quantum_compression` | Proved; circuit size not addressed |
 | Lemma 30, reusing the input | | |
 | Lemma 31, one operation on all columns | | |
 | Lemma 32, implementing the transport | | |

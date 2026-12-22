@@ -20,6 +20,12 @@ import GibbsDepth.LiebRobinson
 import GibbsDepth.ExactFlow
 import GibbsDepth.FlowProducts
 import GibbsDepth.Sylvester
+import GibbsDepth.StripContour
+import GibbsDepth.PolarLog
+import GibbsDepth.StripBounds
+import GibbsDepth.CorrelationTests
+import GibbsDepth.ClassicalLabels
+import GibbsDepth.QuantumCode
 import GibbsDepth.ParentGap
 import GibbsDepth.Extension
 import GibbsDepth.Gates
