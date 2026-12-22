@@ -57,6 +57,8 @@ import GibbsDepth.Transport
 import GibbsDepth.ProductLaws
 import GibbsDepth.ScaleForm
 import GibbsDepth.FewBodyGram
+import GibbsDepth.BlockEnsemble
+import GibbsDepth.Corollary1
 import GibbsDepth.Gates
 import GibbsDepth.Circuits
 import GibbsDepth.Routing

@@ -25,7 +25,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 1, weights after corrections | `transformed_ensemble`, `normalize_replace` | Proved |
 | Proposition 1, ensemble at a larger length | | |
 | Lemma 2, grouping a unitary frame | `block_grouping`, `box_grouping`, `hasDepth_of_blockLayers` | Proved, with constant 24 |
-| Corollary 1, unrestricted block gates | | |
+| Corollary 1, unrestricted block gates | `block_diameter`, `blockPreparable_of_branchSum` | Reduced: proved from the geometric form of Proposition 1, which is the hypothesis `EnsembleAtLength`. The choice of length (21), the error, the block grouping and the small tori are included |
 | Proposition 2, above the threshold | `AboveThreshold` | Stated only |
 | Proposition 3, below the threshold | `BelowThreshold` | Stated only |
 | Section 4.1, one angle, Eqs. (35)–(37) | `exists_angle`, `one_angle`, `one_angle_circuit` | Proved |
