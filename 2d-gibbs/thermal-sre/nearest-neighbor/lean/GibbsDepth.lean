@@ -50,6 +50,8 @@ import GibbsDepth.GibbsMarkov
 import GibbsDepth.MarkovShields
 import GibbsDepth.SeparationReference
 import GibbsDepth.SeparationTwoNear
+import GibbsDepth.SectorMarkov
+import GibbsDepth.SectorPressure
 import GibbsDepth.CorridorMarkov
 import GibbsDepth.CorridorPressure
 import GibbsDepth.Registers
@@ -117,6 +119,7 @@ import GibbsDepth.Blocks
 import GibbsDepth.BlockGates
 import GibbsDepth.LocalUpdates
 import GibbsDepth.LocalUpdatesEnsemble
+import GibbsDepth.KernelPhase
 import GibbsDepth.Trials
 import GibbsDepth.RingGeometry
 import GibbsDepth.DiskGeometry
