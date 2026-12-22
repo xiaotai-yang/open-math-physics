@@ -48,6 +48,7 @@ import GibbsDepth.Separation
 import GibbsDepth.SeparationTwoScale
 import GibbsDepth.GibbsMarkov
 import GibbsDepth.MarkovShields
+import GibbsDepth.SeparationReference
 import GibbsDepth.CorridorMarkov
 import GibbsDepth.CorridorPressure
 import GibbsDepth.Registers
@@ -129,3 +130,9 @@ import GibbsDepth.DiskOrder
 import GibbsDepth.MeshAmplitudeAux
 import GibbsDepth.MeshAmplitude
 import GibbsDepth.DiskLinked
+import GibbsDepth.OrdinaryReferenceAux
+import GibbsDepth.OrdinaryReference
+import GibbsDepth.RingMarkov
+import GibbsDepth.RingPressure
+import GibbsDepth.MeshLocalityAux
+import GibbsDepth.MeshLocality
