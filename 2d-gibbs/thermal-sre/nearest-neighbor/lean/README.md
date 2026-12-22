@@ -1,0 +1,98 @@
+# Nearest-neighbor circuit depth for 2D Gibbs states in Lean
+
+A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-dimensional Gibbs states* (research draft, 22 December 2026).
+
+**Status: incomplete.** The main theorem is stated exactly and has been reduced to two of the paper's propositions. Those propositions are not proved yet, so **Theorem 1 is not verified**. The table below lists every numbered result of the paper and says which ones have a complete Lean proof.
+
+## Reading the main statement
+
+| File | Contents |
+| --- | --- |
+| [Model.lean](GibbsDepth/Model.lean) | The torus, local Hamiltonians, Gibbs states, layers, depth and `minDepth` |
+| [Statement.lean](GibbsDepth/Statement.lean) | `DepthTheorem q r₀`, the statement of Theorem 1, and Propositions 2 and 3 |
+| [Reduction.lean](GibbsDepth/Reduction.lean) | `depth_of_regimes`: Propositions 2 and 3 and the cubic mesh bound imply Theorem 1 |
+
+`DepthTheorem`, `AboveThreshold` and `BelowThreshold` are definitions of propositions. No axiom asserts them, and every theorem that uses an unproved result takes it as an explicit hypothesis.
+
+## Progress by numbered result
+
+"Proved" means a complete proof from the three standard axioms. "Partial" says which part is proved. An empty status means nothing has been formalized yet.
+
+| Paper | Lean | Status |
+| --- | --- | --- |
+| Theorem 1, depth of a Gibbs ensemble | `DepthTheorem`, `depth_of_regimes` | Partial: stated, and reduced to Propositions 2 and 3 and the mesh bound (12) |
+| Theorem 2, initial ensemble | `CubicMesh` (mesh bound only) | |
+| Lemma 1, weights after corrections | `transformed_ensemble`, `normalize_replace` | Proved |
+| Proposition 1, ensemble at a larger length | | |
+| Lemma 2, grouping a unitary frame | | |
+| Corollary 1, unrestricted block gates | | |
+| Proposition 2, above the threshold | `AboveThreshold` | Stated only |
+| Proposition 3, below the threshold | `BelowThreshold` | Stated only |
+| Section 4.1, one angle, Eqs. (35)–(37) | `exists_angle`, `one_angle`, `one_angle_circuit` | Proved |
+| Proposition 4, amplification | | |
+| Lemma 3, positive sums on an overlap graph | | |
+| Lemma 4, preserving a small marginal | | |
+| Lemma 5, entropy bound for a Gibbs state | | |
+| Proposition 5, thermal list | | |
+| Proposition 6, thermal words | | |
+| Lemma 6, two strip bounds | | |
+| Lemma 7, pressure integral | | |
+| Lemma 8, decay at each boundary term | | |
+| Lemma 9, channel for the bounded tests | | |
+| Lemma 10, averaging over receivers | | |
+| Lemma 11, partial-transpose tests to trace distance | | |
+| Lemma 12, measurement on earlier emissions | | |
+| Proposition 7, protecting two regions | | |
+| Lemma 13, moving the unitary | | |
+| Lemma 14, positive regrouping | | |
+| Lemma 15, entropy on reserved regions | | |
+| Lemma 16, one mixed spin from a channel | | |
+| Proposition 8, assembly | | |
+| Lemma 17, locality after a change of basis | | |
+| Lemma 18, polar factor and logarithm | | |
+| Proposition 9, moving a pressure correction | | |
+| Lemma 19, recovery across a wide buffer | | |
+| Corollary 2, compatible pressure | | |
+| Proposition 10, linked operations | | |
+| Lemma 20, partially matched strip | | |
+| Proposition 11, separate fields to a joint pressure | | |
+| Proposition 12, opening the first ring | | |
+| Lemma 21, sweep step | | |
+| Proposition 13, opening the main ring | | |
+| Lemma 22, many strips | | |
+| Theorem 3, initial ensemble at the cubic scale | | |
+| Lemma 23, Gram estimate to an exact operation | `gram_match`, `exists_unitary_of_gram_eq` | Proved, with constant 6 |
+| Lemma 24, stability under local perturbations | | |
+| Lemma 25, making room for perturbations | | |
+| Lemma 26, moving a change through a partial trace | | |
+| Lemma 27, positive product laws | | |
+| Proposition 14, one change of scale | | |
+| Lemma 28, short classical labels | | |
+| Lemma 29, quantum compression | | |
+| Lemma 30, reusing the input | | |
+| Lemma 31, one operation on all columns | | |
+| Lemma 32, implementing the transport | | |
+| Lemma 33, explicit unitary extension | `exists_extension`, `exists_extension_two` | Partial: the unitary and its action; not the exponential form or block costs |
+| Lemma 34, an invertible approximation | | |
+| Lemma 35, repair on the data | | |
+| Lemma 36, contraction with a small defect | | |
+| Proposition 15, physical inverse presentation | | |
+| Lemma 37, uniform gap and locality | `parent_sq_ge`, `parent_gap` | Partial: the gap from the commutator bound; not the locality estimate |
+| Lemma 38, localizing the line projection | | |
+| Lemma 39, parallel execution of a sparse word | | |
+| Lemma 40, blank sites from low weight | | |
+| Lemma 41, workspace for a short preparation | | |
+| Lemma 42, addition using occupied helpers | | |
+| Lemma 43, product word phase | | |
+| Lemma 44, products on a restricted chart | | |
+| Lemma 45, time of the restricted calculations | | |
+| Lemma 46, borrowed sites | | |
+
+## Build
+
+The project uses the repository's pinned toolchain (Lean 4.29.1, mathlib v4.29.1) and reuses the Gibbs, area-law and separability libraries.
+
+```sh
+lake exe cache get
+lake build GibbsDepth
+```

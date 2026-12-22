@@ -2,3 +2,9 @@ import GibbsDepth.Model
 import GibbsDepth.Vectors
 import GibbsDepth.Statement
 import GibbsDepth.Reduction
+import GibbsDepth.Spectral
+import GibbsDepth.GramMatch
+import GibbsDepth.Weights
+import GibbsDepth.OneAngle
+import GibbsDepth.ParentGap
+import GibbsDepth.Extension
