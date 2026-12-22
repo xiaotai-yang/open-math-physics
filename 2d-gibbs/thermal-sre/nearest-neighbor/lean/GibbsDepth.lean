@@ -125,3 +125,5 @@ import GibbsDepth.LinkedAmplitudeAux
 import GibbsDepth.LinkedAmplitude
 import GibbsDepth.DiskOrderAux
 import GibbsDepth.DiskOrder
+import GibbsDepth.MeshAmplitudeAux
+import GibbsDepth.MeshAmplitude
