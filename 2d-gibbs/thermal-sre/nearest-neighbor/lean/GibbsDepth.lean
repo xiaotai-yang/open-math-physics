@@ -134,5 +134,7 @@ import GibbsDepth.OrdinaryReferenceAux
 import GibbsDepth.OrdinaryReference
 import GibbsDepth.RingMarkov
 import GibbsDepth.RingPressure
+import GibbsDepth.MeshTransport
+import GibbsDepth.FirstPass
 import GibbsDepth.MeshLocalityAux
 import GibbsDepth.MeshLocality
