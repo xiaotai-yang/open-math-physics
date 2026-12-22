@@ -63,12 +63,21 @@ import GibbsDepth.Restoration
 import GibbsDepth.ThermalAux
 import GibbsDepth.ThermalList
 import GibbsDepth.RegularAmplitude
+import GibbsDepth.SeamAmplitude
+import GibbsDepth.OrientedBaseAux
+import GibbsDepth.OrientedBase
 import GibbsDepth.WeightedEvolution
+import GibbsDepth.LineLocalityAux
+import GibbsDepth.LineLocality
 import GibbsDepth.GateCalculus
 import GibbsDepth.LocalStability
 import GibbsDepth.Transport
 import GibbsDepth.Insertion
 import GibbsDepth.EntropyBound
+import GibbsDepth.LinkedCutAux
+import GibbsDepth.LinkedCut
+import GibbsDepth.AssemblyAux
+import GibbsDepth.Assembly
 import GibbsDepth.ProductLaws
 import GibbsDepth.ScaleForm
 import GibbsDepth.FewBodyGram
@@ -82,6 +91,9 @@ import GibbsDepth.MakingRoomAux
 import GibbsDepth.MakingRoom
 import GibbsDepth.LengthStepsAux
 import GibbsDepth.LengthSteps
+import GibbsDepth.TileCodes
+import GibbsDepth.ChangeOfScale
+import GibbsDepth.GeometricReduction
 import GibbsDepth.NestedRegions
 import GibbsDepth.BlockEnsemble
 import GibbsDepth.Corollary1
@@ -93,4 +105,5 @@ import GibbsDepth.BlankSites
 import GibbsDepth.WordPhase
 import GibbsDepth.Trials
 import GibbsDepth.RingGeometry
+import GibbsDepth.DiskGeometry
 import GibbsDepth.OrderFromPressure

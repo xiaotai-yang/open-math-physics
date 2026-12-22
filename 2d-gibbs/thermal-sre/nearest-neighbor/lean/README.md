@@ -23,9 +23,9 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Theorem 1, depth of a Gibbs ensemble | `DepthTheorem`, `depth_of_regimes` | Partial: stated, and reduced to Propositions 2 and 3 and the mesh bound (12) |
 | Theorem 2, initial ensemble | `InitialEnsemble`, `CubicMesh` | Stated only |
 | Lemma 1, weights after corrections | `transformed_ensemble`, `normalize_replace` | Proved |
-| Proposition 1, ensemble at a larger length | `EnsembleAtLength`, `ensembleAtLength_of_steps` | Reduced (geometric form): proved from Theorem 2 (`InitialEnsemble`) and one change of scale in weak form (`WeakFormChange`), which are explicit hypotheses |
+| Proposition 1, ensemble at a larger length | `EnsembleAtLength`, `ensembleAtLength_of_steps`, `weakFormChange` | Reduced (geometric form): proved from Theorem 2 (`InitialEnsemble`), which is an explicit hypothesis |
 | Lemma 2, grouping a unitary frame | `block_grouping`, `box_grouping`, `hasDepth_of_blockLayers` | Proved, with constant 24 |
-| Corollary 1, unrestricted block gates | `block_diameter`, `blockDiameter_of_steps_all` | Reduced: proved from the same two hypotheses. The choice of length (21), the error, the block grouping, the small tori and the case q = 1 are included |
+| Corollary 1, unrestricted block gates | `block_diameter`, `blockDiameter_of_initial` | Reduced: proved from the same hypothesis. The choice of length (21), the error, the block grouping, the small tori and the case q = 1 are included |
 | Proposition 2, above the threshold | `AboveThreshold` | Stated only |
 | Proposition 3, below the threshold | `BelowThreshold` | Stated only |
 | Section 4.1, one angle, Eqs. (35)–(37) | `exists_angle`, `one_angle`, `one_angle_circuit` | Proved |
@@ -43,17 +43,17 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 11, partial-transpose tests to trace distance | `tests_to_trace` | Proved for every state, singular ones included |
 | Lemma 12, measuring earlier emissions | `earlier_emissions`, `earlier_emissions_record` | Proved |
 | Proposition 7, measurement on the copies | `copy_measurement`, `copy_measurement_two_scales`, `exterior_information` | Proved, for one and for two accuracies, with the exterior version (213) |
-| Lemma 13, moving the unitary | | |
+| Lemma 13, moving the unitary | `oriented_base`, `oriented_regular`, `oriented_errors`, `Scales.tiltAmp_cut` | Proved, Eqs. (214) and (249), with exact cuts, for the original interaction and after deleting any set of terms |
 | Lemma 14, positive regrouping | `separated_signs`, `separated_signs_edges`, `positive_regrouping`, `positive_regrouping_edges` | Proved, for vertices and edges, with the matrix form (237)–(238) used in Section 11.4 |
 | Lemma 15, entropy on reserved regions | `gibbs_norm_le_on`, `exists_density_on` | Proved for the disks and corridors: only the ordinary spins of the region are counted, and the other terms are arbitrary. The version for a pocket, Eq. (229), is not needed on the route taken here |
 | Lemma 16, one mixed spin from a channel | `one_mixed_spin` | Proved, with references and the constant 32 |
-| Proposition 8, assembly | `exact_replacement_list`, `exists_insertion_gates`, `exists_insertion_row`, `exists_sources` | Partial: the algebra of Section 11.4, Eqs. (235)–(241), for disjoint cuts and patches given by their supports. The geometry of the mesh and the estimates at the cuts are not assembled yet |
-| Lemma 17, locality after a change of basis | `Interaction.wnorm_evo_sub_le`, `norm_evo_sub_le_of_walls`, `norm_conj_sub_le_of_nested` | Partial: ordinary cuts, the chain of walls at an end, and a similarity by gates along a line. The concrete ends are not assembled yet |
+| Proposition 8, assembly | `assembly`, `exact_replacement_list`, `exists_insertion_row`, `exists_sources` | Partial: Section 11.4 is proved as an abstract theorem without pockets: two passes of cuts on a mesh with the comparisons (220)–(222) and (234)–(238) give the exact resolution. The hypotheses are not yet verified for the concrete disks and corridors |
+| Lemma 17, locality after a change of basis | `CoreHam.line_locality`, `CoreHam.line_locality_self`, `exists_line_locality` | Proved for any list of gates with a bounded cost per length, with large terms and walls at the ends of a line. Checking these conditions for the concrete lines is part of the initial ensemble |
 | Lemma 18, polar factor and logarithm | `polar_log_local`, `norm_root_conj_le`, `norm_relative_commutator_le`, `norm_root_conj_sub_le`, `polar_stable` | Proved, with Eqs. (254)–(255) and (263)–(268); the locality input (247) is a hypothesis here and is the subject of Lemma 17 |
 | Proposition 9, moving a pressure correction | `BoundaryTest.pressure_move`, `LogTest.log_trace_amplitude`, `LogTest.norm_correction_le` | Proved, Eqs. (269)–(271), by a direct comparison of two Hamiltonians. The locality input (247) is a hypothesis, as for Lemma 18 |
 | Lemma 19, recovery across a wide buffer | | |
 | Corollary 2, compatible pressure | | |
-| Proposition 10, linked operations | `linked_operations`, `linked_gram`, `linked_weight`, `linked_local` | Proved from explicit locality estimates near the two bands. Checking these estimates for the concrete cuts is part of the initial ensemble |
+| Proposition 10, linked operations | `linked_operations`, `linked_cut`, `LinkedCut.insertionPatch` | Proved from explicit locality estimates near the two bands, for matrices and for a cut around a region of spins. Checking these estimates for the concrete cuts is part of the initial ensemble |
 | Lemma 20, partially matched strip | `partially_matched_strip_of_split`, `partially_matched_strip` | Proved, with a better power of the errors. The first version needs only Lemma 8 across a strip away from the endpoints; the second is the paper's, with the reference state of Eq. (285) as a hypothesis |
 | Proposition 11, separate fields to a joint pressure | `pressure_le_of_fields`, `pressure_le_of_fields_of_reference` | Proved in both forms, Eqs. (325) and (326) |
 | Proposition 12, opening the first ring | | |
@@ -66,11 +66,11 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 25, making room for quantum codes | `MakingRoom.noisy_resolution`, `making_room` | Proved, with the bounds of Section 17.4 for the weak product at the new length |
 | Lemma 26, moving a change through a partial trace | `transport` | Proved, with the exponents of the paper |
 | Lemma 27, positive product laws | `product_laws`, `transport_product_laws` | Proved |
-| Proposition 14, one change of scale | `WeakFormChange`, `resolved_stages`, `branchSum_of_resolved`, `exists_cone_split` | Partial: the exact replacement at one tile (Sections 17.5 and 18.2–18.5, `local_replacement_patch`), the final conversion to product inputs (`product_conversion_patch`), the induction over all tiles in Section 18.6, the light cones and the count of layers are proved. The assembly is in progress |
+| Proposition 14, one change of scale | `weakFormChange`, `local_replacement_patch`, `product_conversion_patch` | Geometric part proved, with at most 100 layers. The circuits of Sections 18.7–18.8 are not included |
 | Lemma 28, short classical labels | `short_labels` | Proved; circuit size not addressed |
 | Lemma 29, quantum compression | `quantum_compression` | Proved; circuit size not addressed |
 | Lemma 30, reusing the input | `exists_hiding_code`, `hides_fiberVec` | Replaced: a simpler code that hides a product density from all few-site operators, exactly on average. Circuit size not addressed |
-| Lemma 31, one operation on all columns | | |
+| Lemma 31, one operation on all columns | `local_replacement_patch` | Replaced: the comparison of the two Gram matrices is part of the exact replacement at one tile, for the simpler code |
 | Lemma 32, implementing the transport | | |
 | Lemma 33, explicit unitary extension | `exists_extension`, `exists_extension_two` | Partial: the unitary and its action; not the exponential form or block costs |
 | Lemma 34, an invertible approximation | | |
@@ -100,6 +100,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | A norm that charges for the size of a support, and evolutions in this norm | [CellWeights.lean](GibbsDepth/CellWeights.lean), [WeightedFlow.lean](GibbsDepth/WeightedFlow.lean), [WeightedEvolution.lean](GibbsDepth/WeightedEvolution.lean) |
 | Products of gates: cones, ratios after a local change, norms, layering | [GateCalculus.lean](GibbsDepth/GateCalculus.lean) |
 | Regular amplitudes and exact cuts, Section 12.2 with Eqs. (249)–(251), for any schedule and any rule of local gates | [RegularAmplitude.lean](GibbsDepth/RegularAmplitude.lean) |
+| Replaced amplitudes: a restoration with new terms and additional seams, their regular form, their cuts and their dependence on local data, Section 16.2 | [SeamAmplitude.lean](GibbsDepth/SeamAmplitude.lean) |
 | Paired information and the isometry of a memory, Eqs. (147)–(153) and (204) | [PairedInformation.lean](GibbsDepth/PairedInformation.lean) |
 | Correcting one marginal, Eqs. (305)–(309) | [MarginalFix.lean](GibbsDepth/MarginalFix.lean) |
 | Lemmas 8 and 22 for registers: conditional information, compatible pressures and the split of a strip, from lower bounds on distances | [GibbsMarkov.lean](GibbsDepth/GibbsMarkov.lean) |
@@ -107,6 +108,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Relative order from separable tests, Eqs. (365)–(367), and from comparisons of pressures, Eqs. (364)–(370) and (393)–(396) | [OrderCriterion.lean](GibbsDepth/OrderCriterion.lean), [OrderFromPressure.lean](GibbsDepth/OrderFromPressure.lean) |
 | Opening small squares by trials, Eqs. (342)–(346), and pressures from all assignments of successes, Section 14.2 | [Trials.lean](GibbsDepth/Trials.lean) |
 | The geometry of a ring with openings, Section 14.3 | [RingGeometry.lean](GibbsDepth/RingGeometry.lean) |
+| The geometry of a disk with openings: pieces, designated lines, heights, walls and counts, Section 16.1 | [DiskGeometry.lean](GibbsDepth/DiskGeometry.lean) |
 | Tilings and colorings of the torus | [TorusGeometry.lean](GibbsDepth/TorusGeometry.lean) |
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |
 | Comparison of an exact and a restricted schedule after a common similarity, Eq. (250) | [FlowProducts.lean](GibbsDepth/FlowProducts.lean) |
