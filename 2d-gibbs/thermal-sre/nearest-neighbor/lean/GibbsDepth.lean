@@ -56,6 +56,7 @@ import GibbsDepth.LocalStability
 import GibbsDepth.Transport
 import GibbsDepth.ProductLaws
 import GibbsDepth.ScaleForm
+import GibbsDepth.FewBodyGram
 import GibbsDepth.Gates
 import GibbsDepth.Circuits
 import GibbsDepth.Routing
