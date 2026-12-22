@@ -2,7 +2,12 @@
 
 A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-dimensional Gibbs states* (research draft, 22 December 2026).
 
-**Status: incomplete.** The main theorem is stated exactly and has been reduced to two of the paper's propositions. Those propositions are not proved yet, so **Theorem 1 is not verified**. The table below lists every numbered result of the paper and says which ones have a complete Lean proof.
+**Status: incomplete.** The geometric half of the paper is proved, with a weaker exponent. The circuit half is not finished, so **Theorem 1 is not verified**.
+
+- **Proved, without open hypotheses:** Theorem 2 and Corollary 1 with `(1 + βJ)⁴` in place of `(1 + βJ)³`. For every Hamiltonian with range `r₀` and total strength at most `J` per site on the `L × L` torus, every `β ≥ 0` and every `0 < ε < 1/2`, the Gibbs state is within trace distance `ε` of a mixture of pure states, each prepared from a product state by three layers of arbitrary unitaries on disjoint blocks of diameter at most `C min {L, exp(C (1 + βJ)⁴) + E / log(2 + E)}`, with `E = log(2L/ε)`. The constant `C` depends only on the dimension `q` of a spin and on the range `r₀`. See [`block_diameter_four`](GibbsDepth/MeshTheorem.lean).
+- **Not proved yet:** the exponent `3`, which needs the second ring of Section 15, and the nearest-neighbor circuits for these blocks. Theorem 1 is stated exactly and has been reduced to Propositions 2 and 3 of the paper and to the mesh bound with exponent `3`.
+
+The table below lists every numbered result of the paper and says which ones have a complete Lean proof.
 
 ## Reading the main statement
 
@@ -21,11 +26,11 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Paper | Lean | Status |
 | --- | --- | --- |
 | Theorem 1, depth of a Gibbs ensemble | `DepthTheorem`, `depth_of_regimes` | Partial: stated, and reduced to Propositions 2 and 3 and the mesh bound (12) |
-| Theorem 2, initial ensemble | `InitialEnsemble`, `CubicMesh`, `initialEnsemble_of_passes` | Reduced for one ring, which gives log m = O((1 + βJ)⁴): proved from the two passes of cuts on the concrete mesh, `MeshPasses`. The exponent 3 of the paper needs two rings and is not included |
+| Theorem 2, initial ensemble | `InitialEnsemble`, `CubicMesh`, `initialEnsemble_four`, `meshPasses` | Proved with the exponent 4 instead of 3: log m = O((1 + βJ)⁴). It uses one ring whose openings are found by direct trials. The exponent 3 of the paper needs two rings and is not included yet |
 | Lemma 1, weights after corrections | `transformed_ensemble`, `normalize_replace` | Proved |
-| Proposition 1, ensemble at a larger length | `EnsembleAtLength`, `ensembleAtLength_of_steps`, `amplitudesAtLength_of_steps`, `weakFormChange` | Reduced (geometric form): proved from Theorem 2 (`InitialEnsemble`), which is an explicit hypothesis |
+| Proposition 1, ensemble at a larger length | `EnsembleAtLength`, `ensembleAtLength_of_steps`, `amplitudesAtLength_of_steps`, `weakFormChange` | Proved in its geometric form, from the initial ensemble at any mesh. The circuits are not included |
 | Lemma 2, grouping a unitary frame | `block_grouping`, `box_grouping`, `hasDepth_of_blockLayers` | Proved, with constant 24 |
-| Corollary 1, unrestricted block gates | `block_diameter`, `blockDiameter_of_initial`, `blockDiameter_of_passes` | Reduced: proved from the same hypothesis, and with the exponent 4 from `MeshPasses`. The choice of length (21), the error, the block grouping, the small tori and the case q = 1 are included |
+| Corollary 1, unrestricted block gates | `block_diameter_four`, `block_diameter`, `blockDiameter_of_initial` | Proved with the exponent 4 instead of 3. The version with exponent 3 follows from `InitialEnsemble q r₀ 3`. The choice of length (21), the error, the block grouping, the small tori and the case q = 1 are included |
 | Proposition 2, above the threshold | `AboveThreshold` | Stated only |
 | Proposition 3, below the threshold | `BelowThreshold` | Stated only |
 | Section 4.1, one angle, Eqs. (35)–(37) | `exists_angle`, `one_angle`, `one_angle_circuit` | Proved |
@@ -47,13 +52,13 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 14, positive regrouping | `separated_signs`, `separated_signs_edges`, `positive_regrouping`, `positive_regrouping_edges` | Proved, for vertices and edges, with the matrix form (237)–(238) used in Section 11.4 |
 | Lemma 15, entropy on reserved regions | `gibbs_norm_le_on`, `exists_density_on` | Proved for the disks and corridors: only the ordinary spins of the region are counted, and the other terms are arbitrary. The version for a pocket, Eq. (229), is not needed on the route taken here |
 | Lemma 16, one mixed spin from a channel | `one_mixed_spin` | Proved, with references and the constant 32 |
-| Proposition 8, assembly | `assembly`, `exact_replacement_list`, `exists_insertion_row`, `exists_sources` | Partial: Section 11.4 is proved as an abstract theorem without pockets: two passes of cuts on a mesh with the comparisons (220)–(222) and (234)–(238) give the exact resolution. The hypotheses are not yet verified for the concrete disks and corridors |
-| Lemma 17, locality after a change of basis | `CoreHam.line_locality`, `CoreHam.line_locality_self`, `exists_line_locality` | Proved for any list of gates with a bounded cost per length, with large terms and walls at the ends of a line. Checking these conditions for the concrete lines is part of the initial ensemble |
+| Proposition 8, assembly | `assembly`, `exact_replacement_list`, `exists_insertion_row`, `exists_firstPass`, `exists_secondPass` | Proved, without pockets: the abstract theorem of Section 11.4, and its hypotheses for the disks and corridors of the mesh with one ring |
+| Lemma 17, locality after a change of basis | `CoreHam.line_locality`, `CoreHam.line_locality_self`, `exists_line_locality` | Proved for any list of gates with a bounded cost per length, with large terms and walls at the ends of a line. The conditions are verified for the lines of the mesh |
 | Lemma 18, polar factor and logarithm | `polar_log_local`, `norm_root_conj_le`, `norm_relative_commutator_le`, `norm_root_conj_sub_le`, `polar_stable` | Proved, with Eqs. (254)–(255) and (263)–(268); the locality input (247) is a hypothesis here and is the subject of Lemma 17 |
 | Proposition 9, moving a pressure correction | `BoundaryTest.pressure_move`, `LogTest.log_trace_amplitude`, `LogTest.norm_correction_le` | Proved, Eqs. (269)–(271), by a direct comparison of two Hamiltonians. The locality input (247) is a hypothesis, as for Lemma 18 |
 | Lemma 19, recovery across a wide buffer | | |
 | Corollary 2, compatible pressure | | |
-| Proposition 10, linked operations | `linked_operations`, `linked_cut`, `AmpCut.exists_linked`, `CutFamily.pass` | Proved from explicit locality estimates near the two bands: for matrices, for a cut around a region of spins, and for one or several cuts of an amplitude given by a restoration. Checking these estimates for the concrete cuts is part of the initial ensemble |
+| Proposition 10, linked operations | `linked_operations`, `linked_cut`, `AmpCut.exists_linked`, `CutFamily.pass` | Proved from explicit locality estimates near the two bands: for matrices, for a cut around a region of spins, and for one or several cuts of an amplitude given by a restoration. The estimates are verified for all cuts at the disks and at the corridors of the mesh |
 | Lemma 20, partially matched strip | `partially_matched_strip_of_split`, `partially_matched_strip`, `exists_ordinary_reference` | Proved, with a better power of the errors. The first version needs only Lemma 8 across a strip away from the endpoints; the second is the paper's, with the reference state of Eq. (285), which is constructed for all ordinary Hamiltonians |
 | Proposition 11, separate fields to a joint pressure | `pressure_le_of_fields`, `pressure_le_of_fields_of_reference` | Proved in both forms, Eqs. (325) and (326) |
 | Proposition 12, opening the first ring | `exists_ring_comparison`, `exists_disk_comparison` | Proved for one ring whose openings are found by direct trials, with the error 2 s^(-a) for every power a of the cell size s. The openings have radius of order (1 + βJ) (log s)², so the ring has log r = O((1 + βJ)⁴). The scales of the paper, with few marks and a constant error, are not included yet |
@@ -117,9 +122,11 @@ These are used in the paper without a number, or stated only as displayed equati
 | The amplitude on the mesh with opened disks and fields, Section 16.2: the exact cuts at all disks and at all corridors, supports, zones, components, and the end regions of the lines | [MeshAmplitude.lean](GibbsDepth/MeshAmplitude.lean) |
 | Lemma 17 on the mesh with opened disks, for terms far from the fields, at the ends of the lines and in the middle of a corridor | [MeshLocality.lean](GibbsDepth/MeshLocality.lean) |
 | Proposition 10 for the cuts at all corridors of the replaced amplitude, for all openings and all fields with polynomially bounded norms, and the insertion of the corridors | [CorridorLinked.lean](GibbsDepth/CorridorLinked.lean), [MeshRegular.lean](GibbsDepth/MeshRegular.lean) |
+| The relative order at a corridor from separable tests, Section 16.4, with an error that is any power of 1/m | [CorridorOrder.lean](GibbsDepth/CorridorOrder.lean) |
 | The transport of changes to the output for both passes on the mesh, Section 11.4, with a coloring of the edges | [MeshTransport.lean](GibbsDepth/MeshTransport.lean) |
 | Proposition 10 for the cuts at all disks of the mesh, and the insertion of the insides of the disks | [DiskLinked.lean](GibbsDepth/DiskLinked.lean) |
 | The first pass of the assembly on the mesh, Section 16.3, with the regularity of the opened disks, Eq. (249), for one ring | [FirstPass.lean](GibbsDepth/FirstPass.lean), [OpenedRegular.lean](GibbsDepth/OpenedRegular.lean), [MeshLists.lean](GibbsDepth/MeshLists.lean) |
+| The second pass of the assembly on the mesh, Section 16.4, and the initial ensemble with one ring | [SecondPass.lean](GibbsDepth/SecondPass.lean), [MeshTheorem.lean](GibbsDepth/MeshTheorem.lean) |
 | The choice of all lengths of the mesh as functions of βJ and the cell size, as in Eq. (338) for one ring, and of all numbers in the assembly | [MeshScales.lean](GibbsDepth/MeshScales.lean), [InitialFromPasses.lean](GibbsDepth/InitialFromPasses.lean) |
 | Tilings and colorings of the torus | [TorusGeometry.lean](GibbsDepth/TorusGeometry.lean) |
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |

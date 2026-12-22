@@ -143,6 +143,10 @@ import GibbsDepth.OpenedRegular
 import GibbsDepth.MeshRegular
 import GibbsDepth.CorridorLinkedAux
 import GibbsDepth.CorridorLinked
+import GibbsDepth.CorridorOrderAux
+import GibbsDepth.CorridorOrder
 import GibbsDepth.FirstPass
+import GibbsDepth.SecondPass
+import GibbsDepth.MeshTheorem
 import GibbsDepth.MeshLocalityAux
 import GibbsDepth.MeshLocality

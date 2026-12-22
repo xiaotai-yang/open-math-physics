@@ -197,7 +197,7 @@ end FirstPass
 /-- **The first pass exists.** For the lengths `K` with the comparison of pressures at the rings, for seams
 with `h₀ ≤ Cs s` and `s ^ 5 ≤ Cs kw`, and for cells with `log s ≥ C₀ (1 + b)`, the oriented amplitude has a
 first pass at the disks. The accuracy `δ` is any constant, changes are moved to the output at the cost `m³`,
-and there is one color. The fields of the replacements have norm at most `m^(12 (a + 9))`. -/
+and there is one color. The fields of the replacements have norm at most `r^(12 (a + 9))`. -/
 theorem exists_firstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) {K : LengthConsts} (hK : RingComparison ρ₀ q K)
     (ha : 9 ≤ K.a) (Cs : ℕ)
     {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) : ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ {L : ℕ} [NeZero L] {b : ℝ}
@@ -207,7 +207,7 @@ theorem exists_firstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) {K : LengthCo
         C₀ * (1 + b) ≤ Real.log G.s → A.toDiskLengths = K.diskLengths (1 + b) G hG hM hL →
           A.m ≤ 10 ^ 8 * K.ringRadius (1 + b) G.s → ∀ ρ : ℕ, 10 * A.m ≤ ρ →
             ∃ (D : DiskPass q A.sq δ ((A.m : ℝ) ^ 3) 1 (Real.exp (-(G.s : ℝ) ^ (1 / 8 : ℝ))) ρ)
-              (cfg : ∀ v, D.Ξ v → Cfg (A.dsk v) q), IsFirstPass t H ((A.m : ℝ) ^ (12 * (K.a + 9))) D cfg := by
+              (cfg : ∀ v, D.Ξ v → Cfg (A.dsk v) q), IsFirstPass t H ((A.r : ℝ) ^ (12 * (K.a + 9))) D cfg := by
   obtain ⟨C₁, κ, hC₁, hκ, h₁⟩ := exists_disk_linked ρ₀ 10000
   obtain ⟨C₂, hC₂, h₂⟩ := exists_disk_fresh ρ₀ 10000 q hq hκ
   obtain ⟨κ₃, hκ₃, h₃⟩ := exists_order_disk ρ₀ 10000
@@ -326,7 +326,6 @@ theorem exists_firstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) {K : LengthCo
       squares := fun _ _ hx => sq_mem_around_of_mem_bandW hx
       diam_cone := fun v => (c₃ v).mono (by omega) }
   refine ⟨D', fun v j => ofRepl A v (ξ v j), rfl, rfl, rfl, rfl, rfl, rfl, diskCuts_RO hD₀ H,
-    diskCuts_Rin hD₀ H, fun _ _ => rfl, fun v j i =>
-      ((ξ v j).2 i).2.2.trans (pow_le_pow_left₀ (by linarith) hrm _)⟩
+    diskCuts_Rin hD₀ H, fun _ _ => rfl, fun v j i => ((ξ v j).2 i).2.2⟩
 
 end GibbsDepth
