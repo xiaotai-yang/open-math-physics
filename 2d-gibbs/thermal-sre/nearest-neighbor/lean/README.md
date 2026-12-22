@@ -54,7 +54,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 19, recovery across a wide buffer | | |
 | Corollary 2, compatible pressure | | |
 | Proposition 10, linked operations | `linked_operations`, `linked_gram`, `linked_weight`, `linked_local` | Proved from explicit locality estimates near the two bands. Checking these estimates for the concrete cuts is part of the initial ensemble |
-| Lemma 20, partially matched strip | `partially_matched_strip` | Proved, with a better power of the errors. The reference state of Eq. (285) is a hypothesis |
+| Lemma 20, partially matched strip | `partially_matched_strip_of_split`, `partially_matched_strip` | Proved, with a better power of the errors. The first version needs only Lemma 8 across a strip away from the endpoints; the second is the paper's, with the reference state of Eq. (285) as a hypothesis |
 | Proposition 11, separate fields to a joint pressure | `pressure_le_of_fields`, `pressure_le_of_fields_of_reference` | Proved in both forms, Eqs. (325) and (326) |
 | Proposition 12, opening the first ring | | |
 | Lemma 21, sweep step | `sweep_step`, `SweepGeometry.cmi_sweepState_le` | Proved, with the iteration (357) |
@@ -113,6 +113,8 @@ These are used in the paper without a number, or stated only as displayed equati
 
 - **Lemma 8, Eqs. (140) and (142): an error in the proof, repaired here.** For a gate `G` inside `B`, Eq. (142) states `[VG, U] = [V, G U G†] G`. The two sides differ by `(G U G† - U) V G`, so this fails unless `G` and `U` commute, and with it the bound (140) with weight zero. The argument is correct for `V O - (V' O V'†) V` in place of the commutator, where `V'` is the product of the gates of `V` that do not meet `C`. The statement of the lemma is unchanged. See the header of [BufferDecay.lean](GibbsDepth/BufferDecay.lean).
 - **Section 18.** The code of Eqs. (455)–(464) is replaced by a hiding code: a superposition of the words of a random linear code, with a one-site matrix at every site. Operators on few sites see a prescribed product density and no matrix elements between different messages. This suffices for the geometric form of Proposition 14.
+- **Lemma 20 and Section 12.5.** The completed strip is found by a minimization over fields on the overlap. Lemma 8 bounds the minimum from below, because a field on the overlap is a term inside one end of a buffer. The reference density (285), its uniform recovery channel and the estimate (286) are not needed.
+- **Lemma 17** compares evolutions on nested regions of growing size instead of expanding in gate cores, Eq. (248).
 - **Proposition 9** compares two Hamiltonians in one step with a contour identity. The paper differentiates the logarithm along a path.
 
 ## Build
