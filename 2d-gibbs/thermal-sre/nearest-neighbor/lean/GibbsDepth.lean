@@ -44,6 +44,8 @@ import GibbsDepth.MarginalFix
 import GibbsDepth.FieldsToPressure
 import GibbsDepth.StripSplit
 import GibbsDepth.StripByFields
+import GibbsDepth.Separation
+import GibbsDepth.SeparationTwoScale
 import GibbsDepth.Registers
 import GibbsDepth.RegisterChannels
 import GibbsDepth.ClassicalLabels
