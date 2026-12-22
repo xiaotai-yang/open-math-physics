@@ -121,3 +121,7 @@ import GibbsDepth.MeshScales
 import GibbsDepth.InitialFromPasses
 import GibbsDepth.OrderFromPressure
 import GibbsDepth.OrderOnSpins
+import GibbsDepth.LinkedAmplitudeAux
+import GibbsDepth.LinkedAmplitude
+import GibbsDepth.DiskOrderAux
+import GibbsDepth.DiskOrder

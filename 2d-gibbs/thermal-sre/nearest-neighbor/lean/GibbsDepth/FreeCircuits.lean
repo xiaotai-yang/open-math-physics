@@ -8,8 +8,8 @@ defines these free circuits for any finite set `V` of spins and embeds them into
 
 **Operators along an injection.** For an injection `e : V ↪ W` of the spins, `extendOp e A` acts as `A` on
 the spins `e v` and as the identity on the others. The isometry `addWord e c` adds the other spins with the
-letters of a word `c`. `addWord_base_change` gives the matrix element of an extended operator between words
-on the added spins.
+letters of a word `c`, and `blankIn w` adds `w` blank work spins. `addWord_base_change` gives the matrix
+element of an extended operator between words on the added spins.
 
 **Circuits.** `FreeLayerOn Λ U` says that `U` is a product of unitary gates with pairwise disjoint supports
 in `Λ`, each on at most two spins. `FreeDepthOn Λ d U` allows `d` layers, and `FreeDepth d U` is the case
@@ -22,6 +22,8 @@ that `Λ` is everything. A gate without spins is a number of modulus one.
 * `FreeDepthOn.depthOn_box`: a free circuit on the sites of an `n₁ × n₂` box has nearest-neighbor depth at
   most `4 (n₁ + n₂) + 2` per layer inside the box. `DepthOn.free` is the converse.
 * `freeDepthOn_of_unitary`: every unitary on `k` spins has depth at most `synthDepth q k`.
+* `freeLayerOn_productOp`, `freeLayerOn_shear`: tensor products of one-spin unitaries, and additions of
+  single letters to other letters in parallel, are one layer.
 * `FreeDepthOn.controlled`: a circuit that is run if the letters on other spins have a given property.
 * `freeDepthOn_ctl_special`, `flag_mulVec_single`: one-spin gates and flags controlled by the word on a set
   `S` of other spins, in depth `O((|S| + 1)²)` and without further spins.
@@ -291,6 +293,16 @@ theorem addWord_base_change {S Y : Type*} [Fintype S] [DecidableEq S] [Fintype Y
 theorem norm_addWord_le : ‖addWord e c‖ ≤ 1 := norm_one_submatrix_le (fillWord_injective e c)
 
 end AddWord
+
+/-- **Blank work.** The isometry that adds `w` work spins with the letter zero to the spins of `V`. -/
+def blankIn [NeZero q] (w : ℕ) : Matrix (Word (V ⊕ Fin w) q) (Word V q) ℂ :=
+  addWord Function.Embedding.inl 0
+
+omit [DecidableEq V] in
+theorem blankIn_apply [NeZero q] (w : ℕ) (i : Word (V ⊕ Fin w) q) (j : Word V q) :
+    blankIn w i j = if i = Sum.elim j 0 then 1 else 0 := by
+  rw [blankIn, addWord, submatrix_apply, id, fillWord_inl, one_apply]
+  rfl
 
 /-! ### Every operator on the range is an extension -/
 
@@ -680,9 +692,9 @@ theorem FreeDepthOn.of_extend [NeZero q] {e : V ↪ W} (h : FreeDepthOn (Λ.map 
     conv_lhs => rw [← List.map_id layers]
     exact List.map_congr_left fun W hm => (hf' W hm).symm
 
-/-- Forget which spins are used. -/
-theorem FreeDepth.along (h : FreeDepth d U) (e : V ↪ W) : FreeDepth d (extendOp e U) :=
-  (FreeDepthOn.extend h e).free
+/-- Transport without a record of the spins that are used. -/
+theorem FreeDepthOn.along (h : FreeDepthOn Λ d U) (e : V ↪ W) : FreeDepth d (extendOp e U) :=
+  (h.extend e).free
 
 theorem freeDepthOn_extend_iff [NeZero q] {e : V ↪ W} :
     FreeDepthOn (Λ.map e) d (extendOp e U) ↔ FreeDepthOn Λ d U :=
@@ -962,7 +974,7 @@ theorem FreeDepthOn.depthOn_box (h₁ : n₁ ≤ L) (h₂ : n₂ ≤ L) (h₁' :
     (Nat.mul_le_mul_right _ hl)
 
 /-- The same for spins that are placed in the box by an injection. -/
-theorem FreeDepth.depthOn_box {V : Type*} [Fintype V] [DecidableEq V] (h₁ : n₁ ≤ L) (h₂ : n₂ ≤ L)
+theorem FreeDepthOn.depthOn_box_along {V : Type*} [Fintype V] [DecidableEq V] (h₁ : n₁ ≤ L) (h₂ : n₂ ≤ L)
     (h₁' : 0 < n₁) (h₂' : 0 < n₂) (e : V ↪ Site L) (he : ∀ v, e v ∈ box a b n₁ n₂) {U : Op V q}
     (h : FreeDepth d U) : DepthOn (box a b n₁ n₂) (d * (4 * (n₁ + n₂) + 2)) (extendOp e U) := by
   refine FreeDepthOn.depthOn_box h₁ h₂ h₁' h₂' ((h.extend e).mono_region fun y hy => ?_)
@@ -1127,6 +1139,121 @@ theorem freeDepthOn_permOp {π : Equiv.Perm V} {Λ : Finset V} (hΛ : ∀ x, π 
   rwa [← permOp_mul, ← mul_assoc, show τ' * τ' = 1 from Equiv.ext h1, one_mul] at this
 
 end Permutations
+
+/-! ### Two kinds of layers -/
+
+section Layers
+open WordPhase
+variable {V : Type*} [Fintype V] [DecidableEq V] {q : ℕ}
+
+/-- A tensor product of one-spin unitaries is one layer. -/
+theorem freeLayerOn_productOp {M : V → Matrix (Fin q) (Fin q) ℂ}
+    (hM : ∀ x, M x ∈ unitary (Matrix (Fin q) (Fin q) ℂ)) : FreeLayerOn univ (productOp M) := by
+  have h1 (Z : Finset V) : SupportedOn Z (productOp fun x => if x ∈ Z then M x else 1) := by
+    constructor
+    · intro i j hij
+      unfold AgreeOff at hij
+      push Not at hij
+      obtain ⟨x, hx, hne⟩ := hij
+      refine prod_eq_zero (mem_univ x) ?_
+      dsimp only
+      rw [if_neg hx, one_apply_ne hne]
+    · intro i j i' j' h h' hi hj
+      refine prod_congr rfl fun x _ => ?_
+      dsimp only
+      by_cases hx : x ∈ Z
+      · rw [hi x hx, hj x hx]
+      · rw [if_neg hx, h x hx, h' x hx, one_apply_eq, one_apply_eq]
+  have key : ∀ Z : Finset V, FreeLayerOn Z (productOp fun x => if x ∈ Z then M x else 1) := by
+    intro Z
+    induction Z using Finset.induction_on with
+    | empty =>
+      simp only [notMem_empty, if_false]
+      rw [productOp_one]
+      exact .one _
+    | insert x Z hx ih =>
+      have h2 : FreeLayerOn {x} (productOp fun y => if y ∈ ({x} : Finset V) then M y else 1) := by
+        refine .gate (by simp) (h1 {x}) (productOp_mem_unitary fun y => ?_)
+        split_ifs
+        · exact hM y
+        · exact one_mem _
+      have h3 := h2.par (disjoint_singleton_left.mpr hx) ih
+      rw [productOp_mul, singleton_union] at h3
+      convert h3 using 2
+      funext y
+      by_cases hy : y = x
+      · subst hy; simp [hx]
+      · by_cases hyZ : y ∈ Z <;> simp [hy, hyZ]
+  simpa using key univ
+
+variable [NeZero q]
+
+/-- Additions of single letters to other letters in parallel. Every spin of `T` receives the letter at its
+partner `p s`. -/
+theorem freeLayerOn_shear {T : Finset V} {p : V → V} (hp : Set.InjOn p T) (hT : ∀ s ∈ T, p s ∉ T) :
+    FreeLayerOn (T ∪ T.image p) (wordOp (shear T fun w s => w (p s)) : Op V q) := by
+  induction T using Finset.induction_on with
+  | empty =>
+    have : shear (q := q) (∅ : Finset V) (fun w s => w (p s)) = 1 := by
+      ext1 w
+      funext s
+      exact shear_of_notMem (notMem_empty s)
+    rw [this, wordOp_one]
+    exact .one _
+  | insert s T hs ih =>
+    have hsT : Disjoint {s} T := disjoint_singleton_left.mpr hs
+    have h1 := ih (hp.mono (by simp)) fun t ht h => hT t (mem_insert_of_mem ht) (mem_insert_of_mem h)
+    have h2 : FreeLayerOn {s, p s} (wordOp (shear {s} fun w s => w (p s)) : Op V q) := by
+      refine .gate card_le_two (wordOp_supportedOn (fun w y hy => ?_) fun w w' hw y hy => ?_)
+        (wordOp_unitary _)
+      · exact shear_of_notMem fun h => hy (by simp [mem_singleton.mp h])
+      · have hps : p s ∉ ({s} : Finset V) := fun h =>
+          hT s (mem_insert_self s T) (mem_insert.mpr (.inl (mem_singleton.mp h)))
+        rw [shear_apply, shear_apply, hw y hy]
+        by_cases hys : y ∈ ({s} : Finset V)
+        · obtain rfl := mem_singleton.mp hys
+          rw [if_pos hys, if_pos hys, zeroOn_of_notMem hps, zeroOn_of_notMem hps, hw _ (by simp)]
+        · rw [if_neg hys, if_neg hys]
+    have hd : Disjoint ({s, p s} : Finset V) (T ∪ T.image p) := by
+      rw [disjoint_left]
+      intro y hy hy'
+      rcases mem_insert.mp hy with rfl | hy
+      · rcases mem_union.mp hy' with h | h
+        · exact hs h
+        · obtain ⟨t, ht, h⟩ := mem_image.mp h
+          exact hT t (mem_insert_of_mem ht) (h ▸ mem_insert_self _ T)
+      · obtain rfl := mem_singleton.mp hy
+        rcases mem_union.mp hy' with h | h
+        · exact hT s (mem_insert_self s T) (mem_insert_of_mem h)
+        · obtain ⟨t, ht, h⟩ := mem_image.mp h
+          have := hp (by simp [ht]) (by simp) h
+          exact hs (this ▸ ht)
+    have h3 := h2.par hd h1
+    -- the letters that are added are not changed
+    let f : Word V q → V → Fin q := fun w y => if y ∈ insert s T then w (p y) else 0
+    have hf (Z : Finset V) (hZ : Z ⊆ insert s T) : shear Z (fun w y => w (p y)) = shear Z f := by
+      ext1 w
+      funext y
+      rw [shear_apply, shear_apply]
+      by_cases hy : y ∈ Z
+      · rw [if_pos hy, if_pos hy]
+        exact congrArg _ (if_pos (hZ hy)).symm
+      · rw [if_neg hy, if_neg hy]
+    have e1 : ({s} : Finset V) ∪ T = insert s T := singleton_union _ _
+    have e2 : ({s, p s} : Finset V) ∪ (T ∪ T.image p) = insert s T ∪ (insert s T).image p := by
+      ext y
+      simp only [mem_union, mem_insert, mem_image, mem_singleton, exists_eq_or_imp, eq_comm (a := y)]
+      tauto
+    rw [hf {s} (by simp), hf T (subset_insert s T), ← wordOp_mul, ← shear_union hsT, e1, e2] at h3
+    · rwa [hf _ subset_rfl]
+    · intro w w' h
+      funext y
+      by_cases hy : y ∈ insert s T
+      · simp only [f, if_pos hy]
+        exact h _ (by rw [singleton_union]; exact hT y hy)
+      · simp only [f, if_neg hy]
+
+end Layers
 
 /-! ### Controlled circuits -/
 

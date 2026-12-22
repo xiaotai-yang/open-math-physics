@@ -10,7 +10,8 @@ The iteration over lengths of Section 18.6, with the scale parameters of Section
 * `LengthSteps.exists_step`: one step from a length `y` to a length `X ≥ y ^ p₁`. The corrections with lengths
   between `y` and `X` are put at the output, `making_room` and `weakForm_of_framed` bring all branches into
   weak form, `WeakFormChange` is applied to every branch, and the unitary frames are regrouped by Lemma 2.
-* `ensembleAtLength_of_steps`: **Proposition 1**, geometric form.
+* `ensembleAtLength_of_steps`: **Proposition 1**, geometric form. `amplitudesAtLength_of_steps` is the version
+  with the explicit amplitudes, which the circuits need.
 * `blockDiameter_of_steps`: **Corollary 1**, and `blockDiameter_of_steps_all` for every local dimension.
 -/
 
@@ -154,13 +155,30 @@ end LengthSteps
 
 /-! ### Proposition 1 and Corollary 1 -/
 
-/-- **Proposition 1 (Ensemble at a larger length)**, geometric form, from the change of scale and from
-Theorem 2. The mesh spacing `m` is the one of Theorem 2 for a sufficiently large power `a`. The proof
-follows the lengths of Eq. (407) with a power `p₁` that is fixed before `a`. -/
-theorem ensembleAtLength_of_steps {q r₀ e : ℕ} [NeZero q] (_hq : 2 ≤ q)
+/-- **Proposition 1 with the amplitudes.** At all lengths `y` above a fixed power of the mesh spacing, on tori
+of side at least `C y`, the operator `A A†` has an exact resolution with at most `k` layers of diameter `C y`
+and weak changes of size `exp (-c y log y)`. Here `A` is the amplitude of Proposition 5 with the corrections
+of lengths up to `y`. The structure `Facts` contains the properties of the corrections, and the last
+inequality allows to drop those beyond `y`. The circuits use this form, since they treat the corrections one
+by one. -/
+def AmplitudesAtLength (q r₀ : ℕ) [NeZero q] (m : ℝ → ℝ) : Prop :=
+  ∃ (k C C₁ : ℕ) (c c₁ p₀ : ℝ), 0 < c ∧ 0 < c₁ ∧ 1 ≤ C ∧ 1 ≤ C₁ ∧ 0 < p₀ ∧
+    ∀ (L : ℕ) [NeZero L] (J β : ℝ) (H : Interaction L q r₀ J) (x : ℕ) (hβ : 0 ≤ β),
+      m (1 + β * J) ^ p₀ ≤ x → C * x ≤ L →
+      ∃ G : Scales L r₀, G.M = 10000 ∧ G.s ≤ x ∧ 1 ≤ x ∧
+        LengthSteps.Facts C₁ c₁ G (LengthSteps.scaled H hβ) ∧
+        ∀ y : ℕ, x ≤ y → 8 * ((C₁ : ℝ) + 1) * Real.exp (-(c₁ / 2) * (y * Real.log y)) ≤ 1 ∧
+          (C * y ≤ L → BranchSum k (C * y) (Real.exp (-c * (y * Real.log y)))
+            (LengthSteps.ampProd G (LengthSteps.scaled H hβ) (LengthSteps.cut G y) *
+              (LengthSteps.ampProd G (LengthSteps.scaled H hβ) (LengthSteps.cut G y))ᴴ))
+
+/-- **Proposition 1 with the amplitudes**, from the change of scale and from Theorem 2. The mesh spacing `m`
+is the one of Theorem 2 for a sufficiently large power `a`. The proof follows the lengths of Eq. (407) with a
+power `p₁` that is fixed before `a`. -/
+theorem amplitudesAtLength_of_steps {q r₀ e : ℕ} [NeZero q]
     (hW : ∀ C c : ℝ, 1 ≤ C → 0 < c → WeakFormChange q C c) (h₀ : InitialEnsemble q r₀ e) :
-    ∃ (m : ℝ → ℝ) (C₁ : ℝ), 0 ≤ C₁ ∧ (∀ y, 1 ≤ y → 0 ≤ m y ∧ m y ≤ Real.exp (C₁ * y ^ e)) ∧
-      EnsembleAtLength q r₀ m := by
+    ∃ (m : ℝ → ℝ) (C₁ : ℝ), 0 ≤ C₁ ∧ (∀ y, 1 ≤ y → 1 ≤ m y ∧ m y ≤ Real.exp (C₁ * y ^ e)) ∧
+      AmplitudesAtLength q r₀ m := by
   -- the constants, in the order of Section 17.2
   obtain ⟨Kf, C₁, c₁, hKf, hC₁, hc₁, hfacts⟩ := LengthSteps.exists_facts r₀ 10000
   obtain ⟨k₀, e₁, h₀⟩ := h₀
@@ -170,11 +188,13 @@ theorem ensembleAtLength_of_steps {q r₀ e : ℕ} [NeZero q] (_hq : 2 ≤ q)
   set a : ℕ := Y₀ + 2 + 110 * E + ⌈110 * (E : ℝ) / c₁⌉₊ + ⌈220 * (p₁ : ℝ) / c'⌉₊ +
     ⌈220 * (p₁ : ℝ) / c₁⌉₊ + ⌈220 / c₁⌉₊ + 8 * (C₁ + 1) with ha
   obtain ⟨c₃, C₂, m, s, hms, hinit⟩ := h₀ a (Kf + Ks + 1000 * (r₀ + 1))
-  refine ⟨fun y => m y, max C₂ 0, le_max_right _ _, fun y hy => ⟨Nat.cast_nonneg _, ?_⟩, ?_⟩
+  refine ⟨fun y => m y, max C₂ 0, le_max_right _ _, fun y hy => ⟨?_, ?_⟩, ?_⟩
+  · have h1 : 1 ≤ m y := le_trans (by omega) (hms y hy).2.2.1
+    beta_reduce
+    exact_mod_cast h1
   · refine (hms y hy).2.2.2.1.trans (Real.exp_le_exp.mpr ?_)
     exact mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity)
-  refine ⟨103, C', min c' (c₁ / 2), ((c₃ + (e₁ + 1) * p₁ + 1 : ℕ) : ℝ), lt_min hc' (half_pos hc₁), hC',
-    by positivity, ?_⟩
+  refine ⟨103, C', C₁, c', c₁, ((c₃ + (e₁ + 1) * p₁ + 1 : ℕ) : ℝ), hc', hc₁, hC', hC₁, by positivity, ?_⟩
   intro L _ J β H x hβ hmx hxL
   have hJ := H.strength_nonneg
   set b := β * J with hb
@@ -264,28 +284,41 @@ theorem ensembleAtLength_of_steps {q r₀ e : ℕ} [NeZero q] (_hq : 2 ≤ q)
       split_ifs with h
       · exact LengthSteps.len_le_of_lt_cut G _ h
       · exact hyx'
-  -- the target length
+  -- all lengths from `x` on
   have hy₀x : y₀ ^ p₁ ≤ x := by
     rw [hy₀, ← pow_mul]
     exact (Nat.pow_le_pow_right hN1 (by omega)).trans hNx
   have hx1 : 1 ≤ x := hN1.trans hNx1
-  have hx1' : (1 : ℝ) ≤ x := by exact_mod_cast hx1
   have hax : a ≤ x := hs3.trans hNx1
-  have hsmall : 8 * ((C₁ : ℝ) + 1) * Real.exp (-(c₁ / 2) * (x * Real.log x)) ≤ 1 := by
-    have h1 : Real.exp (-(c₁ / 2) * (x * Real.log x)) ≤ (x : ℝ) ^ (-110 : ℝ) := by
-      refine LengthSteps.exp_rlogr_le hx1 hx1 (pow_one x).ge ?_
-      have h2 := hceil (show ⌈220 / c₁⌉₊ ≤ x by omega)
-      rw [div_le_iff₀ hc₁] at h2
-      push_cast
-      linarith
-    have h2 : (x : ℝ) ^ (-110 : ℝ) ≤ (x : ℝ)⁻¹ := by
-      rw [← Real.rpow_neg_one]
-      exact Real.rpow_le_rpow_of_exponent_le hx1' (by norm_num)
-    have h3 : 8 * ((C₁ : ℝ) + 1) ≤ x := by exact_mod_cast (show 8 * (C₁ + 1) ≤ x by omega)
-    have h4 : (0 : ℝ) ≤ 8 * ((C₁ : ℝ) + 1) := by positivity
-    calc _ ≤ 8 * ((C₁ : ℝ) + 1) * (x : ℝ)⁻¹ := mul_le_mul_of_nonneg_left (h1.trans h2) h4
-      _ ≤ x * (x : ℝ)⁻¹ := mul_le_mul_of_nonneg_right h3 (by positivity)
-      _ = 1 := mul_inv_cancel₀ (by linarith)
+  refine ⟨G, hGM, hs2.trans hNx1, hx1, hF, fun y hxy => ⟨?_, fun hyL => hP y (hy₀x.trans hxy) hyL⟩⟩
+  have hy1 : 1 ≤ y := hx1.trans hxy
+  have hy1' : (1 : ℝ) ≤ y := by exact_mod_cast hy1
+  have h1 : Real.exp (-(c₁ / 2) * (y * Real.log y)) ≤ (y : ℝ) ^ (-110 : ℝ) := by
+    refine LengthSteps.exp_rlogr_le hy1 hy1 (pow_one y).ge ?_
+    have h2 := hceil (show ⌈220 / c₁⌉₊ ≤ y by omega)
+    rw [div_le_iff₀ hc₁] at h2
+    push_cast
+    linarith
+  have h2 : (y : ℝ) ^ (-110 : ℝ) ≤ (y : ℝ)⁻¹ := by
+    rw [← Real.rpow_neg_one]
+    exact Real.rpow_le_rpow_of_exponent_le hy1' (by norm_num)
+  have h3 : 8 * ((C₁ : ℝ) + 1) ≤ y := by exact_mod_cast (show 8 * (C₁ + 1) ≤ y by omega)
+  have h4 : (0 : ℝ) ≤ 8 * ((C₁ : ℝ) + 1) := by positivity
+  calc _ ≤ 8 * ((C₁ : ℝ) + 1) * (y : ℝ)⁻¹ := mul_le_mul_of_nonneg_left (h1.trans h2) h4
+    _ ≤ y * (y : ℝ)⁻¹ := mul_le_mul_of_nonneg_right h3 (by positivity)
+    _ = 1 := mul_inv_cancel₀ (by linarith)
+
+/-- The amplitudes give the ensembles of Proposition 1. The corrections beyond the length `x` are collected in
+the operator `T`. -/
+theorem AmplitudesAtLength.ensembleAtLength {q r₀ : ℕ} [NeZero q] {m : ℝ → ℝ}
+    (h : AmplitudesAtLength q r₀ m) : EnsembleAtLength q r₀ m := by
+  obtain ⟨k, C', C₁, c', c₁, p₀, hc', hc₁, hC', -, hp₀, h⟩ := h
+  refine ⟨k, C', min c' (c₁ / 2), p₀, lt_min hc' (half_pos hc₁), hC', hp₀, ?_⟩
+  intro L _ J β H x hβ hmx hxL
+  obtain ⟨G, -, -, hx1, hF, hy⟩ := h L J β H x hβ hmx hxL
+  obtain ⟨hsmall, hP⟩ := hy x le_rfl
+  have hx1' : (1 : ℝ) ≤ x := by exact_mod_cast hx1
+  set H' := LengthSteps.scaled H hβ with hH'
   obtain ⟨T, Ti, t, ht, hT, hTi, hexp⟩ := hF.exists_tail hc₁ (LengthSteps.cut_le G x) hx1
     (fun h => (LengthSteps.lt_len_cut G h).le) hsmall
   obtain ⟨t', ht', hexp'⟩ := LengthSteps.exp_scaled H hβ
@@ -297,16 +330,25 @@ theorem ensembleAtLength_of_steps {q r₀ e : ℕ} [NeZero q] (_hq : 2 ≤ q)
     exact neg_le_neg (min_le_right _ _)
   · rw [hexp', ← hH', hexp, Complex.ofReal_mul, ← smul_smul, Matrix.mul_smul (M := T) (t' : ℂ),
       Matrix.smul_mul (t' : ℂ)]
-  · refine LengthSteps.branchSum_smul (mul_pos ht' ht).le ((hP x hy₀x hxL).mono le_rfl le_rfl ?_)
+  · refine LengthSteps.branchSum_smul (mul_pos ht' ht).le ((hP hxL).mono le_rfl le_rfl ?_)
     refine Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right ?_ hxl)
     exact neg_le_neg (min_le_left _ _)
+
+/-- **Proposition 1 (Ensemble at a larger length)**, geometric form, from the change of scale and from
+Theorem 2. -/
+theorem ensembleAtLength_of_steps {q r₀ e : ℕ} [NeZero q]
+    (hW : ∀ C c : ℝ, 1 ≤ C → 0 < c → WeakFormChange q C c) (h₀ : InitialEnsemble q r₀ e) :
+    ∃ (m : ℝ → ℝ) (C₁ : ℝ), 0 ≤ C₁ ∧ (∀ y, 1 ≤ y → 0 ≤ m y ∧ m y ≤ Real.exp (C₁ * y ^ e)) ∧
+      EnsembleAtLength q r₀ m := by
+  obtain ⟨m, C₁, hC₁, hm, h⟩ := amplitudesAtLength_of_steps hW h₀
+  exact ⟨m, C₁, hC₁, fun y hy => ⟨zero_le_one.trans (hm y hy).1, (hm y hy).2⟩, h.ensembleAtLength⟩
 
 /-- **Corollary 1 (Diameter with unrestricted block gates)**, with the exponent `e` of the mesh spacing, from
 the change of scale and from Theorem 2. -/
 theorem blockDiameter_of_steps {q r₀ e : ℕ} [NeZero q] (hq : 2 ≤ q)
     (hW : ∀ C c : ℝ, 1 ≤ C → 0 < c → WeakFormChange q C c) (h₀ : InitialEnsemble q r₀ e) :
     BlockDiameterTheorem q r₀ e := by
-  obtain ⟨m, C₁, hC₁, hm, h⟩ := ensembleAtLength_of_steps hq hW h₀
+  obtain ⟨m, C₁, hC₁, hm, h⟩ := ensembleAtLength_of_steps hW h₀
   exact block_diameter hC₁ hm h
 
 /-- For local dimension one there is only one state, and Corollary 1 is trivial. -/
