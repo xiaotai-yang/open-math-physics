@@ -29,7 +29,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Proposition 2, above the threshold | `AboveThreshold` | Stated only |
 | Proposition 3, below the threshold | `BelowThreshold` | Stated only |
 | Section 4.1, one angle, Eqs. (35)–(37) | `exists_angle`, `one_angle`, `one_angle_circuit` | Proved |
-| Proposition 4, amplification | `amplification` | Proved at an adjusted scale, with error at most 11δ; the extra rotation that adjusts the scale is not included yet |
+| Proposition 4, amplification | `amplification`, `HasBlock.amplify` | Proved, with circuits and with the rotation that adjusts the scale, and with error at most 11δ |
 | Lemma 3, positive sums on an overlap graph | `polymerSum_pos`, `polymer_expansion` | Proved, including the matrix consequence (67) |
 | Lemma 4, preserving a small marginal | `exists_pure_ensemble` | Proved, with the constant 32 |
 | Lemma 5, entropy bound for a Gibbs state | `gibbs_norm_le`, `Interaction.gibbs_norm_le` | Proved, with the exponent of the paper and constant 3 |
@@ -128,6 +128,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | The time averages in Eqs. (87) and (527) as finite sums of evolutions, with few terms and bounded coefficients | [Quadrature.lean](GibbsDepth/Quadrature.lean) |
 | The difference of two evolutions as a nested average along paths of neighboring terms, with independent exponential gaps and factorial weights | [EvolutionWords.lean](GibbsDepth/EvolutionWords.lean) |
 | Circuits in which all pairs of spins may interact: products, controlled circuits, synthesis, tests of words, and their embedding into the lattice | [FreeCircuits.lean](GibbsDepth/FreeCircuits.lean) |
+| Blocks, Section 4.2: products with reuse of the work, linear combinations, selection by a register, partial matrix elements and traces, convergent series, Hamiltonian simulation, and the same circuits with nearest-neighbor gates in a box | [Blocks.lean](GibbsDepth/Blocks.lean) |
 | Exact synthesis: every unitary on a connected region Λ has nearest-neighbor depth at most (144 q²)^\|Λ\| | [Synthesis.lean](GibbsDepth/Synthesis.lean) |
 
 ## Differences from the paper

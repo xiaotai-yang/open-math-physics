@@ -25,9 +25,13 @@ that `Λ` is everything. A gate without spins is a number of modulus one.
 * `freeLayerOn_productOp`, `freeLayerOn_shear`: tensor products of one-spin unitaries, and additions of
   single letters to other letters in parallel, are one layer.
 * `FreeDepthOn.controlled`: a circuit that is run if the letters on other spins have a given property.
+  Without helper spins the depth has a factor `|Λ| + 1`. `FreeDepthOn.exists_controlled` has depth
+  `C (d + log n)` with `n > |Λ|` blank helper spins, which are returned blank.
 * `freeDepthOn_ctl_special`, `flag_mulVec_single`: one-spin gates and flags controlled by the word on a set
   `S` of other spins, in depth `O((|S| + 1)²)` and without further spins.
 * `exists_phase_circuit`, `exists_proj_circuit`: a phase on a word and a test of a word with one blank spin.
+  `exists_test_circuit`, `exists_phase_circuit_low`: the same in depth `C (1 + log |S|)` with `C |S|` blank
+  spins.
 -/
 
 noncomputable section
@@ -1402,6 +1406,348 @@ theorem FreeDepthOn.controlled_letter (h : FreeDepthOn Λ d U) {c : V} (hc : c �
 
 end Controlled
 
+/-! ### Controlled circuits in low depth, with blank helper spins -/
+
+section Fanout
+open WordPhase
+variable {V : Type*} [Fintype V] [DecidableEq V] {q : ℕ} [NeZero q] {S Z Λ : Finset V}
+  {P : Word V q → Prop} {A U : Op V q} {d n k : ℕ}
+
+namespace FreeCircuits
+
+open Classical in
+/-- The letter one if the word has the property `P`, and zero otherwise. -/
+def mark (P : Word V q → Prop) (w : Word V q) : Fin q := if P w then 1 else 0
+
+/-- The isometry that writes the letter `mark P w` on `n` further spins. -/
+def copies (n : ℕ) (P : Word V q → Prop) : Matrix (Word (V ⊕ Fin n) q) (Word V q) ℂ :=
+  (1 : Op (V ⊕ Fin n) q).submatrix id fun w => Sum.elim w fun _ => mark P w
+
+omit [DecidableEq V] in
+theorem copies_apply (i : Word (V ⊕ Fin n) q) (w : Word V q) :
+    copies n P i w = if (fun v => i (Sum.inl v)) = w ∧ (fun j => i (Sum.inr j)) = fun _ => mark P w
+      then 1 else 0 := by
+  rw [copies, submatrix_apply, id, one_apply]
+  refine if_congr ⟨fun h => h ▸ ⟨rfl, rfl⟩, fun ⟨h1, h2⟩ => ?_⟩ rfl rfl
+  funext x
+  rcases x with x | x
+  · exact congrFun h1 x
+  · exact congrFun h2 x
+
+theorem mul_copies {m : Type*} (M : Matrix m (Word (V ⊕ Fin n) q) ℂ) :
+    M * copies n P = M.submatrix id fun w => Sum.elim w fun _ => mark P w := by
+  ext i w
+  rw [mul_apply, sum_eq_single (Sum.elim w fun _ => mark P w)]
+  · rw [copies, submatrix_apply, id, one_apply_eq, mul_one]; rfl
+  · intro j _ hj
+    rw [copies, submatrix_apply, id, one_apply_ne hj, mul_zero]
+  · exact fun h => absurd (mem_univ _) h
+
+theorem copies_mul_apply (M : Op V q) (i : Word (V ⊕ Fin n) q) (w : Word V q) :
+    (copies n P * M) i w = if (fun j => i (Sum.inr j)) = fun _ => mark P fun v => i (Sum.inl v)
+      then M (fun v => i (Sum.inl v)) w else 0 := by
+  rw [mul_apply, sum_eq_single fun v => i (Sum.inl v)]
+  · rw [copies_apply]
+    by_cases h : (fun j => i (Sum.inr j)) = fun _ => mark P fun v => i (Sum.inl v)
+    · rw [if_pos h, if_pos ⟨rfl, h⟩, one_mul]
+    · rw [if_neg h, if_neg fun h' => h h'.2, zero_mul]
+  · intro j _ hj
+    rw [copies_apply, if_neg fun h => hj h.1.symm, zero_mul]
+  · exact fun h => absurd (mem_univ _) h
+
+/-- A gate that is controlled by one of the copies acts as the gate controlled by the property. -/
+theorem controlled_mul_copies (hq : 2 ≤ q) (hP : ReadsOn S P) (hA : SupportedOn Z A) (hd : Disjoint S Z)
+    (j : Fin n) :
+    controlled (fun w : Word (V ⊕ Fin n) q => w (Sum.inr j) = 1) (extendOp Function.Embedding.inl A) *
+      copies n P = copies n P * controlled P A := by
+  have h10 := one_ne_zero_letter hq
+  ext i w
+  rw [mul_copies, submatrix_apply, id, copies_mul_apply]
+  have hrange (x y : Word (V ⊕ Fin n) q) :
+      AgreeOff (univ.map (Function.Embedding.inl : V ↪ V ⊕ Fin n)) x y ↔
+        (fun j => x (Sum.inr j)) = fun j => y (Sum.inr j) := by
+    refine ⟨fun h => funext fun j => h _ (by simp), fun h y hy => ?_⟩
+    rcases y with y | y
+    · exact absurd (mem_map_of_mem _ (mem_univ y)) hy
+    · exact congrFun h y
+  have hext : extendOp Function.Embedding.inl A i (Sum.elim w fun _ => mark P w) =
+      if (fun j => i (Sum.inr j)) = fun _ => mark P w then A (fun v => i (Sum.inl v)) w else 0 := by
+    rw [extendOp_apply]
+    exact ite_congr' (hrange _ _) rfl rfl
+  have hone : (1 : Op (V ⊕ Fin n) q) i (Sum.elim w fun _ => mark P w) =
+      if (fun v => i (Sum.inl v)) = w ∧ (fun j => i (Sum.inr j)) = fun _ => mark P w then 1 else 0 :=
+    copies_apply (P := P) i w
+  -- the property does not change under `A`
+  have hch : ¬ (P (fun v => i (Sum.inl v)) ↔ P w) → A (fun v => i (Sum.inl v)) w = 0 := fun h =>
+    hA.zero _ _ fun h' => h (hP.iff_of_agreeOff hd h')
+  have hne : ¬ (P (fun v => i (Sum.inl v)) ↔ P w) → (fun v => i (Sum.inl v)) ≠ w := fun h h' =>
+    h (by rw [h'])
+  have h01 (hw : ¬ P w) (hv : P fun v => i (Sum.inl v)) : ¬ (P (fun v => i (Sum.inl v)) ↔ P w) :=
+    fun h => hw (h.mp hv)
+  have h02 (hw : P w) (hv : ¬ P fun v => i (Sum.inl v)) : ¬ (P (fun v => i (Sum.inl v)) ↔ P w) :=
+    fun h => hv (h.mpr hw)
+  by_cases hi : i (Sum.inr j) = 1
+  · rw [controlled_of_pos (P := fun w : Word (V ⊕ Fin n) q => w (Sum.inr j) = 1) hi, hext]
+    by_cases hw : P w <;> by_cases hv : P fun v => i (Sum.inl v)
+    · rw [controlled_of_pos hv, mark, mark, if_pos hw, if_pos hv]
+    · rw [hch (h02 hw hv), controlled_of_neg hv, one_apply_ne (hne (h02 hw hv)), ite_self, ite_self]
+    · rw [hch (h01 hw hv), controlled_of_pos hv, hch (h01 hw hv), ite_self, ite_self]
+    · have h0 : ¬ ((fun j => i (Sum.inr j)) = fun _ => (0 : Fin q)) := fun h =>
+        h10 (hi.symm.trans (congrFun h j))
+      rw [mark, mark, if_neg hw, if_neg hv, if_neg h0, if_neg h0]
+  · rw [controlled_of_neg (P := fun w : Word (V ⊕ Fin n) q => w (Sum.inr j) = 1) hi, hone]
+    by_cases hw : P w <;> by_cases hv : P fun v => i (Sum.inl v)
+    · have h1 : ¬ ((fun j => i (Sum.inr j)) = fun _ => (1 : Fin q)) := fun h => hi (congrFun h j)
+      rw [mark, mark, if_pos hw, if_pos hv, if_neg fun h => h1 h.2, if_neg h1]
+    · rw [if_neg fun h => hne (h02 hw hv) h.1, controlled_of_neg hv, one_apply_ne (hne (h02 hw hv)),
+        ite_self]
+    · rw [if_neg fun h => hne (h01 hw hv) h.1, controlled_of_pos hv, hch (h01 hw hv), ite_self]
+    · rw [controlled_of_neg hv, one_apply, mark, mark, if_neg hw, if_neg hv, ite_and]
+      split_ifs <;> rfl
+
+omit [Fintype V] [DecidableEq V] [NeZero q] in
+theorem wordOp_mul_submatrix {W : Type*} [Fintype W] [DecidableEq W] (σ : Equiv.Perm (Word W q))
+    (f : Word V q → Word W q) :
+    wordOp σ * (1 : Op W q).submatrix id f = (1 : Op W q).submatrix id fun w => σ (f w) := by
+  ext i w
+  rw [mul_apply, sum_eq_single (f w), submatrix_apply, submatrix_apply, id, id, one_apply_eq, mul_one,
+    wordOp_apply, one_apply]
+  · intro k _ hk
+    rw [submatrix_apply, id, one_apply_ne hk, mul_zero]
+  · exact fun h => absurd (mem_univ _) h
+
+omit [DecidableEq V] in
+theorem blankIn_eq_submatrix (n : ℕ) : (blankIn n : Matrix (Word (V ⊕ Fin n) q) (Word V q) ℂ) =
+    (1 : Op (V ⊕ Fin n) q).submatrix id fun w => Sum.elim w 0 := by
+  rw [blankIn, addWord]
+  congr 1
+  funext w
+  exact fillWord_inl 0 w
+
+/-- The first copy. -/
+theorem exists_first_copy (hP : ReadsOn S P) (hn : 0 < n) :
+    ∃ K : Op (V ⊕ Fin n) q, FreeDepth (synthDepth q (#S + 1)) K ∧
+      K * blankIn n = (1 : Op (V ⊕ Fin n) q).submatrix id fun w =>
+        Sum.elim w fun i : Fin n => if (i : ℕ) < 1 then mark P w else 0 := by
+  classical
+  let h₀ : V ⊕ Fin n := Sum.inr ⟨0, hn⟩
+  let σ : Equiv.Perm (Word (V ⊕ Fin n) q) := shear {h₀} fun w _ => mark P fun v => w (Sum.inl v)
+  have hz (w : Word (V ⊕ Fin n) q) : (fun v => zeroOn {h₀} w (Sum.inl v)) = fun v => w (Sum.inl v) :=
+    funext fun v => zeroOn_of_notMem (by simp [h₀])
+  refine ⟨wordOp σ, ?_, ?_⟩
+  · have h1 := freeDepthOn_wordOp (Z := insert h₀ (S.map Function.Embedding.inl)) (σ := σ)
+      (fun w x hx => shear_of_notMem fun h => hx (by simp [mem_singleton.mp h])) fun w w' hw y hy => by
+        rw [shear_apply, shear_apply, hw y hy, hz, hz]
+        have : mark P (fun v => w (Sum.inl v)) = mark P fun v => w' (Sum.inl v) := by
+          have := hP (fun v => w (Sum.inl v)) (fun v => w' (Sum.inl v)) fun v hv =>
+            hw _ (mem_insert_of_mem (mem_map_of_mem _ hv))
+          exact ite_congr' this rfl rfl
+        rw [this]
+    exact h1.free.mono_depth (synthDepth_mono ((card_insert_le _ _).trans (by rw [card_map])))
+  · rw [blankIn_eq_submatrix, wordOp_mul_submatrix]
+    congr 1
+    funext w x
+    rw [shear_apply, hz]
+    rcases x with v | i
+    · rw [if_neg (by simp [h₀])]; rfl
+    · by_cases hi : (i : ℕ) < 1
+      · have : i = ⟨0, hn⟩ := Fin.ext (by simpa using hi)
+        subst this
+        rw [if_pos (mem_singleton_self _)]
+        change (0 : Fin q) + mark P w = if (0 : ℕ) < 1 then mark P w else 0
+        rw [zero_add, if_pos one_pos]
+      · rw [if_neg fun h => hi (by
+          have := Sum.inr_injective (mem_singleton.mp h)
+          rw [this]; exact one_pos)]
+        change (0 : Fin q) = if (i : ℕ) < 1 then mark P w else 0
+        rw [if_neg hi]
+
+/-- **Copies in logarithmic depth.** Every further layer doubles the number of copies. -/
+theorem exists_copier (hP : ReadsOn S P) (hn : 0 < n) (hk : n ≤ 2 ^ k) :
+    ∃ K : Op (V ⊕ Fin n) q, FreeDepth (synthDepth q (#S + 1) + k) K ∧ K * blankIn n = copies n P := by
+  classical
+  have key : ∀ j : ℕ, ∃ K : Op (V ⊕ Fin n) q, FreeDepth (synthDepth q (#S + 1) + j) K ∧
+      K * blankIn n = (1 : Op (V ⊕ Fin n) q).submatrix id fun w =>
+        Sum.elim w fun i : Fin n => if (i : ℕ) < 2 ^ j then mark P w else 0 := by
+    intro j
+    induction j with
+    | zero => simpa using exists_first_copy hP hn
+    | succ j ih =>
+      obtain ⟨K, hK, h⟩ := ih
+      let p : V ⊕ Fin n → V ⊕ Fin n := Sum.elim Sum.inl fun i =>
+        Sum.inr ⟨i - 2 ^ j, (Nat.sub_le _ _).trans_lt i.2⟩
+      let T : Finset (V ⊕ Fin n) := (univ.filter fun i : Fin n => 2 ^ j ≤ (i : ℕ) ∧ (i : ℕ) < 2 ^ (j + 1)).map
+        Function.Embedding.inr
+      have hT (i : Fin n) : (Sum.inr i : V ⊕ Fin n) ∈ T ↔ 2 ^ j ≤ (i : ℕ) ∧ (i : ℕ) < 2 ^ (j + 1) := by
+        simp [T]
+      have hT' (v : V) : (Sum.inl v : V ⊕ Fin n) ∉ T := by simp [T]
+      have h2 : 2 ^ (j + 1) = 2 ^ j + 2 ^ j := by rw [pow_succ]; ring
+      have hp1 : Set.InjOn p T := by
+        rintro (v | i) hi (v' | i') hi' e
+        · exact absurd hi (hT' v)
+        · exact absurd hi (hT' v)
+        · exact absurd hi' (hT' v')
+        · have e1 := congrArg Fin.val (Sum.inr_injective e)
+          dsimp only at e1
+          have h3 := (hT i).mp hi
+          have h4 := (hT i').mp hi'
+          exact congrArg Sum.inr (Fin.ext (by omega))
+      have hp2 : ∀ s ∈ T, p s ∉ T := by
+        rintro (v | i) hi
+        · exact absurd hi (hT' v)
+        · intro h'
+          have h3 := (hT i).mp hi
+          have h4 := (hT _).mp h'
+          dsimp only at h4
+          omega
+      refine ⟨wordOp (shear T fun w s => w (p s)) * K, ?_, ?_⟩
+      · exact ((FreeDepthOn.layer ((freeLayerOn_shear hp1 hp2).mono (subset_univ _))).mul hK).mono_depth
+          (by omega)
+      · rw [Matrix.mul_assoc, h, wordOp_mul_submatrix]
+        congr 1
+        funext w x
+        rw [shear_apply]
+        rcases x with v | i
+        · rw [if_neg (hT' v)]; rfl
+        · by_cases hi : (Sum.inr i : V ⊕ Fin n) ∈ T
+          · have h3 := (hT i).mp hi
+            rw [if_pos hi, zeroOn_of_notMem (hp2 _ hi)]
+            change (if (i : ℕ) < 2 ^ j then mark P w else 0) +
+              (if (i : ℕ) - 2 ^ j < 2 ^ j then mark P w else 0) =
+                if (i : ℕ) < 2 ^ (j + 1) then mark P w else 0
+            rw [if_neg (by omega), if_pos (by omega), if_pos h3.2, zero_add]
+          · rw [if_neg hi]
+            rw [hT] at hi
+            change (if (i : ℕ) < 2 ^ j then mark P w else 0) = if (i : ℕ) < 2 ^ (j + 1) then mark P w else 0
+            by_cases h3 : (i : ℕ) < 2 ^ j
+            · rw [if_pos h3, if_pos (by omega)]
+            · rw [if_neg h3, if_neg (by omega)]
+  obtain ⟨K, hK, h⟩ := key k
+  refine ⟨K, hK, h.trans ?_⟩
+  rw [copies]
+  congr 1
+  funext w
+  congr 1
+  funext i
+  rw [if_pos (i.2.trans_le hk)]
+
+/-- One layer with a separate copy of the control for every gate. -/
+theorem exists_controlled_layer (hq : 2 ≤ q) (hP : ReadsOn S P) {l : List (Finset V × Op V q)} (Λ : Finset V)
+    (hd : Disjoint S Λ) (m : ℕ) (hm : m + l.length ≤ n) (hp : l.Pairwise fun g h => Disjoint g.1 h.1)
+    (hg : ∀ g ∈ l, g.1 ⊆ Λ ∧ #g.1 ≤ 2 ∧ SupportedOn g.1 g.2 ∧ g.2 ∈ unitary (Op V q)) :
+    ∃ L : Op (V ⊕ Fin n) q, FreeDepthOn (Λ.map Function.Embedding.inl ∪
+        (univ.filter fun i : Fin n => m ≤ (i : ℕ)).map Function.Embedding.inr) (synthDepth q 3) L ∧
+      L * copies n P = copies n P * controlled P (l.map Prod.snd).prod := by
+  induction l generalizing Λ m with
+  | nil =>
+    refine ⟨1, .one _ _, ?_⟩
+    rw [List.map_nil, List.prod_nil, controlled_one, Matrix.one_mul, Matrix.mul_one]
+  | cons g l ih =>
+    obtain ⟨h1, h2⟩ := List.pairwise_cons.mp hp
+    obtain ⟨hgΛ, hg2, hgs, hgu⟩ := hg g (by simp)
+    rw [List.length_cons] at hm
+    obtain ⟨L, hL, hL'⟩ := ih (Λ \ g.1) (disjoint_of_subset_right sdiff_subset hd) (m + 1) (by omega) h2
+      fun g' hg' => ⟨fun x hx => mem_sdiff.mpr ⟨(hg g' (by simp [hg'])).1 hx,
+        fun hx' => disjoint_left.mp (h1 g' hg') hx' hx⟩, (hg g' (by simp [hg'])).2⟩
+    let j : Fin n := ⟨m, by omega⟩
+    let C : Word (V ⊕ Fin n) q → Prop := fun w => w (Sum.inr j) = 1
+    have hC : ReadsOn {Sum.inr j} C := fun w w' hw => by
+      change _ = _ ↔ _ = _
+      rw [hw _ (mem_singleton_self _)]
+    have hgs' := supportedOn_extendOp (Function.Embedding.inl : V ↪ V ⊕ Fin n) hgs
+    have hCd : Disjoint ({Sum.inr j} : Finset (V ⊕ Fin n)) (g.1.map Function.Embedding.inl) := by
+      rw [disjoint_singleton_left]
+      simp
+    have hG := freeDepthOn_of_unitary (controlled_unitary hC hgs' hCd (extendOp_unitary _ hgu))
+      (controlled_supportedOn hC hgs')
+    have hcard : #({Sum.inr j} ∪ g.1.map (Function.Embedding.inl : V ↪ V ⊕ Fin n)) ≤ 3 := by
+      refine (card_union_le _ _).trans ?_
+      rw [card_singleton, card_map]
+      omega
+    refine ⟨controlled C (extendOp Function.Embedding.inl g.2) * L,
+      ((hG.mono_depth (synthDepth_mono hcard)).par ?_ hL).mono_region ?_, ?_⟩
+    · rw [disjoint_left]
+      intro x hx hx'
+      rcases mem_union.mp hx with hx | hx <;> rcases mem_union.mp hx' with hx' | hx'
+      · obtain rfl := mem_singleton.mp hx
+        simp at hx'
+      · obtain rfl := mem_singleton.mp hx
+        obtain ⟨i, hi, h⟩ := mem_map.mp hx'
+        have := (mem_filter.mp hi).2
+        obtain rfl := Sum.inr_injective h
+        simp [j] at this
+      · obtain ⟨v, hv, rfl⟩ := mem_map.mp hx
+        obtain ⟨v', hv', h⟩ := mem_map.mp hx'
+        obtain rfl := Sum.inl_injective h
+        exact (mem_sdiff.mp hv').2 hv
+      · obtain ⟨v, hv, rfl⟩ := mem_map.mp hx
+        obtain ⟨i, hi, h⟩ := mem_map.mp hx'
+        cases h
+    · intro x hx
+      rcases mem_union.mp hx with hx | hx <;> rcases mem_union.mp hx with hx | hx
+      · obtain rfl := mem_singleton.mp hx
+        exact mem_union_right _ (mem_map_of_mem _ (mem_filter.mpr ⟨mem_univ _, le_rfl⟩))
+      · exact mem_union_left _ (map_subset_map.mpr hgΛ hx)
+      · exact mem_union_left _ (map_subset_map.mpr sdiff_subset hx)
+      · obtain ⟨i, hi, rfl⟩ := mem_map.mp hx
+        exact mem_union_right _ (mem_map_of_mem _ (mem_filter.mpr ⟨mem_univ _,
+          (Nat.le_succ m).trans (mem_filter.mp hi).2⟩))
+    · have hdg : Disjoint S g.1 := disjoint_of_subset_right hgΛ hd
+      rw [Matrix.mul_assoc, hL', ← Matrix.mul_assoc, controlled_mul_copies hq hP hgs hdg j,
+        Matrix.mul_assoc, ← controlled_mul hP hgs hdg, List.map_cons, List.prod_cons]
+
+end FreeCircuits
+
+open FreeCircuits in
+/-- **Controlled circuits in low depth.** With `n ≥ |Λ| + 1` blank helper spins the control is copied in
+logarithmic depth, and all gates of a layer are done at the same time. The helper spins are returned blank.
+Here `n ≤ 2 ^ k`. The depth is at most `C (d + log n)` for a fixed number of controls. -/
+theorem FreeDepthOn.exists_controlled (hq : 2 ≤ q) (h : FreeDepthOn Λ d U) (hP : ReadsOn S P)
+    (hd : Disjoint S Λ) (hn : #Λ + 1 ≤ n) (hk : n ≤ 2 ^ k) :
+    ∃ C : Op (V ⊕ Fin n) q,
+      FreeDepth (d * synthDepth q 3 + 2 * (synthDepth q (#S + 1) + k)) C ∧
+        C * blankIn n = blankIn n * GibbsDepth.controlled P U := by
+  obtain ⟨K, hK, hK'⟩ := exists_copier (n := n) hP (by omega) hk
+  obtain ⟨layers, hl, hW, rfl⟩ := h
+  have key : ∀ ls : List (Op V q), (∀ L ∈ ls, FreeLayerOn Λ L) → ∃ C : Op (V ⊕ Fin n) q,
+      FreeDepth (ls.length * synthDepth q 3) C ∧
+        C * copies n P = copies n P * GibbsDepth.controlled P ls.prod := by
+    intro ls hls
+    induction ls with
+    | nil =>
+      refine ⟨1, .one _ _, ?_⟩
+      rw [List.prod_nil, controlled_one, Matrix.one_mul, Matrix.mul_one]
+    | cons L ls ih =>
+      obtain ⟨C, hC, hC'⟩ := ih fun L' hL' => hls L' (by simp [hL'])
+      have hL := hls L (by simp)
+      obtain ⟨z, gates, hz, hlen, hp, hg, hLe⟩ := hL.exists_gates
+      have hz1 := FreeLayerOn.scalar (q := q) (∅ : Finset V) hz
+      have e : L = ((((∅ : Finset V), z • (1 : Op V q)) :: gates).map Prod.snd).prod := by
+        rw [List.map_cons, List.prod_cons, smul_mul_assoc, one_mul, hLe]
+      obtain ⟨C₁, hC₁, hC₁'⟩ := exists_controlled_layer (n := n) hq hP
+        (l := ((∅ : Finset V), z • (1 : Op V q)) :: gates) Λ hd 0
+        (by rw [List.length_cons]; omega) (List.pairwise_cons.mpr ⟨fun g _ => disjoint_empty_left _, hp⟩)
+        (fun g hm => by
+          rcases List.mem_cons.mp hm with rfl | hm
+          · exact ⟨empty_subset _, by simp, hz1.supportedOn, hz1.unitary⟩
+          · exact (hg g hm).2)
+      rw [← e] at hC₁'
+      refine ⟨C₁ * C, ?_, ?_⟩
+      · rw [List.length_cons, add_mul, one_mul, add_comm]
+        exact hC₁.free.mul hC
+      · rw [Matrix.mul_assoc, hC', ← Matrix.mul_assoc, hC₁', Matrix.mul_assoc,
+          ← controlled_mul hP hL.supportedOn hd, List.prod_cons]
+  obtain ⟨C, hC, hC'⟩ := key layers hW
+  have hKu := (Unitary.mem_iff.mp hK.unitary).1
+  rw [star_eq_conjTranspose] at hKu
+  refine ⟨Kᴴ * C * K, ((hK.conjTranspose.mul hC).mul hK).mono_depth ?_, ?_⟩
+  · have := Nat.mul_le_mul_right (synthDepth q 3) hl
+    omega
+  · rw [Matrix.mul_assoc, hK', Matrix.mul_assoc, hC', ← Matrix.mul_assoc, ← hK', ← Matrix.mul_assoc Kᴴ,
+      hKu, Matrix.one_mul]
+
+end Fanout
+
 /-! ### One-spin gates controlled by a word -/
 
 section Tests
@@ -1619,5 +1965,212 @@ theorem exists_proj_circuit (hq : 2 ≤ q) (hh : ∀ v, e v ≠ h) :
 end BlankSpin
 
 end Tests
+
+/-! ### Tests of many spins in logarithmic depth -/
+
+section Tree
+open WordPhase FreeCircuits
+variable {X : Type*} [Fintype X] [DecidableEq X] {q : ℕ} [NeZero q]
+
+namespace FreeCircuits
+
+/-- Add the mark of a property to the letter at `r`. -/
+def addMark (r : X) (P : Word X q → Prop) : Equiv.Perm (Word X q) := shear {r} fun w _ => mark P w
+
+variable {S : Finset X} {P : Word X q → Prop} {r : X}
+
+omit [Fintype X] in
+theorem mark_zeroOn (hP : ReadsOn S P) (hr : r ∉ S) (w : Word X q) :
+    mark P (zeroOn {r} w) = mark P w :=
+  ite_congr' (hP _ _ fun x hx => zeroOn_of_notMem fun h => hr (by rw [← mem_singleton.mp h]; exact hx))
+    rfl rfl
+
+omit [Fintype X] in
+theorem addMark_apply (hP : ReadsOn S P) (hr : r ∉ S) (w : Word X q) (x : X) :
+    addMark r P w x = if x = r then w x + mark P w else w x := by
+  rw [addMark, shear_apply, mark_zeroOn hP hr]
+  exact if_congr mem_singleton rfl rfl
+
+theorem freeDepthOn_addMark (hP : ReadsOn S P) (hr : r ∉ S) :
+    FreeDepthOn (insert r S) (synthDepth q (#S + 1)) (wordOp (addMark r P) : Op X q) := by
+  refine (freeDepthOn_wordOp (Z := insert r S) (fun w x hx => ?_) fun w w' hw y hy => ?_).mono_depth
+    (synthDepth_mono (card_insert_le _ _))
+  · rw [addMark_apply hP hr, if_neg fun h => hx (by rw [h]; exact mem_insert_self _ _)]
+  · rw [addMark_apply hP hr, addMark_apply hP hr, hw y hy,
+      show mark P w = mark P w' from ite_congr' (hP _ _ fun x hx => hw x (mem_insert_of_mem hx)) rfl rfl]
+
+/-- **A tree of tests.** The spins of `H` are blank. In `k + 1` steps they are filled with the tests of
+larger and larger parts of `S`, in parallel. One of them receives the letter one if the letters on `S` are
+those of `c`, and zero otherwise. -/
+theorem exists_test_tree (hq : 2 ≤ q) (c : Word X q) (k : ℕ) {S H : Finset X} (hd : Disjoint S H)
+    (hS : #S ≤ 2 ^ k) (hH : 2 ^ (k + 1) ≤ #H + 1) : ∃ r ∈ H, ∃ κ : Equiv.Perm (Word X q),
+      FreeDepthOn (S ∪ H) ((k + 1) * synthDepth q 3) (wordOp κ : Op X q) ∧
+      ∀ w : Word X q, (∀ x ∈ H, w x = 0) → (∀ x, x ∉ H → κ w x = w x) ∧
+        κ w r = mark (fun w => AgreeOn S w c) w := by
+  have hreads (S : Finset X) : ReadsOn S fun w : Word X q => AgreeOn S w c := fun w w' hw =>
+    ⟨fun h x hx => (hw x hx).symm.trans (h x hx), fun h x hx => (hw x hx).trans (h x hx)⟩
+  have h10 := one_ne_zero_letter hq
+  induction k generalizing S H with
+  | zero =>
+    obtain ⟨r, hr⟩ : H.Nonempty := card_pos.mp (by rw [zero_add, pow_one] at hH; omega)
+    have hrS : r ∉ S := disjoint_right.mp hd hr
+    refine ⟨r, hr, addMark r fun w => AgreeOn S w c, ?_, fun w hw => ⟨fun x hx => ?_, ?_⟩⟩
+    · refine (freeDepthOn_addMark (hreads S) hrS).mono (insert_subset (mem_union_right _ hr)
+        subset_union_left) ?_
+      rw [zero_add, one_mul]
+      rw [pow_zero] at hS
+      exact synthDepth_mono (Nat.succ_le_succ (hS.trans one_le_two))
+    · rw [addMark_apply (hreads S) hrS, if_neg fun h => hx (by rw [h]; exact hr)]
+    · rw [addMark_apply (hreads S) hrS, if_pos rfl, hw r hr, zero_add]
+  | succ k ih =>
+    have h2 : 2 ^ (k + 1) = 2 ^ k + 2 ^ k := by rw [pow_succ]; ring
+    have h3 : 2 ^ (k + 1 + 1) = 2 ^ (k + 1) + 2 ^ (k + 1) := by rw [pow_succ]; ring
+    have h4 : 1 ≤ 2 ^ k := Nat.one_le_two_pow
+    obtain ⟨S₁, hS₁, hc₁⟩ := exists_subset_card_eq (s := S) (n := #S / 2) (by omega)
+    have hc₂ : #(S \ S₁) = #S - #S / 2 := by rw [card_sdiff_of_subset hS₁, hc₁]
+    obtain ⟨H₁, hH₁, hh₁⟩ := exists_subset_card_eq (s := H) (n := 2 ^ (k + 1) - 1) (by omega)
+    have hh₁' : #(H \ H₁) = #H - (2 ^ (k + 1) - 1) := by rw [card_sdiff_of_subset hH₁, hh₁]
+    obtain ⟨H₂, hH₂, hh₂⟩ := exists_subset_card_eq (s := H \ H₁) (n := 2 ^ (k + 1) - 1) (by omega)
+    obtain ⟨r, hr⟩ : ((H \ H₁) \ H₂).Nonempty := card_pos.mp (by rw [card_sdiff_of_subset hH₂]; omega)
+    have hr₁ : r ∈ H \ H₁ := (mem_sdiff.mp hr).1
+    have hrH : r ∈ H := (mem_sdiff.mp hr₁).1
+    have hrH₁ : r ∉ H₁ := (mem_sdiff.mp hr₁).2
+    have hrH₂ : r ∉ H₂ := (mem_sdiff.mp hr).2
+    have hH₂' : H₂ ⊆ H := hH₂.trans sdiff_subset
+    have hH₁₂ : Disjoint H₁ H₂ := disjoint_of_subset_right hH₂ disjoint_sdiff
+    obtain ⟨r₁, hr₁', κ₁, hκ₁, h₁⟩ := ih (disjoint_of_subset_left hS₁ (disjoint_of_subset_right hH₁ hd))
+      (by omega) (by omega)
+    obtain ⟨r₂, hr₂', κ₂, hκ₂, h₂⟩ := ih (S := S \ S₁)
+      (disjoint_of_subset_left sdiff_subset (disjoint_of_subset_right hH₂' hd)) (by omega) (by omega)
+    let Q : Word X q → Prop := fun w => w r₁ = 1 ∧ w r₂ = 1
+    have hQ : ReadsOn {r₁, r₂} Q := fun w w' hw => by
+      change _ ∧ _ ↔ _ ∧ _
+      rw [hw r₁ (by simp), hw r₂ (by simp)]
+    have hr12 : r ∉ ({r₁, r₂} : Finset X) := by
+      rw [mem_insert, mem_singleton, not_or]
+      exact ⟨fun h => hrH₁ (h ▸ hr₁'), fun h => hrH₂ (h ▸ hr₂')⟩
+    refine ⟨r, hrH, addMark r Q * (κ₁ * κ₂), ?_, fun w hw => ?_⟩
+    · rw [wordOp_mul, wordOp_mul, add_mul (k + 1), one_mul, add_comm]
+      have hpar := hκ₁.par (disjoint_union_left.mpr ⟨disjoint_union_right.mpr
+        ⟨disjoint_sdiff, disjoint_of_subset_left hS₁ (disjoint_of_subset_right hH₂' hd)⟩,
+        disjoint_union_right.mpr ⟨(disjoint_of_subset_left sdiff_subset
+          (disjoint_of_subset_right hH₁ hd)).symm, hH₁₂⟩⟩) hκ₂
+      refine ((freeDepthOn_addMark hQ hr12).mono (insert_subset (mem_union_right _ hrH) ?_)
+        (synthDepth_mono (Nat.succ_le_succ card_le_two))).mul (hpar.mono_region ?_)
+      · exact insert_subset (mem_union_right _ (hH₁ hr₁')) (singleton_subset_iff.mpr
+          (mem_union_right _ (hH₂' hr₂')))
+      · exact union_subset (union_subset_union hS₁ hH₁) (union_subset_union sdiff_subset hH₂')
+    · obtain ⟨a₂, b₂⟩ := h₂ w fun x hx => hw x (hH₂' hx)
+      have hw₁ : ∀ x ∈ H₁, κ₂ w x = 0 := fun x hx => by
+        rw [a₂ x (disjoint_left.mp hH₁₂ hx), hw x (hH₁ hx)]
+      obtain ⟨a₁, b₁⟩ := h₁ (κ₂ w) hw₁
+      have hoff (x : X) (hx₁ : x ∉ H₁) (hx₂ : x ∉ H₂) : κ₁ (κ₂ w) x = w x := by rw [a₁ x hx₁, a₂ x hx₂]
+      refine ⟨fun x hx => ?_, ?_⟩
+      · rw [Equiv.Perm.mul_apply, addMark_apply hQ hr12, if_neg fun h => hx (by rw [h]; exact hrH),
+          Equiv.Perm.mul_apply,
+          hoff x (fun h => hx (hH₁ h)) fun h => hx (hH₂' h)]
+      · rw [Equiv.Perm.mul_apply, addMark_apply hQ hr12, if_pos rfl, Equiv.Perm.mul_apply,
+          hoff r hrH₁ hrH₂, hw r hrH, zero_add]
+        have e₂ : κ₁ (κ₂ w) r₂ = mark (fun w => AgreeOn (S \ S₁) w c) w := by
+          rw [a₁ r₂ (disjoint_right.mp hH₁₂ hr₂'), b₂]
+        have e₁ : κ₁ (κ₂ w) r₁ = mark (fun w => AgreeOn S₁ w c) w := by
+          rw [b₁]
+          exact ite_congr' (hreads S₁ _ _ fun x hx => a₂ x fun h =>
+            disjoint_left.mp hd (hS₁ hx) (hH₂' h)) rfl rfl
+        have hm (P : Word X q → Prop) (w : Word X q) : mark P w = 1 ↔ P w := by
+          rw [mark]
+          split_ifs with h
+          · exact ⟨fun _ => h, fun _ => rfl⟩
+          · exact ⟨fun h' => absurd h'.symm h10, fun h' => absurd h' h⟩
+        refine ite_congr' ?_ rfl rfl
+        change κ₁ (κ₂ w) r₁ = 1 ∧ κ₁ (κ₂ w) r₂ = 1 ↔ _
+        rw [e₁, e₂, hm, hm]
+        refine ⟨fun h x hx => ?_, fun h => ⟨fun x hx => h x (hS₁ hx), fun x hx => h x (mem_sdiff.mp hx).1⟩⟩
+        by_cases hx' : x ∈ S₁
+        · exact h.1 x hx'
+        · exact h.2 x (mem_sdiff.mpr ⟨hx, hx'⟩)
+
+end FreeCircuits
+
+variable {V W : Type*} [Fintype V] [DecidableEq V] [Fintype W] [DecidableEq W]
+
+omit [NeZero q] in
+/-- The test of the letters on `S` acts only on these spins. -/
+theorem FreeCircuits.supportedOn_letterProj (S : Finset V) (c : Word V q) :
+    SupportedOn S (letterProj S c) where
+  zero i j h := by
+    rw [letterProj, diagonal_apply, if_neg]
+    rintro rfl
+    exact h fun _ _ => rfl
+  same i j i' j' h h' hi hj := by
+    rw [letterProj, diagonal_apply, diagonal_apply]
+    refine ite_congr' ⟨fun e => ?_, fun e => ?_⟩ ?_ rfl
+    · exact h'.eq_of_agreeOn fun x hx => (hi x hx).symm.trans ((congrFun e x).trans (hj x hx))
+    · exact h.eq_of_agreeOn fun x hx => (hi x hx).trans ((congrFun e x).trans (hj x hx).symm)
+    · exact ite_congr' ⟨fun H x hx => (hi x hx).symm.trans (H x hx), fun H x hx => (hi x hx).trans (H x hx)⟩
+        rfl rfl
+
+/-- **Tests in logarithmic depth.** Let `S` have at most `2 ^ k` spins and let `H` be a set of at least
+`2 ^ (k + 1) - 1` blank spins. A circuit `K` of depth `C (k + 1)` writes the test of the letters on `S` on one
+spin `r` of `H`: the projector onto the letter one at `r` after `K` is the test before `K`. -/
+theorem exists_test_circuit (hq : 2 ≤ q) (e : V ↪ W) (S : Finset V) (c : Word V q) {H : Finset W}
+    (hH : ∀ v, e v ∉ H) {k : ℕ} (hS : #S ≤ 2 ^ k) (hH' : 2 ^ (k + 1) ≤ #H + 1) : ∃ r ∈ H, ∃ K : Op W q,
+      FreeDepthOn (S.map e ∪ H) ((k + 1) * synthDepth q 3) K ∧
+        letterProj {r} (1 : Word W q) * (K * addWord e 0 : Matrix (Word W q) (Word V q) ℂ) =
+          (K * addWord e 0 : Matrix (Word W q) (Word V q) ℂ) * letterProj S c := by
+  have hd : Disjoint (S.map e) H := by
+    rw [disjoint_left]
+    intro x hx hx'
+    obtain ⟨v, -, rfl⟩ := mem_map.mp hx
+    exact hH v hx'
+  obtain ⟨r, hr, κ, hκ, h⟩ := exists_test_tree hq (fillWord e 0 c) k hd (by rwa [card_map]) hH'
+  refine ⟨r, hr, wordOp κ, hκ, ?_⟩
+  have h10 := one_ne_zero_letter hq
+  have e1 : (wordOp κ * addWord e 0 : Matrix (Word W q) (Word V q) ℂ) =
+      (1 : Op W q).submatrix id fun w => κ (fillWord e 0 w) :=
+    wordOp_mul_submatrix κ (fillWord e 0)
+  rw [e1]
+  ext i w
+  rw [letterProj, letterProj, diagonal_mul, mul_diagonal, submatrix_apply, id, one_apply]
+  by_cases hi : i = κ (fillWord e 0 w)
+  · rw [if_pos hi, mul_one, one_mul]
+    have h1 := (h (fillWord e 0 w) fun x hx => fillWord_off e 0 w fun v hv => hH v (hv ▸ hx)).2
+    refine ite_congr' ?_ rfl rfl
+    have h2 : AgreeOn {r} i 1 ↔ i r = 1 := ⟨fun H => H r (mem_singleton_self r), fun H x hx => by
+      rw [mem_singleton.mp hx]; exact H⟩
+    have h3 : AgreeOn (S.map e) (fillWord e 0 w) (fillWord e 0 c) ↔ AgreeOn S w c := by
+      constructor
+      · intro H v hv
+        have := H (e v) (mem_map_of_mem e hv)
+        rwa [fillWord_apply, fillWord_apply] at this
+      · intro H x hx
+        obtain ⟨v, hv, rfl⟩ := mem_map.mp hx
+        rw [fillWord_apply, fillWord_apply, H v hv]
+    rw [h2, hi, h1, mark, ← h3]
+    split_ifs with h4
+    · exact ⟨fun _ => h4, fun _ => rfl⟩
+    · exact ⟨fun h' => absurd h'.symm h10, fun h' => absurd h' h4⟩
+  · rw [if_neg hi, mul_zero, zero_mul]
+
+/-- **A phase on a word in logarithmic depth**, with blank helper spins that are returned blank. -/
+theorem exists_phase_circuit_low (hq : 2 ≤ q) (e : V ↪ W) (S : Finset V) (c : Word V q) {H : Finset W}
+    (hH : ∀ v, e v ∉ H) {k : ℕ} (hS : #S ≤ 2 ^ k) (hH' : 2 ^ (k + 1) ≤ #H + 1) {z : ℂ} (hz : ‖z‖ = 1) :
+    ∃ G : Op W q, FreeDepthOn (S.map e ∪ H) (2 * ((k + 1) * synthDepth q 3) + 1) G ∧
+      G * addWord e 0 = addWord e 0 * phase (letterProj S c) z := by
+  obtain ⟨r, hr, K, hK, h⟩ := exists_test_circuit hq e S c hH hS hH'
+  have hKu := (Unitary.mem_iff.mp hK.unitary).1
+  rw [star_eq_conjTranspose] at hKu
+  have hD : FreeDepthOn {r} 1 (phase (letterProj {r} (1 : Word W q)) z) := by
+    refine .gate (by simp) ?_ (phase_mem_unitary (letterProj_isProj _ _) hz)
+    exact (SupportedOn.one _).add ((supportedOn_letterProj _ _).smul _)
+  refine ⟨Kᴴ * phase (letterProj {r} 1) z * K, ((hK.conjTranspose.mul (hD.mono_region
+    (singleton_subset_iff.mpr (mem_union_right _ hr)))).mul hK).mono_depth (by omega), ?_⟩
+  have h1 : phase (letterProj {r} (1 : Word W q)) z * (K * addWord e 0 : Matrix (Word W q) (Word V q) ℂ) =
+      (K * addWord e 0 : Matrix (Word W q) (Word V q) ℂ) * phase (letterProj S c) z := by
+    rw [phase, phase, Matrix.add_mul, Matrix.mul_add, Matrix.one_mul, Matrix.mul_one, Matrix.smul_mul,
+      Matrix.mul_smul, h]
+  rw [Matrix.mul_assoc, Matrix.mul_assoc, h1, ← Matrix.mul_assoc, ← Matrix.mul_assoc, hKu, Matrix.one_mul]
+
+end Tree
 
 end GibbsDepth

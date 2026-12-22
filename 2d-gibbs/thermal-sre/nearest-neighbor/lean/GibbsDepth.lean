@@ -111,6 +111,8 @@ import GibbsDepth.Synthesis
 import GibbsDepth.BlankSites
 import GibbsDepth.WordPhase
 import GibbsDepth.FreeCircuits
+import GibbsDepth.BlocksAux
+import GibbsDepth.Blocks
 import GibbsDepth.LocalUpdates
 import GibbsDepth.LocalUpdatesEnsemble
 import GibbsDepth.Trials

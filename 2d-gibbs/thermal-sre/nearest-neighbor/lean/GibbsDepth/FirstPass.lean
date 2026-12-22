@@ -212,7 +212,8 @@ theorem exists_firstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) {K : LengthCo
     (ha : 9 ≤ K.a) (Cs : ℕ) (hreg : OpenedRegular ρ₀ q Cs (12 * (K.a + 9)))
     {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) : ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ {L : ℕ} [NeZero L] {b : ℝ}
       (H : Interaction L q ρ₀ b) {G : Scales L ρ₀} {A : MeshData G} (t : SeamScales A)
-      (hG : K.Good (1 + b) G.s ρ₀) (hM : G.M = 10000) (hL : 100 * K.ringRadius (1 + b) G.s ≤ L), t.h₀ ≤ Cs * G.s → G.s ^ 5 ≤ Cs * t.kw →
+      (hG : K.Good (1 + b) G.s ρ₀) (hM : G.M = 10000) (hL : 100 * K.ringRadius (1 + b) G.s ≤ L),
+        t.h₀ ≤ Cs * G.s → G.s ^ 5 ≤ Cs * t.kw →
         C₀ * (1 + b) ≤ Real.log G.s → A.toDiskLengths = K.diskLengths (1 + b) G hG hM hL →
           A.m ≤ 10 ^ 8 * K.ringRadius (1 + b) G.s → ∀ ρ : ℕ, 10 * A.m ≤ ρ →
             ∃ (D : DiskPass q A.sq δ ((A.m : ℝ) ^ 3) 1 (Real.exp (-(G.s : ℝ) ^ (1 / 8 : ℝ))) ρ)
@@ -245,7 +246,8 @@ theorem exists_firstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) {K : LengthCo
     have h2 : G.s * 1 ≤ G.s * A.D := Nat.mul_le_mul_left _ (by have := A.band_lengths; omega)
     exact_mod_cast (by omega : G.s ≤ A.r)
   obtain ⟨n₁, n₂, n₃, n₄, n₅, n₆, n₇⟩ := h₉ (y := 1 + b) (s := G.s) (r := A.r) (m := A.m) (D := A.D)
-    (by linarith) (use (by linarith)) hs₀ hsr (by exact_mod_cast (by omega : A.r ≤ A.m)) (by exact_mod_cast hD.margin_ge)
+    (by linarith) (use (by linarith)) hs₀ hsr (by exact_mod_cast (by omega : A.r ≤ A.m))
+    (by exact_mod_cast hD.margin_ge)
     (by rw [hr]; exact (h₈ hG).2) (by rw [hr]; exact_mod_cast hm)
   have hr1 : (1 : ℝ) ≤ A.r := by exact_mod_cast (by omega : 1 ≤ A.r)
   have hs1 : (1 : ℝ) ≤ G.s := by exact_mod_cast G.s_pos
@@ -334,6 +336,7 @@ theorem exists_firstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) {K : LengthCo
       squares := fun _ _ hx => sq_mem_around_of_mem_bandW hx
       diam_cone := fun v => (c₃ v).mono (by omega) }
   refine ⟨D', fun v j => ofRepl A v (ξ v j), rfl, rfl, rfl, rfl, rfl, rfl, diskCuts_RO hD₀ H,
-    diskCuts_Rin hD₀ H, fun _ _ => rfl, fun v j i => ((ξ v j).2 i).2.2.trans (pow_le_pow_left₀ (by linarith) hrm _)⟩
+    diskCuts_Rin hD₀ H, fun _ _ => rfl, fun v j i =>
+      ((ξ v j).2 i).2.2.trans (pow_le_pow_left₀ (by linarith) hrm _)⟩
 
 end GibbsDepth
