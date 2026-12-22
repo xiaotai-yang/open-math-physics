@@ -27,6 +27,8 @@ import GibbsDepth.BoundaryTest
 import GibbsDepth.PressureMove
 import GibbsDepth.StripBounds
 import GibbsDepth.CorrelationTests
+import GibbsDepth.BoundedTests
+import GibbsDepth.ManyReceivers
 import GibbsDepth.TestsToTrace
 import GibbsDepth.PressureIntegral
 import GibbsDepth.BufferDecay

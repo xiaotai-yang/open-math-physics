@@ -38,8 +38,8 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 6, two strip bounds | `strip_edge`, `strip_axis`, `unrotated_product` | Proved for every state, singular ones included |
 | Lemma 7, pressure integral | `pressure_integral`, `integrable_log_nu` | Proved, with the constant π/4 of the paper |
 | Lemma 8, decay at each boundary term | `buffer_decay`, `buffer_decay_groups`, `buffer_cmi_decay` | Proved with explicit constants, for compatible marginals and for the Gibbs state. The proof corrects Eqs. (140) and (142), see below |
-| Lemma 9, channel for the bounded tests | | |
-| Lemma 10, averaging over receivers | | |
+| Lemma 9, channel for the bounded tests | `bounded_tests_channel` | Proved, with the constant √2 of the paper |
+| Lemma 10, averaging over receivers | `many_receivers`, `recorded_receivers` | Proved with constant 8, and the recorded version (201) |
 | Lemma 11, partial-transpose tests to trace distance | `tests_to_trace` | Proved for every state, singular ones included |
 | Lemma 12, measurement on earlier emissions | | |
 | Proposition 7, protecting two regions | | |
