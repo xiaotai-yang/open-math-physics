@@ -118,7 +118,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Lemma 17 on the mesh with opened disks, for terms far from the fields, at the ends of the lines and in the middle of a corridor | [MeshLocality.lean](GibbsDepth/MeshLocality.lean) |
 | The transport of changes to the output for both passes on the mesh, Section 11.4, with a coloring of the edges | [MeshTransport.lean](GibbsDepth/MeshTransport.lean) |
 | Proposition 10 for the cuts at all disks of the mesh, and the insertion of the insides of the disks | [DiskLinked.lean](GibbsDepth/DiskLinked.lean) |
-| The first pass of the assembly on the mesh, Section 16.3, from the regularity of the opened disks as the only open hypothesis | [FirstPass.lean](GibbsDepth/FirstPass.lean) |
+| The first pass of the assembly on the mesh, Section 16.3, with the regularity of the opened disks, Eq. (249), for one ring | [FirstPass.lean](GibbsDepth/FirstPass.lean), [OpenedRegular.lean](GibbsDepth/OpenedRegular.lean), [MeshLists.lean](GibbsDepth/MeshLists.lean) |
 | The choice of all lengths of the mesh as functions of βJ and the cell size, as in Eq. (338) for one ring, and of all numbers in the assembly | [MeshScales.lean](GibbsDepth/MeshScales.lean), [InitialFromPasses.lean](GibbsDepth/InitialFromPasses.lean) |
 | Tilings and colorings of the torus | [TorusGeometry.lean](GibbsDepth/TorusGeometry.lean) |
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |

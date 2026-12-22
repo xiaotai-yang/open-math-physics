@@ -1,6 +1,7 @@
 import GibbsDepth.DiskLinked
 import GibbsDepth.RingPressure
 import GibbsDepth.MeshTransport
+import GibbsDepth.OpenedRegular
 import GibbsDepth.InitialFromPasses
 
 /-!
@@ -10,6 +11,7 @@ This file builds the first pass of the assembly, `DiskPass`, for the oriented am
 mesh of `MeshScales.lean`. It combines
 * the exact cuts and the linked operations at all disks (`DiskLinked.lean`),
 * the comparison of pressures for a disk with one ring (`RingPressure.lean`),
+* the regularity of the amplitudes of the opened disks (`OpenedRegular.lean`),
 * the relative order at a disk (`DiskOrder.lean`), which gives the reference `S v` as a positive combination
   of the outside weights of finitely many opened disks,
 * the transport of changes (`MeshTransport.lean`).
@@ -18,8 +20,7 @@ mesh of `MeshScales.lean`. It combines
 * `IsFirstPass t H cap D cfg`: the facts about the pass `D` that the second pass uses. Its parts are those of
   the mesh amplitude, and the replacement `ξ` at `v` is the opened disk with the configuration `cfg v ξ`.
 * `RingComparison`, `exists_ringComparison`: the choice of the constants in the lengths.
-* `exists_firstPass`: the first pass exists, with any fixed accuracy `δ`, for `log s ≥ C₀ (1 + b)`. The
-  regularity of the amplitudes of the opened disks, `OpenedRegular`, is a hypothesis.
+* `exists_firstPass`: the first pass exists, with any fixed accuracy `δ`, for `log s ≥ C₀ (1 + b)`.
 -/
 
 noncomputable section
@@ -102,17 +103,6 @@ def ofRepl (A : MeshData G) (v : Vtx A.n) {cap : ℝ} (ξ : (A.dsk v).Repl q cap
   supp i := (ξ.2 i).2.1
 
 end MeshData
-
-/-- **The regularity of the amplitudes of the opened disks**, Eq. (249), with the similarity by the gate at
-the boundary of the disk: for all configurations with fields of norm at most `m^a`, with the error `e^{-s}`.
-The constant `Cs` bounds the lengths of the seams. -/
-def OpenedRegular (ρ₀ q : ℕ) (Cs a : ℕ) : Prop :=
-  ∃ C : ℝ, 1 ≤ C ∧ ∀ {L : ℕ} [NeZero L] {b : ℝ} (H : Interaction L q ρ₀ b) {G : Scales L ρ₀} {A : MeshData G}
-    (t : SeamScales A), t.h₀ ≤ Cs * G.s → G.s ^ 5 ≤ Cs * t.kw → G.M = 10000 → C * (1 + b) ≤ Real.log G.s →
-      Real.log A.m ≤ (G.s : ℝ) ^ (1 / 8 : ℝ) → ∀ (v : Vtx A.n) (c : Cfg (A.dsk v) q),
-        (∀ i, ‖c.P i‖ ≤ (A.m : ℝ) ^ a) →
-          CutRegular (A.dsk v).disk (G.cutGate H (A.dcut v)) ((A.dsk v).openedHam H c.σ c.P)
-            (Real.exp (-(G.s : ℝ))) (t.M H v c)
 
 namespace FirstPass
 
@@ -209,7 +199,7 @@ with `h₀ ≤ Cs s` and `s ^ 5 ≤ Cs kw`, and for cells with `log s ≥ C₀ (
 first pass at the disks. The accuracy `δ` is any constant, changes are moved to the output at the cost `m³`,
 and there is one color. The fields of the replacements have norm at most `m^(12 (a + 9))`. -/
 theorem exists_firstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) {K : LengthConsts} (hK : RingComparison ρ₀ q K)
-    (ha : 9 ≤ K.a) (Cs : ℕ) (hreg : OpenedRegular ρ₀ q Cs (12 * (K.a + 9)))
+    (ha : 9 ≤ K.a) (Cs : ℕ)
     {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) : ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ {L : ℕ} [NeZero L] {b : ℝ}
       (H : Interaction L q ρ₀ b) {G : Scales L ρ₀} {A : MeshData G} (t : SeamScales A)
       (hG : K.Good (1 + b) G.s ρ₀) (hM : G.M = 10000) (hL : 100 * K.ringRadius (1 + b) G.s ≤ L),
@@ -224,7 +214,7 @@ theorem exists_firstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) {K : LengthCo
   obtain ⟨C₃, hC₃, h₃⟩ := h₃ (δ := δ / 2) (by positivity) (by linarith)
   obtain ⟨C₄, hC₄, h₄⟩ := exists_disk_transport_pow ρ₀ 10000 (zero_le_one.trans hκ)
   obtain ⟨C₅, hC₅, h₅⟩ := hK
-  obtain ⟨C₆, hC₆, h₆⟩ := hreg
+  obtain ⟨C₆, hC₆, h₆⟩ := exists_openedRegular ρ₀ q Cs (12 * (K.a + 9))
   obtain ⟨C₇, hC₇, h₇⟩ := K.exists_diskScale
   obtain ⟨Cr, hCr, h₈⟩ := K.exists_log_ringRadius_le
   obtain ⟨C₉, hC₉, h₉⟩ := FirstPass.numbers (δ := δ / (8 * 10 ^ 4)) (by positivity) hCr hκ₃ (12 * (K.a + 9))
