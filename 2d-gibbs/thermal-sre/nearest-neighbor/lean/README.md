@@ -103,7 +103,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Paired information and the isometry of a memory, Eqs. (147)–(153) and (204) | [PairedInformation.lean](GibbsDepth/PairedInformation.lean) |
 | Correcting one marginal, Eqs. (305)–(309) | [MarginalFix.lean](GibbsDepth/MarginalFix.lean) |
 | The separation theorem: a pressure comparison for separate fields gives one for the full Hamiltonians, Sections 13.3, 14.4–14.6, 15.4 and 16.4, from Markov bounds and protecting measurements as hypotheses, with one and with two length scales | [Separation.lean](GibbsDepth/Separation.lean), [SeparationTwoScale.lean](GibbsDepth/SeparationTwoScale.lean) |
-| Relative order from separable tests, Eqs. (365)–(367) | [OrderCriterion.lean](GibbsDepth/OrderCriterion.lean) |
+| Relative order from separable tests, Eqs. (365)–(367), and from comparisons of pressures, Eqs. (364)–(370) and (393)–(396) | [OrderCriterion.lean](GibbsDepth/OrderCriterion.lean), [OrderFromPressure.lean](GibbsDepth/OrderFromPressure.lean) |
 | Opening small squares by trials, Eqs. (342)–(346), and pressures from all assignments of successes, Section 14.2 | [Trials.lean](GibbsDepth/Trials.lean) |
 | Tilings and colorings of the torus | [TorusGeometry.lean](GibbsDepth/TorusGeometry.lean) |
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |
