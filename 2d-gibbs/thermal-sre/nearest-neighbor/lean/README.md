@@ -23,9 +23,9 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Theorem 1, depth of a Gibbs ensemble | `DepthTheorem`, `depth_of_regimes` | Partial: stated, and reduced to Propositions 2 and 3 and the mesh bound (12) |
 | Theorem 2, initial ensemble | `InitialEnsemble`, `CubicMesh` | Stated only |
 | Lemma 1, weights after corrections | `transformed_ensemble`, `normalize_replace` | Proved |
-| Proposition 1, ensemble at a larger length | `EnsembleAtLength` | Stated only (geometric form) |
+| Proposition 1, ensemble at a larger length | `EnsembleAtLength`, `ensembleAtLength_of_steps` | Reduced (geometric form): proved from Theorem 2 (`InitialEnsemble`) and one change of scale in weak form (`WeakFormChange`), which are explicit hypotheses |
 | Lemma 2, grouping a unitary frame | `block_grouping`, `box_grouping`, `hasDepth_of_blockLayers` | Proved, with constant 24 |
-| Corollary 1, unrestricted block gates | `block_diameter`, `blockPreparable_of_branchSum` | Reduced: proved from the geometric form of Proposition 1, which is the hypothesis `EnsembleAtLength`. The choice of length (21), the error, the block grouping and the small tori are included |
+| Corollary 1, unrestricted block gates | `block_diameter`, `blockDiameter_of_steps_all` | Reduced: proved from the same two hypotheses. The choice of length (21), the error, the block grouping, the small tori and the case q = 1 are included |
 | Proposition 2, above the threshold | `AboveThreshold` | Stated only |
 | Proposition 3, below the threshold | `BelowThreshold` | Stated only |
 | Section 4.1, one angle, Eqs. (35)–(37) | `exists_angle`, `one_angle`, `one_angle_circuit` | Proved |
@@ -48,7 +48,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 15, entropy on reserved regions | | |
 | Lemma 16, one mixed spin from a channel | `one_mixed_spin` | Proved, with references and the constant 32 |
 | Proposition 8, assembly | | |
-| Lemma 17, locality after a change of basis | `alternating_evo`, `norm_dev_evo_le` | Partial: the bound for terms that touch many gate cores; not the assembled lemma |
+| Lemma 17, locality after a change of basis | `Interaction.wnorm_evo_sub_le`, `norm_evo_sub_le_of_walls`, `norm_conj_sub_le_of_nested` | Partial: ordinary cuts, the chain of walls at an end, and a similarity by gates along a line. The concrete ends are not assembled yet |
 | Lemma 18, polar factor and logarithm | `polar_log_local`, `norm_root_conj_le`, `norm_relative_commutator_le`, `norm_root_conj_sub_le`, `polar_stable` | Proved, with Eqs. (254)–(255) and (263)–(268); the locality input (247) is a hypothesis here and is the subject of Lemma 17 |
 | Proposition 9, moving a pressure correction | `BoundaryTest.pressure_move`, `LogTest.log_trace_amplitude`, `LogTest.norm_correction_le` | Proved, Eqs. (269)–(271), by a direct comparison of two Hamiltonians. The locality input (247) is a hypothesis, as for Lemma 18 |
 | Lemma 19, recovery across a wide buffer | | |
@@ -63,7 +63,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Theorem 3, initial ensemble at the cubic scale | | |
 | Lemma 23, Gram estimate to an exact operation | `gram_match`, `exists_unitary_of_gram_eq` | Proved, with constant 6 |
 | Lemma 24, stability under local perturbations | `local_stability`, `noise_cancellation` | Proved, with Eqs. (416)–(417) |
-| Lemma 25, making room for perturbations | `noise_restored` | Partial: the exact resolution after adding noise; not the grouping of the correction into gates |
+| Lemma 25, making room for quantum codes | `MakingRoom.noisy_resolution`, `making_room` | Proved, with the bounds of Section 17.4 for the weak product at the new length |
 | Lemma 26, moving a change through a partial trace | `transport` | Proved, with the exponents of the paper |
 | Lemma 27, positive product laws | `product_laws`, `transport_product_laws` | Proved |
 | Proposition 14, one change of scale | `WeakFormChange`, `resolved_stages`, `branchSum_of_resolved`, `exists_cone_split` | Partial: the induction over all tiles in Section 18.6, the light cones and the count of layers are proved. The change at one tile is in progress |

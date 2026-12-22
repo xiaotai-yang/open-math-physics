@@ -61,6 +61,11 @@ import GibbsDepth.HidingCode
 import GibbsDepth.Resolved
 import GibbsDepth.Visits
 import GibbsDepth.ScaleSteps
+import GibbsDepth.MakingRoomAux
+import GibbsDepth.MakingRoom
+import GibbsDepth.LengthStepsAux
+import GibbsDepth.LengthSteps
+import GibbsDepth.NestedRegions
 import GibbsDepth.BlockEnsemble
 import GibbsDepth.Corollary1
 import GibbsDepth.Gates
