@@ -10,7 +10,7 @@ contributes a unitary on the left and an invertible matrix on the right, Eq. (89
 Hamiltonian inside a step may be replaced by a restriction to a neighborhood.
 
 * `norm_map_flowGen_sub_le`: the change of a generator when its Hamiltonian changes, after any linear
-  map. The kernel tail beyond real time `T` is `exp(-e^T/5)`.
+  map into a normed space. The kernel tail beyond real time `T` is `exp(-e^T/5)`.
 * `stepU`, `stepV`, `step_relation`: one restoration.
 * `exact_product`: the relation `U S = S(0) V` for a list of restorations.
 * `propagator_compare`: Eq. (250). An exact and a restricted list of propagators are compared after a
@@ -118,8 +118,8 @@ theorem norm_flowGen_le_const {ν : ℝ → ℂ} (h : RapidKernel ν) {K : Matri
 /-- The change of a generator when its real-time Hamiltonian changes, seen through a linear map. If the
 two evolutions differ by at most `δ` up to time `T` and by at most `M` at all times, after the map, the
 generators differ by at most `flowConst (δ + M exp(-e^T/5))`. -/
-theorem norm_map_flowGen_sub_le {ν : ℝ → ℂ} (h : RapidKernel ν) {m : Type*} [Fintype m] [DecidableEq m]
-    (τ : Matrix n n ℂ →L[ℂ] Matrix m m ℂ) {K K' : Matrix n n ℂ} (hK : K.IsHermitian)
+theorem norm_map_flowGen_sub_le {ν : ℝ → ℂ} (h : RapidKernel ν) {F : Type*} [NormedAddCommGroup F]
+    [NormedSpace ℂ F] [CompleteSpace F] (τ : Matrix n n ℂ →L[ℂ] F) {K K' : Matrix n n ℂ} (hK : K.IsHermitian)
     (hK' : K'.IsHermitian) (P : Matrix n n ℂ) {T δ M : ℝ} (hT : 0 ≤ T) (hδ : 0 ≤ δ) (hM : 0 ≤ M)
     (h1 : ∀ t, |t| ≤ T → ‖τ (evo K t P - evo K' t P)‖ ≤ δ)
     (h2 : ∀ t, ‖τ (evo K t P - evo K' t P)‖ ≤ M) :
@@ -351,23 +351,27 @@ theorem propList_mul_inv {l : List (ℝ → Matrix n n ℂ)} (h : ∀ A ∈ l, C
       _ = 1 := by
           rw [ih fun B hB => h B (by simp [hB]), Matrix.mul_one, prop_mul_propInv (h A (by simp))]
 
-/-- One interval: if the difference of two generators is small after the similarity by the remaining
-restricted propagator and by `M`, then the two propagators agree up to a small relative change. -/
-theorem interval_compare {A B : ℝ → Matrix n n ℂ} (hA : Continuous A) (hB : Continuous B)
-    {M Mi : Matrix n n ℂ} (hM : M * Mi = 1) {ε : ℝ} (hε : 0 ≤ ε)
-    (h : ∀ w ∈ Set.Icc (0 : ℝ) 1, ‖Mi * (propInv B 1 * prop B w) * (A w - B w) *
-      (propInv B w * prop B 1) * M‖ ≤ ε) :
-    ‖Mi * (propInv A 1 * prop B 1) * M - 1‖ ≤ Real.exp ε - 1 ∧
-      ‖Mi * (propInv B 1 * prop A 1) * M - 1‖ ≤ Real.exp ε - 1 := by
-  have hM' : Mi * M = 1 := mul_eq_one_comm.mp hM
-  set D : ℝ → Matrix n n ℂ := fun w => Mi * (propInv B 1 * prop B w) * (A w - B w) *
-    (propInv B w * prop B 1) * M with hD
+/-- The generator of the ratio of two propagators, seen after the similarity by the remaining
+restricted propagator and by `M`. -/
+def ratioGen (A B : ℝ → Matrix n n ℂ) (M Mi : Matrix n n ℂ) (w : ℝ) : Matrix n n ℂ :=
+  Mi * (propInv B 1 * prop B w) * (A w - B w) * (propInv B w * prop B 1) * M
+
+theorem continuous_ratioGen {A B : ℝ → Matrix n n ℂ} (hA : Continuous A) (hB : Continuous B)
+    (M Mi : Matrix n n ℂ) : Continuous (ratioGen A B M Mi) := by
   have hcp : Continuous (prop B) := continuous_prop hB
   have hci : Continuous (propInv B) :=
     continuous_iff_continuousAt.mpr fun t => (hasDerivAt_propInv hB t).continuousAt
-  have hDc : Continuous D := by
-    refine ((((continuous_const.mul (continuous_const.mul hcp)).mul (hA.sub hB)).mul
-      (hci.mul continuous_const)).mul continuous_const)
+  exact (((continuous_const.mul (continuous_const.mul hcp)).mul (hA.sub hB)).mul
+    (hci.mul continuous_const)).mul continuous_const
+
+/-- The ratio of two propagators is itself a propagator. -/
+theorem interval_ratio {A B : ℝ → Matrix n n ℂ} (hA : Continuous A) (hB : Continuous B)
+    {M Mi : Matrix n n ℂ} (hM : M * Mi = 1) :
+    Mi * (propInv A 1 * prop B 1) * M = propInv (ratioGen A B M Mi) 1 ∧
+      Mi * (propInv B 1 * prop A 1) * M = prop (ratioGen A B M Mi) 1 := by
+  have hM' : Mi * M = 1 := mul_eq_one_comm.mp hM
+  set D : ℝ → Matrix n n ℂ := ratioGen A B M Mi with hD
+  have hDc : Continuous D := continuous_ratioGen hA hB M Mi
   -- `Z(w) = M⁻¹ B(1)⁻¹ A(w) B(w)⁻¹ B(1) M` solves `Z' = Z D`
   have hZ : ∀ w, HasDerivAt (fun w => Mi * (propInv B 1 * (prop A w * propInv B w) * prop B 1) * M)
       ((Mi * (propInv B 1 * (prop A w * propInv B w) * prop B 1) * M) * D w) w := by
@@ -385,7 +389,7 @@ theorem interval_compare {A B : ℝ → Matrix n n ℂ} (hA : Continuous A) (hB 
     calc Mi * (propInv B 1 * (prop A w * propInv B w) * prop B 1) * M * D w
         = Mi * propInv B 1 * prop A w * (propInv B w *
             (prop B 1 * (M * (Mi * (propInv B 1 * prop B w))))) * (A w - B w) *
-            propInv B w * prop B 1 * M := by rw [hD]; simp only [Matrix.mul_assoc]
+            propInv B w * prop B 1 * M := by rw [hD, ratioGen]; simp only [Matrix.mul_assoc]
       _ = _ := by
           rw [e2, propInv_mul_prop hB, Matrix.mul_one]; simp only [Matrix.mul_assoc]
   have h0 := prop_unique hDc hZ 1
@@ -400,21 +404,32 @@ theorem interval_compare {A B : ℝ → Matrix n n ℂ} (hA : Continuous A) (hB 
     rw [this]
   rw [e0, Matrix.one_mul, e1] at h0
   -- the inverse of `Z(1)` is the inverse propagator
-  have h3 : Mi * (propInv A 1 * prop B 1) * M = propInv D 1 := by
-    have h4 : Mi * (propInv B 1 * prop A 1) * M * (Mi * (propInv A 1 * prop B 1) * M) = 1 := by
-      calc Mi * (propInv B 1 * prop A 1) * M * (Mi * (propInv A 1 * prop B 1) * M)
-          = Mi * (propInv B 1 * (prop A 1 * ((M * Mi) * propInv A 1)) * prop B 1) * M := by
-            simp only [Matrix.mul_assoc]
-        _ = 1 := by
-            rw [hM, Matrix.one_mul, prop_mul_propInv hA, Matrix.mul_one, propInv_mul_prop hB,
-              Matrix.mul_one, hM']
-    rw [h0] at h4
-    calc Mi * (propInv A 1 * prop B 1) * M
-        = (propInv D 1 * prop D 1) * (Mi * (propInv A 1 * prop B 1) * M) := by
-          rw [propInv_mul_prop hDc, Matrix.one_mul]
-      _ = _ := by rw [Matrix.mul_assoc, h4, Matrix.mul_one]
-  exact ⟨by rw [h3]; exact norm_propInv_sub_one_le hDc hε h,
-    by rw [h0]; exact norm_prop_sub_one_le hDc hε h⟩
+  refine ⟨?_, h0⟩
+  have h4 : Mi * (propInv B 1 * prop A 1) * M * (Mi * (propInv A 1 * prop B 1) * M) = 1 := by
+    calc Mi * (propInv B 1 * prop A 1) * M * (Mi * (propInv A 1 * prop B 1) * M)
+        = Mi * (propInv B 1 * (prop A 1 * ((M * Mi) * propInv A 1)) * prop B 1) * M := by
+          simp only [Matrix.mul_assoc]
+      _ = 1 := by
+          rw [hM, Matrix.one_mul, prop_mul_propInv hA, Matrix.mul_one, propInv_mul_prop hB,
+            Matrix.mul_one, hM']
+  rw [h0] at h4
+  calc Mi * (propInv A 1 * prop B 1) * M
+      = (propInv D 1 * prop D 1) * (Mi * (propInv A 1 * prop B 1) * M) := by
+        rw [propInv_mul_prop hDc, Matrix.one_mul]
+    _ = _ := by rw [Matrix.mul_assoc, h4, Matrix.mul_one]
+
+/-- One interval: if the difference of two generators is small after the similarity by the remaining
+restricted propagator and by `M`, then the two propagators agree up to a small relative change. -/
+theorem interval_compare {A B : ℝ → Matrix n n ℂ} (hA : Continuous A) (hB : Continuous B)
+    {M Mi : Matrix n n ℂ} (hM : M * Mi = 1) {ε : ℝ} (hε : 0 ≤ ε)
+    (h : ∀ w ∈ Set.Icc (0 : ℝ) 1, ‖Mi * (propInv B 1 * prop B w) * (A w - B w) *
+      (propInv B w * prop B 1) * M‖ ≤ ε) :
+    ‖Mi * (propInv A 1 * prop B 1) * M - 1‖ ≤ Real.exp ε - 1 ∧
+      ‖Mi * (propInv B 1 * prop A 1) * M - 1‖ ≤ Real.exp ε - 1 := by
+  obtain ⟨h1, h2⟩ := interval_ratio hA hB hM
+  have hDc := continuous_ratioGen hA hB M Mi
+  exact ⟨by rw [h1]; exact norm_propInv_sub_one_le hDc hε h,
+    by rw [h2]; exact norm_prop_sub_one_le hDc hε h⟩
 
 theorem norm_mul_sub_one_le {A B : Matrix n n ℂ} {a b : ℝ} (ha : ‖A - 1‖ ≤ Real.exp a - 1)
     (hb : ‖B - 1‖ ≤ Real.exp b - 1) : ‖A * B - 1‖ ≤ Real.exp (a + b) - 1 := by

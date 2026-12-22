@@ -19,6 +19,7 @@ import GibbsDepth.Evolution
 import GibbsDepth.LiebRobinson
 import GibbsDepth.ExactFlow
 import GibbsDepth.FlowProducts
+import GibbsDepth.WeightedFlow
 import GibbsDepth.Sylvester
 import GibbsDepth.StripContour
 import GibbsDepth.PolarLog
@@ -31,6 +32,7 @@ import GibbsDepth.Extension
 import GibbsDepth.AlternatingSum
 import GibbsDepth.TorusGeometry
 import GibbsDepth.BlockGrouping
+import GibbsDepth.CellWeights
 import GibbsDepth.Gates
 import GibbsDepth.Circuits
 import GibbsDepth.Routing
