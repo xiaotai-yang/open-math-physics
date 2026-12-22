@@ -80,8 +80,8 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 37, uniform gap and locality | `parent_sq_ge`, `parent_gap` | Partial: the gap from the commutator bound; not the locality estimate |
 | Lemma 38, localizing the line projection | | |
 | Lemma 39, parallel execution of a sparse word | | |
-| Lemma 40, blank sites from low weight | | |
-| Lemma 41, workspace for a short preparation | | |
+| Lemma 40, blank sites from low weight | `blank_sites`, `blank_sites_prescribed` | Proved, with constants α, κ that do not depend on q. The reversible code is a short recursion, see below |
+| Lemma 41, workspace for a short preparation | `short_preparation_workspace`, `short_preparation_workspace_prescribed` | Proved |
 | Lemma 42, addition using occupied helpers | | |
 | Lemma 43, product word phase | | |
 | Lemma 44, products on a restricted chart | | |
@@ -116,6 +116,7 @@ These are used in the paper without a number, or stated only as displayed equati
 - **Lemma 8, Eqs. (140) and (142): an error in the proof, repaired here.** For a gate `G` inside `B`, Eq. (142) states `[VG, U] = [V, G U G†] G`. The two sides differ by `(G U G† - U) V G`, so this fails unless `G` and `U` commute, and with it the bound (140) with weight zero. The argument is correct for `V O - (V' O V'†) V` in place of the commutator, where `V'` is the product of the gates of `V` that do not meet `C`. The statement of the lemma is unchanged. See the header of [BufferDecay.lean](GibbsDepth/BufferDecay.lean).
 - **Section 18.** The code of Eqs. (455)–(464) is replaced by a hiding code: a superposition of the words of a random linear code, with a one-site matrix at every site. Operators on few sites see a prescribed product density and no matrix elements between different messages. This suffices for the geometric form of Proposition 14.
 - **Lemma 20 and Section 12.5.** The completed strip is found by a minimization over fields on the overlap. Lemma 8 bounds the minimum from below, because a field on the overlap is a term inside one end of a buffer. The reference density (285), its uniform recovery channel and the estimate (286) are not needed.
+- **Lemma 40.** The code that produces blank sites is a recursion with controlled exchanges of blocks. The majority formulas, interval reversals and histograms of the paper are not needed.
 - **Lemma 17** compares evolutions on nested regions of growing size instead of expanding in gate cores, Eq. (248).
 - **Proposition 9** compares two Hamiltonians in one step with a contour identity. The paper differentiates the logarithm along a path.
 
