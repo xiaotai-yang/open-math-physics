@@ -32,8 +32,8 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Proposition 4, amplification | `amplification` | Proved at an adjusted scale, with error at most 11δ; the extra rotation that adjusts the scale is not included yet |
 | Lemma 3, positive sums on an overlap graph | `polymerSum_pos`, `polymer_expansion` | Proved, including the matrix consequence (67) |
 | Lemma 4, preserving a small marginal | `exists_pure_ensemble` | Proved, with the constant 32 |
-| Lemma 5, entropy bound for a Gibbs state | | |
-| Proposition 5, thermal list | `exact_flow`, `exact_flow_gram` | Partial: the exact identity of Section 7.2, Eqs. (87)–(89) |
+| Lemma 5, entropy bound for a Gibbs state | `gibbs_norm_le`, `Interaction.gibbs_norm_le` | Proved, with the exponent of the paper and constant 3 |
+| Proposition 5, thermal list | `exact_product`, `propagator_compare`, `norm_map_flowGen_sub_le` | Partial: the exact identity (87)–(91) for lists of restorations and the comparison of generators; not the spatial grouping |
 | Proposition 6, thermal words | | |
 | Lemma 6, two strip bounds | | |
 | Lemma 7, pressure integral | | |
@@ -97,6 +97,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Supports, partial expectation and averages over Weyl operators | [Support.lean](GibbsDepth/Support.lean), [Twirl.lean](GibbsDepth/Twirl.lean) |
 | Lieb–Robinson bound and restriction of an evolution, Eqs. (96), (245), (525), (526) | [LiebRobinson.lean](GibbsDepth/LiebRobinson.lean) |
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |
+| Comparison of an exact and a restricted schedule after a common similarity, Eq. (250) | [FlowProducts.lean](GibbsDepth/FlowProducts.lean) |
 | Routing any permutation of an n₁ × n₂ box in depth 2(n₁ + n₂) | [Routing.lean](GibbsDepth/Routing.lean) |
 | Exact synthesis: every unitary on a connected region Λ has nearest-neighbor depth at most (144 q²)^\|Λ\| | [Synthesis.lean](GibbsDepth/Synthesis.lean) |
 

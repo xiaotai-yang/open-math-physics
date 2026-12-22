@@ -12,14 +12,17 @@ import GibbsDepth.Amplify
 import GibbsDepth.Polymers
 import GibbsDepth.SeparatedSigns
 import GibbsDepth.PureEnsemble
+import GibbsDepth.GibbsEntropy
 import GibbsDepth.Propagator
 import GibbsDepth.FlowKernel
 import GibbsDepth.Evolution
 import GibbsDepth.LiebRobinson
 import GibbsDepth.ExactFlow
+import GibbsDepth.FlowProducts
 import GibbsDepth.Sylvester
 import GibbsDepth.ParentGap
 import GibbsDepth.Extension
+import GibbsDepth.Gates
 import GibbsDepth.Circuits
 import GibbsDepth.Routing
 import GibbsDepth.Synthesis
