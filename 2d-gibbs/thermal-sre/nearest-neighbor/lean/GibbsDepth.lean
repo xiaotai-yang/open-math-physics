@@ -112,6 +112,7 @@ import GibbsDepth.RingGeometry
 import GibbsDepth.DiskGeometry
 import GibbsDepth.MeshGeometry
 import GibbsDepth.BandGeometry
+import GibbsDepth.CorridorChambers
 import GibbsDepth.MeshScales
 import GibbsDepth.InitialFromPasses
 import GibbsDepth.OrderFromPressure
