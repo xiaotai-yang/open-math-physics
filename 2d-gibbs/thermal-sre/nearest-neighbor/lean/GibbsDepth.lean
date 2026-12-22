@@ -41,6 +41,7 @@ import GibbsDepth.AlternatingSum
 import GibbsDepth.TorusGeometry
 import GibbsDepth.BlockGrouping
 import GibbsDepth.CellWeights
+import GibbsDepth.WeightedEvolution
 import GibbsDepth.GateCalculus
 import GibbsDepth.LocalStability
 import GibbsDepth.Transport

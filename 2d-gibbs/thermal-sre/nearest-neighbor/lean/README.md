@@ -34,7 +34,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 4, preserving a small marginal | `exists_pure_ensemble` | Proved, with the constant 32 |
 | Lemma 5, entropy bound for a Gibbs state | `gibbs_norm_le`, `Interaction.gibbs_norm_le` | Proved, with the exponent of the paper and constant 3 |
 | Proposition 5, thermal list | `exact_product`, `propagator_compare`, `norm_map_flowGen_sub_le` | Partial: the exact identity (87)–(91) for lists of restorations and the comparison of generators; not the spatial grouping |
-| Proposition 6, thermal words | | |
+| Proposition 6, thermal words | `Interaction.wnorm_evo_le_const`, `Interaction.wnorm_stepV_le` | Partial: bounds in a norm that charges for the number of cells in a support replace the explicit words. The circuits for the words are not included |
 | Lemma 6, two strip bounds | `strip_edge`, `strip_axis`, `unrotated_product` | Proved for every state, singular ones included |
 | Lemma 7, pressure integral | `pressure_integral`, `integrable_log_nu` | Proved, with the constant π/4 of the paper |
 | Lemma 8, decay at each boundary term | `buffer_decay`, `buffer_decay_groups`, `buffer_cmi_decay` | Proved with explicit constants, for compatible marginals and for the Gibbs state. The proof corrects Eqs. (140) and (142), see below |
@@ -97,7 +97,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Supports, partial expectation and averages over Weyl operators | [Support.lean](GibbsDepth/Support.lean), [Twirl.lean](GibbsDepth/Twirl.lean) |
 | Lieb–Robinson bound and restriction of an evolution, Eqs. (96), (245), (525), (526) | [LiebRobinson.lean](GibbsDepth/LiebRobinson.lean) |
 | Entropies of many registers: chain rules, continuity (52), records, channels, canonical vectors, pressure (54) | [Registers.lean](GibbsDepth/Registers.lean), [RegisterChannels.lean](GibbsDepth/RegisterChannels.lean) |
-| A norm that charges for the size of a support | [CellWeights.lean](GibbsDepth/CellWeights.lean), [WeightedFlow.lean](GibbsDepth/WeightedFlow.lean) |
+| A norm that charges for the size of a support, and evolutions in this norm | [CellWeights.lean](GibbsDepth/CellWeights.lean), [WeightedFlow.lean](GibbsDepth/WeightedFlow.lean), [WeightedEvolution.lean](GibbsDepth/WeightedEvolution.lean) |
 | Products of gates: cones, ratios after a local change, norms, layering | [GateCalculus.lean](GibbsDepth/GateCalculus.lean) |
 | Relative order from separable tests, Eqs. (365)–(367) | [OrderCriterion.lean](GibbsDepth/OrderCriterion.lean) |
 | Tilings and colorings of the torus | [TorusGeometry.lean](GibbsDepth/TorusGeometry.lean) |
