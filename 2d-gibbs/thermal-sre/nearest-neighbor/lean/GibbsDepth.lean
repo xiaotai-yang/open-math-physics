@@ -43,6 +43,9 @@ import GibbsDepth.AlternatingSum
 import GibbsDepth.TorusGeometry
 import GibbsDepth.BlockGrouping
 import GibbsDepth.CellWeights
+import GibbsDepth.Restoration
+import GibbsDepth.ThermalAux
+import GibbsDepth.ThermalList
 import GibbsDepth.WeightedEvolution
 import GibbsDepth.GateCalculus
 import GibbsDepth.LocalStability

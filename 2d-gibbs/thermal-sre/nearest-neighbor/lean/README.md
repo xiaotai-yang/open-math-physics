@@ -33,7 +33,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 3, positive sums on an overlap graph | `polymerSum_pos`, `polymer_expansion` | Proved, including the matrix consequence (67) |
 | Lemma 4, preserving a small marginal | `exists_pure_ensemble` | Proved, with the constant 32 |
 | Lemma 5, entropy bound for a Gibbs state | `gibbs_norm_le`, `Interaction.gibbs_norm_le` | Proved, with the exponent of the paper and constant 3 |
-| Proposition 5, thermal list | `exact_product`, `propagator_compare`, `norm_map_flowGen_sub_le` | Partial: the exact identity (87)–(91) for lists of restorations and the comparison of generators; not the spatial grouping |
+| Proposition 5, thermal list | `thermal_list`, `thermal_factorization`, `correction_size_norm` | Proved: the exact factorization (10) with the layers, sizes and counts of Eq. (11), for a sequential order of the restorations. The circuits for the corrections are not included |
 | Proposition 6, thermal words | `Interaction.wnorm_evo_le_const`, `Interaction.wnorm_stepV_le` | Partial: bounds in a norm that charges for the number of cells in a support replace the explicit words. The circuits for the words are not included |
 | Lemma 6, two strip bounds | `strip_edge`, `strip_axis`, `unrotated_product` | Proved for every state, singular ones included |
 | Lemma 7, pressure integral | `pressure_integral`, `integrable_log_nu` | Proved, with the constant π/4 of the paper |
