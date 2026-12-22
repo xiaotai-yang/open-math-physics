@@ -46,11 +46,13 @@ import GibbsDepth.StripSplit
 import GibbsDepth.StripByFields
 import GibbsDepth.Separation
 import GibbsDepth.SeparationTwoScale
+import GibbsDepth.GibbsMarkov
 import GibbsDepth.Registers
 import GibbsDepth.RegisterChannels
 import GibbsDepth.ClassicalLabels
 import GibbsDepth.QuantumCode
 import GibbsDepth.ParentGap
+import GibbsDepth.LocalProjection
 import GibbsDepth.Extension
 import GibbsDepth.AlternatingSum
 import GibbsDepth.TorusGeometry

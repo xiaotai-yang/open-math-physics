@@ -77,8 +77,8 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 35, repair on the data | | |
 | Lemma 36, contraction with a small defect | | |
 | Proposition 15, physical inverse presentation | | |
-| Lemma 37, uniform gap and locality | `parent_sq_ge`, `parent_gap` | Partial: the gap from the commutator bound; not the locality estimate |
-| Lemma 38, localizing the line projection | | |
+| Lemma 37, uniform gap and locality | `exists_localRows`, `exists_gap_of_preparation`, `parent_gap` | Proved, for all sublists of a preparation whose gates are sorted by length |
+| Lemma 38, localizing the line projection | `exists_line_projection`, `exists_line_projection_of_preparation` | Proved, without the factor L^C of Eq. (524) |
 | Lemma 39, parallel execution of a sparse word | | |
 | Lemma 40, blank sites from low weight | `blank_sites`, `blank_sites_prescribed` | Proved, with constants α, κ that do not depend on q. The reversible code is a short recursion, see below |
 | Lemma 41, workspace for a short preparation | `short_preparation_workspace`, `short_preparation_workspace_prescribed` | Proved |
@@ -102,6 +102,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Regular amplitudes and exact cuts, Section 12.2 with Eqs. (249)–(251), for any schedule and any rule of local gates | [RegularAmplitude.lean](GibbsDepth/RegularAmplitude.lean) |
 | Paired information and the isometry of a memory, Eqs. (147)–(153) and (204) | [PairedInformation.lean](GibbsDepth/PairedInformation.lean) |
 | Correcting one marginal, Eqs. (305)–(309) | [MarginalFix.lean](GibbsDepth/MarginalFix.lean) |
+| Lemmas 8 and 22 for registers: conditional information, compatible pressures and the split of a strip, from lower bounds on distances | [GibbsMarkov.lean](GibbsDepth/GibbsMarkov.lean) |
 | The separation theorem: a pressure comparison for separate fields gives one for the full Hamiltonians, Sections 13.3, 14.4–14.6, 15.4 and 16.4, from Markov bounds and protecting measurements as hypotheses, with one and with two length scales | [Separation.lean](GibbsDepth/Separation.lean), [SeparationTwoScale.lean](GibbsDepth/SeparationTwoScale.lean) |
 | Relative order from separable tests, Eqs. (365)–(367), and from comparisons of pressures, Eqs. (364)–(370) and (393)–(396) | [OrderCriterion.lean](GibbsDepth/OrderCriterion.lean), [OrderFromPressure.lean](GibbsDepth/OrderFromPressure.lean) |
 | Opening small squares by trials, Eqs. (342)–(346), and pressures from all assignments of successes, Section 14.2 | [Trials.lean](GibbsDepth/Trials.lean) |
