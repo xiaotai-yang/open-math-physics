@@ -87,4 +87,5 @@ import GibbsDepth.Synthesis
 import GibbsDepth.BlankSites
 import GibbsDepth.WordPhase
 import GibbsDepth.Trials
+import GibbsDepth.RingGeometry
 import GibbsDepth.OrderFromPressure
