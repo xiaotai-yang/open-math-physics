@@ -114,6 +114,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | The mesh of disks and corridors: common marks at both ends of a corridor, splitting of all terms into squares and corridors, distances and counts, Section 16.1 | [MeshGeometry.lean](GibbsDepth/MeshGeometry.lean) |
 | Closed curves and bands around the disks, with counts of the cells near curves and lines | [BandGeometry.lean](GibbsDepth/BandGeometry.lean) |
 | The amplitude on the mesh with opened disks and fields, Section 16.2: the exact cuts at all disks and at all corridors, supports, zones, components, and the end regions of the lines | [MeshAmplitude.lean](GibbsDepth/MeshAmplitude.lean) |
+| Proposition 10 for the cuts at all disks of the mesh, and the insertion of the insides of the disks | [DiskLinked.lean](GibbsDepth/DiskLinked.lean) |
 | The choice of all lengths of the mesh as functions of βJ and the cell size, as in Eq. (338) for one ring, and of all numbers in the assembly | [MeshScales.lean](GibbsDepth/MeshScales.lean), [InitialFromPasses.lean](GibbsDepth/InitialFromPasses.lean) |
 | Tilings and colorings of the torus | [TorusGeometry.lean](GibbsDepth/TorusGeometry.lean) |
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |

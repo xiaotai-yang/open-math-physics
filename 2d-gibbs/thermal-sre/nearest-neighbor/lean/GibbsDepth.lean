@@ -128,3 +128,4 @@ import GibbsDepth.DiskOrderAux
 import GibbsDepth.DiskOrder
 import GibbsDepth.MeshAmplitudeAux
 import GibbsDepth.MeshAmplitude
+import GibbsDepth.DiskLinked
