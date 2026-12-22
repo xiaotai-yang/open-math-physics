@@ -6,5 +6,13 @@ import GibbsDepth.Spectral
 import GibbsDepth.GramMatch
 import GibbsDepth.Weights
 import GibbsDepth.OneAngle
+import GibbsDepth.Amplify
+import GibbsDepth.Polymers
+import GibbsDepth.SeparatedSigns
+import GibbsDepth.PureEnsemble
+import GibbsDepth.Propagator
+import GibbsDepth.FlowKernel
+import GibbsDepth.Evolution
+import GibbsDepth.ExactFlow
 import GibbsDepth.ParentGap
 import GibbsDepth.Extension

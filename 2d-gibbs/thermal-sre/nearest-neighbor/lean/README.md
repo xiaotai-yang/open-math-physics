@@ -29,11 +29,11 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Proposition 2, above the threshold | `AboveThreshold` | Stated only |
 | Proposition 3, below the threshold | `BelowThreshold` | Stated only |
 | Section 4.1, one angle, Eqs. (35)–(37) | `exists_angle`, `one_angle`, `one_angle_circuit` | Proved |
-| Proposition 4, amplification | | |
-| Lemma 3, positive sums on an overlap graph | | |
-| Lemma 4, preserving a small marginal | | |
+| Proposition 4, amplification | `amplification` | Proved at an adjusted scale, with error at most 11δ; the extra rotation that adjusts the scale is not included yet |
+| Lemma 3, positive sums on an overlap graph | `polymerSum_pos`, `polymer_expansion` | Proved, including the matrix consequence (67) |
+| Lemma 4, preserving a small marginal | `exists_pure_ensemble` | Proved, with the constant 32 |
 | Lemma 5, entropy bound for a Gibbs state | | |
-| Proposition 5, thermal list | | |
+| Proposition 5, thermal list | `exact_flow`, `exact_flow_gram` | Partial: the exact identity of Section 7.2, Eqs. (87)–(89) |
 | Proposition 6, thermal words | | |
 | Lemma 6, two strip bounds | | |
 | Lemma 7, pressure integral | | |
@@ -44,9 +44,9 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 12, measurement on earlier emissions | | |
 | Proposition 7, protecting two regions | | |
 | Lemma 13, moving the unitary | | |
-| Lemma 14, positive regrouping | | |
+| Lemma 14, positive regrouping | `separated_signs`, `separated_signs_edges`, `multiaffine_eq_sum` | Proved in scalar form, for vertices and edges |
 | Lemma 15, entropy on reserved regions | | |
-| Lemma 16, one mixed spin from a channel | | |
+| Lemma 16, one mixed spin from a channel | `one_mixed_spin` | Proved, with references and the constant 32 |
 | Proposition 8, assembly | | |
 | Lemma 17, locality after a change of basis | | |
 | Lemma 18, polar factor and logarithm | | |
@@ -95,4 +95,7 @@ The project uses the repository's pinned toolchain (Lean 4.29.1, mathlib v4.29.1
 ```sh
 lake exe cache get
 lake build GibbsDepth
+lake env lean Audit.lean
 ```
+
+[Audit.lean](Audit.lean) checks every declaration in the library and fails on any axiom other than `propext`, `Classical.choice` and `Quot.sound`, including the one behind `sorry`.
