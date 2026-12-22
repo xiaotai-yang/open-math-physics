@@ -24,7 +24,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Theorem 2, initial ensemble | `CubicMesh` (mesh bound only) | |
 | Lemma 1, weights after corrections | `transformed_ensemble`, `normalize_replace` | Proved |
 | Proposition 1, ensemble at a larger length | | |
-| Lemma 2, grouping a unitary frame | | |
+| Lemma 2, grouping a unitary frame | `block_grouping`, `box_grouping`, `hasDepth_of_blockLayers` | Proved, with constant 24 |
 | Corollary 1, unrestricted block gates | | |
 | Proposition 2, above the threshold | `AboveThreshold` | Stated only |
 | Proposition 3, below the threshold | `BelowThreshold` | Stated only |
@@ -48,7 +48,7 @@ A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-
 | Lemma 15, entropy on reserved regions | | |
 | Lemma 16, one mixed spin from a channel | `one_mixed_spin` | Proved, with references and the constant 32 |
 | Proposition 8, assembly | | |
-| Lemma 17, locality after a change of basis | | |
+| Lemma 17, locality after a change of basis | `alternating_evo`, `norm_dev_evo_le` | Partial: the bound for terms that touch many gate cores; not the assembled lemma |
 | Lemma 18, polar factor and logarithm | `polar_log_local`, `norm_root_conj_le`, `norm_relative_commutator_le`, `norm_root_conj_sub_le`, `polar_stable` | Proved, with Eqs. (254)–(255) and (263)–(268); the locality input (247) is a hypothesis here and is the subject of Lemma 17 |
 | Proposition 9, moving a pressure correction | | |
 | Lemma 19, recovery across a wide buffer | | |
@@ -96,6 +96,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | --- | --- |
 | Supports, partial expectation and averages over Weyl operators | [Support.lean](GibbsDepth/Support.lean), [Twirl.lean](GibbsDepth/Twirl.lean) |
 | Lieb–Robinson bound and restriction of an evolution, Eqs. (96), (245), (525), (526) | [LiebRobinson.lean](GibbsDepth/LiebRobinson.lean) |
+| Tilings and colorings of the torus | [TorusGeometry.lean](GibbsDepth/TorusGeometry.lean) |
 | Time-ordered exponentials with nonunitary generators | [Propagator.lean](GibbsDepth/Propagator.lean) |
 | Comparison of an exact and a restricted schedule after a common similarity, Eq. (250) | [FlowProducts.lean](GibbsDepth/FlowProducts.lean) |
 | Routing any permutation of an n₁ × n₂ box in depth 2(n₁ + n₂) | [Routing.lean](GibbsDepth/Routing.lean) |

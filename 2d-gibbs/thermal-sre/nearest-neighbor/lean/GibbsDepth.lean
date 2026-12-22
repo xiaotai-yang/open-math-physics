@@ -28,6 +28,9 @@ import GibbsDepth.ClassicalLabels
 import GibbsDepth.QuantumCode
 import GibbsDepth.ParentGap
 import GibbsDepth.Extension
+import GibbsDepth.AlternatingSum
+import GibbsDepth.TorusGeometry
+import GibbsDepth.BlockGrouping
 import GibbsDepth.Gates
 import GibbsDepth.Circuits
 import GibbsDepth.Routing
