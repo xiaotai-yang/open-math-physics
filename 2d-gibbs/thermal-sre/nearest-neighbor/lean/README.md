@@ -137,6 +137,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | The time averages in Eqs. (87) and (527) as finite sums of evolutions, with few terms and bounded coefficients | [Quadrature.lean](GibbsDepth/Quadrature.lean) |
 | The difference of two evolutions as a nested average along paths of neighboring terms, with independent exponential gaps and factorial weights | [EvolutionWords.lean](GibbsDepth/EvolutionWords.lean) |
 | Phases about kernel projections of local rows by circuits of polynomial depth, from blocks for the gates | [KernelPhase.lean](GibbsDepth/KernelPhase.lean) |
+| Blocks for all gates of the thermal list with their frames, from blocks for single steps and single differences | [GateBlocks.lean](GibbsDepth/GateBlocks.lean) |
 | Circuits in which all pairs of spins may interact: products, controlled circuits, synthesis, tests of words, and their embedding into the lattice | [FreeCircuits.lean](GibbsDepth/FreeCircuits.lean) |
 | Blocks, Section 4.2: products with reuse of the work, linear combinations, selection by a register, partial matrix elements and traces, convergent series, Hamiltonian simulation, and the same circuits with nearest-neighbor gates in a box | [Blocks.lean](GibbsDepth/Blocks.lean) |
 | Exact synthesis: every unitary on a connected region Λ has nearest-neighbor depth at most (144 q²)^\|Λ\| | [Synthesis.lean](GibbsDepth/Synthesis.lean) |

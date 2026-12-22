@@ -120,6 +120,7 @@ import GibbsDepth.BlockGates
 import GibbsDepth.LocalUpdates
 import GibbsDepth.LocalUpdatesEnsemble
 import GibbsDepth.KernelPhase
+import GibbsDepth.GateBlocks
 import GibbsDepth.Trials
 import GibbsDepth.RingGeometry
 import GibbsDepth.DiskGeometry
