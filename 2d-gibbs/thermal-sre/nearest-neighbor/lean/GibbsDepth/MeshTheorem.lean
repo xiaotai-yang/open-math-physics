@@ -11,8 +11,8 @@ The only input is the comparison of pressures at the disks, `DiskComparison`, fo
 * `meshPasses_of_comparison`: the two passes of cuts on the mesh, for any family of lengths with the
   comparison of pressures. The exponent of the family is `e`, and the final exponent is `2 + e`.
 
-For one ring, `RingPressure.lean` proves the comparison of pressures for a family with `e = 2`. So the following
-results have no open hypotheses:
+For one ring, `RingPressure.lean` proves the comparison of pressures for a family with `e = 2`. So the
+following results have no open hypotheses:
 * `meshPasses`: the two passes with one ring.
 * `initialEnsemble_four`: Theorem 2 with the exponent `4` instead of `3`, for `q ≥ 2`.
 * `block_diameter_four`: Corollary 1 with the exponent `4` instead of `3`: the Gibbs state is a mixture of
@@ -100,11 +100,13 @@ theorem meshPasses (q r₀ : ℕ) [NeZero q] (hq : 2 ≤ q) : MeshPasses q r₀ 
   exact meshPasses_of_comparison hq h
 
 /-- **Theorem 2 with the exponent `4`**, for spins of dimension `q ≥ 2`. -/
-theorem initialEnsemble_four (q r₀ : ℕ) [NeZero q] (hq : 2 ≤ q) : InitialEnsemble q r₀ 4 :=
-  initialEnsemble_of_passes (meshPasses q r₀ hq)
+theorem initialEnsemble_four (q r₀ : ℕ) [NeZero q] (hq : 2 ≤ q) : InitialEnsemble q r₀ 4 := by
+  have h : InitialEnsemble q r₀ (2 + 2) := initialEnsemble_of_passes (meshPasses q r₀ hq)
+  rwa [show 2 + 2 = 4 from rfl] at h
 
 /-- **Corollary 1 with the exponent `4`**, without open hypotheses. -/
-theorem block_diameter_four (q r₀ : ℕ) [NeZero q] : BlockDiameterTheorem q r₀ 4 :=
-  blockDiameter_of_passes fun hq => meshPasses q r₀ hq
+theorem block_diameter_four (q r₀ : ℕ) [NeZero q] : BlockDiameterTheorem q r₀ 4 := by
+  have h : BlockDiameterTheorem q r₀ (2 + 2) := blockDiameter_of_passes fun hq => meshPasses q r₀ hq
+  rwa [show 2 + 2 = 4 from rfl] at h
 
 end GibbsDepth

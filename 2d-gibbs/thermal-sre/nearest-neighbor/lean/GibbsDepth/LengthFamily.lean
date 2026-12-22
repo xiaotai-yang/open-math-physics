@@ -6,8 +6,8 @@ import GibbsDepth.DiskLinked
 # Families of lengths for the disks of the mesh
 
 The two passes of the assembly use only a few inequalities between the lengths of the mesh. `LengthFamily`
-collects them for a choice of all lengths of a disk as functions of `y = 1 + β J` and of the cell size `s`. The
-number `e` is the exponent in the bound `log r ≤ C y² (log s)^e` for the radius `r` of a disk. With
+collects them for a choice of all lengths of a disk as functions of `y = 1 + β J` and of the cell size `s`.
+The number `e` is the exponent in the bound `log r ≤ C y² (log s)^e` for the radius `r` of a disk. With
 `log s ~ y` this gives `log r = O(y^(2 + e))`.
 
 * `LengthFamily.scales`: the conditions `MeshData.DiskScale` for the first pass and `SeamScales.OrderScales`
