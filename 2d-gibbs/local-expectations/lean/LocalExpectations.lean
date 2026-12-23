@@ -113,3 +113,5 @@ import LocalExpectations.CorrectionWords
 import LocalExpectations.StepNumbers
 import LocalExpectations.LongGates
 import LocalExpectations.BranchLocalMeans
+import LocalExpectations.AssemblyNumbersProof
+import LocalExpectations.LocalAnalysisProof
