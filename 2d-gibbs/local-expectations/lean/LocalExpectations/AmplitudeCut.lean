@@ -29,8 +29,7 @@ there is a unitary `U_∂` near the boundary with `U_∂ L(H) = L(H') G_∂` exa
 In contrast to the paper, `G_∂` stays on the side of the copy, where it commutes with all steps of the
 measurement far from the boundary (`inputMat_eq_of_cut`). So no bound for `A⁻¹` is needed.
 
-The namespace `AmplitudeCuts` contains technical lemmas. (In preparation: the final theorem `exists_amplitudeCut`,
-which combines the steps above. All steps in this file are proved.)
+The namespace `AmplitudeCuts` contains technical lemmas.
 -/
 
 noncomputable section
@@ -38,6 +37,47 @@ open Matrix Finset GibbsDepth
 open scoped Matrix.Norms.L2Operator ComplexOrder MatrixOrder
 
 namespace LocalExpectations
+
+/-! ### The amplitude and its cuts -/
+
+section Definitions
+variable {L q r₀ : ℕ} [NeZero L] {b : ℝ}
+
+/-- **The amplitude `A = e^(-K/2) U†`** of the measurement, with the unitary `U = frame G H`. -/
+def rootAmp (G : Scales L r₀) (H : Interaction L q r₀ b) : Op (Site L) q :=
+  GibbsDepth.gibbsRoot H.energy * (frame G H)ᴴ
+
+end Definitions
+
+/-- **The amplitude at a cut**, Eq. (44) of the paper: `A = E (A₁ A₂) G_∂`. The operator `A₁` acts on the
+region `Ω` and `A₂` on its complement. The invertible operator `G_∂` acts on a set `N` near the boundary, and
+`E` is any invertible operator. The norms of `E`, of `G_∂` and of the inverses are at most `e^v`. -/
+structure AmplitudeCut {V : Type*} [Fintype V] [DecidableEq V] {q : ℕ} (A : Op V q) (Ω N : Finset V)
+    (v : ℝ) where
+  (E Ei Gd Gi A₁ A₂ : Op V q)
+  eq : A = E * (A₁ * A₂) * Gd
+  inv_E : Ei * E = 1
+  inv_G : Gd * Gi = 1
+  supp₁ : SupportedOn Ω A₁
+  supp₂ : SupportedOn Ωᶜ A₂
+  supp_Gd : SupportedOn N Gd
+  supp_Gi : SupportedOn N Gi
+  norm_E : ‖E‖ ≤ Real.exp v
+  norm_Ei : ‖Ei‖ ≤ Real.exp v
+  norm_Gd : ‖Gd‖ ≤ Real.exp v
+  norm_Gi : ‖Gi‖ ≤ Real.exp v
+
+/-- The set `N` and the bound for the norms can be increased. -/
+def AmplitudeCut.mono {V : Type*} [Fintype V] [DecidableEq V] {q : ℕ} {A : Op V q} {Ω N N' : Finset V}
+    {v v' : ℝ} (h : AmplitudeCut A Ω N v) (hN : N ⊆ N') (hv : v ≤ v') : AmplitudeCut A Ω N' v' :=
+  { h with
+    supp_Gd := h.supp_Gd.mono hN
+    supp_Gi := h.supp_Gi.mono hN
+    norm_E := h.norm_E.trans (Real.exp_le_exp.mpr hv)
+    norm_Ei := h.norm_Ei.trans (Real.exp_le_exp.mpr hv)
+    norm_Gd := h.norm_Gd.trans (Real.exp_le_exp.mpr hv)
+    norm_Gi := h.norm_Gi.trans (Real.exp_le_exp.mpr hv) }
+
 namespace AmplitudeCuts
 
 /-! ### Two lists of gates that agree away from a set -/
@@ -163,7 +203,6 @@ theorem agreeOff_layers {S : Finset (Site L)} (hS : ∀ Y, H.term Y ≠ H'.term 
   h.imp fun _ _ h' => h'.imp fun _ _ => agreeOff_of_sameTerms hS
 
 end Between
-
 
 section Levels
 variable {L q r₀ : ℕ} [NeZero L] {b : ℝ} (G : Scales L r₀) (H H' : Interaction L q r₀ b)
@@ -352,11 +391,10 @@ theorem exists_corrections_le (r₀ M : ℕ) : ∃ C₀ C : ℝ, 1 ≤ C₀ ∧ 
 
 end AmplitudeCuts
 
+/-! ### Separate pieces -/
+
 section Amplitude
 variable {L q r₀ : ℕ} [NeZero L] {b : ℝ} (G : Scales L r₀) (H : Interaction L q r₀ b)
-
-/-- **The amplitude `A = e^(-K/2) U†`** of the measurement, with the unitary `U = frame G H`. -/
-def rootAmp : Op (Site L) q := GibbsDepth.gibbsRoot H.energy * (frame G H)ᴴ
 
 namespace AmplitudeCuts
 
@@ -453,23 +491,395 @@ end AmplitudeCuts
 
 end Amplitude
 
-/-- **The amplitude at a cut**, Eq. (44) of the paper: `A = E (A₁ A₂) G_∂`. The operator `A₁` acts on the
-region `Ω` and `A₂` on its complement. The invertible operator `G_∂` acts on a set `N` near the boundary, and
-`E` is any invertible operator. The norms of `E`, of `G_∂` and of the inverses are at most `e^v`. -/
-structure AmplitudeCut {V : Type*} [Fintype V] [DecidableEq V] {q : ℕ} (A : Op V q) (Ω N : Finset V)
-    (v : ℝ) where
-  (E Ei Gd Gi A₁ A₂ : Op V q)
-  eq : A = E * (A₁ * A₂) * Gd
-  inv_E : Ei * E = 1
-  inv_G : Gd * Gi = 1
-  supp₁ : SupportedOn Ω A₁
-  supp₂ : SupportedOn Ωᶜ A₂
-  supp_Gd : SupportedOn N Gd
-  supp_Gi : SupportedOn N Gi
-  norm_E : ‖E‖ ≤ Real.exp v
-  norm_Ei : ‖Ei‖ ≤ Real.exp v
-  norm_Gd : ‖Gd‖ ≤ Real.exp v
-  norm_Gi : ‖Gi‖ ≤ Real.exp v
+namespace AmplitudeCuts
+
+/-! ### Sites near lines -/
+
+section Lines
+variable {L : ℕ} [NeZero L] {S : Finset (Site L)} {V W : Finset (ZMod L)} {w d ρ : ℕ}
+
+/-- The number of the sites near one line and in a ball. -/
+theorem card_strip_le (v u : ZMod L) (r r' : ℕ) :
+    #({x | cyc (v - x.1) ≤ r ∧ cyc (u - x.2) ≤ r'} : Finset (Site L)) ≤ (2 * r + 1) * (2 * r' + 1) := by
+  have h : ({x | cyc (v - x.1) ≤ r ∧ cyc (u - x.2) ≤ r'} : Finset (Site L)) ⊆
+      ({y | cyc (v - y) ≤ r} : Finset (ZMod L)) ×ˢ ({y | cyc (u - y) ≤ r'} : Finset (ZMod L)) := by
+    intro x hx
+    obtain ⟨h1, h2⟩ := (mem_filter_univ x).mp hx
+    exact mem_product.mpr ⟨(mem_filter_univ _).mpr h1, (mem_filter_univ _).mpr h2⟩
+  refine (card_le_card h).trans ?_
+  rw [card_product]
+  exact Nat.mul_le_mul (card_cyc_le v r) (card_cyc_le u r')
+
+/-- **The number of the sites near a set along lines.** The set `S` has diameter `d` and lies within distance
+`w` of a few vertical and horizontal lines. -/
+theorem card_nbhd_lines_le (hS : ∀ x ∈ S, (∃ v ∈ V, cyc (v - x.1) ≤ w) ∨ ∃ v ∈ W, cyc (v - x.2) ≤ w)
+    (hd : DiamLE S d) (ρ : ℕ) :
+    #(nbhd S ρ) ≤ (#V + #W) * ((2 * (w + ρ) + 1) * (2 * (d + ρ) + 1)) := by
+  rcases S.eq_empty_or_nonempty with rfl | ⟨z, hz⟩
+  · have h : nbhd (∅ : Finset (Site L)) ρ = ∅ := eq_empty_of_forall_notMem fun y hy => by
+      obtain ⟨x, hx, -⟩ := mem_nbhd.mp hy
+      exact notMem_empty x hx
+    rw [h, card_empty]; exact Nat.zero_le _
+  have h : nbhd S ρ ⊆ (V.biUnion fun v => {x | cyc (v - x.1) ≤ w + ρ ∧ cyc (z.2 - x.2) ≤ d + ρ}) ∪
+      W.biUnion fun v => {x | cyc (z.1 - x.1) ≤ d + ρ ∧ cyc (v - x.2) ≤ w + ρ} := fun y hy => by
+    obtain ⟨x, hx, h1⟩ := mem_nbhd.mp hy
+    have h2 := hd z hz x hx
+    have a₁ := Site.cyc_fst_le x y
+    have a₂ := Site.cyc_snd_le x y
+    have a₃ := Site.cyc_fst_le z x
+    have a₄ := Site.cyc_snd_le z x
+    have b₁ : cyc (z.1 - y.1) ≤ cyc (z.1 - x.1) + cyc (x.1 - y.1) := cyc_sub_le _ _ _
+    have b₂ : cyc (z.2 - y.2) ≤ cyc (z.2 - x.2) + cyc (x.2 - y.2) := cyc_sub_le _ _ _
+    rcases hS x hx with ⟨v, hv, h3⟩ | ⟨v, hv, h3⟩
+    · have b₃ : cyc (v - y.1) ≤ cyc (v - x.1) + cyc (x.1 - y.1) := cyc_sub_le _ _ _
+      exact mem_union_left _ (mem_biUnion.mpr ⟨v, hv, (mem_filter_univ y).mpr ⟨by omega, by omega⟩⟩)
+    · have b₃ : cyc (v - y.2) ≤ cyc (v - x.2) + cyc (x.2 - y.2) := cyc_sub_le _ _ _
+      exact mem_union_right _ (mem_biUnion.mpr ⟨v, hv, (mem_filter_univ y).mpr ⟨by omega, by omega⟩⟩)
+  refine (card_le_card h).trans ((card_union_le _ _).trans ?_)
+  rw [add_mul]
+  refine Nat.add_le_add ?_ ?_
+  · exact card_biUnion_le_card_mul _ _ _ fun v _ => card_strip_le v z.2 _ _
+  · refine card_biUnion_le_card_mul _ _ _ fun v _ => (card_strip_le z.1 v _ _).trans (le_of_eq ?_)
+    ring
+
+/-- **The ends of an arc.** If `x` lies in the arc of the points `a + i` with `i < n`, and `y` does not, then
+an end of the arc lies between them. -/
+theorem near_end {a x y : ZMod L} {n : ℕ} (hx : ∃ i < n, a + (i : ZMod L) = x)
+    (hy : ¬ ∃ i < n, a + (i : ZMod L) = y) :
+    (cyc (a - x) ≤ cyc (x - y) ∨ cyc (a + (n : ZMod L) - x) ≤ cyc (x - y)) ∧
+      (cyc (a - y) ≤ cyc (x - y) ∨ cyc (a + (n : ZMod L) - y) ≤ cyc (x - y)) := by
+  set i := (x - a).val with hi
+  set j := (y - a).val with hj
+  have hiL : i < L := ZMod.val_lt _
+  have hjL : j < L := ZMod.val_lt _
+  have ex : a + (i : ZMod L) = x := by rw [hi, ZMod.natCast_zmod_val]; ring
+  have ey : a + (j : ZMod L) = y := by rw [hj, ZMod.natCast_zmod_val]; ring
+  have hjn : n ≤ j := by
+    by_contra h
+    exact hy ⟨j, by omega, ey⟩
+  have hin : i < n := by
+    obtain ⟨k, hk, e⟩ := hx
+    have e1 : x - a = (k : ZMod L) := by rw [← e]; ring
+    rw [hi, e1, ZMod.val_natCast]
+    exact (Nat.mod_le _ _).trans_lt hk
+  have e : cyc (x - y) = min (j - i) (L - (j - i)) := by
+    have h1 := cyc_sub_of_le (x := y - a) (y := x - a) (by omega)
+    rw [← CircAux.cyc_neg, show -(x - y) = y - a - (x - a) by ring]
+    exact h1
+  have a₁ : cyc (a - x) ≤ i := by
+    rw [← ex, show a - (a + (i : ZMod L)) = -(i : ZMod L) by ring, CircAux.cyc_neg]
+    exact cyc_natCast_le i
+  have a₂ : cyc (a + (n : ZMod L) - x) ≤ n - i := by
+    rw [← ex, show a + (n : ZMod L) - (a + (i : ZMod L)) = ((n - i : ℕ) : ZMod L) by
+      rw [Nat.cast_sub hin.le]; ring]
+    exact cyc_natCast_le _
+  have a₃ : cyc (a - y) ≤ L - j := by
+    rw [← ey, show a - (a + (j : ZMod L)) = ((L - j : ℕ) : ZMod L) by
+      rw [Nat.cast_sub hjL.le, ZMod.natCast_self]; ring]
+    exact cyc_natCast_le _
+  have a₄ : cyc (a + (n : ZMod L) - y) ≤ j - n := by
+    rw [← ey, show a + (n : ZMod L) - (a + (j : ZMod L)) = -((j - n : ℕ) : ZMod L) by
+      rw [Nat.cast_sub hjn]; ring, CircAux.cyc_neg]
+    exact cyc_natCast_le _
+  rw [e]
+  rcases min_choice (j - i) (L - (j - i)) with h | h <;> rw [h] <;>
+    first
+      | exact ⟨Or.inr (by omega), Or.inr (by omega)⟩
+      | exact ⟨Or.inl (by omega), Or.inl (by omega)⟩
+
+/-- **The wall of a box lies near four lines.** -/
+theorem wall_box_lines {a b : ZMod L} {n₁ n₂ r : ℕ} {x : Site L} (hx : x ∈ wall (box a b n₁ n₂) r) :
+    (∃ v ∈ ({a, a + (n₁ : ZMod L)} : Finset (ZMod L)), cyc (v - x.1) ≤ r) ∨
+      ∃ v ∈ ({b, b + (n₂ : ZMod L)} : Finset (ZMod L)), cyc (v - x.2) ≤ r := by
+  have hbox : ∀ z : Site L, z ∈ box a b n₁ n₂ ↔
+      (∃ i < n₁, a + (i : ZMod L) = z.1) ∧ ∃ j < n₂, b + (j : ZMod L) = z.2 := fun z => by
+    rw [mem_box]
+    constructor
+    · rintro ⟨i, hi, j, hj, rfl⟩; exact ⟨⟨i, hi, rfl⟩, j, hj, rfl⟩
+    · rintro ⟨⟨i, hi, h1⟩, j, hj, h2⟩; exact ⟨i, hi, j, hj, Prod.ext h1 h2⟩
+  have key : ∀ {c u : ZMod L} {n t : ℕ}, t ≤ r → (cyc (c - u) ≤ t ∨ cyc (c + (n : ZMod L) - u) ≤ t) →
+      ∃ v ∈ ({c, c + (n : ZMod L)} : Finset (ZMod L)), cyc (v - u) ≤ r := fun ht h => by
+    rcases h with h | h
+    · exact ⟨_, mem_insert_self _ _, h.trans ht⟩
+    · exact ⟨_, mem_insert_of_mem (mem_singleton_self _), h.trans ht⟩
+  obtain ⟨y, hy, hd⟩ := mem_wall.mp hx
+  have d₁ := (Site.cyc_fst_le x y).trans hd
+  have d₂ := (Site.cyc_snd_le x y).trans hd
+  by_cases h : x ∈ box a b n₁ n₂
+  · obtain ⟨h₁, h₂⟩ := (hbox x).mp h
+    have h3 := hy.mp h
+    rw [hbox, not_and_or] at h3
+    rcases h3 with h3 | h3
+    · exact Or.inl (key d₁ (near_end h₁ h3).1)
+    · exact Or.inr (key d₂ (near_end h₂ h3).1)
+  · have h4 : y ∈ box a b n₁ n₂ := not_not.mp fun h' => h (hy.mpr h')
+    obtain ⟨h₁, h₂⟩ := (hbox y).mp h4
+    have h3 := h
+    rw [hbox, not_and_or] at h3
+    have d₁' : cyc (y.1 - x.1) ≤ r := by rw [← CircAux.cyc_neg, neg_sub]; exact d₁
+    have d₂' : cyc (y.2 - x.2) ≤ r := by rw [← CircAux.cyc_neg, neg_sub]; exact d₂
+    rcases h3 with h3 | h3
+    · exact Or.inl (key d₁' (near_end h₁ h3).2)
+    · exact Or.inr (key d₂' (near_end h₂ h3).2)
+
+omit [NeZero L] in
+/-- The diameter of a box. -/
+theorem diamLE_box (a b : ZMod L) (n₁ n₂ : ℕ) : DiamLE (box a b n₁ n₂) (n₁ + n₂) := by
+  intro x hx y hy
+  obtain ⟨i, hi, j, hj, rfl⟩ := mem_box.mp hx
+  obtain ⟨i', hi', j', hj', rfl⟩ := mem_box.mp hy
+  have key : ∀ (c : ZMod L) (k k' n : ℕ), k < n → k' < n →
+      cyc (c + (k : ZMod L) - (c + (k' : ZMod L))) ≤ n := fun c k k' n h h' => by
+    have e : c + (k : ZMod L) - (c + (k' : ZMod L)) = (((k : ℤ) - k' : ℤ) : ZMod L) := by push_cast; ring
+    rw [e]
+    exact (cyc_intCast_le _).trans (by omega)
+  exact Nat.add_le_add (key a i i' n₁ hi hi') (key b j j' n₂ hj hj')
+
+end Lines
+
+/-! ### The exact identity at a cut -/
+
+section Main
+variable {L q r₀ : ℕ} [NeZero L] {b : ℝ} (G : Scales L r₀) (H : Interaction L q r₀ b) {Ω : Finset (Site L)}
+
+/-- The sites of the crossing terms belong to the wall. -/
+theorem crossing_subset_wall : (crossingTerms r₀ Ω).biUnion id ⊆ wall Ω r₀ := fun x hx => by
+  obtain ⟨Z, hZ, hx⟩ := mem_biUnion.mp hx
+  obtain ⟨hd, h₁, h₂⟩ := mem_crossingTerms.mp hZ
+  obtain ⟨y, hy, hy'⟩ := not_subset.mp h₁
+  obtain ⟨z, hz, hz'⟩ := not_disjoint_iff.mp h₂
+  exact mem_wall_iff.mpr ⟨⟨z, hz', hd x hx z hz⟩, y, hy', hd x hx y hy⟩
+
+/-- A crossing term is not contained in a bottom cell. -/
+theorem lev_pos_of_crossing (hΩ : ∀ x y, G.idx 0 x = G.idx 0 y → (x ∈ Ω ↔ y ∈ Ω)) :
+    ∀ Z ∈ crossingTerms r₀ Ω, 0 < G.lev Z := fun Z hZ => by
+  obtain ⟨-, h₁, h₂⟩ := mem_crossingTerms.mp hZ
+  obtain ⟨y, hy, hy'⟩ := not_subset.mp h₁
+  obtain ⟨z, hz, hz'⟩ := not_disjoint_iff.mp h₂
+  by_contra h
+  have h0 : G.lev Z ≤ 0 := by omega
+  exact hy' ((hΩ z y ((G.idx_eq_anchor h0 hz).trans (G.idx_eq_anchor h0 hy).symm)).mp hz')
+
+/-- **The exact identity at a cut.** The unitary `U` acts near the boundary, and `E = T(H) U† T(H')⁻¹`. -/
+theorem exists_cut_identity (h₁ : rootAmp G H = corrProd G H G.p * G.tiltAmp H)
+    (h₂ : rootAmp G (cutInt H Ω) = corrProd G (cutInt H Ω) G.p * G.tiltAmp (cutInt H Ω))
+    (hΩ : ∀ x y, G.idx 0 x = G.idx 0 y → (x ∈ Ω ↔ y ∈ Ω)) : ∃ U : Op (Site L) q,
+      U ∈ unitary (Op (Site L) q) ∧
+      SupportedOn (nbhd ((crossingTerms r₀ Ω).biUnion id) (769 * G.M ^ 2 * G.s)) U ∧
+      rootAmp G H = corrProd G H G.p * Uᴴ * corrInv G (cutInt H Ω) G.p * rootAmp G (cutInt H Ω) *
+        (G.cutGate H (crossingTerms r₀ Ω)).op ∧
+      corrProd G (cutInt H Ω) G.p * U * corrInv G H G.p *
+        (corrProd G H G.p * Uᴴ * corrInv G (cutInt H Ω) G.p) = 1 := by
+  obtain ⟨e, hU, sU, -, -⟩ := G.tiltAmp_cut H (lev_pos_of_crossing G hΩ)
+  rw [← G.cutGate_op] at e
+  set U := (G.stepRule rapid_A).ratio ((G.ops H).cut (crossingTerms r₀ Ω)) (G.ops H) with hUdef
+  change U * G.tiltAmp H = G.tiltAmp (cutInt H Ω) * (G.cutGate H (crossingTerms r₀ Ω)).op at e
+  have hU1 : Uᴴ * U = 1 := hU.1
+  have hU2 : U * Uᴴ = 1 := hU.2
+  have c₁ := corrInv_mul G H G.p
+  have c₂ := corrInv_mul G (cutInt H Ω) G.p
+  have c₃ := mul_eq_one_comm.mp c₂
+  refine ⟨U, hU, sU, ?_, ?_⟩
+  · have e' : G.tiltAmp H = Uᴴ * (G.tiltAmp (cutInt H Ω) * (G.cutGate H (crossingTerms r₀ Ω)).op) := by
+      rw [← e, ← Matrix.mul_assoc, hU1, Matrix.one_mul]
+    rw [h₂]
+    calc rootAmp G H = corrProd G H G.p * (Uᴴ * (G.tiltAmp (cutInt H Ω) *
+          (G.cutGate H (crossingTerms r₀ Ω)).op)) := by rw [h₁, ← e']
+      _ = corrProd G H G.p * Uᴴ * (corrInv G (cutInt H Ω) G.p * corrProd G (cutInt H Ω) G.p) *
+          G.tiltAmp (cutInt H Ω) * (G.cutGate H (crossingTerms r₀ Ω)).op := by
+          rw [c₂, Matrix.mul_one]; simp only [Matrix.mul_assoc]
+      _ = _ := by simp only [Matrix.mul_assoc]
+  · calc _ = corrProd G (cutInt H Ω) G.p * (U * (corrInv G H G.p * corrProd G H G.p) * Uᴴ) *
+          corrInv G (cutInt H Ω) G.p := by simp only [Matrix.mul_assoc]
+      _ = 1 := by rw [c₁, Matrix.mul_one, hU2, Matrix.mul_one, c₃]
+
+end Main
+
+end AmplitudeCuts
+
+/-! ### Cutting the amplitude at the boundary of a region -/
+
+/-- **Cutting the thermal amplitude**, Eq. (44) of the paper. Let `Ω` be a union of bottom cells, and let its
+wall lie within `O(s)` of at most `n` vertical and horizontal lines. If the wall has diameter `d`, then
+`A(H) = E (A₁ A₂) G_∂` with `A₁` on `Ω`, `A₂` on the complement and `G_∂` within `O(s)` of the boundary, and
+the logarithmic costs of `E` and of `G_∂` are `O((1 + b) (d + s))`. -/
+theorem exists_amplitudeCut (r₀ M n a : ℕ) : ∃ (C₀ κ : ℝ), 1 ≤ C₀ ∧ 0 ≤ κ ∧
+    ∀ {L q : ℕ} [NeZero L] {b : ℝ} (H : Interaction L q r₀ b) (G : Scales L r₀), G.M = M →
+      C₀ * (1 + b) ≤ Real.log G.s → ∀ {Ω : Finset (Site L)} {V W : Finset (ZMod L)} {d : ℕ}, #V + #W ≤ n →
+        (∀ x y, G.idx 0 x = G.idx 0 y → (x ∈ Ω ↔ y ∈ Ω)) →
+        (∀ x ∈ wall Ω r₀, (∃ v ∈ V, cyc (v - x.1) ≤ a * G.s) ∨ ∃ v ∈ W, cyc (v - x.2) ≤ a * G.s) →
+        DiamLE (wall Ω r₀) d →
+          Nonempty (AmplitudeCut (rootAmp G H) Ω (wall Ω (770 * M ^ 2 * G.s)) (κ * (1 + b) * (d + G.s))) := by
+  obtain ⟨C₁, hC₁, h₁⟩ := root_mul_frame r₀ M
+  obtain ⟨C₂, C, hC₂, hC, h₂⟩ := AmplitudeCuts.exists_corrections_le r₀ M
+  obtain ⟨C₃, κ₃, hC₃, hκ₃, h₃⟩ := exists_tameList_cut r₀ M (n * (3 * (2 * (769 * M ^ 2 + a) + 3)))
+  set K : ℝ := 3 * n * (2 * a + 3) with hK
+  have hK0 : 0 ≤ K := by positivity
+  refine ⟨max C₁ (max C₂ C₃), C * K + κ₃ * (1 + 1538 * (M : ℝ) ^ 2), hC₁.trans (le_max_left _ _),
+    by positivity, ?_⟩
+  intro L q _ b H G hM hs Ω V W d hn hΩ hline hd
+  have hb := WeightedEvolution.strength_nonneg H
+  have hs' : ∀ {C'}, C' ≤ max C₁ (max C₂ C₃) → C' * (1 + b) ≤ Real.log G.s := fun h =>
+    (mul_le_mul_of_nonneg_right h (by linarith)).trans hs
+  have hs₁ := hs' (le_max_left C₁ (max C₂ C₃))
+  have hs₂ := hs' ((le_max_left C₂ C₃).trans (le_max_right C₁ _))
+  have hs₃ := hs' ((le_max_right C₂ C₃).trans (le_max_right C₁ _))
+  have hs1 : (1 : ℝ) ≤ G.s := by exact_mod_cast G.s_pos
+  set Cr := AmplitudeCuts.crossingTerms r₀ Ω with hCr
+  set H' := AmplitudeCuts.cutInt H Ω with hH'
+  set S := Cr.biUnion id with hS
+  have hSw : S ⊆ wall Ω r₀ := AmplitudeCuts.crossing_subset_wall
+  have hSd : DiamLE S d := hd.subset hSw
+  have hSl : ∀ x ∈ S, (∃ v ∈ V, cyc (v - x.1) ≤ a * G.s) ∨ ∃ v ∈ W, cyc (v - x.2) ≤ a * G.s :=
+    fun x hx => hline x (hSw hx)
+  have hlev : ∀ Z ∈ Cr, 0 < G.lev Z := AmplitudeCuts.lev_pos_of_crossing G hΩ
+  -- the exact identity
+  obtain ⟨U, hU, sU, e₁, e₂⟩ := AmplitudeCuts.exists_cut_identity G H (h₁ H G hM hs₁) (h₁ H' G hM hs₁) hΩ
+  obtain ⟨A₁, A₂, e₃, s₁, s₂⟩ := AmplitudeCuts.rootAmp_split G (AmplitudeCuts.cutInt_sep H (Ω := Ω))
+  -- the number of the sites near the cut
+  have hcount : ∀ ρ : ℕ, G.s ≤ ρ → (#(nbhd S ρ) : ℝ) ≤ K * ((ρ : ℝ) ^ 2 * (d + 1)) := fun ρ hρ => by
+    have hρ1 : 1 ≤ ρ := G.s_pos.trans_le hρ
+    have h4 := AmplitudeCuts.card_nbhd_lines_le hSl hSd ρ
+    have h5 : 2 * (a * G.s + ρ) + 1 ≤ (2 * a + 3) * ρ := by
+      have := Nat.mul_le_mul_left a hρ
+      nlinarith
+    have h6 : 2 * (d + ρ) + 1 ≤ 3 * ρ * (d + 1) := by nlinarith
+    have h7 : #(nbhd S ρ) ≤ n * ((2 * a + 3) * ρ * (3 * ρ * (d + 1))) :=
+      h4.trans (Nat.mul_le_mul hn (Nat.mul_le_mul h5 h6))
+    calc (#(nbhd S ρ) : ℝ) ≤ ((n * ((2 * a + 3) * ρ * (3 * ρ * (d + 1))) : ℕ) : ℝ) := Nat.cast_le.mpr h7
+      _ = _ := by rw [hK]; push_cast; ring
+  have hne : ∀ Y, H.term Y ≠ H'.term Y → Y.Nonempty ∧ Y ⊆ S := fun Y hY => by
+    have h4 := AmplitudeCuts.cutInt_ne hY
+    exact ⟨AmplitudeCuts.nonempty_of_mem_crossing h4, fun y hy => mem_biUnion.mpr ⟨Y, h4, hy⟩⟩
+  have hD : (0 : ℝ) ≤ d + 1 := by positivity
+  -- the bounds
+  have b₁ := h₂ H H' G hM hs₂ hne hK0 hD hcount sU.conjTranspose
+    (LinkedOperations.norm_adj_unitary_le hU)
+  have b₂ := h₂ H' H G hM hs₂ (fun Y hY => hne Y hY.symm) hK0 hD hcount sU
+    (OrientedBase.norm_unitary_le hU)
+  have hfew : G.FewCells (nbhd S (769 * M ^ 2 * G.s)) (n * (3 * (2 * (769 * M ^ 2 + a) + 3))) := by
+    refine (G.fewCells_lines V W (769 * M ^ 2 + a)).mono (fun x hx => (mem_filter_univ x).mpr ?_)
+      (Nat.mul_le_mul_right _ hn)
+    obtain ⟨z, hz, h4⟩ := mem_nbhd.mp hx
+    have a₁ := Site.cyc_fst_le z x
+    have a₂ := Site.cyc_snd_le z x
+    have e : (769 * M ^ 2 + a) * G.s = 769 * M ^ 2 * G.s + a * G.s := by ring
+    rw [e]
+    refine (hSl z hz).imp (fun ⟨v, hv, h5⟩ => ⟨v, hv, ?_⟩) fun ⟨v, hv, h5⟩ => ⟨v, hv, ?_⟩
+    · have : cyc (v - x.1) ≤ cyc (v - z.1) + cyc (z.1 - x.1) := cyc_sub_le _ _ _
+      omega
+    · have : cyc (v - x.2) ≤ cyc (v - z.2) + cyc (z.2 - x.2) := cyc_sub_le _ _ _
+      omega
+  have b₃ := (h₃ H G hM hs₃ hlev hfew).2.2 _ (hSd.nbhd (769 * M ^ 2 * G.s))
+  have hsupp : (G.cutGate H Cr).supp ⊆ wall Ω (770 * M ^ 2 * G.s) := by
+    refine (G.cutGate_supp_subset H hlev).trans fun x hx => ?_
+    obtain ⟨z, hz, h4⟩ := mem_nbhd.mp hx
+    rw [Site.dist_comm] at h4
+    refine wall_mono ?_ (mem_wall_of_dist (hSw hz) h4)
+    have h5 : r₀ ≤ M ^ 2 * G.s := by
+      have h6 := G.hs
+      have h7 : G.s ≤ M ^ 2 * G.s := Nat.le_mul_of_pos_left _ (by rw [← hM]; exact Nat.pow_pos G.M_pos)
+      omega
+    rw [hM]
+    calc 769 * M ^ 2 * G.s + r₀ ≤ 769 * M ^ 2 * G.s + M ^ 2 * G.s := Nat.add_le_add_left h5 _
+      _ = _ := by ring
+  -- the numbers
+  have hds : (0 : ℝ) ≤ d + G.s := by positivity
+  have hCK : 0 ≤ C * K := mul_nonneg hC hK0
+  have hκM : 0 ≤ κ₃ * (1 + 1538 * (M : ℝ) ^ 2) := by positivity
+  have t₁ : C * (K * ((d : ℝ) + 1)) ≤ (C * K + κ₃ * (1 + 1538 * (M : ℝ) ^ 2)) * (1 + b) * (d + G.s) := by
+    calc C * (K * ((d : ℝ) + 1)) = C * K * 1 * (d + 1) := by ring
+      _ ≤ (C * K + κ₃ * (1 + 1538 * (M : ℝ) ^ 2)) * (1 + b) * (d + G.s) := by gcongr <;> linarith
+  have t₂ : κ₃ * (1 + b) * ((d + 2 * (769 * M ^ 2 * G.s) : ℕ) + G.s) ≤
+      (C * K + κ₃ * (1 + 1538 * (M : ℝ) ^ 2)) * (1 + b) * (d + G.s) := by
+    have h4 : (((d + 2 * (769 * M ^ 2 * G.s) : ℕ) : ℝ) + G.s) ≤ (1 + 1538 * (M : ℝ) ^ 2) * (d + G.s) := by
+      push_cast
+      have : 0 ≤ (M : ℝ) ^ 2 * d := by positivity
+      nlinarith
+    calc κ₃ * (1 + b) * ((d + 2 * (769 * M ^ 2 * G.s) : ℕ) + G.s)
+        ≤ κ₃ * (1 + b) * ((1 + 1538 * (M : ℝ) ^ 2) * (d + G.s)) :=
+          mul_le_mul_of_nonneg_left h4 (mul_nonneg hκ₃ (by linarith))
+      _ = κ₃ * (1 + 1538 * (M : ℝ) ^ 2) * (1 + b) * (d + G.s) := by ring
+      _ ≤ _ := by gcongr; linarith
+  exact ⟨{
+    E := AmplitudeCuts.corrProd G H G.p * Uᴴ * AmplitudeCuts.corrInv G H' G.p
+    Ei := AmplitudeCuts.corrProd G H' G.p * U * AmplitudeCuts.corrInv G H G.p
+    Gd := (G.cutGate H Cr).op
+    Gi := (G.cutGate H Cr).inv
+    A₁ := A₁
+    A₂ := A₂
+    eq := by rw [← e₃]; exact e₁
+    inv_E := e₂
+    inv_G := (G.cutGate H Cr).op_inv
+    supp₁ := s₁
+    supp₂ := s₂
+    supp_Gd := (G.cutGate H Cr).supp_op.mono hsupp
+    supp_Gi := (G.cutGate H Cr).supp_inv.mono hsupp
+    norm_E := b₁.trans (Real.exp_le_exp.mpr t₁)
+    norm_Ei := b₂.trans (Real.exp_le_exp.mpr t₁)
+    norm_Gd := b₃.1.trans (Real.exp_le_exp.mpr t₂)
+    norm_Gi := b₃.2.trans (Real.exp_le_exp.mpr t₂) }⟩
+
+/-- **Cuts near the boundary of a box.** Every box is contained in a slightly larger region, the union of the
+bottom cells that meet the box, at whose boundary the amplitude can be cut. The cost is proportional to the
+sides of the box. -/
+theorem exists_amplitudeCut_box (r₀ M : ℕ) : ∃ (C₀ κ : ℝ), 1 ≤ C₀ ∧ 0 ≤ κ ∧
+    ∀ {L q : ℕ} [NeZero L] {b : ℝ} (H : Interaction L q r₀ b) (G : Scales L r₀), G.M = M →
+      C₀ * (1 + b) ≤ Real.log G.s → ∀ (x y : ZMod L) (n₁ n₂ : ℕ), 1 ≤ n₁ → n₁ ≤ L → 1 ≤ n₂ → n₂ ≤ L →
+        ∃ Ω : Finset (Site L), box x y n₁ n₂ ⊆ Ω ∧
+          (∀ u ∈ Ω, ∃ v ∈ box x y n₁ n₂, Site.dist u v ≤ 4 * M * G.s) ∧
+          Nonempty (AmplitudeCut (rootAmp G H) Ω (wall Ω (770 * M ^ 2 * G.s))
+            (κ * (1 + b) * (n₁ + n₂ + G.s))) := by
+  obtain ⟨C₀, κ, hC₀, hκ, h⟩ := exists_amplitudeCut r₀ M 4 (3 * M)
+  refine ⟨C₀, κ * (1 + 6 * M), hC₀, by positivity, ?_⟩
+  intro L q _ b H G hM hs x y n₁ n₂ _ _ _ _
+  have hb := WeightedEvolution.strength_nonneg H
+  set B := box x y n₁ n₂ with hB
+  set Ω : Finset (Site L) := {u | ∃ v ∈ B, G.idx 0 u = G.idx 0 v} with hΩ
+  have hmem : ∀ u, u ∈ Ω ↔ ∃ v ∈ B, G.idx 0 u = G.idx 0 v := fun u => mem_filter_univ u
+  have hside : 2 * G.side 0 + r₀ ≤ 3 * M * G.s := by
+    have h1 := G.side_zero_succ_le
+    have h2 := G.hs
+    have h3 : G.s ≤ M * G.s := Nat.le_mul_of_pos_left _ (by rw [← hM]; exact G.M_pos)
+    rw [hM] at h1
+    have e : 3 * M * G.s = 3 * (M * G.s) := by ring
+    omega
+  have hsub : B ⊆ Ω := fun u hu => (hmem u).mpr ⟨u, hu, rfl⟩
+  have hnear : ∀ u ∈ Ω, ∃ v ∈ B, Site.dist u v ≤ 2 * G.side 0 := fun u hu => by
+    obtain ⟨v, hv, e⟩ := (hmem u).mp hu
+    exact ⟨v, hv, G.dist_le_of_idx_eq e⟩
+  have hwall : wall Ω r₀ ⊆ wall B (3 * M * G.s) :=
+    (wall_subset_of_near hsub hnear).trans (wall_mono (by omega))
+  refine ⟨Ω, hsub, fun u hu => ?_, ?_⟩
+  · obtain ⟨v, hv, h1⟩ := hnear u hu
+    refine ⟨v, hv, h1.trans ?_⟩
+    have e : 4 * M * G.s = 3 * M * G.s + M * G.s := by ring
+    omega
+  · have hd : DiamLE (wall Ω r₀) (n₁ + n₂ + 2 * (3 * M * G.s)) := fun u hu v hv => by
+      obtain ⟨⟨u', hu', h1⟩, -⟩ := mem_wall_iff.mp (hwall hu)
+      obtain ⟨⟨v', hv', h2⟩, -⟩ := mem_wall_iff.mp (hwall hv)
+      have h3 := AmplitudeCuts.diamLE_box x y n₁ n₂ u' hu' v' hv'
+      have h4 := Site.dist_triangle u u' v
+      have h5 := Site.dist_triangle u' v' v
+      rw [Site.dist_comm v v'] at h2
+      omega
+    obtain ⟨cut⟩ := h H G hM hs (V := {x, x + (n₁ : ZMod L)}) (W := {y, y + (n₂ : ZMod L)}) (by
+        have h1 := card_le_two (a := x) (b := x + (n₁ : ZMod L))
+        have h2 := card_le_two (a := y) (b := y + (n₂ : ZMod L))
+        omega)
+      (fun u v e => by
+        rw [hmem, hmem]
+        exact ⟨fun ⟨w, hw, h1⟩ => ⟨w, hw, e ▸ h1⟩, fun ⟨w, hw, h1⟩ => ⟨w, hw, e.trans h1⟩⟩)
+      (fun u hu => AmplitudeCuts.wall_box_lines (hwall hu)) hd
+    refine ⟨cut.mono Subset.rfl ?_⟩
+    push_cast
+    have h1 : (n₁ : ℝ) + n₂ + 2 * (3 * M * G.s) + G.s ≤ (1 + 6 * M) * (n₁ + n₂ + G.s) := by
+      have : 0 ≤ (M : ℝ) * (n₁ + n₂) := by positivity
+      nlinarith
+    calc κ * (1 + b) * ((n₁ : ℝ) + n₂ + 2 * (3 * M * G.s) + G.s)
+        ≤ κ * (1 + b) * ((1 + 6 * M) * (n₁ + n₂ + G.s)) :=
+          mul_le_mul_of_nonneg_left h1 (mul_nonneg hκ (by linarith))
+      _ = _ := by ring
 
 /-! ### The input of the measurement at a cut -/
 

@@ -1,4 +1,6 @@
-import LocalExpectations.PropositionTwoProof
+import LocalExpectations.TorusPrograms
+import LocalExpectations.PowerBounds
+import LocalExpectations.TheoremOneProof
 
 /-!
 # The running times of the programs, for a family of rules
@@ -7,9 +9,11 @@ import LocalExpectations.PropositionTwoProof
 problems. The index `t` stands for everything that varies: the torus, the temperature, the precision of the
 input, and the accuracy. The size of a problem is any number `Q t ≥ 2^p L²`. If the numbers of the rules are
 at most `C Q^ξ` with one constant `C`, then the running times of the programs are at most `K Q^{(2k + 4) ξ}`
-with one constant `K`. The calculation is that of `propositionTwo_of_rules`, which is the case of a fixed
-temperature. ProgramsExplicit.lean uses the general case, where `Q` also contains a power of the constants
-that depend on the temperature.
+with one constant `K`. The largest running time is that of the preprocessing, because the tables for the
+queries have a row for every set of offsets of up to `k` sites.
+
+PropositionTwoProof.lean uses this at a fixed temperature, where `Q` is the size of Proposition 2. In
+ProgramsExplicit.lean `Q` also contains a power of the constants that depend on the temperature.
 -/
 
 noncomputable section
@@ -17,6 +21,23 @@ open Matrix Finset GibbsDepth
 open scoped Matrix.Norms.L2Operator
 
 namespace LocalExpectations
+
+namespace PowBound
+variable {T : Type*} {Q : T → ℝ} {ξ : ℝ} {j : ℕ}
+
+/-- A sum of natural numbers, for casts. -/
+theorem nat_le {f g : T → ℕ} (hg : PowBound Q ξ j fun t => (g t : ℝ)) (h : ∀ t, f t ≤ g t) :
+    PowBound Q ξ j fun t => (f t : ℝ) := hg.of_le (fun t => Nat.cast_nonneg _) fun t => by exact_mod_cast h t
+
+end PowBound
+
+theorem two_pow_size_le (n : ℕ) : 2 ^ n.size ≤ 2 * (n + 1) := by
+  rcases Nat.eq_zero_or_pos n with rfl | h
+  · simp
+  · have h1 : 0 < n.size := Nat.size_pos.mpr h
+    have h2 : 2 ^ (n.size - 1) ≤ n := Nat.lt_size.mp (Nat.sub_lt h1 one_pos)
+    have h3 : 2 ^ n.size = 2 * 2 ^ (n.size - 1) := by rw [← pow_succ', Nat.sub_add_cancel h1]
+    omega
 
 /-- **Programs for a family of rules**, with one constant for all running times. The accuracy of the rules is
 better than that of the programs by the factor `256 · 8^k`. -/

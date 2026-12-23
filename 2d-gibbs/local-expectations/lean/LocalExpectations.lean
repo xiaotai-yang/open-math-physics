@@ -131,3 +131,7 @@ import LocalExpectations.MeasurementSetupSized
 import LocalExpectations.AmplitudeCut
 import LocalExpectations.CutLemmas
 import LocalExpectations.CutVariance
+import LocalExpectations.CutWeights
+import LocalExpectations.SmallRulesSized
+import LocalExpectations.BoxRecursion
+import LocalExpectations.MeasurementInfluence

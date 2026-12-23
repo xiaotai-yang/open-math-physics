@@ -6,7 +6,7 @@ import Mathlib.Analysis.Complex.ExponentialBounds
 # The numbers of the main loop
 
 This file contains only estimates for real numbers. Let `n = L²`, let `Q = 2 n (1 + T) / ε` be the size of
-the problem, and let `S = n³ (1 + T) / ε²`. `Numbers.exists_numbers` chooses
+the problem, and let `S = n³ (1 + T) / ε²`. `Numbers.exists_numbers_explicit` chooses
 
 * the precision `p` of the input, with `2^p ≤ C Q²`,
 * the number `2^h` of steps of the chain, a power of two with `2^h ≤ C S log Q`,
@@ -256,13 +256,33 @@ theorem call_le {n Q ξ C₄ C₅ : ℝ} {p h : ℕ} (hξ : 0 < ξ) (hn : 0 ≤ 
   push_cast
   ring
 
+/-- The constant for the number of digits of the input. It does not depend on the temperature. -/
+def digitsConst (k : ℕ) (C₂ : ℝ) : ℝ := 2 * (Real.log (2 ^ (k + 1) * max C₂ 64) + (2 : ℕ))
+
+/-- The constant for the number of steps of the chain. -/
+def stepsConst (C₁ Λ : ℝ) : ℝ := 20000 * (2 * Λ ^ 2 + C₁ ^ 2)
+
+/-- The constant for the cost of a call: `C₁` times the size of the call to the power `ξ / 14`. -/
+def callConst (k : ℕ) (ξ C₂ C₁ Λ : ℝ) : ℝ :=
+  C₁ * (128 * (2 ^ (k + 1) * max C₂ 64) * stepsConst C₁ Λ) ^ (ξ / 14)
+
+/-- The constant for the number of digits of the sum. -/
+def sumConst (k : ℕ) (ξ C₂ C₁ Λ : ℝ) : ℝ :=
+  callConst k ξ C₂ C₁ Λ + 2 * (Real.log (stepsConst C₁ Λ) + (4 : ℕ)) * (2 / ξ) + 2
+
+/-- The constant for the number of bit operations. -/
+def costConst (k : ℕ) (ξ C₂ cE cb C₁ Λ : ℝ) : ℝ :=
+  cE * (digitsConst k C₂ * (2 / ξ) + cb) + callConst k ξ C₂ C₁ Λ + sumConst k ξ C₂ C₁ Λ +
+    2 * (stepsConst C₁ Λ * (2 / ξ)) * (5 * sumConst k ξ C₂ C₁ Λ + 2 * callConst k ξ C₂ C₁ Λ + 2)
+
 /-- **The numbers of the main loop.** Here `n = L²`, `p` is the precision of the input, and `2^h` is the
 number of steps. The accuracy of the calls is `1 / (64 · 2^h)`. The last part bounds the number of bit
-operations. -/
-theorem exists_numbers (k : ℕ) {C₁ C₂ Λ ξ cE cb : ℝ} (hξ : 0 < ξ) (hC₁ : 1 ≤ C₁) (hΛ : 1 ≤ Λ) (hcE : 0 ≤ cE)
-    (hcb : 0 ≤ cb) : ∃ C : ℝ, ∀ n T ε : ℝ, 1 ≤ n → 0 ≤ T → 0 < ε → ε < 1 / 4 → ∃ p h : ℕ,
-      (p : ℝ) ≤ C * Real.log (2 * n * (1 + T) / ε) ∧ 2 ^ k * (C₂ * n ^ 2 * (1 + T) / ε) ≤ 2 ^ p ∧
-      2 ^ (k + 1) / 2 ^ p ≤ ε / 32 ∧
+operations. The constant for `p` is `digitsConst k C₂`, and the constant for the number of bit operations is
+`costConst k ξ C₂ cE cb C₁ Λ`. -/
+theorem exists_numbers_explicit (k : ℕ) {C₁ C₂ Λ ξ cE cb n T ε : ℝ} (hξ : 0 < ξ) (hC₁ : 1 ≤ C₁) (hΛ : 1 ≤ Λ)
+    (hcE : 0 ≤ cE) (hcb : 0 ≤ cb) (hn : 1 ≤ n) (hT : 0 ≤ T) (hε : 0 < ε) (hε4 : ε < 1 / 4) : ∃ p h : ℕ,
+      (p : ℝ) ≤ digitsConst k C₂ * Real.log (2 * n * (1 + T) / ε) ∧
+      2 ^ k * (C₂ * n ^ 2 * (1 + T) / ε) ≤ 2 ^ p ∧ 2 ^ (k + 1) / 2 ^ p ≤ ε / 32 ∧
       10000 * (Λ * n ^ 2 * (1 + T) * Real.log (2 * n) * (1 + Λ * n) + C₁ ^ 2) / ε ^ 2 ≤ 2 ^ h ∧
       1 / (64 * 2 ^ h) ≤ ε / 64 ∧
       ∀ conv prep query step len K : ℝ, 0 ≤ query → 0 ≤ step → conv ≤ cE * n * (p + cb) →
@@ -272,7 +292,7 @@ theorem exists_numbers (k : ℕ) {C₁ C₂ Λ ξ cE cb : ℝ} (hξ : 0 < ξ) (h
         len ≤ C₁ * (2 ^ (p + 1) * (2 * n) / (1 / (64 * 2 ^ h))) ^ (ξ / 14) →
         0 ≤ K → K ≤ len + h + 2 →
         conv + (prep + (K + (2 ^ h + 1) * (query + (5 * K + 2) + step))) ≤
-          C * (n ^ 3 * (1 + T) / ε ^ 2) * (2 * n * (1 + T) / ε) ^ ξ := by
+          costConst k ξ C₂ cE cb C₁ Λ * (n ^ 3 * (1 + T) / ε ^ 2) * (2 * n * (1 + T) / ε) ^ ξ := by
   have hC₃ : 64 ≤ max C₂ 64 := le_max_right _ _
   have h2k : (1 : ℝ) ≤ 2 ^ (k + 1) := one_le_pow₀ one_le_two
   obtain ⟨C₄, hC₄⟩ : ∃ C₄ : ℝ, C₄ = 2 ^ (k + 1) * max C₂ 64 := ⟨_, rfl⟩
@@ -288,10 +308,10 @@ theorem exists_numbers (k : ℕ) {C₁ C₂ Λ ξ cE cb : ℝ} (hξ : 0 < ξ) (h
   have hC₈0 : 0 ≤ 2 / ξ := by positivity
   have hC₁0 : 0 ≤ C₁ := by linarith
   have hC₅0 : 0 ≤ C₅ := by linarith
-  obtain ⟨c, hc⟩ : ∃ c : ℝ, c = cE * (C₉ * (2 / ξ) + cb) + C₁ * C₇ + (C₁ * C₇ + C₁₀ * (2 / ξ) + 2) +
-      2 * (C₅ * (2 / ξ)) * (5 * (C₁ * C₇ + C₁₀ * (2 / ξ) + 2) + 2 * (C₁ * C₇) + 2) := ⟨_, rfl⟩
-  have hc0 : 0 ≤ c := by rw [hc]; positivity
-  refine ⟨C₉ + c, fun n T ε hn hT hε hε4 => ?_⟩
+  have hdigits : digitsConst k C₂ = C₉ := by rw [digitsConst, hC₉, hC₄]
+  have hc : costConst k ξ C₂ cE cb C₁ Λ = cE * (C₉ * (2 / ξ) + cb) + C₁ * C₇ + (C₁ * C₇ + C₁₀ * (2 / ξ) + 2) +
+      2 * (C₅ * (2 / ξ)) * (5 * (C₁ * C₇ + C₁₀ * (2 / ξ) + 2) + 2 * (C₁ * C₇) + 2) := by
+    rw [costConst, sumConst, callConst, stepsConst, hdigits, hC₁₀, hC₇, hC₅, hC₄]
   obtain ⟨p, hp1, hp2, hp3⟩ := exists_precision (C := max C₂ 64) (n := n) (T := T) (ε := ε) k hC₃ hn hT hε hε4
   obtain ⟨h, hh1, hh2, hh3⟩ := exists_steps (C := C₁) (Λ := Λ) (n := n) (T := T) (ε := ε) hC₁ hΛ hn hT hε hε4
   have hQ8 := size_ge hn hT hε hε4
@@ -318,22 +338,42 @@ theorem exists_numbers (k : ℕ) {C₁ C₂ Λ ξ cE cb : ℝ} (hξ : 0 < ξ) (h
   have hlY : Real.log (size n T ε) ≤ 2 / ξ * size n T ε ^ (ξ / 2) := by
     calc Real.log (size n T ε) ≤ size n T ε ^ (ξ / 2) / (ξ / 2) := Real.log_le_rpow_div hQ0.le (by positivity)
       _ = 2 / ξ * size n T ε ^ (ξ / 2) := by field_simp
-  refine ⟨p, h, ?_, ?_, hp3, hh1, hh3, ?_⟩
-  · exact hplQ.trans (mul_le_mul_of_nonneg_right (by linarith) (by linarith))
+  refine ⟨p, h, by rw [hdigits]; exact hplQ, ?_, hp3, hh1, hh3, ?_⟩
   · refine le_trans ?_ hp1
     have h1T : 0 ≤ 1 + T := by linarith
     gcongr
     exact le_max_left _ _
   · intro conv prep query step len K hq0 hs0 hconv hprep hquery hstep hlen hK0 hK
     have h1 := cost_le (by linarith) hS hS1 hY1 hC₁0 hC₅0 hC₇0 hC₈0 hC₉0 hC₁₀0 hcE hcb hlY hX hplQ hhlQ hh2
-        hq0 hs0
-      hconv hprep hquery hstep hlen hK0 hK
+      hq0 hs0 hconv hprep hquery hstep hlen hK0 hK
     rw [← hc, hYY, ← mul_assoc] at h1
-    refine h1.trans ?_
-    have h2 : 0 ≤ size n T ε ^ ξ := by positivity
-    change c * steps n T ε * size n T ε ^ ξ ≤ (C₉ + c) * steps n T ε * size n T ε ^ ξ
-    gcongr
-    linarith
+    exact h1
+
+/-- The same with one constant that is not specified. -/
+theorem exists_numbers (k : ℕ) {C₁ C₂ Λ ξ cE cb : ℝ} (hξ : 0 < ξ) (hC₁ : 1 ≤ C₁) (hΛ : 1 ≤ Λ) (hcE : 0 ≤ cE)
+    (hcb : 0 ≤ cb) : ∃ C : ℝ, ∀ n T ε : ℝ, 1 ≤ n → 0 ≤ T → 0 < ε → ε < 1 / 4 → ∃ p h : ℕ,
+      (p : ℝ) ≤ C * Real.log (2 * n * (1 + T) / ε) ∧ 2 ^ k * (C₂ * n ^ 2 * (1 + T) / ε) ≤ 2 ^ p ∧
+      2 ^ (k + 1) / 2 ^ p ≤ ε / 32 ∧
+      10000 * (Λ * n ^ 2 * (1 + T) * Real.log (2 * n) * (1 + Λ * n) + C₁ ^ 2) / ε ^ 2 ≤ 2 ^ h ∧
+      1 / (64 * 2 ^ h) ≤ ε / 64 ∧
+      ∀ conv prep query step len K : ℝ, 0 ≤ query → 0 ≤ step → conv ≤ cE * n * (p + cb) →
+        prep ≤ C₁ * n * (2 ^ (p + 1) * (2 * n) / (1 / (64 * 2 ^ h))) ^ (ξ / 14) →
+        query ≤ C₁ * (2 ^ (p + 1) * (2 * n) / (1 / (64 * 2 ^ h))) ^ (ξ / 14) →
+        step ≤ C₁ * (2 ^ (p + 1) * (2 * n) / (1 / (64 * 2 ^ h))) ^ (ξ / 14) →
+        len ≤ C₁ * (2 ^ (p + 1) * (2 * n) / (1 / (64 * 2 ^ h))) ^ (ξ / 14) →
+        0 ≤ K → K ≤ len + h + 2 →
+        conv + (prep + (K + (2 ^ h + 1) * (query + (5 * K + 2) + step))) ≤
+          C * (n ^ 3 * (1 + T) / ε ^ 2) * (2 * n * (1 + T) / ε) ^ ξ := by
+  refine ⟨max (digitsConst k C₂) (costConst k ξ C₂ cE cb C₁ Λ), fun n T ε hn hT hε hε4 => ?_⟩
+  obtain ⟨p, h, h1, h2, h3, h4, h5, h6⟩ :=
+    exists_numbers_explicit k (C₂ := C₂) hξ hC₁ hΛ hcE hcb hn hT hε hε4
+  have hl := log_size_ge hn hT hε hε4
+  rw [size] at hl
+  refine ⟨p, h, h1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (by linarith)), h2, h3, h4, h5,
+    fun conv prep query step len K a₁ a₂ a₃ a₄ a₅ a₆ a₇ a₈ a₉ =>
+      (h6 conv prep query step len K a₁ a₂ a₃ a₄ a₅ a₆ a₇ a₈ a₉).trans ?_⟩
+  gcongr
+  exact le_max_right _ _
 
 end Numbers
 end LocalExpectations
