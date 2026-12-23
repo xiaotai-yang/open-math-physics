@@ -100,3 +100,8 @@ import LocalExpectations.Rules
 import LocalExpectations.QueryProgram
 import LocalExpectations.PropositionTwoProof
 import LocalExpectations.BranchFamilies
+import LocalExpectations.AssemblyNumbers
+import LocalExpectations.LocalNumbers
+import LocalExpectations.ProgramNumbers
+import LocalExpectations.LocalRulesProof
+import LocalExpectations.SmallRules

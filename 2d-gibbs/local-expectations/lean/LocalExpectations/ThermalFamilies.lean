@@ -625,7 +625,8 @@ theorem layersAt_adjFams (Fs : List (List (GateFam 𝒳 pos q d A ε))) (x : �
 
 /-- If the sets of sites in one layer are disjoint, then every site lies in at most one of them. -/
 theorem overlap_le_one {l : List (GateFam 𝒳 pos q d A ε)}
-    (h : l.Pairwise fun g g' => Disjoint g.sites g'.sites) (y : Site L) : (l.filter fun g => y ∈ g.sites).length ≤ 1 := by
+    (h : l.Pairwise fun g g' => Disjoint g.sites g'.sites) (y : Site L) :
+    (l.filter fun g => y ∈ g.sites).length ≤ 1 := by
   induction l with
   | nil => exact Nat.zero_le _
   | cons g l ih =>
