@@ -2,11 +2,11 @@
 
 A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-dimensional Gibbs states* (research draft of 124 pages, 22 December 2026). All numbers of theorems, lemmas and equations refer to this draft. The manuscripts in the parent folder number their results differently.
 
-**Status: incomplete.** The geometric half of the paper is proved, with one difference in Theorem 2 about the mixed input spins, see below. For the circuits a weaker bound is proved: the depth is a power of `E = log(2L/ε)` instead of `E / log(2 + E)`. So **Theorem 1 is not verified yet**.
+**Status: incomplete.** The geometric half of the paper is proved as stated. For the circuits a weaker bound is proved: the depth is a power of `E = log(2L/ε)` instead of `E / log(2 + E)`. So **Theorem 1 is not verified yet**.
 
 Proved, without open hypotheses, for every Hamiltonian with range `r₀` and total strength at most `J` per site on the `L × L` torus, every `β ≥ 0` and every `0 < ε < 1/2`:
 
-- **Theorem 2 and Corollary 1**, with the exponent `3` of the paper. Corollary 1: the Gibbs state is within trace distance `ε` of a mixture of pure states, each prepared from a product state by three layers of arbitrary unitaries on disjoint blocks of diameter at most `C min {L, exp(C (1 + βJ)³) + E / log(2 + E)}`. See [`block_diameter_three`](GibbsDepth/TwoRingPressure.lean). In Theorem 2 the paper has exactly one maximally mixed input spin in each tile of side comparable to the mesh `m`; here every ball of radius `m^c₁` contains at least one.
+- **Theorem 2 and Corollary 1**, with the exponent `3` of the paper. Corollary 1: the Gibbs state is within trace distance `ε` of a mixture of pure states, each prepared from a product state by three layers of arbitrary unitaries on disjoint blocks of diameter at most `C min {L, exp(C (1 + βJ)³) + E / log(2 + E)}`. See [`block_diameter_three`](GibbsDepth/TwoRingPressure.lean). Theorem 2 is [`initialEnsembleTiles_three`](GibbsDepth/InitialEnsembleTiles.lean), with exactly one maximally mixed input spin in each tile of side comparable to the mesh.
 - **Nearest-neighbor circuits of polylogarithmic depth.** If `E ≤ L^c₀`, the Gibbs state is within trace distance `ε` of a mixture of states prepared by nearest-neighbor circuits on the spins of the torus alone, with depth at most `exp(exp(C (1 + βJ)³)) + C E^k`. For fixed `ε` the condition holds on all large tori, but not on small ones. See [`polylog_depth`](GibbsDepth/PolylogTheorem.lean).
 
 The constants `C`, `c₀ > 0` and `k` depend only on the dimension `q` of a spin and on the range `r₀`.
@@ -32,7 +32,7 @@ The table below lists every numbered result of the paper and says which ones hav
 | Paper | Lean | Status |
 | --- | --- | --- |
 | Theorem 1, depth of a Gibbs ensemble | `DepthTheorem`, `depth_of_regimes`, `polylog_depth` | Partial: stated, and reduced to Propositions 2 and 3 and the mesh bound (12). Proved with a power of E in place of E / log(2 + E), for E ≤ L^c₀ |
-| Theorem 2, initial ensemble | `InitialEnsemble`, `initialEnsemble_three`, `InitialEnsemble.exists_cubicMesh` | Proved, with two rings and log m = O((1 + βJ)³), except for the places of the mixed input spins: every ball of radius m^c₁ contains one, instead of exactly one in each tile of side comparable to m. `initialEnsemble_four` is a shorter route with one ring and the exponent 4 |
+| Theorem 2, initial ensemble | `InitialEnsembleTiles`, `initialEnsembleTiles_three`, `initialEnsemble_gibbs` | Proved as stated, for every tiling with sides between m and 2m, with c₁ = 1, for all tori of side at least m, and for every B. The later files use the form `InitialEnsemble`, proved in `initialEnsemble_three`. `initialEnsemble_four` is a shorter route with one ring and the exponent 4 |
 | Lemma 1, weights after corrections | `transformed_ensemble`, `normalize_replace` | Proved |
 | Proposition 1, ensemble at a larger length | `EnsembleAtLength`, `ensembleAtLength_of_steps`, `amplitudesAtLength_of_steps`, `weakFormChange` | Proved in its geometric form, from the initial ensemble at any mesh. The gates at the larger length are arbitrary unitaries on blocks, without circuits |
 | Lemma 2, grouping a unitary frame | `block_grouping`, `box_grouping`, `hasDepth_of_blockLayers` | Proved, with constant 24 |
@@ -71,7 +71,7 @@ The table below lists every numbered result of the paper and says which ones hav
 | Lemma 21, sweep step | `sweep_step`, `SweepGeometry.cmi_sweepState_le` | Proved, with the iteration (357) |
 | Proposition 13, opening the main ring | `exists_two_ring_comparison`, `exists_first_trial`, `exists_two_ring_trials`, `exists_main_comparison` | Proved, with log r = O((1 + βJ)² log s) and with the error 2 r^(-a) for every a. The first squares at the marks of the main ring and the trials are those of Sections 15.1 and 15.2. A version with one ring is in `exists_ring_comparison` |
 | Lemma 22, many strips | `many_strips_decay`, `many_strips_cmi_decay` | Proved, Eq. (376) with rate 1/2 and a constant that does not depend on the number of strips. The remark on vector errors at the ends is not included |
-| Theorem 3, initial ensemble at the cubic scale | `initialEnsemble_three`, `meshPasses_two` | Proved, for the lengths in `LengthConsts.twoLengths` instead of Eq. (361), and without pockets. The places of the mixed input spins are as in the row of Theorem 2 |
+| Theorem 3, initial ensemble at the cubic scale | `initialEnsemble_three`, `meshPasses_two` | Proved, for the lengths in `LengthConsts.twoLengths` instead of Eq. (361), and without pockets, with one maximally mixed spin in each tile. The form (391) with all inputs in the state 0 is not included |
 | Lemma 23, Gram estimate to an exact operation | `gram_match`, `exists_unitary_of_gram_eq` | Proved, with constant 6 |
 | Lemma 24, stability under local perturbations | `local_stability`, `noise_cancellation` | Proved, with Eqs. (416)–(417) |
 | Lemma 25, making room for quantum codes | `MakingRoom.noisy_resolution`, `making_room` | Proved, with the bounds of Section 17.4 for the weak product at the new length |
@@ -149,6 +149,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | The difference of two evolutions as a block at the scale of the Lieb–Robinson bound, with polynomial cost, Eqs. (94)–(98) | [LiebRobinsonWords.lean](GibbsDepth/LiebRobinsonWords.lean) |
 | Blocks for the restoration steps and for the differences between two lengths, with polynomial cost | [ThermalBlocks.lean](GibbsDepth/ThermalBlocks.lean) |
 | Absorption of rounding errors: weak local gates on a noisy product density give an exact mixture of pure product states, by Lemma 24 | [Absorption.lean](GibbsDepth/Absorption.lean) |
+| One update of a known circuit state by weak local operators on separated tiles, exactly, with work spins taken from the known product input | [KnownWord.lean](GibbsDepth/KnownWord.lean) |
 | The assembly of the circuits of polylogarithmic depth, with all numbers | [PolylogDepth.lean](GibbsDepth/PolylogDepth.lean), [PolylogTheorem.lean](GibbsDepth/PolylogTheorem.lean) |
 | Circuits in which all pairs of spins may interact: products, controlled circuits, synthesis, tests of words, and their embedding into the lattice | [FreeCircuits.lean](GibbsDepth/FreeCircuits.lean) |
 | Blocks, Section 4.2: products with reuse of the work, linear combinations, selection by a register, partial matrix elements and traces, convergent series, Hamiltonian simulation, and the same circuits with nearest-neighbor gates in a box | [Blocks.lean](GibbsDepth/Blocks.lean) |

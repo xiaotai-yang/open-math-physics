@@ -128,6 +128,7 @@ import GibbsDepth.SlowBlocks
 import GibbsDepth.ThermalBlocks
 import GibbsDepth.DataRepair
 import GibbsDepth.Absorption
+import GibbsDepth.KnownWord
 import GibbsDepth.Trials
 import GibbsDepth.RingGeometry
 import GibbsDepth.DiskGeometry
@@ -171,6 +172,7 @@ import GibbsDepth.FirstPass
 import GibbsDepth.SecondPass
 import GibbsDepth.MeshTheorem
 import GibbsDepth.TwoRingPressure
+import GibbsDepth.InitialEnsembleTiles
 import GibbsDepth.PolylogDepth
 import GibbsDepth.PolylogTheorem
 import GibbsDepth.MeshLocalityAux
