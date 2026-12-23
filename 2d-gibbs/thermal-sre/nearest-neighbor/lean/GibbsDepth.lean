@@ -222,3 +222,11 @@ import GibbsDepth.SparsePrograms
 import GibbsDepth.ParallelUpdateAux
 import GibbsDepth.ParallelUpdate
 import GibbsDepth.WeakGroups
+import GibbsDepth.ExactCodes
+import GibbsDepth.CodeCircuits
+import GibbsDepth.LetterFrames
+import GibbsDepth.StorageSites
+import GibbsDepth.GradedGram
+import GibbsDepth.CodeBlocks
+import GibbsDepth.FinalCode
+import GibbsDepth.FinalVisit
