@@ -23,9 +23,9 @@ The first goal is the theorem at a fixed temperature, as in the abstract: for fi
 
 | Paper | Lean | Status |
 | --- | --- | --- |
-| Theorem 1, local thermal estimation | `estimate_relaxTime_prob_ge`, `process_relaxTime_prob_ge` in [ThermalEstimate.lean](LocalExpectations/ThermalEstimate.lean) | Partial: Section 3.3 with the errors of Section 7.1 is proved at the level of probability laws. If the comparison (16) holds, and if every update and every query has the stated accuracy, then the estimate is within ε of the thermal mean with probability at least 59/64. The program and its running time are not included yet |
+| Theorem 1, local thermal estimation | `LocalEstimationAt` in [TheoremOne.lean](LocalExpectations/TheoremOne.lean), `localEstimationAt_of_propositionTwo` in [TheoremOneProof.lean](LocalExpectations/TheoremOneProof.lean), `process_relaxTime_prob_ge` in [ThermalEstimate.lean](LocalExpectations/ThermalEstimate.lean) | Reduced to Propositions 1 and 2: at a fixed temperature, for every ξ > 0, the theorem with its running time follows from `PropositionTwo R k (b + 1)`, which contains both propositions. The estimate, the main loop, the rounding of the input and the count of all bit operations are proved. The bound with the explicit dependence on the temperature is not stated |
 | Proposition 1, comparison | `ComparisonAt`, `ComparisonTheorem` in [Statement.lean](LocalExpectations/Statement.lean) | Stated only, at a fixed temperature and with the explicit constant. The statement includes the decay of correlations in every branch, because the inequality (16) alone is satisfied by a measurement with a single label |
-| Proposition 2, computation | | |
+| Proposition 2, computation | `PropositionTwo` in [Implementation.lean](LocalExpectations/Implementation.lean) | Stated only, at a fixed temperature |
 | Section 3.1, the transition `P_cl` and the form `𝒟` | [Chain.lean](LocalExpectations/Chain.lean) | Proved: conditional means as projections, reversibility, `0 ≤ P_cl ≤ 1`, Eq. (14) and the first identity of Eq. (15) |
 | Lemma 1, bias under a change of measure | `Measurement.abs_mean_sq_mul_le` in [BiasBound.lean](LocalExpectations/BiasBound.lean) | Proved, for every real center μ, together with Eqs. (11), (13) and (15) |
 | Section 3.3, Eqs. (20) and (21) | `tilted_le`, `abs_tail_le`, `prob_gibbs_path_le` | Proved, for the event of a deviation of at least `a + u` |
@@ -36,7 +36,7 @@ The first goal is the theorem at a fixed temperature, as in the abstract: for fi
 | Lemma 5, local influence | `Instrument.exists_localInfluence` in [LabelInfluence.lean](LocalExpectations/LabelInfluence.lean) | Proved for the labels, in the form that Lemma 6 needs. The proof uses only the decay of correlations in the vectors in which the measurements near two sites are left out |
 | Lemma 6, cost of a boundary | `LocalInfluence.condVar_le`, `LocalInfluence.sum_box_le` in [BoundaryCost.lean](LocalExpectations/BoundaryCost.lean) | Proved at a fixed temperature, by the row argument after the lemma: the constant is `exp (C (ℓ + 1))` with a C that depends on the temperature. The form (43) with `C Δ ℓ` is not proved |
 | Lemma 7, the two thermal inner products | `neg_overlap_generator_le`, `Measurement.one_sub_overlap_le` in [ThermalForms.lean](LocalExpectations/ThermalForms.lean) | Proved, with the constants 2 and 4 card κ for card κ jumps, together with Eqs. (8)–(10), (45), and (48) for the jumps |
-| Lemma 8, localized filters | | |
+| Lemma 8, localized filters | `exists_localizedJump`, `exists_localizedTerm` in [LocalFilter.lean](LocalExpectations/LocalFilter.lean), with Eq. (50) in [CutBoxes.lean](LocalExpectations/CutBoxes.lean) | Proved. The parts are indexed by the scales of the thermal decomposition instead of all radii. The constant for the first part is 8 |
 | Lemma 9, normalizing the short gates | | |
 | Lemma 10, stability under rounding | `norm_flow_sub_le`, `exists_input_precision` in [Rounding.lean](LocalExpectations/Rounding.lean) | Proved without the factor `1 + nΔ` of Eq. (68), with the consequences for rounded data in Appendix A. The count of the input bits is not included |
 | Appendices B and C | | |
