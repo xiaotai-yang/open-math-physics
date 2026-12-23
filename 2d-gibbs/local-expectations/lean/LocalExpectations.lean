@@ -36,3 +36,8 @@ import LocalExpectations.RunningTime
 import LocalExpectations.TheoremOneProof
 import LocalExpectations.LocalForms
 import LocalExpectations.LocalWords
+import LocalExpectations.DigitAlgebra
+import LocalExpectations.Circuits
+import LocalExpectations.BinaryNumbers
+import LocalExpectations.Compilation
+import LocalExpectations.SignedIntegers
