@@ -105,3 +105,10 @@ import LocalExpectations.LocalNumbers
 import LocalExpectations.ProgramNumbers
 import LocalExpectations.LocalRulesProof
 import LocalExpectations.SmallRules
+import LocalExpectations.LocalFamilies
+import LocalExpectations.FrameWords
+import LocalExpectations.DysonWords
+import LocalExpectations.StepWords
+import LocalExpectations.CorrectionWords
+import LocalExpectations.StepNumbers
+import LocalExpectations.LongGates
