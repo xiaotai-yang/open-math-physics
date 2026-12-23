@@ -200,3 +200,10 @@ import GibbsDepth.ClassicalTables
 import GibbsDepth.ClassicalGroups
 import GibbsDepth.ClassicalJoin
 import GibbsDepth.ClassicalBlocks
+import GibbsDepth.SharpStatement
+import GibbsDepth.FastInputs
+import GibbsDepth.FastRounds
+import GibbsDepth.FastLocality
+import GibbsDepth.FastBlanks
+import GibbsDepth.FastNumbers
+import GibbsDepth.FastUpdates
