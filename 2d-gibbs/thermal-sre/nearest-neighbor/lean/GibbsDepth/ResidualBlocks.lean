@@ -15,7 +15,8 @@ of stages and on the number of sites in the cone.
 * `Terms.exists_expSum_residCoeff`, `Terms.exists_expSum_frameCoeff`: the explicit form of the
   coefficients.
 * `hasBlock_restrict`: every single coefficient has an exact block of constant cost.
-* `hasBlock_power`: powers of a number, with the exponent in a register of digits.
+* `hasBlock_table`: any table of scalars with an index of a few digits. `hasBlock_power`: powers of a number,
+  with the exponent in a register of digits.
 * `ExpSum.hasBlock`, `exists_block_residCoeff`, `exists_block_frameCoeff`: **uniform blocks.** The order
   `m` is given by `D` digits, and one circuit with these digits as inputs realizes the coefficients of all
   orders, divided by the common bound. Its cost is polynomial in `D`.
@@ -291,37 +292,44 @@ theorem hasBlock_restrict (hq : 2 ≤ q) {S₀ S : Finset V} (hS : S₀ ⊆ S) {
   rw [restrict_of_subset hS hA]
   exact (h1.mono (synthDepth_mono (Nat.add_le_add_right hN 1)) le_rfl).extend _
 
+omit [NeZero q] in
+/-- Scalars that are chosen by a register. -/
+theorem choice_smul_one {B : Type*} [Fintype B] [DecidableEq B] (f : Word B q → ℂ) :
+    (choice fun b => f b • (1 : Op V q)) = extendOp (Function.Embedding.inr : B ↪ V ⊕ B) (diagonal f) := by
+  refine (choice_ext fun x x' b b' => ?_).symm
+  rw [extendOp_apply, diagonal_apply, Matrix.smul_apply, one_apply]
+  have e : AgreeOff (univ.map (Function.Embedding.inr : B ↪ V ⊕ B))
+      (Sum.elim x b : Word (V ⊕ B) q) (Sum.elim x' b') ↔ x = x' := by
+    refine ⟨fun h => funext fun y => h (Sum.inl y) (by simp), fun h y hy => ?_⟩
+    rcases y with y | y
+    · exact congrFun h y
+    · exact absurd (mem_map_of_mem _ (mem_univ y)) hy
+  by_cases h : x = x'
+  · rw [if_pos (e.mpr h), if_pos h, smul_eq_mul, mul_one]
+    rfl
+  · rw [if_neg (fun hx => h (e.mp hx)), if_neg h, smul_zero, ite_self]
+
+/-- **Tables.** Any scalar of modulus at most one that depends only on the digits `e` of a register has an
+exact block. The cost is a power of the number of the entries of the table. The size of the register does not
+enter. -/
+theorem hasBlock_table (hq : 2 ≤ q) {B B' : Type*} [Fintype B] [DecidableEq B] [Fintype B'] [DecidableEq B']
+    (e : B' ↪ B) {f : Word B' q → ℂ} (hf : ∀ a, ‖f a‖ ≤ 1) : HasBlock (synthDepth q (Fintype.card B' + 1)) 1 1
+      (choice fun b : Word B q => f (fun x => b (e x)) • (1 : Op V q)) := by
+  have h1 := HasBlock.of_norm_le hq (SupportedOn.univ (diagonal f : Op B' q)) one_pos (by
+    rw [l2_opNorm_diagonal]
+    exact (pi_norm_le_iff_of_nonneg zero_le_one).mpr hf)
+  rw [card_univ] at h1
+  have h2 := (h1.extend (Function.Embedding.inr : B' ↪ V ⊕ B')).extend
+    ((Function.Embedding.refl V).sumMap e)
+  rwa [← choice_smul_one, ← choice_comp] at h2
+
 /-- The scalar `z ^ v(b_t)` that is chosen by the digit `t`. -/
 theorem hasBlock_digit (hq : 2 ≤ q) {D : ℕ} (t : Fin D) (v : Fin q → ℕ) {z : ℂ} (hz : ‖z‖ ≤ 1) :
-    HasBlock (synthDepth q 2) 1 1 (choice fun b : Word (Fin D) q => z ^ v (b t) • (1 : Op V q)) := by
-  have h1 : SupportedOn {Sum.inr t} (choice fun b : Word (Fin D) q => z ^ v (b t) • (1 : Op V q)) := by
-    let e₀ : Unit ↪ Fin D := ⟨fun _ => t, fun _ _ _ => rfl⟩
-    have h2 := choice_comp (V := V) (q := q) e₀ fun a => z ^ v (a ()) • (1 : Op V q)
-    have h3 : (choice fun a : Word Unit q => z ^ v (a ()) • (1 : Op V q)) =
-        extendOp (Function.Embedding.inr : Unit ↪ V ⊕ Unit)
-          (diagonal fun a : Word Unit q => z ^ v (a ())) := by
-      refine (choice_ext fun x x' b b' => ?_).symm
-      rw [extendOp_apply, diagonal_apply, Matrix.smul_apply, one_apply]
-      have e : AgreeOff (univ.map (Function.Embedding.inr : Unit ↪ V ⊕ Unit))
-          (Sum.elim x b : Word (V ⊕ Unit) q) (Sum.elim x' b') ↔ x = x' := by
-        refine ⟨fun h => funext fun y => h (Sum.inl y) (by simp), fun h y hy => ?_⟩
-        rcases y with y | y
-        · exact congrFun h y
-        · exact absurd (mem_map_of_mem _ (mem_univ y)) hy
-      by_cases h : x = x'
-      · rw [if_pos (e.mpr h), if_pos h, smul_eq_mul, mul_one]
-        rfl
-      · rw [if_neg (fun hx => h (e.mp hx)), if_neg h, smul_zero, ite_self]
-    rw [h3, ← extendOp_trans] at h2
-    rw [show (fun b : Word (Fin D) q => z ^ v (b t) • (1 : Op V q)) =
-      fun b => (fun a : Word Unit q => z ^ v (a ()) • (1 : Op V q)) fun x => b (e₀ x) from rfl, h2]
-    refine (supportedOn_extendOp _ (SupportedOn.univ _)).mono fun x hx => ?_
-    obtain ⟨y, -, rfl⟩ := mem_map.mp hx
-    exact mem_singleton_self _
-  have h2 := HasBlock.of_norm_le hq h1 one_pos (norm_choice_le zero_le_one fun b => by
-    rw [norm_smul, norm_pow]
-    exact mul_le_one₀ (pow_le_one₀ (norm_nonneg z) hz) (norm_nonneg _) norm_one_matrix_le)
-  rwa [card_singleton] at h2
+    HasBlock (synthDepth q 2) 1 1 (choice fun b : Word (Fin D) q => z ^ v (b t) • (1 : Op V q)) :=
+  hasBlock_table (V := V) hq (⟨fun _ => t, fun _ _ _ => rfl⟩ : Unit ↪ Fin D) (f := fun a => z ^ v (a ()))
+    fun a => by
+      rw [norm_pow]
+      exact pow_le_one₀ (norm_nonneg z) hz
 
 /-- **Powers with the exponent in a register.** The exponent is the sum of the values of `D` digits. -/
 theorem hasBlock_power (hq : 2 ≤ q) {D : ℕ} (v : Fin D → Fin q → ℕ) {z : ℂ} (hz : ‖z‖ ≤ 1) :
