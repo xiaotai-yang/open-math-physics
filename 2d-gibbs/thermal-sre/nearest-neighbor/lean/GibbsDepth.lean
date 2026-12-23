@@ -218,3 +218,6 @@ import GibbsDepth.CircuitStages
 import GibbsDepth.CircuitResolution
 import GibbsDepth.ScaleIterationAux
 import GibbsDepth.ScaleIteration
+import GibbsDepth.SparsePrograms
+import GibbsDepth.ParallelUpdateAux
+import GibbsDepth.ParallelUpdate
