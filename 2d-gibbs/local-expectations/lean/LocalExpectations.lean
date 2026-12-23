@@ -65,3 +65,10 @@ import LocalExpectations.ChangeLayers
 import LocalExpectations.RoundingLayers
 import LocalExpectations.BranchLists
 import LocalExpectations.PassFamily
+import LocalExpectations.DigitSteps
+import LocalExpectations.StepOperators
+import LocalExpectations.MeasurementSteps
+import LocalExpectations.MeasurementBranches
+import LocalExpectations.LocalMeasurement
+import LocalExpectations.NearList
+import LocalExpectations.Normalize
