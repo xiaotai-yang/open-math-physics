@@ -448,6 +448,7 @@ change a term little: the digit norm of this change is at most `ε`. -/
 structure InputHam {L : ℕ} [NeZero L] (𝒳 : Bits L) (q r₀ : ℕ) (b ε : ℝ) where
   H : 𝒳.Cfg → Interaction L q r₀ b
   loc : ∀ Z x x', 𝒳.AgreeOn Z x x' → (H x).term Z = (H x').term Z
+  empty : ∀ x, (H x).term ∅ = 0
   low : ∀ Z u, digitNorm 𝒳.R (fun y => (H (u, y)).term Z - (H (u, fun _ => false)).term Z) ≤ ε
 
 end LocalExpectations

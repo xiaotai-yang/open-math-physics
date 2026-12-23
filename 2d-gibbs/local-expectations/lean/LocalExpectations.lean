@@ -52,3 +52,10 @@ import LocalExpectations.GridAmplitude
 import LocalExpectations.WordExpectation
 import LocalExpectations.LocalMean
 import LocalExpectations.LocalRules
+import LocalExpectations.SmallTori
+import LocalExpectations.FixedPoint
+import LocalExpectations.TableCircuits
+import LocalExpectations.ProgramReach
+import LocalExpectations.Interpreter
+import LocalExpectations.RandomPrograms
+import LocalExpectations.StepPrograms
