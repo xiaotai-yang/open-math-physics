@@ -214,3 +214,5 @@ import GibbsDepth.LegWords
 import GibbsDepth.LegWeights
 import GibbsDepth.ExecStatement
 import GibbsDepth.SparseInputs
+import GibbsDepth.ScaleCircuits
+import GibbsDepth.CircuitStages
