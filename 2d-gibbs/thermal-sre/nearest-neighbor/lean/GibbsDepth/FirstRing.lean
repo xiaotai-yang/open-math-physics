@@ -564,10 +564,11 @@ variable {L : ℕ} [NeZero L] {R : RingData L} {q ρ₀ : ℕ} {b : ℝ} {H : In
   {F : Finset (Finset (Site L))} [NeZero q]
 
 /-- **The reduction by trials.** It is enough to compare the Hamiltonians after the successes, for every
-choice `σ` of the openings. They consist of the terms that do not touch the openings, of the additions of
-the failed squares, which have norm at most one, and of `B⁺` or `B⁻`. The comparison for a fixed choice is a
-hypothesis here, so the reduction can be combined with different separation theorems. -/
-theorem pressure_le_of_successes (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)}
+choice `σ` of the openings. They consist of the terms that do not touch the openings, of the additions of the
+failed squares, which have norm at most one, and of `B⁺` or `B⁻`. The comparison for a fixed choice is a
+hypothesis here, so the reduction can be combined with different separation theorems. The candidates at one
+mark are separated. -/
+theorem pressure_le_of_successes (hg : R.Separated) (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)}
     (hF : ∀ Z ∈ F, H.term Z ≠ 0 → Z ⊆ Dsk) {a : ℕ} {v : ℝ} (hv : 12 * (ρ₀ + 1) * (1 + b) * R.w ≤ v)
     (h1 : trialThreshold ρ₀ a * (1 + b) ≤ Real.log R.s) (h2 : Real.log R.s ≤ v)
     (h3 : trialThreshold ρ₀ a * v ≤ R.s * Real.log R.s) (h4 : 4 * (R.K : ℝ) ≤ (R.s : ℝ) ^ a)
@@ -605,7 +606,7 @@ theorem pressure_le_of_successes (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)
   have herF : (∑ Z ∈ F₁, H.term Z).IsHermitian := EvoAux.isHermitian_sum fun Z _ => H.hermitian Z
   -- the trials
   have htr : H.SquareTrials a F₁ (R.squareCrossing F₁) R.collar R.s v :=
-    squareTrials hρ (fun Z hZ => (hF' Z hZ).2.1) hv h1 h2 h3 h4 h5 h6
+    squareTrials hg hρ (fun Z hZ => (hF' Z hZ).2.1) hv h1 h2 h3 h4 h5 h6
   have hfar : ∀ μ k, ∀ p ∈ farSites R Dsk D₀, p ∈ (R.collar μ k)ᶜ := fun μ k p hp => by
     rw [mem_compl]
     intro h7
@@ -636,7 +637,7 @@ theorem pressure_le_of_successes (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)
     omega
   have hJD : farSites R Dsk D₀ ⊆ occSites R Dsk σ := fun p hp =>
     (mem_filter_univ p).mpr ⟨(arc_of_far (hJ p hp)).1, Or.inl (mem_filter.mp hp).1⟩
-  refine (success_le_iff hρ hF' σ hT hBp hBm hJD sBp sBm).mpr ?_
+  refine (success_le_iff hg hρ hF' σ hT hBp hBm hJD sBp sBm).mpr ?_
   have hfail : ∑ c : Failed σ, ‖((Real.exp (-trialCost a * v) : ℝ) : ℂ) •
       cutTests H.term id F₁ (R.squareCrossing F₁) R.collar c.1.1 c.1.2‖ ≤ 4 * R.K * R.N := by
     refine (sum_le_card_nsmul _ _ 1 fun c _ => (htr.failure c.1.1 c.1.2).2.2).trans ?_
@@ -644,11 +645,11 @@ theorem pressure_le_of_successes (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)
     have h7 : Fintype.card (Failed σ) ≤ Fintype.card (R.Mark × Fin R.N) := Fintype.card_subtype_le _
     rw [Fintype.card_prod, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin, Fintype.card_fin] at h7
     exact_mod_cast h7
-  exact hfix σ _ (ringTerms_of_success (H := H) hρ hF' σ hT) hfail
+  exact hfix σ _ (ringTerms_of_success (H := H) hg hρ hF' σ hT) hfail
 
 /-- **The comparison for one ring with two near sets, with explicit errors.** This is
 `RingData.pressure_le_explicit` for the separation theorem with two near sets. -/
-theorem pressure_le_explicit_twoNear (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)}
+theorem pressure_le_explicit_twoNear (hg : R.Separated) (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)}
     (hF : ∀ Z ∈ F, H.term Z ≠ 0 → Z ⊆ Dsk) {a : ℕ} {v : ℝ} (hv : 12 * (ρ₀ + 1) * (1 + b) * R.w ≤ v)
     (h1 : trialThreshold ρ₀ a * (1 + b) ≤ Real.log R.s) (h2 : Real.log R.s ≤ v)
     (h3 : trialThreshold ρ₀ a * v ≤ R.s * Real.log R.s) (h4 : 4 * (R.K : ℝ) ≤ (R.s : ℝ) ^ a)
@@ -670,7 +671,7 @@ theorem pressure_le_explicit_twoNear (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Sit
   have hJ : ∀ p ∈ farSites R Dsk D₀, R.r + 1000 * R.hmax ≤ R.rho p := fun p hp => by
     have := (mem_filter.mp hp).2
     omega
-  have key := pressure_le_of_successes hρ hF hv h1 h2 h3 h4 h5 h6 hD₀ hBp hBm sBp sBm
+  have key := pressure_le_of_successes hg hρ hF hv h1 h2 h3 h4 h5 h6 hD₀ hBp hBm sBp sBm
     (η := η₀ + ringErrorTwo n₁ n₂ Λ Λ₀ Λₛ Λ₁ H₀ ε₀ ε₀' π₀ π₀' εr) fun σ Φ hR hΦ => by
       have hJD : farSites R Dsk D₀ ⊆ occSites R Dsk σ := fun p hp =>
         (mem_filter_univ p).mpr ⟨(arc_of_far (hJ p hp)).1, Or.inl (mem_filter.mp hp).1⟩
@@ -1417,8 +1418,8 @@ namespace FirstRing
 /-- The comparison for given lengths, if the constant `Γ` in `FirstLengths` is large enough. -/
 theorem comparison_of_lengths {L : ℕ} [NeZero L] {R : RingData L} {Γ b l t : ℝ} {q ρ₀ a k e : ℕ} [NeZero q]
     {H : Interaction L q ρ₀ b} {Dsk : Finset (Site L)} {F : Finset (Finset (Site L))} {D₀ : ℕ} {v : ℝ}
-    (h : FirstLengths R Γ b (Real.log R.s) l t k (k + a + 22)) {Cm : ℕ} {CΛ : ℝ} (hCΛ0 : 0 ≤ CΛ)
-    (hc : Constants ρ₀ q a k CΛ Γ) (ha1 : 1 ≤ a) (he : 1 ≤ e)
+    (hg : R.Separated) (h : FirstLengths R Γ b (Real.log R.s) l t k (k + a + 22)) {Cm : ℕ} {CΛ : ℝ}
+    (hCΛ0 : 0 ≤ CΛ) (hc : Constants ρ₀ q a k CΛ Γ) (ha1 : 1 ≤ a) (he : 1 ≤ e)
     (href : HasReference H (Cm * R.s) (Real.exp (3 * t)) (Real.exp (-t)) (CΛ * (1 + b) * (R.s : ℝ) ^ 2))
     (hρ : ρ₀ ≤ R.r₀) (hth : trialThreshold ρ₀ e * (1 + b) ≤ Real.log R.s) (hm : (2 * Cm + 1) * R.s ≤ R.hmax)
     (hh : R.hmax ≤ R.s ^ 2) (hw1 : (1 + b) * Real.log R.s ≤ R.w)
@@ -1483,7 +1484,7 @@ theorem comparison_of_lengths {L : ℕ} [NeZero L] {R : RingData L} {Γ b l t : 
   have hinv : 1 / (R.s : ℝ) ^ e ≤ 1 / x ^ a :=
     one_div_le_one_div_of_le (by positivity) ((hpow (by omega)).trans hse)
   intro B₁ B₂ hB₁ hB₂ sB₁ sB₂ nB₁ nB₂ η₀ hop
-  have key := RingData.pressure_le_explicit_twoNear (H := H) hρ hF hv1 (by rwa [← hx]) (by rwa [← hx])
+  have key := RingData.pressure_le_explicit_twoNear (H := H) hg hρ hF hv1 (by rwa [← hx]) (by rwa [← hx])
     (by rwa [← hx]) hK (by rwa [← hx]) hN2 (sites_le h.toLengths hDsk) hpar href hD₀ hB₁ hB₂ sB₁ sB₂ nB₁ nB₂
     (η₀ := η₀) fun σ P hP => hop ⟨(σ, P), hP⟩
   refine le_trans ?_ key
@@ -1500,15 +1501,18 @@ pressures of the two Hamiltonians are ordered up to `η₀ + 2 (log s)^{-a}`.
 
 The constants `Ch` and `Cw` for the width of the band and of the openings depend only on `ρ₀` and `q`. The
 constant `C` depends also on the exponents `a` of the accuracy, `k` of the number of marks and `e` of the
-trials. In comparison with `exists_ring_comparison`: * the openings have the radius `w ≥ Cw (1 + b) log s`,
-without the square of `log s`; * the number `4 K` of marks is at most `(log s)^k`, and `log r ≤ (log s)⁴`; *
-the accuracy is a power of `1 / log s` instead of `1 / s`. The replacements do not depend on the operators
-`B⁺`, `B⁻`. -/
+trials. The candidates at a mark have to be separated, `R.Separated`. In comparison with
+`exists_ring_comparison`:
+* the openings have the radius `w ≥ Cw (1 + b) log s`, without the square of `log s`;
+* the number `4 K` of marks is at most `(log s)^k`, and `log r ≤ (log s)⁴`;
+* the accuracy is a power of `1 / log s` instead of `1 / s`.
+
+The replacements do not depend on the operators `B⁺`, `B⁻`. -/
 theorem exists_first_ring_comparison (ρ₀ q : ℕ) [NeZero q] :
     ∃ (Ch : ℕ) (Cw : ℝ), 1 ≤ Ch ∧ 1 ≤ Cw ∧ ∀ (a k e : ℕ), 1 ≤ a → 1 ≤ e → ∃ C : ℝ, 1 ≤ C ∧
       ∀ {L : ℕ} [NeZero L] {b : ℝ} (H : Interaction L q ρ₀ b) (G : Scales L ρ₀) (R : RingData L)
         {Dsk : Finset (Site L)} {F : Finset (Finset (Site L))} {D₀ : ℕ} {v : ℝ},
-        G.M = 10000 → R.s = G.s → ρ₀ ≤ R.r₀ →
+        G.M = 10000 → R.s = G.s → ρ₀ ≤ R.r₀ → R.Separated →
         C * (1 + b) ≤ Real.log R.s → Ch * R.s ≤ R.hmax → R.hmax ≤ R.s ^ 2 →
         Cw * (1 + b) * Real.log R.s ≤ R.w →
         12 * (ρ₀ + 1) * (1 + b) * R.w ≤ v → v ≤ R.s →
@@ -1530,7 +1534,7 @@ theorem exists_first_ring_comparison (ρ₀ q : ℕ) [NeZero q] :
   have ay := abs_nonneg C₀
   have at' := abs_nonneg (trialThreshold ρ₀ e)
   refine ⟨X + |C₀| + |trialThreshold ρ₀ e|, by linarith, ?_⟩
-  intro L _ b H G R Dsk F D₀ v hM hsG hρ hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr hDsk hD₀ hF
+  intro L _ b H G R Dsk F D₀ v hM hsG hρ hg hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr hDsk hD₀ hF
   have hb := Restoration.strength_nonneg H
   have hy1 : 1 ≤ 1 + b := by linarith
   -- the consequences of the first condition
@@ -1570,7 +1574,8 @@ theorem exists_first_ring_comparison (ρ₀ q : ℕ) [NeZero q] :
   rw [← hsG, ht8, one_mul] at h1
   have href' := h1.mono le_rfl le_rfl (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hCΛ' (by linarith)) (by positivity : (0 : ℝ) ≤ (R.s : ℝ) ^ 2))
-  exact FirstRing.comparison_of_lengths hlen' hCΛ0 hc ha1 he href' hρ c3 hh1 hh2 hw1 hw2 hv1 hv2 hN1 hN2 hDsk
+  exact FirstRing.comparison_of_lengths hg hlen' hCΛ0 hc ha1 he href' hρ c3 hh1 hh2 hw1 hw2 hv1 hv2 hN1 hN2
+    hDsk
     hD₀ hF
 
 /-- **The comparison for the first ring in a disk of the mesh**, in the form of the hypothesis of
@@ -1578,7 +1583,7 @@ theorem exists_first_ring_comparison (ρ₀ q : ℕ) [NeZero q] :
 theorem exists_first_disk_comparison (ρ₀ q : ℕ) [NeZero q] :
     ∃ (Ch : ℕ) (Cw : ℝ), 1 ≤ Ch ∧ 1 ≤ Cw ∧ ∀ (a k e : ℕ), 1 ≤ a → 1 ≤ e → ∃ C : ℝ, 1 ≤ C ∧
       ∀ {L : ℕ} [NeZero L] {b : ℝ} (H : Interaction L q ρ₀ b) {G : Scales L ρ₀} (S : DiskData G) {v : ℝ},
-        G.M = 10000 → S.s = G.s →
+        G.M = 10000 → S.s = G.s → S.toRingData.Separated →
         C * (1 + b) ≤ Real.log S.s → Ch * S.s ≤ S.hmax → S.hmax ≤ S.s ^ 2 →
         Cw * (1 + b) * Real.log S.s ≤ S.w →
         12 * (ρ₀ + 1) * (1 + b) * S.w ≤ v → v ≤ S.s →
@@ -1592,7 +1597,7 @@ theorem exists_first_disk_comparison (ρ₀ q : ℕ) [NeZero q] :
   refine ⟨Ch, Cw, h1, h2, fun a k e ha1 he => ?_⟩
   obtain ⟨C, h3, h⟩ := h a k e ha1 he
   refine ⟨C, h3, ?_⟩
-  intro L _ b H G S v hM hsG hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr
+  intro L _ b H G S v hM hsG hg hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr
   have h4 := S.lengths
   have h5 := S.toRingData.scales
   have hcard : #S.disk ≤ S.r ^ 4 := by
@@ -1602,7 +1607,7 @@ theorem exists_first_disk_comparison (ρ₀ q : ℕ) [NeZero q] :
       _ ≤ S.r ^ 2 * S.r ^ 2 := Nat.mul_le_mul_right _ (Nat.pow_le_pow_left h6 2)
       _ = S.r ^ 4 := by ring
   have key := h H G S.toRingData (Dsk := S.disk) (F := {Z | Z.Nonempty ∧ Z ⊆ S.disk}) (D₀ := S.g) hM hsG
-    S.range_eq.ge hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr hcard le_rfl fun Z hZ _ =>
+    S.range_eq.ge hg hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr hcard le_rfl fun Z hZ _ =>
       ((mem_filter_univ Z).mp hZ).2
   have e1 : ∀ σ : S.Choice,
       ({Z ∈ ({Z | Z.Nonempty ∧ Z ⊆ S.disk} : Finset (Finset (Site L))) | S.IsOuter σ Z} :
@@ -1676,6 +1681,16 @@ theorem FirstGood.s_pos {r₀ : ℕ} (h : K.FirstGood y s r₀) : 0 < s := by
     rw [h1, Nat.cast_zero, Real.log_zero] at this
     linarith
   · exact h1
+
+/-- **The candidates of the first ring are separated.** The spacing `g` of the candidates is large compared
+with the openings, the bands and the cells. -/
+theorem FirstGood.separated {r₀ : ℕ} (h : K.FirstGood y s r₀) :
+    10000 * (K.firstWidth y s + K.Ch * s + r₀ + s) ≤ K.spacing s := by
+  have h1 := h.range_le
+  have h2 := h.width_le_s
+  have h3 : s ≤ K.Ch * s := Nat.le_mul_of_pos_left _ K.one_le_Ch
+  unfold spacing
+  omega
 
 /-- **The inequalities hold for large cells**, `log s ≥ C y`. -/
 theorem exists_firstGood (K : LengthConsts) (r₀ : ℕ) : ∃ C : ℝ, 1 ≤ C ∧
@@ -1811,12 +1826,7 @@ def firstLengths (K : LengthConsts) (k : ℕ) (y : ℝ) (G : Scales L r₀) (h :
   one_le_w := h.one_le_width
   w_le := h.width_le_s.trans (Nat.le_mul_of_pos_left _ K.one_le_Ch)
   range_le := h.range_le
-  scale_g := by
-    have h1 := h.range_le
-    have h2 := h.width_le_s
-    have h3 : G.s ≤ K.Ch * G.s := Nat.le_mul_of_pos_left _ K.one_le_Ch
-    unfold spacing
-    omega
+  scale_g := h.separated.trans (Nat.le_mul_of_pos_left _ h.one_le_cand)
   scale_u := by unfold firstGap; exact Nat.mul_le_mul_right _ (by norm_num)
   scale_cell := by
     have h1 := G.side_lt (Nat.zero_le G.p)
@@ -1834,6 +1844,12 @@ def firstLengths (K : LengthConsts) (k : ℕ) (y : ℝ) (G : Scales L r₀) (h :
         Nat.mul_le_mul_right _ (Nat.mul_le_mul_left _ h1)
   scale_r := le_of_eq (by unfold firstRadius firstRatio; ring)
   scale_L := hL
+
+/-- **The candidates of the disks with these lengths are separated**, the condition `RingData.Separated`. -/
+theorem first_disk_separated [NeZero L] (K : LengthConsts) {k : ℕ} {y : ℝ} {G : Scales L r₀}
+    (h : K.FirstGood y G.s r₀) (hM : G.M = 10000) (hL : 100 * K.firstRadius k y G.s ≤ L) (c : Site L)
+    (h₁ : G.IsEdge c.1) (h₂ : G.IsEdge c.2) :
+    ((K.firstLengths k y G h hM hL).disk c h₁ h₂).toRingData.Separated := h.separated
 
 /-- **The number of marks on a face** is between `(log s)^k` and `(log s)^{k+1} / 4`. -/
 theorem first_marks (K : LengthConsts) {k : ℕ} {y : ℝ} (h : K.FirstGood y G.s r₀) (hM : G.M = 10000)
@@ -1995,7 +2011,8 @@ theorem exists_first_mesh_comparison (ρ₀ q : ℕ) [NeZero q] :
     exact hlogr.trans (mul_le_mul_of_nonneg_right (by linarith) (by positivity))
   · have c3 := use (c := C₀) (by linarith)
     rw [hx] at c3
-    refine hmain H S (v := K.firstPrice (1 + b) G.s) hM rfl c3 (Nat.mul_le_mul_right _ hKh) hChs ?_ ?_ hprice
+    refine hmain H S (v := K.firstPrice (1 + b) G.s) hM rfl (K.first_disk_separated h hM hL c h₁ h₂) c3
+      (Nat.mul_le_mul_right _ hKh) hChs ?_ ?_ hprice
       h.le_cand h.cand_le m2 hlogr4
     · refine le_trans ?_ h.le_width
       change Cw * (1 + b) * Real.log (G.s : ℝ) ≤ K.Cw * (1 + b) * Real.log (G.s : ℝ)

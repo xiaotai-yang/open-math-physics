@@ -163,11 +163,11 @@ def chamber (e : Edg A.n) (x : Site L) : ℕ :=
   #{k : Fin A.K | A.labAt 1 < k ∧ A.posAt (A.start (tra e.2 e.1)) k ≤ A.tr e x}
 
 /-- The face `f` of the disk at `v` belongs to the edge `e`. The marks and the tangential coordinate of this
-face are those of the edge, and the sites of the corridor have normal coordinates at least `r - 4 N g`. -/
+face are those of the edge, and the sites of the corridor have normal coordinates at least `r - 5 N g`. -/
 structure IsEnd (e : Edg A.n) (v : Vtx A.n) (f : Fin 4) : Prop where
   pos_eq : (A.dsk v).pos f = A.posAt (A.start (tra e.2 e.1))
   tan_eq : ∀ p, (A.dsk v).tan f p = A.tr e p
-  le_nrm : ∀ p ∈ A.corr e, (A.r : ℤ) ≤ (A.dsk v).nrm f p + 4 * (A.N * A.g : ℕ)
+  le_nrm : ∀ p ∈ A.corr e, (A.r : ℤ) ≤ (A.dsk v).nrm f p + 5 * (A.N * A.g : ℕ)
 
 /-- The mark of a disk at one of the ends at which the line between the chambers `c - 1` and `c` starts. -/
 def endMark (v : Vtx A.n) (f : Fin 4) (c : ℕ) : (A.dsk v).Mark := (f, A.chMark c)
@@ -394,7 +394,7 @@ theorem IsEnd.subset_lineBox (h : A.IsEnd e v f) (hZ : DiamLE Z ρ₀) (hZc : Z 
   -- the sites outside the curve `c` are far from the fields
   have hxc : x ∈ (A.dsk v).cbox := by
     by_contra hxc
-    have h₃ := dist_fld_of_notMem_cbox (fld_subset σ a hy) hxc
+    have h₃ := dist_fld_of_notMem_cbox hy hxc
     rw [Site.dist_comm] at h₃
     omega
   have ho := ho.resolve_left (not_disjoint_iff.mpr ⟨x, hx, hxc⟩)
@@ -430,8 +430,8 @@ variable {L ρ₀ : ℕ} {G : Scales L ρ₀} [NeZero L] {A : MeshData G} {e : E
 
 /-- The coordinates along the edge of the sites of the corridor. -/
 def longRange (A : MeshData G) (e : Edg A.n) : Finset (ZMod L) :=
-  {a | A.col a = lon e.2 e.1 ∧ (A.r : ℤ) ≤ (a - A.start (lon e.2 e.1)).valMinAbs + 4 * (A.N * A.g : ℕ) ∧
-    (A.r : ℤ) ≤ -(a - A.start (lon e.2 e.1 + 1)).valMinAbs + 4 * (A.N * A.g : ℕ)}
+  {a | A.col a = lon e.2 e.1 ∧ (A.r : ℤ) ≤ (a - A.start (lon e.2 e.1)).valMinAbs + 5 * (A.N * A.g : ℕ) ∧
+    (A.r : ℤ) ≤ -(a - A.start (lon e.2 e.1 + 1)).valMinAbs + 5 * (A.N * A.g : ℕ)}
 
 /-- **The corridor is a rectangle.** -/
 theorem mem_corr_iff_longRange : x ∈ A.corr e ↔
@@ -446,7 +446,7 @@ theorem mem_corr_iff_longRange : x ∈ A.corr e ↔
     refine mem_corr.mpr ⟨h₃, h₂, fun h₆ => ?_⟩
     obtain ⟨v, h₇⟩ := mem_removed.mp h₆
     rw [rho_dsk e.2] at h₇
-    have h₈ : cyc (lon e.2 x - A.start (lon e.2 v)) + 4 * (A.N * A.g) < A.r :=
+    have h₈ : cyc (lon e.2 x - A.start (lon e.2 v)) + 5 * (A.N * A.g) < A.r :=
       lt_of_le_of_lt (Nat.add_le_add_right (le_max_left _ _) _) h₇
     by_cases c₁ : lon e.2 v = lon e.2 e.1
     · rw [c₁, cyc] at h₈

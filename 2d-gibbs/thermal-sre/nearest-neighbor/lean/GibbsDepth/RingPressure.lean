@@ -190,8 +190,9 @@ theorem squareCrossing_norm_le (hF : ∀ Z ∈ F, DiamLE Z ρ₀) (μ : R.Mark) 
         have h3 : (0 : ℝ) ≤ 12 * (ρ₀ + 1) * R.w := by positivity
         nlinarith
 
-/-- **The trials at the marks of a ring** satisfy the hypotheses of Section 14.2. -/
-theorem squareTrials (hρ : ρ₀ ≤ R.r₀) (hF : ∀ Z ∈ F, DiamLE Z ρ₀) {a : ℕ} {v : ℝ}
+/-- **The trials at the marks of a ring** satisfy the hypotheses of Section 14.2, if the candidates at one
+mark are separated. -/
+theorem squareTrials (hg : R.Separated) (hρ : ρ₀ ≤ R.r₀) (hF : ∀ Z ∈ F, DiamLE Z ρ₀) {a : ℕ} {v : ℝ}
     (hv : 12 * (ρ₀ + 1) * (1 + b) * R.w ≤ v) (h1 : trialThreshold ρ₀ a * (1 + b) ≤ Real.log R.s)
     (h2 : Real.log R.s ≤ v) (h3 : trialThreshold ρ₀ a * v ≤ R.s * Real.log R.s)
     (h4 : 4 * (R.K : ℝ) ≤ (R.s : ℝ) ^ a)
@@ -204,7 +205,7 @@ theorem squareTrials (hρ : ρ₀ ≤ R.r₀) (hF : ∀ Z ∈ F, DiamLE Z ρ₀)
     have h8 := Site.dist_triangle y x z
     rw [Site.dist_comm y x] at h8
     exact mem_thicken.mpr ⟨z, hz, by omega⟩
-  disjoint _ _ _ _ h := disjoint_thicken_Sq h
+  disjoint _ _ _ _ h := disjoint_thicken_Sq hg h
   norm_le μ k := (squareCrossing_norm_le hF μ k).trans hv
   threshold := h1
   log_le := h2
@@ -250,8 +251,7 @@ theorem sum_sub_crossing (hρ : ρ₀ ≤ R.r₀) (hF : ∀ Z ∈ F, Z.Nonempty 
     refine Finset.disjoint_left.mpr fun Z hZ hZ' => ?_
     obtain ⟨x, hx⟩ := (hF Z (mem_filter.mp hZ).1).1
     have hF' : ∀ Z ∈ F, DiamLE Z ρ₀ := fun Z hZ => (hF Z hZ).2
-    exact Finset.disjoint_left.mp
-      (disjoint_thicken_Sq (k := σ μ) (k' := σ μ') fun h1 => hμ (congrArg Prod.fst h1))
+    exact Finset.disjoint_left.mp (disjoint_thicken_Sq_of_ne hμ (σ μ) (σ μ'))
       (crossing_subset_collar hρ hF' hZ hx) (crossing_subset_collar hρ hF' hZ' hx)
   rw [← sum_biUnion hdis, sub_eq_iff_eq_add]
   have h1 : F = (outsideTerms R F σ ∪ openingTerms R F σ) ∪
@@ -288,8 +288,8 @@ theorem sum_sub_crossing (hρ : ρ₀ ≤ R.r₀) (hF : ∀ Z ∈ F, Z.Nonempty 
     · obtain ⟨-, μ', h9⟩ := mem_filter.mp h8
       by_cases h10 : μ' = μ
       · exact h7 (h10 ▸ h9)
-      · exact Finset.disjoint_left.mp (disjoint_thicken_Sq (k := σ μ') (k' := σ μ)
-          fun h1 => h10 (congrArg Prod.fst h1)) (subset_thicken _ _ (h9 hp)) (subset_thicken _ _ hp')
+      · exact Finset.disjoint_left.mp (disjoint_thicken_Sq_of_ne h10 (σ μ') (σ μ))
+          (subset_thicken _ _ (h9 hp)) (subset_thicken _ _ hp')
   conv_lhs => rw [h1]
   rw [sum_union h3, sum_union h2]
 
@@ -320,8 +320,9 @@ theorem card_occSites_le (Dsk : Finset (Site L)) (σ : R.Choice) :
   exact (card_le_card h1).trans ((card_union_le _ _).trans
     (Nat.add_le_add_left (SeparatedSigns.card_supDist_le _ _) _))
 
-/-- **The ring terms after the successes `σ`.** The family `F` consists of nonzero terms in the disk `Dsk`. -/
-theorem ringTerms_of_success (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)}
+/-- **The ring terms after the successes `σ`.** The family `F` consists of nonzero terms in the disk `Dsk`.
+The candidates are separated, so the failed ones lie deep inside. -/
+theorem ringTerms_of_success (hg : R.Separated) (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)}
     (hF : ∀ Z ∈ F, Z.Nonempty ∧ DiamLE Z ρ₀ ∧ Z ⊆ Dsk) (σ : R.Choice) {T : R.Mark → Fin R.N → Op (Site L) q}
     {t : ℝ} (hT : ∀ μ k, ((t : ℂ) • T μ k).IsHermitian ∧ SupportedOn (R.collar μ k) ((t : ℂ) • T μ k)) :
     RingTerms H R σ (occSites R Dsk σ) (outsideTerms R F σ) (fun c : Failed σ => (t : ℂ) • T c.1.1 c.1.2)
@@ -336,15 +337,15 @@ theorem ringTerms_of_success (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)}
   herm c := (hT _ _).1
   supp c := (hT _ _).2
   deep_inside c p hp := by
-    have h1 := v_ge_of_failed c.2 hp
+    have h1 := v_ge_of_failed hg c.2 hp
     exact (mem_filter_univ p).mpr ⟨(RingData.inner_of_deep h1).1, Or.inr (rho_le_of_deep h1)⟩
   deep_nonempty c := ⟨_, ctr_mem_collar _ _⟩
-  deep c p hp := v_ge_of_failed c.2 hp
+  deep c p hp := v_ge_of_failed hg c.2 hp
 
 variable [NeZero q]
 
 /-- **The terms inside the openings drop out.** -/
-theorem success_le_iff (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)}
+theorem success_le_iff (hg : R.Separated) (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)}
     (hF : ∀ Z ∈ F, Z.Nonempty ∧ DiamLE Z ρ₀ ∧ Z ⊆ Dsk) (σ : R.Choice) {T : R.Mark → Fin R.N → Op (Site L) q}
     {t : ℝ} (hT : ∀ μ k, ((t : ℂ) • T μ k).IsHermitian ∧ SupportedOn (R.collar μ k) ((t : ℂ) • T μ k))
     {Bp Bm : Op (Site L) q} (hBp : Bp.IsHermitian) (hBm : Bm.IsHermitian) {J : Finset (Site L)}
@@ -353,7 +354,7 @@ theorem success_le_iff (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)}
         Reg.pressure (successHam (∑ Z ∈ F, H.term Z + Bp) (cutTerms H.term (R.squareCrossing F)) T t σ) ↔
       Reg.pressure (∑ Z ∈ outsideTerms R F σ, H.term Z + ∑ c : Failed σ, (t : ℂ) • T c.1.1 c.1.2 + Bm) - η ≤
         Reg.pressure (∑ Z ∈ outsideTerms R F σ, H.term Z + ∑ c : Failed σ, (t : ℂ) • T c.1.1 c.1.2 + Bp) := by
-  have h1 := ringTerms_of_success (H := H) hρ hF σ hT
+  have h1 := ringTerms_of_success (H := H) hg hρ hF σ hT
   have e1 : ∀ B : Op (Site L) q,
       successHam (∑ Z ∈ F, H.term Z + B) (cutTerms H.term (R.squareCrossing F)) T t σ =
         (∑ Z ∈ outsideTerms R F σ, H.term Z + ∑ c : Failed σ, (t : ℂ) • T c.1.1 c.1.2 + B) +
@@ -446,8 +447,8 @@ variable [NeZero q]
 the same ordinary terms `F`, and `B⁺`, `B⁻` act far outside of the ring. If their pressures are ordered up
 to `η₀` for every choice of the openings, after the interior has been removed and with arbitrary separate
 fields of norm at most `H₀` on the arcs, then they are ordered up to `η₀ + ringError + s^{-a}`. -/
-theorem pressure_le_explicit (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)} (hF : ∀ Z ∈ F, H.term Z ≠ 0 → Z ⊆ Dsk)
-    {a : ℕ} {v : ℝ} (hv : 12 * (ρ₀ + 1) * (1 + b) * R.w ≤ v)
+theorem pressure_le_explicit (hg : R.Separated) (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)}
+    (hF : ∀ Z ∈ F, H.term Z ≠ 0 → Z ⊆ Dsk) {a : ℕ} {v : ℝ} (hv : 12 * (ρ₀ + 1) * (1 + b) * R.w ≤ v)
     (h1 : trialThreshold ρ₀ a * (1 + b) ≤ Real.log R.s) (h2 : Real.log R.s ≤ v)
     (h3 : trialThreshold ρ₀ a * v ≤ R.s * Real.log R.s) (h4 : 4 * (R.K : ℝ) ≤ (R.s : ℝ) ^ a)
     (h5 : (4 * a + 4) * Real.log R.s * Real.exp ((trialCost a + 1) * v) ≤ R.N)
@@ -488,7 +489,7 @@ theorem pressure_le_explicit (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)} (h
   have herF : (∑ Z ∈ F₁, H.term Z).IsHermitian := EvoAux.isHermitian_sum fun Z _ => H.hermitian Z
   -- the trials
   have htr : H.SquareTrials a F₁ (R.squareCrossing F₁) R.collar R.s v :=
-    squareTrials hρ (fun Z hZ => (hF' Z hZ).2.1) hv h1 h2 h3 h4 h5 h6
+    squareTrials hg hρ (fun Z hZ => (hF' Z hZ).2.1) hv h1 h2 h3 h4 h5 h6
   have hfar : ∀ μ k, ∀ p ∈ farSites R Dsk D₀, p ∈ (R.collar μ k)ᶜ := fun μ k p hp => by
     rw [mem_compl]
     intro h7
@@ -519,7 +520,7 @@ theorem pressure_le_explicit (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)} (h
     omega
   have hJD : farSites R Dsk D₀ ⊆ occSites R Dsk σ := fun p hp =>
     (mem_filter_univ p).mpr ⟨(arc_of_far (hJ p hp)).1, Or.inl (mem_filter.mp hp).1⟩
-  refine (success_le_iff hρ hF' σ hT hBp hBm hJD sBp sBm).mpr ?_
+  refine (success_le_iff hg hρ hF' σ hT hBp hBm hJD sBp sBm).mpr ?_
   have hD : (#(occSites R Dsk σ) : ℝ) ≤ nD := by
     refine le_trans ?_ hnD
     exact_mod_cast card_occSites_le Dsk σ
@@ -531,7 +532,7 @@ theorem pressure_le_explicit (hρ : ρ₀ ≤ R.r₀) {Dsk : Finset (Site L)} (h
     have h7 : Fintype.card (Failed σ) ≤ Fintype.card (R.Mark × Fin R.N) := Fintype.card_subtype_le _
     rw [Fintype.card_prod, Fintype.card_prod, Fintype.card_fin, Fintype.card_fin, Fintype.card_fin] at h7
     exact_mod_cast h7
-  have key := (ringTerms_of_success (H := H) hρ hF' σ hT).pressure_le hBp hBm hJD hJ sBp sBm hp.steps₁
+  have key := (ringTerms_of_success (H := H) hg hρ hF' σ hT).pressure_le hBp hBm hJD hJ sBp sBm hp.steps₁
     hp.steps₂ hp.width hp.height hp.margin href hp.sites_le hp.cs_nonneg hp.one_le_near hp.near_le hp.sectors
     hp.sectors_le hp.near_dim hp.near_ref ((mul_le_mul_of_nonneg_right hD hlogq).trans hp.dim) hp.ref
     (le_trans (add_le_add_left (add_le_add (mul_le_mul_of_nonneg_left hD hb) hfail) _) hp.norm) nBp nBm
@@ -1059,7 +1060,7 @@ theorem sizes_all (h : Lengths R Γ b x l t) {CΛ : ℝ} (hCΛ : CΛ ≤ Γ) (hq
     linarith
   have hNr : (R.N : ℝ) ≤ R.r := by
     have h1 := R.scales
-    have h2 : R.N * 1 ≤ R.N * R.g := Nat.mul_le_mul_left _ (by omega)
+    have h2 : R.N * 1 ≤ R.N * R.g := Nat.mul_le_mul_left _ R.one_le_g
     exact_mod_cast (by omega : R.N ≤ R.r)
   refine ⟨?_, ?_, ?_⟩
   · calc (R.r : ℝ) ^ 5 * Real.log q ≤ (R.r : ℝ) ^ 5 * R.r := by gcongr
@@ -1240,7 +1241,7 @@ namespace RingData
 variable {L : ℕ} [NeZero L] (R : RingData L)
 
 /-- **Admissible fields** for the openings `σ`: the field on an arc `α` is Hermitian, acts on the sites
-`R.fld σ α` of the band and of the room, and has norm at most `cap`. -/
+`R.fld σ α` of the arc with level at least `-30`, and has norm at most `cap`. -/
 def Admissible {q : ℕ} (cap : ℝ) (σ : R.Choice) (P : R.Arc → Op (Site L) q) : Prop :=
   ∀ α, (P α).IsHermitian ∧ SupportedOn (R.fld σ α) (P α) ∧ ‖P α‖ ≤ cap
 
@@ -1316,7 +1317,8 @@ variable [NeZero q]
 
 /-- The comparison for given lengths, if the constant `Γ` in `Lengths` is large enough. -/
 theorem comparison_of_lengths {H : Interaction L q ρ₀ b} {Dsk : Finset (Site L)}
-    {F : Finset (Finset (Site L))} {D₀ : ℕ} {v : ℝ} (h : Lengths R Γ b (Real.log R.s) l t) {Cm : ℕ} {CΛ : ℝ}
+    {F : Finset (Finset (Site L))} {D₀ : ℕ} {v : ℝ} (hg : R.Separated)
+    (h : Lengths R Γ b (Real.log R.s) l t) {Cm : ℕ} {CΛ : ℝ}
     (hCΛ0 : 0 ≤ CΛ) (hCΛ : CΛ ≤ Γ) (hc : beltConst q ((2 * ρ₀ + 1) ^ 2) ≤ Γ)
     (hr : 42 * ((a : ℝ) + 9) * (markovExp a + 10) ≤ beltRate q ((2 * ρ₀ + 1) ^ 2) ρ₀ * Γ) (hq : (q : ℝ) ≤ Γ)
     (h64 : 1289618 ≤ Γ) (hρΓ : 8400 * ((a : ℝ) + 9) * ρ₀ < Γ) (haΓ : (a : ℝ) + 10 ≤ Γ)
@@ -1338,7 +1340,8 @@ theorem comparison_of_lengths {H : Interaction L q ρ₀ b} {Dsk : Finset (Site 
     hw1 hw hK'
   obtain ⟨hv3, hv4⟩ := cost_le (a := a) h hw1 hv1 hv2 hth
   intro B₁ B₂ hB₁ hB₂ sB₁ sB₂ nB₁ nB₂ η₀ hop
-  have key := RingData.pressure_le_explicit (H := H) hρ hF hv1 hth hv3 hv4 hK' hN1 hN2 (sites_le h hDsk) hpar
+  have key := RingData.pressure_le_explicit (H := H) hg hρ hF hv1 hth hv3 hv4 hK' hN1 hN2
+    (sites_le h hDsk) hpar
     href hD₀ hB₁ hB₂ sB₁ sB₂ nB₁ nB₂ (η₀ := η₀) fun σ P hP => hop ⟨(σ, P), hP⟩
   refine le_trans ?_ key
   have h1 : 2 / (R.s : ℝ) ^ a = 1 / (R.s : ℝ) ^ a + 1 / (R.s : ℝ) ^ a := by ring
@@ -1380,16 +1383,22 @@ opened Hamiltonians are ordered up to `η₀`. Then the pressures of the two Ham
 
 The constants `Ch`, `Cw` and `C` depend only on the range `ρ₀`, on `q` and on the exponent `a`. The
 conditions are as follows, where `s` is the size of the cells, `r` the radius of the ring and `v` the cost
-of one trial. * (S1) `log s ≥ C (1 + b)`, and `Ch s ≤ hmax ≤ s²`. * (S2) `w ≥ Cw (1 + b) (log s)²`. * (S3)
-`12 (ρ₀ + 1) (1 + b) w ≤ v ≤ s`, and the number `N` of candidates satisfies the two conditions of Eq. (346),
-see `exists_trial_count`. * (S4) `4 K ≤ s^a` for the number `4 K` of marks. * (S5) `log r ≤ s^{1/8}`, the
-disk has at most `r⁴` sites, and `B⁺`, `B⁻` act at distance at least `D₀ ≥ g` from the square of radius `r`.
+of one trial.
+* (S0) The candidates at a mark are separated, `R.Separated`: their spacing `g` is large compared with `w`,
+  `hmax`, `r₀` and `s`.
+* (S1) `log s ≥ C (1 + b)`, and `Ch s ≤ hmax ≤ s²`.
+* (S2) `w ≥ Cw (1 + b) (log s)²`.
+* (S3) `12 (ρ₀ + 1) (1 + b) w ≤ v ≤ s`, and the number `N` of candidates satisfies the two conditions of
+  Eq. (346), see `exists_trial_count`.
+* (S4) `4 K ≤ s^a` for the number `4 K` of marks.
+* (S5) `log r ≤ s^{1/8}`, the disk has at most `r⁴` sites, and `B⁺`, `B⁻` act at distance at least `D₀ ≥ g`
+  from the square of radius `r`.
 * (S6) `B⁺` and `B⁻` have norm at most `r^a`. -/
 theorem exists_ring_comparison (ρ₀ q : ℕ) [NeZero q] (a : ℕ) :
     ∃ (Ch : ℕ) (Cw C : ℝ), 1 ≤ Ch ∧ 1 ≤ Cw ∧ 1 ≤ C ∧ ∀ {L : ℕ} [NeZero L] {b : ℝ} (H : Interaction L q ρ₀ b)
       (G : Scales L ρ₀) (R : RingData L) {Dsk : Finset (Site L)} {F : Finset (Finset (Site L))} {D₀ : ℕ}
       {v : ℝ},
-      G.M = 10000 → R.s = G.s → ρ₀ ≤ R.r₀ →
+      G.M = 10000 → R.s = G.s → ρ₀ ≤ R.r₀ → R.Separated →
       C * (1 + b) ≤ Real.log R.s → Ch * R.s ≤ R.hmax → R.hmax ≤ R.s ^ 2 →
       Cw * (1 + b) * Real.log R.s ^ 2 ≤ R.w →
       12 * (ρ₀ + 1) * (1 + b) * R.w ≤ v → v ≤ R.s →
@@ -1408,7 +1417,7 @@ theorem exists_ring_comparison (ρ₀ q : ℕ) [NeZero q] (a : ℕ) :
   have ay := abs_nonneg C₀
   have at' := abs_nonneg (trialThreshold ρ₀ a)
   refine ⟨2 * Cm + 1, Cw, X + |C₀| + |trialThreshold ρ₀ a|, by omega, hCw, by linarith, ?_⟩
-  intro L _ b H G R Dsk F D₀ v hM hsG hρ hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr hDsk hD₀ hF
+  intro L _ b H G R Dsk F D₀ v hM hsG hρ hg hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr hDsk hD₀ hF
   have hb := Restoration.strength_nonneg H
   have hy1 : 1 ≤ 1 + b := by linarith
   -- the consequences of the first condition
@@ -1442,7 +1451,7 @@ theorem exists_ring_comparison (ρ₀ q : ℕ) [NeZero q] (a : ℕ) :
   have href' := h1.mono le_rfl le_rfl (mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right hCΛ' (by linarith)) (by positivity : (0 : ℝ) ≤ (R.s : ℝ) ^ 2))
   have c3 := use (c := trialThreshold ρ₀ a) (by linarith [le_abs_self (trialThreshold ρ₀ a)])
-  exact comparison_of_lengths hlen hCΛ0 k1 k2 k3 k4 k5 k6 k7 href' hρ c3 hh1 hh2 hw1 hw2 hv1 hv2 hN1 hN2 hK
+  exact comparison_of_lengths hg hlen hCΛ0 k1 k2 k3 k4 k5 k6 k7 href' hρ c3 hh1 hh2 hw1 hw2 hv1 hv2 hN1 hN2 hK
     hDsk hD₀ hF
 
 /-- **The comparison in the form of the specification**, with the error `s^{-a}`. The hypotheses are those of
@@ -1452,7 +1461,7 @@ theorem exists_ring_pressure (ρ₀ q : ℕ) [NeZero q] (a : ℕ) :
     ∃ (Ch : ℕ) (Cw C : ℝ), 1 ≤ Ch ∧ 1 ≤ Cw ∧ 1 ≤ C ∧ ∀ {L : ℕ} [NeZero L] {b : ℝ} (H : Interaction L q ρ₀ b)
       (G : Scales L ρ₀) (R : RingData L) {Dsk : Finset (Site L)} {F : Finset (Finset (Site L))} {D₀ : ℕ}
       {v : ℝ},
-      G.M = 10000 → R.s = G.s → ρ₀ ≤ R.r₀ →
+      G.M = 10000 → R.s = G.s → ρ₀ ≤ R.r₀ → R.Separated →
       C * (1 + b) ≤ Real.log R.s → Ch * R.s ≤ R.hmax → R.hmax ≤ R.s ^ 2 →
       Cw * (1 + b) * Real.log R.s ^ 2 ≤ R.w →
       12 * (ρ₀ + 1) * (1 + b) * R.w ≤ v → v ≤ R.s →
@@ -1473,9 +1482,9 @@ theorem exists_ring_pressure (ρ₀ q : ℕ) [NeZero q] (a : ℕ) :
         Reg.pressure (∑ Z ∈ F, H.term Z + Bp) := by
   obtain ⟨Ch, Cw, C, h1, h2, h3, h⟩ := exists_ring_comparison ρ₀ q (a + 1)
   refine ⟨Ch, Cw, C, h1, h2, h3, ?_⟩
-  intro L _ b H G R Dsk F D₀ v hM hsG hρ hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr hDsk hD₀ hF Bp Bm hBp hBm sBp
-    sBm nBp nBm η₀ hop
-  have key := h H G R hM hsG hρ hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr hDsk hD₀ hF Bp Bm hBp hBm sBp sBm nBp
+  intro L _ b H G R Dsk F D₀ v hM hsG hρ hg hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr hDsk hD₀ hF Bp Bm hBp hBm
+    sBp sBm nBp nBm η₀ hop
+  have key := h H G R hM hsG hρ hg hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr hDsk hD₀ hF Bp Bm hBp hBm sBp sBm nBp
     nBm η₀ fun ξ => hop ξ.1.1 ξ.1.2 ξ.2
   have hb := Restoration.strength_nonneg H
   have hs2 : (2 : ℝ) ≤ R.s := by
@@ -1504,7 +1513,7 @@ open RingPressure
 numerical conditions are those of `exists_ring_comparison` for the ring of the disk. -/
 theorem exists_disk_comparison (ρ₀ q : ℕ) [NeZero q] (a : ℕ) :
     ∃ (Ch : ℕ) (Cw C : ℝ), 1 ≤ Ch ∧ 1 ≤ Cw ∧ 1 ≤ C ∧ ∀ {L : ℕ} [NeZero L] {b : ℝ} (H : Interaction L q ρ₀ b)
-      {G : Scales L ρ₀} (S : DiskData G) {v : ℝ}, G.M = 10000 → S.s = G.s →
+      {G : Scales L ρ₀} (S : DiskData G) {v : ℝ}, G.M = 10000 → S.s = G.s → S.toRingData.Separated →
       C * (1 + b) ≤ Real.log S.s → Ch * S.s ≤ S.hmax → S.hmax ≤ S.s ^ 2 →
       Cw * (1 + b) * Real.log S.s ^ 2 ≤ S.w →
       12 * (ρ₀ + 1) * (1 + b) * S.w ≤ v → v ≤ S.s →
@@ -1516,7 +1525,7 @@ theorem exists_disk_comparison (ρ₀ q : ℕ) [NeZero q] (a : ℕ) :
         (2 / (S.s : ℝ) ^ a) := by
   obtain ⟨Ch, Cw, C, h1, h2, h3, h⟩ := exists_ring_comparison ρ₀ q a
   refine ⟨Ch, Cw, C, h1, h2, h3, ?_⟩
-  intro L _ b H G S v hM hsG hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr
+  intro L _ b H G S v hM hsG hg hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr
   have h4 := S.lengths
   have h5 := S.toRingData.scales
   have hcard : #S.disk ≤ S.r ^ 4 := by
@@ -1526,7 +1535,7 @@ theorem exists_disk_comparison (ρ₀ q : ℕ) [NeZero q] (a : ℕ) :
       _ ≤ S.r ^ 2 * S.r ^ 2 := Nat.mul_le_mul_right _ (Nat.pow_le_pow_left h6 2)
       _ = S.r ^ 4 := by ring
   have key := h H G S.toRingData (Dsk := S.disk) (F := {Z | Z.Nonempty ∧ Z ⊆ S.disk}) (D₀ := S.g) hM hsG
-    S.range_eq.ge hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr hcard le_rfl fun Z hZ _ =>
+    S.range_eq.ge hg hC hh1 hh2 hw hv1 hv2 hN1 hN2 hK hlr hcard le_rfl fun Z hZ _ =>
       ((mem_filter_univ Z).mp hZ).2
   have e1 : ∀ σ : S.Choice,
       ({Z ∈ ({Z | Z.Nonempty ∧ Z ⊆ S.disk} : Finset (Finset (Site L))) | S.IsOuter σ Z} :
@@ -1657,8 +1666,8 @@ theorem exists_mesh_comparison (ρ₀ q : ℕ) [NeZero q] {a : ℕ} (ha : 9 ≤ 
     exact_mod_cast h4
   subst hKa
   refine hmain H ((K.diskLengths (1 + b) G h hM hL).disk c h₁ h₂) (v := K.trialPrice (1 + b) G.s) hM rfl
-    (use (by linarith)) (Nat.mul_le_mul_right _ hKh) hChs ?_ ?_ hprice h.le_cand h.cand_le
-    (marks_le K h hM hL ha hs7) hlogr
+    (K.disk_separated h hM hL c h₁ h₂) (use (by linarith)) (Nat.mul_le_mul_right _ hKh) hChs ?_ ?_ hprice
+    h.le_cand h.cand_le (marks_le K h hM hL ha hs7) hlogr
   · refine le_trans ?_ h.le_width
     rw [mul_assoc, mul_assoc]
     exact mul_le_mul_of_nonneg_right hKw (by positivity)

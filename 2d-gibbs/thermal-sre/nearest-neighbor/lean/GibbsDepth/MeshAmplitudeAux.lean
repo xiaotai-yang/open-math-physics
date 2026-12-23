@@ -353,7 +353,7 @@ variable {L ρ₀ : ℕ} {G : Scales L ρ₀} [NeZero L] {S : DiskData G} {σ : 
 /-! #### Fields -/
 
 theorem fld_subset_cbox (S : DiskData G) (σ : S.Choice) (a : S.Arc) : S.fld σ a ⊆ S.cbox := fun _ hp =>
-  (mem_cbox_of_mem_band (fld_subset σ a hp)).1
+  (mem_cbox_of_mem_fld hp).1
 
 /-- **A field has a larger diameter than an ordinary term.** -/
 theorem not_diamLE_fld (S : DiskData G) (σ : S.Choice) (a : S.Arc) : ¬ DiamLE (S.fld σ a) ρ₀ := fun hd => by
@@ -365,7 +365,8 @@ theorem not_diamLE_fld (S : DiskData G) (σ : S.Choice) (a : S.Arc) : ¬ DiamLE 
       omega
     · simp only [roomLen]
       omega
-  have h₂ : #(S.room a) ≤ #(S.fld σ a) := card_le_card subset_union_right
+  have h₂ : #(S.room a) ≤ #(S.fld σ a) :=
+    card_le_card (subset_union_right.trans (band_union_room_subset_fld σ a))
   have h₂ := (Nat.mul_le_mul_left (S.N * S.g) h₁).trans ((S.toRingData.le_card_room a).trans h₂)
   have h₃ : 0 < #(S.fld σ a) := lt_of_lt_of_le (Nat.mul_pos (by omega) (by omega)) h₂
   obtain ⟨y, hy⟩ := card_pos.mp h₃
@@ -389,7 +390,7 @@ theorem fld_injective (S : DiskData G) (σ : S.Choice) : Function.Injective (S.f
 /-! #### Positions of the terms -/
 
 /-- The used sites are close to the ring or outside. -/
-theorem mem_used : p ∈ S.used ↔ p ∈ S.disk ∧ S.r ≤ S.rho p + 4 * (S.N * S.g) := mem_filter
+theorem mem_used : p ∈ S.used ↔ p ∈ S.disk ∧ S.r ≤ S.rho p + 5 * (S.N * S.g) := mem_filter
 
 /-- A term that crosses the boundary of the disk is not contained in a cell. -/
 theorem lev_pos_of_disk (h : Straddles S.disk Z) : 0 < G.lev Z := h.lev_pos fun _ _ => mem_disk_congr
@@ -464,7 +465,7 @@ theorem lineEnd_spec (hh : 3 * h ≤ S.N * S.g) (hk : k < S.wallCap μ) (hp : p 
       S.off μ p ≤ 2 * S.u * (k + 1) := by
   have h₀ := S.lengths
   obtain ⟨h₁, h₂, h₃⟩ := mem_lineEnd.mp hp
-  have h₄ : S.r ≤ S.rho p + 4 * (S.N * S.g) ∧ S.rho p ≤ S.r + 3 * (S.N * S.g) := by
+  have h₄ : S.r ≤ S.rho p + 5 * (S.N * S.g) ∧ S.rho p ≤ S.r + 3 * (S.N * S.g) := by
     rcases mem_union.mp h₂ with h₂ | h₂
     · obtain ⟨y, hy, h₅⟩ := mem_thicken.mp h₂
       have h₆ := (lineStart_spec hy).2
@@ -815,7 +816,7 @@ theorem sq_of_nrm_pos (h : p ∈ (A.dsk v).disk) (hp : 0 < (A.dsk v).nrm f p) :
 -/
 theorem le_nrm_of_notMem (h : A.col (lon (edgeAt v f).2 p) = lon (edgeAt v f).2 (edgeAt v f).1)
     (ht : 4 * (A.tr (edgeAt v f) p).natAbs ≤ A.r) (hp : p ∉ A.removed) :
-    (A.r : ℤ) ≤ (A.dsk v).nrm f p + 4 * (A.N * A.g : ℕ) := by
+    (A.r : ℤ) ≤ (A.dsk v).nrm f p + 5 * (A.N * A.g : ℕ) := by
   have h₃ := lg_of_notMem h ht hp
   rcases edgeAt_spec v f with ⟨h₁, h₂⟩ | ⟨h₁, h₂⟩
   · generalize edgeAt v f = e at *
@@ -928,7 +929,7 @@ theorem mem_markStrip_of_face (hp : p ∈ (A.dsk v).used) (hf : (A.dsk v).nrm f 
     (h : (A.dsk v).off (f, k) p ≤ w) : p ∈ A.markStrip (edgeAt v f) k w := by
   have h₀ := A.toDiskLengths.scales
   obtain ⟨h₁, h₂⟩ := mem_filter.mp hp
-  have h₂ : A.r ≤ (A.dsk v).rho p + 4 * (A.N * A.g) := h₂
+  have h₂ : A.r ≤ (A.dsk v).rho p + 5 * (A.N * A.g) := h₂
   obtain ⟨h₃, h₄, -⟩ := edgeAt_coords v f p
   have h₅ : ((A.dsk v).tan f p - (A.dsk v).pos f k).natAbs ≤ w := h
   rw [h₃, h₄] at h₅

@@ -371,7 +371,7 @@ theorem Kept.disjoint_removed_or (h : A.Kept exc ξ Z) (hZ : DiamLE Z ρ₀) :
   by_cases hve : v ∈ exc
   · exact h₂ ⟨v, hve, h₃⟩
   · have h₄ := (kept_iff_isOuter hve ⟨p, hp⟩ h₃).mp h
-    have h₅ : A.r ≤ (A.dsk v).rho p + 4 * (A.N * A.g) := (mem_used.mp (outer_subset_used hZ h₄ h₃ hp)).2
+    have h₅ : A.r ≤ (A.dsk v).rho p + 5 * (A.N * A.g) := (mem_used.mp (outer_subset_used hZ h₄ h₃ hp)).2
     omega
 
 /-- **The depth of the kept terms.** All sites of a kept term that is not contained in a disk of `exc` have
@@ -817,7 +817,7 @@ theorem rim_inter_subset (hl : l ≤ A.D) : A.rim v l ∩ (A.dsk v).disk ⊆ (A.
   have h₀ := A.toDiskLengths.scales
   obtain ⟨h₁, h₂⟩ := mem_inter.mp hx
   have h₃ := (mem_rim.mp h₁).1
-  exact mem_used.mpr ⟨h₂, by change A.r ≤ (A.dsk v).rho x + 4 * (A.N * A.g); omega⟩
+  exact mem_used.mpr ⟨h₂, by change A.r ≤ (A.dsk v).rho x + 5 * (A.N * A.g); omega⟩
 
 /-- The rim and the disk lie in the four squares around the junction. -/
 theorem sq_mem_around_of_rim (hl : l ≤ A.D) (hx : x ∈ A.rim v l ∪ (A.dsk v).disk) : A.sq x ∈ around v := by
@@ -1738,7 +1738,7 @@ theorem fld_slab_or_disjoint (v : Vtx A.n) (σ : (A.dsk v).Choice) (a : (A.dsk v
   -- all sites of the arc lie between the same marks
   refine h₁ fun q hq => ?_
   obtain ⟨r₁, r₂⟩ := rho_of_mem_fld hq
-  have r₁ : A.r ≤ (A.dsk v).rho q + 3 * (A.N * A.g) := r₁
+  have r₁ : A.r ≤ (A.dsk v).rho q + 4 * (A.N * A.g) := r₁
   have hqA : (A.dsk v).r < (A.dsk v).rho q + 10 * (A.dsk v).u := by
     change A.r < (A.dsk v).rho q + 10 * A.u; omega
   obtain ⟨q₁, q₂, q₃⟩ := (sec_eq_inl_iff hqA).mp ((sec_of_mem_fld hq).trans hs)
@@ -2688,7 +2688,7 @@ theorem walls_markEnd (t : SeamScales A) (hv : v ∉ exc) (μ : (A.dsk v).Mark)
     have h₅ : A.r ≤ (A.dsk v).rho x + A.N * A.g := h₅
     rw [level_of_mem h₂]
     exact wall_eq_zero_of_off (μ := μ) h₄
-      (by change A.r ≤ (A.dsk v).rho x + 4 * (A.N * A.g); omega)
+      (by change A.r ≤ (A.dsk v).rho x + 5 * (A.N * A.g); omega)
       (by change (A.dsk v).off μ x < A.u; omega)
   · -- the cores
     obtain ⟨v', a, hc⟩ := hcore i
@@ -2802,7 +2802,7 @@ theorem dist_fld_of_mem_seams (hZ : Z ∈ (t.seams exc ξ).seams) (hl : ¬ t.IsL
   · have hxd := subset_disk_of_straddles hd h
     by_cases e : v = v'
     · subst e
-      have h₂ : A.D ≤ 4 * Site.dist y x := dist_fld_cbox (fld_subset _ a hy) hd h.1 h.2 hx
+      have h₂ : A.D ≤ 4 * Site.dist y x := dist_fld_cbox hy hd h.1 h.2 hx
       rw [Site.dist_comm] at h₂
       omega
     · have := dist_disk_disk e (hxd hx) hy'
@@ -2853,7 +2853,7 @@ theorem start_or_far (t : SeamScales A) (h₁ : e.1 ∉ exc) (h₂ : tip e ∉ e
     push Not at hbox
     intro x hx v' a y hy
     have h₄ : A.D ≤ 4 * Site.dist y x :=
-      dist_fld_of_notMem_cbox (fld_subset _ a hy) (disjoint_left.mp (hbox v') hx)
+      dist_fld_of_notMem_cbox hy (disjoint_left.mp (hbox v') hx)
     rw [Site.dist_comm] at h₄
     omega
 
@@ -2927,8 +2927,8 @@ theorem dist_lineEnd (h : (v, l) ≠ (v', l')) (hx : x ∈ t.lineEnd ξ v l) (hy
   by_cases e : v = v'
   · subst e
     have hne : l ≠ l' := fun e => h (by rw [e])
-    have x₅ : A.r ≤ (A.dsk v).rho x + 4 * (A.N * A.g) := (mem_used.mp x₁).2
-    have y₅ : A.r ≤ (A.dsk v).rho y + 4 * (A.N * A.g) := (mem_used.mp y₁).2
+    have x₅ : A.r ≤ (A.dsk v).rho x + 5 * (A.N * A.g) := (mem_used.mp x₁).2
+    have y₅ : A.r ≤ (A.dsk v).rho y + 5 * (A.N * A.g) := (mem_used.mp y₁).2
     have x₂ : (A.dsk v).rho x ≤ A.r + 3 * (A.N * A.g) := x₂
     have y₂ : (A.dsk v).rho y ≤ A.r + 3 * (A.N * A.g) := y₂
     have hd := supDist_le_dist x y

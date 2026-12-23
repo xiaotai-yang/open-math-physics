@@ -442,7 +442,7 @@ theorem linePos_near (e : Edg A.n) (j : Fin 6) :
   rw [← pos_line_fst]
   exact (A.dsk e.1).lab_near (out e.2) j
 
-theorem mem_unused : p ∈ A.unused v ↔ (A.dsk v).rho p + 4 * (A.N * A.g) < A.r := by
+theorem mem_unused : p ∈ A.unused v ↔ (A.dsk v).rho p + 5 * (A.N * A.g) < A.r := by
   rw [unused, mem_sdiff, used, mem_filter]
   constructor
   · rintro ⟨h₁, h₂⟩
@@ -451,7 +451,7 @@ theorem mem_unused : p ∈ A.unused v ↔ (A.dsk v).rho p + 4 * (A.N * A.g) < A.
     exact ⟨mem_disk_of_rho_lt (lt_of_le_of_lt (Nat.le_add_right _ _) (h.trans_le (Nat.le_add_right _ _))),
       fun h' => absurd h (not_lt.mpr h'.2)⟩
 
-theorem mem_removed : p ∈ A.removed ↔ ∃ v, (A.dsk v).rho p + 4 * (A.N * A.g) < A.r := by
+theorem mem_removed : p ∈ A.removed ↔ ∃ v, (A.dsk v).rho p + 5 * (A.N * A.g) < A.r := by
   simp only [removed, mem_biUnion, mem_univ, true_and, mem_unused]
 
 theorem mem_corr : p ∈ A.corr e ↔ A.col (lon e.2 p) = lon e.2 e.1 ∧
@@ -475,21 +475,21 @@ theorem tr_le_of_mem (h : p ∈ A.corr e ∪ A.band e) : A.col (lon e.2 p) = lon
 
 /-- A site near the axis of an edge that is not removed is far from both ends. -/
 theorem lg_of_notMem (h : A.col (lon e.2 p) = lon e.2 e.1) (ht : 4 * (A.tr e p).natAbs ≤ A.r)
-    (hp : p ∉ A.removed) : A.r ≤ A.lg e p + 4 * (A.N * A.g : ℕ) ∧ A.r ≤ -A.lg' e p + 4 * (A.N * A.g : ℕ) := by
+    (hp : p ∉ A.removed) : A.r ≤ A.lg e p + 5 * (A.N * A.g : ℕ) ∧ A.r ≤ -A.lg' e p + 5 * (A.N * A.g : ℕ) := by
   have h₀ := A.toDiskLengths.scales
   have h₁ := disp_of_col h
   have h₂ := disp_of_col' h
   have h₃ := rho_fst e p
   have h₄ := rho_tip e p
-  have h₅ : ¬ (A.dsk e.1).rho p + 4 * (A.N * A.g) < A.r := fun h => hp (mem_removed.mpr ⟨_, h⟩)
-  have h₆ : ¬ (A.dsk (tip e)).rho p + 4 * (A.N * A.g) < A.r := fun h => hp (mem_removed.mpr ⟨_, h⟩)
+  have h₅ : ¬ (A.dsk e.1).rho p + 5 * (A.N * A.g) < A.r := fun h => hp (mem_removed.mpr ⟨_, h⟩)
+  have h₆ : ¬ (A.dsk (tip e)).rho p + 5 * (A.N * A.g) < A.r := fun h => hp (mem_removed.mpr ⟨_, h⟩)
   change 0 ≤ A.lg e p ∧ A.lg e p < _ at h₁
   change A.lg' e p = A.lg e p - _ at h₂
   omega
 
 /-- Such a site is far from the starts of all columns. -/
 theorem le_cyc_lon (h : A.col (lon e.2 p) = lon e.2 e.1) (ht : 4 * (A.tr e p).natAbs ≤ A.r)
-    (hp : p ∉ A.removed) (k : ZMod A.n) : A.r ≤ cyc (lon e.2 p - A.start k) + 4 * (A.N * A.g) := by
+    (hp : p ∉ A.removed) (k : ZMod A.n) : A.r ≤ cyc (lon e.2 p - A.start k) + 5 * (A.N * A.g) := by
   have h₁ := lg_of_notMem h ht hp
   have h₂ := A.sizes
   by_cases h₃ : k = lon e.2 e.1
@@ -566,7 +566,7 @@ theorem notMem_removed_of_mem_used (h : p ∈ (A.dsk v).used) : p ∉ A.removed 
   have h₀ := A.sizes
   obtain ⟨h₁, h₂⟩ := mem_filter.mp h
   obtain ⟨v', h₃⟩ := mem_removed.mp hp
-  have h₄ : A.r ≤ (A.dsk v).rho p + 4 * (A.N * A.g) := h₂
+  have h₄ : A.r ≤ (A.dsk v).rho p + 5 * (A.N * A.g) := h₂
   by_cases h₅ : v = v'
   · rw [h₅] at h₄; omega
   · have h₆ : p ∈ (A.dsk v').disk := (mem_sdiff.mp (mem_unused.mpr h₃)).1
@@ -619,8 +619,8 @@ theorem dist_corr_corr (h : e ≠ e') (hp : p ∈ A.corr e ∪ A.band e) (hq : q
         cases b
         · rw [show v = v' from Prod.ext hl ht]
         · rw [show v = v' from Prod.ext ht hl])
-      have h₉ : ¬ cyc (lon b p - lon b q) < A.r - 4 * (A.N * A.g) := fun h₉ => by
-        have := col_eq_of_cyc_lt (A := A) (δ := A.r - 4 * (A.N * A.g)) (fun k => by have := h₇ k; omega) h₉
+      have h₉ : ¬ cyc (lon b p - lon b q) < A.r - 5 * (A.N * A.g) := fun h₉ => by
+        have := col_eq_of_cyc_lt (A := A) (δ := A.r - 5 * (A.N * A.g)) (fun k => by have := h₇ k; omega) h₉
         exact hl (h₁.symm.trans (this.symm.trans h₄))
       omega
     · have := le_cyc_of_start_ne (A := A) (a := tra b p) (a' := tra b q) ht
@@ -679,7 +679,7 @@ theorem col_of_near (hZ : DiamLE Z ρ₀) (hf : Disjoint Z A.removed) (hp : p �
   rw [dist_eq e.2] at h₂
   constructor
   · rw [← h]
-    exact col_eq_of_cyc_lt (δ := A.r - 4 * (A.N * A.g)) (fun k => by have := h₁ k; omega) (by omega)
+    exact col_eq_of_cyc_lt (δ := A.r - 5 * (A.N * A.g)) (fun k => by have := h₁ k; omega) (by omega)
   · have h₃ := cyc_sub_le (tra e.2 x) (tra e.2 p) (A.start (tra e.2 e.1))
     have h₄ : cyc (tra e.2 p - A.start (tra e.2 e.1)) = (A.tr e p).natAbs := rfl
     rw [cyc_sub_comm] at h₂
@@ -925,7 +925,7 @@ theorem mem_corr_iff_piece_fst (hp : p ∈ (A.dsk e.1).used) : p ∈ A.corr e �
   have h₀ := A.toDiskLengths.scales
   have hr := notMem_removed_of_mem_used hp
   obtain ⟨h₁, h₂⟩ := mem_filter.mp hp
-  have h₂ : A.r ≤ (A.dsk e.1).rho p + 4 * (A.N * A.g) := h₂
+  have h₂ : A.r ≤ (A.dsk e.1).rho p + 5 * (A.N * A.g) := h₂
   have h₃ : (A.dsk e.1).r < (A.dsk e.1).rho p + 10 * (A.dsk e.1).u := by
     change A.r < (A.dsk e.1).rho p + 10 * A.u; omega
   have h₄ := rho_fst e p
@@ -952,7 +952,7 @@ theorem mem_corr_iff_piece_tip (hp : p ∈ (A.dsk (tip e)).used) : p ∈ A.corr 
   have h₀ := A.toDiskLengths.scales
   have hr := notMem_removed_of_mem_used hp
   obtain ⟨h₁, h₂⟩ := mem_filter.mp hp
-  have h₂ : A.r ≤ (A.dsk (tip e)).rho p + 4 * (A.N * A.g) := h₂
+  have h₂ : A.r ≤ (A.dsk (tip e)).rho p + 5 * (A.N * A.g) := h₂
   have h₃ : (A.dsk (tip e)).r < (A.dsk (tip e)).rho p + 10 * (A.dsk (tip e)).u := by
     change A.r < (A.dsk (tip e)).rho p + 10 * A.u; omega
   have h₄ := rho_tip e p
@@ -1004,7 +1004,7 @@ theorem sq_of_piece (hp : p ∈ (A.dsk v).used)
     A.sq p = pieceSq v ((A.dsk v).piece p) := by
   have h₀ := A.toDiskLengths.scales
   obtain ⟨h₁, h₂⟩ := mem_filter.mp hp
-  have h₂ : A.r ≤ (A.dsk v).rho p + 4 * (A.N * A.g) := h₂
+  have h₂ : A.r ≤ (A.dsk v).rho p + 5 * (A.N * A.g) := h₂
   have h₃ : (A.dsk v).r < (A.dsk v).rho p + 10 * (A.dsk v).u := by
     change A.r < (A.dsk v).rho p + 10 * A.u; omega
   -- positions of the outer lines and the cut lines

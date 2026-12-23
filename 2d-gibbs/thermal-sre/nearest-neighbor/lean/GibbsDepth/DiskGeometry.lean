@@ -11,8 +11,9 @@ openings of six marks. For a choice `σ` of the openings, the Hamiltonian of the
 
 * ordinary terms on sets `Z` of diameter at most `r₀` without sites in the openings and with some site of
   level less than `-1`, see `RingData.IsOuter`, and
-* one term of arbitrary norm on every arc `a`, with support `RingData.fld σ a`: the sites of the arc with
-  `|lev| ≤ 10` and the room of the arc.
+* one term of arbitrary norm on every arc `a`, with support `RingData.fld σ a`: all sites of the arc with
+  level at least `-30`, up to the depth `4 N g`. They contain the band and the room of the arc, by
+  `RingData.band_union_room_subset_fld`, and also the sites directly behind the openings.
 
 **Mark lines.** The line of a mark `μ` is `{tan = pos μ}`, and `Crosses μ Z` means that `Z` has sites on both
 sides. The height `elev σ μ x` is measured from the center of the opening, and `off μ x` is the distance from
@@ -214,9 +215,12 @@ def IsOuter (σ : R.Choice) (Z : Finset (Site L)) : Prop :=
 
 instance (σ : R.Choice) : DecidablePred (R.IsOuter σ) := fun _ => inferInstanceAs (Decidable (_ ∧ _))
 
-/-- The support of the field on the arc `a`: the sites with `|lev| ≤ 10` and the room. -/
+/-- **The support of the field on the arc `a`**: the sites of the arc with level at least `-30` that do not
+lie in an opening, up to the depth `4 N g` below the square of radius `r`. This set contains the band and the
+room of the arc, and the sites directly behind the openings. The condition on the level keeps it away from the
+cones above the openings. -/
 def fld [NeZero L] (σ : R.Choice) (a : R.Arc) : Finset (Site L) :=
-  ({p | R.Occ σ p ∧ |R.lev σ p| ≤ 10 ∧ R.sec p = a} : Finset (Site L)) ∪ R.room a
+  {p | R.Occ σ p ∧ -30 ≤ R.lev σ p ∧ R.r ≤ R.rho p + 4 * (R.N * R.g) ∧ R.sec p = a}
 
 /-- The height of `p` above the center of the selected opening at the mark `μ`, in the normal direction. -/
 def elev (σ : R.Choice) (μ : R.Mark) (p : Site L) : ℤ := R.nrm μ.1 p - (R.r - R.dep (σ μ))
@@ -237,31 +241,43 @@ end Defs
 section Outer
 variable {R : RingData L} {σ : R.Choice} {p q x : Site L} {Z : Finset (Site L)} {μ ν : R.Mark}
 
-theorem mem_fld [NeZero L] {a : R.Arc} :
-    p ∈ R.fld σ a ↔ (R.Occ σ p ∧ |R.lev σ p| ≤ 10 ∧ R.sec p = a) ∨ p ∈ R.room a := by
-  rw [fld, mem_union, mem_filter_univ]
+theorem mem_fld [NeZero L] {a : R.Arc} : p ∈ R.fld σ a ↔
+    R.Occ σ p ∧ -30 ≤ R.lev σ p ∧ R.r ≤ R.rho p + 4 * (R.N * R.g) ∧ R.sec p = a := mem_filter_univ p
 
-theorem fld_subset [NeZero L] (σ : R.Choice) (a : R.Arc) : R.fld σ a ⊆ R.band σ a ∪ R.room a := fun p hp => by
-  rcases mem_fld.mp hp with ⟨h₁, h₂, h₃⟩ | h
-  · exact mem_union_left _ (mem_band.mpr ⟨h₁, h₂.trans (by norm_num), h₃⟩)
-  · exact mem_union_right _ h
+/-- **The fields can act on the band and on the room of their arc.** -/
+theorem band_union_room_subset_fld [NeZero L] (σ : R.Choice) (a : R.Arc) :
+    R.band σ a ∪ R.room a ⊆ R.fld σ a := fun p hp => by
+  have h₀ := R.scales
+  rcases mem_union.mp hp with hp | hp
+  · obtain ⟨h₁, h₂, h₃⟩ := mem_band.mp hp
+    have h₄ := rho_of_band h₁ h₂
+    exact mem_fld.mpr ⟨h₁, (abs_le.mp h₂).1, by omega, h₃⟩
+  · obtain ⟨h₁, h₂⟩ := le_lev_of_mem_room σ hp
+    have h₃ := room_spec hp
+    exact mem_fld.mpr ⟨h₁, by linarith, by omega, h₃.1⟩
+
+/-- **The fields can act directly behind the openings.** All occupied sites with level at least `-5`, up to
+the depth `3 N g + 1`, belong to the support of the field on their arc. -/
+theorem mem_fld_of_le_lev [NeZero L] (hp : R.Occ σ p) (hl : -5 ≤ R.lev σ p)
+    (hd : R.r ≤ R.rho p + 3 * (R.N * R.g) + 1) : p ∈ R.fld σ (R.sec p) := by
+  have h₀ := R.scales
+  exact mem_fld.mpr ⟨hp, by linarith, by omega, rfl⟩
 
 /-- **Fields lie in one arc.** -/
-theorem sec_of_mem_fld [NeZero L] {a : R.Arc} (h : p ∈ R.fld σ a) : R.sec p = a :=
-  (mem_fld.mp h).elim (fun h => h.2.2) fun h => (room_spec h).1
+theorem sec_of_mem_fld [NeZero L] {a : R.Arc} (h : p ∈ R.fld σ a) : R.sec p = a := (mem_fld.mp h).2.2.2
 
 theorem rho_of_mem_fld [NeZero L] {a : R.Arc} (h : p ∈ R.fld σ a) :
-    R.r ≤ R.rho p + 3 * (R.N * R.g) ∧ R.rho p ≤ R.r + 30 * R.hmax := by
-  have h₀ := R.scales
-  rcases mem_fld.mp h with ⟨h₁, h₂, -⟩ | h
-  · have := rho_of_band h₁ (h₂.trans (by norm_num))
-    omega
-  · have := room_spec h
-    omega
+    R.r ≤ R.rho p + 4 * (R.N * R.g) ∧ R.rho p ≤ R.r + 30 * R.hmax := by
+  obtain ⟨h₁, h₂, h₃, -⟩ := mem_fld.mp h
+  exact ⟨h₃, rho_le_of_le_lev h₁ h₂⟩
 
 /-- The diameter of the support of a field, Fact 10 of the ring. -/
-theorem fld_diamLE [NeZero L] (σ : R.Choice) (a : R.Arc) : DiamLE (R.fld σ a) (82 * R.u) :=
-  (diamLE_band_union_room σ a).subset (fld_subset σ a)
+theorem fld_diamLE [NeZero L] (σ : R.Choice) (a : R.Arc) : DiamLE (R.fld σ a) (82 * R.u) := by
+  intro p hp q hq
+  have h₁ := supDist_le_of_sec_eq ((sec_of_mem_fld hp).trans (sec_of_mem_fld hq).symm) (rho_of_mem_fld hp)
+    (rho_of_mem_fld hq)
+  have h₂ := dist_le_two_mul_supDist p q
+  omega
 
 theorem disjoint_fld [NeZero L] (σ : R.Choice) {a b : R.Arc} (h : a ≠ b) : Disjoint (R.fld σ a) (R.fld σ b) :=
   disjoint_left.mpr fun _ h₁ h₂ => h ((sec_of_mem_fld h₁).symm.trans (sec_of_mem_fld h₂))
@@ -435,24 +451,24 @@ open RingGeometry
 section Heights
 variable {R : RingData L} {σ : R.Choice} {p q x : Site L} {Z : Finset (Site L)} {μ ν : R.Mark}
 
-/-- **Distance from the band.** The points of the cone `off ≤ elev` above an opening, with `elev ≥ w`, are at
-distance at least `elev / 2` from the band `|lev| ≤ 30`. This contains `ray_separation`. -/
+/-- **Distance from the levels above `-30`.** The points of the cone `off ≤ elev` above an opening, with
+`elev ≥ w`, are at distance at least `elev / 2` from all occupied sites with level at least `-30`. This
+contains `ray_separation`. -/
 theorem elev_le_supDist (hw : (R.w : ℤ) ≤ R.elev σ μ x) (hx : (R.off μ x : ℤ) ≤ R.elev σ μ x)
-    (hp : R.Occ σ p) (hl : |R.lev σ p| ≤ 30) : R.elev σ μ x ≤ 2 * supDist x p := by
+    (hp : R.Occ σ p) (hl : -30 ≤ R.lev σ p) : R.elev σ μ x ≤ 2 * supDist x p := by
   obtain ⟨t, ht⟩ : ∃ t : ℕ, R.elev σ μ x = t := ⟨(R.elev σ μ x).toNat, by omega⟩
   rw [ht] at hw hx ⊢
   have hn : R.nrm μ.1 x = R.r - R.dep (σ μ) + t := by rw [elev] at ht; omega
   rw [off] at hx
   have h₀ := R.scales
   obtain ⟨s₁, s₂, s₃, s₄, s₅, s₆, s₇, s₈⟩ := R.scales_real
-  obtain ⟨hv₁, -⟩ := abs_v_le_of_band hp hl
+  obtain ⟨hv₁, hv₂⟩ := neg_le_v_of_le_lev hp hl
   have hd := dep_add_le (σ μ)
   have hρ : R.r + t ≤ R.rho p + R.dep (σ μ) + supDist x p := by
     have h₁ := R.nrm_le_rho μ.1 x
     have h₂ := R.rho_le_add x p
     omega
   have hρ : (R.r : ℝ) + t ≤ R.rho p + R.dep (σ μ) + supDist x p := by exact_mod_cast hρ
-  have hv := abs_le.mp hv₁
   have hD : (0 : ℝ) ≤ supDist x p := Nat.cast_nonneg _
   have ht₀ : (R.w : ℝ) ≤ t := by exact_mod_cast hw
   suffices (t : ℝ) ≤ 2 * supDist x p by exact_mod_cast this
@@ -470,35 +486,24 @@ theorem elev_le_supDist (hw : (R.w : ℤ) ≤ R.elev σ μ x) (hx : (R.off μ x 
     rw [SeparatedSigns.supDist_comm p x] at h₇
     have h₈ : (R.z σ p : ℝ) ≤ t + supDist x p := by
       exact_mod_cast (by omega : R.z σ p ≤ t + supDist x p)
-    have h₉ : |R.v σ p| ≤ 30 * R.H σ p := by
-      rw [abs_v_eq hp]
-      exact mul_le_mul_of_nonneg_right hl (R.H_pos σ p).le
     have h₁₀ := R.H_le σ p
-    have h₁₁ := (abs_le.mp h₉).1
-    rw [v] at h₁₁
+    rw [v] at hv₁
     linarith
   · -- far from the mark the interpolated depth is negligible
     have h₂ : (R.u : ℝ) ≤ 10 * t := by exact_mod_cast h₁.le
     have h₃ := R.h_nonneg σ p
     have h₄ : (R.dep (σ μ) : ℝ) + R.g ≤ R.N * R.g := by exact_mod_cast hd
-    have h₅ := hv.1
-    rw [v] at h₅
+    rw [v] at hv₂
     linarith
 
 /-- **Distance from the fields.** The points of the cone above an opening are at distance at least `elev / 2`
 from the supports of all fields. -/
 theorem elev_le_dist [NeZero L] {a : R.Arc} (hw : (R.w : ℤ) ≤ R.elev σ μ x)
     (hx : (R.off μ x : ℤ) ≤ R.elev σ μ x) (hp : p ∈ R.fld σ a) : R.elev σ μ x ≤ 2 * Site.dist x p := by
-  have h₁ := supDist_le_dist x p
-  rcases mem_fld.mp hp with ⟨h₂, h₃, -⟩ | h₂
-  · have := elev_le_supDist hw hx h₂ (h₃.trans (by norm_num))
-    omega
-  · have h₃ := room_spec h₂
-    have h₄ := R.nrm_le_rho μ.1 x
-    have h₅ := R.rho_le_add x p
-    have h₆ := dep_add_le (σ μ)
-    rw [elev]
-    omega
+  obtain ⟨h₁, h₂, -⟩ := mem_fld.mp hp
+  have h₃ := supDist_le_dist x p
+  have h₄ := elev_le_supDist hw hx h₁ h₂
+  omega
 
 /-- The points of the cone above an opening lie in the exterior. -/
 theorem lev_le_of_elev (hw : (R.w : ℤ) < R.elev σ μ x) (hx : (R.off μ x : ℤ) ≤ R.elev σ μ x) :
@@ -581,8 +586,8 @@ theorem rim_mem_fld [NeZero L] (σ : R.Choice) (μ : R.Mark) :
       rw [supDist_ctr_mark] at e₃
       rw [SeparatedSigns.supDist_comm (R.mark μ) (R.rim σ μ)] at e₂
       omega
-  refine mem_fld.mpr (.inl ⟨hocc, ?_, ?_⟩)
-  · rw [lev_of_occ hocc, h₈, zero_div, abs_zero]
+  refine mem_fld.mpr ⟨hocc, ?_, by omega, ?_⟩
+  · rw [lev_of_occ hocc, h₈, zero_div]
     norm_num
   · rw [sec_of_off_lt (μ := μ) (by omega) (by rw [off, h₂]; omega), if_neg (by omega)]
 
@@ -909,8 +914,10 @@ def disk [NeZero L] : Finset (Site L) := S.rect S.dl
 /-- The box inside the curve `c`. -/
 def cbox [NeZero L] : Finset (Site L) := S.rect S.cl
 
-/-- The sites of the disk that the opened Hamiltonian can use. -/
-def used [NeZero L] : Finset (Site L) := {p ∈ S.disk | S.r ≤ S.rho p + 4 * (S.N * S.g)}
+/-- The sites of the disk that the opened Hamiltonian and the regions of the gates can use: those up to the
+depth `5 N g` below the square of radius `r`. The supports of the fields have depth at most `4 N g`, and the
+regions about them are larger by at most `N g`. -/
+def used [NeZero L] : Finset (Site L) := {p ∈ S.disk | S.r ≤ S.rho p + 5 * (S.N * S.g)}
 
 /-- The mark at which the designated line `l` starts. -/
 def line (l : Fin 4 × Fin 6) : S.Mark := (l.1, S.lab l.1 l.2)
@@ -937,7 +944,7 @@ def piece (p : Site L) : Piece := S.pieceOfArc (S.sec p)
 
 /-- The part of the opened disk inside the curve `c` that belongs to one piece. -/
 def part [NeZero L] (κ : Piece) : Finset (Site L) :=
-  {p ∈ S.cbox | S.r ≤ S.rho p + 4 * (S.N * S.g) ∧ S.piece p = κ}
+  {p ∈ S.cbox | S.r ≤ S.rho p + 5 * (S.N * S.g) ∧ S.piece p = κ}
 
 end Defs
 
@@ -946,8 +953,9 @@ variable {ρ₀ : ℕ} {G : Scales L ρ₀} {S : DiskData G} {σ : S.Choice} {p 
   {Z : Finset (Site L)} {e : Fin 4 → ℕ} {n : ℕ}
 
 /-- All scales in one statement. -/
-theorem lengths (S : DiskData G) : (1 ≤ S.w ∧ S.w ≤ S.hmax ∧ 10000 * (S.w + S.hmax + S.r₀ + S.s) ≤ S.g ∧
-    S.g ≤ S.N * S.g ∧ 10000 * (S.N * S.g) ≤ S.u ∧ 1000 * S.u ≤ S.r ∧ 16 * S.r ≤ L) ∧
+theorem lengths (S : DiskData G) : (1 ≤ S.w ∧ S.w ≤ S.hmax ∧
+    10000 * (S.w + S.hmax + S.r₀ + S.s) ≤ S.N * S.g ∧ S.g ≤ S.N * S.g ∧ 10000 * (S.N * S.g) ≤ S.u ∧
+      1000 * S.u ≤ S.r ∧ 16 * S.r ≤ L) ∧
     S.r₀ = ρ₀ ∧ S.r₀ ≤ S.w ∧ 100 * G.side 0 ≤ S.u ∧ 10000 * S.u ≤ S.D₁ ∧ 10000 * S.D₁ ≤ S.D ∧
     10000 * S.D ≤ S.r :=
   ⟨S.toRingData.scales, S.range_eq, S.range_le, S.scale_cell, S.scale_D₁, S.scale_D, S.scale_D_r⟩
@@ -1028,17 +1036,13 @@ theorem le_dist_of_rho (S : DiskData G) (h : S.rho p + n ≤ S.rho q) : n ≤ Si
   have h₂ := supDist_le_dist p q
   omega
 
-/-- **Fact 1.** The band and the rooms are at distance at least `D / 4` from the terms that cross the curve
-`c`. -/
-theorem dist_fld_cbox {a : S.Arc} (hq : q ∈ S.band σ a ∪ S.room a) (hZ : DiamLE Z ρ₀)
+/-- **Fact 1.** The supports of the fields are at distance at least `D / 4` from the terms that cross the
+curve `c`. -/
+theorem dist_fld_cbox {a : S.Arc} (hq : q ∈ S.fld σ a) (hZ : DiamLE Z ρ₀)
     (h₁ : ¬ Disjoint Z S.cbox) (h₂ : ¬ Z ⊆ S.cbox) (hp : p ∈ Z) : S.D ≤ 4 * Site.dist q p := by
   have h := S.lengths
   have h₃ := (rho_of_cross_cbox hZ h₁ h₂ hp).1
-  have h₄ : S.rho q ≤ S.r + 30 * S.hmax := by
-    rcases mem_union.mp hq with hq | hq
-    · obtain ⟨h₅, h₆, -⟩ := mem_band.mp hq
-      exact (rho_of_band h₅ h₆).2
-    · have := (room_spec hq).2.2.1; omega
+  have h₄ : S.rho q ≤ S.r + 30 * S.hmax := (rho_of_mem_fld hq).2
   have := S.le_dist_of_rho (p := q) (q := p) (n := S.D / 2 - S.u - 30 * S.hmax) (by omega)
   omega
 
@@ -1059,20 +1063,17 @@ theorem outer_subset_used (hZ : DiamLE Z ρ₀) (h : S.IsOuter σ Z) (hd : Z ⊆
   have h₂ := le_rho_of_outer (R := S.toRingData) (hZ.mono S.range_eq.ge) h hp
   exact mem_filter.mpr ⟨hd hp, by omega⟩
 
-/-- The band and the rooms lie inside the curve `c`, in the part that the opened disk uses. -/
-theorem mem_cbox_of_mem_band {a : S.Arc} (hp : p ∈ S.band σ a ∪ S.room a) :
+/-- The supports of the fields lie inside the curve `c`, in the part that the opened disk uses. -/
+theorem mem_cbox_of_mem_fld {a : S.Arc} (hp : p ∈ S.fld σ a) :
     p ∈ S.cbox ∧ S.r ≤ S.rho p + 4 * (S.N * S.g) := by
   have h₁ := S.lengths
-  rcases mem_union.mp hp with hp | hp
-  · obtain ⟨h₅, h₆, -⟩ := mem_band.mp hp
-    have h₇ := rho_of_band h₅ h₆
-    exact ⟨mem_cbox_of_rho_lt (by omega), by omega⟩
-  · have h₇ := room_spec hp
-    exact ⟨mem_cbox_of_rho_lt (by omega), by omega⟩
+  obtain ⟨h₂, h₃⟩ := rho_of_mem_fld hp
+  change S.rho p ≤ S.r + 30 * S.hmax at h₃
+  exact ⟨mem_cbox_of_rho_lt (by omega), h₂⟩
 
 theorem fld_subset_used (S : DiskData G) (σ : S.Choice) (a : S.Arc) : S.fld σ a ⊆ S.used := fun p hp => by
-  obtain ⟨h₁, h₂⟩ := mem_cbox_of_mem_band (fld_subset σ a hp)
-  exact mem_filter.mpr ⟨S.cbox_subset_disk h₁, h₂⟩
+  obtain ⟨h₁, h₂⟩ := mem_cbox_of_mem_fld hp
+  exact mem_filter.mpr ⟨S.cbox_subset_disk h₁, by omega⟩
 
 /-- The center of the disk is not used. -/
 theorem center_notMem_used (S : DiskData G) : S.c ∈ S.disk ∧ S.c ∉ S.used := by
@@ -1310,7 +1311,7 @@ theorem elev_of_crosses_disk (hZ : DiamLE Z ρ₀) (h : S.IsOuter σ Z) (hd : Z 
   rwa [S.range_eq] at h₁
 
 theorem mem_part {κ : Piece} : p ∈ S.part κ ↔
-    p ∈ S.cbox ∧ S.r ≤ S.rho p + 4 * (S.N * S.g) ∧ S.piece p = κ := mem_filter
+    p ∈ S.cbox ∧ S.r ≤ S.rho p + 5 * (S.N * S.g) ∧ S.piece p = κ := mem_filter
 
 /-- **Fact 2, splitting.** After the terms that cross the curve `c` and those that cross designated lines have
 been deleted, every remaining term inside `c` lies in one part. -/
@@ -1325,8 +1326,8 @@ theorem exists_subset_part (hZ : DiamLE Z ρ₀) (h : S.IsOuter σ Z) (hc : Z �
 /-- **Fact 2, the fields.** The support of a field lies in one part. -/
 theorem fld_subset_part (S : DiskData G) (σ : S.Choice) (a : S.Arc) : S.fld σ a ⊆ S.part (S.pieceOfArc a) :=
   fun p hp => by
-    obtain ⟨h₁, h₂⟩ := mem_cbox_of_mem_band (fld_subset σ a hp)
-    exact mem_part.mpr ⟨h₁, h₂, by rw [piece, sec_of_mem_fld hp]⟩
+    obtain ⟨h₁, h₂⟩ := mem_cbox_of_mem_fld hp
+    exact mem_part.mpr ⟨h₁, by omega, by rw [piece, sec_of_mem_fld hp]⟩
 
 theorem disjoint_part {κ κ' : Piece} (h : κ ≠ κ') : Disjoint (S.part κ) (S.part κ') :=
   disjoint_left.mpr fun _ h₁ h₂ => h ((mem_part.mp h₁).2.2.symm.trans (mem_part.mp h₂).2.2)
@@ -1490,7 +1491,7 @@ theorem card_disk_le (S : DiskData G) : #S.disk ≤ 100 * S.r ^ 2 := by
 theorem card_used_le (S : DiskData G) : #S.used ≤ 100 * S.r * S.D := by
   have h₀ := S.lengths
   have h (f : Fin 4) : #{p ∈ S.used | S.nrm f p = S.rho p} ≤ (2 * S.D) * (5 * S.r) := by
-    have h₁ : #(Icc ((S.r : ℤ) - 4 * (S.N * S.g : ℕ)) (S.r + S.D + S.u) ×ˢ Icc (-(2 * S.r : ℤ)) (2 * S.r)) ≤
+    have h₁ : #(Icc ((S.r : ℤ) - 5 * (S.N * S.g : ℕ)) (S.r + S.D + S.u) ×ˢ Icc (-(2 * S.r : ℤ)) (2 * S.r)) ≤
         (2 * S.D) * (5 * S.r) := by
       rw [card_product, Int.card_Icc, Int.card_Icc]
       exact Nat.mul_le_mul (by omega) (by omega)
@@ -1578,7 +1579,7 @@ theorem lineCnt_lab (S : DiskData G) (f : Fin 4) (j : Fin 6) :
     exact absurd (Fin.lt_def.mp h₅) (by omega)
 
 /-- The level is zero near a mark line, for sites that the opened disk uses. -/
-theorem wall_eq_zero_of_off (hx : S.nrm μ.1 x = S.rho x) (h : S.r ≤ S.rho x + 4 * (S.N * S.g))
+theorem wall_eq_zero_of_off (hx : S.nrm μ.1 x = S.rho x) (h : S.r ≤ S.rho x + 5 * (S.N * S.g))
     (ho : S.off μ x < S.u) : S.wall μ x = 0 := by
   have h₀ := S.lengths
   exact wall_eq_zero (by omega) ho
@@ -1604,17 +1605,13 @@ theorem piece_of_crosses (hZ : DiamLE Z ρ₀) (h : S.IsOuter σ Z) (hd : Z ⊆ 
     simp only [h₂, Nat.add_sub_cancel]
     split_ifs <;> first | rfl | contradiction | omega
 
-/-- **Fact 1.** The band and the rooms are at distance at least `D / 4` from all sites outside the curve
+/-- **Fact 1.** The supports of the fields are at distance at least `D / 4` from all sites outside the curve
 `c`. -/
-theorem dist_fld_of_notMem_cbox {a : S.Arc} (hq : q ∈ S.band σ a ∪ S.room a) (hp : p ∉ S.cbox) :
+theorem dist_fld_of_notMem_cbox {a : S.Arc} (hq : q ∈ S.fld σ a) (hp : p ∉ S.cbox) :
     S.D ≤ 4 * Site.dist q p := by
   have h := S.lengths
   have h₃ : ¬ 2 * S.rho p < 2 * S.r + S.D := fun h => hp (mem_cbox_of_rho_lt h)
-  have h₄ : S.rho q ≤ S.r + 30 * S.hmax := by
-    rcases mem_union.mp hq with hq | hq
-    · obtain ⟨h₅, h₆, -⟩ := mem_band.mp hq
-      exact (rho_of_band h₅ h₆).2
-    · have := (room_spec hq).2.2.1; omega
+  have h₄ : S.rho q ≤ S.r + 30 * S.hmax := (rho_of_mem_fld hq).2
   have := S.le_dist_of_rho (p := q) (q := p) (n := S.D / 2 - 30 * S.hmax) (by omega)
   omega
 
@@ -1676,7 +1673,9 @@ structure DiskLengths {L ρ₀ : ℕ} (G : Scales L ρ₀) where
   one_le_w : 1 ≤ w
   w_le : w ≤ hmax
   range_le : ρ₀ ≤ w
-  scale_g : 10000 * (w + hmax + ρ₀ + s) ≤ g
+  /-- As in `RingData`, the total displacement `N g` of the candidates is large, and the spacing `g` can be
+  small. -/
+  scale_g : 10000 * (w + hmax + ρ₀ + s) ≤ N * g
   scale_u : 10000 * (N * g) ≤ u
   scale_cell : 100 * G.side 0 ≤ u
   scale_D₁ : 10000 * u ≤ D₁
@@ -1687,7 +1686,7 @@ structure DiskLengths {L ρ₀ : ℕ} (G : Scales L ρ₀) where
 namespace DiskLengths
 variable {ρ₀ : ℕ} {G : Scales L ρ₀} (ℓ : DiskLengths G)
 
-theorem scales : 1 ≤ ℓ.w ∧ ℓ.w ≤ ℓ.hmax ∧ 10000 * (ℓ.w + ℓ.hmax + ρ₀ + ℓ.s) ≤ ℓ.g ∧ ℓ.g ≤ ℓ.N * ℓ.g ∧
+theorem scales : 1 ≤ ℓ.w ∧ ℓ.w ≤ ℓ.hmax ∧ 10000 * (ℓ.w + ℓ.hmax + ρ₀ + ℓ.s) ≤ ℓ.N * ℓ.g ∧ ℓ.g ≤ ℓ.N * ℓ.g ∧
     10000 * (ℓ.N * ℓ.g) ≤ ℓ.u ∧ 100 * G.side 0 ≤ ℓ.u ∧ 10000 * ℓ.u ≤ ℓ.D₁ ∧ 10000 * ℓ.D₁ ≤ ℓ.D ∧
     10000 * ℓ.D ≤ ℓ.r ∧ 100 * ℓ.r ≤ L :=
   ⟨ℓ.one_le_w, ℓ.w_le, ℓ.scale_g, Nat.le_mul_of_pos_left _ ℓ.one_le_N, ℓ.scale_u, ℓ.scale_cell, ℓ.scale_D₁,

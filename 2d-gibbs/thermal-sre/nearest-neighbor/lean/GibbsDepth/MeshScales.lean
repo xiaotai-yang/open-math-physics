@@ -86,6 +86,16 @@ theorem Good.one_lt_s {r₀ : ℕ} (h : K.Good y s r₀) : 1 < s := by
   have := Real.log_nonpos (Nat.cast_nonneg s) h1
   linarith [h.one_le_log]
 
+/-- **The candidates are separated.** The spacing `g` of the candidates is large compared with the openings,
+the bands and the cells. -/
+theorem Good.separated {r₀ : ℕ} (h : K.Good y s r₀) :
+    10000 * (K.width y s + K.Ch * s + r₀ + s) ≤ K.spacing s := by
+  have h1 := h.range_le
+  have h2 := h.width_le_s
+  have h3 : s ≤ K.Ch * s := Nat.le_mul_of_pos_left _ K.one_le_Ch
+  unfold spacing
+  omega
+
 /-- **The inequalities hold for large cells**, `log s ≥ C y`, with a constant that depends only on the range and
 on the constants `K`. -/
 theorem exists_good (K : LengthConsts) (r₀ : ℕ) : ∃ C : ℝ, 1 ≤ C ∧
@@ -206,12 +216,7 @@ def diskLengths (K : LengthConsts) (y : ℝ) (G : Scales L r₀) (h : K.Good y G
   one_le_w := h.one_le_width
   w_le := h.width_le_s.trans (Nat.le_mul_of_pos_left _ K.one_le_Ch)
   range_le := h.range_le
-  scale_g := by
-    have h1 := h.range_le
-    have h2 := h.width_le_s
-    have h3 : G.s ≤ K.Ch * G.s := Nat.le_mul_of_pos_left _ K.one_le_Ch
-    unfold spacing
-    omega
+  scale_g := h.separated.trans (Nat.le_mul_of_pos_left _ h.one_le_cand)
   scale_u := by unfold markGap; exact Nat.mul_le_mul_right _ (by norm_num)
   scale_cell := by
     have h1 := G.side_lt (Nat.zero_le G.p)
@@ -234,6 +239,11 @@ def diskLengths (K : LengthConsts) (y : ℝ) (G : Scales L r₀) (h : K.Good y G
     have h2 : 10000 ≤ 10 ^ 6 * G.s := by omega
     exact Nat.mul_le_mul_right _ h2
   scale_L := hL
+
+/-- **The candidates of the disks with these lengths are separated**, the condition `RingData.Separated`. -/
+theorem disk_separated [NeZero L] (K : LengthConsts) {y : ℝ} {G : Scales L r₀} (h : K.Good y G.s r₀)
+    (hM : G.M = 10000) (hL : 100 * K.ringRadius y G.s ≤ L) (c : Site L) (h₁ : G.IsEdge c.1)
+    (h₂ : G.IsEdge c.2) : ((K.diskLengths y G h hM hL).disk c h₁ h₂).toRingData.Separated := h.separated
 
 /-- One step of the hierarchy: the side of a tile grows at most by the factor `M`, up to rounding. -/
 theorem side_succ_le_mul (G : Scales L r₀) {j : ℕ} (hj : j + 1 ≤ G.p) :
@@ -283,8 +293,7 @@ theorem exists_meshData (K : LengthConsts) {y : ℝ} (G : Scales L r₀) (h : K.
       1000 * K.ringRadius y G.s ≤ A.m ∧ A.m ≤ 10 ^ 8 * K.ringRadius y G.s := by
   have hr : G.s ≤ K.ringRadius y G.s := by
     have h1 := (K.diskLengths y G h hM (le_trans (Nat.mul_le_mul_right _ (by norm_num)) hL)).scales
-    have h2 : 10000 * (K.width y G.s + K.Ch * G.s + r₀ + G.s) ≤ K.spacing G.s := h1.2.2.1
-    have h3 : K.spacing G.s ≤ K.cand y G.s * K.spacing G.s := h1.2.2.2.1
+    have h2 : 10000 * (K.width y G.s + K.Ch * G.s + r₀ + G.s) ≤ K.cand y G.s * K.spacing G.s := h1.2.2.1
     have h4 : 10000 * (K.cand y G.s * K.spacing G.s) ≤ K.markGap y G.s := h1.2.2.2.2.1
     have h5 : 10000 * K.markGap y G.s ≤ K.endWidth y G.s := h1.2.2.2.2.2.2.1
     have h6 : 10000 * K.endWidth y G.s ≤ K.margin y G.s := h1.2.2.2.2.2.2.2.1

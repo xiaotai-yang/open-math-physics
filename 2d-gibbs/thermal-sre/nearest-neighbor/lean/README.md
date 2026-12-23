@@ -2,10 +2,16 @@
 
 A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-dimensional Gibbs states* (research draft, 22 December 2026).
 
-**Status: incomplete.** The geometric half of the paper is proved, with a weaker exponent. The circuit half is not finished, so **Theorem 1 is not verified**.
+**Status: incomplete.** The geometric half of the paper is proved as stated. For the circuits a weaker bound is proved: the depth is a power of `E = log(2L/ε)` instead of `E / log(2 + E)`. So **Theorem 1 is not verified yet**.
 
-- **Proved, without open hypotheses:** Theorem 2 and Corollary 1 with `(1 + βJ)⁴` in place of `(1 + βJ)³`. For every Hamiltonian with range `r₀` and total strength at most `J` per site on the `L × L` torus, every `β ≥ 0` and every `0 < ε < 1/2`, the Gibbs state is within trace distance `ε` of a mixture of pure states, each prepared from a product state by three layers of arbitrary unitaries on disjoint blocks of diameter at most `C min {L, exp(C (1 + βJ)⁴) + E / log(2 + E)}`, with `E = log(2L/ε)`. The constant `C` depends only on the dimension `q` of a spin and on the range `r₀`. See [`block_diameter_four`](GibbsDepth/MeshTheorem.lean).
-- **Not proved yet:** the exponent `3`, which needs the second ring of Section 15, and the nearest-neighbor circuits for these blocks. Theorem 1 is stated exactly and has been reduced to Propositions 2 and 3 of the paper and to the mesh bound with exponent `3`.
+Proved, without open hypotheses, for every Hamiltonian with range `r₀` and total strength at most `J` per site on the `L × L` torus, every `β ≥ 0` and every `0 < ε < 1/2`:
+
+- **Theorem 2 and Corollary 1**, with the exponent `3` of the paper. The Gibbs state is within trace distance `ε` of a mixture of pure states, each prepared from a product state by three layers of arbitrary unitaries on disjoint blocks of diameter at most `C min {L, exp(C (1 + βJ)³) + E / log(2 + E)}`. See [`block_diameter_three`](GibbsDepth/TwoRingPressure.lean).
+- **Nearest-neighbor circuits of polylogarithmic depth.** If `E ≤ L^c₀`, the Gibbs state is within trace distance `ε` of a mixture of states prepared by nearest-neighbor circuits on the spins of the torus alone, with depth at most `exp(exp(C (1 + βJ)³)) + C E^k`. See [`polylog_depth`](GibbsDepth/PolylogTheorem.lean).
+
+The constants `C`, `c₀ > 0` and `k` depend only on the dimension `q` of a spin and on the range `r₀`.
+
+Not proved yet: the depth `C E / log(2 + E)` and the range `E ≤ L² / [1 + log(2 + L)]^p` of Theorem 1. It is stated exactly and reduced to Propositions 2 and 3 of the paper.
 
 The table below lists every numbered result of the paper and says which ones have a complete Lean proof.
 
@@ -25,12 +31,12 @@ The table below lists every numbered result of the paper and says which ones hav
 
 | Paper | Lean | Status |
 | --- | --- | --- |
-| Theorem 1, depth of a Gibbs ensemble | `DepthTheorem`, `depth_of_regimes` | Partial: stated, and reduced to Propositions 2 and 3 and the mesh bound (12) |
-| Theorem 2, initial ensemble | `InitialEnsemble`, `CubicMesh`, `initialEnsemble_four`, `meshPasses` | Proved with the exponent 4 instead of 3: log m = O((1 + βJ)⁴). It uses one ring whose openings are found by direct trials. The exponent 3 of the paper needs two rings and is not included yet |
+| Theorem 1, depth of a Gibbs ensemble | `DepthTheorem`, `depth_of_regimes`, `polylog_depth` | Partial: stated, and reduced to Propositions 2 and 3 and the mesh bound (12). Proved with a power of E in place of E / log(2 + E), for E ≤ L^c₀ |
+| Theorem 2, initial ensemble | `InitialEnsemble`, `initialEnsemble_three`, `InitialEnsemble.exists_cubicMesh` | Proved, with two rings and log m = O((1 + βJ)³). `initialEnsemble_four` is a shorter route with one ring and the exponent 4 |
 | Lemma 1, weights after corrections | `transformed_ensemble`, `normalize_replace` | Proved |
-| Proposition 1, ensemble at a larger length | `EnsembleAtLength`, `ensembleAtLength_of_steps`, `amplitudesAtLength_of_steps`, `weakFormChange` | Proved in its geometric form, from the initial ensemble at any mesh. The circuits are not included |
+| Proposition 1, ensemble at a larger length | `EnsembleAtLength`, `ensembleAtLength_of_steps`, `amplitudesAtLength_of_steps`, `weakFormChange` | Proved in its geometric form, from the initial ensemble at any mesh. The gates at the larger length are arbitrary unitaries on blocks, without circuits |
 | Lemma 2, grouping a unitary frame | `block_grouping`, `box_grouping`, `hasDepth_of_blockLayers` | Proved, with constant 24 |
-| Corollary 1, unrestricted block gates | `block_diameter_four`, `block_diameter`, `blockDiameter_of_initial` | Proved with the exponent 4 instead of 3. The version with exponent 3 follows from `InitialEnsemble q r₀ 3`. The choice of length (21), the error, the block grouping, the small tori and the case q = 1 are included |
+| Corollary 1, unrestricted block gates | `block_diameter_three`, `block_diameter`, `blockDiameter_of_initial` | Proved. The choice of length (21), the error, the block grouping, the small tori and the case q = 1 are included |
 | Proposition 2, above the threshold | `AboveThreshold` | Stated only |
 | Proposition 3, below the threshold | `BelowThreshold` | Stated only |
 | Section 4.1, one angle, Eqs. (35)–(37) | `exists_angle`, `one_angle`, `one_angle_circuit` | Proved |
@@ -38,8 +44,8 @@ The table below lists every numbered result of the paper and says which ones hav
 | Lemma 3, positive sums on an overlap graph | `polymerSum_pos`, `polymer_expansion` | Proved, including the matrix consequence (67) |
 | Lemma 4, preserving a small marginal | `exists_pure_ensemble` | Proved, with the constant 32 |
 | Lemma 5, entropy bound for a Gibbs state | `gibbs_norm_le`, `Interaction.gibbs_norm_le` | Proved, with the exponent of the paper and constant 3 |
-| Proposition 5, thermal list | `thermal_list`, `thermal_factorization`, `correction_size_norm` | Proved: the exact factorization (10) with the layers, sizes and counts of Eq. (11), for a sequential order of the restorations. The circuits for the corrections are not included |
-| Proposition 6, thermal words | `wnorm_thermal_gate_le`, `fewBody_gram`, `weakForm_of_framed` | Partial: the bounds that the geometric argument needs, in a norm that charges for the number of cells in a support, with Eq. (423) for all local sublists. The explicit words and their circuits are not included |
+| Proposition 5, thermal list | `thermal_list`, `thermal_factorization`, `correction_size_norm`, `exists_thermal_blocks` | Proved: the exact factorization (10) with the layers, sizes and counts of Eq. (11), for a sequential order of the restorations. Circuits of polynomial cost for the corrections are in `exists_thermal_blocks` |
+| Proposition 6, thermal words | `exists_thermal_blocks`, `wnorm_thermal_gate_le`, `fewBody_gram` | Partial: circuits for all corrections with a cost polynomial in the length and in the logarithm of the error, instead of words with a nearly linear number of records. The bounds for the geometric argument, with Eq. (423), are included |
 | Lemma 6, two strip bounds | `strip_edge`, `strip_axis`, `unrotated_product` | Proved for every state, singular ones included |
 | Lemma 7, pressure integral | `pressure_integral`, `integrable_log_nu` | Proved, with the constant π/4 of the paper |
 | Lemma 8, decay at each boundary term | `buffer_decay`, `buffer_decay_groups`, `buffer_cmi_decay` | Proved with explicit constants, for compatible marginals and for the Gibbs state. The proof corrects Eqs. (140) and (142), see below |
@@ -63,9 +69,9 @@ The table below lists every numbered result of the paper and says which ones hav
 | Proposition 11, separate fields to a joint pressure | `pressure_le_of_fields`, `pressure_le_of_fields_of_reference` | Proved in both forms, Eqs. (325) and (326) |
 | Proposition 12, opening the first ring | `exists_first_ring_comparison`, `exists_first_mesh_comparison` | Proved for openings of radius of order (1 + βJ) log s, any fixed power of log s marks, and a ring with log r = O((1 + βJ)² log s), with the error 2 (log s)^(-a) for every a. The paper needs the error 1/100 |
 | Lemma 21, sweep step | `sweep_step`, `SweepGeometry.cmi_sweepState_le` | Proved, with the iteration (357) |
-| Proposition 13, opening the main ring | `exists_ring_comparison`, `exists_mesh_comparison` | Partial. The error of a power of 1/s is proved for one ring whose openings are found by direct trials, with log r = O((1 + βJ)⁴). The main ring of the paper, with first squares at its marks, is not included yet |
+| Proposition 13, opening the main ring | `exists_two_ring_comparison`, `exists_first_trial`, `exists_two_ring_trials`, `exists_main_comparison` | Proved, with log r = O((1 + βJ)² log s) and with the error 2 r^(-a) for every a. The first squares at the marks of the main ring and the trials are those of Sections 15.1 and 15.2. A version with one ring is in `exists_ring_comparison` |
 | Lemma 22, many strips | `many_strips_decay`, `many_strips_cmi_decay` | Proved, Eq. (376) with rate 1/2 and a constant that does not depend on the number of strips. The remark on vector errors at the ends is not included |
-| Theorem 3, initial ensemble at the cubic scale | | |
+| Theorem 3, initial ensemble at the cubic scale | `initialEnsemble_three`, `meshPasses_two` | Proved, for the lengths in `LengthConsts.twoLengths` instead of Eq. (361), and without pockets |
 | Lemma 23, Gram estimate to an exact operation | `gram_match`, `exists_unitary_of_gram_eq` | Proved, with constant 6 |
 | Lemma 24, stability under local perturbations | `local_stability`, `noise_cancellation` | Proved, with Eqs. (416)–(417) |
 | Lemma 25, making room for quantum codes | `MakingRoom.noisy_resolution`, `making_room` | Proved, with the bounds of Section 17.4 for the weak product at the new length |
@@ -114,6 +120,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Relative order from separable tests, Eqs. (365)–(367), and from comparisons of pressures, Eqs. (364)–(370) and (393)–(396) | [OrderCriterion.lean](GibbsDepth/OrderCriterion.lean), [OrderFromPressure.lean](GibbsDepth/OrderFromPressure.lean); for a cut around a region of spins, with Proposition 9 included, [OrderOnSpins.lean](GibbsDepth/OrderOnSpins.lean); for the disks of the mesh, Section 16.3, from the comparison of pressures at the ring and the regularity of the opened disks, [DiskOrder.lean](GibbsDepth/DiskOrder.lean) |
 | The separation theorem with a reference state in place of a second accurate test, and the comparison of pressures for a disk with one ring, Sections 14.2–14.6, with all geometric and numerical conditions verified | [SeparationReference.lean](GibbsDepth/SeparationReference.lean), [RingMarkov.lean](GibbsDepth/RingMarkov.lean), [RingPressure.lean](GibbsDepth/RingPressure.lean) |
 | The comparison of pressures for a ring with many sectors whose level lines pass through openings, Sections 15.3 and 15.4, as an abstract theorem | [SectorMarkov.lean](GibbsDepth/SectorMarkov.lean), [SectorPressure.lean](GibbsDepth/SectorPressure.lean) |
+| The main ring with first squares at its marks, Section 15: one trial, the tree of trials, the chambers through the lateral openings, the absorption of the first squares into the openings of the ring, and all lengths | [FirstSquare.lean](GibbsDepth/FirstSquare.lean), [TwoRings.lean](GibbsDepth/TwoRings.lean), [TrialTree.lean](GibbsDepth/TrialTree.lean), [MainRing.lean](GibbsDepth/MainRing.lean), [TwoRingAbsorb.lean](GibbsDepth/TwoRingAbsorb.lean), [TwoRingScales.lean](GibbsDepth/TwoRingScales.lean), [TwoRingPressure.lean](GibbsDepth/TwoRingPressure.lean) |
 | The comparison of pressures for a corridor, Section 16.4: separate fields on the two arms imply the inequality with error m^(-a), for any a, from the chamber structure and the clearance at the lines | [CorridorMarkov.lean](GibbsDepth/CorridorMarkov.lean), [CorridorPressure.lean](GibbsDepth/CorridorPressure.lean); for the corridors of the mesh, with all geometric hypotheses verified, [CorridorChambers.lean](GibbsDepth/CorridorChambers.lean) |
 | Opening small squares by trials, Eqs. (342)–(346), and pressures from all assignments of successes, Section 14.2 | [Trials.lean](GibbsDepth/Trials.lean) |
 | The geometry of a ring with openings, Section 14.3 | [RingGeometry.lean](GibbsDepth/RingGeometry.lean) |
@@ -137,7 +144,11 @@ These are used in the paper without a number, or stated only as displayed equati
 | The time averages in Eqs. (87) and (527) as finite sums of evolutions, with few terms and bounded coefficients | [Quadrature.lean](GibbsDepth/Quadrature.lean) |
 | The difference of two evolutions as a nested average along paths of neighboring terms, with independent exponential gaps and factorial weights | [EvolutionWords.lean](GibbsDepth/EvolutionWords.lean) |
 | Phases about kernel projections of local rows by circuits of polynomial depth, from blocks for the gates | [KernelPhase.lean](GibbsDepth/KernelPhase.lean) |
-| Blocks for all gates of the thermal list with their frames, from blocks for single steps and single differences | [GateBlocks.lean](GibbsDepth/GateBlocks.lean) |
+| Blocks for all gates of the thermal list with their frames, from blocks for single steps and single differences | [GateBlocks.lean](GibbsDepth/GateBlocks.lean), [SlowBlocks.lean](GibbsDepth/SlowBlocks.lean) |
+| Operators that depend on registers: averages, ordered exponentials and nested commutators with one use of a block per level, with real parameters stored in binary on extra spins | [BlockRegisters.lean](GibbsDepth/BlockRegisters.lean) |
+| The difference of two evolutions as a block at the scale of the Lieb–Robinson bound, with polynomial cost, Eqs. (94)–(98) | [LiebRobinsonWords.lean](GibbsDepth/LiebRobinsonWords.lean) |
+| Blocks for the restoration steps and for the differences between two lengths, with polynomial cost | [ThermalBlocks.lean](GibbsDepth/ThermalBlocks.lean) |
+| The assembly of the circuits of polylogarithmic depth, with all numbers | [PolylogDepth.lean](GibbsDepth/PolylogDepth.lean), [PolylogTheorem.lean](GibbsDepth/PolylogTheorem.lean) |
 | Circuits in which all pairs of spins may interact: products, controlled circuits, synthesis, tests of words, and their embedding into the lattice | [FreeCircuits.lean](GibbsDepth/FreeCircuits.lean) |
 | Blocks, Section 4.2: products with reuse of the work, linear combinations, selection by a register, partial matrix elements and traces, convergent series, Hamiltonian simulation, and the same circuits with nearest-neighbor gates in a box | [Blocks.lean](GibbsDepth/Blocks.lean) |
 | Exact synthesis: every unitary on a connected region Λ has nearest-neighbor depth at most (144 q²)^\|Λ\| | [Synthesis.lean](GibbsDepth/Synthesis.lean) |

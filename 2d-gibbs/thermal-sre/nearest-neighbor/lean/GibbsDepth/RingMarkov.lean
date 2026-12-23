@@ -676,8 +676,8 @@ theorem arc_of_far (h : R.r + 1000 * R.hmax ≤ R.rho p) :
     linarith
   exact ⟨h1, ssec_eq_inl_iff.mpr ⟨by linarith, rfl⟩, slev_le_lev.trans h2⟩
 
-/-- **The failed squares lie deep inside.** -/
-theorem v_ge_of_failed [NeZero L] {μ : R.Mark} {k : Fin R.N} (hk : k < σ μ)
+/-- **The failed squares lie deep inside**, if the candidates are separated. -/
+theorem v_ge_of_failed [NeZero L] (hg : R.Separated) {μ : R.Mark} {k : Fin R.N} (hk : k < σ μ)
     (h : p ∈ thicken (R.Sq μ k) (R.w + R.s + R.r₀)) : 1000 * (R.hmax : ℝ) ≤ R.v σ p := by
   obtain ⟨q, hq, h1⟩ := mem_thicken.mp h
   have h2 : supDist q (R.ctr μ k) ≤ R.w := (mem_filter_univ q).mp hq
@@ -1067,7 +1067,8 @@ theorem arcEmb_trans (a : R.Arc) : (arcEmb hD hφ hinj a).trans (torus D) =
   ext1 p
   exact (if_pos (ssec_eq_inl_iff.mp (mem_fieldRegs p.2).1).1).symm
 
-/-- The registers of the field on an arc are sites of the band and of the room. -/
+/-- The registers of the field on an arc are sites of the band and of the room, so they belong to the support
+`R.fld σ a` of the field. -/
 theorem arcEmb_mem (a : R.Arc) (p : (R.ringSectors σ D).fieldRegs (.inl a)) :
     arcEmb hD hφ hinj a p ∈ R.fld σ a := by
   obtain ⟨⟨x, c⟩, hx⟩ := p
@@ -1076,8 +1077,9 @@ theorem arcEmb_mem (a : R.Arc) (p : (R.ringSectors σ D).fieldRegs (.inl a)) :
   rw [slev_of_le h4] at h2 h3
   have h6 := hD x x.2
   cases c
-  · exact mem_fld.mpr (Or.inl ⟨h6, h2, h5⟩)
-  · exact mem_fld.mpr (Or.inr (hφ a x (mem_band.mpr ⟨h6, (h3 rfl).trans (by norm_num), h5⟩)))
+  · exact band_union_room_subset_fld σ a (mem_union_left _ (mem_band.mpr ⟨h6, h2.trans (by norm_num), h5⟩))
+  · exact band_union_room_subset_fld σ a (mem_union_right _
+      (hφ a x (mem_band.mpr ⟨h6, (h3 rfl).trans (by norm_num), h5⟩)))
 
 end Fields
 

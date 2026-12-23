@@ -373,7 +373,7 @@ theorem far_of_disjoint (t : SeamScales A) (ξ : ∀ v, Cfg (A.dsk v) q)
   have h₁ := t.scales
   obtain ⟨v, hv, a, hy⟩ := mem_allFields.mp hy
   have h₂ : A.D ≤ 4 * Site.dist y x :=
-    dist_fld_of_notMem_cbox (fld_subset _ a hy) (disjoint_left.mp (h v hv) hx)
+    dist_fld_of_notMem_cbox hy (disjoint_left.mp (h v hv) hx)
   rw [Site.dist_comm] at h₂
   omega
 

@@ -8,9 +8,12 @@ the square there are marks. At every mark one of `N` candidates is selected, and
 about its center is an opening of the ring. The candidates of a mark are displaced along the normal, and the
 innermost one has index `0`. Everything is expressed by explicit functions on the torus, without charts.
 
-* `RingData`: the parameters. The scales are ordered as `r₀, s, w ≤ hmax ≪ g ≤ N g ≪ u ≪ r`. Consecutive marks
+* `RingData`: the parameters. The scales are ordered as `r₀, s, w ≤ hmax ≪ N g ≪ u ≪ r`. Consecutive marks
   have gaps between `u` and `2 u`. The first and the last mark of a face are between `10 u` and `40 u` away
   from the corners.
+* `Separated`: the condition `r₀, s, w, hmax ≪ g`. Then the neighborhoods of different candidates at one mark
+  are disjoint, and the failed candidates lie deep inside. This is needed only for trials with single
+  openings.
 * `rho`, `z`, `h`, `v`, `H`, `lev`: the distance from the center in the maximum norm, the distance from the
   centers of the openings, the interpolated depth of the openings, the inward coordinate `v = r - rho - h`,
   the half height `H = min (hmax, (w + z) / 400)` of Eq. (348), and the level `lev = v / H`. The sites in the
@@ -30,7 +33,8 @@ so a lower bound for it is the stronger statement. Such versions have the suffix
 3. Separation of the arcs: `arc_separation`.
 4. Gaps between levels: `level_gap`, `lev_sub_gap`.
 5. Numbers of sites: `card_z_le`, `card_band_z_le`, `card_band_le`, `card_lev_gt_le`.
-6. Failed candidates: `le_lev_of_failed`, `disjoint_thicken_Sq`.
+6. Failed candidates: `le_lev_of_failed`, `disjoint_thicken_Sq`, both for `Separated` candidates. For
+   candidates at different marks this condition is not needed, `disjoint_thicken_Sq_of_ne`.
 7. Exterior and interior: `lev_le_of_exterior`, `le_lev_of_interior`.
 8. Mark lines: `mark_line`, `strip_separation`, `corner_separation_pos`, `corner_separation_neg`,
    `ray_separation`, `lev_le_of_ray`.
@@ -79,7 +83,9 @@ structure RingData (L : ℕ) where
   one_le_N : 1 ≤ N
   one_le_w : 1 ≤ w
   w_le : w ≤ hmax
-  scale_g : 10000 * (w + hmax + r₀ + s) ≤ g
+  /-- The total displacement `N g` of the candidates is large compared with the widths of the openings and of
+  the band. The spacing `g` itself can be small, see `RingData.Separated`. -/
+  scale_g : 10000 * (w + hmax + r₀ + s) ≤ N * g
   /-- The total displacement `N g` of the candidates is small compared with the gaps. -/
   scale_u : 10000 * (N * g) ≤ u
   scale_r : 1000 * u ≤ r
@@ -98,6 +104,11 @@ structure RingData (L : ℕ) where
 
 namespace RingData
 variable (R : RingData L)
+
+/-- **Separated candidates.** The spacing `g` of the candidates at a mark is large compared with the widths of
+the openings and of the band. So the neighborhoods of different candidates are disjoint, and a candidate that
+lies below the selected one lies below the band. -/
+abbrev Separated : Prop := 10000 * (R.w + R.hmax + R.r₀ + R.s) ≤ R.g
 
 /-! ### Coordinates -/
 
@@ -404,16 +415,24 @@ end Coordinates
 section Scales
 variable {R : RingData L}
 
-theorem scales (R : RingData L) : 1 ≤ R.w ∧ R.w ≤ R.hmax ∧ 10000 * (R.w + R.hmax + R.r₀ + R.s) ≤ R.g ∧
+theorem scales (R : RingData L) : 1 ≤ R.w ∧ R.w ≤ R.hmax ∧ 10000 * (R.w + R.hmax + R.r₀ + R.s) ≤ R.N * R.g ∧
     R.g ≤ R.N * R.g ∧ 10000 * (R.N * R.g) ≤ R.u ∧ 1000 * R.u ≤ R.r ∧ 16 * R.r ≤ L :=
   ⟨R.one_le_w, R.w_le, R.scale_g, Nat.le_mul_of_pos_left _ R.one_le_N, R.scale_u, R.scale_r, R.scale_L⟩
 
 theorem scales_real (R : RingData L) : (1 : ℝ) ≤ R.w ∧ (R.w : ℝ) ≤ R.hmax ∧
-    10000 * ((R.w : ℝ) + R.hmax + R.r₀ + R.s) ≤ R.g ∧ (R.g : ℝ) ≤ R.N * R.g ∧
+    10000 * ((R.w : ℝ) + R.hmax + R.r₀ + R.s) ≤ R.N * R.g ∧ (R.g : ℝ) ≤ R.N * R.g ∧
     10000 * ((R.N : ℝ) * R.g) ≤ R.u ∧ 1000 * (R.u : ℝ) ≤ R.r ∧ (0 : ℝ) ≤ R.r₀ ∧ (0 : ℝ) ≤ R.s := by
   obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆, -⟩ := R.scales
   exact ⟨by exact_mod_cast h₁, by exact_mod_cast h₂, by exact_mod_cast h₃, by exact_mod_cast h₄,
     by exact_mod_cast h₅, by exact_mod_cast h₆, Nat.cast_nonneg _, Nat.cast_nonneg _⟩
+
+/-- The spacing of the candidates is positive, since `N g` is large. -/
+theorem one_le_g (R : RingData L) : 1 ≤ R.g := by
+  have h := R.scales
+  rcases Nat.eq_zero_or_pos R.g with h₀ | h₀
+  · rw [h₀, Nat.mul_zero] at h
+    omega
+  · exact h₀
 
 theorem neZero (R : RingData L) : NeZero L := ⟨by have := R.scales; omega⟩
 
@@ -801,8 +820,8 @@ theorem le_lev_of_interior (h : 2 * R.rho p ≤ R.r) : R.Occ σ p ∧ 40 ≤ R.l
 
 /-! ### Fact 6: the failed candidates -/
 
-/-- **Fact 6.** The neighborhood of a failed candidate lies deep inside. -/
-theorem le_lev_of_failed_sup {μ : R.Mark} {k : Fin R.N} (hk : k < σ μ)
+/-- **Fact 6.** The neighborhood of a failed candidate lies deep inside, if the candidates are separated. -/
+theorem le_lev_of_failed_sup (hg : R.Separated) {μ : R.Mark} {k : Fin R.N} (hk : k < σ μ)
     (h : supDist p (R.ctr μ k) ≤ 2 * (R.w + R.s + R.r₀)) : R.Occ σ p ∧ 40 ≤ R.lev σ p := by
   have h₀ := R.scales
   have h₁ := dep_add_le k
@@ -816,15 +835,28 @@ theorem le_lev_of_failed_sup {μ : R.Mark} {k : Fin R.N} (hk : k < σ μ)
     exact_mod_cast (by omega : R.rho p + R.dep (σ μ) + 40 * R.hmax ≤ R.r)
   exact le_lev_of_le_v (by norm_num) (by rw [v, h₄]; linarith)
 
+/-- Candidates at different marks are at distance at least `u / 2`. -/
+theorem le_supDist_ctr_of_ne {μ μ' : R.Mark} (h : μ ≠ μ') (k k' : Fin R.N) :
+    R.u ≤ 2 * supDist (R.ctr μ k) (R.ctr μ' k') := by
+  have h₀ := R.scales
+  have h₁ := dep_add_le k
+  have h₂ := dep_add_le k'
+  have h₃ := R.le_supDist_mark h
+  have h₄ := SeparatedSigns.supDist_triangle (R.mark μ) (R.ctr μ k) (R.mark μ')
+  have h₅ := SeparatedSigns.supDist_triangle (R.ctr μ k) (R.ctr μ' k') (R.mark μ')
+  rw [SeparatedSigns.supDist_comm (R.mark μ) (R.ctr μ k), supDist_ctr_mark] at h₄
+  rw [supDist_ctr_mark] at h₅
+  omega
+
 /-- Different candidates are at distance at least `g`. -/
 theorem le_supDist_ctr {μ μ' : R.Mark} {k k' : Fin R.N} (h : (μ, k) ≠ (μ', k')) :
     R.g ≤ supDist (R.ctr μ k) (R.ctr μ' k') := by
   have h₀ := R.scales
-  have h₁ := dep_add_le k
-  have h₂ := dep_add_le k'
   by_cases hμ : μ = μ'
   · subst hμ
     have hk : k ≠ k' := fun hk => h (by rw [hk])
+    have h₁ := dep_add_le k
+    have h₂ := dep_add_le k'
     have h₃ := rho_ctr μ k
     have h₄ := rho_ctr μ k'
     have h₅ := R.rho_le_add (R.ctr μ k) (R.ctr μ k')
@@ -832,30 +864,43 @@ theorem le_supDist_ctr {μ μ' : R.Mark} {k k' : Fin R.N} (h : (μ, k) ≠ (μ',
     rcases lt_or_gt_of_ne hk with hk | hk
     · have := dep_add_le_of_lt hk; omega
     · have := dep_add_le_of_lt hk; omega
-  · have h₃ := R.le_supDist_mark hμ
-    have h₄ := SeparatedSigns.supDist_triangle (R.mark μ) (R.ctr μ k) (R.mark μ')
-    have h₅ := SeparatedSigns.supDist_triangle (R.ctr μ k) (R.ctr μ' k') (R.mark μ')
-    rw [SeparatedSigns.supDist_comm (R.mark μ) (R.ctr μ k), supDist_ctr_mark] at h₄
-    rw [supDist_ctr_mark] at h₅
+  · have h₁ := le_supDist_ctr_of_ne hμ k k'
     omega
 
-/-- **Fact 6.** The `(w + s + r₀)`-neighborhood of a failed candidate lies deep inside. -/
-theorem le_lev_of_failed [NeZero L] {μ : R.Mark} {k : Fin R.N} (hk : k < σ μ)
+/-- **Fact 6.** The `(w + s + r₀)`-neighborhood of a failed candidate lies deep inside, if the candidates are
+separated. -/
+theorem le_lev_of_failed [NeZero L] (hg : R.Separated) {μ : R.Mark} {k : Fin R.N} (hk : k < σ μ)
     (h : p ∈ thicken (R.Sq μ k) (R.w + R.s + R.r₀)) : R.Occ σ p ∧ 40 ≤ R.lev σ p := by
   obtain ⟨q, hq, h₁⟩ := mem_thicken.mp h
   have h₂ : supDist q (R.ctr μ k) ≤ R.w := (mem_filter_univ q).mp hq
   have h₃ := SeparatedSigns.supDist_triangle p q (R.ctr μ k)
   have h₄ := supDist_le_dist p q
-  exact le_lev_of_failed_sup hk (by omega)
+  exact le_lev_of_failed_sup hg hk (by omega)
 
-/-- **Fact 6.** The neighborhoods of different candidates, failed or not, are disjoint. -/
-theorem disjoint_thicken_Sq [NeZero L] {μ μ' : R.Mark} {k k' : Fin R.N} (h : (μ, k) ≠ (μ', k')) :
+/-- **Fact 6.** The neighborhoods of different candidates, failed or not, are disjoint, if the candidates are
+separated. -/
+theorem disjoint_thicken_Sq [NeZero L] (hg : R.Separated) {μ μ' : R.Mark} {k k' : Fin R.N}
+    (h : (μ, k) ≠ (μ', k')) :
     Disjoint (thicken (R.Sq μ k) (R.w + R.s + R.r₀)) (thicken (R.Sq μ' k') (R.w + R.s + R.r₀)) := by
   refine disjoint_thicken fun x hx y hy => ?_
   have h₀ := R.scales
   have h₁ : supDist x (R.ctr μ k) ≤ R.w := (mem_filter_univ x).mp hx
   have h₂ : supDist y (R.ctr μ' k') ≤ R.w := (mem_filter_univ y).mp hy
   have h₃ := le_supDist_ctr h
+  have h₄ := SeparatedSigns.supDist_triangle (R.ctr μ k) x (R.ctr μ' k')
+  have h₅ := SeparatedSigns.supDist_triangle x y (R.ctr μ' k')
+  have h₆ := supDist_le_dist x y
+  rw [SeparatedSigns.supDist_comm (R.ctr μ k) x] at h₄
+  omega
+
+/-- **Fact 6.** The neighborhoods of candidates at different marks are disjoint, for every spacing. -/
+theorem disjoint_thicken_Sq_of_ne [NeZero L] {μ μ' : R.Mark} (h : μ ≠ μ') (k k' : Fin R.N) :
+    Disjoint (thicken (R.Sq μ k) (R.w + R.s + R.r₀)) (thicken (R.Sq μ' k') (R.w + R.s + R.r₀)) := by
+  refine disjoint_thicken fun x hx y hy => ?_
+  have h₀ := R.scales
+  have h₁ : supDist x (R.ctr μ k) ≤ R.w := (mem_filter_univ x).mp hx
+  have h₂ : supDist y (R.ctr μ' k') ≤ R.w := (mem_filter_univ y).mp hy
+  have h₃ := le_supDist_ctr_of_ne h k k'
   have h₄ := SeparatedSigns.supDist_triangle (R.ctr μ k) x (R.ctr μ' k')
   have h₅ := SeparatedSigns.supDist_triangle x y (R.ctr μ' k')
   have h₆ := supDist_le_dist x y
@@ -1130,8 +1175,8 @@ theorem corner_coords (h : R.r < R.rho p + 10 * R.u) {j : Fin 4} (hs : R.sec p =
 
 /-- **Length of the arcs.** Two sites of one arc near the square are at distance at most `41 u`. -/
 theorem supDist_le_of_sec_eq (hpq : R.sec p = R.sec q)
-    (hp : R.r ≤ R.rho p + 3 * (R.N * R.g) ∧ R.rho p ≤ R.r + 30 * R.hmax)
-    (hq : R.r ≤ R.rho q + 3 * (R.N * R.g) ∧ R.rho q ≤ R.r + 30 * R.hmax) : supDist p q ≤ 41 * R.u := by
+    (hp : R.r ≤ R.rho p + 4 * (R.N * R.g) ∧ R.rho p ≤ R.r + 30 * R.hmax)
+    (hq : R.r ≤ R.rho q + 4 * (R.N * R.g) ∧ R.rho q ≤ R.r + 30 * R.hmax) : supDist p q ≤ 41 * R.u := by
   have h₀ := R.scales
   rcases hs : R.sec p with ⟨f, i⟩ | j
   · obtain ⟨h₁, h₂, h₃⟩ := (sec_eq_inl_iff (by omega)).mp hs
@@ -1156,6 +1201,23 @@ end Arcs
 
 section Band
 variable {R : RingData L} {σ : R.Choice} {p q : Site L} {f : Fin 4}
+
+/-- Sites with level at least `-30` have `v ≥ -30 H ≥ -30 hmax`. -/
+theorem neg_le_v_of_le_lev (hp : R.Occ σ p) (hl : -30 ≤ R.lev σ p) :
+    -(30 * R.H σ p) ≤ R.v σ p ∧ -(30 * R.hmax : ℝ) ≤ R.v σ p := by
+  have h₁ : -(30 * R.H σ p) ≤ R.v σ p := by
+    rw [v_eq_lev_mul hp]
+    linarith [mul_le_mul_of_nonneg_right hl (R.H_pos σ p).le]
+  have h₂ := R.H_le_hmax σ p
+  exact ⟨h₁, by linarith⟩
+
+/-- Sites with level at least `-30` do not lie far outside of the square of radius `r`. -/
+theorem rho_le_of_le_lev (hp : R.Occ σ p) (hl : -30 ≤ R.lev σ p) : R.rho p ≤ R.r + 30 * R.hmax := by
+  have h₁ := (neg_le_v_of_le_lev hp hl).2
+  have h₂ := R.h_nonneg σ p
+  rw [v] at h₁
+  have : (R.rho p : ℝ) ≤ R.r + 30 * R.hmax := by linarith
+  exact_mod_cast this
 
 /-- **Fact 2, heights.** In the band `|v| ≤ 30 hmax` and `|v| ≤ 3 z / 20`. -/
 theorem abs_v_le_of_band (hp : R.Occ σ p) (hl : |R.lev σ p| ≤ 30) :
@@ -1781,7 +1843,7 @@ theorem diamLE_band_union_room (σ : R.Choice) (a : R.Arc) :
     DiamLE (R.band σ a ∪ R.room a) (82 * R.u) := by
   have h₀ := R.scales
   have h₁ : ∀ p ∈ R.band σ a ∪ R.room a, R.sec p = a ∧
-      R.r ≤ R.rho p + 3 * (R.N * R.g) ∧ R.rho p ≤ R.r + 30 * R.hmax := fun p hp => by
+      R.r ≤ R.rho p + 4 * (R.N * R.g) ∧ R.rho p ≤ R.r + 30 * R.hmax := fun p hp => by
     rcases mem_union.mp hp with hp | hp
     · obtain ⟨h₂, h₃, h₄⟩ := mem_band.mp hp
       have h₅ := rho_of_band h₂ h₃

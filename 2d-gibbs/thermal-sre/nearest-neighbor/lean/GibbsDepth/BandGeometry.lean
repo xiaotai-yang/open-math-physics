@@ -455,7 +455,7 @@ theorem bandW_inter_disk_subset_used (A : MeshData G) (v : Vtx A.n) :
   obtain ⟨h₁, h₂⟩ := mem_inter.mp hp
   have h₃ := (rho_of_mem_ann h₁).1
   refine mem_filter.mpr ⟨h₂, ?_⟩
-  change A.r ≤ (A.dsk v).rho p + 4 * (A.N * A.g)
+  change A.r ≤ (A.dsk v).rho p + 5 * (A.N * A.g)
   omega
 
 /-- **The region `W` is far from the curve `c`** and from everything inside it. -/
