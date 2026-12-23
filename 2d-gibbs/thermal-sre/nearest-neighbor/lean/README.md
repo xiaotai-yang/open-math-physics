@@ -148,6 +148,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Operators that depend on registers: averages, ordered exponentials and nested commutators with one use of a block per level, with real parameters stored in binary on extra spins | [BlockRegisters.lean](GibbsDepth/BlockRegisters.lean) |
 | The difference of two evolutions as a block at the scale of the Lieb–Robinson bound, with polynomial cost, Eqs. (94)–(98) | [LiebRobinsonWords.lean](GibbsDepth/LiebRobinsonWords.lean) |
 | Blocks for the restoration steps and for the differences between two lengths, with polynomial cost | [ThermalBlocks.lean](GibbsDepth/ThermalBlocks.lean) |
+| Absorption of rounding errors: weak local gates on a noisy product density give an exact mixture of pure product states, by Lemma 24 | [Absorption.lean](GibbsDepth/Absorption.lean) |
 | The assembly of the circuits of polylogarithmic depth, with all numbers | [PolylogDepth.lean](GibbsDepth/PolylogDepth.lean), [PolylogTheorem.lean](GibbsDepth/PolylogTheorem.lean) |
 | Circuits in which all pairs of spins may interact: products, controlled circuits, synthesis, tests of words, and their embedding into the lattice | [FreeCircuits.lean](GibbsDepth/FreeCircuits.lean) |
 | Blocks, Section 4.2: products with reuse of the work, linear combinations, selection by a register, partial matrix elements and traces, convergent series, Hamiltonian simulation, and the same circuits with nearest-neighbor gates in a box | [Blocks.lean](GibbsDepth/Blocks.lean) |
