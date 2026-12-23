@@ -66,16 +66,16 @@ namespace PolylogDepth
 /-! ### The amplitudes with a lower bound for the cell size -/
 
 /-- **Proposition 1 with the amplitudes and with large cells.** This is `amplitudesAtLength_of_steps` with one
-more conclusion: the cell size `s` of the thermal list obeys `log s ≥ K₀ (1 + β J)`. The constants of the
-resolution do not depend on `K₀`. Only the mesh spacing `m` and the power `p₀` depend on it. -/
+more conclusion: the cell size `s` of the thermal list obeys `log s ≥ K₀ (1 + β J)` and `s ≤ x`. The constants of
+the resolution do not depend on `K₀`. Only the mesh spacing `m` and the power `p₀` depend on it. -/
 theorem exists_amplitudes {q r₀ e : ℕ} [NeZero q]
     (hW : ∀ C c : ℝ, 1 ≤ C → 0 < c → WeakFormChange q C c) (h₀ : InitialEnsemble q r₀ e) :
     ∃ (k C C₁ : ℕ) (c c₁ : ℝ), 0 < c ∧ 0 < c₁ ∧ 1 ≤ C ∧ 1 ≤ C₁ ∧ ∀ K₀ : ℝ, ∃ (m : ℝ → ℕ) (C₂ : ℝ) (p₀ : ℕ),
       0 ≤ C₂ ∧ (∀ y, 1 ≤ y → 1 ≤ m y ∧ (m y : ℝ) ≤ Real.exp (C₂ * y ^ e)) ∧
       ∀ (L : ℕ) [NeZero L] (J β : ℝ) (H : Interaction L q r₀ J) (x : ℕ) (hβ : 0 ≤ β),
         m (1 + β * J) ^ p₀ ≤ x → C * x ≤ L →
-        ∃ G : Scales L r₀, G.M = 10000 ∧ K₀ * (1 + β * J) ≤ Real.log G.s ∧ 1 ≤ x ∧ 1 + β * J ≤ x ∧
-          Facts C₁ c₁ G (scaled H hβ) ∧
+        ∃ G : Scales L r₀, G.M = 10000 ∧ K₀ * (1 + β * J) ≤ Real.log G.s ∧ G.s ≤ x ∧ 1 ≤ x ∧
+          1 + β * J ≤ x ∧ Facts C₁ c₁ G (scaled H hβ) ∧
           ∀ y : ℕ, x ≤ y → 8 * ((C₁ : ℝ) + 1) * Real.exp (-(c₁ / 2) * (y * Real.log y)) ≤ 1 ∧
             (C * y ≤ L → BranchSum k (C * y) (Real.exp (-c * (y * Real.log y)))
               (ampProd G (scaled H hβ) (cut G y) * (ampProd G (scaled H hβ) (cut G y))ᴴ)) := by
@@ -182,8 +182,8 @@ theorem exists_amplitudes {q r₀ e : ℕ} [NeZero q]
     exact (Nat.pow_le_pow_right hN1 (by omega)).trans hNx
   have hx1 : 1 ≤ x := hN1.trans hNx1
   have hax : a ≤ x := hs3.trans hNx1
-  refine ⟨G, hGM, ?_, hx1, hbS.trans (by exact_mod_cast hs2.trans hNx1), hF, fun y hxy => ⟨?_, fun hyL =>
-    hP y (hy₀x.trans hxy) hyL⟩⟩
+  refine ⟨G, hGM, ?_, hs2.trans hNx1, hx1, hbS.trans (by exact_mod_cast hs2.trans hNx1), hF,
+    fun y hxy => ⟨?_, fun hyL => hP y (hy₀x.trans hxy) hyL⟩⟩
   · rw [hGs]
     exact (mul_le_mul_of_nonneg_right (le_abs_self K₀) (by linarith)).trans (hlogS _ (by linarith))
   have hy1 : 1 ≤ y := hx1.trans hxy
@@ -624,7 +624,7 @@ theorem exists_updates {q r₀ e : ℕ} [NeZero q] (hq : 2 ≤ q)
     (Nat.mul_le_mul (hCK.trans hKB) hy).trans hBX
   set x := m (1 + β * J) ^ p₀ with hx
   have hxℓ : x ≤ ℓ := by omega
-  obtain ⟨G, hGM, hGs, hx1, hbx, hF, hy⟩ := hamp L J β H x hβ le_rfl (hCL (hxℓ.trans hℓX))
+  obtain ⟨G, hGM, hGs, -, hx1, hbx, hF, hy⟩ := hamp L J β H x hβ le_rfl (hCL (hxℓ.trans hℓX))
   obtain ⟨hsmall, -⟩ := hy X (hxℓ.trans hℓX)
   have hlogℓ : 0 ≤ (ℓ : ℝ) * Real.log ℓ :=
     mul_nonneg (Nat.cast_nonneg _) (Real.log_nonneg (by exact_mod_cast (show 1 ≤ ℓ by omega)))
