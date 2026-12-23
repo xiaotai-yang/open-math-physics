@@ -1,0 +1,98 @@
+# GEO: geometry of the executor and preparation of the key
+
+STATUS: EVERYTHING BELOW IS PROVED, no sorry, axioms propext / Classical.choice / Quot.sound.
+Files: GibbsDepth/KeyPreparation.lean (laws of keys), GibbsDepth/ExecGeometryAux.lean (tools), GibbsDepth/ExecGeometry.lean (programs, main theorems).
+Import `GibbsDepth.ExecGeometry`.
+
+## 1. What CUT and FMT deliver: a `RegionProgram`
+```lean
+structure RegionProgram (L q : ℕ) [NeZero L] [NeZero q] (Z : Finset (Site L)) (c R s d T : ℕ) where
+  K : Type                      -- digits of the key
+  ι : Type                      -- regions
+  [fintypeK : Fintype K] [decK : DecidableEq K]
+  w : ℕ                         -- private blanks of one region
+  w' : ℕ                        -- further spins for the preparation of the key
+  p : Word K q → ℝ              -- law of the key
+  Q : ι → Finset (Site L)       -- data of a region
+  G : ∀ ρ, Word K q → Op (Q ρ) q
+  rounds : List (List ι)
+  law : KeyLaw d w' p
+  block : ∀ ρ, HasBlock d w 1 (choice (G ρ))
+  nodup : rounds.flatten.Nodup
+  length_le : rounds.length ≤ c
+  disjoint : ∀ l ∈ rounds, l.length ≤ R ∧ l.Pairwise fun ρ ρ' => Disjoint (Q ρ) (Q ρ')
+  data : ∀ ρ, Q ρ ⊆ Z
+  area : ∀ ρ, #(Q ρ) + Fintype.card K + w ≤ s ^ 2
+  area_key : Fintype.card K + w' ≤ s ^ 2
+  work : (4 * rounds.flatten.length + 1) * Fintype.card K + rounds.flatten.length * w + w' ≤ T
+
+def RegionProgram.op P := ∑ κ, (P.p κ : ℂ) • (P.rounds.flatten.map fun ρ => embed (P.Q ρ) (P.G ρ κ)).prod
+```
+* `choice G` (Blocks.lean) acts as `G κ` on the data if the key register has the word κ. So a region gives ONE free circuit of
+  depth d on (data ⊕ key ⊕ Fin w) whose blank matrix element is `choice G`. The circuit itself need not be diagonal in the key.
+  The region sees the WHOLE key and need not return its blanks. The rules in BlockRegisters.lean (`HasFamily`) are for `choice`.
+* REGIONS MAY OVERLAP between different rounds (translated meshes: Q ρ = base box + margin, 4 colours = 4 rounds).
+* The regions can be any sets of sites, no shape is needed: only #Q + |K| + w ≤ s^2 counts. Unit scale: put other scales into G.
+* Errors are handled outside: only `‖α • P.op - U₀‖ ≤ δ` enters.
+
+## 2. Rules for programs (namespace RegionProgram)
+* `work_le P`: the left side of `work` is ≤ (5 (c R) + 2) s^2, always. So T never matters up to constants.
+* `mono P (hZ : Z ⊆ Z') (hc) (hR) (hs) (hd) (hT) : ∃ P' : RegionProgram L q Z' c' R' s' d' T', P'.op = P.op`
+* `mul P₁ P₂ : ∃ P : RegionProgram L q Z (c₁ + c₂) R (2 * s) d ((5 * ((c₁ + c₂) * R) + 2) * (2 * s) ^ 2), P.op = P₁.op * P₂.op`
+* `affine (hq : 2 ≤ q) P (hR : 1 ≤ R) (hs : 1 ≤ s) (huv : ‖u‖ + ‖v‖ ≤ 1) :
+    ∃ P' : RegionProgram L q Z (c + 1) R (2 * s) (controlDepth q s d) ((5 * ((c + 1) * R) + 2) * (2 * s) ^ 2), P'.op = u • 1 + v • P.op`
+  with controlDepth q s d = d * synthDepth q 3 + 2 * (synthDepth q 2 + (2 * Nat.log 2 s + 2)) + 1.
+* `supportedOn_op P : SupportedOn Z P.op`
+
+## 3. What TOP gets
+```lean
+theorem phaseCircuits_of_programs (q) (hq : 2 ≤ q) : ∃ C : ℕ, ∀ {L w l X₁ Xd Xw X₂ c R s d T D α δ},
+    0 < α → α ≤ 4 → δ ≤ 1 / 4 → Xd ≤ Xw → 2 * Xw ≤ X₂ → 2 * Xw + 1 ≤ L → 0 < s → s ≤ 2 * Xw + 1 →
+    R ≤ ((2 * Xw + 1) / s) ^ 2 →
+    (∀ x, SupportedOn (nbhd {x} Xd) (rowProj (gateRow l w) (nbhd {x} X₁))) →
+    (∀ x z, ‖z‖ = 1 → ∃ P : RegionProgram L q (nbhd {x} Xd) c R s d T,
+      ‖(α : ℂ) • P.op - phase (rowProj (gateRow l w) (nbhd {x} X₁)) z‖ ≤ δ) →
+    C * ((c + 1) * (Xw + 1 + d * s)) ≤ D → PhaseCircuits w X₁ Xd Xw X₂ (T + 2) D (11 * δ) l
+```
+C = 1100 + 16 ctlConst q depends only on q. T is the number of blank sites (2 more are used by the amplification). In between:
+* `RegionProgram.boxBlock P (hn : n ≤ L) (hs : 0 < s) (hsn : s ≤ n) (hR : R ≤ (n / s) ^ 2) (hZ : Z ⊆ box a b n n) (hA : A ⊆ box a b n n)
+  (hZA : Disjoint Z A) (hT : T ≤ #A) : BoxBlock a b n (execDepth c n s d d) 1 (Z ∪ A) A P.op`: the lattice block (`BoxBlock`, KnownWord.lean),
+  depth `execDepth c n s d d = (12 c + 48) n + (c d + 2 d)(8 s + 2)`, blanks = any set A of T sites of the box. Works for n = L too.
+* `BoxBlock.amplify`: Proposition 4 in a box, for any BoxBlock close to a unitary: 2⌈α⌉+1 uses and 2⌈α⌉ reflections of depth C n.
+* `BoxBlock.smul_pos`.
+Which amplification: `HasBlock.amplify` is for free circuits (its reflections would cost a factor log or N^2 on the lattice), `exists_borrowed_circuit`
+turns a finished free circuit into a lattice circuit and costs the factor 16 Xw per free layer. Neither is good enough here, so the lattice version
+uses the abstract `amplification` with the exact phases `exists_box_phase` as reflections.
+
+## 4. Laws of the key: `KeyLaw d w p`
+```lean
+def KeyLaw (d w : ℕ) (p : Word K q → ℝ) : Prop :=
+  ∃ P : Op (K ⊕ Fin w) q, FreeDepth d P ∧ ∀ κ, p κ = ∑ g : Word (Fin w) q, ‖P (Sum.elim κ g) 0‖ ^ 2
+```
+The w further spins may end in any state (garbage is allowed, since the preparation is undone).
+Rules: `mono`, `of_embedding` (digits and garbage in any place), `of_synthesis` (few digits), `product` (independent digits, ONE layer), `uniform`,
+`geometric` (digits of m < q^l with weights lam^m, ONE layer), `prod`, `pi` (many groups in parallel), `reindex`, `marginal`,
+`compute` (append digits computed by a circuit, garbage allowed), `flagged` (string prepared if its flag is 1, else blank).
+`HasBlock.key_average`: the free version (LCU with private randomness, for processors): choice A at (d, w, α) and KeyLaw d' w' p give
+∑ κ, p κ • A κ at (d + 2 d', |K| + w' + w, α).
+
+## 5. Keys with slots (used by FMT and CUT)
+n slots, each with a flag digit (`none`) and a record of digits B (`some b`), all independent; unused slots hold random junk:
+```lean
+slotLaw lam p (κ : Word (Fin n × Option B) q) = ∏ i, flagLaw lam (κ (i, none)) * p (record i)      -- flag 1 with probability lam / (1 + lam)
+UsesFirst m κ : the used slots are the first m ones;   slotRecord κ i : the record in slot i
+keyLaw_slotLaw (hq) (0 ≤ lam) (h : KeyLaw d w p) (1 ≤ d) : KeyLaw d (n * w) (slotLaw lam p)
+sum_slotLaw (hq) lam (hp : ∑ r, p r = 1)
+  (h1 : ∀ m ≤ n, ∀ κ, UsesFirst m κ → W κ = F ((List.ofFn (slotRecord κ)).take m))
+  (h2 : ∀ κ, (∀ i, κ (i, none) = 0 ∨ κ (i, none) = 1) → (∀ m ≤ n, ¬ UsesFirst m κ) → W κ = 0) :
+  ∑ κ, slotLaw lam p κ • W κ = ((1 + lam) ^ n)⁻¹ • ∑ m ∈ range (n + 1), lam ^ m • ∑ r : Fin m → Word B q, (∏ j, p (r j)) • F (List.ofFn r)
+```
+DEVIATION FROM THE MASTER DOCUMENT: the law "ν(m) ∏_{i<m} p_rec(κ_i), last n - m slots blank" is not used. The independent slots give the same sums
+with the scale (1 + lam)^n ≤ e^(n lam) instead of 1/(1 - lam), and the preparation is one layer.
+
+## 6. How the geometry is done (for the write-up)
+Every permutation of a box of side n costs 4 n layers, whatever the distances. So: (a) the key is prepared in one small square; (b) it is copied to
+(m+1)^2 places, m = √(number of regions), by two passes along lines: the m+1 places of a digit are made neighbours by one permutation, and
+the letter is passed on in m layers (m ≤ c n), so no doubling and no nested boxes are needed; (c) for every round one permutation brings the data, the key copy and
+the blanks of each region to its own square of side s, where the free circuit runs at the cost 8 s + 2 per layer, all regions in parallel;
+(d) everything is undone. Total (12 c + 48) n + (c + 2) d (8 s + 2).
