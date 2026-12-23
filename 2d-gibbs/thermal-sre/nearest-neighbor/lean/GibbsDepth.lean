@@ -274,3 +274,4 @@ import GibbsDepth.RegionExecutorDigit
 import GibbsDepth.RegionExecutorUnit
 import GibbsDepth.RegionExecutorStep
 import GibbsDepth.RegionExecutorCells
+import GibbsDepth.ExactHiding
