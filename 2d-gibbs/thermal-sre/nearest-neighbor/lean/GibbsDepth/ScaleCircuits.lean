@@ -105,7 +105,7 @@ that agree with `w` off `Rm`, such that for every such `w'`
 def PhysicalFramesStatement (q : ℕ) [NeZero q] : Prop :=
   ∀ k : ℕ, ∃ C : ℕ, 1 ≤ C ∧ ∀ {L : ℕ} [NeZero L] {R S F d ρ m : ℕ} {ε : ℝ}
     {vs : List (List (Gate (Site L) q))} (w : Word (Site L) q) (Rm : Finset (Site L)),
-    1 ≤ F → 1 ≤ m → Layered k R vs → (∀ g ∈ vs.flatten, g.IsUnitary) →
+    1 ≤ F → 4 ≤ m → Layered k R vs → (∀ g ∈ vs.flatten, g.IsUnitary) →
     (∀ g ∈ vs.flatten, ApproxOn (F * d) S ε (restrict g.supp g.op)) →
     (∀ (x : Site L) (r : ℕ), #(Rm.filter fun y => Site.dist x y ≤ r) ≤ (r / m + 2) ^ 2) →
     C * (R + S + m + 1) ≤ ρ → C * ρ ≤ L → 0 ≤ ε → (C : ℝ) * (ρ : ℝ) ^ C * ε ≤ 1 / 2 →

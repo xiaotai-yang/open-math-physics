@@ -381,6 +381,7 @@ theorem exists_branch_circuits {q r₀ : ℕ} [NeZero q] {W : WeakData q} (hb : 
       ∃ (A : ℝ) (Cf C₀ : ℕ), ∀ (L : ℕ) [NeZero L] (J β E : ℝ) (H : Interaction L q r₀ J) (hβ : 0 ≤ β)
         (G : Scales L r₀) (ℓ N ρ : ℕ) (hs ws us vs ds : List (List (Gate (Site L) q))) (w : Word (Site L) q),
         LargeRange A (β * J) E L → G.M = 10000 → K₀ * (1 + β * J) ≤ Real.log G.s →
+        (G.s : ℝ) ≤ E ^ (γ / 16) →
         Facts C₁ c₁ G (scaled H hβ) → E ^ γ ≤ ℓ → (ℓ : ℝ) ≤ E ^ (2 * γ) →
         E / Real.log (2 + E) ≤ N → (N : ℝ) ≤ B₀ * (E / Real.log (2 + E)) →
         C₀ * (E / Real.log (2 + E)) ≤ L →
@@ -434,7 +435,7 @@ theorem exists_branch_circuits {q r₀ : ℕ} [NeZero q] {W : WeakData q} (hb : 
     (2 + 64 * (2 * Cσ * B₀ + 1) ^ 2) (max ℓ₀ 3 : ℕ) hγ (half_pos hc'0)
   refine ⟨max A₁ E₀, Kc * (2 * (D * (C' + 2 * V)) + 2 * (Cw * V)) + 1,
     (4 * (C' + 2 * V) + V + 2 * C' + 1) * B₀ + 1, ?_⟩
-  intro L _ J β E H hβ G ℓ N ρ hs ws us vs ds w hrange hGM hGs hF hℓ1 hℓ2 hN1 hN2 hLR hbr hρ1 hρ2 hid
+  intro L _ J β E H hβ G ℓ N ρ hs ws us vs ds w hrange hGM hGs hGsE hF hℓ1 hℓ2 hN1 hN2 hLR hbr hρ1 hρ2 hid
   have hb0 : 0 ≤ β * J := mul_nonneg hβ H.strength_nonneg
   have hE : E₀ ≤ E := (le_max_right A₁ E₀).trans (hrange.le (le_trans (by linarith) (le_max_right _ _)) hb0)
   obtain ⟨n1, n2, n3, n6⟩ := hnum E hE
@@ -537,7 +538,8 @@ theorem exists_branch_circuits {q r₀ : ℕ} [NeZero q] {W : WeakData q} (hb : 
     rw [hl.flat] at hm
     refine hready hℓ₀ℓ hl g1 g2 g3 (by omega) (by omega) hT hT' hs0 (by positivity)
       (weighted_size_le hl hc'0.le hcs0.le hcs1 hcs2 hℓ1' hpN) hcount m hm ?_
-    exact (hphase L J β E H hβ G ℓ N (hs ++ ws) us (hrange.mono (le_max_left A₁ E₀) hb0) hGM hGs hF hℓ1 hℓ2
+    exact (hphase L J β E H hβ G ℓ N (hs ++ ws) us (hrange.mono (le_max_left A₁ E₀) hb0) hGM hGs hGsE hF
+      hℓ1 hℓ2
       hN1 hNB hbr m hm hne w Xw (by omega) (by omega)).mono g4 le_rfl le_rfl le_rfl le_rfl
   have hdiam : ∀ g ∈ ls.flatten, DiamLE g.supp ((K' + 1) * N) := fun g hg => by
     obtain ⟨r, -, hr, hd, -⟩ := hl.gate g hg
@@ -582,86 +584,58 @@ theorem exp_exp_le_of_threshold {a y E : ℝ} (hE : 0 < E) (h : Real.exp (y ^ 3)
   rw [← Real.exp_mul, mul_comm] at h
   rwa [← Real.le_log_iff_exp_le hE]
 
-/-- **Proposition 2 on large tori from the two inputs**, with the threshold `exp (exp (A (1 + β J)³)) ≤ E`
-for the budget `E = log (2 L / ε)` and for `L ≥ C₀ R`. The constant `C₀` leaves room for the blocks of one
-update. The density is the one of the amplitude through the length `N`, up to a factor that is close to the
-identity. Every branch vector is prepared by `exists_branch_circuits`. -/
-theorem exists_large_ensemble {q r₀ : ℕ} [NeZero q] {W : WeakData q} (ha : CircuitAmplitudes q r₀ W)
-    (hb : FastPhases q r₀ W) : ∃ A C C₀ : ℝ, 0 < A ∧ 0 < C ∧ 0 < C₀ ∧ ∀ (L : ℕ) [NeZero L] (J β ε : ℝ)
-      (H : Interaction L q r₀ J), 0 ≤ β → 0 < ε → ε < 1 / 2 → C₀ * reach L ε ≤ L →
-      Real.exp (Real.exp (A * (1 + β * J) ^ 3)) ≤ budget L ε →
-      ∃ D : ℕ, (D : ℝ) ≤ C * reach L ε ∧ ExactEnsemble D (Real.exp (-2 * budget L ε)) (H.gibbs β) := by
-  obtain ⟨k, K, C₁, p, c, c₁, γ₁, hc, hc₁, hγ₁, ha⟩ := ha
-  obtain ⟨K₀, γ₀, hγ₀, hb⟩ := exists_branch_circuits hb k K C₁ p hc hc₁
-  obtain ⟨γ, hγ, hγ1, hγ0, hγ8⟩ : ∃ γ : ℝ, 0 < γ ∧ γ ≤ γ₁ ∧ γ ≤ γ₀ ∧ γ ≤ 1 / 8 :=
-    ⟨min (min γ₁ γ₀) (1 / 8), lt_min (lt_min hγ₁ hγ₀) (by norm_num),
-      (min_le_left _ _).trans (min_le_left _ _), (min_le_left _ _).trans (min_le_right _ _), min_le_right _ _⟩
-  obtain ⟨A₂, ha⟩ := ha K₀ γ hγ hγ1
+/-- **The largest length** `N = ⌈B₀ R⌉`. The constant `B₀` depends only on the rate `c₁` of the thermal
+corrections. The corrections with lengths above `N` have the size `e^{-6 E}`. -/
+theorem exists_largest_length {c₁ : ℝ} (hc₁ : 0 < c₁) : ∃ B₀ : ℕ, ∀ E : ℝ, 1 ≤ E →
+    2 * E ^ (1 / 2 : ℝ) ≤ E / Real.log (2 + E) → ∃ N : ℕ, 1 ≤ N ∧ E / Real.log (2 + E) ≤ N ∧
+      (N : ℝ) ≤ B₀ * (E / Real.log (2 + E)) ∧ 6 * E ≤ c₁ / 2 * (N * Real.log N) := by
   obtain ⟨B₀, hB₀, hB₁⟩ : ∃ B₀ : ℕ, 24 / c₁ ≤ B₀ ∧ 1 ≤ B₀ :=
     ⟨⌈24 / c₁⌉₊ + 1, (Nat.le_ceil _).trans (by push_cast; linarith), Nat.le_add_left _ _⟩
-  obtain ⟨A₃, Cf, C₀, hb⟩ := hb γ hγ hγ0 (B₀ + 1)
-  obtain ⟨E₀, hE₀, hnum⟩ := exists_numbers 0 (8 * (C₁ + 1) + 22) 0 hγ one_pos
-  refine ⟨max (max A₂ A₃) E₀, Cf * (B₀ + 1) + 1, C₀ + 1, lt_of_lt_of_le (by linarith) (le_max_right _ _),
-    by positivity, by positivity, ?_⟩
-  intro L _ J β ε H hβ hε hε1 hEL hhot
-  obtain ⟨E, hEdef⟩ : ∃ E, E = budget L ε := ⟨_, rfl⟩
-  have hreach : reach L ε = E / Real.log (2 + E) := by rw [hEdef]; rfl
-  rw [hreach] at hEL ⊢
-  rw [← hEdef] at hhot ⊢
-  have hb0 : 0 ≤ β * J := mul_nonneg hβ H.strength_nonneg
-  have hE : E₀ ≤ E := (le_max_right _ E₀).trans
-    (le_of_exp_exp_le (le_trans (by linarith) (le_max_right _ _)) hb0 hhot)
-  obtain ⟨n1, -, -, n6⟩ := hnum E hE
-  have hE1 : 1 ≤ E := hE₀.trans hE
-  have hE0 : 0 < E := by linarith
-  have hsqrt : 0 ≤ E ^ (1 / 2 : ℝ) := by positivity
-  set R := E / Real.log (2 + E) with hR
-  have hC₀R : (C₀ : ℝ) * R + R ≤ L := by linarith
-  have hC₀0 : 0 ≤ (C₀ : ℝ) * R := mul_nonneg (Nat.cast_nonneg _) (by linarith)
-  have hrange : LargeRange (max (max A₂ A₃) E₀) (β * J) E L :=
-    ⟨hhot, by linarith, hEdef ▸ PolylogDepth.side_le_exp_budget hε hε1⟩
+  refine ⟨B₀ + 1, fun E hE1 n1 => ?_⟩
   have hlogE : 0 < Real.log (2 + E) := Real.log_pos (by linarith)
-  have hR1 : 1 ≤ R := by
+  have hR1 : 1 ≤ E / Real.log (2 + E) := by
     have h1 := Real.one_le_rpow hE1 (show (0 : ℝ) ≤ 1 / 2 by norm_num)
     linarith
-  -- the largest length
-  obtain ⟨N, hN⟩ : ∃ N : ℕ, N = ⌈(B₀ : ℝ) * R⌉₊ := ⟨_, rfl⟩
+  set R := E / Real.log (2 + E) with hR
   have hB₁' : (1 : ℝ) ≤ B₀ := by exact_mod_cast hB₁
+  obtain ⟨N, hN⟩ : ∃ N : ℕ, N = ⌈(B₀ : ℝ) * R⌉₊ := ⟨_, rfl⟩
   have hN1 : (B₀ : ℝ) * R ≤ N := by rw [hN]; exact Nat.le_ceil _
-  have hN2 : (N : ℝ) ≤ ((B₀ + 1 : ℕ) : ℝ) * R := by
-    have h1 := (Nat.ceil_lt_add_one (show 0 ≤ (B₀ : ℝ) * R by positivity)).le
+  have hRN : R ≤ N := le_trans (le_mul_of_one_le_left (by linarith) hB₁') hN1
+  have hNpos : (0 : ℝ) < N := by linarith
+  refine ⟨N, by exact_mod_cast (show (0 : ℝ) < N from hNpos), hRN, ?_, ?_⟩
+  · have h1 := (Nat.ceil_lt_add_one (show 0 ≤ (B₀ : ℝ) * R by positivity)).le
     rw [hN]
     push_cast
     linarith
-  have hRN : R ≤ N := le_trans (le_mul_of_one_le_left (by linarith) hB₁') hN1
-  have hNpos : (0 : ℝ) < N := by linarith
-  have hN0 : 1 ≤ N := by exact_mod_cast (show (0 : ℝ) < N from hNpos)
-  -- the resolution at the length `ℓ`
-  have hA₂ : A₂ ≤ max (max A₂ A₃) E₀ := (le_max_left _ _).trans (le_max_left _ _)
-  have hA₃ : A₃ ≤ max (max A₂ A₃) E₀ := (le_max_right _ _).trans (le_max_left _ _)
-  obtain ⟨G, ℓ, hGM, hGs, hF, hℓ1, hℓ2, Z, _, a, hs, ws, us, w, ha0, hbr, hid, hsum⟩ :=
-    ha L J β E H hβ (hrange.mono hA₂ hb0)
-  have hℓN : ℓ ≤ N := by
-    have h1 : (ℓ : ℝ) ≤ E ^ (1 / 2 : ℝ) := hℓ2.trans (Real.rpow_le_rpow_of_exponent_le hE1 (by linarith))
-    have h2 : 0 ≤ E ^ (1 / 2 : ℝ) := by positivity
-    have h3 : (ℓ : ℝ) ≤ N := by linarith
-    exact_mod_cast h3
-  -- the long corrections
-  have htail : 6 * E ≤ c₁ / 2 * (N * Real.log N) := by
-    have h1 := log_le_two_mul_log hE1 n1 hRN
+  · have h1 := log_le_two_mul_log hE1 n1 hRN
     have h2 : R * Real.log (2 + E) = E := div_mul_cancel₀ E hlogE.ne'
     rw [div_le_iff₀ hc₁] at hB₀
     calc 6 * E = 24 * E / 4 := by ring
       _ ≤ B₀ * c₁ * E / 4 := by gcongr
       _ = c₁ / 2 * (B₀ * R * (Real.log (2 + E) / 2)) := by rw [← h2]; ring_nf; rw [h2]
       _ ≤ c₁ / 2 * (N * Real.log N) := by gcongr; linarith
+
+/-- **From the branches to the Gibbs state.** Let the amplitude through the length `ℓ` have a resolution into
+branches `ws z`, `us z` with the words `w z`. The density is the one of the amplitude through the length `N`,
+up to a factor that is close to the identity. If the unit vectors of all branches, with the thermal
+corrections of the lengths in `(ℓ, N]`, are prepared by circuits of depth `D` up to the error `18 e^{-4 E}`,
+the Gibbs state has an exact ensemble as in Eq. (23). -/
+theorem exactEnsemble_of_resolution {L q r₀ C₁ : ℕ} [NeZero L] [NeZero q] {J β E c₁ : ℝ}
+    (H : Interaction L q r₀ J) (hβ : 0 ≤ β) {G : Scales L r₀} (hF : Facts C₁ c₁ G (scaled H hβ))
+    (hc₁ : 0 < c₁) {ℓ N D : ℕ} (hℓN : ℓ ≤ N) (hN0 : 1 ≤ N) (hE0 : 0 ≤ E) (hLE : (L : ℝ) ≤ Real.exp E)
+    (htail : 6 * E ≤ c₁ / 2 * (N * Real.log N)) (hexpE : (8 * ((C₁ : ℝ) + 1) + 22) * Real.exp (-E) ≤ 1)
+    {Z : Type} [Fintype Z] {a : Z → ℝ} {ws us : Z → List (List (Gate (Site L) q))}
+    {w : Z → Word (Site L) q} (ha : ∀ z, 0 ≤ a z)
+    (hsum : ampProd G (scaled H hβ) (cut G ℓ) * (ampProd G (scaled H hβ) (cut G ℓ))ᴴ =
+      ∑ z, (a z : ℂ) • ket (gprod ((ws z).flatten ++ (us z).flatten) *ᵥ Pi.single (w z) 1))
+    (hU : ∀ z, ∃ U : Op (Site L) q, HasDepth D U ∧ ∃ θ : ℂ, ‖θ‖ = 1 ∧
+      vnorm (U *ᵥ Pi.single (w z) 1 - θ • gateVec (w z) (weakList G (scaled H hβ) ℓ N (ws z) ++
+        (us z).flatten)) ≤ 18 * Real.exp (-(4 * E))) :
+    ExactEnsemble (D + 1) (Real.exp (-2 * E)) (H.gibbs β) := by
+  -- the long corrections
   set u := Real.exp (-(c₁ / 2) * (N * Real.log N)) with hu
   have hu6 : u ≤ Real.exp (-(6 * E)) := Real.exp_le_exp.mpr (by linarith)
   have hC₁ : (0 : ℝ) ≤ C₁ := Nat.cast_nonneg _
-  have hexpE : (8 * ((C₁ : ℝ) + 1) + 22) * Real.exp (-E) ≤ 1 := by
-    refine le_trans ?_ n6
-    refine mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le
-    exact le_mul_of_one_le_right (by positivity) (one_le_pow₀ hE1)
   have hexp0 := Real.exp_pos (-E)
   have hu1 : 8 * ((C₁ : ℝ) + 1) * u ≤ 1 := by
     have h1 : u ≤ Real.exp (-E) := hu6.trans (Real.exp_le_exp.mpr (by linarith))
@@ -674,16 +648,15 @@ theorem exists_large_ensemble {q r₀ : ℕ} [NeZero q] {W : WeakData q} (ha : C
   -- the density as a combination of branch vectors
   set T := gprod ((correctionList G (scaled H hβ) ℓ N).map Prod.snd).flatten with hT
   set B := NormedSpace.exp (-((β : ℂ) • H.energy)) with hB
-  have hbranch : ∀ z, ket (gprod (weakList G (scaled H hβ) ℓ N (hs z ++ ws z) ++ (us z).flatten) *ᵥ
+  have hbranch : ∀ z, ket (gprod (weakList G (scaled H hβ) ℓ N (ws z) ++ (us z).flatten) *ᵥ
       Pi.single (w z) 1) =
-        T * ket (gprod ((hs z ++ ws z).flatten ++ (us z).flatten) *ᵥ Pi.single (w z) 1) * Tᴴ :=
+        T * ket (gprod ((ws z).flatten ++ (us z).flatten) *ᵥ Pi.single (w z) 1) * Tᴴ :=
     fun z => by
       rw [mul_ket_mul, mulVec_mulVec, hT, ← gprod_append, weakList, List.append_assoc]
   have hB1 : B = S * (∑ z, ((t' * t * a z : ℝ) : ℂ) •
-      ket (gprod (weakList G (scaled H hβ) ℓ N (hs z ++ ws z) ++ (us z).flatten) *ᵥ
-        Pi.single (w z) 1)) * Sᴴ := by
+      ket (gprod (weakList G (scaled H hβ) ℓ N (ws z) ++ (us z).flatten) *ᵥ Pi.single (w z) 1)) * Sᴴ := by
     have h1 : ampProd G (scaled H hβ) (cut G N) * (ampProd G (scaled H hβ) (cut G N))ᴴ =
-        ∑ z, (a z : ℂ) • ket (gprod (weakList G (scaled H hβ) ℓ N (hs z ++ ws z) ++ (us z).flatten) *ᵥ
+        ∑ z, (a z : ℂ) • ket (gprod (weakList G (scaled H hβ) ℓ N (ws z) ++ (us z).flatten) *ᵥ
           Pi.single (w z) 1) := by
       rw [← gprod_correctionList_mul hℓN, conjTranspose_mul]
       calc T * ampProd G (scaled H hβ) (cut G ℓ) * ((ampProd G (scaled H hβ) (cut G ℓ))ᴴ * Tᴴ)
@@ -702,38 +675,87 @@ theorem exists_large_ensemble {q r₀ : ℕ} [NeZero q] {W : WeakData q} (ha : C
     have h4 := (posSemidef_exp (isHermitian_smul_energy H β).neg).trace_pos
     rw [← hB, h0, trace_zero] at h4
     exact lt_irrefl _ h4
-  -- the circuits
-  have hens := exactEnsemble_of_branches hS hSi (fun z => mul_nonneg (mul_pos ht' ht).le (ha0 z)) hB1 hB0
-    (D := Cf * N) (ε := 18 * Real.exp (-(4 * E))) fun z => by
-      obtain ⟨ρ, vs, ds, hρ1, hρ2, hz⟩ := hid z
-      exact hb L J β E H hβ G ℓ N ρ (hs z) (ws z) (us z) vs ds (w z) (hrange.mono hA₃ hb0) hGM hGs hF hℓ1 hℓ2
-        hRN hN2 (by linarith) (hbr z) hρ1 hρ2 hz
-  refine ⟨Cf * N + 1, ?_, ?_⟩
-  · -- the depth
-    push_cast at hN2 ⊢
-    have h1 : (Cf : ℝ) * N ≤ Cf * ((B₀ + 1) * R) := mul_le_mul_of_nonneg_left hN2 (Nat.cast_nonneg _)
-    calc (Cf : ℝ) * N + 1 ≤ Cf * ((B₀ + 1) * R) + R := add_le_add h1 hR1
+  obtain ⟨n, P, φ, U, e1, e2, e3, e4, e5, e6⟩ :=
+    exactEnsemble_of_branches hS hSi (fun z => mul_nonneg (mul_pos ht' ht).le (ha z)) hB1 hB0 hU
+  -- the error
+  refine ⟨n, P, φ, U, e1, e2, e3, e4, e5, fun z => (e6 z).imp fun θ hθ => ⟨hθ.1, hθ.2.trans ?_⟩⟩
+  have h1 : (L : ℝ) ^ 2 * u ≤ Real.exp (-(4 * E)) := by
+    calc (L : ℝ) ^ 2 * u ≤ Real.exp E ^ 2 * Real.exp (-(6 * E)) :=
+          mul_le_mul (pow_le_pow_left₀ (Nat.cast_nonneg L) hLE 2) hu6 (Real.exp_pos _).le (by positivity)
+      _ = _ := by rw [← Real.exp_nat_mul, ← Real.exp_add]; push_cast; ring_nf
+  have h2 : Real.exp (-(4 * E)) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
+  have h3 := GateCalculus.exp_sub_one_le_two_mul (x := (L : ℝ) ^ 2 * u) (by positivity) (h1.trans h2)
+  have h4 : 22 * Real.exp (-E) ≤ 1 := by
+    have : 0 ≤ 8 * ((C₁ : ℝ) + 1) * Real.exp (-E) := by positivity
+    linarith
+  have h5 : Real.exp (-(4 * E)) = Real.exp (-E) * Real.exp (-(3 * E)) := by rw [← Real.exp_add]; ring_nf
+  have h6 : Real.exp (-(3 * E)) ≤ Real.exp (-2 * E) := Real.exp_le_exp.mpr (by linarith)
+  calc 18 * Real.exp (-(4 * E)) + 2 * (Real.exp ((L : ℝ) ^ 2 * u) - 1)
+      ≤ 22 * Real.exp (-(4 * E)) := by linarith
+    _ = 22 * Real.exp (-E) * Real.exp (-(3 * E)) := by rw [h5]; ring
+    _ ≤ 1 * Real.exp (-(3 * E)) := mul_le_mul_of_nonneg_right h4 (Real.exp_pos _).le
+    _ ≤ _ := by rw [one_mul]; exact h6
+
+/-- **Proposition 2 on large tori from the two inputs**, with the threshold `exp (exp (A (1 + β J)³)) ≤ E`
+for the budget `E = log (2 L / ε)` and for `L ≥ C₀ R`. The constant `C₀` leaves room for the blocks of one
+update. Every branch vector is prepared by `exists_branch_circuits`. -/
+theorem exists_large_ensemble {q r₀ : ℕ} [NeZero q] {W : WeakData q} (ha : CircuitAmplitudes q r₀ W)
+    (hb : FastPhases q r₀ W) : ∃ A C C₀ : ℝ, 0 < A ∧ 0 < C ∧ 0 < C₀ ∧ ∀ (L : ℕ) [NeZero L] (J β ε : ℝ)
+      (H : Interaction L q r₀ J), 0 ≤ β → 0 < ε → ε < 1 / 2 → C₀ * reach L ε ≤ L →
+      Real.exp (Real.exp (A * (1 + β * J) ^ 3)) ≤ budget L ε →
+      ∃ D : ℕ, (D : ℝ) ≤ C * reach L ε ∧ ExactEnsemble D (Real.exp (-2 * budget L ε)) (H.gibbs β) := by
+  obtain ⟨k, K, C₁, p, c, c₁, γ₁, hc, hc₁, hγ₁, ha⟩ := ha
+  obtain ⟨K₀, γ₀, hγ₀, hb⟩ := exists_branch_circuits hb k K C₁ p hc hc₁
+  obtain ⟨γ, hγ, hγ1, hγ0, hγ8⟩ : ∃ γ : ℝ, 0 < γ ∧ γ ≤ γ₁ ∧ γ ≤ γ₀ ∧ γ ≤ 1 / 8 :=
+    ⟨min (min γ₁ γ₀) (1 / 8), lt_min (lt_min hγ₁ hγ₀) (by norm_num),
+      (min_le_left _ _).trans (min_le_left _ _), (min_le_left _ _).trans (min_le_right _ _), min_le_right _ _⟩
+  obtain ⟨A₂, ha⟩ := ha K₀ γ hγ hγ1
+  obtain ⟨B₀, hB₀⟩ := exists_largest_length hc₁
+  obtain ⟨A₃, Cf, C₀, hb⟩ := hb γ hγ hγ0 B₀
+  obtain ⟨E₀, hE₀, hnum⟩ := exists_numbers 0 (8 * (C₁ + 1) + 22) 0 hγ one_pos
+  refine ⟨max (max A₂ A₃) E₀, Cf * B₀ + 1, C₀ + 1, lt_of_lt_of_le (by linarith) (le_max_right _ _),
+    by positivity, by positivity, ?_⟩
+  intro L _ J β ε H hβ hε hε1 hEL hhot
+  obtain ⟨E, hEdef⟩ : ∃ E, E = budget L ε := ⟨_, rfl⟩
+  have hreach : reach L ε = E / Real.log (2 + E) := by rw [hEdef]; rfl
+  rw [hreach] at hEL ⊢
+  rw [← hEdef] at hhot ⊢
+  have hb0 : 0 ≤ β * J := mul_nonneg hβ H.strength_nonneg
+  have hE : E₀ ≤ E := (le_max_right _ E₀).trans
+    (le_of_exp_exp_le (le_trans (by linarith) (le_max_right _ _)) hb0 hhot)
+  obtain ⟨n1, -, -, n6⟩ := hnum E hE
+  have hE1 : 1 ≤ E := hE₀.trans hE
+  have hsqrt : 1 ≤ E ^ (1 / 2 : ℝ) := Real.one_le_rpow hE1 (by norm_num)
+  obtain ⟨N, hN0, hRN, hN2, htail⟩ := hB₀ E hE1 n1
+  set R := E / Real.log (2 + E) with hR
+  have hR1 : 1 ≤ R := by linarith
+  have hC₀R : (C₀ : ℝ) * R + R ≤ L := by linarith
+  have hC₀0 : 0 ≤ (C₀ : ℝ) * R := mul_nonneg (Nat.cast_nonneg _) (by linarith)
+  have hrange : LargeRange (max (max A₂ A₃) E₀) (β * J) E L :=
+    ⟨hhot, by linarith, hEdef ▸ PolylogDepth.side_le_exp_budget hε hε1⟩
+  -- the resolution at the length `ℓ`
+  have hA₂ : A₂ ≤ max (max A₂ A₃) E₀ := (le_max_left _ _).trans (le_max_left _ _)
+  have hA₃ : A₃ ≤ max (max A₂ A₃) E₀ := (le_max_right _ _).trans (le_max_left _ _)
+  obtain ⟨G, ℓ, hGM, hGs, hGsE, hF, hℓ1, hℓ2, Z, _, a, hs, ws, us, w, ha0, hbr, hid, hsum⟩ :=
+    ha L J β E H hβ (hrange.mono hA₂ hb0)
+  have hℓN : ℓ ≤ N := by
+    have h1 : (ℓ : ℝ) ≤ E ^ (1 / 2 : ℝ) := hℓ2.trans (Real.rpow_le_rpow_of_exponent_le hE1 (by linarith))
+    have h3 : (ℓ : ℝ) ≤ N := by linarith
+    exact_mod_cast h3
+  have hexpE : (8 * ((C₁ : ℝ) + 1) + 22) * Real.exp (-E) ≤ 1 := by
+    refine le_trans ?_ n6
+    refine mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le
+    exact le_mul_of_one_le_right (by positivity) (one_le_pow₀ hE1)
+  refine ⟨Cf * N + 1, ?_, exactEnsemble_of_resolution H hβ hF hc₁ hℓN hN0 (by linarith) hrange.le_exp htail
+    hexpE ha0 hsum fun z => ?_⟩
+  · push_cast
+    have h1 : (Cf : ℝ) * N ≤ Cf * (B₀ * R) := mul_le_mul_of_nonneg_left hN2 (Nat.cast_nonneg _)
+    calc (Cf : ℝ) * N + 1 ≤ Cf * (B₀ * R) + R := add_le_add h1 hR1
       _ = _ := by ring
-  · -- the error
-    obtain ⟨n, P, φ, U, e1, e2, e3, e4, e5, e6⟩ := hens
-    refine ⟨n, P, φ, U, e1, e2, e3, e4, e5, fun z => (e6 z).imp fun θ hθ => ⟨hθ.1, hθ.2.trans ?_⟩⟩
-    have h1 : (L : ℝ) ^ 2 * u ≤ Real.exp (-(4 * E)) := by
-      calc (L : ℝ) ^ 2 * u ≤ Real.exp E ^ 2 * Real.exp (-(6 * E)) :=
-            mul_le_mul (pow_le_pow_left₀ (Nat.cast_nonneg L) hrange.le_exp 2) hu6 (Real.exp_pos _).le
-              (by positivity)
-        _ = _ := by rw [← Real.exp_nat_mul, ← Real.exp_add]; push_cast; ring_nf
-    have h2 : Real.exp (-(4 * E)) ≤ 1 := Real.exp_le_one_iff.mpr (by linarith)
-    have h3 := GateCalculus.exp_sub_one_le_two_mul (x := (L : ℝ) ^ 2 * u) (by positivity) (h1.trans h2)
-    have h4 : 22 * Real.exp (-E) ≤ 1 := by
-      have : 0 ≤ 8 * ((C₁ : ℝ) + 1) * Real.exp (-E) := by positivity
-      linarith
-    have h5 : Real.exp (-(4 * E)) = Real.exp (-E) * Real.exp (-(3 * E)) := by rw [← Real.exp_add]; ring_nf
-    have h6 : Real.exp (-(3 * E)) ≤ Real.exp (-2 * E) := Real.exp_le_exp.mpr (by linarith)
-    calc 18 * Real.exp (-(4 * E)) + 2 * (Real.exp ((L : ℝ) ^ 2 * u) - 1)
-        ≤ 22 * Real.exp (-(4 * E)) := by linarith
-      _ = 22 * Real.exp (-E) * Real.exp (-(3 * E)) := by rw [h5]; ring
-      _ ≤ 1 * Real.exp (-(3 * E)) := mul_le_mul_of_nonneg_right h4 (Real.exp_pos _).le
-      _ ≤ _ := by rw [one_mul]; exact h6
+  · obtain ⟨ρ, vs, ds, hρ1, hρ2, hz⟩ := hid z
+    exact hb L J β E H hβ G ℓ N ρ (hs z) (ws z) (us z) vs ds (w z) (hrange.mono hA₃ hb0) hGM hGs hGsE hF hℓ1
+      hℓ2
+      hRN hN2 (by linarith) (hbr z) hρ1 hρ2 hz
 
 /-- **Proposition 2 for all tori of side `L ≥ C₀ R`** (`ReachAbove`) from the two inputs, for the mesh
 function `exp (y³)`. -/

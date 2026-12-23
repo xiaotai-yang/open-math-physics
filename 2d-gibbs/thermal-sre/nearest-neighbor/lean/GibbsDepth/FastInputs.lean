@@ -126,8 +126,9 @@ abbrev WeakData (q : ℕ) := ∀ (L : ℕ) [NeZero L], ℝ → ℕ → Gate (Sit
 
 /-- **Input (a), the change of scale with circuits.** There are constants `k`, `K`, `C₁`, `p`, `c`, `c₁` such
 that for every small power `γ` and every constant `K₀` the following holds, if the budget `E` is large
-compared with the temperature. There are scales `G` of the thermal list with large cells,
-`log s ≥ K₀ (1 + β J)`, and a length `ℓ` between `E ^ γ` and `E ^ (2 γ)`. Let `V` be the amplitude with the
+compared with the temperature. There are scales `G` of the thermal list with cells of a side `s` that is
+large compared with the temperature, `log s ≥ K₀ (1 + β J)`, and small compared with the budget,
+`s ≤ E ^ (γ / 16)`. There is a length `ℓ` between `E ^ γ` and `E ^ (2 γ)`. Let `V` be the amplitude with the
 thermal corrections of all lengths up to `ℓ`. The operator `V V†` has an exact resolution with circuits of
 depth and range at most `ℓ ^ p`, as in `CircuitResolution`. -/
 def CircuitAmplitudes (q r₀ : ℕ) [NeZero q] (W : WeakData q) : Prop :=
@@ -136,6 +137,7 @@ def CircuitAmplitudes (q r₀ : ℕ) [NeZero q] (W : WeakData q) : Prop :=
       ∀ (L : ℕ) [NeZero L] (J β E : ℝ) (H : Interaction L q r₀ J) (hβ : 0 ≤ β),
         LargeRange A (β * J) E L →
         ∃ (G : Scales L r₀) (ℓ : ℕ), G.M = 10000 ∧ K₀ * (1 + β * J) ≤ Real.log G.s ∧
+          (G.s : ℝ) ≤ E ^ (γ / 16) ∧
           Facts C₁ c₁ G (scaled H hβ) ∧ E ^ γ ≤ ℓ ∧ (ℓ : ℝ) ≤ E ^ (2 * γ) ∧
           CircuitResolution k K ℓ p c (W L E ℓ)
             (ampProd G (scaled H hβ) (cut G ℓ) * (ampProd G (scaled H hβ) (cut G ℓ))ᴴ)
@@ -153,18 +155,20 @@ def weakList {L q r₀ : ℕ} [NeZero L] {b : ℝ} (G : Scales L r₀) (H : Inte
 a power `γ₀` such that the following holds for every power `γ ≤ γ₀`, for every rate `a` and every constant
 `B`. There are constants `C`, `D`, and a constant `A` for the range of the parameters. Let `N` be a length
 between `R` and `B R`, `R = E / log (2 + E)`, and let `ws`, `us` be the layers of a branch at a length `ℓ`
-between `E ^ γ` and `E ^ (2 γ)`, of diameter and depth at most `ℓ ^ p`. Let `m` be any sublist of the thermal
-corrections with lengths in `(ℓ, N]` and of the weak gates `ws`, in the inherited order and without scalar
-gates. Conjugate the gates of `m` by the product of the unitary gates `us`. For every word `w` the resulting
-list has circuits for the phases about the kernel projections of its rows within `B N` of any site. They have
-the depth `D Xw` and the error `e^{-a E}`, and they borrow any `C N ^ 2` sites at distances between `C N` and
-`Xw`, for every length `Xw ≥ C N`. -/
+between `E ^ γ` and `E ^ (2 γ)`, of diameter and depth at most `ℓ ^ p`. The cells of the thermal list have a
+side `s ≤ E ^ (γ / 16)`, so the base scale of the thermal gates costs only a small power of `E`. Let `m` be
+any sublist of the thermal corrections with lengths in `(ℓ, N]` and of the weak gates `ws`, in the inherited
+order and without scalar gates. Conjugate the gates of `m` by the product of the unitary gates `us`. For
+every word `w` the resulting list has circuits for the phases about the kernel projections of its rows within
+`B N` of any site. They have the depth `D Xw` and the error `e^{-a E}`, and they borrow any `C N ^ 2` sites
+at distances between `C N` and `Xw`, for every length `Xw ≥ C N`. -/
 def FastPhases (q r₀ : ℕ) [NeZero q] (W : WeakData q) : Prop :=
   ∀ (k C₁ p : ℕ) (c c₁ : ℝ), 0 < c → 0 < c₁ → ∃ K₀ γ₀ : ℝ, 0 < γ₀ ∧
     ∀ γ : ℝ, 0 < γ → γ ≤ γ₀ → ∀ (a : ℝ) (B : ℕ), ∃ (A : ℝ) (C D : ℕ),
       ∀ (L : ℕ) [NeZero L] (J β E : ℝ) (H : Interaction L q r₀ J) (hβ : 0 ≤ β) (G : Scales L r₀) (ℓ N : ℕ)
         (ws us : List (List (Gate (Site L) q))),
         LargeRange A (β * J) E L → G.M = 10000 → K₀ * (1 + β * J) ≤ Real.log G.s →
+        (G.s : ℝ) ≤ E ^ (γ / 16) →
         Facts C₁ c₁ G (scaled H hβ) → E ^ γ ≤ ℓ → (ℓ : ℝ) ≤ E ^ (2 * γ) →
         E / Real.log (2 + E) ≤ N → (N : ℝ) ≤ B * (E / Real.log (2 + E)) →
         CircuitBranch k (ℓ ^ p) (Real.exp (-(c * (ℓ * Real.log ℓ)))) (ℓ ^ p) (W L E ℓ) ws us →

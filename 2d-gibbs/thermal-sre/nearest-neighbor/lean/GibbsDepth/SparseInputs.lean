@@ -84,7 +84,7 @@ def corrGates {L q r₀ : ℕ} [NeZero L] {b : ℝ} (G : Scales L r₀) (H : Int
 
 /-- **The target of the groups P1.** There are constants `C₂` (digits) and `K₀` (temperature) such that for every power
 `γ` of the lengths, every overhead `κ`, every weight `C₃` and every accuracy `a₁` the following holds for large `E` with
-`K₀ (1 + β J)³ ≤ log E`. Let `l` be any list without repetitions of labels `(j, Z)` of thermal corrections with lengths
+`K₀ (1 + β J)³ ≤ log E`, if the base scale of the cells is `s ≤ E ^ (κ / 8)`. Let `l` be any list without repetitions of labels `(j, Z)` of thermal corrections with lengths
 `r_j` between `E ^ γ` and `E`, with supports in the box of side `q ^ a ≤ E ^ 2` with the corner `o`. The box may be the
 whole torus (`q ^ a ≥ L`, coordinates modulo `L`). Then the gates of `l`, in the order of `l`, have an `Expansion` with
 depth `T ≤ E ^ κ` and blanks and radii `S ≤ E ^ κ`, at most `C₂ log E` digits, the weight `ζ ≤ E ^ (-C₃)` for every record,
@@ -94,7 +94,7 @@ def ThermalExpansions (q r₀ : ℕ) [NeZero q] : Prop :=
     ∀ (L : ℕ) [NeZero L] (J β E : ℝ) (H : Interaction L q r₀ J) (hβ : 0 ≤ β) (G : Scales L r₀) (o : Site L) (a : ℕ)
       (l : List (ℕ × Finset (Site L))),
       A ≤ E → K₀ * (1 + β * J) ^ 3 ≤ Real.log E → G.M = 10000 → K₀ * (1 + β * J) ≤ Real.log G.s →
-      ((q ^ a : ℕ) : ℝ) ≤ E ^ 2 → q ^ a ≤ q * L →
+      (G.s : ℝ) ≤ E ^ (κ / 8) → ((q ^ a : ℕ) : ℝ) ≤ E ^ 2 → q ^ a ≤ q * L →
       l.Nodup → (∀ p ∈ l, p.1 < G.p ∧ p.2 ∈ G.late p.1 ∧ E ^ γ ≤ G.len p.1 ∧ (G.len p.1 : ℝ) ≤ E ∧
         (G.corr (scaled H hβ) rapid_F p.1 p.2).supp ⊆ digitBox q a o) →
       ∃ (T S g b : ℕ) (ζ : ℝ), (T : ℝ) ≤ E ^ κ ∧ (S : ℝ) ≤ E ^ κ ∧ (b : ℝ) ≤ C₂ * Real.log E ∧ 0 ≤ ζ ∧
