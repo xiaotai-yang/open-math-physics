@@ -12,7 +12,9 @@ with `U` maps letters to letters. So
 expectations are vacuum expectations of word sums with bounded weights.
 
 * `NearWords.conj`: conjugation of word sums.
-* `exists_localMean`: the result. The denominator is at least one quarter.
+* `exists_unnormalized`: the result. For all operators in one vector the means, multiplied with one positive
+  function, are local computations.
+* `quotient_of_unnormalized`: so a quotient of two means is a quotient of two local computations.
 -/
 
 noncomputable section
@@ -151,24 +153,23 @@ theorem gram_entry (Ψ : Op W q) : (Ψᴴ * Ψ) 0 0 = (((Ψᴴ * Ψ) 0 0).re : �
 
 /-! ### The two vacuum expectations -/
 
-/-- **The mean of a local operator as a quotient of two local computations.** The vector is
-`c • ∏ (1 + F i) * U * ∏ E j |0⟩`, all `F i` and all `E j - 1` are word sums with small weights `P`, `M` and errors
-`δ`, their number is at most `n`, and the operator `O` is a word sum with the weights `K₁`, `K₂`. The numbers of the
-grid bound the vacuum amplitudes of words with at most `N` letters. -/
-theorem exists_localMean {n N ρg m N' : ℕ} {Ag K₁ K₂ : ℝ} (hgrid : GridBound 𝒳 pos q ρ' A' N ρg Ag m N')
-    (hAg : 1 ≤ Ag)
+/-- **Unnormalized means as local computations.** The vector is `c • ∏ (1 + F i) * U * ∏ (1 + G j) |0⟩`, all `F i`
+and all `G j` are word sums with small weights `P`, `M` and errors `δ`, and their number is at most `n`. There is
+one positive function `D` such that for every operator `O` given by a word sum, `⟨O⟩ D` is a local computation up
+to a small error. For `O = 1` this is `D` itself. -/
+theorem exists_unnormalized {n N ρg m N' : ℕ} {Ag : ℝ} (hgrid : GridBound 𝒳 pos q ρ' A' N ρg Ag m N') (hAg : 1 ≤ Ag)
     (hΛ : 1 < Λ) (hμ : 0 < μ) (hμ1 : μ ≤ 1) (hP0 : 0 ≤ P) (hM0 : 0 ≤ M) (hδ : 0 ≤ δ)
     (hP : n * (P + δ) ≤ 1 / 8) (hM : n * M ≤ 1 / 2)
     {U : 𝒳.Cfg → Op W q} (hU : ∀ x, U x ∈ unitary (Op W q)) (hc : ConjLetters 𝒳 pos q ρ A ρ' A' U)
     (F G : List (𝒳.Cfg → Op W q)) (hn : F.length + G.length ≤ n)
     (hF : ∀ f ∈ F, NearWords 𝒳 pos ρ A Λ μ P M δ f) (hG : ∀ g ∈ G, NearWords 𝒳 pos ρ' A' Λ μ P M δ g)
-    {O : 𝒳.Cfg → Op W q} (hO : NearWords 𝒳 pos ρ A Λ μ K₁ K₂ 0 O) (hO1 : ∀ x, ‖O x‖ ≤ 1) (hK₁ : 1 ≤ K₁)
-    (hK₂ : 1 ≤ K₂) {v : 𝒳.Cfg → Word W q → ℂ}
+    {v : 𝒳.Cfg → Word W q → ℂ}
     (hv : ∀ x, ∃ c : ℂ, c ≠ 0 ∧ v x = c • (((F.map fun f => 1 + f x).prod * U x * (G.map fun g => 1 + g x).prod) *ᵥ
-      Pi.single 0 1)) {ε : ℝ} (hε : 100 * K₁ * (n * δ + (1 / Λ) ^ (N + 1)) ≤ ε) (hε1 : ε ≤ 1 / 4) :
-    ∃ (k : ℕ) (num den : 𝒳.Cfg → ℂ), (k : ℝ) ≤ 4 * K₂ * (1 / μ) ^ N ∧
-      LocalSum 𝒳 ρg Ag (4 * K₁) (k * m) N' num ∧ LocalSum 𝒳 ρg Ag (4 * K₁) (k * m) N' den ∧
-      ∀ x, 1 / 4 ≤ (den x).re ∧ ‖vecMean (v x) (O x) - num x / ((den x).re : ℂ)‖ ≤ 8 * ε := by
+      Pi.single 0 1)) :
+    ∃ D : 𝒳.Cfg → ℝ, (∀ x, 1 / 2 ≤ D x ∧ D x ≤ 4) ∧ ∀ {K₁ K₂ : ℝ}, 1 ≤ K₁ → 1 ≤ K₂ → ∀ {O : 𝒳.Cfg → Op W q},
+      NearWords 𝒳 pos ρ A Λ μ K₁ K₂ 0 O → (∀ x, ‖O x‖ ≤ 1) → ∃ (k : ℕ) (g : 𝒳.Cfg → ℂ),
+        (k : ℝ) ≤ 4 * K₂ * (1 / μ) ^ N ∧ LocalSum 𝒳 ρg Ag (4 * K₁) (k * m) N' g ∧
+          ∀ x, ‖vecMean (v x) (O x) * (D x : ℂ) - g x‖ ≤ 16 * K₁ * (n * δ + (1 / Λ) ^ (N + 1)) := by
   have hΛ1 : 1 ≤ Λ := hΛ.le
   have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
   -- the factors after the conjugation
@@ -220,8 +221,8 @@ theorem exists_localMean {n N ρg m N' : ℕ} {Ag K₁ K₂ : ℝ} (hgrid : Grid
       linarith
     nlinarith
   -- the mean
-  have hmean : ∀ x, vecMean (v x) (O x) =
-      ((Ψ x)ᴴ * ((U x)ᴴ * O x * U x) * Ψ x) 0 0 / ((Ψ x)ᴴ * Ψ x) 0 0 := fun x => by
+  have hmean : ∀ (O : 𝒳.Cfg → Op W q) x, vecMean (v x) (O x) =
+      ((Ψ x)ᴴ * ((U x)ᴴ * O x * U x) * Ψ x) 0 0 / ((Ψ x)ᴴ * Ψ x) 0 0 := fun O x => by
     obtain ⟨c, hc0, hvx⟩ := hv x
     have hU1 : U x * (U x)ᴴ = 1 := Unitary.mul_star_self_of_mem (hU x)
     have hU2 : (U x)ᴴ * U x = 1 := Unitary.star_mul_self_of_mem (hU x)
@@ -249,7 +250,13 @@ theorem exists_localMean {n N ρg m N' : ℕ} {Ag K₁ K₂ : ℝ} (hgrid : Grid
       calc (Ψ x)ᴴ * (U x)ᴴ * (U x * Ψ x) = (Ψ x)ᴴ * ((U x)ᴴ * U x) * Ψ x := by simp only [Matrix.mul_assoc]
         _ = _ := by rw [hU2, Matrix.mul_one]
     rw [e2, e3]
-  -- the two word sums
+  have hD4 : ∀ x, (((Ψ x)ᴴ * Ψ x) 0 0).re ≤ 4 := fun x => by
+    have h1 := (Complex.abs_re_le_norm (((Ψ x)ᴴ * Ψ x) 0 0)).trans (norm_entry_le _ _ _)
+    have h2 : ‖(Ψ x)ᴴ * Ψ x‖ ≤ 4 := by
+      rw [l2_opNorm_conjTranspose_mul_self]
+      nlinarith [hΨ2 x, norm_nonneg (Ψ x)]
+    exact (le_abs_self _).trans (h1.trans h2)
+  refine ⟨fun x => (((Ψ x)ᴴ * Ψ x) 0 0).re, fun x => ⟨hD x, hD4 x⟩, fun {K₁ K₂} hK₁ hK₂ {O} hO hO1 => ?_⟩
   have hO' := hO.conj hU hc
   have hO1' : ∀ x, ‖(U x)ᴴ * O x * U x‖ ≤ 1 := fun x => by
     rw [CStarRing.norm_mul_mem_unitary _ (hU x)]
@@ -260,58 +267,78 @@ theorem exists_localMean {n N ρg m N' : ℕ} {Ag K₁ K₂ : ℝ} (hgrid : Grid
   have hOΨ : ∀ x, ‖(U x)ᴴ * O x * U x * Ψ x‖ ≤ 2 := fun x =>
     (norm_mul_le _ _).trans ((mul_le_mul (hO1' x) (hΨ2 x) (norm_nonneg _) zero_le_one).trans (by norm_num))
   have w2 := hwΨ.adj.mul_of_norm_le hΛ1 hμ.le w1 hOΨ
-  have w3 := hwΨ.adj.mul_of_norm_le hΛ1 hμ.le hwΨ hΨ2
-  obtain ⟨k₁, num, hk₁, hnum, hnum1⟩ := w2.exists_localSum hgrid hΛ hμ hμ1
-  obtain ⟨k₂, den, hk₂, hden, hden1⟩ := w3.exists_localSum hgrid hΛ hμ hμ1
-  have hμN : 0 ≤ (1 / μ) ^ N := by positivity
+  obtain ⟨k₁, g, hk₁, hg, hg1⟩ := w2.exists_localSum hgrid hΛ hμ hμ1
   have hΛN : 0 ≤ (1 / Λ) ^ (N + 1) := by positivity
-  -- the errors
   have hnδ : 0 ≤ (n : ℝ) * δ := mul_nonneg hn0 hδ
-  have hsum : 0 ≤ (n : ℝ) * δ + (1 / Λ) ^ (N + 1) := by positivity
-  have herr₁ : ∀ x, ‖((Ψ x)ᴴ * ((U x)ᴴ * O x * U x) * Ψ x) 0 0 - num x‖ ≤ ε := fun x => by
-    have h1 := hnum1 x
-    beta_reduce at h1
-    rw [← Matrix.mul_assoc] at h1
-    refine h1.trans (le_trans ?_ hε)
-    nlinarith [mul_nonneg hK₁0 hnδ, mul_nonneg hK₁0 hΛN, mul_nonneg (sub_nonneg.mpr hK₁) hnδ]
-  have herr₂ : ∀ x, ‖((Ψ x)ᴴ * Ψ x) 0 0 - den x‖ ≤ ε := fun x => by
-    refine (hden1 x).trans (le_trans ?_ hε)
-    nlinarith [mul_nonneg hK₁0 hnδ, mul_nonneg hK₁0 hΛN, mul_nonneg (sub_nonneg.mpr hK₁) hnδ,
-      mul_nonneg (sub_nonneg.mpr hK₁) hΛN]
-  -- the same number of terms for both
-  have hk : ∀ {k' : ℕ} {t : ℝ}, (k' : ℝ) ≤ t * (1 / μ) ^ N → t ≤ 4 * K₂ → k' ≤ ⌊4 * K₂ * (1 / μ) ^ N⌋₊ :=
-    fun h1 h2 => Nat.le_floor (h1.trans (mul_le_mul_of_nonneg_right h2 hμN))
-  refine ⟨⌊4 * K₂ * (1 / μ) ^ N⌋₊, num, den, Nat.floor_le (by positivity),
-    hnum.mono hAg (Nat.mul_le_mul_right m (hk hk₁ (by linarith))) (by linarith) (by positivity),
-    hden.mono hAg (Nat.mul_le_mul_right m (hk hk₂ (by linarith))) (by linarith) (by positivity), fun x => ?_⟩
-  obtain ⟨hDr, -⟩ := gram_entry (Ψ x)
-  set D : ℝ := (((Ψ x)ᴴ * Ψ x) 0 0).re with hDdef
-  have hD2 : 1 / 2 ≤ D := hD x
-  have h1 : |D - (den x).re| ≤ ε := by
-    have h2 := (Complex.abs_re_le_norm (((Ψ x)ᴴ * Ψ x) 0 0 - den x)).trans (herr₂ x)
-    rwa [Complex.sub_re] at h2
-  have hd4 : 1 / 4 ≤ (den x).re := by linarith [(abs_le.mp h1).2]
-  refine ⟨hd4, ?_⟩
-  have hD0 : (D : ℂ) ≠ 0 := by exact_mod_cast (by linarith : D ≠ 0)
-  have hd0 : (((den x).re : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (by linarith : (den x).re ≠ 0)
-  rw [hmean x, hDr]
-  set a := ((Ψ x)ᴴ * ((U x)ᴴ * O x * U x) * Ψ x) 0 0 with ha
-  have ha1 : ‖a / (D : ℂ)‖ ≤ 1 := by
-    rw [norm_div, Complex.norm_real, Real.norm_of_nonneg (by linarith), div_le_one (by linarith)]
-    refine (norm_vecMean_num_le (Ψ x) _).trans ?_
-    calc _ ≤ 1 * D := mul_le_mul_of_nonneg_right (hO1' x) (by linarith)
-      _ = D := one_mul D
-  have e : a / (D : ℂ) - num x / ((den x).re : ℂ) =
-      ((a - num x) - a / D * (D - (den x).re)) / ((den x).re : ℂ) := by
-    field_simp; ring
-  rw [e, norm_div, Complex.norm_real, Real.norm_of_nonneg (by linarith), div_le_iff₀ (by linarith)]
-  have h3 : ‖(D : ℂ) - ((den x).re : ℂ)‖ ≤ ε := by
-    rw [← Complex.ofReal_sub, Complex.norm_real]; exact h1
-  have hε0 : 0 ≤ ε := (norm_nonneg _).trans (herr₁ x)
-  calc ‖a - num x - a / D * (D - (den x).re)‖ ≤ ‖a - num x‖ + ‖a / (D : ℂ) * (D - (den x).re)‖ := norm_sub_le _ _
-    _ ≤ ε + 1 * ε := by
-        rw [norm_mul]
-        exact add_le_add (herr₁ x) (mul_le_mul ha1 h3 (norm_nonneg _) zero_le_one)
-    _ ≤ 8 * ε * (den x).re := by nlinarith
+  refine ⟨k₁, g, hk₁.trans (le_of_eq (by ring)), hg.mono hAg le_rfl (by linarith) (by positivity), fun x => ?_⟩
+  have h1 := hg1 x
+  beta_reduce at h1
+  rw [← Matrix.mul_assoc] at h1
+  have h2 : vecMean (v x) (O x) * ((((Ψ x)ᴴ * Ψ x) 0 0).re : ℂ) =
+      ((Ψ x)ᴴ * ((U x)ᴴ * O x * U x) * Ψ x) 0 0 := by
+    rw [hmean O x, ← (gram_entry (Ψ x)).1, div_mul_cancel₀]
+    rw [(gram_entry (Ψ x)).1]
+    have := hD x
+    exact_mod_cast (by linarith : (((Ψ x)ᴴ * Ψ x) 0 0).re ≠ 0)
+  rw [h2]
+  refine h1.trans ?_
+  nlinarith [mul_nonneg hK₁0 hnδ, mul_nonneg hK₁0 hΛN, mul_nonneg (sub_nonneg.mpr hK₁) hnδ]
+
+/-- Multiplication of a local computation with a number. -/
+theorem LocalSum.smul {ρ₀ m N : ℕ} {A₀ P : ℝ} {f : 𝒳.Cfg → ℂ} (h : LocalSum 𝒳 ρ₀ A₀ P m N f) {t : ℝ} (ht : 0 ≤ t) :
+    LocalSum 𝒳 ρ₀ A₀ (t * P) m N fun x => (t : ℂ) * f x := by
+  obtain ⟨c, F, hc, hf⟩ := h
+  refine ⟨fun i => (t : ℂ) * c i, F, fun i => ?_, fun x => ?_⟩
+  · rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg ht]
+    exact mul_le_mul_of_nonneg_left (hc i) ht
+  · beta_reduce
+    rw [hf x, mul_sum]
+    exact sum_congr rfl fun i _ => (mul_assoc _ _ _).symm
+
+/-- **A quotient of two means** in one vector, from local computations of the unnormalized means. The second mean
+is a positive number of at least `κ`, and it bounds the first one. -/
+theorem quotient_of_unnormalized {a b g h : ℂ} {D κ ε : ℝ} (hD : 1 / 2 ≤ D) (hκ : 0 < κ) (hb : b = (b.re : ℂ))
+    (hκb : κ ≤ b.re) (hab : ‖a‖ ≤ b.re) (hg : ‖a * D - g‖ ≤ ε) (hh : ‖b * D - h‖ ≤ ε) (hε : 8 * ε ≤ κ) :
+    1 / 4 ≤ (((2 / κ : ℝ) : ℂ) * h).re ∧
+      ‖a / b - ((2 / κ : ℝ) : ℂ) * g / ((((2 / κ : ℝ) : ℂ) * h).re : ℂ)‖ ≤ 8 * ε / κ := by
+  have hε0 : 0 ≤ ε := (norm_nonneg _).trans hg
+  have hb0 : 0 < b.re := hκ.trans_le hκb
+  have hD0 : 0 < D := by linarith
+  have h1 : |b.re * D - h.re| ≤ ε := by
+    have h2 := (Complex.abs_re_le_norm (b * D - h)).trans hh
+    rw [Complex.sub_re] at h2
+    have h3 : (b * (D : ℂ)).re = b.re * D := by rw [hb, Complex.ofReal_re, ← Complex.ofReal_mul, Complex.ofReal_re]
+    rwa [h3] at h2
+  have hbD : b.re / 2 ≤ b.re * D := by nlinarith
+  have h4 : 3 / 8 * b.re ≤ h.re := by linarith [(abs_le.mp h1).2]
+  have hh0 : 0 < h.re := by nlinarith
+  have h5 : (((2 / κ : ℝ) : ℂ) * h).re = 2 / κ * h.re := by rw [Complex.re_ofReal_mul]
+  have hκ' : (0 : ℝ) < 2 / κ := by positivity
+  refine ⟨?_, ?_⟩
+  · rw [h5]
+    calc (1 / 4 : ℝ) ≤ 2 / κ * (3 / 8 * κ) := by field_simp; norm_num
+      _ ≤ 2 / κ * h.re := mul_le_mul_of_nonneg_left (by linarith) hκ'.le
+  · rw [h5]
+    have e1 : ((2 / κ : ℝ) : ℂ) * g / ((2 / κ * h.re : ℝ) : ℂ) = g / (h.re : ℂ) := by
+      rw [Complex.ofReal_mul, mul_div_mul_left]
+      exact_mod_cast hκ'.ne'
+    rw [e1, hb]
+    have hb' : ((b.re : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hb0.ne'
+    have hh' : ((h.re : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hh0.ne'
+    have hD' : (D : ℂ) ≠ 0 := by exact_mod_cast hD0.ne'
+    have e2 : a / (b.re : ℂ) - g / (h.re : ℂ) =
+        ((a * D - g) - a / (b.re : ℂ) * ((b.re : ℂ) * D - (h.re : ℂ))) / (h.re : ℂ) := by
+      field_simp; ring
+    rw [e2, norm_div, Complex.norm_real, Real.norm_of_nonneg hh0.le, div_le_iff₀ hh0]
+    have h6 : ‖a / (b.re : ℂ)‖ ≤ 1 := by
+      rw [norm_div, Complex.norm_real, Real.norm_of_nonneg hb0.le, div_le_one hb0]; exact hab
+    have h7 : ‖(b.re : ℂ) * D - (h.re : ℂ)‖ ≤ ε := by
+      rw [← Complex.ofReal_mul, ← Complex.ofReal_sub, Complex.norm_real]; exact h1
+    calc _ ≤ ‖a * D - g‖ + ‖a / (b.re : ℂ) * ((b.re : ℂ) * D - (h.re : ℂ))‖ := norm_sub_le _ _
+      _ ≤ ε + 1 * ε := by
+          rw [norm_mul]
+          exact add_le_add hg (mul_le_mul h6 h7 (norm_nonneg _) zero_le_one)
+      _ ≤ 8 * ε / κ * (3 / 8 * κ) := by field_simp; nlinarith
+      _ ≤ 8 * ε / κ * h.re := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
 
 end LocalExpectations
