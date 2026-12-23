@@ -137,3 +137,6 @@ import LocalExpectations.BoxRecursion
 import LocalExpectations.MeasurementInfluence
 import LocalExpectations.AssemblyNumbersSizedAux
 import LocalExpectations.AssemblyNumbersSized
+import LocalExpectations.BoundaryCostSized
+import LocalExpectations.InstrumentComparisonSized
+import LocalExpectations.ExplicitProof
