@@ -230,3 +230,5 @@ import GibbsDepth.GradedGram
 import GibbsDepth.CodeBlocks
 import GibbsDepth.FinalCode
 import GibbsDepth.FinalVisit
+import GibbsDepth.ExactRoomAux
+import GibbsDepth.ExactRepair
