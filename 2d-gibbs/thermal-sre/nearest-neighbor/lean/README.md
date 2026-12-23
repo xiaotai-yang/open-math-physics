@@ -11,7 +11,7 @@ Proved, without open hypotheses, for every Hamiltonian with range `r₀` and tot
 
 The constants `C`, `c₀ > 0` and `k` depend only on the dimension `q` of a spin and on the range `r₀`.
 
-Not proved yet: the depth `C E / log(2 + E)` and the range `E ≤ L² / [1 + log(2 + L)]^p` of Theorem 1. It is stated exactly and reduced to Propositions 2 and 3 of the paper.
+Not proved yet: the depth `C E / log(2 + E)` and the range `E ≤ L² / [1 + log(2 + L)]^p` of Theorem 1. The theorem is stated exactly and reduced to Propositions 2 and 3 of the paper. About the sharp depth only **conditional** theorems are proved: for `E ≤ L^(2 - κ)` with any fixed `κ > 0` it follows from seven statements that are still open. They are listed in [What is left for Theorem 1](#what-is-left-for-theorem-1). Work on the project is paused at this point (23 December 2026).
 
 The table below lists every numbered result of the paper and says which ones have a complete Lean proof.
 
@@ -22,23 +22,25 @@ The table below lists every numbered result of the paper and says which ones hav
 | [Model.lean](GibbsDepth/Model.lean) | The torus, local Hamiltonians, Gibbs states, layers, depth and `minDepth` |
 | [Statement.lean](GibbsDepth/Statement.lean) | `DepthTheorem q r₀`, the statement of Theorem 1, and Propositions 2 and 3 |
 | [Reduction.lean](GibbsDepth/Reduction.lean) | `depth_of_regimes`: Propositions 2 and 3 and the cubic mesh bound imply Theorem 1 |
+| [SharpStatement.lean](GibbsDepth/SharpStatement.lean), [SlackStatement.lean](GibbsDepth/SlackStatement.lean) | `SharpLargeTheorem q r₀` and `SlackDepthTheorem q r₀`: the sharp depth for `E ≤ L^c₀`, and for `E ≤ L^(2 - κ)` with every `κ > 0` |
+| [SharpReduction.lean](GibbsDepth/SharpReduction.lean) | `sharp_large_depth_of_open`, `slack_depth_of_open`: both follow from explicit statements that are still open |
 
-`DepthTheorem`, `AboveThreshold` and `BelowThreshold` are definitions of propositions. No axiom asserts them, and every theorem that uses an unproved result takes it as an explicit hypothesis.
+`DepthTheorem`, `AboveThreshold`, `BelowThreshold`, `SharpLargeTheorem` and `SlackDepthTheorem` are definitions of propositions. No axiom asserts them, and every theorem that uses an unproved result takes it as an explicit hypothesis.
 
 ## Progress by numbered result
 
-"Proved" means a complete proof from the three standard axioms. "Partial" says which part is proved. An empty status means nothing has been formalized yet.
+"Proved" means a complete proof from the three standard axioms. "Partial" says which part is proved. "Stated only" means that there is a definition of the statement and no proof.
 
 | Paper | Lean | Status |
 | --- | --- | --- |
-| Theorem 1, depth of a Gibbs ensemble | `DepthTheorem`, `depth_of_regimes`, `polylog_depth` | Partial: stated, and reduced to Propositions 2 and 3 and the mesh bound (12). Proved with a power of E in place of E / log(2 + E), for E ≤ L^c₀ |
+| Theorem 1, depth of a Gibbs ensemble | `DepthTheorem`, `depth_of_regimes`, `polylog_depth` | Partial: stated, and reduced to Propositions 2 and 3 and the mesh bound (12). Proved with a power of E in place of E / log(2 + E), for E ≤ L^c₀. With the sharp depth it is reduced to open statements, see below |
 | Theorem 2, initial ensemble | `InitialEnsembleTiles`, `initialEnsembleTiles_three`, `initialEnsemble_gibbs` | Proved as stated, for every tiling with sides between m and 2m, with c₁ = 1, for all tori of side at least m, and for every B. The later files use the form `InitialEnsemble`, proved in `initialEnsemble_three`. `initialEnsemble_four` is a shorter route with one ring and the exponent 4 |
 | Lemma 1, weights after corrections | `transformed_ensemble`, `normalize_replace` | Proved |
 | Proposition 1, ensemble at a larger length | `EnsembleAtLength`, `ensembleAtLength_of_steps`, `amplitudesAtLength_of_steps`, `weakFormChange` | Proved in its geometric form, from the initial ensemble at any mesh. The gates at the larger length are arbitrary unitaries on blocks, without circuits |
 | Lemma 2, grouping a unitary frame | `block_grouping`, `box_grouping`, `hasDepth_of_blockLayers` | Proved, with constant 24 |
 | Corollary 1, unrestricted block gates | `block_diameter_three`, `block_diameter`, `blockDiameter_of_initial` | Proved. The choice of length (21), the error, the block grouping, the small tori and the case q = 1 are included |
-| Proposition 2, above the threshold | `AboveThreshold` | Stated only |
-| Proposition 3, below the threshold | `BelowThreshold` | Stated only |
+| Proposition 2, above the threshold | `AboveThreshold`, `FastUpdates.exists_reachAbove`, `smallAbove_of_inputs` | Partial: stated. For E ≤ L^(2 - κ) it is reduced to open statements, see below |
+| Proposition 3, below the threshold | `BelowThreshold`, `smallBelow_of_inputs` | Partial: stated. For E ≤ L^(2 - κ) it is reduced to open statements, see below |
 | Section 4.1, one angle, Eqs. (35)–(37) | `exists_angle`, `one_angle`, `one_angle_circuit` | Proved |
 | Proposition 4, amplification | `amplification`, `HasBlock.amplify` | Proved, with circuits and with the rotation that adjusts the scale, and with error at most 11δ |
 | Lemma 3, positive sums on an overlap graph | `polymerSum_pos`, `polymer_expansion` | Proved, including the matrix consequence (67) |
@@ -77,27 +79,48 @@ The table below lists every numbered result of the paper and says which ones hav
 | Lemma 25, making room for quantum codes | `MakingRoom.noisy_resolution`, `making_room` | Proved, with the bounds of Section 17.4 for the weak product at the new length |
 | Lemma 26, moving a change through a partial trace | `transport` | Proved, with the exponents of the paper |
 | Lemma 27, positive product laws | `product_laws`, `transport_product_laws` | Proved |
-| Proposition 14, one change of scale | `weakFormChange`, `local_replacement_patch`, `product_conversion_patch` | Geometric part proved, with at most 100 layers. The circuits of Sections 18.7–18.8 are not included |
-| Lemma 28, short classical labels | `short_labels` | Proved; circuit size not addressed |
+| Proposition 14, one change of scale | `weakFormChange`, `local_replacement_patch`, `product_conversion_patch`, `circuitStep_of` | Partial: the geometric part is proved, with at most 100 layers. The version with the circuits of Sections 18.7–18.8 is reduced to three open statements, see below |
+| Lemma 28, short classical labels | `short_labels` | Proved. Circuits for codes with such labels are in `exists_encoder` |
 | Lemma 29, quantum compression | `quantum_compression` | Proved; circuit size not addressed |
-| Lemma 30, reusing the input | `exists_hiding_code`, `hides_fiberVec` | Replaced: a simpler code that hides a product density from all few-site operators, exactly on average. Circuit size not addressed |
-| Lemma 31, one operation on all columns | `local_replacement_patch` | Replaced: the comparison of the two Gram matrices is part of the exact replacement at one tile, for the simpler code |
-| Lemma 32, implementing the transport | | |
-| Lemma 33, explicit unitary extension | `exists_extension`, `exists_extension_two` | Partial: the unitary and its action; not the exponential form or block costs |
-| Lemma 34, an invertible approximation | | |
-| Lemma 35, repair on the data | `data_repair` | Proved, with exact blocks for the corrections and at most 442 layers. The approximate gates with exact blocks, Lemma 34, are a hypothesis |
+| Lemma 30, reusing the input | `exists_exact_hiding`, `exists_encoder`, `exists_hiding_code` | Replaced: a simpler code that hides a product density from all few-site operators, exactly, with exact circuits for the encoder |
+| Lemma 31, one operation on all columns | `local_replacement_patch` | Replaced: the comparison of the two Gram matrices is part of the exact replacement at one tile, for the simpler code. The version with circuits is `PatchVisit.patchVisit_of_transport`, with the transport as a hypothesis |
+| Lemma 32, implementing the transport | `GradedTransportStatement`, `graded_identity`, `exists_coordinates` | Partial: replaced by a version with a formal parameter. It is stated, and proved in part: the identity for power series and the coordinates of the new densities, but not the bounds and the circuits |
+| Lemma 33, explicit unitary extension | `exists_extension`, `exists_extension_two`, `gramBlocks` | Proved, with circuits for the unitary itself in place of its exponential form |
+| Lemma 34, an invertible approximation | `ExactData` | Not needed on the route taken here: a weak gate `g` is given by exact blocks of `y` and `r` with `g - 1 = y (1 + r)⁻¹`, and no exact block of the inverse is needed |
+| Lemma 35, repair on the data | `data_repair`, `ExactRoom.exact_repair` | Proved, with at most 442 layers. In `exact_repair` the common amplitude is that of the thermal list, and its approximate gates are constructed in the proof |
 | Lemma 36, finite inverse blocks | `exists_finite_contraction`, `exp_contraction_poly`, `contraction_poly` | Proved, for every accuracy and every real time, with polynomial cost. The error of the given block of A stays in the bound. "Contraction" means a block at scale 1 |
-| Proposition 15, physical inverse presentation | | |
+| Proposition 15, physical inverse presentation | `CircuitScalesStatement`, `circuitScales_of_open` | Partial: stated in another form, with weak and unitary gates in place of the inverse list, and reduced to three open statements, see below |
 | Lemma 37, uniform gap and locality | `exists_localRows`, `exists_gap_of_preparation`, `parent_gap` | Proved, for all sublists of a preparation whose gates are sorted by length |
 | Lemma 38, localizing the line projection | `exists_line_projection`, `exists_line_projection_of_preparation` | Proved, without the factor L^C of Eq. (524) |
-| Lemma 39, parallel execution of a sparse word | | |
+| Lemma 39, parallel execution of a sparse word | `ExecTheorem`, `Exec.Setup.sum_key_prod` | Partial: stated in another form. The geometry of the regions, the padding and the average over the key are proved, but not the circuits of the regions |
 | Lemma 40, blank sites from low weight | `blank_sites`, `blank_sites_prescribed` | Proved, with constants α, κ that do not depend on q. The reversible code is a short recursion, see below |
 | Lemma 41, workspace for a short preparation | `short_preparation_workspace`, `short_preparation_workspace_prescribed` | Proved |
 | Lemma 42, addition using occupied helpers | `occupied_additions`, `depthOn_ctl_special` | Proved, on the torus and inside boxes. Half of the sites may be controls |
 | Lemma 43, product word phase | `word_phase`, `word_phase_on`, `word_phase_exp`, `prepared_phase` | Proved, for every list of states, with the error C √m exp(-c L²) for m states |
-| Lemma 44, products on a restricted chart | | |
-| Lemma 45, time of the restricted calculations | | |
-| Lemma 46, borrowed sites | `exists_weight_concentration`, `exists_blank_circuit` | Partial: proved for large tori and for states prepared without a unitary frame, with a simpler proof. Short tori are not included |
+| Lemma 44, products on a restricted chart | `ThermalExpansions`, `TorusExpansions` | Stated only, in another form: sums over words of local operations for the gates themselves |
+| Lemma 45, time of the restricted calculations | `FastPhases`, `exists_phase_program` | Stated only. `exists_phase_program` gives the phase from the executor and a sum over words |
+| Lemma 46, borrowed sites | `exists_weight_concentration`, `exists_blank_circuit` | Partial: proved for large tori, with a simpler proof. A unitary frame is not included and not needed, since it is applied last. On short tori one update starts from the word of zeros, so that Lemma 40 is enough (`exists_parallel_circuits`) |
+
+## What is left for Theorem 1
+
+Write `E = log(2L/ε)`. These two theorems are proved in [SharpReduction.lean](GibbsDepth/SharpReduction.lean), with the open statements as explicit hypotheses:
+
+- `sharp_large_depth_of_open`: the depth `exp(exp(C (1 + βJ)³)) + C E / log(2 + E)` for `E ≤ L^c₀`, from the first four statements of the table.
+- `slack_depth_of_open`: the same depth for `E ≤ L^(2 - κ)`, for every `κ > 0`, from all seven.
+
+| Open statement | What it says | Proved towards it |
+| --- | --- | --- |
+| `RoomStatement` | Making room for the codes (Lemma 25 and Section 17.4) when all weak gates have exact circuits | All steps, in [ExactRoomFrame.lean](GibbsDepth/ExactRoomFrame.lean), [ExactRoomNoise.lean](GibbsDepth/ExactRoomNoise.lean) and [ExactRoom.lean](GibbsDepth/ExactRoom.lean). The assembly is missing |
+| `PhysicalFramesStatement` | Exact circuits for the unitary gates of a change of scale, which borrow work sites near them | The algebra of the defects, in [PhysicalFramesAux.lean](GibbsDepth/PhysicalFramesAux.lean). The geometry is missing |
+| `GradedTransportStatement` | The transport of Lemma 26 as a polynomial in a formal parameter, with circuits, in place of Lemma 32 | The identity for power series, in [GradedTransportAux.lean](GibbsDepth/GradedTransportAux.lean); the coordinates of the new densities, in [GradedTransportCoords.lean](GibbsDepth/GradedTransportCoords.lean). Some bounds and all circuits are missing |
+| `FastPhases` | Circuits of depth `O(E / log E)` for the phases about local kernel projections, Sections 20–23 | The projection as a series in the gates, and programs for the phases from `ExecTheorem`, in [ProjectionExpansion.lean](GibbsDepth/ProjectionExpansion.lean) and [PhasePrograms.lean](GibbsDepth/PhasePrograms.lean). The expansion of the thermal gates, `ThermalExpansions`, is missing |
+| `ExecTheorem` | A sum over words of local operations is executed in a depth of the order of the side of a box, in place of Lemma 39 | Everything except the circuits of the regions and the last assembly, in [ExecIdentity.lean](GibbsDepth/ExecIdentity.lean) and [ExecProgram.lean](GibbsDepth/ExecProgram.lean) |
+| `SerialPreparationStatement` | One update of the whole torus, with the operations one after the other | The executor `serial_exec` in [SerialExec.lean](GibbsDepth/SerialExec.lean), and the steps for a sum over words in [SerialUpdate.lean](GibbsDepth/SerialUpdate.lean) |
+| `TorusExpansions` | The product of all gates of a branch as one sum over words on a small torus | The algebra and the circuits of such sums, in [SparseCalculus.lean](GibbsDepth/SparseCalculus.lean) and [SparseCircuits.lean](GibbsDepth/SparseCircuits.lean) |
+
+The remaining range `L^(2 - κ) ≤ E ≤ L² / [1 + log(2 + L)]^p` of Theorem 1 is not covered by these reductions. For it only the exact treatment of the weak gates in a bounded number of groups, Section 26, is proved (`circuitSum_of_branchSum` in [WeakGroups.lean](GibbsDepth/WeakGroups.lean)).
+
+For the open statements there are only proofs or plans on paper, so one of them could still turn out to be wrong as it is stated. That would not affect the results that are marked as proved.
 
 ## Other proved ingredients
 
@@ -155,6 +178,16 @@ These are used in the paper without a number, or stated only as displayed equati
 | Circuits in which all pairs of spins may interact: products, controlled circuits, synthesis, tests of words, and their embedding into the lattice | [FreeCircuits.lean](GibbsDepth/FreeCircuits.lean) |
 | Blocks, Section 4.2: products with reuse of the work, linear combinations, selection by a register, partial matrix elements and traces, convergent series, Hamiltonian simulation, and the same circuits with nearest-neighbor gates in a box | [Blocks.lean](GibbsDepth/Blocks.lean) |
 | Exact synthesis: every unitary on a connected region Λ has nearest-neighbor depth at most (144 q²)^\|Λ\| | [Synthesis.lean](GibbsDepth/Synthesis.lean) |
+| Classical computation by free circuits in polylogarithmic depth: numbers in base q, sorting networks, prefix sums, tables, groups and joins of records, and their use inside blocks | [ClassicalFast.lean](GibbsDepth/ClassicalFast.lean), [ClassicalDigits.lean](GibbsDepth/ClassicalDigits.lean), [SortingNetwork.lean](GibbsDepth/SortingNetwork.lean), [ClassicalScans.lean](GibbsDepth/ClassicalScans.lean), [ClassicalTables.lean](GibbsDepth/ClassicalTables.lean), [ClassicalGroups.lean](GibbsDepth/ClassicalGroups.lean), [ClassicalJoin.lean](GibbsDepth/ClassicalJoin.lean), [ClassicalBlocks.lean](GibbsDepth/ClassicalBlocks.lean) |
+| Sums with exponentially many terms as an average over a classical key, which is prepared once and copied to all regions of a box: a program for the regions gives circuits for the phases of the local updates | [KeyPreparation.lean](GibbsDepth/KeyPreparation.lean), [ExecGeometry.lean](GibbsDepth/ExecGeometry.lean) |
+| One update of the whole torus without free sites, for a program with regions in parallel and for steps one after the other | [ParallelUpdate.lean](GibbsDepth/ParallelUpdate.lean), [SerialExec.lean](GibbsDepth/SerialExec.lean) |
+| The local updates in depth `O(E / log E)`, with all numbers, from the change of scale with circuits and from circuits for the phases | [FastUpdates.lean](GibbsDepth/FastUpdates.lean) |
+| The change of scale with circuits: the assembly of one step, its stages, the visits on the torus and on one patch, the repair with exact data, and the iteration, from the open statements above | [CircuitStep.lean](GibbsDepth/CircuitStep.lean), [CircuitStages.lean](GibbsDepth/CircuitStages.lean), [CircuitVisitsTorus.lean](GibbsDepth/CircuitVisitsTorus.lean), [PatchVisit.lean](GibbsDepth/PatchVisit.lean), [ExactRepair.lean](GibbsDepth/ExactRepair.lean), [ScaleIteration.lean](GibbsDepth/ScaleIteration.lean) |
+| Codes that hide every product density exactly from operators on few sites, with exact encoders, and the uniform mixture of all messages as an average over unitaries | [ExactCodes.lean](GibbsDepth/ExactCodes.lean), [ExactHiding.lean](GibbsDepth/ExactHiding.lean), [CodeCircuits.lean](GibbsDepth/CodeCircuits.lean), [FinalCode.lean](GibbsDepth/FinalCode.lean) |
+| Lemmas 23 and 33 with circuits, and a small block from the order of vanishing in a parameter | [GramBlocks.lean](GibbsDepth/GramBlocks.lean), [ColumnEncoders.lean](GibbsDepth/ColumnEncoders.lean), [GradedGram.lean](GibbsDepth/GradedGram.lean), [GradedBlocks.lean](GibbsDepth/GradedBlocks.lean) |
+| Suzuki's product formulas of every even order for local terms, with an exact formula for the rest and its expansion into local terms | [ProductFormula.lean](GibbsDepth/ProductFormula.lean), [ResidualGenerator.lean](GibbsDepth/ResidualGenerator.lean) |
+| Restoration steps as absolutely convergent sums over words of local events, with weights | [IntervalDyson.lean](GibbsDepth/IntervalDyson.lean), [LegWords.lean](GibbsDepth/LegWords.lean), [LegWeights.lean](GibbsDepth/LegWeights.lean), [StepWords.lean](GibbsDepth/StepWords.lean), [LegPieces.lean](GibbsDepth/LegPieces.lean) |
+| Circuits for sums along chains, for truncated propagators, and for the main part of a restoration step | [ChainBlocks.lean](GibbsDepth/ChainBlocks.lean), [MainPropagator.lean](GibbsDepth/MainPropagator.lean), [MainBlocks.lean](GibbsDepth/MainBlocks.lean) |
 
 ## Differences from the paper
 
@@ -163,6 +196,8 @@ These are used in the paper without a number, or stated only as displayed equati
 - **Lemma 20 and Section 12.5.** There are two versions. If a strip can be tested to full accuracy, the completed strip is found by a minimization over fields on the overlap, and Lemma 8 bounds the minimum from below, because a field on the overlap is a term inside one end of a buffer. This version needs no reference density, and the corridors use it. Behind an opening of the ring no field acts, so the strip there cannot be tested, and the ring needs the paper's version with the reference density (285) and the estimate (286). [OrdinaryReference.lean](GibbsDepth/OrdinaryReference.lean) constructs it, with the error e^(-r s^(1/3)) for any r in place of m^(-p).
 - **Lemma 40.** The code that produces blank sites is a recursion with controlled exchanges of blocks. The majority formulas, interval reversals and histograms of the paper are not needed.
 - **Lemmas 42 and 43** use one recursion over the side of the box. A gate controlled by a set of letters is a commutator of two gates controlled by one letter in every block. The ladders of the paper are not needed.
+- **Sections 18.7–18.8.** The exact replacement at one tile is known to exist from the geometric part. Its circuits are obtained from a formal parameter `t` in front of all small quantities: the difference of the two Gram matrices vanishes to a high order in `t` and has blocks of bounded scale for large `t`, so it is small at `t = 1`. The paper instead selects the terms of weighted expansions. This route still needs `GradedTransportStatement`.
+- **Sections 20–25.** The product of all gates is written as `F U = U (U† F U)` with the unitary frame `U`, and `U` is applied at the end. So the local updates never need work space for a state with a frame.
 - **Lemma 17** compares evolutions on nested regions of growing size instead of expanding in gate cores, Eq. (248).
 - **Proposition 9** compares two Hamiltonians in one step with a contour identity. The paper differentiates the logarithm along a path.
 
