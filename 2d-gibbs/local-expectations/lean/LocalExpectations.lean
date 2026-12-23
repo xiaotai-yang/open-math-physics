@@ -20,3 +20,6 @@ import LocalExpectations.Processes
 import LocalExpectations.Acceptance
 import LocalExpectations.Estimator
 import LocalExpectations.ThermalEstimate
+import LocalExpectations.Pairs
+import LocalExpectations.Pattern
+import LocalExpectations.BranchVector
