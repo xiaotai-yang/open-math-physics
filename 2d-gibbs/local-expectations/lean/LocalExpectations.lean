@@ -135,3 +135,5 @@ import LocalExpectations.CutWeights
 import LocalExpectations.SmallRulesSized
 import LocalExpectations.BoxRecursion
 import LocalExpectations.MeasurementInfluence
+import LocalExpectations.AssemblyNumbersSizedAux
+import LocalExpectations.AssemblyNumbersSized
