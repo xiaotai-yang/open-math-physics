@@ -191,3 +191,12 @@ import GibbsDepth.ExecGeometryAux
 import GibbsDepth.ExecGeometry
 import GibbsDepth.IntervalDyson
 import GibbsDepth.DriftDyson
+import GibbsDepth.ClassicalCircuits
+import GibbsDepth.ClassicalFast
+import GibbsDepth.ClassicalDigits
+import GibbsDepth.SortingNetwork
+import GibbsDepth.ClassicalScans
+import GibbsDepth.ClassicalTables
+import GibbsDepth.ClassicalGroups
+import GibbsDepth.ClassicalJoin
+import GibbsDepth.ClassicalBlocks
