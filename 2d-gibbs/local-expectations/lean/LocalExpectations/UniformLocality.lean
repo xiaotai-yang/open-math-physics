@@ -1,28 +1,34 @@
 import GibbsDepth.CorridorLinked
+import GibbsDepth.DiskLinked
 
 /-!
-# The data at a corridor depend only on the two ends of its edge
+# The matrices of the two passes depend only on the data near a cut
 
-The second pass of the thermal decomposition cuts the amplitude with opened disks at the corridors. This
-amplitude depends on the set `exc` of the disks that are not opened, and on the replacements `ξ` of all other
-disks. This file shows that everything near the corridor of an edge `e` depends only on the replacements at
-the two ends of `e`. So the matrices of the second pass at `e` can be chosen once for every pair of
-replacements.
-
-**The region.** `nearEnds A S` consists of the sites at distance more than `2 r` from all junctions outside
-of `S`. For the two ends of an edge it contains the corridor and the bands of the edge, together with the
-regions of all atoms there. `Agree S exc exc' ξ ξ'` says that two choices agree at the junctions in `S`, which
-are opened in both of them.
-* `sameIn_ends`: the seams near the region are the same for both choices.
-* `kept_iff`, `kop_eq`: so are the kept terms and the operators of all atoms in the region.
-* `cuts_eq`, `ratio_eq`, `cg_eq`: the cuts at the corridor and their ratios.
-* `part_eq`, `cRin_eq`, `band_eq`: the amplitudes of the atoms in the corridor and in its bands.
+The two passes of the thermal decomposition cut the amplitude at the disks and at the corridors of the mesh.
+The second pass applies to the amplitude with opened disks. This amplitude depends on the set `exc` of the
+disks that are not opened, and on the replacements `ξ` of all other disks. This file shows that everything
+near a cut depends only on the terms of the Hamiltonian near the cut. At the corridor of an edge `e` it also
+depends on the replacements at the two ends of `e`, but not on the other replacements. So the matrices of the
+passes can be chosen as functions of these local data.
 
 **The linked operations.** The gates `T` and `κ` of Proposition 10 of the thermal decomposition are defined by
 the data near the cut. The amplitude of the exterior of the bands does not enter.
 * `linked_of_factor`: hence `T R κ = R G` holds with the same gates for every other exterior.
-* `corridor_linked`: the gates for one choice of the replacements satisfy the relation at the corridor of `e`
-  for every other choice that agrees with it at the two ends of `e`.
+* `disk_linked`: the gates for the Hamiltonian `H` satisfy the relation at a disk for every Hamiltonian with
+  the same terms near the disk.
+* `corridor_linked`: the same at a corridor, for all replacements that agree at the two ends of its edge.
+
+**Locality in the Hamiltonian.** `M_terms`, `dRin_terms` and `du_dg_terms` are the amplitudes and the ratios
+at a disk.
+
+**Locality in the replacements.** `nearEnds A S` consists of the sites at distance more than `2 r` from all
+junctions outside of `S`. For the two ends of an edge it contains the corridor and the bands of the edge,
+together with the regions of all atoms there. `Agree S exc exc' ξ ξ'` says that two choices agree at the
+junctions in `S`, which are opened in both of them.
+* `sameIn_ends`: the seams near the region are the same for both choices.
+* `kept_iff`, `kop_eq`: so are the kept terms and the operators of all atoms in the region.
+* `cuts_eq`, `cu_cg_eq`, `edge_ratio_eq`: the cuts at the corridor and their ratios.
+* `part_eq`, `cRin_eq`, `band_eq`: the amplitudes of the atoms in the corridor and in its bands.
 -/
 
 set_option linter.unusedSectionVars false
@@ -111,9 +117,153 @@ theorem linked_of_factor {C : LinkedCut V q} {T D κ : Gate V q} {η Λ : ℝ} (
 
 end Exterior
 
-/-! ### The region near the ends of an edge -/
-
 open OrientedBase Schedule Assembly MeshData DiskData SeamScales RingData RingGeometry MeshAmplitude
+
+/-! ### Locality in the Hamiltonian -/
+
+section Rules
+variable {V : Type*} [Fintype V] [DecidableEq V] {q : ℕ} {ι : Type*} [DecidableEq ι] {σ : Schedule V ι}
+  {L R : GateRule σ q} {k m : σ.Ops q} {C : Finset ι} {X : Finset V}
+
+/-- The ratio for a cut depends only on the operators in the zone of the cut. -/
+theorem ratio_congr_zone (hz : R.zone C ⊆ X) (h : ∀ c ∈ σ.atoms, σ.S c ⊆ X → m c = k c) :
+    R.ratio (m.cut C) m = R.ratio (k.cut C) k :=
+  GateRule.ratio_cut_congr fun a ha c hc => by
+    have h₁ := Layout.mem_order_of_mem_reach ha
+    exact h c (R.data_atoms a h₁ c hc)
+      ((R.data_subset a h₁ c hc).trans ((Layout.region_subset_zone ha).trans hz))
+
+/-- The amplitude of a part of the atoms depends only on the operators of these atoms. -/
+theorem amp_congr_part {Q : ι → Prop} [DecidablePred Q] (h : ∀ c ∈ σ.atoms, σ.S c ⊆ X → m c = k c)
+    (hk : ∀ c ∈ σ.atoms, Q c → k c ≠ 0 → σ.S c ⊆ X) (hm : ∀ c ∈ σ.atoms, Q c → m c ≠ 0 → σ.S c ⊆ X) :
+    L.amp R (m.keep Q) = L.amp R (k.keep Q) :=
+  GateRule.amp_congr_ops fun c hc => by
+    by_cases hQ : Q c
+    · rw [Ops.keep_of_pos hQ, Ops.keep_of_pos hQ]
+      by_cases hX : σ.S c ⊆ X
+      · exact h c hc hX
+      · rw [not_not.mp fun h₀ => hX (hk c hc hQ h₀), not_not.mp fun h₀ => hX (hm c hc hQ h₀)]
+    · rw [Ops.keep_of_neg hQ, Ops.keep_of_neg hQ]
+
+end Rules
+
+section Terms
+variable {L ρ₀ q : ℕ} {G : Scales L ρ₀} [NeZero L] {A : MeshData G} {b : ℝ} {H H' : Interaction L q ρ₀ b}
+  {exc : Finset (Vtx A.n)} {ξ : ∀ v, Cfg (A.dsk v) q} {t : SeamScales A} {v : Vtx A.n}
+
+omit [NeZero L] in
+theorem interaction_ext {L q R : ℕ} [NeZero L] {b : ℝ} {H H' : Interaction L q R b}
+    (h : ∀ Z, H.term Z = H'.term Z) : H = H' := by
+  cases H; cases H'
+  congr
+  funext Z
+  exact h Z
+
+/-- The terms in a set determine the restriction of the Hamiltonian to this set. -/
+theorem only_congr {Q : Finset (Site L) → Prop} [DecidablePred Q] (h : ∀ Z, Q Z → H'.term Z = H.term Z) :
+    H'.only Q = H.only Q := interaction_ext fun Z => by
+  by_cases hQ : Q Z
+  · rw [Interaction.only_term_of_pos hQ, Interaction.only_term_of_pos hQ, h Z hQ]
+  · rw [Interaction.only_term_of_neg hQ, Interaction.only_term_of_neg hQ]
+
+/-- The operators of the replaced amplitude for two Hamiltonians. -/
+theorem kop_terms {Z : Finset (Site L)} (h : H'.term Z = H.term Z) :
+    A.kop H' exc ξ Z = A.kop H exc ξ Z := by
+  rw [kop, kop, h]
+
+/-- The amplitude of a part of the atoms depends only on the terms in this part. -/
+theorem part_terms (t : SeamScales A) {B : Finset (Site L) → Prop} [DecidablePred B]
+    (h : ∀ Z, B Z → H'.term Z = H.term Z) : t.part H' exc ξ B = t.part H exc ξ B :=
+  GateRule.amp_congr_ops fun Z _ => by
+    by_cases hB : B Z
+    · rw [Ops.keep_of_pos hB, Ops.keep_of_pos hB]
+      exact kop_terms (h Z hB)
+    · rw [Ops.keep_of_neg hB, Ops.keep_of_neg hB]
+
+/-! #### The cuts at the disks -/
+
+section Disk
+variable (h : ∀ Z ⊆ A.bandW v ∪ (A.dsk v).disk, H'.term Z = H.term Z)
+include h
+
+/-- The amplitude of an opened disk depends only on the terms in the disk. -/
+theorem M_terms (t : SeamScales A) (c : Cfg (A.dsk v) q) : t.M H' v c = t.M H v c :=
+  part_terms t fun _ hZ => h _ (hZ.2.trans subset_union_right)
+
+/-- The inside factor of a disk depends only on the terms in the disk. -/
+theorem dRin_terms : A.dRin H' v = A.dRin H v := by
+  rw [dRin, dRin, only_congr fun Z hZ => h Z (hZ.2.trans subset_union_right)]
+
+variable (hD : 32 * (769 * G.M ^ 2 * G.s) ≤ A.D)
+include hD
+
+/-- The ratios at a disk depend only on the terms near its boundary. -/
+theorem du_dg_terms : A.du H' v = A.du H v ∧ A.dg H' v = A.dg H v := by
+  have F := (A.diskCuts hD H).cut v
+  have hk : ∀ Z ∈ G.schedule.atoms, G.schedule.S Z ⊆ A.bandW v → G.ops H' Z = G.ops H Z := fun Z _ hZ =>
+    h Z (hZ.trans subset_union_left)
+  exact ⟨ratio_congr_zone ((A.diskCuts hD H).cut v).zone_left hk,
+    ratio_congr_zone ((A.diskCuts hD H).zone_right v) hk⟩
+
+/-- **The linked operations at a disk depend only on the terms near the disk.** The gates `T` and `κ` of
+Proposition 10 for the Hamiltonian `H` satisfy the relation `T R κ = R g` for every other Hamiltonian with the
+same terms near the disk. -/
+theorem disk_linked [NeZero q] {T D κ : Gate (Site L) q} {η Λ : ℝ}
+    (hT : (A.diskCut hD H v).Linked T D κ η Λ) :
+    T.op * (A.dRO H' * cprod univ (A.dRin H')) * κ.op =
+      A.dRO H' * cprod univ (A.dRin H') * A.dg H' v := by
+  set F := A.diskCuts hD H with hF
+  set F' := A.diskCuts hD H' with hF'
+  have hL := MeshAmplitude.stepRule_isUnitary G q
+  have hW : (F.cut v).W ⊆ A.bandW v ∪ (A.dsk v).disk := subset_union_left
+  have hN : (F.cut v).N ⊆ A.bandW v ∪ (A.dsk v).disk := subset_union_right
+  have hP : (F.cut v).P ⊆ A.bandW v ∪ (A.dsk v).disk := (F.cut v).band_subset.trans hW
+  -- the amplitude after the cuts
+  have h₁ := (F'.deleted v).amp_cut.1
+  rw [F'.inner_deleted, F'.cut_cut] at h₁
+  have hM : F'.Rin v = (A.diskCut hD H v).M := by
+    have h₂ : F'.Rin v = A.dRin H' v := congrFun (diskCuts_Rin hD H') v
+    have h₃ : F.Rin v = A.dRin H v := congrFun (diskCuts_Rin hD H) v
+    exact (h₂.trans (dRin_terms h)).trans h₃.symm
+  rw [hM] at h₁
+  -- the operators near the disk
+  have hk : ∀ {X : Finset (Site L)}, X ⊆ A.bandW v ∪ (A.dsk v).disk → ∀ Z ∈ G.schedule.atoms,
+      G.schedule.S Z ⊆ X → G.ops H' Z = G.ops H Z := fun hX Z _ hZ => h Z (hZ.trans hX)
+  have hk' : ∀ {X : Finset (Site L)}, X ⊆ A.bandW v ∪ (A.dsk v).disk → ∀ Z ∈ G.schedule.atoms,
+      G.schedule.S Z ⊆ X → (G.ops H').cut (A.dcut v) Z = (G.ops H).cut (A.dcut v) Z := fun hX Z hZ' hZ =>
+    Ops.cut_apply_congr (hk hX Z hZ' hZ) _
+  -- the edges of the band
+  have h₄ := F'.exact_edges hL v
+  have u₁ : (F'.cut v).edgeU.prod = (F.cut v).edgeU.prod := congrArg₂ (· * ·)
+    (ratio_congr_zone ((F.cut v).zone_left_out.trans sdiff_subset) (hk' hW))
+    (ratio_congr_zone ((F.cut v).zone_left_inn.trans (sdiff_subset.trans inter_subset_left)) (hk' hW))
+  have g₁ : (F'.cut v).edgeG.gate.op = (F.cut v).edgeG.gate.op := congrArg₂ (· * ·)
+    (((F'.cut v).gprod_gatesOut.trans (ratio_congr_zone ((F.cut v).zone_right_out.trans sdiff_subset)
+      (hk' hW))).trans (F.cut v).gprod_gatesOut.symm)
+    (((F'.cut v).gprod_gatesInn.trans (ratio_congr_zone ((F.cut v).zone_right_inn.trans
+      (sdiff_subset.trans inter_subset_left)) (hk' hW))).trans (F.cut v).gprod_gatesInn.symm)
+  have b₁ : (G.stepRule (q := q) rapid_A).amp G.tiltRule (F'.cut v).bandOut =
+      (G.stepRule (q := q) rapid_A).amp G.tiltRule (F.cut v).bandOut :=
+    amp_congr_part (hk hP)
+      (fun Z hZ hQ h0 => ((F.cut v).band Z hZ hQ.1.1 hQ.1.2.1 hQ.1.2.2 h0).resolve_right hQ.2.1)
+      (fun Z hZ hQ h0 => ((F'.cut v).band Z hZ hQ.1.1 hQ.1.2.1 hQ.1.2.2 h0).resolve_right hQ.2.1)
+  have b₂ : (G.stepRule (q := q) rapid_A).amp G.tiltRule (F'.cut v).bandInn =
+      (G.stepRule (q := q) rapid_A).amp G.tiltRule (F.cut v).bandInn :=
+    amp_congr_part (hk hP)
+      (fun Z hZ hQ h0 => ((F.cut v).band Z hZ hQ.1.1 hQ.1.2.1 hQ.1.2.2 h0).resolve_right hQ.2.1)
+      (fun Z hZ hQ h0 => ((F'.cut v).band Z hZ hQ.1.1 hQ.1.2.1 hQ.1.2.2 h0).resolve_right hQ.2.1)
+  rw [b₁, b₂, u₁, g₁] at h₄
+  have h₅ := linked_of_factor hT (F'.deleted v).far (F'.deleted v).amp_cut.2.1
+    (h₁.symm.trans ((F.cut v).factor_of_edges hL h₄))
+  have h₆ : A.dRO H' * cprod univ (A.dRin H') = F'.RO * cprod univ F'.Rin := by
+    rw [hF', diskCuts_RO, diskCuts_Rin]
+  rw [h₆, ← F'.amp_cut, h₁, (du_dg_terms h hD).2, ← diskCut_G hD H v]
+  exact h₅
+
+end Disk
+end Terms
+
+/-! ### The region near the ends of an edge -/
 
 variable {L ρ₀ q : ℕ} {G : Scales L ρ₀} [NeZero L] {A : MeshData G} {b : ℝ} {H : Interaction L q ρ₀ b}
   {S : Finset (Vtx A.n)} {exc exc' : Finset (Vtx A.n)} {ξ ξ' : ∀ v, Cfg (A.dsk v) q} {t : SeamScales A}
@@ -439,19 +589,6 @@ theorem ratio_eq (t : SeamScales A) (H : Interaction L q ρ₀ b) (C₀ : Finset
     · exact ⟨nonempty_of_mem_mcut hZ, (subset_band_of_mem_lcut h₁ h₂ hZ).trans hW⟩
     · exact ⟨nonempty_of_mem_mcut hZ, (subset_band_of_mem_lcut h₁ h₂ hZ).trans hW⟩
 
-/-- The ratios at the edges of the bands, after the cut at the corridor. -/
-theorem edge_ratio_eq (t : SeamScales A) (H : Interaction L q ρ₀ b) (i j : Fin 6) :
-    (t.leftRule exc' ξ').ratio (((t.ops exc' ξ' H).cut (A.ecut exc' ξ' e)).cut
-        (A.lcut exc' ξ' e i ∪ A.lcut exc' ξ' e j)) ((t.ops exc' ξ' H).cut (A.ecut exc' ξ' e)) =
-      (t.leftRule exc ξ).ratio (((t.ops exc ξ H).cut (A.ecut exc ξ e)).cut
-        (A.lcut exc ξ e i ∪ A.lcut exc ξ e j)) ((t.ops exc ξ H).cut (A.ecut exc ξ e)) ∧
-    (t.rightRule exc' ξ').ratio (((t.ops exc' ξ' H).cut (A.ecut exc' ξ' e)).cut
-        (A.lcut exc' ξ' e i ∪ A.lcut exc' ξ' e j)) ((t.ops exc' ξ' H).cut (A.ecut exc' ξ' e)) =
-      (t.rightRule exc ξ).ratio (((t.ops exc ξ H).cut (A.ecut exc ξ e)).cut
-        (A.lcut exc ξ e i ∪ A.lcut exc ξ e j)) ((t.ops exc ξ H).cut (A.ecut exc ξ e)) := by
-  rw [(cuts_eq h).1]
-  exact ratio_eq h t H _
-
 /-- **The amplitudes of the atoms near the corridor** depend only on the replacements at the two ends. -/
 theorem part_eq (t : SeamScales A) (H : Interaction L q ρ₀ b) {B : Finset (Site L) → Prop} [DecidablePred B]
     (hB : ∀ Z, B Z → Z ⊆ A.corr e ∪ A.band e) : t.part H exc' ξ' B = t.part H exc ξ B := by
@@ -460,86 +597,133 @@ theorem part_eq (t : SeamScales A) (H : Interaction L q ρ₀ b) {B : Finset (Si
     (fun Z _ h' => (hB Z h').trans hW) (fun Z hZ h' => region_subset_nearEnds hZ (hB Z h'))
     fun Z _ h' => (hB Z h').trans hW
 
-/-- The factor in the corridor. -/
-theorem cRin_eq (t : SeamScales A) (H : Interaction L q ρ₀ b) : t.cRin H exc' ξ' e = t.cRin H exc ξ e :=
-  part_eq h t H fun _ hZ => hZ.2.trans subset_union_left
+/-! #### Two Hamiltonians with the same terms near the corridor -/
 
-/-- The right ratio at the corridor. -/
-theorem cg_eq (t : SeamScales A) (H : Interaction L q ρ₀ b) : t.cg H exc' ξ' e = t.cg H exc ξ e := by
-  have h₁ := (ratio_eq h t H ∅ (i := 1) (j := 4)).2
+variable {H' : Interaction L q ρ₀ b} (hH : ∀ Z ⊆ A.band e ∪ A.corr e, H'.term Z = H.term Z)
+include hH
+
+/-- The factor in the corridor. -/
+theorem cRin_eq (t : SeamScales A) : t.cRin H' exc' ξ' e = t.cRin H exc ξ e :=
+  (part_terms t fun Z hZ => hH Z (hZ.2.trans subset_union_right)).trans
+    (part_eq h t H fun _ hZ => hZ.2.trans subset_union_left)
+
+/-- The ratios for the terms across two designated lines, after a cut `C₀`. -/
+theorem ratio_eq' (t : SeamScales A) (C₀ : Finset (Finset (Site L))) (i j : Fin 6) :
+    (t.leftRule exc' ξ').ratio (((t.ops exc' ξ' H').cut C₀).cut (A.lcut exc' ξ' e i ∪ A.lcut exc' ξ' e j))
+        ((t.ops exc' ξ' H').cut C₀) =
+      (t.leftRule exc ξ).ratio (((t.ops exc ξ H).cut C₀).cut (A.lcut exc ξ e i ∪ A.lcut exc ξ e j))
+        ((t.ops exc ξ H).cut C₀) ∧
+    (t.rightRule exc' ξ').ratio (((t.ops exc' ξ' H').cut C₀).cut (A.lcut exc' ξ' e i ∪ A.lcut exc' ξ' e j))
+        ((t.ops exc' ξ' H').cut C₀) =
+      (t.rightRule exc ξ).ratio (((t.ops exc ξ H).cut C₀).cut (A.lcut exc ξ e i ∪ A.lcut exc ξ e j))
+        ((t.ops exc ξ H).cut C₀) := by
+  obtain ⟨-, h₃, h₄⟩ := h.notMem
+  have hz : ∀ j, t.lineZone ξ' e j ⊆ A.band e := fun j =>
+    (t.lineZone_subset_strip ξ' e j).trans (strip_subset_band (by omega))
+  have hk : ∀ Z ∈ (t.seams exc' ξ').full.atoms, Z ⊆ A.band e →
+      (t.ops exc' ξ' H').cut C₀ Z = (t.ops exc' ξ' H).cut C₀ Z := fun Z _ hZ =>
+    Ops.cut_apply_congr (kop_terms (hH Z (hZ.trans subset_union_left))) C₀
+  obtain ⟨r₁, r₂⟩ := ratio_eq h t H C₀ (i := i) (j := j)
+  refine ⟨Eq.trans (ratio_congr_zone ?_ hk) r₁, Eq.trans (ratio_congr_zone ?_ hk) r₂⟩
+  · exact Layout.zone_union.trans_subset
+      (union_subset ((t.zone_lcut h₃ h₄ i).1.trans (hz i)) ((t.zone_lcut h₃ h₄ j).1.trans (hz j)))
+  · exact Layout.zone_union.trans_subset
+      (union_subset ((t.zone_lcut h₃ h₄ i).2.trans (hz i)) ((t.zone_lcut h₃ h₄ j).2.trans (hz j)))
+
+/-- The two ratios at the corridor. -/
+theorem cu_cg_eq (t : SeamScales A) : t.cu H' exc' ξ' e = t.cu H exc ξ e ∧
+    t.cg H' exc' ξ' e = t.cg H exc ξ e := by
+  have h₁ := ratio_eq' h hH t ∅ 1 4
   have h₂ : ∀ {ι : Type _} [DecidableEq ι] {σ : Schedule (Site L) ι} (k : σ.Ops q), k.cut ∅ = k := by
     intro ι _ σ k
     refine Ops.ext fun c => ?_
     exact Ops.cut_of_notMem (notMem_empty c)
   rwa [h₂, h₂] at h₁
 
+/-- The ratios at the edges of the bands, after the cut at the corridor. -/
+theorem edge_ratio_eq (t : SeamScales A) (i j : Fin 6) :
+    (t.leftRule exc' ξ').ratio (((t.ops exc' ξ' H').cut (A.ecut exc' ξ' e)).cut
+        (A.lcut exc' ξ' e i ∪ A.lcut exc' ξ' e j)) ((t.ops exc' ξ' H').cut (A.ecut exc' ξ' e)) =
+      (t.leftRule exc ξ).ratio (((t.ops exc ξ H).cut (A.ecut exc ξ e)).cut
+        (A.lcut exc ξ e i ∪ A.lcut exc ξ e j)) ((t.ops exc ξ H).cut (A.ecut exc ξ e)) ∧
+    (t.rightRule exc' ξ').ratio (((t.ops exc' ξ' H').cut (A.ecut exc' ξ' e)).cut
+        (A.lcut exc' ξ' e i ∪ A.lcut exc' ξ' e j)) ((t.ops exc' ξ' H').cut (A.ecut exc' ξ' e)) =
+      (t.rightRule exc ξ).ratio (((t.ops exc ξ H).cut (A.ecut exc ξ e)).cut
+        (A.lcut exc ξ e i ∪ A.lcut exc ξ e j)) ((t.ops exc ξ H).cut (A.ecut exc ξ e)) := by
+  rw [(cuts_eq h).1]
+  exact ratio_eq' h hH t _ i j
+
 /-- The amplitudes of the isolated bands. -/
-theorem band_eq (t : SeamScales A) (H : Interaction L q ρ₀ b) (he : e.1 ∉ exc ∧ tip e ∉ exc)
+theorem band_eq (t : SeamScales A) (he : e.1 ∉ exc ∧ tip e ∉ exc)
     (he' : e.1 ∉ exc' ∧ tip e ∉ exc') :
-    (t.leftRule exc' ξ').amp (t.rightRule exc' ξ') ((t.corridorCuts H exc' ξ').cut ⟨e, he'⟩).bandOut =
+    (t.leftRule exc' ξ').amp (t.rightRule exc' ξ') ((t.corridorCuts H' exc' ξ').cut ⟨e, he'⟩).bandOut =
         (t.leftRule exc ξ).amp (t.rightRule exc ξ) ((t.corridorCuts H exc ξ).cut ⟨e, he⟩).bandOut ∧
-      (t.leftRule exc' ξ').amp (t.rightRule exc' ξ') ((t.corridorCuts H exc' ξ').cut ⟨e, he'⟩).bandInn =
+      (t.leftRule exc' ξ').amp (t.rightRule exc' ξ') ((t.corridorCuts H' exc' ξ').cut ⟨e, he'⟩).bandInn =
         (t.leftRule exc ξ).amp (t.rightRule exc ξ) ((t.corridorCuts H exc ξ).cut ⟨e, he⟩).bandInn := by
   classical
   obtain ⟨c₁, c₂, c₃⟩ := cuts_eq h
   -- the atoms of the band
-  have key : ∀ (exc : Finset (Vtx A.n)) (ξ : ∀ v, Cfg (A.dsk v) q) (he : e.1 ∉ exc ∧ tip e ∉ exc),
+  have key : ∀ (H : Interaction L q ρ₀ b) (exc : Finset (Vtx A.n)) (ξ : ∀ v, Cfg (A.dsk v) q)
+      (he : e.1 ∉ exc ∧ tip e ∉ exc),
       (t.leftRule exc ξ).amp (t.rightRule exc ξ) ((t.corridorCuts H exc ξ).cut ⟨e, he⟩).bandOut =
           t.part H exc ξ (fun Z => Z ⊆ A.corrP e ∧ ((Z ∉ A.ecut exc ξ e ∧ Z ∉ A.pcutOut exc ξ e ∧
             Z ∉ A.pcutIn exc ξ e) ∧ ¬ Disjoint Z (A.corrP e) ∧ Disjoint Z (A.corr e))) ∧
         (t.leftRule exc ξ).amp (t.rightRule exc ξ) ((t.corridorCuts H exc ξ).cut ⟨e, he⟩).bandInn =
           t.part H exc ξ (fun Z => Z ⊆ A.corrP e ∧ ((Z ∉ A.ecut exc ξ e ∧ Z ∉ A.pcutOut exc ξ e ∧
             Z ∉ A.pcutIn exc ξ e) ∧ ¬ Disjoint Z (A.corrP e) ∧ ¬ Disjoint Z (A.corr e))) := by
-    intro exc ξ he
+    intro H exc ξ he
     have hb : ∀ Z, A.kop H exc ξ Z ≠ 0 → (Z ∉ A.ecut exc ξ e ∧ Z ∉ A.pcutOut exc ξ e ∧
         Z ∉ A.pcutIn exc ξ e) → ¬ Disjoint Z (A.corrP e) → Z ⊆ A.corrP e := fun Z h0 h₁ h₂ =>
       ((corridor_regions he.1 he.2 h0).2.1 h₁.2.1 h₁.2.2).resolve_right h₂
     exact ⟨part_congr fun Z h0 => ⟨fun h' => ⟨hb Z h0 h'.1 h'.2.1, h'⟩, fun h' => h'.2⟩,
       part_congr fun Z h0 => ⟨fun h' => ⟨hb Z h0 h'.1 h'.2.1, h'⟩, fun h' => h'.2⟩⟩
   have hP : A.corrP e ⊆ A.corr e ∪ A.band e := (A.corrP₀_subset e).2.trans subset_union_right
-  obtain ⟨k₁, k₂⟩ := key exc ξ he
-  obtain ⟨k₃, k₄⟩ := key exc' ξ' he'
+  have hP' : A.corrP e ⊆ A.band e ∪ A.corr e := (A.corrP₀_subset e).2.trans subset_union_left
+  obtain ⟨k₁, k₂⟩ := key H exc ξ he
+  obtain ⟨k₃, k₄⟩ := key H' exc' ξ' he'
   rw [k₁, k₂, k₃, k₄, c₁, c₂, c₃]
-  exact ⟨part_eq h t H fun Z hZ => hZ.1.trans hP, part_eq h t H fun Z hZ => hZ.1.trans hP⟩
+  exact ⟨(part_terms t fun Z hZ => hH Z (hZ.1.trans hP')).trans
+      (part_eq h t H fun Z hZ => hZ.1.trans hP),
+    (part_terms t fun Z hZ => hH Z (hZ.1.trans hP')).trans (part_eq h t H fun Z hZ => hZ.1.trans hP)⟩
 
-/-- **The linked operations at a corridor depend only on the replacements at its two ends.** The gates `T` and
-`κ` of Proposition 10 for one choice of the replacements satisfy the relation `T R κ = R g` for every other
-choice with the same replacements at the two ends of the edge. -/
-theorem corridor_linked [NeZero q] (t : SeamScales A) (H : Interaction L q ρ₀ b)
+/-- **The linked operations at a corridor depend only on the replacements at its two ends and on the terms
+near the corridor.** The gates `T` and `κ` of Proposition 10 for one Hamiltonian and one choice of the
+replacements satisfy the relation `T R κ = R g` for all others that agree with them at the corridor. -/
+theorem corridor_linked [NeZero q] (t : SeamScales A)
     (he : e.1 ∉ exc ∧ tip e ∉ exc) (he' : e.1 ∉ exc' ∧ tip e ∉ exc') {T D κ : Gate (Site L) q} {η Λ : ℝ}
     (hT : (t.corridorCut H exc ξ ⟨e, he⟩).Linked T D κ η Λ) :
-    T.op * (t.cRO H exc' ξ' * cprod univ fun e : Tested exc' => t.cRin H exc' ξ' e.1) * κ.op =
-      (t.cRO H exc' ξ' * cprod univ fun e : Tested exc' => t.cRin H exc' ξ' e.1) * t.cg H exc' ξ' e := by
+    T.op * (t.cRO H' exc' ξ' * cprod univ fun e : Tested exc' => t.cRin H' exc' ξ' e.1) * κ.op =
+      (t.cRO H' exc' ξ' * cprod univ fun e : Tested exc' => t.cRin H' exc' ξ' e.1) * t.cg H' exc' ξ' e := by
   set F := t.corridorCuts H exc ξ with hF
-  set F' := t.corridorCuts H exc' ξ' with hF'
+  set F' := t.corridorCuts H' exc' ξ' with hF'
   have hL := t.leftRule_isUnitary exc ξ
   have hL' := t.leftRule_isUnitary exc' ξ'
   -- the amplitude after the cuts
   have h₁ := (F'.deleted ⟨e, he'⟩).amp_cut.1
   rw [F'.inner_deleted, F'.cut_cut] at h₁
   have hM : F'.Rin ⟨e, he'⟩ = (t.corridorCut H exc ξ ⟨e, he⟩).M := by
-    have h₂ : F'.Rin ⟨e, he'⟩ = t.cRin H exc' ξ' e := congrFun (t.corridorCuts_Rin H exc' ξ') _
+    have h₂ : F'.Rin ⟨e, he'⟩ = t.cRin H' exc' ξ' e := congrFun (t.corridorCuts_Rin H' exc' ξ') _
     have h₃ : F.Rin ⟨e, he⟩ = t.cRin H exc ξ e := congrFun (t.corridorCuts_Rin H exc ξ) _
-    exact (h₂.trans (cRin_eq h t H)).trans h₃.symm
+    exact (h₂.trans (cRin_eq h hH t)).trans h₃.symm
   rw [hM] at h₁
   -- the edges of the band
   have h₄ := F'.exact_edges hL' ⟨e, he'⟩
-  obtain ⟨b₁, b₂⟩ := band_eq h t H he he'
+  obtain ⟨b₁, b₂⟩ := band_eq h hH t he he'
   have u₁ : (F'.cut ⟨e, he'⟩).edgeU.prod = (F.cut ⟨e, he⟩).edgeU.prod :=
-    congrArg₂ (· * ·) (edge_ratio_eq h t H 0 5).1 (edge_ratio_eq h t H 2 3).1
+    congrArg₂ (· * ·) (edge_ratio_eq h hH t 0 5).1 (edge_ratio_eq h hH t 2 3).1
   have g₁ : (F'.cut ⟨e, he'⟩).edgeG.gate.op = (F.cut ⟨e, he⟩).edgeG.gate.op :=
     congrArg₂ (· * ·)
-      (((F'.cut ⟨e, he'⟩).gprod_gatesOut.trans (edge_ratio_eq h t H 0 5).2).trans
+      (((F'.cut ⟨e, he'⟩).gprod_gatesOut.trans (edge_ratio_eq h hH t 0 5).2).trans
         (F.cut ⟨e, he⟩).gprod_gatesOut.symm)
-      (((F'.cut ⟨e, he'⟩).gprod_gatesInn.trans (edge_ratio_eq h t H 2 3).2).trans
+      (((F'.cut ⟨e, he'⟩).gprod_gatesInn.trans (edge_ratio_eq h hH t 2 3).2).trans
         (F.cut ⟨e, he⟩).gprod_gatesInn.symm)
   rw [b₁, b₂, u₁, g₁] at h₄
   have h₅ := linked_of_factor hT (F'.deleted ⟨e, he'⟩).far (F'.deleted ⟨e, he'⟩).amp_cut.2.1
     (h₁.symm.trans ((F.cut ⟨e, he⟩).factor_of_edges hL h₄))
-  have h₆ : t.cRO H exc' ξ' * cprod univ (fun e : Tested exc' => t.cRin H exc' ξ' e.1) =
+  have h₆ : t.cRO H' exc' ξ' * cprod univ (fun e : Tested exc' => t.cRin H' exc' ξ' e.1) =
       F'.RO * cprod univ F'.Rin := by
     rw [hF', t.corridorCuts_RO, t.corridorCuts_Rin]
-  rw [h₆, ← F'.amp_cut, h₁, cg_eq h t H, ← t.corridorCut_G H exc ξ ⟨e, he⟩]
+  rw [h₆, ← F'.amp_cut, h₁, (cu_cg_eq h hH t).2, ← t.corridorCut_G H exc ξ ⟨e, he⟩]
   exact h₅
 
 end Edge

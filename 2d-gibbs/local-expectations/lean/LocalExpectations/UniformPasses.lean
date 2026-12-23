@@ -1,19 +1,26 @@
 import GibbsDepth.MeshTheorem
+import LocalExpectations.PassFamily
 import LocalExpectations.UniformSecondPass
 
 /-!
 # The two passes at a fixed temperature
 
-This file proves `UniformPassesAt q R b` for spins of dimension `q ≥ 2`, every range `R` and every `b ≥ 0`. At
-a fixed temperature the oriented amplitude of every interaction has the two passes of cuts, with bounds that
-do not depend on the size of the torus. The parts are `exists_uniformFirstPass` and
-`exists_uniformSecondPass`. The remaining steps are the following.
+This file proves `LocalPassesAt q R b` and `UniformPassesAt q R b` for spins of dimension `q ≥ 2`, every range
+`R` and every `b ≥ 0`. At a fixed temperature the oriented amplitude of every interaction has the two passes
+of cuts, with bounds that do not depend on the size of the torus. There is one mesh for all interactions on a
+torus, and the matrices of the passes are local functions of the interaction and of the replacements. The
+parts are `exists_uniformFirstPass` and `exists_uniformSecondPass`. The remaining steps are the following.
 * `exists_ringComparison`: the comparison of pressures for one ring, with a loss small enough for the accuracy
   `10⁻³⁰` of the first pass.
 * `exists_uniformMesh`: the cell size `s` and the number `m`. The pitch of the mesh is the side of a tile,
   which varies with the size of the torus by a bounded factor. The number `m` is an upper bound for the pitch,
   and the square of the pitch is at least `m`. So the second pass has the accuracy `m^(-a)` if its accuracy in
   terms of the pitch is the power `2 a`.
+* `diamLE_disk`, `diamLE_corr`, `diamLE_edgeSet`: the diameters of the regions.
+
+**Main results**
+* `localPassesAt`: the family of the passes of all interactions, with local data.
+* `uniformPassesAt`: the passes of one interaction, with uniform bounds.
 -/
 
 noncomputable section
@@ -22,7 +29,7 @@ open scoped Matrix.Norms.L2Operator ComplexOrder MatrixOrder
 
 namespace LocalExpectations
 namespace UniformPassesAux
-open MeshData MeshTransport SeamScales UniformFirstPass UniformSecondPass
+open MeshData MeshTransport SeamScales UniformFirstPass UniformSecondPass UniformLocality
 
 /-- **The comparison of pressures for one ring**, with the loss that the first pass needs for the accuracy
 `10⁻³⁰`. -/
@@ -117,11 +124,8 @@ variable {L ρ₀ : ℕ} {G : Scales L ρ₀} [NeZero L] {A : MeshData G}
 /-- The disk and the zone of its cut have a small diameter. -/
 theorem diamLE_disk (v : Vtx A.n) : DiamLE (A.bandW v ∪ (A.dsk v).disk) (10 * A.m) := by
   have h₀ := A.sizes
-  have h₁ := A.toDiskLengths.scales
-  have h₂ : A.bandW v ∪ (A.dsk v).disk ⊆ A.vtxBall v (2 * A.r) := union_subset
-    ((A.bandW_subset_vtxBall v).trans (vtxBall_mono (by omega)))
-    fun x hx => mem_vtxBall.mpr (rho_le_of_mem hx)
-  exact fun x hx y hy => (A.vtxBall_diamLE v _ x (h₂ hx) y (h₂ hy)).trans (by omega)
+  exact fun x hx y hy => (A.vtxBall_diamLE v _ x (disk_subset_ball v hx) y (disk_subset_ball v hy)).trans
+    (by omega)
 
 /-- The corridor and the bands of an edge have a small diameter. -/
 theorem diamLE_corr (e : Edg A.n) : DiamLE (A.band e ∪ A.corr e) (10 * A.m) := fun x hx y hy => by
@@ -138,13 +142,79 @@ theorem diamLE_corr (e : Edg A.n) : DiamLE (A.band e ∪ A.corr e) (10 * A.m) :=
     _ ≤ (1 + 1) * (2 * (A.m + 1)) := Nat.mul_le_mul_right _ (by omega)
     _ ≤ 10 * A.m := by omega
 
+/-- The squares around the two ends of an edge are close to each other. -/
+theorem supDist_le_two {n : ℕ} [NeZero n] (e : Edg n) {Q Q' : Vtx n} (h : Q ∈ around e.1 ∪ around (tip e))
+    (h' : Q' ∈ around e.1 ∪ around (tip e)) : supDist Q Q' ≤ 2 := by
+  have key : ∀ {Q : Vtx n}, Q ∈ around e.1 ∪ around (tip e) → ∃ i j : ℤ, (0 ≤ i ∧ i ≤ 2) ∧ (0 ≤ j ∧ j ≤ 2) ∧
+      Q = tip e - ((i : ZMod n), (j : ZMod n)) := by
+    intro Q hQ
+    obtain ⟨v, b⟩ := e
+    have h2 : (2 : ZMod n) = 1 + 1 := by norm_num
+    replace hQ := mem_union.mp hQ
+    simp only [around, mem_insert, mem_singleton, tip] at hQ ⊢
+    cases b <;> rcases hQ with (rfl | rfl | rfl | rfl) | rfl | rfl | rfl | rfl
+    · exact ⟨1, 0, by norm_num, by norm_num, by ext <;> simp⟩
+    · exact ⟨2, 0, by norm_num, by norm_num, by ext <;> simp [h2]⟩
+    · exact ⟨1, 1, by norm_num, by norm_num, by ext <;> simp⟩
+    · exact ⟨2, 1, by norm_num, by norm_num, by ext <;> simp [h2]⟩
+    · exact ⟨0, 0, by norm_num, by norm_num, by ext <;> simp⟩
+    · exact ⟨1, 0, by norm_num, by norm_num, by ext <;> simp⟩
+    · exact ⟨0, 1, by norm_num, by norm_num, by ext <;> simp⟩
+    · exact ⟨1, 1, by norm_num, by norm_num, by ext <;> simp⟩
+    · exact ⟨0, 1, by norm_num, by norm_num, by ext <;> simp⟩
+    · exact ⟨1, 1, by norm_num, by norm_num, by ext <;> simp⟩
+    · exact ⟨0, 2, by norm_num, by norm_num, by ext <;> simp [h2]⟩
+    · exact ⟨1, 2, by norm_num, by norm_num, by ext <;> simp [h2]⟩
+    · exact ⟨0, 0, by norm_num, by norm_num, by ext <;> simp⟩
+    · exact ⟨1, 0, by norm_num, by norm_num, by ext <;> simp⟩
+    · exact ⟨0, 1, by norm_num, by norm_num, by ext <;> simp⟩
+    · exact ⟨1, 1, by norm_num, by norm_num, by ext <;> simp⟩
+  obtain ⟨i, j, hi, hj, rfl⟩ := key h
+  obtain ⟨i', j', hi', hj', rfl⟩ := key h'
+  have h₁ : ∀ {i i' : ℤ}, (0 ≤ i ∧ i ≤ 2) → (0 ≤ i' ∧ i' ≤ 2) → ∀ c : ZMod n,
+      cyc (c - (i : ZMod n) - (c - (i' : ZMod n))) ≤ 2 := fun {i i'} hi hi' c => by
+    have h₂ : c - (i : ZMod n) - (c - (i' : ZMod n)) = ((i' - i : ℤ) : ZMod n) := by push_cast; ring
+    rw [h₂]
+    exact (GateCalculus.cyc_intCast_le _).trans (by omega)
+  exact max_le (h₁ hi hi' _) (h₁ hj hj' _)
+
+/-- The neighborhood of an edge has a small diameter. -/
+theorem diamLE_edgeSet (e : Edg A.n) : DiamLE (edgeSet A e) (10 * A.m) := fun x hx y hy => by
+  have h₀ := A.sizes
+  have h₁ := A.toDiskLengths.scales
+  have key : ∀ x ∈ edgeSet A e, A.sq x ∈ around e.1 ∪ around (tip e) := fun x hx => by
+    rcases mem_union.mp hx with hx | hx
+    · refine mem_union_left _ ?_
+      rcases sq_of_mem_corr ((union_comm _ _).le hx) with h | h <;> rw [h]
+      exacts [side1_mem_around e, side2_mem_around e]
+    · rcases mem_union.mp hx with hx | hx
+      · exact mem_union_left _ (sq_mem_around_of_rho_le (mem_vtxBall.mp hx))
+      · exact mem_union_right _ (sq_mem_around_of_rho_le (mem_vtxBall.mp hx))
+  have h₂ := supDist_le_two e (key x hx) (key y hy)
+  calc Site.dist x y ≤ (supDist (A.sq x) (A.sq y) + 1) * (2 * (A.m + 1)) := A.dist_le_of_sq x y
+    _ ≤ (2 + 1) * (2 * (A.m + 1)) := Nat.mul_le_mul_right _ (by omega)
+    _ ≤ 10 * A.m := by omega
+
 end Diameter
+
+section Family
+variable {L ρ₀ q : ℕ} {G : Scales L ρ₀} [NeZero L] [NeZero q] {A : MeshData G} {b : ℝ} {t : SeamScales A}
+  {N₁ N₂ p : ℕ} {δ₁ Λ₁ δ₂ Λ₂ : ℝ}
+
+/-- The replacements with the numbers `x`. -/
+def choice (F₁ : ∀ H : Interaction L q ρ₀ b, DiskOps t H N₁ δ₁ Λ₁ ((A.r : ℝ) ^ p)) (H : Interaction L q ρ₀ b)
+    (x : Vtx A.n → Fin N₁) : Choices A q ((A.r : ℝ) ^ p) :=
+  ⟨fun v => (F₁ H).c v (x v), fun v i => (F₁ H).norm_le v (x v) i⟩
+
+end Family
 end UniformPassesAux
 
-open MeshData MeshTransport UniformPassesAux UniformFirstPass UniformSecondPass in
-/-- **The two passes exist at every fixed temperature, uniformly in the volume.** This holds for spins of
-dimension `q ≥ 2`, every range `R` and every bound `b ≥ 0` of the interaction. -/
-theorem uniformPassesAt (q R : ℕ) [NeZero q] (hq : 2 ≤ q) {b : ℝ} (hb : 0 ≤ b) : UniformPassesAt q R b := by
+open MeshData MeshTransport UniformPassesAux UniformFirstPass UniformSecondPass UniformLocality in
+/-- **The two passes exist at every fixed temperature, uniformly in the volume and with local data.** This
+holds for spins of dimension `q ≥ 2`, every range `R` and every bound `b ≥ 0` of the interaction. For every
+large torus there is one mesh for all interactions. The matrices at a junction or at an edge depend only on
+the terms near this place, and at an edge also on the replacements at its two ends. -/
+theorem localPassesAt (q R : ℕ) [NeZero q] (hq : 2 ≤ q) {b : ℝ} (hb : 0 ≤ b) : LocalPassesAt q R b := by
   obtain ⟨F, p, C₃, h₃⟩ := exists_ringComparison q R
   obtain ⟨C₁, hC₁, h₁⟩ := exists_uniformFirstPass R q hq F.Cs p (δ := 1 / 10 ^ 30) (by norm_num) (by norm_num)
   refine ⟨3, p + 6, 1, edgeColors, fun a => ?_⟩
@@ -152,63 +222,155 @@ theorem uniformPassesAt (q R : ℕ) [NeZero q] (hq : 2 ≤ q) {b : ℝ} (hb : 0 
   have ha₀ : (0 : ℝ) ≤ a := Nat.cast_nonneg a
   have hC₃ := abs_nonneg C₃
   obtain ⟨s, m, L₀, hm, hms, hs, mesh⟩ := exists_uniformMesh F a (C₁ + C₂ + |C₃| + a) hb
-  obtain ⟨N₁, B₁, hB₁, h₁⟩ := h₁ m b hb
+  obtain ⟨N₁, B₁, hN₁, hB₁, h₁⟩ := h₁ m b hb
   obtain ⟨N₂, B₂, hB₂, h₂⟩ := h₂ m b hb
   have use : ∀ {C : ℝ}, C ≤ C₁ + C₂ + |C₃| + a → C * (1 + b) ≤ Real.log s := fun h =>
     (mul_le_mul_of_nonneg_right h (by linarith)).trans hs
   refine ⟨s, m, L₀, N₁, N₂, max B₁ B₂, hm, hms, use (by linarith), le_max_of_le_left hB₁, ?_⟩
-  intro L _ H hL ρ hρ
+  intro L _ hL ρ hρ
   obtain ⟨G, A, hy, hsG, hM, hL', hGs, hA, hAm', hAm, hmA⟩ := mesh L hL
   rw [← hGs] at use
   obtain ⟨hD, t, ht⟩ := F.scales G hy hsG hM hL' A hA hAm'
+  have hD₀ := hD.reach_le
   have hAm₀ : (A.m : ℝ) ≤ m := by exact_mod_cast hAm
-  have hAm₁ : (0 : ℝ) < A.m := by
-    have := A.sizes
-    exact_mod_cast (by omega : 0 < A.m)
+  have hsize := A.sizes
+  have hAm₁ : (0 : ℝ) < A.m := by exact_mod_cast (by omega : 0 < A.m)
   have hmA' : (m : ℝ) ≤ (A.m : ℝ) ^ 2 := by exact_mod_cast hmA
   have hm₀ : (0 : ℝ) < m := by linarith
   have hρ' : 10 * A.m ≤ ρ := (Nat.mul_le_mul_left _ hAm).trans hρ
-  obtain ⟨D, cfg, hP, hb₁, hne, hcard, hterm⟩ := h₁ H t hAm hM (use (by linarith)) hD ht
-    (h₃ H G A hy hsG hM hL' (use (by linarith [le_abs_self C₃])) hA) (Λ := (m : ℝ) ^ 3)
-    (pow_le_pow_left₀ hAm₁.le hAm₀ 3) ρ hρ'
-  obtain ⟨C, P₁, P₂, hb₂, hreg, hP₁, hP₂, hS, hloc⟩ := h₂ H t hAm hM (use (by linarith)) hD ht D cfg hP hne
-    hρ' (δ := 1 / (m : ℝ) ^ a) (Λ := (m : ℝ) ^ (p + 6))
+  -- the two families
+  obtain ⟨F₁, fresh₁, bounds₁, term₁, loc₁⟩ := h₁ t hAm hM (use (by linarith)) hD ht
+    (fun H => h₃ H G A hy hsG hM hL' (use (by linarith [le_abs_self C₃])) hA) (Λ := (m : ℝ) ^ 3)
+    (pow_le_pow_left₀ hAm₁.le hAm₀ 3)
+  obtain ⟨F₂, P₁, P₂, fresh₂, bounds₂, hP₁, hP₂, hS, loc₂⟩ := h₂ t hAm hM (use (by linarith)) hD ht
+    (δ := 1 / (m : ℝ) ^ a) (Λ := (m : ℝ) ^ (p + 6))
     (by rw [pow_mul]; exact one_div_le_one_div_of_le (by positivity) (pow_le_pow_left₀ hm₀.le hmA' a))
     (pow_le_pow_left₀ hAm₁.le hAm₀ _)
   have hB₁' : (max B₁ B₂)⁻¹ ≤ B₁⁻¹ := inv_anti₀ (by linarith) (le_max_left _ _)
   have hB₂' : (max B₁ B₂)⁻¹ ≤ B₂⁻¹ := inv_anti₀ (by linarith) (le_max_right _ _)
   have hone : (1 : Op (Site L) q).PosSemidef := PosSemidef.one
+  have hB₂₀ : 0 ≤ B₂⁻¹ := inv_nonneg.mpr (by linarith)
+  let Pf : Interaction L q R b → UniformPasses q A.sq (1 / 10 ^ 30) ((m : ℝ) ^ 3) (1 / (m : ℝ) ^ a)
+      ((m : ℝ) ^ (p + 6)) (Real.exp (-(G.s : ℝ) ^ (1 / 8 : ℝ))) 1 edgeColors ρ (max B₁ B₂) N₁ N₂ := fun H =>
+    { D := (F₁ H).diskPass hD₀ hρ' (fresh₁ H)
+      C := fun exc ξ => corridorPass ((F₁ H).isFirstPass hD₀ hρ' (fresh₁ H)) hρ' exc ξ
+        (F₂ H exc (choice F₁ H ξ))
+        (fun e => (F₂ H exc (choice F₁ H ξ)).separable hB₂₀ (hP₁ H (choice F₁ H ξ) e.1)
+          (hP₂ H (choice F₁ H ξ) e.1) (hS H exc (choice F₁ H ξ) e)) (fresh₂ H exc (choice F₁ H ξ))
+      bounds₁ := (bounds₁ H).mono hB₁ (le_max_left _ _)
+      bounds₂ := fun exc ξ => (bounds₂ H exc (choice F₁ H ξ)).mono hB₂ (le_max_right _ _)
+      nonempty_Ξ := fun _ => ⟨(⟨0, hN₁⟩ : Fin N₁)⟩
+      card_Ξ := fun _ => (Fintype.card_fin N₁).le
+      term_ge := fun v ξ => (OrderOnSpins.smul_mono_left hone hB₁').trans (term₁ H v ξ)
+      P₁ := fun _ ξ e => P₁ H (choice F₁ H ξ) e.1
+      P₂ := fun _ ξ e => P₂ H (choice F₁ H ξ) e.1
+      P₁_ge := fun _ ξ e j => (OrderOnSpins.smul_mono_left hone hB₂').trans (hP₁ H (choice F₁ H ξ) e.1 j).1
+      P₂_ge := fun _ ξ e j => (OrderOnSpins.smul_mono_left hone hB₂').trans (hP₂ H (choice F₁ H ξ) e.1 j).1
+      supp_P₁ := fun _ ξ e j => (hP₁ H (choice F₁ H ξ) e.1 j).2
+      supp_P₂ := fun _ ξ e j => (hP₂ H (choice F₁ H ξ) e.1 j).2
+      S_eq₂ := fun exc ξ e => hS H exc (choice F₁ H ξ) e
+      local_region := fun _ _ _ _ _ _ _ => ⟨rfl, rfl⟩
+      local_data := fun exc ξ exc' ξ' e h h' h₁ h₂ => by
+        have h₄ : (choice F₁ H ξ).1 e.1 = (choice F₁ H ξ').1 e.1 := congrArg ((F₁ H).c e.1) h₁
+        have h₅ : (choice F₁ H ξ).1 (tip e) = (choice F₁ H ξ').1 (tip e) := congrArg ((F₁ H).c (tip e)) h₂
+        obtain ⟨-, h₆, h₇, h₈⟩ := loc₂ H H exc exc' _ _ e h h' (fun _ _ => rfl) h₄ h₅
+        exact ⟨congrArg Gate.op h₆, h₇, h₈⟩
+      diam_region₁ := fun v x hx y hy => (diamLE_disk v x hx y hy).trans hρ'
+      diam_region₂ := fun _ _ e x hx y hy => (diamLE_corr e.1 x hx y hy).trans hρ' }
+  -- the matrices of the first pass
+  have hloc₁ : ∀ (H H' : Interaction L q R b) v, (∀ Z ⊆ A.vtxBall v (2 * A.r), H.term Z = H'.term Z) →
+      A.du H v = A.du H' v ∧ A.dg H v = A.dg H' v ∧ ((F₁ H).T v).op = ((F₁ H').T v).op ∧
+        ((F₁ H).K v).op = ((F₁ H').K v).op ∧
+        (∑ j, ((F₁ H).w v j : ℂ) • diskWeight t H v ((F₁ H).c v j)) =
+          ∑ j, ((F₁ H').w v j : ℂ) • diskWeight t H' v ((F₁ H').c v j) ∧ A.dRin H v = A.dRin H' v ∧
+        ∀ j, (F₁ H).w v j = (F₁ H').w v j ∧ t.M H v ((F₁ H).c v j) = t.M H' v ((F₁ H').c v j) := by
+    intro H H' v h
+    have hH : ∀ Z ⊆ A.bandW v ∪ (A.dsk v).disk, H.term Z = H'.term Z := fun Z hZ =>
+      h Z (hZ.trans (disk_subset_ball v))
+    obtain ⟨hT, hK, hw, hc⟩ := loc₁ H H' v h
+    obtain ⟨hu, hg⟩ := du_dg_terms hH hD₀
+    refine ⟨hu, hg, congrArg _ hT, congrArg _ hK, sum_congr rfl fun j _ => ?_, dRin_terms hH,
+      fun j => ⟨?_, ?_⟩⟩
+    · rw [hw, hc, diskWeight_terms hD₀ hH]
+    · rw [hw]
+    · rw [hc, M_terms hH]
+  -- the matrices of the second pass
+  have hloc₂ : ∀ (H H' : Interaction L q R b) exc exc' (x x' : Vtx A.n → Fin N₁) (e : Edg A.n)
+      (h : e.1 ∉ exc ∧ tip e ∉ exc) (h' : e.1 ∉ exc' ∧ tip e ∉ exc'),
+      (∀ Z ⊆ edgeSet A e, H.term Z = H'.term Z) → x e.1 = x' e.1 → x (tip e) = x' (tip e) →
+        t.cu H exc (choice F₁ H x).1 e = t.cu H' exc' (choice F₁ H' x').1 e ∧
+        t.cg H exc (choice F₁ H x).1 e = t.cg H' exc' (choice F₁ H' x').1 e ∧
+        ((F₂ H exc (choice F₁ H x)).T ⟨e, h⟩).op = ((F₂ H' exc' (choice F₁ H' x')).T ⟨e, h'⟩).op ∧
+        ((F₂ H exc (choice F₁ H x)).K ⟨e, h⟩).op = ((F₂ H' exc' (choice F₁ H' x')).K ⟨e, h'⟩).op ∧
+        (F₂ H exc (choice F₁ H x)).S ⟨e, h⟩ = (F₂ H' exc' (choice F₁ H' x')).S ⟨e, h'⟩ ∧
+        t.cRin H exc (choice F₁ H x).1 e = t.cRin H' exc' (choice F₁ H' x').1 e ∧
+        P₁ H (choice F₁ H x) e = P₁ H' (choice F₁ H' x') e ∧
+        P₂ H (choice F₁ H x) e = P₂ H' (choice F₁ H' x') e := by
+    intro H H' exc exc' x x' e h h' hH hx hx'
+    have hc₁ := (loc₁ H H' e.1 fun Z hZ => hH Z (hZ.trans
+      (subset_union_left.trans subset_union_right))).2.2.2
+    have hc₂ := (loc₁ H H' (tip e) fun Z hZ => hH Z (hZ.trans
+      (subset_union_right.trans subset_union_right))).2.2.2
+    have he₁ : (choice F₁ H x).1 e.1 = (choice F₁ H' x').1 e.1 := by
+      change (F₁ H).c e.1 (x e.1) = (F₁ H').c e.1 (x' e.1)
+      rw [hc₁, hx]
+    have he₂ : (choice F₁ H x).1 (tip e) = (choice F₁ H' x').1 (tip e) := by
+      change (F₁ H).c (tip e) (x (tip e)) = (F₁ H').c (tip e) (x' (tip e))
+      rw [hc₂, hx']
+    have hag : Agree {e.1, tip e} exc' exc (choice F₁ H' x').1 (choice F₁ H x).1 := by
+      refine ⟨fun v hv => ?_, fun v hv => ?_, fun v hv => ?_⟩ <;>
+        rcases mem_insert.mp hv with rfl | hv
+      exacts [h'.1, by rw [mem_singleton.mp hv]; exact h'.2, h.1, by rw [mem_singleton.mp hv]; exact h.2,
+        he₁, by rw [mem_singleton.mp hv]; exact he₂]
+    have hH' : ∀ Z ⊆ A.band e ∪ A.corr e, H.term Z = H'.term Z := fun Z hZ =>
+      hH Z (hZ.trans subset_union_left)
+    obtain ⟨hT, hK, hp₁, hp₂⟩ := loc₂ H H' exc exc' _ _ e h h' hH he₁ he₂
+    obtain ⟨hu, hg⟩ := cu_cg_eq hag hH' t
+    refine ⟨hu, hg, congrArg _ hT, congrArg _ hK, ?_, cRin_eq hag hH' t, hp₁, hp₂⟩
+    rw [hS, hS]
+    exact sum_congr rfl fun j _ => by rw [hp₁, hp₂]
+  -- the geometry
+  have hgeo₂ : ∀ H exc (ξ : ∀ v, (Pf H).D.Ξ v), ((Pf H).C exc ξ).N = (fun e => A.corr e.1) ∧
+      ((Pf H).C exc ξ).zone = (fun e => A.band e.1) ∧ ((Pf H).C exc ξ).cone = (fun e => A.corrCone exc e.1) ∧
+        ((Pf H).C exc ξ).color = fun e => edgeColor e.1 := fun H exc ξ =>
+    corridorPass_geometry ((F₁ H).isFirstPass hD₀ hρ' (fresh₁ H)) hρ' exc ξ (F₂ H exc (choice F₁ H ξ)) _
+      (fresh₂ H exc (choice F₁ H ξ))
+  have hgeom₂ : ∀ H H' exc (ξ : ∀ v, (Pf H).D.Ξ v) (ξ' : ∀ v, (Pf H').D.Ξ v),
+      ((Pf H).C exc ξ).N = ((Pf H').C exc ξ').N ∧ ((Pf H).C exc ξ).zone = ((Pf H').C exc ξ').zone ∧
+        ((Pf H).C exc ξ).cone = ((Pf H').C exc ξ').cone ∧
+          ((Pf H).C exc ξ).color = ((Pf H').C exc ξ').color := fun H H' exc ξ ξ' => by
+    obtain ⟨a₁, a₂, a₃, a₄⟩ := hgeo₂ H exc ξ
+    obtain ⟨b₁, b₂, b₃, b₄⟩ := hgeo₂ H' exc ξ'
+    exact ⟨a₁.trans b₁.symm, a₂.trans b₂.symm, a₃.trans b₃.symm, a₄.trans b₄.symm⟩
+  have hgeom₁ : ∀ H H', (Pf H).D.N = (Pf H').D.N ∧ (Pf H).D.zone = (Pf H').D.zone ∧
+      (Pf H).D.cone = (Pf H').D.cone ∧ (Pf H).D.color = (Pf H').D.color ∧ (Pf H).D.used = (Pf H').D.used ∧
+        (Pf H).D.x₀ = (Pf H').D.x₀ := fun H H' => by
+    obtain ⟨a₁, a₂, a₃, a₄, a₅, a₆⟩ := (F₁ H).diskPass_geometry hD₀ hρ' (fresh₁ H)
+    obtain ⟨b₁, b₂, b₃, b₄, b₅, b₆⟩ := (F₁ H').diskPass_geometry hD₀ hρ' (fresh₁ H')
+    exact ⟨a₁.trans b₁.symm, a₂.trans b₂.symm, a₃.trans b₃.symm, a₄.trans b₄.symm, a₅.trans b₅.symm,
+      a₆.trans b₆.symm⟩
   rw [← hGs]
   refine ⟨G, A.n, inferInstance, A.sq,
-    { D := D
-      C := C
-      bounds₁ := hb₁.mono hB₁ (le_max_left _ _)
-      bounds₂ := fun exc ξ => (hb₂ exc ξ).mono hB₂ (le_max_right _ _)
-      nonempty_Ξ := hne
-      card_Ξ := hcard
-      term_ge := fun v ξ => (OrderOnSpins.smul_mono_left hone hB₁').trans (hterm v ξ)
-      P₁ := P₁
-      P₂ := P₂
-      P₁_ge := fun exc ξ e j => (OrderOnSpins.smul_mono_left hone hB₂').trans (hP₁ exc ξ e j).1
-      P₂_ge := fun exc ξ e j => (OrderOnSpins.smul_mono_left hone hB₂').trans (hP₂ exc ξ e j).1
-      supp_P₁ := fun exc ξ e j => by
-        rw [(hreg exc ξ e).1, (hreg exc ξ e).2]; exact (hP₁ exc ξ e j).2
-      supp_P₂ := fun exc ξ e j => by
-        rw [(hreg exc ξ e).1, (hreg exc ξ e).2]; exact (hP₂ exc ξ e j).2
-      S_eq₂ := hS
-      local_region := fun exc ξ exc' ξ' e h h' =>
-        ⟨(hreg exc ξ ⟨e, h⟩).1.trans (hreg exc' ξ' ⟨e, h'⟩).1.symm,
-          (hreg exc ξ ⟨e, h⟩).2.trans (hreg exc' ξ' ⟨e, h'⟩).2.symm⟩
-      local_data := hloc
-      diam_region₁ := fun v => by
-        rw [hP.zone, hP.inside]
-        exact fun x hx y hy => (diamLE_disk v x hx y hy).trans hρ'
-      diam_region₂ := fun exc ξ e => by
-        rw [(hreg exc ξ e).1, (hreg exc ξ e).2]
-        exact fun x hx y hy => (diamLE_corr e.1 x hx y hy).trans hρ' },
-    hM, rfl, by have := A.sizes; omega, hP.amp, fun x y => ?_⟩
-  refine (A.dist_le_of_sq x y).trans (Nat.mul_le_mul_left _ ?_)
-  have := A.sizes
-  omega
+    { P := Pf
+      ι := fun _ _ => Equiv.refl (Fin N₁)
+      near₁ := fun v => A.vtxBall v (2 * A.r)
+      near₂ := edgeSet A
+      diam_near₁ := fun v x hx y hy => (A.vtxBall_diamLE v _ x hx y hy).trans (by omega)
+      diam_near₂ := fun e x hx y hy => (diamLE_edgeSet e x hx y hy).trans hρ'
+      subset_near₁ := fun _ v => disk_subset_ball v
+      subset_near₂ := fun _ _ _ _ => subset_union_left
+      geom₁ := hgeom₁
+      geom₂ := hgeom₂
+      color₂ := edgeColor
+      color_eq := fun H exc ξ e => congrFun (hgeo₂ H exc ξ).2.2.2 e
+      local₁ := hloc₁
+      local₂ := hloc₂ },
+    hM, rfl, by omega, fun _ => rfl, fun x y => ?_⟩
+  exact (A.dist_le_of_sq x y).trans (Nat.mul_le_mul_left _ (by omega))
+
+/-- **The two passes exist at every fixed temperature, uniformly in the volume.** This holds for spins of
+dimension `q ≥ 2`, every range `R` and every bound `b ≥ 0` of the interaction. -/
+theorem uniformPassesAt (q R : ℕ) [NeZero q] (hq : 2 ≤ q) {b : ℝ} (hb : 0 ≤ b) : UniformPassesAt q R b :=
+  (localPassesAt q R hq hb).uniformPassesAt
 
 end LocalExpectations
