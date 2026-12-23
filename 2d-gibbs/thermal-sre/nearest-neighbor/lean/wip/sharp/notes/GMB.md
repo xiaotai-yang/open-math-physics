@@ -24,8 +24,13 @@ U2 = 1 - (Cf - Bp) Ki2 (Cf - Bp)† (U2 Cf = Bp). W0 = U2 U1: W0 L = Qh M.
 cmp Y = extendOp e ((addWord e 0)† Y (addWord e 0)), e : Sout^c -> V. B = cmp Qmh, Bi = cmp Qh, W = cmp W0.
 Blocks: truncated series (HasBlock.powerSum), products with reuse, sums; error <= C0 (delta + 2^-N) by Lipschitz bounds of
 the truncated series; W by HasBlock.amplify of cmp of the approximation of W0.
-Cost bookkeeping: depth s^(16 + j c) (d+1), work w + (1 + 2j) l, s = |V| + w + N + 6, l = log2(N+2) + 3, c = 21 + 6 clog2(144 q^2),
-j = level (<= 17).
+Cost bookkeeping: depth s^(16 + j c) (d+1), work w + (1 + 2j) l, s = |V| + w + N + 6, l = log2(N+2) + 3, c = 21 + 8 clog2(144 q^2),
+j = level (B - 1 at level 8, W0 at level 18).
 
 ## Status
-12:40 statement fixed, construction checked on paper, Lean in progress.
+DONE. `theorem gramBlocks (q : ℕ) [NeZero q] (hq : 2 ≤ q) : GramBlocksStatement q` (GramBlocks.lean, 977 lines;
+GramBlocksAux.lean, 788 lines). Both build with chk.sh, 0 sorry, axioms propext, Classical.choice, Quot.sound.
+Checked against the final statement in ColumnEncoders.lean (with PV's approximate blocks EL', EM').
+Constant C = Cst q = 5e7 * 6^(16 + 18 c), c = cst q = 21 + 8 clog2(144 q^2) (also the exponent, as the statement
+uses one C). `Disjoint Sin Sout` unused. B, Bi, W need only C >= 1000; ||B-1|| + ||Bi-1|| <= 64 ||Delta||.
+Not imported by GibbsDepth.lean yet. Imports: GramBlocksAux <- ColumnEncoders, Mathlib.RingTheory.Binomial.

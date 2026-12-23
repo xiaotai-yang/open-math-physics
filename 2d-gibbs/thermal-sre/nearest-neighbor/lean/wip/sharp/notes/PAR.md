@@ -44,12 +44,24 @@ STEP 2 (`RegionProgram.exists_run`). W = π† W'. Π_Y W|0> = Π_Y π† Π_A W
    C₁ P.op|0>, which is zero on Y by Lemma 40.
 SMALL L (L ≤ 3): α L² < 1 and κ L² < 1, so T = 0 and all operators are numbers: the same lemma with A = ∅, Y = all sites, V = 1, π = 1.
 
-# PART 2 (from 13:00): the exact average of one visit, for PV. File GibbsDepth/PatchVisitAverage.lean
-STATUS: design on paper finished, Lean in progress.
-CHANGES NEEDED IN STATEMENTS OF OTHERS (messages sent 13:10):
- (1) PatchVisitStatement: `log (1/σ') ≤ X^(1/10)` (hypothesis hb of `product_laws`: ∑ (lawConst q/σ')^|S α| b α ≤ 1/10). TV agrees; CHG owns the file.
- (2) PatchVisitStatement: `#I ≤ C X²` (hypothesis θ #I ≤ 1/10 of `product_laws`, θ = q^(-m) ≤ X^(-3)). TV agrees; CHG owns the file.
- (3) GradedTransportStatement (c''): the old labels in Tl i avoid U, i.e. C_t(z, w) does not depend on w at U. (c) fixes only the mean over the labels at U. DONE by GRD.
+# PART 2: the exact average of one visit, for PV. File GibbsDepth/PatchVisitAverage.lean (655 lines, namespace GibbsDepth.VisitAverage)
+STATUS: PROVED, no sorry, axioms propext / Classical.choice / Quot.sound. Imports PatchVisitDefs (PV) and KeyPreparation.
+CHANGES IN STATEMENTS OF OTHERS that this needed (all done by the owners):
+ (1) PatchVisitStatement: `log (1/σ') ≤ X^(1/10)` (hypothesis hb of `product_laws`: ∑ (lawConst q/σ')^|S α| b α ≤ 1/10).
+ (2) PatchVisitStatement: `#I ≤ C X²` (hypothesis θ #I ≤ 1/10 of `product_laws`, θ = q^(-m) ≤ X^(-3)).
+ (3) GradedTransportStatement (c''): the old labels in Tl i avoid U, i.e. C_t(z, w) does not depend on w at U. (c) fixes only the mean over the labels at U.
+ Independence of the NEW labels at U is not needed.
+## Main statements
+ exists_exact_average (q) (C : ℝ) : ∃ X₀, ∀ {patch data}, X₀ ≤ X → [patch data (U', v, c, τ') extend the region data (U, w, c₀, nextCenter)] →
+   [#I ≤ C X², X³ ≤ q^m, c₀ Hermitian with trace 1 and near the noisy letters, 0 < σ ≤ 1, 0 < σ' ≤ X^(-20) σ, log (1/σ') ≤ X^(1/10)] →
+   [(b), (c), (c'), (c'') of GradedTransportStatement, literally] →
+   ∃ g, (∀ a', 0 ≤ g a') ∧ ∀ Mg s vo vn A {G G' B W}, (∀ a' s' l y, ‖A a' s' l y‖^2 = (evalP N (Cc (shortLabel Mg a' (seedOf y) s') (shortLabel Mg a (digits l) s)) 1).re) →
+     (∀ a' s' k, G * cols I (charCol I vo (A a' s') k) = B a' s' k * W a' s' k * (G' * cols I (vn a' s'))) →
+     ∀ ω, SupportedOn Iᶜ ω → G * (embed I (codeDensity vo) * ω) * Gᴴ = ∑ e, (g e.1 / (#shifts * #Word S q)) • (B W G' (embed I (codeDensity (vn e.1 e.2.1)) * ω) G'ᴴ Wᴴ Bᴴ)
+ exists_weights : the weights g alone;  sum_charCol, conj_codeDensity_eq_sum : the character average and the combination for any amplitudes;
+ nextCenter_posSemidef : the new centers are positive.
+ Example of the call, from `GradedTransportStatement q` to the formula of PatchVisitStatement: sharp/par/test_avg.lean.
+## Proof on paper
 A. WEIGHTS. L = Fin q × Fin q. Data at t = 1: Ω(z) = gdens(new, z) + ∑ W α z * prodDens (I \ S α) (gsite new z); ∑_w plaw(a₀,w) C(z,w) gdens(old, w) = Ω(z).
   τ^ x = 1/q on U, τ' x off U. Apply `product_laws` on ALL of I with the centers τ^ and the same W, S, b: f(z) = ∑_a' g(a') plaw(a',z) with
   ∑_z f(z) Ω^(z) = prodDens I τ^, where Ω^ is Ω with 1/q + σ' H_z in place of 1/q on U. (No splitting of the label functions, no condition on z at U.)
@@ -59,4 +71,10 @@ A. WEIGHTS. L = Fin q × Fin q. Data at t = 1: Ω(z) = gdens(new, z) + ∑ W α 
    κ = F(prodDens I τ^) = q^|V \ I| ∏_(I \ U) labelLaw(a₀ x)(w x) ≠ 0.
   So ∑_z f(z) C(z,w) = 1 for every w, and `average_shortLabel_shift` turns ∑_z plaw(a',z) into the mean over the shifts s', for every seed l'.
 B. COLUMNS. φ_(k)(y) = N^(-1/2) ∑_l χ_k(l) A(l,y) v(l,y), N = q^|S|, χ_k = seedPhase k: ∑_k |φ_k(y)><φ_k(y)| = ∑_l |A(l,y)|² |v(l,y)><v(l,y)| (`sum_seedPhase`).
+  (`CircuitVisits.average_columns_char` is the case A = √C, real. PV's amplitudes are complex roots, so the version for any A is used.)
 C. COMBINATION. With |A|² = C(z'(y), z(l)) and A: ∑_(a',s',k) g(a')/#shifts ∑_y |φ(y)><φ(y)| = ∑_L |v L><v L|. Then `conj_nested`, `conj_term` with p = g(a')/(#shifts N).
+
+# Part 3 (PAR, for PV): GibbsDepth/PatchVisitData.lean. DONE
+Namespace GibbsDepth.VisitData. `gradedData_visit` (X >= 2 q^3), `gradedDens_old`, `gradedDens_new`, `exists_patch_data`,
+`spread_le_one`, `exists_nextCenter` (nextCenter = c0 + sigma H, H Hermitian, traceless, norm <= 1), `norm_sub_letter_le`.
+0 sorry, standard axioms. Test: sharp/par/test_data.lean (GradedTransportStatement accepts the data).

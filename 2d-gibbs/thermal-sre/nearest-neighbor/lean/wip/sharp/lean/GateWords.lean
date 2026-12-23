@@ -1,5 +1,7 @@
 import GibbsDepth.LegWords
 import GibbsDepth.ThermalList
+import GibbsDepth.StepWords
+import GibbsDepth.OperatorBlocks
 
 /-!
 # The thermal corrections as sums over words (P1e), first part
@@ -162,6 +164,290 @@ theorem legBound_subset_thicken {k : ℕ} {ω : LegData (Finset (Site L)) k} {B 
 
 end TermLabels
 
+/-! ### The local pieces of a letter (layer 2a)
+
+A letter `U_i · stepLeg p · Ũ_l · Q_ks` is a sum over the sides of the events of its leg of products of local pieces:
+the frame conjugations of `legOp` are moved onto the events (every event is conjugated by the frame steps that follow
+it), the nested commutator is a sum over sides (`nestedComm_eq_sum_sides`), and a word with sides is the product of the
+left letters, the middle and the right letters (`sideWord_eq_prod`). -/
+
+namespace Leg
+
+/-- **The local pieces of the letters.** `head i = U_i`, `tail l = Ũ_l`, `defect k = Q_k`, `rem i = R_i`; `core σ ord m`
+is the Taylor coefficient of order `ord` of the partial frame on `P`, conjugated by `m` frame steps of the sign `σ`;
+`event σ e m` is the operator of the event `e`, conjugated by `m` frame steps of the sign `σ`. -/
+inductive GPiece (ι : Type*) where
+  | head (i : ℕ)
+  | tail (l : ℕ)
+  | defect (k : ℕ)
+  | rem (i : ℕ)
+  | core (σ : Bool) (ord m : ℕ)
+  | event (σ : Bool) (e : Ev ι) (m : ℕ)
+
+/-- The events of a leg with the number of frame steps that follow them, the innermost (latest) first: the partial
+events (followed by all `k` frame steps), then the events of the full intervals `0, 1, …, k - 1`. -/
+def legEvents {ι : Type*} {k : ℕ} (ω : LegData ι k) : List (Ev ι × ℕ) :=
+  (ω.2.1.reverse.map fun e => (e, k)) ++
+    (List.finRange k).flatMap fun i => (ω.2.2 i).reverse.map fun e => (e, k - 1 - (i : ℕ))
+
+/-- The number of events of a letter (zero for a remainder). -/
+def glEvents {ι : Type*} : GLetter ι → ℕ
+  | Sum.inl x => (legEvents x.2.1.2.2).length
+  | Sum.inr _ => 0
+
+/-- The events of a leg letter with their sides. -/
+def sidedEvents {ι : Type*} (x : ℕ × Atom ι × ℕ × List ℕ) (s : Fin (legEvents x.2.1.2.2).length → Bool) :
+    List ((Ev ι × ℕ) × Bool) :=
+  List.ofFn fun j => ((legEvents x.2.1.2.2).get j, s j)
+
+/-- **The pieces of a letter** with the sides `s` of its events: `U_i`, the left events (the outermost first), the
+core, the right events (the innermost first), `Ũ_l` and the defects; or `R_i`, `Ũ_l` and the defects. -/
+def glPieces {ι : Type*} : (x : GLetter ι) → (Fin (glEvents x) → Bool) → List (GPiece ι)
+  | Sum.inl x, s =>
+    [GPiece.head x.1] ++
+      (((sidedEvents x s).filter fun p => !p.2).map fun p => GPiece.event x.2.1.1 p.1.1 p.1.2).reverse ++
+      [GPiece.core x.2.1.1 x.2.1.2.2.1 x.2.1.2.1] ++
+      ((sidedEvents x s).filter fun p => p.2).map (fun p => GPiece.event x.2.1.1 p.1.1 p.1.2) ++
+      [GPiece.tail x.2.2.1] ++ x.2.2.2.map GPiece.defect
+  | Sum.inr x, _ => [GPiece.rem x.1, GPiece.tail x.2.1] ++ x.2.2.map GPiece.defect
+
+end Leg
+
+namespace TermLabels
+open Leg
+
+variable {V ι : Type*} [Fintype V] [DecidableEq V] [Fintype ι] {q Λ : ℕ}
+
+section Pieces
+variable (G : TermLabels V ι Λ) (h : ι → Op V q) (kS : ℕ) (Z : Finset V) (P : Op V q) (ν : ℝ → ℂ) (a : ℝ)
+  (c : Cuts)
+
+/-- **The operator of a piece.** -/
+def pieceOp : GPiece ι → Op V q
+  | GPiece.head i => propPart (G.Dmain h kS Z P ν a c) i
+  | GPiece.tail l => invPart (G.Dmain h kS Z P ν a c) l
+  | GPiece.defect k => defectPart (G.Dmain h kS Z P ν a c) c.N k
+  | GPiece.rem i => remPart (G.Dmain h kS Z P ν a c) c.N i
+  | GPiece.core σ ord m => (G.fconj h kS (-(timeSign σ * a)))^[m] (G.frameCoeff h (suzuki Λ kS) Z P ord)
+  | GPiece.event σ e m => (G.fconj h kS (-(timeSign σ * a)))^[m] (G.eventOp h kS Z P 1 e)
+
+open Classical in
+/-- **The coefficient of a letter with sides**: the coefficient of the leg times the sign of the sides, and zero if a
+range condition of `glOp` fails. -/
+def glCoefS : (x : GLetter ι) → (Fin (glEvents x) → Bool) → ℂ
+  | Sum.inl x, s => if x.1 ≤ c.N ∧ x.2.1 ∉ mainLegs ι c.K₀ c.N₀ c.m₀ c.nw ∧ x.2.2.1 ≤ c.N then
+      -Complex.I * kernelMoment ν a x.2.1.1 x.2.1.2.1 (legDeg x.2.1.2.2) * legCoef' x.2.1.1 a x.2.1.2.2 *
+        ((-1 : ℂ) ^ ((sidedEvents x s).filter fun p => p.2).length)
+      else 0
+  | Sum.inr x, _ => if x.1 ≤ c.N + c.nw ∧ x.2.1 ≤ c.N then 1 else 0
+
+/-- **A letter as a sum over the sides of its events of products of local pieces.** -/
+theorem glOp_eq_sum_sides (x : GLetter ι) :
+    G.glOp h kS Z P ν a c x =
+      ∑ s : Fin (glEvents x) → Bool, glCoefS ν a c x s • ((glPieces x s).map (G.pieceOp h kS Z P ν a c)).prod := by
+  sorry
+
+end Pieces
+
+end TermLabels
+
+/-! ### Supports of the letters -/
+
+section PartSupport
+variable {V : Type*} [Fintype V] [DecidableEq V] {q : ℕ} {S : Finset V} {D : ℕ → Op V q}
+
+theorem supportedOn_propPart (hD : ∀ n, SupportedOn S (D n)) : ∀ i, SupportedOn S (propPart D i)
+  | 0 => by rw [propPart_zero]; exact SupportedOn.one S
+  | s + 1 => by
+    rw [propPart_succ]
+    exact (SupportedOn.sum fun n hn => (supportedOn_propPart hD (s - n)).mul (hD n)).smul _
+
+theorem supportedOn_invPart (hD : ∀ n, SupportedOn S (D n)) : ∀ i, SupportedOn S (invPart D i)
+  | 0 => by rw [invPart_zero]; exact SupportedOn.one S
+  | s + 1 => by
+    rw [invPart_succ]
+    exact ((SupportedOn.sum fun n hn => (hD n).mul (supportedOn_invPart hD (s - n))).smul _).neg
+
+theorem supportedOn_remPart (hD : ∀ n, SupportedOn S (D n)) (N i : ℕ) : SupportedOn S (remPart D N i) := by
+  unfold remPart
+  split_ifs
+  · exact supportedOn_zero S
+  · exact SupportedOn.sum fun j _ => (supportedOn_propPart hD j).mul (hD _)
+
+theorem supportedOn_defectPart (hD : ∀ n, SupportedOn S (D n)) (N i : ℕ) : SupportedOn S (defectPart D N i) := by
+  unfold defectPart
+  split_ifs
+  · exact supportedOn_zero S
+  · refine (SupportedOn.sum fun j _ => ?_).neg
+    split_ifs
+    · exact (supportedOn_propPart hD j).mul (supportedOn_invPart hD _)
+    · exact supportedOn_zero S
+
+end PartSupport
+
+namespace TermLabels
+open Leg
+
+variable {V ι : Type*} [Fintype V] [DecidableEq V] [Fintype ι] {q Λ : ℕ} {G : TermLabels V ι Λ}
+  {h : ι → Op V q} {b : ℝ} {kS : ℕ} {Z : Finset V} {P : Op V q} {ν : ℝ → ℂ} {a : ℝ}
+
+/-- A leg lives on its bound. -/
+theorem Terms.supportedOn_stepLeg (hh : G.Terms h b) (hPZ : SupportedOn Z P) {p : Atom ι} {B : Finset V}
+    (hp : G.legBound kS Z p.2.2 = some B) : SupportedOn B (G.stepLeg h kS Z P ν a p) :=
+  (hh.supportedOn_legOp hPZ hp _).smul _
+
+theorem Terms.stepLeg_eq_zero (hh : G.Terms h b) (hPZ : SupportedOn Z P) {p : Atom ι}
+    (hp : G.legBound kS Z p.2.2 = none) : G.stepLeg h kS Z P ν a p = 0 := by
+  rw [stepLeg, hh.legOp_eq_zero hPZ hp, smul_zero]
+
+/-- **The main coefficients live on the cone of `K₀ + 1` frame steps.** -/
+theorem Terms.supportedOn_Dmain (hh : G.Terms h b) (hPZ : SupportedOn Z P) (c : Cuts) (n : ℕ) :
+    SupportedOn ((G.reach (suzuki Λ kS))^[c.K₀ + 1] Z) (G.Dmain h kS Z P ν a c n) := by
+  refine SupportedOn.sum fun p hp => ?_
+  have hm := mem_mainLegs.mp (mem_filter.mp hp).1
+  have hb := legBound_of_isRight (G := G) (kS := kS) (Z := Z) p.2.2
+    (fun e he => by
+      have := hm.2.2.2.1 e he
+      rcases e with e | e
+      · exact absurd this (by simp [IsMainEv])
+      · rfl)
+    (fun j e he => by
+      have := hm.2.2.2.2 j e he
+      rcases e with e | e
+      · exact absurd this (by simp [IsMainEv])
+      · rfl)
+  have hk : p.2.1 ≤ c.K₀ := hm.1
+  exact (hh.supportedOn_stepLeg hPZ hb).mono (G.iterate_reach_mono _ (by omega) Z)
+
+/-- **The support of a letter**: the main cone and the bound of its leg (a letter whose leg is not linked vanishes). -/
+theorem Terms.supportedOn_glOp (hh : G.Terms h b) (hPZ : SupportedOn Z P) (c : Cuts) (x : GLetter ι) {B : Finset V}
+    (hB : (G.reach (suzuki Λ kS))^[c.K₀ + 1] Z ⊆ B)
+    (hleg : ∀ y : ℕ × Atom ι × ℕ × List ℕ, x = Sum.inl y → ∀ B', G.legBound kS Z y.2.1.2.2 = some B' → B' ⊆ B) :
+    SupportedOn B (G.glOp h kS Z P ν a c x) := by
+  have hD : ∀ n, SupportedOn B (G.Dmain h kS Z P ν a c n) := fun n => (hh.supportedOn_Dmain hPZ c n).mono hB
+  rcases x with y | y
+  · simp only [glOp, StepWords.letterOp]
+    split_ifs
+    · cases hp : G.legBound kS Z y.2.1.2.2 with
+      | none => rw [hh.stepLeg_eq_zero hPZ hp, mul_zero, zero_mul, zero_mul]; exact supportedOn_zero B
+      | some B' =>
+        exact (((supportedOn_propPart hD _).mul ((hh.supportedOn_stepLeg hPZ hp).mono (hleg y rfl B' hp))).mul
+          (supportedOn_invPart hD _)).mul (SupportedOn.list_prod fun A hA => by
+            obtain ⟨k, -, rfl⟩ := List.mem_map.mp hA; exact supportedOn_defectPart hD _ _)
+    · exact supportedOn_zero B
+  · simp only [glOp, StepWords.letterOp]
+    split_ifs
+    · exact ((supportedOn_remPart hD _ _).mul (supportedOn_invPart hD _)).mul (SupportedOn.list_prod fun A hA => by
+        obtain ⟨k, -, rfl⟩ := List.mem_map.mp hA; exact supportedOn_defectPart hD _ _)
+    · exact supportedOn_zero B
+
+end TermLabels
+
+/-! ### Conjugation by the factors of a cone -/
+
+section Dress
+variable {V ι : Type*} [Fintype V] [DecidableEq V] {q : ℕ}
+
+/-- Removing positions outside the cone does not change the cone. -/
+theorem reached_filter (S : ι → Finset V) (D : ι → Prop) [DecidablePred D] (p : ι → Prop) [DecidablePred p] :
+    ∀ (l : List ι) (Z : Finset V), (∀ x ∈ reached S D l Z, p x) → reached S D (l.filter p) Z = reached S D l Z
+  | [], _, _ => rfl
+  | i :: l, Z, h => by
+    by_cases hc : D i ∨ ¬ Disjoint (S i) Z
+    · rw [reached_cons_of_pos hc] at h ⊢
+      have hp : p i := h i List.mem_cons_self
+      rw [List.filter_cons_of_pos (by simpa using hp), reached_cons_of_pos hc,
+        reached_filter S D p l (Z ∪ S i) fun x hx => h x (List.mem_cons_of_mem i hx)]
+    · rw [reached_cons_of_neg hc] at h ⊢
+      by_cases hp : p i
+      · rw [List.filter_cons_of_pos (by simpa using hp), reached_cons_of_neg hc, reached_filter S D p l Z h]
+      · rw [List.filter_cons_of_neg (by simpa using hp), reached_filter S D p l Z h]
+
+theorem prod_reverse_mul_prod {f g : ι → Op V q} :
+    ∀ {l : List ι}, (∀ x ∈ l, g x * f x = 1) → (l.reverse.map g).prod * (l.map f).prod = 1
+  | [], _ => by simp
+  | i :: l, h => by
+    have ih := prod_reverse_mul_prod (f := f) (g := g) (l := l) fun x hx => h x (List.mem_cons_of_mem i hx)
+    simp only [List.reverse_cons, List.map_append, List.prod_append, List.map_cons, List.map_nil, List.prod_cons,
+      List.prod_nil, mul_one]
+    calc (l.reverse.map g).prod * g i * (f i * (l.map f).prod)
+        = (l.reverse.map g).prod * (g i * f i) * (l.map f).prod := by noncomm_ring
+      _ = 1 := by rw [h i List.mem_cons_self, mul_one, ih]
+
+theorem prod_mul_prod_reverse {f g : ι → Op V q} :
+    ∀ {l : List ι}, (∀ x ∈ l, f x * g x = 1) → (l.map f).prod * (l.reverse.map g).prod = 1
+  | [], _ => by simp
+  | i :: l, h => by
+    have ih := prod_mul_prod_reverse (f := f) (g := g) (l := l) fun x hx => h x (List.mem_cons_of_mem i hx)
+    simp only [List.reverse_cons, List.map_append, List.prod_append, List.map_cons, List.map_nil, List.prod_cons,
+      List.prod_nil, mul_one]
+    calc f i * (l.map f).prod * ((l.reverse.map g).prod * g i)
+        = f i * ((l.map f).prod * (l.reverse.map g).prod) * g i := by noncomm_ring
+      _ = 1 := by rw [ih, mul_one, h i List.mem_cons_self]
+
+/-- **Conjugation by an ordered product of invertible local factors** only needs the factors of the cone of the
+conjugated operator. -/
+theorem conj_eq_conj_reached {S : ι → Finset V} {f g : ι → Op V q} {l : List ι}
+    (hf : ∀ x ∈ l, SupportedOn (S x) (f x)) (hfg : ∀ x ∈ l, f x * g x = 1) (hgf : ∀ x ∈ l, g x * f x = 1)
+    {W : Finset V} {X : Op V q} (hX : SupportedOn W X) :
+    (l.reverse.map g).prod * X * (l.map f).prod =
+      ((reached S (fun _ => False) l W).reverse.map g).prod * X *
+        ((reached S (fun _ => False) l W).map f).prod := by
+  set D : ι → Prop := fun _ => False
+  set A := ((unreached S D l W).map f).prod
+  set Bm := ((reached S D l W).map f).prod
+  set Ai := ((unreached S D l W).reverse.map g).prod
+  set Bi := ((reached S D l W).reverse.map g).prod
+  have hu : ∀ x ∈ unreached S D l W, x ∈ l := fun x hx => (unreached_sublist S D l W).subset hx
+  have hr : ∀ x ∈ reached S D l W, x ∈ l := fun x hx => (reached_sublist S D l W).subset hx
+  have hAiA : Ai * A = 1 := prod_reverse_mul_prod fun x hx => hgf x (hu x hx)
+  have hBiB : Bi * Bm = 1 := prod_reverse_mul_prod fun x hx => hgf x (hr x hx)
+  have hBBi : Bm * Bi = 1 := prod_mul_prod_reverse fun x hx => hfg x (hr x hx)
+  have hprod : (l.map f).prod = A * Bm := OperatorBlocks.prod_eq_unreached_mul_reached D hf W
+  have hinv : (l.reverse.map g).prod = Bi * Ai := by
+    have h1 : (l.reverse.map g).prod * (l.map f).prod = 1 := prod_reverse_mul_prod hgf
+    have h2 : (A * Bm) * (Bi * Ai) = 1 := by
+      have hAAi : A * Ai = 1 := prod_mul_prod_reverse fun x hx => hfg x (hu x hx)
+      rw [mul_assoc, ← mul_assoc Bm, hBBi, one_mul, hAAi]
+    calc (l.reverse.map g).prod = (l.reverse.map g).prod * ((A * Bm) * (Bi * Ai)) := by rw [h2, mul_one]
+      _ = ((l.reverse.map g).prod * (l.map f).prod) * (Bi * Ai) := by rw [hprod]; noncomm_ring
+      _ = Bi * Ai := by rw [h1, one_mul]
+  have hXA : X * A = A * X := by
+    have h := OperatorBlocks.mul_prod_eq D hf hX
+    rw [hprod] at h
+    have h' : X * A * Bm = A * X * Bm := by rw [mul_assoc, h, mul_assoc]
+    calc X * A = X * A * Bm * Bi := by rw [mul_assoc (X * A), hBBi, mul_one]
+      _ = A * X * Bm * Bi := by rw [h']
+      _ = A * X := by rw [mul_assoc (A * X), hBBi, mul_one]
+  rw [hinv, hprod]
+  calc Bi * Ai * X * (A * Bm) = Bi * Ai * (X * A) * Bm := by noncomm_ring
+    _ = Bi * (Ai * A) * X * Bm := by rw [hXA]; noncomm_ring
+    _ = Bi * X * Bm := by rw [hAiA, mul_one]
+
+/-- **Conjugation by the factors of a filtered list**: if the filter keeps the whole cone, nothing changes. -/
+theorem conj_eq_conj_filter {S : ι → Finset V} {f g : ι → Op V q} {l : List ι}
+    (hf : ∀ x ∈ l, SupportedOn (S x) (f x)) (hfg : ∀ x ∈ l, f x * g x = 1) (hgf : ∀ x ∈ l, g x * f x = 1)
+    {W : Finset V} {X : Op V q} (hX : SupportedOn W X) (p : ι → Prop) [DecidablePred p]
+    (hp : ∀ x ∈ reached S (fun _ => False) l W, p x) :
+    (l.reverse.map g).prod * X * (l.map f).prod =
+      ((l.filter p).reverse.map g).prod * X * ((l.filter p).map f).prod := by
+  have hsub : ∀ x ∈ l.filter p, x ∈ l := fun x hx => (List.mem_filter.mp hx).1
+  rw [conj_eq_conj_reached hf hfg hgf hX,
+    conj_eq_conj_reached (fun x hx => hf x (hsub x hx)) (fun x hx => hfg x (hsub x hx))
+      (fun x hx => hgf x (hsub x hx)) hX, reached_filter S _ p l W hp]
+
+/-- A term and the list after it form a sublist. -/
+theorem cons_after_sublist {ι : Type*} [DecidableEq ι] {Z : ι} : ∀ {l : List ι}, Z ∈ l →
+    (Z :: Restoration.after l Z).Sublist l
+  | [], h => absurd h (by simp)
+  | Y :: l, h => by
+    by_cases hY : Y = Z
+    · subst hY; rw [Restoration.after_cons_self]
+    · rw [Restoration.after_cons_of_ne l hY]
+      exact (cons_after_sublist ((List.mem_cons.mp h).resolve_left (Ne.symm hY))).cons Y
+
+end Dress
+
 /-! ### The change of a correction -/
 
 namespace Scales
@@ -283,6 +569,255 @@ theorem legOp_old_eq_new {j : ℕ} {Z : Finset (Site L)} (hZ : Z ∈ G.late j) (
     have hB := (TermLabels.legBound_subset_thicken kS Z hω).trans (thicken_mono Subset.rfl hrad)
     exact (G.terms_oldFamily H j Z).legOp_congr (G.terms_newFamily H j Z) (H.support Z) hω
       (fun Y hY => G.oldFamily_eq_newFamily H hZ (hY.trans hB)) u
+
+/-! ### The configurations of a correction (GW1)
+
+The correction is `N⁻¹ V_old⁻¹ V_new N`. All steps are cut into `B` bins (`prop_one_eq_bins`), and every bin is
+`Y U` with the dense truncated main propagator `U = U(1 / B)` and the propagator `Y` of the letters
+(`Terms.hasSum_bin`). The bin steps `t` of `V_new N` are, in the order of time, the bins of `Z` and then the bins of the
+steps after `Z` that the correction meets (`binSteps`).
+
+**Near and far letters.** A letter is NEAR if the ball of radius `letterRad` about its slope (a bound of its support
+computed from the counts of the letter) lies in the zone of the level-`i` block of its step, i.e. `letterRad + r₀ ≤
+side_i / 8`, and FAR otherwise. With the propagator `1 + N_t` of the near letters (the words of near letters,
+`nearProp`) and the far part `Far_t` (the words with a far letter), `Y_t = 1 + N_t + Far_t`, so
+`Y_t U_t = (1 + F'_t) U'_t` with `U'_t = (1 + N_t) U_t` (supported in the zone of the block of `t`) and
+`F'_t = Far_t (1 + N_t)⁻¹`. With `D'_{≥t} = U'_t U'_{t+1} ⋯` the interaction picture gives
+`∏_t (Y_t U_t) = D'_{≥0} ∏_t (1 + F̂'_t)`, `F̂'_t = D'_{≥t}⁻¹ F'_t D'_{≥t}`. The near parts and the dense factors are the
+same for the old and the new step of `Z` (they lie where the two families agree), so `D'_{≥0}` cancels:
+`corr - 1 = (∏_{t, reversed} (1 + F̂'_t^old)⁻¹) ∑_{t* bin of Z} (∏_{t < t*} (1 + F̂'_t^new)) (F̂'^new_{t*} - F̂'^old_{t*})
+(∏_{t > t*} (1 + F̂'_t^old))`, with `(1 + F̂')⁻¹ = ∑_m (-F̂')^m`. Inside the marked bin the far word telescopes once
+more over its letters. A configuration chooses the marked bin and, for every bin step, the factors `F'` of its inverse
+slot (a list: the power `m`) and of its forward slot (none or one); every factor is a pair (a word with a far letter, a
+word of near letters of the inverse series `(1 + N_t)⁻¹`). Every slot is conjugated by `D'_{≥t}`: only FAR letters are
+conjugated, and their rarity pays for the dense blocks of the conjugation (LEG.md §8). -/
+
+/-- The parameters of the expansion of a correction: the order `kS` of the product formula, the step `a` of the frame,
+the cut-offs `c` of the main part, the number `B` of bins, the level `i` of the blocks. -/
+structure GateParams where
+  kS : ℕ
+  a : ℝ
+  c : Cuts
+  B : ℕ
+  i : ℕ
+
+/-- The steps after `Z` whose regions lie in the support of the correction. They contain all steps that the
+correction meets (`hit`), so the correction may be computed with them. -/
+def gateSteps (j : ℕ) (Z : Finset (Site L)) : List (Finset (Site L)) :=
+  (Restoration.after (G.late j) Z).filter fun Y => decide (G.region j Y ⊆ (G.corr H hν j Z).supp)
+
+/-- **The bin steps** of a correction in the order of time: the bins of `Z`, then the bins of the steps after `Z`.
+The first `B` entries are the bins of `Z`. -/
+def binSteps (B j : ℕ) (Z : Finset (Site L)) : List (Finset (Site L) × ℕ) :=
+  (Z :: G.gateSteps H hν j Z).flatMap fun Y => (List.range B).map fun β => (Y, β)
+
+/-- The family of terms of a bin step `t = (Y, β)`: the family of the step of `Y` with the term `(β / B) P` added at
+the label `Y`. For the bins of `Z` the flag `new` selects the new family, otherwise the old family (the common terms). -/
+def binFam (B j : ℕ) (Z : Finset (Site L)) (new : Bool) (t : Finset (Site L) × ℕ) :
+    Finset (Site L) → Op (Site L) q :=
+  TermLabels.binFamily (if t.1 = Z then (if new then G.newFamily H j Z else G.oldFamily H j Z)
+    else G.stepFamily H j t.1) t.1 ((t.2 : ℝ) / B) (H.term t.1)
+
+variable (prm : GateParams)
+
+/-- The number of stages of the product formula. -/
+def nStages : ℕ := (suzuki (numColors r₀) prm.kS).length
+
+/-- **The radius of a letter**, computed from its counts: the cone of the main part, and for a leg the bound of
+`legBound_subset_thicken` (`k` full steps, `n` residual events). -/
+def letterRad : Leg.GLetter (Finset (Site L)) → ℕ
+  | Sum.inl x => max ((prm.c.K₀ + 1) * (nStages (r₀ := r₀) prm * r₀))
+      ((x.2.1.2.1 + 1) * (nStages (r₀ := r₀) prm * r₀) + (2 * nStages (r₀ := r₀) prm + 1) * r₀ * Leg.legRes x.2.1.2.2)
+  | Sum.inr _ => (prm.c.K₀ + 1) * (nStages (r₀ := r₀) prm * r₀)
+
+/-- A letter is **far** if its ball may leave the zone of the level-`i` block of its step. -/
+def IsFar (x : Leg.GLetter (Finset (Site L))) : Prop := G.side prm.i / 8 < letterRad (r₀ := r₀) prm x + r₀
+
+instance (x : Leg.GLetter (Finset (Site L))) : Decidable (G.IsFar prm x) := by unfold IsFar; infer_instance
+
+/-- The coefficients of the main generator of a bin step. -/
+def binMain (j : ℕ) (Z : Finset (Site L)) (new : Bool) (t : Finset (Site L) × ℕ) : ℕ → Op (Site L) q :=
+  (torusLabels L r₀).Dmain (G.binFam H prm.B j Z new t) prm.kS t.1 (H.term t.1) ν prm.a prm.c
+
+/-- The letter operators of a bin step. -/
+def binLetter (j : ℕ) (Z : Finset (Site L)) (new : Bool) (t : Finset (Site L) × ℕ) :
+    Leg.GLetter (Finset (Site L)) → Op (Site L) q :=
+  (torusLabels L r₀).glOp (G.binFam H prm.B j Z new t) prm.kS t.1 (H.term t.1) ν prm.a prm.c
+
+/-- The coefficient of a word with a far letter (zero if all its letters are near). -/
+def farCoef (w : List (Leg.GLetter (Finset (Site L)))) : ℝ :=
+  if ∃ x ∈ w, G.IsFar prm x then IntervalDyson.coef Leg.glDeg (1 / prm.B) w else 0
+
+/-- The coefficient of a word of the inverse series of the near letters (zero if a letter is far). -/
+def nearInvCoef (w : List (Leg.GLetter (Finset (Site L)))) : ℝ :=
+  if ∀ x ∈ w, ¬ G.IsFar prm x then (-1) ^ w.length * IntervalDyson.coef Leg.glDeg (1 / prm.B) w else 0
+
+/-- The propagator `1 + N_t` of the near letters of a bin step. -/
+def nearProp (j : ℕ) (Z : Finset (Site L)) (t : Finset (Site L) × ℕ) : Op (Site L) q :=
+  ∑' w : List (Leg.GLetter (Finset (Site L))),
+    (if ∀ x ∈ w, ¬ G.IsFar prm x then IntervalDyson.coef Leg.glDeg (1 / prm.B) w else 0) •
+      (w.map (G.binLetter H (ν := ν) prm j Z false t)).prod
+
+/-- Its inverse `(1 + N_t)⁻¹`. -/
+def nearPropInv (j : ℕ) (Z : Finset (Site L)) (t : Finset (Site L) × ℕ) : Op (Site L) q :=
+  ∑' w : List (Leg.GLetter (Finset (Site L))),
+    G.nearInvCoef prm w • (w.map (G.binLetter H (ν := ν) prm j Z false t)).reverse.prod
+
+/-- The dense factor `U'_t = (1 + N_t) U(1 / B)` of a bin step (old family for the bins of `Z`; it is the same for
+the new one). -/
+def binU (j : ℕ) (Z : Finset (Site L)) (t : Finset (Site L) × ℕ) : Op (Site L) q :=
+  G.nearProp H (ν := ν) prm j Z t * truncProp (G.binMain H (ν := ν) prm j Z false t) prm.c.N (1 / prm.B)
+
+/-- The inverse `U'_t⁻¹ = Ũ(1 / B) (∑_m Q(1 / B) ^ m) (1 + N_t)⁻¹` of the dense factor of a bin step. -/
+def binUinv (j : ℕ) (Z : Finset (Site L)) (t : Finset (Site L) × ℕ) : Op (Site L) q :=
+  truncInv (G.binMain H (ν := ν) prm j Z false t) prm.c.N (1 / prm.B) *
+    (∑' m : ℕ, defectSum (G.binMain H (ν := ν) prm j Z false t) prm.c.N (1 / prm.B) ^ m) *
+      G.nearPropInv H (ν := ν) prm j Z t
+
+/-- **The conjugation by the dense factors from the bin step number `k` on**: `D'_{≥k}⁻¹ X D'_{≥k}`. -/
+def conjAt (j : ℕ) (Z : Finset (Site L)) (k : ℕ) (X : Op (Site L) q) : Op (Site L) q :=
+  (((G.binSteps H hν prm.B j Z).drop k).reverse.map (G.binUinv H (ν := ν) prm j Z)).prod * X *
+    (((G.binSteps H hν prm.B j Z).drop k).map (G.binU H (ν := ν) prm j Z)).prod
+
+end Scales
+
+/-- A factor `F'` of a slot: a word with a far letter and a word of the inverse series of the near letters. -/
+abbrev FWord (ι : Type*) := List (Leg.GLetter ι) × List (Leg.GLetter ι)
+
+/-- **A configuration of a correction** with `n` bin steps, the first `B` of them the bins of `Z`. `mark` is the marked
+bin step (a bin of `Z`: the coefficient vanishes otherwise), `pos` the marked letter in the far word of the marked slot,
+`new` the sign of the marked letter (new `+`, old `-`), `inv k` the factors of `(-F̂'_k)^m` of the inverse slot, `fwd k`
+the factor of the forward slot (`none` for `1`; at `mark` the marked factor, which must be present). -/
+structure GateConfig (ι : Type*) (n : ℕ) where
+  mark : Fin n
+  pos : ℕ
+  new : Bool
+  inv : Fin n → List (FWord ι)
+  fwd : Fin n → Option (FWord ι)
+
+namespace Scales
+
+variable {L r₀ : ℕ} (G : Scales L r₀) [NeZero L] {q : ℕ} {b : ℝ} (H : Interaction L q r₀ b) {ν : ℝ → ℂ}
+  (hν : RapidKernel ν) (prm : GateParams)
+
+/-- The coefficient of a factor `F'`. -/
+def pairCoef (p : FWord (Finset (Site L))) : ℝ := G.farCoef prm p.1 * G.nearInvCoef prm p.2
+
+/-- **The coefficient of a configuration**: the sign `(-1) ^ m` and the coefficients of the factors of every inverse
+slot, the coefficients of the forward factors, the sign of the marked letter, and zero unless the marked bin is a bin of
+`Z` and its marked letter exists. -/
+def gateCoef {n : ℕ} (x : GateConfig (Finset (Site L)) n) : ℂ :=
+  ((match x.fwd x.mark with
+    | some p => if (x.mark : ℕ) < prm.B ∧ x.pos < p.1.length then (if x.new then 1 else -1) else 0
+    | none => 0) : ℂ) *
+    (∏ k, (((-1 : ℝ) ^ (x.inv k).length * ((x.inv k).map (G.pairCoef prm)).prod : ℝ) : ℂ)) *
+    ∏ k, ((match x.fwd k with | some p => G.pairCoef prm p | none => 1 : ℝ) : ℂ)
+
+/-- The operator of a factor `F'` of the bin step `t`, before the conjugation. -/
+def pairOp (j : ℕ) (Z : Finset (Site L)) (new : Bool) (t : Finset (Site L) × ℕ) (p : FWord (Finset (Site L))) :
+    Op (Site L) q :=
+  (p.1.map (G.binLetter H (ν := ν) prm j Z new t)).prod *
+    (p.2.map (G.binLetter H (ν := ν) prm j Z false t)).reverse.prod
+
+/-- The bin step number `k`. -/
+def stepAt (j : ℕ) (Z : Finset (Site L)) (k : ℕ) : Finset (Site L) × ℕ := (G.binSteps H hν prm.B j Z).getD k (Z, 0)
+
+/-- The inverse slot `k` of a configuration as an operator, before the conjugation: the product of its factors. -/
+def invOp (j : ℕ) (Z : Finset (Site L)) {n : ℕ} (x : GateConfig (Finset (Site L)) n) (k : Fin n) : Op (Site L) q :=
+  ((x.inv k).map (G.pairOp H (ν := ν) prm j Z false (G.stepAt H hν prm j Z k))).prod
+
+/-- The forward slot `k` of a configuration as an operator, before the conjugation: new letters before the marked
+bin, old letters after it, and in the marked bin old letters before the marked one, the marked letter (new or old) and
+new letters after it. -/
+def fwdOp (j : ℕ) (Z : Finset (Site L)) {n : ℕ} (x : GateConfig (Finset (Site L)) n) (k : Fin n) : Op (Site L) q :=
+  let t := G.stepAt H hν prm j Z k
+  match x.fwd k with
+  | none => 1
+  | some p =>
+    if k < x.mark then G.pairOp H (ν := ν) prm j Z true t p
+    else if x.mark < k then G.pairOp H (ν := ν) prm j Z false t p
+    else ((p.1.take x.pos).map (G.binLetter H (ν := ν) prm j Z false t)).prod *
+      (((p.1.drop x.pos).take 1).map (G.binLetter H (ν := ν) prm j Z x.new t)).prod *
+      ((p.1.drop (x.pos + 1)).map (G.binLetter H (ν := ν) prm j Z true t)).prod *
+      (p.2.map (G.binLetter H (ν := ν) prm j Z false t)).reverse.prod
+
+/-- **The operator of a configuration**: the conjugated inverse slots in the reversed order of time, then the
+conjugated forward slots in the order of time. -/
+def gateWord (j : ℕ) (Z : Finset (Site L)) {n : ℕ} (x : GateConfig (Finset (Site L)) n) : Op (Site L) q :=
+  ((List.finRange n).reverse.map fun k : Fin n => G.conjAt H hν prm j Z k (G.invOp H hν prm j Z x k)).prod *
+    ((List.finRange n).map fun k : Fin n => G.conjAt H hν prm j Z k (G.fwdOp H hν prm j Z x k)).prod
+
+/-- **The correction as a sum over configurations (GW1).** Hypotheses: `B > 0` bins small enough for the expansions
+of all bin steps (`Terms.hasSum_bin`); the far parts small (`‖F'_t‖ ≤ 1 / 2`, so that `(1 + F')⁻¹ = ∑ (-F')^m`); the main
+legs and the zones of the blocks of `Z` inside the region where the old and the new family agree. OPB may adjust the
+hypotheses. -/
+theorem corr_sub_one_hasSum {j : ℕ} {Z : Finset (Site L)} (hZ : Z ∈ G.late j) (hB : 0 < prm.B)
+    (hτ : ∀ t ∈ G.binSteps H hν prm.B j Z, ∀ new : Bool,
+      ∑ i ∈ range (2 * prm.c.N + 1), |(1 / prm.B : ℝ)| ^ i *
+        ‖defectPart (G.binMain H (ν := ν) prm j Z new t) prm.c.N i‖ ≤ 1 / 2)
+    (ha : 0 < prm.a)
+    (hfar : ∀ t ∈ G.binSteps H hν prm.B j Z, ∀ new : Bool,
+      ∑' w : List (Leg.GLetter (Finset (Site L))), |G.farCoef prm w| *
+        ‖(w.map (G.binLetter H (ν := ν) prm j Z new t)).prod‖ ≤ 1 / 8)
+    (hnear : ∀ t ∈ G.binSteps H hν prm.B j Z, ∀ new : Bool,
+      ∑' w : List (Leg.GLetter (Finset (Site L))), |G.nearInvCoef prm w| *
+        ‖(w.map (G.binLetter H (ν := ν) prm j Z new t)).reverse.prod‖ ≤ 2)
+    (hmain : (prm.c.K₀ + 1) * (nStages (r₀ := r₀) prm * r₀) ≤ G.len j / (200 * (r₀ + 1)) * r₀)
+    (hzone : 4 * G.side prm.i ≤ G.len j / (200 * (r₀ + 1)) * r₀) :
+    HasSum (fun x : GateConfig (Finset (Site L)) (G.binSteps H hν prm.B j Z).length =>
+        G.gateCoef prm x • G.gateWord H hν prm j Z x)
+      ((G.corr H hν j Z).op - 1) := by
+  sorry
+
+/-! ### The dressing of a slot (layer 2b)
+
+The conjugation `D'_{≥k}⁻¹ X D'_{≥k}` of a slot operator `X` that lives on the ball of radius `R` about the anchor of the
+slope of its bin step only needs the dense factors of the bin steps from `k` on whose block zone meets the ball of radius
+`R + 768 side_i` (the cone of `X` through the late steps stays in that ball, `reached_subset_of_sorted`; the other
+factors commute with everything they meet and cancel). This set is STATIC: it depends on `k` and `R` only. -/
+
+/-- The anchor of the slope of the bin step number `k`. -/
+def slotAnchor (j : ℕ) (Z : Finset (Site L)) (k : ℕ) : Site L := anchor (G.stepAt H hν prm j Z k).1
+
+/-- **The dense factors of the dressing of a slot**: the bin steps from `k` on whose level-`i` block zone meets the ball
+of radius `R + 768 side_i` about the anchor of the slot. -/
+def dressSteps (j : ℕ) (Z : Finset (Site L)) (k R : ℕ) : List (Finset (Site L) × ℕ) :=
+  ((G.binSteps H hν prm.B j Z).drop k).filter fun t =>
+    decide (¬ Disjoint (G.zone prm.i (G.block prm.i t.1).2)
+      (thicken {G.slotAnchor H hν prm j Z k} (R + 768 * G.side prm.i)))
+
+/-- **The dressing of a slot (exact).** Hypotheses: the dense factors of the bin steps lie in the zones of their blocks
+and are inverse to each other. -/
+theorem conjAt_eq_dress {j : ℕ} {Z : Finset (Site L)} (hZ : Z ∈ G.late j) (hi : prm.i ≤ G.p) (hij : prm.i ≤ j + 1)
+    (hU : ∀ t ∈ G.binSteps H hν prm.B j Z,
+      SupportedOn (G.zone prm.i (G.block prm.i t.1).2) (G.binU H (ν := ν) prm j Z t) ∧
+      SupportedOn (G.zone prm.i (G.block prm.i t.1).2) (G.binUinv H (ν := ν) prm j Z t) ∧
+      G.binU H (ν := ν) prm j Z t * G.binUinv H (ν := ν) prm j Z t = 1 ∧
+      G.binUinv H (ν := ν) prm j Z t * G.binU H (ν := ν) prm j Z t = 1)
+    (k R : ℕ) {X : Op (Site L) q} (hX : SupportedOn (thicken {G.slotAnchor H hν prm j Z k} R) X) :
+    G.conjAt H hν prm j Z k X =
+      ((G.dressSteps H hν prm j Z k R).reverse.map (G.binUinv H (ν := ν) prm j Z)).prod * X *
+        ((G.dressSteps H hν prm j Z k R).map (G.binU H (ν := ν) prm j Z)).prod := by
+  have hl : ∀ t ∈ (G.binSteps H hν prm.B j Z).drop k, t ∈ G.binSteps H hν prm.B j Z :=
+    fun t ht => (List.drop_sublist _ _).subset ht
+  have hsub : (Z :: G.gateSteps H hν j Z).Sublist (G.late j) :=
+    (List.Sublist.cons₂ Z List.filter_sublist).trans (cons_after_sublist hZ)
+  have hsort := OperatorBlocks.sorted_of_sublist G (List.drop_sublist k _)
+    (OperatorBlocks.sorted_flatMap_late G hij hsub (π := Prod.fst)
+      (fun Y => (List.range prm.B).map fun β => (Y, β)) (fun Y _ x hx => by
+        obtain ⟨β, -, rfl⟩ := List.mem_map.mp hx; rfl))
+  have key := conj_eq_conj_filter (S := fun t : Finset (Site L) × ℕ => G.zone prm.i (G.block prm.i t.1).2)
+    (l := (G.binSteps H hν prm.B j Z).drop k)
+    (fun t ht => (hU t (hl t ht)).1) (fun t ht => (hU t (hl t ht)).2.2.1) (fun t ht => (hU t (hl t ht)).2.2.2) hX
+    (fun t => ¬ Disjoint (G.zone prm.i (G.block prm.i t.1).2)
+      (thicken {G.slotAnchor H hν prm j Z k} (R + 768 * G.side prm.i))) (fun t ht => by
+      have h1 := OperatorBlocks.reached_subset_of_sorted G hi hsort.1 hsort.2 _ t ht
+      have h2 : G.zone prm.i (G.block prm.i t.1).2 ⊆
+          thicken {G.slotAnchor H hν prm j Z k} (R + 768 * G.side prm.i) :=
+        h1.trans (thicken_thicken_subset _ _ _)
+      have h3 : anchor t.1 ∈ G.zone prm.i (G.block prm.i t.1).2 := G.mem_zone_self prm.i (anchor t.1)
+      exact Finset.not_disjoint_iff.mpr ⟨anchor t.1, h3, h2 h3⟩)
+  exact key
 
 end Scales
 

@@ -754,7 +754,97 @@ theorem reuseTree_element {T : ℕ → Op Y q} {s C : ι → Op Y q} {Wo : Finse
     (hsC : ∀ i ∈ l, letterProj Wo 0 * s i * letterProj Wo 0 = C i * letterProj Wo 0) :
     letterProj (flagSet Wo fl k) 0 * reuseTree T s k l * letterProj (flagSet Wo fl k) 0 =
       (l.map C).prod * letterProj (flagSet Wo fl k) 0 := by
-  sorry
+  induction k generalizing l with
+  | zero =>
+    have hW : flagSet Wo fl 0 = Wo := by simp [flagSet]
+    rw [hW]
+    rcases l with _ | ⟨i, _ | ⟨j, l⟩⟩
+    · simp only [reuseTree, List.map_nil, List.prod_nil, Matrix.mul_one, Matrix.one_mul]
+      exact (letterProj_isProj _ _).sq
+    · simpa [reuseTree] using hsC i (by simp)
+    · simp at hl
+  | succ k ih =>
+    have hsub : (range k).image fl ⊆ (range (k + 1)).image fl :=
+      image_subset_image (range_subset_range.mpr (by omega))
+    have hFk : flagSet Wo fl k ⊆ flagSet Wo fl (k + 1) := flagSet_mono _ _ (by omega)
+    have hfk : fl k ∉ flagSet Wo fl k := hfl k (by omega)
+    have hfl' : ∀ j < k, fl j ∉ flagSet Wo fl j := fun j hj => hfl j (by omega)
+    have hT' : ∀ j < k, SupportedOn (insert (fl j) (flagSet Wo fl j)) (T j) ∧
+        letterProj {fl j} 0 * T j * letterProj {fl j} 0 =
+          letterProj (flagSet Wo fl j) 0 * letterProj {fl j} 0 := fun j hj => hT j (by omega)
+    have hs' : ∀ i ∈ l, SupportedOn ((range k).image fl)ᶜ (s i) := fun i hi =>
+      (hs i hi).mono (compl_subset_compl.mpr hsub)
+    have hC' : ∀ i ∈ l, SupportedOn (flagSet Wo fl k)ᶜ (C i) := fun i hi =>
+      (hC i hi).mono (compl_subset_compl.mpr hFk)
+    have hl1 : (l.take (2 ^ k)).length ≤ 2 ^ k := by simp
+    have hl2 : (l.drop (2 ^ k)).length ≤ 2 ^ k := by
+      rw [List.length_drop]; rw [pow_succ] at hl; omega
+    have ih₁ := ih hfl' hT' hl1 (fun i hi => hs' i (List.mem_of_mem_take hi))
+      (fun i hi => hC' i (List.mem_of_mem_take hi)) fun i hi => hsC i (List.mem_of_mem_take hi)
+    have ih₂ := ih hfl' hT' hl2 (fun i hi => hs' i (List.mem_of_mem_drop hi))
+      (fun i hi => hC' i (List.mem_of_mem_drop hi)) fun i hi => hsC i (List.mem_of_mem_drop hi)
+    -- supports off the new flag
+    have hoff : ∀ l' : List ι, (∀ i ∈ l', i ∈ l) →
+        SupportedOn ({fl k} : Finset Y)ᶜ (reuseTree T s k l') := fun l' hl' =>
+      reuseTree_supportedOn k (fun i hi => (hs i (hl' i hi)).mono (compl_subset_compl.mpr (by
+        rw [singleton_subset_iff]; exact mem_image_of_mem fl (mem_range.mpr (by omega)))))
+        fun j hj => (hT j (by omega)).1.mono (by
+          intro y hy
+          rw [mem_compl, mem_singleton]
+          rintro rfl
+          rcases mem_insert.mp hy with h | h
+          · exact hfl k (by omega) (by
+              rw [flagSet, mem_union, mem_image]
+              exact Or.inr ⟨j, mem_range.mpr hj, h.symm⟩)
+          · exact hfk (flagSet_mono _ _ hj.le h))
+    have hCoff : ∀ l' : List ι, (∀ i ∈ l', i ∈ l) →
+        SupportedOn (flagSet Wo fl (k + 1))ᶜ (l'.map C).prod := fun l' hl' =>
+      SupportedOn.list_prod fun A hA => by
+        obtain ⟨i, hi, rfl⟩ := List.mem_map.mp hA
+        exact hC i (hl' i hi)
+    rw [flagSet_succ, ExecGeometry.letterProj_union]
+    have e : (l.map C).prod = ((l.take (2 ^ k)).map C).prod * ((l.drop (2 ^ k)).map C).prod := by
+      rw [← List.prod_append, ← List.map_append, List.take_append_drop]
+    rw [e]
+    change letterProj (flagSet Wo fl k) 0 * letterProj {fl k} 0 *
+        (reuseTree T s k (l.take (2 ^ k)) * T k * reuseTree T s k (l.drop (2 ^ k))) *
+        (letterProj (flagSet Wo fl k) 0 * letterProj {fl k} 0) = _
+    have hP := FreeCircuits.supportedOn_letterProj (q := q) (flagSet Wo fl k) 0
+    have hQ := FreeCircuits.supportedOn_letterProj (q := q) ({fl k} : Finset Y) 0
+    have hPQ : letterProj (flagSet Wo fl k) (0 : Word Y q) * letterProj {fl k} 0 =
+        letterProj {fl k} 0 * letterProj (flagSet Wo fl k) 0 := by
+      rw [← ExecGeometry.letterProj_union, ← ExecGeometry.letterProj_union, union_comm]
+    have hPP := (letterProj_isProj (q := q) (flagSet Wo fl k) 0).sq
+    have hQA := hQ.mul_comm (hoff (l.take (2 ^ k)) fun i hi => List.mem_of_mem_take hi) disjoint_compl_right
+    have hQB := hQ.mul_comm (hoff (l.drop (2 ^ k)) fun i hi => List.mem_of_mem_drop hi) disjoint_compl_right
+    have hdP : Disjoint (flagSet Wo fl k) (flagSet Wo fl (k + 1))ᶜ :=
+      disjoint_compl_right_iff.mpr hFk
+    have hdQ : Disjoint ({fl k} : Finset Y) (flagSet Wo fl (k + 1))ᶜ :=
+      disjoint_compl_right_iff.mpr (by rw [flagSet_succ]; exact subset_union_right)
+    have hPA := hP.mul_comm (hCoff (l.take (2 ^ k)) fun i hi => List.mem_of_mem_take hi) hdP
+    have hPB := hP.mul_comm (hCoff (l.drop (2 ^ k)) fun i hi => List.mem_of_mem_drop hi) hdP
+    have hQCB := hQ.mul_comm (hCoff (l.drop (2 ^ k)) fun i hi => List.mem_of_mem_drop hi) hdQ
+    have hTk := (hT k (by omega)).2
+    generalize letterProj (flagSet Wo fl k) (0 : Word Y q) = P at *
+    generalize letterProj ({fl k} : Finset Y) (0 : Word Y q) = Q at *
+    generalize reuseTree T s k (l.take (2 ^ k)) = A at *
+    generalize reuseTree T s k (l.drop (2 ^ k)) = B at *
+    generalize ((l.take (2 ^ k)).map C).prod = CA at *
+    generalize ((l.drop (2 ^ k)).map C).prod = CB at *
+    have hQA' : ∀ X, Q * (A * X) = A * (Q * X) := fun X => by rw [← Matrix.mul_assoc, hQA, Matrix.mul_assoc]
+    have hQB' : ∀ X, Q * (B * X) = B * (Q * X) := fun X => by rw [← Matrix.mul_assoc, hQB, Matrix.mul_assoc]
+    have hQTQ' : ∀ X, Q * (T k * (Q * X)) = P * (Q * X) := fun X => by
+      rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hTk, Matrix.mul_assoc]
+    have hPP' : ∀ X, P * (P * X) = P * X := fun X => by rw [← Matrix.mul_assoc, hPP]
+    have hPQP' : ∀ X, P * (Q * (P * X)) = P * (Q * X) := fun X => by
+      rw [← Matrix.mul_assoc Q P X, ← hPQ, Matrix.mul_assoc, hPP']
+    have hih1' : ∀ X, P * (A * (P * X)) = CA * (P * X) := fun X => by
+      rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, ih₁, Matrix.mul_assoc]
+    have hih2' : P * (B * P) = CB * P := by rw [← Matrix.mul_assoc, ih₂]
+    have hPCB' : ∀ X, P * (CB * X) = CB * (P * X) := fun X => by rw [← Matrix.mul_assoc, hPB, Matrix.mul_assoc]
+    have hQCB' : ∀ X, Q * (CB * X) = CB * (Q * X) := fun X => by rw [← Matrix.mul_assoc, hQCB, Matrix.mul_assoc]
+    simp only [Matrix.mul_assoc]
+    rw [hQA', hPQ, ← hQB' P, hQTQ' (B * P), ← hPQP' (B * P), hih1', hih2', hQCB', hPCB', ← hPQ, hPP']
 
 end Tree
 
@@ -767,18 +857,86 @@ variable {Y : Type*} [Fintype Y] [DecidableEq Y] {q : ℕ} [NeZero q]
 theorem exists_test (hq : 2 ≤ q) {S : Finset Y} {h : Y} (hS : h ∉ S) :
     ∃ T : Op Y q, FreeDepthOn (insert h S) (2 * #S ^ 2 + 2) T ∧
       letterProj {h} 0 * T * letterProj {h} 0 = letterProj S 0 * letterProj {h} 0 := by
-  sorry
+  classical
+  let e : {y : Y // y ≠ h} ↪ Y := Function.Embedding.subtype _
+  have hh : ∀ v, e v ≠ h := fun v => v.2
+  let S' : Finset {y : Y // y ≠ h} := S.subtype (· ≠ h)
+  have hS' : S'.map e = S := by
+    ext y
+    simp only [S', e, mem_map, mem_subtype, Function.Embedding.coe_subtype]
+    constructor
+    · rintro ⟨⟨z, hz⟩, hzS, rfl⟩
+      exact hzS
+    · intro hy
+      exact ⟨⟨y, fun h' => hS (h' ▸ hy)⟩, hy, rfl⟩
+  obtain ⟨G, hG, hGe⟩ := exists_proj_circuit e S' (0 : Word {y : Y // y ≠ h} q) hq hh
+  have hcard : #S' = #S := by rw [← hS', card_map]
+  rw [hS', hcard] at hG
+  refine ⟨G, hG, ?_⟩
+  have hfill : ∀ i : Word Y q, i h = 0 → fillWord e 0 (fun v => i (e v)) = i := by
+    intro i hi
+    funext y
+    by_cases hy : y = h
+    · subst hy
+      rw [fillWord_off e 0 _ hh, hi]
+      rfl
+    · exact fillWord_apply e 0 (fun v => i (e v)) ⟨y, hy⟩
+  ext i j
+  simp only [letterProj, diagonal_mul, mul_diagonal, diagonal_apply]
+  by_cases hi : AgreeOn {h} i 0
+  · by_cases hj : AgreeOn {h} j 0
+    · have hi' : i h = 0 := hi h (mem_singleton_self h)
+      have hj' : j h = 0 := hj h (mem_singleton_self h)
+      have := congrFun (congrFun hGe (fun v => i (e v))) (fun v => j (e v))
+      rw [addWord_star_mul_mul, submatrix_apply, hfill i hi', hfill j hj', letterProj, diagonal_apply] at this
+      rw [if_pos hi, if_pos hj, this, one_mul, mul_one]
+      by_cases hij : i = j
+      · subst hij
+        rw [if_pos rfl, if_pos rfl, mul_one]
+        refine if_congr ⟨fun H y hy => ?_, fun H v hv => ?_⟩ rfl rfl
+        · by_cases hyh : y = h
+          · subst hyh; exact hi'
+          · exact H ⟨y, hyh⟩ (by simp [S', hy])
+        · exact H _ (by simpa [S'] using hv)
+      · have hne : ¬ ((fun v => i (e v)) = fun v => j (e v)) := by
+          intro H
+          apply hij
+          funext y
+          by_cases hyh : y = h
+          · subst hyh; rw [hi', hj']
+          · exact congrFun H ⟨y, hyh⟩
+        rw [if_neg hne, if_neg hij, zero_mul]
+    · rw [if_neg hj, mul_zero]
+      by_cases hij : i = j
+      · subst hij; exact absurd hi hj
+      · rw [if_neg hij, zero_mul]
+  · rw [if_neg hi, zero_mul, zero_mul]
+    by_cases hij : i = j
+    · subst hij; rw [if_pos rfl, if_neg hi, mul_zero]
+    · rw [if_neg hij, zero_mul]
 
 /-- Controls commute with tests of blank letters. -/
 theorem letterProj_controlled {W : Finset Y} {P : Word Y q → Prop} {M M' : Op Y q}
     (h : letterProj W 0 * M * letterProj W 0 = M' * letterProj W 0) :
     letterProj W 0 * controlled P M * letterProj W 0 = controlled P M' * letterProj W 0 := by
-  sorry
+  ext i j
+  have h1 := congrFun (congrFun h i) j
+  simp only [letterProj, diagonal_mul, mul_diagonal] at h1 ⊢
+  by_cases hP : P i
+  · rw [controlled_of_pos hP, controlled_of_pos hP]
+    exact h1
+  · rw [controlled_of_neg hP, controlled_of_neg hP]
+    by_cases hij : i = j
+    · subst hij
+      rw [one_apply_eq]
+      split_ifs <;> simp
+    · rw [one_apply_ne hij]
+      simp
 
 /-- **A block under the control of the key.** A block of the operator `A` on the spins `ε x`, with the work spins
 `ω j`, is applied if the word has the property `P`, which reads the letters on `S`. The resulting circuit changes
 only the spins `ε x` and the work, and only if `P` holds. -/
-theorem exists_step (hq : 2 ≤ q) {X : Type*} [Fintype X] [DecidableEq X] {d w : ℕ} {A : Op X q}
+theorem exists_step {X : Type*} [Fintype X] [DecidableEq X] {d w : ℕ} {A : Op X q}
     (hA : HasBlock d w 1 A) (ε : X ↪ Y) (ω : Fin w ↪ Y) (hεω : ∀ x j, ε x ≠ ω j)
     {S : Finset Y} {P : Word Y q → Prop} (hP : ReadsOn S P) (hS : Disjoint S (univ.map ε ∪ univ.map ω)) :
     ∃ G : Op Y q, FreeDepthOn (S ∪ (univ.map ε ∪ univ.map ω))
@@ -786,9 +944,93 @@ theorem exists_step (hq : 2 ≤ q) {X : Type*} [Fintype X] [DecidableEq X] {d w 
       letterProj (univ.map ω) 0 * G * letterProj (univ.map ω) 0 =
         controlled P (extendOp ε A) * letterProj (univ.map ω) 0 ∧
       ∀ u u', G u' u ≠ 0 → (P u ∧ AgreeOff (univ.map ε ∪ univ.map ω) u' u) ∨ u' = u := by
-  sorry
+  obtain ⟨-, U, hU, hUA⟩ := hA
+  have hinj : Function.Injective (Sum.elim ε ω) := by
+    intro a b hab
+    rcases a with x | j <;> rcases b with x' | j'
+    · exact congrArg Sum.inl (ε.injective hab)
+    · exact absurd hab (hεω x j')
+    · exact absurd hab.symm (hεω x' j)
+    · exact congrArg Sum.inr (ω.injective hab)
+  let E : X ⊕ Fin w ↪ Y := ⟨Sum.elim ε ω, hinj⟩
+  have hEr : univ.map E = univ.map ε ∪ univ.map ω := by
+    ext y
+    simp only [mem_map, mem_univ, true_and, mem_union]
+    constructor
+    · rintro ⟨a | j, rfl⟩
+      · exact Or.inl ⟨a, rfl⟩
+      · exact Or.inr ⟨j, rfl⟩
+    · rintro (⟨a, rfl⟩ | ⟨j, rfl⟩)
+      · exact ⟨Sum.inl a, rfl⟩
+      · exact ⟨Sum.inr j, rfl⟩
+  have hcard : #(univ.map E) = Fintype.card X + w := by
+    rw [card_map, card_univ, Fintype.card_sum, Fintype.card_fin]
+  have hUE := hU.extend E
+  refine ⟨controlled P (extendOp E U), ?_, ?_, ?_⟩
+  · have := hUE.controlled hP (by rwa [hEr])
+    rwa [hcard, hEr] at this
+  · apply letterProj_controlled
+    have h1 := ExecGeometry.blank_element E U
+    have e1 : (Function.Embedding.inr.trans E : Fin w ↪ Y) = ω := by ext j; rfl
+    have e2 : (Function.Embedding.inl.trans E : X ↪ Y) = ε := by ext x; rfl
+    have e3 : (addWord Function.Embedding.inl 0)ᴴ * U * addWord Function.Embedding.inl 0 = A := by
+      change (blankIn w)ᴴ * U * blankIn w = A
+      rw [hUA, Complex.ofReal_one, inv_one, one_smul]
+    rw [e1, e2, e3] at h1
+    exact h1
+  · intro u u' h
+    by_cases hP' : P u'
+    · rw [controlled_of_pos hP', extendOp_apply] at h
+      split_ifs at h with hag
+      · rw [hEr] at hag
+        exact Or.inl ⟨(hP.iff_of_agreeOff hS hag).mp hP', hag⟩
+      · exact absurd rfl h
+    · rw [controlled_of_neg hP'] at h
+      right
+      by_contra hne
+      exact h (one_apply_ne hne)
 
 end Steps
+
+/-! ### The tree on the torus -/
+
+section TreeImpl
+variable {L q : ℕ} [NeZero L] [NeZero q] {R ι : Type*} [Fintype R] [DecidableEq R]
+
+/-- **The tree on the torus.** If every factor and every test is implemented and keeps the property `Good`, so
+is the tree. -/
+theorem Frame.Impl.reuseTree {F : Frame L q R} {Good : (Word (Site L ⊕ R) q → ℂ) → Prop}
+    {T : ℕ → Op (Site L ⊕ R) q} {s : ι → Op (Site L ⊕ R) q} {Ds DT : ℕ} (k : ℕ) {l : List ι}
+    (hl : l.length ≤ 2 ^ k) (hs : ∀ i ∈ l, F.Impl Good Ds (s i) ∧ ∀ Ψ, Good Ψ → Good (s i *ᵥ Ψ))
+    (hT : ∀ j < k, F.Impl Good DT (T j) ∧ ∀ Ψ, Good Ψ → Good (T j *ᵥ Ψ)) :
+    F.Impl Good (2 ^ k * Ds + (2 ^ k - 1) * DT) (SerialUpdate.reuseTree T s k l) ∧
+      ∀ Ψ, Good Ψ → Good (SerialUpdate.reuseTree T s k l *ᵥ Ψ) := by
+  induction k generalizing l with
+  | zero =>
+    rcases l with _ | ⟨i, _ | ⟨j, l⟩⟩
+    · refine ⟨(Frame.impl_one Good).mono (Nat.zero_le _) fun _ h => h, fun Ψ hΨ => ?_⟩
+      simpa [SerialUpdate.reuseTree] using hΨ
+    · obtain ⟨h1, h2⟩ := hs i (by simp)
+      refine ⟨?_, fun Ψ hΨ => ?_⟩
+      · simpa [SerialUpdate.reuseTree] using h1.mono (by omega) fun _ h => h
+      · simpa [SerialUpdate.reuseTree] using h2 Ψ hΨ
+    · simp at hl
+  | succ k ih =>
+    have hT' : ∀ j < k, F.Impl Good DT (T j) ∧ ∀ Ψ, Good Ψ → Good (T j *ᵥ Ψ) := fun j hj => hT j (by omega)
+    obtain ⟨hA, hA'⟩ := ih (l := l.take (2 ^ k)) (by simp) (fun i hi => hs i (List.mem_of_mem_take hi)) hT'
+    obtain ⟨hB, hB'⟩ := ih (l := l.drop (2 ^ k)) (by rw [List.length_drop]; rw [pow_succ] at hl; omega)
+      (fun i hi => hs i (List.mem_of_mem_drop hi)) hT'
+    obtain ⟨hK, hK'⟩ := hT k (by omega)
+    refine ⟨((hA.mul hK hK').mul hB hB').mono ?_ fun _ h => h, fun Ψ hΨ => ?_⟩
+    · obtain ⟨a, ha⟩ := Nat.exists_eq_add_of_le (Nat.one_le_two_pow (n := k))
+      have e : 2 ^ (k + 1) - 1 = 2 * a + 1 := by rw [pow_succ, ha]; omega
+      rw [e, pow_succ, ha, Nat.add_sub_cancel_left]
+      nlinarith
+    change (_ * _ * _) *ᵥ Ψ |> Good
+    rw [← mulVec_mulVec, ← mulVec_mulVec]
+    exact hA' _ (hK' _ (hB' _ hΨ))
+
+end TreeImpl
 
 end SerialUpdate
 

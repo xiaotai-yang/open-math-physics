@@ -180,6 +180,36 @@ theorem rangeForm_eq_sepTail (hP : P * P = P) : ∀ (k a₀ : ℕ) (l : List α)
       · have := List.mem_of_mem_head? hx
         simpa using (List.mem_filter.mp this).2
 
+/-- The separator behind the place `j` of a list with the epochs `g`: none if the next place has the same epoch. -/
+def sepAfter (P : Op V q) {m : ℕ} (g : Fin m → ℕ) (j : Fin m) : Op V q :=
+  if h : (j : ℕ) + 1 < m then (if g ⟨j + 1, h⟩ = g j then 1 else P) else P
+
+/-- The steps of a list given by a function. -/
+theorem sepTail_ofFn (P : Op V q) (ep : α → ℕ) (f : α → Op V q) :
+    ∀ {m : ℕ} (F : Fin m → α),
+      sepTail P ep f (List.ofFn F) = (List.ofFn fun j => f (F j) * sepAfter P (ep ∘ F) j).prod
+  | 0, F => by simp
+  | m + 1, F => by
+    rw [List.ofFn_succ, sepTail_cons, sepTail_ofFn P ep f (fun j => F j.succ), List.ofFn_succ, List.prod_cons]
+    have h0 : (if ((List.ofFn fun i => F i.succ).head?.map ep) = some (ep (F 0)) then (1 : Op V q) else P) =
+        sepAfter P (ep ∘ F) 0 := by
+      unfold sepAfter
+      rcases m with _ | m
+      · simp
+      · rw [List.ofFn_succ, List.head?_cons, Option.map_some, dif_pos (by simp)]
+        simp only [Option.some.injEq, Function.comp_apply]
+        rfl
+    have h1 : (List.ofFn fun j => f (F j.succ) * sepAfter P (ep ∘ fun j => F j.succ) j) =
+        List.ofFn fun j => f (F j.succ) * sepAfter P (ep ∘ F) j.succ := by
+      refine congrArg List.ofFn (funext fun j => ?_)
+      congr 1
+      unfold sepAfter
+      by_cases h : (j : ℕ) + 1 < m
+      · rw [dif_pos h, dif_pos (by simp only [Fin.val_succ]; omega)]
+        rfl
+      · rw [dif_neg h, dif_neg (by simp only [Fin.val_succ]; omega)]
+    rw [h0, h1, mul_assoc]
+
 end Steps
 
 /-! ### Products over disjoint sets of spins -/

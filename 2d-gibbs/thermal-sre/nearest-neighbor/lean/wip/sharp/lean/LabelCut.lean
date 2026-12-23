@@ -427,7 +427,8 @@ theorem diagonal_mem_unitary {R : Type*} [Fintype R] [DecidableEq R] {c : Word R
 /-- A diagonal operator on two spins is one gate. -/
 theorem freeDepthOn_diagonal_pair {u v : W} (h : u ≠ v) {c : Word (Fin 2) q → ℂ} (hc : ∀ i, ‖c i‖ = 1) :
     FreeDepthOn {u, v} 1 (extendOp (pair u v h) (diagonal c)) := by
-  have h1 := FreeDepthOn.gate (Z := (univ : Finset (Fin 2)).map (pair u v h)) (U := extendOp (pair u v h) (diagonal c))
+  have h1 := FreeDepthOn.gate (Z := (univ : Finset (Fin 2)).map (pair u v h))
+    (U := extendOp (pair u v h) (diagonal c))
     (by rw [card_map, card_univ, Fintype.card_fin])
     (supportedOn_extendOp _ (SupportedOn.univ _)) (extendOp_unitary _ (diagonal_mem_unitary hc))
   rwa [range_pair] at h1
@@ -528,7 +529,8 @@ theorem HasBlock.heisFamily :
   have h2 : HasBlock 1 0 1 (GibbsDepth.choice fun x : Word ((V ⊕ V) ⊕ Unit) q =>
       clockRoot q ^ (x (.inr ()) : ℕ) • (1 : Op V q)) := by
     rw [choice_smul_one, extendOp_diagonal]
-    have := (HasBlock.of_circuit h1.free).extend (Function.Embedding.inr : (V ⊕ V) ⊕ Unit ↪ V ⊕ ((V ⊕ V) ⊕ Unit))
+    have := (HasBlock.of_circuit h1.free).extend
+      (Function.Embedding.inr : (V ⊕ V) ⊕ Unit ↪ V ⊕ ((V ⊕ V) ⊕ Unit))
     rwa [extendOp_diagonal, extendOp_diagonal] at this
   have h3 := (HasBlock.weylFamily (V := V) (q := q)).hasFamily.reindex
     (Function.Embedding.inl : V ⊕ V ↪ (V ⊕ V) ⊕ Unit)
@@ -607,12 +609,14 @@ theorem HasFamily.label_cut {A : Word K q → Op V q} (h : HasFamily d w α 0 A)
       (GibbsDepth.labelCoeff (A fun k => (Sum.elim κ y : Word (K ⊕ (V ⊕ V)) q) (.inl k))
         (toLabel fun z => (Sum.elim κ y : Word (K ⊕ (V ⊕ V)) q) (.inr z)) • (1 : Op V q) *
           weylAll (toLabel fun z => (Sum.elim κ y : Word (K ⊕ (V ⊕ V)) q) (Function.Embedding.inr z))) =
-      ((q : ℂ)⁻¹) ^ (2 * Fintype.card V) • (GibbsDepth.labelCoeff (A κ) (toLabel y) • weylAll (toLabel y)) := by
+      ((q : ℂ)⁻¹) ^ (2 * Fintype.card V) •
+        (GibbsDepth.labelCoeff (A κ) (toLabel y) • weylAll (toLabel y)) := by
     rw [Matrix.smul_mul, Matrix.one_mul, prod_const, card_univ, Fintype.card_sum, ← two_mul]
     push_cast
     rfl
   simp only [e1]
-  rw [← Finset.smul_sum, sum_toLabel (fun P => GibbsDepth.labelCoeff (A κ) P • weylAll P), sum_labelCoeff_smul,
+  rw [← Finset.smul_sum, sum_toLabel (fun P => GibbsDepth.labelCoeff (A κ) P • weylAll P),
+    sum_labelCoeff_smul,
     smul_smul, Complex.ofReal_pow, ← mul_pow, Complex.ofReal_natCast,
     mul_inv_cancel₀ (Nat.cast_ne_zero.mpr (NeZero.ne q)), one_pow, one_smul]
 
@@ -678,7 +682,8 @@ theorem HasFamily.prod_label_cut {m dW wW : ℕ} {A : Fin m → Word K q → Op 
         mul_inv_cancel₀ (Nat.cast_ne_zero.mpr (NeZero.ne q))]
   have h6 := h5.smul_pos (c := (q : ℝ) ^ (2 * m * Fintype.card V))
     (pow_pos (Nat.cast_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne q))) _)
-  refine h6.of_eq (by omega) (by simp only [Fintype.card_prod, Fintype.card_sum, Fintype.card_fin]; ring_nf; omega)
+  refine h6.of_eq (by omega)
+    (by simp only [Fintype.card_prod, Fintype.card_sum, Fintype.card_fin]; ring_nf; omega)
     (by ring) (by norm_num) fun κ => ?_
   rw [list_prod_eq_sum_labels, ← (((Equiv.curry (Fin m) (V ⊕ V) (Fin q)).trans
     (Equiv.piCongrRight fun _ => labelEquiv (V := V) (q := q)))).sum_comp, Finset.smul_sum]

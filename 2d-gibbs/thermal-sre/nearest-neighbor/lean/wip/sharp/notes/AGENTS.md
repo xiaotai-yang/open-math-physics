@@ -29,3 +29,6 @@ PV   a426409836ac41a65   (one visit on a patch, PatchVisit*.lean; leads PAR and 
 TV   af5ce4fb8a88d036f   (visits on the torus: PatchVisitStatement -> VisitsStatement, CircuitVisitsTorus.lean)
 Status 12:55: PAR's ParallelUpdate is integrated; PAR now proves the exact average for PV (PatchVisitAverage.lean); COD the blocks of the columns (PatchVisitBlocks.lean).
 MACHINE: 4 cores for everybody, load is about 10. One Lean process per helper; no full rebuilds; work in small files; think on paper before you compile.
+RGN  a00d50b22574239d2   (takes over CLS's RegionClassical.lean and RegionNumbers.lean)
+Status 13:30: R1 of LEG is FALSE (nuF complex). Resolution: only FAR letters are conjugated, NEAR letters join the dense factors (see LEG.md, coordinator's message).
+PAR now does R1 and R3 of the graded transport; GRD R2 and R4; SUZ the far-letter estimates (FarLetters.lean) for LEG.

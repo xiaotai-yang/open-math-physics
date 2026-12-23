@@ -2,7 +2,7 @@
 
 PROVED, no sorry, importable: GibbsDepth/ProductFormula.lean, GibbsDepth/ResidualGenerator.lean, GibbsDepth/ResidualBlocks.lean,
 GibbsDepth/FrameSteps.lean, GibbsDepth/DriftDyson.lean, GibbsDepth/FrameBlocks.lean, GibbsDepth/TableRecords.lean, GibbsDepth/LegWeights.lean
-(requests of LEG).
+(requests of LEG), GibbsDepth/DysonRadius.lean, GibbsDepth/StepWords.lean (P1d, items 20-26).
 Names below live in `GibbsDepth.TermLabels` (theorems about a family hh : G.Terms h b are in `TermLabels.Terms`, so `hh.xxx`).
 
 ## Objects
@@ -97,3 +97,29 @@ This covers the kernel moments M(σ, k, N), 1/x, 1/m!, and all factors of κ(m).
     coefficient and the factor -i; `hh.hasSum_stepGen_legs : HasSum (fun p => (w:ℂ)^legIns p.2.2 • stepLeg p) (stepGen ν (∑ h) P w)`;
     `hh.stepGen_eq_gen : stepGen ν (∑ h) P w = IntervalDyson.gen (legIns) stepLeg w`; `hh.summable_stepLeg` (every radius): the inputs for
     `DriftDyson.hasSum_mul_right` (the Dyson series of prop); `hh.stepLeg_weight_le`: ∑_{k ≥ k₀} ‖stepLeg‖ θ^legRes η^legIns ≤ tailConst * (bound of 18, w = 1).
+
+## Steps over legs (StepWords.lean, P1d for LEG; DysonRadius.lean). Uses CHN's MainPropagator/MainLegs. 0 sorry.
+20. Dyson at a FINITE radius (DysonRadius.lean, namespace IntervalDyson): `hasSum_words_le hL hX ht` (X' = gen(s) X only for |s| ≤ T,
+    letters summable at T); `hasSum_mul_right_le` (X' = X G(s), earliest letter first), `hasSum_neg_mul_left_le` (X' = -G(s) X:
+    ((-1)^|l| coef) • ((l.map D).reverse.prod * X 0)); `tsum_words_le hℓ h : Summable (|coef| ∏ ℓ) ∧ ∑' ≤ exp (∑' ℓ a |t|^(deg a+1))`.
+21. Bins: `prop_add`, `propInv_add`, `prop_one_eq_bins hA hB : prop A 1 = ∏_{β<B} prop (fun r => A (β/B + r)) (1/B)`,
+    `propInv_one_eq_bins` (reversed product). `TermLabels.binFamily h z₀ w₀ P` (DecidableEq ι), `sum_binFamily`,
+    `hh.binFamily hP hPz w₀ : G.Terms (binFamily h z₀ w₀ P) (b + |w₀| ‖P‖)`, `stepGen_shift ν K P w₀ w`.
+22. `structure Cuts (K₀ N₀ m₀ nw N)`, `G.Dmain h kS Z P ν a c = mainCoeff … c.K₀ c.N₀ c.m₀ c.nw` (abbrev); U_i = propPart Dmain i,
+    Ũ_l = invPart, U(τ) = truncProp Dmain c.N τ, Ũ(τ) = truncInv (CHN); `genSum D M s`, `remSum D N M s`, `defectSum D N s` (= Q(s)).
+    Letters `Leg.GLetter ι = StepWords.Letter (Atom ι) = (ℕ × Atom ι × ℕ × List ℕ) ⊕ (ℕ × ℕ × List ℕ)`, `Leg.glDeg`
+    (i + legIns p + l + ∑ks, resp. i + l + ∑ks), `G.glOp h kS Z P ν a c` (= `StepWords.letterOp`: U_i stepLeg p Ũ_l ∏Q_ks if i, l ≤ N
+    and p ∉ mainLegs; R_i Ũ_l ∏Q_ks if i ≤ N + nw, l ≤ N; else 0), `Leg.glWeight ω ωR ωQ`.
+23. `hh.hasSum_bin c hb kS hPZ hP hν ha hτ`, hτ : ∑_{i ≤ 2N} |τ|^i ‖Q_i‖ ≤ 1/2:
+    HasSum (fun w => (coef glDeg τ w • (w.map glOp).prod) * truncProp Dmain N τ) (prop (fun r => stepGen ν (∑ h) P r) τ).
+    `hh.hasSum_binInv …`: HasSum over ℕ × List of Ũ(τ) * Q(τ)^m * (((-1)^|w| * coef) • (w.map glOp).reverse.prod) (propInv … τ).
+    Generic: `StepWords.hasSum_bin_of`, `hasSum_binInv_of` (Banach algebra, ‖1‖ ≤ 1, right inverses are inverses).
+    `hh.hasSum_rest c …`: the non-main legs sum to stepGen - genSum Dmain nw.
+24. `hh.weight_bin c … hω hωR hωQ hq hE` (hq : ωQ ∑ |τ|^i ‖Q_i‖ ≤ 1/2, hE : Summable ‖stepLeg p‖ ω p |τ|^ins): Summable and
+    ∑_w |coef| ∏ (‖glOp x‖ glWeight x) ≤ exp (2|τ| ((‖U‖_τ · ∑'_{p ∉ main} ‖stepLeg p‖ ω p |τ|^ins + ωR ‖R‖_τ) ‖Ũ‖_τ)),
+    ‖U‖_τ = ∑_{i ≤ N} |τ|^i ‖U_i‖, ‖R‖_τ = ∑_{i ≤ N+nw} |τ|^i ‖R_i‖, ‖Ũ‖_τ = ∑_{l ≤ N} |τ|^l ‖Ũ_l‖.
+25. Locality: `legBound_of_isRight` (insertion-only legs: legBound = some (reach^[k+1] Z)), `iterate_reach_subset`,
+    `hh.Dmain_congr hh' hPZ c H` (H: h = h' on labels inside (reach)^[K₀+1] Z) — then U, Ũ, R, Q, U(τ), Ũ(τ), Q(τ) agree by rw;
+    `hh.glOp_congr_inl hh' hPZ c H hp HB` (leg bound some B, h = h' inside B), `hh.glOp_inl_eq_zero hPZ c hp` (bound none),
+    `hh.glOp_inr_congr hh' hPZ c H x`.
+26. R1 (LEG: stepLeg skew-adjoint) is FALSE for ν = nuF (complex kernel; K = 0 gives flowGen nuF 0 P = -P/2, Hermitian). Holds for real ν only.

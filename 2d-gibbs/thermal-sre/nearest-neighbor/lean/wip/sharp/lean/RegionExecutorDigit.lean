@@ -4,10 +4,12 @@ import GibbsDepth.ExecCells
 /-!
 # Digitized processors (for the region executor)
 
-The processor of a site `x` (`PathSum.Small`, field `op`) is a free circuit of depth `T` on the sites of the ball of
+The processor of a site `x` (`PathSum.Small`, field `op`) is a free circuit of depth `T` on the sites of the
+ball of
 radius `S` about `x` in `Q`, the digits of the record and `S` blanks. Here it is written as a list of exactly
 `gateCount T b S` two-spin gates on its wires `ProcW Q x b S` (two extra blanks for the global phase and for
-padding), `exists_procGates`. The gates are stored as a table for the interpreter: the wires relative to the site
+padding), `exists_procGates`. The gates are stored as a table for the interpreter: the wires relative to the
+site
 (`PWire b S`, through `procEmb`), the index of the gate in a net (`procEntry`), and the phases of the net
 expansion (`procPhase`).
 -/
@@ -64,6 +66,7 @@ theorem layer_wires {Y W : Type*} [Fintype Y] [DecidableEq Y] [Fintype W] [Decid
       (by rw [card_map]; exact hcard) (Finset.map_nonempty.mpr hne) (supportedOn_extendOp ε hs) (d := d)
       (by simp only [mem_map, not_exists, not_and]; exact fun y _ => hd y)
     exact ⟨(a, c, g), ⟨hac, hgu⟩, e⟩
+  haveI : Nonempty (W × W × Op (Fin 2) q) := ⟨(d, d, 1)⟩
   choose! f hf using hconv
   refine ⟨z, gates.map f, hz, by rw [List.length_map]; exact hlen.trans (by simp), fun t ht => ?_, ?_⟩
   · obtain ⟨t0, ht0, rfl⟩ := List.mem_map.mp ht
@@ -114,7 +117,8 @@ open RegionExecutorDigit
 section Digit
 variable {L q b T S : ℕ} [NeZero L] [NeZero q]
 
-/-- The wires of the processor of the site `x`: the sites of its ball in `Q`, the digits of the record, the blanks
+/-- The wires of the processor of the site `x`: the sites of its ball in `Q`, the digits of the record, the
+blanks
 of the processor and two extra blanks. -/
 abbrev ProcW (Q : Finset (Site L)) (x : Site L) (b S : ℕ) :=
   ((nbhd {x} S ∩ Q : Finset (Site L)) ⊕ Fin b) ⊕ (Fin S ⊕ Fin 2)
@@ -123,26 +127,16 @@ abbrev ProcW (Q : Finset (Site L)) (x : Site L) (b S : ℕ) :=
 processor and two extra blanks. -/
 abbrev PWire (b S : ℕ) := (Win S ⊕ Fin b) ⊕ (Fin S ⊕ Fin 2)
 
-/-- The number of gates of a digitized processor: one gate for the global phase, and at most one gate for every
+/-- The number of gates of a digitized processor: one gate for the global phase, and at most one gate for
+every
 wire and every layer. -/
 def gateCount (T b S : ℕ) : ℕ := T * (winCard S + b + S + 2) + 1
 
-/-- The digits of the record are loaded, the blanks are blank: the sites of the ball as a part of the wires. -/
+/-- The digits of the record are loaded, the blanks are blank: the sites of the ball as a part of the wires.
+-/
 def loadIn (Q : Finset (Site L)) (x : Site L) (S : ℕ) (w : Word (Fin b) q) :
     Matrix (Word (ProcW Q x b S) q) (Word (nbhd {x} S ∩ Q : Finset (Site L)) q) ℂ :=
   addWord (Function.Embedding.inl.trans Function.Embedding.inl) (Sum.elim (Sum.elim 0 w) 0)
-
-/-- **The processors as lists of gates.** The processor of the site `x` is the circuit `runGates u v g` of
-`gateCount T b S` two-spin gates. Its matrix element between the loaded record `w` and blanks is the operator
-`A w` of the record on the ball. -/
-theorem exists_procGates {X : PathSum (Rec b q) (Site L) q} {Q : Finset (Site L)}
-    {loc : Word (Fin b) q → Site L} (hX : X.Small T S Q loc) (x : Site L) :
-    ∃ (u v : Fin (gateCount T b S) → ProcW Q x b S) (g : Fin (gateCount T b S) → Op (Fin 2) q)
-      (A : Word (Fin b) q → Op (nbhd {x} S ∩ Q : Finset (Site L)) q),
-      (∀ i, u i ≠ v i) ∧ (∀ i, g i ∈ unitary (Op (Fin 2) q)) ∧
-      (∀ w, loc w = x → X.op (toLex w) = embed _ (A w)) ∧
-      ∀ w, (loadIn Q x S w)ᴴ * runGates u v g * loadIn Q x S w = A w := by
-  sorry
 
 /-- The position of the site `y` in the window about the site `x`. -/
 def relPos (S : ℕ) (x y : Site L) : Win S :=
@@ -162,6 +156,121 @@ theorem relPos_injOn (x : Site L) : Set.InjOn (relPos S x) (nbhd {x} S : Set (Si
   have e1 := ZMod.val_injective L h1
   have e2 := ZMod.val_injective L h2
   exact Prod.ext (by linear_combination e1) (by linear_combination e2)
+
+/-- **The processors as lists of gates.** The processor of the site `x` is the circuit `runGates u v g` of
+`gateCount T b S` two-spin gates. Its matrix element between the loaded record `w` and blanks is the operator
+`A w` of the record on the ball. -/
+theorem exists_procGates {X : PathSum (Rec b q) (Site L) q} {Q : Finset (Site L)}
+    {loc : Word (Fin b) q → Site L} (hX : X.Small T S Q loc) (x : Site L) :
+    ∃ (u v : Fin (gateCount T b S) → ProcW Q x b S) (g : Fin (gateCount T b S) → Op (Fin 2) q)
+      (A : Word (Fin b) q → Op (nbhd {x} S ∩ Q : Finset (Site L)) q),
+      (∀ i, u i ≠ v i) ∧ (∀ i, g i ∈ unitary (Op (Fin 2) q)) ∧
+      (∀ w, loc w = x → X.op (toLex w) = embed _ (A w)) ∧
+      ∀ w, (loadIn Q x S w)ᴴ * runGates u v g * loadIn Q x S w = A w := by
+  classical
+  obtain ⟨A, hB, hA⟩ := hX.op x
+  obtain ⟨-, U, hU, hUA⟩ := hB
+  let ε : (((nbhd {x} S ∩ Q : Finset (Site L)) ⊕ Fin b) ⊕ Fin S) ↪ ProcW Q x b S :=
+    (Function.Embedding.refl _).sumMap Function.Embedding.inl
+  let d₀ : ProcW Q x b S := .inr (.inr 0)
+  let d₁ : ProcW Q x b S := .inr (.inr 1)
+  have hd₀ : ∀ y, ε y ≠ d₀ := fun y h => by rcases y with y | y <;> simp [ε, d₀] at h
+  have hd : d₀ ≠ d₁ := by simp [d₀, d₁]
+  obtain ⟨z, l, hz, hl, ht, e⟩ := circuit_wires ε hd₀ hU
+  -- the number of wires of the processor
+  have hball : #(nbhd {x} S ∩ Q) ≤ winCard S := by
+    have h1 : Set.InjOn (relPos S x) ((nbhd {x} S ∩ Q : Finset (Site L)) : Set (Site L)) :=
+      (relPos_injOn x).mono fun y hy => (mem_inter.mp (Finset.mem_coe.mp hy)).1
+    have h2 := Finset.card_le_card_of_injOn (relPos S x) (t := (univ : Finset (Win S)))
+      (fun _ _ => Finset.mem_coe.mpr (mem_univ _)) h1
+    simpa [winCard, Fintype.card_prod, Fintype.card_fin, sq] using h2
+  have hcard : Fintype.card (((nbhd {x} S ∩ Q : Finset (Site L)) ⊕ Fin b) ⊕ Fin S) ≤ winCard S + b + S := by
+    simp only [Fintype.card_sum, Fintype.card_coe, Fintype.card_fin]
+    omega
+  set n := gateCount T b S with hn
+  have hln : l.length + 1 ≤ n := by
+    have := Nat.mul_le_mul_left T hcard
+    have h3 : T * (winCard S + b + S) ≤ T * (winCard S + b + S + 2) := Nat.mul_le_mul_left T (by omega)
+    rw [hn, gateCount]; omega
+  -- the padded list of gates
+  let l' : List (ProcW Q x b S × ProcW Q x b S × Op (Fin 2) q) :=
+    l ++ List.replicate (n - 1 - l.length) (d₀, d₁, 1) ++ [(d₀, d₁, z • 1)]
+  have hl' : l'.length = n := by simp [l']; omega
+  have hwg (g' : Op (Fin 2) q) : wireGate d₀ d₁ g' = extendOp (LabelCut.pair d₀ d₁ hd) g' := by
+    rw [wireGate, dif_neg hd]
+  have hprod : (l'.map fun t => wireGate t.1 t.2.1 t.2.2).prod = extendOp ε U := by
+    rw [e]
+    simp only [l', List.map_append, List.prod_append, List.map_replicate, List.prod_replicate,
+      List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one, hwg, map_one, one_pow, map_smul]
+    rw [Matrix.mul_smul, mul_one]
+  -- every gate of the padded list
+  have hmem : ∀ t ∈ l', t.1 ≠ t.2.1 ∧ t.2.2 ∈ unitary (Op (Fin 2) q) := by
+    intro t htl
+    simp only [l', List.mem_append, List.mem_replicate, List.mem_singleton] at htl
+    rcases htl with (h | ⟨-, rfl⟩) | rfl
+    · exact ht t h
+    · exact ⟨hd, one_mem _⟩
+    · refine ⟨hd, ?_⟩
+      have hzz : star z * z = 1 := by
+        rw [Complex.star_def, ← Complex.normSq_eq_conj_mul_self, Complex.normSq_eq_norm_sq, hz]; simp
+      have hzz' : z * star z = 1 := by rw [mul_comm, hzz]
+      rw [Unitary.mem_iff, star_smul, smul_mul_smul_comm, smul_mul_smul_comm, star_one, mul_one, hzz, hzz',
+        one_smul]
+      exact ⟨rfl, rfl⟩
+  let get : Fin n → ProcW Q x b S × ProcW Q x b S × Op (Fin 2) q :=
+    fun i => l'.get (Fin.cast hl'.symm (Fin.rev i))
+  have hget (i : Fin n) : get i ∈ l' := List.get_mem _ _
+  refine ⟨fun i => (get i).1, fun i => (get i).2.1, fun i => (get i).2.2, A, fun i => (hmem _ (hget i)).1,
+    fun i => (hmem _ (hget i)).2, fun w hw => hA w hw, fun w => ?_⟩
+  -- the circuit is the extension of the processor
+  have hrun : runGates (fun i => (get i).1) (fun i => (get i).2.1) (fun i => (get i).2.2) = extendOp ε U := by
+    rw [← hprod, runGates]
+    congr 1
+    apply List.ext_getElem (by simp [hl'])
+    intro k h1 h2
+    simp only [List.getElem_ofFn, List.getElem_map, Fin.rev_rev, get, List.get_eq_getElem, Fin.coe_cast]
+  rw [hrun]
+  -- the words
+  have F1 (v : Word (nbhd {x} S ∩ Q : Finset (Site L)) q) (y : (nbhd {x} S ∩ Q : Finset (Site L))) :
+      fillWord (Function.Embedding.inl.trans Function.Embedding.inl) (Sum.elim (Sum.elim 0 w) 0 :
+        Word (ProcW Q x b S) q) v (Sum.inl (Sum.inl y)) = v y :=
+    fillWord_apply (Function.Embedding.inl.trans Function.Embedding.inl) _ v y
+  have F2 (v : Word (nbhd {x} S ∩ Q : Finset (Site L)) q) (k : Fin b) :
+      fillWord (Function.Embedding.inl.trans Function.Embedding.inl) (Sum.elim (Sum.elim 0 w) 0 :
+        Word (ProcW Q x b S) q) v (Sum.inl (Sum.inr k)) = w k :=
+    fillWord_off _ _ _ fun z hz => by simp at hz
+  have F3 (v : Word (nbhd {x} S ∩ Q : Finset (Site L)) q) (k : Fin S ⊕ Fin 2) :
+      fillWord (Function.Embedding.inl.trans Function.Embedding.inl) (Sum.elim (Sum.elim 0 w) 0 :
+        Word (ProcW Q x b S) q) v (Sum.inr k) = 0 :=
+    fillWord_off _ _ _ fun z hz => by simp at hz
+  have G1 (v : Word ((nbhd {x} S ∩ Q : Finset (Site L)) ⊕ Fin b) q) (y) :
+      fillWord (Function.Embedding.inl : _ ↪ ((nbhd {x} S ∩ Q : Finset (Site L)) ⊕ Fin b) ⊕ Fin S)
+        (0 : Word (((nbhd {x} S ∩ Q : Finset (Site L)) ⊕ Fin b) ⊕ Fin S) q) v (Sum.inl y) = v y :=
+    fillWord_apply _ _ v y
+  have G2 (v : Word ((nbhd {x} S ∩ Q : Finset (Site L)) ⊕ Fin b) q) (k : Fin S) :
+      fillWord (Function.Embedding.inl : _ ↪ ((nbhd {x} S ∩ Q : Finset (Site L)) ⊕ Fin b) ⊕ Fin S)
+        (0 : Word (((nbhd {x} S ∩ Q : Finset (Site L)) ⊕ Fin b) ⊕ Fin S) q) v (Sum.inr k) = 0 :=
+    fillWord_off _ _ _ fun z hz => by simp at hz
+  have hw (v : Word (nbhd {x} S ∩ Q : Finset (Site L)) q) :
+      (fun y => fillWord (Function.Embedding.inl.trans Function.Embedding.inl) (Sum.elim (Sum.elim 0 w) 0 :
+        Word (ProcW Q x b S) q) v (ε y)) =
+      fillWord Function.Embedding.inl 0 (Sum.elim v w) := by
+    funext y
+    rcases y with (y | k) | k
+    · exact (F1 v y).trans (G1 (Sum.elim v w) (Sum.inl y)).symm
+    · exact (F2 v k).trans (G1 (Sum.elim v w) (Sum.inr k)).symm
+    · exact (F3 v (Sum.inl k)).trans (G2 (Sum.elim v w) k).symm
+  ext i j
+  rw [loadIn, addWord_star_mul_mul, submatrix_apply, extendOp_apply, if_pos]
+  · have h2 := congrFun (congrFun hUA (Sum.elim i w)) (Sum.elim j w)
+    rw [blankIn, addWord_star_mul_mul, submatrix_apply, Matrix.smul_apply, choice_elim, if_pos rfl,
+      Complex.ofReal_one, inv_one, one_smul] at h2
+    rw [← h2, hw i, hw j]
+  · intro y hy
+    rcases y with y | y | y
+    · exact absurd (mem_map_of_mem ε (mem_univ (Sum.inl y))) hy
+    · exact absurd (mem_map_of_mem ε (mem_univ (Sum.inr y))) hy
+    · rw [F3, F3]
 
 /-- The wires of a processor as wires relative to its site. -/
 def procEmb (Q : Finset (Site L)) (x : Site L) (b S : ℕ) : ProcW Q x b S ↪ PWire b S :=
@@ -183,6 +292,29 @@ def procGates (hX : X.Small T S Q loc) (x : Site L) :
   fun i => ((exists_procGates hX x).choose i, (exists_procGates hX x).choose_spec.choose i,
     (exists_procGates hX x).choose_spec.choose_spec.choose i)
 
+/-- The operator of a record on the ball of its site, as executed by the gates `procGates`. -/
+def procOp (hX : X.Small T S Q loc) (x : Site L) : Word (Fin b) q → Op (nbhd {x} S ∩ Q : Finset (Site L)) q :=
+  (exists_procGates hX x).choose_spec.choose_spec.choose_spec.choose
+
+theorem procGates_ne (hX : X.Small T S Q loc) (x : Site L) (i : Fin (gateCount T b S)) :
+    (procGates hX x i).1 ≠ (procGates hX x i).2.1 :=
+  (exists_procGates hX x).choose_spec.choose_spec.choose_spec.choose_spec.1 i
+
+theorem procGates_mem (hX : X.Small T S Q loc) (x : Site L) (i : Fin (gateCount T b S)) :
+    (procGates hX x i).2.2 ∈ unitary (Op (Fin 2) q) :=
+  (exists_procGates hX x).choose_spec.choose_spec.choose_spec.choose_spec.2.1 i
+
+/-- The operator of a record is the operator of its site on the ball. -/
+theorem op_eq_procOp (hX : X.Small T S Q loc) {w : Word (Fin b) q} {x : Site L} (hw : loc w = x) :
+    X.op (toLex w) = embed _ (procOp hX x w) :=
+  (exists_procGates hX x).choose_spec.choose_spec.choose_spec.choose_spec.2.2.1 w hw
+
+/-- **The gates execute the operator**: the matrix element between the loaded record and blanks. -/
+theorem procGates_load (hX : X.Small T S Q loc) (x : Site L) (w : Word (Fin b) q) :
+    (loadIn Q x S w)ᴴ * runGates (fun i => (procGates hX x i).1) (fun i => (procGates hX x i).2.1)
+      (fun i => (procGates hX x i).2.2) * loadIn Q x S w = procOp hX x w :=
+  (exists_procGates hX x).choose_spec.choose_spec.choose_spec.choose_spec.2.2.2 w
+
 /-- **The table of the interpreter**: the wires of a gate relative to the site, and the index of its gate in
 the net. -/
 def procEntry (hX : X.Small T S Q loc) (N : GateNet q δ) (x : Site L) (i : Fin (gateCount T b S)) :
@@ -190,7 +322,8 @@ def procEntry (hX : X.Small T S Q loc) (N : GateNet q δ) (x : Site L) (i : Fin 
   (procEmb Q x b S (procGates hX x i).1, procEmb Q x b S (procGates hX x i).2.1,
     N.idx (procGates hX x i).2.2)
 
-/-- **The phases of the net expansion** of a gate: `1` for the net gate, the coefficient for a Weyl operator. -/
+/-- **The phases of the net expansion** of a gate: `1` for the net gate, the coefficient for a Weyl operator.
+-/
 def procPhase (hX : X.Small T S Q loc) (N : GateNet q δ) (x : Site L) (i : Fin (gateCount T b S)) :
     Choice q → ℂ
   | none => 1

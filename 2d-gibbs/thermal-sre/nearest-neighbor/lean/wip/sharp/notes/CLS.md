@@ -47,17 +47,18 @@ F (a.enc v) = b.enc (f v) and `HasBlock _ _ α (choice fun x => G (F x))`), `Has
 The t-th operation of every cell, `Computes (L^131) w` with w ≤ (n + #cells) L^130, L = logSize q (n + #cells) b: records = strings of b digits, cell = first g digits, order = lexicographic.
 It is `Fast.nth` after `Fast.sort`, because `entries` keeps the order of the array.
 
-## 6. Region data (task 2, with CUT; statements compile, proofs in progress)
-Files (in my scratch until integrated: scratchpad/sharp/cls/new/): `ClassicalArith.lean` (proved), `RegionClassical.lean`, `RegionNumbers.lean`.
-* ClassicalArith: `Fast.absorb`, `Fast.sum_all`, `Fast.digit_sum`, `Fast.mul_const` (x*c mod q^W, any constant c), `Fast.divMod_const`, `Fast.div_const`, `Fast.mod_const`
-  (any constant divisor D > 0), `Fast.option_getD/elim/bind/map/join`, `ListSort.eq_of_pairwise_of_filter` (stable sort is unique), `ListSort.getElem?_reduceOption`.
-* RegionClassical (namespace `Exec.Setup`, all `Fast Λ N k (Code.word q (KeyDigits m b S)) …`, slots `usedSlots κ`, τ = `tr (usedSlots κ)`):
-  numbers `numOf q W n : Fin (q^W)`, code `numCode q W`; `NumBound W m : 8m + 2q^a + D + 4S + 4 ≤ q^W`; hypotheses `hΛ : b + 2 winCard S + 8W + 8 ≤ Λ`, `hN : shifts S * (8m+8) (+ #J) ≤ N`.
-  `cellAt` + `cellIdx_lowEnd/eq_cellAt/highEnd` (cells in small numbers), `pos_eq`, `lowCell`, `highCell`, `corner` (≤ 4 cells, no repetition), `mem_touched_iff`, `crosses_iff`.
-  `structure Item` (slot, cell, pos, len, sep, cross, site; numbers `Fin (q^W)`), `itemCode`, `cellItems W τ c s`, `itemList W τ h ρ s = (cellList h ρ).flatMap (cellItems …)`.
-  `fast_slotPos`, `fast_tr`, `fast_valid`, `fast_regionItems` (`j : Fin (4m) ↦ (itemList …)[j]?`), `fast_cellLen`, `fast_cellItem` (cells `cs : J → ℕ × ℕ`, item `nCut * chunk D + t`),
-  `fast_padExp`, `fast_crossSlots`.
-* RegionNumbers: `PhaseDepth d w φ` (exact phases, blanks returned) with `mul`, `prod`, `mono`, `one`, `hasBlock`, `letters`; `Computes.add`, `Computes.phase`;
-  `computes_table` (constant table `T : ℕ × ℕ → β` read at computed sites, blocks of side B read site by site: depth B² Λ^(k+300), blanks N Λ^(k+300));
-  `phaseDepth_uses` (∏ over computed uses of phases `u p g`, same costs); `Fast.entries_prod` (product of values per requested key, any monoid: for heisProd per cell);
-  `Exec.Setup.hasBlock_start` (region (0,0): [UsesFirst] · coef · q⁻¹^padExp, scale 1).
+## 6. Region data (task 2, with CUT) — PARTLY PROVED, files in the project (not imported by GibbsDepth.lean)
+Files: GibbsDepth/ClassicalArith.lean (381 lines, 0 sorry), GibbsDepth/RegionClassical.lean (5 sorry), GibbsDepth/RegionNumbers.lean (6 sorry).
+Axioms of all proved theorems: propext, Classical.choice, Quot.sound. Against GEO's ExecCells of 12:34 (costBase; chunk/cutExp changes do not touch my statements).
+* ClassicalArith (proved): `Fast.absorb`, `Fast.sum_all`, `Fast.digit_sum`, `Fast.mul_const` (x*c mod q^W), `Fast.divMod_const`, `Fast.div_const`, `Fast.mod_const`
+  (any constant D > 0, `Fast L 1 30` on `Code.num q m`, m ≤ L), `Fast.option_getD/elim/bind/map/join`, `ListSort.eq_of_pairwise_of_filter`, `ListSort.reduceOption_filter`, `ListSort.getElem?_reduceOption`.
+* RegionClassical, PROVED: `numOf`, `numCode`, `cellAt` + `cellIdx_lowEnd/eq_cellAt/highEnd` (cells in small numbers), `pos_eq`, `lowCell`, `highCell`, `corner`, `mem_touched_iff`, `corner_inj`,
+  `crosses_iff`, `cellNum`/`val_cellNum`/`fast_cellNum`, `fast_coord`, `geoNum`/`fast_geo`/`geoNum_val` (cells of the window ends and home cell of a slot for a translate REGISTER τ),
+  `slotOpt`/`reduceOption_slotOpt`/`card_usedSlots`/`nUsed_eq_card`/`fast_slotOpt`, `crossOpt`/`fast_crossOpt`, `trNum`/`trNum_slotOpt`/`fast_trNum`, `usesFirst_iff`/`fast_flagTest`,
+  and the main statements `fast_slotPos`, `fast_tr` (exponent 600), `fast_valid`.
+  OPEN (sorry): `fast_regionItems`, `fast_cellLen`, `fast_cellItem`, `fast_padExp`, `fast_crossSlots`.
+* RegionNumbers, PROVED: `PhaseDepth` with `mul`, `mono` (depth), `one`, `prod`, `hasBlock`; `Computes.add`.
+  OPEN (sorry): `PhaseDepth.letters`, `Computes.phase`, `computes_table`, `phaseDepth_uses`, `Fast.entries_prod`, `Exec.Setup.hasBlock_start`.
+Plan for the open ones (as designed): items = sort slotOpt by (none last, recOf) [= srt by ListSort.eq_of_pairwise_of_filter + entries_sort], candidates (slot, corner k) with corner/owner from geoNum,
+sort by (none last, cell), then group_index/group_size and a lookup of (cell, pos+1) for sep; padExp from the all-cells candidates (pos = 0 entries contribute (len-1)/chunk);
+table/phases = per offset t of the blocks of side B: Fast.rom over the blocks + ite + Runs.computes, summed with Computes.add (exactly one t contributes); counts + PhaseDepth.letters + Computes.phase.

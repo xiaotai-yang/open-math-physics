@@ -9,7 +9,9 @@ Files (all mine, all PROVED, 0 sorry), in the order of the imports:
 * GibbsDepth/CodeBlocks.lean   — the columns as operators on (message register ⊕ tile): blocks, small difference, flag, holomorphy.
 * GibbsDepth/FinalCode.lean    — final stage: exact unitaries with exact circuits; polynomial bounds for all costs.
 * GibbsDepth/FinalVisit.lean   — final stage as `VisitOKBy` (imports ScaleCircuits, ChangeOfScale).
-* GibbsDepth/FirstCodes.lean   — first codes (D5): noisy input = exact average of codes (imports CircuitVisits). See STATUS below.
+* GibbsDepth/FirstCodes.lean   — first codes (D5): noisy input = exact average of codes (imports CircuitVisits, StorageSites).
+* GibbsDepth/LabelBlocks.lean, PatchVisitBlocksAux.lean, PatchVisitBlocks.lean — for PV: `PatchVisit.columnBlocks (hq) : ColumnBlocksStatement q`
+  (blocks of L t, M t on the disc, exact columns and flag at t = 0, small differences). Imports PatchVisitDefs, GramBlocksAux.
 
 ## Objects
 * `IsFrame f ρ` (f : Word (Fin J) q → Fin q → ℂ): unit vectors, `∑ u, ket (f u) = q^J • ρ`. `IsPairFrame f f' ρ`: bra vectors f'. `store`: writes letter 0.
@@ -34,6 +36,11 @@ CodeBlocks: `hasBlock_transferOp` (scale ∏ b x), `hasBlock_transferOp_unit` (s
 FinalCode: `exists_final_unitary` (x₀ ∉ U, x₁ ∈ U, good {x₁}: codeDensity v = avg_l W_l pointDens(x₀) W_l†, ApproxOn … 0 (W_l)), `exists_cost_bound`.
 FinalVisit: `visitOK_final`, `visitOK_final_code`, `restrict_tileOp`.
 FirstCodes: `first_codes` (one tile), `exists_first_codes` (all tiles, from noisyDens), `gradedData_labelFrame`, `isFrame_labelFrame`, `labelVecs_eq_cols`.
+
+LabelBlocks: `hasBlock_diagonal_comp` (diagonal operator of a computed word), `exists_label_circuit`, `exists_root_block`, `exists_amp_block` (rootAmp),
+  `hasBlock_charCol`, `norm_charCol_sub_le`, `hasBlock_gopT`.
+PatchVisitBlocksAux: `Sizes.exists_exponent` (one exponent for all costs), `exists_sub_block` (Φ holomorphic with blocks of scale 2 on |t| ≤ ρ ⟹ block of
+  Φ 1 - Φ 0 at scale 24/ρ), `card_digits_le`, `gradedData_mono`, `region_gram`, `charCol_gram`. PatchVisitBlocks: `columnBlocks`.
 
 ## Decisions worth knowing
 * No label and no noise at storage sites; they are in the cores (distance > X from other tiles). Linear distance: kU is a fraction of the storage sites of ONE tile.

@@ -1,9 +1,10 @@
 # CUT: label cut (E3), interpreter (E5), region executor (E4+E5)
 
-Files: GibbsDepth/LabelCut.lean (PROVED, 699 lines), GibbsDepth/GateInterpreter.lean (PROVED, 489 lines; GateNet now also has
-gate_idx_one, coef_one; runGates_eq_sum needs u i ≠ v i). Axioms: propext, Classical.choice, Quot.sound only.
-TARGET for the region circuits (fixed with GEO): `Exec.RegionCircuitsPoly q` in GibbsDepth/ExecCells.lean (GEO's definitions).
-later GibbsDepth/RegionExecutor*.lean.
+STATUS (23 Dec, final hand-back): all files below compile with 0 sorry, axioms propext/Classical.choice/Quot.sound only,
+lines ≤ 110, not imported by GibbsDepth.lean: LabelCut (699 l.), GateInterpreter (~540), RegionExecutorReuse (189),
+RegionExecutorLoad (~285), RegionExecutorDigit (~335), RegionExecutorUnit (~335), RegionExecutorStep (~80),
+RegionExecutorCells (~145). `Exec.RegionCircuitsPoly q` is NOT proved: see §3.3 for what remains.
+TARGET (GEO's ExecCells.lean): `Exec.RegionCircuitsPoly q`.
 
 ## 1. LabelCut.lean (import GibbsDepth.Twirl, BlockRegisters)
 ```lean
@@ -46,43 +47,122 @@ def digitVal (x : Word (Fin K) q) : ℕ   -- base q, least significant first
 theorem HasBlock.pow_digits (|r| ≤ 1) K : HasBlock (K * synthDepth q 2) K 1 (choice fun x => r ^ digitVal x • 1)
 theorem prod_eq_prod_pow_count : ∏ i, a (κ i) = ∏ γ, a γ ^ #{i | κ i = γ}
 ```
-## 3. Region executor: design
-RESOURCES (coordinator, 13:30): blanks ≤ C #data + m (b log m)^K + (S b log m)^K (1 + m/B), free depth ≤ (S B b log m)^K, any B ≥ 1.
-So: per cell ≤ S^K' ≤ D² blanks (current item, processor blanks reused with a counter as in HasBlock.powerSum/list_prod_reuse);
-per record only digits·polylog (sorting, scans); per station poly(S) (Φ copy of one D×D square, ONE item description at a time).
-Hardware descriptions: the table of a cell is hard-wired and read SEQUENTIALLY (site after site); one marker per cell in the sorts;
-at every step of the stations, each cell writes the description of its current site into its marker, a join hands it to the
-stations whose current item is at that site, then everything is undone. Multiplicities: per cell, sequentially over (site, gate, label).
-Parameters: K₁ = (2S+1)² (ball), Δ = 2S+2, M translates, cell side D = M Δ, chunk length B. Choose M ≥ 8 K₁ ln q,
-B ≥ 32 D² ln q (both poly(S)); δ (net) = 1/(q⁴ S_g), S_g = S((2S+1)² + b + S) = number of gate entries of one processor.
-KEY = GEO's slots: flag + record (b digits) + crossing label (2 K₁ uniform digits). Only crossing records read their label.
-For a key with the records r₁..rₙ (initial segment of slots):
-1. TRANSLATE τ = first τ < M with n_cr(τ) ≤ 2n/M (exists: a ball meets walls of at most 2 translates). Classical, from the key; all
-   regions compute the same τ. Cells = mesh of side D shifted by τΔ(1,1), cut by the box. Region ρ owns the cells with corner in its
-   base box (side nr, multiple of D); Q ρ = base box + margin D; 4 rounds (GEO). The region circuit is a CHOICE over τ of fixed-τ circuits.
-2. CROSSING record r (ball meets ≥ 2 cells): op r = ∑_λ c_λ(op r) ⊗_cells weyl(λ|cell). The number c_λ(op r) is a STATION TASK of the
-   region owning the cell of loc r; the Weyl parts are ITEMS of the touched cells. Label λ = key digits (shared between regions).
-3. ITEMS of a cell: internal records (ball ∩ box ⊆ cell), Weyl parts, separators P_c = letterProj (J ∩ c) w (both ends, and between
-   consecutive items of different epochs), sorted by record string. Chunks of B items; all but the LAST chunk are STATION TASKS (private
-   uniform label on the cell, cost q^{2D²}); the data cell applies heisOp (heisProd of the chunk labels) (classical tree), then runs the
-   last chunk IN PLACE. Light and heavy cells are the same code (light = one chunk). Unused stations: empty task, label 0, factor 1.
-4. ONE ITEM MACHINE runs ≤ B items on a D×D register: internal record = interpreter with the description of the processor of its site
-   (looked up in a hard-wired table, one entry per site) and private gate choices; Weyl part = controlled Weyl (depth 2); separator =
-   controlled letter projection. In place: register = data cell. Station: register = one half of Φ, wrapped by HasFamily.labelCoeff.
-   Crossing task = the item machine with one item on the square around the ball.
-5. NUMBERS a of the net: every record is interpreted exactly once (in place or at a station), so the LCU of the choices costs exactly
-   (1+q⁴δ)^{S_g} per record. The numbers a(x, i, l) of site x are applied ONCE per region with multiplicity: count (CLS) + pow_digits.
-6. NORMALIZATION: label costs q^{2K₁ n_cr + 2D² n_p}, n_cr ≤ 2n/M, n_p ≤ 8n/B. Region ρ₀ pads with integer exponents:
-   (c₁⁻¹)^{n-μ₁n_cr-μ₂n_p} (c₁^{-μ₁} q^{2K₁})^{n_cr} (c₁^{-μ₂} q^{2D²})^{n_p}, μ₁ = M/4, μ₂ = B/16, c₁ = q^{2K₁/μ₁ + 2D²/μ₂} ≤ e².
-   ρ₀ also applies ini/nxt/fin and kills keys whose used slots are not an initial segment.
-OUTPUT: G ρ κ = [ρ₀: coef · valid · padding] · ∏_{crossing r of ρ} c_{λ_r}(op r) · ⊗_{cells c of ρ} q^{-2D² p_c} cellSeq_c · (1+q⁴δ)^{-S_g n_ρ}
-ASSEMBLY: E_λ ∏_ρ G ρ κ = c^{-n} coef(r) sepWord(r), c = c₁ (1+q⁴δ)^{S_g} ≤ e³; with GEO's sum_slotLaw (λ_GEO = ζ q^b c) this is
-(1+λ_GEO)^{-m} X.run, α = (1+λ_GEO)^m ≤ 1 + 1/E.
-Algebra needed: (A) multilinearity of sepWord in the ops (label sum), (B) factorization of sepWord over cells (ops in different cells
-commute, P = ⊗ P_c), (C) separators inside a cell collapse (P_c² = P_c), (D) chunks, (E) LabelCut.
+## 3. Region executor (target `Exec.RegionCircuitsPoly q`, GEO's ExecCells.lean, costBase version)
 
-## 4. Needs
-CLS: Fast.sort / count / nth / lookup / compact / scan / add_num (as in CLS.md); a constant (hard-wired) table as a Computes;
-the pull-back of a family along a computation: Computes f → HasFamily over the output register of f → HasFamily of A ∘ f.
-FMT: the slot record = b digits ⊕ 2K₁ label digits (only my region operators read them). Processors: I use the gates of the free
-circuit of depth S behind `HasBlock S S 1 (choice A)` (FreeLayerOn.exists_gates), phases absorbed into gates.
+### 3.1 Design (agreed with GEO, CLS; constants changed by GEO: chunk D = 32 D², cutExp D = 2 (2D)²)
+Budget: depth C (D + Y)^K, blanks C (h² + m + 1) Y^K, Y = costBase. So NOTHING per data site and no D² per cell; D² only
+per station (≤ m/(8D²) stations, compacted from the chunk starts).
+* G ρ = product over τ₀ < shifts S of blocks "if tr κ = τ₀ then G_τ₀ κ else 1"; G_τ₀ has fixed cells.
+* UNIT = register + decoder (square position (2D × 2D) ↦ wire). In-place unit of a cell: register = its data sites (fixed for τ₀).
+  Station: register = a 2D × 2D square (dummies outside the cell) ⊕ partner square (Φ). Crossing station (per slot): the window.
+* STEP t < chunk: every unit applies its t-th item. Processor items: description = CLS table (procEntry) at the item's site,
+  wires converted to square positions; PRIVATE choices per unit and gate (law 1 : δ/2 per Weyl choice), phases procPhase by
+  CLS's phaseDepth_uses, record loaded (HasBlock.of_loaded), interpreter (exists_interpreter), LCU average INSIDE the step block
+  (key_average), so the step block is exact: θ = (1 + q⁴δ)^(-gateCount) per processor item. Crossing Weyl parts: interpreter
+  entries with Weyl instructions (no choices). Separators: in place the fixed cellProj block (of_letterProj), at stations the
+  masked projector (mask per position from a table, station-size register).
+* LOOP over t: HasBlock.list_prod_reuse_par (quantum work tested in blocks, work × (1 + log chunk)); classical step data as DATA
+  (HasBlock.pullback_data, pullbackOp_mul_addWord), compressed at the end.
+* STATIONS: labelCoeff of the chunk product with a private uniform label on the square (HasFamily.labelCoeff): factor
+  q^(-cutExp D) per cut chunk. Data cell: Weyl of the product of its stations' labels, position by position (CLS: entries_prod
+  with the one-site Heisenberg monoid), phase digit accumulated.
+* NUMBERS: θ per record of the region (every processor runs once through the interpreter), crossing coefficients at crossing
+  stations (key labels), (0,0): CLS hasBlock_start (valid · coef · q^(-padExp)).
+
+### 3.2 Proved files (not imported by GibbsDepth.lean)
+GibbsDepth/RegionExecutorReuse.lean (0 sorry):
+```lean
+theorem HasBlock.mul_reuse_with (h₁ : HasBlock d₁ w α₁ A₁) (h₂ : HasBlock d₂ w α₂ A₂)
+    (hP : HasBlock dP wP 1 (letterProj (univ.map (inl : V ↪ V ⊕ Fin w))ᶜ (0 : Word (V ⊕ Fin w) q))) :
+    HasBlock (d₁ + dP + d₂) (w + wP) (α₁ * α₂) (A₁ * A₂)
+theorem HasBlock.letterProj_blocks (hq : 2 ≤ q) (nb w0 : ℕ) :
+    HasBlock (2 * w0 ^ 2 + 2) nb 1 (letterProj (univ.map (inl : V ↪ V ⊕ Fin (nb * w0)))ᶜ (0 : Word (V ⊕ Fin (nb * w0)) q))
+theorem HasBlock.list_prod_reuse_par (hq : 2 ≤ q) (nb w0 k : ℕ) (hl : l.length ≤ 2 ^ k)
+    (h : ∀ i ∈ l, HasBlock (D i) (nb * w0) (β i) (B i)) :
+    HasBlock ((l.map D).sum + (2 ^ k - 1) * (2 * (w0 + k) ^ 2 + 2)) (nb * (w0 + k)) (l.map β).prod (l.map B).prod
+```
+GibbsDepth/RegionExecutorLoad.lean (0 sorry):
+```lean
+theorem HasBlock.of_loaded {M : Op ((V ⊕ Bc) ⊕ Fin w) q} (hM : FreeDepth d M) {G : Word Bc q → Op V q} (hα : 0 < α)
+    (h : ∀ o i j, M (Sum.elim (Sum.elim i o) 0) (Sum.elim (Sum.elim j o) 0) = (α : ℂ)⁻¹ * G o i j) :
+    HasBlock (d + 2) (Fintype.card Bc + w) α (choice G)          -- M reads a load register Bc (copy of the out register)
+def pullbackOp (σ : Equiv.Perm (Word (K ⊕ (O ⊕ Fin c)) q)) (A : Op (V ⊕ O) q) : Op (V ⊕ (K ⊕ (O ⊕ Fin c))) q
+theorem HasBlock.pullback_data (hG : HasBlock d w α (choice G')) (hσ : FreeDepth dσ (wordOp σ)) :
+    HasBlock (dσ + d + dσ) w α (pullbackOp σ (choice G'))
+theorem pullbackOp_mul_addWord (hF : ∀ κ y, σ (Sum.elim κ (Sum.elim y 0)) = Sum.elim κ (Sum.elim (y + F κ) 0)) :
+    pullbackOp σ (choice G) * addWord (dataEmb V K O c) 0 = addWord (dataEmb V K O c) 0 * choice fun κ => G (F κ)
+```
+GibbsDepth/RegionExecutorDigit.lean (0 sorry): processors as gate lists and the TABLES for CLS.
+```lean
+abbrev ProcW Q x b S := ((nbhd {x} S ∩ Q : Finset (Site L)) ⊕ Fin b) ⊕ (Fin S ⊕ Fin 2)   -- wires of the processor of x
+abbrev PWire b S := (Win S ⊕ Fin b) ⊕ (Fin S ⊕ Fin 2)                                    -- the same, relative to the site
+def gateCount T b S := T * (winCard S + b + S + 2) + 1
+def loadIn Q x S w := addWord (inl.trans inl) (Sum.elim (Sum.elim 0 w) 0)                 -- record loaded, blanks blank
+theorem exists_procGates (hX : X.Small T S Q loc) (x) : ∃ (u v : Fin (gateCount T b S) → ProcW Q x b S) g A,
+    (∀ i, u i ≠ v i) ∧ (∀ i, g i ∈ unitary _) ∧ (∀ w, loc w = x → X.op (toLex w) = embed _ (A w)) ∧
+    ∀ w, (loadIn Q x S w)ᴴ * runGates u v g * loadIn Q x S w = A w
+def relPos S x y : Win S        theorem relPos_injOn x : Set.InjOn (relPos S x) (nbhd {x} S)
+def procEmb Q x b S : ProcW Q x b S ↪ PWire b S
+def procGates hX x : Fin (gateCount T b S) → ProcW Q x b S × ProcW Q x b S × Op (Fin 2) q     -- chosen once
+def procEntry hX (N : GateNet q δ) x i : PWire b S × PWire b S × Fin N.size                   -- TABLE for computes_table
+def procPhase hX N x i : Choice q → ℂ     (none ↦ 1, some (l, s) ↦ N.coef (gate) l s);  norm_procPhase : ‖·‖ = 1
+```
+def procOp hX x : Word (Fin b) q → Op (nbhd {x} S ∩ Q) q;  op_eq_procOp (loc w = x) : X.op (toLex w) = embed _ (procOp hX x w)
+theorem procGates_load : (loadIn Q x S w)ᴴ * runGates (procGates ·).1 (·).2.1 (·).2.2 * loadIn Q x S w = procOp hX x w
+procGates_ne, procGates_mem
+```
+GibbsDepth/RegionExecutorUnit.lean (0 sorry): one unit = interpreter on R ⊕ (Fin b ⊕ Fin p) with a loaded record.
+```lean
+def choiceLaw q δ : Choice q → ℝ   (none ↦ 1, some ↦ δ/2);  sum_choiceLaw : Σ = 1 + q⁴ δ;  GateNet.phase N g : Choice q → ℂ
+theorem GateNet.lcu_runGates : Σ_l (∏ choiceLaw (l i) / (1 + q⁴δ)) • ((∏ N.phase (g i) (l i)) • runGates u v (choose)) =
+    ((1 + q⁴δ)^s)⁻¹ • runGates u v g
+theorem runGates_extendOp ψ : runGates (ψ ∘ u) (ψ ∘ v) g = extendOp ψ (runGates u v g);  runDesc_some (rfl)
+def unitLoad R p w := addWord inl (Sum.elim 0 (Sum.elim w 0));  def unitOp G dec x w := (unitLoad R p w)ᴴ * runDesc G (dec ∘ entries x) * unitLoad R p w
+theorem unit_block G hG dec s : HasBlock (interpDepth q |R ⊕ (Fin b ⊕ Fin p)| |ι| s |E| + 2) (b + p) 1
+    (choice fun o : Word ((Fin s × E) ⊕ Fin b) q => unitOp G dec (o ∘ inl) (o ∘ inr))
+def Exec.instrGate N : Fin N.size ⊕ Label (Fin 2) q → Op (Fin 2) q;  def Exec.instr N g : Choice q → Fin N.size ⊕ Label (Fin 2) q
+def Exec.procUnitEmb (ψ : (nbhd {x} S ∩ Q) ↪ R) : ProcW Q x b S ↪ R ⊕ (Fin b ⊕ Fin (S + 2))
+theorem Exec.unitLoad_extendOp : (unitLoad R (S+2) w)ᴴ * extendOp (procUnitEmb ψ) M * unitLoad R (S+2) w = extendOp ψ ((loadIn Q x S w)ᴴ * M * loadIn Q x S w)
+theorem Exec.unitOp_lcu_proc hX N x ψ dec desc
+    (hdesc : ∀ l i, dec (desc l (i, ·)) = some (procUnitEmb ψ (procGates hX x i).1, procUnitEmb ψ (procGates hX x i).2.1, instr N (procGates hX x i).2.2 (l i))) w :
+    Σ_l (∏ choiceLaw (l i)/(1+q⁴δ)) • ((∏ N.phase (gate i) (l i)) • unitOp (instrGate N) dec (desc l) w) = ((1+q⁴δ)^gateCount)⁻¹ • extendOp ψ (procOp hX x w)
+```
+GibbsDepth/RegionExecutorStep.lean (0 sorry): averages over private choices of many units.
+```lean
+theorem sum_units (p : Fin n → Word E q → ℂ) (M : Fin n → Word E q → R) :
+    Σ_{l : Word (Fin n × E) q} (∏ u, p u (l (u, ·))) • (List.ofFn fun u => M u (l (u, ·))).prod = (List.ofFn fun u => Σ_a p u a • M u a).prod
+theorem HasBlock.average_choices (h : HasBlock d w 1 (choice fun x : Word (K ⊕ C) q => F (x ∘ inl) (x ∘ inr))) (hp : KeyLaw d' w' p) :
+    HasBlock (d + 2 d') (|C| + w' + w) 1 (choice fun κ => Σ_l (p l : ℂ) • F κ l)
+```
+GibbsDepth/RegionExecutorCells.lean (0 sorry; imports GEO's ExecSupport): tables of a translate in cell coordinates.
+```lean
+abbrev Pos D := Fin (2 * D) × Fin (2 * D);  abbrev CWire D b S := (Pos D ⊕ Fin b) ⊕ (Fin S ⊕ Fin 2)
+def Setup.posOf τ y : Option (Pos D)  (from GEO's cellPos);  posOf_isSome hD;  posOf_injOn hD hτ c (on cellSites τ c)
+def Setup.cellWire τ : ProcW Q x b S → Option (CWire D b S)
+def Setup.procEntryCell hX N τ x i : Option (CWire D b S × CWire D b S × Fin N.size)     -- TABLE per translate for computes_table
+def Setup.siteAt τ c p : Option (cellSites τ c);  siteAt_posOf hD hτ (hy : y ∈ cellSites τ c) (hp : posOf τ y = some p) : siteAt τ c p = some ⟨y, hy⟩
+def Setup.unitWire τ c : CWire D b S → Option (cellSites τ c ⊕ (Fin b ⊕ Fin (S + 2)))    -- decoder of the in-place unit of c
+theorem Setup.unitWire_cellWire hD hτ (hQ : nbhd {x} S ∩ Q ⊆ cellSites τ c) z :
+    (cellWire τ z).bind (unitWire τ c) = some (procUnitEmb ⟨inclusion⟩ z)
+theorem Setup.itemOp_eq_procOp hX hD hτ x (hc : ¬ Crosses τ (pos x)) :
+    itemOp τ (home τ (pos x)) x = embed (cellSites τ (home τ (pos x))) (extendOp ⟨inclusion⟩ (procOp hX (site x) (x ∘ inl)))
+```
+So for an in-place unit the hypothesis `hdesc` of unitOp_lcu_proc holds when the description digits decode, through
+unitWire ∘ cellWire, to the table entries; and the exact output is GibbsDepth's `itemOp` (times θ).
+
+### 3.3 What remains for RegionCircuitsPoly (blueprint, in this order)
+A. DONE except the code of the choices (flag, label, sign digits; law choiceLaw/(1+q⁴δ) by KeyLaw.of_synthesis + KeyLaw.pi)
+   and the decoder of a station (identity on Pos).
+B. Step block (all units of the region, fixed τ₀, step t): CLS fast_cellItem / station items (compact + access), computes_table
+   per gate index, phaseDepth_uses; unit_block per unit, HasBlock.parallel; pullback_data; average_choices + sum_units +
+   unitOp_lcu_proc ⇒ exact step: per unit θ^[proc item] · itemOp (cell restriction). Separators: in place `of_letterProj` on
+   J ∩ cellSites (fixed), controlled by the sep flag; stations: masked projector (indicator diagonal, per-position blanks).
+   Crossing Weyl parts: interpreter entries with Weyl instructions (table of (cellPos, corner) per window position).
+C. Loop t < chunk: list_prod_reuse_par (w0 = 1) + pullbackOp_mul_addWord + compress.
+D. Stations: HasFamily.labelCoeff on the squares (LabelCut), private uniform label (KeyLaw.uniform) ⇒ q^(-cutExp D) per cut chunk;
+   data cell: Weyl of the station labels position by position (CLS Fast.entries_prod with the one-site Heisenberg monoid).
+E. Crossing stations (per slot, window register, key label): labelCoeff (winOp) via unit + HasFamily.labelCoeff.
+F. (0,0): CLS hasBlock_start. Product over τ₀ of controlled blocks. Final identity with Setup.regionOp: chunks of cellSeq,
+   LabelCut.list_prod_eq_sum_labels, θ per record.
+CLS (handed back): computes_table, phaseDepth_uses, fast_cellItem, fast_regionItems, fast_padExp, hasBlock_start, entries_prod are
+still sorry in GibbsDepth/RegionNumbers.lean / RegionClassical.lean (statements fixed).

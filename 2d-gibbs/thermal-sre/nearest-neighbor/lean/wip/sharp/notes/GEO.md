@@ -96,3 +96,30 @@ Every permutation of a box of side n costs 4 n layers, whatever the distances. S
 the letter is passed on in m layers (m ≤ c n), so no doubling and no nested boxes are needed; (c) for every round one permutation brings the data, the key copy and
 the blanks of each region to its own square of side s, where the free circuit runs at the cost 8 s + 2 per layer, all regions in parallel;
 (d) everything is undone. Total (12 c + 48) n + (c + 2) d (8 s + 2).
+
+## 7. EXEC assembly (second task, with CUT): the region operators and the identity
+
+Files (mine): ExecCells.lean (shared definitions, the interface `Exec.RegionCircuitsPoly q`), ExecMesh.lean
+(arithmetic of cells on a cycle), ExecSupport.lean (windows, supports, positions in cells, used cells),
+ExecCount.lean (crossings, chunks, exact padding), ExecAlgebra.lean (products with separators, factorization over
+cells, multilinearity, Weyl expansion on a part), ExecIdentity.lean (the identity for one path), ExecRegions.lean
+(rounds, disjointness, size and diameter of the data of a region), ExecAssembly.lean (ExecTheorem; in progress).
+
+Interface for CUT (ExecCells.lean): `RegionCircuitsPoly q := ∃ C K, ∀ L a b e m T S 𝒟 h, 1 ≤ h →
+shifts S * stride S ≤ 𝒟.D → 𝒟.J ⊆ digitBox q a 𝒟.o → 𝒟.X.Small T S (digitBox q a 𝒟.o) (readSite 𝒟.o 𝒟.px 𝒟.py) →
+∃ θ ∈ [1/2, 1], ∀ ρ, ∃ G : Word (KeyDigits m b S) q → Op (𝒟.base h ρ) q,
+HasBlock (C * (𝒟.D + 𝒟.costBase m T) ^ K) (C * (h ^ 2 + m + 1) * 𝒟.costBase m T ^ K) 1 (choice G) ∧
+∀ κ with flags 0/1, embed _ (G κ) = if ρ = (0,0) ∧ ¬ UsesFirst (nUsed κ) κ then 0 else 𝒟.regionOp θ h ρ (usedSlots κ)`,
+`costBase = T + S + a + b + Nat.log 2 (m + 1) + Nat.log 2 D + 2`.
+
+Main proved statements (0 sorry):
+- `Setup.supportedOn_regionOp (hX : Small T S box readSite) (hD : shifts S * stride S ≤ 𝒟.D) θ h ρ s :
+  SupportedOn (𝒟.base h ρ) (𝒟.regionOp θ h ρ s)` (ExecSupport).
+- `Setup.relCoord_lt`, `Setup.cellPos_injOn`, `Setup.nbhd_subset_cellSites`, `Setup.home_winSite_mem_touched`
+  (for CUT's tables).
+- `Setup.padExp_add (hD) s : padExp (tr s) s + 2 winCard S nCross (tr s) s + cutExp D nCutAll (tr s) s = 2 n`.
+- `Setup.sum_labels_prod_regionOp (hX) (hD) (hJ) (hL : 2 S + 1 ≤ L) (hR : 𝒟.Covers h Rs) θ (r : Fin n → Word (Fin b) q) :
+  ∑ l, (Rs.map fun ρ => 𝒟.regionOp θ h ρ fun i => mkSlot (r i) (l i)).prod =
+    (θ ^ n * q ^ (2 winCard S n - 2 n)) • (X.coef (records) • X.sepWord ep (q ^ e) (letterProj J w) (records))`.
+- `Setup.covers_rounds`, `Setup.pairwise_round`, `Setup.card_base_le : #(base h ρ) ≤ ((h + 2) D) ^ 2`,
+  `Setup.diam_base_le : DiamLE (base h ρ) (2 (h + 2) D)` (ExecRegions).

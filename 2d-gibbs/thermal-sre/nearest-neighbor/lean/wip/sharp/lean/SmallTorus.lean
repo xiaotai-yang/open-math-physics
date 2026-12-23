@@ -9,7 +9,31 @@ import GibbsDepth.ExecStatement
 /-!
 # Global updates on small tori
 
-draft
+The two regimes of Theorem 1 with power slack in which the torus has no room for local updates
+(`SlackStatement.lean`). The budget is `E ≤ L ^ (2 - κ)`, and `L ≤ E`.
+
+* `smallAbove_of_inputs` (`SmallAbove`, regime T2a): above the temperature threshold and for
+  `L ≤ C₀ E / log (2 + E)` the depth is of the order `E / log (2 + E)`.
+* `smallBelow_of_inputs` (`SmallBelow`, regime T3a): below the threshold, at the budget `E = L ^ (2 - κ)`,
+  the depth is double exponential in `(1 + β J)³`.
+* `slack_depth_of_inputs`: Theorem 1 with power slack for all tori, from the inputs of the other groups.
+
+**The proof.** The change of scale gives an exact resolution of the amplitude through a length `ℓ`, a small
+power of `E`, into branches `gprod ws * gprod us |w⟩` with weak gates `ws` and exact circuits `us`.
+1. The letters of `w` become one more layer of `us` (`letterLayer`). With the thermal corrections of the
+   lengths in `(ℓ, N]`, `N = O(E / log E)`, the vector is then `gprod us * M |0⟩`, where `M` is the product
+   of all weak gates, conjugated by `us` (`gateVec_letters`, `exists_circuit_of_zero`).
+2. `M` is one path sum on the whole torus (`TorusExpansions`, `TorusSum`), and `‖M - 1‖ ≤ 1 / 4`.
+3. One global update prepares the direction of `M |0⟩` from the word of zeros. Above the threshold it runs in
+   parallel: the executor gives a program, and `exists_parallel_preparation` turns it into a circuit of depth
+   `O(L)` (`exists_parallel_of_sum`). Below the threshold it runs in series, with a depth polynomial in `E`
+   and in the depth `F` of the exact synthesis at the start length (`exists_serial_of_sum`).
+4. The circuit `us` is applied at the end, and `exactEnsemble_of_torus` gives the exact ensemble of the Gibbs
+   state.
+
+**The exponents.** From `E ≤ L ^ (2 - κ)` one gets `L ≥ E ^ (1/2 + κ/4)`, the slack that the executor needs,
+and `L² ≥ E ^ (1 + κ/2)`. So the keys and the touched sites fill only a small fraction of the torus, and the
+errors `e^{-c L²}` of the selection are below `e^{-5 E}`.
 -/
 
 noncomputable section
@@ -144,7 +168,8 @@ theorem digitBox_eq_univ {a : ℕ} (h : L ≤ q ^ a) (o : Site L) : digitBox q a
     ⟨(x.1 - o.1).val, (ZMod.val_lt _).trans_le h, (x.2 - o.2).val, (ZMod.val_lt _).trans_le h, ?_⟩
   rw [ZMod.natCast_zmod_val, ZMod.natCast_zmod_val, add_sub_cancel, add_sub_cancel]
 
-/-- A path sum with small circuits has coefficients of modulus at most one, and its operations are contractions. -/
+/-- A path sum with small circuits has coefficients of modulus at most one, and its operations are
+contractions. -/
 theorem bounded_of_small {X : PathSum (Rec b q) (Site L) q} {T S : ℕ} {Q : Finset (Site L)}
     {loc : Word (Fin b) q → Site L} (h : X.Small T S Q loc) : X.Bounded := by
   have hdiag : ∀ {B : Type} [Fintype B] [DecidableEq B] {f : Word B q → ℂ} {d w : ℕ},
@@ -179,8 +204,10 @@ theorem norm_run_sub_one_le {X : PathSum (Rec b q) (Site L) q} (h : X.Bounded) {
     _ = 1 / 8 * ∑ n ∈ range m, (1 / 8 : ℝ) ^ n := (mul_sum _ _ _).symm
     _ ≤ 1 / 8 * (1 / (1 - 1 / 8)) := by
         refine mul_le_mul_of_nonneg_left ?_ (by norm_num)
-        rw [one_div (1 - (1 / 8 : ℝ)), ← tsum_geometric_of_lt_one (by norm_num) (by norm_num : (1 / 8 : ℝ) < 1)]
-        exact (summable_geometric_of_lt_one (by norm_num) (by norm_num)).sum_le_tsum _ fun n _ => by positivity
+        rw [one_div (1 - (1 / 8 : ℝ)),
+          ← tsum_geometric_of_lt_one (by norm_num) (by norm_num : (1 / 8 : ℝ) < 1)]
+        exact (summable_geometric_of_lt_one (by norm_num) (by norm_num)).sum_le_tsum _
+          fun n _ => by positivity
     _ = 1 / 7 := by norm_num
 
 end Sums
@@ -190,9 +217,9 @@ end Sums
 section Updates
 variable {L q : ℕ} [NeZero L] [NeZero q]
 
-/-- **An operator given by a path sum on the whole torus**, up to the error `e^{-8 E}`. This is the conclusion of
-`TorusExpansions`: at most `m ≤ E` records of `b ≤ C₂ log E` digits, small circuits of depth at most `F E ^ κ`, and
-radii and numbers of blanks at most `E ^ κ`. -/
+/-- **An operator given by a path sum on the whole torus**, up to the error `e^{-8 E}`. This is the
+conclusion of `TorusExpansions`: at most `m ≤ E` records of `b ≤ C₂ log E` digits, small circuits of depth at
+most `F E ^ κ`, and radii and numbers of blanks at most `E ^ κ`. -/
 def TorusSum (κ C₂ E : ℝ) (F : ℕ) (M : Op (Site L) q) : Prop :=
   ∃ (a b T S m : ℕ) (px py : Fin a → Fin b) (ζ : ℝ) (X : PathSum (Rec b q) (Site L) q),
     L ≤ q ^ a ∧ q ^ a ≤ q * L ∧ (T : ℝ) ≤ F * E ^ κ ∧ (S : ℝ) ≤ E ^ κ ∧ (b : ℝ) ≤ C₂ * Real.log E ∧
@@ -213,7 +240,8 @@ theorem vnorm_target {b m : ℕ} {X : PathSum (Rec b q) (Site L) q} (hX : X.Boun
       _ ≤ E ^ 4 := pow_le_pow_left₀ zero_le_two hE 4
   have h2 := norm_run_sub_one_le hX hζ (h1.trans hE4) m
   have hs : vnorm (Pi.single 0 1 : Word (Site L) q → ℂ) = 1 := vnorm_single 0
-  have h3 : vnorm (X.run (fun _ => 0) 1 1 ζ m *ᵥ Pi.single 0 1 - M *ᵥ Pi.single 0 1) ≤ Real.exp (-(8 * E)) := by
+  have h3 : vnorm (X.run (fun _ => 0) 1 1 ζ m *ᵥ Pi.single 0 1 - M *ᵥ Pi.single 0 1) ≤
+      Real.exp (-(8 * E)) := by
     rw [← sub_mulVec]
     refine (vnorm_mulVec_le _ _).trans ?_
     rw [hs, mul_one]
@@ -254,10 +282,10 @@ theorem exists_le_rpow (M : ℝ) {s : ℝ} (hs : 0 < s) : ∃ E₀ : ℝ, 1 ≤ 
   obtain ⟨E₀, h⟩ := Filter.eventually_atTop.mp ((tendsto_rpow_atTop hs).eventually_ge_atTop M)
   exact ⟨max E₀ 1, le_max_right _ _, fun E hE => h E ((le_max_left _ _).trans hE)⟩
 
-/-- **The parallel update of a path sum** (regime T2a). For the slack `κ` of the budget, `E ≤ L ^ (2 - κ)`, there is
-an exponent `κ'` for the overheads such that every operator `M` that is given by a path sum as in `TorusSum`, with
-circuits of depth at most `E ^ κ'`, has a circuit of depth `C L` that prepares the direction of `M |0⟩`. The program
-comes from the executor, and `exists_parallel_preparation` turns it into a circuit. -/
+/-- **The parallel update of a path sum** (regime T2a). For the slack `κ` of the budget, `E ≤ L ^ (2 - κ)`,
+there is an exponent `κ'` for the overheads such that every operator `M` that is given by a path sum as in
+`TorusSum`, with circuits of depth at most `E ^ κ'`, has a circuit of depth `C L` that prepares the direction
+of `M |0⟩`. The program comes from the executor, and `exists_parallel_preparation` turns it into a circuit. -/
 theorem exists_parallel_of_sum {q : ℕ} [NeZero q] (hq : 2 ≤ q) (hX : ExecTheorem q) {κ : ℝ} (hκ : 0 < κ)
     (hκ1 : κ ≤ 1) : ∃ κ' : ℝ, 0 < κ' ∧ ∀ C₂ : ℝ, ∃ (C : ℕ) (E₁ : ℝ), ∀ (L : ℕ) [NeZero L] (E : ℝ)
       (M : Op (Site L) q), E₁ ≤ E → E ≤ (L : ℝ) ^ (2 - κ) → (L : ℝ) ≤ E → TorusSum κ' C₂ E 1 M →
@@ -419,10 +447,10 @@ theorem exists_parallel_of_sum {q : ℕ} [NeZero q] (hq : 2 ≤ q) (hX : ExecThe
 /-! ### From the updates to the Gibbs state -/
 
 /-- **The exact ensemble from one global update per branch.** Let the amplitude through the length `ℓ` have a
-resolution with circuits, with the factor `F` in the depth. For every branch, with the letters of its word as one
-more layer of the frame, let a circuit of depth `D` prepare the direction of `M |0⟩` up to the error `e^{-4 E}`,
-where `M` is the product of the thermal corrections with lengths in `(ℓ, N]` and of the weak gates, conjugated by
-the frame. Then the Gibbs state has an exact ensemble of depth `D + F ℓ ^ p + 3`. -/
+resolution with circuits, with the factor `F` in the depth. For every branch, with the letters of its word as
+one more layer of the frame, let a circuit of depth `D` prepare the direction of `M |0⟩` up to the error
+`e^{-4 E}`, where `M` is the product of the thermal corrections with lengths in `(ℓ, N]` and of the weak
+gates, conjugated by the frame. Then the Gibbs state has an exact ensemble of depth `D + F ℓ ^ p + 3`. -/
 theorem exactEnsemble_of_torus {L q r₀ k K C₁ p ℓ N F D : ℕ} [NeZero L] [NeZero q] {J β E c c₁ : ℝ}
     (H : Interaction L q r₀ J) (hβ : 0 ≤ β) {G : Scales L r₀} (hF : Facts C₁ c₁ G (scaled H hβ))
     (hc₁ : 0 < c₁) (hℓ2 : 2 ≤ ℓ) (hF1 : 1 ≤ F) (hℓN : ℓ ≤ N) (hN0 : 1 ≤ N) (hE0 : 0 ≤ E)
@@ -473,9 +501,9 @@ theorem mul_reach_le {B E : ℝ} (hE : 1 ≤ E) (hB : Real.exp B ≤ E) : B * (E
     _ ≤ 1 * E := mul_le_mul_of_nonneg_right ((div_le_one h1).mpr h2) (by linarith)
     _ = E := one_mul E
 
-/-- **Small tori above the threshold** (regime T2a). The change of scale with circuits gives the branches at a length
-`ℓ` that is a small power of `E`. All gates of a branch form one path sum on the whole torus, and one global
-update in parallel applies it, at a depth of the order `L`. -/
+/-- **Small tori above the threshold** (regime T2a). The change of scale with circuits gives the branches at
+a length `ℓ` that is a small power of `E`. All gates of a branch form one path sum on the whole torus, and
+one global update in parallel applies it, at a depth of the order `L`. -/
 theorem _root_.GibbsDepth.smallAbove_of_inputs {q r₀ : ℕ} [NeZero q] (hq : 2 ≤ q)
     (hS : CircuitScalesStatement q r₀) (hX : ExecTheorem q) (hT : TorusExpansions q r₀) :
     SmallAbove q r₀ := by
@@ -484,9 +512,11 @@ theorem _root_.GibbsDepth.smallAbove_of_inputs {q r₀ : ℕ} [NeZero q] (hq : 2
   obtain ⟨k, K, C₁, p, c, c₁, γ₁, hc, hc₁, hγ₁, hscale⟩ := exists_circuit_scales hq hS
   obtain ⟨C₂, K₀, γ₀, hγ₀, hT⟩ := hT (k + 1) C₁ (p + 1) c c₁ κ' hc hc₁ hκ'
   obtain ⟨Cp, E₁, hpar⟩ := hpar C₂
-  obtain ⟨γ, hγ, hγ1, hγ0, hγp⟩ : ∃ γ : ℝ, 0 < γ ∧ γ ≤ γ₁ ∧ γ ≤ γ₀ ∧ γ ≤ 1 / (4 * (p + 1)) :=
-    ⟨min (min γ₁ γ₀) (1 / (4 * (p + 1))), lt_min (lt_min hγ₁ hγ₀) (by positivity),
-      (min_le_left _ _).trans (min_le_left _ _), (min_le_left _ _).trans (min_le_right _ _), min_le_right _ _⟩
+  obtain ⟨γ, hγ, hγ1, hγ0, hγκ, hγp⟩ :
+      ∃ γ : ℝ, 0 < γ ∧ γ ≤ γ₁ ∧ γ ≤ γ₀ ∧ γ ≤ κ' ∧ γ ≤ 1 / (4 * (p + 1)) :=
+    ⟨min (min γ₁ γ₀) (min κ' (1 / (4 * (p + 1)))), lt_min (lt_min hγ₁ hγ₀) (lt_min hκ' (by positivity)),
+      (min_le_left _ _).trans (min_le_left _ _), (min_le_left _ _).trans (min_le_right _ _),
+      (min_le_right _ _).trans (min_le_left _ _), (min_le_right _ _).trans (min_le_right _ _)⟩
   rw [le_div_iff₀ (by positivity)] at hγp
   obtain ⟨A₁, hscale⟩ := hscale K₀ γ hγ hγ1
   obtain ⟨A₂, hT⟩ := hT γ 8 hγ hγ0
@@ -526,7 +556,9 @@ theorem _root_.GibbsDepth.smallAbove_of_inputs {q r₀ : ℕ} [NeZero q] (hq : 2
     have h3 : K₀ * (1 + β * J) ^ 3 ≤ A * (1 + β * J) ^ 3 :=
       mul_le_mul_of_nonneg_right (by linarith [le_abs_self K₀]) (by linarith)
     linarith
-  obtain ⟨G, ℓ, hGM, hGs, hF, hℓ1, hℓ2, hres⟩ := hscale L J β E H hβ hrange
+  obtain ⟨G, ℓ, hGM, hGs, hGsE, hF, hℓ1, hℓ2, hres⟩ := hscale L J β E H hβ hrange
+  replace hGsE : (G.s : ℝ) ≤ E ^ (κ' / 8) :=
+    hGsE.trans (Real.rpow_le_rpow_of_exponent_le hE1 (by linarith))
   rw [← slowWeak_one] at hres
   have hγ' : γ * (4 * (p + 1)) = 2 * (2 * γ * p) + 4 * γ := by ring
   have hγ'' : 0 ≤ 2 * γ * p := by positivity
@@ -556,13 +588,13 @@ theorem _root_.GibbsDepth.smallAbove_of_inputs {q r₀ : ℕ} [NeZero q] (hq : 2
       _ = _ := by ring
   · -- one update for every branch
     exact hpar L E _ (by linarith [le_abs_self E₁]) hEL hLE
-      (hT L J β E H hβ G ℓ N 1 ws us 0 (by linarith [le_abs_self A₂]) hlog hLE hGM hGs hF hℓ1 hℓ2 hNE le_rfl
-        hbr hcirc)
+      (hT L J β E H hβ G ℓ N 1 ws us 0 (by linarith [le_abs_self A₂]) hlog hLE hGM hGs hGsE hF hℓ1 hℓ2 hNE
+        le_rfl hbr hcirc)
 
 /-! ### The serial update of a path sum -/
 
-/-- **The serial update of a path sum** (regime T3a). As `exists_parallel_of_sum`, but the small circuits may have
-any depth `F E ^ κ'`. The depth of the circuit is polynomial in `E` and `F`. -/
+/-- **The serial update of a path sum** (regime T3a). As `exists_parallel_of_sum`, but the small circuits may
+have any depth `F E ^ κ'`. The depth of the circuit is polynomial in `E` and `F`. -/
 theorem exists_serial_of_sum {q : ℕ} [NeZero q] (hS : SerialPreparationStatement q) {κ : ℝ}
     (hκ : 0 < κ) (hκ1 : κ ≤ 1) : ∃ κ' : ℝ, 0 < κ' ∧ ∀ C₂ : ℝ, ∃ (C n₀ c₃ : ℕ) (E₁ : ℝ), ∀ (L : ℕ) [NeZero L]
       (E : ℝ) (F : ℕ) (M : Op (Site L) q), E₁ ≤ E → E ≤ (L : ℝ) ^ (2 - κ) → (L : ℝ) ≤ E → 1 ≤ F →
@@ -647,7 +679,8 @@ theorem exists_serial_of_sum {q : ℕ} [NeZero q] (hS : SerialPreparationStateme
       have hEF : E ≤ E * F := le_mul_of_one_le_right hEp.le hF1
       have h6 : (b : ℝ) ≤ |C₂| * (E * F) := by
         refine hb.trans ((mul_le_mul_of_nonneg_right (le_abs_self C₂) hlogE).trans ?_)
-        exact mul_le_mul_of_nonneg_left (((Real.log_le_sub_one_of_pos hEp).trans (by linarith)).trans hEF) habs
+        exact mul_le_mul_of_nonneg_left
+          (((Real.log_le_sub_one_of_pos hEp).trans (by linarith)).trans hEF) habs
       have h7 : (T : ℝ) ≤ E * F := hT.trans (by
         rw [mul_comm]; exact mul_le_mul_of_nonneg_right hκE (by linarith))
       have h8 : ((L + m + b + T + S + 1 : ℕ) : ℝ) ≤ (((⌈|C₂|⌉₊ + 5) * ⌈E⌉₊ * F : ℕ) : ℝ) := by
@@ -685,26 +718,29 @@ theorem exists_serial_of_sum {q : ℕ} [NeZero q] (hS : SerialPreparationStateme
 open SlackStatement FastAmplitudes
 
 /-- **The lengths below the threshold.** Let `z ≥ 1` stand for `(1 + β J)³`, and let the budget be
-`E = L ^ (2 - κ) ≤ exp (exp (a z))`. The start length `x` is between `e^{k₁ z}` and `e^{k₂ z}`, and the end length is
-`ℓ = ⌈E ^ γ⌉`. If `L ≥ e^{k₀ z}` for a constant `k₀`, all conditions of `CircuitScalesStatement` hold. -/
-theorem exists_lengths_below (Cb p₂ X₀ : ℕ) (Cl a : ℝ) {k₁ M γ κ : ℝ} (hk₁ : 0 ≤ k₁) (hM : 0 ≤ M) (hγ : 0 < γ)
-    (hγp : γ * (4 * (p₂ + 1)) ≤ 1) (hκ : 0 < κ) (hκ1 : κ ≤ 1) : ∃ k₂ k₀ : ℝ, 0 ≤ k₂ ∧
+`E = L ^ (2 - κ) ≤ exp (exp (a z))`. The start length `x` is between `e^{k₁ z}` and `e^{k₂ z}`, and the end
+length is `ℓ = ⌈E ^ γ⌉`. If `L ≥ e^{k₀ z}` for a constant `k₀`, all conditions of `CircuitScalesStatement`
+hold. -/
+theorem exists_lengths_below (Cb p₂ X₀ : ℕ) (Cl a : ℝ) {k₁ M γ κ τ : ℝ} (hk₁ : 0 ≤ k₁) (hM : 0 ≤ M)
+    (hγ : 0 < γ) (hτ : 0 < τ) (hγp : γ * (4 * (p₂ + 1)) ≤ 1) (hκ : 0 < κ) (hκ1 : κ ≤ 1) :
+    ∃ k₂ k₀ : ℝ, 0 ≤ k₂ ∧
       ∀ (z E : ℝ) (L : ℕ), 1 ≤ z → Real.exp (k₀ * z) ≤ L → E = (L : ℝ) ^ (2 - κ) →
         E ≤ Real.exp (Real.exp (a * z)) → (L : ℝ) ≤ E ∧ M ≤ E ∧ M * z ≤ Real.log E ∧ M ≤ E ^ γ ∧
-          ∃ x ℓ : ℕ, Real.exp (k₁ * z) ≤ x ∧ X₀ ≤ x ∧ 1 ≤ x ∧ (x : ℝ) ≤ Real.exp (k₂ * z) ∧ Cb * x ≤ L ∧
-            x ^ p₂ ≤ ℓ ∧ Cl * Real.log (Real.log ℓ) ≤ x ∧ ℓ ^ p₂ ≤ L ∧ E ^ γ ≤ ℓ ∧
-            (ℓ : ℝ) ≤ E ^ (2 * γ) ∧ 4 ≤ ℓ ∧ 1 ≤ Real.log ℓ := by
+          ∃ x ℓ : ℕ, Real.exp (k₁ * z) ≤ x ∧ X₀ ≤ x ∧ 1 ≤ x ∧ (x : ℝ) ≤ Real.exp (k₂ * z) ∧
+            (x : ℝ) ≤ E ^ τ ∧ Cb * x ≤ L ∧ x ^ p₂ ≤ ℓ ∧ Cl * Real.log (Real.log ℓ) ≤ x ∧
+            ℓ ^ p₂ ≤ L ∧ E ^ γ ≤ ℓ ∧ (ℓ : ℝ) ≤ E ^ (2 * γ) ∧ 4 ≤ ℓ ∧ 1 ≤ Real.log ℓ := by
   obtain ⟨k₁', hk₁'⟩ : ∃ k₁', k₁' = k₁ + |Cl| * |a| := ⟨_, rfl⟩
   have hk₁'0 : 0 ≤ k₁' := by rw [hk₁']; positivity
   obtain ⟨k₂, hk₂⟩ : ∃ k₂ : ℝ, k₂ = k₁' + (2 + X₀) := ⟨_, rfl⟩
   have hk₂0 : 0 ≤ k₂ := by rw [hk₂]; positivity
-  refine ⟨k₂, p₂ * k₂ / γ + (k₂ + Cb) + M + (M + 3) / γ, hk₂0, ?_⟩
+  refine ⟨k₂, p₂ * k₂ / γ + (k₂ + Cb) + M + (M + 3) / γ + k₂ / τ, hk₂0, ?_⟩
   intro z E L hz hL hE hEa
-  obtain ⟨k₀, hk₀⟩ : ∃ k₀, k₀ = p₂ * k₂ / γ + (k₂ + Cb) + M + (M + 3) / γ := ⟨_, rfl⟩
+  obtain ⟨k₀, hk₀⟩ : ∃ k₀, k₀ = p₂ * k₂ / γ + (k₂ + Cb) + M + (M + 3) / γ + k₂ / τ := ⟨_, rfl⟩
   rw [← hk₀] at hL
   have hz0 : 0 ≤ z := by linarith
   have e1 : 0 ≤ p₂ * k₂ / γ := by positivity
   have e2 : 0 ≤ (M + 3) / γ := by positivity
+  have e3 : 0 ≤ k₂ / τ := by positivity
   have hCb : (0 : ℝ) ≤ Cb := Nat.cast_nonneg _
   have hk₀0 : 0 ≤ k₀ := by linarith
   have hk₀z : k₀ ≤ k₀ * z := le_mul_of_one_le_right hk₀0 hz
@@ -745,10 +781,18 @@ theorem exists_lengths_below (Cb p₂ X₀ : ℕ) (Cl a : ℝ) {k₁ M γ κ : �
   obtain ⟨l1, l2, l3, l4⟩ := endLength hE1 (by linarith) hℓ
   have hγ' : γ * (4 * (p₂ + 1)) = 4 * (γ * p₂) + 4 * γ := by ring
   have hγ'' : 0 ≤ γ * p₂ := by positivity
-  refine ⟨x, ℓ, ?_, by omega, ?_, hx2, ?_, ?_, ?_, ?_, l1, l2, l3, l4⟩
+  refine ⟨x, ℓ, ?_, by omega, ?_, hx2, ?_, ?_, ?_, ?_, ?_, l1, l2, l3, l4⟩
   · refine le_trans (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right ?_ hz0)) hx1
     rw [hk₁']; exact le_add_of_nonneg_right (by positivity)
   · exact_mod_cast hone.trans hx1
+  · refine hx2.trans ?_
+    rw [Real.rpow_def_of_pos hE0]
+    refine Real.exp_le_exp.mpr ?_
+    have h1 : k₂ / τ ≤ k₀ := by linarith
+    rw [div_le_iff₀ hτ] at h1
+    calc k₂ * z ≤ k₀ * τ * z := mul_le_mul_of_nonneg_right h1 hz0
+      _ = k₀ * z * τ := by ring
+      _ ≤ Real.log E * τ := mul_le_mul_of_nonneg_right hlogE hτ.le
   · have h1 : ((Cb * x : ℕ) : ℝ) ≤ L := by
       push_cast
       calc (Cb : ℝ) * x ≤ Cb * Real.exp (k₂ * z) := mul_le_mul_of_nonneg_left hx2 hCb
@@ -836,7 +880,7 @@ theorem exists_depth_le (q K' p n₀ Cs c₃ : ℕ) [NeZero q] {s : ℝ} (hs : 0
         _ ≤ _ := mul_le_mul_of_nonneg_left hxW (by positivity)
     rw [startFactor, synthDepth]
     push_cast
-    rw [← Real.exp_log (show (0 : ℝ) < 144 * q ^ 2 by linarith), ← Real.exp_nat_mul, htF, Real.log_exp]
+    rw [← Real.exp_log (show (0 : ℝ) < 144 * q ^ 2 by linarith), ← Real.exp_nat_mul, htF]
     refine Real.exp_le_exp.mpr ((mul_le_mul_of_nonneg_right h2 hlq).trans_eq ?_)
     ring
   have hceil : (⌈E⌉₊ : ℝ) ≤ Real.exp (2 * W) := by
@@ -849,7 +893,8 @@ theorem exists_depth_le (q K' p n₀ Cs c₃ : ℕ) [NeZero q] {s : ℝ} (hs : 0
       _ ≤ Real.exp W * Real.exp W ^ s :=
           mul_le_mul htwo (Real.rpow_le_rpow hE0.le hEW hs) (by linarith) (Real.exp_pos _).le
       _ = _ := by rw [← Real.exp_mul, ← Real.exp_add]; ring_nf
-  have h1 : (Cs : ℝ) * (⌈E ^ s⌉₊ : ℝ) ^ n₀ * (c₃ * ⌈E⌉₊ * startFactor q (K' * x)) ^ n₀ ≤ Real.exp (tD * W) := by
+  have h1 : (Cs : ℝ) * (⌈E ^ s⌉₊ : ℝ) ^ n₀ * (c₃ * ⌈E⌉₊ * startFactor q (K' * x)) ^ n₀ ≤
+      Real.exp (tD * W) := by
     calc (Cs : ℝ) * (⌈E ^ s⌉₊ : ℝ) ^ n₀ * (c₃ * ⌈E⌉₊ * startFactor q (K' * x)) ^ n₀ ≤
           Real.exp (Cs * W) * Real.exp ((1 + s) * W) ^ n₀ *
             (Real.exp (c₃ * W) * Real.exp (2 * W) * Real.exp (tF * W)) ^ n₀ := by
@@ -875,8 +920,149 @@ theorem exists_depth_le (q K' p n₀ Cs c₃ : ℕ) [NeZero q] {s : ℝ} (hs : 0
           refine add_le_add (add_le_add (h1.trans (mono ?_)) (h2.trans (mono ?_))) (h3.trans (mono ?_)) <;>
             linarith
     _ = 3 * Real.exp ((tD + (tF + p) + 2) * W) := by ring
-    _ ≤ Real.exp (2 * W) * Real.exp ((tD + (tF + p) + 2) * W) := mul_le_mul_of_nonneg_right h3 (Real.exp_pos _).le
+    _ ≤ Real.exp (2 * W) * Real.exp ((tD + (tF + p) + 2) * W) :=
+        mul_le_mul_of_nonneg_right h3 (Real.exp_pos _).le
     _ = _ := by rw [← Real.exp_add]; ring_nf
 
+/-- **Small tori below the threshold** (regime T3a), at the largest budget `E = L ^ (2 - κ)`. The start
+length of the change of scale is a power of the mesh, so the exact synthesis has a depth `F` that is double
+exponential in `(1 + β J)³`. The end length is a small power of `E`. One global update in series applies all
+gates of a branch. -/
+theorem _root_.GibbsDepth.smallBelow_of_inputs {q r₀ : ℕ} [NeZero q] (hq : 2 ≤ q)
+    (hS : CircuitScalesStatement q r₀) (hU : SerialPreparationStatement q) (hT : TorusExpansions q r₀) :
+    SmallBelow q r₀ := by
+  intro κ a hκ hκ1
+  obtain ⟨κ', hκ', hser⟩ := exists_serial_of_sum hU hκ hκ1
+  obtain ⟨kb, Cb, C₁, c₀, c₁, hc₀, hc₁, -, hC₁, hamp⟩ :=
+    PolylogDepth.exists_amplitudes (fun C c hC hc => weakFormChange q hq hC hc)
+      (initialEnsemble_three q r₀ hq)
+  obtain ⟨k, K, K', p, p₂, X₀, c, C₀, Cl, hc, hscale⟩ := hS kb Cb C₁ c₀ c₁ hc₀ hc₁ hC₁
+  obtain ⟨C₂, K₀, γ₀, hγ₀, hT⟩ := hT (k + 1) C₁ (p + 2) (c / 2) c₁ κ' (half_pos hc) hc₁ hκ'
+  obtain ⟨Cs, n₀, c₃, E₁, hser⟩ := hser C₂
+  obtain ⟨m, Cm, p₀, hCm, hm, hamp⟩ := hamp (max K₀ C₀)
+  obtain ⟨γ, hγ, hγ0, hγp⟩ : ∃ γ : ℝ, 0 < γ ∧ γ ≤ γ₀ ∧ γ ≤ 1 / (4 * (p₂ + 1)) :=
+    ⟨min γ₀ (1 / (4 * (p₂ + 1))), lt_min hγ₀ (by positivity), min_le_left _ _, min_le_right _ _⟩
+  rw [le_div_iff₀ (by positivity)] at hγp
+  obtain ⟨A₂, hT⟩ := hT γ 8 hγ hγ0
+  obtain ⟨B₀, hB₀⟩ := FastUpdates.exists_largest_length hc₁
+  obtain ⟨E₀, hE₀, hnum⟩ := FastNumbers.exists_numbers 0 (8 * (C₁ + 1) + 22) 0 hγ one_pos
+  obtain ⟨M, hM⟩ : ∃ M, M = |K₀| + |E₁| + |A₂| + E₀ + Real.exp B₀ + 2 / c := ⟨_, rfl⟩
+  have p1 := abs_nonneg K₀
+  have p2 := abs_nonneg E₁
+  have p3 := abs_nonneg A₂
+  have p4 := Real.exp_pos (B₀ : ℝ)
+  have p5 : 0 < 2 / c := by positivity
+  obtain ⟨k₂, k₀, hk₂, hlen⟩ := exists_lengths_below Cb p₂ X₀ Cl a (k₁ := p₀ * Cm) (M := M) (τ := κ' / 8)
+    (by positivity) (by linarith) hγ (by positivity) hγp hκ hκ1
+  obtain ⟨t, ht, hdepth⟩ := exists_depth_le q K' (p + 1) n₀ Cs c₃ (s := |C₂| * Real.log q)
+    (mul_nonneg (abs_nonneg _) (Real.log_natCast_nonneg q))
+  obtain ⟨b₀, hb₀, hb₀1, hb₀2⟩ : ∃ b₀ : ℝ, 0 ≤ b₀ ∧ a ≤ b₀ ∧ 2 * k₂ ≤ b₀ :=
+    ⟨max (2 * k₂) a, le_max_of_le_left (by linarith), le_max_right _ _, le_max_left _ _⟩
+  refine ⟨k₀, b₀ + t, by linarith, ?_⟩
+  intro L _ J β H hβ hL hE
+  have hb0 : 0 ≤ β * J := mul_nonneg hβ H.strength_nonneg
+  have hy1 : 1 ≤ 1 + β * J := by linarith
+  obtain ⟨z, hz⟩ : ∃ z, z = (1 + β * J) ^ 3 := ⟨_, rfl⟩
+  have hz1 : 1 ≤ z := hz ▸ one_le_pow₀ hy1
+  have hz0 : 0 ≤ z := by linarith
+  rw [← hz] at hL hE ⊢
+  obtain ⟨E, hEdef⟩ : ∃ E, E = (L : ℝ) ^ (2 - κ) := ⟨_, rfl⟩
+  rw [← hEdef] at hE ⊢
+  obtain ⟨hLE, hME, hMlog, hMγ, x, ℓ, x1, x2, x3, x4, x8, x5, x6, x7, l1, l2, l3, l4, l5⟩ :=
+    hlen z E L hz1 hL hEdef hE
+  have hE1 : 1 ≤ E := by linarith
+  have hE0 : 0 < E := by linarith
+  obtain ⟨n1, -, -, n6⟩ := hnum E (by linarith)
+  obtain ⟨N, hN0, hRN, hN2, htail⟩ := hB₀ E hE1 n1
+  have hNE : (N : ℝ) ≤ E := hN2.trans (mul_reach_le hE1 (by linarith))
+  have hLexp : (L : ℝ) ≤ Real.exp E := by linarith [Real.add_one_le_exp E]
+  -- the resolution at the start length
+  have hmx : m (1 + β * J) ^ p₀ ≤ x := by
+    have h1 : ((m (1 + β * J) ^ p₀ : ℕ) : ℝ) ≤ x := by
+      refine le_trans ?_ x1
+      push_cast
+      calc (m (1 + β * J) : ℝ) ^ p₀ ≤ Real.exp (Cm * (1 + β * J) ^ 3) ^ p₀ :=
+            pow_le_pow_left₀ (Nat.cast_nonneg _) (hm _ hy1).2 p₀
+        _ = Real.exp (p₀ * Cm * z) := by rw [← Real.exp_nat_mul, hz]; ring_nf
+    exact_mod_cast h1
+  obtain ⟨G, hGM, hGs, hsx, -, hbx, hF, hy⟩ := hamp L J β H x hβ hmx x5
+  have hbranch := (hy x le_rfl).2 x5
+  rw [neg_mul] at hbranch
+  have hG : ∀ {K₁ : ℝ}, K₁ ≤ max K₀ C₀ → K₁ * (1 + β * J) ≤ Real.log G.s := fun hK =>
+    (mul_le_mul_of_nonneg_right hK (by linarith)).trans hGs
+  -- the resolution at the end length
+  have hres := hscale H hβ G x ℓ hGM (hG (le_max_right _ _)) hF x2 hsx hbx x6 x7 l1 hbranch
+  obtain ⟨F, hFdef⟩ : ∃ F, F = startFactor q (K' * x) := ⟨_, rfl⟩
+  have hF1 : 1 ≤ F := by
+    rw [hFdef, startFactor, synthDepth]
+    exact Nat.one_le_pow _ _ (Nat.mul_pos (by norm_num) (pow_pos (NeZero.pos q) 2))
+  have hℓ0 : (0 : ℝ) < ℓ := by exact_mod_cast (by omega : 0 < ℓ)
+  have hsmall : Real.exp (-(c / 2 * (ℓ * Real.log ℓ))) ≤ 1 / 2 := by
+    have h1 : 2 / c ≤ ℓ * Real.log ℓ := by
+      calc 2 / c ≤ E ^ γ := by linarith
+        _ ≤ ℓ := l2
+        _ ≤ ℓ * Real.log ℓ := le_mul_of_one_le_right hℓ0.le l5
+    rw [div_le_iff₀ hc] at h1
+    calc Real.exp (-(c / 2 * (ℓ * Real.log ℓ))) ≤ Real.exp (-1) := Real.exp_le_exp.mpr (by linarith)
+      _ ≤ 1 / 2 := by
+        rw [Real.exp_neg, one_div]
+        exact inv_anti₀ (by norm_num) (by linarith [Real.add_one_le_exp (1 : ℝ)])
+  rw [← hFdef] at hres
+  have hres' := hres.slowWeak (E := E) hq l4 hF1 hc.le hsmall
+  have hγ' : γ * (4 * (p₂ + 1)) = 4 * (γ * p₂) + 4 * γ := by ring
+  have hγ'' : 0 ≤ γ * p₂ := by positivity
+  have hsqrt1 : 1 ≤ E ^ (1 / 2 : ℝ) := Real.one_le_rpow hE1 (by norm_num)
+  have hℓsqrt : (ℓ : ℝ) ≤ E ^ (1 / 2 : ℝ) := l3.trans (Real.rpow_le_rpow_of_exponent_le hE1 (by linarith))
+  have hℓN : ℓ ≤ N := by
+    have h2 : (ℓ : ℝ) ≤ N := by linarith
+    exact_mod_cast h2
+  have hℓE : (ℓ : ℝ) ≤ E := by
+    calc (ℓ : ℝ) ≤ E ^ (1 / 2 : ℝ) := hℓsqrt
+      _ ≤ E ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le hE1 (by norm_num)
+      _ = E := Real.rpow_one E
+  have hexpE : (8 * ((C₁ : ℝ) + 1) + 22) * Real.exp (-E) ≤ 1 := by
+    refine le_trans ?_ n6
+    refine mul_le_mul_of_nonneg_right ?_ (Real.exp_pos _).le
+    exact le_mul_of_one_le_right (by positivity) (one_le_pow₀ hE1)
+  have hlog : K₀ * (1 + β * J) ^ 3 ≤ Real.log E := by
+    rw [← hz]
+    exact (mul_le_mul_of_nonneg_right (by linarith [le_abs_self K₀]) hz0).trans hMlog
+  refine ⟨Cs * ⌈E ^ (|C₂| * Real.log q)⌉₊ ^ n₀ * (c₃ * ⌈E⌉₊ * F) ^ n₀ + F * ℓ ^ (p + 1) + 3, ?_,
+    exactEnsemble_of_torus H hβ hF hc₁ (by omega) hF1 hℓN hN0 hE0.le hLexp htail hexpE hres'
+      fun ws us hbr hcirc => ?_⟩
+  · -- the depth
+    have hW1 : 1 ≤ Real.exp (b₀ * z) := Real.one_le_exp (by positivity)
+    have h1 := hdepth E (Real.exp (b₀ * z)) x ℓ hE1 hW1
+      (hE.trans (Real.exp_le_exp.mpr (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hb₀1 hz0)))) x3
+      (by
+        calc (x : ℝ) ^ 2 ≤ Real.exp (k₂ * z) ^ 2 := pow_le_pow_left₀ (Nat.cast_nonneg _) x4 2
+          _ = Real.exp (2 * k₂ * z) := by rw [← Real.exp_nat_mul]; push_cast; ring_nf
+          _ ≤ _ := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right hb₀2 hz0)) hℓE
+    rw [← hFdef] at h1
+    exact h1.trans (Real.exp_le_exp.mpr (mul_exp_le hz1 ht.le))
+  · -- one update for every branch
+    exact hser L E F _ (by linarith [le_abs_self E₁]) hEdef.le hLE hF1
+      (hT L J β E H hβ G ℓ N F ws us 0 (by linarith [le_abs_self A₂]) hlog hLE hGM (hG (le_max_left _ _))
+        ((Nat.cast_le.mpr hsx).trans x8) hF l2 l3 hNE hF1 hbr hcirc)
+
 end SmallTorus
+
+/-! ### Theorem 1 with power slack -/
+
+/-- **Theorem 1 with power slack for all tori**, from the inputs of the other groups: the change of scale
+with circuits (`CircuitScalesStatement`), circuits for the phases of the local updates (`FastPhases`), the
+executor (`ExecTheorem`), the serial update (`SerialPreparationStatement`), and the expansion of all gates of
+a branch on the whole torus (`TorusExpansions`). For every `κ > 0`, all `L`, `β ≥ 0` and `ε < 1/2` with
+`E = log (2 L / ε) ≤ L ^ (2 - κ)` the minimum depth is at most
+`exp (exp (C (1 + β J)³)) + C E / log (2 + E)`. -/
+theorem slack_depth_of_inputs {q r₀ : ℕ} [NeZero q] (hS : 2 ≤ q → CircuitScalesStatement q r₀)
+    (hP : 2 ≤ q → ∀ (p : ℕ) (c : ℝ), 0 < c → FastPhases q r₀ (sparseWeak p c)) (hX : 2 ≤ q → ExecTheorem q)
+    (hU : 2 ≤ q → SerialPreparationStatement q) (hT : 2 ≤ q → TorusExpansions q r₀) :
+    SlackDepthTheorem q r₀ := by
+  refine slack_depth_of_cases (fun hq => ?_) (fun hq => smallAbove_of_inputs hq (hS hq) (hX hq) (hT hq))
+    fun hq => smallBelow_of_inputs hq (hS hq) (hU hq) (hT hq)
+  obtain ⟨p, c, hc, ha⟩ := circuitAmplitudes_of_scales hq (hS hq)
+  obtain ⟨a₀, -, h⟩ := FastUpdates.exists_reachAbove ha (hP hq p c hc)
+  exact ⟨a₀, h⟩
+
 end GibbsDepth

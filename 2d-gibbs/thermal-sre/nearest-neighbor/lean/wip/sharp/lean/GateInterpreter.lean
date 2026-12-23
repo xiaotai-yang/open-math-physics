@@ -89,7 +89,8 @@ open GateInterpreter
 /-! ### A net of the gates on two spins -/
 
 /-- **A net of the unitaries on two spins with a Weyl remainder.** Every unitary `g` is
-`gate (idx g) + (δ / 2) ∑_l ∑_s coef g l s • weylAll l` with PHASES `coef g l s`. The identity belongs to the net,
+`gate (idx g) + (δ / 2) ∑_l ∑_s coef g l s • weylAll l` with PHASES `coef g l s`. The identity belongs to the
+net,
 and its two phases cancel. -/
 structure GateNet (q : ℕ) [NeZero q] (δ : ℝ) where
   size : ℕ
@@ -337,7 +338,8 @@ theorem exists_interpreter {ι E : Type*} [Fintype ι] [DecidableEq ι] [Fintype
             exact hτ (Option.some_injective _ h3 ▸ hτ')
           rw [if_pos h1, if_neg h2, if_pos ⟨τ, List.mem_cons_self, h1⟩, mul_one, h1]
         · rw [if_neg h1, one_mul]
-          refine if_congr ⟨fun ⟨τ', h3, h4⟩ => ⟨τ', List.mem_cons_of_mem _ h3, h4⟩, fun ⟨τ', h3, h4⟩ => ?_⟩ rfl rfl
+          refine if_congr ⟨fun ⟨τ', h3, h4⟩ => ⟨τ', List.mem_cons_of_mem _ h3, h4⟩,
+            fun ⟨τ', h3, h4⟩ => ?_⟩ rfl rfl
           rcases List.mem_cons.mp h3 with rfl | h3
           · exact absurd h4 h1
           · exact ⟨τ', h3, h4⟩

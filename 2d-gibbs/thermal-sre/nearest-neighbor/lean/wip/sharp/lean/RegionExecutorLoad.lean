@@ -4,14 +4,21 @@ import GibbsDepth.ClassicalCircuits
 /-!
 # Families loaded from a register, and classical work as data (for the region executor)
 
-* `HasBlock.of_loaded`: a circuit `M` on the data `V`, a LOAD register `Bc` and `w` work spins whose matrix element
-  with the load `o` (and blank work) is `G o / α` gives a block of `choice G`: the out register is added to the blank
-  load register (one layer), `M` runs, and the out register is subtracted again. The circuit only reads the out
+* `HasBlock.of_loaded`: a circuit `M` on the data `V`, a LOAD register `Bc` and `w` work spins whose matrix
+element
+  with the load `o` (and blank work) is `G o / α` gives a block of `choice G`: the out register is added to
+the blank
+  load register (one layer), `M` runs, and the out register is subtracted again. The circuit only reads the
+out
   register.
-* `HasBlock.pullback_data`: a block of `choice G` and a classical circuit `σ` that adds `F κ` to the out register
-  give a block of `σ† (choice G) σ` on the data, the key, the out register and the classical work. This operator
-  keeps the out register and the classical work blank and acts there as `choice (G ∘ F)` (`pullback_data_mul_addWord`).
-  So the out register and the classical work are DATA of the blocks: products of such blocks share them without
+* `HasBlock.pullback_data`: a block of `choice G` and a classical circuit `σ` that adds `F κ` to the out
+register
+  give a block of `σ† (choice G) σ` on the data, the key, the out register and the classical work. This
+operator
+  keeps the out register and the classical work blank and acts there as `choice (G ∘ F)`
+(`pullback_data_mul_addWord`).
+  So the out register and the classical work are DATA of the blocks: products of such blocks share them
+without
   tests, and only at the end they are compressed (`HasBlock.compress`).
 -/
 
@@ -50,7 +57,8 @@ theorem of_loaded {M : Op ((V ⊕ Bc) ⊕ Fin w) q} (hM : FreeDepth d M) {G : Wo
     intro s hs s' hs' hss'
     obtain ⟨b, -, rfl⟩ := mem_map.mp hs
     obtain ⟨b', -, rfl⟩ := mem_map.mp hs'
-    have e1 : p ((Function.Embedding.inr.trans Function.Embedding.inl) b) = Sum.inl (Sum.inl (Sum.inr b)) := rfl
+    have e1 : p ((Function.Embedding.inr.trans Function.Embedding.inl) b) =
+      Sum.inl (Sum.inl (Sum.inr b)) := rfl
     have e2 : p ((Function.Embedding.inr.trans Function.Embedding.inl) b') =
       Sum.inl (Sum.inl (Sum.inr b')) := rfl
     rw [e1, e2] at hss'
@@ -126,7 +134,8 @@ abbrev outEmb (V K O : Type*) (c : ℕ) : V ⊕ O ↪ V ⊕ (K ⊕ (O ⊕ Fin c)
   (Function.Embedding.refl V).sumMap (Function.Embedding.inl.trans Function.Embedding.inr)
 
 /-- The operator of a classical computation, applied around a family on the out register. -/
-def pullbackOp (σ : Equiv.Perm (Word (K ⊕ (O ⊕ Fin c)) q)) (A : Op (V ⊕ O) q) : Op (V ⊕ (K ⊕ (O ⊕ Fin c))) q :=
+def pullbackOp (σ : Equiv.Perm (Word (K ⊕ (O ⊕ Fin c)) q)) (A : Op (V ⊕ O) q) :
+    Op (V ⊕ (K ⊕ (O ⊕ Fin c))) q :=
   (extendOp Function.Embedding.inr (wordOp σ))ᴴ * extendOp (outEmb V K O c) A *
     extendOp Function.Embedding.inr (wordOp σ)
 
@@ -139,7 +148,8 @@ theorem HasBlock.pullback_data (hG : HasBlock d w α (GibbsDepth.choice (V := V)
   exact ((hG.extend (outEmb V K O c)).circuit_mul h1).mul_circuit
     (hσ.along Function.Embedding.inr)
 
-/-- **The classical work stays blank.** If `σ` adds `F κ` to the out register, the operator keeps the out register
+/-- **The classical work stays blank.** If `σ` adds `F κ` to the out register, the operator keeps the out
+register
 and the classical work blank and acts as `choice (G ∘ F)` there. -/
 theorem pullbackOp_mul_addWord {G : Word O q → Op V q} {σ : Equiv.Perm (Word (K ⊕ (O ⊕ Fin c)) q)}
     {F : Word K q → Word O q}
@@ -156,7 +166,8 @@ theorem pullbackOp_mul_addWord {G : Word O q → Op V q} {σ : Equiv.Perm (Word 
     · exact extendPerm_off _ _ _ fun z h => by cases h
     · exact extendPerm_apply Function.Embedding.inr σ (Sum.elim v r) y
   -- the entries of a word of the form `(v, κ', o', cl')`
-  have hsplit (Y : Word (V ⊕ (K ⊕ (O ⊕ Fin c))) q) : ∃ v κ' o' cl', Y = Sum.elim v (Sum.elim κ' (Sum.elim o' cl')) :=
+  have hsplit (Y : Word (V ⊕ (K ⊕ (O ⊕ Fin c))) q) :
+      ∃ v κ' o' cl', Y = Sum.elim v (Sum.elim κ' (Sum.elim o' cl')) :=
     ⟨fun x => Y (.inl x), fun x => Y (.inr (.inl x)), fun x => Y (.inr (.inr (.inl x))),
       fun x => Y (.inr (.inr (.inr x))), funext fun y => by rcases y with y | y | y | y <;> rfl⟩
   have hfill (v₀ : Word V q) (κ : Word K q) :

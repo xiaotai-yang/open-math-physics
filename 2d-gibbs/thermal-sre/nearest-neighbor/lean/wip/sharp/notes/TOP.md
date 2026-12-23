@@ -2,6 +2,9 @@
 
 Files: GibbsDepth/SharpStatement.lean (done, no sorry), GibbsDepth/FastInputs.lean (definitions of (a) and (b), compiles, no sorry),
 GibbsDepth/FastUpdates.lean (proof of ReachAbove, LargeAbove, SharpLargeTheorem from (a) and (b), done).
+STATUS 13:28: VERSION 4 = VERSION 3 plus the bound for the cell size (request of LEG and FMT): `(G.s : ℝ) ≤ E ^ (γ / 16)` is a new conjunct of
+`CircuitAmplitudes` and a new hypothesis of `FastPhases`, right after `K₀ * (1 + β * J) ≤ Real.log G.s`; `TorusExpansions` has the hypothesis
+`(G.s : ℝ) ≤ E ^ (κ / 8)`. Builds, axioms unchanged. The form G.s ≤ (log E)² would be FALSE in T3a. The displayed code below is version 3.
 STATUS 12:20: VERSION 3 = VERSION 2 with ONE change: `LargeRange.sq_le : E ^ 2 ≤ L` is now `sqrt_le : E ^ (1/2) ≤ L` (request of the
 coordinator). (a) and (b) must therefore be proved for smaller tori too. Everything else in (a), (b) is as in version 2.
 The proof from (a) and (b) is COMPLETE (no sorry, axioms propext, Classical.choice, Quot.sound): FastUpdates.lean.
@@ -101,15 +104,15 @@ one colour, all lengths at once, inherited order. Per box the change is g = gpro
 FrameWorkSpace.lean is not needed.
 
 
-## 6. SMALL TORI (T2a, T3a): the statements that SmallTorus.lean needs (23 Dec, 12:50)
-All of them compile as Props in /tmp/claude-0/s/988028553496/scratchpad/sharp/top/small/Iface.lean (copy from there, any names are fine).
-IDEA: the frame comes last. The branch vector is gprod(weak) gprod(us) |w>. Put the letters of w as one more layer into us (us' |0> = us |w>). Then
-  gprod(weak) gprod(us') |0> = gprod(us') Mt |0>,   Mt = gprod(us')^* gprod(weak) gprod(us') = gprod (weak.map (Gate.conj us')),
-so PAR and SER only prepare the direction of Mt |0> from |0>. No frame, no word, no circuit C in their statements.
-* PAR `exists_parallel_preparation` (ParallelUpdate.lean) is used AS IT STANDS, with v = Mt |0>. `exists_parallel_update` is not needed.
-* SER `SerialPreparationStatement q` (2 <= q): the same form as PAR's, but from a PathSum with Small T S on univ, depth C q^b poly(L, m, b, T, S). T and S separate.
-* FMT `TorusExpansions q r0`: Mt as ONE path sum on the whole torus. Weak gates `slowWeak p F c` = SeriesBlock with depth F l^p and work l^p (F = 1: `sparseWeak`);
-  F may be larger than any power of E (T3a), so T <= F E^k and S <= E^k are separate. Every frame gate has its own circuit on its support.
-* GEO/CUT/FMT `ExecTheoremSlack q`: side N >= E^(1/2 + k1) for any slack k1 > 0 (T2a has L >= E^(1/(2-kappa))), region side E^(1/2 + k1/2), free depth
-  E^(k1/4); for J = empty the program is `Sparse` (PAR's structure): regions of diameter C side, operators of one key commute, touched sites <= C m (S+1)^n0.
-* CHG/ITR: `CircuitResolutionF` keeps the circuits of the single frame gates: forall z, forall g in us z, DepthOn g.supp (F l^p) g.op.
+## 6. SMALL TORI (T2a, T3a): DONE from the inputs (23 Dec, 13:15). No sorry in my files, axioms propext, Classical.choice, Quot.sound.
+Files: SlackStatement.lean (statements, case analysis), SmallInputs.lean (`slowWeak`, `TorusExpansions`), FastAmplitudes.lean (from `CircuitScalesStatement`),
+SmallTorus.lean (both global updates, final theorem).
+```lean
+theorem slack_depth_of_inputs {q r₀ : ℕ} [NeZero q] (hS : 2 ≤ q → CircuitScalesStatement q r₀)
+    (hP : 2 ≤ q → ∀ (p : ℕ) (c : ℝ), 0 < c → FastPhases q r₀ (sparseWeak p c)) (hX : 2 ≤ q → ExecTheorem q)
+    (hU : 2 ≤ q → SerialPreparationStatement q) (hT : 2 ≤ q → TorusExpansions q r₀) : SlackDepthTheorem q r₀
+```
+WHO DELIVERS WHAT: hS CHG/ITR (CircuitResolution.lean); hP FMT (`fastPhases_of`); hX GEO + CUT (ExecStatement.lean); hU SER (`serial_preparation`, SerialUpdate.lean);
+hT FMT (SmallInputs.lean). PAR's `exists_parallel_preparation` is proved and used directly. These five statements must not change without a message to me.
+IDEA: the frame comes last. The branch vector is gprod(weak) gprod(us) |w>. With the letters of w as one more layer of us it is gprod(us) M |0>,
+M = gprod (weak.map (Gate.conj us)), and the global updates only prepare the direction of M |0> from |0>.

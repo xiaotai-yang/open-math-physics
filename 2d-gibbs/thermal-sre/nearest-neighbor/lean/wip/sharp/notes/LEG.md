@@ -267,3 +267,52 @@ marked letter: E^(-c(p) r) with c(p) = (γκ'p − C₃ − 2)/(400 F r₀²) ag
   records, the Q's are rare themselves — and for the dense records split off by it (the two segments of its own block and the reached
   dense factors in its cone: ≤ 256 · (C · 768)² records, a constant C_split). So a residual event must weigh ≤ ζ^(C_pay), C_pay = C_split + 12,
   i.e. γκ'p ≥ C_pay C₃ + 3 + 2/(…): a larger CONSTANT Suzuki order. The marked letter pays in addition for the dense records of the gate.
+
+## 8. FINAL DESIGN of GateWords (replaces §7 GW1/GW2 grouping; decided 15:00): INTERACTION PICTURE, NO DENSE BACKGROUND
+Why: with the old plan (dense U's of all steps as background records, rare words moved by cones) the records of a path depend on
+non-local cones (which blocks a rare word reaches), which nxt (consecutive records only) cannot check, and the norms of dense groups
+need near-unitarity anyway. New: the time-ordered bin steps t = (Y, β) of V_new N (Z's B bins first, then the bins of `gateSteps`),
+V_t = Y_t U_t (SUZ hasSum_bin), D_{≥t} = U_t U_{t+1} ⋯, Ŷ_t = D_{≥t}⁻¹ Y_t D_{≥t}:   ∏_t (Y_t U_t) = D_{≥0} ∏_t Ŷ_t.
+U_t is the same for old and new ⇒ D_{≥0} cancels:
+  corr − 1 = (∏_{t rev} (Ŷ_t^old)⁻¹) ∑_{t* bin of Z} (∏_{t<t*} Ŷ_t^new)(Ŷ_{t*}^new − Ŷ_{t*}^old)(∏_{t>t*} Ŷ_t^old),
+and in the marked bin the word telescopes once more (old letters before the marked one, new after it).
+LEAN (GibbsDepth/GateWords.lean, compiles; one sorry): Scales.GateParams (kS a c B), Scales.gateSteps H hν j Z, Scales.binSteps H hν B j Z,
+Scales.binFam H B j Z new t, Scales.binMain H prm j Z new t (Dmain), Scales.binLetter H prm j Z new t (glOp), Scales.binU, Scales.binUinv
+(Ũ ∑_m Q^m), Scales.conjAt H hν prm j Z k X = D_{≥k}⁻¹ X D_{≥k};  GateConfig ι n {mark : Fin n, pos : ℕ, new : Bool, inv fwd : Fin n → List
+(Leg.GLetter ι)}; gateCoef B x; Scales.fwdOp; Scales.gateWord H hν prm j Z x = ∏_{k rev} conjAt k (∏ rev inv letters) * ∏_k conjAt k (fwdOp k);
+THEOREM Scales.corr_sub_one_hasSum (hZ) (hB) (hτ) (ha) (hmain) : HasSum (fun x => gateCoef prm.B x • G.gateWord H hν prm j Z x) (corr − 1).
+LAYER 2 (LEG, "rewriting into local operations"): conjAt k is multiplicative, so conjAt k (letter) = ∑_{sides} sign • ∏_{pieces π} conjAt k π,
+pieces: U_i, each CL-event, the CL-core, Ũ_l, each Q_k (or R_i, Ũ_l, Q_k). For a piece π on a ball of radius ≤ side_i/8:
+  conjAt k π = (∏_{b ∈ E(π), rev} (D_b^{≥k})⁻¹) π (∏_{b ∈ E(π)} D_b^{≥k})   EXACTLY,  E(π) = level-i blocks with zone ⊆ thicken(ball π, 768 side_i)
+(cone lemma: unreached blocks act trivially), D_b^{≥k} = product of the dense factors of block b from bin step k on (ONE dense record),
+(D_b^{≥k})⁻¹ = ∏_{f rev} Ũ_f ∑_p Q_f^p (dense segments of Ũ's between Q insertions). Every dense record belongs to a piece; a piece pays
+2·|E(π)| + (#Q) records; |E(π)| ≤ C_blk = 4 · 1543² (≤ 4 stage values near a point). Records: PIECE, BLOCK, SEG, QINS (+ scalars).
+REQUIREMENTS (new): R1 (SUZ/CHN) every stepLeg p is skew-adjoint (ν = nuF real), so D_main(s)ᴴ = −D_main(s), invPart_i = (propPart_i)ᴴ,
+‖U(τ)‖, ‖Ũ(τ)‖ ≤ 1 + ε, ‖Q(τ)‖ ≤ 3ε with ε = ∑_{i>N} |τ|^i ‖propPart_i‖ (exact propagator unitary) — without it ‖D_b‖ ≤ e^{C b side_i r₀}.
+R2 (coordinator/TOP) ThermalExpansions needs a bound on the base scale, e.g. (G.s : ℝ) ≤ E^(κ/8): inside a level-0 tile the restoration
+order is arbitrary (code ties), so blocks must be level-i tiles with 8 F r₀ (K_max+2) ≤ side_i ≤ E^(κ/4); TOP's s ≈ e^{K₀(1+βJ)} = E^{o(1)}.
+R3 (GEO?) the stages lev Y of the late-j steps anchored within distance 770 side_i of a point take ≤ 4 values (i ≤ j+1).
+R4 (OPB-type) conj lemma: (l.reverse.map g).prod * X * (l.map f).prod = ((l.filter p).reverse.map g).prod * X * ((l.filter p).map f).prod
+for f x, g x inverse, on zone(block(π x)), X on W, p ⊇ {x : zone ⊆ thicken W (768 side_i)} (…_of_sorted hypotheses).
+
+## 9. CURRENT DESIGN (15:40; replaces the conjugation of §8): NEAR / FAR letters (coordinator's fix of R1 = false)
+R1 is FALSE (nuF complex: the steps are imaginary-time-like, ‖∏ steps‖ ~ e^{C b #steps}); per-piece conjugation is unaffordable.
+* NEAR letter: letterRad x + r₀ ≤ side_i/8 (count-based radius: max((K₀+1)F r₀, (k+1)F r₀ + (2F+1) r₀ n_res); its support lies in the zone
+  of the level-i block of its step). Near words join the dense factor: U'_t = (1 + N_t) U_t (1 + N_t = propagator of the near letters).
+* FAR letter: otherwise (≥ side_i/(16(2F+1)r₀) residual events). Y_t U_t = (1 + F'_t) U'_t, F'_t = Far_t (1 + N_t)⁻¹; interaction picture
+  with D' = ∏ U'_t; D' cancels between old and new (near parts of Z's bins equal: zones ≤ 3 side_i ≪ d, needs side_i ≤ d/4: κ_eff < 4γ).
+  corr − 1 = (∏_{t rev} ∑_m (−F̂'^old_t)^m) ∑_{t*} (∏_{t<t*} (1+F̂'^new_t)) (F̂'^new_{t*} − F̂'^old_{t*}) (∏_{t>t*} (1+F̂'^old_t)).
+LEAN (GateWords.lean, compiles, sorry only in corr_sub_one_hasSum and glOp_eq_sum_sides): Scales.GateParams {kS a c B i}, gateSteps, binSteps,
+binFam, nStages, letterRad, IsFar (decidable), binMain, binLetter, farCoef, nearInvCoef, nearProp, nearPropInv, binU (= (1+N) U(1/B)),
+binUinv (= Ũ ∑Q^m (1+N)⁻¹), conjAt (by D'_{≥k}); FWord ι = List GLetter × List GLetter (far word, near inverse word); GateConfig ι n {mark,
+pos, new, inv : Fin n → List FWord, fwd : Fin n → Option FWord}; Scales.pairCoef, gateCoef, pairOp, stepAt, invOp, fwdOp, gateWord,
+corr_sub_one_hasSum (hZ hB hτ ha hfar hnear hmain hzone).
+* LAYER 2 (REC's proposals, adopted): ONE DRESSING PER SLOT: conjAt k X = (∏_{b∈E rev} (D'_b^{≥k})⁻¹) X (∏_{b∈E} D'_b^{≥k}) with the STATIC set
+  E = blocks (stage, level-i tile) that can contain late steps (tile within r₀ of a stage line) inside thicken(ball(slope of step k, R), 768 side_i),
+  R = max letterRad over the far letters of the slot. Strip geometry ⇒ |E| ≤ C (1 + R/side_i), #steps(E) ≤ C M² r₀ (R + side_i): records and
+  norms e^{2 C b #steps(E)} are LINEAR in R and paid by the far letter attaining R (b ≤ (log E/K₀)^{1/3} ≪ log E). Blocks ordered by
+  (pre_i, tile) (equal pre_i ⇒ disjoint zones; meeting zones ⇒ all steps of the smaller pre_i first), no heights. Inside a dressing block:
+  near words of its bins split the U' segments (paid by the near words), Q insertions and near inverse words in the inverse blocks.
+* Records (REC): HEADER, PIECE, SEG, QINS, BLOCK, SCALAR; path order = operator order except inside a slot (letters in list order with running
+  sums, then the dressing); payment = running credit inside a slot. Validity of block contents is checked by the processors (op = 0).
+* R2 DONE (FMT): ThermalExpansions assumes (G.s : ℝ) ≤ E^(κ/8). R3 (≤ 4–5 stages near a point / strip count) → OPB after GW1.

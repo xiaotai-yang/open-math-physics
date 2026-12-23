@@ -1,5 +1,15 @@
 # CHG: change of scale with circuits (group C1). Design, 23 Dec
 
+STATUS 16:50. CHAIN OF C1 (all statements in my files; "PROVED" = 0 sorry, standard axioms):
+  CircuitScalesStatement ⇐ CircuitStepStatement                         PROVED (ITR, ScaleIteration.lean `circuitScales_of_step`)
+  CircuitStepStatement ⇐ Room + Visits + PhysicalFrames + ExactRepair   PROVED (VIS, CircuitStep.lean `circuitStep_of`, needs 2 ≤ q)
+  ExactRepairStatement                                                    PROVED (ROOM, ExactRepair.lean `exact_repair`)
+  RoomStatement (ROOM), PhysicalFramesStatement (PHY)                     in progress
+  VisitsStatement ⇐ PatchVisitStatement                                 PROVED (TV, CircuitVisitsTorus.lean `visits_of_patch`, 2 ≤ q)
+  PatchVisitStatement ⇐ GramBlocksStatement + GradedTransportStatement  in progress (PV, with PAR: average, COD: column blocks)
+  GramBlocksStatement                                                     PROVED (GMB, GramBlocks.lean `gramBlocks`, needs 2 ≤ q)
+  GradedTransportStatement                                                OPEN (GRD reported; parts R1-R4 in sharp/GRD.md)
+  CircuitAmplitudes ⇐ CircuitScalesStatement                              TOP
 STATUS 15:00. Lean files of CHG (all compile, no sorry, standard axioms; lines ≤ 110 characters):
   GibbsDepth/ScaleCircuits.lean   vocabulary + target statements: `ExactData`, `FrameGates`, `ScaleResolution`, `ScaleResolutionI`,
      `PhysicalFramesStatement` (PHY; sparse set Rm of unknown sites), `RoomStatement` (ROOM; rate with output c; data at sizeBound/8),
