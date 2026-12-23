@@ -22,6 +22,7 @@ change.
 * `exists_corridor_terms`: a combination of products of positive operators on two disjoint sets. This is the
   form of the references of the corridors. The normalized trace `ntr` bounds the weights of the products.
 * `le_smul_one`, `smul_one_le_mul_adj`: bounds of an operator by multiples of the identity.
+* `termNumber_le_exp`, `inv_corridorLow_le`: the sizes of the number of terms and of the lower bounds.
 -/
 
 noncomputable section
@@ -116,6 +117,86 @@ theorem exists_combination {E ι : Type*} [AddCommGroup E] [Module ℝ E] [Finit
 
 /-- The number of terms that is sufficient for operators on at most `n₀` spins. -/
 def termNumber (q n₀ : ℕ) : ℕ := 2 * (q ^ n₀) ^ 2 + 1
+
+/-! ### Exponential bounds
+
+All logarithms are measured in one number `X ≥ 1`. In the two passes `X = (1 + b) (m + 1)²`. -/
+
+section Sizes
+variable {x y c d X : ℝ}
+
+theorem le_exp_mul (hc : 0 ≤ c) (hX : 1 ≤ X) : c ≤ Real.exp (c * X) := by
+  have h₁ : c ≤ c * X := le_mul_of_one_le_right hc hX
+  linarith [Real.add_one_le_exp (c * X)]
+
+theorem mul_le_exp_mul (hy : 0 ≤ y) (h₁ : x ≤ Real.exp (c * X)) (h₂ : y ≤ Real.exp (d * X)) :
+    x * y ≤ Real.exp ((c + d) * X) := by
+  rw [add_mul, Real.exp_add]
+  exact mul_le_mul h₁ h₂ hy (Real.exp_pos _).le
+
+theorem exp_mul_mono (hX : 0 ≤ X) (h : c ≤ d) : Real.exp (c * X) ≤ Real.exp (d * X) :=
+  Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_right h hX)
+
+/-- The dimension of the space of `m²` spins. -/
+theorem pow_sq_le_exp (q m : ℕ) (hX : ((m : ℝ) + 1) ^ 2 ≤ X) : (q : ℝ) ^ (m ^ 2) ≤ Real.exp (q * X) := by
+  have h₁ : (q : ℝ) ≤ Real.exp q := by linarith [Real.add_one_le_exp (q : ℝ)]
+  have hm : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+  calc (q : ℝ) ^ (m ^ 2) ≤ Real.exp q ^ (m ^ 2) := pow_le_pow_left₀ (Nat.cast_nonneg q) h₁ _
+    _ = Real.exp (q * (m : ℝ) ^ 2) := by rw [← Real.exp_nat_mul]; push_cast; ring_nf
+    _ ≤ Real.exp (q * X) := Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (by nlinarith) (Nat.cast_nonneg q))
+
+/-- **The number of terms** for operators on `m²` spins. -/
+theorem termNumber_le_exp (q m : ℕ) (hX : ((m : ℝ) + 1) ^ 2 ≤ X) :
+    (termNumber q (m ^ 2) : ℝ) ≤ Real.exp ((2 * q + 2) * X) := by
+  have hX1 : 1 ≤ X := le_trans (by nlinarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]) hX
+  have h₁ := pow_sq_le_exp q m hX
+  have h₂ : ((q : ℝ) ^ (m ^ 2)) ^ 2 ≤ Real.exp (2 * q * X) := by
+    calc ((q : ℝ) ^ (m ^ 2)) ^ 2 ≤ Real.exp (q * X) ^ 2 := pow_le_pow_left₀ (by positivity) h₁ 2
+      _ = Real.exp (2 * q * X) := by rw [← Real.exp_nat_mul]; push_cast; ring_nf
+  have h₃ : 1 ≤ Real.exp (2 * q * X) := Real.one_le_exp (by positivity)
+  have h₄ : 3 ≤ Real.exp (2 * X) := by linarith [Real.add_one_le_exp (2 * X)]
+  rw [termNumber]
+  push_cast
+  calc 2 * ((q : ℝ) ^ (m ^ 2)) ^ 2 + 1 ≤ Real.exp (2 * q * X) * 3 := by linarith
+    _ ≤ Real.exp (2 * q * X) * Real.exp (2 * X) := mul_le_mul_of_nonneg_left h₄ (Real.exp_pos _).le
+    _ = _ := by rw [← Real.exp_add]; ring_nf
+
+/-- A sum of two bounds and one. -/
+theorem add_one_add_le_exp (hX : 1 ≤ X) (hc : 0 ≤ c) (hd : 0 ≤ d) (h₁ : x ≤ Real.exp (c * X))
+    (h₂ : y ≤ Real.exp (d * X)) : x + 1 + y ≤ Real.exp ((c + d + 2) * X) := by
+  have h₃ := h₁.trans (exp_mul_mono (by linarith) (by linarith : c ≤ c + d))
+  have h₄ := h₂.trans (exp_mul_mono (by linarith) (by linarith : d ≤ c + d))
+  have h₅ : 1 ≤ Real.exp ((c + d) * X) := Real.one_le_exp (by positivity)
+  have h₆ : 3 ≤ Real.exp (2 * X) := by linarith [Real.add_one_le_exp (2 * X)]
+  calc x + 1 + y ≤ Real.exp ((c + d) * X) * 3 := by linarith
+    _ ≤ Real.exp ((c + d) * X) * Real.exp (2 * X) := mul_le_mul_of_nonneg_left h₆ (Real.exp_pos _).le
+    _ = _ := by rw [← Real.exp_add]; ring_nf
+
+/-- The unit of the two passes. -/
+theorem sq_le_unit {b : ℝ} {m : ℕ} (hb : 0 ≤ b) : ((m : ℝ) + 1) ^ 2 ≤ (1 + b) * ((m : ℝ) + 1) ^ 2 ∧
+    1 ≤ (1 + b) * ((m : ℝ) + 1) ^ 2 ∧ (1 + b) * m ≤ (1 + b) * ((m : ℝ) + 1) ^ 2 := by
+  have hm : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+  have h₁ : ((m : ℝ) + 1) ^ 2 ≤ (1 + b) * ((m : ℝ) + 1) ^ 2 :=
+    le_mul_of_one_le_left (by positivity) (by linarith)
+  exact ⟨h₁, le_trans (by nlinarith) h₁, mul_le_mul_of_nonneg_left (by nlinarith) (by linarith)⟩
+
+theorem exp_cost_le {κ b : ℝ} {m : ℕ} (hκ : 0 ≤ κ) (hb : 0 ≤ b) :
+    Real.exp (κ * (1 + b) * m) ≤ Real.exp (κ * ((1 + b) * ((m : ℝ) + 1) ^ 2)) := by
+  rw [mul_assoc]
+  exact Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left (sq_le_unit hb).2.2 hκ)
+
+/-- The bound for the squares of the matrices `K`. -/
+theorem two_mul_sq_exp_le {κ b : ℝ} {m : ℕ} (hκ : 0 ≤ κ) (hb : 0 ≤ b) :
+    2 * (2 * Real.exp (κ * (1 + b) * m)) ^ 2 ≤ Real.exp ((8 + 2 * κ) * ((1 + b) * ((m : ℝ) + 1) ^ 2)) := by
+  have h₁ := exp_cost_le (m := m) hκ hb
+  have h₂ := mul_le_exp_mul (Real.exp_pos _).le h₁ h₁
+  have h₃ := mul_le_exp_mul (by positivity)
+    (le_exp_mul (by norm_num : (0 : ℝ) ≤ 8) (sq_le_unit (m := m) hb).2.1) h₂
+  calc 2 * (2 * Real.exp (κ * (1 + b) * m)) ^ 2 =
+        8 * (Real.exp (κ * (1 + b) * m) * Real.exp (κ * (1 + b) * m)) := by ring
+    _ ≤ _ := h₃.trans_eq (by ring_nf)
+
+end Sizes
 
 section Spins
 variable {V : Type*} [Fintype V] [DecidableEq V] {q : ℕ} [NeZero q] {Z Z₁ Z₂ : Finset V} {n₀ : ℕ}
@@ -253,6 +334,38 @@ theorem corridorLow_pos {B ε : ℝ} (hB : 0 ≤ B) (hε : 0 < ε) : 0 < corrido
   have hN : (0 : ℝ) < termNumber q n₀ := by rw [termNumber]; positivity
   unfold corridorLow
   positivity
+
+omit [Fintype V] [DecidableEq V] in
+/-- The size of the lower bound for the factors in the reference of a corridor. -/
+theorem inv_corridorLow_le {m : ℕ} {B ε X β γ : ℝ} (hX : ((m : ℝ) + 1) ^ 2 ≤ X) (hB : 1 ≤ B) (hε : 0 < ε)
+    (hε1 : ε ≤ 1) (hB' : B ≤ Real.exp (β * X)) (hε' : ε⁻¹ ≤ Real.exp (γ * X)) :
+    (corridorLow q (m ^ 2) B ε)⁻¹ ≤ Real.exp ((5 * q + 18 + β + 2 * γ) * X) := by
+  have hX1 : 1 ≤ X := le_trans (by nlinarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]) hX
+  have hN : (1 : ℝ) ≤ termNumber q (m ^ 2) := by rw [termNumber]; exact_mod_cast Nat.le_add_left 1 _
+  have hNe := termNumber_le_exp q m hX
+  set N : ℝ := ((termNumber q (m ^ 2) : ℕ) : ℝ) with hNdef
+  have hq1 : (1 : ℝ) ≤ (q : ℝ) ^ (m ^ 2) := one_le_pow₀ (by exact_mod_cast NeZero.pos q)
+  have hD : (q : ℝ) ^ (m ^ 2) * B + 1 ≤ Real.exp ((q + β + 2) * X) := by
+    have h₁ : 1 ≤ (q : ℝ) ^ (m ^ 2) * B := one_le_mul_of_one_le_of_one_le hq1 hB
+    have h₂ := mul_le_exp_mul (by linarith) (pow_sq_le_exp q m hX) hB'
+    have h₃ := mul_le_exp_mul zero_le_two h₂ (le_exp_mul (zero_le_two (α := ℝ)) hX1)
+    linarith
+  -- the root is larger than its argument
+  have h₁ : ε / (2 * N) ≤ √(ε / (2 * N)) := by
+    refine Real.le_sqrt_of_sq_le ?_
+    have h₂ : ε / (2 * N) ≤ 1 := by rw [div_le_one (by positivity)]; linarith
+    have h₃ : 0 ≤ ε / (2 * N) := by positivity
+    nlinarith
+  have hlow : ε / (2 * N) * (ε / (6 * N * ((q : ℝ) ^ (m ^ 2) * B + 1))) ≤ corridorLow q (m ^ 2) B ε :=
+    mul_le_mul_of_nonneg_right h₁ (by positivity)
+  refine (inv_anti₀ (by positivity) hlow).trans ?_
+  have e : (ε / (2 * N) * (ε / (6 * N * ((q : ℝ) ^ (m ^ 2) * B + 1))))⁻¹ =
+      12 * (N * N) * (ε⁻¹ * ε⁻¹) * ((q : ℝ) ^ (m ^ 2) * B + 1) := by field_simp; ring
+  rw [e]
+  have h₄ := mul_le_exp_mul (by positivity) (le_exp_mul (by norm_num : (0 : ℝ) ≤ 12) hX1)
+    (mul_le_exp_mul (by positivity) hNe hNe)
+  have h₅ := mul_le_exp_mul (by positivity) h₄ (mul_le_exp_mul (by positivity) hε' hε')
+  refine (mul_le_exp_mul (by positivity) h₅ hD).trans (exp_mul_mono (by linarith) (by linarith))
 
 /-- **The reference of a corridor.** A positive combination of products of positive operators on the two sides
 agrees with a sum of `termNumber q n₀` products of operators that are bounded below, up to a small multiple of

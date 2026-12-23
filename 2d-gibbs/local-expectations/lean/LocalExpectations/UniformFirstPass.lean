@@ -27,6 +27,8 @@ the terms near `v`.
 * `DiskOps`, `DiskOps.pass`, `DiskOps.diskPass`: the first pass for given gates, weights and replacements.
 * `exists_disk_data`: the gates, weights and replacements at one disk, with uniform bounds.
 * `exists_uniformFirstPass`: the first pass for all Hamiltonians, with uniform bounds and local data.
+* `exists_disk_data_sized`, `exists_uniformFirstPass_sized`: the same with explicit bounds. The logarithms of
+  all bounds are at most a multiple of `(1 + b) (m + 1)²`.
 -/
 
 noncomputable section
@@ -162,6 +164,24 @@ theorem diskLow_pos {n₀ : ℕ} (hδ : 0 < δ) (hB : 1 ≤ B) (hc : 1 ≤ c) : 
   have := one_le_termNumber q n₀
   unfold diskLow
   positivity
+
+omit [Fintype V] [DecidableEq V] in
+/-- The size of the lower bound for the terms in the reference of a disk. -/
+theorem inv_diskLow_le {m : ℕ} {X β γ : ℝ} (hX : ((m : ℝ) + 1) ^ 2 ≤ X) (hδ : 0 < δ) (hB0 : 0 < B)
+    (hc0 : 0 < c) (hB : 2 * B ^ 2 ≤ Real.exp (β * X)) (hc : c ≤ Real.exp (γ * X)) :
+    (diskLow q (m ^ 2) δ B c)⁻¹ ≤ Real.exp ((2 / δ + β + 2 * q + 2 + 4 * γ) * X) := by
+  have hX1 : 1 ≤ X := le_trans (by nlinarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]) hX
+  have hN := one_le_termNumber q (m ^ 2)
+  have e : (diskLow q (m ^ 2) δ B c)⁻¹ =
+      2 / δ * (2 * B ^ 2) * termNumber q (m ^ 2) * (c * c * (c * c)) := by
+    unfold diskLow
+    field_simp
+  rw [e]
+  have h₁ := mul_le_exp_mul (by positivity) (le_exp_mul (by positivity : 0 ≤ 2 / δ) hX1) hB
+  have h₂ := mul_le_exp_mul (by positivity) h₁ (termNumber_le_exp q m hX)
+  have h₃ := mul_le_exp_mul hc0.le hc hc
+  exact (mul_le_exp_mul (by positivity) h₂ (mul_le_exp_mul (by positivity) h₃ h₃)).trans
+    (exp_mul_mono (by linarith) (by linarith))
 
 /-- **The reference of a disk with uniform bounds.** If a positive combination of the weights `W j` is a
 reference for `K` with the error `δ / 2`, then a combination of `termNumber q n₀` of them is a reference with
@@ -358,10 +378,11 @@ end Pass
 
 /-! ### The first pass with uniform bounds and local data -/
 
-/-- **The operations at one disk**, with uniform bounds. The number `lo` bounds the weight of every
-replacement from below. It depends only on the pitch `m`, on `b` and on the range. -/
-theorem exists_disk_data (ρ₀ q : ℕ) [NeZero q] (Cs p : ℕ) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
-    ∃ (κ C₀ : ℝ), 1 ≤ κ ∧ 1 ≤ C₀ ∧ ∀ (m : ℕ) (b : ℝ), 0 ≤ b → ∃ lo : ℝ, 0 < lo ∧
+/-- **The operations at one disk**, with explicit bounds. The number `lo` bounds the weight of every
+replacement from below. -/
+theorem exists_disk_data_sized (ρ₀ q : ℕ) [NeZero q] (Cs p : ℕ) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
+    ∃ (κ C₀ C' : ℝ), 1 ≤ κ ∧ 1 ≤ C₀ ∧ 0 ≤ C' ∧ ∀ (m : ℕ) (b : ℝ), 0 ≤ b → ∃ lo : ℝ, 0 < lo ∧
+      lo⁻¹ ≤ Real.exp (C' * ((1 + b) * ((m : ℝ) + 1) ^ 2)) ∧
       ∀ {L : ℕ} [NeZero L] (H : Interaction L q ρ₀ b) {G : Scales L ρ₀} {A : MeshData G} (t : SeamScales A),
         A.m ≤ m → G.M = 10000 → C₀ * (1 + b) ≤ Real.log G.s → ∀ hD : A.DiskScale, t.OrderScales 1 b Cs →
           RingComparison A H p (δ / (8 * 10 ^ 4)) → ∀ v : Vtx A.n, ∃ (T D K : Gate (Site L) q)
@@ -378,7 +399,8 @@ theorem exists_disk_data (ρ₀ q : ℕ) [NeZero q] (Cs p : ℕ) {δ : ℝ} (hδ
   obtain ⟨C₅, κg, hC₅, hκg, h₅⟩ := exists_tameList_disk ρ₀ 10000
   obtain ⟨C₆, hC₆, h₆⟩ := exists_openedRegular ρ₀ q Cs p
   obtain ⟨C₉, hC₉, h₉⟩ := FirstPass.numbers (δ := δ / (8 * 10 ^ 4)) (by positivity) hκ₃ p
-  refine ⟨κ, C₁ + C₃ + C₅ + C₆ + C₉ + 100, hκ, by linarith, fun m b hb => ?_⟩
+  refine ⟨κ, C₁ + C₃ + C₅ + C₆ + C₉ + 100, 2 / δ + (8 + 2 * κ) + 2 * q + 2 + 4 * κg, hκ, by linarith,
+    by positivity, fun m b hb => ?_⟩
   -- the bounds
   set BK : ℝ := 2 * Real.exp (κ * (1 + b) * m) with hBK
   set cg : ℝ := Real.exp (κg * (1 + b) * m) with hcg
@@ -387,7 +409,8 @@ theorem exists_disk_data (ρ₀ q : ℕ) [NeZero q] (Cs p : ℕ) {δ : ℝ} (hδ
     have : 1 ≤ Real.exp (κ * (1 + b) * m) := Real.one_le_exp (by positivity)
     linarith
   have hcg1 : 1 ≤ cg := Real.one_le_exp (by positivity)
-  refine ⟨diskLow q (m ^ 2) δ BK cg, diskLow_pos hδ hBK1 hcg1, ?_⟩
+  refine ⟨diskLow q (m ^ 2) δ BK cg, diskLow_pos hδ hBK1 hcg1, inv_diskLow_le (sq_le_unit hb).1 hδ
+    (by linarith) (by linarith) (two_mul_sq_exp_le (by linarith) hb) (exp_cost_le (by linarith) hb), ?_⟩
   intro L _ H G A t hAm hM hs hD ht hcomp v
   have ht₁ := ht.tight.h₀_le
   have ht₂ := ht.tight.le_kw
@@ -473,6 +496,25 @@ theorem exists_disk_data (ρ₀ q : ℕ) [NeZero q] (Cs p : ℕ) {δ : ℝ} (hδ
   exact ⟨T v, D v, K v, w, fun j => ofRepl A v (ξ (i j)), hT v, hTc v, hw,
     fun j k => ((ξ (i j)).2 k).2.2, hwlo, href⟩
 
+/-- **The operations at one disk**, with uniform bounds. The number `lo` bounds the weight of every
+replacement from below. It depends only on the pitch `m`, on `b` and on the range. -/
+theorem exists_disk_data (ρ₀ q : ℕ) [NeZero q] (Cs p : ℕ) {δ : ℝ} (hδ : 0 < δ) (hδ1 : δ ≤ 1) :
+    ∃ (κ C₀ : ℝ), 1 ≤ κ ∧ 1 ≤ C₀ ∧ ∀ (m : ℕ) (b : ℝ), 0 ≤ b → ∃ lo : ℝ, 0 < lo ∧
+      ∀ {L : ℕ} [NeZero L] (H : Interaction L q ρ₀ b) {G : Scales L ρ₀} {A : MeshData G} (t : SeamScales A),
+        A.m ≤ m → G.M = 10000 → C₀ * (1 + b) ≤ Real.log G.s → ∀ hD : A.DiskScale, t.OrderScales 1 b Cs →
+          RingComparison A H p (δ / (8 * 10 ^ 4)) → ∀ v : Vtx A.n, ∃ (T D K : Gate (Site L) q)
+            (w : Fin (termNumber q (m ^ 2)) → ℝ) (c : Fin (termNumber q (m ^ 2)) → Cfg (A.dsk v) q),
+            (A.diskCut hD.reach_le H v).Linked T D K (Real.exp (-(G.s / 2))) (κ * (1 + b) * A.r) ∧
+            T.CostLE (κ * (1 + b) * (A.r * A.D)) ∧ (∀ j, 0 ≤ w j) ∧
+            (∀ j i, ‖(c j).P i‖ ≤ (A.r : ℝ) ^ p) ∧
+            (∀ j, (lo : ℂ) • (1 : Op (Site L) q) ≤ (w j : ℂ) • diskWeight t H v (c j)) ∧
+            IsReference K.op (∑ j, (w j : ℂ) • diskWeight t H v (c j)) δ
+              (2 * Real.exp (κ * (1 + b) * m)) := by
+  obtain ⟨κ, C₀, C', h₁, h₂, -, h⟩ := exists_disk_data_sized ρ₀ q Cs p hδ hδ1
+  refine ⟨κ, C₀, h₁, h₂, fun m b hb => ?_⟩
+  obtain ⟨lo, hlo, -, h⟩ := h m b hb
+  exact ⟨lo, hlo, h⟩
+
 section Family
 variable {L ρ₀ q : ℕ} {G : Scales L ρ₀} [NeZero L] {A : MeshData G} {b : ℝ}
 
@@ -504,11 +546,13 @@ theorem diskWeight_terms {H H' : Interaction L q ρ₀ b} {v : Vtx A.n} (hD : 32
 
 end Family
 
-/-- **The first pass for all Hamiltonians on one mesh, with uniform bounds and local data.** The gates, the
-weights and the replacements at the junction `v` depend only on the terms within distance `2 r` of `v`. All
-bounds depend only on the pitch `m`, on `b` and on the range. -/
-theorem exists_uniformFirstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (Cs p : ℕ) {δ : ℝ} (hδ : 0 < δ)
-    (hδ1 : δ ≤ 1) : ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ (m : ℕ) (b : ℝ), 0 ≤ b → ∃ (N : ℕ) (B : ℝ), 0 < N ∧ 1 ≤ B ∧
+/-- **The first pass for all Hamiltonians on one mesh, with explicit bounds and local data.** The gates, the
+weights and the replacements at the junction `v` depend only on the terms within distance `2 r` of `v`. The
+logarithms of the number of replacements and of all bounds are at most a multiple of `(1 + b) (m + 1)²`. -/
+theorem exists_uniformFirstPass_sized (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (Cs p : ℕ) {δ : ℝ} (hδ : 0 < δ)
+    (hδ1 : δ ≤ 1) : ∃ C₀ C' : ℝ, 1 ≤ C₀ ∧ 0 ≤ C' ∧ ∀ (m : ℕ) (b : ℝ), 0 ≤ b → ∃ (N : ℕ) (B : ℝ),
+      ((N : ℝ) ≤ Real.exp (C' * ((1 + b) * ((m : ℝ) + 1) ^ 2)) ∧
+        B ≤ Real.exp (C' * ((1 + b) * ((m : ℝ) + 1) ^ 2))) ∧ 0 < N ∧ 1 ≤ B ∧
       ∀ {L : ℕ} [NeZero L] {G : Scales L ρ₀} {A : MeshData G} (t : SeamScales A), A.m ≤ m → G.M = 10000 →
         C₀ * (1 + b) ≤ Real.log G.s → ∀ hD : A.DiskScale, t.OrderScales 1 b Cs →
           (∀ H : Interaction L q ρ₀ b, RingComparison A H p (δ / (8 * 10 ^ 4))) →
@@ -522,12 +566,15 @@ theorem exists_uniformFirstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (Cs p 
                 ∀ H H' v, (∀ Z ⊆ A.vtxBall v (2 * A.r), H.term Z = H'.term Z) →
                   (F H).T v = (F H').T v ∧ (F H).K v = (F H').K v ∧ (F H).w v = (F H').w v ∧
                     (F H).c v = (F H').c v := by
-  obtain ⟨κ, C₁, hκ, hC₁, h₁⟩ := exists_disk_data ρ₀ q Cs p hδ hδ1
+  obtain ⟨κ, C₁, C', hκ, hC₁, hC', h₁⟩ := exists_disk_data_sized ρ₀ q Cs p hδ hδ1
   obtain ⟨C₂, hC₂, h₂⟩ := exists_disk_fresh ρ₀ 10000 q hq hκ
   obtain ⟨C₄, hC₄, h₄⟩ := exists_disk_transport_pow ρ₀ 10000 (zero_le_one.trans hκ)
   obtain ⟨C₉, hC₉, h₉⟩ := FirstPass.numbers (δ := 1) one_pos (zero_le_one.trans hκ) p
-  refine ⟨C₁ + C₂ + C₄ + C₉ + 100, by linarith, fun m b hb => ?_⟩
-  obtain ⟨lo, hlo, h₁⟩ := h₁ m b hb
+  have hq₀ : (0 : ℝ) ≤ q := Nat.cast_nonneg q
+  refine ⟨C₁ + C₂ + C₄ + C₉ + 100, 8 + 2 * κ + C' + 2 + (2 * q + 2), by linarith, by linarith,
+    fun m b hb => ?_⟩
+  obtain ⟨lo, hlo, hlo₁, h₁⟩ := h₁ m b hb
+  obtain ⟨u₁, u₂, -⟩ := sq_le_unit (m := m) hb
   set BK : ℝ := 2 * Real.exp (κ * (1 + b) * m) with hBK
   have hm₀ : (0 : ℝ) ≤ m := Nat.cast_nonneg m
   have hBK1 : 1 ≤ BK := by
@@ -539,7 +586,10 @@ theorem exists_uniformFirstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (Cs p 
     rw [inv_le_comm₀ (by positivity) hlo]
     have : 0 ≤ 2 * BK ^ 2 := by positivity
     linarith
-  refine ⟨termNumber q (m ^ 2), 2 * BK ^ 2 + 1 + lo⁻¹, Nat.succ_pos _, by nlinarith, ?_⟩
+  refine ⟨termNumber q (m ^ 2), 2 * BK ^ 2 + 1 + lo⁻¹, ⟨(termNumber_le_exp q m u₁).trans
+    (exp_mul_mono (by linarith) (by linarith)), (add_one_add_le_exp u₂ (by linarith) hC'
+      (two_mul_sq_exp_le (by linarith) hb) hlo₁).trans (exp_mul_mono (by linarith) (by linarith))⟩,
+    Nat.succ_pos _, by nlinarith, ?_⟩
   intro L _ G A t hAm hM hs hD ht hcomp Λ hΛ
   have use : ∀ {C : ℝ}, C ≤ C₁ + C₂ + C₄ + C₉ + 100 → C * (1 + b) ≤ Real.log G.s := fun h =>
     (mul_le_mul_of_nonneg_right h (by linarith)).trans hs
@@ -616,6 +666,29 @@ theorem exists_uniformFirstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (Cs p 
       rw [h']
     · change c (nearJunction (A := A) H v) v = c (nearJunction (A := A) H' v) v
       rw [h']
+
+/-- **The first pass for all Hamiltonians on one mesh, with uniform bounds and local data.** The gates, the
+weights and the replacements at the junction `v` depend only on the terms within distance `2 r` of `v`. All
+bounds depend only on the pitch `m`, on `b` and on the range. -/
+theorem exists_uniformFirstPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (Cs p : ℕ) {δ : ℝ} (hδ : 0 < δ)
+    (hδ1 : δ ≤ 1) : ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ (m : ℕ) (b : ℝ), 0 ≤ b → ∃ (N : ℕ) (B : ℝ), 0 < N ∧ 1 ≤ B ∧
+      ∀ {L : ℕ} [NeZero L] {G : Scales L ρ₀} {A : MeshData G} (t : SeamScales A), A.m ≤ m → G.M = 10000 →
+        C₀ * (1 + b) ≤ Real.log G.s → ∀ hD : A.DiskScale, t.OrderScales 1 b Cs →
+          (∀ H : Interaction L q ρ₀ b, RingComparison A H p (δ / (8 * 10 ^ 4))) →
+            ∀ {Λ : ℝ}, (A.m : ℝ) ^ 3 ≤ Λ →
+              ∃ F : ∀ H : Interaction L q ρ₀ b, DiskOps t H N δ Λ ((A.r : ℝ) ^ p),
+                (∀ H v, ((F H).pass hD.reach_le).Fresh v (A.dsk v).used {(A.dsk v).c}
+                  (Real.exp (-(G.s : ℝ) ^ (1 / 8 : ℝ)))) ∧
+                (∀ H, PassBounds ((F H).pass hD.reach_le) B) ∧
+                (∀ H v j, ((B⁻¹ : ℝ) : ℂ) • (1 : Op (Site L) q) ≤
+                  ((F H).w v j : ℂ) • diskWeight t H v ((F H).c v j)) ∧
+                ∀ H H' v, (∀ Z ⊆ A.vtxBall v (2 * A.r), H.term Z = H'.term Z) →
+                  (F H).T v = (F H').T v ∧ (F H).K v = (F H').K v ∧ (F H).w v = (F H').w v ∧
+                    (F H).c v = (F H').c v := by
+  obtain ⟨C₀, C', h₁, -, h⟩ := exists_uniformFirstPass_sized ρ₀ q hq Cs p hδ hδ1
+  refine ⟨C₀, h₁, fun m b hb => ?_⟩
+  obtain ⟨N, B, -, h⟩ := h m b hb
+  exact ⟨N, B, h⟩
 
 end First
 

@@ -122,3 +122,8 @@ import LocalExpectations.BranchListsSized
 import LocalExpectations.BranchLocalMeansSized
 import LocalExpectations.LongConst
 import LocalExpectations.ExpExp
+import LocalExpectations.PassesSized
+import LocalExpectations.CutRegions
+import LocalExpectations.InfluenceSized
+import LocalExpectations.ProgramBounds
+import LocalExpectations.ProgramsExplicit

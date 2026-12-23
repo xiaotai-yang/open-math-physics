@@ -19,6 +19,8 @@ all `exc` and `ξ`.
 * `CorridorData`, `CorridorData.pass`, `corridorPass`: the second pass for given gates and references.
 * `exists_corridor_data`: the gates and the reference for one edge and one choice, with uniform bounds.
 * `exists_uniformSecondPass`: the second pass for all Hamiltonians, with uniform bounds and local data.
+* `exists_corridor_data_sized`, `exists_uniformSecondPass_sized`: the same with explicit bounds. The
+  logarithms of all bounds are at most a multiple of `(1 + b) (m + 1)²`.
 -/
 
 noncomputable section
@@ -239,9 +241,27 @@ end Pass
 
 /-! ### The second pass with uniform bounds -/
 
-/-- The operations at one corridor for one choice of the replacements, with uniform bounds. -/
-theorem exists_corridor_data (ρ₀ q : ℕ) [NeZero q] (Cs a p : ℕ) :
-    ∃ (κ C₀ : ℝ), 1 ≤ κ ∧ 1 ≤ C₀ ∧ ∀ (m : ℕ) (b : ℝ), 0 ≤ b → ∃ lo : ℝ, 0 < lo ∧
+/-- The change of the reference, for matrices `K` with the bound `B`. -/
+theorem error_bounds {B X β : ℝ} {m : ℕ} (a : ℕ) (hX : ((m : ℝ) + 1) ^ 2 ≤ X) (hB : 1 ≤ B)
+    (hB' : B ≤ Real.exp (β * X)) : 1 / (2 * ((m : ℝ) + 1) ^ a) * B⁻¹ ≤ 1 ∧
+      (1 / (2 * ((m : ℝ) + 1) ^ a) * B⁻¹)⁻¹ ≤ Real.exp ((2 + a + β) * X) := by
+  have hm : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+  have hX1 : 1 ≤ X := le_trans (by nlinarith) hX
+  have h₁ : (1 : ℝ) ≤ ((m : ℝ) + 1) ^ a := one_le_pow₀ (by linarith)
+  refine ⟨mul_le_one₀ ?_ (by positivity) (inv_le_one_of_one_le₀ hB), ?_⟩
+  · rw [div_le_one (by positivity)]; linarith
+  have h₂ : ((m : ℝ) + 1) ^ a ≤ Real.exp (a * X) := by
+    have h₃ : (m : ℝ) + 1 ≤ Real.exp X := by nlinarith [Real.add_one_le_exp X]
+    calc ((m : ℝ) + 1) ^ a ≤ Real.exp X ^ a := pow_le_pow_left₀ (by linarith) h₃ a
+      _ = _ := (Real.exp_nat_mul _ _).symm
+  have e : (1 / (2 * ((m : ℝ) + 1) ^ a) * B⁻¹)⁻¹ = 2 * ((m : ℝ) + 1) ^ a * B := by field_simp
+  rw [e]
+  exact mul_le_exp_mul (by linarith) (mul_le_exp_mul (by positivity) (le_exp_mul zero_le_two hX1) h₂) hB'
+
+/-- The operations at one corridor for one choice of the replacements, with explicit bounds. -/
+theorem exists_corridor_data_sized (ρ₀ q : ℕ) [NeZero q] (Cs a p : ℕ) :
+    ∃ (κ C₀ C' : ℝ), 1 ≤ κ ∧ 1 ≤ C₀ ∧ 0 ≤ C' ∧ ∀ (m : ℕ) (b : ℝ), 0 ≤ b → ∃ lo : ℝ, 0 < lo ∧
+      lo⁻¹ ≤ Real.exp (C' * ((1 + b) * ((m : ℝ) + 1) ^ 2)) ∧
       ∀ {L : ℕ} [NeZero L] (H : Interaction L q ρ₀ b) {G : Scales L ρ₀} {A : MeshData G} (t : SeamScales A),
         A.m ≤ m → G.M = 10000 → C₀ * (1 + b) ≤ Real.log G.s → A.DiskScale → t.OrderScales 1 b Cs →
           ∀ (ξ : ∀ v, Cfg (A.dsk v) q), (∀ v i, ‖(ξ v).P i‖ ≤ (A.r : ℝ) ^ p) →
@@ -258,7 +278,8 @@ theorem exists_corridor_data (ρ₀ q : ℕ) [NeZero q] (Cs a p : ℕ) :
   obtain ⟨C₁, hC₁, h₁⟩ := h₁ p
   obtain ⟨C₃, hC₃, h₃⟩ := exists_order_corridor_band ρ₀ q Cs (a + 1) p
   have ha₀ : (0 : ℝ) ≤ a := Nat.cast_nonneg a
-  refine ⟨κ, C₁ + C₃ + (20 * (a + 1 : ℕ) + 1000), hκ, by push_cast; linarith, fun m b hb => ?_⟩
+  refine ⟨κ, C₁ + C₃ + (20 * (a + 1 : ℕ) + 1000), 5 * q + 18 + (8 + 2 * κ) + 2 * (2 + a + (8 + 2 * κ)), hκ,
+    by push_cast; linarith, by positivity, fun m b hb => ?_⟩
   set BK : ℝ := 2 * Real.exp (κ * (1 + b) * m) with hBK
   have hm₀ : (0 : ℝ) ≤ m := Nat.cast_nonneg m
   have hBK1 : 1 ≤ BK := by
@@ -266,7 +287,11 @@ theorem exists_corridor_data (ρ₀ q : ℕ) [NeZero q] (Cs a p : ℕ) :
     linarith
   set ε : ℝ := 1 / (2 * ((m : ℝ) + 1) ^ a) * (2 * BK ^ 2)⁻¹ with hε
   have hε0 : 0 < ε := by positivity
-  refine ⟨corridorLow q (m ^ 2) (2 * BK ^ 2) ε, corridorLow_pos (by positivity) hε0, ?_⟩
+  refine ⟨corridorLow q (m ^ 2) (2 * BK ^ 2) ε, corridorLow_pos (by positivity) hε0, ?_, ?_⟩
+  · have hBK3 := two_mul_sq_exp_le (m := m) (by linarith : 0 ≤ κ) hb
+    have hBK4 : 1 ≤ 2 * BK ^ 2 := by nlinarith
+    obtain ⟨hε3, hε4⟩ := error_bounds a (sq_le_unit (m := m) hb).1 hBK4 hBK3
+    exact inv_corridorLow_le (sq_le_unit hb).1 hBK4 hε0 hε3 hBK3 hε4
   intro L _ H G A t hAm hM hs hdisk hord ξ hcap e
   have ht := hord.tight
   push_cast at hs
@@ -341,11 +366,34 @@ theorem exists_corridor_data (ρ₀ q : ℕ) [NeZero q] (Cs a p : ℕ) :
     ((hT e).norm_κ.trans hKb) (by rw [LinkedCutAux.inv_op_eq]; exact (hT e).norm_κ_inv.trans hKb) h11 h12
   exact ⟨T e, D e, K e, Q₁, Q₂, hT e, hTc e, h13, h14, h15⟩
 
-/-- **The second pass for all Hamiltonians on one mesh, with uniform bounds and local data.** The gates and
+/-- The operations at one corridor for one choice of the replacements, with uniform bounds. -/
+theorem exists_corridor_data (ρ₀ q : ℕ) [NeZero q] (Cs a p : ℕ) :
+    ∃ (κ C₀ : ℝ), 1 ≤ κ ∧ 1 ≤ C₀ ∧ ∀ (m : ℕ) (b : ℝ), 0 ≤ b → ∃ lo : ℝ, 0 < lo ∧
+      ∀ {L : ℕ} [NeZero L] (H : Interaction L q ρ₀ b) {G : Scales L ρ₀} {A : MeshData G} (t : SeamScales A),
+        A.m ≤ m → G.M = 10000 → C₀ * (1 + b) ≤ Real.log G.s → A.DiskScale → t.OrderScales 1 b Cs →
+          ∀ (ξ : ∀ v, Cfg (A.dsk v) q), (∀ v i, ‖(ξ v).P i‖ ≤ (A.r : ℝ) ^ p) →
+            ∀ e : Tested (∅ : Finset (Vtx A.n)), ∃ (T D K : Gate (Site L) q)
+              (Q₁ Q₂ : Fin (termNumber q (m ^ 2)) → Op (Site L) q),
+              (t.corridorCut H ∅ ξ e).Linked T D K (Real.exp (-((G.s : ℝ) ^ (1 / 5 : ℝ))))
+                (κ * (1 + b) * A.m) ∧ T.CostLE ((A.m : ℝ) ^ (p + 4)) ∧
+              (∀ j, (lo : ℂ) • (1 : Op (Site L) q) ≤ Q₁ j ∧
+                SupportedOn {x ∈ A.band e.1 \ A.corr e.1 | A.sq x = side1 e.1} (Q₁ j)) ∧
+              (∀ j, (lo : ℂ) • (1 : Op (Site L) q) ≤ Q₂ j ∧
+                SupportedOn {x ∈ A.band e.1 \ A.corr e.1 | A.sq x = side2 e.1} (Q₂ j)) ∧
+              IsReference K.op (∑ j, Q₁ j * Q₂ j) (1 / (A.m : ℝ) ^ a) (2 * Real.exp (κ * (1 + b) * m)) := by
+  obtain ⟨κ, C₀, C', h₁, h₂, -, h⟩ := exists_corridor_data_sized ρ₀ q Cs a p
+  refine ⟨κ, C₀, h₁, h₂, fun m b hb => ?_⟩
+  obtain ⟨lo, hlo, -, h⟩ := h m b hb
+  exact ⟨lo, hlo, h⟩
+
+/-- **The second pass for all Hamiltonians on one mesh, with explicit bounds and local data.** The gates and
 the factors of the references at the edge `e` depend only on the terms contained in `edgeSet A e` and on the
-replacements at the two ends of `e`. All bounds depend only on the pitch `m`, on `b` and on the range. -/
-theorem exists_uniformSecondPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (Cs a p : ℕ) :
-    ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ (m : ℕ) (b : ℝ), 0 ≤ b → ∃ (N₂ : ℕ) (B : ℝ), 1 ≤ B ∧
+replacements at the two ends of `e`. The logarithms of the number of terms and of all bounds are at most a
+multiple of `(1 + b) (m + 1)²`. -/
+theorem exists_uniformSecondPass_sized (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (Cs a p : ℕ) :
+    ∃ C₀ C' : ℝ, 1 ≤ C₀ ∧ 0 ≤ C' ∧ ∀ (m : ℕ) (b : ℝ), 0 ≤ b → ∃ (N₂ : ℕ) (B : ℝ),
+      ((N₂ : ℝ) ≤ Real.exp (C' * ((1 + b) * ((m : ℝ) + 1) ^ 2)) ∧
+        B ≤ Real.exp (C' * ((1 + b) * ((m : ℝ) + 1) ^ 2))) ∧ 1 ≤ B ∧
       ∀ {L : ℕ} [NeZero L] {G : Scales L ρ₀} {A : MeshData G} (t : SeamScales A), A.m ≤ m → G.M = 10000 →
         C₀ * (1 + b) ≤ Real.log G.s → A.DiskScale → t.OrderScales 1 b Cs →
           ∀ {δ Λ : ℝ}, 1 / (A.m : ℝ) ^ a ≤ δ → (A.m : ℝ) ^ (p + 6) ≤ Λ →
@@ -366,11 +414,13 @@ theorem exists_uniformSecondPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (Cs a
                     (F H exc ξ).T ⟨e, h⟩ = (F H' exc' ξ').T ⟨e, h'⟩ ∧
                     (F H exc ξ).K ⟨e, h⟩ = (F H' exc' ξ').K ⟨e, h'⟩ ∧
                       P₁ H ξ e = P₁ H' ξ' e ∧ P₂ H ξ e = P₂ H' ξ' e := by
-  obtain ⟨κ, C₁, hκ, hC₁, h₁⟩ := exists_corridor_data ρ₀ q Cs a p
+  obtain ⟨κ, C₁, C', hκ, hC₁, hC', h₁⟩ := exists_corridor_data_sized ρ₀ q Cs a p
   obtain ⟨C₂, hC₂, h₂⟩ := exists_corridor_fresh ρ₀ 10000 Cs q hq hκ
   obtain ⟨C₄, hC₄, h₄⟩ := exists_corridor_transport_pow ρ₀ 10000
-  refine ⟨C₁ + C₂ + C₄ + 1000, by linarith, fun m b hb => ?_⟩
-  obtain ⟨lo, hlo, h₁⟩ := h₁ m b hb
+  have hq₀ : (0 : ℝ) ≤ q := Nat.cast_nonneg q
+  refine ⟨C₁ + C₂ + C₄ + 1000, 8 + 2 * κ + C' + 2 + (2 * q + 2), by linarith, by linarith, fun m b hb => ?_⟩
+  obtain ⟨lo, hlo, hlo₁, h₁⟩ := h₁ m b hb
+  obtain ⟨u₁, u₂, -⟩ := sq_le_unit (m := m) hb
   set BK : ℝ := 2 * Real.exp (κ * (1 + b) * m) with hBK
   have hm₀ : (0 : ℝ) ≤ m := Nat.cast_nonneg m
   have hBK1 : 1 ≤ BK := by
@@ -382,7 +432,10 @@ theorem exists_uniformSecondPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (Cs a
     rw [inv_le_comm₀ (by positivity) hlo]
     have : 0 ≤ 2 * BK ^ 2 := by positivity
     linarith
-  refine ⟨termNumber q (m ^ 2), 2 * BK ^ 2 + 1 + lo⁻¹, by nlinarith, ?_⟩
+  refine ⟨termNumber q (m ^ 2), 2 * BK ^ 2 + 1 + lo⁻¹, ⟨(termNumber_le_exp q m u₁).trans
+    (exp_mul_mono (by linarith) (by linarith)), (add_one_add_le_exp u₂ (by linarith) hC'
+      (two_mul_sq_exp_le (by linarith) hb) hlo₁).trans (exp_mul_mono (by linarith) (by linarith))⟩,
+    by nlinarith, ?_⟩
   intro L _ G A t hAm hM hs hdisk hord δ Λ hδ hΛ
   have ht := hord.tight
   have use : ∀ {C : ℝ}, C ≤ C₁ + C₂ + C₄ + 1000 → C * (1 + b) ≤ Real.log G.s := fun h =>
@@ -521,5 +574,35 @@ theorem exists_uniformSecondPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (Cs a
     · change Q₂ (nearEdge (A := A) H e) (ξ.atEnds hcap₀ e) (e₀ e) =
         Q₂ (nearEdge (A := A) H' e) (ξ'.atEnds hcap₀ e) (e₀ e)
       rw [h10, h11]
+
+/-- **The second pass for all Hamiltonians on one mesh, with uniform bounds and local data.** The gates and
+the factors of the references at the edge `e` depend only on the terms contained in `edgeSet A e` and on the
+replacements at the two ends of `e`. All bounds depend only on the pitch `m`, on `b` and on the range. -/
+theorem exists_uniformSecondPass (ρ₀ q : ℕ) [NeZero q] (hq : 2 ≤ q) (Cs a p : ℕ) :
+    ∃ C₀ : ℝ, 1 ≤ C₀ ∧ ∀ (m : ℕ) (b : ℝ), 0 ≤ b → ∃ (N₂ : ℕ) (B : ℝ), 1 ≤ B ∧
+      ∀ {L : ℕ} [NeZero L] {G : Scales L ρ₀} {A : MeshData G} (t : SeamScales A), A.m ≤ m → G.M = 10000 →
+        C₀ * (1 + b) ≤ Real.log G.s → A.DiskScale → t.OrderScales 1 b Cs →
+          ∀ {δ Λ : ℝ}, 1 / (A.m : ℝ) ^ a ≤ δ → (A.m : ℝ) ^ (p + 6) ≤ Λ →
+            ∃ (F : ∀ (H : Interaction L q ρ₀ b) exc (ξ : Choices A q ((A.r : ℝ) ^ p)),
+                CorridorData t H exc ξ.1 δ Λ)
+              (P₁ P₂ : Interaction L q ρ₀ b → Choices A q ((A.r : ℝ) ^ p) → Edg A.n → Fin N₂ →
+                Op (Site L) q),
+              (∀ H exc ξ e, (F H exc ξ).pass.Fresh e ∅ ∅ (Real.exp (-(G.s : ℝ) ^ (1 / 8 : ℝ)))) ∧
+              (∀ H exc ξ, PassBounds (F H exc ξ).pass B) ∧
+              (∀ H ξ e j, ((B⁻¹ : ℝ) : ℂ) • (1 : Op (Site L) q) ≤ P₁ H ξ e j ∧
+                SupportedOn {x ∈ A.band e \ A.corr e | A.sq x = side1 e} (P₁ H ξ e j)) ∧
+              (∀ H ξ e j, ((B⁻¹ : ℝ) : ℂ) • (1 : Op (Site L) q) ≤ P₂ H ξ e j ∧
+                SupportedOn {x ∈ A.band e \ A.corr e | A.sq x = side2 e} (P₂ H ξ e j)) ∧
+              (∀ H exc ξ e, (F H exc ξ).S e = ∑ j, P₁ H ξ e.1 j * P₂ H ξ e.1 j) ∧
+              ∀ H H' exc exc' ξ ξ' (e : Edg A.n) (h : e.1 ∉ exc ∧ tip e ∉ exc)
+                (h' : e.1 ∉ exc' ∧ tip e ∉ exc'), (∀ Z ⊆ edgeSet A e, H.term Z = H'.term Z) →
+                  ξ.1 e.1 = ξ'.1 e.1 → ξ.1 (tip e) = ξ'.1 (tip e) →
+                    (F H exc ξ).T ⟨e, h⟩ = (F H' exc' ξ').T ⟨e, h'⟩ ∧
+                    (F H exc ξ).K ⟨e, h⟩ = (F H' exc' ξ').K ⟨e, h'⟩ ∧
+                      P₁ H ξ e = P₁ H' ξ' e ∧ P₂ H ξ e = P₂ H' ξ' e := by
+  obtain ⟨C₀, C', h₁, -, h⟩ := exists_uniformSecondPass_sized ρ₀ q hq Cs a p
+  refine ⟨C₀, h₁, fun m b hb => ?_⟩
+  obtain ⟨N, B, -, h⟩ := h m b hb
+  exact ⟨N, B, h⟩
 
 end LocalExpectations.UniformSecondPass

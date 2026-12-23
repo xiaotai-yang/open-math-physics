@@ -9,14 +9,17 @@ This file proves `LocalPassesAt q R b` and `UniformPassesAt q R b` for spins of 
 `R` and every `b ≥ 0`. At a fixed temperature the oriented amplitude of every interaction has the two passes
 of cuts, with bounds that do not depend on the size of the torus. There is one mesh for all interactions on a
 torus, and the matrices of the passes are local functions of the interaction and of the replacements. The
-parts are `exists_uniformFirstPass` and `exists_uniformSecondPass`. The remaining steps are the following.
+parts are `exists_uniformFirstPass_sized` and `exists_uniformSecondPass_sized`. The remaining steps are the
+following.
 * `exists_ringComparison`: the comparison of pressures for one ring, with a loss small enough for the accuracy
   `10⁻³⁰` of the first pass.
-* `exists_uniformMesh`: the cell size `s` and the number `m`. The pitch of the mesh is the side of a tile,
-  which varies with the size of the torus by a bounded factor. The number `m` is an upper bound for the pitch,
-  and the square of the pitch is at least `m`. So the second pass has the accuracy `m^(-a)` if its accuracy in
-  terms of the pitch is the power `2 a`.
+* `exists_uniformMesh_sized`: the cell size `s` and the number `m`. The pitch of the mesh is the side of a
+  tile, which varies with the size of the torus by a bounded factor. The number `m` is an upper bound for the
+  pitch, and the square of the pitch is at least `m`. So the second pass has the accuracy `m^(-a)` if its
+  accuracy in terms of the pitch is the power `2 a`.
 * `diamLE_disk`, `diamLE_corr`, `diamLE_edgeSet`: the diameters of the regions.
+* `exists_passes_sized`: the passes with explicit bounds for all numbers. The temperature is a variable here.
+  PassesSized.lean states this result as `LocalPassesSized`.
 
 **Main results**
 * `localPassesAt`: the family of the passes of all interactions, with local data.
@@ -71,17 +74,20 @@ theorem exists_ringComparison (q r₀ : ℕ) [NeZero q] : ∃ (F : LengthFamily 
   exact h5.mono (Z' := (A.dsk v).disk \ (A.dsk v).deep) Subset.rfl
     (pow_le_pow_right₀ hr (by omega : 2 ≤ a)) h6
 
-/-- **The cell size and the mesh at a fixed temperature.** The numbers `s` and `m` are fixed. For every large
-torus there is a mesh with a pitch of at most `m`, whose square is at least `m`. -/
-theorem exists_uniformMesh {r₀ e : ℕ} (F : LengthFamily r₀ e) (a : ℕ) (C₀ : ℝ) {b : ℝ} (hb : 0 ≤ b) :
-    ∃ s m L₀ : ℕ, 2 ≤ m ∧ (a : ℝ) * Real.log m ≤ (s : ℝ) ^ (1 / 8 : ℝ) ∧ C₀ * (1 + b) ≤ Real.log s ∧
-      ∀ L : ℕ, L₀ ≤ L → ∃ (G : Scales L r₀) (A : MeshData G) (hy : 1 ≤ 1 + b)
+/-- **The cell size and the mesh as functions of the temperature.** The logarithm of the number `m` is at most
+a multiple of `(1 + b)^(2 + e)`. For every torus of side at least `m` there is a mesh with a pitch of at most
+`m`, whose square is at least `m`. -/
+theorem exists_uniformMesh_sized {r₀ e : ℕ} (F : LengthFamily r₀ e) (a : ℕ) (C₀ : ℝ) :
+    ∃ C : ℝ, ∀ {b : ℝ}, 0 ≤ b → ∃ s m : ℕ, (Real.log m ≤ C * (1 + b) ^ (2 + e) ∧ s ≤ m) ∧ 2 ≤ m ∧
+      (a : ℝ) * Real.log m ≤ (s : ℝ) ^ (1 / 8 : ℝ) ∧ C₀ * (1 + b) ≤ Real.log s ∧
+      ∀ L : ℕ, m ≤ L → ∃ (G : Scales L r₀) (A : MeshData G) (hy : 1 ≤ 1 + b)
         (hs : F.C₀ * (1 + b) ≤ Real.log G.s) (hM : G.M = 10000) (hL : 100 * F.radius (1 + b) G.s ≤ L),
           G.s = s ∧ A.toDiskLengths = F.lengths (1 + b) G hy hs hM hL ∧
             A.m ≤ 10 ^ 8 * F.radius (1 + b) G.s ∧ A.m ≤ m ∧ m ≤ A.m ^ 2 := by
   obtain ⟨C, s, key⟩ := InitialFromPasses.exists_sizes F a (|C₀| + 1000 * (r₀ + 1)) one_pos
+  refine ⟨C, fun {b} hb => ?_⟩
   have hy : 1 ≤ 1 + b := by linarith
-  obtain ⟨g, h1, h2, -, h3⟩ := key (1 + b) hy
+  obtain ⟨g, h1, h2, h4, h3⟩ := key (1 + b) hy
   have h0 := le_abs_self C₀
   have h0' := abs_nonneg C₀
   have hr0 : (0 : ℝ) ≤ r₀ := Nat.cast_nonneg _
@@ -95,7 +101,7 @@ theorem exists_uniformMesh {r₀ e : ℕ} (F : LengthFamily r₀ e) (a : ℕ) (C
   have hσ1 : 1000 * (r₀ + 1) ≤ σ := by
     have h5 := Real.log_le_sub_one_of_pos hσ0
     exact_mod_cast (by push_cast; linarith : ((1000 * (r₀ + 1) : ℕ) : ℝ) ≤ σ)
-  refine ⟨σ, 10 ^ 8 * r, 10 ^ 8 * r, by omega, ?_, ?_, fun L hL => ?_⟩
+  refine ⟨σ, 10 ^ 8 * r, ⟨h4, by omega⟩, by omega, ?_, ?_, fun L hL => ?_⟩
   · rw [min_self, one_mul] at h3
     have e8 : Real.exp (Real.log σ / 8) = (σ : ℝ) ^ (1 / 8 : ℝ) := by
       rw [Real.rpow_def_of_pos hσ0]; congr 1; ring
@@ -109,6 +115,36 @@ theorem exists_uniformMesh {r₀ e : ℕ} (F : LengthFamily r₀ e) (a : ℕ) (C
     refine ⟨G, A, hy, hs, hM, _, hGs, hA, hA2, by rw [hGs] at hA2; exact hA2, ?_⟩
     rw [hGs] at hA1
     nlinarith
+
+/-- **The cell size and the mesh at a fixed temperature.** The numbers `s` and `m` are fixed. For every large
+torus there is a mesh with a pitch of at most `m`, whose square is at least `m`. -/
+theorem exists_uniformMesh {r₀ e : ℕ} (F : LengthFamily r₀ e) (a : ℕ) (C₀ : ℝ) {b : ℝ} (hb : 0 ≤ b) :
+    ∃ s m L₀ : ℕ, 2 ≤ m ∧ (a : ℝ) * Real.log m ≤ (s : ℝ) ^ (1 / 8 : ℝ) ∧ C₀ * (1 + b) ≤ Real.log s ∧
+      ∀ L : ℕ, L₀ ≤ L → ∃ (G : Scales L r₀) (A : MeshData G) (hy : 1 ≤ 1 + b)
+        (hs : F.C₀ * (1 + b) ≤ Real.log G.s) (hM : G.M = 10000) (hL : 100 * F.radius (1 + b) G.s ≤ L),
+          G.s = s ∧ A.toDiskLengths = F.lengths (1 + b) G hy hs hM hL ∧
+            A.m ≤ 10 ^ 8 * F.radius (1 + b) G.s ∧ A.m ≤ m ∧ m ≤ A.m ^ 2 := by
+  obtain ⟨C, h⟩ := exists_uniformMesh_sized F a C₀
+  obtain ⟨s, m, -, h⟩ := h hb
+  exact ⟨s, m, m, h⟩
+
+/-- **The size of the bounds of the passes** in terms of the pitch. -/
+theorem exp_unit_le {C b x : ℝ} {s m : ℕ} (hs : 4 * C * (1 + b) ≤ Real.log s) (hsm : s ≤ m) (hm : 1 ≤ m)
+    (hx : x ≤ Real.exp (C * ((1 + b) * ((m : ℝ) + 1) ^ 2))) (hC : 0 ≤ C * (1 + b)) :
+    x ≤ Real.exp ((m : ℝ) ^ 4) := by
+  refine hx.trans (Real.exp_le_exp.mpr ?_)
+  have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
+  have h₁ : 4 * (C * (1 + b)) ≤ m := by
+    have h₂ : Real.log s ≤ s := Real.log_le_self (Nat.cast_nonneg s)
+    have h₃ : (s : ℝ) ≤ m := by exact_mod_cast hsm
+    linarith
+  have h₂ : ((m : ℝ) + 1) ^ 2 ≤ 4 * (m : ℝ) ^ 2 := by nlinarith
+  calc C * ((1 + b) * ((m : ℝ) + 1) ^ 2) = C * (1 + b) * ((m : ℝ) + 1) ^ 2 := by ring
+    _ ≤ C * (1 + b) * (4 * (m : ℝ) ^ 2) := mul_le_mul_of_nonneg_left h₂ hC
+    _ = 4 * (C * (1 + b)) * (m : ℝ) ^ 2 := by ring
+    _ ≤ m * (m : ℝ) ^ 2 := mul_le_mul_of_nonneg_right h₁ (by positivity)
+    _ = (m : ℝ) ^ 3 := by ring
+    _ ≤ (m : ℝ) ^ 4 := pow_le_pow_right₀ hm1 (by norm_num)
 
 /-- Bounds with a larger number. -/
 theorem _root_.LocalExpectations.PassBounds.mono {V : Type*} [Fintype V] [DecidableEq V] {q : ℕ} {I : Type*}
@@ -207,26 +243,44 @@ def choice (F₁ : ∀ H : Interaction L q ρ₀ b, DiskOps t H N₁ δ₁ Λ₁
   ⟨fun v => (F₁ H).c v (x v), fun v i => (F₁ H).norm_le v (x v) i⟩
 
 end Family
-end UniformPassesAux
 
-open MeshData MeshTransport UniformPassesAux UniformFirstPass UniformSecondPass UniformLocality in
-/-- **The two passes exist at every fixed temperature, uniformly in the volume and with local data.** This
-holds for spins of dimension `q ≥ 2`, every range `R` and every bound `b ≥ 0` of the interaction. For every
-large torus there is one mesh for all interactions. The matrices at a junction or at an edge depend only on
-the terms near this place, and at an edge also on the replacements at its two ends. -/
-theorem localPassesAt (q R : ℕ) [NeZero q] (hq : 2 ≤ q) {b : ℝ} (hb : 0 ≤ b) : LocalPassesAt q R b := by
+/-- **The two passes exist, uniformly in the volume, with local data and with explicit sizes.** The powers
+`h₁`, `h₂` and the numbers of colors do not depend on the temperature. The logarithm of `m` is at most a
+multiple of `(1 + b)⁴`. The number of replacements, the number of terms and the bound `B` are at most
+`exp (m⁴)`, and every torus of side at least `m` has the passes. -/
+theorem exists_passes_sized (q R : ℕ) [NeZero q] (hq : 2 ≤ q) :
+    ∃ h₁ h₂ c₁ c₂ : ℕ, ∀ a : ℕ, ∃ C : ℝ, ∀ b : ℝ, 0 ≤ b → ∃ (s m N₁ N₂ : ℕ) (B : ℝ), 2 ≤ m ∧
+      Real.log m ≤ C * (1 + b) ^ 4 ∧ (N₁ : ℝ) ≤ Real.exp ((m : ℝ) ^ 4) ∧ (N₂ : ℝ) ≤ Real.exp ((m : ℝ) ^ 4) ∧
+      B ≤ Real.exp ((m : ℝ) ^ 4) ∧
+      (a : ℝ) * Real.log m ≤ (s : ℝ) ^ (1 / 8 : ℝ) ∧ a * (1 + b) ≤ Real.log s ∧ 1 ≤ B ∧
+      ∀ (L : ℕ) [NeZero L], m ≤ L → ∀ ρ : ℕ, 10 * m ≤ ρ →
+        ∃ (G : Scales L R) (n : ℕ) (_ : NeZero n) (sq : Site L → Vtx n)
+          (F : PassFamily q R b sq (1 / 10 ^ 30) ((m : ℝ) ^ h₁) (1 / (m : ℝ) ^ a) ((m : ℝ) ^ h₂)
+            (Real.exp (-(s : ℝ) ^ (1 / 8 : ℝ))) c₁ c₂ ρ B N₁ N₂),
+          G.M = 10000 ∧ G.s = s ∧ 1600 * 10000 ^ 2 * s ≤ m ∧ 2 ≤ n ∧ (∀ H, (F.P H).D.A = G.tiltAmp H) ∧
+            ∀ x y, Site.dist x y ≤ (supDist (sq x) (sq y) + 1) * (4 * m) := by
   obtain ⟨F, p, C₃, h₃⟩ := exists_ringComparison q R
-  obtain ⟨C₁, hC₁, h₁⟩ := exists_uniformFirstPass R q hq F.Cs p (δ := 1 / 10 ^ 30) (by norm_num) (by norm_num)
+  obtain ⟨C₁, C₁', hC₁, hC₁', h₁⟩ :=
+    exists_uniformFirstPass_sized R q hq F.Cs p (δ := 1 / 10 ^ 30) (by norm_num) (by norm_num)
   refine ⟨3, p + 6, 1, edgeColors, fun a => ?_⟩
-  obtain ⟨C₂, hC₂, h₂⟩ := exists_uniformSecondPass R q hq F.Cs (2 * a) p
+  obtain ⟨C₂, C₂', hC₂, hC₂', h₂⟩ := exists_uniformSecondPass_sized R q hq F.Cs (2 * a) p
   have ha₀ : (0 : ℝ) ≤ a := Nat.cast_nonneg a
   have hC₃ := abs_nonneg C₃
-  obtain ⟨s, m, L₀, hm, hms, hs, mesh⟩ := exists_uniformMesh F a (C₁ + C₂ + |C₃| + a) hb
-  obtain ⟨N₁, B₁, hN₁, hB₁, h₁⟩ := h₁ m b hb
-  obtain ⟨N₂, B₂, hB₂, h₂⟩ := h₂ m b hb
-  have use : ∀ {C : ℝ}, C ≤ C₁ + C₂ + |C₃| + a → C * (1 + b) ≤ Real.log s := fun h =>
+  obtain ⟨C, mesh⟩ := exists_uniformMesh_sized F a (C₁ + C₂ + |C₃| + a + 4 * C₁' + 4 * C₂')
+  refine ⟨C, fun b hb => ?_⟩
+  obtain ⟨s, m, ⟨hmC, hsm⟩, hm, hms, hs, mesh⟩ := mesh hb
+  obtain ⟨N₁, B₁, ⟨hN₁', hB₁'⟩, hN₁, hB₁, h₁⟩ := h₁ m b hb
+  obtain ⟨N₂, B₂, ⟨hN₂', hB₂'⟩, hB₂, h₂⟩ := h₂ m b hb
+  have use : ∀ {C : ℝ}, C ≤ C₁ + C₂ + |C₃| + a + 4 * C₁' + 4 * C₂' → C * (1 + b) ≤ Real.log s := fun h =>
     (mul_le_mul_of_nonneg_right h (by linarith)).trans hs
-  refine ⟨s, m, L₀, N₁, N₂, max B₁ B₂, hm, hms, use (by linarith), le_max_of_le_left hB₁, ?_⟩
+  have hm1 : 1 ≤ m := by omega
+  have size₁ : ∀ {x : ℝ}, x ≤ Real.exp (C₁' * ((1 + b) * ((m : ℝ) + 1) ^ 2)) → x ≤ Real.exp ((m : ℝ) ^ 4) :=
+    fun hx => exp_unit_le (use (by linarith)) hsm hm1 hx (mul_nonneg hC₁' (by linarith))
+  have size₂ : ∀ {x : ℝ}, x ≤ Real.exp (C₂' * ((1 + b) * ((m : ℝ) + 1) ^ 2)) → x ≤ Real.exp ((m : ℝ) ^ 4) :=
+    fun hx => exp_unit_le (use (by linarith)) hsm hm1 hx (mul_nonneg hC₂' (by linarith))
+  refine ⟨s, m, N₁, N₂, max B₁ B₂, hm, hmC, size₁ hN₁', size₂ hN₂', max_le (size₁ hB₁') (size₂ hB₂'), hms,
+    use (by linarith), le_max_of_le_left hB₁, ?_⟩
+  clear size₁ size₂ hN₁' hN₂' hB₁' hB₂' hmC
   intro L _ hL ρ hρ
   obtain ⟨G, A, hy, hsG, hM, hL', hGs, hA, hAm', hAm, hmA⟩ := mesh L hL
   rw [← hGs] at use
@@ -374,6 +428,19 @@ theorem localPassesAt (q R : ℕ) [NeZero q] (hq : 2 ≤ q) {b : ℝ} (hb : 0 �
     rw [hM] at h₁
     omega
   exact (A.dist_le_of_sq x y).trans (Nat.mul_le_mul_left _ (by omega))
+
+end UniformPassesAux
+
+/-- **The two passes exist at every fixed temperature, uniformly in the volume and with local data.** This
+holds for spins of dimension `q ≥ 2`, every range `R` and every bound `b ≥ 0` of the interaction. For every
+large torus there is one mesh for all interactions. The matrices at a junction or at an edge depend only on
+the terms near this place, and at an edge also on the replacements at its two ends. -/
+theorem localPassesAt (q R : ℕ) [NeZero q] (hq : 2 ≤ q) {b : ℝ} (hb : 0 ≤ b) : LocalPassesAt q R b := by
+  obtain ⟨h₁, h₂, c₁, c₂, h⟩ := UniformPassesAux.exists_passes_sized q R hq
+  refine ⟨h₁, h₂, c₁, c₂, fun a => ?_⟩
+  obtain ⟨C, h⟩ := h a
+  obtain ⟨s, m, N₁, N₂, B, hm, -, -, -, -, h⟩ := h b hb
+  exact ⟨s, m, m, N₁, N₂, B, hm, h⟩
 
 /-- **The two passes exist at every fixed temperature, uniformly in the volume.** This holds for spins of
 dimension `q ≥ 2`, every range `R` and every bound `b ≥ 0` of the interaction. -/
