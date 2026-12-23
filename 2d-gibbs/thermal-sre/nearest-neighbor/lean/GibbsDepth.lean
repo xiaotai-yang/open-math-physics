@@ -131,6 +131,8 @@ import GibbsDepth.Absorption
 import GibbsDepth.KnownWord
 import GibbsDepth.TileProducts
 import GibbsDepth.InverseBlocks
+import GibbsDepth.BufferRecoveryAux
+import GibbsDepth.BufferRecovery
 import GibbsDepth.Trials
 import GibbsDepth.RingGeometry
 import GibbsDepth.DiskGeometry
