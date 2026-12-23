@@ -115,3 +115,10 @@ import LocalExpectations.LongGates
 import LocalExpectations.BranchLocalMeans
 import LocalExpectations.AssemblyNumbersProof
 import LocalExpectations.LocalAnalysisProof
+import LocalExpectations.PitchBounds
+import LocalExpectations.ExplicitStatements
+import LocalExpectations.RandomChoicesSized
+import LocalExpectations.BranchListsSized
+import LocalExpectations.BranchLocalMeansSized
+import LocalExpectations.LongConst
+import LocalExpectations.ExpExp
