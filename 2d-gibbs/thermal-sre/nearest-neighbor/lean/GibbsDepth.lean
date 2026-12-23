@@ -221,3 +221,4 @@ import GibbsDepth.ScaleIteration
 import GibbsDepth.SparsePrograms
 import GibbsDepth.ParallelUpdateAux
 import GibbsDepth.ParallelUpdate
+import GibbsDepth.WeakGroups
