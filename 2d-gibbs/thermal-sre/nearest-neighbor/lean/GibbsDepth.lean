@@ -182,3 +182,6 @@ import GibbsDepth.PolylogTheorem
 import GibbsDepth.MeshLocalityAux
 import GibbsDepth.MeshLocality
 import GibbsDepth.KernelMoments
+import GibbsDepth.ProductFormula
+import GibbsDepth.ResidualGenerator
+import GibbsDepth.ResidualBlocks
