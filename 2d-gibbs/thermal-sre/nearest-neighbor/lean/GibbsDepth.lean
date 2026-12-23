@@ -189,3 +189,5 @@ import GibbsDepth.FrameSteps
 import GibbsDepth.KeyPreparation
 import GibbsDepth.ExecGeometryAux
 import GibbsDepth.ExecGeometry
+import GibbsDepth.IntervalDyson
+import GibbsDepth.DriftDyson
