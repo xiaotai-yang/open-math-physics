@@ -5,9 +5,8 @@ import GibbsDepth.KeyPreparation
 # Averages over the private choices of many units (for the region executor)
 
 In one step of the region executor all units run in parallel, every unit with its own private choices. The
-block
-of the step is a family over the key and all choices (`HasBlock.average_units`); the average over independent
-choices with a phase that is a product over the units is the ordered product of the averages of the units
+block of the step is a family over the key and all choices (`HasBlock.average_choices`); the average over
+independent choices with a phase that is a product over the units is the ordered product of the averages of the units
 (`sum_units`). With `Exec.unitOp_lcu_proc` the average of every unit is exact.
 -/
 
@@ -34,8 +33,7 @@ end RegionExecutorStep
 open RegionExecutorStep
 
 /-- **Independent choices of many units.** The average over independent choices of the ordered product of the
-units
-is the ordered product of the averages. -/
+units is the ordered product of the averages. -/
 theorem sum_units {q : ℕ} [NeZero q] {R : Type*} [Ring R] [Algebra ℂ R] {n : ℕ} {E : Type*} [Fintype E]
     [DecidableEq E] (p : Fin n → Word E q → ℂ) (M : Fin n → Word E q → R) :
     ∑ l : Word (Fin n × E) q, (∏ u, p u fun e => l (u, e)) • (List.ofFn fun u => M u fun e => l (u, e)).prod =
@@ -45,9 +43,8 @@ theorem sum_units {q : ℕ} [NeZero q] {R : Type*} [Ring R] [Algebra ℂ R] {n :
   rw [LabelCut.list_ofFn_prod_smul]
   rfl
 
-/-- **The average over the private choices of a block.** A block of a family over the key and the choices
-gives the
-block of the average over the choices. -/
+/-- **The average over the private choices of a block.** A block of a family over the key and the choices gives
+the block of the average over the choices. -/
 theorem HasBlock.average_choices {q : ℕ} [NeZero q] {V K C : Type*} [Fintype V] [DecidableEq V] [Fintype K]
     [DecidableEq K] [Fintype C] [DecidableEq C] {d w d' w' : ℕ} {F : Word K q → Word C q → Op V q}
     (h : HasBlock d w 1

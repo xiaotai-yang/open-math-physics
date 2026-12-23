@@ -5,15 +5,17 @@ import Mathlib.Data.Set.Finite.List
 /-!
 # The main legs
 
-A leg of `LegWords.lean` is a main leg if it has no residual event and if its number of full steps, its orders and its
-number of insertions are bounded. The main part of the generator of a step is the finite sum over these legs.
+A leg of `LegWords.lean` is a main leg if it has no residual event and if its number of full steps, its
+orders and its number of insertions are bounded. The main part of the generator of a step is the finite sum
+over these legs.
 
-* `Leg.IsMainLeg K N₀ m₀ nw`, `Leg.mainLegs ι K N₀ m₀ nw`: at most `K` full steps, the order of the partial frame at most
-  `N₀`, insertions of order at most `m₀`, and at most `nw` of them. `Leg.mem_mainLegs` is the characterization.
-* `Leg.MainIdx`, `Leg.mainLeg`: the main legs as the image of a finite type of explicit data. `Leg.sum_mainLegs` turns sums
-  over the main legs into sums over this type.
-* `TermLabels.mainCoeff`: the coefficient of the power `n` of the coupling in the main part of the generator of a step,
-  the sum of `stepLeg` over the main legs with `n` insertions.
+* `Leg.IsMainLeg K N₀ m₀ nw`, `Leg.mainLegs ι K N₀ m₀ nw`: at most `K` full steps, the order of the partial
+  frame at most `N₀`, insertions of order at most `m₀`, and at most `nw` of them. `Leg.mem_mainLegs` is the
+  characterization.
+* `Leg.MainIdx`, `Leg.mainLeg`: the main legs as the image of a finite type of explicit data.
+  `Leg.sum_mainLegs` turns sums over the main legs into sums over this type.
+* `TermLabels.mainCoeff`: the coefficient of the power `n` of the coupling in the main part of the generator
+  of a step, the sum of `stepLeg` over the main legs with `n` insertions.
 -/
 
 noncomputable section
@@ -50,22 +52,26 @@ theorem filter_isLeft_of_isMainEv {m₀ : ℕ} {c : List (Ev ι)} (h : ∀ e ∈
   · exact this.elim
   · simp
 
-theorem IsMainLeg.length_part_le {K N₀ m₀ nw : ℕ} {p : Bool × Σ k : ℕ, LegData ι k} (h : IsMainLeg K N₀ m₀ nw p) :
+theorem IsMainLeg.length_part_le {K N₀ m₀ nw : ℕ} {p : Bool × Σ k : ℕ, LegData ι k}
+    (h : IsMainLeg K N₀ m₀ nw p) :
     p.2.2.2.1.length ≤ nw := by
   have h1 := h.2.2.1
   rw [legIns, filter_isRight_of_isMainEv h.2.2.2.1] at h1
   omega
 
-theorem IsMainLeg.length_full_le {K N₀ m₀ nw : ℕ} {p : Bool × Σ k : ℕ, LegData ι k} (h : IsMainLeg K N₀ m₀ nw p)
+theorem IsMainLeg.length_full_le {K N₀ m₀ nw : ℕ} {p : Bool × Σ k : ℕ, LegData ι k}
+    (h : IsMainLeg K N₀ m₀ nw p)
     (j : Fin p.2.1) : (p.2.2.2.2 j).length ≤ nw := by
   have h1 := h.2.2.1
   rw [legIns] at h1
-  have h2 := single_le_sum (f := fun j => ((p.2.2.2.2 j).filter Sum.isRight).length) (fun _ _ => Nat.zero_le _)
+  have h2 := single_le_sum (f := fun j => ((p.2.2.2.2 j).filter Sum.isRight).length)
+      (fun _ _ => Nat.zero_le _)
     (mem_univ j)
   simp only [filter_isRight_of_isMainEv (h.2.2.2.2 j)] at h2
   omega
 
-theorem IsMainLeg.legRes_eq_zero {K N₀ m₀ nw : ℕ} {p : Bool × Σ k : ℕ, LegData ι k} (h : IsMainLeg K N₀ m₀ nw p) :
+theorem IsMainLeg.legRes_eq_zero {K N₀ m₀ nw : ℕ} {p : Bool × Σ k : ℕ, LegData ι k}
+    (h : IsMainLeg K N₀ m₀ nw p) :
     legRes p.2.2 = 0 := by
   rw [legRes, filter_isLeft_of_isMainEv h.2.2.2.1, List.length_nil, zero_add]
   exact sum_eq_zero fun j _ => by rw [filter_isLeft_of_isMainEv (h.2.2.2.2 j), List.length_nil]
@@ -75,9 +81,10 @@ theorem IsMainLeg.legRes_eq_zero {K N₀ m₀ nw : ℕ} {p : Bool × Σ k : ℕ,
 /-- A list of at most `nw` insertions of order at most `m₀`, in time order. -/
 abbrev MainList (m₀ nw : ℕ) := Σ ℓ : Fin (nw + 1), Fin ℓ → Fin (m₀ + 1)
 
-/-- The data of a main leg: the sign, the number of the full steps, the order of the partial frame, the insertions of the
-partial step and of the full steps. -/
-abbrev MainIdx (K N₀ m₀ nw : ℕ) := Bool × Σ k : Fin (K + 1), Fin (N₀ + 1) × MainList m₀ nw × (Fin k → MainList m₀ nw)
+/-- The data of a main leg: the sign, the number of the full steps, the order of the partial frame, the
+insertions of the partial step and of the full steps. -/
+abbrev MainIdx (K N₀ m₀ nw : ℕ) := Bool × Σ k : Fin (K + 1), Fin (N₀ + 1) × MainList m₀ nw ×
+    (Fin k → MainList m₀ nw)
 
 /-- The events of a list of insertions. -/
 def mainEvents {m₀ nw : ℕ} (d : MainList m₀ nw) : List (Ev ι) := List.ofFn fun i => Sum.inr (d.2 i : ℕ)
@@ -89,7 +96,8 @@ def mainLeg (ι : Type*) {K N₀ m₀ nw : ℕ} (x : MainIdx K N₀ m₀ nw) : B
 theorem length_mainEvents {m₀ nw : ℕ} (d : MainList m₀ nw) : (mainEvents (ι := ι) d).length = d.1 := by
   rw [mainEvents, List.length_ofFn]
 
-theorem mainEvents_injective {m₀ nw : ℕ} : Function.Injective (mainEvents (ι := ι) (m₀ := m₀) (nw := nw)) := by
+theorem mainEvents_injective {m₀ nw : ℕ} : Function.Injective (mainEvents (ι := ι) (m₀ := m₀) (nw := nw)) :=
+    by
   rintro ⟨ℓ, d⟩ ⟨ℓ', d'⟩ h
   have h1 : (ℓ : ℕ) = ℓ' := by
     have := congrArg List.length h
@@ -101,7 +109,8 @@ theorem mainEvents_injective {m₀ nw : ℕ} : Function.Injective (mainEvents (�
     exact Fin.ext (by simpa using this)
   rw [show d = d' from funext h2]
 
-theorem mainLeg_injective (ι : Type*) {K N₀ m₀ nw : ℕ} : Function.Injective (mainLeg ι (K := K) (N₀ := N₀) (m₀ := m₀)
+theorem mainLeg_injective (ι : Type*) {K N₀ m₀ nw : ℕ} : Function.Injective
+    (mainLeg ι (K := K) (N₀ := N₀) (m₀ := m₀)
     (nw := nw)) := by
   rintro ⟨σ, k, ord, d, ds⟩ ⟨σ', k', ord', d', ds'⟩ h
   simp only [mainLeg, Prod.mk.injEq] at h
@@ -116,7 +125,8 @@ theorem mainLeg_injective (ι : Type*) {K N₀ m₀ nw : ℕ} : Function.Injecti
   obtain rfl : ds = ds' := funext fun j => mainEvents_injective (congrFun h3 j)
   rfl
 
-theorem isMainEv_mainEvents {m₀ nw : ℕ} (d : MainList m₀ nw) : ∀ e ∈ mainEvents (ι := ι) d, IsMainEv m₀ e := by
+theorem isMainEv_mainEvents {m₀ nw : ℕ} (d : MainList m₀ nw) : ∀ e ∈ mainEvents (ι := ι) d, IsMainEv m₀ e :=
+    by
   intro e he
   obtain ⟨i, rfl⟩ := List.mem_ofFn.mp he
   exact Nat.lt_succ_iff.mp (d.2 i).2
@@ -161,7 +171,8 @@ theorem mem_range_mainLeg {K N₀ m₀ nw : ℕ} {p : Bool × Σ k : ℕ, LegDat
 
 /-- The finite set of the main legs. -/
 def mainLegs (ι : Type*) (K N₀ m₀ nw : ℕ) : Finset (Bool × Σ k : ℕ, LegData ι k) :=
-  ((univ : Finset (MainIdx K N₀ m₀ nw)).map ⟨mainLeg ι, mainLeg_injective ι⟩).filter fun p => legIns p.2.2 ≤ nw
+  ((univ : Finset (MainIdx K N₀ m₀ nw)).map ⟨mainLeg ι, mainLeg_injective ι⟩).filter fun p => legIns p.2.2 ≤
+      nw
 
 theorem isMainLeg_mainLeg {K N₀ m₀ nw : ℕ} (x : MainIdx K N₀ m₀ nw) (h : legIns (mainLeg ι x).2.2 ≤ nw) :
     IsMainLeg K N₀ m₀ nw (mainLeg ι x) :=
@@ -179,9 +190,11 @@ theorem mem_mainLegs {K N₀ m₀ nw : ℕ} {p : Bool × Σ k : ℕ, LegData ι 
     exact ⟨⟨x, mem_univ _, rfl⟩, h.2.2.1⟩
 
 /-- **Sums over the main legs** with a given number of insertions, as sums over the explicit data. -/
-theorem sum_mainLegs {M : Type*} [AddCommMonoid M] {K N₀ m₀ nw n : ℕ} (hn : n ≤ nw) (F : (Bool × Σ k : ℕ, LegData ι k) → M) :
+theorem sum_mainLegs {M : Type*} [AddCommMonoid M] {K N₀ m₀ nw n : ℕ} (hn : n ≤ nw)
+    (F : (Bool × Σ k : ℕ, LegData ι k) → M) :
     ∑ p ∈ (mainLegs ι K N₀ m₀ nw).filter (fun p => legIns p.2.2 = n), F p =
-      ∑ x : MainIdx K N₀ m₀ nw, if x.2.2.2.1.1 + ∑ j, ((x.2.2.2.2 j).1 : ℕ) = n then F (mainLeg ι x) else 0 := by
+      ∑ x : MainIdx K N₀ m₀ nw, if x.2.2.2.1.1 + ∑ j, ((x.2.2.2.2 j).1 : ℕ) = n then F (mainLeg ι x) else 0 :=
+          by
   rw [mainLegs, filter_filter, sum_filter, sum_map]
   refine sum_congr rfl fun x _ => ?_
   simp only [Function.Embedding.coeFn_mk, legIns_mainLeg]
@@ -199,7 +212,8 @@ def mainCoeff (G : TermLabels V ι Λ) (h : ι → Op V q) (kS : ℕ) (Z : Finse
   ∑ p ∈ (mainLegs ι K N₀ m₀ nw).filter fun p => legIns p.2.2 = n, G.stepLeg h kS Z P ν a p
 
 /-- There are at most `nw` insertions. -/
-theorem mainCoeff_eq_zero (G : TermLabels V ι Λ) (h : ι → Op V q) (kS : ℕ) (Z : Finset V) (P : Op V q) (ν : ℝ → ℂ)
+theorem mainCoeff_eq_zero (G : TermLabels V ι Λ) (h : ι → Op V q) (kS : ℕ) (Z : Finset V) (P : Op V q)
+    (ν : ℝ → ℂ)
     (a : ℝ) {K N₀ m₀ nw n : ℕ} (hn : nw < n) : G.mainCoeff h kS Z P ν a K N₀ m₀ nw n = 0 := by
   refine sum_eq_zero fun p hp => absurd (mem_filter.mp hp).2 ?_
   have := (mem_mainLegs.mp (mem_filter.mp hp).1).2.2.1

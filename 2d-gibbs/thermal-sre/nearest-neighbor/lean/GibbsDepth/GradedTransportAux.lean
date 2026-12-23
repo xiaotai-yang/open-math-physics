@@ -556,7 +556,7 @@ theorem zeroBelow_sweeps (H : SiteData I F Fi Ξ Fx ξ) {L : List V} (hL : ∀ x
 
 /-! ### Levels: stopping by degree -/
 
-/-- The levels of the transport (stopping by degree, CHG's design): level `0` is `A₀`, and level
+/-- The levels of the transport (stopping by degree): level `0` is `A₀`, and level
 `j + 1` clears `Q (j+1)` (listed by `L (j+1)`) in the terms of degree above `θ j` of level `j`,
 by `n₀` sweeps, truncated below `n₀`. -/
 def lev (Fi : (Op V q)⟦X⟧) (Fx ξ : V → (Op V q)⟦X⟧) (L : ℕ → List V) (θ : ℕ → ℕ) (n₀ : ℕ)

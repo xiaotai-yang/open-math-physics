@@ -16,7 +16,7 @@ patch of `C X ^ 4` sites, with the exact codes of `ExactCodes.lean` in place of 
   a weak change `B` with blocks at the scale `e^{-c' X log X}` and a unitary `W` with approximate circuits,
   both for every accuracy `2^(-N)` at work `poly(X) log N`.
 
-The proof plan (CHG's design note, part B): the graded columns `L_t = G₋(t) U_t`, `M_t = G(t) V_t` (old
+The proof (`PatchVisit.lean`, from `GradedTransportStatement`): the graded columns `L_t = G₋(t) U_t`, `M_t = G(t) V_t` (old
 columns with the amplitudes `√C_t` of the transport and characters of the old seed), their Gram difference
 `Δ_t = O(t^n₀)` (`GradedGram.isBigO_gram_graded`, `GradedTransport`, `k`-wise independent labels), blocks of
 `L_t`, `M_t` for `|t| ≤ X^λ` (`CodeBlocks`, part (d) of `GradedTransport`), a small block of `Δ_1`
@@ -214,10 +214,10 @@ end Characters
 near D X`. The old code `c₁` has the messages (seed, next seed, rest), the new code `c₂` the messages (next
 seed, rest); both have the storage sites `U` off the rim, sparse at the scale `y₀`, and all sets with at most
 `κ ≥ κ₀ (X / y₀)²` storage sites and `k₁` other sites are good (the fraction `κ₀` is given before the
-constants of the visit: it fixes the order `n₀` of the Gram identity; TV, 23 Dec). The labels are `k`-wise
+constants of the visit: it fixes the order `n₀` of the Gram identity). The labels are `k`-wise
 independent with `k = K₁ X`. Off `U` the old centers `c₀` are within `δ / (64 q²)` of the letters `w` with the
 noise rate `δ ≤ X^(-20)`, and the spreads satisfy `σ ≤ δ / (64 q²)`, `σ' ≤ X^(-20) σ`, `log (1 / σ') ≤
-X^(1/10)` (for Lemma 27; PAR, 23 Dec).
+X^(1/10)` (for Lemma 27).
 
 Then the old product applied to the old code is an exact positive combination, over new letters `a'` and
 shifts `s'` of the labels, of the new product (without the marked gates) applied to the new code with the

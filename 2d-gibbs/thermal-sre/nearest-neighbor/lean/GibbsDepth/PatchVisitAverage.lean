@@ -10,7 +10,7 @@ product `G'` acting on new codes, each followed by its own correction `B W`. Thi
 the combination, for the columns `PatchVisit.charCol` and the coordinates of `GradedTransport`.
 
 **The weights.** The transported inputs `Ω z` of the new labels `z` have the coordinates `C z w` in the basis
-of the old labels `w`. `ProductLaws.product_laws` gives weights `g a' ≥ 0` such that the inputs `Ω z`, with
+of the old labels `w`. `product_laws` gives weights `g a' ≥ 0` such that the inputs `Ω z`, with
 the weights `∑ g a' plaw a' z`, add up to the product of the new centers. It is applied on the whole region,
 although the storage sites `U` have no labels: there the inputs `1/q + σ' H_z` are used in place of `1/q`. The
 test `labelTest` of the old labels sees only the trace at these sites, so it does not notice the difference.

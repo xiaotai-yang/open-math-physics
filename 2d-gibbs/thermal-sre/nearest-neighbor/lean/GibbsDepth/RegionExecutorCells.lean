@@ -5,15 +5,11 @@ import GibbsDepth.ExecSupport
 # The tables of a translate in the coordinates of the cells (for the region executor)
 
 For a fixed translate `τ` every site lies in one cell, at a position of the square of side `2 D`
-(`Setup.posOf`, from
-`Setup.cellPos` of ExecSupport.lean). The table `Setup.procEntryCell` stores the gates of the processor of a
-site with
-the wires as positions of the square: a station (register: the square) uses them as they are, and the in-place
-unit of
-a cell decodes a position to the site of the cell at that position (`Setup.siteAt`, `Setup.unitWire`). For a
-record
-whose window does not cross walls the decoded wires are the wires of the processor, embedded into the cell
-(`Setup.unitWire_cellWire`).
+(`Setup.posOf`, from `Setup.cellPos` of ExecSupport.lean). The table `Setup.procEntryCell` stores the gates
+of the processor of a site with the wires as positions of the square: a station (register: the square) uses
+them as they are, and the in-place unit of a cell decodes a position to the site of the cell at that
+position (`Setup.siteAt`, `Setup.unitWire`). For a record whose window does not cross walls the decoded
+wires are the wires of the processor, embedded into the cell (`Setup.unitWire_cellWire`).
 -/
 
 noncomputable section
@@ -57,8 +53,7 @@ def cellWire (τ : ℕ) {Q : Finset (Site L)} {x : Site L} : ProcW Q x b S → O
   | .inr j => some (.inr j)
 
 /-- **The table of a translate**: a gate of the processor of a site, with its wires in the coordinates of the
-cell,
-and the index of its gate in the net. -/
+cell, and the index of its gate in the net. -/
 def procEntryCell {T : ℕ} {Q : Finset (Site L)} {loc : Word (Fin b) q → Site L} {δ : ℝ}
     (hX : 𝒟.X.Small T S Q loc) (N : GateNet q δ) (τ : ℕ) (x : Site L) (i : Fin (gateCount T b S)) :
     Option (CWire 𝒟.D b S × CWire 𝒟.D b S × Fin N.size) :=

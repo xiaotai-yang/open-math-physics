@@ -3,7 +3,7 @@ import GibbsDepth.SparseInputs
 /-!
 # The input of the global updates on small tori
 
-This file contains definitions only. `TorusExpansions q r₀` is the common input of the two global updates of
+This file contains definitions only; the statement is NOT proved yet. `TorusExpansions q r₀` is the common input of the two global updates of
 `SmallTorus.lean`: the product of ALL gates of a branch, in the frame of its unitary gates, as one path sum
 on the whole torus.
 

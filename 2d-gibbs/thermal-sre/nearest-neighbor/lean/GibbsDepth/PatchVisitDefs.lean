@@ -16,9 +16,9 @@ the patch.
 * `colOpV I v`: the operator `|y⟩ ⊗ |0⟩_I ⊗ env ↦ |0⟩ ⊗ v_y ⊗ env` on `R ⊕ V`.
 * `stepOp`: the graded product of the gates after the graded columns. The new family is `L_t` (the product
   without the marked gates, the new code), the old family is `M_t` (all gates, the collected old code).
-* `ColumnBlocksStatement q` (statement; proved in `PatchVisitBlocks.lean`): blocks for `L_t` and `M_t` with `|t| ≤
-  X^μ`, for their values at `t = 0`, which are exact partial isometries, for the differences between `t = 1` and
-  `t = 0` at a small scale, and a flag whose range is orthogonal to those of `L_0` and `M_0`.
+* `ColumnBlocksStatement q` (statement; proved in `PatchVisitBlocks.lean`): blocks for `L_t` and `M_t` with
+  `|t| ≤ X^μ`, for their values at `t = 0`, which are exact partial isometries, for the differences between `t
+  = 1` and `t = 0` at a small scale, and a flag whose range is orthogonal to those of `L_0` and `M_0`.
 -/
 
 noncomputable section
@@ -88,7 +88,8 @@ theorem seedMat_mulVec {I S Y : Type*} [Fintype S] [Fintype Y] {m : ℕ}
 /-- The label only sees the seed of the message. -/
 theorem shortLabel_seedMat {I S Y : Type*} [Fintype S] [Fintype Y] {m : ℕ}
     (Mg : I → Matrix (Fin (m + 2)) S (ZMod q)) (a : I → Fin q × Fin q) (y : Word (S ⊕ Y) q)
-    (s : I → Fin (m + 2) → ZMod q) : shortLabel (seedMat Mg) a (digits y) s = shortLabel Mg a (seedOf y) s := by
+    (s : I → Fin (m + 2) → ZMod q) :
+    shortLabel (seedMat Mg) a (digits y) s = shortLabel Mg a (seedOf y) s := by
   funext x
   rw [shortLabel, shortLabel, seedMat_mulVec]
   rfl
@@ -109,13 +110,13 @@ theorem labelVecs_eq_cols {I : Finset V} {D : Type*} [Fintype D] [DecidableEq D]
 omit [Fintype V] in
 /-- **A new column with a character of the old seed.** The old vectors `v` have the messages `(l, y)` with a
 seed `l`. The column of the message `y` collects them with the amplitudes `A l y`, the character `k` of the
-seed and the norm `q ^ (-|S| / 2)`. (Definition of PAR.) -/
+seed and the norm `q ^ (-|S| / 2)`. -/
 def charCol (I : Finset V) (v : Word (S ⊕ Y) q → Word I q → ℂ) (A : Word S q → Word Y q → ℂ) (k : Word S q)
     (y : Word Y q) : Word I q → ℂ :=
   ((√((q ^ Fintype.card S : ℕ) : ℝ) : ℝ) : ℂ)⁻¹ • ∑ l, (seedPhase k l * A l y) • v (Sum.elim l y)
 
-/-- **The amplitudes** `√C_t(z'(y), z(l))`: the principal root of the coordinates of the graded transport, at the
-new labels of the seed of `y` and the old labels of the old seed `l`. -/
+/-- **The amplitudes** `√C_t(z'(y), z(l))`: the principal root of the coordinates of the graded transport, at
+the new labels of the seed of `y` and the old labels of the old seed `l`. -/
 def rootAmp {I : Finset V} {m : ℕ} (N₀ : ℕ) (Cc : (I → Fin q × Fin q) → (I → Fin q × Fin q) → ℕ → ℂ)
     (Mg : I → Matrix (Fin (m + 2)) S (ZMod q)) (a' a : I → Fin q × Fin q) (s' s : I → Fin (m + 2) → ZMod q)
     (t : ℂ) (l : Word S q) (y : Word (S ⊕ Y) q) : ℂ :=
@@ -130,8 +131,8 @@ variable {R : Type*} [Fintype R] [DecidableEq R]
 abbrev regionEmb (R : Type*) (I : Finset V) : R ⊕ I ↪ R ⊕ V :=
   (Function.Embedding.refl R).sumMap (Function.Embedding.subtype (· ∈ I))
 
-/-- **The operator of a family of columns** on the register `R` and the patch `V`. It maps `|y⟩ ⊗ |0⟩_I ⊗ env` to
-`|0⟩ ⊗ v_y ⊗ env`, and all words that are not blank on `I` to zero. -/
+/-- **The operator of a family of columns** on the register `R` and the patch `V`. It maps `|y⟩ ⊗ |0⟩_I ⊗ env`
+to `|0⟩ ⊗ v_y ⊗ env`, and all words that are not blank on `I` to zero. -/
 def colOpV (I : Finset V) (v : Word R q → Word I q → ℂ) : Op (R ⊕ V) q :=
   extendOp (regionEmb R I) (transferOp (of fun w y => v y w))
 
@@ -156,18 +157,19 @@ def SeriesBlocks {W : Type*} [Fintype W] [DecidableEq W] {q : ℕ} [NeZero q] (Q
     Prop :=
   ∀ N : ℕ, ∃ A' : Op W q, HasBlock (visitDepth Q X F N) (visitWork Q X N) α A' ∧ ‖A' - A‖ ≤ (1 / 2) ^ N
 
-/-- **Blocks of the graded columns (part COD), statement.** The data are those of one visit: a patch `V`, the
-list `l` of gates with exact blocks of the deviations, a sublist `l'`, two codes on `I` with the messages (seed,
-next seed, rest) and (next seed, rest), labels, graded one-site vectors on the disc `|t| ≤ X^lam`, and the
-polynomials `C_t = evalP N₀ (Cc z w)` with `C_0 = 1` and blocks of `C_t - 1` at the scale `1 / 100` on the label
-registers. All given blocks have depth `F P (X + 1)^P` and work `P (X + 1)^P`.
+/-- **Blocks of the graded columns, statement** (proved in `PatchVisitBlocks.lean`). The data are those of one visit: a patch `V`, the
+list `l` of gates with exact blocks of the deviations, a sublist `l'`, two codes on `I` with the messages
+(seed, next seed, rest) and (next seed, rest), labels, graded one-site vectors on the disc `|t| ≤ X^lam`, and
+the polynomials `C_t = evalP N₀ (Cc z w)` with `C_0 = 1` and blocks of `C_t - 1` at the scale `1 / 100` on the
+label registers. All given blocks have depth `F P (X + 1)^P` and work `P (X + 1)^P`.
 
 `L t` is the product over `l'` after the columns of the new code, `M t` the product over `l` after the columns
 of the old code, collected with the amplitudes `√C_t` and the character `k`. For some `μ > 0`:
 * both are holomorphic on `|t| ≤ X^μ`, and have blocks at the scale `2` for every accuracy;
-* `L 0` and `M 0` are partial isometries from the blank region `I` with exact blocks at scale one, and so is a flag
-  `Cf`, whose range is orthogonal to theirs;
+* `L 0` and `M 0` are partial isometries from the blank region `I` with exact blocks at scale one, and so is a
+  flag `Cf`, whose range is orthogonal to theirs;
 * `L 1 - L 0` and `M 1 - M 0` have blocks at the scale `X^(-μ)` for every accuracy.
+
 The work grows only like the logarithm of the accuracy, and the depth is linear in `F`. -/
 def ColumnBlocksStatement (q : ℕ) [NeZero q] : Prop :=
   ∀ (C c lam : ℝ) (P : ℕ), 1 ≤ C → 0 < c → 0 < lam → ∃ (X₀ Q : ℕ) (μ : ℝ), 0 < μ ∧ μ ≤ lam ∧
@@ -202,7 +204,8 @@ def ColumnBlocksStatement (q : ℕ) [NeZero q] : Prop :=
       HasBlock (visitDepth Q X F 0) (visitWork Q X 0) 1 (L 0) ∧
       HasBlock (visitDepth Q X F 0) (visitWork Q X 0) 1 (M 0) ∧
       (∃ Cf : Op ((S ⊕ Y') ⊕ V) q, HasBlock (visitDepth Q X F 0) (visitWork Q X 0) 1 Cf ∧
-        Cf = letterProj (univ.map Function.Embedding.inl) 0 * Cf * letterProj (I.map Function.Embedding.inr) 0 ∧
+        Cf = letterProj (univ.map Function.Embedding.inl) 0 * Cf *
+          letterProj (I.map Function.Embedding.inr) 0 ∧
         Cfᴴ * Cf = letterProj (I.map Function.Embedding.inr) 0 ∧ Cfᴴ * L 0 = 0 ∧ Cfᴴ * M 0 = 0) ∧
       -- small changes from `t = 0` to `t = 1`
       SeriesBlocks Q X F ((X : ℝ) ^ (-μ)) (L 1 - L 0) ∧ SeriesBlocks Q X F ((X : ℝ) ^ (-μ)) (M 1 - M 0)

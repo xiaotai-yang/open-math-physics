@@ -12,8 +12,8 @@ The rules of `SparseCalculus.lean` keep the circuits small. All costs are powers
 bounds the costs of the given circuits and the numbers of digits: `PowBlock L k A` is a block of `A` at scale one with depth
 and work at most `L ^ k`. The exponents are absolute constants, so only their existence is recorded.
 
-* `PathSum.Coefs X L k`: the three coefficients of `X` have blocks. Rules: `coefs_chain`, `coefs_alt`, `coefs_glue`,
-  `coefs_append`, `coefs_adj`.
+* `PathSum.Coefs X L k`: the three coefficients of `X` have blocks. Rules: `Coefs.chain`, `Coefs.alt`, `Coefs.glue`,
+  `Coefs.append`, `Coefs.adj`.
 * `Proc L k Z B`: a processor on `Z` for the family of operations `B`. Rules: `Proc.ite`, `Proc.star_flip`, `Proc.digits`,
   `Proc.conj`.
 * `SeriesBlock.of_hasBlock`, `SeriesBlock.mul_inv`: series of blocks.

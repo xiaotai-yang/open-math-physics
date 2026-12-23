@@ -7,8 +7,8 @@ import GibbsDepth.LabelCut
 Definitions for the proof of `ExecTheorem`. A path of records is executed by many regions. This file defines, for
 every region, one explicit operator `Setup.regionOp` that depends on the used slots of the key, such that the
 average over the labels of the product of all regions is a multiple of the coefficient times the word with
-separators (`ExecAssembly.lean`). `RegionCircuitsPoly q` says that these operators have circuits. It is the
-hypothesis of the assembly.
+separators (`ExecProgram.lean`). `RegionCircuitsPoly q` says that these operators have circuits. It is NOT proved
+yet, and the assembly of `ExecTheorem` from it is missing.
 
 **Data.** The data are the sites of `digitBox q a o`. This is a box if `q ^ a ≤ L`, and the whole torus if
 `L ≤ q ^ a`. All coordinates are taken relative to `o` and modulo `L`, so both cases are treated alike.

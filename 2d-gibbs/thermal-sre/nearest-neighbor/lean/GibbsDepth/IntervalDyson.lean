@@ -2,7 +2,7 @@ import GibbsDepth.Propagator
 import GibbsDepth.GateCalculus
 
 /-!
-# Dyson series with polynomial generators on an interval (P1b)
+# Dyson series with polynomial generators on an interval
 
 The ordered exponential of a generator that is a convergent power series in the time, `G(s) = ∑ s^m G_m`, is a sum over
 words of letters. A letter `a` carries the operator `G a` and the degree `deg a`; the coefficient of a word is the integral

@@ -6,10 +6,10 @@ import GibbsDepth.FastInputs
 
 This file contains definitions only.
 
-* `ThermalExpansions q r₀`, the target of the groups P1. Every list of thermal corrections `corr j Z` of lengths between
+* `ThermalExpansions q r₀`, a statement that is NOT proved yet. Every list of thermal corrections `corr j Z` of lengths between
   `E ^ γ` and `E` in a box has an `Expansion`, with overhead `E ^ κ`, with `C₂ log E` digits for every record, and with
   the weight `E ^ (-C₃)` for every record. The number of digits does not depend on `C₃`.
-* `sparseWeak p c : WeakData q`, the target of the change of scale: the property of one weak gate `g` that is used in
+* `sparseWeak p c : WeakData q`, the result of the change of scale: the property of one weak gate `g` that is used in
   `FastPhases`. The change `g - 1` is a `SeriesBlock`: up to an error `e ^ (-E ^ 2)` it is a series `∑_{n ≥ 0} y r ^ n`
   of two exact blocks of cost `ℓ ^ p` at the scale `e ^ (-c ℓ log ℓ)`. `SeriesBlock.of_hasBlock` and
   `SeriesBlock.mul_inv` give the two cases that are used.
@@ -82,7 +82,7 @@ end SeriesBlock
 def corrGates {L q r₀ : ℕ} [NeZero L] {b : ℝ} (G : Scales L r₀) (H : Interaction L q r₀ b)
     (l : List (ℕ × Finset (Site L))) : List (Gate (Site L) q) := l.map fun p => G.corr H rapid_F p.1 p.2
 
-/-- **The target of the groups P1.** There are constants `C₂` (digits) and `K₀` (temperature) such that for every power
+/-- **Sparse expansions of the thermal corrections, statement.** There are constants `C₂` (digits) and `K₀` (temperature) such that for every power
 `γ` of the lengths, every overhead `κ`, every weight `C₃` and every accuracy `a₁` the following holds for large `E` with
 `K₀ (1 + β J)³ ≤ log E`, if the base scale of the cells is `s ≤ E ^ (κ / 8)`. Let `l` be any list without repetitions of labels `(j, Z)` of thermal corrections with lengths
 `r_j` between `E ^ γ` and `E`, with supports in the box of side `q ^ a ≤ E ^ 2` with the corner `o`. The box may be the

@@ -3,9 +3,9 @@ import GibbsDepth.ChainBlocks
 /-!
 # Truncated propagators and their blocks
 
-For a polynomial generator `D(s) = ∑ s ^ n D n` the solutions of `U' = U D(s)` and of the inverse equation are power
-series. Their coefficients are given by a recursion in the total degree. The interaction picture of a step uses the
-truncations of both series at a total degree `N`.
+For a polynomial generator `D(s) = ∑ s ^ n D n` the solutions of `U' = U D(s)` and of the inverse equation
+are power series. Their coefficients are given by a recursion in the total degree. The interaction picture of
+a step uses the truncations of both series at a total degree `N`.
 
 * `propPart D i`, `invPart D i`: the coefficients of the propagator and of its inverse. `truncProp D N τ`,
   `truncInv D N τ`: the truncated series.
@@ -13,17 +13,19 @@ truncations of both series at a total degree `N`.
 * `defectPart D N i`: the coefficients of the defect `Q = 1 - U Ũ` (`truncProp_mul_truncInv`).
 * `sum_propPart_mul_invPart`: the two series are inverse to each other in every degree. `propPart_congr`,
   `invPart_congr`: the coefficients of degree `i` depend only on the degrees below `i` of the generator.
-* `norm_propPart_le`, `propPart_weight_le`: the weights. For norms or scales `α n` of the generator the coefficient of
-  order `i` has the weight `propPart α i ≤ ρ ^ (-i) exp (∑ α n ρ ^ (n + 1) / (n + 1))`. `geometric_weights`: explicit
-  bounds for all four objects if `α n ≤ W η ^ (-n)`.
-* **Skew-adjoint generators** (`D nᴴ = -D n`): `invPart_eq_star`, `truncInv_eq_star`: the inverse is the adjoint.
-  `tsum_propPart_mul_star`: the exact propagator is unitary. `norm_truncProp_le`, `norm_truncInv_le`: the truncations
-  have norm at most `1 + ε` with the tail `ε = propTail D N τ`, `norm_defect_le`: the defect has norm at most
-  `2 ε + ε ^ 2`, `norm_prod_truncProp_le`, `norm_prod_truncInv_le`: products. `summable_propPart`: the weights of a
-  generator with finitely many coefficients are summable.
-* `hasBlock_propPart`, `hasBlock_truncProp`, `hasBlock_remPart`: exact blocks of `U_i`, `Ũ_i`, `U(τ)`, `Ũ(τ)`, `R_i` and
-  `Q_i` from blocks of the coefficients of the generator. The scale is any number that bounds the weight, and the cost is
-  polynomial. They are chain sums, with the remaining degree as the state (`twoPart`, `chainSum_part`).
+* `norm_propPart_le`, `propPart_weight_le`: the weights. For norms or scales `α n` of the generator the
+  coefficient of order `i` has the weight `propPart α i ≤ ρ ^ (-i) exp (∑ α n ρ ^ (n + 1) / (n + 1))`.
+  `geometric_weights`: explicit bounds for all four objects if `α n ≤ W η ^ (-n)`.
+* **Skew-adjoint generators** (`D nᴴ = -D n`): `invPart_eq_star`, `truncInv_eq_star`: the inverse is the
+  adjoint. `tsum_propPart_mul_star`: the exact propagator is unitary. `norm_truncProp_le`,
+  `norm_truncInv_le`: the truncations have norm at most `1 + ε` with the tail `ε = propTail D N τ`,
+  `norm_defect_le`: the defect has norm at most `2 ε + ε ^ 2`, `norm_prod_truncProp_le`,
+  `norm_prod_truncInv_le`: products. `summable_propPart`: the weights of a generator with finitely many
+  coefficients are summable.
+* `hasBlock_propPart`, `hasBlock_truncProp`, `hasBlock_remPart`: exact blocks of `U_i`, `Ũ_i`, `U(τ)`,
+  `Ũ(τ)`, `R_i` and `Q_i` from blocks of the coefficients of the generator. The scale is any number that
+  bounds the weight, and the cost is polynomial. They are chain sums, with the remaining degree as the state
+  (`twoPart`, `chainSum_part`).
 -/
 
 noncomputable section
@@ -40,8 +42,8 @@ universe u
 section Defs
 variable {A : Type*} [Ring A] [Algebra ℝ A] (D : ℕ → A)
 
-/-- **The coefficients of the propagator.** For `D(s) = ∑ s ^ n D n` the solution of `U' = U D(s)`, `U 0 = 1`, is
-`∑ s ^ i propPart D i`. -/
+/-- **The coefficients of the propagator.** For `D(s) = ∑ s ^ n D n` the solution of `U' = U D(s)`, `U 0 =
+1`, is `∑ s ^ i propPart D i`. -/
 def propPart : ℕ → A
   | 0 => 1
   | s + 1 => ((s + 1 : ℕ) : ℝ)⁻¹ • ∑ n : Fin (s + 1), propPart (s - n) * D n
@@ -57,11 +59,12 @@ def truncProp (N : ℕ) (τ : ℝ) : A := ∑ i ∈ range (N + 1), τ ^ i • pr
 /-- The inverse propagator, truncated at the total degree `N`. -/
 def truncInv (N : ℕ) (τ : ℝ) : A := ∑ i ∈ range (N + 1), τ ^ i • invPart D i
 
-/-- The coefficients of the remainder `R = U D - U'` of the truncated propagator `U`. They vanish for `i < N`. -/
+/-- The coefficients of the remainder `R = U D - U'` of the truncated propagator `U`. They vanish for `i <
+N`. -/
 def remPart (N i : ℕ) : A := if i < N then 0 else ∑ j ∈ range (N + 1), propPart D j * D (i - j)
 
-/-- The coefficients of the defect `Q = 1 - U Ũ` of the two truncated propagators. They vanish for `i ≤ N` and for
-`2 N < i`. -/
+/-- The coefficients of the defect `Q = 1 - U Ũ` of the two truncated propagators. They vanish for `i ≤ N`
+and for `2 N < i`. -/
 def defectPart (N i : ℕ) : A :=
   if i ≤ N then 0 else -∑ j ∈ range (N + 1), if i ≤ N + j then propPart D j * invPart D (i - j) else 0
 
@@ -150,7 +153,8 @@ theorem sum_propPart_mul_invPart (i : ℕ) :
       refine sum_congr rfl fun x hx => ?_
       rw [smul_mul_assoc, mul_smul_comm, ← add_smul, ← Nat.cast_add, mem_antidiagonal.mp hx]
     rw [h3, Finset.Nat.sum_antidiagonal_succ, Finset.Nat.sum_antidiagonal_succ']
-    simp only [Nat.cast_zero, zero_smul, zero_mul, mul_zero, zero_add, smul_propPart_succ, smul_invPart_succ, mul_neg,
+    simp only [Nat.cast_zero, zero_smul, zero_mul, mul_zero, zero_add, smul_propPart_succ, smul_invPart_succ,
+        mul_neg,
       sum_neg_distrib, h1, add_neg_cancel]
   have h4 : ((i + 1 : ℕ) : ℝ) ≠ 0 := by positivity
   rw [← one_smul ℝ (∑ x ∈ antidiagonal (i + 1), propPart D x.1 * invPart D x.2), ← inv_mul_cancel₀ h4,
@@ -163,7 +167,8 @@ theorem sum_range_sum_range {E : Type*} [AddCommMonoid E] (N M : ℕ) (F : ℕ �
   rw [sum_comm (s := range (N + M + 1))]
   refine sum_congr rfl fun j hj => ?_
   have hj' := mem_range.mp hj
-  refine sum_of_injOn (fun n => j + n) (fun n _ n' _ h => Nat.add_left_cancel h) (fun n hn => ?_) (fun i _ hi => ?_)
+  refine sum_of_injOn (fun n => j + n) (fun n _ n' _ h => Nat.add_left_cancel h) (fun n hn => ?_)
+      (fun i _ hi => ?_)
     fun n hn => ?_
   · have := mem_range.mp hn
     exact mem_coe.mpr (mem_range.mpr (by dsimp only; omega))
@@ -182,7 +187,8 @@ theorem truncProp_mul_truncInv (N : ℕ) (τ : ℝ) :
     rw [mul_sum]
     refine sum_congr rfl fun l _ => ?_
     rw [smul_mul_smul_comm, pow_add]
-  rw [h1, sum_range_sum_range, eq_sub_iff_add_eq, two_mul, ← sum_add_distrib, sum_range_succ', sum_eq_zero, zero_add]
+  rw [h1, sum_range_sum_range, eq_sub_iff_add_eq, two_mul, ← sum_add_distrib, sum_range_succ', sum_eq_zero,
+      zero_add]
   · rw [defectPart, if_pos (Nat.zero_le N), smul_zero, add_zero, sum_range_succ', sum_eq_zero, zero_add]
     · simp
     · intro j _
@@ -193,9 +199,11 @@ theorem truncProp_mul_truncInv (N : ℕ) (τ : ℝ) :
     by_cases hN : i + 1 ≤ N
     · rw [if_pos hN, smul_zero, add_zero]
       have h2 := sum_propPart_mul_invPart D (i + 1)
-      rw [if_neg (Nat.succ_ne_zero i), Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun a b => propPart D a * invPart D b)]
+      rw [if_neg (Nat.succ_ne_zero i), Finset.Nat.sum_antidiagonal_eq_sum_range_succ
+          (fun a b => propPart D a * invPart D b)]
         at h2
-      rw [← sum_subset (s₁ := range (i + 1 + 1)) (range_subset_range.mpr (by omega)) fun j _ hj => if_neg fun h => ?_]
+      rw [← sum_subset (s₁ := range (i + 1 + 1)) (range_subset_range.mpr (by omega)) fun j _ hj => if_neg
+          fun h => ?_]
       · rw [← smul_zero (τ ^ (i + 1)), ← h2, smul_sum]
         refine sum_congr rfl fun j hj => ?_
         have := mem_range.mp hj
@@ -215,8 +223,8 @@ end Algebra
 section Analysis
 variable {A : Type*} [NormedRing A] [NormedAlgebra ℝ A] (D : ℕ → A)
 
-/-- **The equation of the truncated propagator**: `U' = U D(τ) - ∑ τ ^ i R_i`, for a generator with the degrees up to
-`M`. -/
+/-- **The equation of the truncated propagator**: `U' = U D(τ) - ∑ τ ^ i R_i`, for a generator with the
+degrees up to `M`. -/
 theorem hasDerivAt_truncProp {M : ℕ} (hD : ∀ n, M < n → D n = 0) (N : ℕ) (τ : ℝ) :
     HasDerivAt (truncProp D N) (truncProp D N τ * ∑ n ∈ range (M + 1), τ ^ n • D n -
       ∑ i ∈ range (N + M + 1), τ ^ i • remPart D N i) τ := by
@@ -233,7 +241,8 @@ theorem hasDerivAt_truncProp {M : ℕ} (hD : ∀ n, M < n → D n = 0) (N : ℕ)
     rw [mul_sum]
     refine sum_congr rfl fun n _ => ?_
     rw [smul_mul_smul_comm, pow_add]
-  rw [h2, sum_range_sum_range, eq_sub_iff_add_eq, sum_range_succ', Nat.cast_zero, zero_mul, zero_smul, add_zero]
+  rw [h2, sum_range_sum_range, eq_sub_iff_add_eq, sum_range_succ', Nat.cast_zero, zero_mul, zero_smul,
+      add_zero]
   have h3 : ∑ i ∈ range N, (((i + 1 : ℕ) : ℝ) * τ ^ (i + 1 - 1)) • propPart D (i + 1) =
       ∑ i ∈ range (N + M + 1), if i < N then τ ^ i • ∑ x ∈ antidiagonal i, propPart D x.1 * D x.2 else 0 := by
     rw [← sum_filter]
@@ -247,7 +256,8 @@ theorem hasDerivAt_truncProp {M : ℕ} (hD : ∀ n, M < n → D n = 0) (N : ℕ)
   rw [h3, ← sum_add_distrib]
   refine sum_congr rfl fun i _ => ?_
   rw [remPart]
-  have h5 (j : ℕ) (hj : j ≤ i) : (if j ≤ i ∧ i ≤ M + j then τ ^ (j + (i - j)) • (propPart D j * D (i - j)) else 0) =
+  have h5 (j : ℕ) (hj : j ≤ i) :
+      (if j ≤ i ∧ i ≤ M + j then τ ^ (j + (i - j)) • (propPart D j * D (i - j)) else 0) =
       τ ^ i • (propPart D j * D (i - j)) := by
     rw [show j + (i - j) = i by omega]
     split_ifs with h6
@@ -274,7 +284,8 @@ theorem propPart_nonneg (hα : ∀ n, 0 ≤ α n) (i : ℕ) : 0 ≤ propPart α 
     · rw [propPart_succ, smul_eq_mul]
       exact mul_nonneg (by positivity) (sum_nonneg fun n _ => mul_nonneg (ih _ (by omega)) (hα n))
 
-theorem norm_propPart_le (h1 : ‖(1 : A)‖ ≤ 1) (hα : ∀ n, ‖D n‖ ≤ α n) (i : ℕ) : ‖propPart D i‖ ≤ propPart α i := by
+theorem norm_propPart_le (h1 : ‖(1 : A)‖ ≤ 1) (hα : ∀ n, ‖D n‖ ≤ α n) (i : ℕ) : ‖propPart D i‖ ≤ propPart α
+    i := by
   have hα0 (n : ℕ) : 0 ≤ α n := (norm_nonneg _).trans (hα n)
   induction i using Nat.strong_induction_on with
   | _ i ih =>
@@ -282,9 +293,11 @@ theorem norm_propPart_le (h1 : ‖(1 : A)‖ ≤ 1) (hα : ∀ n, ‖D n‖ ≤ 
     · rwa [propPart_zero, propPart_zero]
     · rw [propPart_succ, propPart_succ, norm_smul, smul_eq_mul, Real.norm_of_nonneg (by positivity)]
       refine mul_le_mul_of_nonneg_left ((norm_sum_le _ _).trans (sum_le_sum fun n _ => ?_)) (by positivity)
-      exact (norm_mul_le _ _).trans (mul_le_mul (ih _ (by omega)) (hα n) (norm_nonneg _) (propPart_nonneg hα0 _))
+      exact (norm_mul_le _ _).trans
+          (mul_le_mul (ih _ (by omega)) (hα n) (norm_nonneg _) (propPart_nonneg hα0 _))
 
-theorem norm_invPart_le (h1 : ‖(1 : A)‖ ≤ 1) (hα : ∀ n, ‖D n‖ ≤ α n) (i : ℕ) : ‖invPart D i‖ ≤ propPart α i := by
+theorem norm_invPart_le (h1 : ‖(1 : A)‖ ≤ 1) (hα : ∀ n, ‖D n‖ ≤ α n) (i : ℕ) : ‖invPart D i‖ ≤ propPart α i :=
+    by
   have hα0 (n : ℕ) : 0 ≤ α n := (norm_nonneg _).trans (hα n)
   induction i using Nat.strong_induction_on with
   | _ i ih =>
@@ -295,8 +308,8 @@ theorem norm_invPart_le (h1 : ‖(1 : A)‖ ≤ 1) (hα : ∀ n, ‖D n‖ ≤ �
       rw [mul_comm (propPart α (i - n))]
       exact (norm_mul_le _ _).trans (mul_le_mul (hα n) (ih _ (by omega)) (norm_nonneg _) (hα0 n))
 
-/-- **The weights of the coefficients.** The sum of the weights is bounded by the exponential of the integral of the
-generator. -/
+/-- **The weights of the coefficients.** The sum of the weights is bounded by the exponential of the integral
+of the generator. -/
 theorem truncProp_weight_le (hα : ∀ n, 0 ≤ α n) (N : ℕ) {ρ : ℝ} (hρ : 0 ≤ ρ) :
     truncProp α N ρ ≤ Real.exp (∑ n ∈ range (N + 1), α n * (ρ ^ (n + 1) / (n + 1))) := by
   -- the generator is cut at the degree `N`
@@ -346,7 +359,8 @@ theorem truncProp_weight_le (hα : ∀ n, 0 ≤ α n) (N : ℕ) {ρ : ℝ} (hρ 
     · exact sum_nonneg fun j _ => mul_nonneg (propPart_nonneg hβ0 _) (hβ0 _)
   have h7 := h6 (Set.mem_Ici.mpr le_rfl) (Set.mem_Ici.mpr hρ) hρ
   have h8 : truncProp β N 0 = 1 := by
-    rw [truncProp, sum_range_succ', sum_eq_zero fun i _ => by rw [zero_pow (Nat.succ_ne_zero i), zero_smul], zero_add,
+    rw [truncProp, sum_range_succ', sum_eq_zero fun i _ => by rw [zero_pow (Nat.succ_ne_zero i), zero_smul],
+        zero_add,
       pow_zero, one_smul, propPart_zero]
   have h9 : a 0 = 0 := sum_eq_zero fun n _ => by rw [zero_pow (Nat.succ_ne_zero n), zero_div, mul_zero]
   simp only [h8, h9, neg_zero, Real.exp_zero, mul_one] at h7
@@ -380,13 +394,15 @@ theorem sum_geometric_le {W η τ : ℝ} (hW : 0 ≤ W) (hη : 0 < η) (hα : �
   have h4 : ∑ n ∈ range (N + 1), (1 / 2 : ℝ) ^ n ≤ 2 := by
     have := hasSum_geometric_two
     exact (sum_le_hasSum _ (fun n _ => by positivity) this)
-  calc W * τ * ∑ n ∈ range (N + 1), (1 / 2 : ℝ) ^ n ≤ W * τ * 2 := mul_le_mul_of_nonneg_left h4 (by positivity)
+  calc W * τ * ∑ n ∈ range (N + 1), (1 / 2 : ℝ) ^ n ≤ W * τ * 2 := mul_le_mul_of_nonneg_left h4
+         (by positivity)
     _ = _ := by ring
 
 /-- **The weights for a geometric generator.** If the coefficients of the generator have the weights
-`α n ≤ W η ^ (-n)`, then the coefficient of order `i` has the weight at most `(2 / η) ^ i exp (W η)`, and the truncated
-propagator at a time `τ ≤ η / 2` has the weight at most `exp (2 W τ)`. -/
-theorem geometric_weights (hα0 : ∀ n, 0 ≤ α n) {W η : ℝ} (hW : 0 ≤ W) (hη : 0 < η) (hα : ∀ n, α n ≤ W * η⁻¹ ^ n) :
+`α n ≤ W η ^ (-n)`, then the coefficient of order `i` has the weight at most `(2 / η) ^ i exp (W η)`, and the
+truncated propagator at a time `τ ≤ η / 2` has the weight at most `exp (2 W τ)`. -/
+theorem geometric_weights (hα0 : ∀ n, 0 ≤ α n) {W η : ℝ} (hW : 0 ≤ W) (hη : 0 < η)
+    (hα : ∀ n, α n ≤ W * η⁻¹ ^ n) :
     (∀ i, propPart α i ≤ (2 / η) ^ i * Real.exp (W * η)) ∧
     (∀ N τ, 0 ≤ τ → τ ≤ η / 2 → truncProp α N τ ≤ Real.exp (2 * W * τ)) ∧
     (∀ N i, remPart α N i ≤ (2 / η) ^ i * (W * Real.exp (W * η))) ∧
@@ -472,7 +488,8 @@ theorem twoPart_succ (L R : ℕ → A) (s : ℕ) (M : A) : twoPart 𝕜 L R (s +
   rw [twoPart, ← Fin.sum_univ_eq_sum_range (fun n => twoPart 𝕜 L R (s - n) (L n * M * R n))]
 
 /-- The transitions: the state is the remaining degree, with the last letter. -/
-def partStep (𝕜 : Type*) [Field 𝕜] {i : ℕ} : Fin (i + 1) × Option (Fin (i + 1)) → Fin (i + 1) × Option (Fin (i + 1)) → 𝕜
+def partStep (𝕜 : Type*) [Field 𝕜] {i : ℕ} : Fin (i + 1) × Option (Fin (i + 1)) → Fin (i + 1) × Option
+    (Fin (i + 1)) → 𝕜
   | (s, _), (s', none) => if (s : ℕ) = 0 ∧ (s' : ℕ) = 0 then 1 else 0
   | (s, _), (s', some n) => if (s : ℕ) = s' + n + 1 then ((s : ℕ) : 𝕜)⁻¹ else 0
 
@@ -481,7 +498,8 @@ def partLetter {i : ℕ} (L : ℕ → A) : Fin (i + 1) × Option (Fin (i + 1)) �
   | (_, none) => 1
   | (_, some n) => L n
 
-theorem chainSum_part {i : ℕ} (L R : ℕ → A) (T : ℕ) (s : Fin (i + 1)) (o : Option (Fin (i + 1))) (hs : (s : ℕ) ≤ T)
+theorem chainSum_part {i : ℕ} (L R : ℕ → A) (T : ℕ) (s : Fin (i + 1)) (o : Option (Fin (i + 1)))
+    (hs : (s : ℕ) ≤ T)
     (M : A) : chainSum (T := T) (fun _ => partLetter (i := i) L) (fun _ => partLetter (i := i) R) M
       (fun _ => partStep 𝕜 (i := i)) (s, o) = twoPart 𝕜 L R s M := by
   induction T generalizing s o M with
@@ -494,7 +512,8 @@ theorem chainSum_part {i : ℕ} (L R : ℕ → A) (T : ℕ) (s : Fin (i + 1)) (o
     · -- nothing remains
       have h0 : ∑ n : Fin (i + 1), ∑ s' : Fin (i + 1), partStep 𝕜 (⟨0, hs'⟩, o) (s', some n) •
           chainSum (T := T) (fun _ => partLetter (i := i) L) (fun _ => partLetter (i := i) R)
-            (partLetter L (s', some n) * M * partLetter R (s', some n)) (fun _ => partStep 𝕜 (i := i)) (s', some n) = 0 :=
+            (partLetter L (s', some n) * M * partLetter R (s', some n)) (fun _ => partStep 𝕜 (i := i))
+                (s', some n) = 0 :=
         sum_eq_zero fun n _ => sum_eq_zero fun s' _ => by
           simp only [partStep]
           rw [if_neg (by omega), zero_smul]
@@ -507,13 +526,15 @@ theorem chainSum_part {i : ℕ} (L R : ℕ → A) (T : ℕ) (s : Fin (i + 1)) (o
       · exact fun h => absurd (mem_univ _) h
     · have h0 : ∑ s' : Fin (i + 1), partStep 𝕜 (⟨s + 1, hs'⟩, o) (s', none) •
           chainSum (T := T) (fun _ => partLetter (i := i) L) (fun _ => partLetter (i := i) R)
-            (partLetter L (s', none) * M * partLetter R (s', none)) (fun _ => partStep 𝕜 (i := i)) (s', none) = 0 :=
+            (partLetter L (s', none) * M * partLetter R (s', none)) (fun _ => partStep 𝕜 (i := i))
+                (s', none) = 0 :=
         sum_eq_zero fun s' _ => by
           simp only [partStep]
           rw [if_neg (by omega), zero_smul]
       have h1 (n : Fin (i + 1)) : ∑ s' : Fin (i + 1), partStep 𝕜 (⟨s + 1, hs'⟩, o) (s', some n) •
           chainSum (T := T) (fun _ => partLetter (i := i) L) (fun _ => partLetter (i := i) R)
-            (partLetter L (s', some n) * M * partLetter R (s', some n)) (fun _ => partStep 𝕜 (i := i)) (s', some n) =
+            (partLetter L (s', some n) * M * partLetter R (s', some n)) (fun _ => partStep 𝕜 (i := i))
+                (s', some n) =
           if (n : ℕ) < s + 1 then ((s + 1 : ℕ) : 𝕜)⁻¹ • twoPart 𝕜 L R (s - n) (L n * M * R n) else 0 := by
         split_ifs with hn
         · rw [sum_eq_single (⟨s - n, by omega⟩ : Fin (i + 1))]
@@ -592,12 +613,15 @@ theorem indexSize_partState_le (i : ℕ) : indexSize ((i + 1) * (i + 1 + 1)) ≤
   refine le_trans ?_ (Nat.pow_le_pow_left h1 3)
   nlinarith [sq_nonneg i]
 
-/-- **Blocks of the degree parts**, for letters on both sides. The scale is any number that bounds the weight. -/
-theorem hasBlock_twoPart (q : ℕ) [NeZero q] (hq : 2 ≤ q) : ∃ C K : ℕ, ∀ {V : Type u} [Fintype V] [DecidableEq V]
+/-- **Blocks of the degree parts**, for letters on both sides. The scale is any number that bounds the
+weight. -/
+theorem hasBlock_twoPart (q : ℕ) [NeZero q] (hq : 2 ≤ q) : ∃ C K : ℕ, ∀ {V : Type u} [Fintype V]
+    [DecidableEq V]
     {d w : ℕ} {L R : ℕ → Op V q} {M : Op V q} {βL βR : ℕ → ℝ} {βM : ℝ}, (∀ n, HasBlock d w (βL n) (L n)) →
     (∀ n, HasBlock d w (βR n) (R n)) → HasBlock d w βM M → ∀ (i : ℕ) (α : ℝ), 0 < α →
     propPart (fun n => βL n * βR n) i * βM ≤ α →
-    HasBlock (C * (Fintype.card V + i + d + w + 1) ^ K) (w + C * (i + 1) * indexSize i) α (twoPart ℂ L R i M) := by
+    HasBlock (C * (Fintype.card V + i + d + w + 1) ^ K) (w + C * (i + 1) * indexSize i) α
+        (twoPart ℂ L R i M) := by
   obtain ⟨C, K, key⟩ := hasBlock_chainSum.{u, 0} q hq
   refine ⟨C * (3 ^ K + 3), 2 * K, fun {V} _ _ {d w} L R M βL βR βM hL hR hM i α hα h => ?_⟩
   have hletter {U : ℕ → Op V q} {β : ℕ → ℝ} (hU : ∀ n, HasBlock d w (β n) (U n))
@@ -618,7 +642,8 @@ theorem hasBlock_twoPart (q : ℕ) [NeZero q] (hq : 2 ≤ q) : ∃ C K : ℕ, �
       · exact norm_zero
   have h1 := chainSum_part (𝕜 := ℂ) L R i (Fin.last i) none le_rfl M
   have h2 := chainSum_part (𝕜 := ℝ) βL βR i (Fin.last i) none le_rfl βM
-  have h3 := key (T := i) (fun _ => hletter hL) (fun _ => hletter hR) hM (fun _ => partStep ℂ) (Fin.last i, none) α hα (by
+  have h3 := key (T := i) (fun _ => hletter hL) (fun _ => hletter hR) hM (fun _ => partStep ℂ)
+      (Fin.last i, none) α hα (by
     simp only [hnorm]
     rw [h2, twoPart_real]
     exact h)
@@ -648,14 +673,18 @@ theorem propPart_pos {α : ℕ → ℝ} (hα : ∀ n, 0 < α n) (i : ℕ) : 0 < 
     rw [propPart_succ, smul_eq_mul]
     refine mul_pos (by positivity) (lt_of_lt_of_le (mul_pos ih (hα 0)) ?_)
     exact single_le_sum (f := fun n => propPart α (i - n) * α n)
-      (fun n _ => mul_nonneg (propPart_nonneg (fun n => (hα n).le) _) (hα n).le) (mem_range.mpr (Nat.succ_pos i))
+      (fun n _ => mul_nonneg (propPart_nonneg (fun n => (hα n).le) _) (hα n).le)
+          (mem_range.mpr (Nat.succ_pos i))
 
-/-- **Blocks of the coefficients of the propagator and of its inverse.** The scale is any number that bounds the weight
-`propPart α i`, where `α n` is the scale of the coefficient `D n` of the generator. -/
-theorem hasBlock_propPart (q : ℕ) [NeZero q] (hq : 2 ≤ q) : ∃ C K : ℕ, ∀ {V : Type u} [Fintype V] [DecidableEq V]
-    {D : ℕ → Op V q} {α : ℕ → ℝ} {T : ℕ}, (∀ n, HasBlock T T (α n) (D n)) → ∀ (i : ℕ) (β : ℝ), propPart α i ≤ β →
+/-- **Blocks of the coefficients of the propagator and of its inverse.** The scale is any number that bounds
+the weight `propPart α i`, where `α n` is the scale of the coefficient `D n` of the generator. -/
+theorem hasBlock_propPart (q : ℕ) [NeZero q] (hq : 2 ≤ q) : ∃ C K : ℕ, ∀ {V : Type u} [Fintype V]
+    [DecidableEq V]
+    {D : ℕ → Op V q} {α : ℕ → ℝ} {T : ℕ}, (∀ n, HasBlock T T (α n) (D n)) → ∀ (i : ℕ) (β : ℝ), propPart α i ≤
+        β →
     HasBlock (C * (Fintype.card V + i + T + 1) ^ K) (C * (Fintype.card V + i + T + 1) ^ K) β (propPart D i) ∧
-    HasBlock (C * (Fintype.card V + i + T + 1) ^ K) (C * (Fintype.card V + i + T + 1) ^ K) β (invPart D i) := by
+    HasBlock (C * (Fintype.card V + i + T + 1) ^ K) (C * (Fintype.card V + i + T + 1) ^ K) β (invPart D i) :=
+        by
   obtain ⟨C, K, key⟩ := hasBlock_twoPart.{u} q hq
   refine ⟨(C + 1) * 2 ^ (K + 2), K + 2, fun {V} _ _ {D α T} hD i β hβ => ?_⟩
   have hβ0 : 0 < β := (propPart_pos (fun n => (hD n).pos) i).trans_le hβ
@@ -688,8 +717,10 @@ theorem hasBlock_propPart (q : ℕ) [NeZero q] (hq : 2 ≤ q) : ∃ C K : ℕ, �
   exact ⟨h4.mono h6 h7, h5.mono h6 h7⟩
 
 /-- Sums of a few blocks with polynomial cost, where all costs are measured by one number `x`. -/
-theorem HasBlock.sum_fin_poly (q : ℕ) [NeZero q] (hq : 2 ≤ q) (C₁ K₁ : ℕ) : ∃ C K : ℕ, ∀ {V : Type u} [Fintype V]
-    [DecidableEq V] {n x : ℕ} {β : Fin n → ℝ} {B : Fin n → Op V q} {c : Fin n → ℂ} {α : ℝ}, Fintype.card V + n + 1 ≤ x →
+theorem HasBlock.sum_fin_poly (q : ℕ) [NeZero q] (hq : 2 ≤ q) (C₁ K₁ : ℕ) : ∃ C K : ℕ, ∀ {V : Type u}
+    [Fintype V]
+    [DecidableEq V] {n x : ℕ} {β : Fin n → ℝ} {B : Fin n → Op V q} {c : Fin n → ℂ} {α : ℝ}, Fintype.card V +
+        n + 1 ≤ x →
     (∀ i, HasBlock (C₁ * x ^ K₁) (C₁ * x ^ K₁) (β i) (B i)) → 0 < α → ∑ i, ‖c i‖ * β i ≤ α →
     HasBlock (C * x ^ K) (C * x ^ K) α (∑ i, c i • B i) := by
   obtain ⟨C, K, key⟩ := HasBlock.sum_poly.{u, 0} q hq
@@ -711,11 +742,14 @@ theorem HasBlock.sum_fin_poly (q : ℕ) [NeZero q] (hq : 2 ≤ q) (C₁ K₁ : �
   exact h1.mono h2 h2
 
 /-- **Blocks of the truncated propagators** `U(τ)` and `Ũ(τ)`. -/
-theorem hasBlock_truncProp (q : ℕ) [NeZero q] (hq : 2 ≤ q) : ∃ C K : ℕ, ∀ {V : Type u} [Fintype V] [DecidableEq V]
+theorem hasBlock_truncProp (q : ℕ) [NeZero q] (hq : 2 ≤ q) : ∃ C K : ℕ, ∀ {V : Type u} [Fintype V]
+    [DecidableEq V]
     {D : ℕ → Op V q} {α : ℕ → ℝ} {T : ℕ}, (∀ n, HasBlock T T (α n) (D n)) → ∀ (N : ℕ) (τ β : ℝ),
     truncProp α N |τ| ≤ β →
-    HasBlock (C * (Fintype.card V + N + T + 2) ^ K) (C * (Fintype.card V + N + T + 2) ^ K) β (truncProp D N τ) ∧
-    HasBlock (C * (Fintype.card V + N + T + 2) ^ K) (C * (Fintype.card V + N + T + 2) ^ K) β (truncInv D N τ) := by
+    HasBlock (C * (Fintype.card V + N + T + 2) ^ K) (C * (Fintype.card V + N + T + 2) ^ K) β
+        (truncProp D N τ) ∧
+    HasBlock (C * (Fintype.card V + N + T + 2) ^ K) (C * (Fintype.card V + N + T + 2) ^ K) β
+        (truncInv D N τ) := by
   obtain ⟨C₁, K₁, h1⟩ := hasBlock_propPart.{u} q hq
   obtain ⟨C, K, h2⟩ := HasBlock.sum_fin_poly.{u} q hq C₁ K₁
   refine ⟨C, K, fun {V} _ _ {D α T} hD N τ β hβ => ?_⟩
@@ -735,7 +769,8 @@ theorem hasBlock_truncProp (q : ℕ) [NeZero q] (hq : 2 ≤ q) : ∃ C K : ℕ, 
       (propPart_nonneg (fun n => (hD n).pos.le) _)) ?_
     rw [pow_zero, one_smul, propPart_zero]
     exact zero_lt_one
-  have h5 (F : ℕ → Op V q) : ∑ i : Fin (N + 1), ((τ : ℂ) ^ (i : ℕ)) • F i = ∑ i ∈ range (N + 1), τ ^ i • F i := by
+  have h5 (F : ℕ → Op V q) : ∑ i : Fin (N + 1), ((τ : ℂ) ^ (i : ℕ)) • F i = ∑ i ∈ range (N + 1), τ ^ i • F
+      i := by
     rw [← Fin.sum_univ_eq_sum_range (fun i => τ ^ i • F i)]
     refine sum_congr rfl fun i _ => ?_
     rw [← Complex.ofReal_pow]
@@ -748,12 +783,15 @@ theorem hasBlock_truncProp (q : ℕ) [NeZero q] (hq : 2 ≤ q) : ∃ C K : ℕ, 
   exact ⟨h6, h7⟩
 
 /-- **Blocks of the remainder and of the defect** in single degrees. -/
-theorem hasBlock_remPart (q : ℕ) [NeZero q] (hq : 2 ≤ q) : ∃ C K : ℕ, ∀ {V : Type u} [Fintype V] [DecidableEq V]
+theorem hasBlock_remPart (q : ℕ) [NeZero q] (hq : 2 ≤ q) : ∃ C K : ℕ, ∀ {V : Type u} [Fintype V]
+    [DecidableEq V]
     {D : ℕ → Op V q} {α : ℕ → ℝ} {T : ℕ}, (∀ n, HasBlock T T (α n) (D n)) → ∀ (N i : ℕ) (β : ℝ), 0 < β →
     (remPart α N i ≤ β →
-      HasBlock (C * (Fintype.card V + N + T + 2) ^ K) (C * (Fintype.card V + N + T + 2) ^ K) β (remPart D N i)) ∧
+      HasBlock (C * (Fintype.card V + N + T + 2) ^ K) (C * (Fintype.card V + N + T + 2) ^ K) β
+          (remPart D N i)) ∧
     (defectWeight α N i ≤ β →
-      HasBlock (C * (Fintype.card V + N + T + 2) ^ K) (C * (Fintype.card V + N + T + 2) ^ K) β (defectPart D N i)) := by
+      HasBlock (C * (Fintype.card V + N + T + 2) ^ K) (C * (Fintype.card V + N + T + 2) ^ K) β
+          (defectPart D N i)) := by
   obtain ⟨C₁, K₁, h1⟩ := hasBlock_propPart.{u} q hq
   obtain ⟨C, K, h2⟩ := HasBlock.sum_fin_poly.{u} q hq (2 * C₁ + 1) (K₁ + 1)
   refine ⟨C + synthDepth q 1 + 1, K, fun {V} _ _ {D α T} hD N i β hβ => ?_⟩
@@ -765,7 +803,8 @@ theorem hasBlock_remPart (q : ℕ) [NeZero q] (hq : 2 ≤ q) : ∃ C K : ℕ, �
   have hle (j : ℕ) (hj : j ≤ N) : C₁ * (Fintype.card V + j + T + 1) ^ K₁ ≤ C₁ * x ^ K₁ :=
     Nat.mul_le_mul_left _ (Nat.pow_le_pow_left (by omega) _)
   have hC : C * x ^ K ≤ (C + synthDepth q 1 + 1) * x ^ K := Nat.mul_le_mul_right _ (by omega)
-  have hz : HasBlock ((C + synthDepth q 1 + 1) * x ^ K) ((C + synthDepth q 1 + 1) * x ^ K) β (0 : Op V q) := by
+  have hz : HasBlock ((C + synthDepth q 1 + 1) * x ^ K) ((C + synthDepth q 1 + 1) * x ^ K) β (0 : Op V q) :=
+      by
     refine (HasBlock.zero hq hβ).mono ?_ ?_
     · calc synthDepth q 1 ≤ (C + synthDepth q 1 + 1) * 1 := by omega
         _ ≤ _ := Nat.mul_le_mul_left _ hx1
@@ -800,7 +839,8 @@ theorem hasBlock_remPart (q : ℕ) [NeZero q] (hq : 2 ≤ q) : ∃ C K : ℕ, �
       · have h4 := (h1 hD j (propPart α j) le_rfl).1.mul (h1 hD (i - j) (propPart α (i - j)) le_rfl).2
         have h5 := hle j (Nat.lt_succ_iff.mp j.2)
         have h6 := hle (i - j) (by omega)
-        exact h4.mono (by rw [add_mul, one_mul, mul_assoc]; omega) (by rw [add_mul, one_mul, mul_assoc]; omega)
+        exact h4.mono (by rw [add_mul, one_mul, mul_assoc]; omega)
+            (by rw [add_mul, one_mul, mul_assoc]; omega)
       · exact HasBlock.one.mono (Nat.zero_le _) (Nat.zero_le _)
     have h6 := h2 (x := x) (c := fun j : Fin (N + 1) => if i ≤ N + j then -1 else 0) (by omega) h3 hβ (by
       refine le_trans (le_of_eq ?_) hw
@@ -828,7 +868,8 @@ end PartBlocks
 /-! ### Skew-adjoint generators -/
 
 section Skew
-variable {A : Type*} [NormedRing A] [StarRing A] [CStarRing A] [NormedAlgebra ℝ A] [StarModule ℝ A] {D : ℕ → A}
+variable {A : Type*} [NormedRing A] [StarRing A] [CStarRing A] [NormedAlgebra ℝ A] [StarModule ℝ A]
+    {D : ℕ → A}
 
 omit [CStarRing A] in
 /-- **For a skew-adjoint generator the inverse is the adjoint**, in every degree. -/
@@ -975,19 +1016,22 @@ theorem norm_tailSum_le {τ : ℝ} (hs : Summable fun i => |τ| ^ i * ‖propPar
   · rw [norm_zero]
 
 /-- **The truncated propagator is nearly a contraction.** -/
-theorem norm_truncProp_le (hD : ∀ n, star (D n) = -D n) {τ : ℝ} (hs : Summable fun i => |τ| ^ i * ‖propPart D i‖)
+theorem norm_truncProp_le (hD : ∀ n, star (D n) = -D n) {τ : ℝ}
+    (hs : Summable fun i => |τ| ^ i * ‖propPart D i‖)
     (N : ℕ) : ‖truncProp D N τ‖ ≤ 1 + propTail D N τ := by
   rw [truncProp_eq_sub hs N]
   exact (norm_sub_le _ _).trans (add_le_add (norm_tsum_propPart_le hD hs) (norm_tailSum_le hs N))
 
-theorem norm_truncInv_le (hD : ∀ n, star (D n) = -D n) {τ : ℝ} (hs : Summable fun i => |τ| ^ i * ‖propPart D i‖)
+theorem norm_truncInv_le (hD : ∀ n, star (D n) = -D n) {τ : ℝ}
+    (hs : Summable fun i => |τ| ^ i * ‖propPart D i‖)
     (N : ℕ) : ‖truncInv D N τ‖ ≤ 1 + propTail D N τ := by
   rw [truncInv_eq_star hD, norm_star]
   exact norm_truncProp_le hD hs N
 
 /-- **The defect of the truncated inverse is small.** -/
 theorem norm_defect_le (hD : ∀ n, star (D n) = -D n) {τ : ℝ} (hs : Summable fun i => |τ| ^ i * ‖propPart D i‖)
-    (N : ℕ) : ‖∑ i ∈ range (2 * N + 1), τ ^ i • defectPart D N i‖ ≤ 2 * propTail D N τ + propTail D N τ ^ 2 := by
+    (N : ℕ) : ‖∑ i ∈ range (2 * N + 1), τ ^ i • defectPart D N i‖ ≤ 2 * propTail D N τ + propTail D N τ ^ 2 :=
+        by
   have h1 := truncProp_mul_truncInv D N τ
   rw [eq_sub_iff_add_eq, add_comm, ← eq_sub_iff_add_eq] at h1
   rw [h1, truncInv_eq_star hD, truncProp_eq_sub hs N]
@@ -1013,7 +1057,8 @@ theorem norm_defect_le (hD : ∀ n, star (D n) = -D n) {τ : ℝ} (hs : Summable
     _ = _ := by ring
 
 /-- **Products of truncated propagators.** -/
-theorem norm_prod_truncProp_le {ι : Type*} {l : List ι} {D : ι → ℕ → A} (hD : ∀ t ∈ l, ∀ n, star (D t n) = -D t n)
+theorem norm_prod_truncProp_le {ι : Type*} {l : List ι} {D : ι → ℕ → A}
+    (hD : ∀ t ∈ l, ∀ n, star (D t n) = -D t n)
     {τ : ℝ} (hs : ∀ t ∈ l, Summable fun i => |τ| ^ i * ‖propPart (D t) i‖) (N : ℕ) {ε : ℝ}
     (hε : ∀ t ∈ l, propTail (D t) N τ ≤ ε) :
     ‖(l.map fun t => truncProp (D t) N τ).prod‖ ≤ (1 + ε) ^ l.length := by
@@ -1026,7 +1071,8 @@ theorem norm_prod_truncProp_le {ι : Type*} {l : List ι} {D : ι → ℕ → A}
         fun t ht => hε t (by simp [ht])) (norm_nonneg _) ?_)
     linarith [propTail_nonneg (D := D t) N τ, hε t (by simp)]
 
-theorem norm_prod_truncInv_le {ι : Type*} {l : List ι} {D : ι → ℕ → A} (hD : ∀ t ∈ l, ∀ n, star (D t n) = -D t n)
+theorem norm_prod_truncInv_le {ι : Type*} {l : List ι} {D : ι → ℕ → A}
+    (hD : ∀ t ∈ l, ∀ n, star (D t n) = -D t n)
     {τ : ℝ} (hs : ∀ t ∈ l, Summable fun i => |τ| ^ i * ‖propPart (D t) i‖) (N : ℕ) {ε : ℝ}
     (hε : ∀ t ∈ l, propTail (D t) N τ ≤ ε) :
     ‖(l.map fun t => truncInv (D t) N τ).prod‖ ≤ (1 + ε) ^ l.length := by

@@ -2,7 +2,7 @@ import GibbsDepth.DriftDyson
 import GibbsDepth.KernelMoments
 
 /-!
-# Legs: the real-time evolution of a slope as a sum over words of local events (P1c)
+# Legs: the real-time evolution of a slope as a sum over words of local events
 
 The restoration steps of Section 7 integrate `e^{itK'} P e^{-itK'}`, `K' = K + w P`, against the tail of a kernel. The
 product formula `S(s)` of `ResidualGenerator.lean` (step `a`) and its rest `W(s)` give, for `t = σ (k a + v)`,

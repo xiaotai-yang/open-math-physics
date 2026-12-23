@@ -5,9 +5,12 @@ import GibbsDepth.DataRepair
 import GibbsDepth.TileCodes
 
 /-!
-# Vocabulary for the change of scale with circuits (group C1)
+# Vocabulary for the change of scale with circuits
 
-Definitions and the statements of two parts that are proved elsewhere. Nothing is proved here.
+Definitions and statements. Nothing is proved here. `PhysicalFramesStatement` and `RoomStatement` are NOT proved
+in this library yet. The visits follow from `GradedTransportStatement`, which is open too (`PatchVisit.lean`,
+`CircuitVisitsTorus.lean`). The other parts are proved (`ExactRepair.lean`, `CircuitStages.lean`), and
+`CircuitStep.lean` puts all parts together.
 
 **Exact data.** All matrices of a branch are finite objects with exact blocks. The depth and the work of a
 block are counted separately, as in `SlowBlocks.lean`: depth `F T` and work `T`. The factor `F` is the depth
@@ -21,7 +24,7 @@ how far away the blank sites are.
 * `ScaleResolution`: the format that is iterated over the lengths `ℓ₀ → ℓ₁ → ℓ₂`. Every branch is `gprod ws *
   gprod us` applied to the input `inputDens w R`, with weak gates `ws` with exact data and frame gates `us`.
 
-**Statements for other helpers.**
+**Statements.**
 * `PhysicalFramesStatement q` (part H1): ideal unitary layers with approximate free circuits are realized by
   exact circuits that borrow blank sites near them. The defect is a product of weak gates, and the circuit
   acts like the ideal layers on every vector that has the letters of the input word on a set `J`, up to a
@@ -29,7 +32,7 @@ how far away the blank sites are.
   `IdealBranch`).
 * `RoomStatement q r₀` (part H2): Lemma 25 and Section 17.4 for a resolution with circuits, with exact data
   for all weak gates at the new length.
-* `VisitWeak`, `VisitUnitary`, `visitPB`, `visitPW`, `VisitsStatement q` (part V, agreed with VIS): what the
+* `VisitWeak`, `VisitUnitary`, `visitPB`, `visitPW`, `VisitsStatement q` (part V): what the
   visits deliver to the assembly `CircuitStep.lean`: tiles, the first codes as an exact average, the nine
   stages and the final stage as `VisitOKBy`, with weak changes and unitaries given for every accuracy `2^(-N)`
   at work `poly(X) log N`.
@@ -132,8 +135,8 @@ length `X` has an exact resolution in which every branch is the OLD frame `us` t
 every ball of radius `y`. Every weak gate has exact data at the scale of its size bound (Eq. (422)), with
 polynomial cost. The factor `F` must cover the exact synthesis of the initial gates of the thermal list. The
 condition on the smallest new length `s` uses the output rate `c`, since exact blocks of the thermal gates
-exist only at a rate fixed by the range (ROOM, 23 Dec). The exact data are at one eighth of the size bound, so
-that the gates rounded in the assembly stay within the size bound (VIS, 23 Dec).
+exist only at a rate fixed by the range. The exact data are at one eighth of the size bound, so
+that the gates rounded in the assembly stay within the size bound.
 
 The proof is `making_room` together with one rounding of all gates that have only approximate blocks (the
 thermal gates and the noise gates of Lemma 25), at an accuracy `e^{-poly(X)}`, and `data_repair` for the

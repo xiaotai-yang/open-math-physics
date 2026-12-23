@@ -12,7 +12,7 @@ Tools for the circuit version of one change of scale (Sections 18.7 and 18.8).
   tⁿ A_n` have blocks at the scale `a` for `|t| = τ`, and let `A_n = 0` for `n < n₀`. Then `F 1` has a block
   at the scale `2 a τ^(-n₀)`, as a linear combination of the operators `F (τ ζʲ)` at roots of unity `ζʲ`. This
   replaces the selection of the terms of large degree in the paper.
-* `GramBlocksStatement q` (statement only, for another helper): **Lemma 23 with explicit blocks.** The weak
+* `GramBlocksStatement q` (statement only, proved in `GramBlocks.lean`): **Lemma 23 with explicit blocks.** The weak
   factor `B = (1 + D Δ D†)^(-1/2)`, `D = M (M†M)⁻¹`, and the unitary `W` of Lemma 33 (two steps through a flag
   isometry), with a block of `B - 1` at the scale of the Gram difference and circuits for `W` whose work grows
   only like the logarithm of the accuracy.
@@ -303,7 +303,7 @@ theorem HasBlock.of_order {V : Type*} [Fintype V] [DecidableEq V] {q : ℕ} [NeZ
 /-! ### Lemma 23 with explicit blocks: the statement -/
 
 open WordPhase in
-/-- **Lemma 23 and Lemma 33 with blocks (part GMB), statement.** All operators act on the spins `V`. The input
+/-- **Lemma 23 and Lemma 33 with blocks, statement.** All operators act on the spins `V`. The input
 space is `Pin = letterProj Sin 0` (blank on the code region `Sin`), the output space `Pout = letterProj Sout
 0` (blank message register `Sout`). The column maps are `L = L₀ + EL` and `M = M₀ + EM` from the input to the
 output space: `L₀`, `M₀` are partial isometries (`L₀† L₀ = Pin`), `EL`, `EM` are small. The flag `Cf` is a
@@ -311,11 +311,10 @@ partial isometry whose range is orthogonal to those of `L₀` and `M₀`. Then, 
 * (first, depending only on `L`, `M`, `Cf`) `M = B W L` exactly, with `W` unitary and `B` invertible, both
   acting off the register (`SupportedOn Soutᶜ`), and `‖B - 1‖ + ‖B⁻¹ - 1‖ ≤ C ‖Δ‖`;
 * (then) if `L₀`, `M₀`, `Cf` have exact blocks at scale one, `EL`, `EM` are within `δ` of blocks at the small
-  scale `ε` (PV: `EM` contains `√C_1`), and `Δ` is within `δ` of an operator with a block at the scale `ζ`,
+  scale `ε` (`EM` contains `√C_1`), and `Δ` is within `δ` of an operator with a block at the scale `ζ`,
   then for every `N`, `B - 1` is within `C (δ + 2^(-N))` of an operator with a block at the scale `C ζ`, and
   `W` has an approximate circuit with the error `C (δ + 2^(-N))`. The depth is linear in the depth `d` of the
-  given blocks; the work is `C (w + #Sout + log N + 1)` (a fresh copy of the register is needed to compress,
-  GMB 23 Dec). `B = Q^(-1/2)` with `Q = 1 + D Δ D†`, `D = M (M†M)⁻¹`, compressed to the spins off the
+  given blocks; the work is `C (w + #Sout + log N + 1)` (a fresh copy of the register is needed to compress). `B = Q^(-1/2)` with `Q = 1 + D Δ D†`, `D = M (M†M)⁻¹`, compressed to the spins off the
   register; `W = U₂ U₁` with the unitaries of Lemma 33 from `A = L (L†L)^(-1/2)` to `Cf` and from `Cf` to `B'
   = Q^(1/2) M (L†L)^(-1/2)`. -/
 def GramBlocksStatement (q : ℕ) [NeZero q] : Prop :=

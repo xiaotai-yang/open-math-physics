@@ -5,6 +5,8 @@ import GibbsDepth.SparsePrograms
 /-!
 # The executor: statement
 
+This file contains the statement only. It is NOT proved yet: `ExecCells.lean` to `ExecProgram.lean` prepare the proof.
+
 `ExecTheorem q` says that every sparse expansion with small local circuits is executed by a program for regions
 (`RegionProgram`, ExecGeometry.lean), hence by a nearest-neighbor circuit whose depth is of the order of the side of the
 box.

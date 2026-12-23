@@ -16,7 +16,7 @@ Tools for `ExactRoom.lean` (part H2 of the change of scale with circuits). All b
   (telescoping), so it has a block at a small scale. This replaces exact blocks of the inverses of rounded gates,
   which do not exist (`InverseBlocks.lean` does not formalize Lemma 34).
 * `ExactRoom.oneAddGate`, `ExactRoom.rnd`: the rounding of a gate with an approximate block of `g - 1`; the truncated
-  Neumann series is the approximate inverse, `ExactRoom.pairData_oneAddGate`.
+  Neumann series is the approximate inverse, `ExactRoom.exists_neumann`.
 * `ExactRoom.ExactData.conj`: conjugation by frame gates with exact circuits keeps exact data.
 -/
 

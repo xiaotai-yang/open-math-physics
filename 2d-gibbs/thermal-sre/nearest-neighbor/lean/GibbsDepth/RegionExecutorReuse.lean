@@ -3,20 +3,18 @@ import GibbsDepth.GateInterpreter
 /-!
 # Reuse of the work in low depth (for the region executor)
 
-`HasBlock.list_prod_reuse` reuses the work of the factors of a product, but its test of the returned work has
-a depth quadratic in the number of work spins. Here the work of `nb * w0` spins is tested in blocks of `w0`
-spins, all blocks in parallel, each block with its own flag (`HasBlock.letterProj_blocks`). So the depth of
-every test is `2 w0² + 2`, and every level of the pairing adds `nb` flags.
+`HasBlock.list_prod_reuse` reuses the work of the factors of a product, but its test of the returned work
+has a depth quadratic in the number of work spins. Here the work of `nb * w0` spins is tested in blocks of
+`w0` spins, all blocks in parallel, each block with its own flag (`HasBlock.letterProj_blocks`). So the
+depth of every test is `2 w0² + 2`, and every level of the pairing adds `nb` flags.
 
 * `HasBlock.mul_reuse_with`: `mul_reuse` with any block of the projector onto blank work.
-* `HasBlock.list_prod_reuse_par`: at most `2 ^ k` factors with the work `nb * w0`: depth
-`∑ D + (2^k - 1)(2 (w0 + k)² + 2)`,
-  work `nb * (w0 + k)`. With `w0 = 1` the tests have depth `2 (1 + k)² + 2` and the work grows by the factor
-`1 + k`.
+* `HasBlock.list_prod_reuse_par`: at most `2 ^ k` factors with the work `nb * w0`: depth `∑ D + (2^k - 1)(2
+  (w0 + k)² + 2)`, work `nb * (w0 + k)`. With `w0 = 1` the tests have depth `2 (1 + k)² + 2` and the work
+  grows by the factor `1 + k`.
 
 Registers that are returned blank EXACTLY by every factor (classical work) are not work here: they are spins
-of the
-data, and the operators are shown to keep them blank (see `RegionExecutor`).
+of the data, and the operators are shown to keep them blank.
 -/
 
 noncomputable section

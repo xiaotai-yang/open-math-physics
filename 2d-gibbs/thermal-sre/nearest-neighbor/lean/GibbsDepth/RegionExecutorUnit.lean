@@ -4,17 +4,13 @@ import GibbsDepth.RegionExecutorDigit
 /-!
 # One unit of the region executor: the interpreter with a loaded record
 
-A unit has a register `R`, `b` load spins for the record and `p` blanks. The interpreter runs a description of
-`s`
-entries on the wires `R ⊕ (Fin b ⊕ Fin p)`; the record is loaded from the out register (`HasBlock.of_loaded`).
-The
-matrix element between the loaded record and blanks is `unitOp`, and `unit_block` is its block, as a family
-over the
-description and the record.
+A unit has a register `R`, `b` load spins for the record and `p` blanks. The interpreter runs a description
+of `s` entries on the wires `R ⊕ (Fin b ⊕ Fin p)`; the record is loaded from the out register
+(`HasBlock.of_loaded`). The matrix element between the loaded record and blanks is `unitOp`, and
+`unit_block` is its block, as a family over the description and the record.
 
 The net expansion of a circuit with real gates is an average over the choices with the law `choiceLaw`,
-normalized
-by `1 + q⁴ δ`, with the phases `GateNet.phase` (`GateNet.lcu_runGates`).
+normalized by `1 + q⁴ δ`, with the phases `GateNet.phase` (`GateNet.lcu_runGates`).
 -/
 
 noncomputable section
@@ -287,8 +283,7 @@ variable {L q b T S : ℕ} [NeZero L] [NeZero q] {δ : ℝ} {R : Type*} [Fintype
 
 /-- **A unit runs a processor, on average.** If the description for the choices `l` decodes to the gates of a
 circuit on the wires of a processor, with the instructions of the choices, then the average over the choices
-of the
-phase times the operator of the unit is the operator of the circuit, divided by `(1 + q⁴ δ) ^ s`. -/
+of the phase times the operator of the unit is the operator of the circuit, divided by `(1 + q⁴ δ) ^ s`. -/
 theorem unitOp_lcu (N : GateNet q δ) {Q : Finset (Site L)} {x : Site L}
     (ψ : (nbhd {x} S ∩ Q : Finset (Site L)) ↪ R) {s : ℕ} (u v : Fin s → ProcW Q x b S) (huv : ∀ i, u i ≠ v i)
     (g : Fin s → Op (Fin 2) q) (hg : ∀ i, g i ∈ unitary (Op (Fin 2) q))

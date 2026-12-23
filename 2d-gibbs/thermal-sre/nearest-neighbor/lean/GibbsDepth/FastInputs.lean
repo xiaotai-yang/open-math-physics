@@ -3,8 +3,8 @@ import GibbsDepth.LocalUpdatesEnsemble
 /-!
 # The two inputs for the sharp depth on large tori
 
-This file contains definitions only, and the monotonicity of `PhaseCircuits`. `CircuitAmplitudes` and
-`FastPhases` are the two statements from which `FastUpdates.lean` proves Proposition 2 for all tori of side
+This file contains definitions only, and the monotonicity of `PhaseCircuits`. Both statements are open, see
+`SharpReduction.lean`. `CircuitAmplitudes` and `FastPhases` are the two statements from which `FastUpdates.lean` proves Proposition 2 for all tori of side
 `L ≥ C₀ R`, where `R = E / log (2 + E)` and `E = log (2 L / ε)`.
 
 * `CircuitAmplitudes q r₀ W`, input (a). At a length `ℓ` between `E ^ γ` and `E ^ (2 γ)` the operator `V V†`,

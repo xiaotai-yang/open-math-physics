@@ -11,10 +11,10 @@ The algebra of the path sums of `SparseExpansion.lean`. Circuits are treated in 
 * `Bounded`, `norm_part_le`, `summable_norm_term`: if all factors are at most one, the paths with `n` records have total
   weight at most `|R| ^ n`. For `ζ |R| < 1` the sums converge.
 * `tsum_append`: sums over lists that factorize at a unique place.
-* `chain`, `one_add_chain_sum`: **ordered products.** If the label `gid` of the records is monotone, then
+* `chain`, `chain_total`: **ordered products.** If the label `gid` of the records is monotone, then
   `∏_γ (1 + B_γ)` with the sums `B_γ` over the paths of label `γ` is the sum of one path sum.
-* `alt`, `alt_sum`: **alternating series with separators**, `∑_j (-1)^j (P B)^j P`.
-* `part_reindex`, `adjoint`: other records, adjoints.
+* `alt`, `alt_total`: **alternating series with separators**, `∑_j (-1)^j (P B)^j P`.
+* `total_reindex`, `adj_total`: other records, adjoints.
 -/
 
 noncomputable section

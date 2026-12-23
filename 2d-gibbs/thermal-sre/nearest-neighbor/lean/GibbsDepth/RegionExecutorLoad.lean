@@ -5,21 +5,14 @@ import GibbsDepth.ClassicalCircuits
 # Families loaded from a register, and classical work as data (for the region executor)
 
 * `HasBlock.of_loaded`: a circuit `M` on the data `V`, a LOAD register `Bc` and `w` work spins whose matrix
-element
-  with the load `o` (and blank work) is `G o / α` gives a block of `choice G`: the out register is added to
-the blank
-  load register (one layer), `M` runs, and the out register is subtracted again. The circuit only reads the
-out
-  register.
+  element with the load `o` (and blank work) is `G o / α` gives a block of `choice G`: the out register is
+  added to the blank load register (one layer), `M` runs, and the out register is subtracted again. The
+  circuit only reads the out register.
 * `HasBlock.pullback_data`: a block of `choice G` and a classical circuit `σ` that adds `F κ` to the out
-register
-  give a block of `σ† (choice G) σ` on the data, the key, the out register and the classical work. This
-operator
-  keeps the out register and the classical work blank and acts there as `choice (G ∘ F)`
-(`pullback_data_mul_addWord`).
-  So the out register and the classical work are DATA of the blocks: products of such blocks share them
-without
-  tests, and only at the end they are compressed (`HasBlock.compress`).
+  register give a block of `σ† (choice G) σ` on the data, the key, the out register and the classical work.
+  This operator keeps the out register and the classical work blank and acts there as `choice (G ∘ F)`
+  (`pullbackOp_mul_addWord`). So the out register and the classical work are DATA of the blocks: products of
+  such blocks share them without tests, and only at the end they are compressed (`HasBlock.compress`).
 -/
 
 noncomputable section
@@ -149,8 +142,7 @@ theorem HasBlock.pullback_data (hG : HasBlock d w α (GibbsDepth.choice (V := V)
     (hσ.along Function.Embedding.inr)
 
 /-- **The classical work stays blank.** If `σ` adds `F κ` to the out register, the operator keeps the out
-register
-and the classical work blank and acts as `choice (G ∘ F)` there. -/
+register and the classical work blank and acts as `choice (G ∘ F)` there. -/
 theorem pullbackOp_mul_addWord {G : Word O q → Op V q} {σ : Equiv.Perm (Word (K ⊕ (O ⊕ Fin c)) q)}
     {F : Word K q → Word O q}
     (hF : ∀ κ y, σ (Sum.elim κ (Sum.elim y 0)) = Sum.elim κ (Sum.elim (y + F κ) 0)) :

@@ -19,13 +19,13 @@ All objects are polynomials in `t`, written pointwise for complex `t` with their
 `A ↦ E'_x A + K'_x (A - E'_x A)` keeps `Ψ`. Starting from `A₀ = F⁻¹ F₋ - 1`, the sites of depth
 `< r_j` are cleared modulo `t^n₀` by sweeps (or by the closed form `P(F)⁻¹ P(F A)` with
 `P = Tr_{depth < r_j}(· ξ)`). At the level `j` the terms of degree at most `θ_j = κ' j` are kept and
-the others continue (stopping by degree, CHG's design). The kept terms of a level are supported in
+the others continue (stopping by degree). The kept terms of a level are supported in
 a thin shell of the rim, and after a partial expectation each history term meets fewer than `κ'`
 short gates, so its support has at most `X^(1/2)` sites; a nonempty kept term has degree at least
 `c X^(7/8)`, which pays for the dual functionals. The circuits use a counter for the degree, so the
 projections by degree have scale one.
 
-* `GradedTransportStatement`: the corrected densities `Ω_t(z)`, the identity modulo `t^n₀`, the
+* `GradedTransportStatement` (a definition, NOT proved yet): the corrected densities `Ω_t(z)`, the identity modulo `t^n₀`, the
   format of `transport` at `t = 1`, the real coordinates `C_t(z, w)` in the graded old basis (a
   polynomial), and blocks of the diagonal operator `C_t - 1` on the label registers for every
   `|t| ≤ X^λ`. The depth of the gate blocks carries a common factor `F` that does not enter the work.

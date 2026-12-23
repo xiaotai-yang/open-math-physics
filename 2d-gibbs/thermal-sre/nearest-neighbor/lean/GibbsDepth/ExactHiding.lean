@@ -9,7 +9,7 @@ densities exactly on `k` sites (`Hides k 0`), and the average over the ensemble 
 density.
 
 * `exists_isFrame`: every one-site density has a frame. It uses one letter.
-* `exists_exact_hiding`: the version of `HidingCode.exists_hiding_code` without error.
+* `exists_exact_hiding`: the version of `exists_hiding_code` without error.
 * `exists_exact_hiding_tiles`: independent codes on several tiles.
 -/
 

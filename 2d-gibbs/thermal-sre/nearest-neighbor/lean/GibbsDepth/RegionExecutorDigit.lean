@@ -5,13 +5,11 @@ import GibbsDepth.ExecCells
 # Digitized processors (for the region executor)
 
 The processor of a site `x` (`PathSum.Small`, field `op`) is a free circuit of depth `T` on the sites of the
-ball of
-radius `S` about `x` in `Q`, the digits of the record and `S` blanks. Here it is written as a list of exactly
-`gateCount T b S` two-spin gates on its wires `ProcW Q x b S` (two extra blanks for the global phase and for
-padding), `exists_procGates`. The gates are stored as a table for the interpreter: the wires relative to the
-site
-(`PWire b S`, through `procEmb`), the index of the gate in a net (`procEntry`), and the phases of the net
-expansion (`procPhase`).
+ball of radius `S` about `x` in `Q`, the digits of the record and `S` blanks. Here it is written as a list
+of exactly `gateCount T b S` two-spin gates on its wires `ProcW Q x b S` (two extra blanks for the global
+phase and for padding), `exists_procGates`. The gates are stored as a table for the interpreter: the wires
+relative to the site (`PWire b S`, through `procEmb`), the index of the gate in a net (`procEntry`), and the
+phases of the net expansion (`procPhase`).
 -/
 
 noncomputable section
@@ -118,8 +116,7 @@ section Digit
 variable {L q b T S : ℕ} [NeZero L] [NeZero q]
 
 /-- The wires of the processor of the site `x`: the sites of its ball in `Q`, the digits of the record, the
-blanks
-of the processor and two extra blanks. -/
+blanks of the processor and two extra blanks. -/
 abbrev ProcW (Q : Finset (Site L)) (x : Site L) (b S : ℕ) :=
   ((nbhd {x} S ∩ Q : Finset (Site L)) ⊕ Fin b) ⊕ (Fin S ⊕ Fin 2)
 
@@ -127,8 +124,7 @@ abbrev ProcW (Q : Finset (Site L)) (x : Site L) (b S : ℕ) :=
 processor and two extra blanks. -/
 abbrev PWire (b S : ℕ) := (Win S ⊕ Fin b) ⊕ (Fin S ⊕ Fin 2)
 
-/-- The number of gates of a digitized processor: one gate for the global phase, and at most one gate for
-every
+/-- The number of gates of a digitized processor: one gate for the global phase, and at most one gate for every
 wire and every layer. -/
 def gateCount (T b S : ℕ) : ℕ := T * (winCard S + b + S + 2) + 1
 

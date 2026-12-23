@@ -3,8 +3,9 @@ import GibbsDepth.ScaleCircuits
 /-!
 # The change of scale with circuits, from a start length to an end length
 
-The final statement of group C1. It is used three times by the top level (regimes T1, T2, T3), so the start
-length `x` and the end length `l` are parameters.
+The statement of the change of scale with circuits (Proposition 15 in another form). It is NOT proved yet, see
+`SharpReduction.lean`. It is used on large tori, and on small tori above and below the temperature threshold, so
+the start length `x` and the end length `l` are parameters.
 
 * `CircuitResolutionF`: `CircuitResolution` of `FastInputs.lean` with a common factor `F` in the depth of the
   circuits. `F` is the depth of the exact synthesis at the start length, `e^{O(x²)}`; it enters neither the
@@ -31,7 +32,7 @@ variable {L q : ℕ} [NeZero L]
 
 /-- **A resolution with circuits and a common factor `F` in the depth.** This is `CircuitResolution` of
 `FastInputs.lean`, except that the unitary gates form an exact circuit of depth `F ℓ ^ p`, and in addition
-every single frame gate has an exact circuit of depth `F ℓ ^ p` on its own support (TOP, for the small tori).
+every single frame gate has an exact circuit of depth `F ℓ ^ p` on its own support (used for the small tori).
 -/
 def CircuitResolutionF (k K ℓ p F : ℕ) (c : ℝ) (W : Gate (Site L) q → Prop) (A : Op (Site L) q) : Prop :=
   ∃ (Z : Type) (_ : Fintype Z) (a : Z → ℝ) (hs ws us : Z → List (List (Gate (Site L) q)))
@@ -69,7 +70,7 @@ def startFactor (q d : ℕ) : ℕ := synthDepth q ((2 * d + 1) ^ 2 + 1)
 Proposition 5 (`Facts`). Then there are output constants, independent of the temperature, of `x` and of `l`,
 such that the geometric resolution at `x` gives a resolution with circuits at `l`: at most `k` layers of weak
 gates with exact data at the scale `e^{-c l log l}` (cost `F l^p`, work `l^p`), an exact circuit of depth `F
-l^p` with `F = startFactor q (K' x)` (`K'` an output constant, ITR 23 Dec), all diameters at most `l^p`, and
+l^p` with `F = startFactor q (K' x)` (`K'` an output constant), all diameters at most `l^p`, and
 an ideal list for the top level. -/
 def CircuitScalesStatement (q r₀ : ℕ) [NeZero q] : Prop :=
   ∀ (k₀ Kx C₁ : ℕ) (c₀ c₁ : ℝ), 0 < c₀ → 0 < c₁ → 1 ≤ C₁ →
