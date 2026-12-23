@@ -48,3 +48,7 @@ import LocalExpectations.UniformTerms
 import LocalExpectations.UniformFirstPass
 import LocalExpectations.UniformSecondPass
 import LocalExpectations.UniformPasses
+import LocalExpectations.GridAmplitude
+import LocalExpectations.WordExpectation
+import LocalExpectations.LocalMean
+import LocalExpectations.LocalRules

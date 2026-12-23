@@ -40,6 +40,7 @@ The first goal is the theorem at a fixed temperature, as in the abstract: for fi
 | Lemma 8, localized filters | `exists_localizedJump`, `exists_localizedTerm` in [LocalFilter.lean](LocalExpectations/LocalFilter.lean), with Eq. (50) in [CutBoxes.lean](LocalExpectations/CutBoxes.lean) | Proved. The parts are indexed by the scales of the thermal decomposition instead of all radii. The constant for the first part is 8 |
 | Section 6.3, Eqs. (52)–(56) | `jumpForm_local_le`, `timeZero_local_le`, `comparison_of_local` in [LocalForms.lean](LocalExpectations/LocalForms.lean) | Proved, for any measurement that a unitary circuit reads off, from local parts of the jumps and of the energy and from the bounds (51) for their boxes. Together with Lemma 7 this gives (16) |
 | Lemma 9, normalizing the short gates | | |
+| Section 7.4, one expansion and the grid | `exists_localMean` in [LocalMean.lean](LocalExpectations/LocalMean.lean), `Letter.localSum_prod` in [GridAmplitude.lean](LocalExpectations/GridAmplitude.lean), definitions in [LocalWords.lean](LocalExpectations/LocalWords.lean) | Proved in a deterministic form: the mean of a local operator in a vector with the normal form of Section 7.3 is a quotient of two finite sums of products of scalar local functions, up to a small error. All words with a bounded number of letters are listed, and nothing is sampled. This is enough at a fixed temperature |
 | Lemma 10, stability under rounding | `norm_flow_sub_le`, `exists_input_precision` in [Rounding.lean](LocalExpectations/Rounding.lean) | Proved without the factor `1 + nΔ` of Eq. (68), with the consequences for rounded data in Appendix A. The count of the input bits is not included |
 | Appendices B and C | | |
 
@@ -47,6 +48,7 @@ The first goal is the theorem at a fixed temperature, as in the abstract: for fi
 
 - **Lemma 3.** The paper cuts each axis of the mesh into pieces with lengths in `[D, 1.08 D]`. This is not possible for some lengths of the axis below `13 D`, for example between `1.08 D` and `2 D`. Here a small mesh is treated as one box. The lemma is not affected.
 - **Lemma 5.** The paper compares prefixes of the preparation of a branch. For the labels this is not needed: the measurements near a site can be done last, so the influence of a label is a statement about local operators in one vector. No local dependence of the preparation on the labels is used.
+- **Section 7.** The paper samples the words of an expansion at random and accepts a proposed label with the right probability. Here all words with at most `N` letters are listed, so an update and a branch mean are computed deterministically. The number of words is larger than any power of `log n`, but smaller than any power of `n`. This gives the theorem at a fixed temperature with the factor `(n (1 + T) / ε)^ξ`, but not the explicit form of Eq. (17).
 - **Lemma 10.** The drift is a real-time integral with a weight that does not depend on the spectrum. So the cutoff of the multiplier in the paper, and the factor `1 + nΔ`, are not needed.
 
 ## Build
