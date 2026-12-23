@@ -41,3 +41,10 @@ import LocalExpectations.Circuits
 import LocalExpectations.BinaryNumbers
 import LocalExpectations.Compilation
 import LocalExpectations.SignedIntegers
+import LocalExpectations.GateFamilies
+import LocalExpectations.DigitFlows
+import LocalExpectations.UniformLocality
+import LocalExpectations.UniformTerms
+import LocalExpectations.UniformFirstPass
+import LocalExpectations.UniformSecondPass
+import LocalExpectations.UniformPasses
