@@ -24,7 +24,7 @@ variable {L : ℕ} [NeZero L]
 /-- All sites of a torus are close to each other. -/
 theorem diamLE_univ_torus : DiamLE (univ : Finset (Site L)) L := fun x _ y _ => Site.dist_le x y
 
-theorem digitNorm_sum_le {J ι E : Type*} [Fintype J] [DecidableEq J] [NormedAddCommGroup E] {R : J → ℝ}
+theorem SmallTori.digitNorm_sum_le {J ι E : Type*} [Fintype J] [DecidableEq J] [NormedAddCommGroup E] {R : J → ℝ}
     (hR : ∀ j, 1 ≤ R j) (s : Finset ι) (f : ι → (J → Bool) → E) :
     digitNorm R (fun y => ∑ i ∈ s, f i y) ≤ ∑ i ∈ s, digitNorm R (f i) := by
   classical
@@ -35,7 +35,7 @@ theorem digitNorm_sum_le {J ι E : Type*} [Fintype J] [DecidableEq J] [NormedAdd
     exact (digitNorm_add_le hR _ _).trans (add_le_add le_rfl ih)
 
 /-- A bounded linear functional does not increase the digit norm by more than its norm. -/
-theorem digitNorm_linear_le {J E F : Type*} [Fintype J] [DecidableEq J] [NormedAddCommGroup E]
+theorem SmallTori.digitNorm_linear_le {J E F : Type*} [Fintype J] [DecidableEq J] [NormedAddCommGroup E]
     [NormedAddCommGroup F] {R : J → ℝ} (hR : ∀ j, 1 ≤ R j) (φ : E →+ F) {C : ℝ} (h : ∀ e, ‖φ e‖ ≤ C * ‖e‖)
     (f : (J → Bool) → E) : digitNorm R (fun y => φ (f y)) ≤ C * digitNorm R f := by
   rw [digitNorm, digitNorm, mul_sum]
@@ -66,7 +66,7 @@ theorem InputHam.digitNorm_energy_le (Hf : InputHam 𝒳 2 R b ε) (u : 𝒳.I �
     refine (digitNorm_add_le 𝒳.one_le_R _ _).trans (add_le_add ?_ (Hf.low Z u))
     rw [digitNorm_const]
     exact norm_term_le_strength _ hb (Hf.empty _) Z
-  refine (digitNorm_sum_le 𝒳.one_le_R univ fun Z y => (Hf.H (u, y)).term Z).trans ?_
+  refine (SmallTori.digitNorm_sum_le 𝒳.one_le_R univ fun Z y => (Hf.H (u, y)).term Z).trans ?_
   refine (sum_le_sum fun Z _ => h1 Z).trans (le_of_eq ?_)
   rw [sum_const, card_univ, Fintype.card_finset, nsmul_eq_mul]
   have h2 : Fintype.card (Site L) = L ^ 2 := by
@@ -98,7 +98,7 @@ theorem InputHam.digitNorm_gibbsPart_le (Hf : InputHam 𝒳 2 R b ε) {E : Op (S
     refine (digitNorm_mul_le 𝒳.one_le_R _ fun _ => E).trans ?_
     rw [digitNorm_const]
     exact (mul_le_of_le_one_right (digitNorm_nonneg 𝒳.one_le_R) hE).trans h1
-  have h3 := digitNorm_linear_le 𝒳.one_le_R (traceAddMonoidHom (Word (Site L) 2) ℂ) (C := 2 ^ (L ^ 2))
+  have h3 := SmallTori.digitNorm_linear_le 𝒳.one_le_R (traceAddMonoidHom (Word (Site L) 2) ℂ) (C := 2 ^ (L ^ 2))
     norm_trace_le_card fun y => NormedSpace.exp (-(Hf.H (u, y)).energy) * E
   have h4 := digitNorm_smul (R := 𝒳.R) ((Real.exp (-c) : ℝ) : ℂ) fun y =>
     trace (NormedSpace.exp (-(Hf.H (u, y)).energy) * E)
