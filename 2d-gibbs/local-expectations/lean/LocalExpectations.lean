@@ -89,3 +89,14 @@ import LocalExpectations.BranchMean
 import LocalExpectations.BranchGatesList
 import LocalExpectations.BlockFrame
 import LocalExpectations.DigitEvolution
+import LocalExpectations.InstrumentComparison
+import LocalExpectations.PropositionOne
+import LocalExpectations.Clusters
+import LocalExpectations.PowerBounds
+import LocalExpectations.ProgramTools
+import LocalExpectations.QueryCircuits
+import LocalExpectations.SitePositions
+import LocalExpectations.Rules
+import LocalExpectations.QueryProgram
+import LocalExpectations.PropositionTwoProof
+import LocalExpectations.BranchFamilies

@@ -45,6 +45,22 @@ theorem GoodMeasurement.law_pos {L R d : ℕ} [NeZero L] {b : ℝ} {H : Interact
     {ℳ : Measurement (Word (Site L) 2) (Fin d) (Fin 2)} (h : GoodMeasurement H Λ ℳ) (z : Fin d → Fin 2) :
     0 < ℳ.law (gibbsEnergy H.energy (energy_isHermitian H)) z := (Real.exp_pos _).trans_le (h.law_ge z)
 
+/-- A larger constant is a weaker statement. -/
+theorem GoodMeasurement.mono {L R d : ℕ} [NeZero L] {b : ℝ} {H : Interaction L 2 R b} {Λ Λ' : ℝ}
+    {ℳ : Measurement (Word (Site L) 2) (Fin d) (Fin 2)} (h : GoodMeasurement H Λ ℳ) (hΛ : Λ ≤ Λ') :
+    GoodMeasurement H Λ' ℳ := by
+  have hL0 : (0 : ℝ) ≤ (L : ℝ) ^ 2 := by positivity
+  have hL1 : (1 : ℝ) ≤ (L : ℝ) ^ 2 := by
+    have : (1 : ℝ) ≤ L := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne L)
+    nlinarith
+  refine ⟨fun z => le_trans (Real.exp_le_exp.mpr (neg_le_neg ?_)) (h.law_ge z), fun t ht f hf => ?_⟩
+  · exact mul_le_mul_of_nonneg_right hΛ hL0
+  · have h1 : 0 ≤ dirichlet (ℳ.law (gibbsEnergy H.energy (energy_isHermitian H))) f :=
+      mul_nonneg (by positivity) (sum_nonneg fun i _ => condVar_nonneg h.law_pos {i} f)
+    refine (h.comparison t ht f hf).trans (mul_le_mul_of_nonneg_right ?_ h1)
+    have hlog : 0 ≤ Real.log (2 * (L : ℝ) ^ 2) := Real.log_nonneg (by linarith)
+    gcongr
+
 /-- **The programs of Proposition 2**, and the addresses of their data. -/
 structure Implementation (L R k w : ℕ) where
   /-- The number of binary digits of a label. -/

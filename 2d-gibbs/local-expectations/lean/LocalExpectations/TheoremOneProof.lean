@@ -34,19 +34,6 @@ variable {L R k w d : ℕ} [NeZero L] {b Λ Λ' : ℝ} {H : Interaction L 2 R b}
 theorem one_le_sq_side (L : ℕ) [NeZero L] : (1 : ℝ) ≤ (L : ℝ) ^ 2 :=
   one_le_pow₀ (by exact_mod_cast NeZero.one_le)
 
-theorem GoodMeasurement.mono {ℳ : Measurement (Word (Site L) 2) (Fin d) (Fin 2)} (h : GoodMeasurement H Λ ℳ)
-    (hΛ : Λ ≤ Λ') : GoodMeasurement H Λ' ℳ where
-  law_ge z := by
-    refine le_trans (Real.exp_le_exp.mpr ?_) (h.law_ge z)
-    have : (0 : ℝ) ≤ (L : ℝ) ^ 2 := by positivity
-    nlinarith
-  comparison t ht f hf := by
-    refine (h.comparison t ht f hf).trans ?_
-    have h1 : 0 ≤ Real.log (2 * (L : ℝ) ^ 2) := Real.log_nonneg (by have := one_le_sq_side L; linarith)
-    have h2 : 0 ≤ dirichlet (ℳ.law (gibbsEnergy H.energy (energy_isHermitian H))) f :=
-      mul_nonneg (by positivity) (sum_nonneg fun i _ => condVar_nonneg h.law_pos {i} f)
-    gcongr
-
 theorem Implementation.Correct.mono {𝓘 : Implementation L R k w} {p : ℕ} {η : ℝ} (h : 𝓘.Correct p b Λ η)
     (hΛ : Λ ≤ Λ') : 𝓘.Correct p b Λ' η := fun H x A h0 hx hA hA2 m hm => by
   refine (h H x A h0 hx hA hA2 m hm).trans (prob_mono fun s _ hs => ?_)
