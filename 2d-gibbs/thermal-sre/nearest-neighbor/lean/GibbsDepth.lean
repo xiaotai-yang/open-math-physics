@@ -215,3 +215,6 @@ import GibbsDepth.LegWeights
 import GibbsDepth.SparseInputs
 import GibbsDepth.ScaleCircuits
 import GibbsDepth.CircuitStages
+import GibbsDepth.CircuitResolution
+import GibbsDepth.ScaleIterationAux
+import GibbsDepth.ScaleIteration

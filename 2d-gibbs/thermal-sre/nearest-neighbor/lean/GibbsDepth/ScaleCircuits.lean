@@ -2,6 +2,7 @@ import GibbsDepth.FastInputs
 import GibbsDepth.SlowBlocks
 import GibbsDepth.Visits
 import GibbsDepth.DataRepair
+import GibbsDepth.TileCodes
 
 /-!
 # Vocabulary for the change of scale with circuits (group C1)
@@ -26,6 +27,9 @@ at the first length, `e^{O(ℓ₀²)}`. It must not enter the work, since the wo
   on the sites whose ball of radius `ρ` lies in `J` (the property `range` of `IdealBranch`).
 * `RoomStatement q r₀` (part H2): Lemma 25 and Section 17.4 for a resolution with circuits, with exact data for all
   weak gates at the new length.
+* `VisitWeak`, `VisitUnitary`, `visitPB`, `visitPW`, `VisitsStatement q` (part V, agreed with VIS): what the visits
+  deliver to the assembly `CircuitStep.lean`: tiles, the first codes as an exact average, the nine stages and the final
+  stage as `VisitOKBy`, with weak changes and unitaries given for every accuracy `2^(-N)` at work `poly(X) log N`.
 * `ExactRepairStatement q r₀` (part D, and the repair inside H2): Lemma 35 at any scale `ρ ≥ X` for the common amplitude
   through `X`, with the rounded gates constructed inside and exact data `y (1 + r)⁻¹` for the repair gates.
 * `CircuitStepStatement q r₀`: one change of scale with circuits, from a `ScaleResolution` at `y` to a `ScaleResolutionI`
@@ -196,6 +200,71 @@ def StagesStatement (q : ℕ) : Prop :=
       (∀ z, Layered 74 r (ls z) ∧ ∀ m ∈ ls z, (∀ g ∈ m, PB g) ∨ (∀ g ∈ m, g.IsUnitary ∧ PW g)) ∧
       (∀ z, State (cell hn) final [] (A' z)) ∧
       A = ∑ z, (c z : ℂ) • (gprod (ls z).flatten * A' z * (gprod (ls z).flatten)ᴴ)
+
+/-! ### Part V: what the visits deliver -/
+
+section VisitProps
+variable {V : Type*} [Fintype V] [DecidableEq V] {q : ℕ} [NeZero q]
+
+/-- **A weak change of a visit.** Size at most `ζ`, and for every `N` an exact block at the scale `ζ` within `2^(-N)` of
+`g - 1` on its support. The depth is `F` times a polynomial in `X` and `N`, the work a polynomial in `X` times `log N`
+(so that the accuracy can be chosen after the range of the physical circuits, D3). -/
+def VisitWeak (F P X : ℕ) (ζ : ℝ) (g : Gate V q) : Prop :=
+  g.size ≤ ζ ∧ ∀ N : ℕ, ∃ b : Op g.supp q,
+    HasBlock (F * (P * (X + N + 1) ^ P)) (P * (X + 1) ^ P * (Nat.log 2 (N + 2) + 1)) ζ b ∧
+      ‖b - restrict g.supp (g.op - 1)‖ ≤ (1 / 2) ^ N
+
+/-- **A unitary of a visit.** For every `N` an approximate circuit with the error `2^(-N)`, with the same costs as in
+`VisitWeak`. -/
+def VisitUnitary (F P X : ℕ) (g : Gate V q) : Prop :=
+  ∀ N : ℕ, ApproxOn (F * (P * (X + N + 1) ^ P)) (P * (X + 1) ^ P * (Nat.log 2 (N + 2) + 1)) ((1 / 2) ^ N)
+    (restrict g.supp g.op)
+
+end VisitProps
+
+section VisitPreds
+variable {L n q : ℕ} [NeZero L] [NeZero q]
+open Blocks
+
+/-- The property of the weak changes of the visits: a fat support (a patch of the tiles) and `VisitWeak` at the scale
+`e^{-c X log X}`. -/
+def visitPB (hn : 1 ≤ n) (F P X : ℕ) (c : ℝ) (g : Gate (Site L) q) : Prop :=
+  (∃ b, g.supp = patchOf hn 2 b ∨ g.supp = patchOf hn 0 b) ∧
+    VisitWeak F P X (Real.exp (-(c * (X * Real.log X)))) g
+
+/-- The property of the unitaries of the visits: a fat support and `VisitUnitary`. -/
+def visitPW (hn : 1 ≤ n) (F P X : ℕ) (g : Gate (Site L) q) : Prop :=
+  (∃ b, g.supp = patchOf hn 2 b ∨ g.supp = patchOf hn 0 b) ∧ VisitUnitary F P X g
+
+end VisitPreds
+
+open Blocks Visits in
+/-- **The visits (part V), statement.** Let `l` be the weak list of a branch after making room (`PreWeakForm`, nonempty
+supports, an EXACT block of `g - 1` at the scale of the size bound for every gate; the rounding of gates with `r ≠ 0` in
+`ExactData` is done before, in the assembly), and let the mixed spins `R` of the input meet every ball of radius `y`.
+Then there are tiles of side between `K X` and `2 K X` (`6 ∣ n`) such that the branch is an exact positive combination
+of operators `A e` in which every tile carries a code with nine visits left (the first codes: an exact average over the
+shifts of the labels and the members of the ensemble, D5), and for each `A e` all visits of the nine stages and of the
+final stage are possible, with the weak changes `visitPB` and the unitaries `visitPW`. The final input of a tile is a
+maximally mixed spin at a site `x₀ b` and the letter `0` elsewhere. -/
+def VisitsStatement (q : ℕ) [NeZero q] : Prop :=
+  ∀ (C c : ℝ) (P : ℕ), 1 ≤ C → 0 < c → ∃ (K P' p₁ X₀ : ℕ) (c' : ℝ), 1 ≤ K ∧ 0 < c' ∧
+    ∀ {L : ℕ} [NeZero L] {y X F : ℕ} (l : List (WGate L q)) (w : Word (Site L) q) (R : Finset (Site L)),
+      X₀ ≤ X → 1 ≤ y → y ^ p₁ ≤ X → X ^ p₁ ≤ L → 1 ≤ F →
+      PreWeakForm C c X l → (∀ e ∈ l, e.gate.supp.Nonempty) →
+      (∀ e ∈ l, HasBlock (F * (P * (X + 1) ^ P)) (P * (X + 1) ^ P) (sizeBound c X e.len)
+        (restrict e.gate.supp (e.gate.op - 1))) →
+      (∀ x, ∃ r ∈ R, Site.dist x r ≤ y) →
+      ∃ (n : ℕ) (hn : 1 ≤ n), 6 ∣ n ∧ K * X ≤ L / n ∧ L / n ≤ 2 * (K * X) ∧
+        ∃ (E : Type) (_ : Fintype E) (p : E → ℝ) (A : E → Op (Site L) q), (∀ e, 0 ≤ p e) ∧
+          wprod l * productOp (noisyDens (Real.exp (-(X : ℝ) ^ (1 / 20 : ℝ))) w R) * (wprod l)ᴴ =
+            ∑ e, (p e : ℂ) • A e ∧
+          ∀ e, ∃ (good : ℕ → ∀ b, Op {x // cell hn x = b} q → Prop) (x₀ : ∀ b, {x // cell hn x = b}),
+            State (cell hn) (good 9) l (A e) ∧
+            (∀ b₀ : Fin n × Fin n, ∀ j < 9, VisitOKBy (visitPB hn F P' X c') (visitPW hn F P' X) (cell hn) l
+              (good (j + 1)) (good j) ⟨around 1 b₀, {b₀}, patchOf hn 2 b₀⟩) ∧
+            ∀ b : Fin n × Fin n, VisitOKBy (visitPB hn F P' X c') (visitPW hn F P' X) (cell hn) []
+              (good 0) (fun b ρ => ρ = TileCodes.pointDens (x₀ b)) ⟨{b}, ∅, patchOf hn 0 b⟩
 
 /-! ### Part D: the repair with exact data -/
 
