@@ -20,7 +20,8 @@ is `estimate K q M z₀`.
   the exact path with `a ≤ 5 ε / 32`, steps within `1 / (64 M)`, draws bounded by `B` with bias at most
   `ε / 8`, and `M ≥ 10⁴ (A (1 + log (1 / π(z₀))) + B²) / ε²`. Then the result is within `ε` of `μ` with
   probability at least `59 / 64`.
-* `estimate_gibbs_prob_ge`: the same with the conclusion (18) of Lemma 1 as the hypothesis.
+* `estimate_gibbs_prob_ge`: the same with the conclusion (18) of Lemma 1 as the hypothesis, and with a lower
+  bound `p₀` in the place of the weight `π(z₀)`.
 
 **Programs.** A program changes a state, its memory, which contains the label and a partial sum.
 * `process_tail`, `process_prob_ge`, `process_gibbs_prob_ge` are the same results for a process with states.
@@ -406,24 +407,37 @@ end Main
 
 section Gibbs
 variable {I 𝒜 : Type*} [Fintype I] [DecidableEq I] [Fintype 𝒜] [DecidableEq 𝒜] {π m : (I → 𝒜) → ℝ}
-  {μ a A B ε : ℝ} {M N : ℕ} {z₀ : I → 𝒜}
+  {μ a A B ε p₀ : ℝ} {M N : ℕ} {z₀ : I → 𝒜}
 
 omit [DecidableEq 𝒜] in
 theorem TV.weight_le_one (hπ : ∀ z, 0 < π z) (hπ1 : ∑ z, π z = 1) (z : I → 𝒜) : π z ≤ 1 := by
   rw [← hπ1]
   exact Finset.single_le_sum (fun z _ => (hπ z).le) (Finset.mem_univ z)
 
+/-- Eq. (21) with a lower bound `p₀` for the weight of the first label. -/
+theorem TV.path_tail_le [Nonempty I] (hπ : ∀ z, 0 < π z) (hπ1 : ∑ z, π z = 1) (hA : 0 < A)
+    (hg : ∀ f, (mean π fun z => f z ^ 2) = 1 →
+      |mean π fun z => f z ^ 2 * (m z - μ)| ≤ a + √(32 * A * dirichlet π f))
+    (h0 : 0 < p₀) (hp₀ : p₀ ≤ π z₀) (u : ℝ) (hu : 0 ≤ u) :
+    prob (pathLaw (gibbsLaw hπ) M z₀) {ζ | a + u ≤ |pathAvg (fun z => m z - μ) ζ|} ≤
+      2 * (√p₀)⁻¹ * Real.exp (-(M * u ^ 2) / (32 * A)) := by
+  refine (prob_gibbs_path_le hπ hπ1 hA hg M z₀ hu).trans
+    (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left ?_ zero_le_two) (Real.exp_pos _).le)
+  exact inv_anti₀ (Real.sqrt_pos.mpr h0) (Real.sqrt_le_sqrt hp₀)
+
 /-- **Theorem 1 from the two propositions**, for the chain `P_cl` on the labels. The hypothesis `hg` is the
-conclusion (18) of Lemma 1 for `g = m - μ`. The other hypotheses are Proposition 2 at the level of laws. -/
+conclusion (18) of Lemma 1 for `g = m - μ`. The number `p₀` is a lower bound for the weight of the first
+label. The other hypotheses are Proposition 2 at the level of laws. -/
 theorem estimate_gibbs_prob_ge [Nonempty I] (hπ : ∀ z, 0 < π z) (hπ1 : ∑ z, π z = 1) (hε : 0 < ε) (hA : 0 < A)
     (ha : a ≤ 5 * ε / 32) (hg : ∀ f, (mean π fun z => f z ^ 2) = 1 →
       |mean π fun z => f z ^ 2 * (m z - μ)| ≤ a + √(32 * A * dirichlet π f))
-    (hM : 10000 * (A * (1 + Real.log (1 / π z₀)) + B ^ 2) / ε ^ 2 ≤ M)
+    (h0 : 0 < p₀) (hp₀ : p₀ ≤ π z₀)
+    (hM : 10000 * (A * (1 + Real.log (1 / p₀)) + B ^ 2) / ε ^ 2 ≤ M)
     {K : (I → 𝒜) → PMF (I → 𝒜)} {q : (I → 𝒜) → PMF ℝ} (hK : ∀ z, tv (K z) (gibbsLaw hπ z) ≤ 1 / (64 * M))
     (hq : ∀ z, ∀ x ∈ (q z).support, |x| ≤ B) (hm : ∀ z, |expect (q z) (fun x => x) - m z| ≤ ε / 8) :
     59 / 64 ≤ prob (estimate K q M z₀) {x | |x - μ| ≤ ε} :=
-  estimate_prob_ge hε hA (hπ z₀) (weight_le_one hπ hπ1 z₀) ha hM
-    (fun _ hu => prob_gibbs_path_le hπ hπ1 hA hg M z₀ hu) hK hq hm
+  estimate_prob_ge hε hA h0 (hp₀.trans (weight_le_one hπ hπ1 z₀)) ha hM
+    (path_tail_le hπ hπ1 hA hg h0 hp₀) hK hq hm
 
 /-- **Theorem 1 from the two propositions**, for a process with states whose labels follow the chain `P_cl`.
 -/
@@ -431,7 +445,8 @@ theorem process_gibbs_prob_ge [Nonempty I] (hπ : ∀ z, 0 < π z) (hπ1 : ∑ z
     (ha : a ≤ 5 * ε / 32) (hg : ∀ f, (mean π fun z => f z ^ 2) = 1 →
       |mean π fun z => f z ^ 2 * (m z - μ)| ≤ a + √(32 * A * dirichlet π f))
     {lab : σ → I → 𝒜} {acc : σ → ℝ} {G : ℕ → σ → Prop} {K : ℕ → σ → PMF σ} {s₀ : σ}
-    (hM : 10000 * (A * (1 + Real.log (1 / π (lab s₀))) + B ^ 2) / ε ^ 2 ≤ M)
+    (h0 : 0 < p₀) (hp₀ : p₀ ≤ π (lab s₀))
+    (hM : 10000 * (A * (1 + Real.log (1 / p₀)) + B ^ 2) / ε ^ 2 ≤ M)
     (hG : ∀ j ≤ M, ∀ s, G j s → ∀ s' ∈ (K j s).support,
       G (j + 1) s' ∧ |acc s' - acc s| ≤ timeWeight M j * B)
     (hlab : ∀ j < M, ∀ s, G j s → tv ((K j s).map lab) (gibbsLaw hπ (lab s)) ≤ 1 / (64 * M))
@@ -439,8 +454,8 @@ theorem process_gibbs_prob_ge [Nonempty I] (hπ : ∀ z, 0 < π z) (hπ1 : ∑ z
       |expect (K j s) (fun s' => acc s' - acc s) - timeWeight M j * m (lab s)| ≤ timeWeight M j * (ε / 8))
     (hs : G 0 s₀) (hacc : acc s₀ = 0) :
     59 / 64 ≤ prob (processLaw (M + 1) K s₀) {s | |acc s - μ| ≤ ε} :=
-  process_prob_ge hε hA (hπ _) (weight_le_one hπ hπ1 _) ha hM
-    (fun _ hu => prob_gibbs_path_le hπ hπ1 hA hg M _ hu) hG hlab hm hs hacc
+  process_prob_ge hε hA h0 (hp₀.trans (weight_le_one hπ hπ1 _)) ha hM (path_tail_le hπ hπ1 hA hg h0 hp₀) hG
+    hlab hm hs hacc
 
 /-- **Theorem 1 from the two propositions**, for a process whose steps have two parts. In the step `j ≤ M`
 the part `Q j` adds a draw to the partial sum `acc` and keeps the label. Then the part `S j` changes the
@@ -449,7 +464,8 @@ theorem process_parts_prob_ge [Nonempty I] (hπ : ∀ z, 0 < π z) (hπ1 : ∑ z
     (ha : a ≤ 5 * ε / 32) (hg : ∀ f, (mean π fun z => f z ^ 2) = 1 →
       |mean π fun z => f z ^ 2 * (m z - μ)| ≤ a + √(32 * A * dirichlet π f))
     {lab : σ → I → 𝒜} {acc : σ → ℝ} {G H : ℕ → σ → Prop} {Q S : ℕ → σ → PMF σ} {s₀ : σ}
-    (hM : 10000 * (A * (1 + Real.log (1 / π (lab s₀))) + B ^ 2) / ε ^ 2 ≤ M)
+    (h0 : 0 < p₀) (hp₀ : p₀ ≤ π (lab s₀))
+    (hM : 10000 * (A * (1 + Real.log (1 / p₀)) + B ^ 2) / ε ^ 2 ≤ M)
     (hQ : ∀ j ≤ M, ∀ s, G j s → ∀ s' ∈ (Q j s).support,
       H j s' ∧ lab s' = lab s ∧ |acc s' - acc s| ≤ timeWeight M j * B)
     (hm : ∀ j ≤ M, ∀ s, G j s →
@@ -458,8 +474,8 @@ theorem process_parts_prob_ge [Nonempty I] (hπ : ∀ z, 0 < π z) (hπ1 : ∑ z
     (hlab : ∀ j < M, ∀ s, H j s → tv ((S j s).map lab) (gibbsLaw hπ (lab s)) ≤ 1 / (64 * M))
     (hs : G 0 s₀) (hacc : acc s₀ = 0) :
     59 / 64 ≤ prob (processLaw (M + 1) (fun j s => (Q j s).bind (S j)) s₀) {s | |acc s - μ| ≤ ε} := by
-  refine process_gibbs_prob_ge hπ hπ1 hε hA ha hg hM (G := G) (fun j hj s hs s' hs' => ?_) (fun j hj s hs => ?_)
-    (fun j hj s hs => ?_) hs hacc
+  refine process_gibbs_prob_ge hπ hπ1 hε hA ha hg h0 hp₀ hM (G := G) (fun j hj s hs s' hs' => ?_)
+    (fun j hj s hs => ?_) (fun j hj s hs => ?_) hs hacc
   · obtain ⟨t, ht, hs'⟩ := (PMF.mem_support_bind_iff _ _ _).mp hs'
     obtain ⟨h1, -, h2⟩ := hQ j hj s hs t ht
     obtain ⟨h3, h4⟩ := hS j hj t h1 s' hs'
@@ -469,7 +485,8 @@ theorem process_parts_prob_ge [Nonempty I] (hπ : ∀ z, 0 < π z) (hπ1 : ∑ z
     obtain ⟨h1, h2, -⟩ := hQ j hj.le s hs t ht
     rw [← h2]
     exact hlab j hj t h1
-  · have h1 : expect ((Q j s).bind (S j)) (fun s' => acc s' - acc s) = expect (Q j s) fun s' => acc s' - acc s := by
+  · have h1 : expect ((Q j s).bind (S j)) (fun s' => acc s' - acc s) =
+        expect (Q j s) fun s' => acc s' - acc s := by
       rw [expect_bind (B := timeWeight M j * B) fun t ht s' hs' => by
         obtain ⟨h1, -, h2⟩ := hQ j hj s hs t ht
         rw [(hS j hj t h1 s' hs').2]

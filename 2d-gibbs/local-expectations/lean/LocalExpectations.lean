@@ -12,3 +12,11 @@ import LocalExpectations.BoundaryCost
 import LocalExpectations.Passes
 import LocalExpectations.Instrument
 import LocalExpectations.Statement
+import LocalExpectations.LabelLaw
+import LocalExpectations.LabelInfluence
+import LocalExpectations.BranchDecay
+import LocalExpectations.TotalVariation
+import LocalExpectations.Processes
+import LocalExpectations.Acceptance
+import LocalExpectations.Estimator
+import LocalExpectations.ThermalEstimate
