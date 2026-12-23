@@ -2,3 +2,5 @@ import LocalExpectations.Model
 import LocalExpectations.Labels
 import LocalExpectations.Measurement
 import LocalExpectations.Machine
+import LocalExpectations.Chain
+import LocalExpectations.Dilation
