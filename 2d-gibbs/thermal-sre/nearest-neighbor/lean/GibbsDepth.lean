@@ -181,3 +181,4 @@ import GibbsDepth.PolylogDepth
 import GibbsDepth.PolylogTheorem
 import GibbsDepth.MeshLocalityAux
 import GibbsDepth.MeshLocality
+import GibbsDepth.KernelMoments
