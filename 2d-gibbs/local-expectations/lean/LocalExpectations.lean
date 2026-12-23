@@ -4,3 +4,11 @@ import LocalExpectations.Measurement
 import LocalExpectations.Machine
 import LocalExpectations.Chain
 import LocalExpectations.Dilation
+import LocalExpectations.BiasBound
+import LocalExpectations.ThermalForms
+import LocalExpectations.Rounding
+import LocalExpectations.RandomChoices
+import LocalExpectations.BoundaryCost
+import LocalExpectations.Passes
+import LocalExpectations.Instrument
+import LocalExpectations.Statement
