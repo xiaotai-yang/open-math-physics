@@ -112,3 +112,4 @@ import LocalExpectations.StepWords
 import LocalExpectations.CorrectionWords
 import LocalExpectations.StepNumbers
 import LocalExpectations.LongGates
+import LocalExpectations.BranchLocalMeans
