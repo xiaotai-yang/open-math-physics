@@ -123,3 +123,26 @@ This covers the kernel moments M(σ, k, N), 1/x, 1/m!, and all factors of κ(m).
     `hh.glOp_congr_inl hh' hPZ c H hp HB` (leg bound some B, h = h' inside B), `hh.glOp_inl_eq_zero hPZ c hp` (bound none),
     `hh.glOp_inr_congr hh' hPZ c H x`.
 26. R1 (LEG: stepLeg skew-adjoint) is FALSE for ν = nuF (complex kernel; K = 0 gives flowGen nuF 0 P = -P/2, Hermitian). Holds for real ν only.
+
+## STATE AT THE PAUSE (13:45)
+PROVED and building (chk.sh OK, 0 sorry, only the three standard axioms):
+* StepWords.lean, DysonRadius.lean: items 20-26 above.
+* LegPieces.lean (LEG's layer 2a): LEG's definitions unchanged (Leg.GPiece, legEvents, glEvents, sidedEvents, glPieces; TermLabels.pieceOp,
+  glCoefS) plus `Terms.glOp_eq_sum_sides (hh : G.Terms h b) kS Z P ν a c x` (a letter = sum over the sides of its events of products of
+  local pieces), `Terms.stepLeg_eq_sum_sides`, `Terms.legOp_eq_nestedComm`, `Terms.fconj_mul`, `Terms.fconj_nestedComm`, `fconj_sub`,
+  `nestedComm_map_eq_sum_sides`. The statement in GateWords.lean without `hh` is FALSE (fconj is multiplicative only for a unitary frame).
+  GateWords.lean still has its own copy of these definitions: LEG imports LegPieces and deletes the copy (names clash otherwise).
+OPEN: FarLetters.lean. It compiles, but it holds STATEMENTS ONLY (11 sorry): DO NOT integrate it yet.
+* Statements: norm_list_prod_le_exp, norm_truncProp_le_exp, norm_truncInv_mul_tsum_le_exp (norms of U(τ), U(τ)⁻¹ from ‖genSum‖ ≤ m);
+  NearFar.near_weight_le, far_weight_le (words, dressing exp(Λ rad) per far letter), nearSum_mul_nearInvSum, norm_nearSum_le;
+  events_of_far; TermLabels.Terms.norm_genSum_Dmain_le, stepLeg_weight_long_le, far_legs_le. Brute force found no counterexample to
+  events_of_far (532316 cases) and far_weight_le (200 random alphabets, worst ratio 0.989); the others are checked on paper only.
+* CHANGE against my message to LEG (LEG does not know it yet): the Hermitian-part Grönwall is not needed. norm_flowGen_le_const already
+  gives ‖stepGen ν K P w‖ ≤ flowConst ‖P‖ for every Hermitian K, so norm_prop_le / norm_propInv_le bound every step.
+* The header of the file also names far_letters_le, norm_nearSum_mul_truncProp_le, norm_truncInv_mul_nearInvSum_le: NOT stated yet.
+* NEXT STEP: sharp/suz/trunc_proofs_draft.lean has proofs of the first three statements (by variation of constants). One try did not
+  compile: ContinuousSMul / NormSMulClass ℝ (Matrix n n ℂ) are not found for the generic genSum, remSum, and one linarith fails (I only
+  saw the first 40 lines of the output). Prove continuous_genSum, continuous_remSum, norm_remSum_le for an abstract normed algebra and
+  specialize. Then: near words (prop of the clamped generator + hasSum_mul_right_le / hasSum_neg_mul_left_le), far words (length by
+  length, S^k - S_near^k), events_of_far (omega), the long legs (flowWeight_le with mul_le_add_exp for 2β), far_legs_le, the letters.
+FILES: all other files of mine have 0 sorry. MainPropagator.lean changed at 13:40 (CHN), after my last chk.sh of StepWords and LegPieces.

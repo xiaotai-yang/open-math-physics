@@ -61,3 +61,47 @@ With l' = the list (conjugated by the frame), F = gprod l', P = letterProj J w, 
 and with an approximation F' of F and the truncation at n terms, the error is ≤ 20 δ + 4 (1/2)^n (`norm_rowProj_sub_le`).
 Three runs of EXEC: F' (no epochs), G = ∑_{j ≤ J} (-P h')^j P (epochs, `alt_total`), F'† (`adj_total`); GEO's `mul`, `affine`,
 `phaseCircuits_of_programs` give PhaseCircuits.
+
+## STATE AT THE PAUSE (FMT)
+
+All nine of my files compile, with 0 sorry (`lake build GibbsDepth.PhaseSeries GibbsDepth.ExecStatement
+GibbsDepth.SparseInputs` succeeds; the last check came after TOP's change of FastInputs). Two of them, ExecStatement and
+SparseInputs, have interface changes that are not integrated yet.
+
+| file | lines | state |
+|---|---|---|
+| GibbsDepth/SparseExpansion.lean | 155 | compiles, 0 sorry: `PathSum`, `Small`, `Expansion`, `digitBox`, `readSite`, `run` |
+| GibbsDepth/SparseCalculus.lean | 1146 | compiles, 0 sorry: `chain_total`, `alt_total`, `conj_total`, `adj_total`, `glue_only_total`, `append_total`, `total_encode`, `total_scale`, `Bounded.norm_tsum_sub_le` |
+| GibbsDepth/SparseInputs.lean | 103 | compiles, 0 sorry: `SeriesBlock`, `sparseWeak`, `ThermalExpansions` (CHANGED: new hypothesis `(G.s : ℝ) ≤ E ^ (κ / 8)`, LEG and TOP agree; integrate together with TOP's FastInputs/SmallInputs) |
+| GibbsDepth/SparseCircuits.lean | 853 | compiles, 0 sorry: `PowBlock`, `Coefs`, `Proc`, `IsBox` with `relocate`, `glue`, `glue_const`, `chain`, `alt`, `adj`, `conj`, `scale`, `small` |
+| GibbsDepth/ProjectionExpansion.lean | 297 | compiles, 0 sorry: `rowProj_eq_neumann`, `norm_rowProj_sub_le` |
+| GibbsDepth/ExecStatement.lean | 60 | compiles, 0 sorry: `ExecTheorem` = TOP's slack form (κ₁, `P.Sparse ...` when J = ∅); CHANGED, now imports GibbsDepth.SparsePrograms (PAR's), not ParallelUpdate |
+| GibbsDepth/PhasePrograms.lean | 566 | NEW, compiles, 0 sorry: lemma B `exists_phase_program` (ExecTheorem + IsBox path sum for F, with ‖F - gprod l‖ ≤ δ ⇒ RegionProgram P with ‖4 P.op - phase (rowProj (gateRow l w) J) z‖ ≤ 40 δ + 200 e^{-a₁E} + 8 (1/2)^{q^e}); also `IsBox.isBox_epochs`, `IsBox.tsum_epochs`, `IsBox.norm_run_epochs_sub_le`, `PathSum.total_two_chain`, `sum_only_epoch`, `letterProj_empty` |
+| GibbsDepth/PhaseTools.lean | 353 | NEW, compiles, 0 sorry: `PathSum.padTo` + `total_padTo` + `IsBox.padTo` (zero digits in front), `norm_list_prod_sub_le`, `PathSum.chain_total_lab`, `PathSum.norm_chain_total_sub_le` (products over labels `lab : Fin n → Rec g q` approximate `∏ G k`), `Bounded.norm_total_le` |
+| GibbsDepth/PhaseSeries.lean | 747 | NEW, compiles, 0 sorry: path sums for the weak gates (series y rⁿ). `Series.isBox_paths` (circuit format via cascades of cases, `PowBlock.cascade`), `Series.norm_chain_weakPaths_sub_le` (ordered product over the labels ≈ `gprod Bl`, error ≤ M^n · n (δ' + 2 ζ^(q^c+1))) |
+
+None of the new files (PhasePrograms, PhaseTools, PhaseSeries) is imported by GibbsDepth.lean yet. They import, in this
+order: PhasePrograms → ProjectionExpansion, ExecStatement; PhaseTools → PhasePrograms; PhaseSeries → PhaseTools.
+
+### Open: `fastPhases_of : ExecTheorem q → ThermalExpansions q r₀ → FastPhases q r₀ (sparseWeak p c)`
+
+Plan, unchanged. Lemma B is done, and the weak half of step 3 is done.
+1. Cone restriction (next file, `PhaseProof.lean`). With U = gprod us.flatten, Z = nbhd J (kX), Z' = nbhd Z R
+   (R from `totalDiamLE_of_preparationList` + `hbr.weak.totalDiamLE`, as in FastUpdates.exists_branchLayers), show
+   `rowProj (gateRow (m.map conj) w) J = rowProj (gateRow ((m.filter (supp ⊆ Z')).map conj) w) J`. Write the rows as
+   `ginv us * (gprod m * A_i * ginv m) * gprod us` (as in FastLocality.supportedOn_rowProj_conj), then apply
+   `conj_eq_hit_reverse` and a new lemma `hit (l.filter (supp ⊆ Z')) Y = hit l Y` when `cone l Y ⊆ Z'` (induction on l).
+2. Thermal part (`PhaseThermal.lean`). The thermal gates of m_f are `adj (blockGate ...)` (correctionList = stageList of
+   `adjLayers (corrLayers j)`). Write them as `TL.map φ` with TL the list of (j, block), take the sublist TL₁ and
+   L_corr = TL₁.reverse.flatMap (corrections of the block), so that gprod = (gprod (corrGates L_corr))ᴴ. Check the
+   hypotheses of ThermalExpansions (nodup, late, lengths in [E^γ, E], supports in the inner box, the new G.s bound from
+   FastPhases' `G.s ≤ E^(γ/16)` with γ₀ ≤ κ). Turn the Expansion into an IsBox in the outer box (digits [0,1] ++ inner
+   digits, a = a' + 2): `IsBox.relocate` with a Fast.digitwise map. Then `IsBox.chain` +
+   `PathSum.norm_chain_total_sub_le` (lab = Expansion.lab, value, rest; the DecidableEq instances may need `convert`),
+   then `IsBox.adj` + `adj_total`.
+3. Combine thermal (adj) and weak (`Series.weakPaths`, `isBox_paths` with y' = unit ζ y via `HasBlock.to_unit`) with
+   `padTo` to a common length. Then `glue (two ·)` + `chain fst` (`total_two_chain`), `scale` to a common ζ, and
+   `IsBox.conj` by U (HasDepth ℓ^p). Then `exists_phase_program` (κ₁ = 1/4), GEO's `phaseCircuits_of_programs`, and
+   `PhaseCircuits.mono`.
+4. Constants: Lx = ⌈E^ε⌉ with ε = κ₀ / (epochExp K_fin + 1), κ (ThermalExpansions) = ε, γ₀ ≤ ε / (2 max(p, p₀, 1)),
+   the outer box side q^a ≤ L (choose C large; this makes siteOf injective), C N ≥ q^a, D from GEO's constant.

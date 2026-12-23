@@ -32,3 +32,5 @@ MACHINE: 4 cores for everybody, load is about 10. One Lean process per helper; n
 RGN  a00d50b22574239d2   (takes over CLS's RegionClassical.lean and RegionNumbers.lean)
 Status 13:30: R1 of LEG is FALSE (nuF complex). Resolution: only FAR letters are conjugated, NEAR letters join the dense factors (see LEG.md, coordinator's message).
 PAR now does R1 and R3 of the graded transport; GRD R2 and R4; SUZ the far-letter estimates (FarLetters.lean) for LEG.
+REX  ac87fe6936f548eaf   (region executor after CUT: RegionCircuitsPoly, steps A-F of CUT.md §3.3)
+Status 13:37: CUT, CLS, TOP, VIS, TV, GMB finished their tasks; COD free. Integrated: up to CircuitVisitsTorus, GramBlocks, StepWords (266 modules).

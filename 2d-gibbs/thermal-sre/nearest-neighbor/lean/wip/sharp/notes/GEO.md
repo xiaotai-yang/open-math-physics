@@ -123,3 +123,42 @@ Main proved statements (0 sorry):
     (θ ^ n * q ^ (2 winCard S n - 2 n)) • (X.coef (records) • X.sepWord ep (q ^ e) (letterProj J w) (records))`.
 - `Setup.covers_rounds`, `Setup.pairwise_round`, `Setup.card_base_le : #(base h ρ) ≤ ((h + 2) D) ^ 2`,
   `Setup.diam_base_le : DiamLE (base h ρ) (2 (h + 2) D)` (ExecRegions).
+
+## STATE AT THE PAUSE (GEO, EXEC assembly)
+
+All my files compile, 0 sorry each (checked with chk.sh at the pause); none is imported by GibbsDepth.lean yet:
+ExecCells.lean 279 lines (shared definitions + interface `Exec.RegionCircuitsPoly q`, agreed with CUT/CLS),
+ExecMesh.lean 191, ExecSupport.lean 443, ExecCount.lean 183, ExecAlgebra.lean 451, ExecIdentity.lean 668,
+ExecRegions.lean 259, ExecProgram.lean 195. Import chain: ExecCells → ExecMesh(Mathlib only) → ExecSupport →
+ExecCount → ExecIdentity (+ ExecAlgebra, ClassicalDigits) → ExecRegions → ExecProgram.
+
+Proved (main names, namespace GibbsDepth.Exec, mostly Exec.Setup):
+- Mesh: `Mesh.walls_far` (two walls ≥ D apart), `Mesh.window`, `Mesh.near`, `Mesh.exists_wall`, `Mesh.wall_cases`.
+- Supports (for CUT): `Setup.supportedOn_regionOp`, `supportedOn_regionOp_cells`, `supportedOn_cellSeq`,
+  `supportedOn_itemOp`, `touched_of_not_crosses`, `nbhd_subset_cellSites`, `relCoord_lt`, `cellPos_injOn`,
+  `home_winSite_mem_touched`, `used_of_mem_touched`, `used_of_mem_cellSites`, `tr_lt`.
+- Counting: `card_crosses_le`, `sum_nCross_le`, `shifts_mul_nCross_tr_le`, `chunk_mul_nCutAll_le`, `padExp_add`
+  (padding exact: padExp + 2 winCard nCross + cutExp D nCutAll = 2 n).
+- Algebra: `rangeForm_eq_sepTail`, `rangeForm_parts`, `sepTail_ofFn`, `sum_ofFn_prod_perm` (multilinearity),
+  `extendOp_weylAll`, `labelCoeff_weylAll`, `labelCoeff_eq_zero`, `sum_labelCoeff_extend`, `labelCoeff_extend`.
+- Identity for one path: `Setup.sum_labels_prod_regionOp` (sum over the labels of ∏_ρ regionOp =
+  (θ^n q^(2 winCard n - 2n)) • (coef • sepWord)), via `sepWord_eq_rangeForm`, `prod_cellSeq`, `prod_regionOp`,
+  `sum_labels_of_crosses`, `sum_labels_of_not_crosses`.
+- Regions: `covers_rounds` (9 color rounds cover all used cells), `pairwise_round` (disjoint data in a round),
+  `card_base_le : #(base h ρ) ≤ ((h+2) D)^2`, `diam_base_le : DiamLE (base h ρ) (2 (h+2) D)`, `length_rounds`.
+- Program: `Setup.sum_key_prod` — for circuits G as in RegionCircuitsPoly, ∑_κ slotLaw(lam, uniform)(κ) •
+  ∏_{ρ ∈ rounds} embed (G ρ κ) = ((1+lam)^m)⁻¹ • X.run ep (q^e) (letterProj J w) (lam θ / q^(b+2)) m (exact).
+  Also `sum_slots`, `sum_slots_prod`, `usedList_eq`, `ofFn_usedSlots`, `nUsed_eq`.
+
+Open, next concrete steps:
+1. `Setup.exists_program` in ExecProgram.lean (draft text in scratchpad geo2/NEXT_exists_program.md and in the
+   transcript): build the RegionProgram (K = KeyDigits m b S, p = slotLaw lam uniform, Q = base h, rounds = 𝒟.rounds h,
+   law from keyLaw_slotLaw + KeyLaw.uniform), with P.op = ((1+lam)^m)⁻¹ • run and, for J = ∅,
+   P.Sparse (2 (h+2) D) (m (2S+1)^2) (A = windows of the used slots; commutation by disjoint regionSites).
+2. ExecAssembly.lean: `RegionCircuitsPoly q → ExecTheorem q`. Plan: q = 1 vacuous; κ₀ = κ₁/(40 (K+1)^2), n₀ = 2,
+   δ = κ₁/(8 (K+1)), D = ⌈E^δ⌉ (≥ shifts S · stride S for large E), h = s/(4D), s = ⌈E^(1/2+κ₁/2)⌉,
+   lam = ζ q^(b+2)/θ, α = (1+lam)^m ≤ exp(2 q^2 E^-3) ≤ 1 + 1/E, error 0, C ≥ 81. Checks: 2S+1 ≤ L, depth
+   C_c (D+Y)^K ≤ ⌈E^(κ₁/4)⌉, area ((h+2)D)^2 + m(1+b+2 winCard) + C_c(h^2+m+1)Y^K ≤ s^2, work ≤ ⌊κ N^2⌋ with
+   nRow ≤ 9 N/s, Sparse monotone in r and a (lemma still to write). Prove the asymptotics with `∀ᶠ E in atTop`.
+3. Cosmetic: some doc-comment lines in ExecCells/ExecMesh/ExecSupport heads exceed 110 characters; several
+   "unused section variable [NeZero q]" linter warnings (add `omit ... in`). `#print axioms` not yet run.

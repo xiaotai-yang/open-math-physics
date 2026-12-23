@@ -409,7 +409,285 @@ theorem all_range {w : Word (Site L) q} {δ : ℝ} (hδ : δ ≤ 1 / 2) {G Dm : 
       have hJ₁u : J₁ = univ := by rw [hJ₁, hfil, suppUnion_nil, cone_empty, sdiff_empty, hJ]
       rw [huniv hJ₁u, hu, hZ1', Matrix.mul_one, ginv_mul_gprod, one_mulVec]
 
+/-! ### The output lists -/
+
+theorem allOK_stepOK {V : Type*} [Fintype V] [DecidableEq V] {w : Word V q} {δ : ℝ} :
+    ∀ {pre : List (List (Blk V q))} {bs : List (Blk V q)}
+    {rest : List (List (Blk V q))}, AllOK w δ (pre ++ bs :: rest) → StepOK w δ (physList rest) bs
+  | [], _, _, h => h.1
+  | _ :: _, _, _, h => allOK_stepOK h.2
+
+theorem allOK_mem {V : Type*} [Fintype V] [DecidableEq V] {w : Word V q} {δ : ℝ}
+    {ss : List (List (Blk V q))} (h : AllOK w δ ss)
+    {bs : List (Blk V q)} (hbs : bs ∈ ss) : ∃ Φ, StepOK w δ Φ bs := by
+  obtain ⟨pre, rest, rfl⟩ := List.append_of_mem hbs
+  exact ⟨_, allOK_stepOK h⟩
+
+/-- **The physical layers** are layered. -/
+theorem layered_phys {w : Word (Site L) q} {δ : ℝ} {ss : List (List (Blk (Site L) q))} {δΛ : ℕ}
+    (h : AllOK w δ ss) (hΛ : ∀ bs ∈ ss, ∀ b ∈ bs, DiamLE b.Λ δΛ) :
+    Layered ss.length δΛ (ss.map (List.map Blk.U)) := by
+  refine ⟨by simp, fun l hl => ?_⟩
+  obtain ⟨bs, hbs, rfl⟩ := List.mem_map.mp hl
+  obtain ⟨Φ, hst⟩ := allOK_mem h hbs
+  refine ⟨List.pairwise_map.mpr (hst.disj.imp_of_mem fun hb hb' hd =>
+    disjoint_of_subset_left (hst.suppU _ hb) (disjoint_of_subset_right (hst.suppU _ hb') hd)), fun g hg => ?_⟩
+  obtain ⟨b, hb, rfl⟩ := List.mem_map.mp hg
+  exact (hΛ bs hbs b hb).subset (hst.suppU b hb)
+
+/-- **The layers of defects** are layered, and their gates are small. -/
+theorem layered_defects {w : Word (Site L) q} {δ : ℝ} (hδ : δ ≤ 1 / 2) {ss : List (List (Blk (Site L) q))}
+    {δΛ R : ℕ} (h : AllOK w δ ss) (hW : ∀ bs ∈ ss, LayerDiam Gate.supp (bs.flatMap Blk.W) R)
+    (hsep : ∀ bs ∈ ss, bs.Pairwise fun b b' => ∀ x ∈ b.Λ, ∀ y ∈ b'.Λ, 2 * (ss.length * R) < Site.dist y x)
+    (hΛ : ∀ bs ∈ ss, ∀ b ∈ bs, DiamLE b.Λ δΛ) :
+    Layered ss.length (δΛ + 2 * (ss.length * R)) (defLayers w ss) ∧
+      ∀ g ∈ (defLayers w ss).flatten, g.size ≤ 3 * δ := by
+  -- the form of one layer
+  have key : ∀ l ∈ defLayers w ss, DisjointLayer l ∧ (∀ g ∈ l, DiamLE g.supp (δΛ + 2 * (ss.length * R))) ∧
+      ∀ g ∈ l, g.size ≤ 3 * δ := by
+    intro l hl
+    obtain ⟨pre, bs, rest, hss, rfl⟩ := mem_defLayers w hl
+    have hbs : bs ∈ ss := by rw [hss]; simp
+    have hpre : ∀ bs' ∈ pre, bs' ∈ ss := fun bs' hbs' => by rw [hss]; simp [hbs']
+    have hst := allOK_stepOK (hss ▸ h)
+    have hlen : pre.length ≤ ss.length := by rw [hss, List.length_append]; omega
+    have htot : TotalDiamLE Gate.supp (pre.map fun bs' => bs'.flatMap Blk.W) (pre.length * R) :=
+      TotalDiamLE.of_le (by simp) fun l' hl' => by
+        obtain ⟨bs', hbs', rfl⟩ := List.mem_map.mp hl'
+        exact hW bs' (hpre bs' hbs')
+    have hcone : ∀ Z, cone (idealList pre).reverse Z ⊆ nbhd Z (ss.length * R) := fun Z =>
+      (htot.cone_reverse_subset Z).trans (nbhd_mono Subset.rfl (Nat.mul_le_mul_right R hlen))
+    have hunit : ∀ g ∈ idealList pre, g.IsUnitary := fun g hg => by
+      obtain ⟨l', hl', hgl⟩ := List.mem_flatten.mp hg
+      obtain ⟨bs', hbs', rfl⟩ := List.mem_map.mp hl'
+      obtain ⟨b, hb, hgb⟩ := List.mem_flatMap.mp hgl
+      obtain ⟨Φ', hst'⟩ := allOK_mem h (hpre bs' hbs')
+      exact hst'.ideal b hb g hgb
+    have hsupp : ∀ b ∈ bs, (Gate.push (idealList pre) (dGate w (physList rest) b)).supp ⊆
+        nbhd b.Λ (ss.length * R) := fun b _ => by
+      rw [Gate.push_supp, dGate, defGate_supp]; exact hcone _
+    refine ⟨?_, fun g hg => ?_, fun g hg => ?_⟩
+    · rw [DisjointLayer, List.map_map, List.pairwise_map]
+      refine (hsep bs hbs).imp_of_mem fun hb hb' hd => ?_
+      refine disjoint_of_subset_left (hsupp _ hb) (disjoint_of_subset_right (hsupp _ hb') ?_)
+      rw [disjoint_nbhd_nbhd, disjoint_nbhd_iff_dist, ← two_mul]
+      exact hd
+    · obtain ⟨b, hb, rfl⟩ := List.mem_map.mp (by rwa [List.map_map] at hg)
+      exact ((hΛ bs hbs b hb).nbhd _).subset (hsupp b hb)
+    · obtain ⟨b, hb, rfl⟩ := List.mem_map.mp (by rwa [List.map_map] at hg)
+      rw [Function.comp_apply, Gate.size_push_of_isUnitary hunit]
+      exact hst.dGate_size hδ hb
+  refine ⟨⟨by simp, fun l hl => ⟨(key l hl).1, (key l hl).2.1⟩⟩, fun g hg => ?_⟩
+  obtain ⟨l, hl, hgl⟩ := List.mem_flatten.mp hg
+  exact (key l hl).2.2 g hgl
+
 end Torus
+
+/-! ### One physical block -/
+
+section Swap
+variable {V : Type*} [Fintype V] [DecidableEq V] {q : ℕ} [NeZero q]
+
+/-- The permutation of the words that exchanges the letters `0` and `w y` at the sites `y` of `A`. -/
+def swapPerm (A : Finset V) (w : Word V q) : Equiv.Perm (Word V q) where
+  toFun u y := if y ∈ A then Equiv.swap 0 (w y) (u y) else u y
+  invFun u y := if y ∈ A then Equiv.swap 0 (w y) (u y) else u y
+  left_inv u := by funext y; by_cases hy : y ∈ A <;> simp [hy]
+  right_inv u := by funext y; by_cases hy : y ∈ A <;> simp [hy]
+
+theorem swapPerm_apply (A : Finset V) (w u : Word V q) (y : V) :
+    swapPerm A w u y = if y ∈ A then Equiv.swap 0 (w y) (u y) else u y := rfl
+
+theorem swapPerm_inv (A : Finset V) (w : Word V q) : (swapPerm A w)⁻¹ = swapPerm A w := rfl
+
+theorem swapPerm_empty (w : Word V q) : swapPerm (∅ : Finset V) w = 1 := by
+  ext u y; simp [swapPerm_apply]
+
+theorem swapPerm_insert {y : V} {A : Finset V} (hy : y ∉ A) (w : Word V q) :
+    swapPerm (insert y A) w = swapPerm {y} w * swapPerm A w := by
+  ext u x
+  rw [Equiv.Perm.mul_apply, swapPerm_apply, swapPerm_apply, swapPerm_apply]
+  by_cases hx : x = y
+  · subst hx; simp [hy]
+  · simp [hx]
+
+theorem supportedOn_swap (A : Finset V) (w : Word V q) : SupportedOn A (wordOp (swapPerm A w) : Op V q) :=
+  wordOp_supportedOn (fun u x hx => by rw [swapPerm_apply, if_neg hx])
+    fun u u' h x hx => by rw [swapPerm_apply, swapPerm_apply, if_pos hx, if_pos hx, h x hx]
+
+/-- The swap moves the test of the letter zero on `A` to the test of the letters of `w`. -/
+theorem swap_conj (A : Finset V) (w : Word V q) :
+    wordOp (swapPerm A w) * letterProj A 0 * (wordOp (swapPerm A w))ᴴ = letterProj A w := by
+  rw [letterProj, wordOp_conj_diagonal, letterProj, swapPerm_inv]
+  congr 1
+  funext i
+  refine if_congr ⟨fun h y hy => ?_, fun h y hy => ?_⟩ rfl rfl
+  · have := h y hy
+    rw [swapPerm_apply, if_pos hy, Pi.zero_apply, Equiv.swap_apply_eq_iff, Equiv.swap_apply_left] at this
+    exact this
+  · rw [swapPerm_apply, if_pos hy, Pi.zero_apply, Equiv.swap_apply_eq_iff, Equiv.swap_apply_left]
+    exact h y hy
+
+end Swap
+
+section Block
+variable {L q : ℕ} [NeZero L] [NeZero q]
+
+/-- The swap is a product of one-site gates. -/
+theorem depthOn_swap (A : Finset (Site L)) (w : Word (Site L) q) :
+    DepthOn A #A (wordOp (swapPerm A w) : Op (Site L) q) := by
+  induction A using Finset.induction_on with
+  | empty => rw [swapPerm_empty, wordOp_one]; exact DepthOn.one _ _
+  | insert y A hy ih =>
+    rw [swapPerm_insert hy, wordOp_mul, card_insert_of_notMem hy, add_comm]
+    exact (DepthOn.gate (Or.inl ⟨y, rfl⟩) (singleton_subset_iff.mpr (mem_insert_self y A))
+      (supportedOn_swap {y} w) (wordOp_unitary _)).mul (ih.mono_region (subset_insert y A))
+
+theorem norm_le_one_of_unitary {V : Type*} [Fintype V] [DecidableEq V] {U : Op V q}
+    (hU : U ∈ unitary (Op V q)) : ‖U‖ ≤ 1 :=
+  norm_isometry_le (by rw [← star_eq_conjTranspose]; exact Unitary.star_mul_self_of_mem hU)
+
+/-- The approximate free circuit of a block of gates. -/
+theorem approxOn_block {V : Type*} [Fintype V] [DecidableEq V] {Wl : List (Gate V q)} {P : Finset V}
+    {D S : ℕ} {ε : ℝ} (hWu : ∀ g ∈ Wl, g.IsUnitary) (hWa : ∀ g ∈ Wl, ApproxOn D S ε (restrict g.supp g.op))
+    (hWP : ∀ g ∈ Wl, g.supp ⊆ P) :
+    ApproxOn (Wl.length * D) S (Wl.length * ε) (restrict P (gprod Wl)) := by
+  have h1 : ∀ g ∈ Wl, ApproxOn D S ε (restrict P g.op) := fun g hg => by
+    rw [GateBlocks.restrict_of_subset (hWP g hg) g.supp_op]
+    exact (hWa g hg).extend _
+  have h2 : restrict P (gprod Wl) = (Wl.map fun g => restrict P g.op).prod := by
+    clear h1 hWa hWu
+    induction Wl with
+    | nil => simp
+    | cons g Wl ih =>
+      rw [gprod_cons, GateBlocks.restrict_mul_left (g.supp_op.mono (hWP g List.mem_cons_self)),
+        ih fun g' hg' => hWP g' (List.mem_cons_of_mem g hg'), List.map_cons, List.prod_cons]
+  have h3 := ApproxOn.list_prod (l := Wl) (U := fun g => restrict P g.op) (D := fun _ => D) (η := fun _ => ε)
+    h1 fun g hg => (norm_restrict_le P g.op).trans (norm_le_one_of_unitary (hWu g hg))
+  rw [h2]
+  simpa [List.map_const', List.sum_replicate] using h3
+
+theorem cancel_left {V : Type*} [Fintype V] [DecidableEq V] {A B : Op V q} (h : A * B = 1) (M : Op V q) :
+    A * (B * M) = M := by rw [← Matrix.mul_assoc, h, Matrix.one_mul]
+
+/-- The algebra of one block: undo `F`, swap with `X`, run `G`, redo. -/
+theorem block_algebra {V : Type*} [Fintype V] [DecidableEq V] {Fo X G W P0 Pw : Op V q}
+    (hFF : Foᴴ * Fo = 1) (hXX : Xᴴ * X = 1) (hWF : W * Fo = Fo * W) (hWX : W * X = X * W)
+    (hPw : Pw = X * (P0 * Xᴴ)) :
+    (Fo * X * G * Xᴴ * Foᴴ - W) * (Fo * Pw * Foᴴ) = Fo * X * ((G - W) * P0) * (Xᴴ * Foᴴ) := by
+  have k1 : Fo * X * G * Xᴴ * Foᴴ * (Fo * Pw * Foᴴ) = Fo * X * (G * P0) * (Xᴴ * Foᴴ) := by
+    simp only [Matrix.mul_assoc]
+    rw [cancel_left hFF, hPw]
+    simp only [Matrix.mul_assoc]
+    rw [cancel_left hXX]
+  have k2 : W * (Fo * Pw * Foᴴ) = Fo * X * (W * P0) * (Xᴴ * Foᴴ) := by
+    rw [← Matrix.mul_assoc, ← Matrix.mul_assoc, hWF, hPw]
+    simp only [Matrix.mul_assoc]
+    rw [← Matrix.mul_assoc W X, hWX]
+    simp only [Matrix.mul_assoc]
+  rw [Matrix.sub_mul, k1, k2, Matrix.sub_mul G, Matrix.mul_sub, Matrix.sub_mul]
+
+theorem norm_sandwich_le {V : Type*} [Fintype V] [DecidableEq V] {A M B : Op V q} (hA : ‖A‖ ≤ 1)
+    (hB : ‖B‖ ≤ 1) : ‖A * M * B‖ ≤ ‖M‖ :=
+  (norm_mul_le _ _).trans ((mul_le_of_le_one_right (norm_nonneg _) hB).trans
+    ((norm_mul_le _ _).trans (mul_le_of_le_one_left (norm_nonneg _) hA)))
+
+/-- The routed free circuit of a block, with the work on `A`. -/
+theorem exists_routed {Wl : List (Gate (Site L) q)} {P A : Finset (Site L)} {a b : ZMod L}
+    {n₁ n₂ S D : ℕ} {ε : ℝ} (hWu : ∀ g ∈ Wl, g.IsUnitary) (hWa : ∀ g ∈ Wl, ApproxOn D S ε (restrict g.supp g.op))
+    (hWP : ∀ g ∈ Wl, g.supp ⊆ P) (h₁ : n₁ ≤ L) (h₂ : n₂ ≤ L) (h₁' : 0 < n₁) (h₂' : 0 < n₂)
+    (hPB : P ⊆ box a b n₁ n₂) (hAB : A ⊆ box a b n₁ n₂) (hAS : #A = S) (hAP : Disjoint A P) :
+    ∃ G : Op (Site L) q, DepthOn (box a b n₁ n₂) (Wl.length * D * (4 * (n₁ + n₂) + 2)) G ∧
+      ‖(G - gprod Wl) * letterProj A 0‖ ≤ Wl.length * ε := by
+  have happ := approxOn_block hWu hWa hWP
+  let f : Fin S → Site L := fun k => (A.equivFin.symm (Fin.cast hAS.symm k)).1
+  have hfA : ∀ k, f k ∈ A := fun k => (A.equivFin.symm (Fin.cast hAS.symm k)).2
+  have hf : Function.Injective f := fun k k' hk =>
+    Fin.cast_injective _ (A.equivFin.symm.injective (Subtype.ext hk))
+  let e : {x // x ∈ P} ⊕ Fin S ↪ Site L := ⟨Sum.elim Subtype.val f,
+    Function.Injective.sumElim Subtype.val_injective hf fun y k h =>
+      Finset.disjoint_left.mp hAP (hfA k) (h ▸ y.2)⟩
+  have he : ∀ x, e x ∈ box a b n₁ n₂ := by
+    rintro (y | k)
+    · exact hPB y.2
+    · exact hAB (hfA k)
+  obtain ⟨G, hG, hGe⟩ := happ.on_box h₁ h₂ h₁' h₂' e he
+  have e1 : extendOp (Function.Embedding.inl.trans e) (restrict P (gprod Wl)) = gprod Wl := by
+    rw [show Function.Embedding.inl.trans e = Function.Embedding.subtype (· ∈ P) from rfl,
+      GateBlocks.extendOp_subtype, embed_restrict (supportedOn_gprod hWP)]
+  have e2 : univ.map (Function.Embedding.inr.trans e) = A := by
+    ext y
+    simp only [mem_map, mem_univ, true_and]
+    constructor
+    · rintro ⟨k, rfl⟩; exact hfA k
+    · intro hy
+      refine ⟨Fin.cast hAS (A.equivFin ⟨y, hy⟩), ?_⟩
+      change (A.equivFin.symm (Fin.cast hAS.symm (Fin.cast hAS (A.equivFin ⟨y, hy⟩)))).1 = y
+      simp
+  rw [e1, e2] at hGe
+  exact ⟨G, hG, by rw [Matrix.sub_mul]; exact hGe⟩
+
+/-- **One physical block.** The ideal gates `Wl` act on `P` and have approximate free circuits with `S` work spins.
+The work sites `A` lie in a box with `P`, outside of `P`, and the forward cone of `A` in the earlier physical
+circuit `Φ` misses `P`. Then the circuit that undoes this cone, swaps the letters of `w` on `A` to zero, runs
+the routed free circuit, and redoes everything, is a unitary on `Λ` that acts like the ideal gates on the range
+of the projection `Π = Φ P_w(A) Φ⁻¹`, up to `n ε` for `n` gates. -/
+theorem exists_blockGate {Φ Wl : List (Gate (Site L) q)} {P A Λ : Finset (Site L)} {a b : ZMod L}
+    {n₁ n₂ S D dΦ : ℕ} {ε : ℝ} (w : Word (Site L) q)
+    (hΦu : ∀ g ∈ Φ, g.IsUnitary) (hΦd : ∀ g ∈ Φ, DepthOn g.supp dΦ g.op)
+    (hWu : ∀ g ∈ Wl, g.IsUnitary) (hWa : ∀ g ∈ Wl, ApproxOn D S ε (restrict g.supp g.op))
+    (hWP : ∀ g ∈ Wl, g.supp ⊆ P) (h₁ : n₁ ≤ L) (h₂ : n₂ ≤ L) (h₁' : 0 < n₁) (h₂' : 0 < n₂)
+    (hPB : P ⊆ box a b n₁ n₂) (hAB : A ⊆ box a b n₁ n₂) (hAS : #A = S) (hAP : Disjoint A P)
+    (hBΛ : box a b n₁ n₂ ⊆ Λ) (hconeΛ : cone Φ.reverse A ⊆ Λ) (hconeP : Disjoint (cone Φ.reverse A) P) :
+    ∃ U : Gate (Site L) q, U.supp = Λ ∧ U.IsUnitary ∧
+      DepthOn Λ (2 * ((hit Φ.reverse A).length * dΦ) + 2 * S + Wl.length * D * (4 * (n₁ + n₂) + 2)) U.op ∧
+      ‖(U.op - gprod Wl) * proj w Φ A‖ ≤ Wl.length * ε := by
+  obtain ⟨G, hG, hGe⟩ := exists_routed hWu hWa hWP h₁ h₂ h₁' h₂' hPB hAB hAS hAP
+  -- the swap
+  have hXu : (wordOp (swapPerm A w) : Op (Site L) q) ∈ unitary (Op (Site L) q) := wordOp_unitary _
+  have hXd : DepthOn Λ S (wordOp (swapPerm A w) : Op (Site L) q) :=
+    (depthOn_swap A w).mono (hAB.trans hBΛ) (le_of_eq hAS)
+  have hXX : (wordOp (swapPerm A w) : Op (Site L) q)ᴴ * wordOp (swapPerm A w) = 1 := by
+    rw [← star_eq_conjTranspose]; exact Unitary.star_mul_self_of_mem hXu
+  have hPw : letterProj A w = wordOp (swapPerm A w) * (letterProj A 0 * (wordOp (swapPerm A w))ᴴ) := by
+    rw [← Matrix.mul_assoc]; exact (swap_conj A w).symm
+  have hWX : gprod Wl * wordOp (swapPerm A w) = wordOp (swapPerm A w) * gprod Wl :=
+    (supportedOn_gprod hWP).mul_comm (supportedOn_swap A w) hAP.symm
+  generalize (wordOp (swapPerm A w) : Op (Site L) q) = X at hXu hXd hXX hPw hWX
+  -- the forward cone of `A`
+  have hFlΦ : ∀ g ∈ (hit Φ.reverse A).reverse, g ∈ Φ := fun g hg =>
+    List.mem_reverse.mp (mem_of_mem_hit (List.mem_reverse.mp hg))
+  have hFlc : ∀ g ∈ (hit Φ.reverse A).reverse, g.supp ⊆ cone Φ.reverse A := fun g hg =>
+    supp_subset_cone (List.mem_reverse.mp hg)
+  have hFu : ∀ g ∈ (hit Φ.reverse A).reverse, g.IsUnitary := fun g hg => hΦu g (hFlΦ g hg)
+  have hFd : DepthOn Λ ((hit Φ.reverse A).length * dΦ) (gprod (hit Φ.reverse A).reverse) := by
+    have := DepthOn.list_prod (Λ := Λ) (d := dΦ) (l := (hit Φ.reverse A).reverse.map Gate.op) fun U hU => by
+      obtain ⟨g, hg, rfl⟩ := List.mem_map.mp hU
+      exact (hΦd g (hFlΦ g hg)).mono_region ((hFlc g hg).trans hconeΛ)
+    rwa [List.length_map, List.length_reverse] at this
+  have hFF : (gprod (hit Φ.reverse A).reverse)ᴴ * gprod (hit Φ.reverse A).reverse = 1 := by
+    rw [← ginv_eq_conjTranspose hFu, ginv_mul_gprod]
+  have hFn : ‖gprod (hit Φ.reverse A).reverse‖ ≤ 1 := norm_le_one_of_unitary (gprod_mem_unitary hFu)
+  have hproj : proj w Φ A = gprod (hit Φ.reverse A).reverse * letterProj A w *
+      (gprod (hit Φ.reverse A).reverse)ᴴ := by
+    rw [proj, conj_eq_hit_reverse Φ (supportedOn_letterProj A w), ginv_eq_conjTranspose hFu]
+  have hWF : gprod Wl * gprod (hit Φ.reverse A).reverse = gprod (hit Φ.reverse A).reverse * gprod Wl :=
+    (commute_gprod_of_disjoint (supportedOn_gprod hWP) fun g hg =>
+      disjoint_of_subset_left (hFlc g hg) hconeP).eq
+  generalize gprod (hit Φ.reverse A).reverse = Fo at hFd hFF hFn hproj hWF
+  -- the physical operator
+  have hUd : DepthOn Λ (2 * ((hit Φ.reverse A).length * dΦ) + 2 * S + Wl.length * D * (4 * (n₁ + n₂) + 2))
+      (Fo * X * G * Xᴴ * Foᴴ) :=
+    ((((hFd.mul hXd).mul (hG.mono_region hBΛ)).mul hXd.conjTranspose).mul hFd.conjTranspose).mono_depth
+      (le_of_eq (by ring))
+  refine ⟨Gate.ofUnitary Λ _ hUd.supportedOn hUd.unitary, rfl, Gate.isUnitary_ofUnitary _ _ _ _, hUd, ?_⟩
+  rw [Gate.ofUnitary_op, hproj, block_algebra hFF hXX hWF hWX hPw]
+  have hn1 : ‖Fo * X‖ ≤ 1 := (norm_mul_le _ _).trans (by
+    nlinarith [norm_nonneg Fo, norm_nonneg X, norm_le_one_of_unitary hXu])
+  have hn2 : ‖Xᴴ * Foᴴ‖ ≤ 1 := by rw [← conjTranspose_mul, Matrix.l2_opNorm_conjTranspose]; exact hn1
+  exact (norm_sandwich_le hn1 hn2).trans hGe
+
+end Block
 
 end PhysicalFrames
 end GibbsDepth

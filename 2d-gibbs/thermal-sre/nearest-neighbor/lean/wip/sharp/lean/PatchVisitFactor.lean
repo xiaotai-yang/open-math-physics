@@ -6,12 +6,13 @@ import GibbsDepth.PatchVisitBlocksAux
 
 Lemma 23 and Lemma 33 with blocks (`GramBlocksStatement`) for the graded operators `L` and `M` of a visit.
 
-* `exists_fac_exponent`: one exponent for the costs of the factors, with a depth that is linear in `F` and a work
-  that grows like the logarithm of the accuracy.
+* `exists_fac_exponent`: one exponent for the costs of the factors, with a depth that is linear in `F` and a
+  work that grows like the logarithm of the accuracy.
 * `exists_fac_numbers`, `delta_scale_le`, `acc_le_scale`, `acc_mul_le`: the scale of the Gram difference is
   `e^{-c X log X}`, and the accuracy of the pieces is chosen below it.
-* `exists_visit_factor`: **the factors of a visit.** `M 1 = B W L 1` with a unitary `W` and an operator `B` close
-  to one, both on the patch, with a block of `B - 1` at the small scale and circuits for `W` for every accuracy.
+* `exists_visit_factor`: **the factors of a visit.** `M 1 = B W L 1` with a unitary `W` and an operator `B`
+  close to one, both on the patch, with a block of `B - 1` at the small scale and circuits for `W` for every
+  accuracy.
 -/
 
 set_option linter.unusedSectionVars false
@@ -38,7 +39,7 @@ def preDepth (q Q K₀ s X N F : ℕ) : ℕ :=
 
 def preWork (Q K₀ X N : ℕ) : ℕ := deltaWork (accN K₀ X N) (visitWork Q X (accN K₀ X N))
 
-/-- The depth of the blocks and circuits of the factors, for a register of `r` spins and a patch of `v` spins. -/
+/-- The depth of the blocks and circuits of the factors, for a register of `r` spins and a patch of `v`. -/
 def facDepth (CG q Q K₀ r v X N F : ℕ) : ℕ :=
   CG * (preWork Q K₀ X N + accN K₀ X N + (r + v) + 1) ^ CG * (preDepth q Q K₀ (r + v) X N F + 1) + 1
 
@@ -54,8 +55,8 @@ theorem exists_of_size (C K A B : ℕ) : ∃ P : ℕ, ∀ s y : ℕ, s + 1 ≤ A
     _ = C * A ^ K * (y + 1) ^ (B * K) := by rw [mul_pow, ← pow_mul]; ring
     _ ≤ _ := Nat.mul_le_mul (by omega) (Nat.pow_le_pow_right (by omega) (by omega))
 
-/-- **One exponent for the costs of the factors.** The depth is linear in `F` and polynomial in `X` and `N`, the
-work is polynomial in `X` and grows like the logarithm of `N`. -/
+/-- **One exponent for the costs of the factors.** The depth is linear in `F` and polynomial in `X` and `N`,
+the work is polynomial in `X` and grows like the logarithm of `N`. -/
 theorem exists_fac_exponent (CG q Q K₀ A B : ℕ) : ∃ P' : ℕ, ∀ r v X N F : ℕ, 1 ≤ F → r + v ≤ A * (X + 1) ^ B →
     facDepth CG q Q K₀ r v X N F ≤ F * (P' * (X + N + 1) ^ P') ∧
       facWork CG Q K₀ r X N ≤ P' * (X + 1) ^ P' * (Nat.log 2 (N + 2) + 1) := by
@@ -90,8 +91,10 @@ theorem exists_fac_exponent (CG q Q K₀ A B : ℕ) : ∃ P' : ℕ, ∀ r v X N 
   have hX' : PolyBound s' fun p => p.2 := .of_le fun p => by simp only [s']; omega
   let c : ℕ × ℕ → ℕ := fun p => p.2 ^ 2 + K₀
   have hcc : PolyBound s' c := (hX'.pow 2).add (hc' K₀)
-  let g : ℕ × ℕ → ℕ := fun p => p.1 + CG * (2 * (Q * (p.2 + 1) ^ Q * (c p + 2)) + 2 + (c p + 1) + p.1 + (c p + 2)) + 1
-  have hg : PolyBound s' g := (hr'.add ((hc' CG).mul (((((((hc' 2).mul (((hc' Q).mul ((hX'.add (hc' 1)).pow Q)).mul
+  let g : ℕ × ℕ → ℕ := fun p => p.1 + CG * (2 * (Q * (p.2 + 1) ^ Q * (c p + 2)) + 2 + (c p + 1) + p.1 +
+    (c p + 2)) + 1
+  have hg : PolyBound s' g := (hr'.add ((hc' CG).mul
+    (((((((hc' 2).mul (((hc' Q).mul ((hX'.add (hc' 1)).pow Q)).mul
     (hcc.add (hc' 2)))).add (hc' 2)).add (hcc.add (hc' 1))).add hr').add (hcc.add (hc' 2)))))).add (hc' 1)
   obtain ⟨C₂, K₂, h2⟩ := hg
   obtain ⟨P₂, hP₂⟩ := exists_of_size C₂ K₂ (A + 1) (B + 1)
@@ -265,9 +268,9 @@ theorem visitWork_mono {Q X N N' : ℕ} (h : N ≤ N') : visitWork Q X N ≤ vis
   Nat.mul_le_mul_left _ (Nat.add_le_add_right (Nat.log_mono_right (by omega)) 1)
 
 /-- **The factors of a visit.** Let `L` and `M` be the graded operators of a visit on the register `R` and the
-patch `V`, with the properties of `ColumnBlocksStatement`, and let their Gram matrices agree up to the order `n₀
-≥ b X / 2`. Then `M 1 = B W L 1` with a unitary `W` and an operator `B` on the patch that is exponentially close
-to one. For every accuracy there are a block of `B - 1` at this small scale and a circuit for `W`. -/
+patch `V`, with the properties of `ColumnBlocksStatement`, and let their Gram matrices agree up to the order
+`n₀ ≥ b X / 2`. Then `M 1 = B W L 1` with a unitary `W` and an operator `B` on the patch that is exponentially
+close to one. For every accuracy there are a block of `B - 1` at this small scale and a circuit for `W`. -/
 theorem exists_visit_factor (hq : 2 ≤ q) (hG : GramBlocksStatement q) {C μ b : ℝ} (hC : 1 ≤ C) (hμ : 0 < μ)
     (hμ1 : μ ≤ 1) (hb : 0 < b) (Q : ℕ) : ∃ X₀ P' : ℕ, ∀ {V R : Type} [Fintype V] [DecidableEq V] [Fintype R]
       [DecidableEq R] {X F n₀ : ℕ} {I : Finset V} {L M : ℂ → Op (R ⊕ V) q}, X₀ ≤ X → 1 ≤ F →
@@ -285,13 +288,15 @@ theorem exists_visit_factor (hq : 2 ≤ q) (hG : GramBlocksStatement q) {C μ b 
       HasBlock (visitDepth Q X F 0) (visitWork Q X 0) 1 (L 0) →
       HasBlock (visitDepth Q X F 0) (visitWork Q X 0) 1 (M 0) →
       (∃ Cf : Op (R ⊕ V) q, HasBlock (visitDepth Q X F 0) (visitWork Q X 0) 1 Cf ∧
-        Cf = letterProj (univ.map Function.Embedding.inl) 0 * Cf * letterProj (I.map Function.Embedding.inr) 0 ∧
+        Cf = letterProj (univ.map Function.Embedding.inl) 0 * Cf *
+          letterProj (I.map Function.Embedding.inr) 0 ∧
         Cfᴴ * Cf = letterProj (I.map Function.Embedding.inr) 0 ∧ Cfᴴ * L 0 = 0 ∧ Cfᴴ * M 0 = 0) →
       SeriesBlocks Q X F ((X : ℝ) ^ (-μ)) (L 1 - L 0) → SeriesBlocks Q X F ((X : ℝ) ^ (-μ)) (M 1 - M 0) →
       -- the order of the Gram difference
       ((fun t => (L (conj t))ᴴ * L t - (M (conj t))ᴴ * M t) =O[𝓝 0] fun t => t ^ n₀) →
       ∃ B Bi W : Op V q, W ∈ unitary (Op V q) ∧ B * Bi = 1 ∧
-        M 1 = extendOp (Function.Embedding.inr : V ↪ R ⊕ V) B * extendOp (Function.Embedding.inr : V ↪ R ⊕ V) W *
+        M 1 = extendOp (Function.Embedding.inr : V ↪ R ⊕ V) B *
+          extendOp (Function.Embedding.inr : V ↪ R ⊕ V) W *
           L 1 ∧
         ‖B - 1‖ + ‖Bi - 1‖ ≤ Real.exp (-(μ * b / 8 * (X * Real.log X))) ∧
         (∀ N : ℕ, ∃ β : Op V q, HasBlock (F * (P' * (X + N + 1) ^ P'))
@@ -336,7 +341,8 @@ theorem exists_visit_factor (hq : 2 ≤ q) (hG : GramBlocksStatement q) {C μ b 
       (deltaWork (accN K₀ X N) (visitWork Q X (accN K₀ X N))) ζ D ∧
       ‖D - ((L 1)ᴴ * L 1 - (M 1)ᴴ * M 1)‖ ≤ 36 * (1 / 2) ^ accN K₀ X N := fun N => by
     have hε : (1 / 2 : ℝ) ^ accN K₀ X N ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
-    obtain ⟨D, hD, hD'⟩ := exists_delta_block hq hn1 (n₀ := n₀) (fun t ht => ⟨(hdisc t ht).1, (hdisc t ht).2.1⟩)
+    obtain ⟨D, hD, hD'⟩ := exists_delta_block hq hn1 (n₀ := n₀)
+      (fun t ht => ⟨(hdisc t ht).1, (hdisc t ht).2.1⟩)
       (fun t ht => ⟨(hdisc t ht).2.2.1.norm_le, (hdisc t ht).2.2.2.norm_le⟩) hord (ε := (1 / 2) ^ accN K₀ X N)
       (by positivity) hε (fun t ht => ⟨(hdisc t ht).2.2.1 _, (hdisc t ht).2.2.2 _⟩) (K := accN K₀ X N)
       (by rw [accN]; omega)
@@ -360,8 +366,10 @@ theorem exists_visit_factor (hq : 2 ≤ q) (hG : GramBlocksStatement q) {C μ b 
     obtain ⟨z, -, hz⟩ := mem_map.mp hx'
     cases hz
   have hsubb : ∀ {A A' : Op (R ⊕ V) q}, A = letterProj (univ.map Function.Embedding.inl) 0 * A *
-        letterProj (I.map Function.Embedding.inr) 0 → A' = letterProj (univ.map Function.Embedding.inl) 0 * A' *
-        letterProj (I.map Function.Embedding.inr) 0 → A - A' = letterProj (univ.map Function.Embedding.inl) 0 *
+        letterProj (I.map Function.Embedding.inr) 0 →
+      A' = letterProj (univ.map Function.Embedding.inl) 0 * A' *
+        letterProj (I.map Function.Embedding.inr) 0 →
+      A - A' = letterProj (univ.map Function.Embedding.inl) 0 *
         (A - A') * letterProj (I.map Function.Embedding.inr) 0 := fun {A A'} h h' => by
     rw [Matrix.mul_sub, Matrix.sub_mul, ← h, ← h']
   obtain ⟨B, Bi, W, hBs, hBis, hWs, hWu, hBB, hfac, hnorm, hblk⟩ := hGB (I.map Function.Embedding.inr)
@@ -376,12 +384,14 @@ theorem exists_visit_factor (hq : 2 ≤ q) (hG : GramBlocksStatement q) {C μ b 
   obtain ⟨W₀, hW₀⟩ := exists_patch hWs
   -- the blocks for every accuracy
   have hblk' : ∀ N : ℕ, (∃ B' : Op (R ⊕ V) q, HasBlock (CG * (preWork Q K₀ X N + accN K₀ X N +
-        (Fintype.card R + Fintype.card V) + 1) ^ CG * (preDepth q Q K₀ (Fintype.card R + Fintype.card V) X N F + 1))
+        (Fintype.card R + Fintype.card V) + 1) ^ CG *
+          (preDepth q Q K₀ (Fintype.card R + Fintype.card V) X N F + 1))
         (CG * (preWork Q K₀ X N + Fintype.card R + Nat.log 2 (accN K₀ X N + 2) + 1)) (CG * ζ) B' ∧
         ‖B' - (B - 1)‖ ≤ (1 / 2) ^ N) ∧
       ApproxOn (CG * (preWork Q K₀ X N + accN K₀ X N + (Fintype.card R + Fintype.card V) + 1) ^ CG *
         (preDepth q Q K₀ (Fintype.card R + Fintype.card V) X N F + 1))
-        (CG * (preWork Q K₀ X N + Fintype.card R + Nat.log 2 (accN K₀ X N + 2) + 1)) ((1 / 2) ^ N) W := fun N => by
+        (CG * (preWork Q K₀ X N + Fintype.card R + Nat.log 2 (accN K₀ X N + 2) + 1)) ((1 / 2) ^ N) W :=
+          fun N => by
     set A := accN K₀ X N with hA
     obtain ⟨D, hD, hD'⟩ := hΔ N
     obtain ⟨EL', hEL', hELe⟩ := hEL A
@@ -389,7 +399,8 @@ theorem exists_visit_factor (hq : 2 ≤ q) (hG : GramBlocksStatement q) {C μ b 
     rw [Fintype.card_sum] at hD
     have hd0 : visitDepth Q X F 0 ≤ preDepth q Q K₀ (Fintype.card R + Fintype.card V) X N F :=
       (visitDepth_mono (Nat.zero_le _)).trans (Nat.le_add_left _ _)
-    have hdA : visitDepth Q X F A ≤ preDepth q Q K₀ (Fintype.card R + Fintype.card V) X N F := Nat.le_add_left _ _
+    have hdA : visitDepth Q X F A ≤ preDepth q Q K₀ (Fintype.card R + Fintype.card V) X N F :=
+      Nat.le_add_left _ _
     have hwA : visitWork Q X A ≤ preWork Q K₀ X N := by rw [preWork, deltaWork, ← hA]; omega
     have hw0 : visitWork Q X 0 ≤ preWork Q K₀ X N := (visitWork_mono (Nat.zero_le _)).trans hwA
     have hpow : 0 ≤ (1 / 2 : ℝ) ^ A := by positivity
@@ -399,7 +410,8 @@ theorem exists_visit_factor (hq : 2 ≤ q) (hG : GramBlocksStatement q) {C μ b 
       (hEMe.trans (by linarith)) (Real.rpow_pos_of_pos (by exact_mod_cast (by omega : 0 < X)) _) hn3
       (hD.mono (Nat.le_add_right _ _) le_rfl) hD' hCζ (by positivity)
       (acc_le_scale hX3 hμ1 hn₀X (by omega) hT2) A
-    have hSout : #(univ.map (Function.Embedding.inl : R ↪ R ⊕ V)) = Fintype.card R := by rw [card_map, card_univ]
+    have hSout : #(univ.map (Function.Embedding.inl : R ↪ R ⊕ V)) = Fintype.card R := by
+      rw [card_map, card_univ]
     rw [hSout, Fintype.card_sum] at h1
     have h2 := acc_mul_le (X := X) (N := N) hK₀
     exact ⟨⟨h1.1.choose, h1.1.choose_spec.1, h1.1.choose_spec.2.trans h2⟩, h1.2.mono le_rfl le_rfl h2⟩

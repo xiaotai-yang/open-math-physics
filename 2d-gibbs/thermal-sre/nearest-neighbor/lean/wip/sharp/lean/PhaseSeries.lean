@@ -575,11 +575,11 @@ theorem proc_paths (hb : gw + (c + (a + a)) ≤ L ^ k) (hlen : Bl.length ≤ q ^
     · rw [embed_onRegion h hs, hY _ hmem]
     · rw [embed_onRegion h hs, hR _ hmem]
   · rw [if_neg hm, map_zero]
-    unfold gateOp
-    split_ifs with h h2
-    · exact absurd (mem_atAnchor.mpr ⟨h, h2.trans hρ⟩) hm
-    · rfl
-    · rfl
+    by_cases h : idx (lblOf ρ) < Bl.length
+    · have h2 : anchor (Bl.get ⟨idx (lblOf ρ), h⟩) ≠ siteOf o (steOf ρ) := fun h2 =>
+        hm (mem_atAnchor.mpr ⟨h, h2.trans hρ⟩)
+      simp only [gateOp, dif_pos h, if_neg h2]
+    · simp only [gateOp, dif_neg h]
 
 include hL hq in
 /-- **The format of the series.** -/
@@ -596,6 +596,151 @@ theorem isBox_paths (hb : gw + (c + (a + a)) ≤ L ^ k) (hlen : Bl.length ≤ q 
       (LogScale.pow_le_pow q (by have := le_cascExp (2 * k + 16) kl; omega))))
 
 end Circuits
+
+end Series
+
+/-! ### The values of the series -/
+
+namespace Series
+
+section Values
+variable {N q : ℕ} [NeZero N] [NeZero q] {gw c a : ℕ}
+
+/-- The tail of a series of blocks. -/
+theorem norm_tsum_sub_sum_le {V : Type*} [Fintype V] [DecidableEq V] {y r : Op V q} {ζ : ℝ} (hy : ‖y‖ ≤ ζ)
+    (hr : ‖r‖ ≤ ζ) (hζ : ζ < 1) (K : ℕ) :
+    ‖(∑' n, y * r ^ n) - ∑ n ∈ range K, y * r ^ n‖ ≤ ζ ^ (K + 1) / (1 - ζ) := by
+  have hζ0 : 0 ≤ ζ := (norm_nonneg _).trans hy
+  have hb : ∀ n, ‖y * r ^ n‖ ≤ ζ ^ (n + 1) := fun n => by
+    rcases Nat.eq_zero_or_pos n with rfl | hn
+    · simpa using hy
+    · refine (norm_mul_le _ _).trans ?_
+      rw [pow_succ']
+      exact mul_le_mul hy ((norm_pow_le' r hn).trans (pow_le_pow_left₀ (norm_nonneg _) hr n))
+        (norm_nonneg _) hζ0
+  have hs : Summable fun n => ζ ^ (n + 1) := (summable_geometric_of_lt_one hζ0 hζ).mul_left ζ |>.congr
+    fun n => by ring
+  have hs' : Summable fun n => y * r ^ n := Summable.of_norm_bounded hs hb
+  rw [← hs'.sum_add_tsum_nat_add K, add_sub_cancel_left]
+  have hs2 : Summable fun n => ζ ^ (n + K + 1) := (summable_nat_add_iff K).mpr hs
+  refine (tsum_of_norm_bounded hs2.hasSum fun n => hb (n + K)).trans_eq ?_
+  have e : ∀ n, ζ ^ (n + K + 1) = ζ ^ (K + 1) * ζ ^ n := fun n => by ring
+  simp_rw [e]
+  rw [tsum_mul_left, tsum_geometric_of_lt_one hζ0 hζ, div_eq_mul_inv]
+
+/-- The normalized operations: `y / ζ`. -/
+def unit {V : Type*} [Fintype V] [DecidableEq V] (ζ : ℝ) (y : Op V q) : Op V q := ((ζ : ℂ)⁻¹) • y
+
+theorem smul_unit_mul_pow {V : Type*} [Fintype V] [DecidableEq V] {ζ : ℝ} (hζ : 0 < ζ) (y r : Op V q) (n : ℕ) :
+    ((ζ : ℂ) ^ (n + 1)) • (unit ζ y * unit ζ r ^ n) = y * r ^ n := by
+  have hζ' : (ζ : ℂ) ≠ 0 := by exact_mod_cast hζ.ne'
+  simp only [unit, smul_pow, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+  rw [show (ζ : ℂ) ^ (n + 1) * ((ζ : ℂ)⁻¹ ^ n * (ζ : ℂ)⁻¹) = 1 by
+    rw [← pow_succ, ← mul_pow, mul_inv_cancel₀ hζ', one_pow], one_smul]
+
+variable {Bl : List (Gate (Site N) q)} {anchor : Gate (Site N) q → Site N} {o : Site N}
+
+/-- The paths of the series of the weak gates, with the normalized operations. -/
+def weakPaths (gw c a : ℕ) (Bl : List (Gate (Site N) q)) (anchor : Gate (Site N) q → Site N) (o : Site N) (ζ : ℝ)
+    (y r : ∀ g : Gate (Site N) q, Op g.supp q) : PathSum (Rec (gw + (c + (a + a))) q) (Site N) q :=
+  paths Bl anchor (fun g => embed g.supp (unit ζ (y g))) (fun g => embed g.supp (unit ζ (r g))) o
+
+theorem norm_unit_le {V : Type*} [Fintype V] [DecidableEq V] {ζ : ℝ} (hζ : 0 < ζ) {A : Op V q} (hA : ‖A‖ ≤ ζ) :
+    ‖unit ζ A‖ ≤ 1 := by
+  rw [unit, norm_smul, norm_inv, Complex.norm_real, Real.norm_of_nonneg hζ.le, inv_mul_le_iff₀ hζ]
+  linarith
+
+theorem bounded_weakPaths {ζ : ℝ} (hζ : 0 < ζ) {y r : ∀ g : Gate (Site N) q, Op g.supp q}
+    (hy : ∀ g ∈ Bl, ‖y g‖ ≤ ζ) (hr : ∀ g ∈ Bl, ‖r g‖ ≤ ζ) : (weakPaths gw c a Bl anchor o ζ y r).Bounded :=
+  bounded_paths (fun g hg => (norm_embed_le _).trans (norm_unit_le hζ (hy g hg)))
+    (fun g hg => (norm_embed_le _).trans (norm_unit_le hζ (hr g hg)))
+
+/-- The value of a label with a gate. -/
+theorem sum_weakPaths_gate {ζ δ' : ℝ} (hζ : 0 < ζ) (hζ2 : ζ ≤ 1 / 2) {y r : ∀ g : Gate (Site N) q, Op g.supp q}
+    (hy : ∀ g ∈ Bl, ‖y g‖ ≤ ζ) (hr : ∀ g ∈ Bl, ‖r g‖ ≤ ζ)
+    (hval : ∀ g ∈ Bl, ‖(∑' n, y g * r g ^ n) - restrict g.supp (g.op - 1)‖ ≤ δ')
+    (hanchor : ∀ g ∈ Bl, ∃ s : Rec (a + a) q, siteOf o s = anchor g)
+    (hinj : ∀ s s' : Rec (a + a) q, siteOf o s = siteOf o s' → s = s')
+    (hcard : ζ * Fintype.card (Rec (gw + (c + (a + a))) q) < 1) (u : Rec gw q) (h : idx u < Bl.length) :
+    ‖((weakPaths gw c a Bl anchor o ζ y r).only lblOf u).sum ζ - ((Bl.get ⟨idx u, h⟩).op - 1)‖ ≤
+      δ' + 2 * ζ ^ (q ^ c + 1) := by
+  set g := Bl.get ⟨idx u, h⟩ with hg
+  have hmem : g ∈ Bl := List.get_mem Bl ⟨idx u, h⟩
+  obtain ⟨s₀, hs₀⟩ := hanchor g hmem
+  have hB := (bounded_weakPaths (gw := gw) (c := c) (a := a) (anchor := anchor) (o := o) hζ hy hr).only lblOf u
+  have e1 := hB.total_eq hζ.le hcard
+  have e2 := total_only_gate (gw := gw) (c := c) (a := a) (Bl := Bl) (anchor := anchor)
+    (Y := fun g => embed g.supp (unit ζ (y g))) (R := fun g => embed g.supp (unit ζ (r g))) (o := o) u ζ h s₀ hs₀ hinj
+  have e3 : ((weakPaths gw c a Bl anchor o ζ y r).only lblOf u).sum ζ =
+      embed g.supp (∑ n ∈ range (q ^ c), y g * r g ^ n) := by
+    have e4 : ((weakPaths gw c a Bl anchor o ζ y r).only lblOf u).total ζ =
+        1 + embed g.supp (∑ n ∈ range (q ^ c), y g * r g ^ n) := by
+      rw [weakPaths, e2, map_sum]
+      congr 1
+      refine sum_congr rfl fun n _ => ?_
+      rw [← map_pow, ← map_mul, ← map_smul, smul_unit_mul_pow hζ]
+    rw [e1] at e4
+    exact add_left_cancel e4
+  have e5 : g.op - 1 = embed g.supp (restrict g.supp (g.op - 1)) :=
+    (embed_restrict (g.supp_op.sub (SupportedOn.one _))).symm
+  rw [e3, e5, ← map_sub]
+  refine (norm_embed_le _).trans ?_
+  have h1 := norm_tsum_sub_sum_le (hy g hmem) (hr g hmem) (by linarith) (q ^ c)
+  have h2 := hval g hmem
+  have h3 : ζ ^ (q ^ c + 1) / (1 - ζ) ≤ 2 * ζ ^ (q ^ c + 1) := by
+    rw [div_le_iff₀ (by linarith)]
+    have : 0 ≤ ζ ^ (q ^ c + 1) := by positivity
+    nlinarith
+  have h4 := norm_sub_le_norm_sub_add_norm_sub (∑ n ∈ range (q ^ c), y g * r g ^ n) (∑' n, y g * r g ^ n)
+    (restrict g.supp (g.op - 1))
+  have h5 := norm_sub_rev (∑ n ∈ range (q ^ c), y g * r g ^ n) (∑' n, y g * r g ^ n)
+  linarith
+
+/-- **The series of the weak gates.** The ordered product over the labels approximates the product of the gates. -/
+theorem norm_chain_weakPaths_sub_le {ζ δ' : ℝ} (hζ : 0 < ζ) (hζ2 : ζ ≤ 1 / 2) (hδ' : 0 ≤ δ')
+    {y r : ∀ g : Gate (Site N) q, Op g.supp q} (hy : ∀ g ∈ Bl, ‖y g‖ ≤ ζ) (hr : ∀ g ∈ Bl, ‖r g‖ ≤ ζ)
+    (hval : ∀ g ∈ Bl, ‖(∑' n, y g * r g ^ n) - restrict g.supp (g.op - 1)‖ ≤ δ')
+    (hanchor : ∀ g ∈ Bl, ∃ s : Rec (a + a) q, siteOf o s = anchor g)
+    (hinj : ∀ s s' : Rec (a + a) q, siteOf o s = siteOf o s' → s = s') (hlen : Bl.length ≤ q ^ gw)
+    (hcard : ζ * Fintype.card (Rec (gw + (c + (a + a))) q) < 1) :
+    ‖((weakPaths gw c a Bl anchor o ζ y r).chain (lead (Nat.le_add_right gw (c + (a + a))))).total ζ - gprod Bl‖ ≤
+      ((1 - ζ * Fintype.card (Rec (gw + (c + (a + a))) q))⁻¹ + (δ' + 2 * ζ ^ (q ^ c + 1))) ^ Bl.length *
+        (Bl.length * (δ' + 2 * ζ ^ (q ^ c + 1))) := by
+  have hB := bounded_weakPaths (gw := gw) (c := c) (a := a) (anchor := anchor) (o := o) hζ hy hr
+  have hlab := numRec_strictMono (q := q) (m := gw) hlen
+  have hδ : 0 ≤ δ' + 2 * ζ ^ (q ^ c + 1) := by positivity
+  have h := PathSum.norm_chain_total_sub_le hB hζ.le hcard (Nat.le_add_right gw (c + (a + a)))
+    (fun ρ σ h => ?_) hlab (fun γ hγ => ?_) (G := fun j => (Bl.get j).op) hδ (fun j => ?_)
+  · have e : ((List.finRange Bl.length).map fun j => (Bl.get j).op).prod = gprod Bl := by
+      conv_rhs => rw [gprod, ← List.map_get_finRange Bl]
+      rw [List.map_map]
+      rfl
+    rwa [e] at h
+  · have h' : ofLex (lblOf σ) ≠ ofLex (lblOf ρ) := fun h'' => h (congrArg toLex h'').symm
+    show ind _ * ind _ * ind _ = 0
+    rw [ind, if_neg h', zero_mul, zero_mul]
+  · have hn : Bl.length ≤ idx γ := by
+      by_contra hn
+      push Not at hn
+      exact hγ ⟨idx γ, hn⟩ (numRec_idx γ)
+    have e1 := (hB.only lblOf γ).total_eq hζ.le hcard
+    have e0 : ((weakPaths gw c a Bl anchor o ζ y r).only lblOf γ).total ζ = 1 := total_only_none γ ζ hn
+    rw [e0] at e1
+    have e2 : ((weakPaths gw c a Bl anchor o ζ y r).only lblOf γ).sum ζ = 0 := by
+      have := congrArg (· - 1) e1
+      simp only [sub_self, add_sub_cancel_left] at this
+      exact this.symm
+    exact e2
+  · have hj : idx (numRec gw j (lt_of_lt_of_le j.2 hlen) : Rec gw q) < Bl.length := by
+      rw [idx_numRec]; exact j.2
+    have h1 := sum_weakPaths_gate (o := o) (anchor := anchor) (c := c) (a := a) hζ hζ2 hy hr hval hanchor hinj hcard
+      (numRec gw j (lt_of_lt_of_le j.2 hlen)) hj
+    have e : (⟨idx (numRec gw j (lt_of_lt_of_le j.2 hlen) : Rec gw q), hj⟩ : Fin Bl.length) = j :=
+      Fin.ext (idx_numRec _)
+    rw [e] at h1
+    exact h1
+
+end Values
 
 end Series
 

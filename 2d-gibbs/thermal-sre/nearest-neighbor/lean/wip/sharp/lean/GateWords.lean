@@ -1,6 +1,7 @@
 import GibbsDepth.LegWords
 import GibbsDepth.ThermalList
 import GibbsDepth.StepWords
+import GibbsDepth.LegPieces
 import GibbsDepth.OperatorBlocks
 
 /-!
@@ -161,93 +162,6 @@ theorem legBound_subset_thicken {k : ℕ} {ω : LegData (Finset (Site L)) k} {B 
     rw [List.length_ofFn, legRes, List.map_ofFn, List.sum_ofFn]
     simp only [Function.comp_def]
     ring
-
-end TermLabels
-
-/-! ### The local pieces of a letter (layer 2a)
-
-A letter `U_i · stepLeg p · Ũ_l · Q_ks` is a sum over the sides of the events of its leg of products of local pieces:
-the frame conjugations of `legOp` are moved onto the events (every event is conjugated by the frame steps that follow
-it), the nested commutator is a sum over sides (`nestedComm_eq_sum_sides`), and a word with sides is the product of the
-left letters, the middle and the right letters (`sideWord_eq_prod`). -/
-
-namespace Leg
-
-/-- **The local pieces of the letters.** `head i = U_i`, `tail l = Ũ_l`, `defect k = Q_k`, `rem i = R_i`; `core σ ord m`
-is the Taylor coefficient of order `ord` of the partial frame on `P`, conjugated by `m` frame steps of the sign `σ`;
-`event σ e m` is the operator of the event `e`, conjugated by `m` frame steps of the sign `σ`. -/
-inductive GPiece (ι : Type*) where
-  | head (i : ℕ)
-  | tail (l : ℕ)
-  | defect (k : ℕ)
-  | rem (i : ℕ)
-  | core (σ : Bool) (ord m : ℕ)
-  | event (σ : Bool) (e : Ev ι) (m : ℕ)
-
-/-- The events of a leg with the number of frame steps that follow them, the innermost (latest) first: the partial
-events (followed by all `k` frame steps), then the events of the full intervals `0, 1, …, k - 1`. -/
-def legEvents {ι : Type*} {k : ℕ} (ω : LegData ι k) : List (Ev ι × ℕ) :=
-  (ω.2.1.reverse.map fun e => (e, k)) ++
-    (List.finRange k).flatMap fun i => (ω.2.2 i).reverse.map fun e => (e, k - 1 - (i : ℕ))
-
-/-- The number of events of a letter (zero for a remainder). -/
-def glEvents {ι : Type*} : GLetter ι → ℕ
-  | Sum.inl x => (legEvents x.2.1.2.2).length
-  | Sum.inr _ => 0
-
-/-- The events of a leg letter with their sides. -/
-def sidedEvents {ι : Type*} (x : ℕ × Atom ι × ℕ × List ℕ) (s : Fin (legEvents x.2.1.2.2).length → Bool) :
-    List ((Ev ι × ℕ) × Bool) :=
-  List.ofFn fun j => ((legEvents x.2.1.2.2).get j, s j)
-
-/-- **The pieces of a letter** with the sides `s` of its events: `U_i`, the left events (the outermost first), the
-core, the right events (the innermost first), `Ũ_l` and the defects; or `R_i`, `Ũ_l` and the defects. -/
-def glPieces {ι : Type*} : (x : GLetter ι) → (Fin (glEvents x) → Bool) → List (GPiece ι)
-  | Sum.inl x, s =>
-    [GPiece.head x.1] ++
-      (((sidedEvents x s).filter fun p => !p.2).map fun p => GPiece.event x.2.1.1 p.1.1 p.1.2).reverse ++
-      [GPiece.core x.2.1.1 x.2.1.2.2.1 x.2.1.2.1] ++
-      ((sidedEvents x s).filter fun p => p.2).map (fun p => GPiece.event x.2.1.1 p.1.1 p.1.2) ++
-      [GPiece.tail x.2.2.1] ++ x.2.2.2.map GPiece.defect
-  | Sum.inr x, _ => [GPiece.rem x.1, GPiece.tail x.2.1] ++ x.2.2.map GPiece.defect
-
-end Leg
-
-namespace TermLabels
-open Leg
-
-variable {V ι : Type*} [Fintype V] [DecidableEq V] [Fintype ι] {q Λ : ℕ}
-
-section Pieces
-variable (G : TermLabels V ι Λ) (h : ι → Op V q) (kS : ℕ) (Z : Finset V) (P : Op V q) (ν : ℝ → ℂ) (a : ℝ)
-  (c : Cuts)
-
-/-- **The operator of a piece.** -/
-def pieceOp : GPiece ι → Op V q
-  | GPiece.head i => propPart (G.Dmain h kS Z P ν a c) i
-  | GPiece.tail l => invPart (G.Dmain h kS Z P ν a c) l
-  | GPiece.defect k => defectPart (G.Dmain h kS Z P ν a c) c.N k
-  | GPiece.rem i => remPart (G.Dmain h kS Z P ν a c) c.N i
-  | GPiece.core σ ord m => (G.fconj h kS (-(timeSign σ * a)))^[m] (G.frameCoeff h (suzuki Λ kS) Z P ord)
-  | GPiece.event σ e m => (G.fconj h kS (-(timeSign σ * a)))^[m] (G.eventOp h kS Z P 1 e)
-
-open Classical in
-/-- **The coefficient of a letter with sides**: the coefficient of the leg times the sign of the sides, and zero if a
-range condition of `glOp` fails. -/
-def glCoefS : (x : GLetter ι) → (Fin (glEvents x) → Bool) → ℂ
-  | Sum.inl x, s => if x.1 ≤ c.N ∧ x.2.1 ∉ mainLegs ι c.K₀ c.N₀ c.m₀ c.nw ∧ x.2.2.1 ≤ c.N then
-      -Complex.I * kernelMoment ν a x.2.1.1 x.2.1.2.1 (legDeg x.2.1.2.2) * legCoef' x.2.1.1 a x.2.1.2.2 *
-        ((-1 : ℂ) ^ ((sidedEvents x s).filter fun p => p.2).length)
-      else 0
-  | Sum.inr x, _ => if x.1 ≤ c.N + c.nw ∧ x.2.1 ≤ c.N then 1 else 0
-
-/-- **A letter as a sum over the sides of its events of products of local pieces.** -/
-theorem glOp_eq_sum_sides (x : GLetter ι) :
-    G.glOp h kS Z P ν a c x =
-      ∑ s : Fin (glEvents x) → Bool, glCoefS ν a c x s • ((glPieces x s).map (G.pieceOp h kS Z P ν a c)).prod := by
-  sorry
-
-end Pieces
 
 end TermLabels
 
@@ -769,6 +683,100 @@ theorem corr_sub_one_hasSum {j : ℕ} {Z : Finset (Site L)} (hZ : Z ∈ G.late j
       ((G.corr H hν j Z).op - 1) := by
   sorry
 
+/-! ### The support of the letters of a correction (layer 2d) -/
+
+/-- The family of a bin step is a family of terms. -/
+theorem terms_binFam (B j : ℕ) (Z : Finset (Site L)) (new : Bool) {t : Finset (Site L) × ℕ} (ht : DiamLE t.1 r₀) :
+    (torusLabels L r₀).Terms (G.binFam H B j Z new t) (b + |(t.2 : ℝ) / B| * ‖H.term t.1‖) := by
+  have hPz : SupportedOn ((torusLabels L r₀).supp t.1) (H.term t.1) := by
+    rw [torusLabels.supp_eq ht]; exact H.support t.1
+  unfold binFam
+  split_ifs
+  · exact (G.terms_newFamily H j Z).binFamily (H.hermitian t.1) hPz _
+  · exact (G.terms_oldFamily H j Z).binFamily (H.hermitian t.1) hPz _
+  · exact (G.terms_stepFamily H j t.1).binFamily (H.hermitian t.1) hPz _
+
+/-- **The support of a letter of a bin step**: the ball of radius `letterRad + r₀` about the anchor of its slope. -/
+theorem supportedOn_binLetter (j : ℕ) (Z : Finset (Site L)) (new : Bool) {t : Finset (Site L) × ℕ}
+    (ht : DiamLE t.1 r₀) (hne : t.1.Nonempty) (x : Leg.GLetter (Finset (Site L))) :
+    SupportedOn (thicken {anchor t.1} (letterRad (r₀ := r₀) prm x + r₀)) (G.binLetter H (ν := ν) prm j Z new t x) := by
+  have hY : t.1 ⊆ thicken {anchor t.1} r₀ :=
+    ht.subset_thicken (Finset.not_disjoint_iff.mpr ⟨anchor t.1, anchor_mem hne, Finset.mem_singleton_self _⟩)
+  have hball : ∀ s, thicken t.1 s ⊆ thicken {anchor t.1} (s + r₀) := fun s =>
+    (thicken_mono hY le_rfl).trans ((thicken_thicken_subset _ _ _).trans (thicken_mono Subset.rfl (by omega)))
+  have hmain : (prm.c.K₀ + 1) * (nStages (r₀ := r₀) prm * r₀) ≤ letterRad (r₀ := r₀) prm x := by
+    rcases x with y | y
+    · exact le_max_left _ _
+    · exact le_rfl
+  refine (G.terms_binFam H prm.B j Z new ht).supportedOn_glOp (H.support t.1) prm.c x ?_ ?_
+  · exact (torusLabels.iterate_reach_subset _ _ _).trans
+      ((hball _).trans (thicken_mono Subset.rfl (by unfold nStages at hmain; omega)))
+  · intro y hxy B' hB'
+    subst hxy
+    have h1 := TermLabels.legBound_subset_thicken prm.kS t.1 hB'
+    refine h1.trans ((hball _).trans (thicken_mono Subset.rfl ?_))
+    have h2 := le_max_right ((prm.c.K₀ + 1) * (nStages (r₀ := r₀) prm * r₀))
+      ((y.2.1.2.1 + 1) * (nStages (r₀ := r₀) prm * r₀) + (2 * nStages (r₀ := r₀) prm + 1) * r₀ * Leg.legRes y.2.1.2.2)
+    simp only [letterRad, nStages] at h2 ⊢
+    omega
+
+theorem le_foldr_max {a : ℕ} : ∀ {l : List ℕ}, a ∈ l → a ≤ l.foldr max 0
+  | [], h => absurd h (by simp)
+  | b :: l, h => by
+    rcases List.mem_cons.mp h with rfl | h
+    · exact le_max_left _ _
+    · exact (le_foldr_max h).trans (le_max_right _ _)
+
+/-- The radius of a word: the largest radius of its letters. -/
+def wordRad (w : List (Leg.GLetter (Finset (Site L)))) : ℕ := (w.map (letterRad (r₀ := r₀) prm)).foldr max 0
+
+/-- The radius of a factor `F'`. -/
+def pairRad (p : FWord (Finset (Site L))) : ℕ := max (wordRad (r₀ := r₀) prm p.1) (wordRad (r₀ := r₀) prm p.2)
+
+theorem letterRad_le_wordRad {w : List (Leg.GLetter (Finset (Site L)))} {x : Leg.GLetter (Finset (Site L))}
+    (hx : x ∈ w) : letterRad (r₀ := r₀) prm x ≤ wordRad (r₀ := r₀) prm w :=
+  le_foldr_max (List.mem_map_of_mem hx)
+
+theorem nonempty_of_mem_order {Y : Finset (Site L)} (hY : Y ∈ G.order) : Y.Nonempty := by
+  by_contra h
+  rw [Finset.not_nonempty_iff_eq_empty] at h
+  subst h
+  have h1 := (G.mem_order.mp hY).1
+  have h2 : G.lev ∅ ≤ 0 := G.lev_le_iff.mpr fun x hx => absurd hx (Finset.notMem_empty x)
+  omega
+
+/-- The slope of every bin step of a correction is a term of the restoration order. -/
+theorem stepAt_mem_order {j : ℕ} {Z : Finset (Site L)} (hZ : Z ∈ G.late j) (k : ℕ) :
+    (G.stepAt H hν prm j Z k).1 ∈ G.order := by
+  unfold stepAt
+  rw [List.getD_eq_getElem?_getD]
+  cases hk : (G.binSteps H hν prm.B j Z)[k]? with
+  | none => exact (G.mem_late.mp hZ).1
+  | some t =>
+    have ht : t ∈ G.binSteps H hν prm.B j Z := List.mem_of_getElem? hk
+    obtain ⟨Y, hY, ht⟩ := List.mem_flatMap.mp ht
+    obtain ⟨β, -, rfl⟩ := List.mem_map.mp ht
+    simp only [Option.getD_some]
+    rcases List.mem_cons.mp hY with rfl | hY
+    · exact (G.mem_late.mp hZ).1
+    · exact (G.late_sublist j).subset ((Restoration.after_sublist _ _).subset (List.mem_filter.mp hY).1)
+
+/-- **The support of a factor `F'`**: the ball of radius `pairRad + r₀` about the anchor of the slope. -/
+theorem supportedOn_pairOp (j : ℕ) (Z : Finset (Site L)) (new : Bool) {t : Finset (Site L) × ℕ}
+    (ht : t.1 ∈ G.order) (p : FWord (Finset (Site L))) :
+    SupportedOn (thicken {anchor t.1} (pairRad (r₀ := r₀) prm p + r₀)) (G.pairOp H (ν := ν) prm j Z new t p) := by
+  have hd := (G.mem_order.mp ht).2
+  have hne := G.nonempty_of_mem_order ht
+  have hl : ∀ (fl : Bool) (w : List (Leg.GLetter (Finset (Site L)))), wordRad (r₀ := r₀) prm w ≤ pairRad (r₀ := r₀) prm p →
+      ∀ A ∈ w.map (G.binLetter H (ν := ν) prm j Z fl t),
+        SupportedOn (thicken {anchor t.1} (pairRad (r₀ := r₀) prm p + r₀)) A := by
+    intro fl w hw A hA
+    obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hA
+    exact (G.supportedOn_binLetter H prm j Z fl hd hne x).mono
+      (thicken_mono Subset.rfl (by have := letterRad_le_wordRad (r₀ := r₀) prm hx; omega))
+  refine (SupportedOn.list_prod (hl new p.1 (le_max_left _ _))).mul (SupportedOn.list_prod fun A hA => ?_)
+  exact hl false p.2 (le_max_right _ _) A (List.mem_reverse.mp hA)
+
 /-! ### The dressing of a slot (layer 2b)
 
 The conjugation `D'_{≥k}⁻¹ X D'_{≥k}` of a slot operator `X` that lives on the ball of radius `R` about the anchor of the
@@ -818,6 +826,118 @@ theorem conjAt_eq_dress {j : ℕ} {Z : Finset (Site L)} (hZ : Z ∈ G.late j) (h
       have h3 : anchor t.1 ∈ G.zone prm.i (G.block prm.i t.1).2 := G.mem_zone_self prm.i (anchor t.1)
       exact Finset.not_disjoint_iff.mpr ⟨anchor t.1, h3, h2 h3⟩)
   exact key
+
+/-! ### The dressed slots -/
+
+/-- The radius of the inverse slot `k` of a configuration. -/
+def invRad {n : ℕ} (x : GateConfig (Finset (Site L)) n) (k : Fin n) : ℕ :=
+  ((x.inv k).map (pairRad (r₀ := r₀) prm)).foldr max 0
+
+/-- The radius of the forward slot `k` of a configuration. -/
+def fwdRad {n : ℕ} (x : GateConfig (Finset (Site L)) n) (k : Fin n) : ℕ :=
+  match x.fwd k with
+  | none => 0
+  | some p => pairRad (r₀ := r₀) prm p
+
+theorem supportedOn_invOp {j : ℕ} {Z : Finset (Site L)} (hZ : Z ∈ G.late j) {n : ℕ}
+    (x : GateConfig (Finset (Site L)) n) (k : Fin n) :
+    SupportedOn (thicken {G.slotAnchor H hν prm j Z k} (invRad (r₀ := r₀) prm x k + r₀))
+      (G.invOp H hν prm j Z x k) := by
+  refine SupportedOn.list_prod fun A hA => ?_
+  obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hA
+  exact (G.supportedOn_pairOp H prm j Z false (G.stepAt_mem_order H hν prm hZ k) p).mono
+    (thicken_mono Subset.rfl (by
+      have := le_foldr_max (List.mem_map_of_mem (f := pairRad (r₀ := r₀) prm) hp)
+      unfold invRad; omega))
+
+theorem supportedOn_fwdOp {j : ℕ} {Z : Finset (Site L)} (hZ : Z ∈ G.late j) {n : ℕ}
+    (x : GateConfig (Finset (Site L)) n) (k : Fin n) :
+    SupportedOn (thicken {G.slotAnchor H hν prm j Z k} (fwdRad (r₀ := r₀) prm x k + r₀))
+      (G.fwdOp H hν prm j Z x k) := by
+  have ht := G.stepAt_mem_order H hν prm hZ k
+  have hd := (G.mem_order.mp ht).2
+  have hne := G.nonempty_of_mem_order ht
+  unfold fwdOp fwdRad
+  cases hk : x.fwd k with
+  | none => exact SupportedOn.one _
+  | some p =>
+    simp only
+    have hl : ∀ (fl : Bool) (w : List (Leg.GLetter (Finset (Site L)))),
+        (∀ y ∈ w, letterRad (r₀ := r₀) prm y ≤ pairRad (r₀ := r₀) prm p) →
+        ∀ A ∈ w.map (G.binLetter H (ν := ν) prm j Z fl (G.stepAt H hν prm j Z k)),
+          SupportedOn (thicken {G.slotAnchor H hν prm j Z k} (pairRad (r₀ := r₀) prm p + r₀)) A := by
+      intro fl w hw A hA
+      obtain ⟨y, hy, rfl⟩ := List.mem_map.mp hA
+      exact (G.supportedOn_binLetter H prm j Z fl hd hne y).mono
+        (thicken_mono Subset.rfl (by have := hw y hy; omega))
+    have h1 : ∀ y ∈ p.1, letterRad (r₀ := r₀) prm y ≤ pairRad (r₀ := r₀) prm p := fun y hy =>
+      (letterRad_le_wordRad (r₀ := r₀) prm hy).trans (le_max_left _ _)
+    have h2 : ∀ y ∈ p.2, letterRad (r₀ := r₀) prm y ≤ pairRad (r₀ := r₀) prm p := fun y hy =>
+      (letterRad_le_wordRad (r₀ := r₀) prm hy).trans (le_max_right _ _)
+    have hp2 : SupportedOn (thicken {G.slotAnchor H hν prm j Z k} (pairRad (r₀ := r₀) prm p + r₀))
+        (p.2.map (G.binLetter H (ν := ν) prm j Z false (G.stepAt H hν prm j Z k))).reverse.prod :=
+      SupportedOn.list_prod fun A hA => hl false p.2 h2 A (List.mem_reverse.mp hA)
+    split_ifs
+    · exact (SupportedOn.list_prod (hl true p.1 h1)).mul hp2
+    · exact (SupportedOn.list_prod (hl false p.1 h1)).mul hp2
+    · refine (((SupportedOn.list_prod (hl false _ fun y hy => h1 y (List.mem_of_mem_take hy))).mul
+        (SupportedOn.list_prod (hl x.new _ fun y hy => h1 y
+          (List.mem_of_mem_drop (List.mem_of_mem_take hy))))).mul
+        (SupportedOn.list_prod (hl true _ fun y hy => h1 y (List.mem_of_mem_drop hy)))).mul hp2
+
+/-- **The dressed inverse slot.** -/
+theorem conjAt_invOp_eq_dress {j : ℕ} {Z : Finset (Site L)} (hZ : Z ∈ G.late j) (hi : prm.i ≤ G.p)
+    (hij : prm.i ≤ j + 1)
+    (hU : ∀ t ∈ G.binSteps H hν prm.B j Z,
+      SupportedOn (G.zone prm.i (G.block prm.i t.1).2) (G.binU H (ν := ν) prm j Z t) ∧
+      SupportedOn (G.zone prm.i (G.block prm.i t.1).2) (G.binUinv H (ν := ν) prm j Z t) ∧
+      G.binU H (ν := ν) prm j Z t * G.binUinv H (ν := ν) prm j Z t = 1 ∧
+      G.binUinv H (ν := ν) prm j Z t * G.binU H (ν := ν) prm j Z t = 1)
+    {n : ℕ} (x : GateConfig (Finset (Site L)) n) (k : Fin n) :
+    G.conjAt H hν prm j Z k (G.invOp H hν prm j Z x k) =
+      ((G.dressSteps H hν prm j Z k (invRad (r₀ := r₀) prm x k + r₀)).reverse.map
+          (G.binUinv H (ν := ν) prm j Z)).prod * G.invOp H hν prm j Z x k *
+        ((G.dressSteps H hν prm j Z k (invRad (r₀ := r₀) prm x k + r₀)).map (G.binU H (ν := ν) prm j Z)).prod :=
+  G.conjAt_eq_dress H hν prm hZ hi hij hU k _ (G.supportedOn_invOp H hν prm hZ x k)
+
+/-- **The dressed forward slot.** -/
+theorem conjAt_fwdOp_eq_dress {j : ℕ} {Z : Finset (Site L)} (hZ : Z ∈ G.late j) (hi : prm.i ≤ G.p)
+    (hij : prm.i ≤ j + 1)
+    (hU : ∀ t ∈ G.binSteps H hν prm.B j Z,
+      SupportedOn (G.zone prm.i (G.block prm.i t.1).2) (G.binU H (ν := ν) prm j Z t) ∧
+      SupportedOn (G.zone prm.i (G.block prm.i t.1).2) (G.binUinv H (ν := ν) prm j Z t) ∧
+      G.binU H (ν := ν) prm j Z t * G.binUinv H (ν := ν) prm j Z t = 1 ∧
+      G.binUinv H (ν := ν) prm j Z t * G.binU H (ν := ν) prm j Z t = 1)
+    {n : ℕ} (x : GateConfig (Finset (Site L)) n) (k : Fin n) :
+    G.conjAt H hν prm j Z k (G.fwdOp H hν prm j Z x k) =
+      ((G.dressSteps H hν prm j Z k (fwdRad (r₀ := r₀) prm x k + r₀)).reverse.map
+          (G.binUinv H (ν := ν) prm j Z)).prod * G.fwdOp H hν prm j Z x k *
+        ((G.dressSteps H hν prm j Z k (fwdRad (r₀ := r₀) prm x k + r₀)).map (G.binU H (ν := ν) prm j Z)).prod :=
+  G.conjAt_eq_dress H hν prm hZ hi hij hU k _ (G.supportedOn_fwdOp H hν prm hZ x k)
+
+/-! ### The level of the blocks (GW4) -/
+
+omit [NeZero L] in
+/-- **A level of the hierarchy in a window.** If the window `[w₁, w₂]` is wide (`M² w₁ ≤ w₂`), contains `M s`, and `w₁` is
+at most the length of the level `j`, some level `i ≤ j` has its side in the window. -/
+theorem exists_level {w₁ w₂ j : ℕ} (hj : j ≤ G.p) (h₁ : w₁ ≤ G.len j) (hs : G.M * G.s ≤ w₂)
+    (hw : G.M * G.M * w₁ ≤ w₂) : ∃ i ≤ j, w₁ ≤ G.side i ∧ G.side i ≤ w₂ := by
+  classical
+  have hex : ∃ i, w₁ ≤ G.len i := ⟨j, h₁⟩
+  set i := Nat.find hex
+  have hi : w₁ ≤ G.len i := Nat.find_spec hex
+  have hij : i ≤ j := Nat.find_min' hex h₁
+  have hip : i ≤ G.p := hij.trans hj
+  refine ⟨i, hij, hi.trans (G.len_le_side hip), (G.side_lt hip).le.trans ?_⟩
+  rcases Nat.eq_zero_or_pos i with h0 | hpos
+  · rw [h0, len, pow_zero, one_mul]; exact hs
+  · have hlt : ¬ w₁ ≤ G.len (i - 1) := Nat.find_min hex (by omega)
+    have e : G.len i = G.M * G.len (i - 1) := by
+      rw [len, len, ← mul_assoc, ← pow_succ', Nat.sub_add_cancel hpos]
+    rw [e]
+    calc G.M * (G.M * G.len (i - 1)) ≤ G.M * (G.M * w₁) := by gcongr; omega
+      _ = G.M * G.M * w₁ := by ring
+      _ ≤ w₂ := hw
 
 end Scales
 

@@ -141,9 +141,10 @@ theorem col_eq_imp_of_le (hD : shifts S * stride S ≤ 𝒟.D) {h τ τ' u : ℕ
     rw [h2, Nat.zero_div] at hcol
     have h5 : 𝒟.cellIdx τ' u / h = 𝒟.lastIdx h := by rw [h1]; rfl
     rw [h5, if_pos rfl] at hcol
-    split_ifs at hcol with h6
+    by_cases h6 : 0 = 𝒟.lastIdx h
     · rw [h5, ← h6]
-    · omega
+    · rw [if_neg h6] at hcol
+      omega
 
 theorem col_eq_imp (hD : shifts S * stride S ≤ 𝒟.D) {h τ τ' u : ℕ} (hh : 1 ≤ h) (hτ : τ < shifts S)
     (hτ' : τ' < shifts S) (hcol : 𝒟.col h (𝒟.cellIdx τ u / h) = 𝒟.col h (𝒟.cellIdx τ' u / h)) :
@@ -196,13 +197,15 @@ theorem exists_offset (hD : shifts S * stride S ≤ 𝒟.D) {h τ u : ℕ} (hh :
     rw [this]
     omega
   · have e1 : ci / h * h * 𝒟.D + 𝒟.D * L - 𝒟.D + (v - 𝒟.D * (ci / h * h) + τ * stride S) =
-        (v + τ * stride S - 𝒟.D) + 𝒟.D * L := by
+        v + τ * stride S + (𝒟.D * L - 𝒟.D) := by
       rw [show ci / h * h * 𝒟.D = 𝒟.D * (ci / h * h) by ring]
       omega
-    rw [e1, Nat.add_mul_mod_self_left, ← Nat.mod_eq_of_lt hu]
+    rw [e1, ← Nat.mod_eq_of_lt hu]
     refine (ZMod.natCast_eq_natCast_iff' _ _ L).mp ?_
-    rw [Nat.cast_sub (by omega), Nat.cast_add, hv, ZMod.natCast_mod, Nat.cast_sub (by omega)]
+    rw [Nat.cast_add, Nat.cast_add, Nat.cast_sub hDL, hv, ZMod.natCast_mod,
+      Nat.cast_sub (show τ * stride S ≤ u + 𝒟.D by omega)]
     push_cast
+    rw [ZMod.natCast_self]
     ring
 
 /-- The coordinate of a site of the data along one axis, from the corner. -/
@@ -247,7 +250,6 @@ theorem diam_base_le (hD : shifts S * stride S ≤ 𝒟.D) {h : ℕ} (hh : 1 ≤
   simp only [mem_product, mem_range] at hk hk'
   rw [Site.dist]
   simp only [add_sub_add_left_eq_sub, Nat.cast_add]
-  rw [add_sub_add_left_eq_sub, add_sub_add_left_eq_sub]
   have e₁ := cyc_natCast_sub_le (L := L) k₁ k₁'
   have e₂ := cyc_natCast_sub_le (L := L) k₂ k₂'
   omega

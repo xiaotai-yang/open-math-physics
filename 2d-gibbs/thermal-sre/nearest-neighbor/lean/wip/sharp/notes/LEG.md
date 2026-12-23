@@ -316,3 +316,45 @@ corr_sub_one_hasSum (hZ hB hτ ha hfar hnear hmain hzone).
 * Records (REC): HEADER, PIECE, SEG, QINS, BLOCK, SCALAR; path order = operator order except inside a slot (letters in list order with running
   sums, then the dressing); payment = running credit inside a slot. Validity of block contents is checked by the processors (op = 0).
 * R2 DONE (FMT): ThermalExpansions assumes (G.s : ℝ) ≤ E^(κ/8). R3 (≤ 4–5 stages near a point / strip count) → OPB after GW1.
+
+### 9'. Status 16:30 — Layer 2 in Lean (GateWords.lean compiles; only corr_sub_one_hasSum is sorry, OPB)
+* LegPieces.lean (SUZ, proved): Leg.GPiece, legEvents, glEvents, sidedEvents, glPieces, TermLabels.pieceOp, glCoefS, Terms.glOp_eq_sum_sides (hh).
+* GateWords.lean, proved: supportedOn_{prop,inv,rem,defect}Part; Terms.supportedOn_stepLeg / stepLeg_eq_zero / supportedOn_Dmain (reach^[K₀+1] Z)
+  / supportedOn_glOp; Scales.terms_binFam; supportedOn_binLetter (thicken {anchor t.1} (letterRad + r₀)); wordRad, pairRad, invRad, fwdRad;
+  stepAt_mem_order; supportedOn_pairOp, supportedOn_invOp, supportedOn_fwdOp; generic reached_filter, conj_eq_conj_reached, conj_eq_conj_filter,
+  cons_after_sublist; slotAnchor, dressSteps (static: bin steps from k on with block zone meeting thicken {slotAnchor k} (R + 768 side_i));
+  conjAt_eq_dress, conjAt_invOp_eq_dress, conjAt_fwdOp_eq_dress (dressing radius = slot radius + r₀).
+* Assigned: OPB corr_sub_one_hasSum (+ long version, markLong), then R3 = strip counts (card_late_near_le, card_blocks_near_le); SUZ FarLetters.lean
+  (Grönwall, near inverse, far bounds with dressing exp(Λ'·letterRad)); REC records/path sum (one dressing per slot, (pre_i, tile) order); CHN circuits.
+* Needed later (GW4, LEG): parameters (level i with 16 F r₀ (K_max+2) ≤ side_i ≤ E^(κ_eff/4), κ_eff = min(κ, 2γ)/2 etc.), the hypotheses of
+  corr_sub_one_hasSum and hU from the parameters, dropped configurations ≤ e^{-a₁E}, cap of the dressing radius by the gate size.
+
+## STATE AT THE PAUSE (LEG)
+FILES OWNED (all compile with /opt/lean/chk.sh):
+* GibbsDepth/IntervalDyson.lean — 626 lines, 0 sorry (P1b: simplexWeight, coef, hasSum_words, norm_all_words, nestedComm_eq_sum_sides, sideWord_eq_prod …).
+* GibbsDepth/LegWords.lean — 561 lines, 0 sorry (P1c: Terms.hasSum_evo_legs, summable_legs, legOp_eq_zero, supportedOn_legOp, legOp_congr).
+* GibbsDepth/GateWords.lean — 944 lines, 1 sorry (`Scales.corr_sub_one_hasSum`, being proved by OPB in its own files GateSums.lean /
+  GateCorrSum.lean; OPB will delete the sorried copy here). Imports StepWords (SUZ), LegPieces (SUZ), OperatorBlocks (OPB).
+* StepWords.lean was handed to SUZ (proved by SUZ, 0 sorry); LegPieces.lean is SUZ's (proved).
+PROVED in GateWords.lean: prod_range_sub_prod_range; Scales.corr_op_sub_one; stepFamily/oldFamily/newFamily with terms_*, sum_*,
+gen_eq_stepFamily, gen_succ_eq_newFamily, gen_eq_oldFamily, oldFamily_eq_newFamily, legOp_old_eq_new; TermLabels.reach_supp_subset_thicken,
+evBound_subset, foldl_evBound_subset, ivBound_subset, foldl_full_subset, legBound_subset_thicken; supportedOn_{prop,inv,rem,defect}Part;
+Terms.supportedOn_stepLeg, stepLeg_eq_zero, supportedOn_Dmain, supportedOn_glOp; reached_filter, prod_reverse_mul_prod, prod_mul_prod_reverse,
+conj_eq_conj_reached, conj_eq_conj_filter, cons_after_sublist; Scales.terms_binFam, supportedOn_binLetter, le_foldr_max, letterRad_le_wordRad,
+nonempty_of_mem_order, stepAt_mem_order, supportedOn_pairOp, conjAt_eq_dress, supportedOn_invOp, supportedOn_fwdOp, conjAt_invOp_eq_dress,
+conjAt_fwdOp_eq_dress, exists_level.
+DEFINITIONS (design §9, near/far): GateParams {kS a c B i}, gateSteps, binSteps, binFam, nStages, letterRad, IsFar, binMain, binLetter, farCoef,
+nearInvCoef, nearProp, nearPropInv, binU (= (1+N)U), binUinv, conjAt, FWord, GateConfig, pairCoef, gateCoef, pairOp, stepAt, invOp, fwdOp,
+gateWord, slotAnchor, dressSteps, wordRad, pairRad, invRad, fwdRad.
+OPEN, with the next concrete step:
+* GW1 (OPB, in progress): corr_sub_one_hasSum + summable_gate + the long-marked-letter version (indicator markLong).
+* Layer 2 (LEG): next step = `supportedOn_binU_binUinv` (dense factors in block zones when (K₀+1)F r₀ + r₀ ≤ side_i/8; needs a lemma
+  SupportedOn.tsum: use supportedOn_iff_mem_range / embed_restrict with the continuous map embed ∘ restrict, `Matrix.tsum_apply` does not
+  exist) and the inverse relations binU * binUinv = 1 = binUinv * binU (from U Ũ = 1 − Q, Neumann, and (1+N)(1+N)⁻¹ = 1 of SUZ's FarLetters);
+  then the grouping of dressSteps into (pre_i, tile) blocks (REC) and the Neumann/near expansions inside the dressing.
+* Weights (SUZ, FarLetters.lean in progress): Grönwall bounds, near inverse, far-letter bound with dressing exp(Λ'·letterRad).
+* R3 strip counts (OPB after GW1): card_late_near_le, card_blocks_near_le (assigned with statements).
+* Records / path sum (REC, in progress, one dressing per slot); circuits GW3 (CHN).
+* GW4 (LEG): parameters (κ_eff = min(κ, 2γ)/2, level i via exists_level with w₁ = 16F r₀(K_max+2), w₂ = E^(κ_eff/4), s ≤ E^(κ/8)),
+  derive the hypotheses hτ hfar hnear hmain hzone and hU from the parameters, cap the dressing radius by the gate size, bound the dropped
+  configurations by e^{-a₁E}, assemble ThermalExpansions with REC's path sum and CHN's circuits.

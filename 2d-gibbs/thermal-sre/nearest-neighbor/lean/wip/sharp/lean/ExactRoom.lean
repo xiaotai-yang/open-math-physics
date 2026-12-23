@@ -416,6 +416,145 @@ theorem thermal_commonAmplitude (hF : Facts C₁ c₁ G H) (hc₁ : 0 ≤ c₁) 
 
 end Thermal
 
+/-! ### The rounded thermal layers -/
+
+section RoundedLayers
+
+theorem size_oneAddGate_le {V : Type} [Fintype V] [DecidableEq V] {q : ℕ} [NeZero q] (S : Finset V) (B : Op S q)
+    (hB : ‖B‖ ≤ 1 / 2) : (oneAddGate S B (by linarith)).size ≤ 3 * ‖B‖ := by
+  have h3 := norm_oneAddGate_inv_le S B hB
+  set g := oneAddGate S B (by linarith) with hg
+  have h1 : g.op - 1 = embed S B := by rw [hg, oneAddGate_op]; abel
+  have h2 : g.inv - 1 = -(g.inv * (g.op - 1)) := by
+    rw [Matrix.mul_sub, g.inv_op, Matrix.mul_one]; abel
+  rw [Gate.size, h2, norm_neg, h1, norm_embed]
+  calc ‖B‖ + ‖g.inv * embed S B‖ ≤ ‖B‖ + ‖g.inv‖ * ‖embed S B‖ := by gcongr; exact norm_mul_le _ _
+    _ ≤ ‖B‖ + 2 * ‖B‖ := by rw [norm_embed]; gcongr
+    _ = 3 * ‖B‖ := by ring
+
+/-- A rounded gate has size at most three times the scale of the rounding. -/
+theorem size_rnd_le {V : Type} [Fintype V] [DecidableEq V] {q : ℕ} [NeZero q] {F T : ℕ} {δ a₀ : ℝ}
+    {g : Gate V q} (h : ∃ B, RndCond F T δ a₀ g B) : (rnd F T δ a₀ g).size ≤ 3 * a₀ := by
+  obtain ⟨B, hB, hr⟩ := rnd_of h
+  obtain ⟨a, -, ha1, ha2, hBa⟩ := hB.1
+  rw [hr]
+  have h1 := size_oneAddGate_le g.supp B (hBa.norm_le.trans ha2)
+  calc _ ≤ 3 * ‖B‖ := h1
+    _ ≤ 3 * a₀ := by linarith [hBa.norm_le]
+
+theorem three_le_exp : (3 : ℝ) ≤ Real.exp (3 / 2) := by
+  have h1 := Real.exp_one_gt_d9
+  have h2 : (1 / 2 : ℝ) + 1 ≤ Real.exp (1 / 2) := Real.add_one_le_exp _
+  have e : Real.exp (3 / 2) = Real.exp 1 * Real.exp (1 / 2) := by rw [← Real.exp_add]; norm_num
+  rw [e]
+  nlinarith
+
+variable {L q r₀ : ℕ} [NeZero L] [NeZero q] {b : ℝ} {C₁ : ℕ} {c₁ : ℝ} {G : Scales L r₀}
+  {H : Interaction L q r₀ b}
+
+/-- The scale of the rounding of the thermal gates at the stage `j`. -/
+def rndScale (r₀ r : ℕ) : ℝ := Real.exp (-(tailRate r₀ / 2 * (r * Real.log r)))
+
+/-- **The rounded thermal layers** are thermal layers with the rate `tailRate / 4`. -/
+theorem thermalLayers_rnd (hF : Facts C₁ c₁ G H) {n p F T₀ : ℕ} {δ₀ : ℝ} (hnp : n + p ≤ G.p)
+    (hround : ∀ j < p, ∀ g ∈ (G.lengthLayers H (n + j)).flatten,
+      ∃ B, RndCond F T₀ δ₀ (rndScale r₀ (G.len (n + j))) g B)
+    (hs : 2 / tailRate r₀ + 1 ≤ Real.log G.s) :
+    ThermalLayers (C₁ : ℝ) (tailRate r₀ / 4) G.M (G.len n) p
+      (fun i => (G.lengthLayers H (n + i)).map (List.map (rnd F T₀ δ₀ (rndScale r₀ (G.len (n + i)))))) := by
+  have hT := hF.thermalLayers hnp
+  have htr := tailRate_pos r₀
+  refine ⟨fun j hj => layered_map (hT.layered j hj) fun g => rnd_supp _ _ _ _ g, fun j hj g' hg' => ?_,
+    fun j hj A d hA => ?_⟩
+  · rw [← List.map_flatten] at hg'
+    obtain ⟨g, hg, rfl⟩ := List.mem_map.mp hg'
+    refine (size_rnd_le (hround j hj g hg)).trans ?_
+    rw [len_add]
+    set r := G.len (n + j) with hr
+    have hs1 : (1 : ℝ) ≤ Real.log G.s := by
+      have : 0 ≤ 2 / tailRate r₀ := by positivity
+      linarith
+    have hsr : G.s ≤ r := by
+      rw [hr, Scales.len]; exact Nat.le_mul_of_pos_left _ (pow_pos G.M_pos _)
+    have hs0 : (0 : ℝ) < G.s := by
+      have := Real.exp_pos 1
+      by_contra h0
+      push_neg at h0
+      have : Real.log G.s ≤ 0 := Real.log_nonpos (Nat.cast_nonneg _) (h0.trans zero_le_one)
+      linarith
+    have hr1 : (G.s : ℝ) ≤ r := by exact_mod_cast hsr
+    have hlogr : 2 / tailRate r₀ + 1 ≤ Real.log r := hs.trans (Real.log_le_log hs0 hr1)
+    have hs3 : (3 : ℝ) ≤ G.s := by
+      have h1 : Real.exp 1 ≤ G.s := by
+        rw [← Real.exp_log hs0]; exact Real.exp_le_exp.mpr hs1
+      have h2 := Real.exp_one_gt_d9
+      have h3 : (2 : ℝ) < G.s := by linarith
+      have h4 : 2 < G.s := by exact_mod_cast h3
+      exact_mod_cast h4
+    have hr3 : (3 : ℝ) ≤ r := hs3.trans hr1
+    -- `(τ/4) r log r ≥ r / 2 ≥ 3 / 2`
+    have hu : 3 / 2 ≤ tailRate r₀ / 4 * (r * Real.log r) := by
+      have h1 : (r : ℝ) * (2 / tailRate r₀) ≤ r * Real.log r :=
+        mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+      have h2 : tailRate r₀ / 4 * ((r : ℝ) * (2 / tailRate r₀)) = r / 2 := by field_simp; ring
+      have h3 : tailRate r₀ / 4 * ((r : ℝ) * (2 / tailRate r₀)) ≤ tailRate r₀ / 4 * (r * Real.log r) :=
+        mul_le_mul_of_nonneg_left h1 (by positivity)
+      linarith
+    have h3e : (3 : ℝ) ≤ Real.exp (tailRate r₀ / 4 * (r * Real.log r)) :=
+      three_le_exp.trans (Real.exp_le_exp.mpr hu)
+    rw [rndScale]
+    have e : Real.exp (-(tailRate r₀ / 2 * (r * Real.log r))) =
+        Real.exp (-(tailRate r₀ / 4) * (r * Real.log r)) * Real.exp (-(tailRate r₀ / 4 * (r * Real.log r))) := by
+      rw [← Real.exp_add]; ring_nf
+    rw [e, Real.exp_neg (tailRate r₀ / 4 * (r * Real.log r))]
+    have hpos : 0 < Real.exp (tailRate r₀ / 4 * (r * Real.log r)) := Real.exp_pos _
+    have hpos2 : 0 ≤ Real.exp (-(tailRate r₀ / 4) * (r * Real.log r)) := (Real.exp_pos _).le
+    rw [← mul_assoc, mul_comm 3, mul_assoc]
+    calc Real.exp (-(tailRate r₀ / 4) * (r * Real.log r)) * (3 * (Real.exp (tailRate r₀ / 4 * (r * Real.log r)))⁻¹)
+        ≤ Real.exp (-(tailRate r₀ / 4) * (r * Real.log r)) * 1 := by
+          refine mul_le_mul_of_nonneg_left ?_ hpos2
+          rw [← div_eq_mul_inv, div_le_one hpos]; exact h3e
+      _ = _ := by rw [mul_one]
+  · have h1 := hT.count j hj A d hA
+    rw [← List.map_flatten, List.filter_map, List.length_map]
+    have e : ((fun g : Gate (Site L) q => decide (¬Disjoint g.supp A)) ∘
+        rnd F T₀ δ₀ (rndScale r₀ (G.len (n + j)))) = fun g : Gate (Site L) q => decide (¬Disjoint g.supp A) := by
+      funext g; simp only [Function.comp_apply, rnd_supp]
+    rw [e]
+    exact h1
+
+end RoundedLayers
+
+/-! ### Frames and products -/
+
+section FrameProducts
+variable {L q : ℕ} [NeZero L] [NeZero q]
+
+/-- **Exact data through the frame**, with the cost bounded by the number of spins of the gate. -/
+theorem frame_data (hq : 2 ≤ q) {k ρ F D T T' Nc : ℕ} {a a' : ℝ} {us : List (List (Gate (Site L) q))}
+    {g : Gate (Site L) q} (hF : 1 ≤ F) (hus : FrameGates k ρ F D us) (hg : ExactData F T a g) (ha : a < 1)
+    (ha' : a ≤ a') (hc : #g.supp ≤ Nc) (hT : T + 2 * (k * (Nc * (2 * (k * ρ) + 1) ^ 2) * D) + 1 ≤ T') :
+    ExactData F T' a' (Gate.conj us.flatten g) := by
+  have h1 := ExactData.conj hg hus.2 ha
+  have h2 := hus.1.length_hit_le g.supp
+  refine ExactData.mono hq hF h1 ?_ ha'
+  calc T + 2 * ((hit us.flatten g.supp).length * D) + 1 ≤
+        T + 2 * (k * (Nc * (2 * (k * ρ) + 1) ^ 2) * D) + 1 := by
+        gcongr; exact h2.trans (Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hc))
+    _ ≤ T' := hT
+
+theorem prod_map_gprod_flatten (D : ℕ → List (List (Gate (Site L) q))) :
+    ∀ l : List ℕ, (l.map fun j => gprod (D j).flatten).prod = gprod (l.flatMap fun j => (D j).flatten)
+  | [] => by simp
+  | j :: l => by
+    rw [List.map_cons, List.prod_cons, List.flatMap_cons, gprod_append, prod_map_gprod_flatten D l]
+
+theorem thermalProd_eq_gprod (p : ℕ) (D : ℕ → List (List (Gate (Site L) q))) :
+    thermalProd p D = gprod ((List.range p).reverse.flatMap fun j => (D j).flatten) :=
+  prod_map_gprod_flatten D _
+
+end FrameProducts
+
 end ExactRoom
 
 end GibbsDepth

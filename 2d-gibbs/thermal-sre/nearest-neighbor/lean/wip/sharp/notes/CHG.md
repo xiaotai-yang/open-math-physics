@@ -1,30 +1,21 @@
 # CHG: change of scale with circuits (group C1). Design, 23 Dec
 
-STATUS 16:50. CHAIN OF C1 (all statements in my files; "PROVED" = 0 sorry, standard axioms):
-  CircuitScalesStatement ⇐ CircuitStepStatement                         PROVED (ITR, ScaleIteration.lean `circuitScales_of_step`)
-  CircuitStepStatement ⇐ Room + Visits + PhysicalFrames + ExactRepair   PROVED (VIS, CircuitStep.lean `circuitStep_of`, needs 2 ≤ q)
-  ExactRepairStatement                                                    PROVED (ROOM, ExactRepair.lean `exact_repair`)
-  RoomStatement (ROOM), PhysicalFramesStatement (PHY)                     in progress
-  VisitsStatement ⇐ PatchVisitStatement                                 PROVED (TV, CircuitVisitsTorus.lean `visits_of_patch`, 2 ≤ q)
-  PatchVisitStatement ⇐ GramBlocksStatement + GradedTransportStatement  in progress (PV, with PAR: average, COD: column blocks)
-  GramBlocksStatement                                                     PROVED (GMB, GramBlocks.lean `gramBlocks`, needs 2 ≤ q)
-  GradedTransportStatement                                                OPEN (GRD reported; parts R1-R4 in sharp/GRD.md)
-  CircuitAmplitudes ⇐ CircuitScalesStatement                              TOP
-STATUS 15:00. Lean files of CHG (all compile, no sorry, standard axioms; lines ≤ 110 characters):
-  GibbsDepth/ScaleCircuits.lean   vocabulary + target statements: `ExactData`, `FrameGates`, `ScaleResolution`, `ScaleResolutionI`,
-     `PhysicalFramesStatement` (PHY; sparse set Rm of unknown sites), `RoomStatement` (ROOM; rate with output c; data at sizeBound/8),
-     `StagesStatement` (VIS: PROVED), `ExactRepairStatement` (ROOM: PROVED, ExactRepair.lean), `CircuitStepStatement` (VIS assembles it,
-     CircuitStep.lean), `VisitWeak`, `VisitUnitary`, `visitPB`, `visitPW`, `VisitsStatement` (agreed with VIS), `ResolvedBy`, `VisitOKBy`.
-  GibbsDepth/ColumnEncoders.lean  PROVED: Lemma 33 (`extU_mul`, `extU_mem_unitary`, `isUnit_extK`), `HasBlock.of_order` and its tools.
-     STATEMENT `GramBlocksStatement` (GMB proves it; B, W fixed first, then blocks for every N).
-  GibbsDepth/CircuitResolution.lean  `CircuitScalesStatement` (start x, end l; output constant K' in F), `CircuitResolutionF` (with the
-     per-gate depth conjunct for TOP). ITR proves CircuitStep → CircuitScales; TOP proves the corollary for `CircuitAmplitudes`.
-  GibbsDepth/CircuitVisits.lean   codes of the visits (`noisyLetter`, `relDev`, `labelFrame`, `firstCenter`, `seedOf`, `labelVecs`),
-     PROVED `sum_char_vecMulVec`, `average_columns_char` (exact average with characters, D7), STATEMENT `PatchVisitStatement` (one visit
-     on a patch). Open: TV (`VisitsStatement` from `PatchVisitStatement`) and PV (`PatchVisitStatement` from GMB + GRD), section 5.
-Helpers for C1: COD (codes, GradedGram, CodeBlocks, FinalCode/FinalVisit = final stage PROVED; now: D5 first codes `first_codes`),
-  GRD (`GradedTransportStatement` with (a)-(d), (c'), (c''); proofs in progress), PHY, ROOM (exact_repair PROVED; room in progress),
-  VIS (stages PROVED; assembly CircuitStep.lean), GMB (GramBlocks.lean), ITR (ScaleIteration*.lean).
+STATUS 13:45 UTC (clock time; the status times in earlier versions of this note, up to "16:50", were guesses and wrong).
+CHAIN OF C1. "PROVED" = 0 sorry, axioms propext, Classical.choice, Quot.sound; checked by CHG by composing everything in one scratch file
+(scratchpad/chg/chain.lean): for 2 ≤ q, `CircuitScalesStatement q r₀`, and with TOP's `circuitAmplitudes_of_scales` also
+`∃ p c, 0 < c ∧ CircuitAmplitudes q r₀ (sparseWeak p c)`, follow from exactly the THREE OPEN statements below.
+  CircuitScalesStatement ⇐ CircuitStepStatement                          PROVED (ITR, `circuitScales_of_step`; q = 1 directly)
+  CircuitStepStatement ⇐ Room + Visits + PhysicalFrames + ExactRepair    PROVED (VIS, `circuitStep_of`, 2 ≤ q)
+  ExactRepairStatement                                                   PROVED (ROOM, `ExactRoom.exact_repair`, 2 ≤ q)
+  VisitsStatement ⇐ PatchVisitStatement                                  PROVED (TV, `VisitsTorus.visits_of_patch`, 2 ≤ q)
+  PatchVisitStatement ⇐ GradedTransportStatement                         PROVED (PV with PAR and COD, `PatchVisit.patchVisit_of_transport`, 2 ≤ q)
+  GramBlocksStatement                                                    PROVED (GMB, `gramBlocks`, 2 ≤ q)
+  OPEN 1: RoomStatement (ROOM).  OPEN 2: PhysicalFramesStatement (PHY).
+  OPEN 3: GradedTransportStatement (GRD: R2, R4; PAR: R1, R3; see GRD.md). It is an unproved hypothesis: the visit, hence the whole chain, is
+    conditional on it. CHG read it for contradictions and found none; that is not a proof. The riskiest part is (d) = R4 (scale 1/100 of the BLOCK).
+Files of CHG (0 sorry): ScaleCircuits.lean (351 lines, statements), ColumnEncoders.lean (345; Lemma 33, `HasBlock.of_order`; statement
+  `GramBlocksStatement`), CircuitResolution.lean (86; `CircuitScalesStatement`, `CircuitResolutionF`), CircuitVisits.lean (278; codes of the visits,
+  `average_columns_char`; statement `PatchVisitStatement`). Do not change a statement there without telling CHG or the coordinator.
 
 GRADING (agreed with COD; GRD's `graded_transport` uses it: `oldOne`, `newOne`): gates g_e(t) = 1 + t^(d_e) b_e (d_e = 1 short, = length long);
   at non-storage sites with letter w: old basis ξ_old(w', t) = |w⟩⟨w| + t²(c₀ − |w⟩⟨w| + σ H_w'), new densities ξ_new(z, t) = |w⟩⟨w| + t²(τ' − |w⟩⟨w|)
@@ -82,11 +73,11 @@ Iterate: l0 (exact synthesis) -> l1 = (log E)^p -> l2 = E^γ. Condition for the 
 ## 3. Parts given to helpers (all with Lean statements)
  PHY = part C (`PhysicalFramesStatement`), ROOM = part A (`RoomStatement`) and the repair (`ExactRepairStatement`), VIS = stages (`StagesStatement`, done),
  GMB = Lemma 23/33 with blocks (`GramBlocksStatement`), ITR = iteration (`CircuitStepStatement → CircuitScalesStatement`). TOP did T1, T2.
- CHG keeps: one visit and `CircuitStepStatement`.
+ Later also: ITR, VIS (`circuitStep_of`), TV, PV, PAR. CHG keeps only the interfaces.
 
 ## 4. Open points (honest list)
- O1 GRD adopted stopping by degree (left version, closed form); in progress in GradedTransport.lean.
- O2 COD has accepted linear distance, k₁ sites off U, and frames f = |w⟩ + O(η), η = √δ (COD's statement, proofs in progress there).
+ O1 GRD adopted stopping by degree (left version, closed form); the statement is in GradedTransport.lean, NOT proved (see OPEN 3).
+ O2 COD has accepted linear distance, k₁ sites off U, and frames f = |w⟩ + O(η), η = √δ (COD, PROVED).
  O3 closed: TOP accepted section 1 and proved the consumers (`sharp_large_of_inputs`, FastUpdates.lean).
  O4 CORRECTED. The first version of this note said that exact blocks for the INVERSES of the approximate amplitude come from InverseBlocks.lean (Lemma 34). That was
     WRONG: the header of that file states that Lemma 34 is not formalized. So the hypothesis `ExactBlocks` of `data_repair` (g' AND g'^-1 exact) cannot be met at
@@ -98,7 +89,7 @@ Iterate: l0 (exact synthesis) -> l1 = (log E)^p -> l2 = E^γ. Condition for the 
  O5 Repair gates of level 1 have diameter 6·768·C₁·X. The tile constant must be chosen after that. No circularity seen, not yet written out.
  O6 Order of the constants in `CircuitAmplitudes`: p must be independent of γ. The number of sublayers and the powers are absolute, so this should hold.
 
-## 5. One visit: contract and proof plan (13:50). Lean: GibbsDepth/CircuitVisits.lean (compiles)
+## 5. One visit: contract and original proof plan (now PROVED from OPEN 3; for the final proof see PV.md and PatchVisit.lean). Lean: GibbsDepth/CircuitVisits.lean (compiles)
 CONTRACT: `CircuitVisits.PatchVisitStatement q` (patch of ≤ C X⁴ spins; circuit version of `ChangeOfScale.T1Body`). Consumers:
   TV: `VisitsStatement q` (ScaleCircuits.lean, agreed with VIS) from `PatchVisitStatement q` + COD's `exists_final_unitary` (FinalCode.lean).
   PV: `PatchVisitStatement q` from `GramBlocksStatement q` (GMB) and `GradedTransport.GradedTransportStatement q` (GRD) as hypotheses.
@@ -121,7 +112,7 @@ PV plan (all on V ⊕ Reg with Reg = new message digits S ⊕ Y'; GMB with Sin =
   are exact partial isometries (exact hiding at t = 0: pure letters); EL, EM small (COD `hasBlock_cols_sub`; C_1 − 1 has a block at scale
   2·(1/100)·(X^λ/2)^(-1) by `HasBlock.of_order` with n₀ = 1, since C_t − 1 = O(t)); flag Cf: COD `h.flag` (Cf†T(0) = 0 for both codes).
   Δ_t = M_(t̄)† M_t − L_(t̄)† L_t = O(t^n₀): COD `isBigO_gram_graded` for both codes (hgood from the sparsity of U: storage in the support of a
-  word of degree < n₀ ≤ C²a²X²/y₀² + O(X^(5/4)/y₀² + X) ≤ K₁ (X/y₀)² when y₀⁴ ≤ X), the character average kills l ≠ l'' at order < n₀,
+  word of degree < n₀ ≤ C²a²X²/y₀² + O(X^(5/4)/y₀² + X) ≤ κ₀ (X/y₀)² when y₀⁴ ≤ X; κ₀ is given first and a is chosen after it, TV), the character average kills l ≠ l'' at order < n₀,
   GRD (c) and (c'') (coefficients of C_t are sums of juntas on ≤ n + X^(3/4) labels) make the average over the old seed exact mod t^n₀
   (SmallUniform (K₁ X)), GRD (a) turns Tr(Ω_t F) into Tr(ξ_new F₋) mod t^n₀; real coefficients (c') give conj √C_(t̄) = √C_t.
   Blocks of L_t, M_t for |t| ≤ X^λ/2: COD `hasBlock_cols`, GRD (d), gate blocks (graded gates 1 + t^d (g − 1)). Coefficient bounds of Δ_t on

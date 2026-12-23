@@ -1,3 +1,4 @@
+import GibbsDepth.GramBlocks
 import GibbsDepth.PatchVisitAverage
 import GibbsDepth.PatchVisitBlocks
 import GibbsDepth.PatchVisitData
@@ -6,21 +7,22 @@ import GibbsDepth.PatchVisitFactor
 /-!
 # One visit of the change of scale on a patch, with circuits
 
-`patchVisit`: the statement `CircuitVisits.PatchVisitStatement`, the circuit version of the local replacement of
-Section 18.5, from Lemma 23 with blocks (`GramBlocksStatement`) and the graded transport
+`patchVisit`: the statement `CircuitVisits.PatchVisitStatement`, the circuit version of the local replacement
+of Section 18.5, from Lemma 23 with blocks (`GramBlocksStatement`) and the graded transport
 (`GradedTransport.GradedTransportStatement`).
 
 **The proof.** The gates and the noise of the codes depend on a formal parameter `t`. The operators `L t` (the
-new code, then the product without the marked gates) and `M t` (the old code, collected over the old seed with a
-character and with the amplitudes `√C_t` of the transport, then all gates) act on the register of the new
+new code, then the product without the marked gates) and `M t` (the old code, collected over the old seed with
+a character and with the amplitudes `√C_t` of the transport, then all gates) act on the register of the new
 message and the patch.
-* Their Gram matrices agree up to `O(t ^ n₀)`, `n₀ = ⌊b X⌋` (`isBigO_visit`): the codes hide the message from words
-  of small degree, the average over the old seed is exact below `n₀`, and the transport moves the marked gates
-  into the densities.
-* They have blocks of bounded scale for `|t| ≤ X ^ μ` (`columnBlocks`), so the Gram difference at `t = 1` has a
-  block at the scale `e^{-c' X log X}` (`exists_delta_block`).
+* Their Gram matrices agree up to `O(t ^ n₀)`, `n₀ = ⌊b X⌋` (`isBigO_visit`): the codes hide the message from
+  words of small degree, the average over the old seed is exact below `n₀`, and the transport moves the marked
+  gates into the densities.
+* They have blocks of bounded scale for `|t| ≤ X ^ μ` (`columnBlocks`), so the Gram difference at `t = 1` has
+  a block at the scale `e^{-c' X log X}` (`exists_delta_block`).
 * Lemma 23 and Lemma 33 with blocks give the factors `B` and `W` (`exists_visit_factor`).
-* The average over the new letters, the shifts and the characters is exact (`VisitAverage.exists_exact_average`).
+* The average over the new letters, the shifts and the characters is exact
+  (`VisitAverage.exists_exact_average`).
 -/
 
 noncomputable section
@@ -107,12 +109,14 @@ theorem patchVisit (q : ℕ) [NeZero q] (hq : 2 ≤ q) (hG : GramBlocksStatement
     rw [Real.sq_sqrt hκ₀.le] at h2
     calc 9 * C ^ 2 * b ^ 2 = (b * (3 * C)) ^ 2 := by ring
       _ ≤ κ₀ := h2
-  obtain ⟨X₃, P', HF⟩ := exists_visit_factor (q := q) hq hG (C := C) hC hμ (hμlam.trans (min_le_right _ _)) hb0 Q
+  obtain ⟨X₃, P', HF⟩ := exists_visit_factor (q := q) hq hG (C := C) hC hμ (hμlam.trans (min_le_right _ _))
+    hb0 Q
   obtain ⟨X₄, HA⟩ := VisitAverage.exists_exact_average q C
   obtain ⟨X₅, hX₅1, HN⟩ := exists_visit_numbers (C := C) (κ₀ := κ₀) hb0
   refine ⟨max (max (max X₁ X₂) (max X₃ X₄)) (max X₅ (2 * q ^ 3)), 2, P', μ * b / 8, by positivity, ?_⟩
   intro V _ _ E dist X F gate len l mark _ D I hX hF tri grow H hmark hD hDI hIC hV hgate m y₀ κ k₁ S Y' D₁ D₂
-    _ _ _ _ _ _ _ _ U good₁ good₂ c₁ c₂ p₁ r₁ p₂ r₂ Mg a s w δ c₀ σ σ' hUne hrim hsparse hy₀ hy₀X hκκ hk₁ hgood
+    _ _ _ _ _ _ _ _ U good₁ good₂ c₁ c₂ p₁ r₁ p₂ r₂ Mg a s w δ c₀ σ σ' hUne hrim hsparse hy₀ hy₀X hκκ hk₁
+      hgood
     hm3 hm5 hMg hc₀ hδ hσ hlσ hσ' hσσ' hlσ'
   have hX1 : X₁ ≤ X := ((le_max_left _ _).trans ((le_max_left _ _).trans (le_max_left _ _))).trans hX
   have hX2 : X₂ ≤ X := ((le_max_right _ _).trans ((le_max_left _ _).trans (le_max_left _ _))).trans hX
@@ -136,7 +140,8 @@ theorem patchVisit (q : ℕ) [NeZero q] (hq : 2 ≤ q) (hG : GramBlocksStatement
   obtain ⟨g, hg0, hg⟩ := HA hX4 hU' (fun x _ => ⟨(hext x).2.1, (hext x).2.2⟩) hIC hm3 hc₀ hδ hσ hσ1 hσ' hσσ'
     hlσ' hS hbα hW hcoord hreal hfew
   -- the coordinates are close to one
-  have hCn : ∀ (t : ℂ), ‖t‖ ≤ (X : ℝ) ^ lamG → ∀ z w', ‖evalP N₀ (Cc z w') t - 1‖ ≤ 1 / 100 := fun t ht z w' =>
+  have hCn : ∀ (t : ℂ), ‖t‖ ≤ (X : ℝ) ^ lamG → ∀ z w', ‖evalP N₀ (Cc z w') t - 1‖ ≤ 1 / 100 :=
+    fun t ht z w' =>
     norm_evalP_sub_one_le (hdb t ht) z w'
   have hN₀ : 1 ≤ N₀ := by
     by_contra h0
@@ -149,7 +154,8 @@ theorem patchVisit (q : ℕ) [NeZero q] (hq : 2 ≤ q) (hG : GramBlocksStatement
     calc (X : ℝ) ^ lam ≤ (X : ℝ) ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le hXr (min_le_right _ _)
       _ = X := Real.rpow_one _
   have hlamp : 0 < (X : ℝ) ^ lam := by positivity
-  obtain ⟨hGo, hGn, hη⟩ := VisitData.gradedData_visit (w := w) (m := m) (a := a) hq hX6 hlamp.le hlamX hc₀ hδ hσ
+  obtain ⟨hGo, hGn, hη⟩ := VisitData.gradedData_visit (w := w) (m := m) (a := a) hq hX6 hlamp.le hlamX hc₀ hδ
+    hσ
     hσ' hσσ'
   -- the blocks for the columns
   have hgate' : ∀ e ∈ l, HasBlock (F * (P₁ * (X + 1) ^ P₁)) (P₁ * (X + 1) ^ P₁) (sizeBound c X (len e))
@@ -173,7 +179,8 @@ theorem patchVisit (q : ℕ) [NeZero q] (hq : 2 ≤ q) (hG : GramBlocksStatement
   have hgood' := fun (w₁ w₂ : List E) (hw₁ : ∀ e ∈ w₁, e ∈ l) (hw₂ : ∀ e ∈ w₂, e ∈ l) =>
     good_words (n₀ := n₀) hC H hsparse hκ₀ hb0.le hb1 hbC hy₀ hy₀X hn1 hn2 hκκ hn₀b
       (hn₀X.trans ((by omega : X ≤ 2 * X).trans hk₁)) (good := fun T => good₁ T ∧ good₂ T) hgood hw₁ hw₂
-  have hfew' : ∀ z (n : ℕ), ∃ (ι : Type) (_ : Fintype ι) (Tl : ι → Finset I) (f : ι → (I → Fin q × Fin q) → ℂ),
+  have hfew' : ∀ z (n : ℕ), ∃ (ι : Type) (_ : Fintype ι) (Tl : ι → Finset I)
+      (f : ι → (I → Fin q × Fin q) → ℂ),
       (∀ i, #(Tl i) ≤ n + ⌊(X : ℝ) ^ (3 / 4 : ℝ)⌋₊ ∧ ∀ w w', (∀ x ∈ Tl i, w x = w' x) → f i w = f i w') ∧
         ∀ w, Cc z w n = ∑ i, f i w := fun z n => by
     obtain ⟨ι, hι, Tl, f, h1, h2⟩ := hfew z n
@@ -200,7 +207,8 @@ theorem patchVisit (q : ℕ) [NeZero q] (hq : 2 ≤ q) (hG : GramBlocksStatement
           ((1 / 2) ^ N) W := by
     intro a' s' k
     obtain ⟨hdisc, hL0, hM0, hL0b, hM0b, hCf, hEL, hEM⟩ := HC hX2 hF hV H.length_le H.len_pos
-      (List.filter_sublist (p := fun e => ¬ mark e)) hgate' c₁ c₂ p₁ r₁ p₂ r₂ Mg a a' s s' k hm5 hGo hGn hη hUne
+      (List.filter_sublist (p := fun e => ¬ mark e)) hgate' c₁ c₂ p₁ r₁ p₂ r₂ Mg a a' s s' k hm5 hGo hGn hη
+        hUne
       hCc0 hdb' _ _ rfl rfl
     have hord := isBigO_visit (l' := l') hq c₁ c₂ p₁ r₁ p₂ r₂ hMg a a' s s' hlamp hGo hGn k (n₀ := n₀)
       (fun e he => List.mem_of_mem_filter he) hgood' hN₀ hCc0 hreal hfew'
@@ -216,7 +224,8 @@ theorem patchVisit (q : ℕ) [NeZero q] (hq : 2 ≤ q) (hG : GramBlocksStatement
           fun t => (hRt t).symm
         gcongr) rfl rfl
     obtain ⟨B, Bi, W, hWu, hBB, hfac, hnorm, hblk, hcirc⟩ := HF hX3 hF hV hR hn3 hn₀X
-      (fun t => stepOp_blank I gate len X l' _ t) (fun t => stepOp_blank I gate len X l _ t) hdisc hL0 hM0 hL0b
+      (fun t => stepOp_blank I gate len X l' _ t) (fun t => stepOp_blank I gate len X l _ t) hdisc hL0 hM0
+        hL0b
       hM0b hCf hEL hEM hord
     refine ⟨B, Bi, W, hWu, hBB, ?_, hnorm, hblk, hcirc⟩
     have h1 := factor_cols I gate len X l hfac
@@ -231,6 +240,11 @@ theorem patchVisit (q : ℕ) [NeZero q] (hq : 2 ≤ q) (hG : GramBlocksStatement
     (fun a' s' => rootAmp N₀ Cc Mg a' a s' s 1)
     (fun a' s' l y => norm_rootAmp_sq hreal Mg a' a s' s
       (hCn 1 (by rw [norm_one]; exact Real.one_le_rpow hXr hlamG.le)) l y) hfac ω hω
+
+/-- One visit on a patch, with Lemma 23 supplied by `gramBlocks`. The graded transport is the only
+hypothesis. -/
+theorem patchVisit_of_transport (q : ℕ) [NeZero q] (hq : 2 ≤ q) (hT : GradedTransportStatement q) :
+    PatchVisitStatement q := patchVisit q hq (gramBlocks q hq) hT
 
 end PatchVisit
 end GibbsDepth

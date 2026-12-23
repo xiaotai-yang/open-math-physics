@@ -62,3 +62,35 @@ Axioms of all proved theorems: propext, Classical.choice, Quot.sound. Against GE
 Plan for the open ones (as designed): items = sort slotOpt by (none last, recOf) [= srt by ListSort.eq_of_pairwise_of_filter + entries_sort], candidates (slot, corner k) with corner/owner from geoNum,
 sort by (none last, cell), then group_index/group_size and a lookup of (cell, pos+1) for sep; padExp from the all-cells candidates (pos = 0 entries contribute (len-1)/chunk);
 table/phases = per offset t of the blocks of side B: Fast.rom over the blocks + ite + Runs.computes, summed with Computes.add (exactly one t contributes); counts + PhaseDepth.letters + Computes.phase.
+
+### STATE AT THE PAUSE (RGN, who took over section 6; 23 Dec ~13:45)
+* PROVED by RGN: none of the 11 open statements yet. The project files are UNCHANGED: GibbsDepth/RegionClassical.lean
+  (5 sorry: fast_regionItems, fast_cellLen, fast_cellItem, fast_padExp, fast_crossSlots) builds (chk.sh OK, 5 sorry);
+  GibbsDepth/RegionNumbers.lean (6 sorry: PhaseDepth.letters, Computes.phase, computes_table, phaseDepth_uses,
+  Fast.entries_prod, Exec.Setup.hasBlock_start) is unchanged since CLS (built 13:13).
+* AGREED with CUT (not yet edited in the file): `fast_crossSlots` gets `Fast Λ N 800` instead of 500 (it needs fast_tr = 600).
+* Draft (UNCOMPILED) of the list lemmas for the items: sharp/rgn/new/RgnList.lean (groupItems, cellGroup, flatMap_cellGroup,
+  groupItems_ofFn, card_lt_filter_ofFn). Sandbox: sharp/rgn/sand.sh (`./sand.sh RgnList` compiles new/RgnList.lean
+  as GibbsDepth.RgnList), sharp/rgn/sl.sh (checks a scratch file).
+* NEXT CONCRETE STEP: compile RgnList.lean and fix it; then fast_regionItems as an internal version with exponent ~650:
+  (1) sort slotOpt stably by `WithTop recOf` ⇒ reduceOption = List.ofFn (srt (usedSlots κ)) (ListSort.eq_of_pairwise_of_filter
+  + entries_sort + reduceOption_slotOpt); (2) candidates on Fin (4m), slot-major (index 4i+k): corner k of the sorted slot i
+  (from geoNum with τ of fast_tr, `geoNum_val`), kept if owner = ρ; sort stably by `WithTop (toLex cell)` ⇒ reduceOption =
+  T := (cellList h ρ).flatMap (c ↦ (items c).map (pairNum c, ·)) (same method, key = cell only); (3) group_index,
+  group_size, Fast.layer (entry j+1) ⇒ groupItems T (groupItems_ofFn), and itemList = (groupItems T).map mkItem by
+  flatMap_cellGroup (cellItems = cellGroup mapped by mkItem; sep from the next slot by eq_test of the e epoch digits,
+  cross from geoNum low ≠ high, site from fast_slotPos).
+* Then: cellLen = Fast.count on that array with h = nCells, ρ = (0,0) (key = cell; requests with a coordinate ≥ q^W give 0);
+  cellItem = Fast.lookup on it with key "cell if pos = ((len-1)/chunk)·chunk + t" (t ≥ 4m: constant none); padExp = Fast.sum_all
+  over the entries with pos = 0 of (len-1)/chunk, nUsed and nCross by card_filter, the truncated differences by comparisons
+  with div_const; crossSlots = τ (fast_tr) + per slot geoNum (low ≠ high; owner of home by div_const, h = 0 separately).
+* RegionNumbers plans: letters: U = extendOp inl (productOp fun v => diagonal (u v)), one layer by freeLayerOn_productOp
+  (V empty: U = 1); Computes.phase: σ⁻¹ · (ψ on the output letters) · σ, PermDepth.inv; entries_prod: group_scan, then
+  Fast.lookup on the REVERSED (entry, scan) table finds the last entry of the key, getD 1; computes_table: one clean circuit
+  per offset t ∈ [0,B)² (div/mod_const, lookup of the block in the constant table, key none for blocks ≥ q^W, Fast.rom of
+  T (B·blk i + t), Fast.computes), summed by Computes.add from the identity (`Computes 0` of the constant none);
+  phaseDepth_uses: per offset t, Fast.count of the uses per (block c, label g) (phase 1 for repeated or out-of-range blocks),
+  the phase u^count by digits is ONE layer of letter phases (prove a depth-1 PhaseDepth.letters; the stated depth
+  card V · synthDepth is too large for n·|G| letters), Computes.phase, PhaseDepth.prod over t (needs a lemma: PhaseDepth
+  with more blanks); hasBlock_start: indicator of fast_valid (Runs.hasBlock_indicator) · ini/nxt/fin blocks of X.Small
+  in parallel on copied records (HasBlock.parallel + HasBlock.computed) · HasBlock.pow_digits (q⁻¹)^padExp fed by fast_padExp.

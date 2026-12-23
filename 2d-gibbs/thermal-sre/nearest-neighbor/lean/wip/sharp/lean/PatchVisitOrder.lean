@@ -8,10 +8,10 @@ The graded Gram matrices of the new and of the old columns of a visit agree up t
 * `exists_words`, `exists_gram_words`: the graded product and its Gram matrix are sums of words of gates with
   the prefactors `t ^ (degree)`.
 * `card_pair_sites`, `siteBound_le`: a word of degree below `a X` meets few storage sites.
-* `isBigO_seed_average`, `exists_juntas`: the average over the old seed is the mean under the product law of the
-  labels, up to `O(t ^ n₀)`, since every coefficient below `n₀` is a sum of functions of few labels.
-* `isBigO_old_gram`: the Gram matrix of the old columns, collected with the amplitudes `√C_t` and a character of
-  the old seed, is the one that is expected for the new densities and the new product.
+* `isBigO_seed_average`, `exists_juntas`: the average over the old seed is the mean under the product law of
+  the labels, up to `O(t ^ n₀)`, since every coefficient below `n₀` is a sum of functions of few labels.
+* `isBigO_old_gram`: the Gram matrix of the old columns, collected with the amplitudes `√C_t` and a character
+  of the old seed, is the one that is expected for the new densities and the new product.
 -/
 
 set_option linter.unusedSectionVars false
@@ -28,7 +28,8 @@ open Transport ProductLaws LocalReplacement ExactCodes GradedTransport GradedGra
 /-! ### The graded product as a sum of words -/
 
 section Words
-variable {V : Type*} [Fintype V] [DecidableEq V] {q : ℕ} {E : Type*} (gate : E → Gate V q) (len : E → ℕ) (X : ℕ)
+variable {V : Type*} [Fintype V] [DecidableEq V] {q : ℕ} {E : Type*} (gate : E → Gate V q) (len : E → ℕ)
+    (X : ℕ)
 
 /-- The total degree of a word of gates. -/
 def wdeg (w : List E) : ℕ := (w.map (deg X len)).sum
@@ -42,7 +43,8 @@ theorem exists_words (l : List E) : ∃ (ι : Type) (_ : Fintype ι) (w : ι →
     (∀ i, (w i).Sublist l ∧ SupportedOn (wsupp gate (w i)) (A i)) ∧
       ∀ t : ℂ, gopT gate len X l t = ∑ i, t ^ wdeg len X (w i) • A i := by
   induction l with
-  | nil => exact ⟨Unit, inferInstance, fun _ => [], fun _ => 1, fun _ => ⟨List.Sublist.refl _, SupportedOn.one _⟩,
+  | nil => exact ⟨Unit, inferInstance, fun _ => [], fun _ => 1, fun _ =>
+    ⟨List.Sublist.refl _, SupportedOn.one _⟩,
       fun t => by simp [gopT, wdeg]⟩
   | cons e l ih =>
     obtain ⟨ι, _, w, A, h1, h2⟩ := ih
@@ -113,7 +115,8 @@ theorem card_gate_sites (hC : 1 ≤ C) (H : WeakList dist C c X gate len l)
     have h2 := H.cone_subset (len e) (H.len_pos e he) [e] (List.singleton_sublist.mpr he)
       (fun e' he' => by rw [List.mem_singleton.mp he']) {x}
     have h3 : (u : V) ∈ cone ([e].map gate) {x} := by
-      rw [List.map_cons, List.map_nil, cone, if_neg (not_disjoint_iff.mpr ⟨x, hx, mem_singleton_self x⟩), cone]
+      rw [List.map_cons, List.map_nil, cone, if_neg (not_disjoint_iff.mpr ⟨x, hx, mem_singleton_self x⟩),
+        cone]
       exact mem_union_right _ hu.1
     obtain ⟨y, hy, h4⟩ := mem_near.mp (h2 h3)
     rwa [mem_singleton.mp hy] at h4
@@ -192,7 +195,7 @@ theorem card_pair_sites (hC : 1 ≤ C) (H : WeakList dist C c X gate len l)
     ((siteBound_add_le C X y₀ (Nat.cast_nonneg _) (Nat.cast_nonneg _)).trans_eq ?_))
   rw [Nat.cast_add]
 
-/-- **Words of small degree meet few storage sites.** The order `a X` is small enough for the fraction `κ₀`. -/
+/-- **Words of small degree meet few storage sites.** The order `a X` is small for `κ₀`. -/
 theorem siteBound_le {κ₀ a D : ℝ} (hκ : 0 < κ₀) (ha : 0 ≤ a) (ha1 : a ≤ 1) (haC : 9 * C ^ 2 * a ^ 2 ≤ κ₀)
     (hy : 1 ≤ y₀) (hyX : y₀ ^ 4 ≤ X) (hX1 : 8 * C ^ 2 / κ₀ ≤ (X : ℝ) ^ (3 / 4 : ℝ))
     (hX2 : 72 / κ₀ ≤ (X : ℝ) ^ (1 / 2 : ℝ)) (hD : 0 ≤ D) (hDa : D ≤ a * X) :
@@ -263,7 +266,8 @@ theorem isBigO_seed_average {Mg : I → Matrix (Fin (m + 2)) S (ZMod q)} (hM : S
     (hg : ∀ i w w', (∀ x ∈ T i, w x = w' x) → g i w = g i w') {n₀ : ℕ} (hk : ∀ i, n i < n₀ → #(T i) ≤ k) :
     (fun t : ℂ => ((q : ℂ) ^ Fintype.card S)⁻¹ * ∑ l : S → ZMod q, ∑ i, t ^ n i * g i (shortLabel Mg a l s) -
       ∑ w, (plaw q m a w : ℂ) * ∑ i, t ^ n i * g i w) =O[𝓝 0] fun t => t ^ n₀ := by
-  have h1 : ∀ t : ℂ, ((q : ℂ) ^ Fintype.card S)⁻¹ * ∑ l : S → ZMod q, ∑ i, t ^ n i * g i (shortLabel Mg a l s) -
+  have h1 : ∀ t : ℂ, ((q : ℂ) ^ Fintype.card S)⁻¹ *
+      ∑ l : S → ZMod q, ∑ i, t ^ n i * g i (shortLabel Mg a l s) -
       ∑ w, (plaw q m a w : ℂ) * ∑ i, t ^ n i * g i w = ∑ i, t ^ n i *
         (((q : ℂ) ^ Fintype.card S)⁻¹ * ∑ l : S → ZMod q, g i (shortLabel Mg a l s) -
           ∑ w, (plaw q m a w : ℂ) * g i w) := fun t => by
@@ -309,9 +313,9 @@ theorem productOp_graded (P D : I → Matrix (Fin q) (Fin q) ℂ) (t : ℂ) :
     split_ifs <;> simp
   rw [h1, productOp_smul', prod_ite_mem, univ_inter, prod_const, ← pow_mul]
 
-/-- **The stored coordinates times a test are polynomials of juntas.** Let the coefficient of `t ^ n` in `C_t(w)` be
-a sum of functions of at most `n + r` labels. Then the coefficient of `t ^ n` in `C_t(w) Tr (ξ_t(w) W_t)` is one too,
-for the graded product densities `ξ_t(w) = P + t² D(w)` and a polynomial `W_t`. -/
+/-- **The stored coordinates times a test are polynomials of juntas.** Let the coefficient of `t ^ n` in
+`C_t(w)` be a sum of functions of at most `n + r` labels. Then the coefficient of `t ^ n` in `C_t(w) Tr
+(ξ_t(w) W_t)` is one too, for the graded product densities `ξ_t(w) = P + t² D(w)` and a polynomial `W_t`. -/
 theorem exists_juntas {I : Type} [Fintype I] [DecidableEq I] {N r : ℕ} {Cw : (I → Fin q × Fin q) → ℕ → ℂ}
     (hC : ∀ n : ℕ, ∃ (ι : Type) (_ : Fintype ι) (Tl : ι → Finset I) (f : ι → (I → Fin q × Fin q) → ℂ),
       (∀ i, #(Tl i) ≤ n + r ∧ ∀ w w', (∀ x ∈ Tl i, w x = w' x) → f i w = f i w') ∧ ∀ w, Cw w n = ∑ i, f i w)
@@ -348,7 +352,8 @@ theorem exists_juntas {I : Type} [Fintype I] [DecidableEq I] {N r : ℕ} {Cw : (
     refine sum_congr rfl fun A _ => ?_
     rw [Matrix.mul_sum, trace_sum, mul_sum]
     refine sum_congr rfl fun j _ => ?_
-    rw [Matrix.smul_mul, Matrix.mul_smul, trace_smul, trace_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul, pow_add,
+    rw [Matrix.smul_mul, Matrix.mul_smul, trace_smul, trace_smul, smul_eq_mul, smul_eq_mul, smul_eq_mul,
+      pow_add,
       pow_add]
     ring
 
@@ -387,11 +392,11 @@ variable {V : Type} [Fintype V] [DecidableEq V] {I : Finset V} {S Y' D₁ : Type
   [Fintype Y'] [DecidableEq Y'] [Fintype D₁] [DecidableEq D₁] {m k₀ r : ℕ} {U : Finset I}
   {good₁ : Finset I → Prop}
 
-/-- **The Gram matrix of the collected old columns.** Let `C_t` be the coordinates of the densities `Ω_t(z)` in the
-graded old basis, and let the partial traces of `Ω_t(z) F_t` and `Ξ_t(z) F'_t` agree up to `O(t ^ n₀)`, where
-`Ξ_t(z)` is the graded new product density. Then the old columns, collected with the amplitudes `A` (`A² = C_t`)
-and a character of the old seed, have the Gram matrix against `F_t` that is expected for the new densities
-against `F'_t`, up to `O(t ^ n₀)`. -/
+/-- **The Gram matrix of the collected old columns.** Let `C_t` be the coordinates of the densities `Ω_t(z)`
+in the graded old basis, and let the partial traces of `Ω_t(z) F_t` and `Ξ_t(z) F'_t` agree up to `O(t ^ n₀)`,
+where `Ξ_t(z)` is the graded new product density. Then the old columns, collected with the amplitudes `A` (`A²
+= C_t`) and a character of the old seed, have the Gram matrix against `F_t` that is expected for the new
+densities against `F'_t`, up to `O(t ^ n₀)`. -/
 theorem isBigO_old_gram (hq : 2 ≤ q) (c₁ : Code q I D₁ (S ⊕ (S ⊕ Y')) 5 U good₁) (p₁ : Word D₁ q)
     (r₁ : I × Fin 6 → ZMod q) {Mg : I → Matrix (Fin (m + 2)) S (ZMod q)} (hM : SmallUniform k₀ Mg)
     (a : I → Fin q × Fin q) (s : I → Fin (m + 2) → ZMod q) {w : I → Fin q} {η : I → ℝ}
@@ -418,7 +423,8 @@ theorem isBigO_old_gram (hq : 2 ≤ q) (c₁ : Code q I D₁ (S ⊕ (S ⊕ Y')) 
     (hA : ∀ l y, ContinuousAt (fun t => A t l y) 0)
     (hA2 : ∀ᶠ t in 𝓝 (0 : ℂ), ∀ l y, star (A (conj t) l y) * A t l y =
       evalP N (Cc (z' y) (shortLabel Mg a (digits l) s)) t) (k : Word S q) :
-    (fun t => (cols I (charCol I (labelVecs c₁ p₁ r₁ Mg a s (gradedFrame U w η R₀ 0 (conj t))) (A (conj t)) k))ᴴ *
+    (fun t => (cols I (charCol I (labelVecs c₁ p₁ r₁ Mg a s (gradedFrame U w η R₀ 0 (conj t))) (A (conj t))
+      k))ᴴ *
         F t * cols I (charCol I (labelVecs c₁ p₁ r₁ Mg a s (gradedFrame U w η R₀ 0 t)) (A t) k) -
       gramDens I (fun y => ξ' (z' y) t) (F' t)) =O[𝓝 0] fun t => t ^ n₀ := by
   -- the old vectors and their Gram matrix
@@ -463,7 +469,8 @@ theorem isBigO_old_gram (hq : 2 ≤ q) (c₁ : Code q I D₁ (S ⊕ (S ⊕ Y')) 
     ∑ l, evalP N (Cc (z' y) (zs l)) t * tr t (zs l) else 0 with hmainT
   have hconj : Tendsto (fun t : ℂ => conj t) (𝓝 0) (𝓝 0) := Complex.continuous_conj.tendsto' 0 0 (map_zero _)
   have hbd : ∀ l y, (fun t => A t l y) =O[𝓝 0] fun _ => (1 : ℂ) := fun l y => (hA l y).isBigO_one ℂ
-  have hbd' : ∀ l y, (fun t => star (seedPhase k l * A (conj t) l y)) =O[𝓝 0] fun _ => (1 : ℂ) := fun l y => by
+  have hbd' : ∀ l y, (fun t => star (seedPhase k l * A (conj t) l y)) =O[𝓝 0] fun _ => (1 : ℂ) :=
+    fun l y => by
     refine IsBigO.of_norm_left ?_
     simp only [norm_star]
     exact (((hbd l y).comp_tendsto hconj).const_mul_left (seedPhase k l)).norm_left
@@ -471,10 +478,12 @@ theorem isBigO_old_gram (hq : 2 ≤ q) (c₁ : Code q I D₁ (S ⊕ (S ⊕ Y')) 
       (W t *ᵥ charCol I (v t) (A t) k y') - mainT t) =O[𝓝 0] fun t => t ^ n₀ := by
     have h5 : (fun t => ((q ^ Fintype.card S : ℕ) : ℂ)⁻¹ * ∑ l, ∑ l', star (seedPhase k l * A (conj t) l y) *
         (seedPhase k l' * A t l' y') * (G t (Sum.elim l y) (Sum.elim l' y') -
-          if (Sum.elim l y : Word (S ⊕ (S ⊕ Y')) q) = Sum.elim l' y' then tr t (zo (Sum.elim l y)) else 0)) =O[𝓝 0]
+          if (Sum.elim l y : Word (S ⊕ (S ⊕ Y')) q) = Sum.elim l' y' then tr t (zo (Sum.elim l y))
+            else 0)) =O[𝓝 0]
         fun t => t ^ n₀ := by
       refine (IsBigO.sum fun l _ => IsBigO.sum fun l' _ => ?_).const_mul_left _
-      have h6 := ((hbd' l y).mul ((hbd l' y').const_mul_left (seedPhase k l'))).mul (h2 (Sum.elim l y) (Sum.elim l' y'))
+      have h6 := ((hbd' l y).mul ((hbd l' y').const_mul_left (seedPhase k l'))).mul
+        (h2 (Sum.elim l y) (Sum.elim l' y'))
       simpa only [mul_one, one_mul] using h6
     refine h5.congr' (hA2.mono fun t ht => ?_) EventuallyEq.rfl
     dsimp only
@@ -488,12 +497,14 @@ theorem isBigO_old_gram (hq : 2 ≤ q) (c₁ : Code q I D₁ (S ⊕ (S ⊕ Y')) 
       congr 1
       refine sum_congr rfl fun l _ => ?_
       rw [sum_eq_single l (fun l' _ hl => by
-        rw [if_neg fun h => hl (funext fun i => congrFun h (Sum.inl i)).symm, mul_zero]) (by simp), if_pos rfl,
+        rw [if_neg fun h => hl (funext fun i => congrFun h (Sum.inl i)).symm, mul_zero]) (by simp),
+          if_pos rfl,
         hzo', ← ht l y]
       have h7 := star_seedPhase_mul_self k l
       rw [star_mul']
       calc star (seedPhase k l) * star (A (conj t) l y) * (seedPhase k l * A t l y) * tr t (zs l) =
-            (star (seedPhase k l) * seedPhase k l) * (star (A (conj t) l y) * A t l y * tr t (zs l)) := by ring
+            (star (seedPhase k l) * seedPhase k l) * (star (A (conj t) l y) * A t l y * tr t (zs l)) := by
+              ring
         _ = _ := by rw [h7, one_mul]
     · rw [sum_eq_zero fun l _ => sum_eq_zero fun l' _ => ?_, mul_zero]
       rw [if_neg fun h => hy (funext fun i => congrFun h (Sum.inr i)), mul_zero]
@@ -508,7 +519,8 @@ theorem isBigO_old_gram (hq : 2 ≤ q) (c₁ : Code q I D₁ (S ⊕ (S ⊕ Y')) 
       rw [if_neg hy, if_neg hy, sub_zero]
     subst hy
     -- the average over the seeds
-    obtain ⟨ι, _, n, T, g, hg, hT, hjun⟩ := exists_juntas (N := N) (hC (z' y)) (pureDens U w) (pureDev U η R₀) nJ
+    obtain ⟨ι, _, n, T, g, hg, hT, hjun⟩ := exists_juntas (N := N) (hC (z' y)) (pureDens U w) (pureDev U η R₀)
+      nJ
       fun j => sand I (oind o) (oind o') (B j)
     have h9 : ∀ t w', evalP N (Cc (z' y) w') t * tr t w' = ∑ i, t ^ n i * g i w' := fun t w' => by
       rw [← hjun, htrdef, hW]
@@ -535,7 +547,8 @@ theorem isBigO_old_gram (hq : 2 ≤ q) (c₁ : Code q I D₁ (S ⊕ (S ⊕ Y')) 
           ← sub_mulVec]
       simp only [h13]
       refine (IsBigO.of_bound (vnorm (col I (ind I fun _ => (0 : Fin q)) (oind o)) *
-        vnorm (col I (ind I fun _ => (0 : Fin q)) (oind o'))) (Eventually.of_forall fun t => ?_)).trans (htr (z' y))
+        vnorm (col I (ind I fun _ => (0 : Fin q)) (oind o'))) (Eventually.of_forall fun t => ?_)).trans
+          (htr (z' y))
       refine (norm_form_le _ _ _).trans_eq ?_
       ring
     refine (h10.add h12).congr_left fun t => ?_

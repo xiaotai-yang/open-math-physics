@@ -1,0 +1,15 @@
+-- DRAFT (not compiled, not in the project): expanded configurations, sum side of GW2. See sharp/REC.md.
+-- structure ExpConfig (ι) (n) : mark pos new, inv : Fin n → List (SFWord ι), fwd : Fin n → Option (SFWord ι),
+--   dr : Bool → Fin n → ℕ → SWord ι   (near word of dressing bin t of slot (fw,k)),
+--   dl : Bool → Fin n → ℕ → ℕ × SWord ι (defect power, near inverse word).
+-- SLetter ι := GLetter ι × List Bool (sides in legEvents order), sideFn x i := x.2.getD i false.
+-- Scales.dressKey t := pre i (lev t.1) (anchor t.1) * num i ^ 2 + idx.1 * num i + idx.2   (block key, (pre_i, tile))
+-- Scales.dressIdx k R := ((range nSteps).drop k).filter (zone(block(stepAt t)) meets thicken {slotAnchor k} (R+768 side_i))
+-- Scales.dressKeys k R := image of dressKey, sorted;  dressBins k R κ := dressIdx filtered by key κ (time order)
+-- slotRad ps := (max pairRad over factors) + r₀ ;  fwdFam mark pos new k m (family of far letter m of fwd slot k)
+-- leftOps  = keys reversed, bins reversed: [Ũ_t] ++ replicate m Q_t ++ near-inverse-word letters reversed (pieces)
+-- factorOps = factors in order: far word letters (pieces, family) ++ near inverse word reversed (family old)
+-- rightOps = keys, bins: near word letters (pieces) ++ [U_t]
+-- slotOps = [] for an empty slot, else leftOps ++ factorOps ++ rightOps ; expOps = inv slots k desc ++ fwd slots k asc
+-- expCoef e = [ExpFit ∧ MarkLong] * gateCoef e.base * ∏ slotCoef (side coefs of all letters, nearCoef/nearInvCoef of
+--   dressing words) ; ExpFit = sides of right length, dressing data zero outside dressIdx of nonempty slots.

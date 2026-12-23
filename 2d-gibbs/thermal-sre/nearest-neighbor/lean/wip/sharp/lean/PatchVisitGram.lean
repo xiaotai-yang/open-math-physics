@@ -6,13 +6,14 @@ import GibbsDepth.PatchVisitDefs
 The operators `stepOp` of a visit act on the register `R` of the new message and the patch `V`. This file
 connects them with the columns `LocalReplacement.cols I v` with an environment, and with operators on `V`.
 
-* `envIn R I`: the isometry `|y⟩ ⊗ |env⟩ ↦ |y⟩ ⊗ |0⟩_I ⊗ |env⟩`. `colOpV_eq`, `stepOp_eq`: the operators through
-  the columns.
-* `stepOp_gram`: the Gram matrix of `stepOp` at `t`, with the conjugate point for the bra, is that of the columns
-  for the operator `gramT`. `stepOp_blank`: the region `I` is blank before, the register `R` after.
+* `envIn R I`: the isometry `|y⟩ ⊗ |env⟩ ↦ |y⟩ ⊗ |0⟩_I ⊗ |env⟩`. `colOpV_eq`, `stepOp_eq`: the operators
+  through the columns.
+* `stepOp_gram`: the Gram matrix of `stepOp` at `t`, with the conjugate point for the bra, is that of the
+  columns for the operator `gramT`. `stepOp_blank`: the region `I` is blank before, the register `R` after.
 * `exists_patch`, `factor_cols`: a factorization `M = B W L` with factors off the register gives the
   factorization of the columns on the patch.
-* `hasBlock_patch`, `norm_patch_sub_le`, `approxOn_patch`: blocks and circuits on `V`, with the register as work.
+* `hasBlock_patch`, `norm_patch_sub_le`, `approxOn_patch`: blocks and circuits on `V`, with the register as
+  work.
 -/
 
 set_option linter.unusedSectionVars false
@@ -164,7 +165,8 @@ variable {E : Type*} (gate : E → Gate V q) (len : E → ℕ) (X : ℕ) (l : Li
 /-- The operators of a visit through the columns with an environment. -/
 theorem stepOp_eq (v : ℂ → Word R q → Word I q → ℂ) (t : ℂ) : stepOp gate len X l I v t =
     addWord (Function.Embedding.inr : V ↪ R ⊕ V) 0 * (gopT gate len X l t * cols I (v t)) * (envIn R I)ᴴ := by
-  rw [stepOp, colOpV_eq, ← Matrix.mul_assoc, ← Matrix.mul_assoc, extendOp_mul_addWord, Matrix.mul_assoc _ _ (cols I (v t))]
+  rw [stepOp, colOpV_eq, ← Matrix.mul_assoc, ← Matrix.mul_assoc, extendOp_mul_addWord, Matrix.mul_assoc _ _
+    (cols I (v t))]
 
 /-- On the blank region the operators of a visit are the products of the gates after the columns. -/
 theorem stepOp_mul_envIn (v : ℂ → Word R q → Word I q → ℂ) (t : ℂ) : stepOp gate len X l I v t * envIn R I =
@@ -226,7 +228,8 @@ theorem compl_register : ((univ.map (Function.Embedding.inl : R ↪ R ⊕ V))ᶜ
   rcases x with x | x <;> simp
 
 /-- An operator off the register acts on the patch. -/
-theorem exists_patch {B : Op (R ⊕ V) q} (hB : SupportedOn (univ.map (Function.Embedding.inl : R ↪ R ⊕ V))ᶜ B) :
+theorem exists_patch {B : Op (R ⊕ V) q}
+    (hB : SupportedOn (univ.map (Function.Embedding.inl : R ↪ R ⊕ V))ᶜ B) :
     ∃ B₀ : Op V q, extendOp (Function.Embedding.inr : V ↪ R ⊕ V) B₀ = B := by
   rw [compl_register] at hB
   obtain ⟨B₀, -, h⟩ := exists_extendOp _ hB
@@ -257,7 +260,8 @@ theorem norm_patch_sub_le (B' : Op (R ⊕ V) q) (B : Op V q) :
   have h : (addWord (Function.Embedding.inr : V ↪ R ⊕ V) 0 : Matrix (Word (R ⊕ V) q) (Word V q) ℂ)ᴴ * B' *
       addWord (Function.Embedding.inr : V ↪ R ⊕ V) 0 - B =
       (B' - extendOp (Function.Embedding.inr : V ↪ R ⊕ V) B).submatrix
-        (fillWord (Function.Embedding.inr : V ↪ R ⊕ V) 0) (fillWord (Function.Embedding.inr : V ↪ R ⊕ V) 0) := by
+        (fillWord (Function.Embedding.inr : V ↪ R ⊕ V) 0)
+          (fillWord (Function.Embedding.inr : V ↪ R ⊕ V) 0) := by
     rw [← addWord_star_mul_mul, Matrix.mul_sub, Matrix.sub_mul, addWord_star_mul_extendOp,
       Matrix.mul_assoc B, addWord_star_mul_self, Matrix.mul_one]
   rw [h]
@@ -278,7 +282,8 @@ theorem approxOn_patch {d w : ℕ} {ε : ℝ} {W : Op V q}
       extendOp_mul_addWord]
     simp only [Matrix.mul_assoc]
   rw [h2]
-  exact (Matrix.l2_opNorm_mul _ _).trans ((mul_le_of_le_one_right (norm_nonneg _) (norm_addWord_le _ _)).trans h1)
+  exact (Matrix.l2_opNorm_mul _ _).trans ((mul_le_of_le_one_right (norm_nonneg _) (norm_addWord_le _ _)).trans
+    h1)
 
 end Region
 

@@ -4,13 +4,13 @@ import GibbsDepth.ColumnEncoders
 /-!
 # One visit on a patch: the Gram difference of the two families of operators
 
-* `continuousAt_rootAmp`, `rootAmp_conj_mul`, `norm_rootAmp_sq`: the amplitudes `√C_t` are continuous at `t = 0`,
-  their squares are the coordinates `C_t`, and at `t = 1` they are the roots of positive numbers.
+* `continuousAt_rootAmp`, `rootAmp_conj_mul`, `norm_rootAmp_sq`: the amplitudes `√C_t` are continuous at `t =
+  0`, their squares are the coordinates `C_t`, and at `t = 1` they are the roots of positive numbers.
 * `good_words`: a word of small degree and few deviating sites form a good set for the codes.
 * `isBigO_visit`: **the order of the Gram difference** of the operators `L t` (new code, product without the
   marked gates) and `M t` (collected old code, all gates).
-* `exists_delta_block`: **a small block for the Gram difference at `t = 1`**, from the order of vanishing at `t = 0`
-  and blocks of bounded scale on a circle (`HasBlock.of_order`).
+* `exists_delta_block`: **a small block for the Gram difference at `t = 1`**, from the order of vanishing at
+  `t = 0` and blocks of bounded scale on a circle (`HasBlock.of_order`).
 -/
 
 set_option linter.unusedSectionVars false
@@ -94,7 +94,8 @@ theorem rootAmp_conj_mul : ∀ᶠ t in 𝓝 (0 : ℂ), ∀ (l : Word S q) (y : W
 omit [Fintype V] in
 include hreal in
 /-- The amplitudes at `t = 1`. -/
-theorem norm_rootAmp_sq (h1 : ∀ z w, ‖evalP N₀ (Cc z w) 1 - 1‖ ≤ 1 / 100) (l : Word S q) (y : Word (S ⊕ Y) q) :
+theorem norm_rootAmp_sq (h1 : ∀ z w, ‖evalP N₀ (Cc z w) 1 - 1‖ ≤ 1 / 100) (l : Word S q)
+    (y : Word (S ⊕ Y) q) :
     ‖rootAmp N₀ Cc Mg a' a s' s 1 l y‖ ^ 2 =
       (evalP N₀ (Cc (shortLabel Mg a' (seedOf y) s') (shortLabel Mg a (digits l) s)) 1).re := by
   rw [rootAmp, LetterFrames.norm_cs_sq]
@@ -119,7 +120,8 @@ variable {q : ℕ} [NeZero q] {V : Type} [Fintype V] [DecidableEq V] {E : Type} 
 /-- **The good sets.** A word of degree `n` and fewer than `n₀ - n` deviating sites are not enough to see the
 message. -/
 theorem good_words (hC : 1 ≤ C) (H : WeakList dist C c X gate len l)
-    (hs : ∀ (x : V) (r : ℕ), #(U.filter fun u : I => dist x u ≤ r) ≤ (r / y₀ + 3) ^ 2) {κ₀ a : ℝ} (hκ : 0 < κ₀)
+    (hs : ∀ (x : V) (r : ℕ), #(U.filter fun u : I => dist x u ≤ r) ≤ (r / y₀ + 3) ^ 2) {κ₀ a : ℝ}
+      (hκ : 0 < κ₀)
     (ha : 0 ≤ a) (ha1 : a ≤ 1) (haC : 9 * C ^ 2 * a ^ 2 ≤ κ₀) (hy : 1 ≤ y₀) (hyX : y₀ ^ 4 ≤ X)
     (hX1 : 8 * C ^ 2 / κ₀ ≤ (X : ℝ) ^ (3 / 4 : ℝ)) (hX2 : 72 / κ₀ ≤ (X : ℝ) ^ (1 / 2 : ℝ))
     (hκκ : κ₀ * ((X : ℝ) / y₀) ^ 2 ≤ κ) {n₀ : ℕ} (hn₀ : (n₀ : ℝ) ≤ a * X) (hk₁ : n₀ ≤ k₁)
@@ -133,7 +135,8 @@ theorem good_words (hC : 1 ≤ C) (H : WeakList dist C c X gate len l)
       rw [union_inter_distrib_right, disjoint_iff_inter_eq_empty.mp hT, empty_union, inter_assoc, inter_self]
     rw [h1]
     have h2 := card_pair_sites hC H hs hw hw'
-    have h3 := siteBound_le (C := C) (X := X) (y₀ := y₀) (D := ((wdeg len X w + wdeg len X w' : ℕ) : ℝ)) hκ ha ha1
+    have h3 := siteBound_le (C := C) (X := X) (y₀ := y₀) (D := ((wdeg len X w + wdeg len X w' : ℕ) : ℝ))
+      hκ ha ha1
       haC hy hyX hX1 hX2 (Nat.cast_nonneg _) (le_trans (by exact_mod_cast (by omega : _ ≤ n₀)) hn₀)
     exact_mod_cast h2.trans (h3.trans hκκ)
   · have h1 : (T ∪ ((wsupp gate w ∪ wsupp gate w').subtype (· ∈ I) ∩ U)) \ U ⊆ T := fun x hx => by
@@ -149,7 +152,8 @@ variable {S Y' D₁ D₂ : Type} [Fintype S] [DecidableEq S] [Fintype Y'] [Decid
 gates) and `M t` (collected old code, all gates) have the same Gram matrices up to `O(t ^ n₀)`. The good sets
 contain the words of degree below `n₀`, `C_t` are the coordinates of densities `Ω_t(z)` in the graded old
 basis, and the partial traces of the transport agree up to `O(t ^ n₀)`. -/
-theorem isBigO_visit (hq : 2 ≤ q) (c₁ : Code q I D₁ (S ⊕ (S ⊕ Y')) 5 U good₁) (c₂ : Code q I D₂ (S ⊕ Y') 5 U good₂)
+theorem isBigO_visit (hq : 2 ≤ q) (c₁ : Code q I D₁ (S ⊕ (S ⊕ Y')) 5 U good₁)
+    (c₂ : Code q I D₂ (S ⊕ Y') 5 U good₂)
     (p₁ : Word D₁ q) (r₁ : I × Fin 6 → ZMod q) (p₂ : Word D₂ q) (r₂ : I × Fin 6 → ZMod q)
     {Mg : I → Matrix (Fin (m + 2)) S (ZMod q)} (hM : SmallUniform k₀ Mg) (a a' : I → Fin q × Fin q)
     (s s' : I → Fin (m + 2) → ZMod q) {w : I → Fin q} {η : I → ℝ}
@@ -188,7 +192,8 @@ theorem isBigO_visit (hq : 2 ≤ q) (c₁ : Code q I D₁ (S ⊕ (S ⊕ Y')) 5 U
   obtain ⟨ι, _, w₁, w₂, B, hB, hF⟩ := exists_gram_words gate len X l
   have h2 := isBigO_old_gram hq c₁ p₁ r₁ hM a s h hτ (fun j => (hB j).2.2)
     (nJ := fun j => wdeg len X (w₁ j) + wdeg len X (w₂ j)) (n₀ := n₀)
-    (fun j T hT hn => (hgood _ _ (fun e he => (hB j).1.subset he) (fun e he => (hB j).2.1.subset he) T hT hn).1)
+    (fun j T hT hn => (hgood _ _ (fun e he => (hB j).1.subset he) (fun e he => (hB j).2.1.subset he)
+      T hT hn).1)
     hF hC hk hΩ hΞ hcoord (ξ' := fun z t x => gradedDens U w η R₀' R₁' t x (z x)) hξ' htr
     (fun y => shortLabel Mg a' (seedOf y) s') (A := fun t => rootAmp N₀ Cc Mg a' a s' s t)
     (continuousAt_rootAmp hN h0 Mg a' a s' s) (rootAmp_conj_mul hN h0 hreal Mg a' a s' s) k
@@ -201,7 +206,8 @@ theorem isBigO_visit (hq : 2 ≤ q) (c₁ : Code q I D₁ (S ⊕ (S ⊕ Y')) 5 U
         cols I (charCol I (labelVecs c₁ p₁ r₁ Mg a s (gradedFrame U w η R₀ 0 t))
           (rootAmp N₀ Cc Mg a' a s' s t) k)) * (envIn (S ⊕ Y') I)ᴴ := fun t => by
     rw [hL, hMM]
-    have h4 := stepOp_gram I gate len X l' (fun t => labelVecs c₂ p₂ r₂ Mg a' s' (gradedFrame U w η R₀' R₁' t)) t
+    have h4 := stepOp_gram I gate len X l' (fun t => labelVecs c₂ p₂ r₂ Mg a' s'
+      (gradedFrame U w η R₀' R₁' t)) t
     have h5 := stepOp_gram I gate len X l (fun t => charCol I (labelVecs c₁ p₁ r₁ Mg a s
       (gradedFrame U w η R₀ 0 t)) (rootAmp N₀ Cc Mg a' a s' s t) k) t
     rw [Matrix.mul_sub, Matrix.sub_mul]
@@ -249,9 +255,9 @@ def deltaDepth (q v K d w : ℕ) : ℕ :=
 
 def deltaWork (K w : ℕ) : ℕ := w + w + 2 + Blocks.indexSize K
 
-/-- **A small block for the Gram difference of a visit.** The families `L` and `M` are holomorphic on `|t| ≤ T`,
-with norms at most two and approximate blocks at the scale two, and their Gram matrices agree up to `O(t ^ n₀)`.
-Then the Gram difference at `t = 1` has a block at the scale `16 (T / 2)^(-n₀)`, up to the errors. -/
+/-- **A small block for the Gram difference of a visit.** The families `L` and `M` are holomorphic on `|t| ≤
+T`, with norms at most two and approximate blocks at the scale two, and their Gram matrices agree up to `O(t ^
+n₀)`. Then the Gram difference at `t = 1` has a block at the scale `16 (T / 2)^(-n₀)`, up to the errors. -/
 theorem exists_delta_block (hq : 2 ≤ q) {L M : ℂ → Op W q} {T : ℝ} (hT : 4 ≤ T) {n₀ : ℕ}
     (hd : ∀ t, ‖t‖ ≤ T → DifferentiableAt ℂ L t ∧ DifferentiableAt ℂ M t)
     (hn : ∀ t, ‖t‖ ≤ T → ‖L t‖ ≤ 2 ∧ ‖M t‖ ≤ 2)
@@ -306,7 +312,8 @@ theorem exists_delta_block (hq : 2 ≤ q) {L M : ℂ → Op W q} {T : ℝ} (hT :
     refine ⟨L₁ᴴ * L₂ - M₁ᴴ * M₂, by convert h4 using 1; norm_num, ?_⟩
     have h5 := norm_gram_sub_le hε hε1 (hn _ (hconj t (hptT j))).1 (hn t (hptT j)).1 hL₁' hL₂'
     have h6 := norm_gram_sub_le hε hε1 (hn _ (hconj t (hptT j))).2 (hn t (hptT j)).2 hM₁' hM₂'
-    have h7 : L₁ᴴ * L₂ - M₁ᴴ * M₂ - Δ t = (L₁ᴴ * L₂ - (L (conj t))ᴴ * L t) - (M₁ᴴ * M₂ - (M (conj t))ᴴ * M t) := by
+    have h7 : L₁ᴴ * L₂ - M₁ᴴ * M₂ - Δ t = (L₁ᴴ * L₂ - (L (conj t))ᴴ * L t) -
+      (M₁ᴴ * M₂ - (M (conj t))ᴴ * M t) := by
       exact sub_sub_sub_comm _ _ _ _
     rw [h7]
     exact (norm_sub_le _ _).trans (by linarith)

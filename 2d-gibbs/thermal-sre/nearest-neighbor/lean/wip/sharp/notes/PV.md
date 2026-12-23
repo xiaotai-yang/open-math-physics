@@ -1,7 +1,13 @@
 # PV: one visit on a patch (`patchVisit : GramBlocksStatement q → GradedTransportStatement q → PatchVisitStatement q`). Notes, 23 Dec
 
+STATUS 23 Dec, end: PROVED. `PatchVisit.patchVisit (q) (hq : 2 ≤ q) (hG : GramBlocksStatement q) (hT : GradedTransportStatement q) : PatchVisitStatement q`,
+0 sorry, axioms propext, Classical.choice, Quot.sound. `patchVisit_of_transport` needs only hT (GMB's `gramBlocks` is used). OPEN: GradedTransportStatement (GRD).
+Main steps in Lean: `isBigO_visit` (PatchVisitDelta), `columnBlocks` (COD), `exists_delta_block`, `exists_visit_factor`, `exists_exact_average` (PAR).
+Constants: K₁ = 2, order b = min(a, 1, √κ₀/(3C)), c' = μ b / 8.
+
 Files: PatchVisitDefs.lean (definitions + COD's statement, compiles), PatchVisitBlocks.lean (COD), PatchVisitAverage.lean (PAR),
-PatchVisitGram.lean, PatchVisitOrder.lean, PatchVisit.lean (PV).
+PatchVisitData.lean (PAR),
+PatchVisitGram.lean, PatchVisitOrder.lean, PatchVisitDelta.lean, PatchVisitFactor.lean, PatchVisit.lean (PV).
 
 ## 1. Operators (spins R ⊕ V, R = S ⊕ Y' register of the new message, Sin = I.map inr, Sout = univ.map inl)
  old vectors v_t(l, y) = labelVecs c₁ … (gradedFrame U w η R₀ 0 t)         : Word (S ⊕ R) → Word I → ℂ

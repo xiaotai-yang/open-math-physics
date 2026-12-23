@@ -2,6 +2,8 @@
 
 Files (all mine, all PROVED, 0 sorry), in the order of the imports:
 * GibbsDepth/ExactCodes.lean   — frames, codes, exact hiding, exact average, existence with linear distance, gluing of tile codes.
+* GibbsDepth/ExactHiding.lean  — Task 1 in the form of HidingCode.lean: `exists_exact_hiding`, `exists_exact_hiding_tiles` (arbitrary densities off U, Hides k 0,
+  exact average), `exists_isFrame` (every density has a frame). Not used by the other files.
 * GibbsDepth/CodeCircuits.lean — the encoder as a product of circuits and few-spin operators; exact encoders for unit vectors.
 * GibbsDepth/LetterFrames.lean — frames near a pure letter that are power series in the noise amplitude.
 * GibbsDepth/StorageSites.lean — choice of the storage sites, resolution of the noisy input, codes on the tiles and on blocks of tiles.
@@ -48,3 +50,12 @@ PatchVisitBlocksAux: `Sizes.exists_exponent` (one exponent for all costs), `exis
 * The new spread needs one more power of t than the old one (corr = O(t)), since the old labels are only k-wise independent.
 * Final stage without flag sites: the storage letters of all code vectors are codewords, so a word whose storage letters are a codeword changed at one
   site is orthogonal to all of them, at any noise. Hence 1 - (A - C)(A - C)† is an exact unitary; amplification with δ = 0 is exact.
+
+## STATE AT THE PAUSE (23 Dec, after 13:41)
+* The task "take a separable part of ROOM or PHY" had begun before the pause. ROOM gave me one part, `ExactRoom.exists_noise_data` (exact data of the
+  noise gates V' K_x V'⁻¹), in the new file GibbsDepth/ExactRoomNoise.lean (statement, `noiseCost` and import by ROOM, proof by me).
+  FINISHED: chk.sh OK, 0 sorry, axioms propext, Classical.choice, Quot.sound, 108 lines, no line > 110.
+* NOT integrated: the file is untracked in git and not in GibbsDepth.lean. ROOM's ExactRoom.lean is meant to import it; at the pause no file does.
+* ROOM has NOT been told that the proof is finished (no messages during the pause). After the pause: tell ROOM (a9a029c17a450fc78).
+* PHY (a4fd86a05321f20ca) has not been asked. Nothing else is open on my side; no process of mine is running.
+* Copy of the file and of the axioms check: scratchpad/cod/room/.

@@ -57,3 +57,45 @@ C := bigC C₁ + 6000 C_r, c := smallc C₁ (c_T/4) (≤ c_T/4).
 ## 2. Why the hypothesis on s uses the output c
 Exact blocks of thermal gates exist only at the scale e^{-(c_T/2) r log r} (exists_blockGate_lengthLayers), not at e^{-c₁ r log r}. A short thermal gate
 needs ExactData at X^{-100}; with c ≤ c_T/4 the hypothesis gives a_s ≤ X^{-220}. (Exact synthesis instead would cost (144q²)^{O(log² X)}.)
+
+## STATE AT THE PAUSE (ROOM)
+
+**Proved (0 sorry, axioms checked where stated):**
+- `GibbsDepth.ExactRoom.exact_repair (q r₀) [NeZero q] (hq : 2 ≤ q) : ExactRepairStatement q r₀` and the version with separated layers
+  `exact_repair_sep` (GibbsDepth/ExactRepair.lean). Axioms: propext, Classical.choice, Quot.sound.
+- Exact-data calculus (GibbsDepth/ExactRoomAux.lean): `ExOn` API, `exists_sum`, `exactData_of`, `exists_conj_pair`, `exists_push_pair`
+  (O4 solved: g - 1 = Y (1 + R)⁻¹ with truncated Neumann inverses), `oneAddGate`, `exists_neumann`, `RndCond`, `rnd`, `norm_rnd_sub_le`,
+  `synth_data`, `ExactData.conj` (conjugation by exact frame circuits), `ExactData.mono`.
+- ExactRepair.lean also: `exists_repairLayers_sep`, `exists_thermal_round`, `Qr`, `exists_pair_data`, `r_scale_le`, `repairCost`.
+- Geometry (GibbsDepth/ExactRoomFrame.lean): `noisy_resolution_explicit` (Lemma 25 with explicit noise gates push lV (n₀ u x)),
+  `frame_explicit`, `LocalList` API, `localList_ratioList`, `count_le_extra`, `branch_weakForm_explicit` (Section 17.4 with the frame
+  given, repair layers in front; output PreWeakForm (bigC C₀ + (NH+1) CH) (smallc C₀ c₀) X with explicit origin of every weak gate).
+- Assembly pieces (GibbsDepth/ExactRoom.lean): `CommonAmplitude.localCost`, `change_identity` (gprod D_u · T N = T' N'),
+  `change_weakProduct` (D_u is a WeakProduct), `layered_map`, `weak_layers_spec`, `exists_rnd_data` (rounded thermal gate: ExactData with
+  r = 0), `thermal_scale_le` (scale e^{-(τ/2) r log r} ≤ sizeBound c X len / 8), `thermal_commonAmplitude`, `size_oneAddGate_le`,
+  `size_rnd_le`, `rndScale`, `thermalLayers_rnd` (rounded layers are ThermalLayers C₁ (τ/4)), `frame_data`, `thermalProd_eq_gprod`.
+
+**Open: `theorem room (q r₀) [NeZero q] (hq : 2 ≤ q) : RoomStatement q r₀`** (to be added at the end of ExactRoom.lean).
+- Delegated to COD (at the pause, not checked by me): `exists_noise_data` in GibbsDepth/ExactRoomNoise.lean (statement fixed by me,
+  owned by COD; exact data of the noise gates push lV' (n₀ u x) via exists_pair_data + exists_push_pair).
+- Next concrete step: write `room`. Plan (all pieces above):
+  constants: from exists_thermal_round (C₀T CT KT), exists_rnd_data, exists_noise_data, exact_repair_sep with C_r := 8449 C₁
+  (needs 768 C₁ ≤ C_r); output C := bigC C₁ + (442 + 1) (6 C_r + 2), c := smallc C₁ (tailRate r₀ / 4), C₀ := max C₀T C₀r,
+  p₁ := 5760 (m = 12 in noise_numerics), Y₀ := max of the numeric thresholds (2k, 25 log S + 330136, 80^80, 1537 C₁,
+  102400 C₁^4 + 5778, the hcnt constant, 10^13 C₁², 4(c+1)², X₀r), P from a Poly bound of the total cost.
+  Steps: unpack ScaleResolution; noisy_resolution_explicit with lV = (ampLayers n).flatten, k₁ = 2k, y := ρ, ρ := ρc = 768 C₁ y,
+  K := K_L = ((2ρc+1)² y⁴) y⁴ (LocalCost from Facts.commonAmplitude at y + CommonAmplitude.localCost), δ = e^{-X^{1/20}},
+  t from noise_numerics; rounding with T₀ = CT (X+1)^KT + 1, δ₀ = e^{-X^16}: amplitude rnd .. (1/2), thermal stages rnd .. (rndScale);
+  change lists D_u (change_identity, change_weakProduct → WeakProduct (C_r X) (X^4) e^{-X^14}); exact_repair_sep with ρ := X,
+  r := k ρ (≤ 442 layers, separated); per branch (z, u, y) branch_weakForm_explicit (k₁ := k, y := ρ, ρ := ρc, C₀ := C₁,
+  c₀ := τ/4, NH = 442, CH = 6 C_r + 2, dH = 6 C_r X); exact data of the four kinds of weak gates via frame_data:
+  thermal (exists_rnd_data + thermal_scale_le), old weak (given, η ≤ X^{-110}), noise (exists_noise_data, scale X^{-100}/8),
+  repair (exact_repair_sep, e^{-X²} ≤ e^{-c X log X}/8). Then `#print axioms room`.
+
+**Files (owned by ROOM), state at the pause:**
+- GibbsDepth/ExactRoomAux.lean: 658 lines, compiles, 0 sorry.
+- GibbsDepth/ExactRepair.lean: 621 lines, compiles, 0 sorry.
+- GibbsDepth/ExactRoomFrame.lean: 888 lines, compiles, 0 sorry.
+- GibbsDepth/ExactRoom.lean: 560 lines, compiles, 0 sorry (does not yet contain `room`).
+- GibbsDepth/ExactRoomNoise.lean: created by ROOM with the statement + sorry (compiled OK), handed to COD; at the pause it had 108
+  lines and no `sorry` text (COD's work, compile state not checked by ROOM).

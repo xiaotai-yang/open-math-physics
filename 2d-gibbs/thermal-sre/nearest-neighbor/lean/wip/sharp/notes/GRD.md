@@ -1,4 +1,6 @@
 # GRD: graded blocks and graded transport (C1b). Notes, 23 Dec
+READ THE LAST SECTION FIRST ("STATE AT THE PAUSE", 13:45 UTC). Clock times before it were my estimates and are up to 1.5 h too late;
+the plan for R2 and R4 in "Remaining" is SUPERSEDED by it (no histories are needed).
 
 Files (mine): GibbsDepth/GradedBlocks.lean, GibbsDepth/GradedTransport.lean, GibbsDepth/GradedTransportAux.lean (to come).
 STATUS 14:50 UTC (report sent to the coordinator). GradedBlocks.lean PROVED (0 sorry, 882 lines). GradedTransport.lean
@@ -131,3 +133,59 @@ r j = X/4 + j 4C(ceil X^(1/8) + 1), N = n0 / ceil X^(1/8) + 1, n0 = floor(X/(40C
 GradedTransportStatement is NOT proved; the remaining work is R1-R4 above (estimate ~3000 lines). GRD now works on R1 (concrete (a)),
 then R2. R3 (coordinates in the graded old basis, against the interface "coeff n B = sum of terms on small S, scalars below degree
 c X^(7/8)") is independent and could go to another helper (COD knows the frames/duals); R4 (blocks) needs R2 and R3.
+
+## STATE AT THE PAUSE (23 Dec, 13:45 UTC by `date`)
+`GradedTransportStatement q` is NOT proved. Nobody has assembled it. Split: PAR = R1, R3; TV = R4a (offered, I accepted, no answer seen yet);
+GRD = R2, R4b, assembly.
+
+### Files (project dir GibbsDepth/)
+ GradedBlocks.lean, GradedTransport.lean (statement), GradedTransportAux.lean : integrated by the coordinator, 0 sorry, axioms checked.
+ GradedTransportHist.lean  : 0 sorry. ONLY shared definitions: s8, wlen, lvlR, lvlN, newCoef, xiS, keptS (= B(z)), omegaPre, omegaS, PatchHyp.
+ GradedTransportNorms.lean : 0 sorry. comp/eq_sum_comp (clusters by Moebius inversion), fewOn, wn/dn (weighted norms), dn_ratio_le, wn_step_le,
+                             wn_kept_le, wn_avg_le, FewBelow, fewBelow_step/sweep/sweeps.
+ GradedTransportKept.lean  : 0 sorry. patch_siteData, patch_reach, patch_start, bnd_lt_lvlR, Fits, cleared, levS, keptS_eq, supportedOn_levS,
+                             scalar_levS (low degree => scalar), few_levS (few sites), siteBound, clusterBound, travel.
+ The last three are NEW, not imported by GibbsDepth.lean; `#print axioms` was NOT run on them. No file of mine is broken.
+ Files of others for this statement: PAR: GradedTransportDual.lean (done according to PAR), GradedTransportCoords.lean, GradedTransportValues.lean
+ (in progress). TV: HistoryBlocks.lean (planned).
+
+### R2 = (b): new plan WITHOUT histories; about half done
+ Idea: only two facts on the kept part are needed: (i) weighted operator norm wn T N (keptS z) <= X^(-90), T = X^lam0; (ii) coefficient n is a sum of
+ operators with <= clusterBound sites in the rim, and a scalar for n < X^(3/4). Then the clusters are the Moebius components comp S (coeff n B),
+ norm <= 2^#S ||coeff n B||; the number of sets S, e^(X^(1/8)#S) and the dual factors are all beaten by T^(-n), n >= X^(3/4).
+ DONE: the algebra of both facts (Norms, Kept). NEXT STEPS, in this order (all in Kept.lean or a new file):
+  1. rim := {y | X/4 <= depth y <= X}. Lemma: A on Z and on R, A in fewOn Z M => A = sum over S in R.powerset, #S <= M of comp S A (from eq_sum_comp).
+     Apply it to each summand lo (j s8) (levS j) of keptS_eq (j = 0 vanishes), then add up (comp is additive).
+  2. SSupp I (keptS z), coefficients 0 and >= n0 vanish (coeff_kept_eq_zero), under Fits and 0 < n0.
+  3. (I1) omega_identity: copy the proof of `graded_identity` (Aux) with the explicit omegaS; `Fits` replaces hbig.
+  4. Numbers with y = X^(1/8) >= Y0(C, c, q), n0 = floor(X/(20C)), lam0 = min(c/2, 1): Fits C X n0; clusterBound C X <= X^(1/2)/4;
+     travel C X n < X/4 for n < y^6; ||op - 1|| T^(deg e) <= X^(-99) for e in l, so wsize <= X^(-95), kappa <= X^(-94); eps <= X^(-16) in wn_avg_le;
+     number of steps lvlN * (|V| n0) <= C X^6, so rho^steps <= 2 and wn (keptS z) <= X^(-90).
+  5. (I2) exists_clusters: index set = subsets S of the rim with #S <= clusterBound, W S z n = comp S (coeff n (keptS z)),
+     b S n = 2^#S X^(-90) T^(-n) if n >= 1 and (S = {} or n >= y^6), else 0.
+  6. (b) at t = 1: W S z = hermPart ((sum_n W S z n) * prodDens S (gsite .. z 1)), Omega_1 = value of omegaS (PAR's HasVal).
+ The rim gives also dist(S, D) >= X/4 (not asked for in the statement).
+
+### Interface with PAR (agreed by both, messages of 13:31-13:36)
+ Omegac z n := coeff n (omegaS .. n0 z), n0 = floor(a X), a = 1/(20 C), N := n0 + 3 #I + 1 (omegaS and Cc vanish from N on).
+ (I1), GRD -> PAR: SSupp I (omegaS z), Hermitian coefficients, EqBelow n0 (pt I (omegaS z * gramS l)) (pt I (xiS z * gramS (l.filter not mark))).
+ (I2), GRD -> PAR: finite family S, W, b with coeff n (keptS z) = sum W a z n; W a z n on S a; S a in I, off U, #S <= X^(1/2)/4; W a z n = 0 for
+   n < 2 #S + 1, for n = 0 and for n >= n0; ||W a z n|| <= b a n; sum_a e^(X^(1/8)#S) sum_n X^(lam n) b a n <= X^(-11).  BOTH NOT YET PROVED.
+ PAR -> GRD: (a), (c), (c'), (c''), (e) for this Omegac; dualT / testT (trace_oldOne_dualT, trace_newOne_dualT = 1 + t corr, exists_corr_le, norm_dualT_le).
+
+### Interface with TV (R4a; my proposal, not confirmed)
+ From the gate blocks HasBlock (F*T) T: for n0 <= X <= q^k <= q X and 1 <= |tau| <= X^lam1,
+ HasFamily (F * (K (X+T+1)^K)) (K (X+T+1)^K) (X^(-60)) 0 (fun r : Word (I x Fin 2) q => gr tau k (keptS .. n0 (lab r)) * extendOp (inC V k) (low k 0)).
+ One call of A per step: one extra spin x' in place of x and two register spins (y0,y1): step A = sum_y L_y <y1|A|y0>, HasFamily.sum_register.
+
+### R4b = (d), GRD: only a paper design, nothing in Lean
+ 1. Interpolation: C_t is a polynomial of degree < N, so blocks on the circle |t| = 2 X^lam give blocks for all |t| <= X^lam (roots of unity,
+    coefficient sum <= 2). So t is never small and the poles t^(-2) of the dual matrices play no role in the circuits.
+ 2. For |t| = 2 X^lam: C_t(z,w) 1 = ptrace I (Omega_t(z) * prodDens I (testT w t)) (from (c), (c'')). For the B part: per site the functional
+    c_x E_x + mu R_x (R_x vanishes on operators trivial at x), a polynomial of degree <= clusterBound in mu on coefficients of B: take mu on a small
+    circle and extrapolate (factor mu^(-clusterBound)), no second counter. The part of degree >= X^(3/4), evaluated from the counter, has the factor
+    X^(-lam X^(3/4)), which beats it; the part of low degree is a scalar and needs mu = 0 only.
+ 3. Product part: prod_x (1 + t corr_x) - 1 by telescoping, few-spin diagonal operators. Real part: (f(t) + conj f(conj t))/2, adjoint of a diagonal block.
+ 4. Costs linear in the depth of the gate blocks (F * poly), work poly (SlowBlocks.lean).
+### Assembly (GRD): build PatchHyp from the hypotheses (trace_nextCenter by PAR), take X0 = max of all, then (a), (c), (c'), (c''), (e) from PAR,
+ (b) from R2, (d) from R4a + R4b, as `graded_transport : GradedTransportStatement q`.

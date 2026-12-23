@@ -360,7 +360,7 @@ variable [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸]
 
 theorem summable_norm_clm {β : Type*} (C : 𝔸 →L[ℝ] 𝔸) {f : β → 𝔸} (hf : Summable fun b => ‖f b‖) :
     Summable fun b => ‖C (f b)‖ :=
-  (hf.mul_left ‖C‖).of_nonneg_of_le (fun _ => norm_nonneg _) fun b => C.le_opNorm _
+  (hf.mul_left ‖C‖).of_nonneg_of_le (fun _ => norm_nonneg _) fun _ => C.le_opNorm _
 
 variable [CompleteSpace 𝔸] {f : Bool → Fin n → J → 𝔸} {V : Bool → Fin n → 𝔸} {g : Fin n → J × ℕ × Bool → 𝔸}
 

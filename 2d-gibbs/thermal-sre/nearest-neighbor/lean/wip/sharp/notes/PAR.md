@@ -78,3 +78,54 @@ C. COMBINATION. With |A|² = C(z'(y), z(l)) and A: ∑_(a',s',k) g(a')/#shifts �
 Namespace GibbsDepth.VisitData. `gradedData_visit` (X >= 2 q^3), `gradedDens_old`, `gradedDens_new`, `exists_patch_data`,
 `spread_le_one`, `exists_nextCenter` (nextCenter = c0 + sigma H, H Hermitian, traceless, norm <= 1), `norm_sub_letter_le`.
 0 sorry, standard axioms. Test: sharp/par/test_data.lean (GradedTransportStatement accepts the data).
+
+# Part 4 (PAR): R1 values at t, R3 coordinates of GradedTransportStatement (interface fixed with GRD)
+Interface: GRD owns GradedTransportHist.lean (newCoef, xiS, keptS, omegaPre, omegaS, PatchHyp; (I1) omega_identity; (I2) exists_clusters:
+coeff n B(z) = sum_alpha W alpha z n, W on S alpha subset I \ U, #S <= X^(1/2)/4, W = 0 for n < 2#S+1 and n >= n0). Final: Omegac = coeff of omegaS,
+N = n0 + 3#I + 1, a = 1/(20C). GRD: (b), (d), assembly. PAR: (a), (c), (c'), (c''), (e).
+Files: GradedTransportDual.lean (imports GradedTransport only), GradedTransportValues.lean (imports Hist, Dual).
+
+One site x in I \ U, label b, law l_b, kappa_b = d_b(P), D_b = dual matrix of c0 + sigma H:
+  T_x(b;t) = l_b^-1 [ (1 - t^-2) kappa_b 1 + t^-2 D_b ];  T = 1 on U and off I.
+  Tr(T_b(t) old_b'(t)) = delta/l_b;  Tr(T_b(t) new_z(t)) = 1 + t corr_b;  sum_b l_b Tr(T_b N) old_b(t) = N (t /= 0).
+Functional Lam_w(M) = q^(-#I^c) Tr(prodOp T_w(t) M). Reconstruction: sum_w plaw(w) Lam_w(M) gdens(old,w,t) = M for M supported on I \ U
+  (expand M in products on I \ U; at U: Tr 1 * 1/q = 1).
+Polynomials: A = functions of the labels, p in A[X], value by eval2 (evaluation at w) t. Junta J k = span of functions of <= k labels off U,
+  Junta k * Junta l <= Junta (k+l). Filt k p: coeff n p in Junta (n+k) for all n; multiplicative.
+Term t^n W_S Xi_t, W_S = product N_x on S (expansion), n >= 2#S: t^n Lam_w = t^(n-2#S) prod_{x in S} [t^2 Tr(T_x N_x xi_x(t))] prod_{x in I\U\S} (1 + t corr_x):
+  bracket = polynomial of degree 5 with coefficients depending on w_x only (Filt 1), 1 + t corr (Filt 0), so Filt #S, degree <= n + 2#S + #I, and
+  constant term 0 if n > 2#S. Omega' = (1+B) Xi: p' with constant term 1.
+Hermitian part: p = (p' + star p')/2, value (Lam_t(Om'_t) + conj Lam_tbar(Om'_tbar))/2 = Lam_t((Om'_t + Om'_tbar^dagger)/2) as T(tbar)^dagger = T(t).
+(c) for t /= 0 by reconstruction, at t = 0 by continuity. (c') coefficients real by construction. (c'') mem_span_set'. (e) constant term.
+(a): HasVal phi f (f t = value of the polynomial series phi): rules +, *, adj, pt, list products; gramS -> gramT, xiS -> gdens(newOne), omegaS -> (Om'_t + Om'_tbar^dagger)/2.
+
+# STATE AT THE PAUSE (23 Dec, 13:45 UTC)
+
+## Proved (0 sorry, axioms propext / Classical.choice / Quot.sound)
+* Task 1 (parallel update), task 2 (exact average of a visit), part 3 (data of a visit, for PV): complete.
+* R3, core: `GradedTransport.exists_coordinates` (GradedTransportCoords.lean). For any finite family of terms W alpha n on S alpha
+  (S alpha in I, disjoint from U, #S alpha <= s, W alpha n = 0 for n <= 2 #S alpha) and Om'_t = (1 + sum_{n<n0} t^n sum_alpha W alpha n) * gdens(newOne, z, t):
+  exists p : Polynomial (labels -> C) with natDegree p < n0 + 3 #I + 1, Filt (freeSites U I) s p, coeff 0 p = 1, real coefficients,
+  p(t)(w) = lam_w,t((Om'_t + (Om'_tbar)^H)/2) for t /= 0, and for ALL t: sum_w plaw(w) p(t)(w) gdens(oldOne, w, t) = (Om'_t + (Om'_tbar)^H)/2.
+  This is (c), (c'), (c''), (e) up to the translation below. The value of p is written eval2 (Pi.evalRingHom _ w) t.
+* One-site dual matrices for GRD's (d): GradedTransportDual.lean (`dualT`, `testT`, trace identities, norm bound, `exists_corr_le`).
+
+## Open
+* R3, translation to the statement (NOT started; needs GRD's (I2) `exists_clusters`). Next concrete step: in GradedTransportValues.lean apply
+  exists_coordinates for each z with s = floor(X^(1/2)/4), choose p z, put Cc z w n := (p z).coeff n w.
+  evalP N (Cc z w) t = eval2 ... by Polynomial.eval2_eq_sum_range' (N = n0 + 3 #I + 1);  (c'') from exists_sum_of_mem_junta (T i in freeSites,
+  #T i <= n + s <= n + X^(3/4));  (e) from coeff 0 p = 1;  (c') is the realness statement.
+* R1, values at complex t (NOT started; file GradedTransportValues.lean does not exist). Next concrete step: define
+  HasVal phi f := exists N, (forall n >= N, coeff n phi = 0) and forall t, f t = sum_{n<N} t^n coeff n phi, with rules one, add, smul, mul, adj
+  (f |-> (f (star t))^H), pt, list products. Then gramS (deg X len) l -> gramT, xiS -> gdens (newOne) (by newCoef and prodDens {x}),
+  omegaPre -> Om'_t, omegaS -> (Om'_t + (Om'_tbar)^H)/2 (this links R1 with exists_coordinates), and (a) from GRD's (I1) `omega_identity`:
+  R n := coeff n (pt I (omegaS * gramS l) - pt I (xiS * gramS (l.filter not mark))), which vanishes below n0 = floor(a X), a = 1/(20 C).
+* Interface with GRD (agreed): GRD owns GradedTransportHist.lean, (I1), (I2), (b), (d), the numbers and the assembly. PAR: (a), (c), (c'), (c''), (e).
+* Cosmetic: the header of GradedTransportCoords.lean does not list `exists_coordinates` yet.
+
+## Files owned by PAR (all in GibbsDepth/, all compile, 0 sorry each; last build 13:44)
+ParallelUpdate.lean (418 lines), ParallelUpdateAux.lean (587), SparsePrograms.lean (31), PatchVisitAverage.lean (655),
+PatchVisitData.lean (359; checked in sharp/par/test_data.lean: GradedTransportStatement accepts its data),
+GradedTransportDual.lean (265), GradedTransportCoords.lean (647; extra file, split from Dual so that GRD's import stays stable).
+Not existing yet: GradedTransportValues.lean.
+Scratch: sharp/par/ (tests, axiom checks; coords_part4.py and Coords_draft.lean are already contained in GradedTransportCoords.lean).

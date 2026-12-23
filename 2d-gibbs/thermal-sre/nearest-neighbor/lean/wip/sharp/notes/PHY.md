@@ -28,3 +28,12 @@ Files (mine): GibbsDepth/PhysicalFramesAux.lean (algebra: defects, one step, all
 
 ## Status
 12:58 statement fixed by CHG (4 ≤ m). Lean: in progress.
+## STATE AT THE PAUSE (written by the coordinator, 23 Dec 13:50 UTC; PHY was stopped in the middle of a step)
+PROVED (GibbsDepth/PhysicalFramesAux.lean, 693 lines, 0 sorry): the algebra of steps 2 to 6 of the paper proof above:
+`StepOK`, `dGate_op`, `dGate_size`, `dGate_mulVec`, `step_range` (one step), `AllOK`, `all_range` (all steps), `layered_phys` and
+`layered_defects` (depth of the physical circuit, the layers of the defects), `swap_conj`, `depthOn_swap`, `approxOn_block`,
+`block_algebra`, `exists_routed` (routed free circuit of a block) and `exists_blockGate` (one physical block `Fl X G X Fl^-1`).
+OPEN: `physicalFrames q hq : PhysicalFramesStatement q` (file GibbsDepth/PhysicalFrames.lean, not started).
+NEXT CONCRETE STEP: the geometry of step 1 (tiling of the torus into squares with 9 colours, the tile of the anchor of a gate, the
+work square A_b beside the tile with `4 <= m`), then `AllOK` for the list of blocks by induction with the radii of step 7, then the
+constants, the scalar gates of step 0, and the assembly from `all_range`, `layered_phys` and `layered_defects`.
