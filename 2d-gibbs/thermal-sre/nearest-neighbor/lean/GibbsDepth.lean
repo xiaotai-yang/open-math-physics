@@ -232,3 +232,7 @@ import GibbsDepth.FinalCode
 import GibbsDepth.FinalVisit
 import GibbsDepth.ExactRoomAux
 import GibbsDepth.ExactRepair
+import GibbsDepth.OperatorBlocks
+import GibbsDepth.SparseCalculus
+import GibbsDepth.SparseCircuits
+import GibbsDepth.WordPaths
