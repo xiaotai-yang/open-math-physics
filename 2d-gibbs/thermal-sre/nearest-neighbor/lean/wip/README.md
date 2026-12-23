@@ -1,3 +1,5 @@
+**Start here:** [sharp/notes/RESUME.md](sharp/notes/RESUME.md) says what is proved, what is open and where the notes are (state of 23 December 2026). Everything finished is in `main`. The text below describes an earlier stage.
+
 # Work in progress for Theorem 1 with the sharp depth
 
 These files are not part of the library and are not built. They record the state of the work on 23 December 2026, when it was paused.
