@@ -34,3 +34,5 @@ import LocalExpectations.MainLoop
 import LocalExpectations.ConvertInput
 import LocalExpectations.RunningTime
 import LocalExpectations.TheoremOneProof
+import LocalExpectations.LocalForms
+import LocalExpectations.LocalWords
