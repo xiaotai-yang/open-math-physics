@@ -207,3 +207,10 @@ import GibbsDepth.FastLocality
 import GibbsDepth.FastBlanks
 import GibbsDepth.FastNumbers
 import GibbsDepth.FastUpdates
+import GibbsDepth.FrameBlocks
+import GibbsDepth.SparseExpansion
+import GibbsDepth.TableRecords
+import GibbsDepth.LegWords
+import GibbsDepth.LegWeights
+import GibbsDepth.ExecStatement
+import GibbsDepth.SparseInputs
