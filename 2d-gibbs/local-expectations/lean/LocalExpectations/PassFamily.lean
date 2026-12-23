@@ -42,6 +42,8 @@ structure PassFamily (q R : ℕ) [NeZero q] (b : ℝ) {L n : ℕ} [NeZero L] [Ne
   diam_near₂ : ∀ e, DiamLE (near₂ e) ρ
   subset_near₁ : ∀ H v, (P H).D.zone v ∪ (P H).D.N v ⊆ near₁ v
   subset_near₂ : ∀ H exc ξ e, ((P H).C exc ξ).zone e ∪ ((P H).C exc ξ).N e ⊆ near₂ e.1
+  /-- The surroundings of an edge contain the surroundings of its two ends. -/
+  near₁_subset : ∀ e, near₁ e.1 ⊆ near₂ e ∧ near₁ (tip e) ⊆ near₂ e
   /-- The geometry of the first pass does not depend on the Hamiltonian. -/
   geom₁ : ∀ H H', (P H).D.N = (P H').D.N ∧ (P H).D.zone = (P H').D.zone ∧ (P H).D.cone = (P H').D.cone ∧
     (P H).D.color = (P H').D.color ∧ (P H).D.used = (P H').D.used ∧ (P H).D.x₀ = (P H').D.x₀
@@ -81,8 +83,8 @@ def LocalPassesAt (q R : ℕ) [NeZero q] (b : ℝ) : Prop :=
       ∃ (G : Scales L R) (n : ℕ) (_ : NeZero n) (sq : Site L → Vtx n)
         (F : PassFamily q R b sq (1 / 10 ^ 30) ((m : ℝ) ^ h₁) (1 / (m : ℝ) ^ a) ((m : ℝ) ^ h₂)
           (Real.exp (-(s : ℝ) ^ (1 / 8 : ℝ))) c₁ c₂ ρ B N₁ N₂),
-        G.M = 10000 ∧ G.s = s ∧ 2 ≤ n ∧ (∀ H, (F.P H).D.A = G.tiltAmp H) ∧
-          ∀ x y, Site.dist x y ≤ (supDist (sq x) (sq y) + 1) * (4 * m)
+        G.M = 10000 ∧ G.s = s ∧ 1600 * 10000 ^ 2 * s ≤ m ∧ 2 ≤ n ∧
+          (∀ H, (F.P H).D.A = G.tiltAmp H) ∧ ∀ x y, Site.dist x y ≤ (supDist (sq x) (sq y) + 1) * (4 * m)
 
 /-- The passes with local data are passes with uniform bounds. -/
 theorem LocalPassesAt.uniformPassesAt {q R : ℕ} [NeZero q] {b : ℝ} (h : LocalPassesAt q R b) :
@@ -91,7 +93,7 @@ theorem LocalPassesAt.uniformPassesAt {q R : ℕ} [NeZero q] {b : ℝ} (h : Loca
   refine ⟨h₁, h₂, c₁, c₂, fun a => ?_⟩
   obtain ⟨s, m, L₀, N₁, N₂, B, hm, hms, hs, hB, h⟩ := h a
   refine ⟨s, m, L₀, N₁, N₂, B, hm, hms, hs, hB, fun L _ H hL ρ hρ => ?_⟩
-  obtain ⟨G, n, hn, sq, F, hM, hGs, hn2, hA, hsq⟩ := h L hL ρ hρ
+  obtain ⟨G, n, hn, sq, F, hM, hGs, -, hn2, hA, hsq⟩ := h L hL ρ hρ
   exact ⟨G, n, hn, sq, F.P H, hM, hGs, hn2, hA H, hsq⟩
 
 end LocalExpectations

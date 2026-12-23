@@ -359,13 +359,20 @@ theorem localPassesAt (q R : ℕ) [NeZero q] (hq : 2 ≤ q) {b : ℝ} (hb : 0 �
       diam_near₂ := fun e x hx y hy => (diamLE_edgeSet e x hx y hy).trans hρ'
       subset_near₁ := fun _ v => disk_subset_ball v
       subset_near₂ := fun _ _ _ _ => subset_union_left
+      near₁_subset := fun _ =>
+        ⟨subset_union_left.trans subset_union_right, subset_union_right.trans subset_union_right⟩
       geom₁ := hgeom₁
       geom₂ := hgeom₂
       color₂ := edgeColor
       color_eq := fun H exc ξ e => congrFun (hgeo₂ H exc ξ).2.2.2 e
       local₁ := hloc₁
       local₂ := hloc₂ },
-    hM, rfl, by omega, fun _ => rfl, fun x y => ?_⟩
+    hM, rfl, ?_, by omega, fun _ => rfl, fun x y => ?_⟩
+  · -- the supports of the tilted gates are narrower than the mesh
+    have h₁ : 1600 * G.M ^ 2 * G.s ≤ A.D := zw_le_of_margin hD₀
+    have h₂ := A.toDiskLengths.scales
+    rw [hM] at h₁
+    omega
   exact (A.dist_le_of_sq x y).trans (Nat.mul_le_mul_left _ (by omega))
 
 /-- **The two passes exist at every fixed temperature, uniformly in the volume.** This holds for spins of
