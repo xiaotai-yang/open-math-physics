@@ -129,6 +129,8 @@ import GibbsDepth.ThermalBlocks
 import GibbsDepth.DataRepair
 import GibbsDepth.Absorption
 import GibbsDepth.KnownWord
+import GibbsDepth.TileProducts
+import GibbsDepth.InverseBlocks
 import GibbsDepth.Trials
 import GibbsDepth.RingGeometry
 import GibbsDepth.DiskGeometry

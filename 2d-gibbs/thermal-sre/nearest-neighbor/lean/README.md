@@ -86,7 +86,7 @@ The table below lists every numbered result of the paper and says which ones hav
 | Lemma 33, explicit unitary extension | `exists_extension`, `exists_extension_two` | Partial: the unitary and its action; not the exponential form or block costs |
 | Lemma 34, an invertible approximation | | |
 | Lemma 35, repair on the data | `data_repair` | Proved, with exact blocks for the corrections and at most 442 layers. The approximate gates with exact blocks, Lemma 34, are a hypothesis |
-| Lemma 36, contraction with a small defect | | |
+| Lemma 36, finite inverse blocks | `exists_finite_contraction`, `exp_contraction_poly`, `contraction_poly` | Proved, for every accuracy and every real time, with polynomial cost. The error of the given block of A stays in the bound. "Contraction" means a block at scale 1 |
 | Proposition 15, physical inverse presentation | | |
 | Lemma 37, uniform gap and locality | `exists_localRows`, `exists_gap_of_preparation`, `parent_gap` | Proved, for all sublists of a preparation whose gates are sorted by length |
 | Lemma 38, localizing the line projection | `exists_line_projection`, `exists_line_projection_of_preparation` | Proved, without the factor L^C of Eq. (524) |
@@ -150,6 +150,7 @@ These are used in the paper without a number, or stated only as displayed equati
 | Blocks for the restoration steps and for the differences between two lengths, with polynomial cost | [ThermalBlocks.lean](GibbsDepth/ThermalBlocks.lean) |
 | Absorption of rounding errors: weak local gates on a noisy product density give an exact mixture of pure product states, by Lemma 24 | [Absorption.lean](GibbsDepth/Absorption.lean) |
 | One update of a known circuit state by weak local operators on separated tiles, exactly, with work spins taken from the known product input | [KnownWord.lean](GibbsDepth/KnownWord.lean) |
+| A product of layers of small gates as a product over tiles in four colours, exactly, with free sites near every tile | [TileProducts.lean](GibbsDepth/TileProducts.lean) |
 | The assembly of the circuits of polylogarithmic depth, with all numbers | [PolylogDepth.lean](GibbsDepth/PolylogDepth.lean), [PolylogTheorem.lean](GibbsDepth/PolylogTheorem.lean) |
 | Circuits in which all pairs of spins may interact: products, controlled circuits, synthesis, tests of words, and their embedding into the lattice | [FreeCircuits.lean](GibbsDepth/FreeCircuits.lean) |
 | Blocks, Section 4.2: products with reuse of the work, linear combinations, selection by a register, partial matrix elements and traces, convergent series, Hamiltonian simulation, and the same circuits with nearest-neighbor gates in a box | [Blocks.lean](GibbsDepth/Blocks.lean) |
