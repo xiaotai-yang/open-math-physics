@@ -8,8 +8,8 @@ import GibbsDepth.MeshTheorem
 `PolylogDepthTheorem q r₀ e` is the bound `exp (exp (C (1 + β J)^e)) + C E^k` for the minimum depth, for all
 budgets `E = log (2 L / ε)` up to a power `L ^ c₀` of the side. This file proves it from two inputs.
 * `InitialEnsemble q r₀ e`, Theorem 2 with the exponent `e`. For `e = 4` this is `initialEnsemble_four`.
-* `ThermalStepBlocks q r₀ M`: the steps of the thermal list have blocks with polynomial cost. This is the only
-  open input.
+* `ThermalStepBlocks q r₀ M`: the steps of the thermal list have blocks with polynomial cost. It is a hypothesis
+  in this file, and it is proved in `ThermalBlocks.lean`, see `thermalStepBlocks` in `PolylogTheorem.lean`.
 
 **Results.**
 * `polylogEnsemble_of_steps`: exact ensembles as in Eq. (23), for every exponent `e`.
@@ -44,8 +44,8 @@ open scoped Matrix.Norms.L2Operator ComplexOrder
 namespace GibbsDepth
 open LocalUpdates LocalProjection GateBlocks LengthSteps WordPhase Blocks
 
-/-- **Open input: the steps of the thermal list have blocks of polynomial cost.** There are constants such
-that the following holds for all interactions of strength `b` and all scales `G` with the ratio `M` and with
+/-- **The steps of the thermal list have blocks of polynomial cost.** This is proved in `ThermalBlocks.lean`. There are
+constants such that the following holds for all interactions of strength `b` and all scales `G` with the ratio `M` and with
 `log s ≥ C₀ (1 + b)`. Let `r = G.len j` be the length of the stage `j`, let `0 < δ ≤ 1`, and let `T` be at
 least `C (r + (1 + b) + log (1 / δ) + 1) ^ k`. Then, for every term `Z` that is restored after the stage `j`,
 the steps at the levels `j` and `j + 1` and their inverses have blocks at the scale `e^{C₁ (1 + b)}`, and the
@@ -889,7 +889,7 @@ theorem polylogDepth_of_steps {q r₀ e : ℕ} [NeZero q] (h₀ : 2 ≤ q → In
     (hT : 2 ≤ q → ThermalStepBlocks q r₀ 10000) : PolylogDepthTheorem q r₀ e :=
   (polylogEnsemble_of_steps h₀ hT).depth
 
-/-- **Polylogarithmic depth with the exponent `4`.** The only open input is `ThermalStepBlocks`. -/
+/-- **Polylogarithmic depth with the exponent `4`**, from `ThermalStepBlocks`. -/
 theorem polylogDepth_four (q r₀ : ℕ) [NeZero q] (hT : 2 ≤ q → ThermalStepBlocks q r₀ 10000) :
     PolylogDepthTheorem q r₀ 4 :=
   polylogDepth_of_steps (fun hq => initialEnsemble_four q r₀ hq) hT

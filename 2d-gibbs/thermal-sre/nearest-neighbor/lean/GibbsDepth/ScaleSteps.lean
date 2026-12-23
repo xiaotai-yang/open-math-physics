@@ -10,7 +10,8 @@ import GibbsDepth.ThermalList
   paper. The number of layers and the power `c₁` of the mesh in the diameters are fixed first, and then every
   power `a` can be reached for the size of the weak changes.
 
-Both are statements only. The files that use them take them as explicit hypotheses until they are proved.
+Both are statements only. The files that use them take them as explicit hypotheses. `InitialEnsemble q r₀ 3` is
+proved in `TwoRingPressure.lean`.
 -/
 
 noncomputable section

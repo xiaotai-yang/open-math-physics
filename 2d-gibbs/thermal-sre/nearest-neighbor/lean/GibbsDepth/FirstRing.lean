@@ -1921,14 +1921,16 @@ theorem openedHam_congr (h : ∀ Z ⊆ S.disk, H.term Z = H'.term Z) (σ : S.Cho
 end DiskData
 
 /-- **The first ring with explicit lengths.** The lengths are those of `LengthConsts.firstLengths`: openings
-of radius `w` between `Cw y log s` and twice this number, for `y = 1 + b`, and the radius `r = 10^12 ⌈log
-s⌉^k u` of the ring, where `u` is the distance of the marks. For large cells, `log s ≥ C (1 + b)`, the
-following holds for the disk about every corner `c` of a cell. * The number of marks on every face is
-between `(log s)^k` and `(log s)^{k+1} / 4`. * The boundary of the disk is at the distance `D = r / 10^4`
-from the ring. * The size of the ring is `log r ≤ C (1 + b)² log s`, Eq. (341). * The pressures compare with
-the loss `2 (log s)^{-a}`, for the replacements `S.Repl q (r^{12 (a + 9)})`. The positions of the marks on
-the faces are those of `DiskLengths.disk`. The openings of a replacement are displaced only in the normal
-direction. -/
+of radius `w` between `Cw y log s` and twice this number, for `y = 1 + b`, and the radius `r = 10^12 ⌈log s⌉^k u`
+of the ring, where `u` is the distance of the marks. For large cells, `log s ≥ C (1 + b)`, the following holds
+for the disk about every corner `c` of a cell.
+* The number of marks on every face is between `(log s)^k` and `(log s)^{k+1} / 4`.
+* The boundary of the disk is at the distance `D = r / 10^4` from the ring.
+* The size of the ring is `log r ≤ C (1 + b)² log s`, Eq. (341).
+* The pressures compare with the loss `2 (log s)^{-a}`, for the replacements `S.Repl q (r^{12 (a + 9)})`.
+
+The positions of the marks on the faces are those of `DiskLengths.disk`. The openings of a replacement are
+displaced only in the normal direction. -/
 theorem exists_first_mesh_comparison (ρ₀ q : ℕ) [NeZero q] :
     ∃ (Ch : ℕ) (Cw : ℝ), 1 ≤ Ch ∧ 1 ≤ Cw ∧ ∀ K : LengthConsts, 1 ≤ K.a → Ch ≤ K.Ch → Cw ≤ K.Cw →
       12 * ((ρ₀ : ℝ) + 1) ≤ K.Cv → ∀ (a k : ℕ), 1 ≤ a → ∃ C : ℝ, 1 ≤ C ∧

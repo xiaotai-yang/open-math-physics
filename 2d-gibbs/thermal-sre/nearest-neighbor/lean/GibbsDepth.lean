@@ -126,6 +126,7 @@ import GibbsDepth.KernelPhase
 import GibbsDepth.GateBlocks
 import GibbsDepth.SlowBlocks
 import GibbsDepth.ThermalBlocks
+import GibbsDepth.DataRepair
 import GibbsDepth.Trials
 import GibbsDepth.RingGeometry
 import GibbsDepth.DiskGeometry

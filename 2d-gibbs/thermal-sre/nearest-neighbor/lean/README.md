@@ -1,13 +1,13 @@
 # Nearest-neighbor circuit depth for 2D Gibbs states in Lean
 
-A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-dimensional Gibbs states* (research draft, 22 December 2026).
+A Lean 4 formalization, in progress, of *Nearest-neighbor circuit depth for two-dimensional Gibbs states* (research draft of 124 pages, 22 December 2026). All numbers of theorems, lemmas and equations refer to this draft. The manuscripts in the parent folder number their results differently.
 
-**Status: incomplete.** The geometric half of the paper is proved as stated. For the circuits a weaker bound is proved: the depth is a power of `E = log(2L/ε)` instead of `E / log(2 + E)`. So **Theorem 1 is not verified yet**.
+**Status: incomplete.** The geometric half of the paper is proved, with one difference in Theorem 2 about the mixed input spins, see below. For the circuits a weaker bound is proved: the depth is a power of `E = log(2L/ε)` instead of `E / log(2 + E)`. So **Theorem 1 is not verified yet**.
 
 Proved, without open hypotheses, for every Hamiltonian with range `r₀` and total strength at most `J` per site on the `L × L` torus, every `β ≥ 0` and every `0 < ε < 1/2`:
 
-- **Theorem 2 and Corollary 1**, with the exponent `3` of the paper. The Gibbs state is within trace distance `ε` of a mixture of pure states, each prepared from a product state by three layers of arbitrary unitaries on disjoint blocks of diameter at most `C min {L, exp(C (1 + βJ)³) + E / log(2 + E)}`. See [`block_diameter_three`](GibbsDepth/TwoRingPressure.lean).
-- **Nearest-neighbor circuits of polylogarithmic depth.** If `E ≤ L^c₀`, the Gibbs state is within trace distance `ε` of a mixture of states prepared by nearest-neighbor circuits on the spins of the torus alone, with depth at most `exp(exp(C (1 + βJ)³)) + C E^k`. See [`polylog_depth`](GibbsDepth/PolylogTheorem.lean).
+- **Theorem 2 and Corollary 1**, with the exponent `3` of the paper. Corollary 1: the Gibbs state is within trace distance `ε` of a mixture of pure states, each prepared from a product state by three layers of arbitrary unitaries on disjoint blocks of diameter at most `C min {L, exp(C (1 + βJ)³) + E / log(2 + E)}`. See [`block_diameter_three`](GibbsDepth/TwoRingPressure.lean). In Theorem 2 the paper has exactly one maximally mixed input spin in each tile of side comparable to the mesh `m`; here every ball of radius `m^c₁` contains at least one.
+- **Nearest-neighbor circuits of polylogarithmic depth.** If `E ≤ L^c₀`, the Gibbs state is within trace distance `ε` of a mixture of states prepared by nearest-neighbor circuits on the spins of the torus alone, with depth at most `exp(exp(C (1 + βJ)³)) + C E^k`. For fixed `ε` the condition holds on all large tori, but not on small ones. See [`polylog_depth`](GibbsDepth/PolylogTheorem.lean).
 
 The constants `C`, `c₀ > 0` and `k` depend only on the dimension `q` of a spin and on the range `r₀`.
 
@@ -32,7 +32,7 @@ The table below lists every numbered result of the paper and says which ones hav
 | Paper | Lean | Status |
 | --- | --- | --- |
 | Theorem 1, depth of a Gibbs ensemble | `DepthTheorem`, `depth_of_regimes`, `polylog_depth` | Partial: stated, and reduced to Propositions 2 and 3 and the mesh bound (12). Proved with a power of E in place of E / log(2 + E), for E ≤ L^c₀ |
-| Theorem 2, initial ensemble | `InitialEnsemble`, `initialEnsemble_three`, `InitialEnsemble.exists_cubicMesh` | Proved, with two rings and log m = O((1 + βJ)³). `initialEnsemble_four` is a shorter route with one ring and the exponent 4 |
+| Theorem 2, initial ensemble | `InitialEnsemble`, `initialEnsemble_three`, `InitialEnsemble.exists_cubicMesh` | Proved, with two rings and log m = O((1 + βJ)³), except for the places of the mixed input spins: every ball of radius m^c₁ contains one, instead of exactly one in each tile of side comparable to m. `initialEnsemble_four` is a shorter route with one ring and the exponent 4 |
 | Lemma 1, weights after corrections | `transformed_ensemble`, `normalize_replace` | Proved |
 | Proposition 1, ensemble at a larger length | `EnsembleAtLength`, `ensembleAtLength_of_steps`, `amplitudesAtLength_of_steps`, `weakFormChange` | Proved in its geometric form, from the initial ensemble at any mesh. The gates at the larger length are arbitrary unitaries on blocks, without circuits |
 | Lemma 2, grouping a unitary frame | `block_grouping`, `box_grouping`, `hasDepth_of_blockLayers` | Proved, with constant 24 |
@@ -71,7 +71,7 @@ The table below lists every numbered result of the paper and says which ones hav
 | Lemma 21, sweep step | `sweep_step`, `SweepGeometry.cmi_sweepState_le` | Proved, with the iteration (357) |
 | Proposition 13, opening the main ring | `exists_two_ring_comparison`, `exists_first_trial`, `exists_two_ring_trials`, `exists_main_comparison` | Proved, with log r = O((1 + βJ)² log s) and with the error 2 r^(-a) for every a. The first squares at the marks of the main ring and the trials are those of Sections 15.1 and 15.2. A version with one ring is in `exists_ring_comparison` |
 | Lemma 22, many strips | `many_strips_decay`, `many_strips_cmi_decay` | Proved, Eq. (376) with rate 1/2 and a constant that does not depend on the number of strips. The remark on vector errors at the ends is not included |
-| Theorem 3, initial ensemble at the cubic scale | `initialEnsemble_three`, `meshPasses_two` | Proved, for the lengths in `LengthConsts.twoLengths` instead of Eq. (361), and without pockets |
+| Theorem 3, initial ensemble at the cubic scale | `initialEnsemble_three`, `meshPasses_two` | Proved, for the lengths in `LengthConsts.twoLengths` instead of Eq. (361), and without pockets. The places of the mixed input spins are as in the row of Theorem 2 |
 | Lemma 23, Gram estimate to an exact operation | `gram_match`, `exists_unitary_of_gram_eq` | Proved, with constant 6 |
 | Lemma 24, stability under local perturbations | `local_stability`, `noise_cancellation` | Proved, with Eqs. (416)–(417) |
 | Lemma 25, making room for quantum codes | `MakingRoom.noisy_resolution`, `making_room` | Proved, with the bounds of Section 17.4 for the weak product at the new length |
@@ -85,7 +85,7 @@ The table below lists every numbered result of the paper and says which ones hav
 | Lemma 32, implementing the transport | | |
 | Lemma 33, explicit unitary extension | `exists_extension`, `exists_extension_two` | Partial: the unitary and its action; not the exponential form or block costs |
 | Lemma 34, an invertible approximation | | |
-| Lemma 35, repair on the data | | |
+| Lemma 35, repair on the data | `data_repair` | Proved, with exact blocks for the corrections and at most 442 layers. The approximate gates with exact blocks, Lemma 34, are a hypothesis |
 | Lemma 36, contraction with a small defect | | |
 | Proposition 15, physical inverse presentation | | |
 | Lemma 37, uniform gap and locality | `exists_localRows`, `exists_gap_of_preparation`, `parent_gap` | Proved, for all sublists of a preparation whose gates are sorted by length |
