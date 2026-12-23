@@ -127,3 +127,7 @@ import LocalExpectations.CutRegions
 import LocalExpectations.InfluenceSized
 import LocalExpectations.ProgramBounds
 import LocalExpectations.ProgramsExplicit
+import LocalExpectations.MeasurementSetupSized
+import LocalExpectations.AmplitudeCut
+import LocalExpectations.CutLemmas
+import LocalExpectations.CutVariance

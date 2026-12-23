@@ -479,4 +479,10 @@ theorem localEstimationExplicit_of_analysis {R k : ℕ} (hA : LocalAnalysisExpli
     LocalEstimationExplicit R k ξ :=
   localEstimationExplicit_of_propositionTwo (propositionTwoExplicit_of_rules hA) hξ
 
+/-- The theorem with explicit constants contains the theorem at every fixed temperature. -/
+theorem LocalEstimationExplicit.localEstimationAt {R k : ℕ} {ξ : ℝ} (h : LocalEstimationExplicit R k ξ)
+    {b : ℝ} (hb : 0 ≤ b) : LocalEstimationAt R k b ξ := by
+  obtain ⟨C, hC⟩ := localEstimationExplicit_iff.mp h
+  exact localEstimationAt_iff.mpr ⟨_, (hC b hb).mono (le_max_left C (expExp C b)) (le_max_right _ _)⟩
+
 end LocalExpectations
